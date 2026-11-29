@@ -808,7 +808,24 @@ P1_GATE = os.path.join(E.DK, "fill_p1_gate.json")
 P1_GATE_CONTESTS = ("198269753", "198278517")
 
 
-def fill_type_lines(evals=None, gate=None, standings_in=None):
+# the page's pick caps (2026-11-29): the defaults; a night off them is marked in the per-night rows
+CAP_DEFAULT = {"maxExpo": 60, "minUnique": 3, "maxCore": 15}
+
+
+def night_caps(builds_dir=None):
+    """{'<day>_<dg>': {maxExpo, minUnique, maxCore}} from each saved build's pick block (the last save of a slate)."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if b.get("day") and b.get("draft_group") and isinstance(b.get("pick"), dict):
+            out["%s_%s" % (b["day"], b["draft_group"])] = b["pick"]
+    return out
+
+
+def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
     import dk_contest_type as CT
     evals = E.read(E.EVAL) if evals is None else evals
     by = defaultdict(lambda: defaultdict(dict))            # type -> slate -> who -> [dollars, fees]
@@ -842,6 +859,23 @@ def fill_type_lines(evals=None, gate=None, standings_in=None):
             nq = sum(1 for cs in by[t].values() for c in cs.values() if "mine" in c and "fill_prev" in c)
             line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); review at %d qualifier fields (now %d)%s" % (QUAL_REVIEW, nq, " — DUE NOW" if nq >= QUAL_REVIEW else "")
         out.append(line)
+    # per night (2026-11-29): the main tier's result beside the caps the page's pick ran under
+    caps = night_caps() if caps is None else caps
+    nights = []
+    for k, cs in sorted(by["main"].items()):
+        both = [c for c in cs.values() if ("page_pick" in c or "mine" in c) and "fill_prev" in c]
+        if not both:
+            continue
+        d = sum(c["page_pick"][0] - c["fill_prev"][0] * (c["page_pick"][2] / c["fill_prev"][2] if c["fill_prev"][2] else 1)
+                if "page_pick" in c else c["mine"][0] - c["fill_prev"][0] for c in both)
+        cp = caps.get(k) or {}
+        vals = [cp.get(x) for x in ("maxExpo", "minUnique", "maxCore")]
+        off = [x for x in CAP_DEFAULT if cp.get(x) is not None and cp.get(x) != CAP_DEFAULT[x]]
+        nights.append("  - %s: main %+.2f $ · caps %s%s" % (k, d, "/".join("—" if v is None else "%g" % v for v in vals) if cp else "not saved",
+                                                           " (off default: %s)" % ", ".join(off) if off else ""))
+    if nights:
+        out += ["- Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default %d/%d/%d):"
+                % (CAP_DEFAULT["maxExpo"], CAP_DEFAULT["minUnique"], CAP_DEFAULT["maxCore"])] + nights
     if gate is None and os.path.exists(P1_GATE):
         gate = json.load(open(P1_GATE))
     if standings_in is None:

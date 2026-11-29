@@ -167,6 +167,12 @@ _evh = [dict(date="2026-11-29", draft_group="999102", contest_id="5", contest="C
         dict(date="2026-11-29", draft_group="999102", contest_id="5", contest="CBB $1 And-One", entries="2000", who="hand_entries", dollars_back="91", fees="1", lineups="1")]
 _flh = SC.fill_type_lines(_evh, gate={}, standings_in=False)
 check("fill by type: a hand build is left out (page_pick vs fill_prev scaled 19/20: 9 - 9.5 = -0.50)", any("main (PROVISIONAL): -0.50 (1), ahead 0" in x for x in _flh), _flh)
+# per-night caps beside the main tier (2026-11-29): off-default nights marked
+_flc = SC.fill_type_lines(_ev + _evh, gate={}, standings_in=False, caps={"2026-11-29_999101": {"maxExpo": 60, "minUnique": 2, "maxCore": 30},
+                                                                         "2026-11-29_999102": {"maxExpo": 60, "minUnique": 3, "maxCore": 15}})
+check("fill by type: per-night main rows with the pick's caps, off-default marked",
+      any("2026-11-29_999101: main -3.00 $ · caps 60/2/30 (off default: minUnique, maxCore)" in x for x in _flc)
+      and any("2026-11-29_999102: main -0.50 $ · caps 60/3/15" in x and "off default" not in x for x in _flc), _flc)
 # the bank (batch item 2, 2026-11-28): the line reads n/a with the 10-build review count before any graded build
 _bl = SC.bank_lines([])
 check("bank line: live bank minus the Draw-the-9 replay, PROVISIONAL with the 10-build review", any("live bank − Draw-the-9 replay" in x and "review at 10 builds" in x for x in _bl), _bl)
