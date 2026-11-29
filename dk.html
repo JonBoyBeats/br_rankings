@@ -131,6 +131,7 @@
   #qb .qbs .pos { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   #qb .qbs .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #qb .qbs .nm.qbe { color: var(--muted); font-style: italic; }
+  #qb .qbs .qbtip { font-family: var(--mono); font-size: 10.5px; }
   #qb .qbs .m { font-family: var(--mono); font-size: 11.5px; text-align: right; }
   #qb .qbs button.qbx { height: 18px; width: 18px; padding: 0; font-size: 12px; line-height: 1; }
   #qb .qbfoot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; }
@@ -1248,8 +1249,9 @@ function isQ(r) {
 }
 /* The quick lineup builder (2026-11-29, the operator): one lineup by hand, beside the Fill tab's players, as on
    DraftKings: the eight slots (DKSim.SLOTS: G G G F F F UTIL UTIL), salary used and left under the cap (DKSim.CAP), the
-   room per open slot, the lineup's Proj and own sum. + on a player row puts him in the first open slot he fits (G, then
-   UTIL; F, then UTIL), or in the slot you tapped first. Add to entries banks it (tag "Hand build", the qualifiers'
+   room per open slot, the lineup's Proj and own sum. + on a player row adds him and re-seats the lineup so UTIL holds the
+   latest tips (late swap); a row is dimmed only when no re-seating fits him (or his salary can't). A tapped slot is kept
+   when it agrees with UTIL = latest, else the lineup is re-seated and says so. Add to entries banks it (tag "Hand build", the qualifiers'
    chalk lineups' path) and adds it to the contest through the builder's own hand add: Max exposure, his Max%, the night
    cap, Min unique and Max core apply, and Add anyway overrides them as in the lineups list. The lineup in progress is
    kept in this browser for the slate. Nothing else changes: no draw, cut or fill rule. */
@@ -1271,24 +1273,81 @@ function qbInfo() {
   var minSal = rows.reduce(function (m, r) { return r.status === "Out" ? m : Math.min(m, r.salary); }, Infinity);
   return { slots: sl, has: has, used: used, left: DKSim.CAP - used, open: open.length, openSlots: open, proj: pr, own: ow, minSal: isFinite(minSal) ? minSal : 0 };
 }
-// he still fits: an open slot he can play and his salary leaves the cheapest player's for each other open slot
+// the players can sit in the eight slots in some order (G-only to G or UTIL, F-only to F or UTIL, G/F anywhere)
+function qbCanSeat(rs) {
+  var nG = SLOTS.filter(function (s) { return s === "G"; }).length, nF = SLOTS.filter(function (s) { return s === "F"; }).length, nU = SLOTS.length - nG - nF;
+  var g = 0, f = 0, u = 0;
+  rs.forEach(function (r) { var a = isG(r), b = isF(r); if (a && !b) g++; else if (b && !a) f++; else if (!a && !b) u++; });
+  return rs.length <= SLOTS.length && Math.max(0, g - nG) + Math.max(0, f - nF) + u <= nU;
+}
+// seat the players: UTIL holds the latest tips (DraftKings late swap), G and F the earlier ones; null if they can't all sit.
+// Best seating, in order: no G/F player tips after a UTIL player; as many UTIL players as possible tip after the slate's
+// earliest of these players; otherwise UTIL left open (most flexible); ties to the later-added player in UTIL.
+// pin = [id, slot index] keeps that player in that slot's type.
+function qbTip(r) { return (r && r.game_start) || ""; }
+function qbSeatScore(rs, typ) {
+  var v = 0, late = 0, nu = 0, first = rs.reduce(function (m, r) { var t = qbTip(r); return m === null || t < m ? t : m; }, null);
+  rs.forEach(function (u, i) { if (typ[i] !== "UTIL") return; nu++; if (qbTip(u) > first) late++;
+    rs.forEach(function (x, j) { if (typ[j] !== "UTIL" && qbTip(x) > qbTip(u)) v++; }); });
+  var pat = typ.map(function (t) { return t === "UTIL" ? "1" : "0"; }).join("");
+  return [v, -late, nu, pat];   // smaller is better, item by item
+}
+function qbBetter(a, b) { for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; }
+function qbArrange(ids, pin) {
+  var rs = ids.map(byId).filter(Boolean); if (!qbCanSeat(rs)) return null;
+  var cap = {}; SLOTS.forEach(function (t) { cap[t] = (cap[t] || 0) + 1; });
+  var best = null, bestSc = null, cur = [];
+  (function rec(k, left) {
+    if (k === rs.length) {
+      if (pin) { var pr = rs.findIndex(function (r) { return r.id === pin[0]; }); if (pr >= 0 && cur[pr] !== SLOTS[pin[1]]) return; }
+      var sc = qbSeatScore(rs, cur);
+      if (!bestSc || qbBetter(sc, bestSc)) { bestSc = sc; best = cur.slice(); }
+      return;
+    }
+    ["G", "F", "UTIL"].forEach(function (t) {
+      if (!left[t] || !(t === "UTIL" || (t === "G" ? isG(rs[k]) : isF(rs[k])))) return;
+      left[t]--; cur[k] = t; rec(k + 1, left); left[t]++;
+    });
+  })(0, Object.assign({}, cap));
+  if (!best) return null;
+  var out = SLOTS.map(function () { return null; });
+  ["G", "F", "UTIL"].forEach(function (t) {
+    var who = rs.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return best[o.i] === t; })
+      .sort(function (a, b) { return qbTip(a.r) < qbTip(b.r) ? -1 : qbTip(a.r) > qbTip(b.r) ? 1 : a.i - b.i; }).map(function (o) { return o.r; });
+    var at = SLOTS.map(function (s, i) { return s === t ? i : -1; }).filter(function (i) { return i >= 0; });
+    if (pin && t === SLOTS[pin[1]]) { var pi = who.findIndex(function (r) { return r.id === pin[0]; }); if (pi >= 0) { out[pin[1]] = who.splice(pi, 1)[0].id; at = at.filter(function (i) { return i !== pin[1]; }); } }
+    who.forEach(function (r, j) { out[at[j]] = r.id; });
+  });
+  out.score = bestSc;
+  return out;
+}
+// he still fits: the lineup can be re-seated with him in it, and his salary leaves the cheapest player's for each other open slot
 function qbFitsAny(r, x) {
   x = x || qbInfo();
-  return r.status !== "Out" && x.openSlots.some(function (i) { return qbFits(r, i); }) && r.salary <= x.left - (x.open - 1) * x.minSal;
+  if (r.status === "Out" || x.has[r.id] || !x.open || r.salary > x.left - (x.open - 1) * x.minSal) return false;
+  return qbCanSeat(x.slots.filter(Boolean).map(byId).filter(Boolean).concat([r]));
 }
 function qbAdd(id) {
   var r = byId(id), sl = qbSlots(); if (!r) return;
   QB.force = null; QB.bad = false;
   if (sl.indexOf(id) >= 0) { QB.msg = r.name + " is in the lineup already."; QB.bad = true; qbRender(); return; }
-  var at = -1;
+  var ids = sl.filter(Boolean), note = "";
   if (QB.sel != null) {
     if (!qbFits(r, QB.sel)) { QB.msg = r.name + " (" + (r.position || "?") + ") can't play " + SLOTS[QB.sel] + "."; QB.bad = true; qbRender(); return; }
-    at = QB.sel;
-  } else for (var i = 0; i < SLOTS.length; i++) if (!sl[i] && qbFits(r, i)) { at = i; break; }
-  if (at < 0) { QB.msg = "No open slot " + r.name + " fits (" + (r.position || "?") + "): remove one, or tap a slot to replace it."; QB.bad = true; qbRender(); return; }
-  sl[at] = id; QB.sel = null; QB.msg = ""; qbSave(); renderPlayers();
+    // the tapped slot replaces whoever sat there
+    if (sl[QB.sel]) ids = ids.filter(function (x) { return x !== sl[QB.sel]; });
+  }
+  if (ids.length >= SLOTS.length) { QB.msg = "The lineup is full: remove one, or tap a slot to replace it."; QB.bad = true; qbRender(); return; }
+  var all = ids.concat([id]), free = qbArrange(all), put = free;
+  if (QB.sel != null) {
+    // the tapped slot stands when it costs nothing on UTIL = latest (the same lateness score as the free seating)
+    var pinned = qbArrange(all, [id, QB.sel]);
+    if (pinned && free && pinned.score[0] === free.score[0] && pinned.score[1] === free.score[1]) put = pinned; else if (free) note = "re-arranged: UTIL = latest tip";
+  }
+  if (!put) { QB.msg = r.name + " (" + (r.position || "?") + ") doesn't fit with these positions: remove one, or tap a slot to replace it."; QB.bad = true; qbRender(); return; }
+  QB.slots = put.slice(); QB.sel = null; QB.msg = note; qbSave(); renderPlayers();
 }
-function qbRemove(i) { qbSlots()[i] = null; QB.sel = null; QB.msg = ""; QB.force = null; qbSave(); renderPlayers(); }
+function qbRemove(i) { var sl = qbSlots(); sl[i] = null; var re = qbArrange(sl.filter(Boolean)); QB.slots = re ? re.slice() : sl; QB.sel = null; QB.msg = ""; QB.force = null; qbSave(); renderPlayers(); }
 function qbClear() { QB.slots = SLOTS.map(function () { return null; }); QB.sel = null; QB.msg = ""; QB.force = null; qbSave(); renderPlayers(); }
 // a hand-built lineup into the bank (not the kept pool), keeping the cut: its bank index
 function handToBank(L) {
@@ -1336,7 +1395,7 @@ function qbRender() {
   box.innerHTML = "<h3>Quick lineup</h3>" + SLOTS.map(function (s, i) {
       var r = x.slots[i] && byId(x.slots[i]);
       return '<div class="qbs' + (QB.sel === i ? " sel" : "") + '" data-i="' + i + '" title="' + (r ? esc(r.name + " · " + r.team + " · " + (r.position || "")) + " · tap to choose this slot for the next +" : "Tap: the next + goes here") + '">' +
-        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + " <span class=\"mut\">" + esc(r.team || "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
+        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + "<br><span class=\"mut qbtip\">" + esc(r.team || "") + (r.game_start ? " " + new Date(r.game_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/ (AM|PM)$/, function (m, a) { return a[0].toLowerCase(); }) : "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
         '<button type="button" class="qbx" data-i="' + i + '" title="Remove">×</button>' : '<span class="nm qbe">' + (QB.sel === i ? "next + goes here" : "empty") + "</span><span></span><span></span><span></span>") + "</div>";
     }).join("") +
     '<div class="qbfoot">Salary ' + money(x.used) + " / " + money(DKSim.CAP) + '<br><span class="' + (x.left < 0 ? "over" : "") + '">Left ' + (x.left < 0 ? "−" + money(-x.left) : money(x.left)) + "</span>" +

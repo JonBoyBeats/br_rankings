@@ -2,7 +2,9 @@
 // small bank drawn here (DKSim.pool) as the kept pool: + puts a G in a G slot then UTIL, an F in an F slot then UTIL; a
 // tapped slot takes the next +; salary used / left / per open slot; over the cap warned and Add disabled; remove; clear;
 // kept in this browser across a reload; Add to entries banks it (tag Hand build) and adds it to the contest through the
-// builder's hand add (bpBlocks / bpAdd), a cap held with Add anyway offered; screenshots for a look.
+// builder's hand add (bpBlocks / bpAdd), a cap held with Add anyway offered; screenshots for a look. Since 11-29 the
+// lineup re-seats on every + and ×: UTIL holds the latest tips, a row is dimmed only when no re-seating fits him (a G
+// in UTIL moves to an open G slot so an F fits), a tapped slot stands unless it breaks UTIL = latest.
 //
 //   node tests/dk_quickbuild.js [screenshot dir]
 const { chromium } = require("playwright");
@@ -50,6 +52,8 @@ async function open(ctx) {
     const L0 = BANK.lineups.map(x => x.slots).find(sl => sl.every(id => byId(id) && byId(id).status !== "Out"));
     return L0.map(id => ({ id, g: isG(byId(id)), f: isF(byId(id)), sal: byId(id).salary }));
   });
+  const T0 = "2026-11-17T00:00:00Z", T1 = "2026-11-17T02:00:00Z", T2 = "2026-11-17T03:30:00Z";
+  await pg.evaluate(t => rows.forEach(r => { r._gs = r.game_start; r.game_start = t; }), T0);   // one tip: placement by order
   const plus = id => pg.click(`#players .row[data-id="${id}"] .qbadd`);
   const slots = () => pg.evaluate(() => QB.slots.slice());
   const gOnly = (await pg.evaluate(() => rows.filter(r => r.status !== "Out" && isG(r) && !isF(r)).sort((a, b) => a.salary - b.salary).slice(0, 5).map(r => r.id)));
@@ -94,6 +98,44 @@ async function open(ctx) {
   check("over the cap: warned, Left negative, Add disabled", over.left < 0 && /Over the cap by/.test(over.txt) && over.dis, JSON.stringify(over));
   await pg.click("#qbClear");
   check("Clear empties it", (await slots()).every(x => x == null));
+
+  // UTIL = latest tip: a late G goes to UTIL even with a G slot open; the latest two sit in UTIL
+  const tipSet = (ids, t) => pg.evaluate(([ids, t]) => ids.forEach(id => { byId(id).game_start = t; }), [ids, t]);
+  await tipSet([gOnly[3]], T2); await tipSet([fOnly[3]], T1);
+  await plus(gOnly[0]); await plus(gOnly[3]);
+  s = await slots();
+  check("a late G goes to UTIL, the early one to a G slot", s[0] === gOnly[0] && (s[6] === gOnly[3] || s[7] === gOnly[3]), JSON.stringify(s));
+  await plus(gOnly[1]); await plus(fOnly[0]); await plus(fOnly[3]); await plus(gOnly[2]);
+  s = await slots();
+  check("UTIL holds the two latest tips (late G, then the later F); G and F slots the early players",
+    s[6] === fOnly[3] && s[7] === gOnly[3] && [s[0], s[1], s[2]].sort().join() === [gOnly[0], gOnly[1], gOnly[2]].sort().join() && s[3] === fOnly[0], JSON.stringify(s));
+  // × on a UTIL player: the next latest moves up only if later than the rest; the open seat goes where it's flexible
+  await pg.click('#qb .qbx[data-i="7"]');
+  s = await slots();
+  check("× re-seats: the late F stays in UTIL, gOnly[3] gone, nobody stranded", s.indexOf(gOnly[3]) < 0 && (s[6] === fOnly[3] || s[7] === fOnly[3]) && s.filter(Boolean).length === 5, JSON.stringify(s));
+  await pg.click("#qbClear");
+
+  // smart fit: only a G slot open, a G in UTIL, the F slots full: an F still fits (the UTIL G moves to the G slot)
+  await tipSet(gOnly.concat(fOnly), T0); await tipSet([gOnly[2]], T2); await tipSet([fOnly[3]], T1);
+  for (const id of [gOnly[0], gOnly[1], gOnly[2], fOnly[0], fOnly[1], fOnly[2], fOnly[3]]) await plus(id);
+  s = await slots();
+  const before = { gInUtil: s[6] === gOnly[2] || s[7] === gOnly[2], openG: [0, 1, 2].some(i => s[i] == null) };
+  const fitsNow = await pg.evaluate(id => !document.querySelector(`#players .row[data-id="${id}"]`).classList.contains("qbno") && qbFitsAny(byId(id)), fOnly[4]);
+  check("the set-up: a G sits in UTIL with a G slot open, the F slots full", before.gInUtil && before.openG && [3, 4, 5].every(i => s[i]), JSON.stringify(s));
+  check("an F fits by moving the UTIL G to the G slot: not dimmed", fitsNow);
+  await plus(fOnly[4]);
+  s = await slots();
+  check("adding him re-seats: the three Gs in G slots, Fs fill F and UTIL", s.every(Boolean) && [s[0], s[1], s[2]].sort().join() === [gOnly[0], gOnly[1], gOnly[2]].sort().join(), JSON.stringify(s));
+  await pg.click("#qbClear");
+  // impossible: five G-only seated (3 G + 2 UTIL); a sixth G-only can't sit anywhere: dimmed, refused
+  await tipSet(gOnly.concat(fOnly), T0);
+  const g6 = await pg.evaluate(() => rows.filter(r => r.status !== "Out" && isG(r) && !isF(r)).sort((a, b) => a.salary - b.salary).slice(0, 6).map(r => r.id));
+  for (const id of g6.slice(0, 5)) await plus(id);
+  check("a sixth G-only player can't sit: dimmed", await pg.evaluate(id => !qbFitsAny(byId(id)) && document.querySelector(`#players .row[data-id="${id}"]`).classList.contains("qbno"), g6[5]));
+  await plus(g6[5]);
+  check("… and + refuses him, said so", (await slots()).indexOf(g6[5]) < 0 && /doesn't fit/.test(await pg.textContent("#qb .qbmsg")));
+  await pg.click("#qbClear");
+  await pg.evaluate(() => rows.forEach(r => { r.game_start = r._gs; }));
 
   // a full valid lineup, kept across a reload
   await pg.evaluate(ids => { QB.slots = ids.slice(); qbSave(); renderPlayers(); }, L.map(x => x.id));
