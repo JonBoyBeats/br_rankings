@@ -17340,3 +17340,131 @@ date,draft_group,tag,group,lineups,mean,best,contest_id,contest,top10,cash,wins,
 2026-11-28,157555,variant of #9,kept,1,229.5,229.5,198296140,CBB $750 And-One,1.0,1.0,0,,counted
 2026-11-28,157555,variant of #9,kept,1,229.5,229.5,198308470,CBB $50 Dime Time [Just $0.10!],1.0,1.0,1,,counted
 2026-11-28,157555,variant of #9,kept,1,229.5,229.5,198308475,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1.0,1.0,1,,counted
+2026-11-29,157384,all,cut,1904,184.25,246.75,198308947,CBB $500 And-One,0.0825,0.2022,4,,counted
+2026-11-29,157384,all,cut,1904,184.25,246.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1003,0.2022,1,,counted
+2026-11-29,157384,all,cut,1904,184.25,246.75,198309927,CBB $50 Dime Time [Just $0.10!],0.1113,0.2064,1,,counted
+2026-11-29,157384,all,cut,1904,184.25,246.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1381,0.1381,263,,counted
+2026-11-29,157384,all,kept,1035,187.72,245.5,198308947,CBB $500 And-One,0.1043,0.2406,6,,counted
+2026-11-29,157384,all,kept,1035,187.72,245.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1159,0.2406,1,,counted
+2026-11-29,157384,all,kept,1035,187.72,245.5,198309927,CBB $50 Dime Time [Just $0.10!],0.1333,0.2464,1,,counted
+2026-11-29,157384,all,kept,1035,187.72,245.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1614,0.1614,167,,counted
+2026-11-29,157384,all,entered,43,192.17,234.25,198308947,CBB $500 And-One,0.1163,0.2791,0,,counted
+2026-11-29,157384,all,entered,43,192.17,234.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1395,0.2791,0,,counted
+2026-11-29,157384,all,entered,43,192.17,234.25,198309927,CBB $50 Dime Time [Just $0.10!],0.2093,0.2791,0,,counted
+2026-11-29,157384,all,entered,43,192.17,234.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.2558,0.2558,11,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,cut,670,182.0,235.75,198308947,CBB $500 And-One,0.0731,0.1791,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,cut,670,182.0,235.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0851,0.1791,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,cut,670,182.0,235.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0955,0.1836,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,cut,670,182.0,235.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1119,0.1119,75,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,kept,322,187.79,245.5,198308947,CBB $500 And-One,0.1273,0.2795,2,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,kept,322,187.79,245.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1398,0.2795,1,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,kept,322,187.79,245.5,198309927,CBB $50 Dime Time [Just $0.10!],0.1584,0.2795,1,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,kept,322,187.79,245.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1863,0.1863,60,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,entered,9,189.19,216.0,198308947,CBB $500 And-One,0.1111,0.3333,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,entered,9,189.19,216.0,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1111,0.3333,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,entered,9,189.19,216.0,198309927,CBB $50 Dime Time [Just $0.10!],0.2222,0.3333,0,,counted
+2026-11-29,157384,no Williams + no Felts + no Holloway + SCANFLOOR L0 U0,entered,9,189.19,216.0,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.3333,0.3333,3,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",cut,692,180.78,237.25,198308947,CBB $500 And-One,0.0506,0.1431,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",cut,692,180.78,237.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0621,0.1431,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",cut,692,180.78,237.25,198309927,CBB $50 Dime Time [Just $0.10!],0.0694,0.1488,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",cut,692,180.78,237.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0954,0.0954,66,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",kept,261,184.45,241.0,198308947,CBB $500 And-One,0.0805,0.1954,2,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",kept,261,184.45,241.0,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0881,0.1954,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",kept,261,184.45,241.0,198309927,CBB $50 Dime Time [Just $0.10!],0.1188,0.2069,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",kept,261,184.45,241.0,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1494,0.1494,39,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",entered,5,183.85,209.5,198308947,CBB $500 And-One,0.0,0.2,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",entered,5,183.85,209.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.2,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",entered,5,183.85,209.5,198309927,CBB $50 Dime Time [Just $0.10!],0.2,0.2,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Hall, Mayes, Howell, Hall, Templin, Callaghan + SCANFLOOR L0 U0",entered,5,183.85,209.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.2,0.2,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",cut,320,193.91,246.75,198308947,CBB $500 And-One,0.175,0.3281,4,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",cut,320,193.91,246.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.2062,0.3281,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",cut,320,193.91,246.75,198309927,CBB $50 Dime Time [Just $0.10!],0.2219,0.3312,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",cut,320,193.91,246.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.2594,0.2594,83,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",kept,172,196.9,245.5,198308947,CBB $500 And-One,0.1802,0.3779,4,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",kept,172,196.9,245.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1977,0.3779,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",kept,172,196.9,245.5,198309927,CBB $50 Dime Time [Just $0.10!],0.2093,0.3895,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",kept,172,196.9,245.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.2616,0.2616,45,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",entered,15,199.67,234.25,198308947,CBB $500 And-One,0.2667,0.4,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",entered,15,199.67,234.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.2667,0.4,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",entered,15,199.67,234.25,198309927,CBB $50 Dime Time [Just $0.10!],0.3333,0.4,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Reid, Hall, Wilson, Davis, Callaghan + SCANFLOOR L0 U0",entered,15,199.67,234.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.3333,0.3333,5,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",cut,260,188.02,235.75,198308947,CBB $500 And-One,0.0885,0.2692,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",cut,260,188.02,235.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1192,0.2692,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",cut,260,188.02,235.75,198309927,CBB $50 Dime Time [Just $0.10!],0.1346,0.2692,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",cut,260,188.02,235.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1769,0.1769,46,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",kept,237,188.57,239.25,198308947,CBB $500 And-One,0.1055,0.2363,1,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",kept,237,188.57,239.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1224,0.2363,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",kept,237,188.57,239.25,198309927,CBB $50 Dime Time [Just $0.10!],0.1392,0.2447,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",kept,237,188.57,239.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1603,0.1603,38,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",entered,9,191.44,211.5,198308947,CBB $500 And-One,0.0,0.3333,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",entered,9,191.44,211.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.1111,0.3333,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",entered,9,191.44,211.5,198309927,CBB $50 Dime Time [Just $0.10!],0.2222,0.3333,0,,counted
+2026-11-29,157384,"no Williams + no Felts + no Holloway + at least 3 of Sharma, Kerr, Wilson, High, Davis, James + SCANFLOOR L0 U0",entered,9,191.44,211.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.3333,0.3333,3,,counted
+2026-11-29,157384,variant of #1,kept,15,189.68,206.5,198308947,CBB $500 And-One,0.0,0.2,0,,counted
+2026-11-29,157384,variant of #1,kept,15,189.68,206.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.2,0,,counted
+2026-11-29,157384,variant of #1,kept,15,189.68,206.5,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.2,0,,counted
+2026-11-29,157384,variant of #1,kept,15,189.68,206.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #1,entered,2,192.25,197.5,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #1,entered,2,192.25,197.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #1,entered,2,192.25,197.5,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #1,entered,2,192.25,197.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #10,kept,7,175.5,189.75,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #10,kept,7,175.5,189.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #10,kept,7,175.5,189.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #10,kept,7,175.5,189.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #11,kept,16,175.92,220.75,198308947,CBB $500 And-One,0.125,0.125,0,,counted
+2026-11-29,157384,variant of #11,kept,16,175.92,220.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.125,0.125,0,,counted
+2026-11-29,157384,variant of #11,kept,16,175.92,220.75,198309927,CBB $50 Dime Time [Just $0.10!],0.125,0.125,0,,counted
+2026-11-29,157384,variant of #11,kept,16,175.92,220.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.125,0.125,2,,counted
+2026-11-29,157384,variant of #11,entered,1,213.25,213.25,198308947,CBB $500 And-One,1.0,1.0,0,,counted
+2026-11-29,157384,variant of #11,entered,1,213.25,213.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],1.0,1.0,0,,counted
+2026-11-29,157384,variant of #11,entered,1,213.25,213.25,198309927,CBB $50 Dime Time [Just $0.10!],1.0,1.0,0,,counted
+2026-11-29,157384,variant of #11,entered,1,213.25,213.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1.0,1.0,1,,counted
+2026-11-29,157384,variant of #15,kept,3,188.67,221.75,198308947,CBB $500 And-One,0.3333,0.3333,0,,counted
+2026-11-29,157384,variant of #15,kept,3,188.67,221.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.3333,0.3333,0,,counted
+2026-11-29,157384,variant of #15,kept,3,188.67,221.75,198309927,CBB $50 Dime Time [Just $0.10!],0.3333,0.3333,0,,counted
+2026-11-29,157384,variant of #15,kept,3,188.67,221.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.3333,0.3333,1,,counted
+2026-11-29,157384,variant of #2,kept,11,184.11,217.0,198308947,CBB $500 And-One,0.0909,0.0909,0,,counted
+2026-11-29,157384,variant of #2,kept,11,184.11,217.0,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0909,0.0909,0,,counted
+2026-11-29,157384,variant of #2,kept,11,184.11,217.0,198309927,CBB $50 Dime Time [Just $0.10!],0.0909,0.0909,0,,counted
+2026-11-29,157384,variant of #2,kept,11,184.11,217.0,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0909,0.0909,1,,counted
+2026-11-29,157384,variant of #2,entered,1,172.75,172.75,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #2,entered,1,172.75,172.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #2,entered,1,172.75,172.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #2,entered,1,172.75,172.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #3,kept,4,174.75,194.75,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #3,kept,4,174.75,194.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #3,kept,4,174.75,194.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #3,kept,4,174.75,194.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,kept,5,192.15,198.75,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,kept,5,192.15,198.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,kept,5,192.15,198.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,kept,5,192.15,198.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,entered,1,193.0,193.0,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,entered,1,193.0,193.0,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,entered,1,193.0,193.0,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #4,entered,1,193.0,193.0,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #5,kept,12,176.48,199.5,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #5,kept,12,176.48,199.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #5,kept,12,176.48,199.5,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #5,kept,12,176.48,199.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #6,kept,15,187.3,209.5,198308947,CBB $500 And-One,0.0,0.0667,0,,counted
+2026-11-29,157384,variant of #6,kept,15,187.3,209.5,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0667,0,,counted
+2026-11-29,157384,variant of #6,kept,15,187.3,209.5,198309927,CBB $50 Dime Time [Just $0.10!],0.0667,0.0667,0,,counted
+2026-11-29,157384,variant of #6,kept,15,187.3,209.5,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0667,0.0667,1,,counted
+2026-11-29,157384,variant of #6,entered,3,187.08,193.0,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #6,entered,3,187.08,193.0,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #6,entered,3,187.08,193.0,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #6,entered,3,187.08,193.0,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #7,kept,16,183.66,204.25,198308947,CBB $500 And-One,0.0,0.0625,0,,counted
+2026-11-29,157384,variant of #7,kept,16,183.66,204.25,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0625,0,,counted
+2026-11-29,157384,variant of #7,kept,16,183.66,204.25,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0625,0,,counted
+2026-11-29,157384,variant of #7,kept,16,183.66,204.25,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #7,entered,1,198.75,198.75,198308947,CBB $500 And-One,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #7,entered,1,198.75,198.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #7,entered,1,198.75,198.75,198309927,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-11-29,157384,variant of #7,entered,1,198.75,198.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-11-29,157384,variant of #8,kept,7,197.18,227.75,198308947,CBB $500 And-One,0.2857,0.4286,0,,counted
+2026-11-29,157384,variant of #8,kept,7,197.18,227.75,198308948,CBB $100 Quarter Jukebox [Just $0.25!],0.2857,0.4286,0,,counted
+2026-11-29,157384,variant of #8,kept,7,197.18,227.75,198309927,CBB $50 Dime Time [Just $0.10!],0.2857,0.4286,0,,counted
+2026-11-29,157384,variant of #8,kept,7,197.18,227.75,198309932,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.2857,0.2857,2,,counted

@@ -542,3 +542,27 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-11-28,157555,own team,CAL,CAL,-26.28,"summed 211% projected, 185% real",Q status,
 2026-11-28,157555,own team,UL,UL,18.46,"summed 249% projected, 267% real",blowout; Q status,
 2026-11-28,157555,own team,MINN,MINN,-15.81,"summed 178% projected, 162% real",Q status,
+2026-11-29,157384,minutes,Luke Almodovar,MEM,-27.5,"30 projected, 2 played",unexplained,
+2026-11-29,157384,minutes,Zaide Lowery,DAY,13.1,"22 projected, 35 played",unexplained,
+2026-11-29,157384,minutes,Josh Omojafo,USF,12.1,"18 projected, 30 played",unexplained,
+2026-11-29,157384,minutes,Jalen Haynes,DAY,12.0,"9 projected, 21 played",newcomer / few games,
+2026-11-29,157384,minutes,Nemanja Popovic,MEM,11.4,"10 projected, 21 played",minutes role change; newcomer / few games,
+2026-11-29,157384,shape,UNM,UNM,-15.93,top-2 share ours 36% vs real 52%,unexplained,
+2026-11-29,157384,shape,DAY,DAY,-8.51,top-2 share ours 30% vs real 38%,Q status,
+2026-11-29,157384,shape,USF,USF,-7.75,top-2 share ours 35% vs real 43%,Q status,
+2026-11-29,157384,Vegas,UTST,UTST,-29.45,"implied 82.5, ours 187, real 158",unexplained,
+2026-11-29,157384,Vegas,MEM,MEM,-27.4,"implied 79.5, ours 172, real 144",unexplained,
+2026-11-29,157384,Vegas,UNM,UNM,-11.8,"implied 81.0, ours 173, real 161",unexplained,
+2026-11-29,157384,salary,Mike James,USF,-6.85,"projection +8.6 off the salary line; 20.1 projected, 13.2 real; $4500; vs last 5 minutes -1.0, EvanMiya +0.0, rate +0.5",salary-value spot,price (DK avg) (above)
+2026-11-29,157384,salary,Chris Howell,UNM,-11.6,"projection +7.9 off the salary line; 17.1 projected, 5.5 real; $4100; vs last 5 minutes -0.7, EvanMiya +0.0, rate +0.9",salary-value spot,price (DK avg) (above)
+2026-11-29,157384,salary,Aiden Derkack,DAY,-9.55,"projection -7.3 off the salary line; 25.8 projected, 16.2 real; $8300; vs last 5 minutes -3.6, EvanMiya +0.0, rate -0.5",minutes role change; newcomer / few games,minutes (below)
+2026-11-29,157384,salary,Amael L'Etang,DAY,4.95,"projection -6.4 off the salary line; 19.3 projected, 24.2 real; $7000; vs last 5 minutes -3.9, EvanMiya +0.0, rate +0.1",minutes role change,minutes (below)
+2026-11-29,157384,salary,Luke Almodovar,MEM,-26.9,"projection +6.3 off the salary line; 26.9 projected, 0.0 real; $6100; vs last 5 minutes -0.1, EvanMiya +0.0, rate +2.6",salary-value spot,price (DK avg) (above)
+2026-11-29,157384,ownership,Nemanja Popovic,MEM,31.56,"24% projected, 55% real (CBB $500 And-One)",minutes role change; newcomer / few games; chalk concentration,
+2026-11-29,157384,ownership,Chris Howell,UNM,-29.12,"43% projected, 14% real (CBB $500 And-One)",salary-value spot,
+2026-11-29,157384,ownership,Chris Davis Jr.,USF,20.55,"42% projected, 62% real (CBB $500 And-One)",salary-value spot; chalk concentration,
+2026-11-29,157384,ownership,Landen Joseph,DAY,-18.12,"21% projected, 3% real (CBB $500 And-One)",salary-value spot; Q status,
+2026-11-29,157384,ownership,Mason Falslev,UTST,15.71,"40% projected, 55% real (CBB $500 And-One)",salary-value spot; chalk concentration,
+2026-11-29,157384,own team,UNM,UNM,-36.24,"summed 123% projected, 87% real",unexplained,
+2026-11-29,157384,own team,USF,USF,26.54,"summed 206% projected, 232% real",Q status,
+2026-11-29,157384,own team,MEM,MEM,-11.0,"summed 190% projected, 179% real",unexplained,
