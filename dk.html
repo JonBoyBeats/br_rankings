@@ -405,12 +405,15 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median), in this browser only.</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token).</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
         <label class="field"><span class="field-label">GitHub token (this device only)</span><input id="syncToken" type="password" autocomplete="off" placeholder="github_pat_…" style="width:220px"></label>
-        <button type="button" id="syncSaveCfg">Save</button><button type="button" id="syncNow">Sync now</button></div></details>
+        <button type="button" id="syncSaveCfg">Save</button><button type="button" id="syncNow">Sync now</button></div>
+      <div class="opts" style="padding:4px 0" title="Load source files also saves the raw Gajewski / RotoWire files to this PRIVATE repo (data/dk/cbb/sources/), so they are banked for the morning grading. The page checks the repo is private first; it never writes source files anywhere public. Empty token: the sync token is tried (give it access to this repo, Contents: Read and write)">
+        <label class="field"><span class="field-label">Private repo (sources)</span><input id="srcRepo" type="text" value="JonBoyBeats/battle-royale-research" style="width:230px"></label>
+        <label class="field"><span class="field-label">Private repo token (sources, this device only)</span><input id="srcToken" type="password" autocomplete="off" placeholder="blank: use the sync token" style="width:220px"></label></div></details>
     <div class="stepbar" id="stepBar"><button type="button" data-step="bank" aria-pressed="false">Bank</button><button type="button" data-step="cut" aria-pressed="false">Cut</button><button type="button" data-step="fill" aria-pressed="false">Fill</button><button type="button" data-step="swap" aria-pressed="false">Swap</button><button type="button" data-step="quick" aria-pressed="false">Quick <span class="st">sim</span></button></div>
   </div>
 
@@ -663,13 +666,14 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
     <input type="search" id="search" placeholder="Search players">
     <button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button>
-    <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser only, never uploaded. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
+    <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
     <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
     <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
     <button type="button" id="sfSet" title="Each scanned player's Min% / Max% from his Read times his field ownership (core 1.1, leverage 1.75, lean 1.0 x own; fade 0.6 x own, skip a flat 10%); hand entries are left alone">Set floors from scan</button>
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
   <div class="note" id="srcLine" hidden></div>
+  <div class="note" id="srcBankLine" hidden></div>
   <div id="players"></div>
   </div></div>
 </div>
@@ -776,7 +780,8 @@ var isG = DKSim.isG, isF = DKSim.isF;
    cut and every saved number keep full precision (a projection you type stays as typed, shown to one decimal). */
 /* The source blend (2026-11-28, the operator; PROVISIONAL, ideas.md): with tonight's source files loaded (Load source
    files; dk_blend.js), ours scaled by blend / fp_dk, so the Questionable gate and Mark-out minutes still apply. The
-   files and the blend stay in this browser (localStorage dkcbb-src:<group>): paid content, and this page is public.
+   files and the blend stay in this browser (localStorage dkcbb-src:<group>): paid content, and this page is public. The
+   raw files alone are also banked to the PRIVATE research repo (srcBank below), never to anything public.
    The field's ownership reads ours (adjustField uses DKSim.gatedProj directly), as before. */
 var BLEND = null;
 function blendKey() { return "dkcbb-src:" + slate.draft_group_id; }
@@ -808,6 +813,67 @@ function blendLine() {
 function blendSummary() {
   return BLEND && BLEND.sources && BLEND.sources.length ? { loaded: true, sources: BLEND.sources.map(function (x) { return { source: x.source, rows: x.rows, matched: x.matched }; }),
     changed: BLEND.changed, splits: BLEND.splits, at: BLEND.at } : { loaded: false };
+}
+/* Banking the source files (2026-11-29, the operator: "when I upload them to the page they auto save to the repo"):
+   after Load source files, each raw file goes as received to the PRIVATE research repo, data/dk/cbb/sources/<source>/
+   <day>_<draft group | all>.<tsv|csv> (all: the file has players beyond tonight's slate, e.g. a whole-day sheet), for
+   the morning grading (dk_source.py). Raw is immutable: the same content already there is skipped; different content
+   never overwrites, it goes to <stem>_2, _3 ... (the grading reads the latest). The repo must answer as private or
+   nothing is sent; the token (its own, else the sync token) stays in this browser and is never shown. Best effort: a
+   failure leaves the page and the blend as they are. */
+function srcBankCfg() { var c = null; try { c = JSON.parse(localStorage.getItem("dkcbb:srcbank") || "null"); } catch (e) {} return c || { repo: "JonBoyBeats/battle-royale-research", token: "" }; }
+function srcBankLine(msgs) { var el = $("srcBankLine"); el.hidden = !msgs.length; el.textContent = msgs.length ? "Private repo: " + msgs.join(" · ") : ""; }
+function b64utf8(t) { return btoa(unescape(encodeURIComponent(t))); }
+async function gitBlobSha(text) {        // the git blob sha GitHub reports for a file with this content
+  var bytes = new TextEncoder().encode(text), head = new TextEncoder().encode("blob " + bytes.length + "\0"), all = new Uint8Array(head.length + bytes.length);
+  all.set(head); all.set(bytes, head.length);
+  var h = new Uint8Array(await crypto.subtle.digest("SHA-1", all));
+  return Array.from(h).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+}
+function srcBankPlan(f) {                // {source, path stem, ext} for one picked file
+  var p = DKBlend.readSource(f.text), lab = DKBlend.labelOf(f.name, p);
+  var head = String(f.text).split(/\r\n|\r|\n/).slice(0, 5).join("\n"), ext = (head.match(/\t/g) || []).length >= (head.match(/,/g) || []).length ? "tsv" : "csv";
+  var ids = rows.map(function (r) { return [String(r.id), DKBlend.norm(r.name), String(r.team || "").toUpperCase(), r.salary == null ? null : +r.salary]; });
+  var m = DKBlend.match(p.rows.map(function (r) { return Object.assign({}, r); }), ids), n = Object.keys(m.map).length;
+  var scope = n < p.rows.length ? "all" : String(slate.draft_group_id);
+  return { source: lab, stem: "data/dk/cbb/sources/" + lab + "/" + slate.day + "_" + scope, ext: ext };
+}
+async function srcBank(files) {
+  var c = srcBankCfg(), tok = c.token || syncCfg().token, msgs = [], nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
+  if (!tok) { srcBankLine(["not banked: no token (Sync, Private repo token)"]); return; }
+  var api = function (path, opt) { return fetch("https://api.github.com/repos/" + c.repo + path, Object.assign({ cache: "no-store",
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } }, opt || {})); };
+  try {
+    var rr = await api("");
+    if (!rr.ok) { srcBankLine([rr.status === 404 || rr.status === 403 || rr.status === 401 ? "not banked: the token has no access to " + c.repo + " (Contents: Read and write)" : "error: the private repo answered " + rr.status]); return; }
+    var rj = await rr.json();
+    if (rj.private !== true) { srcBankLine(["not banked: " + c.repo + " is not private"]); return; }
+  } catch (e) { srcBankLine(["error: offline"]); return; }
+  srcBankLine(["banking…"]);
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i], pl, who;
+    try { pl = srcBankPlan(f); } catch (e) { msgs.push(f.name + ": error: unreadable"); continue; }
+    who = nm[pl.source] || pl.source;
+    try {
+      var want = [await gitBlobSha(f.text), await gitBlobSha(String(f.text).replace(/\r\n?/g, "\n"))], done = false;
+      for (var k = 1; k <= 9 && !done; k++) {
+        var path = pl.stem + (k > 1 ? "_" + k : "") + "." + pl.ext, g = await api("/contents/" + path);
+        if (g.ok) {
+          var gj = await g.json();
+          if (want.indexOf(gj.sha) >= 0) { msgs.push(who + ": already banked" + (k > 1 ? " (" + path.split("/").pop() + ")" : "")); done = true; }
+          continue;                     // a different file already there: never overwrite, try the next suffix
+        }
+        if (g.status !== 404) { msgs.push(who + ": error: " + g.status); done = true; break; }
+        var put = await api("/contents/" + path, { method: "PUT", body: JSON.stringify({
+          message: "Bank external CBB projection source (" + pl.source + ") for " + slate.day + " from the DK page", content: b64utf8(f.text) }) });
+        msgs.push(put.ok ? who + ": banked to private repo \u2713" + (k > 1 ? " as " + path.split("/").pop() + " (differs from the file already banked)" : "")
+                         : who + ": error: " + put.status);
+        done = true;
+      }
+      if (!done) msgs.push(who + ": error: too many versions");
+    } catch (e) { msgs.push(who + ": error: offline"); }
+  }
+  srcBankLine(msgs);
 }
 /* Your Out toggle (a Questionable player you rule out, e.g. 2026-11-18's Stokes): he's Out for the draw and the pick,
    and his team's other players share 200 minutes again (DKSim.fitMinutes, the projection's own rule), each one's
@@ -4724,8 +4790,12 @@ async function syncPull() {             // when a slate opens: the newer of each
 }
 $("syncSaveCfg").addEventListener("click", function () {
   try { localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: $("syncRepo").value.trim() || "JonBoyBeats/dk-sync", token: $("syncToken").value.trim() })); } catch (e) {}
-  $("syncToken").value = ""; syncSumText(); syncPull();
+  $("syncToken").value = "";
+  var sb = srcBankCfg(), tok = $("srcToken").value.trim();
+  try { localStorage.setItem("dkcbb:srcbank", JSON.stringify({ repo: $("srcRepo").value.trim() || "JonBoyBeats/battle-royale-research", token: tok || sb.token || "" })); } catch (e) {}
+  $("srcToken").value = ""; syncSumText(); syncPull();
 });
+(function () { $("srcRepo").value = srcBankCfg().repo; })();
 (function () { var c = syncCfg(); $("syncRepo").value = c.repo; syncSumText(); })();
 $("syncNow").addEventListener("click", function () { if (!slate) return; syncMarks(); syncSwap(); if (SWAP.ent) swapMine(); syncPull(); });
 /* Kept in this browser (2026-11-23, the owner: re-adding the files after every reload; "not that big of a deal"): the
@@ -5743,6 +5813,7 @@ $("srcFiles").addEventListener("change", function (e) {
     });
     try { localStorage.setItem(blendKey(), JSON.stringify(have)); } catch (x) {}
     e.target.value = ""; blendLoad(); renderPlayers();
+    srcBank(files);
   });
 });
 $("srcClear").addEventListener("click", function () { BLEND = null; try { localStorage.removeItem(blendKey()); } catch (x) {} blendLine(); renderPlayers(); });
