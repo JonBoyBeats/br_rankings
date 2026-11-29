@@ -68,12 +68,12 @@ Drafted% leaves 100% at ADP 3.8. Tag: at Lock AM / at lock. Tiers: yours at Lock
 | Jabari Smith Jr. | 33.2 | 99.5% | 60-99.5 | - / - | -/- | 24.2 |
 | Jalen Suggs | 34.0 | 93.5% | 60-99.5 | - / - | -/- | 37.1 |
 | Nic Claxton | 35.5 | 37.5% | 10-60 | - / - | -/- | 15.9 |
-| Myles Turner | 35.6 | 93.9% | 60-99.5 | - / - | -/- | 17.1 |
 | Alex Sarr | 35.6 | 90.7% | 60-99.5 | - / - | -/- | 16.3 |
+| Myles Turner | 35.6 | 93.9% | 60-99.5 | - / - | -/- | 17.1 |
 | Alex Caruso | 35.7 | 16.4% | 10-60 | - / - | -/- | 24.6 |
 | Jabari Walker | 35.8 | 71.8% | 60-99.5 | - / - | -/- | 17.0 |
-| Anfernee Simons | 35.8 | 10.7% | 10-60 | - / - | -/- | 10.2 |
 | Buddy Hield | 35.8 | 47.3% | 10-60 | - / - | -/- | 43.2 |
+| Anfernee Simons | 35.8 | 10.7% | 10-60 | - / - | -/- | 10.2 |
 
 ### 3. Most-owned pairs and cores (flagship)
 

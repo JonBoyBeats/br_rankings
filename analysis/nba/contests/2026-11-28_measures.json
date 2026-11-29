@@ -168,14 +168,14 @@
      "drafted": 99.5
     },
     {
-     "player": "Jalen Suggs",
-     "adp": 34.0,
-     "drafted": 93.5
-    },
-    {
      "player": "Tre Jones",
      "adp": 34.0,
      "drafted": 99.9
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 93.5
     },
     {
      "player": "Kel'el Ware",
@@ -193,14 +193,14 @@
      "drafted": 37.5
     },
     {
-     "player": "Myles Turner",
-     "adp": 35.6,
-     "drafted": 93.9
-    },
-    {
      "player": "Alex Sarr",
      "adp": 35.6,
      "drafted": 90.7
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 93.9
     },
     {
      "player": "Alex Caruso",
@@ -343,12 +343,12 @@
      "drafted": 0.1
     },
     {
-     "player": "3441daf3",
+     "player": "5b7b59e1",
      "adp": null,
      "drafted": 0.1
     },
     {
-     "player": "5b7b59e1",
+     "player": "3441daf3",
      "adp": null,
      "drafted": 0.1
     }
@@ -992,14 +992,14 @@
      "drafted": 99.6
     },
     {
-     "player": "Jalen Suggs",
-     "adp": 34.0,
-     "drafted": 92.0
-    },
-    {
      "player": "Tre Jones",
      "adp": 34.0,
      "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 92.0
     },
     {
      "player": "Kel'el Ware",
@@ -1017,14 +1017,14 @@
      "drafted": 48.9
     },
     {
-     "player": "Myles Turner",
-     "adp": 35.6,
-     "drafted": 96.0
-    },
-    {
      "player": "Alex Sarr",
      "adp": 35.6,
      "drafted": 84.5
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 96.0
     },
     {
      "player": "Alex Caruso",
@@ -1756,14 +1756,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Jalen Suggs",
-     "adp": 34.0,
-     "drafted": 96.1
-    },
-    {
      "player": "Tre Jones",
      "adp": 34.0,
      "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 96.1
     },
     {
      "player": "Kel'el Ware",
@@ -1781,14 +1781,14 @@
      "drafted": 37.5
     },
     {
-     "player": "Myles Turner",
-     "adp": 35.6,
-     "drafted": 96.9
-    },
-    {
      "player": "Alex Sarr",
      "adp": 35.6,
      "drafted": 88.3
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 96.9
     },
     {
      "player": "Alex Caruso",
@@ -2515,14 +2515,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Jalen Suggs",
-     "adp": 34.0,
-     "drafted": 90.3
-    },
-    {
      "player": "Tre Jones",
      "adp": 34.0,
      "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 90.3
     },
     {
      "player": "Kel'el Ware",
@@ -2540,14 +2540,14 @@
      "drafted": 38.7
     },
     {
-     "player": "Myles Turner",
-     "adp": 35.6,
-     "drafted": 93.5
-    },
-    {
      "player": "Alex Sarr",
      "adp": 35.6,
      "drafted": 87.1
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 93.5
     },
     {
      "player": "Alex Caruso",
@@ -3231,12 +3231,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Jalen Suggs",
+     "player": "Tre Jones",
      "adp": 34.0,
      "drafted": 100.0
     },
     {
-     "player": "Tre Jones",
+     "player": "Jalen Suggs",
      "adp": 34.0,
      "drafted": 100.0
     },
@@ -3256,12 +3256,12 @@
      "drafted": 33.3
     },
     {
-     "player": "Myles Turner",
+     "player": "Alex Sarr",
      "adp": 35.6,
      "drafted": 100.0
     },
     {
-     "player": "Alex Sarr",
+     "player": "Myles Turner",
      "adp": 35.6,
      "drafted": 100.0
     },

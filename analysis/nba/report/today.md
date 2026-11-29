@@ -6,7 +6,7 @@
 
 ## Front page
 
-Last night's main slate had 5 games, 2 of them blowouts (HOU by 38 over PHI; ORL by 25 over WAS). The biggest nights against ETR's number among drafted players: Coby White 34 points over; Kel'el Ware 27 points over; Buddy Hield 24 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-28; Today's inputs: our Proj ready 11:24pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:24pm. Today: Sun Main, lock 2:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
+Last night's main slate had 5 games, 2 of them blowouts (HOU by 38 over PHI; ORL by 25 over WAS). The biggest nights against ETR's number among drafted players: Coby White 34 points over; Kel'el Ware 27 points over; Buddy Hield 24 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-28. Today: Sun Main, lock 2:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
 
 ## T1
 
@@ -108,7 +108,7 @@ No moves against the button here last night.
 
 **Your Q moves.** None last night.
 
-**Today's Questionable players.** Immanuel Quickley (T3 on the ladders, 63% to play): if he sits, Jakob Poeltl, Ja'Kobe Walter; Rudy Gobert (T5 on the ladders, 61% to play): if he sits, Jonathan Kuminga, Bones Hyland, Terrence Shannon Jr.; OG Anunoby (T5 on the ladders, 58% to play): if he sits, Josh Hart, Mikal Bridges; Anthony Black (T4 on the ladders, 49% to play): if he sits, Desmond Bane; Josh Hart (T5 on the ladders, 65% to play); Ja Morant (T5 on the ladders, 71% to play).
+**Today's Questionable players.** Immanuel Quickley (T3 on the ladders, 66% to play): if he sits, Jakob Poeltl, Jamal Shead, Ja'Kobe Walter; Rudy Gobert (T5 on the ladders, 60% to play): if he sits, Jonathan Kuminga, Bones Hyland, Terrence Shannon Jr.; Anthony Black (T4 on the ladders, 65% to play); OG Anunoby (T5 on the ladders, 60% to play); Josh Hart (T5 on the ladders, 68% to play); Ja Morant (T5 on the ladders, 74% to play).
 
 ## Back page
 
@@ -120,7 +120,7 @@ No moves against the button here last night.
 
 **Gallagher's Bad-matchup arrows** (published before your lock). Season: 211 arrows, -1.4 against ETR's final on average, 54% under it.
 
-**Data.** ETR: none on file for 2026-11-28; Today's inputs: our Proj ready 11:24pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:24pm.
+**Data.** ETR: none on file for 2026-11-28.
 
 ---
 
