@@ -102,5 +102,9 @@
  "f94d28bc-673e-4566-88bc-f3ace1cf7636": {
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_sun_main"
+ },
+ "f96157df-3769-4bff-8f9f-37f6f01e2654": {
+  "reason": "leaderboard not public (HTTP 401)",
+  "slate": "nba_sat_main"
  }
 }

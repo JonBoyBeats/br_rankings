@@ -1,22 +1,24 @@
-# NBA morning report, Saturday 11/28
+# NBA morning report, Sunday 11/29
 
-*Last night: Friday 11/27's main slate.*
+*Last night: Saturday 11/28's main slate.*
 
 *The standing rules and the words this report uses: [the rulebook](rulebook.md). Results over time: the Results page (nba_results.html).*
 
 ## Front page
 
-Last night's main slate had 11 games, 4 of them blowouts (TOR by 24 over BKN; PHI by 24 over IND; POR by 22 over GSW; DET by 15 over MIL). The biggest nights against ETR's number among drafted players: Cooper Flagg 37 points over; Immanuel Quickley 25 points over; Ayo Dosunmu 21 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-27. Today: Sat Main, lock 1:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
+Last night's main slate had 5 games, 2 of them blowouts (HOU by 38 over PHI; ORL by 25 over WAS). The biggest nights against ETR's number among drafted players: Coby White 34 points over; Kel'el Ware 27 points over; Buddy Hield 24 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-28; Today's inputs: our Proj ready 11:24pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:24pm. Today: Sun Main, lock 2:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
 
 ## T1
 
 **T1, the elite.** To the ADP ladder's first natural break. Morning: our projection; afternoon: ETR (rounded to whole points, ADP breaking ties). A Questionable player here drops to the top of T2.
 
-**How the night went.** Morning: ADP and our projection split 3 pairs; the night sided with our projection on 2, and you sided with our projection on 0.
+**How the night went.** ADP and the projection agreed on every pair here last night.
 
 **Player recap**, in the button's order.
 
-- **Wembanyama**: Over by 7 (63.2 vs our usual 56.3): 35 min (usual 29), 25 pts on 10-25 FG, 2-5 3s.
+- **Davis**: scratched; swaps went to Turner (130 teams, 17 points) and Rollins (110 teams, 42 points).
+- **Wagner**: Under by 8 (35.8 vs our usual 44.1): 30 min (usual 37) in a 25-point blowout.
+- **Sengun**: Under by 7 (35.4 vs our usual 42.6): no steals or blocks.
 
 **Contest view.** No contest data for this tier last night.
 
@@ -24,7 +26,7 @@ Last night's main slate had 11 games, 4 of them blowouts (TOR by 24 over BKN; PH
 
 **T2, the stars.** ADP to pick 15 (one tier up when the projection puts a player two or more tiers higher). Straight ADP in both windows. The turns are where your share differs from the field's.
 
-**How the night went.** Morning: ADP and our projection split 10 pairs; the night sided with our projection on 5, and you sided with our projection on 0.
+**How the night went.** Morning: ADP and our projection split 16 pairs; the night sided with our projection on 10, and you sided with our projection on 0.
 
 **Your moves.**
 
@@ -32,12 +34,12 @@ No moves against the button here last night.
 
 **Player recap**, in the button's order.
 
-- **Towns**: Under by 8 (37.0 vs our usual 44.7): 10 reb (about 14 usual for his minutes).
-- **Flagg**: Over by 37 (79.4 vs our usual 42.1): 5 stl + 4 blk, 42 min (usual 32), 34 pts on 13-27 FG, 1-4 3s.
-- **Johnson**: Over by 7 (50.9 vs our usual 43.7): 3 ast (about 8 usual for his minutes).
-- **Brunson**: Over by 7 (46.6 vs our usual 39.6): 40 min (usual 34), 3 stl + 0 blk.
-- **Maxey**: Under by 19 (21.2 vs our usual 40.1): 29 min (usual 35) in a 24-point blowout, 14 pts on 3-13 FG, 0-5 3s, no steals or blocks.
-- **Murray**: Over by 9 (50.5 vs our usual 41.8): 36 pts on 12-20 FG, 3-6 3s, 1 ast (about 6 usual for his minutes).
+- **Giddey**: scratched; swaps went to Turner (172 teams, 17 points) and Walker (118 teams, 17 points).
+- **Maxey**: Under by 12 (26.9 vs our usual 39.2): 26 min (usual 34) in a 38-point blowout, 7 ast (about 4 usual for his minutes).
+- **Miller**: Under by 25 (7.7 vs our usual 32.6): 4 pts on 1-14 FG, 0-7 3s, no steals or blocks, 1 reb (about 5 usual for his minutes).
+- **Siakam**: Under by 14 (23.0 vs our usual 36.7): 14 pts on 6-14 FG, 1-5 3s.
+- **Durant**: Under by 12 (23.4 vs our usual 35.7): 25 min (usual 33) in a 38-point blowout.
+- **Herro**: scratched; swaps went to Turner (140 teams, 17 points) and Ware (102 teams, 53 points).
 
 **Contest view.** No contest data for this tier last night.
 
@@ -45,7 +47,7 @@ No moves against the button here last night.
 
 **T3, the middle.** ADP to pick 22. Morning: straight ADP; afternoon: ETR (rounded, ADP breaking ties).
 
-**How the night went.** Last night, when our projection or ETR disagreed with ADP about two close players here, our projection's pick scored more 1 times out of 5 in the morning.
+**How the night went.** Last night, when our projection or ETR disagreed with ADP about two close players here, our projection's pick scored more 1 times out of 6 in the morning.
 
 **Your moves.**
 
@@ -53,9 +55,11 @@ No moves against the button here last night.
 
 **Player recap**, in the button's order.
 
-- **Thompson**: Under by 8 (27.2 vs our usual 35.6): 26 min (usual 31) in a 15-point blowout, 0 stl + 1 blk.
-- **Jerome**: Under by 18 (20.7 vs our usual 39.1): no steals or blocks.
-- **Paul George**: Under by 23 (13.1 vs our usual 36.4): 8 pts on 3-8 FG, 2-6 3s, 6 turnovers, 1 ast (about 4 usual for his minutes).
+- **Mitchell**: Over by 8 (38.8 vs our usual 30.6): 24 pts on 9-14 FG, 2-4 3s.
+- **Hartenstein**: Under by 8 (23.4 vs our usual 31.3): 2 pts on 1-7 FG, 0-0 3s, 32 min (usual 26).
+- **Bane**: Under by 14 (18.1 vs our usual 31.8): 7 pts on 2-9 FG, 1-7 3s, 29 min (usual 34) in a 25-point blowout, no steals or blocks.
+- **White**: Over by 34 (57.6 vs our usual 23.7): 37 pts on 12-18 FG, 5-9 3s, 31 min (usual 21), 3 stl + 1 blk.
+- **Black**: scratched; swaps went to Walker (30 teams, 17 points) and Burries (20 teams, 42 points).
 
 **Contest view.** No contest data for this tier last night.
 
@@ -63,7 +67,7 @@ No moves against the button here last night.
 
 **T4, to pick 30.** ADP to pick 30. Morning: straight ADP; afternoon: ETR (rounded, ADP breaking ties).
 
-**How the night went.** Last night, when our projection or ETR disagreed with ADP about two close players here, our projection's pick scored more 4 times out of 7 in the morning.
+**How the night went.** Last night, when our projection or ETR disagreed with ADP about two close players here, our projection's pick lost all 3 in the morning.
 
 **Your moves.**
 
@@ -71,12 +75,9 @@ No moves against the button here last night.
 
 **Player recap**, in the button's order.
 
-- **Castle**: Over by 12 (47.3 vs our usual 34.8): 36 min (usual 30), 26 pts on 10-15 FG, 4-7 3s, 2 stl + 1 blk.
-- **Siakam**: Under by 19 (18.4 vs our usual 37.6): 25 min (usual 32) in a 24-point blowout, 11 pts on 3-14 FG, 0-4 3s.
-- **Herro**: Under by 9 (26.6 vs our usual 35.8): no steals or blocks.
-- **Fears**: Under by 10 (23.2 vs our usual 33.5): 11 pts on 4-14 FG, 0-4 3s, 28 min (usual 32), 3 stl + 0 blk.
-- **Irving**: scratched; swaps went to Dosunmu (265 teams, 53 points) and Williamson (131 teams, 44 points).
-- **Williamson**: Over by 7 (43.9 vs our usual 37.1): 25 pts on 11-15 FG, 0-2 3s.
+- **Diabate**: scratched; swaps went to Walker (234 teams, 17 points) and Turner (142 teams, 17 points).
+- **Sharpe**: Over by 19 (48.9 vs our usual 29.7): 19 pts on 8-11 FG, 1-1 3s, 29 min (usual 24), 3 stl + 1 blk.
+- **Zubac**: Over by 11 (38.2 vs our usual 27.1): 34 min (usual 25).
 
 **Contest view.** No contest data for this tier last night.
 
@@ -86,9 +87,13 @@ No moves against the button here last night.
 
 **Player recap**, in the button's order.
 
-- **Ball**: scratched; swaps went to Dosunmu (163 teams, 53 points) and Williamson (111 teams, 44 points).
-- **Okongwu**: Under by 16 (17.8 vs our usual 34.3): 4 pts on 2-10 FG, 0-7 3s.
-- **Quickley**: Over by 25 (59.0 vs our usual 33.8): 14 ast (about 7 usual for his minutes), 10 reb (about 4 usual for his minutes), 38 min (usual 33).
+- **Sarr**: Under by 14 (16.3 vs our usual 29.9): 0 stl + 1 blk, 9 pts on 3-12 FG, 1-5 3s, 4 reb (about 7 usual for his minutes).
+- **Suggs**: Over by 9 (37.1 vs our usual 28.5): 11 ast (about 5 usual for his minutes), 8 reb (about 4 usual for his minutes).
+- **Burries**: Over by 16 (41.9 vs our usual 26.1): 37 min (usual 25).
+- **Ware**: Over by 27 (53.1 vs our usual 26.1): 30 pts on 12-16 FG, 2-4 3s, 31 min (usual 21).
+- **Turner**: Under by 9 (17.1 vs our usual 25.8): 15 min (usual 25).
+- **McCain**: Under by 10 (14.3 vs our usual 24.4): 9 pts on 4-16 FG, 1-10 3s.
+- **Jaquez Jr.**: scratched; swaps went to Rollins (8 teams, 42 points) and Ware (4 teams, 53 points).
 
 **Contest view.** No contest data for this tier last night.
 
@@ -96,14 +101,14 @@ No moves against the button here last night.
 
 **Last night's Questionable players at the lock.**
 
-- **Joel Embiid** (Questionable): morning T3, #19 on the button; played: 40 points against a projection of 35.
-- **Austin Reaves** (Questionable): morning below the cut, #46 on the button; played: 25 points against a projection of 32.
-- **Jusuf Nurkic** (Questionable): morning T5, #40 on the button; played: 30 points against a projection of 34.
-- **LaMelo Ball** (Questionable): morning T5, #33 on the button; sat; swaps went to Dosunmu (53) and Williamson (44).
+- **Grayson Allen** (Questionable): morning below the cut, #42 on the button; played: 18 points against a projection of 23.
+- **TJ McConnell** (Questionable): morning below the cut, #60 on the button; played: 18 points against a projection of 16.
+- **Anthony Black** (Questionable): morning T3, #23 on the button; sat; swaps went to Walker (17) and Burries (42).
+- **Steven Adams** (Questionable): morning below the cut, #66 on the button; sat; swaps went to no credited swaps.
 
 **Your Q moves.** None last night.
 
-**Today's Questionable players.** Anthony Black (T3 on the ladders, 63% to play): if he sits, Wendell Carter Jr., Jalen Suggs, Tristan da Silva.
+**Today's Questionable players.** Immanuel Quickley (T3 on the ladders, 63% to play): if he sits, Jakob Poeltl, Ja'Kobe Walter; Rudy Gobert (T5 on the ladders, 61% to play): if he sits, Jonathan Kuminga, Bones Hyland, Terrence Shannon Jr.; OG Anunoby (T5 on the ladders, 58% to play): if he sits, Josh Hart, Mikal Bridges; Anthony Black (T4 on the ladders, 49% to play): if he sits, Desmond Bane; Josh Hart (T5 on the ladders, 65% to play); Ja Morant (T5 on the ladders, 71% to play).
 
 ## Back page
 
@@ -115,7 +120,7 @@ No moves against the button here last night.
 
 **Gallagher's Bad-matchup arrows** (published before your lock). Season: 211 arrows, -1.4 against ETR's final on average, 54% under it.
 
-**Data.** ETR: none on file for 2026-11-27.
+**Data.** ETR: none on file for 2026-11-28; Today's inputs: our Proj ready 11:24pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:24pm.
 
 ---
 

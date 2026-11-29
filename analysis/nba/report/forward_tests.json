@@ -20039,5 +20039,145 @@
     }
    ]
   }
+ },
+ "2026-11-28": {
+  "boom": null,
+  "mine": {
+   "breakers": {
+    "field": [
+     9564,
+     23068
+    ],
+    "mine": [
+     0,
+     0
+    ],
+    "top1": [
+     96,
+     438
+    ]
+   },
+   "low_drafted": {
+    "field": [
+     9564,
+     2385
+    ],
+    "mine": [
+     0,
+     0
+    ]
+   },
+   "turn23": {
+    "most-owned": 0,
+    "other": 0,
+    "rarer": 0
+   }
+  },
+  "pod": 6,
+  "q": [
+   {
+    "early": [
+     8,
+     0
+    ],
+    "late": [
+     29,
+     0
+    ],
+    "name": "Grayson Allen",
+    "played": true,
+    "tag": "Questionable",
+    "value": -5.6
+   },
+   {
+    "early": [
+     1,
+     0
+    ],
+    "late": [
+     1,
+     0
+    ],
+    "name": "TJ McConnell",
+    "played": true,
+    "tag": "Questionable",
+    "value": -5.6
+   }
+  ],
+  "teams": 9564,
+  "ties": [],
+  "turns": {
+   "1/2": [
+    {
+     "combo": [
+      "Brandon Miller",
+      "Pascal Siakam"
+     ],
+     "pop": [
+      248,
+      0,
+      39638.500000000015
+     ],
+     "rest": [
+      451,
+      0,
+      77751.69999999998
+     ]
+    }
+   ],
+   "2/3": [
+    {
+     "anchor": "Shai Gilgeous-Alexander",
+     "combo": [
+      "VJ Edgecombe",
+      "Julius Randle"
+     ],
+     "pop": [
+      125,
+      2,
+      26338.8
+     ],
+     "rest": [
+      1123,
+      26,
+      231537.0
+     ]
+    },
+    {
+     "anchor": "Franz Wagner",
+     "combo": [
+      "Trae Young",
+      "Kevin Durant"
+     ],
+     "pop": [
+      74,
+      0,
+      14632.699999999999
+     ],
+     "rest": [
+      1203,
+      17,
+      241071.89999999997
+     ]
+    },
+    {
+     "anchor": "Alperen Sengun",
+     "combo": [
+      "Kyshawn George",
+      "Amen Thompson"
+     ],
+     "pop": [
+      55,
+      1,
+      11328.2
+     ],
+     "rest": [
+      1195,
+      6,
+      232777.79999999973
+     ]
+    }
+   ]
+  }
  }
 }

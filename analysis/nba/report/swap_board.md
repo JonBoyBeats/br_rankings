@@ -24,7 +24,7 @@ Written by scripts/nba_swap_board.py. Credited swaps only (swaps.csv). Excluded 
 |---|---|---|---|---|---|---|
 | Projection only | 268 | 34.1 | 20 | 60% | 19% | 49% |
 | Ownership lowest first (your habit) | 268 | 31.4 | 20 | 69% | 19% | 29% |
-| Ownership highest first | 268 | 33.1 | 20 | 56% | 17% | 61% |
+| Ownership highest first | 268 | 33.1 | 20 | 56% | 17% | 62% |
 
 ## Your own swaps
 

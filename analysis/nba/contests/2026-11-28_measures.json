@@ -1,0 +1,3608 @@
+{
+ "date": "2026-11-28",
+ "slate": "nba_sat_main",
+ "contests": [
+  {
+   "contest": "Saturday Slam",
+   "contest_id": "21a4bed2-96a5-45bd-ae7f-d347d47ebae5",
+   "entries": 9564,
+   "pods": 1594,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 9564,
+    "win": 273.0,
+    "median": 191.7,
+    "top1": 245.8,
+    "top1_over_median": 54.1,
+    "top5": 230.1,
+    "top5_over_median": 38.4,
+    "top10": 222.0,
+    "top10_over_median": 30.3,
+    "top20": 212.2,
+    "top20_over_median": 20.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 3.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 3.8,
+     "drafted": 0.8
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Pascal Siakam",
+     "adp": 8.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 8.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 10.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 14.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 20.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 23.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 24.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Andrew Nembhard",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 28.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ivica Zubac",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 30.4,
+     "drafted": 99.9
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 31.6,
+     "drafted": 99.9
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 33.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 33.2,
+     "drafted": 99.5
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 93.5
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 34.0,
+     "drafted": 99.9
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 34.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.5,
+     "drafted": 37.5
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 93.9
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.6,
+     "drafted": 90.7
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.7,
+     "drafted": 16.4
+    },
+    {
+     "player": "Jabari Walker",
+     "adp": 35.8,
+     "drafted": 71.8
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 35.8,
+     "drafted": 47.3
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 35.8,
+     "drafted": 10.7
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.8,
+     "drafted": 4.3
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "adp": 35.9,
+     "drafted": 3.5
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 35.9,
+     "drafted": 5.1
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 36.0,
+     "drafted": 4.3
+    },
+    {
+     "player": "Adem Bona",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Nate Ament",
+     "adp": 36.0,
+     "drafted": 7.3
+    },
+    {
+     "player": "Kelly Oubre",
+     "adp": 36.0,
+     "drafted": 6.8
+    },
+    {
+     "player": "Christian Anderson",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Aaron Nesmith",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "TJ McConnell",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Grayson Allen",
+     "adp": 36.0,
+     "drafted": 2.4
+    },
+    {
+     "player": "Jalen Slawson",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Egor Demin",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tari Eason",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Jordan Hawkins",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Marcus Smart",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Anthony Black",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "85d01ea5",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jaime Jaquez Jr.",
+     "adp": null,
+     "drafted": 0.3
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "1ce4b261",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "3441daf3",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "5b7b59e1",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Jalen Suggs",
+    "adp": 34.0,
+    "drafted": 93.5
+   },
+   "drafted_bands": {
+    "99.5+": 31,
+    "60-99.5": 4,
+    "10-60": 4,
+    "<10": 27
+   },
+   "value": {
+    "field_fpoe": 4.0,
+    "top1_fpoe": 58.7,
+    "field_breakers": 2.41,
+    "top1_breakers": 4.56
+   },
+   "pairs": [
+    {
+     "pair": "Pascal Siakam + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 5.6,
+     "lift": 2.34
+    },
+    {
+     "pair": "Brandon Miller + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 5.2,
+     "lift": 2.16
+    },
+    {
+     "pair": "Tyrese Maxey + Isaiah Hartenstein",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 4.9,
+     "lift": 2.07
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Julius Randle",
+     "rounds": "1/3",
+     "share": 4.7,
+     "lift": 1.98
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Pascal Siakam + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 4.6,
+     "lift": 1.92
+    },
+    {
+     "pair": "Naz Reid + Michael Porter Jr.",
+     "rounds": "3/4",
+     "share": 4.5,
+     "lift": 1.91
+    },
+    {
+     "pair": "Pascal Siakam + Desmond Bane",
+     "rounds": "2/4",
+     "share": 4.5,
+     "lift": 1.9
+    },
+    {
+     "pair": "Brandon Miller + Isaiah Hartenstein",
+     "rounds": "2/3",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Trae Young + Coby White",
+     "rounds": "2/4",
+     "share": 4.4,
+     "lift": 1.85
+    },
+    {
+     "pair": "Franz Wagner + Kevin Durant",
+     "rounds": "1/2",
+     "share": 4.4,
+     "lift": 1.84
+    },
+    {
+     "pair": "Brandon Miller + Desmond Bane",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Franz Wagner + Coby White",
+     "rounds": "1/4",
+     "share": 4.2,
+     "lift": 1.78
+    },
+    {
+     "pair": "Brandon Miller + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 4.2,
+     "lift": 1.77
+    },
+    {
+     "pair": "Brandon Miller + Wendell Carter Jr.",
+     "rounds": "2/5",
+     "share": 4.2,
+     "lift": 1.76
+    },
+    {
+     "pair": "Franz Wagner + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Coby White",
+     "rounds": "1/4",
+     "share": 4.2,
+     "lift": 1.74
+    },
+    {
+     "pair": "Tyrese Maxey + Ajay Mitchell",
+     "rounds": "1/3",
+     "share": 4.1,
+     "lift": 1.73
+    },
+    {
+     "pair": "Kevin Durant + Coby White",
+     "rounds": "2/4",
+     "share": 4.0,
+     "lift": 1.7
+    },
+    {
+     "pair": "Franz Wagner + Jalen Smith",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.69
+    },
+    {
+     "pair": "Julius Randle + Andrew Nembhard",
+     "rounds": "3/5",
+     "share": 4.0,
+     "lift": 1.68
+    },
+    {
+     "pair": "Franz Wagner + Trae Young",
+     "rounds": "1/2",
+     "share": 4.0,
+     "lift": 1.67
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Michael Porter Jr.",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.66
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Smith",
+     "rounds": "1/4",
+     "share": 3.9,
+     "lift": 1.62
+    }
+   ],
+   "cores": [
+    {
+     "core": "VJ Edgecombe + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.3
+    },
+    {
+     "core": "Naz Reid + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 0.9
+    },
+    {
+     "core": "Trae Young + Kevin Durant + Franz Wagner",
+     "share": 0.8
+    },
+    {
+     "core": "Amen Thompson + Tyrese Maxey + Isaiah Hartenstein",
+     "share": 0.7
+    },
+    {
+     "core": "Brandon Miller + Pascal Siakam + Isaiah Hartenstein",
+     "share": 0.7
+    },
+    {
+     "core": "Ajay Mitchell + Brandon Miller + Pascal Siakam",
+     "share": 0.7
+    },
+    {
+     "core": "Kyshawn George + VJ Edgecombe + Shai Gilgeous-Alexander",
+     "share": 0.7
+    },
+    {
+     "core": "VJ Edgecombe + Kevin Durant + Shai Gilgeous-Alexander",
+     "share": 0.6
+    },
+    {
+     "core": "VJ Edgecombe + Kevin Durant + Franz Wagner",
+     "share": 0.6
+    },
+    {
+     "core": "Trae Young + Kevin Durant + Shai Gilgeous-Alexander",
+     "share": 0.6
+    },
+    {
+     "core": "Ajay Mitchell + Amen Thompson + Tyrese Maxey",
+     "share": 0.6
+    },
+    {
+     "core": "Kyshawn George + Amen Thompson + Alperen Sengun",
+     "share": 0.6
+    },
+    {
+     "core": "Kyshawn George + Kevin Durant + Franz Wagner",
+     "share": 0.6
+    },
+    {
+     "core": "Naz Reid + Julius Randle + Franz Wagner",
+     "share": 0.6
+    },
+    {
+     "core": "VJ Edgecombe + AJ Dybantsa + Franz Wagner",
+     "share": 0.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Brandon Miller (7) + Pascal Siakam (8)",
+      "share": 2.6,
+      "lift": 1.09,
+      "top1": 0,
+      "avg_points": 159.8
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Brandon Miller (7)",
+      "share": 2.5,
+      "lift": 1.06,
+      "top1": 0,
+      "avg_points": 163.9
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Pascal Siakam (8)",
+      "share": 2.2,
+      "lift": 0.92,
+      "top1": 0,
+      "avg_points": 182.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 1,
+      "teams": 1594,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Julius Randle (14) + VJ Edgecombe (15)",
+        "of_anchor": 7.8,
+        "share": 1.3,
+        "top1": 2,
+        "avg_points": 210.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 2,
+        "avg_points": 214.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 194.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + VJ Edgecombe (15) + Kyshawn George (16)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 211.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 3.5,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 201.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Naz Reid (13) + VJ Edgecombe (15)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 203.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + VJ Edgecombe (15)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 1,
+        "avg_points": 201.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + Julius Randle (14)",
+        "of_anchor": 3.0,
+        "share": 0.5,
+        "top1": 1,
+        "avg_points": 213.1
+       }
+      ]
+     },
+     {
+      "anchor": "Franz Wagner",
+      "adp_rank": 2,
+      "teams": 1594,
+      "combos": [
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 197.7
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 3.9,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 190.5
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + VJ Edgecombe (15)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 199.2
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Kyshawn George (16)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 190.4
+       },
+       {
+        "combo": "Franz Wagner + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 210.0
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 201.5
+       },
+       {
+        "combo": "Franz Wagner + Trae Young (12) + Kyshawn George (16)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 2,
+        "avg_points": 204.4
+       },
+       {
+        "combo": "Franz Wagner + Julius Randle (14) + VJ Edgecombe (15)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 204.6
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 3,
+      "teams": 1594,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Kyshawn George (16)",
+        "of_anchor": 3.5,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 206.0
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Trae Young (12)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 1,
+        "avg_points": 206.1
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + VJ Edgecombe (15)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 201.4
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Kyshawn George (16)",
+        "of_anchor": 2.7,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 190.2
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 2.6,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 198.8
+       },
+       {
+        "combo": "Alperen Sengun + Naz Reid (13) + Kyshawn George (16)",
+        "of_anchor": 2.6,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 202.9
+       },
+       {
+        "combo": "Alperen Sengun + AJ Dybantsa (11) + Kyshawn George (16)",
+        "of_anchor": 2.6,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 203.5
+       },
+       {
+        "combo": "Alperen Sengun + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 2.4,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 205.0
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 9283,
+    "am_share": 38.1,
+    "by_hour_pt": {
+     "03": 499,
+     "06": 279,
+     "07": 351,
+     "08": 380,
+     "09": 643,
+     "10": 748,
+     "11": 634,
+     "12": 1181,
+     "13": 3541,
+     "15": 29,
+     "19": 106,
+     "23": 892
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "ff1912f0-ad44-4cdb-b67c-c1c7eb7d6879",
+   "entries": 2856,
+   "pods": 476,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 2856,
+    "win": 266.8,
+    "median": 189.7,
+    "top1": 246.5,
+    "top1_over_median": 56.8,
+    "top5": 231.1,
+    "top5_over_median": 41.4,
+    "top10": 222.0,
+    "top10_over_median": 32.3,
+    "top20": 211.1,
+    "top20_over_median": 21.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 3.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 3.8,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Pascal Siakam",
+     "adp": 8.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 8.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 10.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 14.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 20.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 23.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 24.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Andrew Nembhard",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 28.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ivica Zubac",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 30.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 31.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 33.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 33.2,
+     "drafted": 99.6
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 92.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 34.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 34.6,
+     "drafted": 99.8
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 34.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.5,
+     "drafted": 48.9
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 96.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.6,
+     "drafted": 84.5
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.7,
+     "drafted": 21.4
+    },
+    {
+     "player": "Jabari Walker",
+     "adp": 35.8,
+     "drafted": 81.1
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 35.8,
+     "drafted": 12.8
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 35.8,
+     "drafted": 27.7
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.8,
+     "drafted": 8.8
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 35.9,
+     "drafted": 4.2
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "adp": 35.9,
+     "drafted": 5.3
+    },
+    {
+     "player": "Nate Ament",
+     "adp": 36.0,
+     "drafted": 4.0
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 36.0,
+     "drafted": 4.8
+    },
+    {
+     "player": "Kelly Oubre",
+     "adp": 36.0,
+     "drafted": 4.8
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Grayson Allen",
+     "adp": 36.0,
+     "drafted": 2.3
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tari Eason",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Anthony Black",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jaime Jaquez Jr.",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Jalen Suggs",
+    "adp": 34.0,
+    "drafted": 92.0
+   },
+   "drafted_bands": {
+    "99.5+": 31,
+    "60-99.5": 4,
+    "10-60": 4,
+    "<10": 15
+   },
+   "value": {
+    "field_fpoe": 3.1,
+    "top1_fpoe": 56.6,
+    "field_breakers": 2.38,
+    "top1_breakers": 4.34
+   },
+   "pairs": [
+    {
+     "pair": "Pascal Siakam + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/2",
+     "share": 5.5,
+     "lift": 2.29
+    },
+    {
+     "pair": "Brandon Miller + Desmond Bane",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Tyrese Maxey + Isaiah Hartenstein",
+     "rounds": "1/3",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Brandon Miller + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Pascal Siakam + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Julius Randle",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.93
+    },
+    {
+     "pair": "Franz Wagner + Coby White",
+     "rounds": "1/4",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Michael Porter Jr.",
+     "rounds": "1/4",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Brandon Miller + Isaiah Hartenstein",
+     "rounds": "2/3",
+     "share": 4.4,
+     "lift": 1.85
+    },
+    {
+     "pair": "Amen Thompson + Fred VanVleet",
+     "rounds": "2/5",
+     "share": 4.4,
+     "lift": 1.84
+    },
+    {
+     "pair": "Naz Reid + Michael Porter Jr.",
+     "rounds": "3/4",
+     "share": 4.3,
+     "lift": 1.81
+    },
+    {
+     "pair": "Trae Young + Coby White",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.79
+    },
+    {
+     "pair": "Franz Wagner + Kevin Durant",
+     "rounds": "1/2",
+     "share": 4.3,
+     "lift": 1.79
+    },
+    {
+     "pair": "Brandon Miller + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.79
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Coby White",
+     "rounds": "1/4",
+     "share": 4.2,
+     "lift": 1.78
+    },
+    {
+     "pair": "Amen Thompson + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Isaiah Hartenstein + Wendell Carter Jr.",
+     "rounds": "3/5",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "VJ Edgecombe + Andrew Nembhard",
+     "rounds": "3/5",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Franz Wagner + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 4.1,
+     "lift": 1.72
+    },
+    {
+     "pair": "Alperen Sengun + Kyshawn George",
+     "rounds": "1/3",
+     "share": 4.1,
+     "lift": 1.72
+    },
+    {
+     "pair": "Amen Thompson + Isaiah Hartenstein",
+     "rounds": "2/3",
+     "share": 4.0,
+     "lift": 1.68
+    },
+    {
+     "pair": "Tyrese Maxey + Desmond Bane",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.68
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Smith",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.66
+    }
+   ],
+   "cores": [
+    {
+     "core": "Naz Reid + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.1
+    },
+    {
+     "core": "Trae Young + AJ Dybantsa + Shai Gilgeous-Alexander",
+     "share": 1.0
+    },
+    {
+     "core": "Ajay Mitchell + Brandon Miller + Pascal Siakam",
+     "share": 0.9
+    },
+    {
+     "core": "VJ Edgecombe + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 0.8
+    },
+    {
+     "core": "Brandon Miller + Pascal Siakam + Isaiah Hartenstein",
+     "share": 0.8
+    },
+    {
+     "core": "Kyshawn George + Alperen Sengun + Kevin Durant",
+     "share": 0.8
+    },
+    {
+     "core": "Kevin Durant + Julius Randle + Franz Wagner",
+     "share": 0.7
+    },
+    {
+     "core": "Kyshawn George + Kevin Durant + Franz Wagner",
+     "share": 0.7
+    },
+    {
+     "core": "Trae Young + Kevin Durant + Franz Wagner",
+     "share": 0.7
+    },
+    {
+     "core": "Trae Young + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 0.7
+    },
+    {
+     "core": "Kyshawn George + Trae Young + Shai Gilgeous-Alexander",
+     "share": 0.7
+    },
+    {
+     "core": "Trae Young + Kevin Durant + Shai Gilgeous-Alexander",
+     "share": 0.6
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + Kevin Durant",
+     "share": 0.6
+    },
+    {
+     "core": "Naz Reid + Julius Randle + Franz Wagner",
+     "share": 0.6
+    },
+    {
+     "core": "Tyrese Maxey + Kevin Durant + Isaiah Hartenstein",
+     "share": 0.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Tyrese Maxey (5) + Brandon Miller (7)",
+      "share": 2.9,
+      "lift": 1.22,
+      "top1": 0,
+      "avg_points": 162.8
+     },
+     {
+      "pair": "Brandon Miller (7) + Pascal Siakam (8)",
+      "share": 2.7,
+      "lift": 1.15,
+      "top1": 0,
+      "avg_points": 162.5
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Pascal Siakam (8)",
+      "share": 2.4,
+      "lift": 1.01,
+      "top1": 0,
+      "avg_points": 181.3
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 1,
+      "teams": 476,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 6.3,
+        "share": 1.1,
+        "top1": 1,
+        "avg_points": 215.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 6.1,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 204.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Julius Randle (14) + VJ Edgecombe (15)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 216.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + Julius Randle (14)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 2,
+        "avg_points": 221.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + Kyshawn George (16)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 207.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 196.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + Julius Randle (14)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 2,
+        "avg_points": 216.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + VJ Edgecombe (15)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 209.3
+       }
+      ]
+     },
+     {
+      "anchor": "Franz Wagner",
+      "adp_rank": 2,
+      "teams": 476,
+      "combos": [
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 196.7
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Kyshawn George (16)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 189.1
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 198.2
+       },
+       {
+        "combo": "Franz Wagner + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 209.9
+       },
+       {
+        "combo": "Franz Wagner + Julius Randle (14) + VJ Edgecombe (15)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 199.4
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 209.3
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + Julius Randle (14)",
+        "of_anchor": 2.5,
+        "share": 0.4,
+        "top1": 1,
+        "avg_points": 207.2
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 2.5,
+        "share": 0.4,
+        "top1": 0,
+        "avg_points": 209.6
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 3,
+      "teams": 476,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Kyshawn George (16)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 194.3
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 191.9
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + VJ Edgecombe (15)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 196.5
+       },
+       {
+        "combo": "Alperen Sengun + Pascal Siakam (8) + VJ Edgecombe (15)",
+        "of_anchor": 2.9,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 180.1
+       },
+       {
+        "combo": "Alperen Sengun + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 2.9,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 210.9
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Kyshawn George (16)",
+        "of_anchor": 2.9,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 207.7
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 2.9,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 194.0
+       },
+       {
+        "combo": "Alperen Sengun + Kyshawn George (16) + Ajay Mitchell (18)",
+        "of_anchor": 2.7,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 197.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 2765,
+    "am_share": 45.3,
+    "by_hour_pt": {
+     "03": 192,
+     "06": 117,
+     "07": 142,
+     "08": 151,
+     "09": 203,
+     "10": 223,
+     "11": 225,
+     "12": 338,
+     "13": 859,
+     "15": 4,
+     "19": 18,
+     "23": 293
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "72629331-bd34-43c0-96cf-7e2505639583",
+   "entries": 768,
+   "pods": 128,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 768,
+    "win": 264.0,
+    "median": 191.2,
+    "top1": 247.4,
+    "top1_over_median": 56.2,
+    "top5": 231.7,
+    "top5_over_median": 40.5,
+    "top10": 222.8,
+    "top10_over_median": 31.6,
+    "top20": 211.6,
+    "top20_over_median": 20.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 3.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 3.8,
+     "drafted": 0.8
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Pascal Siakam",
+     "adp": 8.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 8.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 10.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 14.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 20.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 23.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 24.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Andrew Nembhard",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 28.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ivica Zubac",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 30.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 31.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 33.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 33.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 96.1
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 34.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 34.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.5,
+     "drafted": 37.5
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 96.9
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.6,
+     "drafted": 88.3
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.7,
+     "drafted": 14.1
+    },
+    {
+     "player": "Jabari Walker",
+     "adp": 35.8,
+     "drafted": 71.9
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 35.8,
+     "drafted": 52.3
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 35.8,
+     "drafted": 7.8
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.8,
+     "drafted": 3.1
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "adp": 35.9,
+     "drafted": 1.6
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 35.9,
+     "drafted": 1.6
+    },
+    {
+     "player": "TJ McConnell",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Jalen Slawson",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Kelly Oubre",
+     "adp": 36.0,
+     "drafted": 14.8
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 36.0,
+     "drafted": 5.5
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Grayson Allen",
+     "adp": 36.0,
+     "drafted": 1.6
+    },
+    {
+     "player": "Nate Ament",
+     "adp": 36.0,
+     "drafted": 1.6
+    },
+    {
+     "player": "Jaime Jaquez Jr.",
+     "adp": null,
+     "drafted": 0.8
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": null,
+     "drafted": 0.8
+    },
+    {
+     "player": "Anthony Black",
+     "adp": null,
+     "drafted": 0.8
+    }
+   ],
+   "first_below_100": {
+    "player": "Jalen Suggs",
+    "adp": 34.0,
+    "drafted": 96.1
+   },
+   "drafted_bands": {
+    "99.5+": 31,
+    "60-99.5": 4,
+    "10-60": 4,
+    "<10": 14
+   },
+   "value": {
+    "field_fpoe": 4.6,
+    "top1_fpoe": 71.7,
+    "field_breakers": 2.42,
+    "top1_breakers": 4.75
+   },
+   "pairs": [
+    {
+     "pair": "Shai Gilgeous-Alexander + Julius Randle",
+     "rounds": "1/3",
+     "share": 6.1,
+     "lift": 2.57
+    },
+    {
+     "pair": "Brandon Miller + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 6.0,
+     "lift": 2.52
+    },
+    {
+     "pair": "Tyrese Maxey + Isaiah Hartenstein",
+     "rounds": "1/3",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 5.3,
+     "lift": 2.24
+    },
+    {
+     "pair": "Pascal Siakam + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 5.3,
+     "lift": 2.24
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Pascal Siakam + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Smith",
+     "rounds": "1/4",
+     "share": 4.9,
+     "lift": 2.08
+    },
+    {
+     "pair": "Pascal Siakam + Desmond Bane",
+     "rounds": "2/4",
+     "share": 4.8,
+     "lift": 2.02
+    },
+    {
+     "pair": "Tyrese Maxey + Wendell Carter Jr.",
+     "rounds": "1/5",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Pascal Siakam + Isaiah Hartenstein",
+     "rounds": "2/3",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Isaiah Hartenstein + Wendell Carter Jr.",
+     "rounds": "3/5",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Naz Reid + Michael Porter Jr.",
+     "rounds": "3/4",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "VJ Edgecombe + Jalen Smith",
+     "rounds": "3/4",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "Franz Wagner + Jalen Smith",
+     "rounds": "1/4",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "Tyrese Maxey + Ajay Mitchell",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "VJ Edgecombe + Ivica Zubac",
+     "rounds": "3/5",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "Alperen Sengun + Kyshawn George",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "Ajay Mitchell + Fred VanVleet",
+     "rounds": "3/5",
+     "share": 4.6,
+     "lift": 1.91
+    },
+    {
+     "pair": "Franz Wagner + Kevin Durant",
+     "rounds": "1/2",
+     "share": 4.4,
+     "lift": 1.86
+    },
+    {
+     "pair": "Franz Wagner + Coby White",
+     "rounds": "1/4",
+     "share": 4.4,
+     "lift": 1.86
+    },
+    {
+     "pair": "Naz Reid + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 4.4,
+     "lift": 1.86
+    },
+    {
+     "pair": "Kevin Durant + Coby White",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Trae Young + Coby White",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Desmond Bane + Fred VanVleet",
+     "rounds": "4/5",
+     "share": 4.3,
+     "lift": 1.8
+    }
+   ],
+   "cores": [
+    {
+     "core": "Naz Reid + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "Ajay Mitchell + Brandon Miller + Pascal Siakam",
+     "share": 1.4
+    },
+    {
+     "core": "Brandon Miller + Pascal Siakam + Isaiah Hartenstein",
+     "share": 1.2
+    },
+    {
+     "core": "Kyshawn George + Alperen Sengun + AJ Dybantsa",
+     "share": 1.0
+    },
+    {
+     "core": "Trae Young + Kevin Durant + Franz Wagner",
+     "share": 1.0
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + Kevin Durant",
+     "share": 0.9
+    },
+    {
+     "core": "Ajay Mitchell + Amen Thompson + Isaiah Hartenstein",
+     "share": 0.9
+    },
+    {
+     "core": "VJ Edgecombe + Kevin Durant + Shai Gilgeous-Alexander",
+     "share": 0.9
+    },
+    {
+     "core": "VJ Edgecombe + AJ Dybantsa + Franz Wagner",
+     "share": 0.8
+    },
+    {
+     "core": "VJ Edgecombe + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 0.8
+    },
+    {
+     "core": "Kyshawn George + VJ Edgecombe + Shai Gilgeous-Alexander",
+     "share": 0.8
+    },
+    {
+     "core": "VJ Edgecombe + Kevin Durant + Franz Wagner",
+     "share": 0.8
+    },
+    {
+     "core": "Tyrese Maxey + Brandon Miller + Naz Reid",
+     "share": 0.8
+    },
+    {
+     "core": "Tyrese Maxey + Kevin Durant + Isaiah Hartenstein",
+     "share": 0.8
+    },
+    {
+     "core": "Amen Thompson + Tyrese Maxey + Isaiah Hartenstein",
+     "share": 0.8
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Brandon Miller (7) + Pascal Siakam (8)",
+      "share": 4.0,
+      "lift": 1.7,
+      "top1": 0,
+      "avg_points": 161.8
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Pascal Siakam (8)",
+      "share": 2.5,
+      "lift": 1.04,
+      "top1": 0,
+      "avg_points": 185.4
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Brandon Miller (7)",
+      "share": 2.3,
+      "lift": 0.98,
+      "top1": 0,
+      "avg_points": 168.8
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 1,
+      "teams": 128,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 9.4,
+        "share": 1.6,
+        "top1": 1,
+        "avg_points": 215.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 5.5,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 189.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Julius Randle (14) + VJ Edgecombe (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 220.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + VJ Edgecombe (15) + Kyshawn George (16)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 210.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 214.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + VJ Edgecombe (15)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 195.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Julius Randle (14) + Kyshawn George (16)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 203.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + Julius Randle (14)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 204.7
+       }
+      ]
+     },
+     {
+      "anchor": "Franz Wagner",
+      "adp_rank": 2,
+      "teams": 128,
+      "combos": [
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 199.8
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + VJ Edgecombe (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 197.7
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 174.9
+       },
+       {
+        "combo": "Franz Wagner + Amen Thompson (9) + Julius Randle (14)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 213.6
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + Kyshawn George (16)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Franz Wagner + Trae Young (12) + Julius Randle (14)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 210.1
+       },
+       {
+        "combo": "Franz Wagner + Naz Reid (13) + Julius Randle (14)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 210.1
+       },
+       {
+        "combo": "Franz Wagner + VJ Edgecombe (15) + Kyshawn George (16)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 191.2
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 3,
+      "teams": 128,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + AJ Dybantsa (11) + Kyshawn George (16)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 200.5
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 5.5,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.4
+       },
+       {
+        "combo": "Alperen Sengun + Pascal Siakam (8) + Kyshawn George (16)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 180.8
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Naz Reid (13)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 213.4
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Kyshawn George (16)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 213.2
+       },
+       {
+        "combo": "Alperen Sengun + Kyshawn George (16) + Ajay Mitchell (18)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 214.8
+       },
+       {
+        "combo": "Alperen Sengun + Naz Reid (13) + Kyshawn George (16)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 203.5
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + VJ Edgecombe (15)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 205.6
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 740,
+    "am_share": 44.2,
+    "by_hour_pt": {
+     "03": 48,
+     "06": 30,
+     "07": 23,
+     "08": 32,
+     "09": 54,
+     "10": 57,
+     "11": 83,
+     "12": 118,
+     "13": 241,
+     "15": 12,
+     "19": 7,
+     "23": 35
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "ac0b834a-e77e-4ec5-afde-518fd2dc8fbe",
+   "entries": 186,
+   "pods": 31,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 186,
+    "win": 238.7,
+    "median": 190.7,
+    "top1": 238.1,
+    "top1_over_median": 47.4,
+    "top5": 229.8,
+    "top5_over_median": 39.1,
+    "top10": 221.4,
+    "top10_over_median": 30.7,
+    "top20": 209.2,
+    "top20_over_median": 18.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 3.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 3.8,
+     "drafted": 3.2
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Pascal Siakam",
+     "adp": 8.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 8.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 10.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 14.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 20.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 23.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 24.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Andrew Nembhard",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 28.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ivica Zubac",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 30.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 31.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 33.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 33.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 90.3
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 34.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 34.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.5,
+     "drafted": 38.7
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 93.5
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.6,
+     "drafted": 87.1
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.7,
+     "drafted": 22.6
+    },
+    {
+     "player": "Jabari Walker",
+     "adp": 35.8,
+     "drafted": 77.4
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 35.8,
+     "drafted": 35.5
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 35.8,
+     "drafted": 12.9
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.8,
+     "drafted": 3.2
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 35.9,
+     "drafted": 3.2
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "adp": 35.9,
+     "drafted": 3.2
+    },
+    {
+     "player": "Nate Ament",
+     "adp": 36.0,
+     "drafted": 16.1
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 36.0,
+     "drafted": 6.5
+    },
+    {
+     "player": "Kelly Oubre",
+     "adp": 36.0,
+     "drafted": 6.5
+    }
+   ],
+   "first_below_100": {
+    "player": "Jalen Suggs",
+    "adp": 34.0,
+    "drafted": 90.3
+   },
+   "drafted_bands": {
+    "99.5+": 31,
+    "60-99.5": 4,
+    "10-60": 5,
+    "<10": 6
+   },
+   "value": {
+    "field_fpoe": 3.2,
+    "top1_fpoe": 54.1,
+    "field_breakers": 2.39,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Pascal Siakam + Desmond Bane",
+     "rounds": "2/4",
+     "share": 7.5,
+     "lift": 3.16
+    },
+    {
+     "pair": "Kevin Durant + Coby White",
+     "rounds": "2/4",
+     "share": 7.0,
+     "lift": 2.94
+    },
+    {
+     "pair": "Matas Buzelis + Tre Jones",
+     "rounds": "4/6",
+     "share": 6.5,
+     "lift": 2.71
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/2",
+     "share": 6.5,
+     "lift": 2.71
+    },
+    {
+     "pair": "Brandon Miller + Wendell Carter Jr.",
+     "rounds": "2/5",
+     "share": 6.5,
+     "lift": 2.71
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Andrew Nembhard",
+     "rounds": "1/5",
+     "share": 6.5,
+     "lift": 2.71
+    },
+    {
+     "pair": "Brandon Miller + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 6.5,
+     "lift": 2.71
+    },
+    {
+     "pair": "Franz Wagner + Coby White",
+     "rounds": "1/4",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Pascal Siakam + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Tre Jones + Ryan Rollins",
+     "rounds": "6/6",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Brandon Miller + Fred VanVleet",
+     "rounds": "2/5",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Brandon Miller + Isaiah Hartenstein",
+     "rounds": "2/3",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Tyrese Maxey + Amen Thompson",
+     "rounds": "1/2",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Naz Reid + Tre Jones",
+     "rounds": "3/6",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Amen Thompson + Jabari Smith Jr.",
+     "rounds": "2/6",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Franz Wagner + Kyshawn George",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Julius Randle + Andrew Nembhard",
+     "rounds": "3/5",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Kevin Durant + Jabari Smith Jr.",
+     "rounds": "2/6",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Tyrese Maxey + Desmond Bane",
+     "rounds": "1/4",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Isaiah Hartenstein + Wendell Carter Jr.",
+     "rounds": "3/5",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Brandon Miller + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Tyrese Maxey + Ryan Rollins",
+     "rounds": "1/6",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "VJ Edgecombe + Andrew Nembhard",
+     "rounds": "3/5",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Desmond Bane + Kel'el Ware",
+     "rounds": "4/6",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Julius Randle",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.26
+    }
+   ],
+   "cores": [
+    {
+     "core": "Kyshawn George + Tyrese Maxey + Brandon Miller",
+     "share": 2.2
+    },
+    {
+     "core": "Ajay Mitchell + Brandon Miller + Isaiah Hartenstein",
+     "share": 1.6
+    },
+    {
+     "core": "Desmond Bane + Pascal Siakam + Naz Reid",
+     "share": 1.6
+    },
+    {
+     "core": "Ajay Mitchell + Amen Thompson + Tyrese Maxey",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "Ajay Mitchell + Desmond Bane + Pascal Siakam",
+     "share": 1.6
+    },
+    {
+     "core": "Kevin Durant + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + AJ Dybantsa + Shai Gilgeous-Alexander",
+     "share": 1.1
+    },
+    {
+     "core": "Ajay Mitchell + Pascal Siakam + Isaiah Hartenstein",
+     "share": 1.1
+    },
+    {
+     "core": "Trae Young + Julius Randle + Franz Wagner",
+     "share": 1.1
+    },
+    {
+     "core": "VJ Edgecombe + AJ Dybantsa + Shai Gilgeous-Alexander",
+     "share": 1.1
+    },
+    {
+     "core": "Kyshawn George + VJ Edgecombe + Franz Wagner",
+     "share": 1.1
+    },
+    {
+     "core": "Ajay Mitchell + Brandon Miller + Kevin Durant",
+     "share": 1.1
+    },
+    {
+     "core": "Amen Thompson + Tyrese Maxey + Isaiah Hartenstein",
+     "share": 1.1
+    },
+    {
+     "core": "Kyshawn George + Naz Reid + Franz Wagner",
+     "share": 1.1
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Tyrese Maxey (5) + Brandon Miller (7)",
+      "share": 4.3,
+      "lift": 1.81,
+      "top1": 0,
+      "avg_points": 168.1
+     },
+     {
+      "pair": "Tyrese Maxey (5) + Pascal Siakam (8)",
+      "share": 2.2,
+      "lift": 0.9,
+      "top1": 0,
+      "avg_points": 176.2
+     },
+     {
+      "pair": "Brandon Miller (7) + Pascal Siakam (8)",
+      "share": 2.2,
+      "lift": 0.9,
+      "top1": 0,
+      "avg_points": 162.3
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 1,
+      "teams": 31,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + Julius Randle (14)",
+        "of_anchor": 9.7,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 213.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 9.7,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 188.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + Trae Young (12)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 166.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (11) + VJ Edgecombe (15)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 197.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 224.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + VJ Edgecombe (15)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 205.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (12) + Ajay Mitchell (18)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 205.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + VJ Edgecombe (15) + Ajay Mitchell (18)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 205.6
+       }
+      ]
+     },
+     {
+      "anchor": "Franz Wagner",
+      "adp_rank": 2,
+      "teams": 31,
+      "combos": [
+       {
+        "combo": "Franz Wagner + Trae Young (12) + Julius Randle (14)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 188.6
+       },
+       {
+        "combo": "Franz Wagner + VJ Edgecombe (15) + Kyshawn George (16)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 180.3
+       },
+       {
+        "combo": "Franz Wagner + Naz Reid (13) + Kyshawn George (16)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 212.7
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 222.2
+       },
+       {
+        "combo": "Franz Wagner + Kevin Durant (10) + Trae Young (12)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 189.3
+       },
+       {
+        "combo": "Franz Wagner + Amen Thompson (9) + Trae Young (12)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 183.5
+       },
+       {
+        "combo": "Franz Wagner + Amen Thompson (9) + Kyshawn George (16)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 213.9
+       },
+       {
+        "combo": "Franz Wagner + Julius Randle (14) + Isaiah Hartenstein (17)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 220.5
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 3,
+      "teams": 31,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Pascal Siakam (8) + Trae Young (12)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 183.1
+       },
+       {
+        "combo": "Alperen Sengun + Trae Young (12) + Ajay Mitchell (18)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 195.2
+       },
+       {
+        "combo": "Alperen Sengun + Kevin Durant (10) + AJ Dybantsa (11)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 188.7
+       },
+       {
+        "combo": "Alperen Sengun + Brandon Miller (7) + VJ Edgecombe (15)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 162.8
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Isaiah Hartenstein (17)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 208.2
+       },
+       {
+        "combo": "Alperen Sengun + Amen Thompson (9) + Naz Reid (13)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 190.4
+       },
+       {
+        "combo": "Alperen Sengun + Pascal Siakam (8) + Julius Randle (14)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 215.5
+       },
+       {
+        "combo": "Alperen Sengun + Trae Young (12) + Kyshawn George (16)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 208.7
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 186,
+    "am_share": 45.2,
+    "by_hour_pt": {
+     "03": 3,
+     "06": 10,
+     "07": 17,
+     "08": 18,
+     "09": 6,
+     "10": 18,
+     "11": 12,
+     "12": 24,
+     "13": 78
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "da895543-a8af-4e38-80c0-c8788d9cf666",
+   "entries": 18,
+   "pods": 3,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 18,
+    "win": 233.9,
+    "median": 190.9,
+    "top1": 233.9,
+    "top1_over_median": 43.0,
+    "top5": 233.9,
+    "top5_over_median": 43.0,
+    "top10": 224.2,
+    "top10_over_median": 33.3,
+    "top20": 215.4,
+    "top20_over_median": 24.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 3.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Pascal Siakam",
+     "adp": 8.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 8.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 10.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 14.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 20.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 23.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 24.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Andrew Nembhard",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 28.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ivica Zubac",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 30.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 31.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 33.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 33.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 34.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 34.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 34.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.5,
+     "drafted": 33.3
+    },
+    {
+     "player": "Myles Turner",
+     "adp": 35.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Walker",
+     "adp": 35.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 35.8,
+     "drafted": 33.3
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 35.8,
+     "drafted": 33.3
+    }
+   ],
+   "first_below_100": {
+    "player": "Nic Claxton",
+    "adp": 35.5,
+    "drafted": 33.3
+   },
+   "drafted_bands": {
+    "99.5+": 35,
+    "60-99.5": 0,
+    "10-60": 3,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 2.9,
+    "top1_fpoe": 41.9,
+    "field_breakers": 2.39,
+    "top1_breakers": 3.0
+   },
+   "pairs": [
+    {
+     "pair": "Alperen Sengun + Ryan Rollins",
+     "rounds": "1/6",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Day'Ron Sharpe + Myles Turner",
+     "rounds": "5/7",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Franz Wagner + Wendell Carter Jr.",
+     "rounds": "1/5",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Trae Young + Ryan Rollins",
+     "rounds": "2/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Alperen Sengun + Trae Young",
+     "rounds": "1/2",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Ajay Mitchell + Alex Sarr",
+     "rounds": "3/7",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Amen Thompson + Ajay Mitchell",
+     "rounds": "2/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Ajay Mitchell + Kel'el Ware",
+     "rounds": "3/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Kel'el Ware + Alex Sarr",
+     "rounds": "6/7",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Tyrese Maxey + Kel'el Ware",
+     "rounds": "1/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Isaiah Hartenstein + Kel'el Ware",
+     "rounds": "3/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Tyrese Maxey + Isaiah Hartenstein",
+     "rounds": "1/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "VJ Edgecombe + Andrew Nembhard",
+     "rounds": "3/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Michael Porter Jr. + Wendell Carter Jr.",
+     "rounds": "4/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Naz Reid + Michael Porter Jr.",
+     "rounds": "3/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Franz Wagner + Michael Porter Jr.",
+     "rounds": "1/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "AJ Dybantsa + Jalen Smith",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Jalen Smith + Fred VanVleet",
+     "rounds": "4/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Fred VanVleet",
+     "rounds": "1/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Pascal Siakam + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Brandon Miller + Tre Jones",
+     "rounds": "2/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Brandon Miller + Pascal Siakam",
+     "rounds": "2/2",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Pascal Siakam + Tre Jones",
+     "rounds": "2/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Desmond Bane + Jabari Smith Jr.",
+     "rounds": "4/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Brayden Burries + Jabari Smith Jr.",
+     "rounds": "5/6",
+     "share": 11.1,
+     "lift": 4.67
+    }
+   ],
+   "cores": [
+    {
+     "core": "Trae Young + Alperen Sengun + Coby White",
+     "share": 5.6
+    },
+    {
+     "core": "Amen Thompson + Tyrese Maxey + Isaiah Hartenstein",
+     "share": 5.6
+    },
+    {
+     "core": "VJ Edgecombe + Naz Reid + Franz Wagner",
+     "share": 5.6
+    },
+    {
+     "core": "Jalen Smith + AJ Dybantsa + Shai Gilgeous-Alexander",
+     "share": 5.6
+    },
+    {
+     "core": "Kyshawn George + Brandon Miller + Pascal Siakam",
+     "share": 5.6
+    },
+    {
+     "core": "Desmond Bane + Kevin Durant + Julius Randle",
+     "share": 5.6
+    },
+    {
+     "core": "Kevin Durant + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 5.6
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + Naz Reid",
+     "share": 5.6
+    },
+    {
+     "core": "Kyshawn George + AJ Dybantsa + Franz Wagner",
+     "share": 5.6
+    },
+    {
+     "core": "Ajay Mitchell + Amen Thompson + Brandon Miller",
+     "share": 5.6
+    },
+    {
+     "core": "VJ Edgecombe + Tyrese Maxey + Isaiah Hartenstein",
+     "share": 5.6
+    },
+    {
+     "core": "Matas Buzelis + Desmond Bane + Pascal Siakam",
+     "share": 5.6
+    },
+    {
+     "core": "Julius Randle + Isaiah Hartenstein + Franz Wagner",
+     "share": 5.6
+    },
+    {
+     "core": "Ajay Mitchell + AJ Dybantsa + Naz Reid",
+     "share": 5.6
+    },
+    {
+     "core": "Amen Thompson + Alperen Sengun + Andrew Nembhard",
+     "share": 5.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Brandon Miller (7) + Pascal Siakam (8)",
+      "share": 11.1,
+      "lift": 4.67,
+      "top1": 0,
+      "avg_points": 154.4
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 1,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + Julius Randle (14)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 224.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Kevin Durant (10) + VJ Edgecombe (15)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 198.1
+       }
+      ]
+     },
+     {
+      "anchor": "Franz Wagner",
+      "adp_rank": 2,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Franz Wagner + Naz Reid (13) + VJ Edgecombe (15)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 190.9
+       },
+       {
+        "combo": "Franz Wagner + AJ Dybantsa (11) + Kyshawn George (16)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 206.0
+       },
+       {
+        "combo": "Franz Wagner + Julius Randle (14) + Isaiah Hartenstein (17)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 219.8
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 3,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Trae Young (12) + Naz Reid (13)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 215.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 18,
+    "am_share": 33.3,
+    "by_hour_pt": {
+     "11": 6,
+     "13": 12
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
