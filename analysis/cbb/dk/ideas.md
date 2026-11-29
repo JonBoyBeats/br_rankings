@@ -42,3 +42,4 @@ gate, the sim's calibration and correlation checks.
 ## Night notes
 
 - 2026-11-28 157555: operator ran the fill with min unique 2 and max core 30% on purpose (defaults 3 / 15%); max exposure 60%. fill_prev ran under the same caps, so the fill arm's same-night comparison holds; when grading cap settings, treat this night as off-default. Source blend loaded (GJ 61, RW 34 matched; 40 changed; 5 splits); projection noise k 0.5, plain draw. The caps are recorded in the build's `pick` block.
+- 2026-11-29 157384: operator caps min unique 2, max core 40%, max exposure 60% (off-default; fill_prev under the same caps). Source blend loaded (GJ 88 matched of a 1,315-row file, RW 24 of 78; 73 changed; 2 splits).
