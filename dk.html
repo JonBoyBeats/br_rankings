@@ -120,6 +120,31 @@
   .tag.k-questionable { background: var(--warn); color: #1a1400; }
   .tag.k-doubtful, .tag.d { background: var(--bad); color: #1a0500; opacity: .8; }
   .row button.deepin { height: 18px; padding: 0 6px; font-size: 10.5px; margin-left: 4px; }
+  /* the quick lineup builder (2026-11-29): one hand-built lineup beside the Fill tab's players */
+  .qbrow.qbon { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .qbmain { min-width: 0; }
+  #qb { position: sticky; top: calc(var(--nbtop, 300px) - 30px); max-height: calc(100vh - var(--nbtop, 300px) + 20px); overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; background: var(--surface); }
+  #qb h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+  #qb .qbs { display: grid; grid-template-columns: 36px minmax(0, 1fr) 40px 30px 18px; gap: 4px; align-items: center; padding: 2px 3px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; min-height: 24px; }
+  #qb .qbs:hover { background: color-mix(in srgb, var(--live) 8%, transparent); }
+  #qb .qbs.sel { border-color: var(--live); }
+  #qb .qbs .pos { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  #qb .qbs .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #qb .qbs .nm.qbe { color: var(--muted); font-style: italic; }
+  #qb .qbs .m { font-family: var(--mono); font-size: 11.5px; text-align: right; }
+  #qb .qbs button.qbx { height: 18px; width: 18px; padding: 0; font-size: 12px; line-height: 1; }
+  #qb .qbfoot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; }
+  #qb .qbfoot .over { color: var(--bad); font-weight: 700; }
+  #qb .qbwarn { color: var(--warn); font-size: 11.5px; margin-top: 3px; }
+  #qb .qbacts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; align-items: center; }
+  #qb .qbacts button, #qb .qbacts select { height: 26px; font-size: 12px; padding: 0 8px; }
+  #qb .qbacts select { max-width: 100%; }
+  #qb .qbmsg { font-size: 11.5px; margin-top: 4px; }
+  #qb .qbmsg.bad { color: var(--bad); }
+  #players .row button.qbadd { height: 18px; width: 18px; padding: 0; font-size: 12px; line-height: 1; margin-right: 3px; flex: none; }
+  #players .row.qbin { background: color-mix(in srgb, var(--live) 14%, transparent); }
+  #players .row.qbno { opacity: .45; }
+  @media (max-width: 900px) { .qbrow.qbon { grid-template-columns: minmax(0, 1fr); } #qb { position: static; max-height: none; } }
   /* the builder, one screen (#nb) */
   #nbBar { position: sticky; top: 0; z-index: 20; background: var(--bg, var(--surface)); border-bottom: 1px solid var(--line); padding: 6px 0; }
   #nbBar .nbrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -405,7 +430,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token).</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest.</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -569,7 +594,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <div id="nbStatusSlot"></div>
     <div id="nbFilters"></div><div class="nbscroll" id="nbList"><div class="note" style="padding:8px">Cut the bank, then Fill all contests or pick a contest above.</div></div>
     <div class="opts" style="padding:0 0 4px" id="nbRTabs"><button type="button" data-rt="p" aria-pressed="true">Players</button><button type="button" data-rt="pair" aria-pressed="false">Pairs</button><button type="button" data-rt="core" aria-pressed="false">Cores</button></div>
-    <div id="fillPlayersSlot"></div><div id="fillSideSlot"></div>
+    <div class="qbrow" id="qbRow"><aside id="qb" hidden></aside><div class="qbmain"><div id="fillPlayersSlot"></div><div id="fillSideSlot"></div></div></div>
     <details class="news" id="nbDetails"><summary>Details: contests and entries, the night's players, pairs and cores</summary><div id="nbDetailsBody"></div></details>
   </section>
 
@@ -1221,6 +1246,128 @@ function isQ(r) {
   var notOut = function (x) { return x && !/^\s*O/i.test(String(x)); };
   return r.status !== "Out" && (r.status === "Questionable" || notOut(r.status_dk) || notOut(r.status_file));
 }
+/* The quick lineup builder (2026-11-29, the operator): one lineup by hand, beside the Fill tab's players, as on
+   DraftKings: the eight slots (DKSim.SLOTS: G G G F F F UTIL UTIL), salary used and left under the cap (DKSim.CAP), the
+   room per open slot, the lineup's Proj and own sum. + on a player row puts him in the first open slot he fits (G, then
+   UTIL; F, then UTIL), or in the slot you tapped first. Add to entries banks it (tag "Hand build", the qualifiers'
+   chalk lineups' path) and adds it to the contest through the builder's own hand add: Max exposure, his Max%, the night
+   cap, Min unique and Max core apply, and Add anyway overrides them as in the lineups list. The lineup in progress is
+   kept in this browser for the slate. Nothing else changes: no draw, cut or fill rule. */
+var QB_TAG = "Hand build", QB = { dg: null, slots: [], sel: null, msg: "", bad: false, force: null };
+function qbSlots() {
+  var dg = slate ? String(slate.draft_group_id) : null;
+  if (QB.dg !== dg) {
+    QB.dg = dg; QB.sel = null; QB.msg = ""; QB.force = null;
+    var v = null; try { v = JSON.parse(localStorage.getItem("dkcbb-qb:" + dg) || "null"); } catch (e) {}
+    QB.slots = SLOTS.map(function (_, i) { return v && v[i] != null && byId(String(v[i])) ? String(v[i]) : null; });
+  }
+  return QB.slots;
+}
+function qbSave() { try { localStorage.setItem("dkcbb-qb:" + QB.dg, JSON.stringify(QB.slots)); } catch (e) {} }
+function qbFits(r, i) { return SLOTS[i] === "G" ? isG(r) : SLOTS[i] === "F" ? isF(r) : true; }
+function qbInfo() {
+  var sl = qbSlots(), has = {}, used = 0, open = [], pr = 0, ow = 0;
+  sl.forEach(function (id, i) { var r = id && byId(id); if (r) { has[id] = 1; used += r.salary; pr += proj(r); ow += own(r); } else open.push(i); });
+  var minSal = rows.reduce(function (m, r) { return r.status === "Out" ? m : Math.min(m, r.salary); }, Infinity);
+  return { slots: sl, has: has, used: used, left: DKSim.CAP - used, open: open.length, openSlots: open, proj: pr, own: ow, minSal: isFinite(minSal) ? minSal : 0 };
+}
+// he still fits: an open slot he can play and his salary leaves the cheapest player's for each other open slot
+function qbFitsAny(r, x) {
+  x = x || qbInfo();
+  return r.status !== "Out" && x.openSlots.some(function (i) { return qbFits(r, i); }) && r.salary <= x.left - (x.open - 1) * x.minSal;
+}
+function qbAdd(id) {
+  var r = byId(id), sl = qbSlots(); if (!r) return;
+  QB.force = null; QB.bad = false;
+  if (sl.indexOf(id) >= 0) { QB.msg = r.name + " is in the lineup already."; QB.bad = true; qbRender(); return; }
+  var at = -1;
+  if (QB.sel != null) {
+    if (!qbFits(r, QB.sel)) { QB.msg = r.name + " (" + (r.position || "?") + ") can't play " + SLOTS[QB.sel] + "."; QB.bad = true; qbRender(); return; }
+    at = QB.sel;
+  } else for (var i = 0; i < SLOTS.length; i++) if (!sl[i] && qbFits(r, i)) { at = i; break; }
+  if (at < 0) { QB.msg = "No open slot " + r.name + " fits (" + (r.position || "?") + "): remove one, or tap a slot to replace it."; QB.bad = true; qbRender(); return; }
+  sl[at] = id; QB.sel = null; QB.msg = ""; qbSave(); renderPlayers();
+}
+function qbRemove(i) { qbSlots()[i] = null; QB.sel = null; QB.msg = ""; QB.force = null; qbSave(); renderPlayers(); }
+function qbClear() { QB.slots = SLOTS.map(function () { return null; }); QB.sel = null; QB.msg = ""; QB.force = null; qbSave(); renderPlayers(); }
+// a hand-built lineup into the bank (not the kept pool), keeping the cut: its bank index
+function handToBank(L) {
+  var key = L.ids.slice().sort().join(",");
+  BANK.tagRules[QB_TAG] = BANK.tagRules[QB_TAG] || { hand: true };
+  for (var i = 0; i < BANK.lineups.length; i++) if (BANK.lineups[i].ids.slice().sort().join(",") === key) {
+    if (BANK.tags[i].indexOf(QB_TAG) < 0) { BANK.tags[i].push(QB_TAG); bankSaveState(); }
+    return i;
+  }
+  BANK.lineups.push({ ids: L.ids.slice(), slots: L.slots.slice() }); BANK.tags.push([QB_TAG]);
+  if (CUT) { CUT.bankN = BANK.lineups.length; cutSave(); }
+  bankSaveState();
+  return BANK.lineups.length - 1;
+}
+function qbToEntries(force) {
+  var x = qbInfo(), sel = $("qbContest"), cid = sel && sel.value;
+  QB.force = null; QB.bad = true;
+  if (x.open) { QB.msg = "Fill all eight slots first."; qbRender(); return; }
+  if (x.left < 0) { QB.msg = "Over the cap by " + money(-x.left) + "."; qbRender(); return; }
+  if (!cid) { QB.msg = "Set entries for a contest first (Details: contests and entries)."; qbRender(); return; }
+  var L = { ids: x.slots.slice(), slots: x.slots.slice() }, bi = handToBank(L);
+  if (!BP || BP.review !== cid || !BP.idx || BP.idx.indexOf(bi) < 0) { var y = window.scrollY; review(cid); window.scrollTo(0, y); }
+  var k = BP && BP.idx ? BP.idx.indexOf(bi) : -1, cname = nbShort(BP.contest.name);
+  if (k < 0) { QB.msg = "Not on offer in " + cname + ": the lineup is already in Max contests per lineup (" + maxUses() + ")."; qbRender(); return; }
+  if (BP.b.picked.indexOf(k) >= 0) { QB.msg = "Already in " + cname + "."; qbRender(); return; }
+  if (BP.b.picked.length >= BP.o.n) { QB.msg = cname + " is full (" + BP.o.n + " of " + BP.o.n + "): remove a lineup there first."; qbRender(); return; }
+  var why = force ? [] : bpBlocks(k);
+  if (why.length) { QB.force = cid; QB.msg = "Held by a cap: " + why.join("; ") + "."; qbRender(); return; }
+  bpAdd(k, true);
+  QB.bad = false; QB.msg = "Added to " + cname + " (" + BP.b.picked.length + " of " + BP.o.n + ")" + (force ? ", past the cap (Add anyway)" : "") + ".";
+  renderPlayers();
+}
+function qbRender() {
+  var box = $("qb"), row = $("qbRow"); if (!box) return;
+  var on = fillMode() && NB.rt === "p" && rows.length > 0;
+  box.hidden = !on; row.classList.toggle("qbon", on);
+  if (!on) return;
+  var x = qbInfo(), warn = [];
+  x.slots.forEach(function (id) { var r = id && byId(id); if (!r) return;
+    if (r.status === "Out") warn.push(r.name + " is OUT");
+    else if (poolOut(r)) warn.push(r.name + " is X'd (left out of your pool)"); });
+  if (x.left < 0) warn.unshift("Over the cap by " + money(-x.left));
+  var cs = nbContests(), cur = BP && BP.review, keep = $("qbContest") && $("qbContest").value;
+  var pick = cs.some(function (c) { return String(c.c.id) === keep; }) ? keep : cur;
+  box.innerHTML = "<h3>Quick lineup</h3>" + SLOTS.map(function (s, i) {
+      var r = x.slots[i] && byId(x.slots[i]);
+      return '<div class="qbs' + (QB.sel === i ? " sel" : "") + '" data-i="' + i + '" title="' + (r ? esc(r.name + " · " + r.team + " · " + (r.position || "")) + " · tap to choose this slot for the next +" : "Tap: the next + goes here") + '">' +
+        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + " <span class=\"mut\">" + esc(r.team || "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
+        '<button type="button" class="qbx" data-i="' + i + '" title="Remove">×</button>' : '<span class="nm qbe">' + (QB.sel === i ? "next + goes here" : "empty") + "</span><span></span><span></span><span></span>") + "</div>";
+    }).join("") +
+    '<div class="qbfoot">Salary ' + money(x.used) + " / " + money(DKSim.CAP) + '<br><span class="' + (x.left < 0 ? "over" : "") + '">Left ' + (x.left < 0 ? "−" + money(-x.left) : money(x.left)) + "</span>" +
+    (x.open && x.left >= 0 ? " · " + money(Math.floor(x.left / x.open)) + " a slot (" + x.open + " open)" : x.open ? " · " + x.open + " open" : "") +
+    "<br>Proj " + x.proj.toFixed(1) + (fieldOf() ? " · Own " + Math.round(x.own) + "%" : "") + "</div>" +
+    (warn.length ? '<div class="qbwarn">' + warn.map(esc).join("<br>") + "</div>" : "") +
+    '<div class="qbacts">' + (cs.length ? '<select id="qbContest" aria-label="Contest to add to">' + cs.map(function (c) { var id = String(c.c.id);
+        return '<option value="' + id + '"' + (id === pick ? " selected" : "") + ">" + esc(nbShort(c.c.name)) + " " + (PF[id] || []).length + "/" + c.n + "</option>"; }).join("") + "</select>" : "") +
+      '<button type="button" id="qbAddE" class="primary"' + (x.open || x.left < 0 || !cs.length ? " disabled" : "") + ' title="Bank this lineup (tag Hand build) and add it to the contest: its caps apply, as for a hand add">Add to entries</button>' +
+      (QB.force ? '<button type="button" id="qbForce" title="Past the cap, as Add anyway in the lineups list">Add anyway</button>' : "") +
+      '<button type="button" id="qbCopy"' + (x.open ? " disabled" : "") + ' title="The eight DraftKings IDs in slot order (G G G F F F UTIL UTIL), for DraftKings\' upload">Copy IDs</button>' +
+      '<button type="button" id="qbClear"' + (x.open === SLOTS.length ? " disabled" : "") + ">Clear</button></div>" +
+    (QB.msg ? '<div class="qbmsg' + (QB.bad ? " bad" : "") + '">' + esc(QB.msg) + "</div>" : "");
+}
+$("qb").addEventListener("click", function (e) {
+  var t = e.target;
+  if (t.closest(".qbx")) { qbRemove(+t.closest(".qbx").dataset.i); return; }
+  if (t.closest("#qbClear")) { qbClear(); return; }
+  if (t.closest("#qbAddE")) { qbToEntries(false); return; }
+  if (t.closest("#qbForce")) { qbToEntries(true); return; }
+  if (t.closest("#qbCopy")) {
+    var ids = qbSlots().join(",");
+    QB.bad = false; QB.msg = "Copied: " + ids;
+    try { navigator.clipboard.writeText(ids).catch(function () {}); } catch (x) {}
+    qbRender(); return;
+  }
+  if (t.closest("select")) return;
+  var s = t.closest(".qbs"); if (!s) return;
+  var i = +s.dataset.i; QB.sel = QB.sel === i ? null : i; QB.msg = ""; qbRender();
+});
+$("qb").addEventListener("change", function (e) { if (e.target.id === "qbContest") { QB.force = null; QB.msg = ""; } });
 function renderPlayers() {
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -1248,6 +1395,7 @@ function renderPlayers() {
     try { $("players").innerHTML = playerTable(sortList(list), true, null); } finally { view.sort = s0; view.dir = d0; PT_CUT = false; }
     cutGrid();
   } else $("players").innerHTML = playerTable(sortList(list), true, fs);
+  qbRender();
   renderTeamPanel();
 }
 var ckSort = {};
@@ -1391,7 +1539,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
     '<span class="r col-max" title="In at most this % of each draw\'s lineups, and of a contest\'s set when the builder auto-fills (a baseline: listed in the rules\' Baseline block)">Max%</span></div>');
-  var bshare = bankShare();
+  var bshare = bankShare(), qbi = fs ? qbInfo() : null;
   var body = list.map(function (r) {
     var nw = newsOf(r.id);
     // the tags (2026-11-20 layout): Q / D / OUT / new kept beside the name; the rest may truncate, each still in the hover
@@ -1430,6 +1578,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     var edited = state.proj[r.id] != null, sc = scanRowOf(r.id);
     var cls = "row" + (state.lock[r.id] ? " locked" : "") + (state.excl[r.id] || r.deepOut ? " excluded" : "") + (r.status === "Out" ? " out" : ""), ck = ckm && ckm[r.id];
     if (ck && ck.level) cls += " ck" + ck.level;
+    if (qbi) { if (qbi.has[r.id]) cls += " qbin"; else if (qbi.open && !qbFitsAny(r, qbi)) cls += " qbno"; }
     // C1: the bank against the scan's floor / cap for him (bankGap): a marker after his Read
     var gap = sc && BANK && BANK.lineups && BANK.lineups.length && r.status !== "Out" ? bankGap(r, bshare[r.id] || 0, sc) : null, gapTip = "";
     return '<div class="' + cls + '" data-id="' + esc(r.id) + '"' + (gapTip ? ' title="' + esc(gapTip) + '"' : "") + ">" +
@@ -1437,7 +1586,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
         (r.poolWhy ? " (" + r.poolWhy + ")" : r.punt ? " (projected under " + PUNT_MIN + " minutes)" : " (deep bench)")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>' +
       (r.status !== "Out" ? '<button type="button" class="setadd" title="Add him to the rule editor\'s players (template 5: at least N from these players)">+set</button>' : "") + act + "</span>" +
-      '<span class="who"><div class="name">' + (ck ? ckBadge(ck) : "") + '<span class="nm' + (fs && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (fs ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
+      '<span class="who"><div class="name">' + (fs && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (fs && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (fs ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
@@ -2906,6 +3055,8 @@ function review(cid) {
   var other = {};                       // lineups already in Max contests per lineup other contests aren't on offer here
   Object.keys(PF).forEach(function (k) { if (k !== cid) PF[k].forEach(function (bi) { other[bi] = (other[bi] || 0) + 1; }); });
   var mu = maxUses(), idx = finalIdx().filter(function (bi) { return (other[bi] || 0) < mu; });
+  var inIdx = {}; idx.forEach(function (bi) { inIdx[bi] = 1; });        // a lineup from the quick builder (tag "Hand build") is on offer too
+  (BANK && BANK.tags || []).forEach(function (t, bi) { if (t.indexOf(QB_TAG) >= 0 && !inIdx[bi] && (other[bi] || 0) < mu) idx.push(bi); });
   var pos = {}; idx.forEach(function (bi, k) { pos[bi] = k; });
   var o = pickRules(Math.min(entriesN()[cid] || 1, c.max_per_user || 1));
   bpLoad(idx.map(function (i) { return BANK.lineups[i]; }), c, o, +$("nSims").value || 3000,
@@ -3377,7 +3528,7 @@ function nbRender() {
     (tA ? "<br><span>" + topTenthText(tA) + "</span>" : "") +
     (C ? '<br><span id="nbOwnPos"><b>Own position:</b> ' + clumpText(C) + (pa ? "; picks at the field's " + ordinal(pa.pct) + " percentile (" + Math.round(pa.mean) + "%)" : "; no picks yet") + "</span>" : "");
   nbListRender();
-  if (NB.rt === "p") renderPlayers(); else bpSideRender();
+  if (NB.rt === "p") renderPlayers(); else { bpSideRender(); qbRender(); }
   nbFit();
 }
 function nbListRender() {
@@ -5834,6 +5985,8 @@ function rowClick(e) {
     if (!f[x]) f[x] = "with"; else if (f[x] === "with") f[x] = "without"; else delete f[x];
     bpRender(); return;
   }
+  var qa = e.target.closest(".qbadd");
+  if (qa) { qbAdd(qa.closest(".row").dataset.id); return; }
   var zb = e.target.closest(".zback, .tag.zero.off");
   if (zb) { zeroToggle(zb.dataset.id); return; }
   var sa = e.target.closest(".setadd");
