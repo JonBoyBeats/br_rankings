@@ -161,6 +161,10 @@ async function open(ctx) {
              cutN: CUT.bankN === BANK.lineups.length, msg: $("qb").querySelector(".qbmsg").textContent, review: BP.review };
   });
   check("Add to entries: the lineup in the contest's portfolio, tagged Hand build, the cut kept in step", add.n1 === add.n0 + 1 && add.inPF && add.tagged && add.cutN && add.review === add.cid && /^Added to/.test(add.msg), JSON.stringify(add));
+  const hand = await pg.evaluate(cid => { const d = buildDoc(), h = (d.hand_entries || {})[cid];
+    const bi = BANK.lineups.findIndex(x => x.ids.slice().sort().join() === QB.slots.slice().sort().join());
+    return { ok: !!h && h.source === "hand" && h.idx.includes(bi) && (d.portfolios[cid] || []).includes(bi), msg: $("qb").querySelector(".qbmsg").textContent }; }, add.cid);
+  check("the build records it as a hand build (hand_entries, source hand) and says to re-save", hand.ok && /Save build again|re-saves/.test(hand.msg), JSON.stringify(hand));
   const again = await pg.evaluate(() => { $("qbAddE").click(); return $("qb").querySelector(".qbmsg").textContent; });
   check("the same lineup twice in a contest is refused", /Already in/.test(again), again);
   // a cap holds it: Max exposure, as a hand add; Add anyway overrides

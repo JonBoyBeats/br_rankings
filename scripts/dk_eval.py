@@ -492,6 +492,14 @@ def nightly(a):
         # from the same final pool, saved by Save build as fill_prev; the entries are the new fill
         for b in [b for b in banks if (b.get("fill_prev") or {}).get(cid)][-1:]:
             grade("fill_prev", [lineup(b["pool"][i]) for i in b["fill_prev"][cid]], b["pool"], "the bank's")
+        # Quick lineup hand builds (2026-11-29): graded apart (hand_entries), and the page's own pick without them
+        # (page_pick), so the fill arm compares the page's pick with fill_prev, not hand builds
+        for b in [b for b in banks if ((b.get("hand_entries") or {}).get(cid) or {}).get("idx")][-1:]:
+            h = set(b["hand_entries"][cid]["idx"])
+            grade("hand_entries", [lineup(b["pool"][i]) for i in sorted(h)], b["pool"], "the bank's")
+            pp = [i for i in ((b.get("portfolios") or {}).get(cid) or []) if i not in h]
+            if pp:
+                grade("page_pick", [lineup(b["pool"][i]) for i in pp], b["pool"], "the bank's")
         mine = [e for e in entries if e["name"].lower().startswith(USER)]
         if mine:
             grade("mine", [(e["rank"] <= top10, e["rank"] <= paid, pay.get(e["rank"], 0), e["points"]) for e in mine],

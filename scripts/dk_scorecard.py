@@ -813,14 +813,14 @@ def fill_type_lines(evals=None, gate=None, standings_in=None):
     evals = E.read(E.EVAL) if evals is None else evals
     by = defaultdict(lambda: defaultdict(dict))            # type -> slate -> who -> [dollars, fees]
     for r in evals:
-        if r.get("who") not in ("mine", "fill_prev") or r["date"] < P1_FROM or num(r.get("fees")) is None:
+        if r.get("who") not in ("mine", "fill_prev", "page_pick") or r["date"] < P1_FROM or num(r.get("fees")) is None:
             continue
         t = CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0)))
         if t not in ("flagship", "main", "qualifier"):
             continue
         k = "%s_%s" % (r["date"], r["draft_group"])
         c = by[t][k].setdefault(r["contest_id"], {})
-        c[r["who"]] = (num(r.get("dollars_back")) or 0.0, num(r["fees"]))
+        c[r["who"]] = (num(r.get("dollars_back")) or 0.0, num(r["fees"]), num(r.get("lineups")) or 0)
     out = ["## Fill by contest type (proposal 1, from %s)" % P1_FROM, "",
            "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); "
            "PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. "
@@ -828,9 +828,12 @@ def fill_type_lines(evals=None, gate=None, standings_in=None):
     for t, tier in (("flagship", "PROVEN"), ("main", "PROVISIONAL"), ("qualifier", "PROVISIONAL")):
         d = []
         for k, cs in sorted(by[t].items()):
-            both = [c for c in cs.values() if "mine" in c and "fill_prev" in c]
+            # the page's pick: page_pick when the contest had Quick lineup hand builds (graded apart), else the entries
+            both = [c for c in cs.values() if ("page_pick" in c or "mine" in c) and "fill_prev" in c]
             if both:
-                d.append(sum(c["mine"][0] - c["fill_prev"][0] for c in both))
+                # page_pick has fewer lineups than fill_prev (the hand builds left out): PREVIOUS scaled to its count
+                d.append(sum(c["page_pick"][0] - c["fill_prev"][0] * (c["page_pick"][2] / c["fill_prev"][2] if c["fill_prev"][2] else 1)
+                             if "page_pick" in c else c["mine"][0] - c["fill_prev"][0] for c in both))
         m, se, n = agg(d)
         line = "- %s (%s): %s, ahead %d" % (t, tier, f_ms(m, se, n, fmt="%.2f", signed=True), sum(1 for x in d if x > 0))
         if t == "main":

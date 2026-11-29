@@ -1362,6 +1362,14 @@ function handToBank(L) {
   bankSaveState();
   return BANK.lineups.length - 1;
 }
+function handEntries() {
+  var o = {};
+  Object.keys(PF || {}).forEach(function (cid) {
+    var h = (PF[cid] || []).filter(function (i) { return BANK.tags[i] && BANK.tags[i].indexOf(QB_TAG) >= 0; });
+    if (h.length) o[cid] = { source: "hand", idx: h };
+  });
+  return o;
+}
 function qbToEntries(force) {
   var x = qbInfo(), sel = $("qbContest"), cid = sel && sel.value;
   QB.force = null; QB.bad = true;
@@ -1377,7 +1385,10 @@ function qbToEntries(force) {
   var why = force ? [] : bpBlocks(k);
   if (why.length) { QB.force = cid; QB.msg = "Held by a cap: " + why.join("; ") + "."; qbRender(); return; }
   bpAdd(k, true);
-  QB.bad = false; QB.msg = "Added to " + cname + " (" + BP.b.picked.length + " of " + BP.o.n + ")" + (force ? ", past the cap (Add anyway)" : "") + ".";
+  QB.bad = false; QB.msg = "Added to " + cname + " (" + BP.b.picked.length + " of " + BP.o.n + ")" + (force ? ", past the cap (Add anyway)" : "") + "." +
+    // the build re-saves with it (marked hand), so a lineup built after Save build still reaches the grading
+    (syncCfg().token ? " The build re-saves with it (sync)." : " Save build again to include it in the build.");
+  if (typeof syncBuild === "function") syncBuild(0);
   renderPlayers();
 }
 function qbRender() {
@@ -3189,7 +3200,10 @@ function buildDoc() {
               variant_of: BANK.lineups.reduce(function (o, L, i) { if (L.parent != null) o[i] = L.parent; return o; }, {}),
               slots: BANK.lineups.map(function (L) { return L.slots; }), cut_state: CUT && CUT.keep ? CUT : null, entries_n: entriesN(),
               // the source blend (2026-11-28): whether it was on and how many matched; never a per-player value (paid sources, public build)
-              blend: blendSummary() };
+              blend: blendSummary(),
+              // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
+              // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
+              hand_entries: handEntries() };
   return doc;
 }
 
