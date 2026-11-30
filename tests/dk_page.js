@@ -745,6 +745,16 @@ function audit(name, L, o) {
   });
   check("game view: the header, a toggle for the two teams and one team's card with its Scan block (– and a Scan the slate link before a scan); each team's players in its own list, by boxes met then projection by default; both chips pressed",
         gv.head && gv.blank && gv.lists === 1 && gv.split && JSON.stringify(gv.tabs) === JSON.stringify(gv.want) && JSON.stringify(gv.teams) === JSON.stringify(gv.want) && gv.sorted && gv.heads >= 13 && JSON.stringify(gv.pressed) === JSON.stringify(gv.want), JSON.stringify(gv));
+  const gvMin = await pg.evaluate(() => {      // 2026-11-30: the game view shows Min (the main list's source hover) in place of MPG
+    const vis = el => el && getComputedStyle(el).display !== "none";
+    const row = document.querySelector("#teamPanel .plist .row"), head = document.querySelector("#teamPanel .plist .head");
+    const m = row && row.querySelector(".col-min"), g = row && row.querySelector(".col-mpg"), p = row && row.querySelector("input.proj");
+    const r = row && byId(row.dataset.id);
+    return { minShown: vis(m), mpgHidden: !vis(g), headMin: vis(head.querySelector(".col-min")), headMpg: !vis(head.querySelector(".col-mpg")),
+             sameTip: !!m && !!r && m.title === minTip(r) && /Ours/.test(m.title), projTip: !!p && !!r && p.parentNode.title === projTip(r) };
+  });
+  check("game view: Min with the main list's hover (ours / sources / MPG / last 5) in place of MPG; Proj carries the same hover",
+        gvMin.minShown && gvMin.mpgHidden && gvMin.headMin && gvMin.headMpg && gvMin.sameTip && gvMin.projTip, JSON.stringify(gvMin));
   const gs2 = await pg.evaluate(() => {
     const t = view.panel, o = oppOf(t);
     document.querySelector('#teamBar button[data-team="' + o + '"]').click();
