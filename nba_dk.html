@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DK Battle Royale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080b11; --surface: #12151c; --surface-2: #161a22;
+    --ink: #ffffff; --ink-2: #c3c2b7; --muted: #8b94a4;
+    --line: #1c212c; --line-strong: #2a3140;
+    --accent: #ffffff; --bad: #e66767; --bad-bg: #3a1618; --warn: #e0b341; --ours: #d95926;
+    --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .shell { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+  h1 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; margin: 16px 0 2px; }
+  .lede { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  section.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+  section.card h2 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .def { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .files { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .files { grid-template-columns: 1fr; } }
+  .file { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+  .file label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+  .file input { font-size: 12.5px; color: var(--ink-2); max-width: 100%; }
+  .file .st { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .settings { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .settings input { width: 58px; font: 500 13px var(--mono); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 6px; }
+  button { font-family: var(--sans); font-size: 13px; font-weight: 500; border-radius: 7px; border: 1px solid var(--line-strong);
+           background: var(--surface-2); color: var(--ink); padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+  .tile .label { font-size: 12px; color: var(--muted); }
+  .tile .value { font-size: 21px; font-weight: 600; margin-top: 2px; font-family: var(--mono); }
+  .tile .vs { font-size: 12px; color: var(--ink-2); }
+  .posnote { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+  .alert { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+  .alert h2 { color: var(--bad); font-size: 15px; margin: 0 0 4px; }
+  .alert ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 10px; }
+  .actions .done { font-size: 12.5px; color: var(--muted); }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th { font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+  th.l, td.l { text-align: left; }
+  td.name { font-family: var(--sans); font-size: 14px; font-weight: 500; }
+  td.vorp { font-weight: 600; }
+  td.neg { color: var(--muted); }
+  tr.tierhead td { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 12px; border-bottom: 1px solid var(--line-strong); text-align: left; }
+  .tag { font-family: var(--sans); font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 5px; }
+  .tag.out { background: var(--bad); color: #fff; }
+  .tag.q { background: #3a3013; color: var(--warn); }
+  .tag.ours { background: #3a2013; color: var(--ours); }
+  tr.flag td { background: var(--bad-bg); }
+  .muted { color: var(--muted); }
+  .method { font-size: 12.5px; color: var(--ink-2); }
+  .method li { margin: 3px 0; }
+  .empty { font-size: 13px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 12px; }
+</style>
+</head>
+<body>
+<nav id="sitenav" data-sport="nba" data-page="dkbr"></nav><script src="sitenav.js"></script>
+<div class="shell">
+  <h1>DraftKings Battle Royale</h1>
+  <p class="lede">A ranking to copy into DK by hand: pods of 6, best ball with one spare (2 G, 2 F/C, 2 Util, 1 bench). Its own data, never mixed with the Underdog board.</p>
+
+  <section class="card">
+    <h2>Tonight's files</h2>
+    <p class="def">Both stay in this browser only. DK's pre-draft rankings CSV sets the players, IDs and positions; ETR's full-day projections (DK Proj, DK Ceiling, DK ID) lead the ranking.</p>
+    <div class="files">
+      <div class="file"><label for="fDk">DK pre-draft rankings CSV</label><input type="file" id="fDk" accept=".csv,text/csv"><div class="st" id="stDk">none loaded</div></div>
+      <div class="file"><label for="fEtr">ETR full-day projections CSV</label><input type="file" id="fEtr" accept=".csv,text/csv"><div class="st" id="stEtr">none loaded</div></div>
+    </div>
+    <div class="settings">
+      <label>Ceiling weight <input type="number" id="wCeil" min="0" max="100" step="5" value="25">%</label>
+      <label>Drafters per pod <input type="number" id="teams" min="2" max="12" step="1" value="6"></label>
+      <span class="muted" id="stModel"></span>
+    </div>
+  </section>
+
+  <div id="board"><div class="empty" style="margin-top:14px">Load DK's pre-draft rankings CSV to build the board.</div></div>
+
+  <section class="card">
+    <h2>How it ranks (set 11/30, before any results)</h2>
+    <ul class="method">
+      <li><b>Value</b> = 75% projection + 25% ceiling by default (the setting above). ETR's DK numbers lead; a team ETR's file doesn't cover falls back to our own model rescored to DK scoring (tagged <span class="tag ours">ours</span>, approximate: it has no threes or double-double bonus).</li>
+      <li><b>VORP</b> = value minus the replacement level at his position: the best G or F/C still left after a pod drafts, averaged over 400 simulated pods. Half the other drafters take DK's default order (what auto-draft uses), half our value order, each with noise, and every team fills 2 G and 2 F/C.</li>
+      <li><b>Tiers</b> break at a 2-point drop in VORP, or after 8 players.</li>
+      <li><b>OUT</b>: ETR at 0, missing from ETR's file, or tagged out. Ones DK ranks in its top 60 get the red flag: auto-drafters will take them.</li>
+      <li>After each slate this order gets graded against DK ADP and against plain projection order, on the standings you export.</li>
+    </ul>
+  </section>
+</div>
+<script src="dkbr.js"></script>
+<script>
+(function () {
+  var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
+  var KEY = { dk: "dkbr:dk", etr: "dkbr:etr", w: "dkbr:w", teams: "dkbr:teams" };
+  var store = {
+    get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window or full: the board still works for this visit */ } }
+  };
+  var files = { dk: store.get(KEY.dk), etr: store.get(KEY.etr) }, morning = null, sit = null, lastBoard = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var f1 = function (x) { return x == null ? "" : x.toFixed(1); };
+  var when = function (iso) { try { return new Date(iso).toLocaleString([], { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+
+  var w0 = store.get(KEY.w), t0 = store.get(KEY.teams);
+  if (w0 != null) $("wCeil").value = w0;
+  if (t0 != null) $("teams").value = t0;
+
+  function fileStatus() {
+    $("stDk").textContent = files.dk ? files.dk.name + " · " + DKBR.parseCSV(files.dk.text).length + " players · " + when(files.dk.at) : "none loaded";
+    $("stEtr").textContent = files.etr ? files.etr.name + " · " + DKBR.parseCSV(files.etr.text).length + " rows · " + when(files.etr.at) : "none loaded";
+  }
+  function onFile(input, which) {
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { files[which] = { name: f.name, text: String(r.result), at: new Date().toISOString() }; store.set(KEY[which], files[which]); fileStatus(); build(); };
+      r.readAsText(f);
+    });
+  }
+  onFile($("fDk"), "dk"); onFile($("fEtr"), "etr");
+  ["wCeil", "teams"].forEach(function (id) { $(id).addEventListener("change", function () { store.set(KEY[id === "wCeil" ? "w" : "teams"], +$(id).value); build(); }); });
+
+  function statusCell(p) {
+    if (p.out) {
+      var why = p.status === "O" ? (p.statusWhy || "out") : p.note ? p.note : "ETR 0";
+      return '<span class="tag out">OUT</span> <span class="muted">' + esc(why) + "</span>";
+    }
+    var s = "";
+    if (p.status && p.status !== "O") s += '<span class="tag q" title="' + esc(p.statusWhy || "") + '">' + esc(p.status === "D" ? "Doubtful" : p.status.charAt(0)) +
+      (p.sitP != null ? " " + Math.round(p.sitP * 100) + "%" : "") + "</span> ";
+    if (p.src === "ours") s += '<span class="tag ours" title="Our model rescored to DK: ETR\'s file has no projection for his team">ours</span>';
+    return s;
+  }
+
+  function build() {
+    fileStatus();
+    if (!files.dk) return;
+    var dk = DKBR.parseCSV(files.dk.text), etr = files.etr ? DKBR.parseCSV(files.etr.text) : [];
+    var pool = DKBR.buildPool(dk, etr, morning, sit);
+    var w = Math.min(100, Math.max(0, +$("wCeil").value || 0)) / 100, teams = Math.min(12, Math.max(2, Math.round(+$("teams").value || 6)));
+    var b = DKBR.rank(pool, { ceilWeight: w, teams: teams });
+    lastBoard = b;
+    var nOurs = b.live.filter(function (p) { return p.src === "ours"; }).length;
+    var oursTeams = {}; b.live.forEach(function (p) { if (p.src === "ours") oursTeams[p.team] = 1; });
+    var h = [];
+
+    h.push('<section class="card"><h2>Tonight</h2><div class="tiles">' +
+      '<div class="tile"><div class="label">Replacement G</div><div class="value">' + f1(b.repl.G) + '</div><div class="vs">' + f1(b.repl.drafted.G) + " G drafted a pod</div></div>" +
+      '<div class="tile"><div class="label">Replacement F/C</div><div class="value">' + f1(b.repl.FC) + '</div><div class="vs">' + f1(b.repl.drafted.FC) + " F/C drafted a pod</div></div>" +
+      '<div class="tile"><div class="label">Ranked</div><div class="value">' + b.live.length + '</div><div class="vs">' + b.out.length + " out or not projected</div></div>" +
+      '<div class="tile"><div class="label">Projections</div><div class="value">' + (files.etr ? "ETR" : "none") + '</div><div class="vs">' +
+        (nOurs ? nOurs + " from ours (" + Object.keys(oursTeams).join(", ") + ")" : files.etr ? "every team covered" : "load ETR's file") + "</div></div></div>" +
+      '<p class="posnote">' + (b.samePos
+        ? "<b>Position barely matters tonight.</b> The replacement G and F/C are within " + DKBR.CONST.SAME_POS + " points, so the VORP order is close to the value order: the Util slots and the bench absorb the position need."
+        : "<b>Position matters tonight:</b> " + (b.repl.G < b.repl.FC ? "guards" : "F/C") + " run thinner, so they move up the VORP order against plain value.") + "</p></section>");
+
+    var flagged = b.out.filter(function (p) { return p.flag; });
+    if (flagged.length) h.push('<div class="alert"><h2>OUT but DK ranks them high</h2><div class="def" style="color:var(--ink-2)">Auto-drafters on DK\'s default rankings will take these. Keep them at the bottom of yours.</div><ul>' +
+      flagged.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(p.status === "O" ? (p.statusWhy || "out") : p.note || "ETR 0") + "</li>"; }).join("") + "</ul></div>");
+
+    h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button><span class="done" id="done"></span></div>' +
+      '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody>');
+    var tier = 0;
+    b.live.forEach(function (p) {
+      if (p.tier !== tier) { tier = p.tier; h.push('<tr class="tierhead"><td colspan="11">Tier ' + tier + "</td></tr>"); }
+      h.push("<tr><td>" + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos + "</td><td>" + f1(p.proj) + "</td><td>" + f1(p.ceil) +
+        "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) +
+        '</td><td class="l">' + statusCell(p) + "</td></tr>");
+    });
+    h.push('<tr class="tierhead"><td colspan="11">Out or not projected (DK\'s order, at the bottom of the list)</td></tr>');
+    b.out.forEach(function (p) {
+      h.push('<tr class="' + (p.flag ? "flag" : "") + '"><td>' + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos +
+        '</td><td></td><td></td><td></td><td></td><td>' + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
+    });
+    h.push("</tbody></table></div></section>");
+    $("board").innerHTML = h.join("");
+
+    $("bCopy").onclick = function () {
+      var text = b.live.concat(b.out).map(function (p) { return p.rank + ". " + p.name + (p.out ? " (OUT)" : ""); }).join("\n");
+      var ok = function () { $("done").textContent = "Copied " + (b.live.length + b.out.length) + " players"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { $("done").textContent = "Copy failed: select the table instead"; });
+    };
+    $("bCsv").onclick = function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([DKBR.dkCsv(b)], { type: "text/csv" }));
+      a.download = "dk_br_rankings_" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+  }
+
+  // Our model (the fallback for teams ETR misses) and tonight's injury tags; the board builds without them
+  var get = function (f) { return fetch(MIRROR + f, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([get("nba_morning.json"), get("nba_sit.json")]).then(function (x) {
+    morning = x[0]; sit = x[1];
+    $("stModel").textContent = (morning ? "our model loaded" : "our model unavailable") + " · " + (sit ? "injury tags as of " + (sit.as_of_et || "") + " ET" : "no injury tags");
+    build();
+  });
+  build();
+})();
+</script>
+</body>
+</html>

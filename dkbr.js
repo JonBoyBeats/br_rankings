@@ -1,0 +1,164 @@
+/* DraftKings NBA Battle Royale: the ranking behind nba_dk.html. Its own data, nothing shared with the Underdog board.
+   Rules it ranks for (DK, 11/30): pods of 6 snake-drafting 7 players each, best ball with one spare:
+   2 G + 2 F/C + 2 Util + 1 bench (G or F/C). DK classic NBA scoring.
+
+   Pre-registered (2026-11-30), so the after-slate grading tests what was set before the results:
+     value  = (1 - w) x projection + w x ceiling, w = 0.25 (ETR DK Proj and DK Ceiling; a page setting)
+     source = ETR's DK projection; our own model rescored to DK scoring only for a team ETR's file doesn't cover (flagged)
+     VORP   = value - the replacement level at his DK position (G or F/C): the value of the best player at that position
+              left undrafted after a simulated pod, averaged over SIMS pods. In each pod the other drafters are half DK-default
+              drafters (DK's pre-draft order, what auto-draft falls back to) and half value drafters (our value order), each
+              with noise, every team filling at least 2 G and 2 F/C. Seeded, so the same inputs give the same board.
+     tiers  = down the VORP order, a new tier at a drop of TIER_GAP+ points or when a tier reaches TIER_MAX players.
+   Works in the browser (window.DKBR) and in Node (module.exports) for the tests. */
+(function (root) {
+  var SIMS = 400, TEAM_PICKS = 7, MIN_G = 2, MIN_FC = 2, NOISE = 2.5, TIER_GAP = 2.0, TIER_MAX = 8;
+  var FLAG_TOP = 60;            // an OUT player DK ranks inside this gets the loud flag (auto-drafters will take him)
+  var SAME_POS = 1.5;           // replacement levels this close: position barely matters on the slate
+
+  function parseCSV(text) {
+    text = String(text || "").replace(/^﻿/, "");
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(f); f = ""; if (row.some(function (x) { return x !== ""; })) rows.push(row); row = [];
+      } else f += c;
+    }
+    row.push(f); if (row.some(function (x) { return x !== ""; })) rows.push(row);
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim(); });
+    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, j) { if (h) o[h] = (r[j] || "").trim(); }); return o; });
+  }
+
+  function normName(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.'’\-]/g, " ")
+      .replace(/\b(jr|sr|ii|iii|iv)\b/g, "").replace(/\s+/g, " ").trim();
+  }
+  var num = function (x) { var v = parseFloat(x); return isFinite(v) ? v : null; };
+
+  /* Our model's per-minute rates (the mirror's nba_morning.json) rescored to DK: points, 1.25 a rebound, 1.5 an assist,
+     2 a stock (spm is stocks at Underdog's 3 each, so 2/3 of it) and -0.5 a turnover (fpm). It has no threes or
+     double-double bonuses, so it runs a little low: labelled approximate. */
+  function oursDK(m) {
+    if (!m || !m.min) return null;
+    return m.min * ((m.upm || 0) + 1.25 * (m.rpm || 0) + 1.5 * (m.apm || 0) + (2 / 3) * (m.spm || 0) - 0.5 * (m.fpm || 0));
+  }
+
+  /* One row per player in DK's pre-draft file, in DK's order (dkRank). */
+  function buildPool(dkRows, etrRows, morning, sit) {
+    var etr = {}, etrTeams = {};
+    (etrRows || []).forEach(function (r) {
+      var id = r["DK ID"]; if (!id) return;
+      if (r.Scenario && r.Scenario !== "Default" && etr[id]) return;      // the default scenario wins
+      etr[id] = r; if (r.Team) etrTeams[r.Team] = 1;
+    });
+    var ours = {};
+    ((morning && morning.players) || []).forEach(function (m) { ours[normName(m.name) + "|" + m.team] = m; ours[normName(m.name)] = ours[normName(m.name)] || m; });
+    var sitP = (sit && sit.players) || {};
+    var pool = (dkRows || []).filter(function (r) { return r.ID && r.Name; }).map(function (r, i) {
+      var p = { id: r.ID, name: r.Name, team: r.Team, pos: r.Position === "G" ? "G" : "F/C", dkRank: i + 1,
+                adp: num(r.ADP), proj: 0, ceil: 0, src: "", status: "", note: "" };
+      var e = etr[r.ID];
+      if (e) { p.proj = num(e["DK Proj"]) || 0; p.ceil = num(e["DK Ceiling"]) || p.proj; p.src = "ETR"; }
+      else if (etrTeams[r.Team]) { p.src = "ETR"; p.note = "not in ETR's file"; }
+      else {
+        var m = ours[normName(r.Name) + "|" + r.Team] || ours[normName(r.Name)], v = oursDK(m);
+        if (v != null) { p.proj = v; p.src = "ours"; } else { p.src = "none"; p.note = "no projection"; }
+      }
+      var s = sitP[normName(r.Name)];
+      if (s && s.situation && s.situation !== "none") { p.status = s.situation; p.statusWhy = s.reason || ""; p.sitP = s.p; }
+      p.out = p.proj <= 0 || p.status === "O";
+      return p;
+    });
+    // our fallback has no ceiling: give it the slate's typical ETR ceiling-to-projection ratio
+    var ratios = pool.filter(function (p) { return p.src === "ETR" && p.proj >= 15; }).map(function (p) { return p.ceil / p.proj; }).sort(function (a, b) { return a - b; });
+    var ratio = ratios.length ? ratios[ratios.length >> 1] : 1.15;
+    pool.forEach(function (p) { if (p.src === "ours") p.ceil = p.proj * ratio; });
+    return { players: pool, ceilRatio: ratio, etrTeams: Object.keys(etrTeams) };
+  }
+
+  function rng(seed) {   // mulberry32
+    var a = seed >>> 0;
+    return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* Replacement levels by pod simulation. Returns {G, FC, drafted: {G, FC}} averaged over the sims. */
+  function replacement(players, teams, sims, seed) {
+    teams = teams || 6; sims = sims || SIMS;
+    var r = rng(seed == null ? 20261130 : seed);
+    var byVal = players.slice().sort(function (a, b) { return b.value - a.value; });
+    var valRank = {}; byVal.forEach(function (p, i) { valRank[p.id] = p.out ? players.length + i : i + 1; });
+    var sum = { G: 0, FC: 0, dG: 0, dFC: 0 };
+    for (var s = 0; s < sims; s++) {
+      var keys = [];
+      for (var t = 0; t < teams; t++) {
+        var dkType = r() < 0.5, k = {};
+        players.forEach(function (p) { k[p.id] = (dkType ? p.dkRank : valRank[p.id]) + NOISE * gauss(r); });
+        keys.push(k);
+      }
+      var taken = {}, need = [];
+      for (t = 0; t < teams; t++) need.push({ G: MIN_G, FC: MIN_FC, left: TEAM_PICKS });
+      for (var rd = 0; rd < TEAM_PICKS; rd++) {
+        for (var j = 0; j < teams; j++) {
+          t = rd % 2 ? teams - 1 - j : j;
+          var n = need[t], forced = n.left <= Math.max(n.G, 0) + Math.max(n.FC, 0), best = null, bk = Infinity;
+          for (var i = 0; i < players.length; i++) {
+            var p = players[i]; if (taken[p.id]) continue;
+            var pk = p.pos === "G" ? "G" : "FC";
+            if (forced && n[pk] <= 0) continue;
+            if (keys[t][p.id] < bk) { bk = keys[t][p.id]; best = p; }
+          }
+          if (!best) continue;
+          taken[best.id] = 1; n.left--; n[best.pos === "G" ? "G" : "FC"]--;
+        }
+      }
+      var bestG = 0, bestFC = 0;
+      players.forEach(function (p) {
+        if (taken[p.id]) { if (p.pos === "G") sum.dG++; else sum.dFC++; return; }
+        if (p.out) return;
+        if (p.pos === "G") bestG = Math.max(bestG, p.value); else bestFC = Math.max(bestFC, p.value);
+      });
+      sum.G += bestG; sum.FC += bestFC;
+    }
+    return { G: sum.G / sims, FC: sum.FC / sims, drafted: { G: sum.dG / sims, FC: sum.dFC / sims } };
+  }
+
+  /* The whole board: value, VORP, rank and tier for the players who'll play; the rest after them, flagged. */
+  function rank(pool, opts) {
+    opts = opts || {};
+    var w = opts.ceilWeight == null ? 0.25 : opts.ceilWeight, teams = opts.teams || 6;
+    var players = pool.players.map(function (p) { return Object.assign({}, p, { value: p.out ? 0 : (1 - w) * p.proj + w * p.ceil }); });
+    var repl = replacement(players, teams, opts.sims, opts.seed);
+    players.forEach(function (p) { p.vorp = p.out ? null : p.value - (p.pos === "G" ? repl.G : repl.FC); });
+    var live = players.filter(function (p) { return !p.out; })
+      .sort(function (a, b) { return b.vorp - a.vorp || b.value - a.value || a.dkRank - b.dkRank; });
+    var tier = 1, size = 0;
+    live.forEach(function (p, i) {
+      if (i > 0 && (live[i - 1].vorp - p.vorp >= TIER_GAP || size >= TIER_MAX)) { tier++; size = 0; }
+      p.rank = i + 1; p.tier = tier; size++;
+    });
+    var out = players.filter(function (p) { return p.out; }).sort(function (a, b) { return a.dkRank - b.dkRank; });
+    out.forEach(function (p, i) { p.rank = live.length + i + 1; p.flag = p.dkRank <= FLAG_TOP; });
+    return { live: live, out: out, repl: repl, samePos: Math.abs(repl.G - repl.FC) < SAME_POS, ceilWeight: w, teams: teams };
+  }
+
+  /* DK's upload format: the same columns as their file, rows in our order (the ID sets the order). */
+  function dkCsv(board) {
+    var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    return ["ID,Name,Position,ADP,Team"].concat(board.live.concat(board.out).map(function (p) {
+      return [p.id, p.name, p.pos, p.adp == null ? "" : p.adp, p.team].map(q).join(",");
+    })).join("\n") + "\n";
+  }
+
+  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv,
+              CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, NOISE: NOISE } };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKBR = api;
+})(this);
