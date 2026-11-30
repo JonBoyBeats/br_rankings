@@ -13,6 +13,7 @@ The review starts from the monthly readout (`python3 scripts/dk_eval.py weights`
 the owner's entries against the field's top-10% rate (the 30-slate decision), the random-set percentiles, the
 quadrants on their three targets, the Quality weights (fitted against equal on held-out slates), the projection
 gate, the sim's calibration and correlation checks.
+| 2026-11-30 | **SHIPPED (blend sub-version, arm projection): in/out splits (G5) follow the sources.** For a player one projection has under 8 minutes while another has 10+, ours is left out: every source (Gajewski / RotoWire) plays him (8+ min) → the median of their DK points; none does → 0 (the brief's "ours only if we're the lone plays" read as: when we are the only one with him playing, he still goes to 0); the sources split among themselves → 0.5 × the median of the ones that play him. The split tag stays (check news at lock). Test plan: the Source blend scorecard's G5 row, rule vs ours (= the old keep-ours), counted slates plus every graded source slate as context. Pass bar: the blend's review at 7 counted slates. PREVIOUS: ours (keep-ours) | The operator, via the coordinator, 2026-11-30: our in/out calls 10 of 36 right vs Gajewski 12 of 19, RotoWire 21 of 34 |
 
 ## Parked
 

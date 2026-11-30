@@ -1,6 +1,6 @@
 // The source blend's page test (2026-11-28): Load source files reads a Gajewski-style TSV and a RotoWire-style CSV in
 // the browser (made-up numbers on the 2026-11-16 fixture slate: no paid data in this public repo), blends each player's
-// Proj (median; two: mean), keeps ours on an in/out split with the split tag, leaves the field's ownership alone, records
+// Proj (median; two: mean), decides an in/out split from the sources (2026-11-30) with the split tag, leaves the field's ownership alone, records
 // only a summary in the build, and Clear sources puts every Proj back exactly.
 //
 //   node tests/dk_blend.js
@@ -17,7 +17,13 @@ check("rule: three projections -> median", B.blendOne({ min: 25, fp: 20 }, [{ mi
 check("rule: two -> mean", B.blendOne({ min: 25, fp: 20 }, [{ min: 30, fp: 26 }]).fp === 23);
 check("rule: ours alone -> ours", B.blendOne({ min: 25, fp: 20 }, []).fp === 20);
 const sp = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 30, fp: 26 }]);
-check("rule: in/out split (under 8 vs 10+ minutes) -> ours, flagged", sp.fp === 20 && sp.split === true);
+check("rule: in/out split, sources split among themselves -> 0.5 x median of those that play, flagged", sp.fp === 13 && sp.split === true, JSON.stringify(sp));
+const sa = B.blendOne({ min: 0, fp: 0 }, [{ min: 30, fp: 26 }, { min: 28, fp: 24 }]);
+check("rule: in/out split, every source plays him (ours out) -> the sources' median, ours left out", sa.fp === 25 && sa.split === true, JSON.stringify(sa));
+const sn = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 2, fp: 1.5 }]);
+check("rule: in/out split, no source plays him (we are the lone 'plays') -> 0", sn.fp === 0 && sn.split === true, JSON.stringify(sn));
+const s3s = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 30, fp: 26 }, { min: 28, fp: 22 }]);
+check("rule: three sources, two play -> 0.5 x their median", s3s.fp === 12 && s3s.split === true, JSON.stringify(s3s));
 check("rule: Out -> ours", B.blendOne({ min: 25, fp: 20 }, [{ min: 30, fp: 40 }], true).fp === 20);
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "blend-"));
@@ -53,14 +59,15 @@ const A = "44942812", M = "44942816", N = "44942846";
   const close = (a, b) => Math.abs(a - b) < 1e-6;
   check("three projections: Proj scaled to the median (ours 21.8, theirs 31.8 / 25.8 -> 25.8)", close(s1.p[A], s0.p[A] * 25.8 / 21.8), s1.p[A] + " vs " + s0.p[A]);
   check("two projections: Proj scaled to the mean (ours 15.7, Gajewski 21.7 -> 18.7)", close(s1.p[N], s0.p[N] * 18.7 / 15.7), s1.p[N] + " vs " + s0.p[N]);
-  check("in/out split: Proj stays ours", close(s1.p[M], s0.p[M]));
+  const fpM = await pg.evaluate(id => rows.find(r => r.id === id).fp_dk, M);
+  check("in/out split (Gajewski out, RotoWire 30 min / 20.0): Proj scaled to 0.5 x 20.0 = 10.0", close(s1.p[M], s0.p[M] * 10.0 / fpM), s1.p[M] + " vs " + s0.p[M] + " fp_dk " + fpM);
   const tag = await pg.evaluate(id => { renderPlayers(); const r = document.querySelector('#players .row[data-id="' + id + '"] .srcsplit'); return r ? r.title : null; }, M);
   check("in/out split: tagged on his row", /sources split on whether he plays/.test(tag || ""), String(tag));
   check("players no source has: Proj unchanged", Object.keys(s0.p).filter(id => ![A, M, N].includes(id)).every(id => close(s0.p[id], s1.p[id])));
   check("the field's ownership reads ours: unchanged by the blend", Object.keys(s0.o).every(id => s0.o[id] === s1.o[id]));
   const bd = await pg.evaluate(() => JSON.stringify(blendSummary()));
   const bdo = JSON.parse(bd);
-  check("the build records only a summary (loaded, sources, counts): no per-player value", bdo.loaded === true && bdo.changed === 2 && bdo.splits === 1 &&
+  check("the build records only a summary (loaded, sources, counts): no per-player value", bdo.loaded === true && bdo.changed === 3 && bdo.splits === 1 &&
         Object.keys(bdo).sort().join() === "at,changed,loaded,sources,splits" && !/25\.8|18\.7|31\.8|21\.7/.test(bd), bd);
   const stored = await pg.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf("dkcbb-src:") === 0));
   check("the files are kept in this browser only (localStorage dkcbb-src:<group>)", stored.length === 1, JSON.stringify(stored));

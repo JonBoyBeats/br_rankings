@@ -78,6 +78,15 @@
      "2026-11-28 | PROJ source blend (median of ours / Gajewski / RotoWire), PROVISIONAL | The DK page's Load source files reads th"
     ],
     "note": "the source blend (PROVISIONAL): median of ours and the operator's source files where loaded on the page; PREVIOUS fp_dk"
+   },
+   {
+    "tag": "proj-2026-11-30-blend-g5",
+    "from": "2026-11-30",
+    "first_slate": "157386",
+    "rows": [
+     "2026-11-30 | PROJ source blend: in/out splits follow the sources (G5 rule) | Blend sub-version. An in/out split (one "
+    ],
+    "note": "the source blend with the G5 rule (in/out splits: the sources decide); PREVIOUS fp_dk; review at 7 counted blend slates"
    }
   ],
   "ownership": [

@@ -605,7 +605,8 @@ def blend_lines(t, loaded=None):
     gain = [x["all"]["mae_us"] - x["all"]["mae_blend"] for x in rows if x.get("all")]
     ahead = sum(1 for d in gain if d > 0)
     out = ["### Source blend (projection arm, PROVISIONAL from 2026-11-28): %d counted slate%s" % (len(rows), "" if len(rows) == 1 else "s"), "",
-           "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; an in/out split and Out keep ours), on the "
+           "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: "
+           "the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the "
            "players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.", ""]
     if rows:
         out.append("- MAE ours − blend (positive: the blend misses less): %s; blend ahead on %d of %d" % (f_ms(*agg(gain), signed=True), ahead, len(gain)))
@@ -617,11 +618,32 @@ def blend_lines(t, loaded=None):
             cells.append("%s %s" % (g, f_ms(*agg(d), signed=True)))
         if cells:
             out.append("- by triangulation group (MAE ours − blend): " + "; ".join(cells))
+    out += g5_lines(t, rows)
     out.append("- review at %d counted slates (now %d)%s; reverted if the blend is behind on most" % (
         BLEND_REVIEW, len(rows), " — DUE NOW" + (" (behind on most: REVERT)" if ahead * 2 < len(gain) else "") if len(rows) >= BLEND_REVIEW else ""))
     if notes:
         out.append("- not counted: " + "; ".join(notes))
     return out + [""]
+
+
+def g5_lines(t, rows):
+    """The in/out splits: the 2026-11-30 rule (the sources decide) vs ours (= the old keep-ours rule). Counted slates, and
+    every graded slate as context (the rule is graded on the banked files whether or not the blend was loaded)."""
+    def line(xs, lab):
+        xs = [x["g5"] for x in xs if x.get("g5")]
+        if not xs:
+            return None
+        d = [z["mae_us"] - z["mae_rule"] for z in xs]
+        n = sum(z["n"] for z in xs)
+        mr = sum(z["mae_rule"] * z["n"] for z in xs) / n
+        mu = sum(z["mae_us"] * z["n"] for z in xs) / n
+        return ("- in/out splits (G5), %s: %d players on %d slate%s (%d played); MAE rule %.2f vs ours (old keep-ours) %.2f; "
+                "per slate ours − rule %s, rule ahead on %d of %d" % (lab, n, len(xs), "" if len(xs) == 1 else "s", sum(z["played"] for z in xs),
+                                                                       mr, mu, f_ms(*agg(d), signed=True), sum(1 for v in d if v > 0), len(d)))
+    out = []
+    a = line(rows, "counted")
+    b = line([x for x in t.get("slates", []) if x.get("status") == "graded"], "context, every graded source slate")
+    return [z for z in (a, b) if z]
 
 
 def triangulation_lines(t):

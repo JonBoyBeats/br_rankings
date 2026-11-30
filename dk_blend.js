@@ -3,8 +3,10 @@
  * The operator's outside projection files (Gajewski's TSV, RotoWire's CSV) are picked in the browser and read here,
  * never uploaded or fetched: they are paid content and this page is public. Each player's blended DraftKings points:
  *   - the MEDIAN of the projections he has (ours fp_dk, each source's DK points); with two, their mean; ours alone: ours;
- *   - an in/out split (a projection under 8 minutes while another is at 10+): ours, flagged "news: sources split on
- *     whether he plays" (an out is never averaged with a 25-minute projection);
+ *   - an in/out split (a projection under 8 minutes while another is at 10+), flagged "news: sources split on whether
+ *     he plays" (an out is never averaged with a 25-minute projection): since 2026-11-30 the sources decide, ours left
+ *     out: every source plays him (8+ min) -> the median of theirs; none does -> 0; they split -> 0.5 x the median of
+ *     the ones that play him. (Before 2026-11-30: ours.)
  *   - Out players: ours.
  * The page scales its projection by blend / fp_dk (the Questionable gate and Mark-out minutes stay as they are); the
  * field's ownership keeps reading ours.
@@ -154,12 +156,23 @@
   }
 
   function median(v) { var s = v.slice().sort(function (a, b) { return a - b; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  // an in/out split (2026-11-30): the SOURCES decide, ours is left out (our in/out calls were the weakest). A source
+  // "plays" him at 8+ minutes (G5_LOW). All sources play him: the median of their points; none does: 0; they split
+  // among themselves: half the median of the ones that play him (a 50/50 might-play).
+  function g5(srcs, us) {
+    var ss = srcs.filter(function (s) { return s.fp != null && s.min != null; });
+    if (!ss.length) return us.fp;
+    var plays = ss.filter(function (s) { return s.min >= G5_LOW; }).map(function (s) { return s.fp; });
+    if (!plays.length) return 0;
+    var m = median(plays) * (plays.length === ss.length ? 1 : 0.5);
+    return Math.round(m * 100) / 100;
+  }
   // one player's blend: us = {min, fp}; srcs = [{min, fp}] (the sources that have him)
   function blendOne(us, srcs, out) {
     if (out) return { fp: us.fp, split: false };
     var all = [us].concat(srcs.filter(function (s) { return s.fp != null; }));
     var ms = all.map(function (s) { return s.min; }).filter(function (m) { return m != null; });
-    if (ms.length >= 2 && Math.min.apply(null, ms) < G5_LOW && Math.max.apply(null, ms) >= G5_HIGH) return { fp: us.fp, split: true };
+    if (ms.length >= 2 && Math.min.apply(null, ms) < G5_LOW && Math.max.apply(null, ms) >= G5_HIGH) return { fp: g5(srcs, us), split: true };
     if (all.length === 1) return { fp: us.fp, split: false };
     return { fp: Math.round(median(all.map(function (s) { return s.fp; })) * 100) / 100, split: false };
   }
