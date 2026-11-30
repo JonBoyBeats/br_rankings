@@ -554,7 +554,7 @@ def value_own_lines(v):
 TRI_LABELS = os.path.join(E.DK, "triangulation_labels.csv")
 TRI_GROUPS = (("G1", "minutes + ppm agree"), ("G2", "minutes split, ppm agree"), ("G3", "minutes agree, ppm split"),
               ("G4", "both split (toss-up)"), ("G5", "in/out split"), ("U", "ungrouped (one source)"))
-TRI_RECIPES = ("US", "GJ", "RW", "MEAN", "MEDIAN", "COMBO", "BEST")
+TRI_RECIPES = ("US", "GJ", "RW", "MEAN", "MEDIAN", "COMBO", "BEST", "MEAN_R", "MEDIAN_R", "COMBO_R", "BEST_R")   # _R: team minutes rescaled to 200 (graded, not live)
 TRI_DECIDE = 10
 
 
