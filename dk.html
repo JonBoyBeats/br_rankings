@@ -110,6 +110,18 @@
   .tag.frag { border: 1px solid var(--warn); color: var(--warn); font-weight: 600; }
   .tag.agree3 { background: #2f6fd6; color: #fff; border: 1px solid #2f6fd6; }
   .tag.srcmix { border: 1px solid var(--line, #888); color: var(--mut, #888); font-weight: 600; }
+  /* the source-update panel (2026-11-30): what changed since the last file from the same source */
+  #srcDiff { border: 1px solid #d98e2b; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 13px; }
+  #srcDiff .sdh { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #srcDiff .sdbadge { background: #d98e2b; color: #111; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+  #srcDiff table { border-collapse: collapse; margin-top: 4px; width: 100%; font-variant-numeric: tabular-nums; }
+  #srcDiff th, #srcDiff td { padding: 2px 6px; text-align: right; white-space: nowrap; }
+  #srcDiff th:first-child, #srcDiff td:first-child { text-align: left; }
+  #srcDiff tr.sdact td { background: rgba(217, 142, 43, .18); font-weight: 600; }
+  #srcDiff .sdflip { color: #e05a4f; font-weight: 700; }
+  #srcDiff .sdin { color: #3aa76d; font-weight: 700; }
+  #srcDiff .sdnote { color: var(--mut, #888); margin-top: 4px; }
+  .srcdot { color: #d98e2b; margin-left: 4px; }
   .tag.lk { background: var(--live); color: #04140c; }
   .read-leverage { color: #3fbf7f; font-weight: 600; } .read-core { color: #5b9cf0; font-weight: 600; }
   .read-lean-leverage { color: #9fe0bf; } .read-lean-core { color: #a9c9f6; }
@@ -433,7 +445,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view's player lists show Min (same hover) in place of MPG.</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view's player lists show Min (same hover) in place of MPG. A newer source file lists what changed.</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -702,6 +714,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </div>
   <div class="note" id="srcLine" hidden></div>
   <div class="note" id="srcBankLine" hidden></div>
+  <div id="srcDiff" hidden></div>
   <div id="players"></div>
   </div></div>
 </div>
@@ -828,7 +841,81 @@ function blendLoad() {
     var b = DKBlend.build(rows, files);
     BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0, per: b.per || {} };
   }
+  srcDiffLoad();
   blendLine();
+  srcDiffPaint();
+}
+/* The source-update panel (2026-11-30, the operator: build mid-day, then load Gajewski's / RotoWire's latest before
+   leaving and see at once what moved). Display only, this browser only: each source keeps the file its latest replaced
+   (localStorage dkcbb-srcprev:<group>, one per source) and the last load's outcome (dkcbb-srcdiff:<group>), so the panel
+   survives a reload until dismissed or the next load. DKBlend.compare lists the flips (now OUT / back IN / dropped)
+   and the big moves (minutes 5+ or 25%; points 4+ or 20%), each with the blend before -> after and tonight's exposure
+   (bank, kept, entries); a player in the entries or the kept pool is highlighted, and a dot on Fill marks a changed
+   player in the entries. The lineups already drawn keep the old numbers: redraw or re-check, then Save build. */
+var SRCDIFF = null, SRCNAME = { gajewski: "Gajewski", rotowire: "RotoWire" };
+function srcPrevKey() { return "dkcbb-srcprev:" + slate.draft_group_id; }
+function srcDiffKey() { return "dkcbb-srcdiff:" + slate.draft_group_id; }
+function srcPrev() { try { return JSON.parse(localStorage.getItem(srcPrevKey()) || "null") || {}; } catch (e) { return {}; } }
+function srcDiffLoad() {
+  SRCDIFF = null;
+  var meta = null; try { meta = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); } catch (e) {}
+  if (!meta || meta.dismissed || typeof DKBlend === "undefined" || !DKBlend.compare) return;
+  var files = blendFiles(), prev = srcPrev(), res = [];
+  Object.keys(meta.src || {}).sort().forEach(function (lab) {
+    var c = DKBlend.compare(rows, files, lab, meta.src[lab] === "diff" ? prev[lab] : null);
+    if (!c) return;
+    if (meta.src[lab] === "same") c = { source: lab, identical: true, rows: [], at: c.at, prevAt: "" };
+    res.push(c);
+  });
+  SRCDIFF = res.length ? { at: meta.at, res: res } : null;
+}
+function srcExpo() {       // tonight's exposure: share of the bank, the kept pool and the entries holding him
+  var bank = BANK && BANK.lineups && BANK.lineups.length ? bankShare() : {}, kept = typeof cutKeptShare === "function" ? cutKeptShare() : {}, ent = {}, n = 0;
+  Object.keys(PF || {}).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK && BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { ent[id] = (ent[id] || 0) + 1; }); }); });
+  Object.keys(ent).forEach(function (id) { ent[id] /= n; });
+  return { bank: bank, kept: kept, ent: ent, nb: Object.keys(bank).length > 0, nk: Object.keys(kept).length > 0, ne: n > 0 };
+}
+function srcDiffEntered() {        // a changed player in tonight's entries (the dot on Fill)
+  if (!SRCDIFF) return 0;
+  var ex = srcExpo(), k = 0;
+  SRCDIFF.res.forEach(function (c) { c.rows.forEach(function (x) { if (ex.ent[x.id]) k++; }); });
+  return k;
+}
+function srcDiffHead(c, ex) {
+  var nm = SRCNAME[c.source] || c.source;
+  if (c.first) return nm + ": first load today — nothing to compare";
+  if (c.identical) return nm + " update: no changes";
+  var inEnt = function (f) { return c.rows.filter(function (x) { return f(x) && ex.ent[x.id]; }).length; };
+  var outs = inEnt(function (x) { return x.flip === "out" || x.flip === "gone"; }), bigs = inEnt(function (x) { return !x.flip; });
+  var parts = [];
+  if (c.out) parts.push(c.out + " now OUT" + (ex.ne ? " (" + outs + " in your entries)" : ""));
+  if (c.back) parts.push(c.back + " back IN");
+  parts.push(c.big + " big move" + (c.big === 1 ? "" : "s") + (ex.ne && c.big ? " (" + bigs + " in your entries)" : ""));
+  return nm + " update: " + parts.join(", ");
+}
+function srcDiffPaint() {
+  var el = $("srcDiff"); if (!el) return;
+  if (!SRCDIFF) { el.hidden = true; el.innerHTML = ""; return; }
+  var ex = srcExpo(), hm = function (t) { if (!t) return "?"; var d = new Date(t); return isNaN(d) ? "?" : d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  var pct = function (v, on) { return on ? Math.round(100 * (v || 0)) + "%" : "–"; }, f1 = function (v) { return v == null ? "–" : (+v).toFixed(1); }, f0 = function (v) { return v == null ? "–" : Math.round(v); };
+  var html = SRCDIFF.res.map(function (c) {
+    var head = '<div class="sdh"><span class="sdbadge">' + esc(srcDiffHead(c, ex)) + "</span>" +
+      (c.first || c.identical ? "" : "<b>Changes since your last " + esc(SRCNAME[c.source] || c.source) + " load (loaded " + hm(c.prevAt) + " → " + hm(c.at) + ")</b>") + "</div>";
+    if (!c.rows.length) return head;
+    var tr = c.rows.map(function (x) {
+      var act = ex.ent[x.id] || ex.kept[x.id];
+      var fl = x.flip === "out" ? '<span class="sdflip">now OUT</span>' : x.flip === "gone" ? '<span class="sdflip">dropped from file</span>' : x.flip === "in" ? '<span class="sdin">back IN</span>' : "";
+      return '<tr class="' + (act ? "sdact" : "") + '" data-id="' + esc(x.id) + '"><td>' + esc(x.name) + " " + fl + "</td><td>" + esc(x.team || "") + "</td><td>" + (x.salary ? (x.salary / 1000).toFixed(1) + "k" : "") +
+        "</td><td>" + f0(x.minOld) + " → " + f0(x.minNew) + "</td><td>" + f1(x.fpOld) + " → " + f1(x.fpNew) + "</td><td>" + (x.dBlend > 0 ? "+" : "") + x.dBlend.toFixed(1) +
+        "</td><td>" + esc(x.groupOld === x.groupNew ? x.groupNew || "–" : (x.groupOld || "–") + " → " + (x.groupNew || "–")) +
+        "</td><td>" + pct(ex.bank[x.id], ex.nb) + "</td><td>" + pct(ex.kept[x.id], ex.nk) + "</td><td>" + pct(ex.ent[x.id], ex.ne) + "</td></tr>";
+    }).join("");
+    return head + "<table><tr><th>Player</th><th>Team</th><th>Sal</th><th>Min</th><th>Pts</th><th>Δ blend</th><th>Group</th><th>Bank</th><th>Kept</th><th>Entries</th></tr>" + tr + "</table>";
+  }).join("");
+  var any = SRCDIFF.res.some(function (c) { return c.rows.length; });
+  el.innerHTML = html + (any ? '<div class="sdnote">Proj now uses the new numbers, but lineups already drawn, cut or filled keep the old ones: redraw or re-check the highlighted players (in your entries or kept pool), then Save build.</div>' : "") +
+    '<div class="sdnote"><button type="button" class="sddismiss">Dismiss</button></div>';
+  el.hidden = false;
 }
 // the Min and Proj hovers (2026-11-30): ours and each loaded source side by side, this browser only (like the blend)
 function srcMed(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
@@ -877,7 +964,8 @@ function blendLine() {
   if (!on) { $("srcLine").textContent = ""; return; }
   var nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
   $("srcLine").textContent = "Sources loaded (this browser only): " + BLEND.sources.map(function (x) { return (nm[x.source] || x.source) + " " + x.matched + " of " + x.rows + " matched"; }).join(", ") +
-    " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news)" + (BLEND.agrees ? ", " + BLEND.agrees + " 3\u2713 (all three agree)" : "") + ".";
+    " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news)" + (BLEND.agrees ? ", " + BLEND.agrees + " 3\u2713 (all three agree)" : "") + "." +
+    (SRCDIFF ? " " + SRCDIFF.res.filter(function (c) { return !c.first; }).map(function (c) { return srcDiffHead(c, srcExpo()) + "."; }).join(" ") : "");
 }
 function blendSummary() {
   return BLEND && BLEND.sources && BLEND.sources.length ? { loaded: true, sources: BLEND.sources.map(function (x) { return { source: x.source, rows: x.rows, matched: x.matched }; }),
@@ -2509,7 +2597,7 @@ function renderSteps() {
   Object.keys(ns).forEach(function (k) { ent += ns[k]; picked += Math.min(ns[k], (PF[k] || []).length); });
   var label = { bank: "Bank <span class=\"st\">" + nb.toLocaleString() + "</span>",
                 cut: "Cut <span class=\"st\">" + (CUT && CUT.keep ? CUT.keep.length.toLocaleString() + " kept" : "–") + "</span>",
-                fill: "Fill <span class=\"st\">" + (ent ? picked + "/" + ent : "–") + "</span>",
+                fill: "Fill <span class=\"st\">" + (ent ? picked + "/" + ent : "–") + "</span>" + (typeof srcDiffEntered === "function" && srcDiffEntered() ? '<span class="srcdot" title="A source update changed a player in your entries (see the panel under the sources line)">\u25cf</span>' : ""),
                 quick: "Quick <span class=\"st\">sim</span>",
                 swap: "Swap <span class=\"st\">" + (typeof SWAP !== "undefined" && SWAP.res ? SWAP.res.filter(function (p) { return p.steps.length; }).length : "–") + "</span>" };
   document.querySelectorAll("#stepBar button[data-step]").forEach(function (b) { b.innerHTML = label[b.dataset.step]; b.setAttribute("aria-pressed", String(b.dataset.step === st)); });
@@ -2518,6 +2606,7 @@ function renderSteps() {
   if ($("scanBox")) $("scanBox").hidden = !(st === "bank" || st == null);      // the slate scan: for drawing, so not on Cut / Fill / Swap / Quick sim
   if (typeof cutView === "function" && rows && rows.length && $("players") && ($("players").classList.contains("cutcols") !== cutView() || $("players").classList.contains("swapcols") !== swapView())) renderPlayers();
   if (st === "fill" && typeof nbFit === "function") nbFit();
+  if (typeof srcDiffPaint === "function" && SRCDIFF) srcDiffPaint();
 }
 function renderBank() {
   if (!BANK) return;
@@ -6073,18 +6162,28 @@ $("resetProj").addEventListener("click", function () { state.proj = {}; save(); 
 $("srcFiles").addEventListener("change", function (e) {
   var fs = Array.from(e.target.files || []); if (!fs.length || !slate) return;
   Promise.all(fs.map(function (f) { return f.text().then(function (t) { return { name: f.name, text: t }; }); })).then(function (files) {
-    var have = blendFiles(), at = new Date().toISOString();
+    var have = blendFiles(), at = new Date().toISOString(), prev = srcPrev(), meta = { at: at, src: {}, dismissed: false };
     files.forEach(function (f) {
       var lab = DKBlend.labelOf(f.name, DKBlend.readSource(f.text));
-      have = have.filter(function (h) { return DKBlend.labelOf(h.name, DKBlend.readSource(h.text)) !== lab; });
+      var old = have.filter(function (h) { return DKBlend.labelOf(h.name, DKBlend.readSource(h.text)) === lab; })[0];
+      have = have.filter(function (h) { return h !== old; });
+      // the update panel: first load / no change / a diff against the file it replaces (kept as this source's previous)
+      if (!old) { meta.src[lab] = "first"; delete prev[lab]; }
+      else if (DKBlend.sameText(old.text, f.text)) meta.src[lab] = "same";
+      else { meta.src[lab] = "diff"; prev[lab] = old; }
       have.push({ name: f.name, text: f.text, at: at });
     });
-    try { localStorage.setItem(blendKey(), JSON.stringify(have)); } catch (x) {}
+    try { localStorage.setItem(blendKey(), JSON.stringify(have)); localStorage.setItem(srcPrevKey(), JSON.stringify(prev)); localStorage.setItem(srcDiffKey(), JSON.stringify(meta)); } catch (x) {}
     e.target.value = ""; blendLoad(); renderPlayers();
     srcBank(files);
   });
 });
-$("srcClear").addEventListener("click", function () { BLEND = null; try { localStorage.removeItem(blendKey()); } catch (x) {} blendLine(); renderPlayers(); });
+$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); renderPlayers(); });
+$("srcDiff").addEventListener("click", function (e) {
+  if (!e.target.closest(".sddismiss")) return;
+  try { var m = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); if (m) { m.dismissed = true; localStorage.setItem(srcDiffKey(), JSON.stringify(m)); } } catch (x) {}
+  SRCDIFF = null; srcDiffPaint(); renderSteps();
+});
 $("clearLx").addEventListener("click", function () { state.lock = {}; state.excl = {}; state.cap = {}; state.floor = {}; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); });
 $("sfSet").addEventListener("click", function () { var m = applyScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });
 $("sfClear").addEventListener("click", function () { var m = clearScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });

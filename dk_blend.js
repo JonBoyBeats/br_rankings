@@ -218,7 +218,50 @@
              agree: agree, group: group, agrees: Object.keys(agree).length, per: per };
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  /* What changed in a source's new file (2026-11-30, the operator: "every time I upload Gajewski or RotoWire stuff,
+     summarize any big changes"; display only). files: the current set (the new file for `source` in it); prev: the file
+     it replaced. On tonight's slate players only: IN -> OUT (8+ min to under 8), OUT -> IN, a player the new file
+     drops (was 8+), and big moves: minutes |d| >= 5 or >= 25% of 10+; DK points |d| >= 4 or >= 20% of 5+. Each with
+     the blend before and after and the agreement group before and after. Sorted: flips first, then |d blend|. */
+  var BIG_MIN = 5, BIG_MIN_PCT = 0.25, BIG_FP = 4, BIG_FP_PCT = 0.20;
+  function sameText(a, b) { var n = function (s) { return String(s || "").replace(/\r\n?/g, "\n").trim(); }; return n(a) === n(b); }
+  function groupLabel(b, id) {
+    if (b.split[id]) return "split";
+    if (b.agree[id]) return "3✓";
+    var g = b.group[id];
+    return g === "G2" || g === "G3" || g === "G4" ? "mixed" : g === "G1" ? "agree" : "";
+  }
+  function compare(rows, files, source, prev) {
+    var cur = (files || []).filter(function (f) { return labelOf(f.name, readSource(f.text)) === source; })[0];
+    if (!cur) return null;
+    var out = { source: source, at: cur.at || "", prevAt: prev ? prev.at || "" : "", rows: [], out: 0, back: 0, big: 0 };
+    if (!prev) { out.first = true; return out; }
+    if (sameText(prev.text, cur.text)) { out.identical = true; return out; }
+    var bn = build(rows, files), bo = build(rows, files.map(function (f) { return f === cur ? prev : f; }));
+    rows.forEach(function (r) {
+      var o = bo.per[r.id] && bo.per[r.id][source], n = bn.per[r.id] && bn.per[r.id][source];
+      if (!o && !n) return;
+      var om = o ? o.min || 0 : null, nm = n ? n.min || 0 : null, flip = "";
+      if (o && n) flip = om >= G5_LOW && nm < G5_LOW ? "out" : om < G5_LOW && nm >= G5_LOW ? "in" : "";
+      else if (o && om >= G5_LOW) flip = "gone";
+      else if (n && nm >= G5_LOW) flip = "in";
+      var dm = o && n ? nm - om : 0, df = o && n ? (n.fp || 0) - (o.fp || 0) : 0;
+      var bigMin = Math.abs(dm) >= BIG_MIN || (om >= 10 && Math.abs(dm) / om >= BIG_MIN_PCT);
+      var bigFp = Math.abs(df) >= BIG_FP || (o && o.fp >= 5 && Math.abs(df) / o.fp >= BIG_FP_PCT);
+      if (!flip && !bigMin && !bigFp) return;
+      var bOld = bo.blend[r.id] != null ? bo.blend[r.id] : +r.fp_dk, bNew = bn.blend[r.id] != null ? bn.blend[r.id] : +r.fp_dk;
+      out.rows.push({ id: String(r.id), name: r.name, team: r.team, salary: r.salary, flip: flip,
+                      minOld: om, minNew: nm, fpOld: o ? o.fp : null, fpNew: n ? n.fp : null,
+                      blendOld: bOld, blendNew: bNew, dBlend: Math.round((bNew - bOld) * 100) / 100,
+                      groupOld: groupLabel(bo, r.id), groupNew: groupLabel(bn, r.id) });
+      if (flip === "out" || flip === "gone") out.out++; else if (flip === "in") out.back++; else out.big++;
+    });
+    var rank = { out: 0, gone: 1, "in": 2, "": 3 };
+    out.rows.sort(function (a, b) { return rank[a.flip] - rank[b.flip] || Math.abs(b.dBlend) - Math.abs(a.dBlend); });
+    return out;
+  }
+
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);
