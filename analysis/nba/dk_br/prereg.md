@@ -34,3 +34,33 @@ On the exported standings (with lineups), per slate, never pooled across platfor
 3. The ceiling weight: 75/25 against projection only (0/100) and 50/50, scored the same way. The weight changes only on a
    settled result over enough slates, and the bar is set before looking.
 4. Pod fill timing (when the export or lobby shows it): did late-filling pods draft differently on late news?
+
+## Rule change, 2026-11-30 evening (owner's decision, after drafting the first slate; before any results were graded)
+
+- **Order by value**, not VORP. VORP stays as a column. A position is flagged thin only when its replacement level is
+  **3.0+ points** below the other position's (THIN_POS); on 11-30 the gap was 0.2-0.5.
+- **Tiers** break on value: a drop of 2.0+, or after 8 players.
+- **Q players on the same scale.** A player's best-ball worth is m(v) = E[max(0, v - bench)], bench = the lowest of six
+  one-night scores on a simulated pod roster. A Q player is worth (1 - P(sit)) x m(v); his **Q worth** is the v' with
+  m(v') equal to that, and he is ranked at v'. P(sit) as above (sit model, else 45% Q / 90% Doubtful). On 11-30 this
+  took Murray (sit 43%) from 37.8 to 30.9, in line with the earlier risk-adjusted 30.6.
+- A page toggle swaps in the owner's hand rule: every Q at the end of the tier below his full-value tier.
+- The page counts the owner's G/F-C picks per draft toward 4-3 or 3-4 (never 5-2).
+
+## Standings tests (pre-registered 2026-11-30, before the first export)
+
+DK only, never pooled with Underdog. Each test is reported per slate and pooled across slates. Finish = percentile of
+total points within the contest (0 = first). The week is not the unit here: the slate is, so a pooled difference counts
+only if it has the same sign on most slates.
+
+- **(a) Live players.** Finish by how many of the seven actually played: 7 vs 6 vs 5 or fewer. Hypothesis (owner's):
+  7 live finishes better than 6, and 6 better than 5 or fewer.
+- **(b) Shape.** Finish by G/F-C split: 4-3 or 3-4 against 5-2 (and 6-1 or worse, reported alone if it appears).
+  Hypothesis: 4-3/3-4 finishes better.
+- **(c) Q players.** Lineups that drafted a player tagged Q or Doubtful at draft time, split by whether he played:
+  finish against lineups with no Q. Hypothesis: a Q who plays is neutral or better; one who sits costs less than a
+  dead slot would without the bench.
+
+**Minimum before any conclusion:** at least 8 slates, at least 100 lineups in each group pooled, and the same sign in at
+least 6 of the 8 slates (a sign test across slates). Before that, results are logged as directional only. Nothing on
+the board changes on these tests until the bar is met, and the bar is not changed after seeing results.

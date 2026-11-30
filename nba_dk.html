@@ -55,7 +55,7 @@
   td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
   th.l, td.l { text-align: left; }
   td.name { font-family: var(--sans); font-size: 14px; font-weight: 500; }
-  td.vorp { font-weight: 600; }
+  td.vorp { color: var(--muted); }
   td.neg { color: var(--muted); }
   tr.tierhead td { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 12px; border-bottom: 1px solid var(--line-strong); text-align: left; }
   .tag { font-family: var(--sans); font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 5px; }
@@ -67,6 +67,11 @@
   .method { font-size: 12.5px; color: var(--ink-2); }
   .method li { margin: 3px 0; }
   .bench { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+  .counter { font-size: 13px; color: var(--ink-2); background: var(--surface-2); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; }
+  .counter .cnt { font-family: var(--mono); color: var(--ink); margin-right: 8px; }
+  .counter button { font-size: 12px; padding: 2px 8px; margin-left: 6px; }
+  .counter .muted { font-size: 12px; margin-top: 3px; }
+  input.mine { width: 16px; height: 16px; accent-color: #fff; }
   .drop { font-weight: 500; color: var(--ink-2); margin-left: 6px; }
   td.risk { color: var(--warn); }
   td.handle { color: var(--muted); cursor: grab; text-align: center; padding: 5px 4px; user-select: none; font-family: var(--sans); letter-spacing: -2px; }
@@ -100,6 +105,7 @@
     <div class="settings">
       <label>Ceiling weight <input type="number" id="wCeil" min="0" max="100" step="5" value="25">%</label>
       <label>Drafters per pod <input type="number" id="teams" min="2" max="12" step="1" value="6"></label>
+      <label title="Your simple hand rule instead of the healthy-equivalent slide"><input type="checkbox" id="qPush" style="width:auto"> Push all Q to the end of the tier below</label>
       <span class="muted" id="stModel"></span>
     </div>
   </section>
@@ -110,9 +116,10 @@
     <h2>How it ranks (set 11/30, before any results)</h2>
     <ul class="method">
       <li><b>Value</b> = 75% projection + 25% ceiling by default (the setting above). ETR's DK numbers lead; a team ETR's file doesn't cover falls back to our own model rescored to DK scoring (tagged <span class="tag ours">ours</span>, approximate: it has no threes or double-double bonus).</li>
+      <li><b>Order</b> (changed 11/30 evening, your call): by value. With 2 Util slots and a bench, position barely matters most nights, so VORP is a background column; the page flags a position only when its replacement level runs 3+ points below the other's.</li>
       <li><b>VORP</b> = value minus the replacement level at his position: the best G or F/C still left after a pod drafts, averaged over 400 simulated pods. Half the other drafters take DK's default order (what auto-draft uses), half our value order, each with noise, and every team fills 2 G and 2 F/C.</li>
-      <li><b>Tiers</b> break at a 2-point drop in VORP, or after 8 players.</li>
-      <li><b>Q / Doubtful</b>: chance to sit from our sit model, else the measured default (a morning Questionable tag sat 69 of 152 times, 45%, over 39 main slates; Doubtful 9 of 10). <b>If Q</b> = value minus that chance times what a sit costs: with the bench, a sit only costs what he'd score above your roster's worst other player, averaged over the simulated pod rosters. Shown beside the ranking, not used to order it.</li>
+      <li><b>Tiers</b> break at a 2-point drop in value, or after 8 players ("no gap" marks a split at 8).</li>
+      <li><b>Q / Doubtful</b>: chance to sit from our sit model, else the measured default (a morning Questionable tag sat 69 of 152 times, 45%, over 39 main slates; Doubtful 9 of 10). On a best-ball roster a player is worth what he adds over the worst of your other six; a Q adds that only if he plays. <b>Q worth</b> is the value a sure player would need to add as much, and the Q player is ranked there, so he slides on the same scale as everyone. The toggle swaps in your hand rule: every Q to the end of the tier below.</li>
       <li><b>OUT</b>: ETR at 0, missing from ETR's file, or tagged out. Ones DK ranks in its top 60 get the red flag: auto-drafters will take them.</li>
       <li>After each slate this order gets graded against DK ADP and against plain projection order, on the standings you export.</li>
     </ul>
@@ -124,7 +131,7 @@
 <script>
 (function () {
   var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
-  var KEY = { dk: "dkbr:dk", etr: "dkbr:etr", w: "dkbr:w", teams: "dkbr:teams" };
+  var KEY = { dk: "dkbr:dk", etr: "dkbr:etr", w: "dkbr:w", teams: "dkbr:teams", qPush: "dkbr:qpush" };
   var store = {
     get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window or full: the board still works for this visit */ } }
@@ -138,6 +145,8 @@
   var w0 = store.get(KEY.w), t0 = store.get(KEY.teams);
   if (w0 != null) $("wCeil").value = w0;
   if (t0 != null) $("teams").value = t0;
+  $("qPush").checked = !!store.get(KEY.qPush);
+  $("qPush").addEventListener("change", function () { store.set(KEY.qPush, $("qPush").checked); build(); });
 
   function fileStatus() {
     $("stDk").textContent = files.dk ? files.dk.name + " · " + DKBR.parseCSV(files.dk.text).length + " players · " + when(files.dk.at) : "none loaded";
@@ -169,10 +178,28 @@
   function qTip(p) {
     return (p.q === "D" ? "Doubtful" : "Questionable") + (p.statusWhy ? " (" + p.statusWhy + ")" : "") + ". Sits " + Math.round(p.pSit * 100) + "% (" +
       (p.pSitFrom === "our sit model" ? "our sit model" : "default: tagged players sat " + Math.round(DKBR.CONST.SIT_DEFAULT[p.q] * 100) + "% of " + DKBR.CONST.SIT_N[p.q]) +
-      "). Value if he plays " + f1(p.value) + "; a sit costs about " + f1(p.sitCost) + " (the bench player takes his spot), so risk-adjusted " + f1(p.riskValue) + ". " + QRULES;
+      "). Value if he plays " + f1(p.value) + ". A sit scores 0 and spends your bench, so he adds only " + Math.round((1 - p.pSit) * 100) + "% of his best-ball worth: the same as a sure player at " + f1(p.qValue) + ", where he's ranked" + ($("qPush").checked ? " (now overridden: pushed to the end of the tier below)" : "") + ". " + QRULES;
   }
 
-  var seq = null, byId = {}, modelRank = {}, lifted = null;
+  var seq = null, byId = {}, modelRank = {}, lifted = null, mine = {};
+  var mineKey = function () { return "dkbr:mine:" + (files.dk ? files.dk.name : ""); };
+  /* the position counter for the draft you're in: aim for 4-3 or 3-4, never 5-2 */
+  function counter() {
+    var el = $("counter"); if (!el) return;
+    var g = 0, f = 0;
+    Object.keys(mine).forEach(function (id) { var p = byId[id]; if (!p) return; if (p.pos === "G") g++; else f++; });
+    var n = g + f, left = 7 - n, msg;
+    if (g >= 5 || f >= 5) msg = "<b>" + (g >= 5 ? g + "-" + f + " G/F-C" : f + "-" + g + " F/C-G") + ":</b> the bench can only ever drop a " + (g >= 5 ? "guard" : "F/C") + "; every " + (g >= 5 ? "F/C" : "guard") + " you take is locked in, zeros included." + (left > 0 ? " Your last " + left + " must be " + (g >= 5 ? "F/C" : "guards") + "." : "");
+    else if (n >= 7) msg = "<b>Done: " + g + " G, " + f + " F/C.</b> The bench covers everyone.";
+    else {
+      var needG = Math.max(0, 3 - g), needF = Math.max(0, 3 - f);
+      msg = (g >= 4 ? "<b>Guards full: F/C only now.</b> " : f >= 4 ? "<b>F/C full: guards only now.</b> " : "") +
+        (needG + needF ? "Need at least " + [needG ? needG + " G" : "", needF ? needF + " F/C" : ""].filter(Boolean).join(" and ") + " in your last " + left + "." : "Either position works for your last " + left + ".");
+    }
+    el.innerHTML = '<span class="cnt">My draft: ' + g + " G · " + f + " F/C (" + n + " of 7)</span> " + msg +
+      ' <button id="bNewDraft">New draft</button><div class="muted">Aim for 4-3 or 3-4, never 5-2. Auto-draft only guarantees 2 G and 2 F/C, so keep your queue stocked with the short position.</div>';
+    $("bNewDraft").onclick = function () { mine = {}; store.set(mineKey(), mine); render(); };
+  }
   var orderKey = function () { return "dkbr:order:" + (files.dk ? files.dk.name : ""); };
   function saveSeq() { store.set(orderKey(), seq); }
 
@@ -183,10 +210,11 @@
     var dk = DKBR.parseCSV(files.dk.text), etr = files.etr ? DKBR.parseCSV(files.etr.text) : [];
     var pool = DKBR.buildPool(dk, etr, morning, sit);
     var w = Math.min(100, Math.max(0, +$("wCeil").value || 0)) / 100, teams = Math.min(12, Math.max(2, Math.round(+$("teams").value || 6)));
-    var b = DKBR.rank(pool, { ceilWeight: w, teams: teams });
+    var b = DKBR.rank(pool, { ceilWeight: w, teams: teams, qPush: $("qPush").checked });
     lastBoard = b; byId = DKBR.byIdOf(b); modelRank = {};
     b.live.concat(b.out).forEach(function (p) { modelRank[p.id] = p.rank; });
     seq = DKBR.mergeSeq(store.get(orderKey()), DKBR.modelSeq(b));
+    mine = store.get(mineKey()) || {};
     var nOurs = b.live.filter(function (p) { return p.src === "ours"; }).length;
     var oursTeams = {}; b.live.forEach(function (p) { if (p.src === "ours") oursTeams[p.team] = 1; });
     var h = [];
@@ -197,9 +225,9 @@
       '<div class="tile"><div class="label">Ranked</div><div class="value">' + b.live.length + '</div><div class="vs">' + b.out.length + " out or not projected</div></div>" +
       '<div class="tile"><div class="label">Projections</div><div class="value">' + (files.etr ? "ETR" : "none") + '</div><div class="vs">' +
         (nOurs ? nOurs + " from ours (" + Object.keys(oursTeams).join(", ") + ")" : files.etr ? "every team covered" : "load ETR's file") + "</div></div></div>" +
-      '<p class="posnote">' + (b.samePos
-        ? "<b>Position barely matters tonight.</b> The replacement G and F/C are within " + DKBR.CONST.SAME_POS + " points, so the VORP order is close to the value order: the Util slots and the bench absorb the position need."
-        : "<b>Position matters tonight:</b> " + (b.repl.G < b.repl.FC ? "guards" : "F/C") + " run thinner, so they move up the VORP order against plain value.") + "</p></section>");
+      '<p class="posnote">' + (b.thin
+        ? "<b>" + b.thin + " is thin tonight:</b> its replacement level is " + f1(Math.abs(b.repl.G - b.repl.FC)) + " points below the other position (the flag fires at " + DKBR.CONST.THIN_POS + "). Lean " + b.thin + " when values are close; the VORP column shows by how much."
+        : "<b>Position doesn't matter much tonight</b> (replacement G " + f1(b.repl.G) + ", F/C " + f1(b.repl.FC) + "): the 2 Util slots and the bench absorb it, so the ranking is by value. VORP stays as a background column.") + "</p></section>");
 
     var flagged = b.out.filter(function (p) { return p.flag; });
     if (flagged.length) h.push('<div class="alert"><h2>OUT but DK ranks them high</h2><div class="def" style="color:var(--ink-2)">Auto-drafters on DK\'s default rankings will take these. Keep them at the bottom of yours.</div><ul>' +
@@ -207,10 +235,11 @@
 
     h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button>' +
       '<button id="bReset">Reset to the model</button><span class="done" id="done"></span></div>' +
+      '<div class="counter" id="counter"></div>' +
       '<p class="bench"><b>Bench:</b> DK drops your lowest scorer only if you still have 2 G and 2 F/C without him. Aim for 4-3 or 3-4 G/F-C so the bench covers everyone; with 5-2 your two F/C are locked in, zeros included.</p>' +
       '<p class="bench"><b>Make it yours:</b> drag a player by the dots (on a phone, tap the dots, then tap the spot he should take). Drag a tier header to move a break, × removes one, and "New tier" on a lifted player starts one above him. ' +
-      'Your order saves in this browser for this DK file; Copy and the CSV follow it. <span class="tag q" title="' + esc(QRULES) + '">Q</span> players show their chance to sit and a risk-adjusted value (If Q); hover for the rules.</p>' +
-      '<div class="scroll"><table id="tbl"><thead><tr><th></th><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th title="Value if he plays, minus his chance to sit times what a sit costs with the bench covering">If Q</th><th title="Where the model ranks him">Model</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody id="tbody"></tbody></table></div></section>');
+      'Your order saves in this browser for this DK file; Copy and the CSV follow it. <span class="tag q" title="' + esc(QRULES) + '">Q</span> players are ranked at their healthy-equivalent value (Q worth): what a sure player would have to be worth to add as much to a best-ball roster. Hover for the rules.</p>' +
+      '<div class="scroll"><table id="tbl"><thead><tr><th></th><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th title="A Q player\'s healthy-equivalent value: where he is ranked">Q worth</th><th title="Where the model ranks him">Model</th><th title="Tick the players you drafted: the counter keeps you to 4-3 or 3-4">Mine</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody id="tbody"></tbody></table></div></section>');
     $("board").innerHTML = h.join("");
 
     $("bCopy").onclick = function () {
@@ -235,12 +264,12 @@
     var h = [], moved = 0;
     DKBR.walk(seq, byId).forEach(function (r) {
       if (r.kind === "tier") {
-        h.push('<tr class="tierhead" draggable="true" data-key="' + r.key + '"><td class="handle" title="Drag to move this tier break">⋮⋮</td><td colspan="13">Tier ' + r.tier +
+        h.push('<tr class="tierhead" draggable="true" data-key="' + r.key + '"><td class="handle" title="Drag to move this tier break">⋮⋮</td><td colspan="14">Tier ' + r.tier +
           (r.drop != null ? ' <span class="drop">' + (r.drop < DKBR.CONST.TIER_GAP ? "no gap (" + f1(r.drop) + ")" : f1(r.drop) + " below tier " + (r.tier - 1)) + "</span>" : "") +
           (r.tier > 1 ? ' <button class="xtier" data-x="' + r.key + '" title="Remove this tier break">×</button>' : "") + "</td></tr>");
         return;
       }
-      if (r.kind === "out") { h.push('<tr class="tierhead" data-key="out"><td></td><td colspan="13">Out or not projected (at the bottom of your list)</td></tr>'); return; }
+      if (r.kind === "out") { h.push('<tr class="tierhead" data-key="out"><td></td><td colspan="14">Out or not projected (at the bottom of your list)</td></tr>'); return; }
       var p = r.p, mr = modelRank[p.id], diff = mr - r.rank;
       if (diff) moved++;
       h.push('<tr draggable="true" data-key="' + p.id + '" class="' + (p.out && p.flag ? "flag" : "") + (lifted === p.id ? " lifted" : "") + '"><td class="handle" title="Drag, or tap then tap a spot">⋮⋮</td><td>' + r.rank +
@@ -248,9 +277,10 @@
         (p.out ? "<td></td><td></td><td></td><td></td><td></td>" :
           "<td>" + f1(p.proj) + "</td><td>" + f1(p.ceil) + "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) +
           '</td><td class="risk">' + (p.q ? f1(p.riskValue) : "") + "</td>") +
-        '<td class="' + (diff ? (diff > 0 ? "up" : "down") : "muted") + '">' + mr + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
+        '<td class="' + (diff ? (diff > 0 ? "up" : "down") : "muted") + '">' + mr + '</td><td><input type="checkbox" class="mine" data-id="' + p.id + '"' + (mine[p.id] ? " checked" : "") + "></td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
     });
     $("tbody").innerHTML = h.join("");
+    counter();
     $("done").textContent = moved ? moved + " moved from the model" : "";
     var bar = $("liftbar"), who = lifted && byId[lifted];
     bar.hidden = !who; document.body.classList.toggle("lifting", !!who);
@@ -296,6 +326,10 @@
 
   // taps: the dots lift a player; a tap on another row puts him at that row's spot; × removes a tier break
   board.addEventListener("click", function (e) {
+    if (e.target.classList && e.target.classList.contains("mine")) {
+      var id = e.target.dataset.id; if (e.target.checked) mine[id] = 1; else delete mine[id];
+      store.set(mineKey(), mine); counter(); return;
+    }
     var x = e.target.closest && e.target.closest(".xtier");
     if (x) { seq = seq.filter(function (k) { return k !== x.dataset.x; }); saveSeq(); render(); return; }
     var tr = e.target.closest && e.target.closest("tr[data-key]"); if (!tr) return;

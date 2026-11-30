@@ -15,6 +15,7 @@
   var SIMS = 400, TEAM_PICKS = 7, MIN_G = 2, MIN_FC = 2, NOISE = 2.5, TIER_GAP = 2.0, TIER_MAX = 8;
   var FLAG_TOP = 60;            // an OUT player DK ranks inside this gets the loud flag (auto-drafters will take him)
   var SAME_POS = 1.5;           // replacement levels this close: position barely matters on the slate
+  var THIN_POS = 3.0;           // replacement levels this far apart: flag the thin position (pre-registered 2026-11-30)
   // Default chance a tagged player sits, measured 2026-11-30 from analysis/nba/daily/*_main.csv (39 main slates):
   // a morning Questionable tag sat 69 of 152 (45%), Doubtful 9 of 10. Our sit model's own chance wins when it has one.
   var SIT_DEFAULT = { Q: 69 / 152, D: 9 / 10 }, SIT_N = { Q: 152, D: 10 };
@@ -146,32 +147,62 @@
   }
 
   /* The whole board: value, VORP, rank and tier for the players who'll play; the rest after them, flagged. */
+  /* A player's draft worth on a best-ball roster: what he adds over the worst of the other six, who'd take his spot.
+     Healthy: m(v) = E[max(0, v - bench)] over the simulated rosters' bench scores. A Q player only adds it if he plays
+     (a sit scores 0 and spends the bench), so his worth is (1 - P(sit)) x m(v); his healthy-equivalent value is the v'
+     with m(v') equal to that, and he is ranked at v' among the healthy players. (Changed 2026-11-30 evening, owner's call:
+     the order is by value, not VORP, and Q players slide on the same scale.) */
+  function marginal(v, B) { var c = 0; for (var i = 0; i < B.length; i++) c += Math.max(0, v - B[i]); return B.length ? c / B.length : v; }
+  function healthyEquivalent(target, B, hi) {
+    var lo = 0; hi = Math.max(hi, 1);
+    if (marginal(hi, B) <= target) return hi;
+    for (var k = 0; k < 40; k++) { var mid = (lo + hi) / 2; if (marginal(mid, B) < target) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
   function rank(pool, opts) {
     opts = opts || {};
     var w = opts.ceilWeight == null ? 0.25 : opts.ceilWeight, teams = opts.teams || 6;
     var players = pool.players.map(function (p) { return Object.assign({}, p, { value: p.out ? 0 : (1 - w) * p.proj + w * p.ceil }); });
     var repl = replacement(players, teams, opts.sims, opts.seed);
     players.forEach(function (p) { p.vorp = p.out ? null : p.value - (p.pos === "G" ? repl.G : repl.FC); });
-    // a Q's risk-adjusted value: if he sits, the bench player takes his spot, so a sit costs what he'd score above the
-    // roster's worst other player, E[max(0, projection - bench)] over the simulated rosters, not his whole value
     var B = repl.bench, benchMed = B.length ? B.slice().sort(function (a, b) { return a - b; })[B.length >> 1] : 0;
     players.forEach(function (p) {
-      if (!p.q) return;
-      var c = 0; B.forEach(function (b) { c += Math.max(0, p.proj - b); });
-      p.sitCost = B.length ? c / B.length : p.proj;
-      p.riskValue = p.value - p.pSit * p.sitCost;
+      p.rv = p.value;                                          // the value he's ranked at
+      if (p.out || !p.q) return;
+      p.marg = marginal(p.value, B);
+      p.qValue = healthyEquivalent((1 - p.pSit) * p.marg, B, p.value);
+      p.sitCost = p.value - p.qValue;
+      p.riskValue = p.qValue;
+      if (!opts.qPush) p.rv = p.qValue;
     });
     var live = players.filter(function (p) { return !p.out; })
-      .sort(function (a, b) { return b.vorp - a.vorp || b.value - a.value || a.dkRank - b.dkRank; });
-    var tier = 1, size = 0;
-    live.forEach(function (p, i) {
-      if (i > 0 && (live[i - 1].vorp - p.vorp >= TIER_GAP || size >= TIER_MAX)) { p.tierCap = live[i - 1].vorp - p.vorp < TIER_GAP; tier++; size = 0; }
-      p.rank = i + 1; p.tier = tier; size++;
-    });
+      .sort(function (a, b) { return b.rv - a.rv || b.value - a.value || a.dkRank - b.dkRank; });
+    var tierUp = function () {
+      var tier = 1, size = 0;
+      live.forEach(function (p, i) {
+        p.tierCap = false;
+        if (i > 0 && (live[i - 1].rv - p.rv >= TIER_GAP || size >= TIER_MAX)) { p.tierCap = live[i - 1].rv - p.rv < TIER_GAP; tier++; size = 0; }
+        p.tier = tier; size++;
+      });
+    };
+    tierUp();
+    if (opts.qPush) {   // the owner's hand rule: tier every Q at full value, then move him to the end of the tier below
+      var qs = live.filter(function (p) { return p.q; }), rest = live.filter(function (p) { return !p.q; });
+      qs.forEach(function (q) {
+        var t = q.tier + 1, at = -1;
+        rest.forEach(function (p, i) { if (p.tier <= t) at = i; });
+        rest.splice(at + 1, 0, q); q.tier = t;
+      });
+      live = rest;
+    }
+    live.forEach(function (p, i) { p.rank = i + 1; });
     var out = players.filter(function (p) { return p.out; }).sort(function (a, b) { return a.dkRank - b.dkRank; });
     out.forEach(function (p, i) { p.rank = live.length + i + 1; p.flag = p.dkRank <= FLAG_TOP; });
-    live.forEach(function (p, i) { if (i > 0 && p.tier !== live[i - 1].tier) p.tierDrop = live[i - 1].vorp - p.vorp; });
-    return { live: live, out: out, repl: repl, benchMedian: benchMed, samePos: Math.abs(repl.G - repl.FC) < SAME_POS, ceilWeight: w, teams: teams };
+    live.forEach(function (p, i) { if (i > 0 && p.tier !== live[i - 1].tier) p.tierDrop = live[i - 1].rv - p.rv; });
+    var gap = repl.G - repl.FC;
+    return { live: live, out: out, repl: repl, benchMedian: benchMed, samePos: Math.abs(gap) < SAME_POS,
+             thin: Math.abs(gap) >= THIN_POS ? (gap < 0 ? "G" : "F/C") : null, ceilWeight: w, teams: teams, qPush: !!opts.qPush };
   }
 
   /* DK's upload format: the same columns as their file, rows in our order (the ID sets the order). */
@@ -215,7 +246,7 @@
       var p = byId[x]; if (!p) return;
       if (pendingTier) {
         tier++;
-        var drop = last && last.vorp != null && p.vorp != null ? last.vorp - p.vorp : null;
+        var drop = last && last.rv != null && p.rv != null && !last.out && !p.out ? last.rv - p.rv : null;
         rows.push({ kind: "tier", key: pendingTier, tier: tier, drop: drop }); pendingTier = null;
       }
       rank++; rows.push({ kind: "player", key: x, p: p, rank: rank, tier: inOut ? null : tier, out: inOut }); last = p;
@@ -244,7 +275,7 @@
   function dkCsv(board) { return seqCsv(modelSeq(board), byIdOf(board)); }
   function copyText(board) { return seqText(modelSeq(board), byIdOf(board)); }
 
-  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv, copyText: copyText, modelSeq: modelSeq, mergeSeq: mergeSeq, walk: walk, seqCsv: seqCsv, seqText: seqText, byIdOf: byIdOf,
-              CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, NOISE: NOISE, SIT_DEFAULT: SIT_DEFAULT, SIT_N: SIT_N } };
+  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, marginal: marginal, dkCsv: dkCsv, copyText: copyText, modelSeq: modelSeq, mergeSeq: mergeSeq, walk: walk, seqCsv: seqCsv, seqText: seqText, byIdOf: byIdOf,
+              CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, THIN_POS: THIN_POS, NOISE: NOISE, SIT_DEFAULT: SIT_DEFAULT, SIT_N: SIT_N } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKBR = api;
 })(this);
