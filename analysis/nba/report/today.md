@@ -6,7 +6,7 @@
 
 ## Front page
 
-Last night's main slate had 6 games, 2 of them blowouts (ATL by 24 over NYK; MIN by 18 over SAC). The biggest nights against ETR's number among drafted players: Ayo Dosunmu 23 points over; Isaiah Joe 17 points over; Scottie Barnes 15 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-29; Today's inputs: our Proj ready 11:25pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:25pm. Today: Mon Main, lock 3:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
+Last night's main slate had 6 games, 2 of them blowouts (ATL by 24 over NYK; MIN by 18 over SAC). The biggest nights against ETR's number among drafted players: Ayo Dosunmu 23 points over; Isaiah Joe 17 points over; Scottie Barnes 15 points over. Something in the pipeline needs a look: ETR: none on file for 2026-11-29. Today: Mon Main, lock 3:52 PM PT, 6-drafter pods. (The written front page comes with the morning report; this is the automatic summary.)
 
 ## T1
 
@@ -106,7 +106,7 @@ No moves against the button here last night.
 
 **Your Q moves.** None last night.
 
-**Today's Questionable players.** Cade Cunningham (T2 on the ladders, 48% to play).
+**Today's Questionable players.** Jamal Murray (T2 on the ladders, 58% to play): if he sits, Christian Braun, Aaron Gordon; Jaime Jaquez Jr. (T5 on the ladders, 96% to play): if he sits, Kel'el Ware, Brayden Burries, Ryan Rollins.
 
 ## Back page
 
@@ -118,7 +118,7 @@ No moves against the button here last night.
 
 **Gallagher's Bad-matchup arrows** (published before your lock). Season: 211 arrows, -1.4 against ETR's final on average, 54% under it.
 
-**Data.** ETR: none on file for 2026-11-29; Today's inputs: our Proj ready 11:25pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:25pm.
+**Data.** ETR: none on file for 2026-11-29.
 
 ---
 
