@@ -69,3 +69,20 @@ Committed before the builder was run or any slate graded. Still logging only.
    are logged privately so other cutoffs can be checked at 10 slates without recomputing.
 
 Per-player numbers stay in the private repo; aggregates and labels here.
+
+## Amendment 2026-11-30, before grading the rescaled variants: team minutes rescaling
+
+Approved by the operator (via the coordinator, 2026-11-30): built and graded, NOT live.
+
+- For every minutes-based recipe that mixes minutes across sources (MEAN, MEDIAN, COMBO, BEST), a rescaled variant
+  (MEAN_R, MEDIAN_R, COMBO_R, BEST_R): per team on the slate, the recipe's projected minutes of every player projected to
+  play (not Out; players outside the triangulation rows count at our minutes) are scaled to sum to 200 plus the team's
+  expected overtime minutes. No OT rate exists in our data, so the target is a flat 200.
+- If the team's top five by projected minutes already sum to within 5% of 200 (190–210), only the rest are scaled
+  (proportionally) to fill 200 − the top five's sum (floored at 0); otherwise every player is scaled proportionally.
+- Each player is capped at 40 (+ OT minutes, 0 here); the excess is redistributed proportionally to the uncapped
+  players, repeated until none exceeds the cap.
+- Points = rescaled minutes × the recipe's own ppm (unchanged).
+- Graded beside the unrescaled recipes in every group (points, minutes, ppm MAE), so the 7- and 10-slate reviews compare
+  rescaled vs unrescaled; the selection rule is unchanged (the per-group winner must clear rule 5 against US), with the
+  rescaled variants added to the candidates.
