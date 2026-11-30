@@ -201,11 +201,11 @@
       bySrc[lab] = m.map;
       report.push({ source: lab, file: f.name || "", rows: p.rows.length, matched: Object.keys(m.map).length, how: m.how });
     });
-    var blend = {}, split = {}, changed = 0, agree = {}, group = {};
+    var blend = {}, split = {}, changed = 0, agree = {}, group = {}, per = {};
     rows.forEach(function (r) {
       if (r.fp_dk == null) return;
       var srcs = [];
-      Object.keys(bySrc).sort().forEach(function (s) { var x = bySrc[s][String(r.id)]; if (x) srcs.push({ min: x.min, fp: x.fp }); });
+      Object.keys(bySrc).sort().forEach(function (s) { var x = bySrc[s][String(r.id)]; if (x) { srcs.push({ min: x.min, fp: x.fp }); (per[r.id] = per[r.id] || {})[s] = { min: x.min, fp: x.fp }; } });
       var b = blendOne({ min: r.min == null ? null : +r.min, fp: +r.fp_dk }, srcs, r.status === "Out");
       if (b.split) split[r.id] = 1;
       if (r.status !== "Out") {
@@ -215,7 +215,7 @@
       if (Math.abs(b.fp - r.fp_dk) >= 0.005) { blend[r.id] = b.fp; changed++; }
     });
     return { sources: report, blend: blend, split: split, changed: changed, splits: Object.keys(split).length,
-             agree: agree, group: group, agrees: Object.keys(agree).length };
+             agree: agree, group: group, agrees: Object.keys(agree).length, per: per };
   }
 
   var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };

@@ -94,11 +94,17 @@ const A = "44942812", M = "44942816", N = "44942846";
   check("3-source agreement: blue 3\u2713 badge on his row, with its tooltip", ag.txt === "3\u2713" && /Ours, Gajewski and RotoWire agree on minutes/.test(ag.title) && ag.others === 1, JSON.stringify(ag));
   check("3-source agreement: never called green", !/green/i.test(ag.title + ag.html + ag.line), ag.title);
   check("3-source agreement: counted on the source line", /1 3\u2713/.test(ag.line), ag.line);
+  const tips = await pg.evaluate(id => { renderPlayers(); const row = document.querySelector('#players .row[data-id="' + id + '"]');
+    const m = row && row.querySelector(".col-min"), p = row && row.querySelector("input.proj"); return { min: m ? m.title : "", proj: p ? p.parentNode.title : "", cls: m ? m.className : "" }; }, A);
+  check("Min hover: ours, Gajewski, RotoWire, sources median, group", /^Ours \d+ \u00b7 Gajewski \d+ \u00b7 RotoWire \d+ \u00b7 Sources median \d+/.test(tips.min) && /Group: 3\u2713/.test(tips.min) && /has5/.test(tips.cls), JSON.stringify(tips));
+  check("Proj hover: ours, Gajewski, RotoWire, blend", /^Ours [\d.]+ \u00b7 Gajewski [\d.]+ \u00b7 RotoWire [\d.]+/.test(tips.proj) && /Blend [\d.]+/.test(tips.proj), tips.proj);
   check("two sources only (McBride: ours + RotoWire) -> no badge", (await pg.evaluate(() => { const r = rows.find(x => /McBride/.test(x.name)); return r ? agreeTag(r.id) : "none"; })).indexOf("agree3") < 0);
   await pg.click("#srcClear");
   const s3 = await snap();
   check("Clear sources: every Proj back exactly as before, the line gone", Object.keys(s0.p).every(id => s0.p[id] === s3.p[id]) && s3.lineHidden &&
         (await pg.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf("dkcbb-src:") === 0).length)) === 0);
+  const tip0 = await pg.evaluate(() => { renderPlayers(); const m = document.querySelector("#players .row .col-min"); return m ? m.title : ""; });
+  check("Min hover with no files: sources 'not loaded'", /Gajewski not loaded/.test(tip0) && /RotoWire not loaded/.test(tip0), tip0);
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();
   passes.forEach(p => console.log("ok   " + p));

@@ -433,7 +433,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree.</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side.</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -826,9 +826,41 @@ function blendLoad() {
   var files = blendFiles();
   if (files.length && typeof DKBlend !== "undefined") {
     var b = DKBlend.build(rows, files);
-    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0 };
+    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0, per: b.per || {} };
   }
   blendLine();
+}
+// the Min and Proj hovers (2026-11-30): ours and each loaded source side by side, this browser only (like the blend)
+function srcMed(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function srcGroupText(id) {
+  if (!BLEND) return "";
+  if (BLEND.split && BLEND.split[id]) return "split (in/out)";
+  if (BLEND.agree && BLEND.agree[id]) return "3\u2713 all three agree";
+  var g = BLEND.group && BLEND.group[id];
+  return g && g !== "G1" && g !== "U" && g !== "G5" ? "mixed" : g === "G1" ? "agree (two sources)" : "";
+}
+function srcTip(r, key, ours, extra) {
+  var on = !!(BLEND && BLEND.sources && BLEND.sources.length), per = on && BLEND.per ? BLEND.per[r.id] || {} : {};
+  var f = function (v) { return v == null ? "\u2013" : key === "min" ? Math.round(v) : v.toFixed(1); };
+  var lines = ["Ours " + f(ours)];
+  [["gajewski", "Gajewski"], ["rotowire", "RotoWire"]].forEach(function (s) {
+    lines.push(s[1] + " " + (!on ? "not loaded" : per[s[0]] ? f(per[s[0]][key]) : "\u2013"));
+  });
+  var srcVals = Object.keys(per).map(function (k) { return per[k][key]; });
+  if (srcVals.length) lines.push("Sources median " + f(srcMed(srcVals)));
+  if (extra) lines = lines.concat(extra);
+  var g = srcGroupText(r.id); if (g) lines.push("Group: " + g);
+  return lines.join(" \u00b7 ");
+}
+function minTip(r) {
+  var ex = [];
+  if (r.min_avg != null) ex.push("MPG " + r.min_avg.toFixed(1));
+  if (r.min_last5 && r.min_last5.length) ex.push("last " + r.min_last5.length + ": " + r.min_last5.map(function (m) { return Math.round(m); }).join(", "));
+  return srcTip(r, "min", r.min, ex);
+}
+function projTip(r) {
+  var b = BLEND && BLEND.blend ? BLEND.blend[r.id] : null;
+  return srcTip(r, "fp", r.fp_dk, b != null ? ["Blend " + b.toFixed(1)] : []);
 }
 // display only (2026-11-30): "3\u2713" = ours, Gajewski and RotoWire all agree (dk_triangulate's G1 with all three);
 // a muted "mixed" for the other groups the sources disagree on (G2-G4); in/out splits keep their own tag
@@ -1673,7 +1705,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
       '<span class="m r">' + (r.salary / 1000).toFixed(1) + "k</span>" +
-      '<span><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.1" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
+      '<span title="' + esc(projTip(r)) + '"><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.1" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
       '<span class="m r val"' + greenBg(value(r), 2, 4.5) + ">" + value(r).toFixed(2) + "</span>" +
       '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>" +
       // Bank (back 2026-11-20, beside Own, whenever a bank exists): his share of the bank; the hover against the field, with the flag
@@ -1683,7 +1715,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         var bb = view.bankBase && hasB ? baseBank() : null, shown = bb ? bb.share[r.id] || 0 : bs;        // the column's base option (2026-11-24): display only
         return '<span class="m r col-bank"' + (hasB ? ' title="' + esc((bb ? "In " + Math.round(100 * shown) + "% of the base bank (" + bb.n + " lineups)" : view.bankBase ? "No base yet: in " + Math.round(100 * bs) + "% of the whole bank" : "In " + Math.round(100 * bs) + "% of the bank") +
           " vs " + Math.round(own(r)) + "% field" + (gp2 ? " · " + gp2.tip : "")) + '"' : "") + ">" + (hasB ? Math.round(100 * shown) + "%" : "–") + "</span>"; })()) +
-      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min">' + (r.min != null ? r.min.toFixed(0) : "–") + "</span>") +
+      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(minTip(r)) + '">' + (r.min != null ? r.min.toFixed(0) : "–") + "</span>") +
       // MPG (2026-11-20): his season minutes a game played, beside our minutes projection; the hover his last 5 and their spread
       '<span class="m r mut col-mpg"' + (r.min_avg != null ? ' title="' + esc("Season " + r.min_avg.toFixed(1) + " min a game played" + (r.min_last5 && r.min_last5.length ? "; last " + r.min_last5.length + ": " +
         r.min_last5.map(function (m) { return Math.round(m); }).join(", ") : "") + (r.min_cv != null ? "; minutes CV " + r.min_cv.toFixed(2) : "")) + '"' : "") + ">" + (r.min_avg != null ? r.min_avg.toFixed(0) : "–") + "</span>" +
