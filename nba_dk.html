@@ -69,6 +69,18 @@
   .bench { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
   .drop { font-weight: 500; color: var(--ink-2); margin-left: 6px; }
   td.risk { color: var(--warn); }
+  td.handle { color: var(--muted); cursor: grab; text-align: center; padding: 5px 4px; user-select: none; font-family: var(--sans); letter-spacing: -2px; }
+  tr.tierhead td.handle { cursor: ns-resize; }
+  tr.dragging { opacity: .4; }
+  tr.drop-before td { box-shadow: inset 0 2px 0 var(--accent); }
+  tr.drop-after td { box-shadow: inset 0 -2px 0 var(--accent); }
+  tr.lifted td { background: #1d2a40; }
+  td.up { color: #6fcf8f; } td.down { color: var(--bad); }
+  .xtier { font-size: 12px; padding: 0 6px; margin-left: 8px; line-height: 1.4; }
+  .liftbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #111827; border-top: 1px solid var(--line-strong); padding: 10px 16px;
+             display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 13.5px; }
+  body.lifting .shell { padding-bottom: 170px; }
+  .liftbar .lb { display: flex; gap: 6px; flex-wrap: wrap; }
   .empty { font-size: 13px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 12px; }
 </style>
 </head>
@@ -106,6 +118,8 @@
     </ul>
   </section>
 </div>
+<div class="liftbar" id="liftbar" hidden><span>Moving <b id="liftName"></b>: tap a row to put him there</span>
+  <span class="lb"><button id="liftUp" title="Up one">↑</button><button id="liftDown" title="Down one">↓</button><button id="liftTier">New tier above him</button><button id="liftDone">Done</button></span></div>
 <script src="dkbr.js"></script>
 <script>
 (function () {
@@ -158,6 +172,11 @@
       "). Value if he plays " + f1(p.value) + "; a sit costs about " + f1(p.sitCost) + " (the bench player takes his spot), so risk-adjusted " + f1(p.riskValue) + ". " + QRULES;
   }
 
+  var seq = null, byId = {}, modelRank = {}, lifted = null;
+  var orderKey = function () { return "dkbr:order:" + (files.dk ? files.dk.name : ""); };
+  function saveSeq() { store.set(orderKey(), seq); }
+
+  /* compute: the model (slow: the pod sims); render: the table from the order (fast, after every move) */
   function build() {
     fileStatus();
     if (!files.dk) return;
@@ -165,7 +184,9 @@
     var pool = DKBR.buildPool(dk, etr, morning, sit);
     var w = Math.min(100, Math.max(0, +$("wCeil").value || 0)) / 100, teams = Math.min(12, Math.max(2, Math.round(+$("teams").value || 6)));
     var b = DKBR.rank(pool, { ceilWeight: w, teams: teams });
-    lastBoard = b;
+    lastBoard = b; byId = DKBR.byIdOf(b); modelRank = {};
+    b.live.concat(b.out).forEach(function (p) { modelRank[p.id] = p.rank; });
+    seq = DKBR.mergeSeq(store.get(orderKey()), DKBR.modelSeq(b));
     var nOurs = b.live.filter(function (p) { return p.src === "ours"; }).length;
     var oursTeams = {}; b.live.forEach(function (p) { if (p.src === "ours") oursTeams[p.team] = 1; });
     var h = [];
@@ -184,38 +205,116 @@
     if (flagged.length) h.push('<div class="alert"><h2>OUT but DK ranks them high</h2><div class="def" style="color:var(--ink-2)">Auto-drafters on DK\'s default rankings will take these. Keep them at the bottom of yours.</div><ul>' +
       flagged.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(p.status === "O" ? (p.statusWhy || "out") : p.note || "ETR 0") + "</li>"; }).join("") + "</ul></div>");
 
-    h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button><span class="done" id="done"></span></div>' +
+    h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button>' +
+      '<button id="bReset">Reset to the model</button><span class="done" id="done"></span></div>' +
       '<p class="bench"><b>Bench:</b> DK drops your lowest scorer only if you still have 2 G and 2 F/C without him. Aim for 4-3 or 3-4 G/F-C so the bench covers everyone; with 5-2 your two F/C are locked in, zeros included.</p>' +
-      '<p class="bench"><b>Tiers are the structure:</b> rank by hand inside a tier; the copied list keeps the tier headers and the drop between tiers. ' +
-      '<span class="tag q" title="' + esc(QRULES) + '">Q</span> players show their chance to sit and a risk-adjusted value (If Q); hover for the rules.</p>' +
-      '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th title="Value if he plays, minus his chance to sit times what a sit costs with the bench covering">If Q</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody>');
-    var tier = 0;
-    b.live.forEach(function (p) {
-      if (p.tier !== tier) { tier = p.tier; h.push('<tr class="tierhead"><td colspan="12">Tier ' + tier + (p.tierDrop != null ? ' <span class="drop">' + (p.tierCap ? "no gap: tier " + (tier - 1) + " split at " + DKBR.CONST.TIER_MAX + " players" : f1(p.tierDrop) + " below tier " + (tier - 1)) + "</span>" : "") + "</td></tr>"); }
-      h.push("<tr><td>" + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos + "</td><td>" + f1(p.proj) + "</td><td>" + f1(p.ceil) +
-        "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) + '</td><td class="risk">' + (p.q ? f1(p.riskValue) : "") + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) +
-        '</td><td class="l">' + statusCell(p) + "</td></tr>");
-    });
-    h.push('<tr class="tierhead"><td colspan="12">Out or not projected (DK\'s order, at the bottom of the list)</td></tr>');
-    b.out.forEach(function (p) {
-      h.push('<tr class="' + (p.flag ? "flag" : "") + '"><td>' + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos +
-        '</td><td></td><td></td><td></td><td></td><td></td><td>' + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
-    });
-    h.push("</tbody></table></div></section>");
+      '<p class="bench"><b>Make it yours:</b> drag a player by the dots (on a phone, tap the dots, then tap the spot he should take). Drag a tier header to move a break, × removes one, and "New tier" on a lifted player starts one above him. ' +
+      'Your order saves in this browser for this DK file; Copy and the CSV follow it. <span class="tag q" title="' + esc(QRULES) + '">Q</span> players show their chance to sit and a risk-adjusted value (If Q); hover for the rules.</p>' +
+      '<div class="scroll"><table id="tbl"><thead><tr><th></th><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th title="Value if he plays, minus his chance to sit times what a sit costs with the bench covering">If Q</th><th title="Where the model ranks him">Model</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody id="tbody"></tbody></table></div></section>');
     $("board").innerHTML = h.join("");
 
     $("bCopy").onclick = function () {
-      var text = DKBR.copyText(b);
-      var ok = function () { $("done").textContent = "Copied " + (b.live.length + b.out.length) + " players"; };
+      var text = DKBR.seqText(seq, byId);
+      var ok = function () { $("done").textContent = "Copied " + Object.keys(byId).length + " players"; };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { $("done").textContent = "Copy failed: select the table instead"; });
     };
     $("bCsv").onclick = function () {
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([DKBR.dkCsv(b)], { type: "text/csv" }));
+      a.href = URL.createObjectURL(new Blob([DKBR.seqCsv(seq, byId)], { type: "text/csv" }));
       a.download = "dk_br_rankings_" + new Date().toISOString().slice(0, 10) + ".csv";
       document.body.appendChild(a); a.click(); a.remove();
     };
+    $("bReset").onclick = function () {
+      if (!confirm("Put every player and tier break back where the model has them? Your hand order for this file is cleared.")) return;
+      seq = DKBR.modelSeq(lastBoard); store.set(orderKey(), null); lifted = null; render();
+    };
+    render();
   }
+
+  function render() {
+    var h = [], moved = 0;
+    DKBR.walk(seq, byId).forEach(function (r) {
+      if (r.kind === "tier") {
+        h.push('<tr class="tierhead" draggable="true" data-key="' + r.key + '"><td class="handle" title="Drag to move this tier break">⋮⋮</td><td colspan="13">Tier ' + r.tier +
+          (r.drop != null ? ' <span class="drop">' + (r.drop < DKBR.CONST.TIER_GAP ? "no gap (" + f1(r.drop) + ")" : f1(r.drop) + " below tier " + (r.tier - 1)) + "</span>" : "") +
+          (r.tier > 1 ? ' <button class="xtier" data-x="' + r.key + '" title="Remove this tier break">×</button>' : "") + "</td></tr>");
+        return;
+      }
+      if (r.kind === "out") { h.push('<tr class="tierhead" data-key="out"><td></td><td colspan="13">Out or not projected (at the bottom of your list)</td></tr>'); return; }
+      var p = r.p, mr = modelRank[p.id], diff = mr - r.rank;
+      if (diff) moved++;
+      h.push('<tr draggable="true" data-key="' + p.id + '" class="' + (p.out && p.flag ? "flag" : "") + (lifted === p.id ? " lifted" : "") + '"><td class="handle" title="Drag, or tap then tap a spot">⋮⋮</td><td>' + r.rank +
+        '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos + "</td>" +
+        (p.out ? "<td></td><td></td><td></td><td></td><td></td>" :
+          "<td>" + f1(p.proj) + "</td><td>" + f1(p.ceil) + "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) +
+          '</td><td class="risk">' + (p.q ? f1(p.riskValue) : "") + "</td>") +
+        '<td class="' + (diff ? (diff > 0 ? "up" : "down") : "muted") + '">' + mr + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
+    });
+    $("tbody").innerHTML = h.join("");
+    $("done").textContent = moved ? moved + " moved from the model" : "";
+    var bar = $("liftbar"), who = lifted && byId[lifted];
+    bar.hidden = !who; document.body.classList.toggle("lifting", !!who);
+    if (who) $("liftName").textContent = who.name;
+  }
+
+  // moving: an item (player or tier break) to just before or after another
+  function move(key, target, before) {
+    if (!key || key === target) return;
+    var s = seq.filter(function (x) { return x !== key; }), at = s.indexOf(target);
+    if (at < 0) return;
+    s.splice(before ? at : at + 1, 0, key);
+    seq = DKBR.mergeSeq(s, DKBR.modelSeq(lastBoard)); saveSeq(); render();
+  }
+  function nudge(key, dir) {                     // one player up or down, past one player (tier breaks are stepped over)
+    var i = seq.indexOf(key), j = i + dir;
+    while (j >= 0 && j < seq.length && (/^t/.test(seq[j]) || !byId[seq[j]] && seq[j] !== "out")) j += dir;
+    if (j < 0 || j >= seq.length) return;
+    move(key, seq[j], dir < 0);
+  }
+
+  var dragKey = null, dropRow = null, dropBefore = true;
+  var board = $("board");
+  function clearMarks() { Array.prototype.forEach.call(document.querySelectorAll("tr.drop-before,tr.drop-after"), function (el) { el.classList.remove("drop-before", "drop-after"); }); }
+  board.addEventListener("dragstart", function (e) {
+    var tr = e.target.closest && e.target.closest("tr[data-key]"); if (!tr || tr.dataset.key === "out") return;
+    dragKey = tr.dataset.key; tr.classList.add("dragging"); e.dataTransfer.effectAllowed = "move";
+    try { e.dataTransfer.setData("text/plain", dragKey); } catch (err) { /* Safari */ }
+  });
+  board.addEventListener("dragover", function (e) {
+    if (!dragKey) return;
+    var tr = e.target.closest && e.target.closest("tr[data-key]"); if (!tr || tr.dataset.key === dragKey) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = "move";
+    var box = tr.getBoundingClientRect(), before = e.clientY - box.top < box.height / 2;
+    if (dropRow !== tr || dropBefore !== before) { clearMarks(); dropRow = tr; dropBefore = before; tr.classList.add(before ? "drop-before" : "drop-after"); }
+  });
+  board.addEventListener("drop", function (e) {
+    if (!dragKey || !dropRow) return;
+    e.preventDefault(); var k = dragKey, t = dropRow.dataset.key, b4 = dropBefore; endDrag(); move(k, t, b4);
+  });
+  board.addEventListener("dragend", endDrag);
+  function endDrag() { clearMarks(); Array.prototype.forEach.call(document.querySelectorAll("tr.dragging"), function (el) { el.classList.remove("dragging"); }); dragKey = null; dropRow = null; }
+
+  // taps: the dots lift a player; a tap on another row puts him at that row's spot; × removes a tier break
+  board.addEventListener("click", function (e) {
+    var x = e.target.closest && e.target.closest(".xtier");
+    if (x) { seq = seq.filter(function (k) { return k !== x.dataset.x; }); saveSeq(); render(); return; }
+    var tr = e.target.closest && e.target.closest("tr[data-key]"); if (!tr) return;
+    var key = tr.dataset.key, handle = e.target.closest(".handle");
+    if (lifted && key !== lifted) {
+      var from = seq.indexOf(lifted), to = seq.indexOf(key);
+      move(lifted, key, to < from); lifted = null; render(); return;
+    }
+    if (handle && byId[key]) { lifted = lifted === key ? null : key; render(); }
+  });
+  $("liftUp").onclick = function () { if (lifted) nudge(lifted, -1); };
+  $("liftDown").onclick = function () { if (lifted) nudge(lifted, 1); };
+  $("liftTier").onclick = function () {
+    if (!lifted) return;
+    var i = seq.indexOf(lifted), o = seq.indexOf("out");
+    if (i > o) return;                                   // the out players have no tiers
+    seq.splice(i, 0, "t" + Date.now().toString(36)); saveSeq(); render();
+  };
+  $("liftDone").onclick = function () { lifted = null; render(); };
 
   // Our model (the fallback for teams ETR misses) and tonight's injury tags; the board builds without them
   var get = function (f) { return fetch(MIRROR + f, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };

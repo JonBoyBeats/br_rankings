@@ -175,28 +175,76 @@
   }
 
   /* DK's upload format: the same columns as their file, rows in our order (the ID sets the order). */
-  function dkCsv(board) {
+  /* The order as a list: player IDs with tier breaks ("t...") between them and one "out" marker before the out players.
+     The model's order is one such list; the owner's hand order is another, saved per DK file and merged with the model
+     when the files change: his order and breaks stay, a player new to the model goes in after the one he follows there,
+     and IDs no longer on the slate drop out. */
+  function modelSeq(board) {
+    var seq = [], tier = 0;
+    board.live.forEach(function (p) { if (p.tier !== tier) { tier = p.tier; seq.push("t" + tier); } seq.push(p.id); });
+    seq.push("out");
+    board.out.forEach(function (p) { seq.push(p.id); });
+    return seq;
+  }
+  function mergeSeq(saved, model) {
+    if (!saved || !saved.length) return model.slice();
+    var ids = {}; model.forEach(function (x) { ids[x] = 1; });
+    var seq = [], seen = {};
+    saved.forEach(function (x) {
+      if (seen[x]) return;
+      if (x === "out" || /^t/.test(x) || ids[x]) { seq.push(x); seen[x] = 1; }
+    });
+    if (!seen.out) { seq.push("out"); seen.out = 1; }
+    model.forEach(function (x, i) {
+      if (seen[x] || /^t/.test(x)) return;
+      var j = i - 1; while (j >= 0 && (!seen[model[j]] || /^t/.test(model[j]))) j--;
+      var at = j >= 0 ? seq.indexOf(model[j]) + 1 : 0;
+      seq.splice(at, 0, x); seen[x] = 1;
+    });
+    // a break with no player under it before the next break (or the out marker) is empty: drop it
+    seq = seq.filter(function (x, i) { return !(/^t/.test(x) && (i === seq.length - 1 || /^t/.test(seq[i + 1]) || seq[i + 1] === "out")); });
+    if (!/^t/.test(seq[0])) seq.unshift("t1");
+    return seq;
+  }
+  /* Walk a list: players with their rank and tier, tier headers with their number and the VORP drop across them. */
+  function walk(seq, byId) {
+    var rows = [], tier = 0, rank = 0, last = null, pendingTier = null, inOut = false;
+    seq.forEach(function (x) {
+      if (x === "out") { inOut = true; pendingTier = null; rows.push({ kind: "out", key: x }); last = null; return; }
+      if (/^t/.test(x)) { if (!inOut) pendingTier = x; return; }
+      var p = byId[x]; if (!p) return;
+      if (pendingTier) {
+        tier++;
+        var drop = last && last.vorp != null && p.vorp != null ? last.vorp - p.vorp : null;
+        rows.push({ kind: "tier", key: pendingTier, tier: tier, drop: drop }); pendingTier = null;
+      }
+      rank++; rows.push({ kind: "player", key: x, p: p, rank: rank, tier: inOut ? null : tier, out: inOut }); last = p;
+    });
+    return rows;
+  }
+  function seqCsv(seq, byId) {
     var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    return ["ID,Name,Position,ADP,Team"].concat(board.live.concat(board.out).map(function (p) {
-      return [p.id, p.name, p.pos, p.adp == null ? "" : p.adp, p.team].map(q).join(",");
+    return ["ID,Name,Position,ADP,Team"].concat(walk(seq, byId).filter(function (r) { return r.kind === "player"; }).map(function (r) {
+      var p = r.p; return [p.id, p.name, p.pos, p.adp == null ? "" : p.adp, p.team].map(q).join(",");
     })).join("\n") + "\n";
   }
-
   /* The list to copy by hand, tier by tier: a header per tier with the drop from the tier above, OUT players last. */
-  function copyText(board) {
-    var lines = [], tier = 0;
-    board.live.forEach(function (p) {
-      if (p.tier !== tier) {
-        if (tier) lines.push("");
-        tier = p.tier; lines.push("TIER " + tier + (p.tierDrop != null ? "  (" + (p.tierCap ? "no gap, split at " + TIER_MAX + " players" : p.tierDrop.toFixed(1) + " below tier " + (tier - 1)) + ")" : ""));
-      }
-      lines.push(p.rank + ". " + p.name + (p.q ? " (" + p.q + ")" : ""));
+  function seqText(seq, byId) {
+    var lines = [];
+    walk(seq, byId).forEach(function (r) {
+      if (r.kind === "tier") {
+        if (lines.length) lines.push("");
+        lines.push("TIER " + r.tier + (r.drop == null ? "" : r.drop < TIER_GAP ? "  (no gap, " + r.drop.toFixed(1) + " below)" : "  (" + r.drop.toFixed(1) + " below tier " + (r.tier - 1) + ")"));
+      } else if (r.kind === "out") { lines.push("", "OUT / NOT PROJECTED"); }
+      else lines.push(r.rank + ". " + r.p.name + (r.p.out ? " (OUT)" : r.p.q ? " (" + r.p.q + ")" : ""));
     });
-    if (board.out.length) { lines.push("", "OUT / NOT PROJECTED"); board.out.forEach(function (p) { lines.push(p.rank + ". " + p.name + " (OUT)"); }); }
     return lines.join("\n") + "\n";
   }
+  function byIdOf(board) { var m = {}; board.live.concat(board.out).forEach(function (p) { m[p.id] = p; }); return m; }
+  function dkCsv(board) { return seqCsv(modelSeq(board), byIdOf(board)); }
+  function copyText(board) { return seqText(modelSeq(board), byIdOf(board)); }
 
-  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv, copyText: copyText,
+  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv, copyText: copyText, modelSeq: modelSeq, mergeSeq: mergeSeq, walk: walk, seqCsv: seqCsv, seqText: seqText, byIdOf: byIdOf,
               CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, NOISE: NOISE, SIT_DEFAULT: SIT_DEFAULT, SIT_N: SIT_N } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKBR = api;
 })(this);
