@@ -24,6 +24,11 @@ const sn = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 2, fp: 1.5
 check("rule: in/out split, no source plays him (we are the lone 'plays') -> 0", sn.fp === 0 && sn.split === true, JSON.stringify(sn));
 const s3s = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 30, fp: 26 }, { min: 28, fp: 22 }]);
 check("rule: three sources, two play -> 0.5 x their median", s3s.fp === 12 && s3s.split === true, JSON.stringify(s3s));
+// the agreement groups (display only, 2026-11-30): dk_triangulate's G1-G5
+check("agree: three within 15% minutes and 10% ppm -> G1", B.classify([{ min: 30, fp: 30 }, { min: 32, fp: 31 }, { min: 29, fp: 30 }]).group === "G1");
+check("agree: minutes split, ppm agree -> G2", B.classify([{ min: 20, fp: 20 }, { min: 30, fp: 30 }, { min: 25, fp: 25 }]).group === "G2");
+check("agree: minutes agree, ppm split -> G3", B.classify([{ min: 30, fp: 20 }, { min: 30, fp: 30 }, { min: 30, fp: 25 }]).group === "G3");
+check("agree: one under 8 min while another 10+ -> G5", B.classify([{ min: 30, fp: 30 }, { min: 0, fp: 0 }]).group === "G5");
 check("rule: Out -> ours", B.blendOne({ min: 25, fp: 20 }, [{ min: 30, fp: 40 }], true).fp === 20);
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "blend-"));
@@ -75,6 +80,21 @@ const A = "44942812", M = "44942816", N = "44942846";
   await pg.reload(); await pg.waitForSelector(".row");
   const s2 = await snap();
   check("a reload keeps the blend", close(s2.p[A], s1.p[A]) && !s2.lineHidden);
+  // the 3-source agreement badge (display only): files where Gajewski and RotoWire match ours on A
+  const us = await pg.evaluate(id => { const r = rows.find(x => x.id === id); return { min: r.min, fp: r.fp_dk }; }, A);
+  const gj3 = path.join(tmp, "2026-11-16_gajewski_b.tsv"), rw3 = path.join(tmp, "rotowire-projections-b.csv");
+  fs.writeFileSync(gj3, ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tFPTs", "Milan Momcilovic\tUK\tF\t8600\tGRAM\t" + us.min.toFixed(1) + "\t" + (us.fp * 1.02).toFixed(2)].join("\n") + "\n");
+  fs.writeFileSync(rw3, [",,,,Projected Stats,,,,,,,", "Name,Team,Opp,Pos,MIN,PTS,REB,AST,STL,BLK,3PM,TO",
+    "Milan Momcilovic,Kentucky,vs Grambling,F," + (us.min * 1.03).toFixed(1) + "," + (us.fp * 1.03).toFixed(2) + ",0,0,0,0,0,0",
+    "Justin McBride,Kentucky,vs Grambling,F,15.0,15.3,0,0,0,0,0,0", "Braydon Hawthorne,Kentucky,vs Grambling,F,13.0,13.3,0,0,0,0,0,0"].join("\n") + "\n");
+  await pg.setInputFiles("#srcFiles", [gj3, rw3]);
+  await pg.waitForFunction(() => BLEND && BLEND.agrees === 1);
+  const ag = await pg.evaluate(id => { renderPlayers(); const t = document.querySelector('#players .row[data-id="' + id + '"] .agree3');
+    return { txt: t ? t.textContent : null, title: t ? t.title : "", line: $("srcLine").textContent, others: document.querySelectorAll("#players .agree3").length, html: agreeTag(id) }; }, A);
+  check("3-source agreement: blue 3\u2713 badge on his row, with its tooltip", ag.txt === "3\u2713" && /Ours, Gajewski and RotoWire agree on minutes/.test(ag.title) && ag.others === 1, JSON.stringify(ag));
+  check("3-source agreement: never called green", !/green/i.test(ag.title + ag.html + ag.line), ag.title);
+  check("3-source agreement: counted on the source line", /1 3\u2713/.test(ag.line), ag.line);
+  check("two sources only (McBride: ours + RotoWire) -> no badge", (await pg.evaluate(() => { const r = rows.find(x => /McBride/.test(x.name)); return r ? agreeTag(r.id) : "none"; })).indexOf("agree3") < 0);
   await pg.click("#srcClear");
   const s3 = await snap();
   check("Clear sources: every Proj back exactly as before, the line gone", Object.keys(s0.p).every(id => s0.p[id] === s3.p[id]) && s3.lineHidden &&

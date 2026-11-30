@@ -108,6 +108,8 @@
   .tag.sit { border: 1px solid var(--warn); color: var(--warn); white-space: nowrap; }
   .tag.zero { background: var(--bad); color: #1a0500; white-space: nowrap; opacity: .85; } .tag.zero.off { background: none; border: 1px dashed var(--line-strong); color: var(--muted); cursor: pointer; }
   .tag.frag { border: 1px solid var(--warn); color: var(--warn); font-weight: 600; }
+  .tag.agree3 { background: #2f6fd6; color: #fff; border: 1px solid #2f6fd6; }
+  .tag.srcmix { border: 1px solid var(--line, #888); color: var(--mut, #888); font-weight: 600; }
   .tag.lk { background: var(--live); color: #04140c; }
   .read-leverage { color: #3fbf7f; font-weight: 600; } .read-core { color: #5b9cf0; font-weight: 600; }
   .read-lean-leverage { color: #9fe0bf; } .read-lean-core { color: #a9c9f6; }
@@ -431,7 +433,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half).</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree.</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -824,9 +826,18 @@ function blendLoad() {
   var files = blendFiles();
   if (files.length && typeof DKBlend !== "undefined") {
     var b = DKBlend.build(rows, files);
-    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits };
+    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0 };
   }
   blendLine();
+}
+// display only (2026-11-30): "3\u2713" = ours, Gajewski and RotoWire all agree (dk_triangulate's G1 with all three);
+// a muted "mixed" for the other groups the sources disagree on (G2-G4); in/out splits keep their own tag
+var AGREE_TIP = "Ours, Gajewski and RotoWire agree on minutes (\u00b115%) and points per minute (\u00b110%)";
+function agreeTag(id, mixed) {
+  if (!BLEND || !BLEND.agree) return "";
+  if (BLEND.agree[id]) return '<span class="tag agree3" title="' + AGREE_TIP + '">3\u2713</span>';
+  var g = BLEND.group && BLEND.group[id];
+  return mixed && (g === "G2" || g === "G3" || g === "G4") ? '<span class="tag srcmix" title="The sources disagree: ' + (g === "G2" ? "minutes" : g === "G3" ? "points per minute" : "minutes and points per minute") + '">mixed</span>' : "";
 }
 function blendLine() {
   var on = !!(BLEND && BLEND.sources && BLEND.sources.length);
@@ -834,7 +845,7 @@ function blendLine() {
   if (!on) { $("srcLine").textContent = ""; return; }
   var nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
   $("srcLine").textContent = "Sources loaded (this browser only): " + BLEND.sources.map(function (x) { return (nm[x.source] || x.source) + " " + x.matched + " of " + x.rows + " matched"; }).join(", ") +
-    " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news).";
+    " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news)" + (BLEND.agrees ? ", " + BLEND.agrees + " 3\u2713 (all three agree)" : "") + ".";
 }
 function blendSummary() {
   return BLEND && BLEND.sources && BLEND.sources.length ? { loaded: true, sources: BLEND.sources.map(function (x) { return { source: x.source, rows: x.rows, matched: x.matched }; }),
@@ -1406,7 +1417,7 @@ function qbRender() {
   box.innerHTML = "<h3>Quick lineup</h3>" + SLOTS.map(function (s, i) {
       var r = x.slots[i] && byId(x.slots[i]);
       return '<div class="qbs' + (QB.sel === i ? " sel" : "") + '" data-i="' + i + '" title="' + (r ? esc(r.name + " · " + r.team + " · " + (r.position || "")) + " · tap to choose this slot for the next +" : "Tap: the next + goes here") + '">' +
-        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + "<br><span class=\"mut qbtip\">" + esc(r.team || "") + (r.game_start ? " " + new Date(r.game_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/ (AM|PM)$/, function (m, a) { return a[0].toLowerCase(); }) : "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
+        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + agreeTag(r.id) + "<br><span class=\"mut qbtip\">" + esc(r.team || "") + (r.game_start ? " " + new Date(r.game_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/ (AM|PM)$/, function (m, a) { return a[0].toLowerCase(); }) : "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
         '<button type="button" class="qbx" data-i="' + i + '" title="Remove">×</button>' : '<span class="nm qbe">' + (QB.sel === i ? "next + goes here" : "empty") + "</span><span></span><span></span><span></span>") + "</div>";
     }).join("") +
     '<div class="qbfoot">Salary ' + money(x.used) + " / " + money(DKSim.CAP) + '<br><span class="' + (x.left < 0 ? "over" : "") + '">Left ' + (x.left < 0 ? "−" + money(-x.left) : money(x.left)) + "</span>" +
@@ -1621,6 +1632,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       (r._zero ? '<span class="tag zero' + (r.zero_gp ? "" : " off") + '" data-id="' + esc(r.id) + '" title="' + esc(r.zero_gp ?
         "Has played 0 of his team's " + r._zero.meta.team_games + " games: projected at \u00d7" + (+r._zero.meta.f).toFixed(2) + ". Bring back if news says he's active." :
         "0 games: back to his unadjusted projection. Tap to scale him again (\u00d7" + (+r._zero.meta.f).toFixed(2) + ").") + '">0 games</span>' : "") +
+      agreeTag(r.id, true) +
       (BLEND && BLEND.split && BLEND.split[r.id] ? '<span class="tag sit srcsplit" title="news: sources split on whether he plays (one has him out, another playing): Proj from the sources only, all play = their median, none = 0, they split = half the median of those that play">split</span>' : "") +
       (sitRisk(r) ? '<span class="tag sit" title="' + esc("Sit risk: " + Math.round(100 * r.p_play) + "% to play" + (r.p_play_why ? " \u2014 " + r.p_play_why : "") + ". Check news before lock.") + '">sit risk</span>' : "");
     var moreTxt = [], more = (nw ? '<span class="tag k-' + nw.kind + '" title="' + esc("@" + nw.author + ", " + ago(nw.at) + ": " + nw.text) + '">' + (nw.late ? "late " : "") + (nw.kind === "questionable" ? "news: Q" : "news: " + nw.kind) + "</span>" : "") +
@@ -3881,7 +3893,7 @@ function renderScan() {
                ids: T[t].core.concat(T[t].lev).map(function (r) { return r.id; }) };
     });
     S.teamRoll = tr;
-    var names = function (a) { return a.length ? a.length + ": " + a.map(function (r) { return esc(r.key); }).join(", ") : "–"; };
+    var names = function (a) { return a.length ? a.length + ": " + a.map(function (r) { return esc(r.key) + agreeTag(r.id); }).join(", ") : "–"; };
     var tcols = [["team", "Team", 1], ["nc", "Core", 1], ["nl", "Leverage", 1]];
     var ts = sortIx(tr, "teamroll", { k: "n", dir: -1 });
     ttab = tr.length ? '<tr><th colspan="12" class="l" style="text-align:left;padding-top:10px">Teams from the player scan</th></tr>' + head(tcols, "teamroll", ts.srt) + ts.ix.map(function (i) {
@@ -3898,7 +3910,7 @@ function renderScan() {
   S.focus = foc.map(function (r) { return r.id; });
   // the Reads strip (2026-11-24): the leverage players only (the focus button and the Floors fold went; Set floors / Clear floors are in the Players toolbar); none: no strip
   var strip = levs.length ? '<div class="topreads"><b>Reads</b><span class="mut">Leverage:</span>' + levs.map(function (r) {
-      return '<button type="button" class="topread read-leverage" data-team="' + esc(r.team) + '" title="Open its game">' + esc(r.key) + " " + sgn(r.g_t1, 2) + "</button>";
+      return '<button type="button" class="topread read-leverage" data-team="' + esc(r.team) + '" title="Open its game">' + esc(r.key) + " " + sgn(r.g_t1, 2) + agreeTag(r.id) + "</button>";
     }).join("") + "</div>" : "";
   $("scanTable").innerHTML = strip + '<details id="scanAll"' + (scanAllOpen ? " open" : "") + '><summary>All scan rows</summary><div class="note">Scanned ' + new Date(S.at).toLocaleTimeString() + ": " + (pl.length ? pl.length + " players at " + S.perP + " lineups each, in the Players list's Top 1% / ROI / Cash / Read columns (Read on their own noise, ±" + (100 * S.pbar).toFixed(2) +
     " (2√2 × sigma, sigma from each player's gain on odd nights against even nights, the tiers' test); core: strong and field own at or over the players' median " + Math.round(S.pownMedian || 0) + "%, leverage: strong and under it, lean core / lean leverage: a gain inside the noise, fade: weak, over it and " + SCAN_FADE_OWN + "%+ owned, skip: every other weak player; a team's Bank this adds at least 2 of its core and leverage players), " : "") +

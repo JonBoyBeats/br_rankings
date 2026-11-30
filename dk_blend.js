@@ -178,6 +178,21 @@
   }
 
   // rows: the page's players [{id, name, team, salary, min, fp_dk, status}]; files: [{name, text}]
+  // agreement (display only, 2026-11-30): dk_triangulate's groups. G1 = minutes range/mean <= 15% AND ppm range/mean
+  // <= 10% over the sources listing him at 8+ min; the page's "3✓" badge needs G1 with all THREE (ours, GJ, RW).
+  var MIN_AGREE = 0.15, PPM_AGREE = 0.10;
+  function spread(xs) { var m = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length; return m > 0 ? (Math.max.apply(null, xs) - Math.min.apply(null, xs)) / m : 0; }
+  function classify(list) {
+    var mins = list.map(function (s) { return s.min || 0; });
+    if (Math.max.apply(null, mins) < G5_HIGH) return null;
+    if (mins.some(function (m) { return m < G5_LOW; })) return { group: "G5", n: list.length };
+    var v = list.filter(function (s) { return (s.min || 0) >= G5_LOW; });
+    if (v.length < 2) return { group: "U", n: v.length };
+    var ma = spread(v.map(function (s) { return s.min; })) <= MIN_AGREE + 1e-9,
+        pa = spread(v.map(function (s) { return s.fp / s.min; })) <= PPM_AGREE + 1e-9;
+    return { group: ma && pa ? "G1" : pa ? "G2" : ma ? "G3" : "G4", n: v.length };
+  }
+
   function build(rows, files) {
     var ids = rows.map(function (r) { return [String(r.id), norm(r.name), String(r.team || "").toUpperCase(), r.salary == null ? null : +r.salary]; });
     var bySrc = {}, report = [];
@@ -186,19 +201,24 @@
       bySrc[lab] = m.map;
       report.push({ source: lab, file: f.name || "", rows: p.rows.length, matched: Object.keys(m.map).length, how: m.how });
     });
-    var blend = {}, split = {}, changed = 0;
+    var blend = {}, split = {}, changed = 0, agree = {}, group = {};
     rows.forEach(function (r) {
       if (r.fp_dk == null) return;
       var srcs = [];
       Object.keys(bySrc).sort().forEach(function (s) { var x = bySrc[s][String(r.id)]; if (x) srcs.push({ min: x.min, fp: x.fp }); });
       var b = blendOne({ min: r.min == null ? null : +r.min, fp: +r.fp_dk }, srcs, r.status === "Out");
       if (b.split) split[r.id] = 1;
+      if (r.status !== "Out") {
+        var c = classify([{ min: r.min == null ? 0 : +r.min, fp: +r.fp_dk }].concat(srcs.map(function (x) { return { min: x.min == null ? 0 : x.min, fp: x.fp || 0 }; })));
+        if (c) { group[r.id] = c.group; if (c.group === "G1" && c.n === 3 && srcs.length === 2) agree[r.id] = 1; }
+      }
       if (Math.abs(b.fp - r.fp_dk) >= 0.005) { blend[r.id] = b.fp; changed++; }
     });
-    return { sources: report, blend: blend, split: split, changed: changed, splits: Object.keys(split).length };
+    return { sources: report, blend: blend, split: split, changed: changed, splits: Object.keys(split).length,
+             agree: agree, group: group, agrees: Object.keys(agree).length };
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, labelOf: labelOf, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);
