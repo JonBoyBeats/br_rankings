@@ -15,6 +15,9 @@
   var SIMS = 400, TEAM_PICKS = 7, MIN_G = 2, MIN_FC = 2, NOISE = 2.5, TIER_GAP = 2.0, TIER_MAX = 8;
   var FLAG_TOP = 60;            // an OUT player DK ranks inside this gets the loud flag (auto-drafters will take him)
   var SAME_POS = 1.5;           // replacement levels this close: position barely matters on the slate
+  // Default chance a tagged player sits, measured 2026-11-30 from analysis/nba/daily/*_main.csv (39 main slates):
+  // a morning Questionable tag sat 69 of 152 (45%), Doubtful 9 of 10. Our sit model's own chance wins when it has one.
+  var SIT_DEFAULT = { Q: 69 / 152, D: 9 / 10 }, SIT_N = { Q: 152, D: 10 };
 
   function parseCSV(text) {
     text = String(text || "").replace(/^﻿/, "");
@@ -75,6 +78,8 @@
       var s = sitP[normName(r.Name)];
       if (s && s.situation && s.situation !== "none") { p.status = s.situation; p.statusWhy = s.reason || ""; p.sitP = s.p; }
       p.out = p.proj <= 0 || p.status === "O";
+      var tag = p.status === "D" ? "D" : /^Q/.test(p.status) ? "Q" : "";
+      if (!p.out && tag) { p.q = tag; p.pSit = p.sitP != null ? p.sitP : SIT_DEFAULT[tag]; p.pSitFrom = p.sitP != null ? "our sit model" : "default rate"; }
       return p;
     });
     // our fallback has no ceiling: give it the slate's typical ETR ceiling-to-projection ratio
@@ -96,7 +101,7 @@
     var r = rng(seed == null ? 20261130 : seed);
     var byVal = players.slice().sort(function (a, b) { return b.value - a.value; });
     var valRank = {}; byVal.forEach(function (p, i) { valRank[p.id] = p.out ? players.length + i : i + 1; });
-    var sum = { G: 0, FC: 0, dG: 0, dFC: 0 };
+    var sum = { G: 0, FC: 0, dG: 0, dFC: 0 }, bench = [];
     for (var s = 0; s < sims; s++) {
       var keys = [];
       for (var t = 0; t < teams; t++) {
@@ -117,9 +122,18 @@
             if (keys[t][p.id] < bk) { bk = keys[t][p.id]; best = p; }
           }
           if (!best) continue;
-          taken[best.id] = 1; n.left--; n[best.pos === "G" ? "G" : "FC"]--;
+          taken[best.id] = 1; n.left--; n[best.pos === "G" ? "G" : "FC"]--; (n.roster = n.roster || []).push(best);
         }
       }
+      // what the bench is worth: on each roster with no out player, one night's scores (normal, sd = ceiling - projection,
+      // at least 3), and the lowest of six of them (a random seventh left out) is who'd play if that seventh sat
+      need.forEach(function (n) {
+        var ro = n.roster || [];
+        if (ro.length < TEAM_PICKS || ro.some(function (p) { return p.out; })) return;
+        var skip = Math.floor(r() * ro.length), lo = Infinity;
+        ro.forEach(function (p, i) { if (i !== skip) lo = Math.min(lo, Math.max(0, p.proj + Math.max(3, p.ceil - p.proj) * gauss(r))); });
+        bench.push(lo);
+      });
       var bestG = 0, bestFC = 0;
       players.forEach(function (p) {
         if (taken[p.id]) { if (p.pos === "G") sum.dG++; else sum.dFC++; return; }
@@ -128,7 +142,7 @@
       });
       sum.G += bestG; sum.FC += bestFC;
     }
-    return { G: sum.G / sims, FC: sum.FC / sims, drafted: { G: sum.dG / sims, FC: sum.dFC / sims } };
+    return { G: sum.G / sims, FC: sum.FC / sims, drafted: { G: sum.dG / sims, FC: sum.dFC / sims }, bench: bench };
   }
 
   /* The whole board: value, VORP, rank and tier for the players who'll play; the rest after them, flagged. */
@@ -138,16 +152,26 @@
     var players = pool.players.map(function (p) { return Object.assign({}, p, { value: p.out ? 0 : (1 - w) * p.proj + w * p.ceil }); });
     var repl = replacement(players, teams, opts.sims, opts.seed);
     players.forEach(function (p) { p.vorp = p.out ? null : p.value - (p.pos === "G" ? repl.G : repl.FC); });
+    // a Q's risk-adjusted value: if he sits, the bench player takes his spot, so a sit costs what he'd score above the
+    // roster's worst other player, E[max(0, projection - bench)] over the simulated rosters, not his whole value
+    var B = repl.bench, benchMed = B.length ? B.slice().sort(function (a, b) { return a - b; })[B.length >> 1] : 0;
+    players.forEach(function (p) {
+      if (!p.q) return;
+      var c = 0; B.forEach(function (b) { c += Math.max(0, p.proj - b); });
+      p.sitCost = B.length ? c / B.length : p.proj;
+      p.riskValue = p.value - p.pSit * p.sitCost;
+    });
     var live = players.filter(function (p) { return !p.out; })
       .sort(function (a, b) { return b.vorp - a.vorp || b.value - a.value || a.dkRank - b.dkRank; });
     var tier = 1, size = 0;
     live.forEach(function (p, i) {
-      if (i > 0 && (live[i - 1].vorp - p.vorp >= TIER_GAP || size >= TIER_MAX)) { tier++; size = 0; }
+      if (i > 0 && (live[i - 1].vorp - p.vorp >= TIER_GAP || size >= TIER_MAX)) { p.tierCap = live[i - 1].vorp - p.vorp < TIER_GAP; tier++; size = 0; }
       p.rank = i + 1; p.tier = tier; size++;
     });
     var out = players.filter(function (p) { return p.out; }).sort(function (a, b) { return a.dkRank - b.dkRank; });
     out.forEach(function (p, i) { p.rank = live.length + i + 1; p.flag = p.dkRank <= FLAG_TOP; });
-    return { live: live, out: out, repl: repl, samePos: Math.abs(repl.G - repl.FC) < SAME_POS, ceilWeight: w, teams: teams };
+    live.forEach(function (p, i) { if (i > 0 && p.tier !== live[i - 1].tier) p.tierDrop = live[i - 1].vorp - p.vorp; });
+    return { live: live, out: out, repl: repl, benchMedian: benchMed, samePos: Math.abs(repl.G - repl.FC) < SAME_POS, ceilWeight: w, teams: teams };
   }
 
   /* DK's upload format: the same columns as their file, rows in our order (the ID sets the order). */
@@ -158,7 +182,21 @@
     })).join("\n") + "\n";
   }
 
-  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv,
-              CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, NOISE: NOISE } };
+  /* The list to copy by hand, tier by tier: a header per tier with the drop from the tier above, OUT players last. */
+  function copyText(board) {
+    var lines = [], tier = 0;
+    board.live.forEach(function (p) {
+      if (p.tier !== tier) {
+        if (tier) lines.push("");
+        tier = p.tier; lines.push("TIER " + tier + (p.tierDrop != null ? "  (" + (p.tierCap ? "no gap, split at " + TIER_MAX + " players" : p.tierDrop.toFixed(1) + " below tier " + (tier - 1)) + ")" : ""));
+      }
+      lines.push(p.rank + ". " + p.name + (p.q ? " (" + p.q + ")" : ""));
+    });
+    if (board.out.length) { lines.push("", "OUT / NOT PROJECTED"); board.out.forEach(function (p) { lines.push(p.rank + ". " + p.name + " (OUT)"); }); }
+    return lines.join("\n") + "\n";
+  }
+
+  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, dkCsv: dkCsv, copyText: copyText,
+              CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, NOISE: NOISE, SIT_DEFAULT: SIT_DEFAULT, SIT_N: SIT_N } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKBR = api;
 })(this);

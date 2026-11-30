@@ -16,7 +16,14 @@ DK Battle Royale data is its own platform and is never pooled with Underdog.
   board's value order) with equal chance, with N(0, 2.5) rank noise, and every team ends with at least 2 G and 2 F/C.
 - **Order** = VORP, then value, then DK's order. Out players (ETR 0, missing from ETR's file for a covered team, or
   tagged O) go last in DK's order; those DK ranks in its top 60 are flagged.
-- **Tiers** break at a drop of 2.0+ VORP or after 8 players.
+- **Tiers** break at a drop of 2.0+ VORP or after 8 players. A cap split is labelled as such. Tiers are the structure of the copied list
+  (headers with the drop between tiers); the owner orders players by hand inside a tier.
+- **Q / Doubtful** (added 2026-11-30, display only, not used to order): chance to sit from our sit model, else a measured
+  default (morning Questionable tag: sat 69 of 152, 45%; Doubtful 9 of 10; 39 main slates of analysis/nba/daily).
+  Risk-adjusted value = value - P(sit) x E[max(0, projection - bench)], where bench is the lowest of six scores on a
+  simulated pod roster with no out player (scores normal, sd = max(3, ceiling - projection)).
+- **Bench rule on the page**: DK benches the lowest scorer only if 2 G + 2 F/C remain, so 4-3 / 3-4 is the shape where
+  the bench covers everyone.
 
 ## What gets graded after each slate
 

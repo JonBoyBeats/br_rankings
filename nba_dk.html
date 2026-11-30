@@ -66,6 +66,9 @@
   .muted { color: var(--muted); }
   .method { font-size: 12.5px; color: var(--ink-2); }
   .method li { margin: 3px 0; }
+  .bench { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+  .drop { font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+  td.risk { color: var(--warn); }
   .empty { font-size: 13px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 12px; }
 </style>
 </head>
@@ -97,6 +100,7 @@
       <li><b>Value</b> = 75% projection + 25% ceiling by default (the setting above). ETR's DK numbers lead; a team ETR's file doesn't cover falls back to our own model rescored to DK scoring (tagged <span class="tag ours">ours</span>, approximate: it has no threes or double-double bonus).</li>
       <li><b>VORP</b> = value minus the replacement level at his position: the best G or F/C still left after a pod drafts, averaged over 400 simulated pods. Half the other drafters take DK's default order (what auto-draft uses), half our value order, each with noise, and every team fills 2 G and 2 F/C.</li>
       <li><b>Tiers</b> break at a 2-point drop in VORP, or after 8 players.</li>
+      <li><b>Q / Doubtful</b>: chance to sit from our sit model, else the measured default (a morning Questionable tag sat 69 of 152 times, 45%, over 39 main slates; Doubtful 9 of 10). <b>If Q</b> = value minus that chance times what a sit costs: with the bench, a sit only costs what he'd score above your roster's worst other player, averaged over the simulated pod rosters. Shown beside the ranking, not used to order it.</li>
       <li><b>OUT</b>: ETR at 0, missing from ETR's file, or tagged out. Ones DK ranks in its top 60 get the red flag: auto-drafters will take them.</li>
       <li>After each slate this order gets graded against DK ADP and against plain projection order, on the standings you export.</li>
     </ul>
@@ -142,10 +146,16 @@
       return '<span class="tag out">OUT</span> <span class="muted">' + esc(why) + "</span>";
     }
     var s = "";
-    if (p.status && p.status !== "O") s += '<span class="tag q" title="' + esc(p.statusWhy || "") + '">' + esc(p.status === "D" ? "Doubtful" : p.status.charAt(0)) +
-      (p.sitP != null ? " " + Math.round(p.sitP * 100) + "%" : "") + "</span> ";
+    if (p.q) s += '<span class="tag q" title="' + esc(qTip(p)) + '">' + (p.q === "D" ? "Doubtful" : "Q") + " " + Math.round(p.pSit * 100) + "%</span> ";
     if (p.src === "ours") s += '<span class="tag ours" title="Our model rescored to DK: ETR\'s file has no projection for his team">ours</span>';
     return s;
+  }
+
+  var QRULES = "Q rules: take him only as your 3rd or 4th at his position, never one of your 2; at most one Q per lineup; only at a discount to his played value.";
+  function qTip(p) {
+    return (p.q === "D" ? "Doubtful" : "Questionable") + (p.statusWhy ? " (" + p.statusWhy + ")" : "") + ". Sits " + Math.round(p.pSit * 100) + "% (" +
+      (p.pSitFrom === "our sit model" ? "our sit model" : "default: tagged players sat " + Math.round(DKBR.CONST.SIT_DEFAULT[p.q] * 100) + "% of " + DKBR.CONST.SIT_N[p.q]) +
+      "). Value if he plays " + f1(p.value) + "; a sit costs about " + f1(p.sitCost) + " (the bench player takes his spot), so risk-adjusted " + f1(p.riskValue) + ". " + QRULES;
   }
 
   function build() {
@@ -175,24 +185,27 @@
       flagged.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(p.status === "O" ? (p.statusWhy || "out") : p.note || "ETR 0") + "</li>"; }).join("") + "</ul></div>");
 
     h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button><span class="done" id="done"></span></div>' +
-      '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody>');
+      '<p class="bench"><b>Bench:</b> DK drops your lowest scorer only if you still have 2 G and 2 F/C without him. Aim for 4-3 or 3-4 G/F-C so the bench covers everyone; with 5-2 your two F/C are locked in, zeros included.</p>' +
+      '<p class="bench"><b>Tiers are the structure:</b> rank by hand inside a tier; the copied list keeps the tier headers and the drop between tiers. ' +
+      '<span class="tag q" title="' + esc(QRULES) + '">Q</span> players show their chance to sit and a risk-adjusted value (If Q); hover for the rules.</p>' +
+      '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th class="l">Pos</th><th>Proj</th><th>Ceil</th><th>Value</th><th>VORP</th><th title="Value if he plays, minus his chance to sit times what a sit costs with the bench covering">If Q</th><th>DK #</th><th>DK ADP</th><th class="l">Status</th></tr></thead><tbody>');
     var tier = 0;
     b.live.forEach(function (p) {
-      if (p.tier !== tier) { tier = p.tier; h.push('<tr class="tierhead"><td colspan="11">Tier ' + tier + "</td></tr>"); }
+      if (p.tier !== tier) { tier = p.tier; h.push('<tr class="tierhead"><td colspan="12">Tier ' + tier + (p.tierDrop != null ? ' <span class="drop">' + (p.tierCap ? "no gap: tier " + (tier - 1) + " split at " + DKBR.CONST.TIER_MAX + " players" : f1(p.tierDrop) + " below tier " + (tier - 1)) + "</span>" : "") + "</td></tr>"); }
       h.push("<tr><td>" + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos + "</td><td>" + f1(p.proj) + "</td><td>" + f1(p.ceil) +
-        "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) +
+        "</td><td>" + f1(p.value) + '</td><td class="vorp' + (p.vorp < 0 ? " neg" : "") + '">' + (p.vorp >= 0 ? "+" : "") + f1(p.vorp) + '</td><td class="risk">' + (p.q ? f1(p.riskValue) : "") + "</td><td>" + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) +
         '</td><td class="l">' + statusCell(p) + "</td></tr>");
     });
-    h.push('<tr class="tierhead"><td colspan="11">Out or not projected (DK\'s order, at the bottom of the list)</td></tr>');
+    h.push('<tr class="tierhead"><td colspan="12">Out or not projected (DK\'s order, at the bottom of the list)</td></tr>');
     b.out.forEach(function (p) {
       h.push('<tr class="' + (p.flag ? "flag" : "") + '"><td>' + p.rank + '</td><td class="l name">' + esc(p.name) + '</td><td class="l">' + esc(p.team) + '</td><td class="l">' + p.pos +
-        '</td><td></td><td></td><td></td><td></td><td>' + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
+        '</td><td></td><td></td><td></td><td></td><td></td><td>' + p.dkRank + "</td><td>" + (p.adp == null ? "" : f1(p.adp)) + '</td><td class="l">' + statusCell(p) + "</td></tr>");
     });
     h.push("</tbody></table></div></section>");
     $("board").innerHTML = h.join("");
 
     $("bCopy").onclick = function () {
-      var text = b.live.concat(b.out).map(function (p) { return p.rank + ". " + p.name + (p.out ? " (OUT)" : ""); }).join("\n");
+      var text = DKBR.copyText(b);
       var ok = function () { $("done").textContent = "Copied " + (b.live.length + b.out.length) + " players"; };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { $("done").textContent = "Copy failed: select the table instead"; });
     };
