@@ -431,6 +431,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
 </style>
 </head>
 <body>
+<div id="storeBanner" hidden style="position:sticky;top:0;z-index:999;background:#b3261e;color:#fff;padding:8px 14px;font-weight:600"></div>
 <div class="shell">
   <div class="masthead" id="mast">
     <div class="mast-row">
@@ -586,6 +587,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <div><button type="button" id="swinOpen" title="Before lock: the best few swaps across the night that bring in lineups meeting the rule editor's rule (or your +set players), each within the caps">Swap one in</button> <span class="mut">the best few swaps that bring in lineups meeting the rule editor's rule, within the caps</span></div>
     <div><button type="button" id="pfNights" title="Draw new simulated nights for this slate (the fills, the builder and the scoreboard all use the slate's nights)">New nights</button> <span class="mut">draws new simulated nights for this slate</span></div>
     <div><button type="button" id="bankLoad" title="Restore a saved build of this slate: the bank, the cut, the variants, the portfolios and the slate's nights">Load build</button>
+      <button type="button" id="bankLoadSync" title="Restore this slate's build from your sync repo: the page checkpoints the bank, cut and portfolios there about a minute after each change (Sync on)">Restore from sync</button>
  <span class="mut">restores a saved build of this slate</span><input type="file" id="bankLoadFile" accept=".json,application/json" hidden></div>
     <div><button type="button" class="linkbtn" id="nbOff" title="The old layout, the same bank, cut and portfolios">Classic view</button>
     <button type="button" class="linkbtn" id="nbOn" title="The one-screen builder">New builder view</button> <span class="mut">switch layout</span></div>
@@ -783,7 +785,7 @@ async function bigInit(dgs) {
   }
 }
 function lsUse(skip) {               // characters in the dkcbb keys, the one being replaced left out
-  var n = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("dkcbb") === 0 && k !== skip) n += k.length + (localStorage.getItem(k) || "").length; } } catch (e) {}
+  var n = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("dkcbb") === 0 && k.indexOf("dkcbb-src") !== 0 && k !== skip) n += k.length + (localStorage.getItem(k) || "").length; } } catch (e) {}
   return 2 * n;
 }
 function lsPut(k, s) { if (lsUse(k) + 2 * (k.length + s.length) > LS_CAP) return null; localStorage.setItem(k, s); return true; }
@@ -795,9 +797,12 @@ function store(k, v) {
       if (v === undefined) { if (k in BIGMEM) return BIGMEM[k]; return JSON.parse(localStorage.getItem(k) || "null"); }
       BIGMEM[k] = v;
       if (IDB) {
-        idbPut(k, v).then(function (ok) {
+        // plain data only (2026-11-30 fix): a function anywhere in the value (the bank's tagRules carried projSigma, a
+        // function, from 2026-11-28) made IndexedDB refuse the put (DataCloneError), so the bank was never stored
+        var pv; try { pv = JSON.parse(JSON.stringify(v)); } catch (e) { pv = v; }
+        idbPut(k, pv).then(function (ok) {
           var was = !!bigWriteFailed[k]; bigWriteFailed[k] = !ok;
-          if (k.indexOf("dkcbb-bank:") === 0 && slate && k === bankKey()) { bankSaveFailed = !ok; if (was !== !ok) renderBank(); }
+          if (k.indexOf("dkcbb-bank:") === 0 && slate && k === bankKey()) { bankSaveFailed = !ok; if (was !== !ok) renderBank(); storageBanner(); }
         });
         try { localStorage.removeItem(k); } catch (e) {}
         return true;
@@ -1253,6 +1258,11 @@ async function load() {
     return;
   }
   try { await bigInit((doc.slates || []).map(function (s) { return String(s.draft_group_id); })); } catch (e) {}
+  try {      // source files of slates no longer listed (2026-11-30): they only take space
+    var live = {}; (doc.slates || []).forEach(function (s) { live[String(s.draft_group_id)] = 1; });
+    var gone = []; for (var si = 0; si < localStorage.length; si++) { var sk = localStorage.key(si), sm = /^dkcbb-src(?:prev|diff)?:(.+)$/.exec(sk || ""); if (sm && !live[sm[1]]) gone.push(sk); }
+    gone.forEach(function (sk) { localStorage.removeItem(sk); });
+  } catch (e) {}
   try {      // X news for tonight's players (scripts/cbb_news.py); the page works without it
     var nr = await fetch(MIRROR + "cbb_news.json?t=" + Date.now(), { cache: "no-store" });
     var nj = nr.ok ? await nr.json() : {};
@@ -2382,8 +2392,31 @@ function bankLoadState() {
   $("pfUndo").disabled = !store("dkcbb-pf-prev:" + slate.draft_group_id);
 }
 function cutKey() { return "dkcbb-cut:" + slate.draft_group_id; }
-function cutSave() { try { if (CUT && CUT.keep) store(cutKey(), CUT); else bigDel(cutKey()); } catch (e) {} }
-function bankSaveState() { bankSaveFailed = store(bankKey(), bankPack(BANK)) === null; }
+function cutSave() { try { if (CUT && CUT.keep) { store(cutKey(), CUT); if (typeof syncBuild === "function") syncBuild(); } else bigDel(cutKey()); } catch (e) {} }
+// the storage banner (2026-11-30): a bank that didn't save to this browser can't go unnoticed
+function storageBanner() {
+  var el = document.getElementById("storeBanner"); if (!el) return;
+  if (bankSaveFailed && BANK && BANK.lineups && BANK.lineups.length) {
+    el.textContent = bankGuardN ? "This browser already holds a bigger bank for this slate (" + bankGuardN + " lineups) than this tab (" + BANK.lineups.length + "): not overwritten. Reload to get it, or press Save build here first if this tab's bank is the one you want."
+      : "Your bank (" + BANK.lineups.length + " lineups) is NOT saved in this browser: a refresh would lose it. Don't refresh; press Save build now (Load build restores it).";
+    el.hidden = false;
+  } else { el.hidden = true; el.textContent = ""; }
+}
+// intent: a deliberate shrink (Clear, Remove ideas, Load build). Otherwise a write never replaces a bigger saved bank of
+// this slate (2026-11-30: a stale second tab, or a bank that failed to load, must not overwrite the real one)
+var bankGuardN = 0;
+function bankSaveState(intent) {
+  var pk; try { pk = bankPack(BANK); } catch (e) { bankSaveFailed = true; try { console.error("bank not saved", e); } catch (x) {} storageBanner(); return; }
+  var k = bankKey(), n = BANK.lineups.length;
+  if (intent || !IDB) { bankGuardN = 0; bankSaveFailed = store(k, pk) === null; storageBanner(); return; }
+  BIGMEM[k] = pk;
+  idbGet(k).then(function (cur) {
+    var cn = cur && cur.lineups ? cur.lineups.length : 0;
+    if (cn > n && slate && k === bankKey()) { bankGuardN = cn; bankSaveFailed = true; storageBanner(); try { renderBank(); } catch (e) {} return; }
+    bankGuardN = 0; bankSaveFailed = store(k, pk) === null; storageBanner();
+    if (typeof syncBuild === "function") syncBuild();     // the checkpoint in the sync repo (Restore from sync)
+  });
+}
 function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function" && Object.keys(PF).length) syncBuild();
   // the Live page's copy of your entered lineups as player ids (the bank itself is in IndexedDB, out of its reach)
   try { var lu = {}; Object.keys(PF).forEach(function (cid) { lu[cid] = PF[cid].map(function (bi) { return BANK.lineups[bi] ? BANK.lineups[bi].ids : null; }).filter(Boolean); }); store("dkcbb-pflu:" + slate.draft_group_id, lu); } catch (e) {} renderNight(); renderSteps(); renderUnder(); renderStrand(); renderProfiles(); }   // the Live page reads it for your exposures
@@ -2451,7 +2484,7 @@ function bankAdd(lineups, tag) {
     if (seen[key] != null) { if (BANK.tags[seen[key]].indexOf(tag) < 0) BANK.tags[seen[key]].push(tag); return; }
     seen[key] = BANK.lineups.length; BANK.lineups.push({ ids: L.ids.slice(), slots: L.slots.slice() }); BANK.tags.push([tag]); added++;
   });
-  if (lineups.length) BANK.tagRules[tag] = Object.assign(drawRules(), { z: undefined, lock: Object.keys(state.lock), excl: Object.keys(state.excl),
+  if (lineups.length) BANK.tagRules[tag] = Object.assign(drawRules(), { z: undefined, projSigma: undefined, lock: Object.keys(state.lock), excl: Object.keys(state.excl),
                                                          floor: Object.assign({}, state.floor), cap: Object.assign({}, state.cap),
                                                          scan_set: scanFloorsOn() ? JSON.parse(JSON.stringify(state.scanSet)) : undefined,
                                                          bankMax: +$("bankMax").value || null });
@@ -2620,7 +2653,7 @@ function renderBank() {
   var members = {};
   Object.keys(tags).forEach(function (t) { (members[groupOf(t)] = members[groupOf(t)] || []).push(t); });
   $("bankBox").innerHTML = (bankSaveFailed ? '<div class="note bad"><b>Not saved in this browser:</b> the bank (' + BANK.lineups.length +
-      " lineups) is over the browser's storage limit, so a refresh would lose the newest. Keep this tab open, and Save build to keep a copy.</div>" : "") +
+      " lineups) didn't save to this browser's storage, so a refresh would lose it. Keep this tab open and press Save build now to keep a copy (Load build restores it).</div>" : "") +
     '<div class="note"><b>Bank: ' + BANK.lineups.length + " lineups</b>" + (after ? ", " + CUT.keep.length + " after the cut" : CUT ? ", cutting…" : "") + "</div>" +
     (BANK.lineups.length ? '<div class="opts" style="padding:4px 0"><input id="groupName" placeholder="Group name, e.g. Kansas" style="width:190px;height:28px">' +
       '<button type="button" id="groupMake" style="height:28px" title="Groups the ticked tags under the name; with nothing ticked, every tag not yet in a group">Group the ticked tags</button>' +
@@ -3359,7 +3392,7 @@ function loadBuild(doc) {
   if (CUT) CUT.bankN = BANK.lineups.length;
   PF = doc.portfolios || {};
   if (doc.nights_seed != null) { state.nightsSeed = doc.nights_seed; save(); }
-  bankSaveState(); cutSave(); pfSave(); renderBank();
+  bankSaveState(true); cutSave(); pfSave(); renderBank();
   renderEntries();
   Object.keys(doc.entries_n || {}).forEach(function (cid) { var i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); if (i) i.value = doc.entries_n[cid]; });
   renderEntries(); $("pfExport").disabled = !(ENTRIES && Object.keys(PF).length);
@@ -3369,6 +3402,19 @@ function loadBuild(doc) {
                 (ENTRIES ? "" : " Load the entries file again before Export.") };
 }
 $("bankLoad").addEventListener("click", function () { $("bankLoadFile").value = ""; $("bankLoadFile").click(); });
+// Restore from sync (2026-11-30): the build the page checkpoints to the sync repo (syncBuild: after each bank, cut or
+// portfolio save, about a minute later, Sync on), so a lost browser copy can come back without a file
+$("bankLoadSync").addEventListener("click", async function () {
+  if (!slate) return;
+  var path = "builds/dk_bank_" + slate.day + "_" + slate.draft_group_id + ".json";
+  $("cutStatus").textContent = "Fetching this slate's build from the sync repo…";
+  var g = await syncGet(path);
+  if (!g) { $("cutStatus").innerHTML = '<span class="bad">No build of this slate in the sync repo (' + esc(syncCfg().repo) + ").</span>"; return; }
+  var d; try { d = JSON.parse(g.text); } catch (x) { $("cutStatus").innerHTML = '<span class="bad">The synced build isn\'t readable.</span>'; return; }
+  if (BANK && BANK.lineups.length > (d.pool || []).length && !confirm("This tab's bank (" + BANK.lineups.length + ") is bigger than the synced build (" + (d.pool || []).length + "). Replace it?")) return;
+  var r = loadBuild(d);
+  $("cutStatus").innerHTML = r.err ? '<span class="bad">' + esc(r.err) + "</span>" : esc(r.msg + " (from the sync repo, saved " + (d.saved_at || "?") + ")");
+});
 $("bankLoadFile").addEventListener("change", function (e) {
   var f = e.target.files[0]; if (!f) return;
   f.text().then(function (t) {
@@ -4590,7 +4636,7 @@ function bankRemove(P) {
   if (typeof SWIN !== "undefined") { SWIN.undo = null; SWIN.list = null; }
   try { store(undoKey(), null); $("pfUndo").disabled = true; } catch (e) {}
   var cid = BP && BP.review; BP = null;
-  bankSaveState(); cutSave(); pfSave(); renderBank(); renderEntries();
+  bankSaveState(true); cutSave(); pfSave(); renderBank(); renderEntries();
   if (cid && (PF[cid] || CUT && CUT.keep)) { try { review(cid); } catch (e) {} }
   return "Removed " + P.n.toLocaleString() + " of " + n0.toLocaleString() + " lineups (" + P.tags + " tag" + (P.tags === 1 ? "" : "s") + ")" + (P.ents ? ", " + P.ents + " entr" + (P.ents === 1 ? "y" : "ies") + " out of the portfolios" : "") +
     (CUT && CUT.keep ? ". The cut is stale: Re-sim & cut again." : ".");
@@ -5553,7 +5599,7 @@ $("bankDraw9").addEventListener("click", function () { if (!draw9.on) drawSweep(
 $("draw9Stop").addEventListener("click", function () { draw9.stop = true; $("draw9Stop").textContent = "Stopping after this batch…"; });
 $("bankClear").addEventListener("click", function () {
   if (!confirm("Clear the bank (" + BANK.lineups.length + " lineups)?")) return;
-  BANK = { lineups: [], tags: [], tagRules: {}, groups: {} }; CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(); renderBank(); renderEntries(); $("pfExport").disabled = true;
+  BANK = { lineups: [], tags: [], tagRules: {}, groups: {} }; CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(true); renderBank(); renderEntries(); $("pfExport").disabled = true;
 });
 /* Clear old slates (2026-11-20, the operator): the browser keeps each slate's bank, cut, portfolios (and the one before
    the last fill), entries file and scan by draft group. This removes those of every slate except today's (Pacific),

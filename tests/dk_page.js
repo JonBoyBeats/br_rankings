@@ -975,7 +975,7 @@ function audit(name, L, o) {
     const real = idbPut; idbPut = () => Promise.resolve(false);
     bankSaveState(); await wait(); renderBank();
     const warned = bankSaveFailed && /Not saved in this browser/.test(document.getElementById("bankBox").textContent);
-    idbPut = real; BANK = keep; bankSaveState(); await wait(); renderBank();
+    idbPut = real; BANK = keep; bankSaveState(true); await wait(); renderBank();     // a deliberate replace (smaller than the stored bank: the guard needs intent)
     return { ok, size, same, warned, after: !bankSaveFailed && !/Not saved in this browser/.test(document.getElementById("bankBox").textContent) };
   });
   check("bank storage: 12,000 lineups with long idea names save", rt.ok, JSON.stringify(rt));
@@ -2280,7 +2280,7 @@ function audit(name, L, o) {
     sum: document.getElementById("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").id,
     heads: [...document.querySelectorAll("#fillPlayersSlot #players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
-        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build"]) && fb.clear === "stepBank" &&
+        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "stepBank" &&
         fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)?$/.test(fb.sum) &&
         ["Here", "Tonight", "\u0394 cut", "Cut"].every(h => fb.heads.includes(h)) && !fb.heads.includes("Bank") && !fb.heads.includes("Room"), JSON.stringify(fb));
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
