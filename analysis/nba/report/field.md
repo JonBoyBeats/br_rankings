@@ -1,15 +1,15 @@
-## Field: 2026-11-28, 5 contests (flagship Saturday Slam, 9564 teams in 6-drafter pods)
+## Field: 2026-11-29, 2 contests (flagship Sunday Shootaround, 8706 teams in 6-drafter pods)
 
 ### Contest summary
 
 - Your results, 6-drafter (27 nights, 2077 teams; 1.00 is the field's rate): top 10% 1.20 (1.06-1.36), top 1% 0.77 (0.44-1.17); at the top 10%, AM teams 1.41 (1.20-1.64), PM teams 1.12 (0.96-1.31).
 - Your results, 4-drafter (6 nights, 244 teams; 1.00 is the field's rate): top 10% 1.60 (1.28-1.86), top 1% 0.82 (0.26-1.63); at the top 10%, AM teams 0.82 (0.34-1.03), PM teams 1.79 (1.46-2.04).
-- Forward tests, 6-drafter: 21 nights in of 11-05 to 12-02; nothing is decided before 12-02.
+- Forward tests, 6-drafter: 22 nights in of 11-05 to 12-02; nothing is decided before 12-02.
   - Less-drafted tiebreak (in use): 887 pairs; teams with the less-drafted player top 1% 0.97% vs 0.82% (80% range of the difference: -0.08 to +0.35 points).
-  - Questionable at Lock AM: 66 tagged, 52 played; teams that drafted them before noon top 1% 1.83% (17245 teams) vs after 1.70% (35488).
-  - Most-owned turn combo vs the rest, top 1%: 2/3 turn 0.59% vs 1.32% (62 cases); 1/2 turn 1.34% vs 0.74% (21 cases).
+  - Questionable at Lock AM: 72 tagged, 58 played; teams that drafted them before noon top 1% 1.79% (18610 teams) vs after 1.68% (38849).
+  - Most-owned turn combo vs the rest, top 1%: 2/3 turn 0.57% vs 1.35% (65 cases); 1/2 turn 1.29% vs 0.73% (22 cases).
   - Boom peer bump: 44 players moved 2+ points so far (too few to read); risers wait on two weeks of entry counts.
-- Last night, where it touched a rule: Questionable at Lock AM: Anthony Black (sat, on 0 of your 0), Steven Adams (sat, on 0 of your 0), Grayson Allen (played, on 0 of your 0), TJ McConnell (played, on 0 of your 0).
+- Last night, where it touched a rule: Questionable at Lock AM: Immanuel Quickley (played, on 0 of your 0), Rudy Gobert (played, on 0 of your 0), Anthony Black (played, on 0 of your 0), OG Anunoby (played, on 0 of your 0), Josh Hart (sat, on 0 of your 0), Ja Morant (played, on 0 of your 0), Ja'Kobe Walter (played, on 0 of your 0), Duncan Robinson (sat, on 0 of your 0), Zach LaVine (sat, on 0 of your 0).
 
 The full tables follow; the morning report reads only this block (the rest is reference).
 
@@ -54,26 +54,34 @@ The full tables follow; the morning report reads only this block (the rest is re
 | 2026-11-24 (4-drafter) | Tuesday Tip-Off | 13228 | 3307 of 4 | 284.6 | 264.1 | 246.9 | 236.8 | 224.8 | 204.8 | +59.3 |
 | 2026-11-25 | Hump Day Hoops | 10530 | 1755 of 6 | 321.1 | 282.7 | 269.7 | 261.1 | 251.9 | 231.6 | +51.1 |
 | 2026-11-27 | Fast Break Friday | 11256 | 1876 of 6 | 326.0 | 298.3 | 278.8 | 269.5 | 257.3 | 234.6 | +63.7 |
-| **2026-11-28** | Saturday Slam | 9564 | 1594 of 6 | 273.0 | 245.8 | 230.1 | 222.0 | 212.2 | 191.7 | +54.1 |
+| 2026-11-28 | Saturday Slam | 9564 | 1594 of 6 | 273.0 | 245.8 | 230.1 | 222.0 | 212.2 | 191.7 | +54.1 |
+| **2026-11-29** | Sunday Shootaround | 8706 | 1451 of 6 | 280.8 | 259.0 | 245.2 | 237.5 | 227.8 | 206.4 | +52.6 |
 
 ### 2. Field ownership (flagship)
 
-Drafted% leaves 100% at ADP 3.8. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
+Drafted% leaves 100% at ADP 16.7. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
 
 | Player | ADP at lock | Drafted | Band | Tag | Tiers | Actual |
 |---|---|---|---|---|---|---|
-| Anthony Davis | 3.8 | 0.8% | under 10 (news?) | - / Out | -/- | 0.0 |
-| Josh Giddey | 7.7 | 0.0% | under 10 (news?) | - / Questionable | -/- | 0.0 |
-| Moussa Diabate | 22.5 | 0.0% | under 10 (news?) | - / - | -/- | 0.0 |
-| Jabari Smith Jr. | 33.2 | 99.5% | 60-99.5 | - / - | -/- | 24.2 |
-| Jalen Suggs | 34.0 | 93.5% | 60-99.5 | - / - | -/- | 37.1 |
-| Nic Claxton | 35.5 | 37.5% | 10-60 | - / - | -/- | 15.9 |
-| Alex Sarr | 35.6 | 90.7% | 60-99.5 | - / - | -/- | 16.3 |
-| Myles Turner | 35.6 | 93.9% | 60-99.5 | - / - | -/- | 17.1 |
-| Alex Caruso | 35.7 | 16.4% | 10-60 | - / - | -/- | 24.6 |
-| Jabari Walker | 35.8 | 71.8% | 60-99.5 | - / - | -/- | 17.0 |
-| Buddy Hield | 35.8 | 47.3% | 10-60 | - / - | -/- | 43.2 |
-| Anfernee Simons | 35.8 | 10.7% | 10-60 | - / - | -/- | 10.2 |
+| Zion Williamson | 16.7 | 0.3% | under 10 (news?) | - / Out | -/- | - |
+| Christian Braun | 28.6 | 97.7% | 60-99.5 | - / - | -/- | 26.0 |
+| Jakob Poeltl | 29.7 | 97.9% | 60-99.5 | - / - | -/- | 27.9 |
+| Jonathan Kuminga | 31.0 | 98.4% | 60-99.5 | - / - | -/- | 29.5 |
+| Paul Reed | 31.5 | 90.1% | 60-99.5 | - / - | -/- | 28.3 |
+| De'Andre Hunter | 32.7 | 84.4% | 60-99.5 | - / - | -/- | 7.1 |
+| Desmond Bane | 33.5 | 82.4% | 60-99.5 | - / - | -/- | 34.2 |
+| Anthony Black | 34.1 | 86.1% | 60-99.5 | Questionable / - | -/- | 14.9 |
+| Rudy Gobert | 34.2 | 62.6% | 60-99.5 | Questionable / Questionable | -/- | 36.2 |
+| OG Anunoby | 34.4 | 64.2% | 60-99.5 | Questionable / - | -/- | 38.5 |
+| Wendell Carter Jr. | 34.7 | 44.2% | 10-60 | - / - | -/- | 33.0 |
+| Rui Hachimura | 35.1 | 29.5% | 10-60 | - / - | -/- | 35.4 |
+| Bones Hyland | 35.5 | 14.7% | 10-60 | - / - | -/- | 23.8 |
+| Terrence Shannon Jr. | 35.7 | 14.6% | 10-60 | - / - | -/- | 27.8 |
+| Keegan Murray | 35.8 | 13.4% | 10-60 | - / - | -/- | 2.4 |
+| Ja Morant | 35.8 | 12.5% | 10-60 | Questionable / - | -/- | 39.6 |
+| Saddiq Bey | 35.9 | 21.5% | 10-60 | - / - | -/- | 23.9 |
+| Yves Missi | 36.0 | 12.4% | 10-60 | - / - | -/- | 8.0 |
+| Derik Queen | 36.0 | 26.1% | 10-60 | - / - | -/- | 48.9 |
 
 ### 3. Most-owned pairs and cores (flagship)
 
@@ -81,17 +89,17 @@ Lift: against a pod dealt at random, so the snake's turns are part of it (turn p
 
 | Pair | Rounds (est.) | Share of teams | Lift | Flags |
 |---|---|---|---|---|
-| Pascal Siakam + Matas Buzelis | 2/4 | 5.6% | 2.3x | - |
-| Brandon Miller + Ajay Mitchell | 2/3 | 5.2% | 2.2x | turn pair |
-| Tyrese Maxey + Isaiah Hartenstein | 1/3 | 5.1% | 2.2x | - |
-| Shai Gilgeous-Alexander + VJ Edgecombe | 1/3 | 4.9% | 2.1x | - |
-| Shai Gilgeous-Alexander + Julius Randle | 1/3 | 4.7% | 2.0x | - |
+| Nikola Jokic + Ausar Thompson | 1/2 | 7.8% | 3.3x | turn pair |
+| Jamal Murray + Jeremiah Fears | 1/4 | 7.5% | 3.1x | - |
+| Franz Wagner + Daniss Jenkins | 2/3 | 7.1% | 3.0x | turn pair |
+| Franz Wagner + Jeremiah Fears | 2/4 | 6.9% | 2.9x | - |
+| Jamal Murray + Daniss Jenkins | 1/3 | 6.5% | 2.7x | - |
 
 | Core (a team's 3 earliest picks) | Share of teams | Flags |
 |---|---|---|
-| VJ Edgecombe + Julius Randle + Shai Gilgeous-Alexander | 1.3% | - |
-| Naz Reid + Julius Randle + Shai Gilgeous-Alexander | 0.9% | - |
-| Trae Young + Kevin Durant + Franz Wagner | 0.8% | - |
+| Daniss Jenkins + Jamal Murray + Franz Wagner | 2.7% | - |
+| Nikola Jokic + Donovan Clingan + Ausar Thompson | 2.3% | - |
+| Nikola Jokic + Ausar Thompson + Yaxel Lendeborg | 2.0% | - |
 
 ### 4. Your tiers in the top 1% (flagship)
 
@@ -101,10 +109,14 @@ No tier lines on this night's locks (they start with the 2026-11-02 slate).
 
 | Player | ADP at Lock AM | Tag at lock | Played | Field drafted | Your teams with him |
 |---|---|---|---|---|---|
-| Anthony Black | 26.2 | Questionable | **sat** | 0.2% | 0 of 0 |
-| Steven Adams | 35.9 | Questionable | **sat** | 0.0% | 0 of 0 |
-| Grayson Allen | 36.0 | Probable | yes | 2.4% | 0 of 0 |
-| TJ McConnell | 36.0 | Questionable | yes | 0.1% | 0 of 0 |
+| Immanuel Quickley | 22.1 | - | yes | 100.0% | 0 of 0 |
+| Rudy Gobert | 32.6 | Questionable | yes | 62.6% | 0 of 0 |
+| Anthony Black | 33.3 | - | yes | 86.1% | 0 of 0 |
+| OG Anunoby | 33.4 | - | yes | 64.2% | 0 of 0 |
+| Josh Hart | 35.7 | Questionable | **sat** | 0.0% | 0 of 0 |
+| Ja Morant | 35.8 | - | yes | 12.5% | 0 of 0 |
+| Ja'Kobe Walter | 36.0 | - | yes | 0.3% | 0 of 0 |
+| Zach LaVine | 36.0 | Questionable | **sat** | 0.0% | 0 of 0 |
 
 ### 6. Your takes against the field
 
@@ -171,20 +183,21 @@ FPOE: fantasy points over the average for his ADP round band, summed over a team
 | 2026-11-24 (4-drafter) | +53.5 / -5.4 | 5.05 / 3.03 |
 | 2026-11-25 | +93.6 / +37.2 | 4.48 / 2.05 |
 | 2026-11-27 | +111.6 / +34.6 | 4.25 / 2.10 |
-| **2026-11-28** | +58.7 / +4.0 | 4.56 / 2.41 |
+| 2026-11-28 | +58.7 / +4.0 | 4.56 / 2.41 |
+| **2026-11-29** | +65.6 / +10.6 | 4.45 / 1.95 |
 
 ### 10. Forward tests (pre-registered 2026-11-04; slates 2026-11-05 to 2026-12-02, 6-drafter)
 
-21 nights in so far. Ranges: 80%, resampling nights; the turns' crowding bar uses 90%.
+22 nights in so far. Ranges: 80%, resampling nights; the turns' crowding bar uses 90%.
 
 **Turns: the most-owned combo against the rest**
 
 | Turn | Cases | Top 1%: most-owned / rest | Points: most-owned - rest | Cases it outscored | On those: top 1% most-owned / rest | Crowding penalty? |
 |---|---|---|---|---|---|---|
-| 2/3 | 62 | 0.59% / 1.32% | -3.7 | 26 | 1.70% / 1.27% | verdict when the window ends (90% range of the difference: -0.20 to +1.02 percentage points) |
-| 1/2 | 21 | 1.34% / 0.74% | -1.2 | 9 | 2.65% / 0.71% | verdict when the window ends (90% range of the difference: -0.03 to +4.37 percentage points) |
+| 2/3 | 65 | 0.57% / 1.35% | -3.5 | 28 | 1.56% / 1.22% | verdict when the window ends (90% range of the difference: -0.22 to +0.94 percentage points) |
+| 1/2 | 22 | 1.29% / 0.73% | -1.2 | 9 | 2.65% / 0.71% | verdict when the window ends (90% range of the difference: -0.01 to +4.33 percentage points) |
 
-Last night: 1/2 turn, Brandon Miller + Pascal Siakam: most-owned (248 teams, 0 top 1%, 159.8 pts) vs the rest (451, 0, 172.4); 2/3 turn, Shai Gilgeous-Alexander + VJ Edgecombe + Julius Randle: most-owned (125 teams, 2 top 1%, 210.7 pts) vs the rest (1123, 26, 206.2); 2/3 turn, Franz Wagner + Trae Young + Kevin Durant: most-owned (74 teams, 0 top 1%, 197.7 pts) vs the rest (1203, 17, 200.4); 2/3 turn, Alperen Sengun + Kyshawn George + Amen Thompson: most-owned (55 teams, 1 top 1%, 206.0 pts) vs the rest (1195, 6, 194.8).
+Last night: 1/2 turn, Jamal Murray + Franz Wagner: most-owned (548 teams, 0 top 1%, 199.3 pts) vs the rest (1474, 6, 200.4); 2/3 turn, Nikola Jokic + Donovan Clingan + Ausar Thompson: most-owned (200 teams, 0 top 1%, 215.9 pts) vs the rest (1103, 6, 214.7); 2/3 turn, Deni Avdija + Darius Acuff Jr. + Yaxel Lendeborg: most-owned (117 teams, 0 top 1%, 187.6 pts) vs the rest (1152, 0, 181.3); 2/3 turn, Scottie Barnes + Jaden McDaniels + Ayo Dosunmu: most-owned (99 teams, 0 top 1%, 220.3 pts) vs the rest (1128, 63, 227.2).
 
 **Boom peer bump: calibration**
 
@@ -200,16 +213,16 @@ Last night: 1/2 turn, Brandon Miller + Pascal Siakam: most-owned (248 teams, 0 t
 | | Last night | Running |
 |---|---|---|
 | Breakers a team: yours | - | 2.10 |
-| Breakers a team: top 1% | 4.56 | 4.24 |
-| Breakers a team: field | 2.41 | 2.03 |
+| Breakers a team: top 1% | 4.45 | 4.25 |
+| Breakers a team: field | 1.95 | 2.03 |
 | Picks under 50% drafted a team: yours | - | 0.51 |
-| Picks under 50% drafted a team: field | 0.25 | 0.31 |
+| Picks under 50% drafted a team: field | 0.39 | 0.31 |
 | 2/3 turn: most-owned / rarer / other pair | 0 / 0 / 0 | 41 / 114 / 260 |
 
 **Questionable or Doubtful at Lock AM**
 
-66 tagged: 52 played (+5.1 over their closing price on average), 14 sat. Teams that drafted them before noon PT finished top 1% 1.83% (17245 teams), after noon 1.70% (35488). Underdog swaps a ruled-out player, so the sat ones barely show in the leaderboards.
-Last night: Grayson Allen (Questionable) played, -5.6; TJ McConnell (Questionable) played, -5.6.
+72 tagged: 58 played (+5.3 over their closing price on average), 14 sat. Teams that drafted them before noon PT finished top 1% 1.79% (18610 teams), after noon 1.68% (38849). Underdog swaps a ruled-out player, so the sat ones barely show in the leaderboards.
+Last night: Immanuel Quickley (Questionable) played, +13.9; Anthony Black (Questionable) played, -8.9; Rudy Gobert (Questionable) played, +12.4; OG Anunoby (Questionable) played, +14.7; Ja Morant (Questionable) played, +15.8; Ja'Kobe Walter (Questionable) played, -2.0.
 
 **Risers**: waits on two weeks of the poller's hourly contest counts (logged from 2026-11-04).
 

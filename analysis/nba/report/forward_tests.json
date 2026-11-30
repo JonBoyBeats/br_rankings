@@ -20179,5 +20179,201 @@
     }
    ]
   }
+ },
+ "2026-11-29": {
+  "boom": null,
+  "mine": {
+   "breakers": {
+    "field": [
+     8706,
+     16962
+    ],
+    "mine": [
+     0,
+     0
+    ],
+    "top1": [
+     88,
+     392
+    ]
+   },
+   "low_drafted": {
+    "field": [
+     8706,
+     3425
+    ],
+    "mine": [
+     0,
+     0
+    ]
+   },
+   "turn23": {
+    "most-owned": 0,
+    "other": 0,
+    "rarer": 0
+   }
+  },
+  "pod": 6,
+  "q": [
+   {
+    "early": [
+     449,
+     10
+    ],
+    "late": [
+     1002,
+     16
+    ],
+    "name": "Immanuel Quickley",
+    "played": true,
+    "tag": "Questionable",
+    "value": 13.9
+   },
+   {
+    "early": [
+     387,
+     0
+    ],
+    "late": [
+     862,
+     0
+    ],
+    "name": "Anthony Black",
+    "played": true,
+    "tag": "Questionable",
+    "value": -8.9
+   },
+   {
+    "early": [
+     288,
+     2
+    ],
+    "late": [
+     621,
+     19
+    ],
+    "name": "Rudy Gobert",
+    "played": true,
+    "tag": "Questionable",
+    "value": 12.4
+   },
+   {
+    "early": [
+     229,
+     5
+    ],
+    "late": [
+     702,
+     12
+    ],
+    "name": "OG Anunoby",
+    "played": true,
+    "tag": "Questionable",
+    "value": 14.7
+   },
+   {
+    "early": [
+     10,
+     1
+    ],
+    "late": [
+     171,
+     5
+    ],
+    "name": "Ja Morant",
+    "played": true,
+    "tag": "Questionable",
+    "value": 15.8
+   },
+   {
+    "early": [
+     2,
+     0
+    ],
+    "late": [
+     3,
+     0
+    ],
+    "name": "Ja'Kobe Walter",
+    "played": true,
+    "tag": "Questionable",
+    "value": -2.0
+   }
+  ],
+  "teams": 8706,
+  "ties": [],
+  "turns": {
+   "1/2": [
+    {
+     "combo": [
+      "Jamal Murray",
+      "Franz Wagner"
+     ],
+     "pop": [
+      548,
+      0,
+      109222.20000000001
+     ],
+     "rest": [
+      1474,
+      6,
+      295445.90000000026
+     ]
+    }
+   ],
+   "2/3": [
+    {
+     "anchor": "Nikola Jokic",
+     "combo": [
+      "Donovan Clingan",
+      "Ausar Thompson"
+     ],
+     "pop": [
+      200,
+      0,
+      43176.39999999998
+     ],
+     "rest": [
+      1103,
+      6,
+      236784.90000000017
+     ]
+    },
+    {
+     "anchor": "Deni Avdija",
+     "combo": [
+      "Darius Acuff Jr.",
+      "Yaxel Lendeborg"
+     ],
+     "pop": [
+      117,
+      0,
+      21943.800000000014
+     ],
+     "rest": [
+      1152,
+      0,
+      208816.39999999982
+     ]
+    },
+    {
+     "anchor": "Scottie Barnes",
+     "combo": [
+      "Jaden McDaniels",
+      "Ayo Dosunmu"
+     ],
+     "pop": [
+      99,
+      0,
+      21807.499999999993
+     ],
+     "rest": [
+      1128,
+      63,
+      256226.29999999984
+     ]
+    }
+   ]
+  }
  }
 }

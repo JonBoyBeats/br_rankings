@@ -1,0 +1,1707 @@
+{
+ "date": "2026-11-29",
+ "slate": "nba_sun_main",
+ "contests": [
+  {
+   "contest": "Sunday Shootaround",
+   "contest_id": "3a10108e-b147-40cb-9686-2700e15e3886",
+   "entries": 8706,
+   "pods": 1451,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 8706,
+    "win": 280.8,
+    "median": 206.4,
+    "top1": 259.0,
+    "top1_over_median": 52.6,
+    "top5": 245.2,
+    "top5_over_median": 38.8,
+    "top10": 237.5,
+    "top10_over_median": 31.1,
+    "top20": 227.8,
+    "top20_over_median": 21.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scottie Barnes",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Johnson",
+     "adp": 4.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 12.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 13.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 16.7,
+     "drafted": 0.3
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 18.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 19.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Garland",
+     "adp": 22.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 24.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 26.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 27.4,
+     "drafted": 99.9
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 28.6,
+     "drafted": 97.7
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 29.7,
+     "drafted": 97.9
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": 31.0,
+     "drafted": 98.4
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 31.5,
+     "drafted": 90.1
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 32.7,
+     "drafted": 84.4
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 33.5,
+     "drafted": 82.4
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 34.1,
+     "drafted": 86.1
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 34.2,
+     "drafted": 62.6
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 34.4,
+     "drafted": 64.2
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 34.7,
+     "drafted": 44.2
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 35.1,
+     "drafted": 29.5
+    },
+    {
+     "player": "Bones Hyland",
+     "adp": 35.5,
+     "drafted": 14.7
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "adp": 35.7,
+     "drafted": 14.6
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.7,
+     "drafted": 9.9
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 35.7,
+     "drafted": 7.5
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 35.8,
+     "drafted": 13.4
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 35.8,
+     "drafted": 12.5
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 35.8,
+     "drafted": 5.6
+    },
+    {
+     "player": "De'Anthony Melton",
+     "adp": 35.9,
+     "drafted": 5.7
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.9,
+     "drafted": 21.5
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 35.9,
+     "drafted": 3.7
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 35.9,
+     "drafted": 4.5
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 35.9,
+     "drafted": 2.6
+    },
+    {
+     "player": "Aaron Gordon",
+     "adp": 35.9,
+     "drafted": 1.1
+    },
+    {
+     "player": "Yves Missi",
+     "adp": 36.0,
+     "drafted": 12.4
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 26.1
+    },
+    {
+     "player": "Brook Lopez",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "John Collins",
+     "adp": 36.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Jordan Poole",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Landry Shamet",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Elijah Harkless",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Joan Beringer",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "046c78d0",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "78565b5c",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Christian Braun",
+    "adp": 28.6,
+    "drafted": 97.7
+   },
+   "drafted_bands": {
+    "99.5+": 26,
+    "60-99.5": 9,
+    "10-60": 9,
+    "<10": 28
+   },
+   "value": {
+    "field_fpoe": 10.6,
+    "top1_fpoe": 65.6,
+    "field_breakers": 1.95,
+    "top1_breakers": 4.45
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 7.8,
+     "lift": 3.27
+    },
+    {
+     "pair": "Jamal Murray + Jeremiah Fears",
+     "rounds": "1/4",
+     "share": 7.5,
+     "lift": 3.15
+    },
+    {
+     "pair": "Franz Wagner + Daniss Jenkins",
+     "rounds": "2/3",
+     "share": 7.1,
+     "lift": 2.96
+    },
+    {
+     "pair": "Franz Wagner + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 6.9,
+     "lift": 2.9
+    },
+    {
+     "pair": "Jamal Murray + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.74
+    },
+    {
+     "pair": "Jamal Murray + Franz Wagner",
+     "rounds": "1/2",
+     "share": 6.3,
+     "lift": 2.64
+    },
+    {
+     "pair": "Jalen Brunson + Daniss Jenkins",
+     "rounds": "2/3",
+     "share": 6.1,
+     "lift": 2.57
+    },
+    {
+     "pair": "Nikola Jokic + Jrue Holiday",
+     "rounds": "1/4",
+     "share": 6.0,
+     "lift": 2.51
+    },
+    {
+     "pair": "Nikola Jokic + Donovan Clingan",
+     "rounds": "1/3",
+     "share": 5.9,
+     "lift": 2.49
+    },
+    {
+     "pair": "Scottie Barnes + Jaden McDaniels",
+     "rounds": "1/2",
+     "share": 5.7,
+     "lift": 2.4
+    },
+    {
+     "pair": "Nikola Jokic + Yaxel Lendeborg",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.26
+    },
+    {
+     "pair": "Deni Avdija + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Nikola Jokic + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Daniss Jenkins + Jeremiah Fears",
+     "rounds": "3/4",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Ausar Thompson + Jrue Holiday",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.12
+    },
+    {
+     "pair": "Jalen Brunson + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Deni Avdija + Yaxel Lendeborg",
+     "rounds": "1/3",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Darius Acuff Jr. + Darius Garland",
+     "rounds": "2/4",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Nikola Jokic + Trey Murphy III",
+     "rounds": "1/5",
+     "share": 4.7,
+     "lift": 1.98
+    },
+    {
+     "pair": "Deni Avdija + Jaden McDaniels",
+     "rounds": "1/2",
+     "share": 4.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Dyson Daniels + Christian Braun",
+     "rounds": "3/5",
+     "share": 4.5,
+     "lift": 1.92
+    },
+    {
+     "pair": "Jalen Johnson + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 4.4,
+     "lift": 1.85
+    },
+    {
+     "pair": "Jalen Johnson + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 4.4,
+     "lift": 1.84
+    },
+    {
+     "pair": "Daniss Jenkins + Jonathan Kuminga",
+     "rounds": "3/5",
+     "share": 4.3,
+     "lift": 1.85
+    },
+    {
+     "pair": "Ausar Thompson + Onyeka Okongwu",
+     "rounds": "2/5",
+     "share": 4.3,
+     "lift": 1.81
+    }
+   ],
+   "cores": [
+    {
+     "core": "Daniss Jenkins + Jamal Murray + Franz Wagner",
+     "share": 2.7
+    },
+    {
+     "core": "Nikola Jokic + Donovan Clingan + Ausar Thompson",
+     "share": 2.3
+    },
+    {
+     "core": "Nikola Jokic + Ausar Thompson + Yaxel Lendeborg",
+     "share": 2.0
+    },
+    {
+     "core": "Darius Acuff Jr. + Nikola Jokic + Ausar Thompson",
+     "share": 1.6
+    },
+    {
+     "core": "Daniss Jenkins + Jamal Murray + Jalen Brunson",
+     "share": 1.5
+    },
+    {
+     "core": "Jamal Murray + Dyson Daniels + Franz Wagner",
+     "share": 1.4
+    },
+    {
+     "core": "Daniss Jenkins + Jalen Brunson + Franz Wagner",
+     "share": 1.4
+    },
+    {
+     "core": "Darius Acuff Jr. + Deni Avdija + Yaxel Lendeborg",
+     "share": 1.3
+    },
+    {
+     "core": "Jeremiah Fears + Jamal Murray + Franz Wagner",
+     "share": 1.3
+    },
+    {
+     "core": "Darius Acuff Jr. + Nikola Jokic + Yaxel Lendeborg",
+     "share": 1.3
+    },
+    {
+     "core": "Deni Avdija + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 1.2
+    },
+    {
+     "core": "Darius Acuff Jr. + Deni Avdija + Ausar Thompson",
+     "share": 1.2
+    },
+    {
+     "core": "Karl-Anthony Towns + Domantas Sabonis + Dyson Daniels",
+     "share": 1.2
+    },
+    {
+     "core": "Jaden McDaniels + Ayo Dosunmu + Scottie Barnes",
+     "share": 1.1
+    },
+    {
+     "core": "Jaden McDaniels + Scottie Barnes + Yaxel Lendeborg",
+     "share": 1.1
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (6) + Franz Wagner (7)",
+      "share": 6.3,
+      "lift": 2.64,
+      "top1": 0,
+      "avg_points": 199.3
+     },
+     {
+      "pair": "Jalen Johnson (5) + Jalen Brunson (8)",
+      "share": 4.4,
+      "lift": 1.84,
+      "top1": 0,
+      "avg_points": 201.1
+     },
+     {
+      "pair": "Jamal Murray (6) + Jalen Brunson (8)",
+      "share": 3.7,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 179.6
+     },
+     {
+      "pair": "Jalen Johnson (5) + Franz Wagner (7)",
+      "share": 3.1,
+      "lift": 1.32,
+      "top1": 6,
+      "avg_points": 220.2
+     },
+     {
+      "pair": "Franz Wagner (7) + Jalen Brunson (8)",
+      "share": 2.9,
+      "lift": 1.23,
+      "top1": 0,
+      "avg_points": 199.9
+     },
+     {
+      "pair": "Jalen Johnson (5) + Jamal Murray (6)",
+      "share": 2.8,
+      "lift": 1.2,
+      "top1": 0,
+      "avg_points": 204.8
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 1451,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (12) + Donovan Clingan (13)",
+        "of_anchor": 13.8,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 215.9
+       },
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (12) + Yaxel Lendeborg (14)",
+        "of_anchor": 11.8,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 213.7
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (11) + Ausar Thompson (12)",
+        "of_anchor": 9.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 214.3
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 7.9,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 215.8
+       },
+       {
+        "combo": "Nikola Jokic + Donovan Clingan (13) + Yaxel Lendeborg (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 217.7
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (11) + Donovan Clingan (13)",
+        "of_anchor": 5.1,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 221.6
+       },
+       {
+        "combo": "Nikola Jokic + Donovan Clingan (13) + Ayo Dosunmu (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 4,
+        "avg_points": 234.7
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (10) + Ausar Thompson (12)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 188.5
+       }
+      ]
+     },
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 2,
+      "teams": 1451,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 8.1,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 187.6
+       },
+       {
+        "combo": "Deni Avdija + Jaden McDaniels (10) + Yaxel Lendeborg (14)",
+        "of_anchor": 7.4,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 161.9
+       },
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Ausar Thompson (12)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 185.9
+       },
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Donovan Clingan (13)",
+        "of_anchor": 6.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 189.5
+       },
+       {
+        "combo": "Deni Avdija + Jaden McDaniels (10) + Ausar Thompson (12)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 161.9
+       },
+       {
+        "combo": "Deni Avdija + Jaden McDaniels (10) + Ayo Dosunmu (15)",
+        "of_anchor": 4.9,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 177.4
+       },
+       {
+        "combo": "Deni Avdija + Domantas Sabonis (9) + Yaxel Lendeborg (14)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 185.4
+       },
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Ayo Dosunmu (15)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 198.7
+       }
+      ]
+     },
+     {
+      "anchor": "Scottie Barnes",
+      "adp_rank": 3,
+      "teams": 1451,
+      "combos": [
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Ayo Dosunmu (15)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 220.3
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Yaxel Lendeborg (14)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 206.2
+       },
+       {
+        "combo": "Scottie Barnes + Darius Acuff Jr. (11) + Ayo Dosunmu (15)",
+        "of_anchor": 5.7,
+        "share": 0.9,
+        "top1": 18,
+        "avg_points": 247.1
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Donovan Clingan (13)",
+        "of_anchor": 5.2,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 210.3
+       },
+       {
+        "combo": "Scottie Barnes + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 4,
+        "avg_points": 234.5
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Ausar Thompson (12)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 203.4
+       },
+       {
+        "combo": "Scottie Barnes + Darius Acuff Jr. (11) + Donovan Clingan (13)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 2,
+        "avg_points": 235.9
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Dyson Daniels (16)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 209.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 8706,
+    "am_share": 31.0,
+    "by_hour_pt": {
+     "03": 253,
+     "06": 350,
+     "07": 295,
+     "08": 292,
+     "09": 454,
+     "10": 455,
+     "11": 598,
+     "12": 954,
+     "13": 1312,
+     "14": 2658,
+     "16": 2,
+     "17": 27,
+     "18": 76,
+     "19": 341,
+     "23": 639
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "0c144b61-f770-4d90-815d-66b1830ad520",
+   "entries": 900,
+   "pods": 150,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 900,
+    "win": 275.5,
+    "median": 205.4,
+    "top1": 262.8,
+    "top1_over_median": 57.4,
+    "top5": 248.8,
+    "top5_over_median": 43.4,
+    "top10": 237.8,
+    "top10_over_median": 32.4,
+    "top20": 226.6,
+    "top20_over_median": 21.2
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scottie Barnes",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Johnson",
+     "adp": 4.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 12.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 13.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 16.7,
+     "drafted": 0.7
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 18.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 19.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Garland",
+     "adp": 22.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 24.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 26.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 27.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 28.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 29.7,
+     "drafted": 98.7
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": 31.0,
+     "drafted": 97.3
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 31.5,
+     "drafted": 98.0
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 32.7,
+     "drafted": 92.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 33.5,
+     "drafted": 89.3
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 34.1,
+     "drafted": 82.7
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 34.2,
+     "drafted": 76.7
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 34.4,
+     "drafted": 62.7
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 34.7,
+     "drafted": 43.3
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 35.1,
+     "drafted": 30.7
+    },
+    {
+     "player": "Bones Hyland",
+     "adp": 35.5,
+     "drafted": 14.7
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.7,
+     "drafted": 14.0
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "adp": 35.7,
+     "drafted": 14.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 35.7,
+     "drafted": 6.7
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 35.8,
+     "drafted": 8.7
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 35.8,
+     "drafted": 10.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 35.8,
+     "drafted": 8.7
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.9,
+     "drafted": 12.0
+    },
+    {
+     "player": "De'Anthony Melton",
+     "adp": 35.9,
+     "drafted": 2.0
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 35.9,
+     "drafted": 8.7
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 35.9,
+     "drafted": 2.7
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 35.9,
+     "drafted": 1.3
+    },
+    {
+     "player": "Aaron Gordon",
+     "adp": 35.9,
+     "drafted": 0.7
+    },
+    {
+     "player": "Yves Missi",
+     "adp": 36.0,
+     "drafted": 11.3
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Brook Lopez",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 4.0
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 36.0,
+     "drafted": 2.7
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 36.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "John Collins",
+     "adp": 36.0,
+     "drafted": 0.7
+    }
+   ],
+   "first_below_100": {
+    "player": "Jakob Poeltl",
+    "adp": 29.7,
+    "drafted": 98.7
+   },
+   "drafted_bands": {
+    "99.5+": 27,
+    "60-99.5": 8,
+    "10-60": 8,
+    "<10": 18
+   },
+   "value": {
+    "field_fpoe": 9.8,
+    "top1_fpoe": 61.7,
+    "field_breakers": 1.92,
+    "top1_breakers": 4.44
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 8.2,
+     "lift": 3.45
+    },
+    {
+     "pair": "Nikola Jokic + Yaxel Lendeborg",
+     "rounds": "1/3",
+     "share": 6.9,
+     "lift": 2.89
+    },
+    {
+     "pair": "Jamal Murray + Jeremiah Fears",
+     "rounds": "1/4",
+     "share": 6.7,
+     "lift": 2.8
+    },
+    {
+     "pair": "Franz Wagner + Daniss Jenkins",
+     "rounds": "2/3",
+     "share": 6.4,
+     "lift": 2.71
+    },
+    {
+     "pair": "Jamal Murray + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 6.1,
+     "lift": 2.57
+    },
+    {
+     "pair": "Nikola Jokic + Donovan Clingan",
+     "rounds": "1/3",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "Darius Acuff Jr. + Brandon Ingram",
+     "rounds": "2/4",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "Nikola Jokic + Jrue Holiday",
+     "rounds": "1/4",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "Nikola Jokic + Trey Murphy III",
+     "rounds": "1/5",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Franz Wagner + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Scottie Barnes + Jaden McDaniels",
+     "rounds": "1/2",
+     "share": 5.4,
+     "lift": 2.29
+    },
+    {
+     "pair": "Scottie Barnes + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 5.4,
+     "lift": 2.29
+    },
+    {
+     "pair": "Ayo Dosunmu + Brandin Podziemski",
+     "rounds": "3/5",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jalen Brunson + Daniss Jenkins",
+     "rounds": "2/3",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jalen Brunson + Paul Reed",
+     "rounds": "2/6",
+     "share": 5.1,
+     "lift": 2.19
+    },
+    {
+     "pair": "Deni Avdija + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Ausar Thompson + Jrue Holiday",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Nikola Jokic + Onyeka Okongwu",
+     "rounds": "1/5",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Jamal Murray + Paul Reed",
+     "rounds": "1/6",
+     "share": 5.1,
+     "lift": 2.19
+    },
+    {
+     "pair": "Yaxel Lendeborg + Jrue Holiday",
+     "rounds": "3/4",
+     "share": 5.0,
+     "lift": 2.1
+    },
+    {
+     "pair": "Daniss Jenkins + Jonathan Kuminga",
+     "rounds": "3/5",
+     "share": 5.0,
+     "lift": 2.16
+    },
+    {
+     "pair": "Deni Avdija + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Paul Reed",
+     "rounds": "4/6",
+     "share": 4.9,
+     "lift": 2.1
+    },
+    {
+     "pair": "Daniss Jenkins + Jeremiah Fears",
+     "rounds": "3/4",
+     "share": 4.8,
+     "lift": 2.01
+    },
+    {
+     "pair": "Daniss Jenkins + Paul Reed",
+     "rounds": "3/6",
+     "share": 4.8,
+     "lift": 2.05
+    }
+   ],
+   "cores": [
+    {
+     "core": "Nikola Jokic + Ausar Thompson + Yaxel Lendeborg",
+     "share": 3.0
+    },
+    {
+     "core": "Daniss Jenkins + Jamal Murray + Franz Wagner",
+     "share": 2.6
+    },
+    {
+     "core": "Nikola Jokic + Donovan Clingan + Ausar Thompson",
+     "share": 2.0
+    },
+    {
+     "core": "Darius Acuff Jr. + Nikola Jokic + Ausar Thompson",
+     "share": 1.9
+    },
+    {
+     "core": "Darius Acuff Jr. + Deni Avdija + Donovan Clingan",
+     "share": 1.6
+    },
+    {
+     "core": "Karl-Anthony Towns + Domantas Sabonis + Dyson Daniels",
+     "share": 1.4
+    },
+    {
+     "core": "Daniss Jenkins + Jalen Brunson + Franz Wagner",
+     "share": 1.3
+    },
+    {
+     "core": "Darius Acuff Jr. + Deni Avdija + Ausar Thompson",
+     "share": 1.2
+    },
+    {
+     "core": "Daniss Jenkins + Jamal Murray + Jalen Brunson",
+     "share": 1.2
+    },
+    {
+     "core": "Deni Avdija + Jaden McDaniels + Ausar Thompson",
+     "share": 1.2
+    },
+    {
+     "core": "Jalen Johnson + Domantas Sabonis + Dyson Daniels",
+     "share": 1.1
+    },
+    {
+     "core": "Jaden McDaniels + Scottie Barnes + Donovan Clingan",
+     "share": 1.1
+    },
+    {
+     "core": "Nikola Jokic + Donovan Clingan + Yaxel Lendeborg",
+     "share": 1.0
+    },
+    {
+     "core": "Karl-Anthony Towns + Jalen Brunson + Dyson Daniels",
+     "share": 1.0
+    },
+    {
+     "core": "Daniss Jenkins + Karl-Anthony Towns + Jalen Brunson",
+     "share": 1.0
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (6) + Franz Wagner (7)",
+      "share": 4.7,
+      "lift": 1.96,
+      "top1": 0,
+      "avg_points": 192.1
+     },
+     {
+      "pair": "Jamal Murray (6) + Jalen Brunson (8)",
+      "share": 4.2,
+      "lift": 1.77,
+      "top1": 0,
+      "avg_points": 183.0
+     },
+     {
+      "pair": "Jalen Johnson (5) + Jalen Brunson (8)",
+      "share": 3.6,
+      "lift": 1.49,
+      "top1": 0,
+      "avg_points": 204.5
+     },
+     {
+      "pair": "Jalen Johnson (5) + Jamal Murray (6)",
+      "share": 3.3,
+      "lift": 1.4,
+      "top1": 0,
+      "avg_points": 211.2
+     },
+     {
+      "pair": "Franz Wagner (7) + Jalen Brunson (8)",
+      "share": 3.1,
+      "lift": 1.31,
+      "top1": 0,
+      "avg_points": 200.2
+     },
+     {
+      "pair": "Jalen Johnson (5) + Franz Wagner (7)",
+      "share": 2.2,
+      "lift": 0.93,
+      "top1": 2,
+      "avg_points": 225.6
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 150,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (12) + Yaxel Lendeborg (14)",
+        "of_anchor": 18.0,
+        "share": 3.0,
+        "top1": 0,
+        "avg_points": 210.2
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (11) + Ausar Thompson (12)",
+        "of_anchor": 12.0,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 214.0
+       },
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (12) + Donovan Clingan (13)",
+        "of_anchor": 12.0,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 220.8
+       },
+       {
+        "combo": "Nikola Jokic + Donovan Clingan (13) + Yaxel Lendeborg (14)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 218.7
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 220.3
+       },
+       {
+        "combo": "Nikola Jokic + Donovan Clingan (13) + Dyson Daniels (16)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 223.8
+       },
+       {
+        "combo": "Nikola Jokic + Donovan Clingan (13) + Ayo Dosunmu (15)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 232.4
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (10) + Donovan Clingan (13)",
+        "of_anchor": 3.3,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 196.5
+       }
+      ]
+     },
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 2,
+      "teams": 150,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Donovan Clingan (13)",
+        "of_anchor": 9.3,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 195.8
+       },
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Ausar Thompson (12)",
+        "of_anchor": 8.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 189.0
+       },
+       {
+        "combo": "Deni Avdija + Jaden McDaniels (10) + Ausar Thompson (12)",
+        "of_anchor": 7.3,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 159.6
+       },
+       {
+        "combo": "Deni Avdija + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 197.4
+       },
+       {
+        "combo": "Deni Avdija + Ausar Thompson (12) + Yaxel Lendeborg (14)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.7
+       },
+       {
+        "combo": "Deni Avdija + Jaden McDaniels (10) + Ayo Dosunmu (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 175.2
+       },
+       {
+        "combo": "Deni Avdija + Domantas Sabonis (9) + Ausar Thompson (12)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 184.8
+       },
+       {
+        "combo": "Deni Avdija + Donovan Clingan (13) + Yaxel Lendeborg (14)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 180.3
+       }
+      ]
+     },
+     {
+      "anchor": "Scottie Barnes",
+      "adp_rank": 3,
+      "teams": 150,
+      "combos": [
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Donovan Clingan (13)",
+        "of_anchor": 6.7,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 210.7
+       },
+       {
+        "combo": "Scottie Barnes + Darius Acuff Jr. (11) + Ayo Dosunmu (15)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 253.9
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Yaxel Lendeborg (14)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 202.8
+       },
+       {
+        "combo": "Scottie Barnes + Darius Acuff Jr. (11) + Yaxel Lendeborg (14)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 231.9
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Ayo Dosunmu (15)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 226.3
+       },
+       {
+        "combo": "Scottie Barnes + Jaden McDaniels (10) + Darius Acuff Jr. (11)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 205.8
+       },
+       {
+        "combo": "Scottie Barnes + Domantas Sabonis (9) + Dyson Daniels (16)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 231.6
+       },
+       {
+        "combo": "Scottie Barnes + Domantas Sabonis (9) + Ayo Dosunmu (15)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 1,
+        "avg_points": 249.5
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 858,
+    "am_share": 32.5,
+    "by_hour_pt": {
+     "03": 28,
+     "06": 41,
+     "07": 13,
+     "08": 20,
+     "09": 36,
+     "10": 40,
+     "11": 101,
+     "12": 93,
+     "13": 187,
+     "14": 134,
+     "15": 17,
+     "16": 8,
+     "17": 18,
+     "19": 27,
+     "23": 95
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
