@@ -64,3 +64,11 @@ only if it has the same sign on most slates.
 **Minimum before any conclusion:** at least 8 slates, at least 100 lineups in each group pooled, and the same sign in at
 least 6 of the 8 slates (a sign test across slates). Before that, results are logged as directional only. Nothing on
 the board changes on these tests until the bar is met, and the bar is not changed after seeing results.
+
+## Correction, 2026-11-30 night: who was out
+
+ETR's zeros are a snapshot from when its file was downloaded (Reaves was ETR 0 on 11-30 and played). From now on:
+the board flags OUT (red) only on our injury feed's out tag; an ETR 0 without it is "unconfirmed out" (amber), shown
+with the file's download time. Every test decides who played from the actual result (box-score minutes > 0, else DK
+points not 0), never from ETR's zeros or pre-game tags. Test (c)'s Q definition (tagged Q/Doubtful in any of the
+day's snapshots) is unchanged.

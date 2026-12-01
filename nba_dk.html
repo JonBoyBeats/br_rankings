@@ -46,6 +46,10 @@
   .posnote { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
   .alert { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
   .alert h2 { color: var(--bad); font-size: 15px; margin: 0 0 4px; }
+  .alert.unconf { background: #2e2610; border-color: var(--warn); }
+  .alert.unconf h2 { color: var(--warn); }
+  .tag.unconf { background: #3a3013; color: var(--warn); }
+  .file .st .dl { color: var(--ink); font-family: var(--sans); font-size: 13px; }
   .alert ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 10px; }
   .actions .done { font-size: 12.5px; color: var(--muted); }
@@ -120,7 +124,7 @@
       <li><b>VORP</b> = value minus the replacement level at his position: the best G or F/C still left after a pod drafts, averaged over 400 simulated pods. Half the other drafters take DK's default order (what auto-draft uses), half our value order, each with noise, and every team fills 2 G and 2 F/C.</li>
       <li><b>Tiers</b> break at a 2-point drop in value, or after 8 players ("no gap" marks a split at 8).</li>
       <li><b>Q / Doubtful</b>: chance to sit from our sit model, else the measured default (a morning Questionable tag sat 69 of 152 times, 45%, over 39 main slates; Doubtful 9 of 10). On a best-ball roster a player is worth what he adds over the worst of your other six; a Q adds that only if he plays. <b>Q worth</b> is the value a sure player would need to add as much, and the Q player is ranked there, so he slides on the same scale as everyone. The toggle swaps in your hand rule: every Q to the end of the tier below.</li>
-      <li><b>OUT</b>: ETR at 0, missing from ETR's file, or tagged out. Ones DK ranks in its top 60 get the red flag: auto-drafters will take them.</li>
+      <li><b>OUT</b>: tagged out in our injury feed (red; DK top-60 ones get the red box: auto-drafters will take them). ETR at 0 or missing from ETR's file without that tag is <b>unconfirmed out</b> (amber), labelled with when ETR's file was downloaded: its zeros are a snapshot. Grading always uses who actually played.</li>
       <li>After each slate this order gets graded against DK ADP and against plain projection order, on the standings you export.</li>
     </ul>
   </section>
@@ -149,24 +153,35 @@
   $("qPush").addEventListener("change", function () { store.set(KEY.qPush, $("qPush").checked); build(); });
 
   function fileStatus() {
-    $("stDk").textContent = files.dk ? files.dk.name + " · " + DKBR.parseCSV(files.dk.text).length + " players · " + when(files.dk.at) : "none loaded";
-    $("stEtr").textContent = files.etr ? files.etr.name + " · " + DKBR.parseCSV(files.etr.text).length + " rows · " + when(files.etr.at) : "none loaded";
+    var st = function (f, what) {
+      if (!f) return "none loaded";
+      return '<b class="dl">' + (f.mod ? "Downloaded " + when(new Date(f.mod).toISOString()) : "Loaded " + when(f.at) + " (download time unknown: load it again to see it)") + "</b><br>" +
+        esc(f.name) + " · " + DKBR.parseCSV(f.text).length + " " + what;
+    };
+    $("stDk").innerHTML = st(files.dk, "players");
+    $("stEtr").innerHTML = st(files.etr, "rows");
   }
   function onFile(input, which) {
     input.addEventListener("change", function () {
       var f = input.files && input.files[0]; if (!f) return;
       var r = new FileReader();
-      r.onload = function () { files[which] = { name: f.name, text: String(r.result), at: new Date().toISOString() }; store.set(KEY[which], files[which]); fileStatus(); build(); };
+      r.onload = function () { files[which] = { name: f.name, text: String(r.result), at: new Date().toISOString(), mod: f.lastModified || null }; store.set(KEY[which], files[which]); fileStatus(); build(); };
       r.readAsText(f);
     });
   }
   onFile($("fDk"), "dk"); onFile($("fEtr"), "etr");
   ["wCeil", "teams"].forEach(function (id) { $(id).addEventListener("change", function () { store.set(KEY[id === "wCeil" ? "w" : "teams"], +$(id).value); build(); }); });
 
+  /* when ETR's file was downloaded: its zeros are only as fresh as that */
+  function etrAsOf() { var f = files.etr; return f ? (f.mod ? when(new Date(f.mod).toISOString()) : "load " + when(f.at)) : ""; }
+  function outWhy(p) {
+    if (p.outConfirmed) return p.statusWhy || "out (our injury feed)";
+    return (p.note || "ETR 0") + " as of " + etrAsOf() + (p.status ? ", our feed: " + (p.status === "D" ? "Doubtful" : /^Q/.test(p.status) ? "Q" : p.status) : ", no out tag in our feed");
+  }
   function statusCell(p) {
     if (p.out) {
-      var why = p.status === "O" ? (p.statusWhy || "out") : p.note ? p.note : "ETR 0";
-      return '<span class="tag out">OUT</span> <span class="muted">' + esc(why) + "</span>";
+      return p.outConfirmed ? '<span class="tag out">OUT</span> <span class="muted">' + esc(outWhy(p)) + "</span>"
+        : '<span class="tag unconf" title="ETR\'s file had him at 0 when it was downloaded, but our injury feed has no out tag: check the news before you rank him down">unconfirmed out</span> <span class="muted">' + esc(outWhy(p)) + "</span>";
     }
     var s = "";
     if (p.q) s += '<span class="tag q" title="' + esc(qTip(p)) + '">' + (p.q === "D" ? "Doubtful" : "Q") + " " + Math.round(p.pSit * 100) + "%</span> ";
@@ -229,9 +244,12 @@
         ? "<b>" + b.thin + " is thin tonight:</b> its replacement level is " + f1(Math.abs(b.repl.G - b.repl.FC)) + " points below the other position (the flag fires at " + DKBR.CONST.THIN_POS + "). Lean " + b.thin + " when values are close; the VORP column shows by how much."
         : "<b>Position doesn't matter much tonight</b> (replacement G " + f1(b.repl.G) + ", F/C " + f1(b.repl.FC) + "): the 2 Util slots and the bench absorb it, so the ranking is by value. VORP stays as a background column.") + "</p></section>");
 
-    var flagged = b.out.filter(function (p) { return p.flag; });
-    if (flagged.length) h.push('<div class="alert"><h2>OUT but DK ranks them high</h2><div class="def" style="color:var(--ink-2)">Auto-drafters on DK\'s default rankings will take these. Keep them at the bottom of yours.</div><ul>' +
-      flagged.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(p.status === "O" ? (p.statusWhy || "out") : p.note || "ETR 0") + "</li>"; }).join("") + "</ul></div>");
+    var flagged = b.out.filter(function (p) { return p.flag && p.outConfirmed; }), unconf = b.out.filter(function (p) { return p.flag && !p.outConfirmed; });
+    if (flagged.length) h.push('<div class="alert"><h2>OUT but DK ranks them high</h2><div class="def" style="color:var(--ink-2)">Our injury feed has them out. Auto-drafters on DK\'s default rankings will take these. Keep them at the bottom of yours.</div><ul>' +
+      flagged.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(outWhy(p)) + "</li>"; }).join("") + "</ul></div>");
+    if (unconf.length) h.push('<div class="alert unconf"><h2>ETR has them at 0, not confirmed out</h2><div class="def" style="color:var(--ink-2)">ETR\'s zero is from when its file was downloaded (' + esc(etrAsOf()) +
+      ') and our injury feed has no out tag. Check the news, and load a fresh ETR file, before you rank them down: Reaves was at ETR 0 on 11/30 and played.</div><ul>' +
+      unconf.map(function (p) { return "<li><b>" + esc(p.name) + "</b> " + esc(p.team) + " · DK default #" + p.dkRank + " · " + esc(outWhy(p)) + "</li>"; }).join("") + "</ul></div>");
 
     h.push('<section class="card"><h2>Your ranking</h2><div class="actions"><button class="primary" id="bCopy">Copy the list</button><button id="bCsv">Download DK CSV</button>' +
       '<button id="bReset">Reset to the model</button><span class="done" id="done"></span></div>' +
