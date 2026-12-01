@@ -49,6 +49,11 @@ jobs:
         name: DK ratio
         continue-on-error: true
         run: python3 scripts/nba_dk_ratio.py
+      # Review section 13's five lineup traits, ours / field / Top 1% per main slate (~30s; analysis/nba/report/lineup_traits.*)
+      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+        name: Lineup traits
+        continue-on-error: true
+        run: python3 scripts/nba_lineup_traits.py > /dev/null
       # Our morning Proj against ETR's first upload, read against ADP (scripts/nba_etr_match.py)
       - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
         name: ETR match
@@ -206,7 +211,7 @@ jobs:
       - run: |
           git config user.name "analysis-bot"; git config user.email "analysis-bot@users.noreply.github.com"
           mkdir -p analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests
-          OWNED="analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests analysis/nba/daily analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/*.json analysis/nba/contests analysis/nba/report/etr_match.md analysis/nba/report/field.md analysis/nba/report/forward_tests.json analysis/nba/report/tier_history.csv analysis/nba/report/swaps.csv analysis/nba/report/shadow.md analysis/nba/report/shadow.csv analysis/nba/report/shadow.json analysis/nba/report/takes_history.csv analysis/nba/report/swap_board.md analysis/nba/report/my_swaps.md analysis/nba/contests/tips.json analysis/nba/report/money_report.md analysis/nba/report/money_tiers.json analysis/nba/report/money_proposals.json analysis/nba/report/pod_replay.md analysis/nba/report/pod_replay.json analysis/nba/report/order_grades.json analysis/nba/report/order_grades.md analysis/nba/report/today.md analysis/nba/report/rulebook.md analysis/nba/report/gallagher_arrows.csv analysis/nba/dashboard.json"
+          OWNED="analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests analysis/nba/daily analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/*.json analysis/nba/contests analysis/nba/report/etr_match.md analysis/nba/report/field.md analysis/nba/report/forward_tests.json analysis/nba/report/tier_history.csv analysis/nba/report/swaps.csv analysis/nba/report/shadow.md analysis/nba/report/shadow.csv analysis/nba/report/shadow.json analysis/nba/report/takes_history.csv analysis/nba/report/swap_board.md analysis/nba/report/my_swaps.md analysis/nba/contests/tips.json analysis/nba/report/money_report.md analysis/nba/report/money_tiers.json analysis/nba/report/money_proposals.json analysis/nba/report/pod_replay.md analysis/nba/report/pod_replay.json analysis/nba/report/order_grades.json analysis/nba/report/order_grades.md analysis/nba/report/today.md analysis/nba/report/rulebook.md analysis/nba/report/gallagher_arrows.csv analysis/nba/report/lineup_traits.csv analysis/nba/report/lineup_traits.md analysis/nba/dashboard.json"
           git checkout -- analysis/nba/report/decision_register.csv 2>/dev/null || true
           git add $OWNED
           git diff --cached --quiet && exit 0

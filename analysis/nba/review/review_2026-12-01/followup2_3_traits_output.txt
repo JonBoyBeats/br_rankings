@@ -1,0 +1,20 @@
+# Lineup traits, nightly (NBA review section 13's five)
+
+Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entries). From scripts/nba_lineup_traits.py.
+
+## Season
+
+| trait | ours | field | Top 1% | slates ours above field | slates |
+|---|---|---|---|---|---|
+| ETR's final top quartile | 36.7% | 24.9% | 46.2% | 26 | 33 |
+| CLV top quartile | 20.8% | 25.1% | 35.9% | 11 | 34 |
+| CLV bottom quartile | 23.3% | 27.4% | 19.5% | 11 | 34 |
+| least-drafted six | 37.5% | 25.4% | 22.0% | 22 | 34 |
+| unique 3-man core | 1.8% | 3.6% | 2.1% | 5 | 34 |
+| 3+ team stack | 10.2% | 10.5% | 10.3% | 11 | 34 |
+
+Follow-up 3: our least-drafted-six lineups against our others, 33 slates (886 vs 1405 lineups)
+  finish percentile (lower is better): Q1 − others +0.052 ± 0.025; Q1 worse on 22 of 33 slates
+  top-1% rate: Q1 − others +0.0048 ± 0.0074; Q1 higher on 3, lower on 8, tied on 22 of 33 slates (pooled Q1 0.90%, others 0.64%)
+  dollars per entry: Q1 − others +8.32 ± 8.88; Q1 higher on 11, lower on 20, tied on 2 of 33 slates
+  counterfactual mix (our Q1 share 39% → 25%, re-weighting our own lineups): top-1% rate 0.74% → 0.65%; dollars per entry 6.16 → 4.60; over 2291 lineups -3568 dollars
