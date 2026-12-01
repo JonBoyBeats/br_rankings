@@ -19,7 +19,33 @@ DAILY = os.path.join(ROOT, "analysis", "nba", "daily")
 START = "2026-12-01"
 TARGET = {"early": 0.45, "mid": 0.15, "late": 0.40}
 COLS = ["date", "window", "who", "teams", "top1", "fin", "payout", "clv_q4", "clv_t12", "clv_t36", "clv_t60", "clv_all"]
-MIX = ["date", "ours", "early", "mid", "late", "off_target", "count_note", "mid_refreshed", "mid_stale", "mid_cant_tell"]
+MIX = ["date", "ours", "early", "mid", "late", "off_target", "count_note", "mid_refreshed", "mid_stale", "mid_cant_tell",
+       "pm_etr_agree", "pm_takes_untagged", "pm_takes_tagged"]
+
+
+def pm_etr(slates):
+    """{date: (share of PM decision pairs where the PM lock agrees with ETR's order, untagged takes, tagged takes)}
+    (the PM = ETR forward test, prereg_pm_etr.md): the morning report's PM pool, ADP within 4 picks."""
+    import nba_report as R
+    out = {}
+    for x in slates:
+        rows = x["rows"]
+        p = [r for r in R.pool(rows, R.PM) if r["pm_rank"] is not None and r["etr_last"] is not None]
+        agree = untag = tag = 0
+        for i in range(len(p)):
+            for j in range(i + 1, len(p)):
+                a, b = p[i], p[j]
+                if not R.is_decision(a, b, R.PM) or a["etr_last"] == b["etr_last"]:
+                    continue
+                if (a["pm_rank"] < b["pm_rank"]) == (a["etr_last"] > b["etr_last"]):
+                    agree += 1
+                elif a.get("injury") or b.get("injury"):
+                    tag += 1
+                else:
+                    untag += 1
+        if agree + untag + tag:
+            out[x["date"]] = (round(agree / (agree + untag + tag), 3), untag, tag)
+    return out
 
 
 def refresh_tags(date, rows, meta):
@@ -111,12 +137,17 @@ def report(rows, mixes):
                 win, name, len(dd), st.mean(fin), se(fin), sum(x < 0 for x in fin), len(fin),
                 100 * st.mean(diff("top1")), 100 * se(diff("top1")), st.mean(diff("payout")), se(diff("payout")),
                 100 * st.mean(num(by[(d, win, "ours")]["clv_q4"]) for d in dd), 100 * st.mean(num(by[(d, win, "field")]["clv_q4"]) for d in dd)))
-    L += ["", "## Our mix by night", "", "| date | our teams | early | mid | late | off target | 9am refresh: refreshed / stale / can't tell | note |",
-          "|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Our mix by night", "", "PM = ETR adherence (prereg_pm_etr.md): the share of PM decision pairs where your PM lock agrees with ETR's "
+          "order, and the takes off it (untagged = off the rule; tagged = a read on an injury tag). More than 5 untagged takes is flagged from %s (PREVIOUS: median 90%% agreement, 38 untagged takes)." % START, "",
+          "| date | our teams | early | mid | late | off target | 9am refresh: refreshed / stale / can't tell | PM lock agrees with ETR | takes: untagged / tagged | note |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for m in mixes:
-        L.append("| %s%s | %s | %.0f%% | %.0f%% | %.0f%% | %s | %s / %s / %s | %s |" % (
+        ag = m.get("pm_etr_agree")
+        agc = "–" if ag in ("", None) else ("%.0f%%" % (100 * float(ag))) + (" **off rule**" if m["date"] >= START and int(m["pm_takes_untagged"]) > 5 else "")
+        L.append("| %s%s | %s | %.0f%% | %.0f%% | %.0f%% | %s | %s / %s / %s | %s | %s / %s | %s |" % (
             m["date"], "" if m["date"] >= START else " (PREVIOUS)", m["ours"], 100 * float(m["early"]), 100 * float(m["mid"]), 100 * float(m["late"]),
-            "**yes**" if str(m["off_target"]) == "1" else "no", m["mid_refreshed"], m["mid_stale"], m["mid_cant_tell"], m["count_note"]))
+            "**yes**" if str(m["off_target"]) == "1" else "no", m["mid_refreshed"], m["mid_stale"], m["mid_cant_tell"],
+            agc, m.get("pm_takes_untagged", ""), m.get("pm_takes_tagged", ""), m["count_note"]))
     L += ["", "## CLV per pick by band, forward (ours / field)", "", "| window | top 12 | top 36 | top 60 | full |", "|---|---|---|---|---|"]
     for win in W.BUCKETS + ("all",):
         dd = [d for d in dates if d >= START and (d, win, "ours") in by and (d, win, "field") in by]
@@ -148,6 +179,11 @@ def main(mirror_path, redo):
             rows += out
         if mix:
             mixes.append(mix)
+    import nba_report as R
+    adh = pm_etr(R.load())
+    for m in mixes:                       # recomputed every run from the daily record (cheap)
+        a = adh.get(m["date"])
+        m["pm_etr_agree"], m["pm_takes_untagged"], m["pm_takes_tagged"] = a if a else ("", "", "")
     rows.sort(key=lambda r: (r["date"], r["window"], r["who"])); mixes.sort(key=lambda m: m["date"])
     for path, cols, data in ((rp, COLS, rows), (mp, MIX, mixes)):
         with open(path, "w", newline="") as fh:

@@ -830,6 +830,7 @@
           <button type="button" id="buildTiers" class="nba-more" title="Order everyone by Proj, best first">Order by Proj</button>
           <button type="button" id="tiersBtn" aria-pressed="false" title="Build the tiers from scratch: an ADP ladder and a projection ladder, lines at their biggest gaps, combined into five tiers with VALUE and PRICEY flags. Moves after it are logged as takes">Tiers</button>
           <button type="button" id="rulesCmpBtn" class="nba-more" title="Today's slate under the old button and the new rules, side by side. Changes nothing on your board">Old vs new</button>
+          <button type="button" id="etrOrderBtn" class="nba-data" title="The afternoon forward test (2026-12-01): everyone by ETR's latest file, highest first, ADP on ties; tiers at ETR's ladder break and ranks 15/22/30; the rest by ADP below. Saved as the build, so any move you make after it (late news, a tag) is logged as a take">PM = ETR</button>
           <button type="button" id="swapBtn" class="nba-data" title="After your last draft and ETR's final: T1-T4 as at your PM lock, everyone else by the latest projection, the top 16 as T5 and the line under them. Then press the green Swap lock">Swaps</button>
           <select id="tiersSrc" class="nba-data nba-more" title="The projection ladder's source: Auto is our Proj until ETR's file is in, then ETR"><option value="auto">Auto</option><option value="ours">Ours</option><option value="etr">ETR</option></select>
           <button type="button" id="copyMain" hidden title="Rank this slate's players exactly as your main slate ranks them, then fill in the rest">Copy main ranks</button>
@@ -4446,6 +4447,44 @@ function pressTiers() {
     ". The build used what's on file.", "warn");
 }
 
+/* ---- PM = ETR (the afternoon forward test, operator's yes 2026-12-01; analysis/nba/review/review_2026-12-01/prereg_pm_etr.md):
+   the board straight off ETR's latest file in T1-T5. Everyone with an ETR number, highest first (ADP on ties), then the
+   rest by ADP; tier lines where an ETR-rank ladder puts them (T1 to the ladder's first break, then ranks 15/22/30,
+   4-drafter 10/15/20). Saved as the build, so moves after it are logged as takes (your late-news and tag reads). */
+function nbaEtrOrder(players, vals, pod) {
+  var adp = function (p) { return hasAdp(p) ? p.adp : 999; };
+  var tie = function (x, y) { return adp(x) - adp(y) || (x.player_id < y.player_id ? -1 : 1); };
+  var ranked = players.filter(function (p) { return typeof vals[p.player_id] === "number"; })
+    .sort(function (x, y) { return vals[y.player_id] - vals[x.player_id] || tie(x, y); });
+  var rest = players.filter(function (p) { return typeof vals[p.player_id] !== "number"; }).sort(tie);
+  var b = NBA_V3_BANDS[pod], t1 = nbaV3T1(ranked.map(function (p) { return Math.max(vals[p.player_id], 0); }), pod, NBA_LADDER[pod]);
+  t1 = Math.min(t1, b[0] - 1);
+  return { order: ranked.concat(rest).map(function (p) { return p.player_id; }), ranked: ranked.length,
+           starts: [t1 + 1, b[0] + 1, b[1] + 1, b[2] + 1] };
+}
+function pressEtrOrder() {
+  var s = state.slate, label = s.label;
+  if (!state.nbaEtrToday) { setStatus("No ETR file for today on the board yet: upload ETR's latest, then press PM = ETR.", "warn"); return; }
+  var prev = load(K.tierBuild(label), null);
+  if (prev && prev.moves && prev.moves.length && !window.confirm("Reorder by ETR's file? Your " + prev.moves.length +
+      " hand move" + (prev.moves.length === 1 ? "" : "s") + " since the last build stay logged with it.")) return;
+  var pod = nbaPodSize(s) === 4 ? 4 : 6, e = nbaEtrOrder(s.players, state.proj, pod), b = nbaBuildLadders(), seen = {};
+  e.order.forEach(function (pid) { seen[pid] = 1; });
+  b.order = e.order; b.starts = e.starts; b.source = "etr"; b.window = "pm"; b.rule = "pm-etr"; b.moves = [];
+  b.cut = Math.min(state.cut != null ? state.cut : NBA_DEFAULT_RANKED, e.ranked);
+  if (prev) b.prior = { at: prev.at, window: prev.window, moves: prev.moves || [] };
+  state.order = e.order.concat(state.order.filter(function (pid) { return !seen[pid]; }));
+  state.cut = b.cut;
+  save(K.order(label), state.order);
+  save(K.cut(label), state.cut);
+  save(K.tierBuild(label), b);
+  save(K.tiers(label), { on: true, starts: b.starts.slice() });
+  if (state.view !== "order") { state.view = "order"; $("view").value = "order"; syncSortHeads(); }
+  render();
+  setStatus("PM = ETR: " + e.ranked + " players in ETR's order, the top " + state.cut + " ranked; tier lines at " + b.starts.join(", ") +
+    ". Move a player only for late news or a tag ETR's file hasn't caught: those moves are logged as takes. Then Lock PM and Export.");
+}
+
 /** After a hand move: log it on the build as a take. */
 function logTierMove(pid, from, to) {
   if ((!NBA_LIKE && !(state.slate && state.slate.sport === "nfl")) || !state.slate || from === to) return;
@@ -7484,6 +7523,7 @@ $("lockAm").addEventListener("click", function () { lockBoard("am"); });
 $("lockPm").addEventListener("click", function () { lockBoard("pm"); });
 $("lockSwap").addEventListener("click", function () { applySwapOrder(true); });
 $("tiersBtn").addEventListener("click", function () { pressTiers(); });
+$("etrOrderBtn").addEventListener("click", function () { pressEtrOrder(); });
 $("rulesCmpBtn").addEventListener("click", function () { renderRulesCompare(); });
 $("nflTiersBtn").addEventListener("click", function () { pressNflTiers(); });
 $("swapBtn").addEventListener("click", function () { applySwapOrder(false); });
@@ -8393,6 +8433,10 @@ function brrSelfTest() {
      nbaV3TierAt(3, 3, 6) === 1 && nbaV3TierAt(4, 3, 6) === 2 && nbaV3TierAt(15, 3, 6) === 2 && nbaV3TierAt(16, 3, 6) === 3 &&
      nbaV3TierAt(22, 3, 6) === 3 && nbaV3TierAt(30, 3, 6) === 4 && nbaV3TierAt(31, 3, 6) === 5 && nbaV3TierAt(10, 2, 4) === 2 && nbaV3TierAt(21, 2, 4) === 5 &&
      NBA_V3_ORDER.am[2] === "adp" && NBA_V3_ORDER.pm[2] === "adp" && NBA_V3_ORDER.am[1] === "proj" && NBA_V3_ORDER.pm[3] === "proj" && NBA_V3_ORDER.am[3] === "adp");
+  var eo = nbaEtrOrder([{ player_id: "a", adp: 5 }, { player_id: "b", adp: 2 }, { player_id: "c", adp: 9 }, { player_id: "d", adp: 1 },
+                         { player_id: "e", adp: 3 }], { a: 30, b: 30, c: 40, e: 10 }, 6);
+  ok("PM = ETR: ETR highest first, ADP on ties, the unprojected after by ADP; tier lines rise",
+     eo.order.join() === "c,b,a,e,d" && eo.ranked === 4 && eo.starts[1] === 16 && eo.starts[2] === 23 && eo.starts[3] === 31 && eo.starts[0] <= 15);
   ok("new rules: T5 drafted% bands (under 50, 50-60 gray, 60-70 gray, 70+)",
      nbaT5Band(10) === 0 && nbaT5Band(55) === 1 && nbaT5Band(65) === 2 && nbaT5Band(85) === 3 && nbaT5Band(null) === 0);
   var sw = nbaSwapList(["a", "b", "c", "d", "e", "f", "g"], 4, { a: 50, b: 40, c: 30, d: 10, e: 25, f: null, g: 25 });
