@@ -455,7 +455,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters.</div>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-01)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -3773,6 +3773,8 @@ function nbFit() {
   document.documentElement.style.setProperty("--nbtop", (h + $("nbBar").offsetHeight + 40) + "px");
 }
 window.addEventListener("resize", nbFit);
+// the What's new note in the masthead (2026-12-01: folded, its length kept pushing the sticky bars over the rows) re-fits the bar when opened
+$("whatChanged").addEventListener("toggle", nbFit);
 function nbContests() {
   var ns = entriesN();
   return (slate && slate.contests || []).filter(function (c) { return ns[String(c.id)] && c.payouts; })
