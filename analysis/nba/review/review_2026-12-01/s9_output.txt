@@ -1,0 +1,55 @@
+Section 13 data: 40 slates, 637912 teams in 900+ entry contests; cohorts pooled: Top 10 911, Top 1% 6502, Top 2% 12921, Top 5% 32117, Top 10% 64119; our teams 2341
+
+| feature | kind | field rate | Top 10 (colour) | Top 1% | Top 2% | Top 5% | Top 10% | Top-1% per slate (mean ± SE) | slates + | ours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 or fewer chalk | STRUCTURAL | 0.0% | -100% (0) | -100% (0) | -100% (0) | -100% (0) | -100% (0) | -100% ± 0% | 0 of 18 | 0% |
+| contrarian early (R1-3 <= 1), chalk late (R4-6 all) | STRUCTURAL | 0.0% | -100% (0) | -100% (0) | -100% (0) | +81% (1) | -10% (1) | -100% ± 0% | 0 of 8 | 0% |
+| 2+ reaches (estimated) | STRUCTURAL | 0.8% | -59% (3) | -66% (18) | -60% (42) | -57% (112) | -53% (246) | -94% ± 4% | 0 of 18 | 0% |
+| a reach in rounds 3-4 (estimated) | STRUCTURAL | 1.1% | -9% (9) | -52% (34) | -47% (74) | -44% (196) | -37% (438) | -92% ± 5% | 0 of 23 | 0% |
+| rounds 5-6 both under 25% drafted | STRUCTURAL | 0.9% | -16% (7) | -43% (34) | -47% (63) | -48% (153) | -45% (321) | -63% ± 12% | 5 of 40 | 1% |
+| median-heavy (ETR tilt Q1) | STRUCTURAL | 22.7% | +70% (352) | +62% (2392) | +59% (4659) | +52% (11076) | +46% (21202) | +66% ± 16% | 28 of 35 | 28% |
+| chalk early (R1-3 all), contrarian late (R4-6 <= 1) | STRUCTURAL | 2.3% | -13% (18) | -31% (102) | -31% (204) | -32% (498) | -32% (998) | -47% ± 12% | 6 of 40 | 3% |
+| ceiling-heavy (ETR tilt Q4) | STRUCTURAL | 22.7% | -36% (133) | -33% (988) | -39% (1783) | -41% (4308) | -39% (8824) | -38% ± 13% | 7 of 35 | 19% |
+| a reach in rounds 1-2 (estimated) | STRUCTURAL | 0.1% | +84% (1) | -48% (2) | -61% (3) | -32% (13) | -42% (22) | -27% ± 66% | 1 of 16 | 0% |
+| no center | STRUCTURAL | 23.8% | -21% (171) | -25% (1158) | -22% (2410) | -17% (6333) | -15% (13013) | -30% ± 9% | 14 of 40 | 26% |
+| team stack 3+ | STRUCTURAL | 9.7% | +15% (101) | -1% (620) | -7% (1163) | -10% (2804) | -7% (5751) | -24% ± 11% | 9 of 40 | 7% |
+| a reach in rounds 5-6 (estimated) | STRUCTURAL | 1.9% | +26% (22) | +3% (129) | -1% (246) | +4% (644) | -0% (1230) | -20% ± 32% | 5 of 19 | 0% |
+| round-1 pick + an opponent in rounds 5-6 | STRUCTURAL | 17.5% | -18% (130) | -18% (926) | -21% (1783) | -18% (4599) | -16% (9416) | -19% ± 9% | 14 of 40 | 17% |
+| 2+ team stack, no bring-back | STRUCTURAL | 34.6% | -19% (254) | -11% (1993) | -8% (4104) | -5% (10567) | -2% (21633) | -15% ± 6% | 12 of 40 | 34% |
+| 1 or fewer guards | STRUCTURAL | 15.5% | -16% (119) | +9% (1096) | +8% (2157) | +9% (5409) | +8% (10767) | +15% ± 14% | 21 of 40 | 16% |
+| 3+ guards | STRUCTURAL | 55.0% | +1% (508) | -6% (3350) | -6% (6685) | -5% (16703) | -6% (33325) | -6% ± 7% | 16 of 40 | 53% |
+| game stack 3+ | STRUCTURAL | 32.8% | +14% (341) | +3% (2191) | +0% (4256) | +0% (10532) | -0% (20969) | -6% ± 7% | 16 of 40 | 29% |
+| team stack 2+ | STRUCTURAL | 63.8% | -2% (571) | -3% (4043) | -2% (8059) | -1% (20238) | -1% (40567) | -4% ± 3% | 16 of 40 | 60% |
+| 2+ centers | STRUCTURAL | 34.3% | +8% (339) | +10% (2445) | +10% (4892) | +10% (12156) | +10% (24268) | +5% ± 8% | 21 of 40 | 32% |
+| 1+ opposing pair (same game) | STRUCTURAL | 69.7% | +5% (665) | +2% (4618) | +1% (9089) | +0% (22406) | +0% (44754) | +2% ± 2% | 24 of 40 | 67% |
+| 2+ team stack with a bring-back | STRUCTURAL | 29.2% | +19% (317) | +8% (2050) | +5% (3955) | +3% (9671) | +1% (18934) | -2% ± 7% | 19 of 40 | 26% |
+| 5+ of 6 chalk (drafted in half the pods+) | STRUCTURAL | 97.7% | +0% (893) | +1% (6399) | +1% (12716) | +1% (31617) | +1% (63117) | +1% ± 0% | 36 of 40 | 97% |
+| 2+ opposing pairs | STRUCTURAL | 38.8% | +13% (399) | +5% (2640) | +2% (5122) | +1% (12532) | -1% (24692) | -1% ± 6% | 21 of 40 | 37% |
+| round-1 pick + a teammate in rounds 5-6 | STRUCTURAL | 14.7% | +3% (137) | -6% (894) | -9% (1732) | -10% (4255) | -8% (8655) | +1% ± 15% | 13 of 40 | 13% |
+| 3+ forwards | STRUCTURAL | 36.1% | -8% (304) | +0% (2361) | +2% (4748) | +2% (11819) | +2% (23524) | +0% ± 10% | 17 of 40 | 40% |
+| a value in rounds 1-2 (estimated) | STRUCTURAL | 0.0% | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% ± nan% | 0 of 0 | 0% |
+| a value in rounds 3-4 (estimated) | STRUCTURAL | 0.0% | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% ± nan% | 0 of 0 | 0% |
+| a value in rounds 5-6 (estimated) | STRUCTURAL | 0.0% | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% ± nan% | 0 of 0 | 0% |
+| 2+ values (estimated) | STRUCTURAL | 0.0% | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% (0) | +0% ± nan% | 0 of 0 | 0% |
+| stacked the night's top-scoring team | OUTCOME | 11.2% | +85% (189) | +63% (1189) | +56% (2256) | +46% (5275) | +38% (9906) | +100% ± 38% | 25 of 39 | 11% |
+| game stack 3+ from the night's top game | OUTCOME | 9.7% | +37% (121) | +30% (819) | +25% (1565) | +24% (3838) | +24% (7660) | +45% ± 26% | 20 of 40 | 9% |
+
+## Post-hoc (after the pre-registered run)
+
+Section 13 data: 40 slates, 637912 teams in 900+ entry contests; cohorts pooled: Top 10 911, Top 1% 6502, Top 2% 12921, Top 5% 32117, Top 10% 64119; our teams 2341
+
+| feature | kind | field rate | Top 10 (colour) | Top 1% | Top 2% | Top 5% | Top 10% | Top-1% per slate (mean ± SE) | slates + | ours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ETR's ceiling above its own line, Q4 (post-hoc) | STRUCTURAL | 22.7% | +24% (256) | +14% (1689) | +10% (3239) | +6% (7703) | +3% (14983) | +15% ± 14% | 19 of 35 | 30% |
+| ETR's ceiling above its own line, Q1 (post-hoc) | STRUCTURAL | 22.7% | -18% (170) | -8% (1355) | -6% (2753) | -6% (6893) | -2% (14319) | -9% ± 13% | 13 of 35 | 18% |
+
+Chalk by round (post-hoc): mean drafted share of each round's pick, per-slate means ± SE; Top 1% − field k of n slates
+
+| round | field | Top 1% | ours | Top 1% − field | slates Top 1% higher |
+|---|---|---|---|---|---|
+| 1 | 100.0% | 100.0% | 100.0% | +0.0 ± 0.0 pts | 27 of 40 |
+| 2 | 100.0% | 100.0% | 100.0% | +0.0 ± 0.0 pts | 34 of 40 |
+| 3 | 99.9% | 100.0% | 100.0% | +0.1 ± 0.0 pts | 39 of 40 |
+| 4 | 99.2% | 99.6% | 99.2% | +0.4 ± 0.1 pts | 31 of 40 |
+| 5 | 93.1% | 94.6% | 92.5% | +1.5 ± 0.7 pts | 28 of 40 |
+| 6 | 69.4% | 70.4% | 59.9% | +1.0 ± 1.5 pts | 22 of 40 |
