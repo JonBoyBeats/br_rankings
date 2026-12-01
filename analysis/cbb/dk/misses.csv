@@ -566,3 +566,29 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-11-29,157384,own team,UNM,UNM,-36.24,"summed 123% projected, 87% real",unexplained,
 2026-11-29,157384,own team,USF,USF,26.54,"summed 206% projected, 232% real",Q status,
 2026-11-29,157384,own team,MEM,MEM,-11.0,"summed 190% projected, 179% real",unexplained,
+2026-11-30,157386,minutes,Clayton Jewell,SEMO,-16.8,"17 projected, 0 played",late news / scratch; newcomer / few games; blowout,
+2026-11-30,157386,minutes,Kenyon Aguino,MONT,14.1,"6 projected, 20 played",newcomer / few games,
+2026-11-30,157386,minutes,TJ Williams,WICH,12.2,"5 projected, 17 played",blowout,
+2026-11-30,157386,minutes,Ben Defty,ASU,12.0,"16 projected, 28 played",unexplained,
+2026-11-30,157386,minutes,Josiah Sanders,MONT,11.3,"11 projected, 22 played",newcomer / few games,
+2026-11-30,157386,shape,SEMO,SEMO,-15.6,top-2 share ours 27% vs real 43%,late news / scratch; blowout,
+2026-11-30,157386,shape,MONT,MONT,-10.25,top-2 share ours 27% vs real 38%,unexplained,
+2026-11-30,157386,shape,WICH,WICH,-8.31,top-2 share ours 33% vs real 41%,blowout,
+2026-11-30,157386,Vegas,UCONN,UCONN,22.0,"implied 90.5, ours 200, real 222",blowout,
+2026-11-30,157386,Vegas,RID,RID,-20.8,"implied 48.0, ours 109, real 88",blowout,
+2026-11-30,157386,Vegas,WICH,WICH,8.45,"implied 86.0, ours 184, real 193",blowout,
+2026-11-30,157386,salary,Darrion Sutton,SEMO,24.6,"projection -11.5 off the salary line; 10.4 projected, 35.0 real; $6700; vs last 5 minutes -1.8, EvanMiya +0.0, rate -0.2",teammate out; blowout,price (DK avg) (below)
+2026-11-30,157386,salary,Jaylen Harrell,WSU,4.2,"projection +9.1 off the salary line; 18.3 projected, 22.5 real; $4100; vs last 5 minutes +0.0, EvanMiya +0.0, rate -0.6",salary-value spot; chalk concentration,price (DK avg) (above)
+2026-11-30,157386,salary,Kenyon Aguino,MONT,6.95,"projection -8.4 off the salary line; 3.3 projected, 10.2 real; $4600; vs last 5 -",newcomer / few games,no recent games (below)
+2026-11-30,157386,salary,Christian Jones,MURR,-2.85,"projection +7.3 off the salary line; 15.1 projected, 12.2 real; $3800; vs last 5 minutes -0.2, EvanMiya +0.0, rate -0.8",salary-value spot,price (DK avg) (above)
+2026-11-30,157386,salary,Silas Demary Jr.,UCONN,-18.1,"projection +7.0 off the salary line; 42.1 projected, 24.0 real; $9400; vs last 5 minutes -0.5, EvanMiya +0.0, rate +6.4",blowout; salary-value spot,rate (above)
+2026-11-30,157386,salary,Ben Defty,ASU,4.9,"projection -6.9 off the salary line; 13.1 projected, 18.0 real; $6300; vs last 5 minutes -2.4, EvanMiya +0.0, rate +1.3",unexplained,price (DK avg) (below)
+2026-11-30,157386,salary,Emmanuel Innocenti,ASU,9.55,"projection +6.9 off the salary line; 11.7 projected, 21.2 real; $3200; vs last 5 minutes -0.7, EvanMiya +0.0, rate +3.6",salary-value spot,price (DK avg) (above)
+2026-11-30,157386,ownership,Christian Jones,MURR,-39.63,"54% projected, 14% real (CBB $1K And-One)",salary-value spot,
+2026-11-30,157386,ownership,Tyrus Rathan-Mayes,WICH,-35.45,"45% projected, 9% real (CBB $1K And-One)",newcomer / few games; blowout,
+2026-11-30,157386,ownership,Solo Ball,UCONN,32.29,"15% projected, 47% real (CBB $1K And-One)",blowout; salary-value spot; chalk concentration,
+2026-11-30,157386,ownership,Jordan Frison,WICH,22.57,"12% projected, 34% real (CBB $1K And-One)",blowout; chalk concentration,
+2026-11-30,157386,ownership,Roman Domon,MURR,19.79,"32% projected, 51% real (CBB $1K And-One)",salary-value spot; chalk concentration,
+2026-11-30,157386,own team,UCONN,UCONN,43.35,"summed 114% projected, 158% real",blowout,
+2026-11-30,157386,own team,MONT,MONT,-26.31,"summed 44% projected, 18% real",unexplained,
+2026-11-30,157386,own team,ASU,ASU,-23.32,"summed 126% projected, 103% real",unexplained,
