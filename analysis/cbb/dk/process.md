@@ -12,7 +12,7 @@ The rules for changing the live model, and how each change is graded. The number
 | per-minute | STARS band (ours 25+) points MAE | projection | `old_fp` |
 | ownership | chalk band MAE and share off by 10+ | ownership | `own_raw` |
 | field model | sim minus real cash line and top-10% line, 100+ contests | field | not logged yet |
-| qualifier field (from 2026-11-28) | entered minus `fill_prev` on qualifier contests (QUAL_CHALK 0.35 vs 0.8) | field | `fill_prev` (its qualifier picks made under the 0.8 field) |
+| qualifier field (from 2026-11-28; PAUSED 2026-12-01) | entered minus `fill_prev` on qualifier contests (QUAL_CHALK 0.35 vs 0.8) | field | `fill_prev` (its qualifier picks made under the 0.8 field) |
 | pool | kept minus whole bank, mean real finish percentile | cut | not logged yet |
 | bank (from 2026-11-28) | live bank minus the night's Draw-the-9 replay at lock, mean real finish percentile | cut (bank draw) | `bank_prev/` (dk_eval.py bankprev) |
 | fill | entered minus random fills, dollars and percentile; entered minus `fill_prev` per contest type (from 2026-11-28) | fill | `fill_prev` (Save build, from 2026-11-28) |
@@ -128,3 +128,7 @@ Columns that weren't logged are n/a. They are never filled in, with one marked e
 2026-11-24 (157021, 157024, 157026). On those slates the live model was the lock's, so the ruler is the live projection
 and the raw field ownership. Slates before 2026-11-23 have no ruler, because the lock model's inputs for them were
 never stored. The ruler is logged from 2026-11-25 on.
+
+## Paused contest types
+
+- 2026-12-01, the operator: a HARD PAUSE on small-field contests (satellites, qualifiers, small contests): "Seems like I'm just shoving money away there." The qualifier arm, including the QUAL_CHALK 0.35 PROVISIONAL review at 10 qualifier fields, reads PAUSED (operator, 2026-12-01) on the scorecard: on hold, not failing or pending. The setting stays live in the page (the field is only built for qualifiers, which aren't played). Contest types are graded separately (scripts/dk_contest_type.py), so the flagship and main review counts never included qualifier contests and need no exclusion. A qualifier entered anyway is still graded, under the paused tier.

@@ -826,6 +826,10 @@ def core_shadow_lines(rows=None, evals=None):
 P1_FROM = "2026-11-28"
 MAIN_REVIEW = 10
 QUAL_REVIEW = 10
+# The operator hard-paused small-field contests (satellites, qualifiers, small) on 2026-12-01: "Seems like I'm just shoving
+# money away there." The qualifier tier and its QUAL_CHALK 0.35 review read PAUSED, not pending; contest types stay
+# separate, so the flagship and main review counts never included them.
+PAUSED = {"qualifier": "PAUSED (operator, 2026-12-01)"}
 P1_GATE = os.path.join(E.DK, "fill_p1_gate.json")
 P1_GATE_CONTESTS = ("198269753", "198278517")
 
@@ -879,7 +883,10 @@ def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
             line += "; review on dollars at %d graded main slates (now %d)%s" % (MAIN_REVIEW, n, " — DUE NOW" if n >= MAIN_REVIEW else "")
         if t == "qualifier":     # batch item 3 (2026-11-28): the qualifier field at QUAL_CHALK 0.35; PREVIOUS the fill under 0.8
             nq = sum(1 for cs in by[t].values() for c in cs.values() if "mine" in c and "fill_prev" in c)
-            line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); review at %d qualifier fields (now %d)%s" % (QUAL_REVIEW, nq, " — DUE NOW" if nq >= QUAL_REVIEW else "")
+            if t in PAUSED:
+                line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); %s: small-field contests not played, the %d-field review on hold (%d so far)" % (PAUSED[t], QUAL_REVIEW, nq)
+            else:
+                line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); review at %d qualifier fields (now %d)%s" % (QUAL_REVIEW, nq, " — DUE NOW" if nq >= QUAL_REVIEW else "")
         out.append(line)
     # per night (2026-11-29): the main tier's result beside the caps the page's pick ran under
     caps = night_caps() if caps is None else caps

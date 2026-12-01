@@ -153,7 +153,7 @@ _ev = [dict(date="2026-11-29", draft_group="999101", contest_id="1", contest="CB
 _ev += [dict(date="2026-11-29", draft_group="999101", contest_id="4", contest="CBB $10 King of the Bracket Qualifier", entries="20", who="mine", dollars_back="0", fees="10"),
         dict(date="2026-11-29", draft_group="999101", contest_id="4", contest="CBB $10 King of the Bracket Qualifier", entries="20", who="fill_prev", dollars_back="0", fees="10")]
 _fl = SC.fill_type_lines(_ev, gate={}, standings_in=False)   # {}: no verdict (gate=None reads the live fill_p1_gate.json)
-check("fill by type: the qualifier tier (QUAL_CHALK 0.35 vs 0.8) with its 10-field review", any("qualifier (PROVISIONAL)" in x and "review at 10 qualifier fields (now 1)" in x for x in _fl), _fl)
+check("fill by type: the qualifier tier reads PAUSED (operator, 2026-12-01) with its 10-field review on hold", any("qualifier (PROVISIONAL)" in x and "PAUSED (operator, 2026-12-01)" in x and "review on hold (1 so far)" in x for x in _fl), _fl)
 check("fill by type: flagship +20 ahead 1, main -3 ahead 0 with the 10-slate review count; gate pending without standings",
       any("flagship (PROVEN): +20.00 (1), ahead 1" in x for x in _fl) and any("main (PROVISIONAL): -3.00 (1), ahead 0" in x and "(now 1)" in x for x in _fl)
       and any("pending (11-27's flagship standings" in x for x in _fl), _fl)
