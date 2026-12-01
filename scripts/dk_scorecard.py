@@ -629,7 +629,7 @@ def strengths_lines(t):
            "S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; "
            "S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live "
            "G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of "
-           "blend / S1 / S2, the one ahead on paired points MAE by rule 5.", ""]
+           "blend / S1 / MEAN_PPM / MEDIAN_PPM (S2 = S1, dropped; amendment 2026-12-01 b), the one ahead on paired points MAE by rule 5.", ""]
 
     def tab(rows, scope, label):
         rows = [x for x in rows if (x["strengths"].get(scope) or {}).get("all")]

@@ -123,3 +123,16 @@ candidate. Only slates where the blend counted (source files loaded on the page:
 count toward the review; earlier graded source slates (157545, 157547) are reported as context.
 
 Per-player numbers stay in the private repo; aggregates here.
+
+## Amendment 2026-12-01 (b): candidate set for the strengths-recipe decision
+
+Made AFTER the 5-slate context read of the strengths recipes (3 counted slates: 157555, 157384, 157386), before any
+further slate counts. Why: the registered set {live blend, S1, S2} contained a duplicate (S2 equals S1 by construction:
+the median fallback only applies when RotoWire does not list the player, leaving at most ours and Gajewski, and the
+median of two is their mean) and left out the mean / median ppm recipes that the original brief meant to test.
+
+The candidate set at the blend's 7-slate review becomes {live blend, S1, MEAN_PPM, MEDIAN_PPM}; S2 is dropped as a
+duplicate (still computed, not a candidate). The decision is unchanged in form: rule 5 on paired points MAE against the
+live blend, over the counted slates only, with the RotoWire-covered subset reported beside it. The review should read
+this amendment as made with the context numbers in view (MEAN_PPM / MEDIAN_PPM then led narrowly: 6.48 / 6.49 vs the
+blend's 6.57 on the 3 counted slates).
