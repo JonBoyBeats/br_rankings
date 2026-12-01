@@ -1,0 +1,130 @@
+Data: 40 slates, 637912 teams; draft time inferred for 571843 (89.6%; ours 2181 of 2341)
+
+## Section 5: when we draft
+
+Time mix (per-slate mean share of teams; early 8h+ before lock, mid 3-8h, late under 3h):
+
+| who | early | mid | late | slates |
+|---|---|---|---|---|
+| Ours | 19.9% ± 2.9 | 8.5% ± 2.1 | 71.6% ± 3.3 | 34 |
+| Field | 21.7% ± 0.9 | 30.6% ± 1.0 | 47.8% ± 1.6 | 40 |
+| Top 1% | 23.3% ± 1.1 | 31.5% ± 1.4 | 45.3% ± 2.1 | 40 |
+
+The field by bucket (this bucket vs the other two):
+
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| Field: early vs the rest | 130377 vs 438490 | +0.13 ± 0.06 pts | 21 up, 18 down, 0 tied of 39 | -0.001 ± 0.002 | +0.74 ± 0.33 | PROVEN |
+| Field: mid vs the rest | 179253 vs 389614 | +0.04 ± 0.04 pts | 24 up, 15 down, 0 tied of 39 | -0.000 ± 0.001 | -0.20 ± 0.17 | DIRECTIONAL |
+| Field: late vs the rest | 259237 vs 309630 | -0.11 ± 0.05 pts | 12 up, 27 down, 0 tied of 39 | +0.001 ± 0.001 | -0.25 ± 0.22 | PROVEN |
+
+Ours by bucket, against the field in the same bucket:
+
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| Ours vs field, early | 551 vs 90735 | -0.45 ± 0.32 pts | 4 up, 19 down, 0 tied of 23 | -0.023 ± 0.021 | -1.55 ± 0.87 | DIRECTIONAL |
+| Ours vs field, mid | 193 vs 79298 | -0.33 ± 0.66 pts | 1 up, 15 down, 0 tied of 16 | -0.003 ± 0.022 | -1.82 ± 0.33 | DIRECTIONAL |
+| Ours vs field, late | 1437 vs 227655 | -0.04 ± 0.34 pts | 8 up, 26 down, 0 tied of 34 | -0.051 ± 0.016 | +3.61 ± 4.52 | DIRECTIONAL |
+| Ours vs field, all timed | 2181 vs 507091 | -0.11 ± 0.32 pts | 10 up, 24 down, 0 tied of 34 | -0.045 ± 0.014 | +3.50 ± 4.53 | DIRECTIONAL |
+
+(With ~40 of our teams a slate against a 1% rate, most slates have no top-1% hit of ours, so 'down' on top-1% is
+mostly zero-inflation; for our rows read the mean ± SE and the finish column.)
+
+## Section 4: CLV
+
+Mean CLV per pick (at-pick ADP − closing ADP; + = he went earlier by the close), per-slate means ± SE:
+
+| band | ours | field | Top 1% | ours early | ours mid | ours late | field early | field mid | field late |
+|---|---|---|---|---|---|---|---|---|---|
+| Top 12 | +0.04 ± 0.01 | +0.08 ± 0.02 | +0.13 ± 0.03 | +0.12 ± 0.03 | +0.05 ± 0.03 | +0.01 ± 0.00 | +0.20 ± 0.03 | +0.08 ± 0.03 | +0.02 ± 0.01 |
+| Top 36 | +0.11 ± 0.02 | +0.14 ± 0.02 | +0.21 ± 0.03 | +0.24 ± 0.06 | +0.20 ± 0.06 | +0.04 ± 0.01 | +0.28 ± 0.05 | +0.19 ± 0.04 | +0.05 ± 0.01 |
+| Top 60 | +0.10 ± 0.02 | +0.13 ± 0.02 | +0.20 ± 0.03 | +0.23 ± 0.06 | +0.20 ± 0.06 | +0.04 ± 0.01 | +0.26 ± 0.05 | +0.18 ± 0.04 | +0.05 ± 0.01 |
+| Full field | +0.10 ± 0.02 | +0.13 ± 0.02 | +0.20 ± 0.03 | +0.23 ± 0.06 | +0.20 ± 0.06 | +0.04 ± 0.01 | +0.26 ± 0.05 | +0.18 ± 0.04 | +0.05 ± 0.01 |
+
+CLV Q4 share (section 13's team quartile) by bucket, per-slate means:
+
+| who | early | mid | late | all |
+|---|---|---|---|---|
+| Ours | 50.8% | 53.5% | 8.0% | 19.7% |
+| Field | 46.7% | 35.5% | 7.2% | 24.2% |
+| Top 1% | 61.2% | 50.4% | 10.1% | 34.6% |
+
+Within a bucket, CLV Q4 teams vs the rest:
+
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| Field CLV Q4 vs rest, early | 59884 vs 70493 | +0.57 ± 0.13 pts | 26 up, 13 down, 0 tied of 39 | -0.041 ± 0.012 | +2.38 ± 0.56 | PROVEN |
+| Field CLV Q4 vs rest, mid | 62623 vs 116630 | +0.67 ± 0.15 pts | 28 up, 11 down, 0 tied of 39 | -0.056 ± 0.012 | +1.89 ± 0.48 | PROVEN |
+| Field CLV Q4 vs rest, late | 18519 vs 243694 | +0.90 ± 0.41 pts | 18 up, 22 down, 0 tied of 40 | -0.061 ± 0.018 | +3.09 ± 1.34 | NOISE |
+
+Our CLV Q4 gap, decomposed (34 slates, timed teams): field 24.3%, expected at our time mix 16.9%, ours 19.7%
+  time mix explains +7.4 ± 1.2 pts (field − expected); our choices within buckets -2.8 ± 1.6 pts (expected − ours); ours above expected on 18 of 34 slates
+
+## T1: morning optionality (news-optional player: teammate of a Q/D-tagged ADP-36 player, taken past round 3)
+
+Early teams holding one: 59918 of 130377 (46.0%), on 38 slates
+
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| **Early: with X vs without (primary)** | 59918 vs 67621 | +0.03 ± 0.17 pts | 20 up, 18 down, 0 tied of 38 | +0.002 ± 0.012 | -0.19 ± 0.77 | NOISE |
+| Early, the tagged teammate sat | 36082 vs 56914 | +0.18 ± 0.25 pts | 17 up, 17 down, 0 tied of 34 | -0.003 ± 0.015 | +0.71 ± 1.50 | NOISE |
+| Early, the tagged teammate played | 23836 vs 55224 | +0.23 ± 0.43 pts | 12 up, 19 down, 0 tied of 31 | +0.007 ± 0.018 | +0.40 ± 1.83 | NOISE |
+| Mid: with X vs without | 91205 vs 88048 | -0.03 ± 0.17 pts | 19 up, 20 down, 0 tied of 39 | -0.003 ± 0.011 | -0.03 ± 0.75 | NOISE |
+| Early, X in the top 36 | 57035 vs 64342 | +0.04 ± 0.18 pts | 19 up, 18 down, 0 tied of 37 | -0.007 ± 0.011 | -0.27 ± 0.76 | NOISE |
+| Early, X in the top 60 | 59870 vs 67621 | +0.03 ± 0.17 pts | 20 up, 18 down, 0 tied of 38 | +0.002 ± 0.012 | -0.18 ± 0.77 | NOISE |
+| Early, X in the full field | 59918 vs 67621 | +0.03 ± 0.17 pts | 20 up, 18 down, 0 tied of 38 | +0.002 ± 0.012 | -0.19 ± 0.77 | NOISE |
+
+Downside: news-optional picks DNP or dud 6.1% (90511 picks) vs every past-round-3 pick in early teams 10.0% (384301)
+
+## T2: don't chase risers late
+
+Events (a core player ruled out 1h+ before lock, a teammate rising 3+ picks): 17 on 10 slates
+  2026-10-28: Luka Doncic out (2.6h before lock) -> Austin Reaves ADP 25.5 -> 21.8 at close
+  2026-11-04: Jayson Tatum out (5.5h before lock) -> Paul George ADP 32.3 -> 27.8 at close
+  2026-11-07: Desmond Bane out (5.0h before lock) -> Anthony Black ADP 35.0 -> 32.0 at close
+  2026-11-07: Jalen Wilson out (8.0h before lock) -> Jalen Johnson ADP 21.8 -> 13.7 at close
+  2026-11-12: LeBron James out (5.5h before lock) -> Joel Embiid ADP 17.5 -> 13.7 at close
+  2026-11-13: Dejounte Murray out (3.5h before lock) -> Jeremiah Fears ADP 33.1 -> 29.9 at close
+  2026-11-13: Trey Murphy III out (5.5h before lock) -> Jeremiah Fears ADP 35.3 -> 29.9 at close
+  2026-11-19: Kyle Kuzma out (5.7h before lock) -> Kel'el Ware ADP 35.4 -> 29.5 at close
+  2026-11-19: Myles Turner out (5.7h before lock) -> Kel'el Ware ADP 35.4 -> 29.5 at close
+  2026-11-21: Trey Murphy III out (6.0h before lock) -> Saddiq Bey ADP 30.8 -> 27.3 at close
+  2026-11-22: Paul George out (2.5h before lock) -> Derrick White ADP 33.6 -> 30.5 at close
+  2026-11-22: Nic Claxton out (3.5h before lock) -> Jalen Smith ADP 30.6 -> 27.2 at close
+  2026-11-22: Jaylin Sellers out (6.5h before lock) -> Jalen Smith ADP 31.8 -> 27.2 at close
+  2026-11-22: cbecffcf out (6.5h before lock) -> Derrick White ADP 34.8 -> 30.5 at close
+  2026-11-25: Grayson Allen out (5.5h before lock) -> Naz Reid ADP 23.6 -> 19.7 at close
+  2026-11-30: Cade Cunningham out (5.5h before lock) -> Ausar Thompson ADP 25.8 -> 19.4 at close
+  2026-11-30: Trey Murphy III out (3.5h before lock) -> Jeremiah Fears ADP 25.1 -> 21.4 at close
+
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| **After the news: took R vs skipped him (primary)** | 22587 vs 127152 | +0.01 ± 0.36 pts | 3 up, 7 down, 0 tied of 10 | +0.009 ± 0.033 | -0.14 ± 1.12 | NOISE |
+| R-holders: before the news (cheap) vs after (chased) | 12591 vs 22587 | +0.06 ± 0.26 pts | 3 up, 7 down, 0 tied of 10 | -0.005 ± 0.013 | -0.19 ± 0.41 | NOISE |
+| Before the news: took R vs skipped him | 12591 vs 71140 | -0.09 ± 0.60 pts | 2 up, 8 down, 0 tied of 10 | +0.008 ± 0.044 | -1.31 ± 1.62 | DIRECTIONAL |
+
+Chase cost (after-news takers, 22448 picks): at-pick ADP 2.9 picks earlier than his pre-news ADP; +1.8 against his closing ADP
+
+## T3: fallers late (ADP slid 3+ from the base snapshot, ETR's rank held or rose)
+
+Fallers: 6 on 6 slates with both ETR uploads
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| **Late: with a faller vs without (primary)** | 6180 vs 32443 | +0.51 ± 0.57 pts | 3 up, 3 down, 0 tied of 6 | -0.041 ± 0.040 | +1.55 ± 1.85 | NOISE |
+| Mid: with a faller vs without | 4331 vs 22955 | +0.05 ± 0.63 pts | 2 up, 4 down, 0 tied of 6 | -0.026 ± 0.038 | +1.66 ± 2.94 | NOISE |
+
+## T4: the ETR-rank vs ADP gap at pick time (gap = at-pick ADP − ETR rank, large = 10+)
+
+Teams drafted after ETR's first upload: 331482 on 35 slates; holding a large-gap pick 12.5%
+ETR's first upload: 0.9 to 8.2 hours before lock (median 6.3), so no early (8h+) team drafts after it
+| comparison | teams (A vs B) | top-1% rate A − B | slates | finish pct A − B (lower = better) | payout A − B | tag |
+|---|---|---|---|---|---|---|
+| Large gap vs none, early | – | – | – | – | – | no slates |
+| Large gap vs none, mid | 14370 vs 65186 | -0.19 ± 0.28 pts | 5 up, 15 down, 0 tied of 20 | +0.028 ± 0.026 | -0.53 ± 0.74 | DIRECTIONAL |
+| Large gap vs none, late | 27015 vs 114387 | +0.17 ± 0.34 pts | 8 up, 13 down, 0 tied of 21 | -0.005 ± 0.024 | +1.17 ± 1.44 | NOISE |
+| Large gap, gap player ETR top 12, all buckets | 4045 vs 52774 | +0.42 ± 0.75 pts | 3 up, 5 down, 0 tied of 8 | +0.007 ± 0.065 | -0.17 ± 1.30 | NOISE |
+| Large gap, gap player ETR top 36, all buckets | 41385 vs 213198 | +0.06 ± 0.27 pts | 9 up, 17 down, 0 tied of 26 | +0.010 ± 0.023 | +0.37 ± 0.87 | NOISE |
+| Large gap, gap player ETR top 60, all buckets | 41385 vs 213198 | +0.06 ± 0.27 pts | 9 up, 17 down, 0 tied of 26 | +0.010 ± 0.023 | +0.37 ± 0.87 | NOISE |
+| Large gap, gap player ETR full field, all buckets | 41385 vs 213198 | +0.06 ± 0.27 pts | 9 up, 17 down, 0 tied of 26 | +0.010 ± 0.023 | +0.37 ± 0.87 | NOISE |
+
+Ours: 13.5% of our teams after ETR's first upload hold a large-gap pick (field 12.5%)
