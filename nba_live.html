@@ -128,7 +128,7 @@
     <div class="mast-row">
       <h1>Live</h1>
       <div class="sportbtns" id="sportBtns"></div>
-      <nav id="sitenav" data-sport="" data-page="live"></nav><script src="sitenav.js"></script><script src="dk_swap.js"></script>
+      <nav id="sitenav" data-sport="" data-page="live"></nav><script src="sitenav.js"></script><script src="dk_swap.js"></script><script src="dk_contest.js"></script><script src="dk_zip.js"></script>
     </div>
     <div class="controls">
       <label class="field grow">
@@ -229,14 +229,16 @@ var EXTRA = { FG: "fg", "3PT": "fg3", FT: "ft",
               "fieldGoalsMade-fieldGoalsAttempted": "fg", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "fg3",
               "freeThrowsMade-freeThrowsAttempted": "ft" };
 
-var state = { slates: [], slate: null, sort: load("brr:live:sort", "fp"), mine: false, open: {}, posted: {}, proj: {}, projBy: { nba: {}, cbb: {}, dk: {} }, cbbRows: {},
+var state = { slates: [], slate: null, sort: load("brr:live:sort", "fp"), mine: false, open: {}, posted: {}, proj: {}, projBy: { nba: {}, cbb: {}, dk: {}, nbadk: {} }, cbbRows: {},
               dkRows: {}, dkBuilds: {},
               games: {}, gamesById: {}, box: {}, finals: {}, pulledAt: null, error: null, busy: false,
               field: {}, fieldBusy: {}, draftedOnly: load("brr:live:drafted", true), view: load("brr:live:view", "players"), sim: null };
 function sportOf(s) { return (s && s.sport) || "nba"; }
 /** The sort is kept per kind of slate: NBA, college on Underdog, DraftKings Classic (brr:live:sort:<kind>; the old
     single brr:live:sort is the default for a kind not yet chosen). */
-function sortKind(s) { return s && s.dk ? "dk" : sportOf(s); }
+function sortKind(s) { return s && s.dk ? "dk" : sportKey(s); }
+/** The sport buttons' key: NBA-UD and NBA-DK are both NBA on ESPN, kept apart everywhere else. */
+function sportKey(s) { return s && s.dkbr ? "nbadk" : sportOf(s); }
 
 function $(id) { return document.getElementById(id); }
 function load(key, fallback) { try { var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
@@ -248,8 +250,9 @@ function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } ca
    FIELD_AFTER minutes past each tip time on the slate, 50 a page and a few pages at a time, and keeps the latest
    read on this device. A player swapped off every team reads 0 drafted. */
 var FIELD_AFTER = 15;   // minutes after each tip
-var FEE = load("brr:live:fee", 5);                 // one entry's cost in the biggest contest (the Entry $ box)
-var ME = load("brr:live:me", "jonboybeats");   // whose lineups My lineups shows: the Username box, kept on this device
+var FEE = load("brr:live:fee", 5);
+var ROUNDS_UD = ROUNDS;                 // one entry's cost in the biggest contest (the Entry $ box)
+var ME = load("brr:live:me", "jonboybeats"); var ME_UD = ME;   // whose lineups My lineups shows: the Username box, kept on this device
 var UD = "https://api.underdogfantasy.com/v1/draft_pools/";
 var UDQ = "product=fantasy&product_experience_id=c7ade3c1-71ae-4593-a7e1-07f63c7e94ae&state_config_id=725014ef-3570-4e93-871d-d69674ab3521";
 var FIELD_MIN = 0.01;   // drafted in 1% of pods or more is "drafted"
@@ -275,6 +278,7 @@ function fieldSweeps(s) {
 }
 
 async function loadField(s) {
+  if (s && s.dkbr) { state.fieldNext = null; return; }      // DraftKings: the field is the uploaded export (dkbrField)
   var c = flagship(s), sweeps = fieldSweeps(s), now = Date.now();
   var due = sweeps.filter(function (t) { return t <= now; }).pop();      // the latest sweep that has come round
   state.fieldNext = sweeps.filter(function (t) { return t > now; })[0] || null;
@@ -389,6 +393,131 @@ function dkSlate(d) {
   return { sport: "cbb", dk: true, dg: String(d.draft_group_id), day: d.day, slate_id: "dk:" + d.draft_group_id, label: "dk_" + d.draft_group_id,
            title: "DK Classic", cutoff: d.start, players: players, contests: [] };
 }
+/* ---- NBA-DK: DraftKings Battle Royale (2026-12-01). The same page with DK's scoring and best ball: every uploaded
+   standings export is a slate (its field and your lineups), DK's pre-draft CSV gives ADP and positions, ETR's file the
+   projection that the rest-of-night sim runs on, DK's contest API (or a saved copy) the payout table. Everything
+   uploaded stays in this browser (localStorage), under the same keys as the DK BR page, so a file loaded there shows here. */
+var DKBR_IDX = "dklive:contests", DKBR_ME = load("dklive:me", "JonBoyJackson");
+var DK_ALIAS = { "alexandre sarr": "alex sarr" };      // DraftKings' spelling -> ESPN's (then the page's own aliases)
+function dkKey(name) { var k = normName(name); k = DK_ALIAS[k] || k; return ESPN_ALIASES[k] || k; }
+function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
+function feeFor(s) { if (!s || !s.dkbr) return FEE; var v = load("dklive:fee:" + s.cid, null); return v == null ? 0 : v; }
+function csvObjects(text) {
+  var rows = parseCsv(text), head = (rows[0] || []).map(function (h) { return String(h).replace(/^\ufeff/, "").trim(); });
+  return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, j) { if (h) o[h] = (r[j] || "").trim(); }); return o; });
+}
+function dkbrSlates() {
+  var dk = load("dkbr:dk", null), etr = load("dkbr:etr", null), info = {}, pos = {};
+  if (dk) csvObjects(dk.text).forEach(function (r, i) { if (r.Name) { info[r.Name] = { team: r.Team, adp: parseFloat(r.ADP), rank: i + 1 }; pos[r.Name] = r.Position === "G" ? "G" : "F/C"; } });
+  state.projBy.nbadk = {};
+  var etrTeam = {};
+  if (etr) csvObjects(etr.text).forEach(function (r) {
+    var nm = r.Player || r.Name; if (!nm) return;
+    state.projBy.nbadk[dkKey(nm)] = parseFloat(r["DK Proj"]) || 0; etrTeam[dkKey(nm)] = r.Team;
+  });
+  state.dkbrEtr = etr;
+  var out = [], idx = load(DKBR_IDX, []), parsed = [];
+  idx.forEach(function (m) {
+    var t = load("dklive:c:" + m.cid, null); if (!t) return;
+    try { parsed.push({ m: m, c: DKC.parseExport(t, m.file || String(m.cid)) }); } catch (e) {}
+  });
+  parsed.forEach(function (x) { Object.keys(x.c.slotPos).forEach(function (n) { pos[n] = x.c.slotPos[n]; }); });
+  var player = function (name) {
+    var i = info[name] || {}, k = dkKey(name), sp = String(name).split(" ");
+    return { player_id: "dk:" + name, appearance_id: "dk:" + name, key: k, first_name: sp[0], last_name: sp.slice(1).join(" "),
+             team: UD_TEAM[i.team] || i.team || etrTeam[k] || "", adp: isFinite(i.adp) ? i.adp : 99, dkRank: i.rank || null };
+  };
+  var basePlayers = Object.keys(info);
+  parsed.forEach(function (x) {
+    var c = x.c, m = x.m, names = {}, apps = [], ix = {}, teams = [], users = [], isG = [];
+    basePlayers.concat(c.players).forEach(function (n) { names[n] = 1; });
+    c.lineups.forEach(function (l) {
+      l.names.forEach(function (n) { var a = "dk:" + n; if (ix[a] == null) { ix[a] = apps.length; apps.push(a); isG.push(pos[n] === "G" ? 1 : pos[n] === "F/C" ? 0 : -1); } teams.push(ix[a]); });
+      users.push(String(l.user || "").toLowerCase());
+    });
+    var pct = {}; Object.keys(c.drafted).forEach(function (n) { pct["dk:" + n] = c.drafted[n]; });
+    var pay = load("dklive:pay:" + m.cid, null), sid = "dkbr:" + m.cid;
+    state.field[sid] = { contest: m.cid, title: (pay && pay.name) || m.label || ("DK " + m.cid), entries: c.lineups.length, pods: Math.round(c.lineups.length / 6),
+                         at: new Date(m.at || Date.now()).toISOString(), pct: pct, apps: apps, teams: teams, users: users, per: 7, isG: isG,
+                         payout: pay ? payoutByPlace(pay.table) : null };
+    out.push({ sport: "nba", dkbr: true, cid: m.cid, slate_id: sid, label: "dkbr_" + m.cid, title: state.field[sid].title,
+               cutoff: new Date(m.at || Date.now()).toISOString(), players: Object.keys(names).map(player), contests: [] });
+  });
+  if (!out.length) out.push({ sport: "nba", dkbr: true, cid: null, slate_id: "dkbr:none", label: "dkbr_none", title: "DraftKings: upload a contest",
+                              cutoff: new Date(Date.now() - 1000).toISOString(), players: basePlayers.map(player), contests: [] });
+  return out;
+}
+/** DK's tiers ({min, max, pay}) as a prize per place, the shape the sim reads. */
+function payoutByPlace(table) {
+  var out = [];
+  (table || []).forEach(function (t) { for (var p = t.min; p <= t.max && p <= 200000; p++) out[p - 1] = t.pay; });
+  for (var i = 0; i < out.length; i++) if (out[i] == null) out[i] = 0;
+  return out;
+}
+/** A contest's payout table: DK's contest API from this browser if DK allows it, else a copy saved in the repo. */
+async function dkbrPayout(cid) {
+  if (!cid || load("dklive:pay:" + cid, null)) return;
+  var srcs = ["https://api.draftkings.com/contests/v1/contests/" + cid + "?format=json", "analysis/nba/dk_br/payouts/" + cid + ".json"];
+  for (var i = 0; i < srcs.length; i++) {
+    try {
+      var r = await fetch(srcs[i], { cache: "no-store" }); if (!r.ok) continue;
+      var j = await r.json(), t = DKC.parsePayout(j), d = j.contestDetail || j;
+      if (t.length) { save("dklive:pay:" + cid, { table: t, name: d.name || null, src: i ? "saved copy" : "DK" }); refreshDkbr(); return; }
+    } catch (e) { /* not allowed or not there: the next */ }
+  }
+}
+/** Rebuild the DraftKings slates after an upload, keeping the rest. */
+function refreshDkbr(selectCid) {
+  var keepLabel = state.slate && state.slate.label;
+  state.slates = state.slates.filter(function (s) { return !s.dkbr; }).concat(dkbrSlates());
+  state.sim = null;
+  var want = selectCid ? "dkbr_" + selectCid : keepLabel, pick = state.slates.filter(function (s) { return s.label === want; })[0] ||
+    (state.slate && state.slate.dkbr ? state.slates.filter(function (s) { return s.dkbr; })[0] : state.slate);
+  var sel = $("slate"); sel.innerHTML = "";
+  state.slates.forEach(function (s, i) {
+    var o = document.createElement("option"); o.value = String(i);
+    o.textContent = s.dkbr ? "NBA-DK · " + s.title + (s.cid ? " · " + state.field[s.slate_id].entries.toLocaleString() + " lineups" : "")
+      : sportOf(s).toUpperCase() + " · " + (s.title || s.label).replace(/ Slate$/, "") + " · " + (new Date(s.cutoff).getTime() <= Date.now() ? "locked " : "locks ") + pt(new Date(s.cutoff), { hour: "numeric", minute: "2-digit" }) + " PT";
+    sel.appendChild(o);
+  });
+  if (pick) { sel.value = String(state.slates.indexOf(pick)); setSlate(pick); }
+  sportButtons(); render();
+}
+/** One upload spot, any mix: DK standings (.zip or .csv), DK's pre-draft rankings CSV, ETR's projections, a saved DK
+    contest .json; routed by what's inside. */
+async function dkbrIngest(fileList) {
+  var msgs = [], newest = null;
+  for (var i = 0; i < fileList.length; i++) {
+    var f = fileList[i], got;
+    try { got = /\.zip$/i.test(f.name) ? await DKZip.files(f) : [{ name: f.name, text: await f.text() }]; }
+    catch (e) { msgs.push(f.name + ": " + e.message); continue; }
+    got.forEach(function (g) {
+      var text = g.text, head = text.replace(/^\ufeff/, "").split(/\r?\n/)[0] || "", idm = /(\d{6,})/.exec(g.name + " " + f.name);
+      if (/^\s*\{/.test(text)) {
+        try {
+          var j = JSON.parse(text), t = DKC.parsePayout(j), d = j.contestDetail || j, cid = String(d.contestKey || d.contestId || (idm && idm[1]) || "");
+          if (!t.length || !cid) throw new Error("no payout table");
+          save("dklive:pay:" + cid, { table: t, name: d.name || null, src: "loaded file" }); msgs.push(g.name + ": payouts for " + cid);
+        } catch (e) { msgs.push(g.name + ": " + e.message); }
+      } else if (/EntryId/.test(head) && /Lineup/.test(head)) {
+        if (!idm) { msgs.push(g.name + ": no contest id in the file name"); return; }
+        var cid2 = idm[1], idx = load(DKBR_IDX, []).filter(function (m) { return String(m.cid) !== cid2; });
+        try { localStorage.setItem("dklive:c:" + cid2, JSON.stringify(text)); }
+        catch (e) { msgs.push(g.name + ": too big for this browser's storage"); return; }
+        idx.push({ cid: cid2, file: g.name, label: "DK " + cid2, at: Date.now() });
+        save(DKBR_IDX, idx); newest = cid2; dkbrPayout(cid2);
+        msgs.push("contest " + cid2);
+      } else if (/DK Proj/.test(head)) {
+        save("dkbr:etr", { name: g.name, text: text, at: new Date().toISOString(), mod: f.lastModified || null }); msgs.push("ETR " + g.name);
+      } else if (/^\s*"?ID"?\s*,\s*"?Name"?/.test(head) && /Position/.test(head)) {
+        save("dkbr:dk", { name: g.name, text: text, at: new Date().toISOString(), mod: f.lastModified || null }); msgs.push("DK pre-draft " + g.name);
+      } else msgs.push(g.name + ": not a file this page knows");
+    });
+  }
+  refreshDkbr(newest);
+  setStatus("Loaded: " + msgs.join(" · "), msgs.some(function (m) { return /: (not|no |too|this browser|damaged|compression)/.test(m); }));
+}
+
 /** Our projection row for a college player: the DK page's for a DraftKings slate, else the Underdog one's. */
 function cbbRow(p) { return state.dkRows[p.player_id] || state.cbbRows[p.player_id]; }
 
@@ -521,14 +650,15 @@ function fillSlates() {
    the one fillSlates would choose among its slates (played with your exposure, else the main one, else the latest). */
 function sportButtons() {
   var sports = [];
-  state.slates.forEach(function (s) { if (sports.indexOf(sportOf(s)) < 0) sports.push(sportOf(s)); });
-  // CBB | NBA-UD | NBA-DK: the third goes to the DK Battle Royale live page (nba_live_dk.html), which carries the same row back
+  state.slates.forEach(function (s) { if (sports.indexOf(sportKey(s)) < 0) sports.push(sportKey(s)); });
+  var order = ["cbb", "nba", "nbadk"];      // CBB | NBA-UD | NBA-DK
+  sports.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
   $("sportBtns").innerHTML = sports.map(function (sp) {
-    return '<button type="button" data-sport="' + sp + '" aria-pressed="' + (sportOf(state.slate) === sp) + '">' + (sp === "nba" ? "NBA-UD" : sp.toUpperCase()) + "</button>";
-  }).join("") + '<button type="button" data-href="nba_live_dk.html" aria-pressed="false">NBA-DK</button>';
+    return '<button type="button" data-sport="' + sp + '" aria-pressed="' + (sportKey(state.slate) === sp) + '">' + (sp === "nba" ? "NBA-UD" : sp === "nbadk" ? "NBA-DK" : sp.toUpperCase()) + "</button>";
+  }).join("");
 }
 function slateForSport(sp) {
-  var list = state.slates.filter(function (s) { return sportOf(s) === sp; }), keep = load("brr:live:slate:" + sp, null), now = Date.now();
+  var list = state.slates.filter(function (s) { return sportKey(s) === sp; }), keep = load("brr:live:slate:" + sp, null), now = Date.now();
   var kept = list.filter(function (s) { return s.label === keep; })[0];
   if (kept) return kept;
   var played = list.filter(function (s) { return new Date(s.cutoff).getTime() <= now; });
@@ -539,8 +669,10 @@ function slateForSport(sp) {
 /** Make a slate the one shown: its sport's usual output is what grade() reads. */
 function setSlate(s) {
   state.slate = s;
-  if (s) save("brr:live:slate:" + sportOf(s), s.label);
-  state.proj = state.projBy[s && s.dk ? "dk" : sportOf(s)] || {};
+  if (s) save("brr:live:slate:" + sportKey(s), s.label);
+  state.proj = state.projBy[s && s.dk ? "dk" : sportKey(s)] || {};
+  var f = $("file");                       // NBA-DK's upload takes several files of any of its kinds; Underdog's one CSV
+  if (f) { f.multiple = !!(s && s.dkbr); f.accept = s && s.dkbr ? ".csv,.zip,.json,text/csv,application/zip,application/json" : ".csv,text/csv"; }
 }
 
 // ---------------------------------------------------------------- ESPN
@@ -806,25 +938,32 @@ var SIMS = 1000;
 
 function normal() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
+/** A lineup's total from its players' points: Underdog adds all six; DraftKings Battle Royale is best ball, all seven
+    less the lowest one whose removal keeps 2 G and 2 F/C (DKC.bestBall). */
+function lineupTotal(fld, t, vals) {
+  var per = fld.per || ROUNDS, x = 0, k, j;
+  if (!fld.isG) { for (k = 0; k < per; k++) { j = fld.teams[t * per + k]; if (j >= 0) x += vals[j]; } return x; }
+  var pts = [], g = [];
+  for (k = 0; k < per; k++) { j = fld.teams[t * per + k]; pts.push(j >= 0 ? vals[j] : 0); g.push(j >= 0 ? fld.isG[j] : -1); }
+  return DKC.bestBall(pts, g);
+}
+
 function simulate(fld, rowsByApp, mineIdx) {
-  var np = fld.apps.length, now = new Float64Array(np), mean = new Float64Array(np), sd = new Float64Array(np), left = [];
+  var np = fld.apps.length, now = new Float64Array(np), mean = new Float64Array(np), sd = new Float64Array(np), left = [], per = fld.per || ROUNDS;
   fld.apps.forEach(function (a, i) {
     var r = rowsByApp[a];
     if (!r) return;
-    var f = played(r.g), out = r.b && r.b.out, proj = state.proj[normName(r.p.first_name + " " + r.p.last_name)] || 0;
+    var f = played(r.g), out = r.b && r.b.out, proj = state.proj[r.p.key || normName(r.p.first_name + " " + r.p.last_name)] || 0;
     now[i] = r.fp || 0;
     if (out || f >= 1) return;
     mean[i] = (1 - f) * proj;
     sd[i] = spreadK(f) * Math.sqrt(proj) * Math.sqrt(1 - f);
     left[i] = true;
   });
-  var nt = fld.teams.length / ROUNDS, cut1 = Math.ceil(nt / 100), tot = new Float64Array(nt), draw = new Float64Array(np);
+  var nt = fld.teams.length / per, cut1 = Math.ceil(nt / 100), tot = new Float64Array(nt), draw = new Float64Array(np);
   var expect = new Float64Array(nt), nowTot = new Float64Array(nt);   // each lineup's points so far and expected final
-  for (var t2 = 0; t2 < nt; t2++) {
-    var e = 0, n0 = 0;
-    for (var k2 = 0; k2 < ROUNDS; k2++) { var j2 = fld.teams[t2 * ROUNDS + k2]; if (j2 >= 0) { e += now[j2] + mean[j2]; n0 += now[j2]; } }
-    expect[t2] = e; nowTot[t2] = n0;
-  }
+  var exp0 = new Float64Array(np); for (var i0 = 0; i0 < np; i0++) exp0[i0] = now[i0] + mean[i0];
+  for (var t2 = 0; t2 < nt; t2++) { expect[t2] = lineupTotal(fld, t2, exp0); nowTot[t2] = lineupTotal(fld, t2, now); }
   // the field's three best projected finals, tracked through the draws alongside mine
   var topIdx = [];
   for (var t3 = 0; t3 < nt; t3++) {
@@ -842,17 +981,13 @@ function simulate(fld, rowsByApp, mineIdx) {
   }
   for (var s = 0; s < SIMS; s++) {
     for (var i = 0; i < np; i++) draw[i] = now[i] + (left[i] ? Math.max(-now[i], mean[i] + sd[i] * normal()) : 0);
-    for (var t = 0; t < nt; t++) {
-      var x = 0;
-      for (var k = 0; k < ROUNDS; k++) { var j = fld.teams[t * ROUNDS + k]; if (j >= 0) x += draw[j]; }
-      tot[t] = x;
-    }
+    for (var t = 0; t < nt; t++) tot[t] = lineupTotal(fld, t, draw);
     var sorted = tot.slice().sort(), line = sorted[nt - cut1], tenth = sorted[Math.max(0, nt - 10)], best = sorted[nt - 1];
     cuts.push(line);
     for (var t4 = 0; t4 < nt; t4++) {
       if (tot[t4] < line) continue;
       topLineups++;
-      for (var k4 = 0; k4 < ROUNDS; k4++) { var j4 = fld.teams[t4 * ROUNDS + k4]; if (j4 >= 0) inTop[j4]++; }
+      for (var k4 = 0; k4 < per; k4++) { var j4 = fld.teams[t4 * per + k4]; if (j4 >= 0) inTop[j4]++; }
     }
     var won = 0;
     track.forEach(function (t, m) {
@@ -890,17 +1025,17 @@ var TOP_SHARE_MIN = 0.02, TOP_SHARE_BOLD = 0.25, TOP_SHARE_FULL = 0.5;
 
 /** The night's simulation, shared by both views and run once per pull: my lineups (by the Username box) and the field. */
 function fieldSim(fld, rowsByApp) {
-  var mineIdx = [];
-  fld.users.forEach(function (u, i) { if (u === ME) mineIdx.push(i); });
-  var key = fld.contest + "|" + ME + "|" + (state.pulledAt || 0);
+  var mineIdx = [], me = meFor(state.slate);
+  fld.users.forEach(function (u, i) { if (u === me) mineIdx.push(i); });
+  var key = fld.contest + "|" + me + "|" + (state.pulledAt || 0) + "|" + (fld.payout ? fld.payout.length : 0);
   if (!state.sim || state.sim.key !== key) state.sim = { key: key, r: simulate(fld, rowsByApp, mineIdx) };
   return state.sim.r;
 }
 
 function renderLineups(fld, rowsByApp) {
-  var host = $("list"), mineIdx = [];
-  fld.users.forEach(function (u, i) { if (u === ME) mineIdx.push(i); });
-  if (!ME) { host.innerHTML = '<div class="empty">Put your Underdog username in the Username box (Hide shows the controls).</div>'; return; }
+  var host = $("list"), mineIdx = [], ME = state.slate && state.slate.dkbr ? DKBR_ME : window.ME_UD, me = meFor(state.slate), FEE = feeFor(state.slate), ROUNDS = fld.per || window.ROUNDS_UD;
+  fld.users.forEach(function (u, i) { if (u === me) mineIdx.push(i); });
+  if (!ME) { host.innerHTML = '<div class="empty">Put your ' + (state.slate.dkbr ? "DraftKings" : "Underdog") + ' username in the Username box (Hide shows the controls).</div>'; return; }
   if (!mineIdx.length) { host.innerHTML = '<div class="empty">None of the ' + fld.entries.toLocaleString() + " lineups in " + fld.title + " is under " + ME + ".</div>"; return; }
   var r = fieldSim(fld, rowsByApp), expTop = r.mine.reduce(function (a, x) { return a + x.top1; }, 0);
   var gold = r.mine.filter(function (x) { return x.top10 >= TOP10_GOLD; }).length;
@@ -908,7 +1043,7 @@ function renderLineups(fld, rowsByApp) {
     ". Projected top-1% line <b>" + r.line.toFixed(1) + "</b>. Expected top-1% finishes <b>" + expTop.toFixed(1) + "</b> (" +
     (100 * expTop / r.mine.length).toFixed(1) + "% of yours, against 1% for a random lineup)." +
     (gold ? " <b>" + gold + "</b> live for the top 10 (gold)." : "") + "</div>");
-  if (fld.payout) {
+  if (fld.payout && !(state.slate.dkbr && !FEE)) {
     var cost = r.mine.length * FEE, sign = function (x) { return (x >= 0 ? "+$" : "\u2212$") + Math.abs(Math.round(x)).toLocaleString(); };
     host.insertAdjacentHTML("beforeend", '<div class="pnl" title="Average winnings over ' + SIMS + ' runs of the rest of the night, each lineup paid by its place (the leaderboard\'s payout table), minus ' +
       r.mine.length + " entries at $" + FEE + '. The range is the middle 80% of those runs">Proj P/L <b class="' + (r.won.mean >= cost ? "up" : "dn") + '">' + sign(r.won.mean - cost) +
@@ -951,7 +1086,7 @@ function renderLineups(fld, rowsByApp) {
     host.insertAdjacentHTML("beforeend", '<div class="lu lhead"><span>Top 1%</span><span>The field\'s best projected</span><span class="n">Now</span><span class="n">Proj</span></div>');
     r.top.forEach(function (m) { row(m, fld.users[m.t] || "?"); });
   }
-  host.insertAdjacentHTML("beforeend", '<div class="lu lhead mine"><span>Top 1%</span><span>' + ME + '</span><span class="n">Now</span><span class="n">Proj</span></div>');
+  host.insertAdjacentHTML("beforeend", '<div class="lu lhead mine"><span>Top 1%</span><span>' + ME + (fld.isG ? " (best ball)" : "") + '</span><span class="n">Now</span><span class="n">Proj</span></div>');
   r.mine.forEach(function (m) { row(m, null); });
 }
 
@@ -975,11 +1110,12 @@ function render() {
     of = ex.drafts + " teams";
   } else {
     var fx = state.field[sl.slate_id] || null, cnt = {}, nMine = 0;
+    var meX = meFor(sl), perX = (fx && fx.per) || ROUNDS;
     if (fx && fx.users) fx.users.forEach(function (u, i) {
-      if (u !== ME) return;
+      if (u !== meX) return;
       nMine++;
-      for (var k = 0; k < ROUNDS; k++) {
-        var j = fx.teams[i * ROUNDS + k];
+      for (var k = 0; k < perX; k++) {
+        var j = fx.teams[i * perX + k];
         if (j >= 0) cnt[fx.apps[j]] = (cnt[fx.apps[j]] || 0) + 1;
       }
     });
@@ -995,16 +1131,20 @@ function render() {
     share = dx ? function (p) { return (dx.counts[p.player_id] || 0) / dx.n; } : null;
     of = dx ? dx.n + " DraftKings entries (" + dx.src + ")" : "";
   }
-  host.classList.toggle("no-expo", !ex || !!sl.dk);     // DraftKings: the exposure is in the first column
-  host.classList.toggle("dkv", !!sl.dk);                 // DraftKings: the value column
-  $("sort").querySelector('option[value="val"]').hidden = !sl.dk;
+  var dkLike = !!(sl.dk || sl.dkbr);                    // DraftKings: Exp | Field | Player | Game | Pts | Val
+  host.classList.toggle("no-expo", !ex || dkLike);       // DraftKings: the exposure is in the first column
+  host.classList.toggle("dkv", dkLike);                  // DraftKings: the value column
+  $("sort").querySelector('option[value="val"]').hidden = !dkLike;
   $("sort").querySelector('option[value="adp"]').textContent = sl.dk ? "Salary" : "ADP";
-  $("sort").querySelector('option[value="fp"]').textContent = sl.dk ? "DK points" : "UD points";
-  ["tail", "fee", "me"].forEach(function (id) { $(id).closest(".field").hidden = !!sl.dk; });   // Underdog's controls
+  $("sort").querySelector('option[value="fp"]').textContent = dkLike ? "DK points" : "UD points";
+  ["tail", "fee", "me"].forEach(function (id) { $(id).closest(".field").hidden = !!sl.dk || (!!sl.dkbr && id === "tail"); });   // Underdog's controls
   $("upload").hidden = !!sl.dk;
+  $("upload").title = sl.dkbr ? "DraftKings files, any mix, several at once: the contest standings (.zip or .csv), DK's pre-draft rankings CSV, ETR's projections, a saved DK contest .json" : "Your Underdog exposure CSV for this slate";
+  if (document.activeElement !== $("fee")) $("fee").value = sl.dkbr ? (sl.cid ? feeFor(sl) || "" : "") : FEE;
+  if (document.activeElement !== $("me")) $("me").value = sl.dkbr ? DKBR_ME : ME;
   // Exposure sort needs exposures; without them it falls back to ADP (the choice is kept for the next slate)
   var want = load("brr:live:sort:" + sortKind(sl), state.sort);     // each kind of slate keeps its own sort
-  var sortBy = (want === "expo" && !ex) || (want === "val" && !sl.dk) ? "adp" : want;
+  var sortBy = (want === "expo" && !ex) || (want === "val" && !dkLike) ? "adp" : want;
   $("sort").querySelector('option[value="expo"]').disabled = !ex;
   $("sort").value = sortBy;
   $("mine").hidden = !ex;
@@ -1022,13 +1162,15 @@ function render() {
     });
   });
   var rows = sl.players.map(function (p) {
-    var k = normName(p.first_name + " " + p.last_name), cr = cbb ? cbbRow(p) || {} : null;
+    var k = p.key || normName(p.first_name + " " + p.last_name), cr = cbb ? cbbRow(p) || {} : null;
     var b = (cr && cr.espn && byId[String(cr.espn)]) || byKey[k + "|" + p.team] || byName[k] || null;
-    var g = cr ? state.gamesById[cr.event] || state.games[cr.opp] || null : state.games[p.team] || null;
+    var g = cr ? state.gamesById[cr.event] || state.games[cr.opp] || null : state.games[p.team] || (b && state.gamesById[b.gid]) || null;
     // Points once he has a box line: in a live game even before his first full minute (ESPN
     // counts whole minutes, so everyone reads 0 at the tip); in a final one only if he played.
-    var fp = b && !b.out && b.has && (b.s.min > 0 || (g && g.state === "in")) ? (sl.dk ? dkPoints(b) : udPoints(b.s)) : null;
-    return { p: p, b: b, g: g, fp: fp, f: share ? share(p) : 0, val: sl.dk && fp != null && p.salary ? fp / (p.salary / 1000) : null };
+    var fp = b && !b.out && b.has && (b.s.min > 0 || (g && g.state === "in")) ? (dkLike ? dkPoints(b) : udPoints(b.s)) : null;
+    var pj = sl.dkbr ? state.proj[k] : null;          // NBA-DK: value is points over ETR's projection (no salaries)
+    return { p: p, b: b, g: g, fp: fp, f: share ? share(p) : 0, proj: pj,
+             val: sl.dk && fp != null && p.salary ? fp / (p.salary / 1000) : sl.dkbr && fp != null && pj > 0 ? fp / pj : null };
   });
   // the field's picks: only players it drafted, before grading, so each round is judged against who was taken
   var fld = state.field[sl.slate_id] || null, rowsByApp = {};
@@ -1041,7 +1183,7 @@ function render() {
   $("drafted").setAttribute("aria-pressed", String(!!(fld && state.draftedOnly)));
   rows.forEach(function (r) { r.own = fld ? fld.pct[r.p.appearance_id] || 0 : null; });
   if (fld && state.draftedOnly) rows = rows.filter(function (r) { return r.own >= FIELD_MIN; });
-  if (!sl.dk) grade(rows);       // the green is by ADP round: Underdog only
+  if (!dkLike) grade(rows);       // the green is by ADP round: Underdog only
   if (ex && state.mine) rows = rows.filter(function (r) { return r.f; });
   /* By ADP up to the last pick of the draft. Underdog parks everyone nobody is drafting at
      exactly that ADP (36.0), so from it on there's no order to keep: they sort by points.
@@ -1062,7 +1204,8 @@ function render() {
   } else {
   var head = document.createElement("div");
   head.className = "head";
-  head.innerHTML = sl.dk ? '<span class="r" title="Your exposure: the share of your DraftKings entries with him">Exp</span><span class="r" title="The field\'s real ownership: % drafted in a contest whose standings are loaded on this device for late swap">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points">Pts</span><span class="r" title="Value so far: DraftKings points per $1,000 of salary (green deepens from 1x to 6x)">Val</span>'
+  head.innerHTML = sl.dkbr ? '<span class="r" title="Your exposure: the share of your lineups in this contest with him">Exp</span><span class="r" title="The field: % of this contest\'s pods that drafted him (DK\'s %Drafted)">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points (DD/TD bonuses in)">Pts</span><span class="r" title="Value so far: DK points over ETR\'s at-lock projection (green deepens from 1x to 2x)">Val</span>'
+    : sl.dk ? '<span class="r" title="Your exposure: the share of your DraftKings entries with him">Exp</span><span class="r" title="The field\'s real ownership: % drafted in a contest whose standings are loaded on this device for late swap">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points">Pts</span><span class="r" title="Value so far: DraftKings points per $1,000 of salary (green deepens from 1x to 6x)">Val</span>'
     : '<span class="r">ADP</span><span class="exph">Exp</span><span>Player</span><span class="r">Game</span><span class="r" title="Underdog fantasy points">Pts</span>';
   host.appendChild(head);
   var prevRound = null;
@@ -1070,7 +1213,7 @@ function render() {
   rows.forEach(function (r) {
     var p = r.p, el = document.createElement("div");
     el.className = "row";
-    if (sortBy === "adp" && !sl.dk && prevRound != null && r.round !== prevRound) el.classList.add("rstart");
+    if (sortBy === "adp" && !dkLike && prevRound != null && r.round !== prevRound) el.classList.add("rstart");
     prevRound = r.round;
     if (simShare) {
       var sh = simShare[p.appearance_id] || 0;
@@ -1091,12 +1234,17 @@ function render() {
         : ", his round's best");
     }
     var adp = document.createElement("span"); adp.className = "adp r";
-    if (sl.dk) {
+    if (dkLike) {
       adp.textContent = ex ? (r.f ? Math.round(100 * r.f) + "%" : "–") : "";
       if (r.f) { adp.style.color = "var(--ink)"; adp.style.fontWeight = "600"; adp.title = Math.round(r.f * 100) + "% of your " + of; }
     } else adp.textContent = p.adp.toFixed(1);
     el.appendChild(adp);
-    if (sl.dk) {           // the field's real ownership beside yours (2026-11-23)
+    if (sl.dkbr) {
+      var fo = document.createElement("span"); fo.className = "fld";
+      fo.textContent = r.own != null ? Math.round(100 * r.own) + "%" : "–";
+      if (r.own != null) fo.title = (100 * r.own).toFixed(1) + "% of " + fld.title + "'s pods drafted him";
+      el.appendChild(fo);
+    } else if (sl.dk) {           // the field's real ownership beside yours (2026-11-23)
       var act = dkActual(sl), ao = act && act.own[DKSwap.norm(p.first_name + " " + p.last_name)], fc = document.createElement("span"); fc.className = "fld";
       fc.textContent = act ? (ao != null ? Math.round(ao) : 0) + "%" : "–";
       if (act) fc.title = (ao != null ? ao.toFixed(1) : "0") + "% drafted in " + act.title + " (" + act.n.toLocaleString() + " entries, standings as loaded for late swap)";
@@ -1116,7 +1264,7 @@ function render() {
     var tm = document.createElement("span"); tm.className = "tm"; tm.textContent = p.team || "";
     nm.appendChild(tm);
     if (sl.dk && p.salary) { var sal = document.createElement("span"); sal.className = "tm"; sal.textContent = (p.salary / 1000).toFixed(1) + "k"; nm.appendChild(sal); }
-    if (r.own != null && r.own < 0.995) {
+    if (r.own != null && r.own < 0.995 && !dkLike) {
       var dr = document.createElement("span"); dr.className = "tm";
       dr.textContent = Math.round(r.own * 100) + "%";
       dr.title = "In " + Math.round(r.own * 100) + "% of the " + fld.pods.toLocaleString() + " pods of " + fld.title;
@@ -1132,14 +1280,14 @@ function render() {
     fp.className = "fp" + (r.fp == null ? " none" : "");
     fp.textContent = r.fp != null ? r.fp.toFixed(1) : dnp ? "DNP" : "–";
     el.appendChild(fp);
-    if (sl.dk) {
+    if (dkLike) {
       var vl = document.createElement("span");
       vl.className = "val" + (r.val == null ? " none" : "");
-      vl.textContent = r.val != null ? r.val.toFixed(1) + "x" : "–";
+      vl.textContent = r.val != null ? r.val.toFixed(sl.dkbr ? 2 : 1) + "x" : "–";
       if (r.val != null) {
-        var a = Math.max(0, Math.min(1, (r.val - 1) / 5));
+        var a = sl.dkbr ? Math.max(0, Math.min(1, r.val - 1)) : Math.max(0, Math.min(1, (r.val - 1) / 5));
         if (a > 0) vl.style.background = "rgba(46,170,96," + (0.1 + 0.55 * a).toFixed(2) + ")";
-        vl.title = r.fp.toFixed(1) + " points on a $" + p.salary.toLocaleString() + " salary";
+        vl.title = sl.dkbr ? r.fp.toFixed(1) + " DK points against ETR's " + r.proj.toFixed(1) : r.fp.toFixed(1) + " points on a $" + p.salary.toLocaleString() + " salary";
       }
       el.appendChild(vl);
     }
@@ -1151,7 +1299,7 @@ function render() {
     el.addEventListener("click", function () { state.open[p.player_id] = !state.open[p.player_id]; render(); });
     host.appendChild(el);
   });
-  if (!rows.length) host.insertAdjacentHTML("beforeend", '<div class="empty">None of your ' + (sl.dk ? "entered" : "drafted") + ' players are on this slate.</div>');
+  if (!rows.length) host.insertAdjacentHTML("beforeend", '<div class="empty">' + (sl.dkbr && !sl.cid ? "Upload a DraftKings contest export (the .zip DK downloads, or its .csv) with Upload above; add DK's pre-draft rankings CSV and ETR's file in the same pick for ADP and projections." : "None of your " + (sl.dk ? "entered" : "drafted") + " players are on this slate.") + "</div>");
   }
 
   var live = Object.keys(state.games).some(function (t) { return state.games[t].state === "in"; });
@@ -1165,6 +1313,12 @@ function render() {
         (state.projFrom ? ", ETR's median from today's file" : "") + "); light green: ahead of his round's usual and close behind, within " + CLOSE + " points at the final horn (5 at the half)") : "";
   var hm = { hour: "numeric", minute: "2-digit" };
   if (sl.dk) msg += ex ? " · exposure: " + of : " · no DraftKings portfolios found: pick them on the DK page, or Save build there and send it in";
+  if (sl.dkbr) {
+    if (fld) msg += " · " + fld.title + ": " + fld.entries.toLocaleString() + " lineups (export loaded " + pt(new Date(fld.at), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + ")" +
+      (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") + (feeFor(sl) ? "" : " · Entry $ for P/L");
+    msg += state.dkbrEtr ? " · ETR: " + state.dkbrEtr.name : " · no ETR file: upload it for the sim";
+    fld = null;      // the field line below is Underdog's
+  }
   if (fld) msg += " · field: " + fld.title + ", " + fld.entries.toLocaleString() + " teams" + (state.draftedOnly ? ", drafted players only" : "") +
     " (read " + pt(new Date(fld.at), hm) + (state.fieldNext ? ", again at " + pt(new Date(state.fieldNext), hm) + " after that tip's swaps" : "") + ")";
   else if (state.fieldError) msg += " · couldn't read the field (" + state.fieldError + ")";
@@ -1200,11 +1354,13 @@ $("mine").addEventListener("click", function () { state.mine = !state.mine; rend
 $("fee").value = FEE;
 $("fee").addEventListener("change", function () {
   var v = parseFloat(this.value);
+  if (state.slate && state.slate.dkbr) { if (state.slate.cid) save("dklive:fee:" + state.slate.cid, isFinite(v) && v >= 0 ? v : null); state.sim = null; render(); return; }
   FEE = isFinite(v) && v >= 0 ? v : 5; this.value = FEE; save("brr:live:fee", FEE); render();
 });
 $("me").value = ME;
 $("me").addEventListener("change", function () {
-  ME = this.value.trim().toLowerCase(); this.value = ME;
+  if (state.slate && state.slate.dkbr) { DKBR_ME = this.value.trim(); save("dklive:me", DKBR_ME); state.sim = null; render(); return; }
+  ME = this.value.trim().toLowerCase(); this.value = ME; ME_UD = ME;
   save("brr:live:me", ME); state.sim = null; render();
 });
 $("vPlayers").addEventListener("click", function () { state.view = "players"; save("brr:live:view", state.view); render(); });
@@ -1215,10 +1371,11 @@ $("fold").addEventListener("click", function () { setFolded(!document.documentEl
 setFolded(!!load("brr:live:folded", false));
 $("upload").addEventListener("click", function () { $("file").click(); });
 $("file").addEventListener("change", function () {
-  var f = this.files[0];
-  if (!f) return;
-  f.text().then(function (t) { ingestExposure(t, f.name); });
+  var fs = Array.prototype.slice.call(this.files || []), f = fs[0];
   this.value = "";
+  if (!f) return;
+  if (state.slate && state.slate.dkbr) { dkbrIngest(fs); return; }
+  f.text().then(function (t) { ingestExposure(t, f.name); });
 });
 /* Pull on a timer only while the tab is showing and a game hasn't finished; coming back to
    the tab pulls straight away. */
@@ -1241,7 +1398,9 @@ function etrUsual() {
 }
 
 (async function boot() {
-  try { state.slates = await loadSlates(); } catch (e) { setStatus("Couldn't reach the ADP mirror: " + e.message, true); return; }
+  try { state.slates = await loadSlates(); } catch (e) { setStatus("Couldn't reach the ADP mirror: " + e.message, true); state.slates = []; }
+  state.slates = state.slates.concat(dkbrSlates());
+  state.slates.forEach(function (s) { if (s.dkbr && s.cid && !s.payout) dkbrPayout(s.cid); });
   mirror("nba_morning.json").then(function (d) {
     (d.players || []).forEach(function (r) { var k = normName(r.name); state.projBy.nba[ESPN_ALIASES[k] || k] = r.fp; });
   }).catch(function () {}).then(function () { etrUsual(); render(); });
