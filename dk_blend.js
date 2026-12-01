@@ -261,7 +261,31 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  /* VA, the ownership arm's PROVISIONAL change (2026-12-01, the operator; ideas.md): the simulated field's raw ownership
+     + c0 + b x features (chalk_team: live teammates the raw field owns coef.chalk%+, him included; big: last game's DK
+     points >= DK average + coef.big_pts; q: Questionable; val_gj: Gajewski's DK points per $1k, ours where he has no
+     row) on players the raw field owns coef.from%+, clipped at 0, then all scaled so the slate sums to 800. The same
+     rule as battle-royale-research scripts/dk_own_va.py own_va (its tests check both agree). players {id: row};
+     raw {id: own}; coef from the mirror's dk_cbb_own_va.json (coefficients only); gjFp {id: Gajewski's DK points}. */
+  function ownVA(players, raw, coef, gjFp) {
+    var live = {}, teamN = {}, out = {}, tot = 0;
+    Object.keys(raw).forEach(function (k) { var r = players[k]; if (r && r.status !== "Out" && raw[k] != null) live[k] = 1; });
+    Object.keys(live).forEach(function (k) { if (raw[k] >= coef.chalk) { var t = players[k].team; teamN[t] = (teamN[t] || 0) + 1; } });
+    Object.keys(raw).forEach(function (k) {
+      var v = raw[k], r = players[k] || {};
+      if (live[k] && v >= coef.from) {
+        var sal = r.salary || 0, fp = sal ? (gjFp[k] != null ? gjFp[k] : (r.fp_dk || 0)) : 0, last = (r.last5 || [null])[(r.last5 || [null]).length - 1];
+        var big = Array.isArray(last) && last.length > 2 && r.dk_avg != null && last[2] != null && last[2] >= r.dk_avg + (coef.big_pts != null ? coef.big_pts : 10);
+        var x = { chalk_team: teamN[r.team] || 0, big: big ? 1 : 0, q: r.status === "Questionable" ? 1 : 0, val_gj: sal ? fp / (sal / 1000) : 0 };
+        v = coef.c0; Object.keys(coef.b).forEach(function (t) { v += coef.b[t] * (x[t] || 0); }); v = Math.max(0, raw[k] + v);
+      }
+      out[k] = v; tot += v;
+    });
+    var s = tot || 1; Object.keys(out).forEach(function (k) { out[k] = Math.round(out[k] * 800 / s * 100) / 100; });
+    return out;
+  }
+
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);

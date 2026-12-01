@@ -127,6 +127,15 @@
      "2026-11-24 | OWN correction live: teammates + big game, renormalized | battle-royale-research dk_cbb_field.py O"
     ],
     "note": "the ownership correction"
+   },
+   {
+    "tag": "own-2026-12-01-va",
+    "from": "2026-12-01",
+    "first_slate": "157388",
+    "rows": [
+     "2026-12-01 | OWN VA: the correction + Gajewski's value (PROVISIONAL) | The ownership the DK page uses is VA whe"
+    ],
+    "note": "VA when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS V0; review at 10 Gajewski slates with real ownership"
    }
   ],
   "field": [

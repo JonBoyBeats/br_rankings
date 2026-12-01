@@ -496,7 +496,34 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+
+
+def own_va_lines(v, coef=None, lean=None):
+    """VA, the ownership arm's PROVISIONAL change (2026-12-01, ideas.md): VA vs PREVIOUS V0 on the Gajewski slates with
+    real ownership since it went live (battle-royale-research dk_own_va.grade; aggregates only); review at 10."""
+    if not v:
+        return []
+    out = ["Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: %d of %d for the review): %s." % (
+        v.get("n", 0), v.get("review_at", 10), v.get("status"))]
+    if coef:
+        out.append("- Coefficients in force (fitted %s on %d slates): c0 %+.2f; %s." % (str(coef.get("fitted_at", ""))[:10], len(coef.get("slates") or []),
+                   coef.get("c0", 0), ", ".join("%s %+.3f" % (k, b) for k, b in (coef.get("b") or {}).items())))
+    d = v.get("va_vs_v0")
+    if d:
+        c = v.get("conc") or {}
+        out.append("- Chalk MAE, VA vs V0: %s, better on %d of %d; top-8 miss (real - predicted) V0 %+.1f, VA %+.1f." % (
+            f_ms(d["gain"], d.get("se"), d["n"], signed=True), d["better"], d["n"], c.get("V0", 0), c.get("VA", 0)))
+    fb = v.get("fallback_nights") or []
+    if fb:
+        out.append("- Not counted (V0 that night): %s." % "; ".join("%s (%s%s)" % (x["slate"], x["why"], ", page " + x["page"] if x.get("page") else "") for x in fb))
+    if v.get("n", 0) >= v.get("review_at", 10) and lean:
+        al = (lean or {}).get("all") or {}
+        if al.get("vs_V0"):
+            h = lambda x: "%+.2f (%d of %d)" % (x["gain"], x["better"], x["n"])
+            out.append("- Head to head at the review (gj_lean, held out): VA %s; VB %s; VC %s vs V0; VB vs VA %s." % (
+                h(al["vs_V0"]["VA"]), h(al["vs_V0"]["VB"]), h(al["vs_V0"]["VC"]), h(al["VB_vs_VA"])))
+    return out
 
 
 def gj_lean_lines(v):

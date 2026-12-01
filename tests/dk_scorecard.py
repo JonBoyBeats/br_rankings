@@ -218,6 +218,12 @@ _gl = SC.gj_lean_lines({"slates": 4, "decision_at": 10, "status": "context", "al
 check("gj lean: headline with slate count and the decision point", "Gajewski slates with real ownership: 4; decision at 10" in _gl[0], _gl)
 check("gj lean: per-variant cells and head-to-heads", any("VB full lean" in x and "VB vs VA" in x for x in _gl), _gl)
 check("gj lean: nothing yet shows the note", SC.gj_lean_lines({"slates": 1, "status": "context", "note": "needs 2+ Gajewski slates with graded ownership"})[1].startswith("- needs 2+"))
+_ov = SC.own_va_lines({"n": 2, "review_at": 10, "status": "settling (2 of 10)", "va_vs_v0": {"gain": 1.2, "se": 0.5, "better": 2, "n": 2},
+                       "conc": {"V0": 50.0, "VA": 40.0}, "fallback_nights": [{"slate": "157999", "why": "no Gajewski file", "page": "V0"}]},
+                      {"fitted_at": "2026-12-01T06:00:00Z", "slates": ["a", "b"], "c0": -34.1, "b": {"chalk_team": -0.85, "val_gj": 8.74}}, None)
+check("own VA: header counts toward the 10-slate review", _ov[0].startswith("Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 2 of 10"), _ov[0])
+check("own VA: coefficients, VA vs V0 with the top-8 miss, the V0 nights listed", "val_gj +8.740" in _ov[1] and "better on 2 of 2" in _ov[2] and "V0 +50.0, VA +40.0" in _ov[2] and "157999 (no Gajewski file" in _ov[3], _ov)
+check("own VA: nothing yet -> no lines", SC.own_va_lines(None) == [])
 
 # strengths recipe section (amendment 2026-12-01)
 _mk = lambda b, s1: {"n": 10, "US": {"pts": 7.0, "bias": 0.5, "min": 5.0, "ppm": 0.25}, "BLEND": {"pts": b, "bias": 1.0, "min": None, "ppm": None},

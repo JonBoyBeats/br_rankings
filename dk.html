@@ -446,7 +446,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view's player lists show Min (same hover) in place of MPG. A newer source file lists what changed.</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view's player lists show Min (same hover) in place of MPG. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which).</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -715,6 +715,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
   <div class="note" id="srcLine" hidden></div>
+  <div class="note mut" id="ownLine" hidden></div>
   <div class="note" id="srcBankLine" hidden></div>
   <div id="srcDiff" hidden></div>
   <div id="players"></div>
@@ -849,6 +850,7 @@ function blendLoad() {
   srcDiffLoad();
   blendLine();
   srcDiffPaint();
+  adjustField();
 }
 /* The source-update panel (2026-11-30, the operator: build mid-day, then load Gajewski's / RotoWire's latest before
    leaving and see at once what moved). Display only, this browser only: each source keeps the file its latest replaced
@@ -1130,13 +1132,56 @@ function applyOuts() {
    (2026-11-18: Dawes 10% projected, 50% real once Stokes sat). Ownership is recounted from the lineups. A Doubtful you
    put back stays out of the field (it was built without him). */
 var fieldAdj = null;
+/* VA (2026-12-01, the operator: "Yes ship it"; PROVISIONAL on the ownership arm, ideas.md): with tonight's Gajewski file
+   loaded (the blend's, this browser only), the field's ownership is VA, the raw field ownership + the correction refit
+   with Gajewski's value (DKBlend.ownVA; coefficients only from the mirror's dk_cbb_own_va.json, refit nightly in the
+   private repo), and the field's lineups are re-weighted toward it (the same iterative fit as dk_cbb_field.py's rake)
+   and redrawn (seeded, with replacement). No Gajewski file (or no coefficients / raw ownership): ours (V0), flagged.
+   The saved build records which (own_model). */
+var OWNVA = null, VAINFO = { model: "V0", why: "no Gajewski file" };
+function vaReweight(lines, target) {
+  if (!lines || !lines.length) return lines;
+  var w = lines.map(function () { return 1; }), idx = {};
+  lines.forEach(function (L, i) { L.forEach(function (k) { (idx[k] = idx[k] || []).push(i); }); });
+  for (var it = 0; it < 60; it++) {
+    var tot = w.reduce(function (a, b) { return a + b; }, 0), lf = {};
+    Object.keys(idx).forEach(function (k) { var sh = 0; idx[k].forEach(function (i) { sh += w[i]; });
+      lf[k] = Math.log(Math.max(target[k] || 0, 1e-3) / Math.max(1e-9, 100 * sh / tot)); });
+    w = w.map(function (x, i) { var m = 0; lines[i].forEach(function (k) { m += lf[k]; }); return x * Math.exp(m / lines[i].length); });
+    var mean = w.reduce(function (a, b) { return a + b; }, 0) / w.length; w = w.map(function (x) { return Math.min(x, 50 * mean); });
+  }
+  var cum = [], c = 0; w.forEach(function (x) { c += x; cum.push(c); });
+  var rnd = DKSim.seeded(11), out = [];
+  for (var j = 0; j < lines.length; j++) { var u = rnd() * c, lo = 0, hi = cum.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid] < u) lo = mid + 1; else hi = mid; } out.push(lines[lo]); }
+  return out;
+}
+function vaField(F0) {
+  var gj = {}, ng = 0;
+  if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp != null) { gj[id] = x.fp; ng++; } });
+  var cf = OWNVA && OWNVA.current;
+  if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return F0; }
+  if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return F0; }
+  var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg }; });
+  var own = DKBlend.ownVA(players, F0.own_raw, cf, gj), bands = null;
+  if (F0.bands) { bands = {}; Object.keys(F0.bands).forEach(function (k) { bands[k] = Object.assign({}, F0.bands[k], { field: vaReweight(F0.bands[k].field || [], own) }); }); }
+  VAINFO = { model: "VA", version: cf.version, fitted_at: cf.fitted_at, gajewski: ng };
+  return Object.assign({}, F0, { own: own, own_v0: F0.own, field: vaReweight(F0.field || [], own), va: true }, bands ? { bands: bands } : {});
+}
+function ownLine() {
+  var el = $("ownLine"); if (!el) return;
+  el.hidden = !slate; if (!slate) return;
+  el.textContent = VAINFO.model === "VA" ? "Ownership: VA, ours adjusted with Gajewski's value (" + VAINFO.gajewski + " players; coefficients " + String(VAINFO.fitted_at || "").slice(0, 10) + ")."
+    : "Ownership: " + VAINFO.why + ", using ours.";
+}
 function adjustField() {
   fieldAdj = null;
-  var F = fieldDoc && slate && fieldDoc.slates[String(slate.draft_group_id)];
-  if (!F || !F.field) return;
+  var F0 = fieldDoc && slate && fieldDoc.slates[String(slate.draft_group_id)];
+  if (!F0 || !F0.field) { VAINFO = { model: "V0", why: "no simulated field" }; ownLine(); return; }
+  var F = vaField(F0); ownLine();
   var gone = {}, n = 0;
   rows.forEach(function (r) { if (r.status === "Out" && r._status0 !== "Out") { gone[r.id] = 1; n++; } });
-  if (!n) return;
+  if (!n) { if (F !== F0) fieldAdj = F; return; }
   // a locked slate's field file can carry its ownership without the lineups (2026-11-23: 157021 after lock, Wright
   // marked out turned everyone to 0%): then the ownership stands as it was, the ruled-out players at 0
   if (!F.field.length) {
@@ -1280,6 +1325,10 @@ async function load() {
     var bn = await fetch(BANK_NOISE_URL + "?t=" + Date.now(), { cache: "no-store" });
     bankNoise = bn.ok ? await bn.json() : null;
   } catch (e) { bankNoise = null; }
+  try {      // VA's coefficients (coefficients only; battle-royale-research scripts/dk_own_va.py)
+    var va = await fetch(MIRROR + "dk_cbb_own_va.json?t=" + Date.now(), { cache: "no-store" });
+    OWNVA = va.ok ? await va.json() : null;
+  } catch (e) { OWNVA = null; }
   try {      // the projection gate; none on file yet means closed
     var gr = await fetch(GATE + "?t=" + Date.now(), { cache: "no-store" });
     gate = gr.ok ? await gr.json() : null;
@@ -3366,7 +3415,7 @@ function buildDoc() {
               variant_of: BANK.lineups.reduce(function (o, L, i) { if (L.parent != null) o[i] = L.parent; return o; }, {}),
               slots: BANK.lineups.map(function (L) { return L.slots; }), cut_state: CUT && CUT.keep ? CUT : null, entries_n: entriesN(),
               // the source blend (2026-11-28): whether it was on and how many matched; never a per-player value (paid sources, public build)
-              blend: blendSummary(),
+              blend: blendSummary(), own_model: Object.assign({}, VAINFO),
               // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries() };
@@ -6224,7 +6273,7 @@ $("srcFiles").addEventListener("change", function (e) {
     srcBank(files);
   });
 });
-$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); renderPlayers(); });
+$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
   try { var m = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); if (m) { m.dismissed = true; localStorage.setItem(srcDiffKey(), JSON.stringify(m)); } } catch (x) {}
