@@ -140,3 +140,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-11-28,nba_sat_main,8b24e43e-ca54-4c2e-80cb-955375d50b99,da895543-a8af-4e38-80c0-c8788d9cf666,Pick & Roll,Single Entry - $1.5k to first!,1,18,3,6,2026-11-28T21:41:00Z,2026-11-29T10:20:00+00:00
 2026-11-29,nba_sun_main,21eb9990-c8df-47d9-a487-81c2da51ea6d,3a10108e-b147-40cb-9686-2700e15e3886,Sunday Shootaround,6 person drafts - $4k to first!,150,8706,1451,6,2026-11-29T22:41:00Z,2026-11-30T10:21:02+00:00
 2026-11-29,nba_sun_main,21eb9990-c8df-47d9-a487-81c2da51ea6d,0c144b61-f770-4d90-815d-66b1830ad520,The Layup Line,6 person drafts - $1k to first!,27,900,150,6,2026-11-29T22:41:00Z,2026-11-30T10:19:09+00:00
+2026-11-30,nba_mon_main,802f373d-a030-4bbb-b9f8-22a7407b4293,cc76a0e4-192c-4a19-bdf8-ebc14978d267,Monday Night Hoops,6 person drafts - $5k to first!,150,11304,1884,6,2026-11-30T23:41:00Z,2026-12-01T10:20:56+00:00
+2026-11-30,nba_mon_main,802f373d-a030-4bbb-b9f8-22a7407b4293,c1a9ed9f-e29a-40d4-9b61-02a031a79295,Buzzer Beater,20 entry max - $1k to first!,20,3012,502,6,2026-11-30T23:41:00Z,2026-12-01T10:18:50+00:00
+2026-11-30,nba_mon_main,802f373d-a030-4bbb-b9f8-22a7407b4293,ea5ff338-4d53-4780-b0a6-4e0997d065e9,The Layup Line,6 person drafts - $1k to first!,13,444,74,6,2026-11-30T23:41:00Z,2026-12-01T10:21:01+00:00
+2026-11-30,nba_mon_main,802f373d-a030-4bbb-b9f8-22a7407b4293,5f43b637-cac4-42ea-8f8a-cd30098b5e7d,The Crossover,5 entry max - $2k to first!,5,216,36,6,2026-11-30T23:41:00Z,2026-12-01T10:18:17+00:00
+2026-11-30,nba_mon_main,802f373d-a030-4bbb-b9f8-22a7407b4293,853f6a75-4dda-419c-a333-bf0f0176c0d1,Pick & Roll,Single Entry - $650 to first!,1,18,3,6,2026-11-30T23:41:00Z,2026-12-01T10:18:18+00:00

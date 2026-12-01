@@ -20375,5 +20375,682 @@
     }
    ]
   }
+ },
+ "2026-11-30": {
+  "boom": [
+   [
+    0.2515,
+    0.2515,
+    false
+   ],
+   [
+    0.2312,
+    0.2312,
+    false
+   ],
+   [
+    0.1737,
+    0.1737,
+    false
+   ],
+   [
+    0.2358,
+    0.2132,
+    false
+   ],
+   [
+    0.1951,
+    0.1579,
+    false
+   ],
+   [
+    0.1713,
+    0.1845,
+    false
+   ],
+   [
+    0.2323,
+    0.2141,
+    false
+   ],
+   [
+    0.1687,
+    0.1788,
+    false
+   ],
+   [
+    0.2016,
+    0.1872,
+    false
+   ],
+   [
+    0.208,
+    0.2009,
+    true
+   ],
+   [
+    0.1652,
+    0.1633,
+    false
+   ],
+   [
+    0.1962,
+    0.1894,
+    false
+   ],
+   [
+    0.1424,
+    0.1372,
+    false
+   ],
+   [
+    0.1434,
+    0.1455,
+    false
+   ],
+   [
+    0.171,
+    0.1734,
+    false
+   ],
+   [
+    0.163,
+    0.17,
+    false
+   ],
+   [
+    0.2293,
+    0.2114,
+    false
+   ],
+   [
+    0.1924,
+    0.2098,
+    true
+   ],
+   [
+    0.1815,
+    0.1722,
+    false
+   ],
+   [
+    0.2033,
+    0.1807,
+    false
+   ],
+   [
+    0.2044,
+    0.1974,
+    false
+   ],
+   [
+    0.1538,
+    0.16,
+    false
+   ],
+   [
+    0.1939,
+    0.1966,
+    false
+   ],
+   [
+    0.1737,
+    0.1592,
+    false
+   ],
+   [
+    0.1631,
+    0.1728,
+    true
+   ],
+   [
+    0.1713,
+    0.161,
+    false
+   ],
+   [
+    0.2151,
+    0.2232,
+    false
+   ],
+   [
+    0.1819,
+    0.1586,
+    false
+   ],
+   [
+    0.1737,
+    0.1717,
+    false
+   ],
+   [
+    0.197,
+    0.1949,
+    false
+   ],
+   [
+    0.1631,
+    0.1572,
+    true
+   ],
+   [
+    0.1654,
+    0.1677,
+    false
+   ],
+   [
+    0.1839,
+    0.1819,
+    false
+   ],
+   [
+    0.1646,
+    0.1587,
+    false
+   ],
+   [
+    0.1949,
+    0.1836,
+    false
+   ],
+   [
+    0.1566,
+    0.1504,
+    false
+   ],
+   [
+    0.168,
+    0.1791,
+    false
+   ],
+   [
+    0.1873,
+    0.1853,
+    false
+   ],
+   [
+    0.2218,
+    0.1994,
+    false
+   ],
+   [
+    0.1531,
+    0.1635,
+    true
+   ],
+   [
+    0.1477,
+    0.1498,
+    false
+   ],
+   [
+    0.1624,
+    0.1689,
+    true
+   ],
+   [
+    0.1282,
+    0.1301,
+    false
+   ],
+   [
+    0.2,
+    0.1953,
+    false
+   ],
+   [
+    0.168,
+    0.1748,
+    false
+   ],
+   [
+    0.1371,
+    0.1421,
+    false
+   ],
+   [
+    0.1539,
+    0.1641,
+    false
+   ],
+   [
+    0.1768,
+    0.1748,
+    false
+   ],
+   [
+    0.1511,
+    0.1494,
+    false
+   ],
+   [
+    0.1289,
+    0.1379,
+    false
+   ],
+   [
+    0.1797,
+    0.1733,
+    true
+   ],
+   [
+    0.1505,
+    0.1527,
+    false
+   ],
+   [
+    0.1619,
+    0.1561,
+    false
+   ],
+   [
+    0.1913,
+    0.1846,
+    false
+   ],
+   [
+    0.216,
+    0.2241,
+    false
+   ],
+   [
+    0.1215,
+    0.1234,
+    false
+   ],
+   [
+    0.1637,
+    0.1578,
+    true
+   ],
+   [
+    0.1488,
+    0.1471,
+    false
+   ],
+   [
+    0.0969,
+    0.1033,
+    false
+   ],
+   [
+    0.2094,
+    0.2122,
+    false
+   ],
+   [
+    0.1488,
+    0.1477,
+    false
+   ],
+   [
+    0.1864,
+    0.1844,
+    false
+   ],
+   [
+    0.1622,
+    0.1563,
+    true
+   ],
+   [
+    0.0709,
+    0.0709,
+    false
+   ],
+   [
+    0.0812,
+    0.0873,
+    false
+   ]
+  ],
+  "mine": {
+   "breakers": {
+    "field": [
+     11304,
+     22942
+    ],
+    "mine": [
+     20,
+     33
+    ],
+    "top1": [
+     114,
+     455
+    ]
+   },
+   "low_drafted": {
+    "field": [
+     11304,
+     2204
+    ],
+    "mine": [
+     20,
+     8
+    ]
+   },
+   "turn23": {
+    "most-owned": 2,
+    "other": 8,
+    "rarer": 1
+   }
+  },
+  "pod": 6,
+  "q": [
+   {
+    "early": [
+     2,
+     0
+    ],
+    "late": [
+     7,
+     0
+    ],
+    "name": "Daniel Gafford",
+    "played": true,
+    "tag": "Questionable",
+    "value": -17.1
+   },
+   {
+    "early": [
+     0,
+     0
+    ],
+    "late": [
+     0,
+     0
+    ],
+    "name": "Caleb Martin",
+    "played": false,
+    "tag": "Doubtful",
+    "value": null
+   }
+  ],
+  "teams": 11304,
+  "ties": [
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1834,
+    "hi_t1": 22,
+    "lo_brk": false,
+    "lo_n": 1268,
+    "lo_t1": 5,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1829,
+    "hi_t1": 21,
+    "lo_brk": false,
+    "lo_n": 989,
+    "lo_t1": 1,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1829,
+    "hi_t1": 21,
+    "lo_brk": false,
+    "lo_n": 593,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1836,
+    "hi_t1": 82,
+    "lo_brk": false,
+    "lo_n": 1268,
+    "lo_t1": 5,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1836,
+    "hi_t1": 82,
+    "lo_brk": false,
+    "lo_n": 308,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1836,
+    "hi_t1": 82,
+    "lo_brk": true,
+    "lo_n": 217,
+    "lo_t1": 19,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1839,
+    "hi_t1": 15,
+    "lo_brk": false,
+    "lo_n": 989,
+    "lo_t1": 1,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": true,
+    "hi_n": 1839,
+    "hi_t1": 15,
+    "lo_brk": false,
+    "lo_n": 593,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1724,
+    "hi_t1": 7,
+    "lo_brk": false,
+    "lo_n": 989,
+    "lo_t1": 1,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1724,
+    "hi_t1": 7,
+    "lo_brk": false,
+    "lo_n": 593,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1530,
+    "hi_t1": 1,
+    "lo_brk": false,
+    "lo_n": 1268,
+    "lo_t1": 5,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1268,
+    "hi_t1": 5,
+    "lo_brk": false,
+    "lo_n": 308,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1268,
+    "hi_t1": 5,
+    "lo_brk": true,
+    "lo_n": 217,
+    "lo_t1": 19,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1268,
+    "hi_t1": 5,
+    "lo_brk": true,
+    "lo_n": 61,
+    "lo_t1": 1,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1530,
+    "hi_t1": 1,
+    "lo_brk": true,
+    "lo_n": 217,
+    "lo_t1": 19,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1530,
+    "hi_t1": 1,
+    "lo_brk": false,
+    "lo_n": 68,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 1530,
+    "hi_t1": 1,
+    "lo_brk": true,
+    "lo_n": 61,
+    "lo_t1": 1,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 423,
+    "hi_t1": 0,
+    "lo_brk": false,
+    "lo_n": 68,
+    "lo_t1": 0,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 423,
+    "hi_t1": 0,
+    "lo_brk": true,
+    "lo_n": 110,
+    "lo_t1": 6,
+    "lo_wins": true
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 423,
+    "hi_t1": 0,
+    "lo_brk": false,
+    "lo_n": 44,
+    "lo_t1": 0,
+    "lo_wins": false
+   },
+   {
+    "date": "2026-11-30",
+    "hi_brk": false,
+    "hi_n": 989,
+    "hi_t1": 1,
+    "lo_brk": false,
+    "lo_n": 593,
+    "lo_t1": 0,
+    "lo_wins": false
+   }
+  ],
+  "turns": {
+   "1/2": [
+    {
+     "combo": [
+      "Alperen Sengun",
+      "Anthony Davis"
+     ],
+     "pop": [
+      688,
+      12,
+      159507.20000000022
+     ],
+     "rest": [
+      1391,
+      9,
+      298544.7000000003
+     ]
+    }
+   ],
+   "2/3": [
+    {
+     "anchor": "Luka Doncic",
+     "combo": [
+      "Naz Reid",
+      "Julius Randle"
+     ],
+     "pop": [
+      154,
+      0,
+      30921.200000000015
+     ],
+     "rest": [
+      1283,
+      2,
+      262407.39999999997
+     ]
+    },
+    {
+     "anchor": "Nikola Jokic",
+     "combo": [
+      "Naz Reid",
+      "Julius Randle"
+     ],
+     "pop": [
+      108,
+      0,
+      23675.699999999997
+     ],
+     "rest": [
+      1309,
+      26,
+      292357.6000000001
+     ]
+    },
+    {
+     "anchor": "Shai Gilgeous-Alexander",
+     "combo": [
+      "Darius Acuff Jr.",
+      "Zion Williamson"
+     ],
+     "pop": [
+      86,
+      2,
+      20970.3
+     ],
+     "rest": [
+      1406,
+      8,
+      299541.7999999999
+     ]
+    }
+   ]
+  }
  }
 }

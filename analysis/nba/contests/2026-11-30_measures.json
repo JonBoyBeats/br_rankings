@@ -1,0 +1,4200 @@
+{
+ "date": "2026-11-30",
+ "slate": "nba_mon_main",
+ "contests": [
+  {
+   "contest": "Monday Night Hoops",
+   "contest_id": "cc76a0e4-192c-4a19-bdf8-ebc14978d267",
+   "entries": 11304,
+   "pods": 1884,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 11304,
+    "win": 306.2,
+    "median": 216.4,
+    "top1": 275.6,
+    "top1_over_median": 59.2,
+    "top5": 257.0,
+    "top5_over_median": 40.6,
+    "top10": 248.3,
+    "top10_over_median": 31.9,
+    "top20": 237.7,
+    "top20_over_median": 21.3
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cooper Flagg",
+     "adp": 5.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 10.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 16.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 17.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 18.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 20.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyrie Irving",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 27.0,
+     "drafted": 99.4
+    },
+    {
+     "player": "Trae Young",
+     "adp": 28.3,
+     "drafted": 99.6
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 30.3,
+     "drafted": 99.3
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 30.5,
+     "drafted": 99.9
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 31.4,
+     "drafted": 99.7
+    },
+    {
+     "player": "Coby White",
+     "adp": 31.6,
+     "drafted": 97.3
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 32.3,
+     "drafted": 97.1
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 32.9,
+     "drafted": 97.5
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 33.5,
+     "drafted": 97.6
+    },
+    {
+     "player": "De'Aaron Fox",
+     "adp": 34.6,
+     "drafted": 91.5
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 67.3
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.7,
+     "drafted": 81.2
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 22.5
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.6,
+     "drafted": 31.5
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 52.5
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 35.8,
+     "drafted": 16.3
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.8,
+     "drafted": 11.5
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 35.9,
+     "drafted": 5.8
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 3.2
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 3.6
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 36.0,
+     "drafted": 5.9
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 6.2
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 36.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 36.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Luke Kornet",
+     "adp": 36.0,
+     "drafted": 2.3
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Jordan Poole",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Kyle Kuzma",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "PJ Washington",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Tari Eason",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Hugo Gonzalez",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "4c2af247",
+     "adp": null,
+     "drafted": 0.7
+    },
+    {
+     "player": "Trey Murphy III",
+     "adp": null,
+     "drafted": 0.4
+    },
+    {
+     "player": "23f4ac18",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Paul George",
+     "adp": null,
+     "drafted": 0.3
+    },
+    {
+     "player": "Cade Cunningham",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "20f4112f",
+     "adp": null,
+     "drafted": 0.4
+    },
+    {
+     "player": "02d76150",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "e4069d2d",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Victor Wembanyama",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "bc808606",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "e0985e00",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Day'Ron Sharpe",
+    "adp": 27.0,
+    "drafted": 99.4
+   },
+   "drafted_bands": {
+    "99.5+": 26,
+    "60-99.5": 9,
+    "10-60": 5,
+    "<10": 35
+   },
+   "value": {
+    "field_fpoe": 27.2,
+    "top1_fpoe": 92.3,
+    "field_breakers": 2.03,
+    "top1_breakers": 3.99
+   },
+   "pairs": [
+    {
+     "pair": "Anthony Davis + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 6.1,
+     "lift": 2.56
+    },
+    {
+     "pair": "Luka Doncic + Naz Reid",
+     "rounds": "1/2",
+     "share": 5.3,
+     "lift": 2.23
+    },
+    {
+     "pair": "Luka Doncic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 4.8,
+     "lift": 2.03
+    },
+    {
+     "pair": "Nikola Jokic + Naz Reid",
+     "rounds": "1/2",
+     "share": 4.8,
+     "lift": 2.03
+    },
+    {
+     "pair": "Luka Doncic + Brandon Miller",
+     "rounds": "1/4",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Nikola Jokic + Julius Randle",
+     "rounds": "1/2",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Anthony Davis + Walker Kessler",
+     "rounds": "1/3",
+     "share": 4.5,
+     "lift": 1.89
+    },
+    {
+     "pair": "Alperen Sengun + Walker Kessler",
+     "rounds": "2/3",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Cooper Flagg + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Luka Doncic + Kevin Durant",
+     "rounds": "1/4",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Cooper Flagg + Walker Kessler",
+     "rounds": "1/3",
+     "share": 4.1,
+     "lift": 1.71
+    },
+    {
+     "pair": "Nikola Jokic + Kevin Durant",
+     "rounds": "1/4",
+     "share": 4.1,
+     "lift": 1.7
+    },
+    {
+     "pair": "Alperen Sengun + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 4.0,
+     "lift": 1.7
+    },
+    {
+     "pair": "Cooper Flagg + Anthony Davis",
+     "rounds": "1/1",
+     "share": 4.0,
+     "lift": 1.68
+    },
+    {
+     "pair": "Nikola Jokic + Brandon Miller",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.67
+    },
+    {
+     "pair": "Amen Thompson + Trae Young",
+     "rounds": "3/5",
+     "share": 4.0,
+     "lift": 1.67
+    },
+    {
+     "pair": "Luka Doncic + Day'Ron Sharpe",
+     "rounds": "1/4",
+     "share": 3.9,
+     "lift": 1.66
+    },
+    {
+     "pair": "Julius Randle + Brandon Miller",
+     "rounds": "2/4",
+     "share": 3.9,
+     "lift": 1.65
+    },
+    {
+     "pair": "Anthony Davis + Coby White",
+     "rounds": "1/5",
+     "share": 3.9,
+     "lift": 1.69
+    },
+    {
+     "pair": "Zion Williamson + Isaiah Hartenstein",
+     "rounds": "3/5",
+     "share": 3.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Cooper Flagg + Coby White",
+     "rounds": "1/5",
+     "share": 3.9,
+     "lift": 1.68
+    },
+    {
+     "pair": "Cooper Flagg + Tyler Herro",
+     "rounds": "1/3",
+     "share": 3.9,
+     "lift": 1.63
+    },
+    {
+     "pair": "Julius Randle + Day'Ron Sharpe",
+     "rounds": "2/4",
+     "share": 3.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Naz Reid + Brandon Miller",
+     "rounds": "2/4",
+     "share": 3.8,
+     "lift": 1.6
+    }
+   ],
+   "cores": [
+    {
+     "core": "Luka Doncic + Naz Reid + Julius Randle",
+     "share": 1.4
+    },
+    {
+     "core": "Alperen Sengun + Walker Kessler + Anthony Davis",
+     "share": 1.1
+    },
+    {
+     "core": "Alperen Sengun + Anthony Davis + Austin Reaves",
+     "share": 1.1
+    },
+    {
+     "core": "Alperen Sengun + Tyler Herro + Anthony Davis",
+     "share": 1.0
+    },
+    {
+     "core": "Nikola Jokic + Naz Reid + Julius Randle",
+     "share": 0.9
+    },
+    {
+     "core": "Tyler Herro + Cooper Flagg + Anthony Davis",
+     "share": 0.8
+    },
+    {
+     "core": "Amen Thompson + Alperen Sengun + Anthony Davis",
+     "share": 0.8
+    },
+    {
+     "core": "Cooper Flagg + Anthony Davis + Austin Reaves",
+     "share": 0.7
+    },
+    {
+     "core": "Luka Doncic + Amen Thompson + Naz Reid",
+     "share": 0.7
+    },
+    {
+     "core": "Amen Thompson + Cooper Flagg + Anthony Davis",
+     "share": 0.7
+    },
+    {
+     "core": "Amen Thompson + Darius Acuff Jr. + Shai Gilgeous-Alexander",
+     "share": 0.7
+    },
+    {
+     "core": "Alperen Sengun + Walker Kessler + Cooper Flagg",
+     "share": 0.6
+    },
+    {
+     "core": "Darius Acuff Jr. + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 0.6
+    },
+    {
+     "core": "Jayson Tatum + Amen Thompson + Domantas Sabonis",
+     "share": 0.6
+    },
+    {
+     "core": "Alperen Sengun + Tyler Herro + Cooper Flagg",
+     "share": 0.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (6) + Alperen Sengun (7)",
+      "share": 6.1,
+      "lift": 2.56,
+      "top1": 12,
+      "avg_points": 231.8
+     },
+     {
+      "pair": "Cooper Flagg (5) + Alperen Sengun (7)",
+      "share": 4.1,
+      "lift": 1.74,
+      "top1": 2,
+      "avg_points": 224.1
+     },
+     {
+      "pair": "Cooper Flagg (5) + Anthony Davis (6)",
+      "share": 4.0,
+      "lift": 1.68,
+      "top1": 7,
+      "avg_points": 225.7
+     },
+     {
+      "pair": "Cooper Flagg (5) + Domantas Sabonis (8)",
+      "share": 2.7,
+      "lift": 1.13,
+      "top1": 0,
+      "avg_points": 191.6
+     },
+     {
+      "pair": "Anthony Davis (6) + Domantas Sabonis (8)",
+      "share": 1.1,
+      "lift": 0.48,
+      "top1": 0,
+      "avg_points": 200.2
+     },
+     {
+      "pair": "Alperen Sengun (7) + Domantas Sabonis (8)",
+      "share": 0.3,
+      "lift": 0.14,
+      "top1": 0,
+      "avg_points": 197.5
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 1884,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 8.2,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 200.8
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Ausar Thompson (17)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 196.5
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Amen Thompson (13)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 196.8
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Amen Thompson (13)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 199.2
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 3.3,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 187.1
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Zion Williamson (18)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 224.6
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Stephon Castle (10)",
+        "of_anchor": 3.0,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 210.9
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 3.0,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 227.0
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 1884,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 5.7,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 219.2
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Ausar Thompson (17)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 215.8
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 2,
+        "avg_points": 235.1
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 208.7
+       },
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (17) + Zion Williamson (18)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 2,
+        "avg_points": 235.0
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Amen Thompson (13)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 219.5
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Tyler Herro (15)",
+        "of_anchor": 3.0,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 223.1
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Amen Thompson (13)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 214.5
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 1884,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Zion Williamson (18)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 2,
+        "avg_points": 243.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 216.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Austin Reaves (14)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 182.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Amen Thompson (13)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 226.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Austin Reaves (14)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 216.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Walker Kessler (16)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 188.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Walker Kessler (16)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 224.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Julius Randle (11)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 222.6
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 20,
+    "share4_median": 0.6,
+    "share4_max": 1.5,
+    "teams_with_dupes": 2,
+    "repeats_of_mine": 2,
+    "top_pairs": [
+     [
+      "Saddiq Bey + Brandon Miller",
+      6
+     ],
+     [
+      "Brandon Miller + Naz Reid",
+      6
+     ],
+     [
+      "Kevin Durant + De'Aaron Fox",
+      5
+     ],
+     [
+      "Saddiq Bey + Isaiah Hartenstein",
+      5
+     ],
+     [
+      "Saddiq Bey + Naz Reid",
+      5
+     ]
+    ],
+    "top_cores": [
+     [
+      "Nikola Jokic + Naz Reid + Austin Reaves",
+      3
+     ],
+     [
+      "Amen Thompson + Darius Acuff Jr. + Shai Gilgeous-Alexander",
+      2
+     ],
+     [
+      "Luka Doncic + Amen Thompson + Naz Reid",
+      2
+     ],
+     [
+      "Luka Doncic + Naz Reid + Julius Randle",
+      2
+     ],
+     [
+      "Cooper Flagg + Domantas Sabonis + Austin Reaves",
+      1
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 11121,
+    "am_share": 30.0,
+    "by_hour_pt": {
+     "03": 436,
+     "06": 239,
+     "07": 221,
+     "08": 364,
+     "09": 507,
+     "10": 680,
+     "11": 893,
+     "12": 961,
+     "13": 1017,
+     "14": 1642,
+     "15": 2661,
+     "16": 1,
+     "18": 66,
+     "19": 445,
+     "23": 988
+    }
+   },
+   "mine": {
+    "teams": 20,
+    "median_pct": 78.2,
+    "tail1": 0.0,
+    "tail5": 0.0,
+    "tail10": 0.0,
+    "tail20": 0.0,
+    "payout": 0.0,
+    "am_teams": 0,
+    "am_tail10": null,
+    "pm_teams": 20,
+    "pm_tail10": 0.0
+   },
+   "my_teams": [
+    {
+     "place": 9810,
+     "points": 186.4,
+     "payout": 0.0,
+     "draft_id": "00c2989e-25f0-4b5a-beb2-17ed0a09ba29",
+     "picks": [
+      "aa6e0b60-ecef-4c2c-bd18-aef879830742",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "ee47b47b-7710-4165-9d26-3de064277ad5"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 5589,
+     "points": 216.8,
+     "payout": 0.0,
+     "draft_id": "017bbd70-ad66-4422-8189-9f90793d5826",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "4d183b00-1656-438f-a9ee-4726e702b560",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "ee47b47b-7710-4165-9d26-3de064277ad5",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 9371,
+     "points": 190.8,
+     "payout": 0.0,
+     "draft_id": "292cce43-0173-47de-a1be-f1f4e76d3cac",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 3232,
+     "points": 230.6,
+     "payout": 0.0,
+     "draft_id": "29a064e8-21e6-4565-af3a-6c0301ee0a1f",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "ee47b47b-7710-4165-9d26-3de064277ad5"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 7888,
+     "points": 202.4,
+     "payout": 0.0,
+     "draft_id": "3b14b5f8-8e90-4b91-93d9-8c3b67606fd9",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 9799,
+     "points": 186.5,
+     "payout": 0.0,
+     "draft_id": "3fb29121-4f72-4287-b81f-f99de916e916",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "035ea519-23f8-4d07-80ab-75a3af09ef14",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 10516,
+     "points": 177.0,
+     "payout": 0.0,
+     "draft_id": "5bf4329a-a5db-40f3-bee2-608930c6c413",
+     "picks": [
+      "aa6e0b60-ecef-4c2c-bd18-aef879830742",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "ee47b47b-7710-4165-9d26-3de064277ad5"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 3280,
+     "points": 230.3,
+     "payout": 0.0,
+     "draft_id": "60fbecfc-a961-42b8-8f9f-354198f8720c",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 9925,
+     "points": 185.1,
+     "payout": 0.0,
+     "draft_id": "6247afb1-f55d-48cb-980a-1a1cbac087e4",
+     "picks": [
+      "aa6e0b60-ecef-4c2c-bd18-aef879830742",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "7671dd78-6f07-4986-9218-98940c34e88b",
+      "ffb41f79-798e-4e36-a3f9-07af6c6f7a61",
+      "ee47b47b-7710-4165-9d26-3de064277ad5"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 7724,
+     "points": 203.4,
+     "payout": 0.0,
+     "draft_id": "75129627-c27c-43c2-949c-61a35282c3e2",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "c311d754-8979-4374-a4af-af325e7b074a",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 9004,
+     "points": 194.0,
+     "payout": 0.0,
+     "draft_id": "784a3447-d445-4a90-8e74-5d4d4906dd55",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "b56f125f-5890-4fcb-85a7-b023645fb1be",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 10585,
+     "points": 175.8,
+     "payout": 0.0,
+     "draft_id": "7cc31127-e70b-4a92-a6b6-b5b24ae255d1",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "9d687651-e23a-4817-91f5-148a95f4eaf9"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 7485,
+     "points": 205.0,
+     "payout": 0.0,
+     "draft_id": "875894b3-7edc-4ac4-b599-f7addf8afcbf",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "b56f125f-5890-4fcb-85a7-b023645fb1be",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "035ea519-23f8-4d07-80ab-75a3af09ef14",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 9318,
+     "points": 191.2,
+     "payout": 0.0,
+     "draft_id": "95d23067-c12c-4a88-a876-3c6ec3eaa612",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 6688,
+     "points": 210.1,
+     "payout": 0.0,
+     "draft_id": "98831dba-1a75-4de4-9f2f-413af0ae1df1",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "4d183b00-1656-438f-a9ee-4726e702b560",
+      "7671dd78-6f07-4986-9218-98940c34e88b",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 10596,
+     "points": 175.7,
+     "payout": 0.0,
+     "draft_id": "a17faab7-ccbd-46f2-9470-b6d087c59ea9",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "33847d7f-1e1c-4dee-b08e-9809194e36e8",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 3619,
+     "points": 228.2,
+     "payout": 0.0,
+     "draft_id": "c3e1b037-9cac-4ba7-96a2-32d8405e57b3",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "4d183b00-1656-438f-a9ee-4726e702b560",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "ee47b47b-7710-4165-9d26-3de064277ad5",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 7888,
+     "points": 202.4,
+     "payout": 0.0,
+     "draft_id": "cb0c533e-bc57-4d63-8dff-0a220aee337f",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "794f5b4a-fc6c-4f3e-b386-246945335358",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "260d44ae-39e2-43f9-944a-b7af711566e7"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 5803,
+     "points": 215.5,
+     "payout": 0.0,
+     "draft_id": "e662a149-2ae9-4f02-bdd6-fb8b63a81627",
+     "picks": [
+      "aa6e0b60-ecef-4c2c-bd18-aef879830742",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "c311d754-8979-4374-a4af-af325e7b074a",
+      "7671dd78-6f07-4986-9218-98940c34e88b",
+      "ee47b47b-7710-4165-9d26-3de064277ad5",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    },
+    {
+     "place": 8842,
+     "points": 195.3,
+     "payout": 0.0,
+     "draft_id": "f4d953f6-6df4-4a5a-9b25-afc46da6a1ec",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "b220d07d-7cfc-4825-bcdc-2c3829a4c76d",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "a15f3504-1ee9-4634-874d-fd95ad1f9dcd",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "d81bde0d-6f87-46b6-a6c3-9fb0eb352c67"
+     ],
+     "drafted_at": "2026-11-30T23:22:48+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "c1a9ed9f-e29a-40d4-9b61-02a031a79295",
+   "entries": 3012,
+   "pods": 502,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 3012,
+    "win": 304.6,
+    "median": 216.2,
+    "top1": 275.6,
+    "top1_over_median": 59.4,
+    "top5": 255.4,
+    "top5_over_median": 39.2,
+    "top10": 247.9,
+    "top10_over_median": 31.7,
+    "top20": 237.3,
+    "top20_over_median": 21.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cooper Flagg",
+     "adp": 5.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 10.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 16.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 17.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 18.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 20.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyrie Irving",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 27.0,
+     "drafted": 99.8
+    },
+    {
+     "player": "Trae Young",
+     "adp": 28.3,
+     "drafted": 99.8
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 30.3,
+     "drafted": 99.6
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 30.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 31.4,
+     "drafted": 98.8
+    },
+    {
+     "player": "Coby White",
+     "adp": 31.6,
+     "drafted": 97.2
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 32.3,
+     "drafted": 98.2
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 32.9,
+     "drafted": 97.2
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 33.5,
+     "drafted": 96.8
+    },
+    {
+     "player": "De'Aaron Fox",
+     "adp": 34.6,
+     "drafted": 90.2
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 77.7
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.7,
+     "drafted": 82.5
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 46.6
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 32.5
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.6,
+     "drafted": 20.7
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.8,
+     "drafted": 11.2
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 35.8,
+     "drafted": 13.1
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 3.2
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 35.9,
+     "drafted": 8.0
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 4.6
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 36.0,
+     "drafted": 3.2
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 36.0,
+     "drafted": 6.4
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 36.0,
+     "drafted": 2.2
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 3.0
+    },
+    {
+     "player": "Grayson Allen",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Harrison Barnes",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "John Collins",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Luke Kornet",
+     "adp": 36.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tari Eason",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Egor Demin",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Danny Wolf",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "20f4112f",
+     "adp": null,
+     "drafted": 0.6
+    },
+    {
+     "player": "Cade Cunningham",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "6e58e0ae",
+     "adp": null,
+     "drafted": 0.4
+    },
+    {
+     "player": "23f4ac18",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Trey Murphy III",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Victor Wembanyama",
+     "adp": null,
+     "drafted": 0.4
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Daniss Jenkins",
+    "adp": 31.4,
+    "drafted": 98.8
+   },
+   "drafted_bands": {
+    "99.5+": 27,
+    "60-99.5": 8,
+    "10-60": 5,
+    "<10": 26
+   },
+   "value": {
+    "field_fpoe": 27.4,
+    "top1_fpoe": 95.3,
+    "field_breakers": 2.04,
+    "top1_breakers": 4.16
+   },
+   "pairs": [
+    {
+     "pair": "Anthony Davis + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 5.9,
+     "lift": 2.5
+    },
+    {
+     "pair": "Luka Doncic + Naz Reid",
+     "rounds": "1/2",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Luka Doncic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Nikola Jokic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Cooper Flagg + Walker Kessler",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Nikola Jokic + Kevin Durant",
+     "rounds": "1/4",
+     "share": 4.6,
+     "lift": 1.92
+    },
+    {
+     "pair": "Alperen Sengun + Walker Kessler",
+     "rounds": "2/3",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Cooper Flagg + Anthony Davis",
+     "rounds": "1/1",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 4.4,
+     "lift": 1.84
+    },
+    {
+     "pair": "Luka Doncic + Kevin Durant",
+     "rounds": "1/4",
+     "share": 4.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Luka Doncic + Brandon Miller",
+     "rounds": "1/4",
+     "share": 4.2,
+     "lift": 1.77
+    },
+    {
+     "pair": "Anthony Davis + AJ Dybantsa",
+     "rounds": "1/4",
+     "share": 4.2,
+     "lift": 1.74
+    },
+    {
+     "pair": "Nikola Jokic + Naz Reid",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.72
+    },
+    {
+     "pair": "Anthony Davis + Tyler Herro",
+     "rounds": "1/3",
+     "share": 4.0,
+     "lift": 1.67
+    },
+    {
+     "pair": "Cooper Flagg + Coby White",
+     "rounds": "1/5",
+     "share": 4.0,
+     "lift": 1.71
+    },
+    {
+     "pair": "Alperen Sengun + Michael Porter Jr.",
+     "rounds": "2/5",
+     "share": 4.0,
+     "lift": 1.69
+    },
+    {
+     "pair": "Anthony Davis + Walker Kessler",
+     "rounds": "1/3",
+     "share": 3.9,
+     "lift": 1.63
+    },
+    {
+     "pair": "Stephon Castle + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 3.9,
+     "lift": 1.62
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Kyrie Irving",
+     "rounds": "1/4",
+     "share": 3.9,
+     "lift": 1.62
+    },
+    {
+     "pair": "Stephon Castle + De'Aaron Fox",
+     "rounds": "2/6",
+     "share": 3.9,
+     "lift": 1.79
+    },
+    {
+     "pair": "Julius Randle + Kevin Durant",
+     "rounds": "2/4",
+     "share": 3.8,
+     "lift": 1.6
+    },
+    {
+     "pair": "Naz Reid + Kevin Durant",
+     "rounds": "2/4",
+     "share": 3.8,
+     "lift": 1.59
+    },
+    {
+     "pair": "Julius Randle + Brandon Miller",
+     "rounds": "2/4",
+     "share": 3.7,
+     "lift": 1.56
+    },
+    {
+     "pair": "Jayson Tatum + Jeremiah Fears",
+     "rounds": "1/4",
+     "share": 3.7,
+     "lift": 1.56
+    },
+    {
+     "pair": "Stephon Castle + Ajay Mitchell",
+     "rounds": "2/6",
+     "share": 3.7,
+     "lift": 1.6
+    }
+   ],
+   "cores": [
+    {
+     "core": "Luka Doncic + Naz Reid + Julius Randle",
+     "share": 1.5
+    },
+    {
+     "core": "Alperen Sengun + Walker Kessler + Anthony Davis",
+     "share": 1.1
+    },
+    {
+     "core": "Alperen Sengun + Anthony Davis + Austin Reaves",
+     "share": 1.0
+    },
+    {
+     "core": "Alperen Sengun + AJ Dybantsa + Anthony Davis",
+     "share": 0.9
+    },
+    {
+     "core": "Amen Thompson + Shai Gilgeous-Alexander + Domantas Sabonis",
+     "share": 0.9
+    },
+    {
+     "core": "Nikola Jokic + Julius Randle + Austin Reaves",
+     "share": 0.9
+    },
+    {
+     "core": "Nikola Jokic + Naz Reid + Julius Randle",
+     "share": 0.9
+    },
+    {
+     "core": "Alperen Sengun + Tyler Herro + Anthony Davis",
+     "share": 0.8
+    },
+    {
+     "core": "Tyler Herro + Cooper Flagg + Anthony Davis",
+     "share": 0.8
+    },
+    {
+     "core": "Jayson Tatum + Amen Thompson + Domantas Sabonis",
+     "share": 0.7
+    },
+    {
+     "core": "Luka Doncic + Amen Thompson + Naz Reid",
+     "share": 0.7
+    },
+    {
+     "core": "Amen Thompson + Darius Acuff Jr. + Shai Gilgeous-Alexander",
+     "share": 0.7
+    },
+    {
+     "core": "Walker Kessler + Cooper Flagg + Anthony Davis",
+     "share": 0.7
+    },
+    {
+     "core": "Nikola Jokic + Julius Randle + Domantas Sabonis",
+     "share": 0.7
+    },
+    {
+     "core": "Amen Thompson + Alperen Sengun + Anthony Davis",
+     "share": 0.7
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (6) + Alperen Sengun (7)",
+      "share": 5.9,
+      "lift": 2.5,
+      "top1": 5,
+      "avg_points": 231.8
+     },
+     {
+      "pair": "Cooper Flagg (5) + Anthony Davis (6)",
+      "share": 4.5,
+      "lift": 1.88,
+      "top1": 2,
+      "avg_points": 224.6
+     },
+     {
+      "pair": "Cooper Flagg (5) + Alperen Sengun (7)",
+      "share": 3.6,
+      "lift": 1.51,
+      "top1": 1,
+      "avg_points": 223.2
+     },
+     {
+      "pair": "Cooper Flagg (5) + Domantas Sabonis (8)",
+      "share": 2.6,
+      "lift": 1.07,
+      "top1": 0,
+      "avg_points": 195.3
+     },
+     {
+      "pair": "Anthony Davis (6) + Domantas Sabonis (8)",
+      "share": 1.0,
+      "lift": 0.42,
+      "top1": 0,
+      "avg_points": 200.4
+     },
+     {
+      "pair": "Alperen Sengun (7) + Domantas Sabonis (8)",
+      "share": 0.4,
+      "lift": 0.17,
+      "top1": 0,
+      "avg_points": 207.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 9.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 199.4
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Amen Thompson (13)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 195.4
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Ausar Thompson (17)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 193.3
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Julius Randle (11)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 188.9
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Zion Williamson (18)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 211.4
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Zion Williamson (18)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 219.9
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Tyler Herro (15)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 197.6
+       },
+       {
+        "combo": "Luka Doncic + Darius Acuff Jr. (9) + Stephon Castle (10)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 2,
+        "avg_points": 245.4
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 214.2
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 5.2,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 215.8
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (8) + Julius Randle (11)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 208.7
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (8) + Zion Williamson (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 229.3
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 233.9
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Ausar Thompson (17)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 217.0
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 229.5
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (8) + Tyler Herro (15)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 209.6
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Amen Thompson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 193.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Walker Kessler (16)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 197.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Tyler Herro (15)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 231.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Amen Thompson (13)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 214.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Amen Thompson (13) + Walker Kessler (16)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 210.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Austin Reaves (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 183.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Zion Williamson (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 241.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Walker Kessler (16)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 221.0
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 2945,
+    "am_share": 33.4,
+    "by_hour_pt": {
+     "03": 152,
+     "06": 87,
+     "07": 85,
+     "08": 104,
+     "09": 127,
+     "10": 162,
+     "11": 268,
+     "12": 293,
+     "13": 282,
+     "14": 652,
+     "15": 285,
+     "18": 10,
+     "19": 167,
+     "23": 271
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "ea5ff338-4d53-4780-b0a6-4e0997d065e9",
+   "entries": 444,
+   "pods": 74,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 444,
+    "win": 289.1,
+    "median": 216.8,
+    "top1": 274.0,
+    "top1_over_median": 57.2,
+    "top5": 258.5,
+    "top5_over_median": 41.7,
+    "top10": 246.8,
+    "top10_over_median": 30.0,
+    "top20": 235.9,
+    "top20_over_median": 19.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cooper Flagg",
+     "adp": 5.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 10.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 16.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 17.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 18.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 20.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyrie Irving",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 27.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 30.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 30.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 31.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 31.6,
+     "drafted": 98.6
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 32.3,
+     "drafted": 95.9
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 32.9,
+     "drafted": 95.9
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 33.5,
+     "drafted": 97.3
+    },
+    {
+     "player": "De'Aaron Fox",
+     "adp": 34.6,
+     "drafted": 93.2
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 74.3
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.7,
+     "drafted": 75.7
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 29.7
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.6,
+     "drafted": 24.3
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 52.7
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 35.8,
+     "drafted": 13.5
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.8,
+     "drafted": 8.1
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 35.9,
+     "drafted": 12.2
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 6.8
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 2.7
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 4.1
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 36.0,
+     "drafted": 5.4
+    },
+    {
+     "player": "Fred VanVleet",
+     "adp": 36.0,
+     "drafted": 2.7
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 36.0,
+     "drafted": 2.7
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Luke Kornet",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 36.0,
+     "drafted": 1.4
+    }
+   ],
+   "first_below_100": {
+    "player": "Coby White",
+    "adp": 31.6,
+    "drafted": 98.6
+   },
+   "drafted_bands": {
+    "99.5+": 28,
+    "60-99.5": 7,
+    "10-60": 5,
+    "<10": 10
+   },
+   "value": {
+    "field_fpoe": 27.2,
+    "top1_fpoe": 83.2,
+    "field_breakers": 2.02,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Naz Reid",
+     "rounds": "1/2",
+     "share": 6.8,
+     "lift": 2.84
+    },
+    {
+     "pair": "Nikola Jokic + Brandon Miller",
+     "rounds": "1/4",
+     "share": 5.9,
+     "lift": 2.46
+    },
+    {
+     "pair": "Jayson Tatum + Kyrie Irving",
+     "rounds": "1/4",
+     "share": 5.9,
+     "lift": 2.46
+    },
+    {
+     "pair": "Stephon Castle + De'Aaron Fox",
+     "rounds": "2/6",
+     "share": 5.6,
+     "lift": 2.54
+    },
+    {
+     "pair": "Zion Williamson + Isaiah Hartenstein",
+     "rounds": "3/5",
+     "share": 5.6,
+     "lift": 2.36
+    },
+    {
+     "pair": "Anthony Davis + Walker Kessler",
+     "rounds": "1/3",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Cooper Flagg + Anthony Davis",
+     "rounds": "1/1",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Alperen Sengun + Michael Porter Jr.",
+     "rounds": "2/5",
+     "share": 5.2,
+     "lift": 2.27
+    },
+    {
+     "pair": "Luka Doncic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Luka Doncic + Brandon Miller",
+     "rounds": "1/4",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Alperen Sengun + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Julius Randle + Day'Ron Sharpe",
+     "rounds": "2/4",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Naz Reid + Kevin Durant",
+     "rounds": "2/4",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Cooper Flagg + Austin Reaves",
+     "rounds": "1/3",
+     "share": 5.0,
+     "lift": 2.08
+    },
+    {
+     "pair": "Cooper Flagg + Tyler Herro",
+     "rounds": "1/3",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Naz Reid + Brandon Miller",
+     "rounds": "2/4",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Luka Doncic + Ausar Thompson",
+     "rounds": "1/3",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Domantas Sabonis + Coby White",
+     "rounds": "2/5",
+     "share": 4.7,
+     "lift": 2.01
+    },
+    {
+     "pair": "Jayson Tatum + Jeremiah Fears",
+     "rounds": "1/4",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Tyler Herro + Day'Ron Sharpe",
+     "rounds": "3/4",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Anthony Davis + Tyler Herro",
+     "rounds": "1/3",
+     "share": 4.5,
+     "lift": 1.89
+    },
+    {
+     "pair": "AJ Dybantsa + Coby White",
+     "rounds": "4/5",
+     "share": 4.5,
+     "lift": 1.92
+    },
+    {
+     "pair": "AJ Dybantsa + Day'Ron Sharpe",
+     "rounds": "4/4",
+     "share": 4.5,
+     "lift": 1.89
+    },
+    {
+     "pair": "Darius Acuff Jr. + Ausar Thompson",
+     "rounds": "2/3",
+     "share": 4.5,
+     "lift": 1.89
+    }
+   ],
+   "cores": [
+    {
+     "core": "Nikola Jokic + Naz Reid + Zion Williamson",
+     "share": 1.6
+    },
+    {
+     "core": "Alperen Sengun + Tyler Herro + Anthony Davis",
+     "share": 1.6
+    },
+    {
+     "core": "Luka Doncic + Tyler Herro + Julius Randle",
+     "share": 1.4
+    },
+    {
+     "core": "Tyler Herro + Cooper Flagg + Anthony Davis",
+     "share": 1.1
+    },
+    {
+     "core": "Nikola Jokic + Tyler Herro + Julius Randle",
+     "share": 1.1
+    },
+    {
+     "core": "Cooper Flagg + Anthony Davis + Austin Reaves",
+     "share": 1.1
+    },
+    {
+     "core": "Amen Thompson + Alperen Sengun + Cooper Flagg",
+     "share": 1.1
+    },
+    {
+     "core": "Darius Acuff Jr. + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.1
+    },
+    {
+     "core": "Darius Acuff Jr. + Walker Kessler + Shai Gilgeous-Alexander",
+     "share": 0.9
+    },
+    {
+     "core": "Shai Gilgeous-Alexander + Domantas Sabonis + Austin Reaves",
+     "share": 0.9
+    },
+    {
+     "core": "Nikola Jokic + Naz Reid + Julius Randle",
+     "share": 0.9
+    },
+    {
+     "core": "Zion Williamson + Shai Gilgeous-Alexander + Domantas Sabonis",
+     "share": 0.9
+    },
+    {
+     "core": "Amen Thompson + Cooper Flagg + Anthony Davis",
+     "share": 0.9
+    },
+    {
+     "core": "Jayson Tatum + Amen Thompson + Darius Acuff Jr.",
+     "share": 0.9
+    },
+    {
+     "core": "Walker Kessler + Anthony Davis + Domantas Sabonis",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Cooper Flagg (5) + Anthony Davis (6)",
+      "share": 5.2,
+      "lift": 2.18,
+      "top1": 0,
+      "avg_points": 219.6
+     },
+     {
+      "pair": "Anthony Davis (6) + Alperen Sengun (7)",
+      "share": 3.8,
+      "lift": 1.61,
+      "top1": 1,
+      "avg_points": 230.5
+     },
+     {
+      "pair": "Cooper Flagg (5) + Alperen Sengun (7)",
+      "share": 3.8,
+      "lift": 1.61,
+      "top1": 0,
+      "avg_points": 221.9
+     },
+     {
+      "pair": "Anthony Davis (6) + Domantas Sabonis (8)",
+      "share": 2.0,
+      "lift": 0.85,
+      "top1": 0,
+      "avg_points": 210.5
+     },
+     {
+      "pair": "Cooper Flagg (5) + Domantas Sabonis (8)",
+      "share": 1.8,
+      "lift": 0.76,
+      "top1": 0,
+      "avg_points": 184.3
+     },
+     {
+      "pair": "Alperen Sengun (7) + Domantas Sabonis (8)",
+      "share": 0.7,
+      "lift": 0.28,
+      "top1": 0,
+      "avg_points": 189.5
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 74,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Tyler Herro (15)",
+        "of_anchor": 9.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 203.3
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Ausar Thompson (17)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 193.0
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Ausar Thompson (17)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 200.8
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 186.9
+       },
+       {
+        "combo": "Luka Doncic + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 215.3
+       },
+       {
+        "combo": "Luka Doncic + Amen Thompson (13) + Ausar Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 191.4
+       },
+       {
+        "combo": "Luka Doncic + Ausar Thompson (17) + Zion Williamson (18)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 201.0
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (14) + Ausar Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 176.1
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 74,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 12.2,
+        "share": 2.0,
+        "top1": 2,
+        "avg_points": 241.8
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Tyler Herro (15)",
+        "of_anchor": 8.1,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 219.0
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 1,
+        "avg_points": 243.6
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 229.0
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Ausar Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 216.5
+       },
+       {
+        "combo": "Nikola Jokic + Darius Acuff Jr. (9) + Naz Reid (12)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 240.8
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 210.3
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Amen Thompson (13)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 213.4
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 74,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Zion Williamson (18)",
+        "of_anchor": 8.1,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 210.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Walker Kessler (16)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 220.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Julius Randle (11)",
+        "of_anchor": 6.8,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 218.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Austin Reaves (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 210.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Austin Reaves (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 216.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Amen Thompson (13)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 218.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Alperen Sengun (7) + Walker Kessler (16)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 229.3
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 424,
+    "am_share": 24.8,
+    "by_hour_pt": {
+     "03": 16,
+     "06": 7,
+     "07": 11,
+     "08": 8,
+     "09": 16,
+     "10": 35,
+     "11": 12,
+     "12": 28,
+     "13": 30,
+     "14": 43,
+     "15": 173,
+     "16": 6,
+     "18": 11,
+     "19": 15,
+     "23": 13
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "5f43b637-cac4-42ea-8f8a-cd30098b5e7d",
+   "entries": 216,
+   "pods": 36,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 216,
+    "win": 290.4,
+    "median": 216.6,
+    "top1": 263.8,
+    "top1_over_median": 47.2,
+    "top5": 254.5,
+    "top5_over_median": 37.9,
+    "top10": 245.9,
+    "top10_over_median": 29.3,
+    "top20": 235.5,
+    "top20_over_median": 18.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cooper Flagg",
+     "adp": 5.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 10.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 16.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 17.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 18.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 20.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyrie Irving",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 27.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 30.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 30.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 31.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 31.6,
+     "drafted": 94.4
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 32.3,
+     "drafted": 94.4
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 32.9,
+     "drafted": 94.4
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 33.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "De'Aaron Fox",
+     "adp": 34.6,
+     "drafted": 86.1
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 66.7
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.7,
+     "drafted": 88.9
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 52.8
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 35.6,
+     "drafted": 22.2
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 19.4
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.8,
+     "drafted": 13.9
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 35.8,
+     "drafted": 19.4
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 35.9,
+     "drafted": 13.9
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 36.0,
+     "drafted": 5.6
+    },
+    {
+     "player": "Luke Kornet",
+     "adp": 36.0,
+     "drafted": 16.7
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "20f4112f",
+     "adp": null,
+     "drafted": 2.8
+    }
+   ],
+   "first_below_100": {
+    "player": "Coby White",
+    "adp": 31.6,
+    "drafted": 94.4
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 6,
+    "10-60": 7,
+    "<10": 4
+   },
+   "value": {
+    "field_fpoe": 27.0,
+    "top1_fpoe": 71.0,
+    "field_breakers": 2.04,
+    "top1_breakers": 4.33
+   },
+   "pairs": [
+    {
+     "pair": "Luka Doncic + Zion Williamson",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Anthony Davis + Tyler Herro",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Jayson Tatum + Walker Kessler",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Nikola Jokic + Naz Reid",
+     "rounds": "1/2",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Nikola Jokic + Kel'el Ware",
+     "rounds": "1/6",
+     "share": 6.0,
+     "lift": 2.68
+    },
+    {
+     "pair": "Alperen Sengun + Walker Kessler",
+     "rounds": "2/3",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Cooper Flagg + Coby White",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.47
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Luka Doncic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Jeremiah Fears + Daniss Jenkins",
+     "rounds": "4/5",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Darius Acuff Jr. + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Cooper Flagg + Kyrie Irving",
+     "rounds": "1/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Nikola Jokic + Julius Randle",
+     "rounds": "1/2",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Amen Thompson + Day'Ron Sharpe",
+     "rounds": "3/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Anthony Davis + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Julius Randle + Brandon Miller",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Amen Thompson",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Cooper Flagg + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Cooper Flagg + Tyler Herro",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Tyler Herro + Coby White",
+     "rounds": "3/5",
+     "share": 4.6,
+     "lift": 2.06
+    },
+    {
+     "pair": "Luka Doncic + Ajay Mitchell",
+     "rounds": "1/6",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Walker Kessler + Michael Porter Jr.",
+     "rounds": "3/5",
+     "share": 4.6,
+     "lift": 2.06
+    },
+    {
+     "pair": "Cooper Flagg + Walker Kessler",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Anthony Davis + Walker Kessler",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    }
+   ],
+   "cores": [
+    {
+     "core": "Tyler Herro + Cooper Flagg + Anthony Davis",
+     "share": 2.3
+    },
+    {
+     "core": "Nikola Jokic + Naz Reid + Julius Randle",
+     "share": 1.9
+    },
+    {
+     "core": "Darius Acuff Jr. + Julius Randle + Shai Gilgeous-Alexander",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + Walker Kessler + Stephon Castle",
+     "share": 1.4
+    },
+    {
+     "core": "Darius Acuff Jr. + Shai Gilgeous-Alexander + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Luka Doncic + Julius Randle + Zion Williamson",
+     "share": 1.4
+    },
+    {
+     "core": "Luka Doncic + Naz Reid + Julius Randle",
+     "share": 1.4
+    },
+    {
+     "core": "Jayson Tatum + Alperen Sengun + Walker Kessler",
+     "share": 1.4
+    },
+    {
+     "core": "Alperen Sengun + Anthony Davis + Austin Reaves",
+     "share": 1.4
+    },
+    {
+     "core": "Walker Kessler + Cooper Flagg + Anthony Davis",
+     "share": 0.9
+    },
+    {
+     "core": "Tyler Herro + Shai Gilgeous-Alexander + Domantas Sabonis",
+     "share": 0.9
+    },
+    {
+     "core": "Jayson Tatum + Alperen Sengun + Austin Reaves",
+     "share": 0.9
+    },
+    {
+     "core": "Kevin Durant + Naz Reid + Stephon Castle",
+     "share": 0.9
+    },
+    {
+     "core": "Alperen Sengun + Anthony Davis + Zion Williamson",
+     "share": 0.9
+    },
+    {
+     "core": "Jayson Tatum + Darius Acuff Jr. + Ausar Thompson",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (6) + Alperen Sengun (7)",
+      "share": 5.1,
+      "lift": 2.14,
+      "top1": 0,
+      "avg_points": 236.5
+     },
+     {
+      "pair": "Cooper Flagg (5) + Alperen Sengun (7)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 0,
+      "avg_points": 219.1
+     },
+     {
+      "pair": "Cooper Flagg (5) + Anthony Davis (6)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 0,
+      "avg_points": 223.8
+     },
+     {
+      "pair": "Cooper Flagg (5) + Domantas Sabonis (8)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 173.1
+     },
+     {
+      "pair": "Anthony Davis (6) + Domantas Sabonis (8)",
+      "share": 0.9,
+      "lift": 0.39,
+      "top1": 0,
+      "avg_points": 200.6
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Zion Williamson (18)",
+        "of_anchor": 13.9,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 232.0
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 186.7
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Zion Williamson (18)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 220.2
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 199.1
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Amen Thompson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 200.9
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (8) + Austin Reaves (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 192.2
+       },
+       {
+        "combo": "Luka Doncic + Amen Thompson (13) + Austin Reaves (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 173.9
+       },
+       {
+        "combo": "Luka Doncic + Tyler Herro (15) + Zion Williamson (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 220.9
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 214.2
+       },
+       {
+        "combo": "Nikola Jokic + Julius Randle (11) + Austin Reaves (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 187.6
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Austin Reaves (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 199.9
+       },
+       {
+        "combo": "Nikola Jokic + Austin Reaves (14) + Tyler Herro (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 250.6
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Ausar Thompson (17)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 203.2
+       },
+       {
+        "combo": "Nikola Jokic + Naz Reid (12) + Zion Williamson (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 235.8
+       },
+       {
+        "combo": "Nikola Jokic + Stephon Castle (10) + Walker Kessler (16)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 236.7
+       },
+       {
+        "combo": "Nikola Jokic + Amen Thompson (13) + Walker Kessler (16)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 234.3
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Julius Randle (11)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 234.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Ausar Thompson (17)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 209.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Amen Thompson (13)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 242.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Tyler Herro (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 187.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Amen Thompson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 195.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Tyler Herro (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 232.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Amen Thompson (13) + Austin Reaves (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Alperen Sengun (7) + Austin Reaves (14)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 213.3
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 214,
+    "am_share": 30.8,
+    "by_hour_pt": {
+     "03": 6,
+     "06": 4,
+     "07": 8,
+     "08": 9,
+     "09": 9,
+     "10": 12,
+     "11": 18,
+     "12": 6,
+     "13": 12,
+     "14": 38,
+     "15": 76,
+     "19": 1,
+     "23": 15
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "853f6a75-4dda-419c-a333-bf0f0176c0d1",
+   "entries": 18,
+   "pods": 3,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 18,
+    "win": 258.0,
+    "median": 215.1,
+    "top1": 258.0,
+    "top1_over_median": 42.9,
+    "top5": 258.0,
+    "top5_over_median": 42.9,
+    "top10": 235.9,
+    "top10_over_median": 20.8,
+    "top20": 226.6,
+    "top20_over_median": 11.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cooper Flagg",
+     "adp": 5.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 10.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julius Randle",
+     "adp": 14.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naz Reid",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 16.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 17.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyler Herro",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 18.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 20.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyrie Irving",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 27.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 30.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 30.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 31.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Coby White",
+     "adp": 31.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 32.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kel'el Ware",
+     "adp": 32.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 33.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "De'Aaron Fox",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.7,
+     "drafted": 66.7
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 33.3
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 66.7
+    },
+    {
+     "player": "Luke Kornet",
+     "adp": 36.0,
+     "drafted": 33.3
+    }
+   ],
+   "first_below_100": {
+    "player": "Derik Queen",
+    "adp": 34.7,
+    "drafted": 66.7
+   },
+   "drafted_bands": {
+    "99.5+": 34,
+    "60-99.5": 2,
+    "10-60": 2,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 26.9,
+    "top1_fpoe": 82.2,
+    "field_breakers": 2.0,
+    "top1_breakers": 3.0
+   },
+   "pairs": [
+    {
+     "pair": "Anthony Davis + Alperen Sengun",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Darius Acuff Jr. + Day'Ron Sharpe",
+     "rounds": "2/4",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Kyrie Irving + Ajay Mitchell",
+     "rounds": "4/6",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Luka Doncic + Naz Reid",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Zion Williamson + Kyshawn George",
+     "rounds": "3/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Alperen Sengun + Jeremiah Fears",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Jeremiah Fears + Michael Porter Jr.",
+     "rounds": "4/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Anthony Davis + Jeremiah Fears",
+     "rounds": "1/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Zion Williamson + Jeremiah Fears",
+     "rounds": "3/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Zion Williamson + Michael Porter Jr.",
+     "rounds": "3/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Jayson Tatum + Coby White",
+     "rounds": "1/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "AJ Dybantsa + Daniss Jenkins",
+     "rounds": "4/5",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Tyler Herro + AJ Dybantsa",
+     "rounds": "3/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Stephon Castle + Tyler Herro",
+     "rounds": "2/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Stephon Castle + AJ Dybantsa",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Nikola Jokic + Ausar Thompson",
+     "rounds": "1/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Walker Kessler + De'Aaron Fox",
+     "rounds": "3/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Walker Kessler + Ausar Thompson",
+     "rounds": "3/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Ausar Thompson + De'Aaron Fox",
+     "rounds": "3/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Amen Thompson + Moussa Diabate",
+     "rounds": "3/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Amen Thompson",
+     "rounds": "1/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Moussa Diabate",
+     "rounds": "1/6",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Darius Acuff Jr. + Austin Reaves",
+     "rounds": "2/3",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Austin Reaves + Day'Ron Sharpe",
+     "rounds": "3/4",
+     "share": 11.1,
+     "lift": 4.67
+    },
+    {
+     "pair": "Cooper Flagg + Kel'el Ware",
+     "rounds": "1/6",
+     "share": 11.1,
+     "lift": 4.67
+    }
+   ],
+   "cores": [
+    {
+     "core": "Luka Doncic + Naz Reid + Julius Randle",
+     "share": 11.1
+    },
+    {
+     "core": "Alperen Sengun + Anthony Davis + Zion Williamson",
+     "share": 5.6
+    },
+    {
+     "core": "Jayson Tatum + Tyler Herro + Stephon Castle",
+     "share": 5.6
+    },
+    {
+     "core": "Nikola Jokic + Walker Kessler + Ausar Thompson",
+     "share": 5.6
+    },
+    {
+     "core": "Amen Thompson + Darius Acuff Jr. + Shai Gilgeous-Alexander",
+     "share": 5.6
+    },
+    {
+     "core": "Kyrie Irving + Cooper Flagg + Domantas Sabonis",
+     "share": 5.6
+    },
+    {
+     "core": "Nikola Jokic + Zion Williamson + Austin Reaves",
+     "share": 5.6
+    },
+    {
+     "core": "Jayson Tatum + Darius Acuff Jr. + Kevin Durant",
+     "share": 5.6
+    },
+    {
+     "core": "Alperen Sengun + Tyler Herro + Anthony Davis",
+     "share": 5.6
+    },
+    {
+     "core": "Walker Kessler + Cooper Flagg + Stephon Castle",
+     "share": 5.6
+    },
+    {
+     "core": "Luka Doncic + Amen Thompson + Naz Reid",
+     "share": 5.6
+    },
+    {
+     "core": "Julius Randle + Shai Gilgeous-Alexander + Domantas Sabonis",
+     "share": 5.6
+    },
+    {
+     "core": "Tyler Herro + Cooper Flagg + Stephon Castle",
+     "share": 5.6
+    },
+    {
+     "core": "Kyrie Irving + Alperen Sengun + Anthony Davis",
+     "share": 5.6
+    },
+    {
+     "core": "Jayson Tatum + Darius Acuff Jr. + Austin Reaves",
+     "share": 5.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (6) + Alperen Sengun (7)",
+      "share": 16.7,
+      "lift": 7.0,
+      "top1": 1,
+      "avg_points": 234.8
+     },
+     {
+      "pair": "Cooper Flagg (5) + Domantas Sabonis (8)",
+      "share": 5.6,
+      "lift": 2.33,
+      "top1": 0,
+      "avg_points": 205.2
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Naz Reid (12)",
+        "of_anchor": 66.7,
+        "share": 11.1,
+        "top1": 0,
+        "avg_points": 198.2
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Amen Thompson (13)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 198.6
+       },
+       {
+        "combo": "Luka Doncic + Julius Randle (11) + Walker Kessler (16)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 209.8
+       },
+       {
+        "combo": "Luka Doncic + Naz Reid (12) + Walker Kessler (16)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 209.8
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Walker Kessler (16) + Ausar Thompson (17)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 215.1
+       },
+       {
+        "combo": "Nikola Jokic + Austin Reaves (14) + Zion Williamson (18)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 235.9
+       },
+       {
+        "combo": "Nikola Jokic + Ausar Thompson (17) + Zion Williamson (18)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 211.9
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 3,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Amen Thompson (13)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 206.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Austin Reaves (14)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 206.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Amen Thompson (13) + Austin Reaves (14)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 206.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Julius Randle (11)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 188.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Domantas Sabonis (8) + Amen Thompson (13)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 201.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 18,
+    "am_share": 0.0,
+    "by_hour_pt": {
+     "13": 6,
+     "14": 6,
+     "15": 6
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
