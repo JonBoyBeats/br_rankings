@@ -107,7 +107,7 @@ Quentin Grimes,BENCH,G,0.84,0
 Devin Vassell,UTIL,F/C,0.84,0
 Neemias Queta,F/C,F/C,0.76,0
 Luke Kornet,UTIL,F/C,0.76,0
-Zach LaVine,BENCH,,0.67,0
+Zach LaVine,BENCH,G,0.67,0
 Christian Braun,BENCH,G,0.67,0
 Paul Reed,BENCH,F/C,0.67,0
 Julian Champagnie,BENCH,F/C,0.67,0
@@ -132,12 +132,12 @@ Kon Knueppel,BENCH,G,0.17,0
 Kevin Huerter,BENCH,F/C,0.17,0
 Jaime Jaquez Jr.,UTIL,F/C,0.17,0
 Kyle Kuzma,BENCH,F/C,0.17,0
-Zach LaVine,UTIL,,0.17,0
+Zach LaVine,UTIL,G,0.17,0
 Fred VanVleet,G,G,0.17,0
 Ryan Rollins,G,G,0.17,0
 Keegan Murray,UTIL,F/C,0.17,0
-Jordan Poole,BENCH,,0.08,0
-Precious Achiuwa,F/C,,0.08,0
+Jordan Poole,BENCH,G,0.08,0
+Precious Achiuwa,F/C,F/C,0.08,0
 Noah Clowney,F/C,F/C,0.08,0
 John Collins,UTIL,F/C,0.08,0
 Julian Strawther,BENCH,G,0.08,0
@@ -150,9 +150,9 @@ PJ Washington,UTIL,F/C,0.08,0
 Cameron Johnson,BENCH,F/C,0.08,0
 Jalen Duren,BENCH,F/C,0.08,0
 De'Andre Hunter,F/C,F/C,0.08,0
-Mason Plumlee,BENCH,,0.08,0
+Mason Plumlee,BENCH,F/C,0.08,0
 Mikel Brown Jr.,BENCH,G,0.08,0
-Dejounte Murray,G,,0.08,0
+Dejounte Murray,G,G,0.08,0
 Grayson Allen,G,G,0.08,0
 Keegan Murray,F/C,F/C,0.08,0
 Herbert Jones,F/C,F/C,0.08,0
@@ -163,4 +163,4 @@ Sam Hauser,BENCH,F/C,0.08,0
 Kyle Kuzma,UTIL,F/C,0.08,0
 Walker Kessler,BENCH,F/C,0.08,0
 Quentin Grimes,G,G,0.08,0
-Zach LaVine,G,,0.08,0
+Zach LaVine,G,G,0.08,0

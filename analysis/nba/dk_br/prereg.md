@@ -79,3 +79,13 @@ ETR's at-lock full-day file (`<date>_ETR_NBA_Full_Day_Projections_lock.csv`) is 
 (owner's rule: absent or DK Proj 0 means ruled out, a projection means in). Played is still decided by box-score
 minutes. Beside test (a), lineups are split descriptively: all 7 played / dead, every dead player known out at lock /
 dead, at least one a surprise (in at lock, did not play). The board treats a loaded `_lock` file's zeros as confirmed.
+
+## Data-source fixes, 2026-12-01 (after slate 1's first run; definitions unchanged)
+
+- **Played**: our daily record covers only Underdog's player pool, so deep DK players fell back to "DK points not 0".
+  The tests now read the night's ESPN box scores too (minutes > 0; cached in analysis/nba/dk_br/box/<date>.json).
+- **Q at draft time**: the definition ("tagged Q or Doubtful in any of the day's snapshots") now also reads our injury
+  feed's snapshots (the mirror's nba_sit.json history) from that morning to the contest's start, beside the daily
+  record's Underdog tags. On 11-30 this added DK-only Q players (Duncan Robinson, Keldon Johnson, Huerter, DeRozan...);
+  "Q played" stayed tiny (2 lineups) because the heavily drafted Q players (Murray 310, Cade 99, Reed 52 lineups in
+  the $50K) all sat. Made after seeing slate 1, so slate 1's (c) row is descriptive either way.

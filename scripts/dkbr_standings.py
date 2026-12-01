@@ -137,6 +137,81 @@ def day_record(date):
     return out
 
 
+MIRROR = os.path.join(ROOT, "..", "jonboybeats", "br-adp-mirror")
+BOX = os.path.join(OUT, "box")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+
+
+def espn_minutes(date):
+    """{normalized name: minutes} for every player in the night's ESPN box scores (0 for a DNP), cached in
+    analysis/nba/dk_br/box/<date>.json once every game is final. The daily record covers only Underdog's pool, so a deep
+    DK player needs this to be judged by minutes rather than by DK points."""
+    import urllib.request
+    path = os.path.join(BOX, date + ".json")
+    if os.path.exists(path):
+        return json.load(open(path))
+    get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+    try:
+        sb = get(ESPN + "/scoreboard?dates=" + date.replace("-", ""))
+    except Exception as e:
+        print("  ESPN scoreboard for %s: %s" % (date, e)); return {}
+    out, final = {}, True
+    for ev in sb.get("events", []):
+        final = final and ev["status"]["type"]["state"] == "post"
+        try:
+            summ = get(ESPN + "/summary?event=" + ev["id"])
+        except Exception as e:
+            print("  ESPN box %s: %s" % (ev["id"], e)); final = False; continue
+        for t in (summ.get("boxscore") or {}).get("players", []):
+            st = (t.get("statistics") or [{}])[0]
+            keys = st.get("keys") or st.get("labels") or []
+            for a in st.get("athletes", []):
+                mins = 0.0
+                if not a.get("didNotPlay") and a.get("stats"):
+                    k = keys.index("minutes") if "minutes" in keys else keys.index("MIN") if "MIN" in keys else -1
+                    try:
+                        mins = float(str(a["stats"][k]).split(":")[0]) if k >= 0 else 0.0
+                    except ValueError:
+                        mins = 0.0
+                out[norm(a["athlete"]["displayName"])] = mins
+    if out and final:
+        os.makedirs(BOX, exist_ok=True)
+        json.dump(out, open(path, "w"), indent=0, sort_keys=True)
+    return out
+
+
+def sit_q(date, before):
+    """Names our injury feed tagged Questionable or Doubtful in any snapshot from the morning of <date> up to <before>
+    (the contest's start, UTC ISO): the mirror's nba_sit.json history. Beside the daily record's Underdog tags, so a
+    DK-only player the board's feed flagged counts too (added 2026-12-01; see prereg.md)."""
+    import subprocess
+    if not os.path.isdir(os.path.join(MIRROR, ".git")):
+        return set()
+    try:
+        log = subprocess.run(["git", "-C", MIRROR, "log", "--since=%sT08:00:00Z" % date, "--until=%s" % before, "--format=%H", "--", "nba_sit.json"],
+                             capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        return set()
+    names = set()
+    for h in log:
+        try:
+            d = json.loads(subprocess.run(["git", "-C", MIRROR, "show", "%s:nba_sit.json" % h], capture_output=True, text=True, check=True).stdout)
+        except Exception:
+            continue
+        for k, v in (d.get("players") or {}).items():
+            if str(v.get("situation", "")).startswith("Q") or v.get("situation") == "D":
+                names.add(norm(v.get("name") or k))
+    return names
+
+
+def contest_start(cid):
+    p = os.path.join(OUT, "payouts", "%s.json" % cid)
+    if not os.path.exists(p):
+        return None
+    d = json.load(open(p)); c = d.get("contestDetail", d)
+    return (c.get("contestStartTime") or "")[:19] + "Z" if c.get("contestStartTime") else None
+
+
 def lock_in(date, raw):
     """{normalized name: True if in at lock} from ETR's at-lock file, or None when there is none for the date."""
     path = os.path.join(raw, "..", date + "_ETR_NBA_Full_Day_Projections_lock.csv")
@@ -164,7 +239,9 @@ def tests(raw=RAW):
     pooled = {t: {g: [] for g in gs} for t, gs in groups.items()}
     by_slate = defaultdict(lambda: {t: {g: [] for g in gs} for t, gs in groups.items()})
     for c in finals:
-        rec = day_record(c["date"]); lock = lock_in(c["date"], raw)
+        rec = day_record(c["date"]); lock = lock_in(c["date"], raw); box = espn_minutes(c["date"])
+        start = contest_start(c["contest_id"]) or c["date"] + "T23:59:59Z"
+        qfeed = sit_q(c["date"], start)
         if not rec:
             print("  %s %s: no daily record for %s yet, skipped" % (c["contest_id"], c["label"], c["date"])); continue
         fp = {r["player"]: float(r["fpts"] or 0) for r in csv.DictReader(open(os.path.join(STAND, "%s_%s_final_players.csv" % (c["date"], c["contest_id"]))))}
@@ -177,11 +254,14 @@ def tests(raw=RAW):
             names = [l[s] for s in SLOTS]
             played, q_any, q_played, surprise = 0, False, False, False
             for x in names:
-                r = rec.get(norm(x))
-                if r is None:
-                    missing.add(x); on = fp.get(x, 0) != 0; q = False
-                else:
+                r, k = rec.get(norm(x)), norm(x)
+                if r is not None:
                     on = r[0] > 0; q = r[1]
+                elif k in box:
+                    on = box[k] > 0; q = False
+                else:
+                    missing.add(x); on = fp.get(x, 0) != 0; q = False
+                q = q or k in qfeed
                 played += on
                 if not on and (lock is None or lock.get(norm(x), False)):
                     surprise = True         # dead but in at lock (or no lock file to say otherwise)

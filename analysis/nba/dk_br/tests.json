@@ -12,21 +12,10 @@
    "lineups": 2932,
    "lock_file": true,
    "not_in_box": [
-    "Bennett Stirtz",
     "Chet Holmgren",
-    "Grant Nelson",
     "Jalen Duren",
-    "Keldon Johnson",
-    "Kenrich Williams",
     "Kevin Huerter",
-    "Kon Knueppel",
-    "Malik Monk",
-    "Marvin Bagley III",
-    "Naji Marshall",
-    "Quentin Grimes",
-    "Ryan Nembhard",
-    "Trevon Brazile",
-    "Tyus Jones"
+    "Kon Knueppel"
    ],
    "groups": {
     "d": {
@@ -59,12 +48,12 @@
     },
     "b": {
      "4-3/3-4": {
-      "n": 2257,
-      "finish": 0.48703113570472667
+      "n": 2258,
+      "finish": 0.48723882241057154
      },
      "5-2/2-5": {
-      "n": 675,
-      "finish": 0.5380577985013331
+      "n": 674,
+      "finish": 0.5374377244375331
      },
      "6-1 or worse": {
       "n": 0,
@@ -73,16 +62,16 @@
     },
     "c": {
      "no Q": {
-      "n": 2500,
-      "finish": 0.468854042988741
+      "n": 2498,
+      "finish": 0.4688857875792275
      },
      "Q played": {
-      "n": 1,
-      "finish": 0.3599454111224838
+      "n": 2,
+      "finish": 0.21409075400887068
      },
      "Q sat": {
-      "n": 431,
-      "finish": 0.672675717844531
+      "n": 432,
+      "finish": 0.6729477046135183
      }
     }
    }
@@ -94,14 +83,9 @@
    "lineups": 1161,
    "lock_file": true,
    "not_in_box": [
-    "Jake LaRavia",
     "Jalen Duren",
     "Kevin Huerter",
-    "Kon Knueppel",
-    "Mason Plumlee",
-    "Precious Achiuwa",
-    "Quentin Grimes",
-    "Sam Hauser"
+    "Kon Knueppel"
    ],
    "groups": {
     "d": {
@@ -134,12 +118,12 @@
     },
     "b": {
      "4-3/3-4": {
-      "n": 905,
-      "finish": 0.49229186511716516
+      "n": 904,
+      "finish": 0.4931806911809582
      },
      "5-2/2-5": {
-      "n": 256,
-      "finish": 0.5223666487068965
+      "n": 257,
+      "finish": 0.5191231718770966
      },
      "6-1 or worse": {
       "n": 0,
@@ -148,16 +132,16 @@
     },
     "c": {
      "no Q": {
-      "n": 889,
-      "finish": 0.44996702998332105
+      "n": 888,
+      "finish": 0.4504028813296055
      },
      "Q played": {
       "n": 0,
       "finish": null
      },
      "Q sat": {
-      "n": 272,
-      "finish": 0.6589312880324544
+      "n": 273,
+      "finish": 0.6567481369205508
      }
     }
    }
@@ -195,11 +179,11 @@
   "b": {
    "4-3/3-4": {
     "n": 3162,
-    "finish": 0.48853681569152513
+    "finish": 0.4889375730014728
    },
    "5-2/2-5": {
     "n": 931,
-    "finish": 0.5337431536598984
+    "finish": 0.532382042366607
    },
    "6-1 or worse": {
     "n": 0,
@@ -208,16 +192,16 @@
   },
   "c": {
    "no Q": {
-    "n": 3389,
-    "finish": 0.46389961555828413
+    "n": 3386,
+    "finish": 0.46403852805481394
    },
    "Q played": {
-    "n": 1,
-    "finish": 0.3599454111224838
+    "n": 2,
+    "finish": 0.21409075400887068
    },
    "Q sat": {
-    "n": 703,
-    "finish": 0.6673578161249224
+    "n": 705,
+    "finish": 0.6666746805281564
    }
   }
  },

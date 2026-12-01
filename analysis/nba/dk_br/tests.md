@@ -24,17 +24,17 @@ Slates graded: 1 (2026-11-30)
 
 | group | pooled n | pooled finish | 2026-11-30 50K-Special | 2026-11-30 5K-Zone |
 |---|---|---|---|---|
-| 4-3/3-4 | 3162 | 0.489 | 0.487 (2257) | 0.492 (905) |
-| 5-2/2-5 | 931 | 0.534 | 0.538 (675) | 0.522 (256) |
+| 4-3/3-4 | 3162 | 0.489 | 0.487 (2258) | 0.493 (904) |
+| 5-2/2-5 | 931 | 0.532 | 0.537 (674) | 0.519 (257) |
 | 6-1 or worse | 0 |  |  (0) |  (0) |
 
 ## (c) Q players: lineups with a Q/Doubtful, by whether he played
 
 | group | pooled n | pooled finish | 2026-11-30 50K-Special | 2026-11-30 5K-Zone |
 |---|---|---|---|---|
-| no Q | 3389 | 0.464 | 0.469 (2500) | 0.450 (889) |
-| Q played | 1 | 0.360 | 0.360 (1) |  (0) |
-| Q sat | 703 | 0.667 | 0.673 (431) | 0.659 (272) |
+| no Q | 3386 | 0.464 | 0.469 (2498) | 0.450 (888) |
+| Q played | 2 | 0.214 | 0.214 (2) |  (0) |
+| Q sat | 705 | 0.667 | 0.673 (432) | 0.657 (273) |
 
 ## Against the bar
 
@@ -46,6 +46,6 @@ Slates graded: 1 (2026-11-30)
 | c: Q played vs Q sat | 1 | 1 | not yet |
 | c: Q sat vs no Q | 0 | 1 | not yet |
 
-2026-11-30 50K-Special: not in our box score (played = DK points not 0): Bennett Stirtz, Chet Holmgren, Grant Nelson, Jalen Duren, Keldon Johnson, Kenrich Williams, Kevin Huerter, Kon Knueppel, Malik Monk, Marvin Bagley III, Naji Marshall, Quentin Grimes, Ryan Nembhard, Trevon Brazile, Tyus Jones
+2026-11-30 50K-Special: not in our box score (played = DK points not 0): Chet Holmgren, Jalen Duren, Kevin Huerter, Kon Knueppel
 
-2026-11-30 5K-Zone: not in our box score (played = DK points not 0): Jake LaRavia, Jalen Duren, Kevin Huerter, Kon Knueppel, Mason Plumlee, Precious Achiuwa, Quentin Grimes, Sam Hauser
+2026-11-30 5K-Zone: not in our box score (played = DK points not 0): Jalen Duren, Kevin Huerter, Kon Knueppel
