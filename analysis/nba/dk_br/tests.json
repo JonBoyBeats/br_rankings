@@ -1,0 +1,80 @@
+{
+ "bar": {
+  "slates": 8,
+  "per_group": 100,
+  "same_sign": 6
+ },
+ "contests": [],
+ "pooled": {
+  "a": {
+   "7 live": {
+    "n": 0,
+    "finish": null
+   },
+   "6 live": {
+    "n": 0,
+    "finish": null
+   },
+   "5 or fewer": {
+    "n": 0,
+    "finish": null
+   }
+  },
+  "b": {
+   "4-3/3-4": {
+    "n": 0,
+    "finish": null
+   },
+   "5-2/2-5": {
+    "n": 0,
+    "finish": null
+   },
+   "6-1 or worse": {
+    "n": 0,
+    "finish": null
+   }
+  },
+  "c": {
+   "no Q": {
+    "n": 0,
+    "finish": null
+   },
+   "Q played": {
+    "n": 0,
+    "finish": null
+   },
+   "Q sat": {
+    "n": 0,
+    "finish": null
+   }
+  }
+ },
+ "slates": [],
+ "signs": {
+  "a: 7 live vs 6 live": {
+   "better_slates": 0,
+   "slates": 0,
+   "meets_bar": false
+  },
+  "a: 6 live vs 5 or fewer": {
+   "better_slates": 0,
+   "slates": 0,
+   "meets_bar": false
+  },
+  "b: 4-3/3-4 vs 5-2/2-5": {
+   "better_slates": 0,
+   "slates": 0,
+   "meets_bar": false
+  },
+  "c: Q played vs Q sat": {
+   "better_slates": 0,
+   "slates": 0,
+   "meets_bar": false
+  },
+  "c: Q sat vs no Q": {
+   "better_slates": 0,
+   "slates": 0,
+   "meets_bar": false
+  }
+ }
+}
