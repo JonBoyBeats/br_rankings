@@ -1,34 +1,26 @@
 Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS
-1,5359149157,JonBoyJackson,0,206.75,F Tylik Weeks F Ishan Sharma F Jax Kerr G Jayden Reid G Sonny Wilson G Mike James UTIL Karson Templin UTIL Zayden High,,Zayden High,F,66.67%,31.5
-2,5360849357,cedarpip,0,205.75,F Zayden High F Tylik Weeks F Ishan Sharma G Uriah Tenette G Chris Davis Jr. G Mike James UTIL Amari McCottry UTIL Sonny Wilson,,Sonny Wilson,UTIL,55.56%,40.75
-3,5359957899,Varncass,0,205.5,F Karson Templin F Garrett Johnson F Nemanja Popovic G Jayden Reid G Tristian Ford G Zaide Lowery UTIL Sonny Wilson UTIL Chris Davis Jr.,,Jayden Reid,G,55.56%,32.25
-4,5359083530,awiz1021 (1/2),0,202.25,F Zayden High F Tylik Weeks F Sheek Pearson G Mason Falslev G Hudson Mayes G Chris Davis Jr. UTIL Sonny Wilson UTIL Mike James,,Nemanja Popovic,F,55.56%,20.5
-5,5360736946,Robdirkson,0,199.5,F Zayden High F Nemanja Popovic F Connor Turnbull G Mason Falslev G Solomon Callaghan G Mike James UTIL Jayden Reid UTIL Kellen Thames,,Tylik Weeks,F,44.44%,24.25
-6,5360744216,Razzle11 (2/2),0,194,F Zayden High F Nemanja Popovic F Jax Kerr G Mason Falslev G Jayden Reid G Zaide Lowery UTIL Sonny Wilson UTIL Dax Hall,,Mason Falslev,G,33.33%,26.75
-7,5360127299,aschuite,0,193,F Karson Templin F Zayden High F Nemanja Popovic G Aiden Derkack G Tristian Ford G Zaide Lowery UTIL Sonny Wilson UTIL Garrett Johnson,,Chris Davis Jr.,G,33.33%,28
-8,5359083531,awiz1021 (2/2),0,190.25,F Karson Templin F Garrett Johnson F Nemanja Popovic G Jayden Reid G Amari McCottry G Chris Davis Jr. UTIL Zayden High UTIL Jax Kerr,,Karson Templin,F,33.33%,30.5
-9,5360735763,Razzle11 (1/2),0,167.5,F Amael L'Etang F Zayden High F Tylik Weeks G Jayden Reid G Luke Almodovar G Tristian Ford UTIL Chris Davis Jr. UTIL Mike James,,Mike James,G,33.33%,13.25
+1,5359957899,Varncass,0,207,F Karson Templin F Garrett Johnson F Nemanja Popovic G Jayden Reid G Tristian Ford G Zaide Lowery UTIL Sonny Wilson UTIL Chris Davis Jr.,,Zayden High,F,88.89%,30
+2,5360849357,cedarpip,0,205.75,F Zayden High F Tylik Weeks F Ishan Sharma G Uriah Tenette G Chris Davis Jr. G Mike James UTIL Amari McCottry UTIL Sonny Wilson,,Jayden Reid,G,66.67%,32.25
+3,5359149157,JonBoyJackson,0,205.25,F Tylik Weeks F Ishan Sharma F Jax Kerr G Jayden Reid G Sonny Wilson G Mike James UTIL Karson Templin UTIL Zayden High,,Sonny Wilson,G,66.67%,40.75
+4,5359083530,awiz1021 (1/2),0,202.25,F Zayden High F Tylik Weeks F Sheek Pearson G Mason Falslev G Hudson Mayes G Chris Davis Jr. UTIL Sonny Wilson UTIL Mike James,,Chris Davis Jr.,G,55.56%,29.5
+5,5360736946,Robdirkson,0,198,F Zayden High F Nemanja Popovic F Connor Turnbull G Mason Falslev G Solomon Callaghan G Mike James UTIL Jayden Reid UTIL Kellen Thames,,Mike James,G,55.56%,13.25
+6,5360744216,Razzle11 (2/2),0,192.5,F Zayden High F Nemanja Popovic F Jax Kerr G Mason Falslev G Jayden Reid G Zaide Lowery UTIL Sonny Wilson UTIL Dax Hall,,Nemanja Popovic,F,55.56%,20.5
+7,5360127299,aschuite,0,191.5,F Karson Templin F Zayden High F Nemanja Popovic G Aiden Derkack G Tristian Ford G Zaide Lowery UTIL Sonny Wilson UTIL Garrett Johnson,,Karson Templin,F,44.44%,30.5
+8,5359083531,awiz1021 (2/2),0,190.25,F Karson Templin F Garrett Johnson F Nemanja Popovic G Jayden Reid G Amari McCottry G Chris Davis Jr. UTIL Zayden High UTIL Jax Kerr,,Tylik Weeks,F,44.44%,24.25
+9,5360735763,Razzle11 (1/2),0,167.5,F Amael L'Etang F Zayden High F Tylik Weeks G Jayden Reid G Luke Almodovar G Tristian Ford UTIL Chris Davis Jr. UTIL Mike James,,Mason Falslev,G,33.33%,26.75
 ,,,,,,,Tristian Ford,G,33.33%,14
+,,,,,,,Garrett Johnson,F,33.33%,12.5
 ,,,,,,,Zaide Lowery,G,33.33%,27
-,,,,,,,Mike James,UTIL,22.22%,13.25
-,,,,,,,Zayden High,UTIL,22.22%,31.5
-,,,,,,,Garrett Johnson,F,22.22%,12.5
+,,,,,,,Jax Kerr,F,33.33%,10.75
+,,,,,,,Amari McCottry,G,22.22%,24.25
 ,,,,,,,Ishan Sharma,F,22.22%,23.5
-,,,,,,,Jax Kerr,F,22.22%,10.75
-,,,,,,,Chris Davis Jr.,UTIL,22.22%,28
-,,,,,,,Hudson Mayes,G,11.11%,31
-,,,,,,,Sheek Pearson,F,11.11%,6.75
-,,,,,,,Amari McCottry,G,11.11%,24.25
-,,,,,,,Jax Kerr,UTIL,11.11%,10.75
-,,,,,,,Sonny Wilson,G,11.11%,40.75
-,,,,,,,Karson Templin,UTIL,11.11%,30.5
 ,,,,,,,Aiden Derkack,G,11.11%,16.25
-,,,,,,,Garrett Johnson,UTIL,11.11%,12.5
+,,,,,,,Hudson Mayes,G,11.11%,31
 ,,,,,,,Amael L'Etang,F,11.11%,24.25
-,,,,,,,Luke Almodovar,G,11.11%,0
-,,,,,,,Jayden Reid,UTIL,11.11%,32.25
 ,,,,,,,Kellen Thames,UTIL,11.11%,29.75
-,,,,,,,Solomon Callaghan,G,11.11%,16
-,,,,,,,Connor Turnbull,F,11.11%,29.5
-,,,,,,,Dax Hall,UTIL,11.11%,4.5
+,,,,,,,Luke Almodovar,G,11.11%,0
 ,,,,,,,Uriah Tenette,G,11.11%,20.25
+,,,,,,,Solomon Callaghan,G,11.11%,16
+,,,,,,,Dax Hall,UTIL,11.11%,4.5
+,,,,,,,Connor Turnbull,F,11.11%,29.5
+,,,,,,,Sheek Pearson,F,11.11%,6.75
