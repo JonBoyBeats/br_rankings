@@ -4,30 +4,202 @@
   "per_group": 100,
   "same_sign": 6
  },
- "contests": [],
+ "contests": [
+  {
+   "date": "2026-11-30",
+   "contest_id": "198390652",
+   "label": "50K-Special",
+   "lineups": 2932,
+   "lock_file": true,
+   "not_in_box": [
+    "Bennett Stirtz",
+    "Chet Holmgren",
+    "Grant Nelson",
+    "Jalen Duren",
+    "Keldon Johnson",
+    "Kenrich Williams",
+    "Kevin Huerter",
+    "Kon Knueppel",
+    "Malik Monk",
+    "Marvin Bagley III",
+    "Naji Marshall",
+    "Quentin Grimes",
+    "Ryan Nembhard",
+    "Trevon Brazile",
+    "Tyus Jones"
+   ],
+   "groups": {
+    "d": {
+     "all 7 played": {
+      "n": 2215,
+      "finish": 0.44671677321817915
+     },
+     "dead, all known out at lock": {
+      "n": 715,
+      "finish": 0.6599007952129754
+     },
+     "dead, a surprise": {
+      "n": 2,
+      "finish": 0.5557830092118731
+     }
+    },
+    "a": {
+     "7 live": {
+      "n": 2215,
+      "finish": 0.44671677321817915
+     },
+     "6 live": {
+      "n": 522,
+      "finish": 0.5715197956577267
+     },
+     "5 or fewer": {
+      "n": 195,
+      "finish": 0.8954220577557322
+     }
+    },
+    "b": {
+     "4-3/3-4": {
+      "n": 2257,
+      "finish": 0.48703113570472667
+     },
+     "5-2/2-5": {
+      "n": 675,
+      "finish": 0.5380577985013331
+     },
+     "6-1 or worse": {
+      "n": 0,
+      "finish": null
+     }
+    },
+    "c": {
+     "no Q": {
+      "n": 2500,
+      "finish": 0.468854042988741
+     },
+     "Q played": {
+      "n": 1,
+      "finish": 0.3599454111224838
+     },
+     "Q sat": {
+      "n": 431,
+      "finish": 0.672675717844531
+     }
+    }
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "contest_id": "198390961",
+   "label": "5K-Zone",
+   "lineups": 1161,
+   "lock_file": true,
+   "not_in_box": [
+    "Jake LaRavia",
+    "Jalen Duren",
+    "Kevin Huerter",
+    "Kon Knueppel",
+    "Mason Plumlee",
+    "Precious Achiuwa",
+    "Quentin Grimes",
+    "Sam Hauser"
+   ],
+   "groups": {
+    "d": {
+     "all 7 played": {
+      "n": 577,
+      "finish": 0.377645969043208
+     },
+     "dead, all known out at lock": {
+      "n": 584,
+      "finish": 0.6187470477090222
+     },
+     "dead, a surprise": {
+      "n": 0,
+      "finish": null
+     }
+    },
+    "a": {
+     "7 live": {
+      "n": 577,
+      "finish": 0.377645969043208
+     },
+     "6 live": {
+      "n": 398,
+      "finish": 0.5047110552763819
+     },
+     "5 or fewer": {
+      "n": 186,
+      "finish": 0.8627595476455321
+     }
+    },
+    "b": {
+     "4-3/3-4": {
+      "n": 905,
+      "finish": 0.49229186511716516
+     },
+     "5-2/2-5": {
+      "n": 256,
+      "finish": 0.5223666487068965
+     },
+     "6-1 or worse": {
+      "n": 0,
+      "finish": null
+     }
+    },
+    "c": {
+     "no Q": {
+      "n": 889,
+      "finish": 0.44996702998332105
+     },
+     "Q played": {
+      "n": 0,
+      "finish": null
+     },
+     "Q sat": {
+      "n": 272,
+      "finish": 0.6589312880324544
+     }
+    }
+   }
+  }
+ ],
  "pooled": {
+  "d": {
+   "all 7 played": {
+    "n": 2792,
+    "finish": 0.4324424702063746
+   },
+   "dead, all known out at lock": {
+    "n": 1299,
+    "finish": 0.6413990334406053
+   },
+   "dead, a surprise": {
+    "n": 2,
+    "finish": 0.5557830092118731
+   }
+  },
   "a": {
    "7 live": {
-    "n": 0,
-    "finish": null
+    "n": 2792,
+    "finish": 0.4324424702063746
    },
    "6 live": {
-    "n": 0,
-    "finish": null
+    "n": 920,
+    "finish": 0.5426177536231884
    },
    "5 or fewer": {
-    "n": 0,
-    "finish": null
+    "n": 381,
+    "finish": 0.8794765803790991
    }
   },
   "b": {
    "4-3/3-4": {
-    "n": 0,
-    "finish": null
+    "n": 3162,
+    "finish": 0.48853681569152513
    },
    "5-2/2-5": {
-    "n": 0,
-    "finish": null
+    "n": 931,
+    "finish": 0.5337431536598984
    },
    "6-1 or worse": {
     "n": 0,
@@ -36,44 +208,46 @@
   },
   "c": {
    "no Q": {
-    "n": 0,
-    "finish": null
+    "n": 3389,
+    "finish": 0.46389961555828413
    },
    "Q played": {
-    "n": 0,
-    "finish": null
+    "n": 1,
+    "finish": 0.3599454111224838
    },
    "Q sat": {
-    "n": 0,
-    "finish": null
+    "n": 703,
+    "finish": 0.6673578161249224
    }
   }
  },
- "slates": [],
+ "slates": [
+  "2026-11-30"
+ ],
  "signs": {
   "a: 7 live vs 6 live": {
-   "better_slates": 0,
-   "slates": 0,
+   "better_slates": 1,
+   "slates": 1,
    "meets_bar": false
   },
   "a: 6 live vs 5 or fewer": {
-   "better_slates": 0,
-   "slates": 0,
+   "better_slates": 1,
+   "slates": 1,
    "meets_bar": false
   },
   "b: 4-3/3-4 vs 5-2/2-5": {
-   "better_slates": 0,
-   "slates": 0,
+   "better_slates": 1,
+   "slates": 1,
    "meets_bar": false
   },
   "c: Q played vs Q sat": {
-   "better_slates": 0,
-   "slates": 0,
+   "better_slates": 1,
+   "slates": 1,
    "meets_bar": false
   },
   "c: Q sat vs no Q": {
    "better_slates": 0,
-   "slates": 0,
+   "slates": 1,
    "meets_bar": false
   }
  }
