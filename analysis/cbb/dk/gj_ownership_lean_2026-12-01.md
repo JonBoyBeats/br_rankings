@@ -39,3 +39,32 @@ head; by contest type where a type has 3+ slates.
 With 4 slates nothing is decided: every result is **DIRECTIONAL** at best. Rule 5 on chalk MAE: PROVEN needs gain >
 2×SE, better on most slates and off-10+ not worse beyond noise, at **10+ Gajewski slates** (the value_own decision
 point). The comparison re-runs nightly into source_grades.json (`gj_lean`) and shows on the scorecard with its count.
+
+## Results (2026-12-01, run after the pre-registration above)
+
+4 Gajewski slates (157547, 157555, 157384, 157386), 17 contests, 1,794 player-contests; correction terms chalk_team +
+big. **Fallback to ours: 0 players** on every slate (Gajewski had every live lock player). **Reproduction:** the re-run
+with our projection (V0r) matches the logged own_raw exactly on all 4 slates (Spearman 1.000; identical grades), so
+VB differs from V0 only by the value input.
+
+Held out, mean ± SE over 4 slates:
+
+| Variant | Chalk MAE | Off 10+ | Spearman | Top-8 miss (real − pred) |
+|---|---|---|---|---|
+| V0 current | 13.69 ± 1.61 | 54.0% | 0.819 | +59.9 ± 14.5 |
+| VA blend (+ GJ value term) | 12.02 ± 1.27 | 49.2% | 0.823 | +36.2 ± 7.6 |
+| VB full lean (field re-run on GJ's projection) | 11.62 ± 1.41 | 46.5% | 0.845 | +56.4 ± 25.3 |
+| VC VB + our value term | 11.21 ± 1.11 | 44.6% | 0.843 | +47.8 ± 22.0 |
+
+Chalk MAE gain vs V0: VA +1.67 ± 0.57 (better on 4 of 4); VB +2.07 ± 1.12 (3 of 4); VC +2.47 ± 0.97 (3 of 4).
+**VB vs VA: +0.40 ± 1.33, VB better on 2 of 4.** Per slate, VB beat VA clearly on 157384 and 157386 and lost on 157547
+and 157555.
+
+By contest type: main (3 slates) V0 10.42 → VA 9.28 → VB 7.78 (VA +1.14 ± 0.10, 3 of 3; VB +2.64 ± 1.78, 2 of 3; VB vs
+VA +1.51 ± 1.86, 2 of 3). Qualifier (4 slates; paused type, context) V0 19.36 → VA 17.50 → VB 17.23.
+
+**Read (DIRECTIONAL, 4 slates):** both ways of using Gajewski beat today's ownership on chalk MAE and off-10+. The full
+lean (VB) is ahead on average and ranks players better (Spearman 0.845 vs 0.823), but it's no more consistent than the
+blend (2 of 4 head to head, SE three times the gain), and the blend fixes the top-chalk concentration miss far better
+(+36 vs +56). Not decided: re-runs nightly (source_grades.json `gj_lean`, the scorecard's sources section); a decision
+at 10 Gajewski slates under rule 5.

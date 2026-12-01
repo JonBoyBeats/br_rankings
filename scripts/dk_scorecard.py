@@ -496,7 +496,27 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + value_own_lines(doc.get("value_own")) + triangulation_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+
+
+def gj_lean_lines(v):
+    """Gajewski full lean vs blend as the field's value input (pre-registered analysis/cbb/dk/gj_ownership_lean_2026-12-01.md);
+    aggregates from battle-royale-research dk_gj_lean.py. Display only."""
+    if not v:
+        return []
+    al = v.get("all") or {}
+    out = ["Gajewski lean vs blend, ownership (pre-registered; Gajewski slates with real ownership: %d; decision at %d): %s." % (
+        v.get("slates", 0), v.get("decision_at", 10), v.get("status"))]
+    if al.get("n", 0) >= 2 and al.get("V0"):
+        cell = lambda lab: "%s chalk MAE %.2f, off 10+ %.1f%%, Spearman %.3f, top-8 miss %+.1f" % (
+            lab, al[lab]["mae"]["mean"], 100 * al[lab]["off10"]["mean"], al[lab]["spear"]["mean"], al[lab]["conc"]["mean"])
+        out.append("- Held out, mean over %d slates: %s." % (al["n"], "; ".join(cell(l) for l in ("V0", "VA", "V0r", "VB", "VC") if al.get(l))))
+        h = lambda d: "%s, better on %d of %d" % (f_ms(d["gain"], d.get("se"), d["n"], signed=True), d["better"], d["n"])
+        out.append("- Chalk MAE gain vs V0 (current): VA blend %s; VB full lean %s; VC %s. VB vs VA %s; VB vs its own re-run of ours (V0r) %s." % (
+            h(al["vs_V0"]["VA"]), h(al["vs_V0"]["VB"]), h(al["vs_V0"]["VC"]), h(al["VB_vs_VA"]), h(al["VB_vs_V0r"])))
+    elif v.get("note"):
+        out.append("- %s." % v["note"])
+    return out
 
 
 def value_own_lines(v):

@@ -211,5 +211,13 @@ check("source blend: counts loaded nights only, flags the rest, 7-slate review",
       any("1 counted slate" in x for x in _bdl) and any("+0.50 (1); blend ahead on 1 of 1" in x for x in _bdl) and any("G1 +0.10 (1)" in x for x in _bdl)
       and any("2026-11-29_2 sources not loaded" in x for x in _bdl) and any("2026-11-30_3 no saved build (sources not loaded)" in x for x in _bdl)
       and any("review at 7 counted slates (now 1)" in x for x in _bdl), _bdl)
+_gl = SC.gj_lean_lines({"slates": 4, "decision_at": 10, "status": "context", "all": {"n": 4,
+    **{l: {"mae": {"mean": 10.0}, "off10": {"mean": 0.4}, "spear": {"mean": 0.5}, "conc": {"mean": 20.0}} for l in ("V0", "VA", "V0r", "VB", "VC")},
+    "vs_V0": {l: {"gain": 0.5, "se": 0.2, "better": 3, "n": 4} for l in ("VA", "VB", "VC", "V0r")},
+    "VB_vs_VA": {"gain": 0.1, "se": 0.3, "better": 2, "n": 4}, "VB_vs_V0r": {"gain": 0.2, "se": 0.1, "better": 3, "n": 4}}})
+check("gj lean: headline with slate count and the decision point", "Gajewski slates with real ownership: 4; decision at 10" in _gl[0], _gl)
+check("gj lean: per-variant cells and head-to-heads", any("VB full lean" in x and "VB vs VA" in x for x in _gl), _gl)
+check("gj lean: nothing yet shows the note", SC.gj_lean_lines({"slates": 1, "status": "context", "note": "needs 2+ Gajewski slates with graded ownership"})[1].startswith("- needs 2+"))
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
