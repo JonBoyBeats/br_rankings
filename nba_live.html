@@ -401,7 +401,11 @@ var DKBR_IDX = "dklive:contests", DKBR_ME = load("dklive:me", "JonBoyJackson");
 var DK_ALIAS = { "alexandre sarr": "alex sarr" };      // DraftKings' spelling -> ESPN's (then the page's own aliases)
 function dkKey(name) { var k = normName(name); k = DK_ALIAS[k] || k; return ESPN_ALIASES[k] || k; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
-function feeFor(s) { if (!s || !s.dkbr) return FEE; var v = load("dklive:fee:" + s.cid, null); return v == null ? 0 : v; }
+function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json)
+  if (!s || !s.dkbr) return FEE;
+  var v = load("dklive:fee:" + s.cid, null);
+  return v != null ? v : (state.dkFees && state.dkFees[s.cid]) || 0;
+}
 function csvObjects(text) {
   var rows = parseCsv(text), head = (rows[0] || []).map(function (h) { return String(h).replace(/^\ufeff/, "").trim(); });
   return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, j) { if (h) o[h] = (r[j] || "").trim(); }); return o; });
@@ -1399,6 +1403,8 @@ function etrUsual() {
 
 (async function boot() {
   try { state.slates = await loadSlates(); } catch (e) { setStatus("Couldn't reach the ADP mirror: " + e.message, true); state.slates = []; }
+  state.dkFees = await fetch("analysis/nba/dk_br/payouts/fees.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   state.slates = state.slates.concat(dkbrSlates());
   state.slates.forEach(function (s) { if (s.dkbr && s.cid && !s.payout) dkbrPayout(s.cid); });
   mirror("nba_morning.json").then(function (d) {

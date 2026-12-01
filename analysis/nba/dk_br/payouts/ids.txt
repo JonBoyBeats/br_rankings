@@ -1,0 +1,3 @@
+# DraftKings Battle Royale contest ids whose payout tables the "DK payouts" workflow fetches (one per line).
+198390652  # 2026-11-30 NBA Battle Royale $50K Special
+198390961  # 2026-11-30 NBA Battle Royale $5K Zone

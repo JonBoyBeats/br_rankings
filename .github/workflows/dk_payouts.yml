@@ -1,0 +1,34 @@
+name: DK payouts
+# DraftKings Battle Royale payout tables for the Live page's NBA-DK P&L (owner's OK, 2026-12-01). Lean on Actions
+# minutes: two short runs each evening around NBA lock, plus by hand; ids already fetched are skipped, so a run with
+# nothing new takes seconds. Ids: analysis/nba/dk_br/payouts/ids.txt and the saved standings index.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Contest ids, space separated (blank: the ids file and the standings index, new ones only)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "41 23 * * *"
+    - cron: "53 1 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: dk-payouts
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: python3 scripts/dk_payouts.py ${{ github.event.inputs.ids }}
+      - name: Commit
+        run: |
+          git config user.name "analysis-bot"; git config user.email "analysis-bot@users.noreply.github.com"
+          git add analysis/nba/dk_br/payouts
+          git diff --cached --quiet && exit 0
+          git commit -m "DK payouts: contest payout tables"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
