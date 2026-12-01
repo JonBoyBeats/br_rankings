@@ -564,6 +564,17 @@
   .who { min-width: 0; display: flex; align-items: baseline; gap: 8px; }
   .name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sub { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  /* NBA, review section 9 (2026-12-01, display only): a C badge on every center, tonight's opponent beside his team on a
+     phone, and the three lineup avoids over the board */
+  .cbadge { display: inline-block; margin-right: 4px; padding: 0 4px; border-radius: 3px; background: var(--big); color: #ffffff;
+            font-family: var(--mono); font-size: 9.5px; font-weight: 700; line-height: 14px; vertical-align: 1px; }
+  .sub .subopp { display: none; }
+  html.nba:not(.cbb) .rank.isc { justify-self: end; min-width: 16px; padding: 0 3px; border-radius: 3px; background: var(--big); color: #ffffff; text-align: center; }
+  .nbaavoid .rankkey { display: inline-block; min-width: 14px; padding: 0 3px; border-radius: 3px; background: var(--big); color: #ffffff;
+                       font-family: var(--mono); font-size: 10px; text-align: center; }
+  .nbaavoid { margin: 2px 0 6px; font-size: 11px; color: var(--muted); }
+  .nbaavoid b { color: var(--ink); }
+  html:not(.nba) .nbaavoid, html.cbb .nbaavoid { display: none; }
   .tag {
     font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .06em;
     text-transform: uppercase; padding: 2px 6px; border-radius: 4px;
@@ -756,6 +767,9 @@
     .name[data-i]::before { content: attr(data-i); }
     html.nba .num.score { flex-wrap: nowrap; }
     html.nba .num.score .opp { display: none; }
+    html.nba:not(.cbb) .name .cbadge { display: none; }
+    html.nba:not(.cbb) .nbawho .sub { display: inline-flex; flex-direction: column; line-height: 1.05; }
+    html.nba:not(.cbb) .sub .subopp { display: block; font-size: 8.5px; }
   }
 </style>
 </head>
@@ -921,6 +935,7 @@
   <div id="unmatched"></div>
   <div id="poolHits" hidden></div>
 
+  <div class="nbaavoid" title="Review section 9 (2026-12-01): at the Top 1%, no center ran 30% under the field, a 2+ team stack with no bring-back 15% under, and the round-1 pick with his opponent in rounds 5-6 19% under">Avoid: <b>no C</b> (<span class="rankkey">#</span> = center) · <b>2+ teammates with no opponent</b> · <b>your R1 pick's opponent in rounds 5-6</b></div>
   <div class="board">
     <div class="row head">
       <span></span>
@@ -6045,7 +6060,7 @@ function render() {
     handle.title = dragging ? "Drag to reorder" : "Switch the view to My order to drag";
 
     var rank = document.createElement("span");
-    rank.className = "rank";
+    rank.className = "rank" + (SPORT_MODE === "nba" && p.position === "C" ? " isc" : "");
     rank.textContent = r.rank;
     if (expo) rank.insertBefore(expoChip(p, expo) || document.createElement("span"), rank.firstChild);
 
@@ -6069,6 +6084,22 @@ function render() {
     if (NBA_LIKE) {
       // Straight columns: name, injury, team, the Tiers chip (NBA), notes, out. No position: every spot is a flex.
       who.classList.add("nbawho");
+      if (SPORT_MODE === "nba") {
+        if (p.position === "C") {
+          var cb = document.createElement("span");
+          cb.className = "cbadge";
+          cb.textContent = "C";
+          cb.title = "Center: keep one in every lineup (no center ran 30% under the field at the Top 1%)";
+          name.insertBefore(cb, name.firstChild);
+        }
+        var og = ((state.nbaGames || {})[pacificDay(state.slate.cutoff)] || {})[p.team];
+        if (og) {
+          var so = sub.appendChild(document.createElement("span"));
+          so.className = "subopp";
+          so.textContent = (og[1] === "vs" ? "v" : "@") + og[0];
+          so.title = (og[1] === "vs" ? "Home against " : "Away at ") + og[0];
+        }
+      }
       // his injury tag and, beside it, the chance he sits tonight
       var injEl = injuryTag(p.injury), sx = nbaSitFor(p), injCell = slot();
       if (!injEl && SPORT_MODE === "cbb") injEl = cbbInjuryTag(p);

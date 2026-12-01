@@ -6,6 +6,8 @@
   (c) the least-drafted six (chalk Q1)
   (d) a unique 3-man core (no other team in the contest has it)
   (e) a 3+ team stack
+  and section 9's three avoids (operator 2026-12-01): no center, a 2+ team stack with no bring-back, the round-1 pick with
+  his opponent in rounds 5-6 (scripts/nba_review_s9.py's definitions), with the count of our lineups breaking each
 Contests with 900+ entries, section 13's definitions (scripts/nba_review_s13.py). Also, for follow-up 3, our lineups in
 chalk Q1 against our others: finish percentile, top-1% rate and dollars per entry.
 
@@ -17,18 +19,22 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nba_contests as NC        # noqa: E402
 import nba_review_s13 as S       # noqa: E402
+import nba_review_s9 as S9       # noqa: E402  section 9's three avoids (its feature definitions)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "analysis", "nba", "report", "lineup_traits")
-TRAITS = ["etr_q4", "clv_q4", "clv_q1", "chalk_q1", "unique_core", "stack3"]
+TRAITS = ["etr_q4", "clv_q4", "clv_q1", "chalk_q1", "unique_core", "stack3", "no_center", "stack_nobb", "r1_opp_late"]
 LABEL = {"etr_q4": "ETR's final top quartile", "clv_q4": "CLV top quartile", "clv_q1": "CLV bottom quartile",
-         "chalk_q1": "least-drafted six", "unique_core": "unique 3-man core", "stack3": "3+ team stack"}
+         "chalk_q1": "least-drafted six", "unique_core": "unique 3-man core", "stack3": "3+ team stack",
+         "no_center": "no center (avoid)", "stack_nobb": "2+ team stack, no bring-back (avoid)",
+         "r1_opp_late": "R1 pick's opponent in rounds 5-6 (avoid)"}
 
 
 def slate_rows(date):
     info = S.night_players(date)
     if not info:
         return None
+    info9 = S9.night_players(date)            # with positions (section 9)
     contests = [c for c in NC.load_contests() if c["date"] == date and int(c["entries"] or 0) >= S.MIN_ENTRIES]
     if not contests:
         return None
@@ -65,6 +71,8 @@ def slate_rows(date):
             tr = {"etr_q4": f["proj_rel"] is not None and q["proj_rel"][1] is not None and f["proj_rel"] >= q["proj_rel"][1],
                   "clv_q4": f["clv"] >= q["clv"][1], "clv_q1": f["clv"] <= q["clv"][0], "chalk_q1": f["chalk"] <= q["chalk"][0],
                   "unique_core": f["core_dup"] <= 1, "stack3": f["team_stack"] >= 3}
+            f9 = S9.features(t, info9, share, {}, None, None)
+            tr.update({"no_center": f9["c"] == 0, "stack_nobb": f9["stack_nobb"], "r1_opp_late": f9["r1_opp_late"]})
             out.append({"etr_on": q["proj_rel"][1] is not None, "contest": c["contest_id"], "place": int(t["place"]), "n": n, "mine": t.get("username") == S.ME,
                         "payout": float(t.get("payout") or 0), "top1": int(t["place"]) <= math.ceil(0.01 * n), **tr})
     return out
@@ -86,6 +94,7 @@ def main():
             rec["field_" + t] = round(sum(r[t] for r in rows) / len(rows), 4)
             rec["top1_" + t] = round(sum(r[t] for r in top) / len(top), 4) if top else ""
             rec["ours_" + t] = round(sum(r[t] for r in mine) / len(mine), 4) if mine else ""
+            rec["n_ours_" + t] = sum(r[t] for r in mine)                 # our lineups with it (for the avoids: breaking it)
         series.append(rec)
         # follow-up 3: our chalk-Q1 lineups against our others
         q1 = [r for r in mine if r["chalk_q1"]]; oth = [r for r in mine if not r["chalk_q1"]]
@@ -97,18 +106,19 @@ def main():
                          "fin_q1": fin(q1), "fin_other": fin(oth), "t1_q1": t1(q1), "t1_other": t1(oth),
                          "usd_q1": dol(q1), "usd_other": dol(oth)})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    cols = ["date", "teams", "ours", "top1"] + [p + t for t in TRAITS for p in ("ours_", "field_", "top1_")]
+    cols = ["date", "teams", "ours", "top1"] + [p + t for t in TRAITS for p in ("ours_", "field_", "top1_", "n_ours_")]
     with open(OUT + ".csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(series)
     L = ["# Lineup traits, nightly (NBA review section 13's five)", "",
          "Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entries). From scripts/nba_lineup_traits.py.", "",
-         "## Season", "", "| trait | ours | field | Top 1% | slates ours above field | slates |", "|---|---|---|---|---|---|"]
+         "## Season", "", "| trait | ours | field | Top 1% | slates ours above field | slates | our lineups with it |", "|---|---|---|---|---|---|---|"]
     for t in TRAITS:
         o = [r["ours_" + t] for r in series if r["ours_" + t] != ""]
         fr = [r["field_" + t] for r in series if r["ours_" + t] != ""]
         tp = [r["top1_" + t] for r in series if r["ours_" + t] != "" and r["top1_" + t] != ""]
         above = sum(1 for r in series if r["ours_" + t] != "" and r["ours_" + t] > r["field_" + t])
-        L.append("| %s | %.1f%% | %.1f%% | %.1f%% | %d | %d |" % (LABEL[t], 100 * st.mean(o), 100 * st.mean(fr), 100 * st.mean(tp), above, len(o)))
+        L.append("| %s | %.1f%% | %.1f%% | %.1f%% | %d | %d | %d of %d |" % (LABEL[t], 100 * st.mean(o), 100 * st.mean(fr), 100 * st.mean(tp), above, len(o),
+                 sum(r["n_ours_" + t] for r in series if r["ours_" + t] != ""), sum(r["ours"] for r in series if r["ours_" + t] != "")))
     L += ["", "## By slate (ours / field / Top 1%)", "", "| date | ours | " + " | ".join(LABEL[t] for t in TRAITS) + " |", "|---|---|" + "---|" * len(TRAITS)]
     for r in series:
         L.append("| %s | %d | %s |" % (r["date"], r["ours"], " | ".join(
