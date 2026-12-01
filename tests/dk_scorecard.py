@@ -219,5 +219,17 @@ check("gj lean: headline with slate count and the decision point", "Gajewski sla
 check("gj lean: per-variant cells and head-to-heads", any("VB full lean" in x and "VB vs VA" in x for x in _gl), _gl)
 check("gj lean: nothing yet shows the note", SC.gj_lean_lines({"slates": 1, "status": "context", "note": "needs 2+ Gajewski slates with graded ownership"})[1].startswith("- needs 2+"))
 
+# strengths recipe section (amendment 2026-12-01)
+_mk = lambda b, s1: {"n": 10, "US": {"pts": 7.0, "bias": 0.5, "min": 5.0, "ppm": 0.25}, "BLEND": {"pts": b, "bias": 1.0, "min": None, "ppm": None},
+                     "S1": {"pts": s1, "bias": 0.4, "min": 4.5, "ppm": 0.24}, "S2": {"pts": s1, "bias": 0.4, "min": 4.5, "ppm": 0.24},
+                     "MEAN_PPM": {"pts": 6.5, "bias": 0.8, "min": 4.6, "ppm": 0.24}, "MEDIAN_PPM": {"pts": 6.6, "bias": 0.8, "min": 4.6, "ppm": 0.24}}
+_st = {"slates": [{"slate": "2026-11-27_157547", "strengths": {"all": {"all": _mk(6.8, 6.7), "groups": {}}, "rw": {"all": None, "groups": {}}}},
+                  {"slate": "2026-11-28_157555", "strengths": {"all": {"all": _mk(6.6, 6.5), "groups": {}}, "rw": {"all": _mk(6.9, 7.0), "groups": {}}}}]}
+_sl = SC.strengths_lines(_st)
+check("strengths: counts only the blend's slates", "2 graded slates, 1 counted" in _sl[0], _sl[0])
+check("strengths: S1 vs blend paired", any(l.startswith("| S1 | 6.50") and "+0.10" in l for l in _sl), _sl)
+check("strengths: context table when earlier slates exist", any(l.startswith("Context, every graded source slate, all rows") for l in _sl))
+check("strengths: nothing without strengths data", SC.strengths_lines({"slates": [{"slate": "x"}]}) == [])
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

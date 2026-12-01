@@ -496,7 +496,7 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
 
 
 def gj_lean_lines(v):
@@ -607,6 +607,54 @@ def blend_loaded():
         k = "%s_%s" % (b.get("day"), b.get("draft_group"))
         if b.get("kind") == "build" and b.get("day"):
             out[k] = bool((b.get("blend") or {}).get("loaded"))
+    return out
+
+
+
+STR_RECIPES = ("US", "BLEND", "S1", "S2", "MEAN_PPM", "MEDIAN_PPM")
+STR_COUNTED_FROM = "2026-11-28_157555"     # the blend counts from its first loaded slate (pre-registration 2026-12-01)
+
+
+def strengths_lines(t):
+    """The strengths recipe (shadow; pre-registered analysis/cbb/dk/source_triangulation.md, amendment 2026-12-01):
+    S1 / S2 / MEAN_PPM / MEDIAN_PPM paired with the live blend and ours on the same rows; all rows and the RotoWire-covered
+    subset; the counted slates (the blend's, from 157555) toward the 7-slate review, earlier ones as context."""
+    if not t or not t.get("slates"):
+        return []
+    sl = [x for x in t["slates"] if x.get("strengths")]
+    if not sl:
+        return []
+    cnt = [x for x in sl if x["slate"] >= STR_COUNTED_FROM]
+    out = ["### Strengths recipe (shadow): %d graded slate%s, %d counted toward the blend's 7-slate review" % (len(sl), "" if len(sl) == 1 else "s", len(cnt)), "",
+           "S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; "
+           "S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live "
+           "G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of "
+           "blend / S1 / S2, the one ahead on paired points MAE by rule 5.", ""]
+
+    def tab(rows, scope, label):
+        rows = [x for x in rows if (x["strengths"].get(scope) or {}).get("all")]
+        if not rows:
+            return []
+        L = ["%s (%d slate%s, %d player-rows):" % (label, len(rows), "" if len(rows) == 1 else "s", sum(x["strengths"][scope]["all"]["n"] for x in rows)), "",
+             "| Recipe | Points MAE | Minutes MAE | ppm MAE | Bias | vs blend (+ = better) | vs ours |", "|---|---|---|---|---|---|---|"]
+        for rc in STR_RECIPES:
+            a = [x["strengths"][scope]["all"][rc] for x in rows]
+            m = lambda k: (sum(v[k] for v in a if v.get(k) is not None) / max(1, sum(1 for v in a if v.get(k) is not None))) if any(v.get(k) is not None for v in a) else None
+            dvb = [x["strengths"][scope]["all"]["BLEND"]["pts"] - x["strengths"][scope]["all"][rc]["pts"] for x in rows]
+            dvu = [x["strengths"][scope]["all"]["US"]["pts"] - x["strengths"][scope]["all"][rc]["pts"] for x in rows]
+
+            def d(v):
+                mu = sum(v) / len(v)
+                se = (sum((y - mu) ** 2 for y in v) / (len(v) - 1)) ** 0.5 / len(v) ** 0.5 if len(v) > 1 else None
+                return "%+.2f%s (%d of %d)" % (mu, " ± %.2f" % se if se is not None else "", sum(y > 0 for y in v), len(v))
+            f = lambda v, n=2: "–" if v is None else ("%." + str(n) + "f") % v
+            L.append("| %s | %s | %s | %s | %s | %s | %s |" % (rc, f(m("pts")), f(m("min")), f(m("ppm"), 3), f(m("bias")) if m("bias") is None else "%+.2f" % m("bias"),
+                                                           "–" if rc == "BLEND" else d(dvb), "–" if rc == "US" else d(dvu)))
+        return L + [""]
+    out += tab(cnt, "all", "Counted, all rows") + tab(cnt, "rw", "Counted, RotoWire-covered rows")
+    ctx = [x for x in sl if x["slate"] < STR_COUNTED_FROM]
+    if ctx:
+        out += tab(sl, "all", "Context, every graded source slate, all rows") + tab(sl, "rw", "Context, every graded source slate, RotoWire-covered rows")
     return out
 
 
