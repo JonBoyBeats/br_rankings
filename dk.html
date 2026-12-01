@@ -214,6 +214,15 @@
   .ni .tx { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
   .ni.open .tx { display: block; }
   .lx { display: flex; gap: 3px; }
+  /* stars (2026-12-01, the operator's shortlist; display only) */
+  :root { --star: #f5c518; }
+  button.starb { background: none; border: 0; padding: 0 3px 0 0; margin: 0; width: auto; height: auto; min-height: 0; font-size: 14px; line-height: 1; color: var(--muted, #8a8f98); cursor: pointer; vertical-align: -1px; }
+  button.starb[aria-pressed="true"] { color: var(--star); }
+  button.starb:hover { color: var(--star); }
+  .plist.tv button.starb { font-size: 12px; padding-right: 1px; }
+  .row.starred > .lx { box-shadow: inset 3px 0 0 var(--star); }
+  .starmk { color: var(--star); font-size: 11px; margin-left: 2px; }
+  #starOnly[aria-pressed="true"], .starflt[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
   .lx button { height: 24px; width: 26px; padding: 0; font-family: var(--mono); font-size: 11px; font-weight: 700; }
   .lx button.lock[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.excl[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #1a0500; }
@@ -446,7 +455,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view's player lists show Min (same hover) in place of MPG. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which).</div>
+    <div class="note" id="whatChanged" style="margin:2px 0 6px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters.</div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -704,6 +713,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" data-pos="G" aria-pressed="false">G</button>
     <button type="button" data-pos="F" aria-pressed="false">F</button>
     <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
+    <button type="button" id="starOnly" aria-pressed="false" title="Only your starred players (the same filter on the game view and the scan)">★ (0)</button>
     <label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, the deep bench, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label>
     <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
     <input type="search" id="search" placeholder="Search players">
@@ -816,7 +826,7 @@ function store(k, v) {
 }
 function key() { return "dkcbb:" + slate.draft_group_id; }
 function save() {
-  var mk = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay]);
+  var mk = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars]);
   if (mk !== state._mk) { state.syncAt = Date.now(); state._mk = mk; }      // the marks' own time: they changed now
   store(key(), state); if (typeof syncMarks === "function") syncMarks();
 }
@@ -1375,9 +1385,9 @@ function pick(keepMem) {
   slate = doc.slates.find(function (s) { return String(s.draft_group_id) === $("slate").value; });
   ticketTables(slate);
   rows = Object.keys(slate.players).map(function (id) { var r = Object.assign({ id: id }, slate.players[id]); r._status0 = r.status; return r; });
-  state = Object.assign({ proj: {}, lock: {}, excl: {}, cap: {}, floor: {}, outs: {}, ins: {}, deepIn: {}, rules: [] }, store(key()) || {});
+  state = Object.assign({ proj: {}, lock: {}, excl: {}, cap: {}, floor: {}, outs: {}, ins: {}, deepIn: {}, stars: {}, rules: [] }, store(key()) || {});
   state.scanSet = state.scanSet || { floor: {}, cap: {} }; state.scanSet.floor = state.scanSet.floor || {}; state.scanSet.cap = state.scanSet.cap || {};
-  state.outs = state.outs || {}; state.ins = state.ins || {}; state.deepIn = state.deepIn || {}; state.qplay = state.qplay || {};
+  state.outs = state.outs || {}; state.stars = state.stars || {}; state.ins = state.ins || {}; state.deepIn = state.deepIn || {}; state.qplay = state.qplay || {};
   zeroApply();
   applyOuts();
   blendLoad();
@@ -1596,7 +1606,7 @@ function qbRender() {
   box.innerHTML = "<h3>Quick lineup</h3>" + SLOTS.map(function (s, i) {
       var r = x.slots[i] && byId(x.slots[i]);
       return '<div class="qbs' + (QB.sel === i ? " sel" : "") + '" data-i="' + i + '" title="' + (r ? esc(r.name + " · " + r.team + " · " + (r.position || "")) + " · tap to choose this slot for the next +" : "Tap: the next + goes here") + '">' +
-        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + agreeTag(r.id) + "<br><span class=\"mut qbtip\">" + esc(r.team || "") + (r.game_start ? " " + new Date(r.game_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/ (AM|PM)$/, function (m, a) { return a[0].toLowerCase(); }) : "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
+        '<span class="pos">' + s + "</span>" + (r ? '<span class="nm">' + esc(shortName(r.name)) + starMk(r.id) + agreeTag(r.id) + "<br><span class=\"mut qbtip\">" + esc(r.team || "") + (r.game_start ? " " + new Date(r.game_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/ (AM|PM)$/, function (m, a) { return a[0].toLowerCase(); }) : "") + "</span></span>" + '<span class="m">' + (r.salary / 1000).toFixed(1) + "k</span>" + '<span class="m">' + proj(r).toFixed(0) + "</span>" +
         '<button type="button" class="qbx" data-i="' + i + '" title="Remove">×</button>' : '<span class="nm qbe">' + (QB.sel === i ? "next + goes here" : "empty") + "</span><span></span><span></span><span></span>") + "</div>";
     }).join("") +
     '<div class="qbfoot">Salary ' + money(x.used) + " / " + money(DKSim.CAP) + '<br><span class="' + (x.left < 0 ? "over" : "") + '">Left ' + (x.left < 0 ? "−" + money(-x.left) : money(x.left)) + "</span>" +
@@ -1636,12 +1646,14 @@ function renderPlayers() {
     if (view.team && r.team !== view.team) return false;
     if (view.q && r.name.toLowerCase().indexOf(view.q) < 0) return false;
     if (view.qOnly && !isQ(r)) return false;
+    if (view.starOnly && !starOn(r.id)) return false;
     if (view.pool === "in" && !(usable(r))) return false;
     if (view.pool === "out" && !(r.status !== "Out" ? (r.deepOut || state.excl[r.id]) : isDoubtful(r))) return false;
     if (view.pool === "sit" && !sitRisk(r)) return false;
     return true;
   });
   $("qOnly").textContent = "Q (" + rows.filter(isQ).length + ")";
+  $("starOnly").textContent = "\u2605 (" + starN() + ")"; $("starOnly").setAttribute("aria-pressed", String(!!view.starOnly));
   if ($("sfClear") && typeof scanFloorsOn === "function") $("sfClear").hidden = !scanFloorsOn();
   var fs = fillStats(), cv = cutView();
   $("players").classList.toggle("fillcols", !!fs);
@@ -1788,6 +1800,14 @@ function bankShare() {
   bankShareMemo = { bank: BANK, n: n, v: v };
   return v;
 }
+/* Stars (2026-12-01, the operator): a yellow star on every player list to shortlist players while reviewing, and a
+   ★ (n) filter beside Q (n). Per slate, in the marks (state.stars, synced with marks.json) and the saved build
+   (stars: ids); display only: no projection, pick or grade reads them. */
+function starOn(id) { return !!(state && state.stars && state.stars[id]); }
+function starN() { return state && state.stars ? Object.keys(state.stars).filter(function (id) { return rows.some(function (r) { return r.id === id; }); }).length : 0; }
+function starBtn(id) { var on = starOn(id); return '<button type="button" class="starb" data-id="' + esc(id) + '" aria-pressed="' + on + '" title="Star (your shortlist; display only)">' + (on ? "\u2605" : "\u2606") + "</button>"; }
+function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">\u2605</span>' : ""; }
+function starToggle(id) { if (!state.stars) state.stars = {}; if (state.stars[id]) delete state.stars[id]; else state.stars[id] = 1; save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
   var head = '<div class="head"><span>L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
@@ -1837,7 +1857,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         (r.deepOut ? "Projected under " + PUNT_MIN + " minutes with no news raising them: out of the pool by default. Use him" : "Brought back (under " + PUNT_MIN + " minutes): leave him out again") :
         (r.deepOut ? "Deep bench (team card): out of the pool by default. Use him" : "Deep bench, brought back: leave him out again")) + '">' + (r.deepOut ? "use" : "drop") + "</button>" : "";
     var edited = state.proj[r.id] != null, sc = scanRowOf(r.id);
-    var cls = "row" + (state.lock[r.id] ? " locked" : "") + (state.excl[r.id] || r.deepOut ? " excluded" : "") + (r.status === "Out" ? " out" : ""), ck = ckm && ckm[r.id];
+    var cls = "row" + (starOn(r.id) ? " starred" : "") + (state.lock[r.id] ? " locked" : "") + (state.excl[r.id] || r.deepOut ? " excluded" : "") + (r.status === "Out" ? " out" : ""), ck = ckm && ckm[r.id];
     if (ck && ck.level) cls += " ck" + ck.level;
     if (qbi) { if (qbi.has[r.id]) cls += " qbin"; else if (qbi.open && !qbFitsAny(r, qbi)) cls += " qbno"; }
     // C1: the bank against the scan's floor / cap for him (bankGap): a marker after his Read
@@ -1847,7 +1867,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
         (r.poolWhy ? " (" + r.poolWhy + ")" : r.punt ? " (projected under " + PUNT_MIN + " minutes)" : " (deep bench)")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>' +
       (r.status !== "Out" ? '<button type="button" class="setadd" title="Add him to the rule editor\'s players (template 5: at least N from these players)">+set</button>' : "") + act + "</span>" +
-      '<span class="who"><div class="name">' + (fs && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (fs && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (fs ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
+      '<span class="who"><div class="name">' + starBtn(r.id) + (fs && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (fs && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (fs ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
@@ -2109,12 +2129,13 @@ function renderTeamPanel() {
   if (view._ckGame !== game) { view._ckGame = game; view.psort = "checks"; view.pdir = -1; }     // a game just opened: most boxes first
   var lists = mine.map(function (x) {
     var tr = rows.filter(function (r) { return r.team === x.team; }); all += tr.length;
-    var list = view.showAll ? tr : tr.filter(function (r) { return r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || state.lock[r.id] || state.excl[r.id]; });
+    var list = view.showAll ? tr : tr.filter(function (r) { return r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || state.lock[r.id] || state.excl[r.id] || starOn(r.id); });
+    if (view.starOnly) list = list.filter(function (r) { return starOn(r.id); });
     shown += list.length;
     return '<div class="tvteam"><b>' + esc(x.team) + "</b></div>" + withPanelSort(function () { return playerTable(sortList(list), true, null, ckm); });
   }).join("");
   $("teamPanel").innerHTML = gameHead(game, T) + stackQuick(game) + '<div class="tvgrid"><div class="tvl">' + tabs + tileMini(sideT) + cardHtml(sideT).replace("<details", "<details open") + scanBlock(sideT.team) + "</div>" +
-    '<div class="plist tv">' + lists + '<button type="button" class="showall" style="height:24px;padding:0 8px;font-size:11.5px;margin:4px 0">' +
+    '<div class="plist tv">' + '<button type="button" class="starflt" aria-pressed="' + !!view.starOnly + '" title="Only your starred players (the same filter as the Players list)" style="height:24px;padding:0 8px;font-size:11.5px;margin:0 0 4px">\u2605 (' + starN() + ")</button>" + lists + '<button type="button" class="showall" style="height:24px;padding:0 8px;font-size:11.5px;margin:4px 0">' +
     (view.showAll ? "Only " + PANEL_MIN_VALUE + "x value and up" : "Show all " + all + " (" + (all - shown) + " under " + PANEL_MIN_VALUE + "x or out)") + "</button></div></div>";
 }
 
@@ -3404,7 +3425,8 @@ function buildDoc() {
               pool: BANK.lineups.map(function (L) { return L.ids; }), tags: BANK.tags, groups: BANK.groups || {}, test_ideas: BANK.test || {}, tag_settings: BANK.tagRules, final: CUT && CUT.keep ? CUT.keep : null, cut: CUT && CUT.settings ? CUT.settings : null,
               pick: { maxExpo: +$("maxExpo").value || null, minUnique: +$("minUnique").value || null, maxCore: +$("maxCore").value || null }, portfolios: PF, start: $("pfObj").value, nights_seed: nightsSeed(), rule_log: BANK.ruleLog || [], idea_board: CUT && CUT.board ? CUT.board : null, auto_portfolios: CUT && CUT.auto ? CUT.auto : null, fill_prev: CUT && CUT.prev ? CUT.prev : null, gate: gate,
               scan: SCAN && String(SCAN.draft_group) === String(slate.draft_group_id) ? SCAN : null,
-              outs: Object.assign({}, state.outs), ins: Object.assign({}, state.ins), q_play: Object.assign({}, state.qplay || {}),   // Mark out / Play him: the night's news tag (dk_eval night_tag)
+              outs: Object.assign({}, state.outs), ins: Object.assign({}, state.ins), q_play: Object.assign({}, state.qplay || {}), stars: Object.keys(state.stars || {}),   // stars: the operator's shortlist (display only; dk_eval stars)
+              // Mark out / Play him: the night's news tag (dk_eval night_tag)
               // the operator's state at save (2026-11-21): what the page used, so a grade scores exactly that
               operator: { proj: Object.assign({}, state.proj), lock: Object.assign({}, state.lock), excl: Object.assign({}, state.excl),
                           floor: Object.assign({}, state.floor), cap: Object.assign({}, state.cap), deep_in: Object.assign({}, state.deepIn),
@@ -4109,7 +4131,7 @@ function renderScan() {
                ids: T[t].core.concat(T[t].lev).map(function (r) { return r.id; }) };
     });
     S.teamRoll = tr;
-    var names = function (a) { return a.length ? a.length + ": " + a.map(function (r) { return esc(r.key) + agreeTag(r.id); }).join(", ") : "–"; };
+    var names = function (a) { if (view.starOnly) a = a.filter(function (r) { return starOn(r.id); }); return a.length ? a.length + ": " + a.map(function (r) { return esc(r.key) + starMk(r.id) + agreeTag(r.id); }).join(", ") : "–"; };
     var tcols = [["team", "Team", 1], ["nc", "Core", 1], ["nl", "Leverage", 1]];
     var ts = sortIx(tr, "teamroll", { k: "n", dir: -1 });
     ttab = tr.length ? '<tr><th colspan="12" class="l" style="text-align:left;padding-top:10px">Teams from the player scan</th></tr>' + head(tcols, "teamroll", ts.srt) + ts.ix.map(function (i) {
@@ -4118,7 +4140,7 @@ function renderScan() {
         (r.n >= 2 ? btn('data-t="' + i + '"') : "") + "</td></tr>";
     }).join("") : '<tr><td colspan="12" class="mut">Teams from the player scan: no core or leverage players.</td></tr>';
   }
-  var levs = pl.filter(function (r) { return !r.thin && r.read === "leverage"; });
+  var levs = pl.filter(function (r) { return !r.thin && r.read === "leverage" && (!view.starOnly || starOn(r.id)); });
   // the focus set (C1): the strong core and leverage players by top-1% gain, then the lean ones by gain, six at most
   var byG = function (a, b) { return b.g_t1 - a.g_t1; };
   var foc = pl.filter(function (r) { return !r.thin && (r.read === "core" || r.read === "leverage"); }).sort(byG);
@@ -4126,9 +4148,9 @@ function renderScan() {
   S.focus = foc.map(function (r) { return r.id; });
   // the Reads strip (2026-11-24): the leverage players only (the focus button and the Floors fold went; Set floors / Clear floors are in the Players toolbar); none: no strip
   var strip = levs.length ? '<div class="topreads"><b>Reads</b><span class="mut">Leverage:</span>' + levs.map(function (r) {
-      return '<button type="button" class="topread read-leverage" data-team="' + esc(r.team) + '" title="Open its game">' + esc(r.key) + " " + sgn(r.g_t1, 2) + agreeTag(r.id) + "</button>";
+      return '<button type="button" class="topread read-leverage" data-team="' + esc(r.team) + '" title="Open its game">' + esc(r.key) + starMk(r.id) + " " + sgn(r.g_t1, 2) + agreeTag(r.id) + "</button>";
     }).join("") + "</div>" : "";
-  $("scanTable").innerHTML = strip + '<details id="scanAll"' + (scanAllOpen ? " open" : "") + '><summary>All scan rows</summary><div class="note">Scanned ' + new Date(S.at).toLocaleTimeString() + ": " + (pl.length ? pl.length + " players at " + S.perP + " lineups each, in the Players list's Top 1% / ROI / Cash / Read columns (Read on their own noise, ±" + (100 * S.pbar).toFixed(2) +
+  $("scanTable").innerHTML = '<div style="margin:4px 0"><button type="button" class="starflt" aria-pressed="' + !!view.starOnly + '" title="Only your starred players (the same filter as the Players list)" style="height:22px;padding:0 8px;font-size:11px">\u2605 (' + starN() + ")</button></div>" + strip + '<details id="scanAll"' + (scanAllOpen ? " open" : "") + '><summary>All scan rows</summary><div class="note">Scanned ' + new Date(S.at).toLocaleTimeString() + ": " + (pl.length ? pl.length + " players at " + S.perP + " lineups each, in the Players list's Top 1% / ROI / Cash / Read columns (Read on their own noise, ±" + (100 * S.pbar).toFixed(2) +
     " (2√2 × sigma, sigma from each player's gain on odd nights against even nights, the tiers' test); core: strong and field own at or over the players' median " + Math.round(S.pownMedian || 0) + "%, leverage: strong and under it, lean core / lean leverage: a gain inside the noise, fade: weak, over it and " + SCAN_FADE_OWN + "%+ owned, skip: every other weak player; a team's Bank this adds at least 2 of its core and leverage players), " : "") +
     (S.plainN || 5 * (S.per || 0)) + " plain lineups, bank noise " + S.nightS + ", " + S.nights + " nights, weighted by your entries in " + esc(S.contests.map(function (c) { return c.name + " x" + c.n; }).join(", ")) + ". Plain: ROI " + roiTxt(S.plain.roi) + ", top 10% " + p(S.plain.t10) + ", top 1% " +
     p(S.plain.t1, 2) + ", cash " + p(S.plain.cash) + ". Gains are in points over the plain batch. Players only: the scan has no team or game stacks (2026-11-24; the Stack buttons in a game's view still bank them). On the slate's own nights (seed " + S.seed + "), so a rerun repeats. Click a header to sort.</div>" +
@@ -4140,6 +4162,7 @@ $("scanRun").addEventListener("click", function () {
                  function (e) { $("scanStatus").innerHTML = '<span class="bad">Scan failed: ' + esc(e.message) + "</span>"; $("scanRun").disabled = false; });
 });
 $("scanTable").addEventListener("click", function (e) {
+  if (e.target.closest(".starflt")) { starFilterToggle(); return; }
   var h = e.target.closest("th[data-sk]");
   if (h) {                                  // sort a section: click again to reverse; kept with the slate's scan
     var kd = h.dataset.skind, cur = (SCAN.sort = SCAN.sort || {})[kd] || (kd === "teamroll" ? { k: "n", dir: -1 } : { k: "g_t1", dir: -1 });
@@ -5209,9 +5232,9 @@ function syncLater(name, fn, ms) {      // debounced: the latest state goes once
 }
 function syncDir() { return "cbb/" + slate.draft_group_id + "/"; }
 function syncMarks() { syncLater("marks", function () {
-  var body = JSON.stringify({ outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {} });
+  var body = JSON.stringify({ outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {} });
   if (SYNC.marks === body) return; SYNC.marks = body;
-  syncPut(syncDir() + "marks.json", JSON.stringify({ at: state.syncAt || Date.now(), outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {} })); }); }
+  syncPut(syncDir() + "marks.json", JSON.stringify({ at: state.syncAt || Date.now(), outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {} })); }); }
 function syncSwap() { syncLater("swap", function () {
   syncPut(syncDir() + "swap.json", JSON.stringify({ at: SWAP.syncAt = Date.now(), stand: SWAP.stand.map(function (f) { return { name: f.name, text: f.text, at: f.at, contest: f.contest }; }), ent: SWAP.entText || null })); }); }
 function syncMine(lu) { syncLater("mylu", function () { syncPut(syncDir() + "mylu.json", JSON.stringify(lu)); }, 1500); }
@@ -5230,8 +5253,8 @@ async function syncPull() {             // when a slate opens: the newer of each
   var dg = String(slate.draft_group_id), dir = syncDir(), got = [];
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
-    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; state.syncAt = mk.at;
-      store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs and Proj edits"); } } catch (e) {} }
+    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; state.syncAt = mk.at;
+      store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars and Proj edits"); } } catch (e) {} }
   var w = await syncGet(dir + "swap.json");
   if (w && String(slate.draft_group_id) === dg) { try { var sw = JSON.parse(w.text); SYNC.last[dir + "swap.json"] = w.text;
     if (sw.at > (SWAP.syncAt || 0) && (sw.stand && sw.stand.length || sw.ent)) { SWAP.stand = sw.stand || []; SWAP.syncAt = sw.at;
@@ -5454,7 +5477,7 @@ $("swapSort").addEventListener("change", function () { if (SWAP.res) renderSwap(
 $("swapPackSave").addEventListener("click", function () {
   if (!SWAP.stand.length && !SWAP.entText) { $("swapStatus").textContent = "Nothing loaded to pack."; return; }
   var blob = new Blob([JSON.stringify({ kind: "dk-swap-pack", slate: slate && String(slate.draft_group_id), saved: new Date().toISOString(), stand: SWAP.stand, ent: SWAP.entText || null,
-    marks: state ? { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, qplay: state.qplay || {} } : null })], { type: "application/json" });
+    marks: state ? { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, qplay: state.qplay || {}, stars: state.stars || {} } : null })], { type: "application/json" });
   var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "swap-pack-" + (slate ? slate.draft_group_id : "slate") + ".json";
   document.body.appendChild(a); a.click(); a.remove();
   $("swapStatus").textContent = "Swap pack saved: " + SWAP.stand.length + " contest standings" + (SWAP.entText ? " and your entries file" : "") + ". It carries your entry IDs: send it only to yourself.";
@@ -6103,6 +6126,7 @@ $("teamBar").addEventListener("click", function (e) {
 });
 $("teamPanel").addEventListener("click", function (e) {
   if (e.target.closest(".showall")) { view.showAll = !view.showAll; renderTeamPanel(); return; }
+  if (e.target.closest(".starflt")) { starFilterToggle(); return; }
   var pt = e.target.closest(".ptab"); if (pt) { view.pside = pt.dataset.team; renderTeamPanel(); return; }
   if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
   var hp = e.target.closest("#teamPanel [data-sort]");
@@ -6246,6 +6270,8 @@ $("search").addEventListener("input", function (e) { view.q = e.target.value.tri
 $("team").addEventListener("change", function (e) { view.team = e.target.value; renderPlayers(); });
 $("poolShow").addEventListener("change", function () { view.pool = this.value; renderPlayers(); });
 $("qOnly").addEventListener("click", function () { view.qOnly = !view.qOnly; this.setAttribute("aria-pressed", String(view.qOnly)); renderPlayers(); });
+$("starOnly").addEventListener("click", starFilterToggle);
+function starFilterToggle() { view.starOnly = !view.starOnly; renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 document.querySelectorAll(".filters [data-pos]").forEach(function (b) {
   b.addEventListener("click", function () {
     view.pos = b.dataset.pos;
@@ -6290,6 +6316,8 @@ $("players").addEventListener("click", function (e) {
   rowClick(e);
 });
 function rowClick(e) {
+  var stb = e.target.closest(".starb");
+  if (stb) { starToggle(stb.dataset.id); return; }
   var nmEl = e.target.closest(".nm");
   if (nmEl && fillMode() && BP && BP.review) {      // the Fill step: a name filters the lineups, with / without / off
     var f = bpFilt.p, x = nmEl.closest(".row").dataset.id;

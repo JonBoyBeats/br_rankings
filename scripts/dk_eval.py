@@ -534,7 +534,7 @@ def nightly(a):
                 w.writerows(rows)
     if not out:
         print("  DraftKings standings: nothing new to grade")
-    for step in (fieldusers, fieldlineups, flagjoint, coreshadow, banknoise, bankprev):    # contest profiles (2026-11-24): the qualifier fields (users, 2026-11-28 their lineups) and the flagships' record; the bank's noise sizes and PREVIOUS (2026-11-28)
+    for step in (fieldusers, fieldlineups, flagjoint, coreshadow, banknoise, bankprev, stars):    # contest profiles (2026-11-24): the qualifier fields (users, 2026-11-28 their lineups) and the flagships' record; the bank's noise sizes and PREVIOUS (2026-11-28)
         try:
             step(a)
         except Exception as e:      # noqa: BLE001 (a side record; the grading above stands)
@@ -3276,6 +3276,37 @@ def lineup_ids(lineup, ids):
     return " ".join(ids.get(nm, "?") for nm in lineup_names(lineup))
 
 
+STAR_EVAL = os.path.join(DK, "star_eval.csv")
+STAR_COLS = ["date", "draft_group", "dk_id", "name", "team", "salary", "fp_dk", "own", "min_proj", "min", "actual_dk"]
+
+
+def stars(a):
+    """The operator's starred players (2026-12-01; the DK page's star, display only): each saved build's stars (ids)
+    joined to that night's record, one row per star with our lock projection, field ownership and what he scored, for a
+    later read of how the shortlist did. Rebuilt whole from the builds on hand; builds without stars add nothing."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(path))
+        except (OSError, ValueError):
+            continue
+        ids = [str(x) for x in (b.get("stars") or [])]
+        m = re.search(r"dk_bank_(\d{4}-\d{2}-\d{2})_(\d+)\.json$", path)
+        if not ids or not m:
+            continue
+        rec = os.path.join(DK, "%s_%s.csv" % (m.group(1), m.group(2)))
+        recs = {r["dk_id"]: r for r in csv.DictReader(open(rec))} if os.path.exists(rec) else {}
+        for i in ids:
+            r = recs.get(i, {})
+            out.append({"date": m.group(1), "draft_group": m.group(2), "dk_id": i, **{k: r.get(k, "") for k in STAR_COLS[3:]}})
+    if out:
+        with open(STAR_EVAL, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=STAR_COLS)
+            w.writeheader()
+            w.writerows(out)
+    print("  stars: %d starred players on %d builds" % (len(out), len({(r["date"], r["draft_group"]) for r in out})))
+
+
 def fieldlineups(a):
     """Capture only (2026-11-28, the operator: the qualifier refit measures duplication and construction, not just
     own_sum): every field entry's full lineup from each standings file whose Lineup cells are filled, in every contest
@@ -3662,6 +3693,7 @@ def main():
     fc.add_argument("--mirror", required=True)
     fu = sub.add_parser("fieldusers")
     fu.add_argument("--mirror", required=True)
+    sub.add_parser("stars")
     flu = sub.add_parser("fieldlineups")
     flu.add_argument("--mirror", required=True)
     csh = sub.add_parser("coreshadow")
@@ -3683,7 +3715,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard}[a.cmd](a)
 
 
 if __name__ == "__main__":
