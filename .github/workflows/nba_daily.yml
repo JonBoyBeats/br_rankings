@@ -44,6 +44,11 @@ jobs:
           python3 scripts/nba_daily.py --mirror ../br-adp-mirror \
             $([ -d ../gist ] && echo --gist ../gist) \
             ${SINCE:+--since "$SINCE"} ${{ inputs.rebuild && '--rebuild' || '' }}
+      # Each player's season DK/UD points ratio for the DraftKings pages' projection (seconds; analysis/nba_dk_ratio.json)
+      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+        name: DK ratio
+        continue-on-error: true
+        run: python3 scripts/nba_dk_ratio.py
       # Our morning Proj against ETR's first upload, read against ADP (scripts/nba_etr_match.py)
       - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
         name: ETR match

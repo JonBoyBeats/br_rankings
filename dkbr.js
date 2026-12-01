@@ -55,6 +55,16 @@
     return m.min * ((m.upm || 0) + 1.25 * (m.rpm || 0) + 1.5 * (m.apm || 0) + (2 / 3) * (m.spm || 0) - 0.5 * (m.fpm || 0));
   }
 
+  /* The board's own name key (index.html normName), with DraftKings' spellings mapped to Underdog's, so DK players
+     find the board's Proj and their DK/UD ratio. */
+  var DK_TO_UD = { "cameron johnson": "cam johnson", "herbert jones": "herb jones", "alexandre sarr": "alex sarr",
+                   "nicolas claxton": "nic claxton", "moritz wagner": "moe wagner", "luguentz dort": "lu dort" };
+  function boardKey(s) {
+    var k = String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’'`.]/g, "").replace(/[-‐-―]/g, " ")
+      .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    return DK_TO_UD[k] || k;
+  }
+
   /* One row per player in DK's pre-draft file, in DK's order (dkRank). */
   function buildPool(dkRows, etrRows, morning, sit, opts) {
     opts = opts || {};
@@ -74,8 +84,15 @@
       if (e) { p.proj = num(e["DK Proj"]) || 0; p.ceil = num(e["DK Ceiling"]) || p.proj; p.src = "ETR"; }
       else if (etrTeams[r.Team]) { p.src = "ETR"; p.note = "not in ETR's file"; }
       else {
-        var m = ours[normName(r.Name) + "|" + r.Team] || ours[normName(r.Name)], v = oursDK(m);
-        if (v != null) { p.proj = v; p.src = "ours"; } else { p.src = "none"; p.note = "no projection"; }
+        // the board's Proj (this browser, today) x his DK/UD ratio; our min x rates rescore only when the board hasn't run
+        var bk = boardKey(r.Name), bv = opts.board && opts.board.values ? opts.board.values[bk] : undefined;
+        if (typeof bv === "number") {
+          var rt = opts.ratio && opts.ratio.players && opts.ratio.players[bk];
+          p.proj = bv * (rt ? rt[0] : (opts.ratio && opts.ratio.league) || 1.02); p.src = "ours"; p.oursFrom = "board";
+        } else {
+          var m = ours[normName(r.Name) + "|" + r.Team] || ours[normName(r.Name)], v = oursDK(m);
+          if (v != null) { p.proj = v; p.src = "ours"; p.oursFrom = "rates"; } else { p.src = "none"; p.note = "no projection"; }
+        }
       }
       var s = sitP[normName(r.Name)];
       if (s && s.situation && s.situation !== "none") { p.status = s.situation; p.statusWhy = s.reason || ""; p.sitP = s.p; }
@@ -284,7 +301,7 @@
   function dkCsv(board) { return seqCsv(modelSeq(board), byIdOf(board)); }
   function copyText(board) { return seqText(modelSeq(board), byIdOf(board)); }
 
-  var api = { parseCSV: parseCSV, normName: normName, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, marginal: marginal, dkCsv: dkCsv, copyText: copyText, modelSeq: modelSeq, mergeSeq: mergeSeq, walk: walk, seqCsv: seqCsv, seqText: seqText, byIdOf: byIdOf,
+  var api = { parseCSV: parseCSV, normName: normName, boardKey: boardKey, oursDK: oursDK, buildPool: buildPool, replacement: replacement, rank: rank, marginal: marginal, dkCsv: dkCsv, copyText: copyText, modelSeq: modelSeq, mergeSeq: mergeSeq, walk: walk, seqCsv: seqCsv, seqText: seqText, byIdOf: byIdOf,
               CONST: { SIMS: SIMS, TIER_GAP: TIER_GAP, TIER_MAX: TIER_MAX, FLAG_TOP: FLAG_TOP, SAME_POS: SAME_POS, THIN_POS: THIN_POS, NOISE: NOISE, SIT_DEFAULT: SIT_DEFAULT, SIT_N: SIT_N } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKBR = api;
 })(this);

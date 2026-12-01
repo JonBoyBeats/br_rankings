@@ -3013,6 +3013,24 @@ function applyStoredProjections() {
   syncBuilderButtons();
 }
 
+/* The board's Proj for the DraftKings pages (2026-12-01): DK BR and Live NBA-DK read it from this browser
+   (same origin) and turn it into DK points with each player's own season ratio (analysis/nba_dk_ratio.json), so DK runs on
+   the same projection as the board. Kept per Pacific day, on ETR's median scale (DK's ETR number is a median; the board's
+   Proj leans PROJ_CEILING_WEIGHT toward the ceiling line), with the night's outs at 0. One day kept: a later slate merges in. */
+var NBA_PROJ_SHARE = "brr:nba:proj";
+function publishNbaProj(slate, res) {
+  try {
+    var day = pacificDay(slate.cutoff), prev = load(NBA_PROJ_SHARE, null), vals = prev && prev.day === day ? prev.values : {};
+    var a = (1 - PROJ_CEILING_WEIGHT) + PROJ_CEILING_WEIGHT * NBA_CEIL[0];
+    slate.players.forEach(function (p) {
+      var k = normName(p.first_name + " " + p.last_name), v = res.values[p.player_id];
+      if (res.outPids && res.outPids[p.player_id]) vals[k] = 0;
+      else if (typeof v === "number") vals[k] = Math.round(100 * Math.max(0, (v - PROJ_CEILING_WEIGHT * NBA_CEIL[1]) / a)) / 100;
+    });
+    save(NBA_PROJ_SHARE, { day: day, at: new Date().toISOString(), src: res.etrToday ? "ETR's file" : "the morning Proj", values: vals });
+  } catch (e) { /* storage full or blocked: the DK pages fall back to their own number */ }
+}
+
 function applyNbaProjections(store) {
   var s = state.slate, map = state.nameMaps.nba || {};
   var idx = state.nbaIdx || nbaIndex(null);
@@ -3032,6 +3050,7 @@ function applyNbaProjections(store) {
   Object.keys(res.values).forEach(function (pid) {
     if (bare[pid] != null && Math.abs(res.values[pid] - bare[pid]) >= 0.05) state.nbaMine[pid] = res.values[pid] - bare[pid];
   });
+  if (s.sport !== "cbb") publishNbaProj(s, res);
   state.nbaConditionals = res.conditionals;
   state.nbaOutPids = res.outPids;
   state.nbaEtrToday = res.etrToday;

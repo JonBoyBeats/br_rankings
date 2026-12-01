@@ -420,6 +420,19 @@ function dkbrZeroOut() {
     });
   });
 }
+/** NBA-DK's own projection follows the board (2026-12-01): the board's Proj as it last published it in this browser
+    today (brr:nba:proj, on ETR's median scale) x his season DK/UD ratio (analysis/nba_dk_ratio.json). Our min x rates
+    rescore stays only for players the board didn't price, or when the board hasn't run on this device today. */
+function dkbrBoardOurs() {
+  var b = load("brr:nba:proj", null), today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+  state.dkbrBoard = b && b.day === today ? b : null;
+  if (!state.dkbrBoard) return;
+  var ratio = state.dkRatio || {}, rp = ratio.players || {}, lg = ratio.league || 1.02;
+  state.projBy.nbadkOurs = state.projBy.nbadkOurs || {};
+  Object.keys(state.dkbrBoard.values).forEach(function (k) {
+    state.projBy.nbadkOurs[k] = state.dkbrBoard.values[k] * (rp[k] ? rp[k][0] : lg);
+  });
+}
 function dkbrProj() { return state.dkbrEtr ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
 function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json)
@@ -1345,7 +1358,8 @@ function render() {
   if (sl.dkbr) {
     if (fld) msg += " · " + fld.title + ": " + fld.entries.toLocaleString() + " lineups (export loaded " + pt(new Date(fld.at), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + ")" +
       (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") + (feeFor(sl) ? "" : " · Entry $ for P/L");
-    msg += state.dkbrEtr ? " · proj: ETR (" + state.dkbrEtr.name + ")" : " · proj: ours (approx., DK-rescored; upload ETR's file to use it)";
+    msg += state.dkbrEtr ? " · proj: ETR (" + state.dkbrEtr.name + ")" : state.dkbrBoard ? " · proj: the board's (" + state.dkbrBoard.src + ") x each player's DK/UD ratio; upload ETR's file to use it"
+      : " · proj: ours (approx., DK-rescored: open the NBA board on this device for its Proj, or upload ETR's file)";
     fld = null;      // the field line below is Underdog's
   }
   if (fld) msg += " · field: " + fld.title + ", " + fld.entries.toLocaleString() + " teams" + (state.draftedOnly ? ", drafted players only" : "") +
@@ -1428,6 +1442,8 @@ function etrUsual() {
 
 (async function boot() {
   try { state.slates = await loadSlates(); } catch (e) { setStatus("Couldn't reach the ADP mirror: " + e.message, true); state.slates = []; }
+  state.dkRatio = await fetch("analysis/nba_dk_ratio.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   state.dkFees = await fetch("analysis/nba/dk_br/payouts/fees.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   state.slates = state.slates.concat(dkbrSlates());
@@ -1439,13 +1455,14 @@ function etrUsual() {
       var v = oursDK(r); if (v != null) state.projBy.nbadkOurs[ESPN_ALIASES[k] || k] = v;
     });
     // tonight's out tags (the board's injury feed): our fallback has no 0s of its own, so an out player is zeroed here
+    dkbrBoardOurs();          // the board's Proj x DK ratio first; out tags below zero over it
     return mirror("nba_sit.json").then(function (sit) {
       Object.keys((sit && sit.players) || {}).forEach(function (nm) {
         var x = sit.players[nm], k2 = normName(x.name || nm);
         if (x.situation === "O") state.projBy.nbadkOurs[ESPN_ALIASES[k2] || k2] = 0;
       });
       dkbrZeroOut();
-    }).catch(function () {});
+    }).catch(function () { dkbrZeroOut(); });
   }).catch(function () {}).then(function () {
     etrUsual();
     if (state.slate && state.slate.dkbr) { state.proj = dkbrProj(); state.sim = null; }
