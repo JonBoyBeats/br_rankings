@@ -124,7 +124,7 @@
       <li><b>VORP</b> = value minus the replacement level at his position: the best G or F/C still left after a pod drafts, averaged over 400 simulated pods. Half the other drafters take DK's default order (what auto-draft uses), half our value order, each with noise, and every team fills 2 G and 2 F/C.</li>
       <li><b>Tiers</b> break at a 2-point drop in value, or after 8 players ("no gap" marks a split at 8).</li>
       <li><b>Q / Doubtful</b>: chance to sit from our sit model, else the measured default (a morning Questionable tag sat 69 of 152 times, 45%, over 39 main slates; Doubtful 9 of 10). On a best-ball roster a player is worth what he adds over the worst of your other six; a Q adds that only if he plays. <b>Q worth</b> is the value a sure player would need to add as much, and the Q player is ranked there, so he slides on the same scale as everyone. The toggle swaps in your hand rule: every Q to the end of the tier below.</li>
-      <li><b>OUT</b>: tagged out in our injury feed (red; DK top-60 ones get the red box: auto-drafters will take them). ETR at 0 or missing from ETR's file without that tag is <b>unconfirmed out</b> (amber), labelled with when ETR's file was downloaded: its zeros are a snapshot. Grading always uses who actually played.</li>
+      <li><b>OUT</b>: tagged out in our injury feed (red; DK top-60 ones get the red box: auto-drafters will take them). ETR at 0 or missing from ETR's file without that tag is <b>unconfirmed out</b> (except in ETR's at-lock file, named ..._lock.csv, where 0 or missing means ruled out) (amber), labelled with when ETR's file was downloaded: its zeros are a snapshot. Grading always uses who actually played.</li>
       <li>After each slate this order gets graded against DK ADP and against plain projection order, on the standings you export.</li>
     </ul>
   </section>
@@ -175,7 +175,7 @@
   /* when ETR's file was downloaded: its zeros are only as fresh as that */
   function etrAsOf() { var f = files.etr; return f ? (f.mod ? when(new Date(f.mod).toISOString()) : "load " + when(f.at)) : ""; }
   function outWhy(p) {
-    if (p.outConfirmed) return p.statusWhy || "out (our injury feed)";
+    if (p.outConfirmed) return p.status === "O" ? (p.statusWhy || "out (our injury feed)") : "ruled out: " + (p.note || "ETR 0") + " in ETR's at-lock file";
     return (p.note || "ETR 0") + " as of " + etrAsOf() + (p.status ? ", our feed: " + (p.status === "D" ? "Doubtful" : /^Q/.test(p.status) ? "Q" : p.status) : ", no out tag in our feed");
   }
   function statusCell(p) {
@@ -223,7 +223,7 @@
     fileStatus();
     if (!files.dk) return;
     var dk = DKBR.parseCSV(files.dk.text), etr = files.etr ? DKBR.parseCSV(files.etr.text) : [];
-    var pool = DKBR.buildPool(dk, etr, morning, sit);
+    var pool = DKBR.buildPool(dk, etr, morning, sit, { etrLock: !!(files.etr && /_lock/i.test(files.etr.name)) });
     var w = Math.min(100, Math.max(0, +$("wCeil").value || 0)) / 100, teams = Math.min(12, Math.max(2, Math.round(+$("teams").value || 6)));
     var b = DKBR.rank(pool, { ceilWeight: w, teams: teams, qPush: $("qPush").checked });
     lastBoard = b; byId = DKBR.byIdOf(b); modelRank = {};

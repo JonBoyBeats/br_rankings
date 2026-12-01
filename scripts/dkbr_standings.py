@@ -16,6 +16,9 @@ Definitions:
   played   minutes > 0 in our box score for the night (analysis/nba/daily/<date>_*_main.csv); a player not there
            counts as played when his final DK points are not 0.
   shape    G count - F/C count among the seven, positions from the export's Roster Position column (DK eligibility).
+  known    out at lock: zero or absent in ETR's at-lock full-day file (<date>_ETR_NBA_Full_Day_Projections_lock.csv,
+           beside the standings folder; the owner's rule: absent means ruled out, a projection means in). A dead player
+           who was known out at lock could have been avoided; one who wasn't is a surprise (a late scratch).
   Q        tagged Questionable or Doubtful in any of our day's snapshots (morning, afternoon, at lock) in the daily
            record: the tag a drafter could have seen when his pod filled.
 """
@@ -134,20 +137,34 @@ def day_record(date):
     return out
 
 
+def lock_in(date, raw):
+    """{normalized name: True if in at lock} from ETR's at-lock file, or None when there is none for the date."""
+    path = os.path.join(raw, "..", date + "_ETR_NBA_Full_Day_Projections_lock.csv")
+    if not os.path.exists(path):
+        return None
+    out = {}
+    for r in csv.DictReader(open(path, encoding="utf-8-sig")):
+        try:
+            out[norm(r.get("Player"))] = float(r.get("DK Proj") or 0) > 0
+        except ValueError:
+            out[norm(r.get("Player"))] = False
+    return out
+
+
 def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def tests():
+def tests(raw=RAW):
     idx = list(csv.DictReader(open(os.path.join(STAND, "contests.csv")))) if os.path.exists(os.path.join(STAND, "contests.csv")) else []
     finals = [c for c in idx if c["stage"] == "final"]
     res = {"bar": BAR, "contests": [], "pooled": {}}
-    groups = {"a": ["7 live", "6 live", "5 or fewer"], "b": ["4-3/3-4", "5-2/2-5", "6-1 or worse"],
+    groups = {"d": ["all 7 played", "dead, all known out at lock", "dead, a surprise"], "a": ["7 live", "6 live", "5 or fewer"], "b": ["4-3/3-4", "5-2/2-5", "6-1 or worse"],
               "c": ["no Q", "Q played", "Q sat"]}
     pooled = {t: {g: [] for g in gs} for t, gs in groups.items()}
     by_slate = defaultdict(lambda: {t: {g: [] for g in gs} for t, gs in groups.items()})
     for c in finals:
-        rec = day_record(c["date"])
+        rec = day_record(c["date"]); lock = lock_in(c["date"], raw)
         if not rec:
             print("  %s %s: no daily record for %s yet, skipped" % (c["contest_id"], c["label"], c["date"])); continue
         fp = {r["player"]: float(r["fpts"] or 0) for r in csv.DictReader(open(os.path.join(STAND, "%s_%s_final_players.csv" % (c["date"], c["contest_id"]))))}
@@ -158,7 +175,7 @@ def tests():
         for l in lines:
             finish = (int(l["rank"]) - 1) / max(1, n - 1)
             names = [l[s] for s in SLOTS]
-            played, q_any, q_played = 0, False, False
+            played, q_any, q_played, surprise = 0, False, False, False
             for x in names:
                 r = rec.get(norm(x))
                 if r is None:
@@ -166,14 +183,17 @@ def tests():
                 else:
                     on = r[0] > 0; q = r[1]
                 played += on
+                if not on and (lock is None or lock.get(norm(x), False)):
+                    surprise = True         # dead but in at lock (or no lock file to say otherwise)
                 if q:
                     q_any = True; q_played = q_played or on
             ga = "7 live" if played == 7 else "6 live" if played == 6 else "5 or fewer"
             g = int(l["g"]); gb = "4-3/3-4" if g in (3, 4) else "5-2/2-5" if g in (2, 5) else "6-1 or worse"
             gc = "no Q" if not q_any else "Q played" if q_played else "Q sat"
-            for t, k in (("a", ga), ("b", gb), ("c", gc)):
+            gd = "all 7 played" if played == 7 else "dead, a surprise" if surprise else "dead, all known out at lock"
+            for t, k in (("d", gd), ("a", ga), ("b", gb), ("c", gc)):
                 cg[t][k].append(finish); pooled[t][k].append(finish); by_slate[c["date"]][t][k].append(finish)
-        res["contests"].append({"date": c["date"], "contest_id": c["contest_id"], "label": c["label"], "lineups": n,
+        res["contests"].append({"date": c["date"], "contest_id": c["contest_id"], "label": c["label"], "lineups": n, "lock_file": lock is not None,
                                 "not_in_box": sorted(missing),
                                 "groups": {t: {k: {"n": len(v), "finish": mean(v)} for k, v in gs.items()} for t, gs in cg.items()}})
     res["pooled"] = {t: {k: {"n": len(v), "finish": mean(v)} for k, v in gs.items()} for t, gs in pooled.items()}
@@ -193,7 +213,7 @@ def tests():
 
 
 def write_md(res, groups):
-    names = {"a": "(a) Live players: finish by how many of the seven played", "b": "(b) Shape: finish by G/F-C split",
+    names = {"d": "Dead players: known out at lock vs a surprise (descriptive, beside test a)", "a": "(a) Live players: finish by how many of the seven played", "b": "(b) Shape: finish by G/F-C split",
              "c": "(c) Q players: lineups with a Q/Doubtful, by whether he played"}
     f1 = lambda x: "" if x is None else "%.3f" % x
     L = ["# DK Battle Royale: the pre-registered tests", "",
@@ -201,7 +221,7 @@ def write_md(res, groups):
          "No conclusion before %d slates, %d+ lineups a group pooled, and the same sign on %d of %d slates (prereg.md); "
          "until then every line here is directional only." % (BAR["slates"], BAR["per_group"], BAR["same_sign"], BAR["slates"]), "",
          "Slates graded: %d (%s)" % (len(res["slates"]), ", ".join(res["slates"]) or "none yet: waiting for a final-score export"), ""]
-    for t in ("a", "b", "c"):
+    for t in ("a", "d", "b", "c"):
         L += ["## " + names[t], "", "| group | pooled n | pooled finish |" + "".join(" %s %s |" % (c["date"], c["label"]) for c in res["contests"]),
               "|---|---|---|" + "---|" * len(res["contests"])]
         for g in groups[t]:
@@ -226,5 +246,5 @@ if __name__ == "__main__":
     if a.cmd == "ingest":
         ingest(a.raw)
     else:
-        r = tests()
+        r = tests(a.raw)
         print(open(os.path.join(OUT, "tests.md")).read())

@@ -56,7 +56,8 @@
   }
 
   /* One row per player in DK's pre-draft file, in DK's order (dkRank). */
-  function buildPool(dkRows, etrRows, morning, sit) {
+  function buildPool(dkRows, etrRows, morning, sit, opts) {
+    opts = opts || {};
     var etr = {}, etrTeams = {};
     (etrRows || []).forEach(function (r) {
       var id = r["DK ID"]; if (!id) return;
@@ -81,7 +82,9 @@
       p.out = p.proj <= 0 || p.status === "O";
       // confirmed only by our injury feed's out tag: ETR's 0 is a snapshot from when its file was downloaded (Reaves,
       // 11-30, was at ETR 0 and played), so a 0 without the tag is "unconfirmed out"
-      p.outConfirmed = p.status === "O";
+      p.outConfirmed = p.status === "O" ||
+        // ETR's at-lock file is the record (owner's rule): absent or 0 there means ruled out
+        (opts.etrLock && p.src === "ETR" && p.proj <= 0);
       var tag = p.status === "D" ? "D" : /^Q/.test(p.status) ? "Q" : "";
       if (!p.out && tag) { p.q = tag; p.pSit = p.sitP != null ? p.sitP : SIT_DEFAULT[tag]; p.pSitFrom = p.sitP != null ? "our sit model" : "default rate"; }
       return p;

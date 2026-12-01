@@ -72,3 +72,10 @@ the board flags OUT (red) only on our injury feed's out tag; an ETR 0 without it
 with the file's download time. Every test decides who played from the actual result (box-score minutes > 0, else DK
 points not 0), never from ETR's zeros or pre-game tags. Test (c)'s Q definition (tagged Q/Doubtful in any of the
 day's snapshots) is unchanged.
+
+## Known out at lock (added 2026-11-30 night, before any final-score export)
+
+ETR's at-lock full-day file (`<date>_ETR_NBA_Full_Day_Projections_lock.csv`) is the record of who was out at lock
+(owner's rule: absent or DK Proj 0 means ruled out, a projection means in). Played is still decided by box-score
+minutes. Beside test (a), lineups are split descriptively: all 7 played / dead, every dead player known out at lock /
+dead, at least one a surprise (in at lock, did not play). The board treats a loaded `_lock` file's zeros as confirmed.
