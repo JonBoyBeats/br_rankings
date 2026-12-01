@@ -407,6 +407,19 @@ function oursDK(m) {
   if (!m || !m.min) return null;
   return m.min * ((m.upm || 0) + 1.25 * (m.rpm || 0) + 1.5 * (m.apm || 0) + (2 / 3) * (m.spm || 0) - 0.5 * (m.fpm || 0));
 }
+/** One out list (2026-12-01): Underdog's out tags (any NBA slate's players and its "tagged" list) zero a player in both
+    of NBA-DK's projections; our sit feed's O zeroes our fallback above, and ETR's own file has its outs absent or 0. */
+function dkbrZeroOut() {
+  state.slates.forEach(function (sl) {
+    if (sl.dkbr || sportOf(sl) !== "nba") return;
+    (sl.players || []).concat(sl.tagged || []).forEach(function (p) {
+      if (!/^o/i.test(p.injury || "")) return;
+      var k = dkKey(p.first_name + " " + p.last_name);
+      if (state.projBy.nbadkOurs) state.projBy.nbadkOurs[k] = 0;
+      if (state.projBy.nbadk && k in state.projBy.nbadk) state.projBy.nbadk[k] = 0;
+    });
+  });
+}
 function dkbrProj() { return state.dkbrEtr ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
 function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json)
@@ -428,6 +441,7 @@ function dkbrSlates() {
     state.projBy.nbadk[dkKey(nm)] = parseFloat(r["DK Proj"]) || 0; etrTeam[dkKey(nm)] = r.Team;
   });
   state.dkbrEtr = etr;
+  dkbrZeroOut();
   var out = [], idx = load(DKBR_IDX, []), parsed = [];
   idx.forEach(function (m) {
     var t = load("dklive:c:" + m.cid, null); if (!t) return;
@@ -1430,6 +1444,7 @@ function etrUsual() {
         var x = sit.players[nm], k2 = normName(x.name || nm);
         if (x.situation === "O") state.projBy.nbadkOurs[ESPN_ALIASES[k2] || k2] = 0;
       });
+      dkbrZeroOut();
     }).catch(function () {});
   }).catch(function () {}).then(function () {
     etrUsual();

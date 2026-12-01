@@ -79,6 +79,9 @@
       }
       var s = sitP[normName(r.Name)];
       if (s && s.situation && s.situation !== "none") { p.status = s.situation; p.statusWhy = s.reason || ""; p.sitP = s.p; }
+      // one out list (2026-12-01): Underdog's API out tags too. Our sit feed skips anyone with no games this season
+      // (Butler, Porzingis, Beal on 12-01), so it can't be the only source.
+      if (opts.udOut && opts.udOut[normName(r.Name)] && p.status !== "O") { p.status = "O"; p.statusWhy = "Out (Underdog)"; }
       p.out = p.proj <= 0 || p.status === "O";
       // confirmed only by our injury feed's out tag: ETR's 0 is a snapshot from when its file was downloaded (Reaves,
       // 11-30, was at ETR 0 and played), so a 0 without the tag is "unconfirmed out"
