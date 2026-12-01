@@ -1,0 +1,157 @@
+Section 6 data: 40 slates; AM ranks on 26, PM ranks on 35; the build (hand moves) on 11 AM and 17 PM; tiers on 24 AM and 33 PM
+
+## (a) Your board against the straight orders (decision pairs where they disagree: how often yours was right)
+
+**Morning: your AM ranks**
+
+| against | graded on | band | your board right | tag |
+|---|---|---|---|---|
+| Ours at Lock AM | actual | Top 12 | 48% ± 6 (9 of 22 slates above 50%; pooled 45% of 123) | NOISE |
+| Ours at Lock AM | actual | Top 36 | 52% ± 3 (14 of 26 slates above 50%; pooled 51% of 522) | NOISE |
+| Ours at Lock AM | actual | Top 60 | 53% ± 2 (14 of 26 slates above 50%; pooled 53% of 919) | NOISE |
+| Ours at Lock AM | actual | Full field | 53% ± 2 (14 of 26 slates above 50%; pooled 53% of 919) | NOISE |
+| Ours at Lock AM | ETR final | Top 12 | 45% ± 6 (10 of 22 slates above 50%; pooled 49% of 123) | NOISE |
+| Ours at Lock AM | ETR final | Top 36 | 47% ± 3 (11 of 26 slates above 50%; pooled 50% of 519) | NOISE |
+| Ours at Lock AM | ETR final | Top 60 | 47% ± 3 (11 of 26 slates above 50%; pooled 51% of 914) | NOISE |
+| Ours at Lock AM | ETR final | Full field | 47% ± 3 (11 of 26 slates above 50%; pooled 51% of 914) | NOISE |
+| ADP at Lock AM | actual | Top 12 | 54% ± 6 (10 of 20 slates above 50%; pooled 52% of 122) | NOISE |
+| ADP at Lock AM | actual | Top 36 | 53% ± 2 (13 of 26 slates above 50%; pooled 53% of 886) | NOISE |
+| ADP at Lock AM | actual | Top 60 | 54% ± 2 (17 of 26 slates above 50%; pooled 53% of 2664) | DIRECTIONAL (for you) |
+| ADP at Lock AM | actual | Full field | 54% ± 2 (17 of 26 slates above 50%; pooled 53% of 2664) | DIRECTIONAL (for you) |
+| ADP at Lock AM | ETR final | Top 12 | 65% ± 5 (15 of 20 slates above 50%; pooled 67% of 120) | PROVEN (for you) |
+| ADP at Lock AM | ETR final | Top 36 | 66% ± 2 (24 of 26 slates above 50%; pooled 64% of 874) | PROVEN (for you) |
+| ADP at Lock AM | ETR final | Top 60 | 60% ± 2 (22 of 26 slates above 50%; pooled 59% of 2623) | PROVEN (for you) |
+| ADP at Lock AM | ETR final | Full field | 60% ± 2 (22 of 26 slates above 50%; pooled 59% of 2623) | PROVEN (for you) |
+
+Value: Spearman with the target inside the band, per slate; your board minus the order (mean ± SE, k of n slates yours higher)
+
+| graded on | band | you − Ours at Lock AM | you − ADP at Lock AM |
+|---|---|---|---|
+| actual | Top 12 | -0.013 ± 0.026 (12 of 26) | -0.000 ± 0.025 (10 of 26) |
+| actual | Top 36 | +0.006 ± 0.013 (14 of 26) | +0.001 ± 0.009 (12 of 26) |
+| actual | Top 60 | +0.010 ± 0.008 (16 of 26) | +0.015 ± 0.010 (16 of 26) |
+| actual | Full field | +0.010 ± 0.008 (16 of 26) | +0.015 ± 0.010 (16 of 26) |
+| ETR final | Top 12 | +0.017 ± 0.013 (13 of 26) | +0.027 ± 0.012 (19 of 26) |
+| ETR final | Top 36 | +0.017 ± 0.008 (20 of 26) | +0.019 ± 0.006 (22 of 26) |
+| ETR final | Top 60 | +0.012 ± 0.004 (19 of 26) | +0.017 ± 0.006 (20 of 26) |
+| ETR final | Full field | +0.012 ± 0.004 (19 of 26) | +0.017 ± 0.006 (20 of 26) |
+
+**Afternoon: your PM ranks**
+
+| against | graded on | band | your board right | tag |
+|---|---|---|---|---|
+| ETR last upload | actual | Top 12 | 48% ± 4 (8 of 26 slates above 50%; pooled 49% of 136) | NOISE |
+| ETR last upload | actual | Top 36 | 46% ± 2 (10 of 35 slates above 50%; pooled 45% of 696) | DIRECTIONAL (against you) |
+| ETR last upload | actual | Top 60 | 45% ± 2 (10 of 35 slates above 50%; pooled 44% of 1525) | PROVEN (against you) |
+| ETR last upload | actual | Full field | 45% ± 2 (10 of 35 slates above 50%; pooled 44% of 1525) | PROVEN (against you) |
+| Ours at Lock PM | actual | Top 12 | 52% ± 5 (9 of 22 slates above 50%; pooled 51% of 164) | NOISE |
+| Ours at Lock PM | actual | Top 36 | 50% ± 3 (14 of 26 slates above 50%; pooled 50% of 907) | NOISE |
+| Ours at Lock PM | actual | Top 60 | 53% ± 2 (14 of 26 slates above 50%; pooled 52% of 3032) | NOISE |
+| Ours at Lock PM | actual | Full field | 53% ± 2 (14 of 26 slates above 50%; pooled 52% of 3032) | NOISE |
+| ADP at lock | actual | Top 12 | 54% ± 6 (12 of 23 slates above 50%; pooled 48% of 129) | NOISE |
+| ADP at lock | actual | Top 36 | 52% ± 2 (20 of 35 slates above 50%; pooled 52% of 1111) | NOISE |
+| ADP at lock | actual | Top 60 | 51% ± 2 (20 of 35 slates above 50%; pooled 50% of 2709) | NOISE |
+| ADP at lock | actual | Full field | 51% ± 2 (20 of 35 slates above 50%; pooled 50% of 2709) | NOISE |
+
+(PM against ETR's final: ETR is one of the orders, so it's right by definition; see ours and ADP against it below.)
+
+| order | graded on ETR final | band | ours or ADP right vs your PM board |
+|---|---|---|---|
+| Ours at Lock PM | ETR final | Top 12 | 35% ± 5 (4 of 22 slates above 50%; pooled 36% of 160) |
+| Ours at Lock PM | ETR final | Top 36 | 38% ± 3 (8 of 26 slates above 50%; pooled 38% of 892) |
+| Ours at Lock PM | ETR final | Top 60 | 23% ± 2 (0 of 26 slates above 50%; pooled 23% of 2979) |
+| Ours at Lock PM | ETR final | Full field | 23% ± 2 (0 of 26 slates above 50%; pooled 23% of 2979) |
+| ADP at lock | ETR final | Top 12 | 4% ± 2 (0 of 23 slates above 50%; pooled 6% of 126) |
+| ADP at lock | ETR final | Top 36 | 15% ± 2 (0 of 35 slates above 50%; pooled 16% of 1101) |
+| ADP at lock | ETR final | Top 60 | 21% ± 2 (1 of 35 slates above 50%; pooled 24% of 2674) |
+| ADP at lock | ETR final | Full field | 21% ± 2 (1 of 35 slates above 50%; pooled 24% of 2674) |
+
+Value: Spearman with the target inside the band, per slate; your board minus the order (mean ± SE, k of n slates yours higher)
+
+| graded on | band | you − ETR last upload | you − Ours at Lock PM | you − ADP at lock |
+|---|---|---|---|---|
+| actual | Top 12 | -0.019 ± 0.011 (14 of 35) | +0.002 ± 0.024 (12 of 26) | -0.008 ± 0.014 (13 of 35) |
+| actual | Top 36 | -0.001 ± 0.009 (15 of 35) | +0.019 ± 0.015 (18 of 26) | +0.001 ± 0.005 (20 of 35) |
+| actual | Top 60 | -0.008 ± 0.005 (13 of 35) | +0.021 ± 0.007 (18 of 26) | +0.006 ± 0.006 (24 of 35) |
+| actual | Full field | -0.008 ± 0.005 (13 of 35) | +0.021 ± 0.007 (18 of 26) | +0.006 ± 0.006 (24 of 35) |
+
+## (c) Your hand moves against the button's build (untagged decision pairs, credited to the bigger move)
+
+**Morning**: 259 takes over 11 nights
+
+| split | takes | right on actual | right on ETR final | right on closing ADP |
+|---|---|---|---|---|
+| All | 259 | 58% ± 6 (7 of 10 slates above 50%; pooled 57% of 259) DIRECTIONAL (for you) | 62% ± 6 (7 of 10 slates above 50%; pooled 51% of 255) DIRECTIONAL (for you) | 43% ± 9 (3 of 9 slates above 50%; pooled 37% of 235) DIRECTIONAL (against you) |
+| Moved up | 117 | 55% ± 6 (5 of 8 slates above 50%; pooled 55% of 117) DIRECTIONAL (for you) | 54% ± 7 (4 of 8 slates above 50%; pooled 57% of 115) NOISE | 56% ± 8 (3 of 8 slates above 50%; pooled 60% of 102) NOISE |
+| Moved down | 142 | 58% ± 6 (6 of 8 slates above 50%; pooled 58% of 142) DIRECTIONAL (for you) | 62% ± 9 (5 of 8 slates above 50%; pooled 46% of 140) DIRECTIONAL (for you) | 36% ± 13 (2 of 7 slates above 50%; pooled 20% of 133) DIRECTIONAL (against you) |
+| Mover in the top 12 | 16 | 81% ± 8 (3 of 3 slates above 50%; pooled 69% of 16) too few slates | 53% ± 19 (1 of 3 slates above 50%; pooled 69% of 16) too few slates | 42% ± 25 (1 of 3 slates above 50%; pooled 44% of 16) too few slates |
+| Mover in the top 36 | 167 | 57% ± 7 (7 of 10 slates above 50%; pooled 62% of 167) DIRECTIONAL (for you) | 62% ± 6 (8 of 10 slates above 50%; pooled 58% of 165) PROVEN (for you) | 44% ± 9 (3 of 9 slates above 50%; pooled 42% of 159) DIRECTIONAL (against you) |
+| Mover in the top 60 | 259 | 58% ± 6 (7 of 10 slates above 50%; pooled 57% of 259) DIRECTIONAL (for you) | 62% ± 6 (7 of 10 slates above 50%; pooled 51% of 255) DIRECTIONAL (for you) | 43% ± 9 (3 of 9 slates above 50%; pooled 37% of 235) DIRECTIONAL (against you) |
+| Mover in T1 | 6 | 67% ± nan (1 of 1 slates above 50%; pooled 67% of 6) too few slates | 0% ± nan (0 of 1 slates above 50%; pooled 50% of 6) too few slates | 0% ± nan (0 of 1 slates above 50%; pooled 50% of 6) too few slates |
+| Mover in T2 | 13 | 67% ± 24 (1 of 2 slates above 50%; pooled 69% of 13) too few slates | 67% ± 24 (1 of 2 slates above 50%; pooled 77% of 13) too few slates | 0% ± 0 (0 of 2 slates above 50%; pooled 38% of 13) too few slates |
+| Mover in T3 | 4 | – (4 pairs)  | – (4 pairs)  | – (4 pairs)  |
+| Mover in T4 | 20 | 50% ± 13 (2 of 3 slates above 50%; pooled 60% of 20) too few slates | 78% ± 10 (3 of 3 slates above 50%; pooled 79% of 19) too few slates | 36% ± 10 (1 of 3 slates above 50%; pooled 35% of 20) too few slates |
+| Mover in T5 | 82 | 60% ± 4 (4 of 5 slates above 50%; pooled 57% of 82) PROVEN (for you) | 57% ± 12 (3 of 5 slates above 50%; pooled 58% of 81) DIRECTIONAL (for you) | 84% ± 9 (4 of 5 slates above 50%; pooled 79% of 72) PROVEN (for you) |
+| Below the tier lines | 134 | 58% ± 10 (4 of 5 slates above 50%; pooled 54% of 134) DIRECTIONAL (for you) | 47% ± 7 (1 of 5 slates above 50%; pooled 41% of 132) DIRECTIONAL (against you) | 19% ± 11 (1 of 4 slates above 50%; pooled 11% of 120) too few slates |
+
+**Afternoon**: 577 takes over 13 nights
+
+| split | takes | right on actual | right on ETR final | right on closing ADP |
+|---|---|---|---|---|
+| All | 577 | 50% ± 4 (7 of 13 slates above 50%; pooled 54% of 576) NOISE | 60% ± 7 (9 of 13 slates above 50%; pooled 63% of 559) DIRECTIONAL (for you) | 38% ± 8 (4 of 13 slates above 50%; pooled 37% of 523) DIRECTIONAL (against you) |
+| Moved up | 288 | 47% ± 6 (6 of 13 slates above 50%; pooled 54% of 288) NOISE | 56% ± 8 (7 of 13 slates above 50%; pooled 57% of 279) NOISE | 45% ± 8 (5 of 13 slates above 50%; pooled 40% of 245) NOISE |
+| Moved down | 289 | 47% ± 6 (5 of 12 slates above 50%; pooled 55% of 288) NOISE | 63% ± 9 (8 of 12 slates above 50%; pooled 69% of 280) DIRECTIONAL (for you) | 36% ± 10 (4 of 12 slates above 50%; pooled 35% of 278) DIRECTIONAL (against you) |
+| Mover in the top 12 | 32 | 62% ± 11 (1 of 4 slates above 50%; pooled 50% of 32) too few slates | 65% ± 18 (2 of 4 slates above 50%; pooled 69% of 32) too few slates | 73% ± 14 (3 of 4 slates above 50%; pooled 59% of 29) too few slates |
+| Mover in the top 36 | 241 | 44% ± 6 (5 of 13 slates above 50%; pooled 48% of 241) DIRECTIONAL (against you) | 56% ± 7 (9 of 13 slates above 50%; pooled 55% of 233) DIRECTIONAL (for you) | 46% ± 6 (5 of 13 slates above 50%; pooled 50% of 236) NOISE |
+| Mover in the top 60 | 577 | 50% ± 4 (7 of 13 slates above 50%; pooled 54% of 576) NOISE | 60% ± 7 (9 of 13 slates above 50%; pooled 63% of 559) DIRECTIONAL (for you) | 38% ± 8 (4 of 13 slates above 50%; pooled 37% of 523) DIRECTIONAL (against you) |
+| Mover in T1 | 1 | – (1 pairs)  | – (1 pairs)  | – (1 pairs)  |
+| Mover in T2 | 39 | 58% ± 12 (2 of 5 slates above 50%; pooled 54% of 39) NOISE | 83% ± 12 (4 of 5 slates above 50%; pooled 77% of 39) PROVEN (for you) | 49% ± 13 (2 of 5 slates above 50%; pooled 46% of 35) DIRECTIONAL (against you) |
+| Mover in T3 | 24 | 19% ± 8 (0 of 3 slates above 50%; pooled 25% of 24) too few slates | 21% ± 2 (0 of 3 slates above 50%; pooled 23% of 22) too few slates | 69% ± 16 (2 of 3 slates above 50%; pooled 75% of 24) too few slates |
+| Mover in T4 | 30 | 44% ± 13 (1 of 3 slates above 50%; pooled 40% of 30) too few slates | 13% ± 6 (0 of 3 slates above 50%; pooled 17% of 29) too few slates | 65% ± 5 (3 of 3 slates above 50%; pooled 57% of 30) too few slates |
+| Mover in T5 | 271 | 43% ± 7 (5 of 12 slates above 50%; pooled 52% of 271) NOISE | 49% ± 9 (6 of 12 slates above 50%; pooled 50% of 263) NOISE | 35% ± 8 (2 of 12 slates above 50%; pooled 32% of 238) DIRECTIONAL (against you) |
+| Below the tier lines | 212 | 58% ± 7 (6 of 9 slates above 50%; pooled 64% of 211) DIRECTIONAL (for you) | 88% ± 7 (8 of 9 slates above 50%; pooled 88% of 205) PROVEN (for you) | 42% ± 16 (4 of 9 slates above 50%; pooled 34% of 195) NOISE |
+
+## (d) Tier edges, and late tiers against early ones
+
+**Morning**: adjacent pairs in your order (the one above right?)
+
+| graded on | tier edges (last of T, first of T+1) | inside a tier | 
+|---|---|---|
+| actual | 47% ± 4 (5 of 24 slates above 50%; pooled 47% of 96) NOISE | 52% ± 1 (11 of 24 slates above 50%; pooled 52% of 759) NOISE |
+| ETR final | 62% ± 5 (11 of 24 slates above 50%; pooled 62% of 96) NOISE | 60% ± 1 (23 of 24 slates above 50%; pooled 60% of 751) PROVEN (for you) |
+
+By tier (both players in the tier), your board right against each order, on actual:
+
+| tier | Ours at Lock AM | ADP at Lock AM |
+|---|---|---|
+| T1 | 50% ± 12 (1 of 2 slates above 50%; pooled 62% of 13) too few slates | 33% ± nan (0 of 1 slates above 50%; pooled 64% of 14) too few slates |
+| T2 | 55% ± 6 (9 of 15 slates above 50%; pooled 50% of 86) DIRECTIONAL (for you) | 54% ± 8 (6 of 13 slates above 50%; pooled 52% of 69) NOISE |
+| T3 | 32% ± 10 (2 of 8 slates above 50%; pooled 48% of 75) DIRECTIONAL (against you) | 47% ± 10 (3 of 10 slates above 50%; pooled 48% of 80) DIRECTIONAL (against you) |
+| T4 | 49% ± 8 (6 of 15 slates above 50%; pooled 53% of 86) NOISE | 42% ± 6 (3 of 16 slates above 50%; pooled 46% of 106) NOISE |
+| T5 | 57% ± 4 (12 of 16 slates above 50%; pooled 55% of 161) DIRECTIONAL (for you) | 48% ± 5 (10 of 23 slates above 50%; pooled 48% of 349) NOISE |
+
+**Afternoon**: adjacent pairs in your order (the one above right?)
+
+| graded on | tier edges (last of T, first of T+1) | inside a tier | 
+|---|---|---|
+| actual | 58% ± 4 (14 of 33 slates above 50%; pooled 58% of 132) NOISE | 51% ± 1 (16 of 33 slates above 50%; pooled 51% of 1155) NOISE |
+
+By tier (both players in the tier), your board right against each order, on actual:
+
+| tier | ETR last upload | Ours at Lock PM | ADP at lock |
+|---|---|---|---|
+| T1 | – (10 pairs)  | – (13 pairs)  | 70% ± 21 (1 of 2 slates above 50%; pooled 55% of 20) too few slates |
+| T2 | 53% ± 6 (12 of 24 slates above 50%; pooled 49% of 135) NOISE | 55% ± 6 (12 of 21 slates above 50%; pooled 51% of 172) NOISE | 53% ± 7 (9 of 20 slates above 50%; pooled 52% of 104) NOISE |
+| T3 | 45% ± 8 (8 of 17 slates above 50%; pooled 52% of 103) NOISE | 48% ± 7 (8 of 20 slates above 50%; pooled 46% of 134) NOISE | 58% ± 6 (11 of 21 slates above 50%; pooled 52% of 163) NOISE |
+| T4 | 34% ± 7 (3 of 13 slates above 50%; pooled 38% of 94) PROVEN (against you) | 55% ± 6 (9 of 18 slates above 50%; pooled 53% of 137) NOISE | 53% ± 5 (14 of 27 slates above 50%; pooled 52% of 172) NOISE |
+| T5 | 42% ± 4 (8 of 27 slates above 50%; pooled 45% of 385) NOISE | 48% ± 3 (8 of 24 slates above 50%; pooled 50% of 558) NOISE | 43% ± 3 (8 of 32 slates above 50%; pooled 43% of 728) PROVEN (against you) |
+
+## (e) Your AM order (before ETR) against your PM order, on the same players (closing-ADP decision pairs)
+
+| band | PM order right on actual | tag |
+|---|---|---|
+| Top 12 | 50% ± 5 (12 of 24 slates above 50%; pooled 50% of 123) | NOISE |
+| Top 36 | 50% ± 2 (9 of 26 slates above 50%; pooled 51% of 858) | NOISE |
+| Top 60 | 53% ± 2 (18 of 26 slates above 50%; pooled 52% of 2831) | DIRECTIONAL (for you) |
+| Full field | 53% ± 2 (18 of 26 slates above 50%; pooled 52% of 2831) | DIRECTIONAL (for you) |
+

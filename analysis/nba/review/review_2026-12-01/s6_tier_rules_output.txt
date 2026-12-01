@@ -1,0 +1,24 @@
+## Tier rules
+
+Inside each tier at each lock, decision pairs only (ADP within 4 picks): what following the rule gained per pair over ADP and over the projection straight (a pair's value: the actual of the one an order puts first minus the other's), and where you broke the rule, how often you were right. Each cell: last night · season (80% range). A verdict needs 14 nights and 30 pairs, then a 90% range clear of 0 (or 80% backed by the other window or 3+ tiers), and no single player able to flip it.
+
+**Morning (Proj)**
+
+| Tier | Rule | Nights | Rule vs ADP | Rule vs Proj | Your takes (moves off the rule, no tag) | Actual - Proj | Verdict |
+|---|---|---|---|---|---|---|---|
+| T1 | Proj (ADP ties) | 5 | -1.6 · +1.2 (-0.3 to +3.2) | same order | 0% · 50% (0% to 67%) of 4 | -12.4 | too early (5 of 14) |
+| T2 | ADP | 5 | same order | -1.4 · -0.5 (-1.9 to +1.1) | - · 40% (20% to 67%) of 5 | -8.9 | too early (5 of 14) |
+| T3 | ADP | 5 | same order | +6.8 · -0.9 (-3.9 to +2.3) | - · 50% (0% to 100%) of 2 | -11.8 | too early (5 of 14) |
+| T4 | ADP | 5 | same order | -2.5 · +2.5 (+0.6 to +4.7) | 50% · 65% (54% to 78%) of 17 | -5.7 | too early (5 of 14) |
+| T5 | Proj (ADP ties) | 5 | -5.8 · -0.1 (-1.7 to +1.7) | +2.3 · +0.2 (-0.2 to +0.9) | - · 50% (33% to 60%) of 8 | -7.7 | too early (5 of 14) |
+
+**Afternoon (ETR)**
+
+| Tier | Rule | Nights | Rule vs ADP | Rule vs ETR | Your takes (moves off the rule, no tag) | Actual - ETR | Verdict |
+|---|---|---|---|---|---|---|---|
+| T1 | ETR (ADP ties) | 8 | +0.0 · +0.7 (+0.0 to +1.4) | +0.0 · -0.6 (-1.2 to +0.0) | - · 100% (100% to 100%) of 2 | -7.9 | too early (8 of 14) |
+| T2 | ADP | 8 | same order | -5.5 · -1.6 (-3.6 to +0.5) | 0% · 35% (12% to 55%) of 17 | -7.2 | too early (8 of 14) |
+| T3 | ETR (ADP ties) | 8 | +5.2 · +3.1 (-1.0 to +6.9) | +0.4 · +0.6 (-0.1 to +1.4) | 40% · 27% (12% to 43%) of 15 | -6.5 | too early (8 of 14) |
+| T4 | ETR (ADP ties) | 8 | -6.6 · +0.3 (-2.3 to +2.7) | +2.7 · +0.8 (+0.3 to +1.3) | - · 23% (16% to 35%) of 30 | -6.8 | too early (8 of 14) |
+| T5 | ETR (ADP ties) | 8 | -2.7 · -1.4 (-2.2 to -0.5) | +0.9 · +0.8 (+0.1 to +1.3) | 38% · 33% (27% to 42%) of 69 | -6.7 | too early (8 of 14) |
+
