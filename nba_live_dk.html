@@ -14,6 +14,11 @@
   .shell { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
   h1 { font-size: 19px; font-weight: 700; margin: 16px 0 2px; }
   .lede { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .mast-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 6px; }
+  .mast-row h1 { margin: 0; }
+  .sportbtns { display: flex; gap: 6px; }
+  .sportbtns button { font-family: var(--sans); font-size: 13px; font-weight: 500; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); padding: 0 12px; height: 28px; cursor: pointer; }
+  .sportbtns button[aria-pressed="true"] { background: #fff; color: var(--bg); border-color: #fff; }
   .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
   .bar .muted, .muted { color: var(--muted); }
   .bar input[type=file] { font-size: 12px; color: var(--muted); max-width: 100%; }
@@ -38,8 +43,13 @@
 <body>
 <nav id="sitenav" data-sport="" data-page="livedk"></nav><script src="sitenav.js"></script>
 <div class="shell">
-  <h1>Live: DraftKings Battle Royale</h1>
-  <p class="lede">Tonight's NBA box scores on DraftKings scoring (points 1, 3s +0.5, rebounds 1.25, assists 1.5, steals 2, blocks 2, turnovers −0.5, double-double +1.5, triple-double +3), beside the DK ADP from the last pre-draft CSV loaded on the DK BR page. ESPN box scores, refreshed every 60 seconds.</p>
+  <div class="mast-row"><h1>Live</h1>
+    <div class="sportbtns" id="sportBtns">
+      <button type="button" data-href="nba_live.html?sport=cbb" aria-pressed="false">CBB</button>
+      <button type="button" data-href="nba_live.html?sport=nba" aria-pressed="false">NBA-UD</button>
+      <button type="button" aria-pressed="true">NBA-DK</button>
+    </div></div>
+  <p class="lede">DraftKings Battle Royale: tonight's NBA box scores on DraftKings scoring (points 1, 3s +0.5, rebounds 1.25, assists 1.5, steals 2, blocks 2, turnovers −0.5, double-double +1.5, triple-double +3), beside the DK ADP from the last pre-draft CSV loaded on the DK BR page. ESPN box scores, refreshed every 60 seconds.</p>
   <div class="bar">
     <span>DK file: <b id="file">none loaded</b></span>
     <label class="muted">Load a newer one <input type="file" id="f" accept=".csv,text/csv"></label>
@@ -204,6 +214,7 @@
     rd.onload = function () { file = { name: fl.name, text: String(rd.result), at: new Date().toISOString() }; set(KEY, file); render(); };
     rd.readAsText(fl);
   });
+  $("sportBtns").addEventListener("click", function (e) { var h = e.target.closest("button[data-href]"); if (h) location.href = h.dataset.href; });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) pull(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) { file = get(KEY); render(); } });
   render(); pull();

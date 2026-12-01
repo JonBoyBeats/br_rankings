@@ -510,6 +510,8 @@ function fillSlates() {
   var choose = played.filter(mine).pop() || played.filter(function (s) { return /_main$/.test(s.label); }).pop() || played.pop();
   if (choose) pick = state.slates.indexOf(choose);
   state.slates.forEach(function (s, i) { if (s.label === keep) pick = i; });
+  var askSport = new URLSearchParams(location.search).get("sport");   // ?sport=cbb|nba from the DK page's row
+  if (askSport) { var asked = slateForSport(askSport); if (asked) pick = state.slates.indexOf(asked); }
   sel.value = String(pick);
   setSlate(state.slates[pick] || null);
   sportButtons();
@@ -520,9 +522,10 @@ function fillSlates() {
 function sportButtons() {
   var sports = [];
   state.slates.forEach(function (s) { if (sports.indexOf(sportOf(s)) < 0) sports.push(sportOf(s)); });
-  $("sportBtns").innerHTML = sports.length < 2 ? "" : sports.map(function (sp) {
-    return '<button type="button" data-sport="' + sp + '" aria-pressed="' + (sportOf(state.slate) === sp) + '">' + sp.toUpperCase() + "</button>";
-  }).join("");
+  // CBB | NBA-UD | NBA-DK: the third goes to the DK Battle Royale live page (nba_live_dk.html), which carries the same row back
+  $("sportBtns").innerHTML = sports.map(function (sp) {
+    return '<button type="button" data-sport="' + sp + '" aria-pressed="' + (sportOf(state.slate) === sp) + '">' + (sp === "nba" ? "NBA-UD" : sp.toUpperCase()) + "</button>";
+  }).join("") + '<button type="button" data-href="nba_live_dk.html" aria-pressed="false">NBA-DK</button>';
 }
 function slateForSport(sp) {
   var list = state.slates.filter(function (s) { return sportOf(s) === sp; }), keep = load("brr:live:slate:" + sp, null), now = Date.now();
@@ -1173,6 +1176,8 @@ function render() {
 
 // ---------------------------------------------------------------- wiring
 $("sportBtns").addEventListener("click", function (e) {
+  var h = e.target.closest("button[data-href]");
+  if (h) { location.href = h.dataset.href; return; }
   var b = e.target.closest("button[data-sport]"), s = b && slateForSport(b.dataset.sport);
   if (!s || s === state.slate) return;
   $("slate").value = String(state.slates.indexOf(s));
