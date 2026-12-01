@@ -70,7 +70,15 @@
     nav.appendChild(tabs);
     link(tabs, "Home", "/", page === "home");
     SPORTS.forEach(function (s) { link(tabs, s.label, s.pages[0].href, sport === s.key); });
-    link(tabs, "Live", LIVE, page === "live", "live");
+    link(tabs, "Live", LIVE, page === "live" || page === "livedk", "live");
+    if (page === "live" || page === "livedk") {   // the two live pages: Underdog's NBA/college night, and DK Battle Royale
+      var lsub = document.createElement("div");
+      lsub.className = "sub";
+      nav.appendChild(lsub);
+      link(lsub, "NBA-UD", LIVE, page === "live");
+      link(lsub, "NBA-DK", B + "nba_live_dk.html", page === "livedk");
+      return;
+    }
     var cur = SPORTS.filter(function (s) { return s.key === sport; })[0];
     if (cur && cur.pages.length > 1) {
       var sub = document.createElement("div");

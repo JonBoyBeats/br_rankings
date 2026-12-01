@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live DK Battle Royale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root { color-scheme: dark; --bg:#080b11; --surface:#12151c; --ink:#fff; --muted:#8b94a4; --line:#1c212c; --line-strong:#2a3140; --live:#e0b341; --good:#5fbf7f;
+          --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+  .shell { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+  h1 { font-size: 19px; font-weight: 700; margin: 16px 0 2px; }
+  .lede { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+  .bar .muted, .muted { color: var(--muted); }
+  .bar input[type=file] { font-size: 12px; color: var(--muted); max-width: 100%; }
+  .bar label { display: inline-flex; gap: 6px; align-items: center; }
+  .games { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; font: 12px var(--mono); }
+  .games span { border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 8px; color: var(--muted); }
+  .games span.on { color: var(--live); border-color: var(--live); }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; }
+  th[aria-sort] { color: var(--ink); }
+  td.n, th.n { text-align: right; font-family: var(--mono); }
+  tr.live td.pts { color: var(--live); font-weight: 600; }
+  tr.final td.pts { color: var(--ink); font-weight: 600; }
+  tr.pre td { color: var(--muted); }
+  tr.dnp td { color: #5b6270; }
+  .empty { padding: 18px; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 560px) { .shell { padding: 0 12px 48px; } th, td { padding: 6px 7px; } }
+</style>
+</head>
+<body>
+<nav id="sitenav" data-sport="" data-page="livedk"></nav><script src="sitenav.js"></script>
+<div class="shell">
+  <h1>Live: DraftKings Battle Royale</h1>
+  <p class="lede">Tonight's NBA box scores on DraftKings scoring (points 1, 3s +0.5, rebounds 1.25, assists 1.5, steals 2, blocks 2, turnovers −0.5, double-double +1.5, triple-double +3), beside the DK ADP from the last pre-draft CSV loaded on the DK BR page. ESPN box scores, refreshed every 60 seconds.</p>
+  <div class="bar">
+    <span>DK file: <b id="file">none loaded</b></span>
+    <label class="muted">Load a newer one <input type="file" id="f" accept=".csv,text/csv"></label>
+    <span class="muted" id="pulled"></span>
+    <label><input type="checkbox" id="adpOnly"> Only players with ADP</label>
+  </div>
+  <div class="games" id="games"></div>
+  <div class="wrap"><table>
+    <thead><tr>
+      <th data-k="adp" class="n">ADP</th><th data-k="rank" class="n">DK rk</th><th data-k="name">Player</th><th data-k="pos">Pos</th><th data-k="team">Team</th>
+      <th data-k="pts" class="n">DK pts</th><th data-k="min" class="n">Min</th><th data-k="line">Line</th><th data-k="game">Game</th>
+    </tr></thead>
+    <tbody id="rows"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+  </table></div>
+</div>
+<script>
+(function () {
+  var KEY = "dkbr:dk", SORTKEY = "dkbr:live:sort", EVERY = 60;
+  var ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
+  var TEAM = { SA: "SAS", NY: "NYK", GS: "GSW", NO: "NOP", UTAH: "UTA", WSH: "WAS", PHO: "PHX", BRK: "BKN", CHO: "CHA" };
+  var STAT = { MIN: "min", PTS: "pts", REB: "reb", AST: "ast", STL: "stl", BLK: "blk", TO: "tov",
+               minutes: "min", points: "pts", rebounds: "reb", assists: "ast", steals: "stl", blocks: "blk", turnovers: "tov" };
+  var THREES = { "3PT": 1, "threePointFieldGoalsMade-threePointFieldGoalsAttempted": 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  function get(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function norm(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.'’\-]/g, " ")
+      .replace(/\b(jr|sr|ii|iii|iv)\b/g, "").replace(/\s+/g, " ").trim();
+  }
+  function parseCSV(text) {
+    text = String(text || "").replace(/^﻿/, "");
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(function (x) { return x !== ""; })) rows.push(row); row = []; }
+      else f += c;
+    }
+    row.push(f); if (row.some(function (x) { return x !== ""; })) rows.push(row);
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim(); });
+    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, j) { if (h) o[h] = (r[j] || "").trim(); }); return o; });
+  }
+
+  /* DraftKings classic NBA scoring, the Battle Royale rules of 11/30. */
+  function dkPts(s) {
+    var tens = ["pts", "reb", "ast", "stl", "blk"].filter(function (k) { return (s[k] || 0) >= 10; }).length;
+    return s.pts + 0.5 * s.fg3 + 1.25 * s.reb + 1.5 * s.ast + 2 * s.stl + 2 * s.blk - 0.5 * s.tov + (tens >= 2 ? 1.5 : 0) + (tens >= 3 ? 3 : 0);
+  }
+
+  var file = get(KEY), sort = get(SORTKEY) || { k: "adp", dir: 1 }, box = {}, games = [], lastPull = null, timer = null;
+
+  function slateDate() {   // ESPN files games under the ET day; before 6am ET we're still on last night's slate
+    var et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    if (et.getHours() < 6) et.setDate(et.getDate() - 1);
+    return et.getFullYear() + String(et.getMonth() + 1).padStart(2, "0") + String(et.getDate()).padStart(2, "0");
+  }
+  async function j(url) { for (var t = 0; ; t++) { try { var r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (t >= 1) throw e; await new Promise(function (ok) { setTimeout(ok, 1500); }); } } }
+
+  function gameLabel(e) {
+    var st = e.status || {}, ty = st.type || {};
+    if (ty.state === "pre") return new Date(e.date).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    if (ty.state === "post") return "Final";
+    if (ty.name === "STATUS_HALFTIME") return "Half";
+    if (!(st.period > 0)) return "Delayed";
+    return (st.period > 4 ? "OT" + (st.period > 5 ? st.period - 4 : "") : "Q" + st.period) + " " + st.displayClock;
+  }
+
+  async function pull() {
+    try {
+      var sb = await j(ESPN + "/scoreboard?dates=" + slateDate());
+      games = (sb.events || []).map(function (e) {
+        var c = (e.competitions || [])[0] || {}, t = (c.competitors || []);
+        var away = t.filter(function (x) { return x.homeAway === "away"; })[0] || {}, home = t.filter(function (x) { return x.homeAway === "home"; })[0] || {};
+        var ab = function (x) { var a = (x.team || {}).abbreviation || ""; return TEAM[a] || a; };
+        return { id: e.id, state: ((e.status || {}).type || {}).state, label: gameLabel(e), name: ab(away) + " @ " + ab(home),
+                 score: away.score != null ? away.score + "–" + home.score : "" };
+      });
+      var started = games.filter(function (g) { return g.state !== "pre"; });
+      var sums = await Promise.all(started.map(function (g) { return j(ESPN + "/summary?event=" + g.id).catch(function () { return null; }); }));
+      sums.forEach(function (summ, i) {
+        if (!summ) return;
+        var g = started[i];
+        ((summ.boxscore || {}).players || []).forEach(function (t) {
+          var team = TEAM[t.team.abbreviation] || t.team.abbreviation, st = (t.statistics || [])[0] || {}, keys = st.keys || st.labels || st.names || [];
+          (st.athletes || []).forEach(function (a) {
+            var s = { pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0, min: 0, fg3: 0 };
+            (a.stats || []).forEach(function (v, i2) {
+              var k = STAT[keys[i2]]; if (k) s[k] = parseFloat(String(v).split("-")[0]) || 0;
+              if (THREES[keys[i2]]) s.fg3 = parseFloat(String(v).split("-")[0]) || 0;
+            });
+            box[norm(a.athlete.displayName) + "|" + team] = { s: s, dnp: !!a.didNotPlay || !(a.stats || []).length, game: g };
+            box[norm(a.athlete.displayName)] = box[norm(a.athlete.displayName) + "|" + team];
+          });
+        });
+      });
+      lastPull = new Date();
+    } catch (e) {
+      $("pulled").textContent = "ESPN didn't answer; trying again in " + EVERY + "s";
+    }
+    render();
+    clearTimeout(timer);
+    if (!games.length || games.some(function (g) { return g.state !== "post"; })) timer = setTimeout(pull, EVERY * 1000);
+  }
+
+  function rows() {
+    if (!file) return [];
+    var gameOf = {};
+    games.forEach(function (g) { g.name.split(" @ ").forEach(function (tm) { gameOf[tm] = g; }); });
+    return parseCSV(file.text).map(function (r, i) {
+      var name = r.Name || r.Player || "", team = r.Team || "", b = box[norm(name) + "|" + team] || box[norm(name)];
+      var g = (b && b.game) || gameOf[team] || null, adp = parseFloat(r.ADP);
+      var pts = b && !b.dnp ? dkPts(b.s) : null;
+      return { rank: i + 1, adp: isFinite(adp) ? adp : null, name: name, pos: r.Position || "", team: team, pts: pts,
+               min: b && !b.dnp ? b.s.min : null, dnp: !!(b && b.dnp && g && g.state === "post"),
+               line: b && !b.dnp ? b.s.pts + "p " + b.s.reb + "r " + b.s.ast + "a " + (b.s.stl + b.s.blk) + "stk " + b.s.tov + "to" : "",
+               game: g ? g.name + " · " + g.label : "", state: g ? g.state : "" };
+    });
+  }
+
+  function render() {
+    $("file").textContent = file ? file.name + " · loaded " + new Date(file.at).toLocaleString([], { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : "none loaded";
+    if (lastPull) $("pulled").textContent = "Box scores as of " + lastPull.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    $("games").innerHTML = games.map(function (g) { return '<span class="' + (g.state === "in" ? "on" : "") + '">' + esc(g.name + " " + g.score + " · " + g.label) + "</span>"; }).join("");
+    var list = rows();
+    if (!file) { $("rows").innerHTML = '<tr><td colspan="9" class="empty">No DK pre-draft CSV loaded yet. Load it on the DK BR page (or above): the same file sets the ADP here.</td></tr>'; return; }
+    if ($("adpOnly").checked) list = list.filter(function (r) { return r.adp != null; });
+    var k = sort.k, d = sort.dir;
+    list.sort(function (a, b) {
+      var x = a[k], y = b[k];
+      if (x == null && y == null) return a.rank - b.rank;
+      if (x == null) return 1; if (y == null) return -1;
+      if (typeof x === "string") return d * x.localeCompare(y);
+      return d * (x - y) || a.rank - b.rank;
+    });
+    document.querySelectorAll("th[data-k]").forEach(function (th) {
+      if (th.dataset.k === k) th.setAttribute("aria-sort", d > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+    });
+    $("rows").innerHTML = list.map(function (r) {
+      var cls = r.dnp ? "dnp" : r.state === "in" ? "live" : r.state === "post" ? "final" : "pre";
+      return '<tr class="' + cls + '"><td class="n">' + (r.adp == null ? "" : r.adp.toFixed(1)) + '</td><td class="n">' + r.rank + "</td><td>" + esc(r.name) +
+        "</td><td>" + esc(r.pos) + "</td><td>" + esc(r.team) + '</td><td class="n pts">' + (r.dnp ? "DNP" : r.pts == null ? "" : r.pts.toFixed(2)) +
+        '</td><td class="n">' + (r.min == null ? "" : r.min) + '</td><td class="muted">' + esc(r.line) + '</td><td class="muted">' + esc(r.game) + "</td></tr>";
+    }).join("") || '<tr><td colspan="9" class="empty">No players.</td></tr>';
+  }
+
+  document.querySelectorAll("th[data-k]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.dataset.k;
+      sort = { k: k, dir: sort.k === k ? -sort.dir : (k === "pts" || k === "min" ? -1 : 1) };
+      set(SORTKEY, sort); render();
+    });
+  });
+  $("adpOnly").addEventListener("change", render);
+  $("f").addEventListener("change", function () {
+    var fl = $("f").files && $("f").files[0]; if (!fl) return;
+    var rd = new FileReader();
+    rd.onload = function () { file = { name: fl.name, text: String(rd.result), at: new Date().toISOString() }; set(KEY, file); render(); };
+    rd.readAsText(fl);
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) pull(); });
+  window.addEventListener("storage", function (e) { if (e.key === KEY) { file = get(KEY); render(); } });
+  render(); pull();
+})();
+</script>
+</body>
+</html>
