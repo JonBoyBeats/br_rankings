@@ -86,3 +86,40 @@ Approved by the operator (via the coordinator, 2026-11-30): built and graded, NO
 - Graded beside the unrescaled recipes in every group (points, minutes, ppm MAE), so the 7- and 10-slate reviews compare
   rescaled vs unrescaled; the selection rule is unchanged (the per-group winner must clear rule 5 against US), with the
   rescaled variants added to the candidates.
+
+## Amendment 2026-12-01, before any grading of these recipes: the strengths recipe (S1, S2, MEAN_PPM, MEDIAN_PPM)
+
+Approved by the operator (via the coordinator, 2026-12-01: "yes send that version"). Shadow only, graded nightly;
+no live change until the source blend's 7-slate review.
+
+**A correction to the premise.** The coordinator's read of the scorecard was that MEAN / MEDIAN used *our* ppm, so ppm
+averaging was never tested. Checked in `dk_triangulate.py` (`recipes()`): MEAN and MEDIAN do use the mean / median of the
+**sources'** ppm (all listed sources, ours included); it is COMBO and BEST (until a group's walk-forward pick moves off US)
+that use our ppm, and their ppm cells do equal the US column. On two-source slates (ours + RotoWire) MEAN and MEDIAN are
+identical by construction. The new recipes below are registered regardless, with the S1 / S2 ppm rule as stated.
+
+**Recipes** (every player in the triangulation rows; points = minutes × ppm):
+
+- **S1:** minutes = the MEAN of the available sources' minutes (ours, Gajewski, RotoWire), team-rescaled to 200 by the
+  existing `_R` rescale (amendment 2026-11-30); ppm = RotoWire's where RotoWire lists him (8+ minutes), else the MEAN
+  of the available sources' ppm. In/out splits (G5) follow the live blend's G5 rule (`dk_blend.g5`: sources decide, ours
+  left out). G1 (all agree) = ours.
+- **S2:** the same as S1, with the ppm fallback the MEDIAN instead of the mean.
+- **MEAN_PPM / MEDIAN_PPM:** minutes = the MEAN (team-rescaled), ppm = the mean / median of the available sources' ppm;
+  G5 = the live G5 rule; no G1 override. (The plain ppm-averaging recipes, on rescaled mean minutes.)
+
+**Comparison, paired like for like.** Every recipe is graded beside the **live blend** (`dk_blend.blend_one`, G5
+included) and **ours (US)** on the **same player rows** (the triangulation rows: not Out, some source at 10+ minutes),
+and separately on the **RotoWire-covered subset** (rows where RotoWire lists him), so RotoWire's ppm edge can't be a
+coverage artefact.
+
+**Metrics,** per night on the scorecard and pooled: points MAE, minutes MAE, ppm MAE (players with 10+ actual minutes)
+and points bias, by group (G1–G5) and overall; recipe − blend and recipe − US paired points-MAE differences, mean ± SE
+over slates and k of n.
+
+**Decision (at the source blend's 7-slate review):** of {live blend, S1, S2}, the one ahead on **paired points MAE**
+under rule 5 (gain > 2×SE over slates and ahead on most, no other headline worse beyond noise) becomes the projection
+candidate. Only slates where the blend counted (source files loaded on the page: 157555, 157384, 157386 and later)
+count toward the review; earlier graded source slates (157545, 157547) are reported as context.
+
+Per-player numbers stay in the private repo; aggregates here.
