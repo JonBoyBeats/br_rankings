@@ -400,6 +400,14 @@ function dkSlate(d) {
 var DKBR_IDX = "dklive:contests", DKBR_ME = load("dklive:me", "JonBoyJackson");
 var DK_ALIAS = { "alexandre sarr": "alex sarr" };      // DraftKings' spelling -> ESPN's (then the page's own aliases)
 function dkKey(name) { var k = normName(name); k = DK_ALIAS[k] || k; return ESPN_ALIASES[k] || k; }
+/** Our model rescored to DraftKings scoring, from the mirror's per-minute rates (points, 1.25 a rebound, 1.5 an
+    assist, 2 a stock, -0.5 a turnover; no threes or double-double bonus, so a little low): NBA-DK's projection when no
+    ETR file is loaded on this device, so the sim and Proj always run. ETR's file wins when it is here. */
+function oursDK(m) {
+  if (!m || !m.min) return null;
+  return m.min * ((m.upm || 0) + 1.25 * (m.rpm || 0) + 1.5 * (m.apm || 0) + (2 / 3) * (m.spm || 0) - 0.5 * (m.fpm || 0));
+}
+function dkbrProj() { return state.dkbrEtr ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
 function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json)
   if (!s || !s.dkbr) return FEE;
@@ -439,7 +447,9 @@ function dkbrSlates() {
       l.names.forEach(function (n) { var a = "dk:" + n; if (ix[a] == null) { ix[a] = apps.length; apps.push(a); isG.push(pos[n] === "G" ? 1 : pos[n] === "F/C" ? 0 : -1); } teams.push(ix[a]); });
       users.push(String(l.user || "").toLowerCase());
     });
-    var pct = {}; Object.keys(c.drafted).forEach(function (n) { pct["dk:" + n] = c.drafted[n]; });
+    // drafted %: the share of drafts (pods) that took him, as on Underdog. DK's %Drafted is a share of lineups, and a
+    // player goes once per 6-team pod, so it tops out at 1/6: x 6 is pods with him over pods
+    var pct = {}; Object.keys(c.drafted).forEach(function (n) { pct["dk:" + n] = Math.min(1, c.drafted[n] * 6); });
     var pay = load("dklive:pay:" + m.cid, null), sid = "dkbr:" + m.cid;
     state.field[sid] = { contest: m.cid, title: (pay && pay.name) || m.label || ("DK " + m.cid), entries: c.lineups.length, pods: Math.round(c.lineups.length / 6),
                          at: new Date(m.at || Date.now()).toISOString(), pct: pct, apps: apps, teams: teams, users: users, per: 7, isG: isG,
@@ -485,6 +495,7 @@ function refreshDkbr(selectCid) {
     sel.appendChild(o);
   });
   if (pick) { sel.value = String(state.slates.indexOf(pick)); setSlate(pick); }
+  if (state.slate && state.slate.dkbr) state.proj = dkbrProj();
   sportButtons(); render();
 }
 /** One upload spot, any mix: DK standings (.zip or .csv), DK's pre-draft rankings CSV, ETR's projections, a saved DK
@@ -674,7 +685,7 @@ function slateForSport(sp) {
 function setSlate(s) {
   state.slate = s;
   if (s) save("brr:live:slate:" + sportKey(s), s.label);
-  state.proj = state.projBy[s && s.dk ? "dk" : sportKey(s)] || {};
+  state.proj = s && s.dkbr ? dkbrProj() : state.projBy[s && s.dk ? "dk" : sportKey(s)] || {};
   var f = $("file");                       // NBA-DK's upload takes several files of any of its kinds; Underdog's one CSV
   if (f) { f.multiple = !!(s && s.dkbr); f.accept = s && s.dkbr ? ".csv,.zip,.json,text/csv,application/zip,application/json" : ".csv,text/csv"; }
 }
@@ -1208,7 +1219,7 @@ function render() {
   } else {
   var head = document.createElement("div");
   head.className = "head";
-  head.innerHTML = sl.dkbr ? '<span class="r" title="Your exposure: the share of your lineups in this contest with him">Exp</span><span class="r" title="The field: % of this contest\'s pods that drafted him (DK\'s %Drafted)">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points (DD/TD bonuses in)">Pts</span><span class="r" title="Value so far: DK points over ETR\'s at-lock projection (green deepens from 1x to 2x)">Val</span>'
+  head.innerHTML = sl.dkbr ? '<span class="r" title="Your exposure: the share of your lineups in this contest with him">Exp</span><span class="r" title="Drafted %: the share of this contest\'s drafts (6-team pods) that took him (DK\'s %Drafted x 6)">Drafted</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points (DD/TD bonuses in)">Pts</span><span class="r" title="Value so far: DK points over ETR\'s at-lock projection (green deepens from 1x to 2x)">Val</span>'
     : sl.dk ? '<span class="r" title="Your exposure: the share of your DraftKings entries with him">Exp</span><span class="r" title="The field\'s real ownership: % drafted in a contest whose standings are loaded on this device for late swap">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points">Pts</span><span class="r" title="Value so far: DraftKings points per $1,000 of salary (green deepens from 1x to 6x)">Val</span>'
     : '<span class="r">ADP</span><span class="exph">Exp</span><span>Player</span><span class="r">Game</span><span class="r" title="Underdog fantasy points">Pts</span>';
   host.appendChild(head);
@@ -1246,7 +1257,7 @@ function render() {
     if (sl.dkbr) {
       var fo = document.createElement("span"); fo.className = "fld";
       fo.textContent = r.own != null ? Math.round(100 * r.own) + "%" : "–";
-      if (r.own != null) fo.title = (100 * r.own).toFixed(1) + "% of " + fld.title + "'s pods drafted him";
+      if (r.own != null) fo.title = "Drafted in " + (100 * r.own).toFixed(1) + "% of " + fld.title + "'s " + fld.pods.toLocaleString() + " pods";
       el.appendChild(fo);
     } else if (sl.dk) {           // the field's real ownership beside yours (2026-11-23)
       var act = dkActual(sl), ao = act && act.own[DKSwap.norm(p.first_name + " " + p.last_name)], fc = document.createElement("span"); fc.className = "fld";
@@ -1320,7 +1331,7 @@ function render() {
   if (sl.dkbr) {
     if (fld) msg += " · " + fld.title + ": " + fld.entries.toLocaleString() + " lineups (export loaded " + pt(new Date(fld.at), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + ")" +
       (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") + (feeFor(sl) ? "" : " · Entry $ for P/L");
-    msg += state.dkbrEtr ? " · ETR: " + state.dkbrEtr.name : " · no ETR file: upload it for the sim";
+    msg += state.dkbrEtr ? " · proj: ETR (" + state.dkbrEtr.name + ")" : " · proj: ours (approx., DK-rescored; upload ETR's file to use it)";
     fld = null;      // the field line below is Underdog's
   }
   if (fld) msg += " · field: " + fld.title + ", " + fld.entries.toLocaleString() + " teams" + (state.draftedOnly ? ", drafted players only" : "") +
@@ -1408,8 +1419,23 @@ function etrUsual() {
   state.slates = state.slates.concat(dkbrSlates());
   state.slates.forEach(function (s) { if (s.dkbr && s.cid && !s.payout) dkbrPayout(s.cid); });
   mirror("nba_morning.json").then(function (d) {
-    (d.players || []).forEach(function (r) { var k = normName(r.name); state.projBy.nba[ESPN_ALIASES[k] || k] = r.fp; });
-  }).catch(function () {}).then(function () { etrUsual(); render(); });
+    state.projBy.nbadkOurs = {};
+    (d.players || []).forEach(function (r) {
+      var k = normName(r.name); state.projBy.nba[ESPN_ALIASES[k] || k] = r.fp;
+      var v = oursDK(r); if (v != null) state.projBy.nbadkOurs[ESPN_ALIASES[k] || k] = v;
+    });
+    // tonight's out tags (the board's injury feed): our fallback has no 0s of its own, so an out player is zeroed here
+    return mirror("nba_sit.json").then(function (sit) {
+      Object.keys((sit && sit.players) || {}).forEach(function (nm) {
+        var x = sit.players[nm], k2 = normName(x.name || nm);
+        if (x.situation === "O") state.projBy.nbadkOurs[ESPN_ALIASES[k2] || k2] = 0;
+      });
+    }).catch(function () {});
+  }).catch(function () {}).then(function () {
+    etrUsual();
+    if (state.slate && state.slate.dkbr) { state.proj = dkbrProj(); state.sim = null; }
+    render();
+  });
   // college: our projection is his usual; its rows also carry his ESPN athlete and game ids. A slate
   // that has locked keeps its rows as they stood at lock (locked), and they win for tonight's games.
   mirror("cbb_morning.json").then(function (d) {
