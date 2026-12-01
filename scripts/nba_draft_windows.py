@@ -24,20 +24,31 @@ MIX = ["date", "ours", "early", "mid", "late", "off_target", "count_note", "mid_
 
 
 def pm_etr(slates):
-    """{date: (share of PM decision pairs where the PM lock agrees with ETR's order, untagged takes, tagged takes)}
-    (the PM = ETR forward test, prereg_pm_etr.md): the morning report's PM pool, ADP within 4 picks."""
+    """{date: (share of countable PM decision pairs where the PM lock agrees with rounded ETR, untagged takes, tagged takes)}
+    (the PM = ETR forward test, prereg_pm_etr.md as amended 2026-12-01): ETR at the PM lock (etr_pm, else its last upload)
+    rounded to whole points, ADP inside a whole number. A pair counts only when its two players' rounded ETR differ, or
+    they're equal but sit in different tiers at the lock (a move across a tier line); reordering inside one whole number
+    in one tier is never a take."""
     import nba_report as R
     out = {}
     for x in slates:
         rows = x["rows"]
-        p = [r for r in R.pool(rows, R.PM) if r["pm_rank"] is not None and r["etr_last"] is not None]
+        e = lambda r: r["etr_pm"] if r.get("etr_pm") is not None else r["etr_last"]
+        p = [r for r in R.pool(rows, R.PM) if r["pm_rank"] is not None and e(r) is not None]
         agree = untag = tag = 0
         for i in range(len(p)):
             for j in range(i + 1, len(p)):
                 a, b = p[i], p[j]
-                if not R.is_decision(a, b, R.PM) or a["etr_last"] == b["etr_last"]:
+                if not R.is_decision(a, b, R.PM):
                     continue
-                if (a["pm_rank"] < b["pm_rank"]) == (a["etr_last"] > b["etr_last"]):
+                ra, rb = int(e(a) + 0.5), int(e(b) + 0.5)
+                if ra != rb:
+                    ok = (a["pm_rank"] < b["pm_rank"]) == (ra > rb)
+                elif a.get("pm_tier") is not None and b.get("pm_tier") is not None and a["pm_tier"] != b["pm_tier"]:
+                    ok = (a["pm_rank"] < b["pm_rank"]) == (a["adp_close"] < b["adp_close"])
+                else:
+                    continue
+                if ok:
                     agree += 1
                 elif a.get("injury") or b.get("injury"):
                     tag += 1
@@ -138,7 +149,7 @@ def report(rows, mixes):
                 100 * st.mean(diff("top1")), 100 * se(diff("top1")), st.mean(diff("payout")), se(diff("payout")),
                 100 * st.mean(num(by[(d, win, "ours")]["clv_q4"]) for d in dd), 100 * st.mean(num(by[(d, win, "field")]["clv_q4"]) for d in dd)))
     L += ["", "## Our mix by night", "", "PM = ETR adherence (prereg_pm_etr.md): the share of PM decision pairs where your PM lock agrees with ETR's "
-          "order, and the takes off it (untagged = off the rule; tagged = a read on an injury tag). More than 5 untagged takes is flagged from %s (PREVIOUS: median 90%% agreement, 38 untagged takes)." % START, "",
+          "order, and the takes off it (untagged = off the rule; tagged = a read on an injury tag). More than 5 untagged takes is flagged from %s (PREVIOUS: median 94%% agreement, 22 untagged takes; pairs inside one whole number of ETR in one tier never count)." % START, "",
           "| date | our teams | early | mid | late | off target | 9am refresh: refreshed / stale / can't tell | PM lock agrees with ETR | takes: untagged / tagged | note |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for m in mixes:

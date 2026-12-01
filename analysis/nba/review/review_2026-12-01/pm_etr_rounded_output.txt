@@ -1,0 +1,34 @@
+Pod replay, PM, 35 nights (2026-10-21 to 2026-11-30), same pods and seats; 80% ranges from resampling nights (scripts/nba_pod_replay.py)
+
+| list | seats | top 1% | top 10% | mean finish pct |
+|---|---|---|---|---|
+| (a) his locked list | 426238 | 1.28% | 11.77% | 47.0 |
+| (e) ETR straight | 426238 | 2.20% | 16.85% | 43.9 |
+| (r) ETR rounded, ADP within ties | 426238 | 2.15% | 16.06% | 43.7 |
+| (f) ETR in ADP tiers (the button on ETR tiers) | 426238 | 2.96% | 16.99% | 42.9 |
+
+| difference | top 10% (80% range) | top 1% (80% range) | nights ahead / behind (top 10%) |
+|---|---|---|---|
+| (a) − (e) | -5.08 (-8.01 to -2.05) | -0.93 (-1.54 to -0.31) | 14 / 20 |
+| (a) − (r) | -4.29 (-6.50 to -1.98) | -0.87 (-1.42 to -0.31) | 13 / 22 |
+| (a) − (f) | -5.22 (-8.50 to -1.99) | -1.68 (-2.64 to -0.74) | 14 / 21 |
+| (r) − (e) | -0.79 (-1.80 to +0.21) | -0.06 (-0.24 to +0.12) | 20 / 15 |
+| (r) − (f) | -0.93 (-2.91 to +1.03) | -0.81 (-1.42 to -0.27) | 20 / 15 |
+| (f) − (e) | +0.14 (-1.69 to +2.06) | +0.75 (+0.20 to +1.36) | 19 / 16 |
+## (r) ETR rounded to whole points, ADP within ties: PM decision pairs, on actual
+
+| comparison | band | first-named order right | tag |
+|---|---|---|---|
+| rounded vs straight (where they differ: inside one whole number) | Top 12 | 25% ± 7 (0 of 4 slates above 50%; pooled 39% of 38) | too few slates |
+| rounded vs straight (where they differ: inside one whole number) | Top 36 | 47% ± 4 (11 of 30 slates above 50%; pooled 48% of 205) | NOISE |
+| rounded vs straight (where they differ: inside one whole number) | Top 60 | 47% ± 3 (13 of 34 slates above 50%; pooled 50% of 518) | NOISE |
+| rounded vs straight (where they differ: inside one whole number) | Full field | 47% ± 3 (13 of 34 slates above 50%; pooled 50% of 518) | NOISE |
+| rounded vs your PM board | Top 12 | 46% ± 4 (8 of 23 slates above 50%; pooled 48% of 123) | NOISE |
+| rounded vs your PM board | Top 36 | 55% ± 3 (22 of 35 slates above 50%; pooled 55% of 641) | DIRECTIONAL (for you) |
+| rounded vs your PM board | Top 60 | 55% ± 2 (23 of 35 slates above 50%; pooled 56% of 1601) | PROVEN (for you) |
+| rounded vs your PM board | Full field | 55% ± 2 (23 of 35 slates above 50%; pooled 56% of 1601) | PROVEN (for you) |
+| straight vs your PM board | Top 12 | 52% ± 4 (15 of 26 slates above 50%; pooled 51% of 136) | NOISE |
+| straight vs your PM board | Top 36 | 54% ± 2 (21 of 35 slates above 50%; pooled 55% of 696) | DIRECTIONAL (for you) |
+| straight vs your PM board | Top 60 | 55% ± 2 (25 of 35 slates above 50%; pooled 56% of 1525) | PROVEN (for you) |
+| straight vs your PM board | Full field | 55% ± 2 (25 of 35 slates above 50%; pooled 56% of 1525) | PROVEN (for you) |
+

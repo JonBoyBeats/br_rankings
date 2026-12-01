@@ -9,7 +9,7 @@ by Underdog's rule off the same list, and placed in the contest's real standings
 
 Lists, per window: (a) my locked list, (b) the Tiers button's list (no manual moves), (c1-c5) my list with one button
 tier's moves undone (that tier's players back at their button ranks, everyone else in my order around them), (d) ADP,
-(e) ETR's PM projections, highest first. Each list continues past its last ranked player in ADP order.
+(e) ETR's PM projections, highest first, (r) the same rounded to whole points with ADP inside ties. Each list continues past its last ranked player in ADP order.
 
 Pick order is estimated: Underdog doesn't publish draft slots or pick order. Each team's picks, sorted by the ADP each was
 taken at, are its rounds 1-6, and the pod's seats are the snake slots that fit those ADPs best (nba_swaps' fit).
@@ -30,8 +30,8 @@ import nba_tier_history as T  # noqa: E402  the Tiers button rebuilt (ADP tiers,
 REP = M.REP
 OUT_MD = os.path.join(REP, "pod_replay.md")
 OUT_JSON = os.path.join(REP, "pod_replay.json")
-LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
-NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP", "e": "(e) ETR (PM)",
+LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "r", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
+NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP", "e": "(e) ETR (PM)", "r": "(r) ETR rounded to whole points, ADP within ties (PM)",
          **{"c%d" % k: "(c%d) mine, T%d's moves undone" % (k, k) for k in range(1, 6)},
          **{"f%d" % k: "(f%d) mine (PM), T%d in ETR's order" % (k, k) for k in range(1, 6)},
          "bp": "(b') the button rebuilt here (PM)", "f": "(f) the button on ETR tiers (PM)", "g": "(g) ETR order, the button's T5 rule (PM)",
@@ -39,7 +39,7 @@ NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP"
          **{"d%d" % k: "(d%d) mine, T%d in ADP's order" % (k, k) for k in range(1, 6)},
          **{"p%d" % k: "(p%d) mine (AM), T%d in our Proj's order" % (k, k) for k in range(1, 6)},
          "pj": "(pj) our Proj's order (AM)"}
-PAIRS = [("a", y) for y in LISTS[1:]] + [("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
+PAIRS = [("a", y) for y in LISTS[1:]] + [("r", "e"), ("r", "f"), ("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
                                          ] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
 ETR_BUTTON = "2026-11-17"     # the PM button on ETR tiers from this night: which ETR version the PM should use
 ETR_PAIRS = [("f", "e"), ("g", "f"), ("g", "e"), ("fn", "f"), ("fn", "e")]
@@ -137,6 +137,8 @@ def lists_for(rec, w, extra=None):
         etr = {p: num(rec[p].get("etr_pm")) for p in pool}
         if sum(v is not None for v in etr.values()) >= 0.5 * len(rank):
             L["e"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-etr[p], adp[p] or 999)))
+            # (r) the operator's reading (2026-12-01): ETR rounded to whole points, ADP order within the same whole number
+            L["r"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-int(etr[p] + 0.5), adp[p] or 999)))
         mt = col(w + "_tier")                                   # my tiers at the lock
         if "e" in L and mt:
             for k in range(1, 6):                               # tier k's places in my list, filled in ETR's order

@@ -155,3 +155,20 @@ By tier (both players in the tier), your board right against each order, on actu
 | Top 60 | 53% ± 2 (18 of 26 slates above 50%; pooled 52% of 2831) | DIRECTIONAL (for you) |
 | Full field | 53% ± 2 (18 of 26 slates above 50%; pooled 52% of 2831) | DIRECTIONAL (for you) |
 
+## (r) ETR rounded to whole points, ADP within ties: PM decision pairs, on actual
+
+| comparison | band | first-named order right | tag |
+|---|---|---|---|
+| rounded vs straight (where they differ: inside one whole number) | Top 12 | 25% ± 7 (0 of 4 slates above 50%; pooled 39% of 38) | too few slates |
+| rounded vs straight (where they differ: inside one whole number) | Top 36 | 47% ± 4 (11 of 30 slates above 50%; pooled 48% of 205) | NOISE |
+| rounded vs straight (where they differ: inside one whole number) | Top 60 | 47% ± 3 (13 of 34 slates above 50%; pooled 50% of 518) | NOISE |
+| rounded vs straight (where they differ: inside one whole number) | Full field | 47% ± 3 (13 of 34 slates above 50%; pooled 50% of 518) | NOISE |
+| rounded vs your PM board | Top 12 | 46% ± 4 (8 of 23 slates above 50%; pooled 48% of 123) | NOISE |
+| rounded vs your PM board | Top 36 | 55% ± 3 (22 of 35 slates above 50%; pooled 55% of 641) | DIRECTIONAL (for you) |
+| rounded vs your PM board | Top 60 | 55% ± 2 (23 of 35 slates above 50%; pooled 56% of 1601) | PROVEN (for you) |
+| rounded vs your PM board | Full field | 55% ± 2 (23 of 35 slates above 50%; pooled 56% of 1601) | PROVEN (for you) |
+| straight vs your PM board | Top 12 | 52% ± 4 (15 of 26 slates above 50%; pooled 51% of 136) | NOISE |
+| straight vs your PM board | Top 36 | 54% ± 2 (21 of 35 slates above 50%; pooled 55% of 696) | DIRECTIONAL (for you) |
+| straight vs your PM board | Top 60 | 55% ± 2 (25 of 35 slates above 50%; pooled 56% of 1525) | PROVEN (for you) |
+| straight vs your PM board | Full field | 55% ± 2 (25 of 35 slates above 50%; pooled 56% of 1525) | PROVEN (for you) |
+

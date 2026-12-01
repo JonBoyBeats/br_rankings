@@ -243,6 +243,35 @@ def section_e(slates):
     print()
 
 
+def section_r(slates):
+    """Added 2026-12-01 at the operator's request (after section 6): (r) ETR's last upload rounded to whole points, ADP
+    order within the same whole number, beside ETR straight (decimals) and your PM board, PM decision pairs."""
+    bar = R.PM
+    etr = lambda r: r["etr_last"]
+    rnd = lambda r: None if r["etr_last"] is None or r["adp_close"] is None else (int(r["etr_last"] + 0.5), -r["adp_close"])
+    def k_r(rows):
+        return lambda r: None if rnd(r) is None else rnd(r)[0] * 1000 + rnd(r)[1]      # whole points first, then earlier ADP
+    print("## (r) ETR rounded to whole points, ADP within ties: PM decision pairs, on actual\n")
+    print("| comparison | band | first-named order right | tag |\n|---|---|---|---|")
+    for name, ka, kb in (("rounded vs straight (where they differ: inside one whole number)", k_r, lambda rows: etr),
+                         ("rounded vs your PM board", k_r, lambda rows: (lambda r: None if r["pm_rank"] is None else -r["pm_rank"])),
+                         ("straight vs your PM board", lambda rows: etr, lambda rows: (lambda r: None if r["pm_rank"] is None else -r["pm_rank"]))):
+        for bname, lim in BANDS:
+            per = {}
+            for x in slates:
+                p = [r for r in R.pool(x["rows"], bar) if r["etr_last"] is not None]
+                if not p:
+                    continue
+                br = band_rank(p, bar)
+                q = [r for r in p if in_band(br, r, lim)]
+                prs = disagree_pairs(q, ka(x["rows"]), kb(x["rows"]), bar)
+                if prs:
+                    per[x["date"]] = grade(prs, "actual")
+            c, t = summ(per)
+            print("| %s | %s | %s | %s |" % (name, bname, c, t))
+    print()
+
+
 def main():
     slates = R.load()
     have = lambda c: sum(1 for x in slates if any(r[c] is not None for r in x["rows"]))
@@ -252,6 +281,7 @@ def main():
     section_c(slates)
     section_d(slates)
     section_e(slates)
+    section_r(slates)
 
 
 if __name__ == "__main__":
