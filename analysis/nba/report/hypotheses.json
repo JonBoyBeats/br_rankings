@@ -42,6 +42,17 @@
   "plain": "takes a point off 30-minute players on 10-12.5-point favorites and 2 points at 13 or more",
   "adopt_plain": "put that sliding cut into the morning Proj"
  },
+ "H5": {
+  "title": "Riser half dose: when his last 3 games averaged 4+ minutes over his usual, raise our morning number by half of min(25%, half his relative minutes rise)",
+  "label": "input fix",
+  "status": "testing",
+  "opened": "2026-12-01",
+  "since": "2026-12-01",
+  "rule": "riser_half",
+  "notes": "From the 2026-12-01 review, follow-up 1 (review_2026-12-01.md): the pre-registered full dose overshot (firing-row bias -2.01 to +1.61); the half dose, a post-hoc dose check, was ahead from the top 36 down (+0.042 +/- 0.012, 18 of 19 slates). Operator yes 2026-12-01 to a forward test: 14 nights, 40+ players. Graded against ETR's final (as backtested), with the recorded board (ours_am) as the reference, so 'closer' means closer to ETR's final than the recorded board. The last 3 here are his last 3 graded main-slate nights (H1's definition); the backtest read the morning minutes file",
+  "plain": "raises a rising player's morning number part of the way toward his recent minutes",
+  "adopt_plain": "build the half-dose riser raise into the morning Proj"
+ },
  "tiers": {
   "T4-1": {
    "tiers": [

@@ -24,7 +24,7 @@ recorded in the JSON with the date.
 
   python3 scripts/nba_hypotheses.py
 """
-import glob, json, os, random, sys
+import csv, glob, json, os, random, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -49,8 +49,9 @@ def base_m(row):
 
 
 # ---------------------------------------------------------------- rules
-# rule(row, past) -> (projection, tag[, reference]) when the rule would move him, else None.
-# The reference (default: base) is what the rule is scored against.
+# rule(row, past) -> (projection, tag[, reference[, target]]) when the rule would move him, else None.
+# The reference (default: base) is what the rule is scored against; the target (default: his actual score) is what
+# both are graded on.
 # past: his earlier graded nights, oldest first. Only what was known before tip (spread: the
 # day-of line as of lock; see analysis/nba/report/blowout_study.md).
 
@@ -92,7 +93,32 @@ def dog_bench(row, past):
     return ref + 2, "dog 13+" if row["spread"] >= 13 else "dog 10-12.5", ref
 
 
-RULES = {"minutes_trend": minutes_trend, "blowout_trim": blowout_trim, "blowout_slide": blowout_slide, "dog_bench": dog_bench}
+_OURS_AM = {}
+
+
+def ours_am(row):
+    """Our recorded morning number for him that night (the daily record's ours_am), or None."""
+    d = row["date"]
+    if d not in _OURS_AM:
+        paths = glob.glob(os.path.join(rep.DAILY, "%s_*_main.csv" % d))
+        _OURS_AM[d] = {r["player_id"]: rep.num(r.get("ours_am")) for r in csv.DictReader(open(paths[0]))} if paths else {}
+    return _OURS_AM[d].get(row.get("player_id"))
+
+
+def riser_half(row, past):
+    """H5, the review's half-dose riser fix (review_2026-12-01.md, follow-up 1): when his last 3 games averaged 4+
+    minutes over his usual, raise our recorded morning number by half of min(25%, half his relative minutes rise).
+    Scored against the recorded board (PREVIOUS) on ETR's final, the target the backtest was graded on."""
+    am = ours_am(row)
+    if am is None or row.get("etr_last") is None or not row["usual_min"] or len(past) < 3:
+        return None
+    last3 = sum(p["min"] for p in past[-3:]) / 3
+    if last3 - row["usual_min"] < 4:
+        return None
+    return am * (1 + min(0.25, 0.5 * (last3 - row["usual_min"]) / row["usual_min"]) / 2), "riser", am, row["etr_last"]
+
+
+RULES = {"minutes_trend": minutes_trend, "riser_half": riser_half, "blowout_trim": blowout_trim, "blowout_slide": blowout_slide, "dog_bench": dog_bench}
 
 
 # ---------------------------------------------------------------- scoring
@@ -120,7 +146,8 @@ def gains(rule, history, since=None, until=None):
                 if got:
                     p1, tag = got[:2]
                     ref = got[2] if len(got) > 2 else base(r)
-                    out[date].append((abs(ref - r["actual"]) - abs(p1 - r["actual"]), tag, r["key"]))
+                    tgt = got[3] if len(got) > 3 else r["actual"]
+                    out[date].append((abs(ref - tgt) - abs(p1 - tgt), tag, r["key"]))
         for r in rows:
             if rep.graded(r):
                 past[r["key"]].append(r)
