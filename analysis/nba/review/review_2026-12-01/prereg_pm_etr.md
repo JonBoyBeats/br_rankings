@@ -35,10 +35,47 @@ His PM board as it was through 2026-11-30, from section 6:
   on a tag) and untagged (off the rule). Graded on actual, by band.
 - **Adherence, nightly** in analysis/nba/report/draft_windows.md: the share of PM decision pairs where the lock agrees
   with ETR, with the take counts. A forward night with more than 5 untagged takes is flagged as off the rule (PREVIOUS, 33
-  nights: median 90% agreement, range 74-99%, median 38 untagged takes).
+  nights: median 90% agreement, range 74-99%, median 38 untagged takes; under the amended takes rule below: median 94%,
+  range 78-99%, median 22 untagged takes).
 - **Tags (rule 5):**
   - **PROVEN:** forward beats PREVIOUS by more than 2 SE and on most forward nights;
   - **DIRECTIONAL:** better on 60%+ of forward nights;
   - **NOISE:** otherwise.
   - The tagged-read takes are graded on their own. If they win, keep them; if they lose, the next review proposes
     dropping them too.
+
+## Amendment (2026-12-01, before the first forward night counts; made after seeing (e)'s backtest)
+
+**Why:** the operator's actual reading habit. He reads ETR's projections rounded to whole points and orders by ADP inside
+the same whole number. He doesn't want micro moves (reordering inside one rounded projection) to count as off-rule takes.
+
+**Backtest of the rounded order:** (r) ETR rounded to whole points, ADP within ties. It's called (r) because the pod
+replay's (g) was already taken. Pod replay, PM, the same 35 nights, pods and seats, 80% ranges; output in
+pm_etr_rounded_output.txt.
+
+| List | Top 10% | Top 1% |
+|---|---|---|
+| (a) his list | 11.77% | 1.28% |
+| (e) ETR straight | 16.85% | 2.20% |
+| (r) ETR rounded | 16.06% | 2.15% |
+| (f) ETR in ADP tiers | 16.99% | 2.96% |
+
+- (r) − (e): −0.79 (−1.80 to +0.21) top-10% points, −0.06 (−0.24 to +0.12) top-1%. Both ranges span 0, so (r) is not
+  worse than (e) beyond noise.
+- PM decision pairs where (r) and (e) differ (inside one whole number), on actual: rounded right 47% ± 3% (13 of 34
+  slates), NOISE (pooled 50% of 518).
+- Against his PM board, rounded is right 55% ± 2% (23 of 35), the same as straight's 55%.
+
+**So, from 2026-12-01:**
+
+1. The button's default is ETR rounded to whole points with ADP inside a whole number. Straight decimals stay as an
+   option (More, "ETR straight"). The build records which ran (`pm-etr-round` / `pm-etr-straight`).
+2. **Takes:** a move counts as a take only if it changes the order across different rounded-ETR values, or reorders two
+   equal-valued players across a tier line at the lock. Reordering inside one whole number in one tier is never a take.
+   The ETR used is ETR at the PM lock (`etr_pm`, else its last upload).
+3. **The primary grade becomes (a) − (r).** (a) − (e) and (a) − (f) are reported beside it. The PREVIOUS numbers in
+   (a) − (r) terms: −4.29 (−6.50 to −1.98) top-10% points, −0.87 (−1.42 to −0.31) top-1%.
+
+**Noted, not acted on:** (f), ETR inside the button's ADP tiers, beat ETR straight on top 1% over these 35 nights (+0.75,
++0.20 to +1.36; level on top 10%: +0.14, −1.69 to +2.06). It beat (r) on top 1% too (+0.81, +0.27 to +1.42). The forward
+test still runs (r), as approved. (f) is graded beside it every night in the pod replay.
