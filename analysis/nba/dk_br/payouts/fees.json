@@ -1,5 +1,6 @@
 {
  "_note": "Entry fee per DraftKings contest id, from the lobby (DK's contest API shows 0). The Live page's Entry $ box uses it when empty.",
  "198390652": 20,
- "198390961": 5
+ "198390961": 5,
+ "198416379": 20
 }
