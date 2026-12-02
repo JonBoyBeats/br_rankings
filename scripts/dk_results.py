@@ -10,7 +10,9 @@ entry id; our entries are "us"):
               review_date / stop_rule where known
   money       totals (fees, won, net, ROI), series (per night, cumulative net), by_type (main / flagship / qualifier,
               dk_contest_type; qualifier PAUSED from 2026-12-01), by_fee band, by_entries (1 / 2-19 / 20+ entries in a
-              contest), by_week (ISO week), hand builds apart from the page's picks
+              contest), by_week (ISO week), hand builds apart from the page's picks; selection: the contest mix per night
+              against the operator's contest-selection rules (2026-12-02, 5d1d430), the flagships' realized and
+              luck-removed ROI and finish pct vs mains (REVIEW at 30 flagship nights), the qualifier pause
   finishes    top-1% / top-10% / cash rate per entry against the field's expectation (1% / 10% / the contest's paid
               places over entries), per night and season; entered minus random kept fills (the fill arm's baseline)
   tracker     arms (the scorecard table as fields: LIVE / PREVIOUS / RULER mean, se, n per window; version, status,
@@ -29,6 +31,11 @@ import dk_scorecard as S
 
 RESULTS = os.path.join(E.DK, "results.json")
 PAUSED_TYPES = {"qualifier": "2026-12-01"}      # the operator's hard pause on small-field contests
+# The operator's contest-selection rules (2026-12-02; the study at br_rankings 5d1d430, contest_selection_2026-12-02.md)
+RULES_FROM = "2026-12-02"
+FLAGSHIP_TARGET, FLAGSHIP_MAX = 3, 4             # "about 3 entries a night": 5+ is sizing up, 0 is quitting
+FLAGSHIP_REVIEW_AT = 30                          # flagship nights
+CS_JSON = os.path.join(E.DK, "contest_selection_2026-12-02", "cs.json")
 
 
 def r2(x, k=2):
@@ -107,13 +114,18 @@ def money(mine, hand):
             "by_week": by_week, "hand": hand_s}
 
 
-def finishes(mine):
-    """Per contest from its standings: our entries' ranks against 1% / 10% / paid places of the field."""
+def standings_files():
     files = {}
     for p in glob.glob(os.path.join(E.STANDINGS, "*.csv")):
         m = re.search(r"(\d{6,})", os.path.basename(p))
         if m:
             files[m.group(1)] = p
+    return files
+
+
+def finishes(mine):
+    """Per contest from its standings: our entries' ranks against 1% / 10% / paid places of the field."""
+    files = standings_files()
     per = defaultdict(lambda: defaultdict(float))
     for r in mine:
         p = files.get(str(r["contest_id"]))
@@ -153,6 +165,97 @@ def finishes(mine):
               "vs_random_dollars": ms([n["vs_random_dollars"] for n in nights]),
               "note": "rates per entry; exp = the field's rate (1% / 10% / paid places over entries); vs_random = entered minus random fills from the kept pool, $ per slate"}
     return {"season": season, "nights": nights}
+
+
+# ---- contest selection vs the rules ------------------------------------------------------------------------------
+def finish_pcts(mine):
+    """Per contest of ours: our entries' finish percentiles, (rank - 1) / (n - 1) on its standings (lower = better;
+    the field's mean 0.50), the contest_selection study's finish pct."""
+    files, out = standings_files(), {}
+    for r in mine:
+        p = files.get(str(r["contest_id"]))
+        if not p:
+            continue
+        entries, _ = E.standings(p)
+        n = len(entries)
+        out[str(r["contest_id"])] = [(e["rank"] - 1) / max(1, n - 1) for e in entries if e["name"].lower().startswith(E.USER)]
+    return out
+
+
+def selection(mine, pcts, cs=None):
+    """The contest mix against the operator's rules per night (fees by type, flagship entries, the shares of fees in
+    mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; nights from RULES_FROM flagged), the flagships'
+    realized ROI, luck-removed ROI (the study's season figure, cs.json: cs.py needs the mirror's payout tables, so it
+    is not re-run nightly) and finish pct against mains, and the qualifier pause."""
+    if cs is None:
+        cs = json.load(open(CS_JSON)) if os.path.exists(CS_JSON) else {}
+    by = defaultdict(list)
+    for r in mine:
+        by[r["date"]].append(r)
+    nights = []
+    for d in sorted(by):
+        rs = by[d]
+        fees = sum(r["fees"] for r in rs)
+
+        def share(f):
+            return r2(sum(r["fees"] for r in rs if f(r)) / fees, 3) if fees else None
+        ft = {t: r2(sum(r["fees"] for r in rs if r["type"] == t)) for t in ("main", "flagship", "qualifier")}
+        fl = sum(r["lineups"] for r in rs if r["type"] == "flagship")
+        flags = []
+        if d >= RULES_FROM:
+            if ft["qualifier"]:
+                flags.append("qualifier entered (paused)")
+            if fl > FLAGSHIP_MAX:
+                flags.append("flagship sized up (%d entries)" % fl)
+            if not fl:
+                flags.append("no flagship (don't quit)")
+        nights.append({"date": d, "fees": r2(fees), "fees_by_type": ft, "flagship_entries": fl,
+                       "share_main": share(lambda r: r["type"] == "main"), "share_1000": share(lambda r: r["size"] >= 1000),
+                       "share_20": share(lambda r: r["lineups"] >= 20), "share_low_fee": share(lambda r: fee_band(r["fee"]) == "$0.26-$1"),
+                       "checked": d >= RULES_FROM, "flags": flags})
+
+    def fp(rs):
+        xs = [u for r in rs for u in pcts.get(str(r["contest_id"]), [])]
+        return {"finish_pct": r2(St.mean(xs), 3) if xs else None, "entries": len(xs)}
+    fls, mns = [r for r in mine if r["type"] == "flagship"], [r for r in mine if r["type"] == "main"]
+    c = ((cs.get("cuts") or {}).get("type") or {}).get("flagship") or {}
+    flagship = dict(roll(fls), nights=len({r["slate"] for r in fls}), review_at=FLAGSHIP_REVIEW_AT,
+                    luck_removed={"roi": c.get("lr_roi"), "lr80": c.get("lr80"), "nights": c.get("nights"), "as_of": "5d1d430"},
+                    flagship=fp(fls), mains=fp(mns))
+    qs = [r for r in mine if r["type"] == "qualifier" and r["date"] >= PAUSED_TYPES["qualifier"]]
+    qual = {"paused_from": PAUSED_TYPES["qualifier"], "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs))}
+    return {"rules_from": RULES_FROM, "nights": nights, "flagship": flagship, "qualifier": qual}
+
+
+def selection_lines(sel):
+    if not sel or not sel["nights"]:
+        return []
+    f, q = sel["flagship"], sel["qualifier"]
+    lr = f["luck_removed"]
+    pc = lambda x: "–" if x is None else "%+.0f%%" % (100 * x)
+    out = ["## Contest selection vs the rules (operator, 2026-12-02)", "",
+           "- Flagships: %d nights; REVIEW at %d flagship nights (now %d). Realized ROI %s on $%.0f fees; luck-removed %s (80%%: %s) "
+           "at 5d1d430 over %s nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): "
+           "flagships %s (%d entries) vs mains %s (%d)." % (
+               f["nights"], f["review_at"], f["nights"], pc(f["roi"]), f["fees"] or 0,
+               "–" if lr["roi"] is None else "%+.0f%%" % lr["roi"],
+               "–" if not lr["lr80"] else "%+.0f to %+.0f" % tuple(lr["lr80"]), lr["nights"] if lr["nights"] is not None else "–",
+               "–" if f["flagship"]["finish_pct"] is None else "%.2f" % f["flagship"]["finish_pct"], f["flagship"]["entries"],
+               "–" if f["mains"]["finish_pct"] is None else "%.2f" % f["mains"]["finish_pct"], f["mains"]["entries"]),
+           "- Qualifiers: PAUSED from %s; %d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0), "",
+           "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
+           "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit); 4 watch the flagship "
+           "finish pct against mains. Nights from %s are checked; a flag is a qualifier entered, flagship entries over %d, or none. "
+           "Fees $ by type; shares are of the night's fees." % (FLAGSHIP_TARGET, sel["rules_from"], FLAGSHIP_MAX), "",
+           "| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for n in sel["nights"]:
+        t = n["fees_by_type"]
+        out.append("| %s | %.2f | %.2f | %.2f | %d | %s | %s | %s | %s | %s |" % (
+            n["date"], t["main"] or 0, t["flagship"] or 0, t["qualifier"] or 0, n["flagship_entries"],
+            *("–" if n[k] is None else "%.0f%%" % (100 * n[k]) for k in ("share_main", "share_1000", "share_20", "share_low_fee")),
+            "; ".join(n["flags"]) or "ok" if n["checked"] else "before the rules"))
+    return out
 
 
 # ---- tracker -----------------------------------------------------------------------------------------------------
@@ -228,7 +331,7 @@ def find(md_all, pat):
     return m
 
 
-def decisions(md_all, srcdoc):
+def decisions(md_all, srcdoc, sel=None):
     out = []
 
     def add(key, title, n, at, trigger, status=None, stop_rule=None, review_date=None):
@@ -272,6 +375,16 @@ def decisions(md_all, srcdoc):
     m = find(md_all, r"review at (\d+) qualifier fields \(now (\d+)\)")
     add("qualifier", "Qualifier field QUAL_CHALK 0.35", int(m.group(2)) if m else None, int(m.group(1)) if m else 10,
         "qualifier fields", status="PAUSED (operator, 2026-12-01): small-field contests not played")
+    if sel:
+        f = sel["flagship"]
+        add("flagship_review", "Flagships small (about %d a night): luck-removed ROI and finish pct vs mains" % FLAGSHIP_TARGET,
+            f["nights"], f["review_at"], "flagship nights (season)",
+            stop_rule="REVIEW at %d flagship nights: size up, hold or quit on luck-removed ROI and finish pct vs mains "
+                      "(contest-selection rules, 5d1d430)" % f["review_at"])
+        q = sel["qualifier"]
+        add("qualifier_pause", "Qualifiers (contest-selection rule 1)", q["contests_since"], None,
+            "qualifier contests entered since %s" % q["paused_from"],
+            status="PAUSED (operator, 2026-12-02): qualifiers stay paused")
     order = {"DUE": 0, "SETTLING": 1, "PAUSED": 3}
     return sorted(out, key=lambda d: (order.get(d["chip"], 2), -(d["n"] or 0) / (d["of"] or 1)))
 
@@ -300,8 +413,11 @@ def build(slates=None, arms=None, today=None):
           "gp from the night record or analysis/cbb/dk/gp_at_lock.csv). Cells: mean over slates ± SE (slates).", ""] + S.gp_lines()
     srcdoc = S.source_grades()
     S.write_tri_labels((srcdoc or {}).get("triangulation"))
+    evals = E.read(E.EVAL)
+    mine = my_rows(evals)
+    sel = selection(mine, finish_pcts(mine))
     parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()),
-             ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines())]
+             ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     pd = S.pair_due(len(slates))
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
@@ -314,11 +430,10 @@ def build(slates=None, arms=None, today=None):
             sec["research_detail"] = area in ("research", "sources") or sec["level"] == 3
             shadows.append(sec)
     md_all = "\n".join(x for _, ls in parts for x in ls) + "\n" + (pd or "")
-    evals = E.read(E.EVAL)
-    mine = my_rows(evals)
     sc = {"head": head, "arms": arm_list, "sections": shadows, "pair_due": pd, "notes": notes}
-    dec = decisions(md_all, srcdoc)
+    dec = decisions(md_all, srcdoc, sel)
     mon, fin = money(mine, hand_rows(evals)), finishes(mine)
+    mon["selection"] = sel
     return conform(sc, dec, mon, fin, slates, last)
 
 
@@ -373,7 +488,8 @@ def conform(sc, dec, mon, fin, slates, last):
                "by_type": [group(g) for g in mon.get("by_type", [])], "by_fee": [group(g) for g in mon.get("by_fee", [])],
                "by_week": by_week,
                "by_entries": [group(g) for g in mon.get("by_entries", [])],          # optional (CBB)
-               "hand": mon.get("hand")}                                              # optional (CBB)
+               "hand": mon.get("hand"),                                              # optional (CBB)
+               "selection": mon.get("selection")}                                    # optional (CBB): contest mix vs the rules
     s = fin.get("season") or {}
     fin_s = {"season": {"teams": s.get("entries"), **{k: s.get(k) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
                         "vs_random": s.get("vs_random_dollars")},                      # vs_random optional (CBB)

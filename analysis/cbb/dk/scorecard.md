@@ -274,6 +274,32 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 | Top-5 cores | +7.42 ± 2.71 (7), ahead 6 | +0.17 ± 0.50 (7), ahead 3 | +4.05 ± 2.75 (7), ahead 5 | +0.45 ± 0.32 (7), ahead 5 | 3 of 7 | +105.0% / +98.6% / +27.6% | 287 of 429 / 412 of 429 |
 
 
+## Contest selection vs the rules (operator, 2026-12-02)
+
+- Flagships: 17 nights; REVIEW at 30 flagship nights (now 17). Realized ROI -73% on $720 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (54 entries) vs mains 0.46 (943).
+- Qualifiers: PAUSED from 2026-12-01; 0 entered since ($0.00).
+
+The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit); 4 watch the flagship finish pct against mains. Nights from 2026-12-02 are checked; a flag is a qualifier entered, flagship entries over 4, or none. Fees $ by type; shares are of the night's fees.
+
+| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-16 | 12.00 | 15.00 | 0.00 | 1 | 44% | 26% | 26% | 18% | before the rules |
+| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0 | 100% | 91% | 37% | 54% | before the rules |
+| 2026-11-18 | 20.00 | 15.00 | 0.00 | 1 | 57% | 34% | 20% | 37% | before the rules |
+| 2026-11-19 | 48.00 | 60.00 | 0.00 | 4 | 44% | 20% | 25% | 37% | before the rules |
+| 2026-11-20 | 55.20 | 80.00 | 0.00 | 6 | 41% | 16% | 35% | 32% | before the rules |
+| 2026-11-21 | 1.35 | 15.00 | 25.00 | 1 | 3% | 0% | 0% | 2% | before the rules |
+| 2026-11-22 | 1.35 | 15.00 | 28.00 | 1 | 3% | 0% | 0% | 2% | before the rules |
+| 2026-11-23 | 35.75 | 65.00 | 27.00 | 5 | 28% | 17% | 21% | 23% | before the rules |
+| 2026-11-24 | 55.00 | 115.00 | 20.00 | 11 | 29% | 23% | 28% | 22% | before the rules |
+| 2026-11-25 | 54.00 | 100.00 | 40.00 | 8 | 28% | 23% | 28% | 21% | before the rules |
+| 2026-11-26 | 0.00 | 120.00 | 40.00 | 8 | 0% | 0% | 0% | 0% | before the rules |
+| 2026-11-27 | 0.00 | 120.00 | 40.00 | 8 | 0% | 0% | 0% | 0% | before the rules |
+| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0 | 57% | 0% | 54% | 43% | before the rules |
+| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0 | 53% | 0% | 0% | 40% | before the rules |
+| 2026-11-30 | 35.45 | 0.00 | 53.00 | 0 | 40% | 23% | 28% | 30% | before the rules |
+| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0 | 100% | 57% | 70% | 77% | before the rules |
+
 Projection pair backtest (analysis/cbb/dk/projection_pair_backtest_2026-11-28/ppb.py, ppb_trend.py): last run 2026-11-28 at 18 graded slates; next re-run due at 28 graded slates (now 24).
 
 Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.

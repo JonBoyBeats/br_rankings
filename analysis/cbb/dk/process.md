@@ -132,3 +132,22 @@ never stored. The ruler is logged from 2026-11-25 on.
 ## Paused contest types
 
 - 2026-12-01, the operator: a HARD PAUSE on small-field contests (satellites, qualifiers, small contests): "Seems like I'm just shoving money away there." The qualifier arm, including the QUAL_CHALK 0.35 PROVISIONAL review at 10 qualifier fields, reads PAUSED (operator, 2026-12-01) on the scorecard: on hold, not failing or pending. The setting stays live in the page (the field is only built for qualifiers, which aren't played). Contest types are graded separately (scripts/dk_contest_type.py), so the flagship and main review counts never included qualifier contests and need no exclusion. A qualifier entered anyway is still graded, under the paused tier.
+
+## Contest selection rules (operator, 2026-12-02)
+
+Adopted from the luck-removed contest-selection study ([contest_selection_2026-12-02.md](contest_selection_2026-12-02.md),
+br_rankings 5d1d430; season figures there, cs.json):
+
+1. **Qualifiers stay PAUSED** (the 2026-12-01 hard pause above; luck-removed −17%, the only negative type).
+2. **Marginal volume goes to mains / 1,000+ fields / 20+-entry contests / low fees ($0.26–$1).**
+3. **Flagships stay small, about 3 entries a night: don't size up, don't quit** (realized −72%, luck-removed +21%, 80% −18 to +64).
+4. **Watch the flagship finish pct** (0.54 vs mains 0.47; lower = better, the field 0.50).
+
+Tracked on the CBB Results tab and scorecard.md ("Contest selection vs the rules"; results.json money.selection;
+scripts/dk_results.py): per night, fees by type, flagship entries against about 3, and the share of fees in mains /
+1,000+ / 20+-entry / $0.26–$1 contests; nights from 2026-12-02 are flagged when a qualifier is entered or flagship
+entries are over 4 or none. The flagships' realized ROI and finish pct vs mains update nightly from eval.csv and the
+standings; the luck-removed ROI is the study's season figure (cs.py needs the mirror's payout tables and is re-run by
+hand). The decision row flagship_review counts flagship nights to a **REVIEW at 30**: size up, hold or quit on the
+luck-removed ROI and the finish pct vs mains. The qualifier pause is its own PAUSED row (qualifier_pause), beside the
+paused QUAL_CHALK review.

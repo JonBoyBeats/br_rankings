@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-02T14:57:28+00:00",
+  "generated": "2026-12-02T14:59:38+00:00",
   "through": "2026-12-01",
   "nights": 16,
   "note": "24 graded slates (2026-11-16_156660 to 2026-12-01_157388). Totals and rates only; small-field contests paused from 2026-12-01."
@@ -245,6 +245,299 @@
    "net": -20.0,
    "roi": -1.0,
    "note": "Quick lineup hand builds, graded apart from the page's picks (also inside the totals)"
+  },
+  "selection": {
+   "rules_from": "2026-12-02",
+   "nights": [
+    {
+     "date": "2026-11-16",
+     "fees": 27.0,
+     "fees_by_type": {
+      "main": 12.0,
+      "flagship": 15.0,
+      "qualifier": 0
+     },
+     "flagship_entries": 1,
+     "share_main": 0.444,
+     "share_1000": 0.259,
+     "share_20": 0.259,
+     "share_low_fee": 0.185,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-17",
+     "fees": 18.7,
+     "fees_by_type": {
+      "main": 18.7,
+      "flagship": 0,
+      "qualifier": 0
+     },
+     "flagship_entries": 0,
+     "share_main": 1.0,
+     "share_1000": 0.909,
+     "share_20": 0.374,
+     "share_low_fee": 0.535,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-18",
+     "fees": 35.0,
+     "fees_by_type": {
+      "main": 20.0,
+      "flagship": 15.0,
+      "qualifier": 0
+     },
+     "flagship_entries": 1,
+     "share_main": 0.571,
+     "share_1000": 0.343,
+     "share_20": 0.2,
+     "share_low_fee": 0.371,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-19",
+     "fees": 108.0,
+     "fees_by_type": {
+      "main": 48.0,
+      "flagship": 60.0,
+      "qualifier": 0
+     },
+     "flagship_entries": 4,
+     "share_main": 0.444,
+     "share_1000": 0.204,
+     "share_20": 0.25,
+     "share_low_fee": 0.37,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-20",
+     "fees": 135.2,
+     "fees_by_type": {
+      "main": 55.2,
+      "flagship": 80.0,
+      "qualifier": 0
+     },
+     "flagship_entries": 6,
+     "share_main": 0.408,
+     "share_1000": 0.163,
+     "share_20": 0.348,
+     "share_low_fee": 0.318,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-21",
+     "fees": 41.35,
+     "fees_by_type": {
+      "main": 1.35,
+      "flagship": 15.0,
+      "qualifier": 25.0
+     },
+     "flagship_entries": 1,
+     "share_main": 0.033,
+     "share_1000": 0.0,
+     "share_20": 0.0,
+     "share_low_fee": 0.024,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-22",
+     "fees": 44.35,
+     "fees_by_type": {
+      "main": 1.35,
+      "flagship": 15.0,
+      "qualifier": 28.0
+     },
+     "flagship_entries": 1,
+     "share_main": 0.03,
+     "share_1000": 0.0,
+     "share_20": 0.0,
+     "share_low_fee": 0.023,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-23",
+     "fees": 127.75,
+     "fees_by_type": {
+      "main": 35.75,
+      "flagship": 65.0,
+      "qualifier": 27.0
+     },
+     "flagship_entries": 5,
+     "share_main": 0.28,
+     "share_1000": 0.172,
+     "share_20": 0.211,
+     "share_low_fee": 0.227,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-24",
+     "fees": 190.0,
+     "fees_by_type": {
+      "main": 55.0,
+      "flagship": 115.0,
+      "qualifier": 20.0
+     },
+     "flagship_entries": 11,
+     "share_main": 0.289,
+     "share_1000": 0.232,
+     "share_20": 0.284,
+     "share_low_fee": 0.216,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-25",
+     "fees": 194.0,
+     "fees_by_type": {
+      "main": 54.0,
+      "flagship": 100.0,
+      "qualifier": 40.0
+     },
+     "flagship_entries": 8,
+     "share_main": 0.278,
+     "share_1000": 0.227,
+     "share_20": 0.278,
+     "share_low_fee": 0.206,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-26",
+     "fees": 160.0,
+     "fees_by_type": {
+      "main": 0,
+      "flagship": 120.0,
+      "qualifier": 40.0
+     },
+     "flagship_entries": 8,
+     "share_main": 0.0,
+     "share_1000": 0.0,
+     "share_20": 0.0,
+     "share_low_fee": 0.0,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-27",
+     "fees": 160.0,
+     "fees_by_type": {
+      "main": 0,
+      "flagship": 120.0,
+      "qualifier": 40.0
+     },
+     "flagship_entries": 8,
+     "share_main": 0.0,
+     "share_1000": 0.0,
+     "share_20": 0.0,
+     "share_low_fee": 0.0,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-28",
+     "fees": 46.7,
+     "fees_by_type": {
+      "main": 26.7,
+      "flagship": 0,
+      "qualifier": 20.0
+     },
+     "flagship_entries": 0,
+     "share_main": 0.572,
+     "share_1000": 0.0,
+     "share_20": 0.535,
+     "share_low_fee": 0.428,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-29",
+     "fees": 42.2,
+     "fees_by_type": {
+      "main": 22.2,
+      "flagship": 0,
+      "qualifier": 20.0
+     },
+     "flagship_entries": 0,
+     "share_main": 0.526,
+     "share_1000": 0.0,
+     "share_20": 0.0,
+     "share_low_fee": 0.403,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-11-30",
+     "fees": 88.45,
+     "fees_by_type": {
+      "main": 35.45,
+      "flagship": 0,
+      "qualifier": 53.0
+     },
+     "flagship_entries": 0,
+     "share_main": 0.401,
+     "share_1000": 0.226,
+     "share_20": 0.283,
+     "share_low_fee": 0.305,
+     "checked": false,
+     "flags": []
+    },
+    {
+     "date": "2026-12-01",
+     "fees": 38.75,
+     "fees_by_type": {
+      "main": 38.75,
+      "flagship": 0,
+      "qualifier": 0
+     },
+     "flagship_entries": 0,
+     "share_main": 1.0,
+     "share_1000": 0.568,
+     "share_20": 0.697,
+     "share_low_fee": 0.774,
+     "checked": false,
+     "flags": []
+    }
+   ],
+   "flagship": {
+    "contests": 24,
+    "entries": 54,
+    "fees": 720.0,
+    "won": 195.0,
+    "net": -525.0,
+    "roi": -0.7292,
+    "nights": 17,
+    "review_at": 30,
+    "luck_removed": {
+     "roi": 21.0,
+     "lr80": [
+      -17.7,
+      63.9
+     ],
+     "nights": 16,
+     "as_of": "5d1d430"
+    },
+    "flagship": {
+     "finish_pct": 0.54,
+     "entries": 54
+    },
+    "mains": {
+     "finish_pct": 0.456,
+     "entries": 943
+    }
+   },
+   "qualifier": {
+    "paused_from": "2026-12-01",
+    "contests_since": 0,
+    "fees_since": 0
+   }
   }
  },
  "finishes": {
@@ -580,6 +873,18 @@
     "source": "scorecard.md"
    },
    {
+    "id": "flagship_review",
+    "title": "Flagships small (about 3 a night): luck-removed ROI and finish pct vs mains",
+    "status": "FORWARD TEST",
+    "chip": "settling 17 of 30",
+    "nights": 17,
+    "of": 30,
+    "read": "flagship nights (season)",
+    "stop_rule": "REVIEW at 30 flagship nights: size up, hold or quit on luck-removed ROI and finish pct vs mains (contest-selection rules, 5d1d430)",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
     "id": "bank",
     "title": "Bank: plain + projection noise vs Draw-the-9",
     "status": "FORWARD TEST",
@@ -647,6 +952,18 @@
     "nights": null,
     "of": 10,
     "read": "qualifier fields",
+    "stop_rule": null,
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "qualifier_pause",
+    "title": "Qualifiers (contest-selection rule 1)",
+    "status": "PARKED",
+    "chip": "PAUSED (operator, 2026-12-02)",
+    "nights": 0,
+    "of": null,
+    "read": "qualifier contests entered since 2026-12-01",
     "stop_rule": null,
     "review_date": null,
     "source": "scorecard.md"
@@ -826,6 +1143,13 @@
     "title": "Pre-registration: 7 main slates",
     "status": "SHADOW",
     "read": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "sc-14",
+    "title": "Contest selection vs the rules (operator, 2026-12-02)",
+    "status": "SHADOW",
+    "read": "- Flagships: 17 nights; REVIEW at 30 flagship nights (now 17). Realized ROI -73% on $720 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (54 entries) vs mains 0.46 (943).",
     "source": "scorecard.md"
    }
   ]
@@ -1595,6 +1919,216 @@
      "3 of 7",
      "+105.0% / +98.6% / +27.6%",
      "287 of 429 / 412 of 429"
+    ]
+   ]
+  },
+  {
+   "title": "Contest selection vs the rules (operator, 2026-12-02)",
+   "note": "- Flagships: 17 nights; REVIEW at 30 flagship nights (now 17). Realized ROI -73% on $720 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (54 entries) vs mains 0.46 (943). - Qualifiers: PAUSED from 2026-12-01; 0 entered since ($0.00). The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit); 4 watch the flagship finish pct against mains. Nights from 2026-12-02 are checked; a flag is a qualifier entered, flagship entries over 4, or none. Fees $ by type; shares are of the night's fees.",
+   "columns": [
+    "Night",
+    "Main $",
+    "Flagship $",
+    "Qualifier $",
+    "Flagship entries",
+    "Mains",
+    "1,000+",
+    "20+ entries",
+    "$0.26-$1",
+    "Check"
+   ],
+   "rows": [
+    [
+     "2026-11-16",
+     "12.00",
+     "15.00",
+     "0.00",
+     "1",
+     "44%",
+     "26%",
+     "26%",
+     "18%",
+     "before the rules"
+    ],
+    [
+     "2026-11-17",
+     "18.70",
+     "0.00",
+     "0.00",
+     "0",
+     "100%",
+     "91%",
+     "37%",
+     "54%",
+     "before the rules"
+    ],
+    [
+     "2026-11-18",
+     "20.00",
+     "15.00",
+     "0.00",
+     "1",
+     "57%",
+     "34%",
+     "20%",
+     "37%",
+     "before the rules"
+    ],
+    [
+     "2026-11-19",
+     "48.00",
+     "60.00",
+     "0.00",
+     "4",
+     "44%",
+     "20%",
+     "25%",
+     "37%",
+     "before the rules"
+    ],
+    [
+     "2026-11-20",
+     "55.20",
+     "80.00",
+     "0.00",
+     "6",
+     "41%",
+     "16%",
+     "35%",
+     "32%",
+     "before the rules"
+    ],
+    [
+     "2026-11-21",
+     "1.35",
+     "15.00",
+     "25.00",
+     "1",
+     "3%",
+     "0%",
+     "0%",
+     "2%",
+     "before the rules"
+    ],
+    [
+     "2026-11-22",
+     "1.35",
+     "15.00",
+     "28.00",
+     "1",
+     "3%",
+     "0%",
+     "0%",
+     "2%",
+     "before the rules"
+    ],
+    [
+     "2026-11-23",
+     "35.75",
+     "65.00",
+     "27.00",
+     "5",
+     "28%",
+     "17%",
+     "21%",
+     "23%",
+     "before the rules"
+    ],
+    [
+     "2026-11-24",
+     "55.00",
+     "115.00",
+     "20.00",
+     "11",
+     "29%",
+     "23%",
+     "28%",
+     "22%",
+     "before the rules"
+    ],
+    [
+     "2026-11-25",
+     "54.00",
+     "100.00",
+     "40.00",
+     "8",
+     "28%",
+     "23%",
+     "28%",
+     "21%",
+     "before the rules"
+    ],
+    [
+     "2026-11-26",
+     "0.00",
+     "120.00",
+     "40.00",
+     "8",
+     "0%",
+     "0%",
+     "0%",
+     "0%",
+     "before the rules"
+    ],
+    [
+     "2026-11-27",
+     "0.00",
+     "120.00",
+     "40.00",
+     "8",
+     "0%",
+     "0%",
+     "0%",
+     "0%",
+     "before the rules"
+    ],
+    [
+     "2026-11-28",
+     "26.70",
+     "0.00",
+     "20.00",
+     "0",
+     "57%",
+     "0%",
+     "54%",
+     "43%",
+     "before the rules"
+    ],
+    [
+     "2026-11-29",
+     "22.20",
+     "0.00",
+     "20.00",
+     "0",
+     "53%",
+     "0%",
+     "0%",
+     "40%",
+     "before the rules"
+    ],
+    [
+     "2026-11-30",
+     "35.45",
+     "0.00",
+     "53.00",
+     "0",
+     "40%",
+     "23%",
+     "28%",
+     "30%",
+     "before the rules"
+    ],
+    [
+     "2026-12-01",
+     "38.75",
+     "0.00",
+     "0.00",
+     "0",
+     "100%",
+     "57%",
+     "70%",
+     "77%",
+     "before the rules"
     ]
    ]
   }
@@ -2498,6 +3032,40 @@
     ],
     "headline": null,
     "research_detail": true
+   },
+   {
+    "area": "selection",
+    "title": "Contest selection vs the rules (operator, 2026-12-02)",
+    "level": 2,
+    "md": [
+     "## Contest selection vs the rules (operator, 2026-12-02)",
+     "",
+     "- Flagships: 17 nights; REVIEW at 30 flagship nights (now 17). Realized ROI -73% on $720 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (54 entries) vs mains 0.46 (943).",
+     "- Qualifiers: PAUSED from 2026-12-01; 0 entered since ($0.00).",
+     "",
+     "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit); 4 watch the flagship finish pct against mains. Nights from 2026-12-02 are checked; a flag is a qualifier entered, flagship entries over 4, or none. Fees $ by type; shares are of the night's fees.",
+     "",
+     "| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
+     "|---|---|---|---|---|---|---|---|---|---|",
+     "| 2026-11-16 | 12.00 | 15.00 | 0.00 | 1 | 44% | 26% | 26% | 18% | before the rules |",
+     "| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0 | 100% | 91% | 37% | 54% | before the rules |",
+     "| 2026-11-18 | 20.00 | 15.00 | 0.00 | 1 | 57% | 34% | 20% | 37% | before the rules |",
+     "| 2026-11-19 | 48.00 | 60.00 | 0.00 | 4 | 44% | 20% | 25% | 37% | before the rules |",
+     "| 2026-11-20 | 55.20 | 80.00 | 0.00 | 6 | 41% | 16% | 35% | 32% | before the rules |",
+     "| 2026-11-21 | 1.35 | 15.00 | 25.00 | 1 | 3% | 0% | 0% | 2% | before the rules |",
+     "| 2026-11-22 | 1.35 | 15.00 | 28.00 | 1 | 3% | 0% | 0% | 2% | before the rules |",
+     "| 2026-11-23 | 35.75 | 65.00 | 27.00 | 5 | 28% | 17% | 21% | 23% | before the rules |",
+     "| 2026-11-24 | 55.00 | 115.00 | 20.00 | 11 | 29% | 23% | 28% | 22% | before the rules |",
+     "| 2026-11-25 | 54.00 | 100.00 | 40.00 | 8 | 28% | 23% | 28% | 21% | before the rules |",
+     "| 2026-11-26 | 0.00 | 120.00 | 40.00 | 8 | 0% | 0% | 0% | 0% | before the rules |",
+     "| 2026-11-27 | 0.00 | 120.00 | 40.00 | 8 | 0% | 0% | 0% | 0% | before the rules |",
+     "| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0 | 57% | 0% | 54% | 43% | before the rules |",
+     "| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0 | 53% | 0% | 0% | 40% | before the rules |",
+     "| 2026-11-30 | 35.45 | 0.00 | 53.00 | 0 | 40% | 23% | 28% | 30% | before the rules |",
+     "| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0 | 100% | 57% | 70% | 77% | before the rules |"
+    ],
+    "headline": "- Flagships: 17 nights; REVIEW at 30 flagship nights (now 17). Realized ROI -73% on $720 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (54 entries) vs mains 0.46 (943).",
+    "research_detail": false
    }
   ],
   "pair_due": "Projection pair backtest (analysis/cbb/dk/projection_pair_backtest_2026-11-28/ppb.py, ppb_trend.py): last run 2026-11-28 at 18 graded slates; next re-run due at 28 graded slates (now 24).",

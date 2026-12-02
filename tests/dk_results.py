@@ -1,7 +1,8 @@
 """The CBB Results data (scripts/dk_results.py): python3 tests/dk_results.py
 
 results.json in the shared shape (results_schema.md), nothing private in it (no username, no entry id, no paid
-source's per-player number), the decisions list, and scorecard.md rendered from the same document."""
+source's per-player number), the decisions list, scorecard.md rendered from the same document, and the contest mix
+against the operator's contest-selection rules (made-up contests, then the live document)."""
 import json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -74,6 +75,43 @@ check("no per-player source keys", not ks & {"src_fp", "src_min", "gj_fp", "rw_f
 md = "\n".join(R.render_md(doc)) + "\n"
 check("scorecard.md is rendered from results.json", md == open(E.os.path.join(E.DK, "scorecard.md")).read())
 check("md keeps the arm table", "| Arm | Headline |" in md and "Same-night-pair check" in md)
+
+# 5. contest selection vs the operator's rules (2026-12-02, 5d1d430): made-up contests, then the live document
+def row(date, typ, fee, size, lineups, cid, won=0.0):
+    return {"date": date, "slate": date + "_1", "contest_id": cid, "contest": "x", "type": typ, "fee": fee, "size": size,
+            "lineups": lineups, "fees": fee * lineups, "won": won, "field_cash": None}
+mine = [row("2026-12-01", "flagship", 20, 300, 6, "1", 50), row("2026-12-01", "main", 1, 1500, 20, "2", 30),
+        row("2026-12-02", "main", 0.25, 900, 20, "3"), row("2026-12-02", "flagship", 20, 300, 3, "4"),
+        row("2026-12-03", "main", 1, 1200, 20, "5"), row("2026-12-03", "qualifier", 10, 50, 1, "6"),
+        row("2026-12-04", "flagship", 20, 300, 5, "7")]
+cs = {"cuts": {"type": {"flagship": {"lr_roi": 21.0, "lr80": [-17.7, 63.9], "nights": 16}}}}
+sel = R.selection(mine, {"1": [0.6, 0.4], "4": [0.5], "2": [0.4], "5": [0.5]}, cs)
+nd = {n["date"]: n for n in sel["nights"]}
+check("selection: a night before the rules is not checked", not nd["2026-12-01"]["checked"] and not nd["2026-12-01"]["flags"])
+check("selection: 3 flagship entries and no qualifier pass", nd["2026-12-02"]["flags"] == [], nd["2026-12-02"])
+check("selection: a qualifier entered and no flagship are flagged",
+      nd["2026-12-03"]["flags"] == ["qualifier entered (paused)", "no flagship (don't quit)"], nd["2026-12-03"]["flags"])
+check("selection: 5 flagship entries flagged as sizing up", nd["2026-12-04"]["flags"] == ["flagship sized up (5 entries)"], nd["2026-12-04"]["flags"])
+n2 = nd["2026-12-02"]
+check("selection: fees by type and shares", n2["fees_by_type"] == {"main": 5.0, "flagship": 60.0, "qualifier": 0.0}
+      and n2["share_main"] == round(5 / 65, 3) and n2["share_1000"] == 0 and n2["share_20"] == round(5 / 65, 3) and n2["share_low_fee"] == 0, n2)
+check("selection: $0.26-$1 and 1,000+ shares", nd["2026-12-03"]["share_low_fee"] == round(20 / 30, 3) and nd["2026-12-03"]["share_1000"] == round(20 / 30, 3))
+f = sel["flagship"]
+check("selection: flagship nights, realized ROI and the study's luck-removed ROI",
+      f["nights"] == 3 and f["fees"] == 280 and f["roi"] == round((50 - 280) / 280, 4) and f["luck_removed"]["roi"] == 21.0, f)
+check("selection: finish pct flagship vs mains", f["flagship"] == {"finish_pct": 0.5, "entries": 3} and f["mains"] == {"finish_pct": 0.45, "entries": 2}, f)
+check("selection: the qualifier pause counts contests since 2026-12-01", sel["qualifier"] == {"paused_from": "2026-12-01", "contests_since": 1, "fees_since": 10.0})
+md = R.selection_lines(sel)
+check("selection md: heading, REVIEW count, a row per night", md[0].startswith("## Contest selection vs the rules") and "REVIEW at 30 flagship nights (now 3)" in md[2]
+      and sum(1 for x in md if x.startswith("| 2026-12-")) == 4)
+dec = {d["key"]: d for d in R.decisions("", None, sel)}
+check("selection decisions: flagship REVIEW settling 3 of 30, the qualifier pause PAUSED",
+      dec["flagship_review"]["n"] == 3 and dec["flagship_review"]["of"] == 30 and dec["flagship_review"]["chip"] == "SETTLING"
+      and dec["qualifier_pause"]["chip"] == "PAUSED")
+live = doc["money"].get("selection") or {}
+check("results.json money.selection: nights, flagship, qualifier", live.get("nights") and "flagship" in live and "qualifier" in live)
+check("results.json lists the flagship REVIEW and the qualifier pause", ids.count("flagship_review") == 1 and ids.count("qualifier_pause") == 1, ids)
+check("scorecard.md carries the contest-selection section", "## Contest selection vs the rules" in md_all if (md_all := open(os.path.join(E.DK, "scorecard.md")).read()) else False)
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
