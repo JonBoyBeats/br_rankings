@@ -79,3 +79,24 @@ pm_etr_rounded_output.txt.
 **Noted, not acted on:** (f), ETR inside the button's ADP tiers, beat ETR straight on top 1% over these 35 nights (+0.75,
 +0.20 to +1.36; level on top 10%: +0.14, −1.69 to +2.06). It beat (r) on top 1% too (+0.81, +0.27 to +1.42). The forward
 test still runs (r), as approved. (f) is graded beside it every night in the pod replay.
+
+## Status note (2026-12-02)
+
+- **The 2026-12-01 slate** was locked under (r), ETR rounded, the default at the time. It counts under that default.
+- **The operator asked to adopt (f)** as the PM default, described as "ETR inside the button's ADP tiers".
+- **That description was mine, and it was wrong.**
+  - (f) as built: tiers start from ETR's ladder and move one tier toward ADP's at 2+ apart, with the 11-13 order rules
+    inside.
+  - **The method in his words** (the 11-18 ADP-floor tiers with ETR rounded inside all five, here (v)) was backtested
+    on 2026-12-02 over the same 35 PM nights, in pm_etr_variants_output.txt. Top 1% / top 10%:
+
+    | List | Top 1% | Top 10% |
+    |---|---|---|
+    | (v) | 1.86% | 14.92% |
+    | (r) | 2.15% | 16.06% |
+    | (e) | 2.20% | 16.85% |
+    | (f) | 2.96% | 16.99% |
+
+  - (v) − (f): −1.10 top-1% points (−2.00 to −0.27).
+- **The board stays on (r) until he chooses with the correct labels:** (f) as built, (v), or (r). The adoption
+  amendment is held until then.

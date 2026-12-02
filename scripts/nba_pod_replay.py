@@ -30,8 +30,9 @@ import nba_tier_history as T  # noqa: E402  the Tiers button rebuilt (ADP tiers,
 REP = M.REP
 OUT_MD = os.path.join(REP, "pod_replay.md")
 OUT_JSON = os.path.join(REP, "pod_replay.json")
-LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "r", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
+LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "r", "v", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
 NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP", "e": "(e) ETR (PM)", "r": "(r) ETR rounded to whole points, ADP within ties (PM)",
+         "v": "(v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM)",
          **{"c%d" % k: "(c%d) mine, T%d's moves undone" % (k, k) for k in range(1, 6)},
          **{"f%d" % k: "(f%d) mine (PM), T%d in ETR's order" % (k, k) for k in range(1, 6)},
          "bp": "(b') the button rebuilt here (PM)", "f": "(f) the button on ETR tiers (PM)", "g": "(g) ETR order, the button's T5 rule (PM)",
@@ -39,7 +40,7 @@ NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP"
          **{"d%d" % k: "(d%d) mine, T%d in ADP's order" % (k, k) for k in range(1, 6)},
          **{"p%d" % k: "(p%d) mine (AM), T%d in our Proj's order" % (k, k) for k in range(1, 6)},
          "pj": "(pj) our Proj's order (AM)"}
-PAIRS = [("a", y) for y in LISTS[1:]] + [("r", "e"), ("r", "f"), ("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
+PAIRS = [("a", y) for y in LISTS[1:]] + [("r", "e"), ("r", "f"), ("v", "f"), ("v", "r"), ("v", "e"), ("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
                                          ] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
 ETR_BUTTON = "2026-11-17"     # the PM button on ETR tiers from this night: which ETR version the PM should use
 ETR_PAIRS = [("f", "e"), ("g", "f"), ("g", "e"), ("fn", "f"), ("fn", "e")]
@@ -94,7 +95,18 @@ def button_heads(rec, date):
     t5 = elig[:max(0, T.DEFAULT_RANKED - len(head))]
     ids = {x["player_id"] for x in head + t5}
     g = [x["player_id"] for x in head + t5] + [x["player_id"] for x in sorted((x for x in out if x["player_id"] not in ids), key=key)]
-    return {"bp": by_built(out), "f": by_built(oute), "g": g, "fn": by_built(outn)}
+    # (v) the 2026-11-18 button (ADP-floor tiers, one up at 2+ projection tiers) with ETR rounded to whole points, ADP within
+    # ties, in all five PM tiers (the v3 PM order with T2 on ETR too): "ETR inside the ADP tiers" as the operator put it
+    was = T.V3_ORDER["pm"][2]
+    T.V3_ORDER["pm"][2] = "proj"
+    try:
+        outv, _ = T.build(rows, date, rows[0]["slate"], "pm", meta, base="v3")
+    finally:
+        T.V3_ORDER["pm"][2] = was
+    res = {"bp": by_built(out), "f": by_built(oute), "g": g, "fn": by_built(outn)}
+    if outv:
+        res["v"] = by_built(outv)
+    return res
 
 
 def lists_for(rec, w, extra=None):
