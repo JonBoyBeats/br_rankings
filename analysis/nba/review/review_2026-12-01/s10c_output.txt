@@ -1,0 +1,51 @@
+Section 10 follow-up 2: 34 slates, 548868 teams (6-drafter contests; seats estimated)
+
+## 1. H1 on our PM board (both R2/R3 picks the top of the board available vs neither; 30 slates with a PM lock)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| **slots 1-3: both on the board's top vs neither** | 37089 vs 83785 | +0.08 ± 0.25 pts | 13 up, 12 down, 0 tied of 25 | +0.63 ± 1.83 pts | NOISE |
+| slots 4-6, for contrast | 32544 vs 86284 | +0.34 ± 0.21 pts | 14 up, 10 down, 1 tied of 25 | +3.11 ± 1.50 pts | NOISE |
+
+## 2. H3: swings from slots 4-6 against the same from slots 1-3 (each against no such swing in its group)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| slots 1-3: a late value slide (6+ in rounds 5-6) | 5569 vs 268865 | +0.37 ± 0.37 pts | 14 up, 20 down, 0 tied of 34 | +4.55 ± 1.65 pts | NOISE |
+| slots 4-6: a late value slide (6+ in rounds 5-6) | 4966 vs 269468 | +0.48 ± 0.24 pts | 17 up, 16 down, 1 tied of 34 | +3.67 ± 1.12 pts | PROVEN |
+| slots 1-3: a pick in rounds 4-6 drafted in under 50% of pods | 100639 vs 173795 | -0.16 ± 0.19 pts | 15 up, 19 down, 0 tied of 34 | -1.38 ± 0.89 pts | NOISE |
+| slots 4-6: a pick in rounds 4-6 drafted in under 50% of pods | 62812 vs 211622 | +0.09 ± 0.11 pts | 20 up, 13 down, 1 tied of 34 | -1.01 ± 0.54 pts | DIRECTIONAL |
+
+Late − early contrast (positive = the swing pays more, or costs less, from slots 4-6):
+
+| swing | late − early | slates | tag |
+|---|---|---|---|
+| a late value slide (6+ in rounds 5-6) | +0.11 ± 0.42 pts | 20 up, 14 down of 34 | NOISE |
+| a pick in rounds 4-6 drafted in under 50% of pods | +0.25 ± 0.17 pts | 18 up, 16 down of 34 | NOISE |
+
+(Q exposure by slot: section 10b, no difference.)
+
+## 3. What lifts seats 4-6 (each trait against its absence within the slot group)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| slots 4-6: ETR's final team total in the pod's top quartile | 25545 vs 223689 | +0.80 ± 0.21 pts | 23 up, 6 down, 1 tied of 30 | +6.31 ± 0.97 pts | PROVEN |
+| slots 1-3: ETR's final team total in the pod's top quartile | 99266 vs 149968 | +1.20 ± 0.22 pts | 23 up, 7 down, 0 tied of 30 | +8.47 ± 1.45 pts | PROVEN |
+| slots 4-6: CLV top quartile | 69284 vs 205150 | +0.40 ± 0.12 pts | 22 up, 11 down, 1 tied of 34 | +2.55 ± 0.71 pts | PROVEN |
+| slots 1-3: CLV top quartile | 68340 vs 206094 | +0.43 ± 0.16 pts | 23 up, 11 down, 0 tied of 34 | +2.42 ± 0.94 pts | PROVEN |
+| slots 4-6: no center (avoid) | 72030 vs 202404 | -0.15 ± 0.11 pts | 11 up, 22 down, 1 tied of 34 | -1.01 ± 0.71 pts | DIRECTIONAL |
+| slots 1-3: no center (avoid) | 59705 vs 214729 | -0.40 ± 0.20 pts | 14 up, 20 down, 0 tied of 34 | -1.94 ± 1.43 pts | PROVEN |
+| slots 4-6: 2+ team stack, no bring-back (avoid) | 102971 vs 171463 | -0.13 ± 0.08 pts | 10 up, 23 down, 1 tied of 34 | -0.06 ± 0.46 pts | DIRECTIONAL |
+| slots 1-3: 2+ team stack, no bring-back (avoid) | 102627 vs 171807 | -0.21 ± 0.11 pts | 11 up, 23 down, 0 tied of 34 | -0.49 ± 0.49 pts | DIRECTIONAL |
+| slots 4-6: both R2/R3 picks the top ETR available | 18248 vs 88723 | +2.77 ± 2.04 pts | 14 up, 8 down, 1 tied of 23 | +10.60 ± 3.88 pts | DIRECTIONAL |
+| slots 1-3: both R2/R3 picks the top ETR available | 24445 vs 91827 | +1.39 ± 0.81 pts | 12 up, 11 down, 0 tied of 23 | +8.89 ± 3.31 pts | NOISE |
+
+Late − early contrast (positive = the trait is worth more from slots 4-6):
+
+| trait | late − early | slates | tag |
+|---|---|---|---|
+| ETR's final team total in the pod's top quartile | -0.40 ± 0.29 pts | 13 up, 17 down of 30 | NOISE |
+| CLV top quartile | -0.03 ± 0.19 pts | 17 up, 17 down of 34 | NOISE |
+| no center (avoid) | +0.25 ± 0.21 pts | 19 up, 15 down of 34 | NOISE |
+| 2+ team stack, no bring-back (avoid) | +0.09 ± 0.13 pts | 19 up, 15 down of 34 | NOISE |
+| both R2/R3 picks the top ETR available | -0.83 ± 0.85 pts | 11 up, 11 down of 22 | NOISE |

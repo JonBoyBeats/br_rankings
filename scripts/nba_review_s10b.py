@@ -24,7 +24,7 @@ def night(date):
             out[r["player_id"]] = {"team": r["team"], "opp": r.get("opp") or "", "fp": T.f(r.get("actual")), "etr": T.f(r.get("etr_last")),
                                    "min": T.f(r.get("min")), "adp": T.f(r.get("adp_close")),
                                    "q": bool(QD.match(r.get("injury_am") or "") or QD.match(r.get("injury") or "")),
-                                   "am_rank": T.f(r.get("am_rank")), "pm_rank": T.f(r.get("pm_rank"))}
+                                   "am_rank": T.f(r.get("am_rank")), "pm_rank": T.f(r.get("pm_rank")), "pos": r.get("pos") or ""}
     return out
 
 
@@ -72,7 +72,8 @@ def contrast(dl, de, label, out):
 HEAD = ["| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |", "|---|---|---|---|---|---|"]
 
 
-def main(mirror_path):
+def build(mirror_path):
+    """{date: team rows}, our board picks, and each slate's top-heaviness (also read by nba_review_s10c)."""
     mirror = D.Mirror(mirror_path)
     contests = [c for c in NC.load_contests() if int(c["entries"] or 0) >= S.MIN_ENTRIES and str(c["pod_size"]) == "6"]
     by_date = defaultdict(list)
@@ -91,12 +92,15 @@ def main(mirror_path):
         sl = next((x for x in mirror.main_slates(day0 - dt.timedelta(days=1), day0 + dt.timedelta(days=2)) if x["slate_id"] == by_date[date][0]["slate_id"]), None)
         tables = [(t, {p["player_id"]: p["adp"] for p in ps if p["adp"] is not None}) for t, ps in mirror.snapshots(sl)] if sl else []
         etr_sorted = sorted(((-round(x["etr"]), p) for p, x in info.items() if x["etr"] is not None))
+        pm_sorted = sorted(((x["pm_rank"], p) for p, x in info.items() if x["pm_rank"] is not None))
         rows = []
         for c in by_date[date]:
             ts = teams_by.get(c["contest_id"]) or []
             if len(ts) < S.MIN_ENTRIES:
                 continue
             n = len(ts)
+            share, _ = NC.drafted(ts, 6)
+            crow = []                               # this contest's rows, for its quartiles (s10c)
             pods = defaultdict(list)
             for t in ts:
                 pods[t["draft_id"]].append(t)
@@ -105,13 +109,17 @@ def main(mirror_path):
                     continue
                 st6 = T.seats(pt)
                 seq = sorted(((snake(r, s, 6), i, r) for i, (s, pl) in enumerate(st6) for r in range(1, len(pl) + 1)))
-                taken, top_avail = set(), {}
+                taken, top_avail, top_b = set(), {}, {}
                 for _, i, r in seq:
                     pid = st6[i][1][r - 1][0]
                     best = next((-v for v, p in etr_sorted if p not in taken), None)       # highest rounded ETR still available
                     x = info.get(pid)
                     top_avail[(i, r)] = best is not None and x is not None and x["etr"] is not None and round(x["etr"]) == best
+                    top_b[(i, r)] = next((p for _, p in pm_sorted if p not in taken), None) == pid if pm_sorted else None   # top of our PM board
                     taken.add(pid)
+                pod_etr = [sum(info[p]["etr"] for p, _ in pl) if all(p in info and info[p]["etr"] is not None for p, _ in pl) and len(pl) == 6 else None
+                           for _, pl in st6]
+                pm_etr = st.mean(pod_etr) if all(v is not None for v in pod_etr) else None
                 for i, (t, (seat, plan)) in enumerate(zip(pt, st6)):
                     fl = T.team_flags(seat, plan, info)
                     picks = [info.get(p) for p, _ in plan]
@@ -122,7 +130,16 @@ def main(mirror_path):
                                  "h1_both": all(h), "h1_none": not any(h), "q": bool(qs),
                                  "q_sat": any((x["min"] or 0) <= 0 for x in qs), "r12": fl["reach12"], "r34": fl["reach34"], "r56": fl["reach56"],
                                  "b2b_mates": fl["b2b_mates"], "b2b_game": fl["b2b_game"], "mine": t.get("username") == S.ME,
-                                 "q_band": min((info[p]["adp"] or 999) for p, _ in plan if p in info and info[p]["q"]) if qs else None})
+                                 "q_band": min((info[p]["adp"] or 999) for p, _ in plan if p in info and info[p]["q"]) if qs else None,
+                                 # for s10c
+                                 "h1b_both": None if not pm_sorted else bool(top_b.get((i, 2)) and top_b.get((i, 3))),
+                                 "h1b_none": None if not pm_sorted else not (top_b.get((i, 2)) or top_b.get((i, 3))),
+                                 "v56": fl["value56"], "low46": any(share.get(p, 0) < 0.5 for p, _ in plan[3:6]),
+                                 "noc": not any(x and x["pos"] == "C" for x in picks),
+                                 "snobb": _nobb(picks),
+                                 "_etr": None if pm_etr is None or pod_etr[i] is None else pod_etr[i] - pm_etr,
+                                 "_clv": sum(a - info[p]["adp"] for p, a in plan if a is not None and p in info and info[p]["adp"] is not None)})
+                    crow.append(rows[-1])
                     if t.get("username") == S.ME and tables:
                         tm = T.draft_time(t, tables)
                         if tm is None:
@@ -139,8 +156,30 @@ def main(mirror_path):
                                     fp = 0.0 if same else (info[b]["fp"] - info[pid]["fp"]) if pid in info and info[b]["fp"] is not None and info[pid]["fp"] is not None else None
                                     board[date].append((seat <= 3, r, same, fp))
                             tk.add(pid)
+            for key, flag in (("_etr", "etrq4"), ("_clv", "clvq4")):        # top quartile within the contest
+                xs = sorted(r[key] for r in crow if r[key] is not None)
+                hi = xs[int(0.75 * (len(xs) - 1))] if xs else None
+                for r in crow:
+                    r[flag] = None if r[key] is None or hi is None else r[key] >= hi
         if rows:
             rows_by[date] = rows
+    return rows_by, board, heavy
+
+
+def _nobb(picks):
+    """A 2+ team stack with no opponent of a stacked team (section 9's avoid)."""
+    known = [x for x in picks if x]
+    teams = defaultdict(int)
+    for x in known:
+        teams[x["team"]] += 1
+    present = set(teams)
+    stacked = [tm for tm, k in teams.items() if k >= 2]
+    opp = {x["team"]: x["opp"] for x in known}
+    return bool(stacked) and not any(opp.get(tm) in present for tm in stacked)
+
+
+def main(mirror_path):
+    rows_by, board, heavy = build(mirror_path)
     out = ["Section 10 addendum data: %d slates (6-drafter contests, 900+ entries), %d teams" % (len(rows_by), sum(len(v) for v in rows_by.values())), ""]
     # 1. by slot
     out += ["## 1. By slot (each against the other five)", ""] + HEAD
