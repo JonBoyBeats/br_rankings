@@ -1,0 +1,52 @@
+/* The shared Results tab (results.js; schema in results_schema.md). Phone-first: stacked cards, a sticky section bar,
+   tables scrolling inside their cards. Dark, the board's palette. */
+.brr { --bg: #080b11; --surface: #12151c; --surface-2: #161a22; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #8b94a4;
+       --line: #1c212c; --line-strong: #2a3140; --me: #3987e5; --neg: #e66767; --pos: #46b36b; --warn: #e0a43a; --field: #8b94a4;
+       --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+       color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+.brr * { box-sizing: border-box; }
+.brr-bar { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; background: var(--bg);
+           border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.brr-bar::-webkit-scrollbar { display: none; }
+.brr-bar a { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; border: 1px solid var(--line-strong);
+             border-radius: 999px; padding: 4px 11px; background: var(--surface); }
+.brr-bar a.due { border-color: var(--neg); color: #fff; }
+.brr-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 8px 0 2px; }
+.brr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px; margin-top: 12px; scroll-margin-top: 52px; }
+.brr-card h2 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.brr-card h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 14px 0 4px; }
+.brr-note { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+.brr-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.brr-tile { background: var(--surface-2); border-radius: 8px; padding: 9px 11px; }
+.brr-tile .l { font-size: 11.5px; color: var(--muted); }
+.brr-tile .v { font-size: 21px; font-weight: 600; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.brr-tile .s { font-size: 11.5px; color: var(--ink-2); }
+.brr-pos { color: var(--pos); } .brr-negv { color: var(--neg); }
+.brr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 6px; }
+.brr table { border-collapse: collapse; font-size: 12.5px; width: 100%; min-width: 420px; }
+.brr th, .brr td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.brr th { color: var(--muted); font-weight: 500; }
+.brr td.num, .brr th.num { text-align: right; }
+.brr svg { display: block; width: 100%; height: auto; }
+.brr svg text { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.brr-arm { border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; margin-top: 8px; background: var(--surface-2); }
+.brr-arm.due { border-color: var(--neg); }
+.brr-arm summary { list-style: none; cursor: pointer; }
+.brr-arm summary::-webkit-details-marker { display: none; }
+.brr-arm .t { font-size: 13.5px; font-weight: 600; }
+.brr-arm .r { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.brr-arm .x { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.brr-arm .x b { color: var(--ink-2); font-weight: 600; }
+.brr-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+.brr-chip { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 999px;
+            border: 1px solid var(--line-strong); color: var(--ink-2); white-space: nowrap; }
+.brr-chip.await, .brr-chip.due { border-color: var(--neg); color: #fff; background: rgba(230, 103, 103, .18); }
+.brr-chip.adopted { border-color: var(--pos); color: #fff; background: rgba(70, 179, 107, .16); }
+.brr-chip.test { border-color: var(--me); color: #fff; background: rgba(57, 135, 229, .16); }
+.brr-chip.parked, .brr-chip.closed { color: var(--muted); }
+.brr-chip.shadow { border-style: dashed; }
+.brr details.brr-fold { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.brr details.brr-fold > summary { font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.brr a { color: var(--me); }
+.brr-empty { font-size: 12.5px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 9px 11px; }
+@media (min-width: 760px) { .brr-card { padding: 16px 18px; } }
