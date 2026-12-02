@@ -3650,6 +3650,12 @@ def lab(a=None):
                 len(r["lookback"]), "" if len(r["lookback"]) == 1 else "s"))
 
 
+def results(a=None):
+    """The CBB Results tab's data (scripts/dk_results.py): analysis/cbb/dk/results.json and scorecard.md from it."""
+    import dk_results
+    dk_results.main(a)
+
+
 def scorecard(a=None):
     """The per-arm scorecard: LIVE vs PREVIOUS vs the frozen ruler, last 7 slates and the season (scripts/dk_scorecard.py;
     writes analysis/cbb/dk/scorecard.md)."""
@@ -3709,13 +3715,14 @@ def main():
     os_.add_argument("--days", type=int, default=4, help="the most recent night records to look for")
     sub.add_parser("lab")
     sub.add_parser("scorecard")
+    sub.add_parser("results")
     fj = sub.add_parser("flagjoint")
     fj.add_argument("--mirror", required=True)
     r = sub.add_parser("readout")
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

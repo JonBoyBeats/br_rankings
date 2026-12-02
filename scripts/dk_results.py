@@ -1,0 +1,450 @@
+"""The CBB Results data (2026-12-02, the operator's Results tab): one generated file, analysis/cbb/dk/results.json,
+that the Results page reads, and that scorecard.md is rendered from (render_md), so the page and the md can't disagree.
+
+  python3 scripts/dk_eval.py results      (writes results.json and scorecard.md; the nightly runs it via scorecard)
+
+Sections (aggregates only; the site is public, dollars are fine; no per-player paid-source value, no username, no
+entry id; our entries are "us"):
+  meta        generated_at, graded slates, first / last slate
+  decisions   every review with its trigger, count, status chip (DUE / SETTLING / PAUSED / DIRECTIONAL / PROVEN),
+              review_date / stop_rule where known
+  money       totals (fees, won, net, ROI), series (per night, cumulative net), by_type (main / flagship / qualifier,
+              dk_contest_type; qualifier PAUSED from 2026-12-01), by_fee band, by_entries (1 / 2-19 / 20+ entries in a
+              contest), by_week (ISO week), hand builds apart from the page's picks
+  finishes    top-1% / top-10% / cash rate per entry against the field's expectation (1% / 10% / the contest's paid
+              places over entries), per night and season; entered minus random kept fills (the fill arm's baseline)
+  tracker     arms (the scorecard table as fields: LIVE / PREVIOUS / RULER mean, se, n per window; version, status,
+              settling k of 7, the PREVIOUS-logged chip) and shadows (each scorecard section: title, status, headline,
+              next review, and its md lines as collapsible research detail)
+
+Our rows: eval.csv who=mine (money: dollars_back, fees per contest), the standings files (ranks, for finishes) and
+eval.csv who=hand_entries (hand builds). The arm and shadow numbers are dk_scorecard.py's own computations."""
+import csv, datetime as dt, glob, json, math, os, re, statistics as St
+from collections import defaultdict
+
+import dk_arms
+import dk_contest_type as CT
+import dk_eval as E
+import dk_scorecard as S
+
+RESULTS = os.path.join(E.DK, "results.json")
+PAUSED_TYPES = {"qualifier": "2026-12-01"}      # the operator's hard pause on small-field contests
+
+
+def r2(x, k=2):
+    return None if x is None else round(x, k)
+
+
+def ms(vals):
+    m, se, n = S.agg(vals)
+    return {"mean": r2(m, 3), "se": r2(se, 3), "n": n}
+
+
+# ---- money and finishes ------------------------------------------------------------------------------------------
+def fee_band(fee):
+    for lim, lab in ((0.25, "$0.25 or less"), (1, "$0.26-$1"), (5, "$1.01-$5"), (20, "$5.01-$20")):
+        if fee <= lim + 1e-9:
+            return lab
+    return "over $20"
+
+
+def entries_band(n):
+    return "1 entry" if n <= 1 else "2-19 entries" if n < 20 else "20+ entries"
+
+
+def roll(rows):
+    fees = sum(r["fees"] for r in rows)
+    won = sum(r["won"] for r in rows)
+    return {"contests": len(rows), "entries": sum(r["lineups"] for r in rows), "fees": r2(fees), "won": r2(won),
+            "net": r2(won - fees), "roi": r2((won - fees) / fees, 4) if fees else None}
+
+
+def my_rows(evals):
+    """One row per contest we entered: date, slate, type, fee, entries, lineups, fees, won (dollars back)."""
+    out = []
+    for r in evals:
+        if r.get("who") != "mine" or not S.num(r.get("fees")):
+            continue
+        n, fee = int(S.num(r.get("entries")) or 0), S.num(r.get("fee")) or 0
+        out.append({"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "contest_id": r["contest_id"],
+                    "contest": r["contest"], "type": CT.contest_type(r["contest"], n), "fee": fee, "size": n,
+                    "lineups": int(S.num(r.get("lineups")) or 0), "fees": S.num(r["fees"]), "won": S.num(r.get("dollars_back")) or 0.0,
+                    "field_cash": S.num(r.get("field_cash"))})
+    return sorted(out, key=lambda r: (r["date"], r["slate"], r["contest_id"]))
+
+
+def hand_rows(evals):
+    return [{"slate": "%s_%s" % (r["date"], r["draft_group"]), "lineups": int(S.num(r.get("lineups")) or 0),
+             "fees": S.num(r.get("fees")) or 0.0, "won": S.num(r.get("dollars_back")) or 0.0}
+            for r in evals if r.get("who") == "hand_entries"]
+
+
+def money(mine, hand):
+    series, cum = [], 0.0
+    by_slate = defaultdict(list)
+    for r in mine:
+        by_slate[r["slate"]].append(r)
+    for sl in sorted(by_slate):
+        x = roll(by_slate[sl])
+        cum += x["net"]
+        series.append(dict(x, slate=sl, date=sl.split("_")[0], cum_net=r2(cum)))
+
+    def group(key, order=None, extra=None):
+        g = defaultdict(list)
+        for r in mine:
+            g[key(r)].append(r)
+        ks = order or sorted(g)
+        return [dict(roll(g[k]), key=k, **(extra(k) if extra else {})) for k in ks if k in g]
+    by_type = group(lambda r: r["type"], ["main", "flagship", "qualifier"],
+                    lambda k: {"paused": k in PAUSED_TYPES, "paused_from": PAUSED_TYPES.get(k)})
+    by_fee = group(lambda r: fee_band(r["fee"]), ["$0.25 or less", "$0.26-$1", "$1.01-$5", "$5.01-$20", "over $20"])
+    by_entries = group(lambda r: entries_band(r["lineups"]), ["1 entry", "2-19 entries", "20+ entries"])
+    by_week = group(lambda r: "%d-W%02d" % dt.date.fromisoformat(r["date"]).isocalendar()[:2])
+    hf, hw = sum(h["fees"] for h in hand), sum(h["won"] for h in hand)
+    hand_s = {"lineups": sum(h["lineups"] for h in hand), "fees": r2(hf), "won": r2(hw), "net": r2(hw - hf),
+              "roi": r2((hw - hf) / hf, 4) if hf else None, "note": "Quick lineup hand builds, graded apart from the page's picks (also inside the totals)"}
+    return {"totals": roll(mine), "series": series, "by_type": by_type, "by_fee": by_fee, "by_entries": by_entries,
+            "by_week": by_week, "hand": hand_s}
+
+
+def finishes(mine):
+    """Per contest from its standings: our entries' ranks against 1% / 10% / paid places of the field."""
+    files = {}
+    for p in glob.glob(os.path.join(E.STANDINGS, "*.csv")):
+        m = re.search(r"(\d{6,})", os.path.basename(p))
+        if m:
+            files[m.group(1)] = p
+    per = defaultdict(lambda: defaultdict(float))
+    for r in mine:
+        p = files.get(str(r["contest_id"]))
+        if not p:
+            continue
+        entries, _ = E.standings(p)
+        n = len(entries)
+        if not n:
+            continue
+        ours = [e for e in entries if e["name"].lower().startswith(E.USER)]
+        if not ours:
+            continue
+        paid = sum(1 for e in entries if r["field_cash"] is not None and e["points"] >= r["field_cash"])
+        t1, t10 = math.ceil(0.01 * n), math.ceil(0.1 * n)
+        d = per[r["slate"]]
+        d["entries"] += len(ours)
+        d["top1"] += sum(e["rank"] <= t1 for e in ours)
+        d["top10"] += sum(e["rank"] <= t10 for e in ours)
+        d["cash"] += sum(e["rank"] <= paid for e in ours) if paid else 0
+        d["exp_top1"] += len(ours) * t1 / n
+        d["exp_top10"] += len(ours) * t10 / n
+        d["exp_cash"] += len(ours) * (paid / n if paid else 0)
+    fill = S.fill_arm()
+    nights, tot = [], defaultdict(float)
+    for sl in sorted(per):
+        d = per[sl]
+        e = d["entries"]
+        for k, v in d.items():
+            tot[k] += v
+        g = sl.split("_")[1]
+        fr = fill.get(g) or {}
+        nights.append({"slate": sl, "date": sl.split("_")[0], "entries": int(e),
+                       **{k: r2(d[k] / e, 4) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
+                       "vs_random_dollars": r2(fr.get("dollars")), "vs_random_pct": r2(fr.get("pct"), 1)})
+    e = tot["entries"] or 1
+    season = {"entries": int(tot["entries"]), **{k: r2(tot[k] / e, 4) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
+              "vs_random_dollars": ms([n["vs_random_dollars"] for n in nights]),
+              "note": "rates per entry; exp = the field's rate (1% / 10% / paid places over entries); vs_random = entered minus random fills from the kept pool, $ per slate"}
+    return {"season": season, "nights": nights}
+
+
+# ---- tracker -----------------------------------------------------------------------------------------------------
+def window_fields(name, part):
+    xs = [x for x in (s["arms"].get(name) for s in part) if x]
+    if name in ("minutes", "per-minute", "ownership"):
+        o = {k: ms([x[k] for x in xs]) for k in ("live", "prev", "ruler", "d_prev", "d_ruler")}
+        if name == "ownership":
+            o.update({k: ms([x.get(k) for x in xs]) for k in ("live_off", "prev_off", "ruler_off")})
+        o["ruler_backfilled"] = any(x.get("backfilled") for x in xs)
+        return o
+    if name == "field":
+        return {"cash": ms([x["cash"] for x in xs]), "top10": ms([x["top10"] for x in xs])}
+    if name == "pool":
+        return {"diff": ms([x["diff"] for x in xs])}
+    if name == "fill":
+        return {"dollars": ms([x["dollars"] for x in xs]), "pct": ms([x["pct"] for x in xs]), "fee_pct": ms([x.get("fee") for x in xs])}
+    if name == "results":
+        return {"net": ms([x["net"] for x in xs]), "roi": ms([x["roi"] for x in xs])}
+    return {}
+
+
+def arms_rows(slates, arms, today):
+    last = slates[-S.LAST:]
+    out = []
+    for name, arm in S.ARM_OF.items():
+        v, since, k, status = S.settling(arm, slates, arms, today)
+        chk = S.pair_check(name, arm, slates, arms, today)
+        wins = []
+        for wname, part in (("last %d" % len(last), last), ("season %d" % len(slates), slates)):
+            wins.append({"window": wname, "cells": S.window_cells(name, part), "fields": window_fields(name, part)})
+        out.append({"arm": name, "headline": S.HEAD[name], "version": v["tag"] if v else None, "since": since,
+                    "status": status, "settled_k": k, "settle_n": S.LAST, "windows": wins, "prev_check": chk,
+                    "prev_chip": (None if not chk else "no PREVIOUS column" if "no PREVIOUS column" in chk
+                                  else re.search(r"PREVIOUS logged on (\d+ of \d+)", chk).group(1) + " PREV logged" if "PREVIOUS logged on" in chk
+                                  else "PREVIOUS due")})
+    return out
+
+
+def split_sections(lines, area):
+    """Section dicts from md lines: a new one at each ## / ### heading (text before the first heading: its own)."""
+    secs, cur = [], None
+    for ln in lines:
+        if ln.startswith("## ") or ln.startswith("### "):
+            cur = {"area": area, "title": ln.lstrip("#").strip(), "level": 2 if ln.startswith("## ") else 3, "md": [ln]}
+            secs.append(cur)
+        else:
+            if cur is None:
+                cur = {"area": area, "title": None, "level": 0, "md": []}
+                secs.append(cur)
+            cur["md"].append(ln)
+    return secs
+
+
+def first_line(md):
+    for ln in md[1:]:
+        if ln.strip() and not ln.startswith("|"):
+            return ln.strip()
+    return None
+
+
+# ---- decisions ---------------------------------------------------------------------------------------------------
+def chip(n, at, status=None):
+    if status and "PAUSED" in status.upper():
+        return "PAUSED"
+    if n is None or at is None:
+        return status or "SETTLING"
+    return "DUE" if n >= at else "SETTLING"
+
+
+def find(md_all, pat):
+    m = re.search(pat, md_all)
+    return m
+
+
+def decisions(md_all, srcdoc):
+    out = []
+
+    def add(key, title, n, at, trigger, status=None, stop_rule=None, review_date=None):
+        out.append({"key": key, "title": title, "n": n, "of": at, "trigger": trigger, "chip": chip(n, at, status),
+                    "status": status, "stop_rule": stop_rule, "review_date": review_date})
+    m = find(md_all, r"review at (\d+) counted slates \(now (\d+)\)")
+    if m:
+        add("blend", "Source blend: 7-slate review (candidates: live blend, S1, MEAN_PPM, MEDIAN_PPM)", int(m.group(2)), int(m.group(1)),
+            "counted source slates (files loaded on the page)", stop_rule="reverted if the blend is behind on most; the strengths candidate ahead by rule 5 becomes the projection candidate")
+    va = (srcdoc or {}).get("own_va") or {}
+    if va:
+        add("own_va", "Ownership VA (+ Gajewski value) vs V0", va.get("n", 0), va.get("review_at", 10),
+            "Gajewski slates with real ownership", stop_rule="rule 5 on chalk MAE; VB / VC head to head")
+    m = find(md_all, r"(\d+) of (\d+) \(need 7 of 10\)")
+    if m:
+        add("green_core", "Green-core shadow (mains): top-5 green cores vs the page's pick", int(m.group(2)), 10,
+            "counted main slates; ahead on both $ and finish pct on %s so far (need 7 of 10)" % m.group(1),
+            stop_rule="PROVEN needs ahead on both on 7 of 10")
+    m = find(md_all, r"review on dollars at (\d+) graded main slates \(now (\d+)\)")
+    if m:
+        add("fill_main", "Fill: mains top-half random (PROVISIONAL)", int(m.group(2)), int(m.group(1)), "graded main slates",
+            stop_rule="mains alone revert if behind on $")
+    m = find(md_all, r"live bank .*?review at (\d+) builds \(now (\d+)\)")
+    if m:
+        add("bank", "Bank: plain + projection noise vs Draw-the-9", int(m.group(2)), int(m.group(1)), "graded builds",
+            stop_rule="fallback all plain (k 0)")
+    m = find(md_all, r"next re-run due at (\d+) graded slates \(now (\d+)\)")
+    if m:
+        add("pair_rerun", "Projection pair backtest re-run", int(m.group(2)), int(m.group(1)), "graded slates")
+    vo = (srcdoc or {}).get("value_own") or {}
+    if vo:
+        add("value_own", "Source value vs ownership", vo.get("source_nights"), vo.get("decision_at", 10),
+            "source nights with real ownership", status=None, stop_rule="first read at %s" % vo.get("first_read_at", 5))
+    m = find(md_all, r"Triangulation decision .*?due at (\d+) graded source slates \(now (\d+)\)")
+    if m:
+        add("triangulation", "Triangulation per-group recipe", int(m.group(2)), int(m.group(1)), "graded source slates")
+    m = find(md_all, r"review at (\d+) qualifier fields \(now (\d+)\)")
+    add("qualifier", "Qualifier field QUAL_CHALK 0.35", int(m.group(2)) if m else None, int(m.group(1)) if m else 10,
+        "qualifier fields", status="PAUSED (operator, 2026-12-01): small-field contests not played")
+    order = {"DUE": 0, "SETTLING": 1, "PAUSED": 3}
+    return sorted(out, key=lambda d: (order.get(d["chip"], 2), -(d["n"] or 0) / (d["of"] or 1)))
+
+
+# ---- the document ------------------------------------------------------------------------------------------------
+def build(slates=None, arms=None, today=None):
+    slates = S.collect() if slates is None else slates
+    arms = arms or dk_arms.load()
+    today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    if not slates:
+        return {"meta": {"sport": "cbb", "title": "CBB DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "nights": 0},
+                "decisions": [], "tracker": {"arms": [], "shadows": []}, "scorecard": {"head": ["Scorecard: no graded slates yet"], "arms": []}}
+    last = slates[-S.LAST:]
+    head = ["# DraftKings CBB scorecard", "",
+            "%d graded slates (%s to %s); last %d: %s to %s. LIVE = what ran that night; PREVIOUS = the arm's version before "
+            "its last change, logged the same nights; RULER = %s (frozen). Cells: mean over slates ± SE (slates). "
+            "PREVIOUS and RULER: their own level on the slates that logged them; LIVE − X: paired per slate on the rows both "
+            "logged, the comparison to read (negative = LIVE better for the MAE arms). Version: live today, with its last-changed date; "
+            "status counts the graded slates under it. "
+            "* = ruler backfilled (157021, 157024, 157026: the live model was the ruler's). Generated by "
+            "`python3 scripts/dk_eval.py scorecard`." % (len(slates), slates[0]["slate"], slates[-1]["slate"], len(last),
+                                                        last[0]["slate"], last[-1]["slate"], S.RULER), ""]
+    arm_list = arms_rows(slates, arms, today)
+    gp = ["## Minutes and per-minute by games played at lock", "",
+          "The same headlines split by how many games the player had played this season at lock (season, every graded slate; "
+          "gp from the night record or analysis/cbb/dk/gp_at_lock.csv). Cells: mean over slates ± SE (slates).", ""] + S.gp_lines()
+    srcdoc = S.source_grades()
+    S.write_tri_labels((srcdoc or {}).get("triangulation"))
+    parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()),
+             ("bank", S.bank_lines()), ("core_shadow", S.core_shadow_lines())]
+    pd = S.pair_due(len(slates))
+    notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
+             "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
+    shadows = []
+    for area, ls in parts:
+        for sec in split_sections(ls, area):
+            if sec["title"] is None and not any(x.strip() for x in sec["md"]):
+                continue
+            sec["headline"] = first_line(sec["md"]) if sec["title"] else (next((x for x in sec["md"] if x.strip()), None))
+            sec["research_detail"] = area in ("research", "sources") or sec["level"] == 3
+            shadows.append(sec)
+    md_all = "\n".join(x for _, ls in parts for x in ls) + "\n" + (pd or "")
+    evals = E.read(E.EVAL)
+    mine = my_rows(evals)
+    sc = {"head": head, "arms": arm_list, "sections": shadows, "pair_due": pd, "notes": notes}
+    dec = decisions(md_all, srcdoc)
+    mon, fin = money(mine, hand_rows(evals)), finishes(mine)
+    return conform(sc, dec, mon, fin, slates, last)
+
+
+# ---- the shared schema (results_schema.md, c2d1617) ---------------------------------------------------------------
+STATUS_OF = {"DUE": "AWAITING OPERATOR", "SETTLING": "FORWARD TEST", "PAUSED": "PARKED"}
+
+
+def week_monday(d):
+    x = dt.date.fromisoformat(d)
+    return (x - dt.timedelta(days=x.weekday())).isoformat()
+
+
+def group(g, label=None):
+    return {"label": label or g["key"], "entries": g["entries"], "fees": g["fees"], "won": g["won"], "net": g["net"], "roi": g["roi"],
+            **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})}
+
+
+def md_table(lines):
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines if ln.startswith("|")]
+    rows = [r for r in rows if not all(set(c) <= set("-: ") for c in r)]
+    return (rows[0], rows[1:]) if rows else (None, None)
+
+
+def arm_read(a):
+    """One line for an arm: its LIVE (last window) and the paired LIVE − PREVIOUS / LIVE − RULER where logged."""
+    w = a["windows"][0]
+    cells = w["cells"]
+    if a["arm"] in ("minutes", "per-minute", "ownership"):
+        return "%s: LIVE %s; LIVE − PREV %s; LIVE − RULER %s" % (w["window"], cells[0], cells[3], cells[4])
+    return "%s: %s" % (w["window"], cells[0])
+
+
+def conform(sc, dec, mon, fin, slates, last):
+    days = defaultdict(lambda: {"fees": 0.0, "won": 0.0})
+    for r in mon.get("series", []):
+        days[r["date"]]["fees"] += r["fees"] or 0
+        days[r["date"]]["won"] += r["won"] or 0
+    series, cum = [], 0.0
+    for d in sorted(days):
+        cum += days[d]["won"] - days[d]["fees"]
+        series.append({"date": d, "fees": r2(days[d]["fees"]), "won": r2(days[d]["won"]), "net_cum": r2(cum)})
+    wk = defaultdict(list)
+    for r in mon.get("series", []):
+        wk[week_monday(r["date"])].append(r)
+    by_week = []
+    for k in sorted(wk):
+        f, w = sum(x["fees"] for x in wk[k]), sum(x["won"] for x in wk[k])
+        by_week.append({"label": k, "entries": sum(x["entries"] for x in wk[k]), "fees": r2(f), "won": r2(w), "net": r2(w - f),
+                        "roi": r2((w - f) / f, 4) if f else None, "n_nights": len(wk[k])})
+    t = mon.get("totals") or {}
+    money_s = {"totals": {k: t.get(k) for k in ("entries", "fees", "won", "net", "roi")}, "series": series,
+               "by_type": [group(g) for g in mon.get("by_type", [])], "by_fee": [group(g) for g in mon.get("by_fee", [])],
+               "by_week": by_week,
+               "by_entries": [group(g) for g in mon.get("by_entries", [])],          # optional (CBB)
+               "hand": mon.get("hand")}                                              # optional (CBB)
+    s = fin.get("season") or {}
+    fin_s = {"season": {"teams": s.get("entries"), **{k: s.get(k) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
+                        "vs_random": s.get("vs_random_dollars")},                      # vs_random optional (CBB)
+             "nights": [{"date": n["date"], "slate": n["slate"], "teams": n["entries"], **{k: n[k] for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
+                         "vs_random_dollars": n["vs_random_dollars"]} for n in fin.get("nights", [])]}
+    arms_s, decisions_s = [], []
+    for d in dec:
+        a = {"id": d["key"], "title": d["title"], "status": STATUS_OF.get(d["chip"], "FORWARD TEST"),
+             "chip": (d["status"].split(":")[0] if d["chip"] == "PAUSED" else "DUE" if d["chip"] == "DUE"
+                      else "settling %s of %s" % (d["n"], d["of"]) if d["n"] is not None else "settling"),
+             "nights": d["n"], "of": d["of"], "read": d["trigger"], "stop_rule": d.get("stop_rule"),
+             "review_date": d.get("review_date"), "source": "scorecard.md"}
+        (decisions_s if d["chip"] == "DUE" else arms_s).append(a)
+    for a in sc["arms"]:
+        arms_s.append({"id": "arm-" + a["arm"], "title": "%s: %s" % (a["arm"], a["headline"]),
+                       "status": "ADOPTED-monitoring" if a["status"] in ("settled", "-") else "FORWARD TEST",
+                       "chip": a["status"] if a["status"] != "-" else None, "since": a["since"], "tag": a["version"],
+                       "read": arm_read(a), "rule": a.get("prev_chip"), "source": "scorecard.md (LIVE / PREVIOUS / RULER)"})
+    shadows_s, research = [], []
+    for i, sec in enumerate(sc["sections"]):
+        title = sec["title"] or (sec["headline"] or "")[:80]
+        if not title:
+            continue
+        shadows_s.append({"id": "sc-%d" % i, "title": title, "status": "SHADOW", "read": sec["headline"], "source": "scorecard.md"})
+        cols, rows = md_table(sec["md"])
+        note = " ".join(x.strip() for x in sec["md"][1 if sec["title"] else 0:] if x.strip() and not x.startswith("|"))
+        research.append({"title": title, "note": note[:4000] or None, **({"columns": cols, "rows": rows} if cols else {})})
+    return {"meta": {"sport": "cbb", "title": "CBB DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                     "through": slates[-1]["date"], "nights": len({s["date"] for s in slates}),
+                     "note": "%d graded slates (%s to %s). Totals and rates only; small-field contests paused from 2026-12-01." % (
+                         len(slates), slates[0]["slate"], slates[-1]["slate"])},
+            "decisions": decisions_s, "money": money_s, "finishes": fin_s,
+            "tracker": {"arms": arms_s, "shadows": shadows_s}, "research": research,
+            "scorecard": sc}                                                       # optional (CBB): the md's own source
+
+
+def render_md(doc):
+    """scorecard.md from the document (the same text the scorecard always wrote)."""
+    t = doc["scorecard"]
+    out = list(t["head"])
+    if not t["arms"]:
+        return out
+    out += ["| Arm | Headline | Version (last changed) | Status | Window | LIVE | PREVIOUS | RULER | LIVE − PREV | LIVE − RULER |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    checks = []
+    for a in t["arms"]:
+        ver = "%s (%s)" % (a["version"], a["since"]) if a["version"] else "-"
+        for w in a["windows"]:
+            out.append("| %s | %s | %s | %s | %s | %s |" % (a["arm"], a["headline"], ver, a["status"], w["window"], " | ".join(w["cells"])))
+        if a["prev_check"]:
+            checks.append("- %s: %s" % (a["arm"], a["prev_check"]))
+    out += ["", "Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first %d slates):" % S.LAST, ""] + checks
+    area_prev = None
+    for sec in t["sections"]:
+        if sec["area"] != area_prev:
+            out.append("")
+            area_prev = sec["area"]
+        out += sec["md"]
+    if t.get("pair_due"):
+        out += ["", t["pair_due"]]
+    out += ["", t["notes"]]
+    return out
+
+
+def write(doc):
+    with open(RESULTS, "w", newline="\n") as f:
+        json.dump(doc, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    S.write(render_md(doc))
+
+
+def main(a=None):
+    doc = build()
+    write(doc)
+    print("results.json: %d decisions due, %d nights of money, %d nights of finishes, %d tracker rows, %d shadows" % (
+        len(doc["decisions"]), len((doc.get("money") or {}).get("series", [])), len((doc.get("finishes") or {}).get("nights", [])),
+        len(doc["tracker"]["arms"]), len(doc["tracker"]["shadows"])))
+    return doc

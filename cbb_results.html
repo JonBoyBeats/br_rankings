@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBB Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="results.css">
+<style>
+  /* The CBB DraftKings Results tab (2026-12-02): the shared renderer (results.js / results.css, schema
+     results_schema.md) over analysis/cbb/dk/results.json (scripts/dk_results.py, written nightly with scorecard.md). */
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #080b11; color: #fff; font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px;
+         line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .shell { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; }
+  .masthead { padding-top: 14px; border-bottom: 1px solid #1c212c; }
+  .mast-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 8px; }
+  h1 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; margin: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="masthead">
+    <div class="mast-row">
+      <h1>CBB Results</h1>
+      <nav id="sitenav" data-sport="cbb" data-page="results"></nav><script src="sitenav.js"></script>
+    </div>
+  </div>
+  <div id="results"></div>
+</div>
+<script src="results.js"></script>
+<script>BRResults.load("analysis/cbb/dk/results.json", document.getElementById("results"));</script>
+</body>
+</html>

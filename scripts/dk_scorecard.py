@@ -1134,6 +1134,8 @@ def write(ls):
 
 
 def main(a=None):
-    ls = lines()
-    write(ls)
-    print("\n".join(ls))
+    """Writes analysis/cbb/dk/results.json and scorecard.md rendered from it (scripts/dk_results.py, 2026-12-02)."""
+    import dk_results
+    doc = dk_results.build()
+    dk_results.write(doc)
+    print("\n".join(dk_results.render_md(doc)))

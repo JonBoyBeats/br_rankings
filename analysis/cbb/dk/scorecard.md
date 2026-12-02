@@ -8,8 +8,8 @@
 | minutes | ROTATION minutes MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 1 of 7 | season 23 | 6.91 ± 0.29 (23) | 6.76 ± 0.67 (9) | 6.82 ± 0.57 (11)* | +0.15 ± 0.14 (9) | +0.12 ± 0.10 (11) |
 | per-minute | STARS points MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 1 of 7 | last 7 | 10.29 ± 0.86 (7) | 10.12 ± 0.93 (7) | 10.39 ± 0.82 (7) | +0.17 ± 0.24 (7) | -0.10 ± 0.27 (7) |
 | per-minute | STARS points MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 1 of 7 | season 23 | 9.77 ± 0.40 (23) | 10.00 ± 0.72 (9) | 10.15 ± 0.54 (11)* | +0.10 ± 0.19 (9) | -0.03 ± 0.17 (11) |
-| ownership | chalk-band MAE (off 10+) | own-2026-11-24 (2026-11-24 from 157026) | settled | last 7 | 14.30 ± 1.16 (7) (57%) | 13.97 ± 0.92 (7) (55%) | 14.11 ± 1.08 (7) (56%) | -0.15 ± 0.28 (7) | -0.61 ± 0.74 (7) |
-| ownership | chalk-band MAE (off 10+) | own-2026-11-24 (2026-11-24 from 157026) | settled | season 23 | 12.32 ± 0.62 (21) (50%) | 12.75 ± 0.89 (10) (49%) | 12.93 ± 0.89 (11) (52%)* | -0.06 ± 0.21 (10) | -0.38 ± 0.47 (11) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 0 of 7 | last 7 | 14.30 ± 1.16 (7) (57%) | 13.97 ± 0.92 (7) (55%) | 14.11 ± 1.08 (7) (56%) | -0.15 ± 0.28 (7) | -0.61 ± 0.74 (7) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 0 of 7 | season 23 | 12.32 ± 0.62 (21) (50%) | 12.75 ± 0.89 (10) (49%) | 12.93 ± 0.89 (11) (52%)* | -0.06 ± 0.21 (10) | -0.38 ± 0.47 (11) |
 | field | sim - real: cash line (top 10%) | field-2026-11-28 (2026-11-28) | settling 3 of 7 | last 7 | +8.6 ± 10.6 (2) (+8.7 ± 8.7 (2)) | n/a | n/a | n/a | n/a |
 | field | sim - real: cash line (top 10%) | field-2026-11-28 (2026-11-28) | settling 3 of 7 | season 23 | +7.2 ± 5.3 (15) (+8.6 ± 5.1 (15)) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 3 of 7 | last 7 | +2.5 ± 1.7 (6) | n/a | n/a | n/a | n/a |
@@ -23,7 +23,7 @@ Same-night-pair check (process.md: after a change, PREVIOUS logged on each of th
 
 - minutes: proj-2026-11-30-blend-g5: PREVIOUS logged on 1 of 1 slates
 - per-minute: proj-2026-11-30-blend-g5: PREVIOUS logged on 1 of 1 slates
-- ownership: own-2026-11-24: PREVIOUS logged on 7 of 7 slates
+- ownership: own-2026-12-01-va since 2026-12-01: no graded slate yet; PREVIOUS must be logged on its first 7
 - field: field-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - pool: cut-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - fill: fill-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
@@ -45,9 +45,9 @@ The same headlines split by how many games the player had played this season at 
 
 Graded by battle-royale-research `scripts/dk_source.py` on the rows each source projects (aggregates only: the per-player values stay in the private repo). Bands by OUR projection; ours = 0 for a player Out at lock. Cells: mean over graded slates ± SE (slates); source − ours is paired per slate (negative = the source better); 'better on' counts slates.
 
-### Gajewski (shadow): 4 graded slates
+### Gajewski (shadow): 4 graded slates; not final yet: 2026-12-01_157388
 
-Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8.
+Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20.
 
 | Headline | Ours | Gajewski (shadow) | Ruler | Gajewski (shadow) − ours | Gajewski (shadow) better on | rows |
 |---|---|---|---|---|---|---|
@@ -72,9 +72,9 @@ DK points per minute, players with 10+ actual minutes (MAE; bias = actual − pr
 
 Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 4).
 
-### RotoWire (shadow): 5 graded slates
+### RotoWire (shadow): 5 graded slates; not final yet: 2026-12-01_157388
 
-Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157545 ours with a source row 175 of 305, teams 19 of 20; 2026-11-27_157547 ours with a source row 117 of 230, teams 13 of 16; 2026-11-28_157555 ours with a source row 34 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 24 of 88, teams 3 of 6; 2026-11-30_157386 ours with a source row 17 of 115, teams 2 of 8.
+Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157545 ours with a source row 175 of 305, teams 19 of 20; 2026-11-27_157547 ours with a source row 117 of 230, teams 13 of 16; 2026-11-28_157555 ours with a source row 34 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 24 of 88, teams 3 of 6; 2026-11-30_157386 ours with a source row 17 of 115, teams 2 of 8; 2026-12-01_157388 ours with a source row 178 of 292, teams 20 of 20.
 
 | Headline | Ours | RotoWire (shadow) | Ruler | RotoWire (shadow) − ours | RotoWire (shadow) better on | rows |
 |---|---|---|---|---|---|---|
@@ -99,21 +99,26 @@ DK points per minute, players with 10+ actual minutes (MAE; bias = actual − pr
 
 RotoWire (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 5).
 
+Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 0 of 10 for the review): settling (0 of 10).
+- Coefficients in force (fitted 2026-12-01 on 4 slates): c0 -33.53; chalk_team -0.903, big +0.000, val_gj +8.749.
 Source value vs ownership (pre-registered; source nights with real ownership: 5; first read at 5, decision at 10; PREVIOUS = the live correction chalk_team + big): first read.
 - Test 1, our ownership miss (real − ours) by quintile of the sources' value minus ours, Q1 → Q5: -1.3 / -2.0 / -0.4 / +0.6 / +2.5; Q5 − Q1 +3.8 ± 1.0 (5), positive on 5 of 5.
-- Test 2, + source edge on the correction, held out: chalk MAE 14.05 → 13.21, gain +0.83 ± 0.68 (5), better on 3 of 5; off 10+ gain +0.052 ± 0.054 (5); (no tag before 10 nights; read: DIRECTIONAL).
+- Test 2, + source edge on the correction, held out: chalk MAE 14.05 → 13.20, gain +0.86 ± 0.70 (5), better on 3 of 5; off 10+ gain +0.055 ± 0.043 (5); (no tag before 10 nights; read: DIRECTIONAL).
 - Per source, Spearman with real ownership (mean over nights): US value 0.78 ± 0.04 (5), projection 0.75 ± 0.05 (5), value within tier 0.58 ± 0.04 (5); GJ value 0.82 ± 0.04 (4), projection 0.79 ± 0.05 (4), value within tier 0.67 ± 0.04 (4); RW value 0.61 ± 0.04 (5), projection 0.64 ± 0.04 (5), value within tier 0.51 ± 0.05 (5).
 - GJ − RW on common players (564 player-contests), within-tier value Spearman +0.211 ± 0.062 (4); GJ leads on 4 of 4 nights.
 - GJ − US on common players (1794 player-contests), within-tier value Spearman +0.069 ± 0.043 (4); GJ leads on 3 of 4 nights.
 - RW − US on common players (894 player-contests), within-tier value Spearman -0.034 ± 0.060 (5); RW leads on 2 of 5 nights.
-- Model variants, the live correction + one term, held out (context): + src_val_mean gain +1.31 ± 0.56 (5), better on 5 of 5; + val_gj gain +2.07 ± 0.39 (4), better on 4 of 4; + val_rw gain +0.00 ± 0.09 (5), better on 4 of 5; + val_us gain -0.04 ± 0.15 (5), better on 2 of 5.
+- Model variants, the live correction + one term, held out (context): + src_val_mean gain +1.29 ± 0.57 (5), better on 4 of 5; + val_gj gain +2.07 ± 0.40 (4), better on 4 of 4; + val_rw gain -0.05 ± 0.09 (5), better on 3 of 5; + val_us gain -0.08 ± 0.16 (5), better on 2 of 5.
 - Ownership miss (real − ours) by triangulation group: G1 -1.1 ± 0.7 (5); G2 +0.6 ± 1.0 (5); G3 -0.6 ± 0.7 (5); G4 +1.1 ± 1.1 (5); G5 +0.6 ± 0.6 (5); ungrouped -0.2 ± 0.2 (5).
 
-### Source triangulation (shadow): 5 slates, 5 graded
+Gajewski lean vs blend, ownership (pre-registered; Gajewski slates with real ownership: 4; decision at 10): context.
+- Held out, mean over 4 slates: V0 chalk MAE 13.37, off 10+ 53.3%, Spearman 0.820, top-8 miss +60.9; VA chalk MAE 11.95, off 10+ 48.3%, Spearman 0.824, top-8 miss +34.7; V0r chalk MAE 13.37, off 10+ 53.3%, Spearman 0.820, top-8 miss +60.9; VB chalk MAE 11.47, off 10+ 46.3%, Spearman 0.846, top-8 miss +56.2; VC chalk MAE 11.25, off 10+ 45.2%, Spearman 0.844, top-8 miss +46.6.
+- Chalk MAE gain vs V0 (current): VA blend +1.42 ± 0.35 (4), better on 4 of 4; VB full lean +1.90 ± 1.23 (4), better on 3 of 4; VC +2.12 ± 0.91 (4), better on 3 of 4. VB vs VA +0.48 ± 1.37 (4), better on 2 of 4; VB vs its own re-run of ours (V0r) +1.90 ± 1.23 (4), better on 3 of 4.
+### Source triangulation (shadow): 6 slates, 5 graded
 
 Pre-registered (analysis/cbb/dk/source_triangulation.md): minutes agree within 15%, points per minute within 10% (max − min over mean); G5 = one source has him out while another has him at 10+. COMBO = ours in G1 / G4 / G5, the other sources' minutes x our ppm in G2, all sources' minutes x our ppm in G3; BEST = the per-group minutes and ppm source with the lowest MAE on earlier days. Per-player labels: analysis/cbb/dk/triangulation_labels.csv.
 
-Group counts per slate: 2026-11-27_157545 G1 73 G2 25 G3 20 G4 18 G5 16 U 25; 2026-11-27_157547 G1 22 G2 12 G3 51 G4 46 G5 14; 2026-11-28_157555 G1 9 G2 11 G3 5 G4 7 G5 5; 2026-11-29_157384 G1 20 G2 5 G3 13 G4 9 G5 2; 2026-11-30_157386 G1 15 G2 15 G3 20 G4 14 G5 6.
+Group counts per slate: 2026-11-27_157545 G1 73 G2 25 G3 20 G4 18 G5 16 U 25; 2026-11-27_157547 G1 22 G2 12 G3 51 G4 46 G5 14; 2026-11-28_157555 G1 9 G2 11 G3 5 G4 7 G5 5; 2026-11-29_157384 G1 20 G2 5 G3 13 G4 9 G5 2; 2026-11-30_157386 G1 15 G2 15 G3 20 G4 14 G5 6; 2026-12-01_157388 G1 26 G2 26 G3 45 G4 64 G5 25.
 
 Points MAE by group and recipe (mean over graded slates ± SE (slates); each source only where it lists the player; |actual − ours| is the US column):
 
@@ -151,6 +156,54 @@ COMBO vs ours, points MAE gain (positive = COMBO better): +0.08 ± 0.03 (5), ahe
 
 Triangulation decision (the per-group recipe with the lowest held-out points MAE, against ours under rule 5): due at 10 graded source slates (now 5).
 
+### Strengths recipe (shadow): 5 graded slates, 3 counted toward the blend's 7-slate review
+
+S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of blend / S1 / MEAN_PPM / MEDIAN_PPM (S2 = S1, dropped; amendment 2026-12-01 b), the one ahead on paired points MAE by rule 5.
+
+Counted, all rows (3 slates, 156 player-rows):
+
+| Recipe | Points MAE | Minutes MAE | ppm MAE | Bias | vs blend (+ = better) | vs ours |
+|---|---|---|---|---|---|---|
+| US | 6.87 | 4.78 | 0.249 | +0.51 | -0.30 ± 0.21 (1 of 3) | – |
+| BLEND | 6.57 | – | – | +1.54 | – | +0.30 ± 0.21 (2 of 3) |
+| S1 | 6.66 | 4.42 | 0.250 | +0.65 | -0.08 ± 0.07 (1 of 3) | +0.22 ± 0.15 (2 of 3) |
+| S2 | 6.66 | 4.42 | 0.250 | +0.65 | -0.08 ± 0.07 (1 of 3) | +0.22 ± 0.15 (2 of 3) |
+| MEAN_PPM | 6.48 | 4.47 | 0.246 | +0.90 | +0.09 ± 0.10 (2 of 3) | +0.39 ± 0.16 (3 of 3) |
+| MEDIAN_PPM | 6.49 | 4.47 | 0.246 | +0.91 | +0.08 ± 0.11 (2 of 3) | +0.38 ± 0.16 (3 of 3) |
+
+Counted, RotoWire-covered rows (3 slates, 65 player-rows):
+
+| Recipe | Points MAE | Minutes MAE | ppm MAE | Bias | vs blend (+ = better) | vs ours |
+|---|---|---|---|---|---|---|
+| US | 7.21 | 5.16 | 0.236 | +0.33 | -0.29 ± 0.17 (1 of 3) | – |
+| BLEND | 6.92 | – | – | +0.77 | – | +0.29 ± 0.17 (2 of 3) |
+| S1 | 7.38 | 4.70 | 0.244 | -0.87 | -0.46 ± 0.20 (0 of 3) | -0.18 ± 0.13 (0 of 3) |
+| S2 | 7.38 | 4.70 | 0.244 | -0.87 | -0.46 ± 0.20 (0 of 3) | -0.18 ± 0.13 (0 of 3) |
+| MEAN_PPM | 6.94 | 4.76 | 0.236 | +0.04 | -0.02 ± 0.16 (1 of 3) | +0.27 ± 0.16 (3 of 3) |
+| MEDIAN_PPM | 6.98 | 4.76 | 0.239 | +0.22 | -0.06 ± 0.19 (1 of 3) | +0.23 ± 0.18 (2 of 3) |
+
+Context, every graded source slate, all rows (5 slates, 453 player-rows):
+
+| Recipe | Points MAE | Minutes MAE | ppm MAE | Bias | vs blend (+ = better) | vs ours |
+|---|---|---|---|---|---|---|
+| US | 7.67 | 5.71 | 0.252 | +0.55 | -0.39 ± 0.13 (1 of 5) | – |
+| BLEND | 7.28 | – | – | +1.36 | – | +0.39 ± 0.13 (4 of 5) |
+| S1 | 7.25 | 5.26 | 0.243 | +0.56 | +0.03 ± 0.08 (3 of 5) | +0.42 ± 0.15 (4 of 5) |
+| S2 | 7.25 | 5.26 | 0.243 | +0.56 | +0.03 ± 0.08 (3 of 5) | +0.42 ± 0.15 (4 of 5) |
+| MEAN_PPM | 7.23 | 5.31 | 0.245 | +0.81 | +0.06 ± 0.06 (3 of 5) | +0.44 ± 0.09 (5 of 5) |
+| MEDIAN_PPM | 7.21 | 5.31 | 0.245 | +0.79 | +0.07 ± 0.06 (4 of 5) | +0.46 ± 0.10 (5 of 5) |
+
+Context, every graded source slate, RotoWire-covered rows (5 slates, 322 player-rows):
+
+| Recipe | Points MAE | Minutes MAE | ppm MAE | Bias | vs blend (+ = better) | vs ours |
+|---|---|---|---|---|---|---|
+| US | 7.84 | 5.96 | 0.240 | +0.57 | -0.39 ± 0.11 (1 of 5) | – |
+| BLEND | 7.45 | – | – | +0.98 | – | +0.39 ± 0.11 (4 of 5) |
+| S1 | 7.62 | 5.41 | 0.233 | -0.29 | -0.18 ± 0.21 (2 of 5) | +0.22 ± 0.25 (2 of 5) |
+| S2 | 7.62 | 5.41 | 0.233 | -0.29 | -0.18 ± 0.21 (2 of 5) | +0.22 ± 0.25 (2 of 5) |
+| MEAN_PPM | 7.46 | 5.48 | 0.235 | +0.39 | -0.01 ± 0.09 (2 of 5) | +0.38 ± 0.11 (5 of 5) |
+| MEDIAN_PPM | 7.46 | 5.48 | 0.235 | +0.46 | -0.01 ± 0.11 (3 of 5) | +0.38 ± 0.14 (4 of 5) |
+
 ### Source blend (projection arm, PROVISIONAL from 2026-11-28): 3 counted slates
 
 Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.
@@ -161,7 +214,7 @@ Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out
 - in/out splits (G5), counted: 13 players on 3 slates (10 played); MAE rule 4.44 vs ours (old keep-ours) 6.69; per slate ours − rule +2.60 ± 0.86 (3), rule ahead on 3 of 3
 - in/out splits (G5), context, every graded source slate: 43 players on 5 slates (25 played); MAE rule 7.27 vs ours (old keep-ours) 9.64; per slate ours − rule +2.59 ± 0.92 (5), rule ahead on 5 of 5
 - review at 7 counted slates (now 3); reverted if the blend is behind on most
-- not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded
+- not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded; 2026-12-01_157388 no saved build (sources not loaded)
 
 
 ## Over-trust gauge (batch item 5, 2026-11-28)
@@ -179,7 +232,7 @@ Flagship and main contests fill by a random draw from the kept pool's top half b
 
 - flagship (PROVEN): n/a, ahead 0
 - main (PROVISIONAL): -1.50 ± 0.83 (3), ahead 0; review on dollars at 10 graded main slates (now 3)
-- qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0 (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); review at 10 qualifier fields (now 2)
+- qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0 (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); PAUSED (operator, 2026-12-01): small-field contests not played, the 10-field review on hold (2 so far)
 - Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15):
   - 2026-11-28_157555: main -0.85 $ · caps 60/2/30 (off default: minUnique, maxCore)
   - 2026-11-29_157384: main -0.50 $ · caps 60/2/40 (off default: minUnique, maxCore)
