@@ -455,8 +455,8 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-01)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters.</div></details>
-    <details id="syncBox" class="news" style="margin:2px 0 6px"><summary id="syncSum">Sync: off</summary>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-02)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't.</div></details>
+    <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
         <label class="field"><span class="field-label">GitHub token (this device only)</span><input id="syncToken" type="password" autocomplete="off" placeholder="github_pat_…" style="width:220px"></label>
@@ -847,6 +847,8 @@ function proj(r) {
   var p = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), b = BLEND && BLEND.blend && BLEND.blend[r.id];
   return b != null && r.fp_dk > 0 ? p * b / r.fp_dk : p;
 }
+// ours alone (no source blend): what a public file may carry (2026-12-02: the build goes to the PUBLIC sync repo)
+function projOurs(r) { var o = state.proj[r.id]; return o != null ? o : DKSim.gatedProj(r, gate) * (minScale[r.id] || 1); }
 // the picked files (by source: a new Gajewski file replaces the old one, RotoWire kept) are kept in this browser and the
 // blend recomputed from them on every load, so a later projection run blends with the latest of ours
 function blendFiles() { try { return JSON.parse(localStorage.getItem(blendKey()) || "null") || []; } catch (e) { return []; } }
@@ -1412,6 +1414,7 @@ function pick(keepMem) {
   ruleCounts = {}; editing = -1;
   $("lockFill").value = state.lockFill === "fill" ? "fill" : "draws"; fillSetText();
   if (!keepMem) bankLoadState();
+  if (typeof autoLoad === "function") autoLoad();
   renderBank(); renderEntries(); renderNight(); renderUnder(); $("pfExport").disabled = !(ENTRIES && Object.keys(PF).length);
   if (NB.on) { BP = null; nbOpen(); }
   SCAN = store(scanKey());
@@ -2470,6 +2473,10 @@ function storageBanner() {
     el.textContent = bankGuardN ? "This browser already holds a bigger bank for this slate (" + bankGuardN + " lineups) than this tab (" + BANK.lineups.length + "): not overwritten. Reload to get it, or press Save build here first if this tab's bank is the one you want."
       : "Your bank (" + BANK.lineups.length + " lineups) is NOT saved in this browser: a refresh would lose it. Don't refresh; press Save build now (Load build restores it).";
     el.hidden = false;
+  } else if (typeof AUTOSAVE !== "undefined" && (AUTOSAVE.err || AUTOSAVE.warn) && typeof PF !== "undefined" && PF && Object.keys(PF).length) {
+    // 2026-12-02: the night's entries aren't in the sync repo (the auto-save failed, no token, or a newer build there)
+    el.textContent = "Build not auto-saved to the sync repo: " + (AUTOSAVE.err || AUTOSAVE.warn) + ". If this computer dies, tonight's entries are lost: fix Sync or press Save build.";
+    el.hidden = false;
   } else { el.hidden = true; el.textContent = ""; }
 }
 // intent: a deliberate shrink (Clear, Remove ideas, Load build). Otherwise a write never replaces a bigger saved bank of
@@ -2487,7 +2494,7 @@ function bankSaveState(intent) {
     if (typeof syncBuild === "function") syncBuild();     // the checkpoint in the sync repo (Restore from sync)
   });
 }
-function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function" && Object.keys(PF).length) syncBuild();
+function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function") syncBuild();
   // the Live page's copy of your entered lineups as player ids (the bank itself is in IndexedDB, out of its reach)
   try { var lu = {}; Object.keys(PF).forEach(function (cid) { lu[cid] = PF[cid].map(function (bi) { return BANK.lineups[bi] ? BANK.lineups[bi].ids : null; }).filter(Boolean); }); store("dkcbb-pflu:" + slate.draft_group_id, lu); } catch (e) {} renderNight(); renderSteps(); renderUnder(); renderStrand(); renderProfiles(); }   // the Live page reads it for your exposures
 /* The idea name (2026-11-23, the owner: name the idea before drawing instead of grouping tags after): typed above the
@@ -3388,6 +3395,7 @@ function exportEntries() {
   a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
   a.download = "DKEntries_" + slate.day + "_" + slate.draft_group_id + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
+  syncBuild();                          // what's entered: the auto-save (2026-12-02)
   return "Exported " + (lines.length - 1) + " entries" + (short.length ? "; " + short.length + " left blank (a portfolio shorter than its entries)" : "") + ". Upload it at Lineups → Edit Entries.";
 }
 
@@ -3415,8 +3423,20 @@ async function saveBank() {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(doc)], { type: "application/json" }));
   a.download = "dk_bank_" + slate.day + "_" + slate.draft_group_id + ".json";
   document.body.appendChild(a); a.click(); a.remove();
-  syncBuild(0);
+  if (syncOn()) buildWrite(true); else { AUTOSAVE.err = "no sync token (Sync settings)"; autoPaint(); }   // Save build: the sync repo now
   $("cutStatus").textContent = "Saved the build" + (CUT && CUT.auto ? ", with the Auto-fill benchmark (graded beside your entries)" : "") + ".";
+}
+/* The scan in a build (2026-12-02): its per-player proj is proj(), which carries the source blend when loaded (a median
+   of ours, Gajewski's and RotoWire's: paid numbers it partly reveals). The build goes to the PUBLIC sync repo, so with
+   the blend on each scan player's proj is replaced by ours alone (projOurs); ownership and the sim results stay. */
+function scanPublic(sc) {
+  if (!sc || !(BLEND && BLEND.blend)) return sc;
+  var c = JSON.parse(JSON.stringify(sc)), byId = {}; rows.forEach(function (r) { byId[r.id] = r; });
+  var fix = function (o) { if (o && o.id != null && o.proj != null) { var r = byId[String(o.id)]; o.proj = r ? projOurs(r) : null; } };
+  (c.players || []).forEach(fix); (c.rows || []).forEach(fix);
+  (c.teamRoll || []).forEach(function (t) { (t.core || []).forEach(fix); (t.lev || []).forEach(fix); (t.players || []).forEach(fix); });
+  c.proj_source = "ours";
+  return c;
 }
 function buildDoc() {
   var rs = [];
@@ -3424,7 +3444,9 @@ function buildDoc() {
   var doc = { kind: "build", draft_group: slate.draft_group_id, day: slate.day, saved_at: new Date().toISOString(), rule_set: rs,
               pool: BANK.lineups.map(function (L) { return L.ids; }), tags: BANK.tags, groups: BANK.groups || {}, test_ideas: BANK.test || {}, tag_settings: BANK.tagRules, final: CUT && CUT.keep ? CUT.keep : null, cut: CUT && CUT.settings ? CUT.settings : null,
               pick: { maxExpo: +$("maxExpo").value || null, minUnique: +$("minUnique").value || null, maxCore: +$("maxCore").value || null }, portfolios: PF, start: $("pfObj").value, nights_seed: nightsSeed(), rule_log: BANK.ruleLog || [], idea_board: CUT && CUT.board ? CUT.board : null, auto_portfolios: CUT && CUT.auto ? CUT.auto : null, fill_prev: CUT && CUT.prev ? CUT.prev : null, gate: gate,
-              scan: SCAN && String(SCAN.draft_group) === String(slate.draft_group_id) ? SCAN : null,
+              scan: SCAN && String(SCAN.draft_group) === String(slate.draft_group_id) ? scanPublic(SCAN) : null,
+              // when this tab's bank / cut / entries last changed (2026-12-02: the auto-save's newest-wins check)
+              changed_at: AUTOSAVE.changedAt ? new Date(AUTOSAVE.changedAt).toISOString() : null,
               outs: Object.assign({}, state.outs), ins: Object.assign({}, state.ins), q_play: Object.assign({}, state.qplay || {}), stars: Object.keys(state.stars || {}),   // stars: the operator's shortlist (display only; dk_eval stars)
               // Mark out / Play him: the night's news tag (dk_eval night_tag)
               // the operator's state at save (2026-11-21): what the page used, so a grade scores exactly that
@@ -5157,7 +5179,7 @@ function swapExport() {
   a.href = URL.createObjectURL(new Blob([x.csv], { type: "text/csv" }));
   a.download = "DKEntries_lateswap_" + slate.day + "_" + slate.draft_group_id + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
-  swapLog(edits);
+  swapLog(edits); syncBuild();          // a late swap exported: the auto-save (2026-12-02)
   // what's entered now (once uploaded): the next run, the swap pack and the Live page start from the swapped lineups
   var pe = DKSwap.parseEntries(x.csv); if (pe && !pe.error) { SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = pe; SWAP.entText = x.csv; swapSave(); swapMine(); renderSwapList(); }
   return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries.";
@@ -5240,9 +5262,78 @@ function syncMarks() { syncLater("marks", function () {
 function syncSwap() { syncLater("swap", function () {
   syncPut(syncDir() + "swap.json", JSON.stringify({ at: SWAP.syncAt = Date.now(), stand: SWAP.stand.map(function (f) { return { name: f.name, text: f.text, at: f.at, contest: f.contest }; }), ent: SWAP.entText || null })); }); }
 function syncMine(lu) { syncLater("mylu", function () { syncPut(syncDir() + "mylu.json", JSON.stringify(lu)); }, 1500); }
-function syncBuild(ms) { syncLater("build", function () {
-  if (!BANK || !BANK.lineups || !BANK.lineups.length) return;
-  syncPut("builds/dk_bank_" + slate.day + "_" + slate.draft_group_id + ".json", JSON.stringify(buildDoc())); }, ms == null ? 60000 : ms); }
+/* Auto-save of the build (2026-12-02, the operator: the work computer died before Save build, and the 12-01 fill was lost
+   with it). Every change to what is entered queues a write of the build to the sync repo (builds/dk_bank_<day>_<group>
+   .json, the same file and writer as Save build): the bank, the cut, the portfolios (a pick, a hand build, a swap), the
+   entries file exported, a late swap exported. Debounced (AUTOSAVE_MS after the last change), flushed at once when the
+   tab is hidden or closed. Newest wins: the remote build is checked first; when its sha isn't the one this tab last wrote,
+   its changed_at (saved_at for older builds) is read, and a remote build newer than this tab's last change is never
+   overwritten (a stale tab on another device): the status says so instead. A write that fails, or no sync token, shows
+   a red line under the masthead and beside Sync. The sync repo is PUBLIC: the build carries no paid source number
+   (blend: counts only; own_model: the coefficients' version; the scan's proj is ours alone, scanPublic). */
+var AUTOSAVE_MS = 45000, AUTOSAVE = { changedAt: 0, at: 0, err: "", warn: "", pending: false, busy: false, wroteSha: null };
+function buildPath() { return "builds/dk_bank_" + slate.day + "_" + slate.draft_group_id + ".json"; }
+function autoKey() { return "dkcbb-autosave:" + slate.draft_group_id; }
+function autoLoad() {                   // this tab's last change and last write of this slate's build (a reload keeps them)
+  AUTOSAVE.changedAt = 0; AUTOSAVE.at = 0; AUTOSAVE.wroteSha = null; AUTOSAVE.err = ""; AUTOSAVE.warn = ""; AUTOSAVE.pending = false;
+  try { var o = JSON.parse(localStorage.getItem(autoKey()) || "null"); if (o) { AUTOSAVE.changedAt = o.changedAt || 0; AUTOSAVE.at = o.at || 0; AUTOSAVE.wroteSha = o.sha || null; } } catch (e) {}
+  autoPaint();
+}
+function autoKeep() { try { localStorage.setItem(autoKey(), JSON.stringify({ changedAt: AUTOSAVE.changedAt, at: AUTOSAVE.at, sha: AUTOSAVE.wroteSha })); } catch (e) {} }
+function hhmm(t) { return new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+function autoPaint() {
+  var el = $("autoSaveSt"); if (!el) return;
+  var bad = AUTOSAVE.err ? "Build not auto-saved: " + AUTOSAVE.err : AUTOSAVE.warn ? "Build not auto-saved: " + AUTOSAVE.warn : "";
+  el.className = bad ? "bad" : "mut";
+  el.textContent = bad ? "· " + bad : AUTOSAVE.pending ? "· build changes pending (auto-save shortly)" : AUTOSAVE.at ? "· auto-saved " + hhmm(AUTOSAVE.at) : "";
+  if (typeof storageBanner === "function") storageBanner();
+}
+function syncBuild(ms) {                // a change to the build: note it, queue the write (ms 0: at once)
+  if (!slate || !BANK || !BANK.lineups || !BANK.lineups.length) return;
+  AUTOSAVE.changedAt = Date.now(); autoKeep();
+  if (!syncOn()) { AUTOSAVE.err = "no sync token (Sync settings)"; autoPaint(); return; }
+  AUTOSAVE.pending = true; autoPaint();
+  clearTimeout(SYNC.timers.build); var dg = String(slate.draft_group_id);
+  SYNC.timers.build = setTimeout(function () { if (slate && String(slate.draft_group_id) === dg) buildWrite(false); }, ms == null ? AUTOSAVE_MS : ms);
+}
+async function syncMeta(path) {         // {sha} of the file in the sync repo, or null (none yet / unreadable)
+  try { var r = await syncApi(path); if (!r.ok) return null; var j = await r.json(); SYNC.sha[path] = j.sha; return { sha: j.sha }; } catch (e) { return null; }
+}
+async function syncRawJson(path) {      // the file itself through the API (no CDN copy), parsed
+  try {
+    var c = syncCfg(), h = { Accept: "application/vnd.github.raw+json" }; if (c.token) h.Authorization = "Bearer " + c.token;
+    var r = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + path, { cache: "no-store", headers: h });
+    return r.ok ? JSON.parse(await r.text()) : null;
+  } catch (e) { return null; }
+}
+async function buildWrite(manual) {
+  clearTimeout(SYNC.timers.build);
+  if (!slate || !BANK || !BANK.lineups || !BANK.lineups.length) { AUTOSAVE.pending = false; autoPaint(); return false; }
+  if (!syncOn()) { AUTOSAVE.err = "no sync token (Sync settings)"; AUTOSAVE.pending = false; autoPaint(); return false; }
+  if (AUTOSAVE.busy) { SYNC.timers.build = setTimeout(function () { buildWrite(manual); }, 3000); return false; }
+  AUTOSAVE.busy = true;
+  try {
+    var path = buildPath(), mine = AUTOSAVE.changedAt || 0;
+    var meta = await syncMeta(path);
+    if (meta && meta.sha !== AUTOSAVE.wroteSha) {           // written since by someone else (or this tab before a reload)
+      var rem = await syncRawJson(path), rt = rem ? Date.parse(rem.changed_at || rem.saved_at || "") || 0 : 0;
+      if (rt > mine) {
+        if (!manual || !confirm("The sync repo has a newer build of this slate (changed " + hhmm(rt) + ", another device or tab). Overwrite it with this tab's?")) {
+          AUTOSAVE.warn = "the sync repo has a newer build (" + hhmm(rt) + ", another device); this tab's not written (Restore from sync to take it)";
+          AUTOSAVE.pending = false; autoPaint(); return false;
+        }
+      }
+    }
+    var ok = await syncPut(path, JSON.stringify(buildDoc()));
+    AUTOSAVE.pending = false;
+    if (ok) { AUTOSAVE.wroteSha = SYNC.sha[path] || null; AUTOSAVE.at = Date.now(); AUTOSAVE.err = ""; AUTOSAVE.warn = ""; autoKeep(); }
+    else AUTOSAVE.err = SYNC.err || "the write failed";
+    autoPaint(); return ok;
+  } finally { AUTOSAVE.busy = false; }
+}
+function buildFlush() { if (AUTOSAVE.pending && syncOn() && slate) buildWrite(false); }   // the tab hidden or closing: write now
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") buildFlush(); });
+window.addEventListener("pagehide", buildFlush);
 async function syncLog(entry) {         // the swap log, merged across devices (by export time)
   if (!syncOn() || !slate) return;
   var path = syncDir() + "swaplog.json", cur = await syncGet(path), log = [];
