@@ -64,7 +64,7 @@ const board = { events: [{ id: P.event, date: "2026-11-17T00:00Z", status: { per
   // the sport buttons beside the title: there with the controls hidden; NBA goes to the NBA slate, CBB back to DK Classic
   await pg.click("#fold");
   const btns = await pg.$$eval("#sportBtns button", b => b.map(x => x.textContent + ":" + x.getAttribute("aria-pressed") + ":" + (x.offsetParent !== null)));
-  ok.push(["sport buttons, shown with the controls hidden, CBB pressed", JSON.stringify(btns) === JSON.stringify(["NBA:false:true", "CBB:true:true"])]);
+  ok.push(["sport buttons, shown with the controls hidden, CBB pressed", JSON.stringify(btns) === JSON.stringify(["CBB:true:true", "NBA-UD:false:true", "NBA-DK:false:true"])]);
   await pg.click('#sportBtns [data-sport="nba"]');
   ok.push(["NBA button: the NBA slate", /^NBA/.test(await pg.$eval("#slate", s => s.selectedOptions[0].textContent)) &&
     (await pg.getAttribute('#sportBtns [data-sport="nba"]', "aria-pressed")) === "true"]);
