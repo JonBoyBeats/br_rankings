@@ -1,0 +1,98 @@
+Section 10 addendum data: 34 slates (6-drafter contests, 900+ entries), 548868 teams
+
+## 1. By slot (each against the other five)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| slot 1 | 91478 vs 457390 | +0.50 ± 0.29 pts | 14 up, 20 down, 0 tied of 34 | +3.89 ± 2.15 pts | NOISE |
+| slot 2 | 91478 vs 457390 | +0.40 ± 0.20 pts | 20 up, 14 down, 0 tied of 34 | +3.27 ± 1.29 pts | PROVEN |
+| slot 3 | 91478 vs 457390 | +0.15 ± 0.21 pts | 14 up, 20 down, 0 tied of 34 | +1.03 ± 1.46 pts | NOISE |
+| slot 4 | 91478 vs 457390 | -0.31 ± 0.11 pts | 8 up, 26 down, 0 tied of 34 | -2.09 ± 0.81 pts | PROVEN |
+| slot 5 | 91478 vs 457390 | -0.42 ± 0.12 pts | 9 up, 25 down, 0 tied of 34 | -3.46 ± 0.95 pts | PROVEN |
+| slot 6 | 91478 vs 457390 | -0.31 ± 0.20 pts | 10 up, 24 down, 0 tied of 34 | -2.64 ± 1.47 pts | DIRECTIONAL |
+
+Slate type: top-heavy = ETR's top-2 average minus its 3rd-12th average at or above the median (13.3 pts)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| early (1-3) − late (4-6), top-heavy slates | 127920 vs 127920 | +0.71 ± 0.29 pts | 12 up, 3 down, 0 tied of 15 | +5.64 ± 2.37 pts | PROVEN |
+| early (1-3) − late (4-6), flat slates | 123219 vs 123219 | +0.42 ± 0.26 pts | 9 up, 6 down, 0 tied of 15 | +3.24 ± 2.05 pts | DIRECTIONAL |
+
+## 2. H1: slots 1-3, both turn picks (R2, R3) the highest projected available (ETR final, rounded) vs neither
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| **H1: early, both turn picks top-projected vs neither** | 24445 vs 91827 | +1.39 ± 0.81 pts | 12 up, 11 down, 0 tied of 23 | +8.89 ± 3.31 pts | NOISE |
+| the same in slots 4-6 (R2/R3, not a turn there), for contrast | 18248 vs 88723 | +2.77 ± 2.04 pts | 14 up, 8 down, 1 tied of 23 | +10.60 ± 3.88 pts | DIRECTIONAL |
+
+## 3. H2 / H3: Q or D exposure by slot group (against no-Q teams in the same group)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| early: Q-holders vs no Q | 48538 vs 218609 | +0.21 ± 0.32 pts | 14 up, 19 down, 0 tied of 33 | +0.55 ± 2.08 pts | NOISE |
+| late: Q-holders vs no Q | 47686 vs 226748 | +0.28 ± 0.28 pts | 16 up, 17 down, 1 tied of 34 | +1.30 ± 1.66 pts | NOISE |
+| early: Q played vs no Q | 48447 vs 198001 | +0.31 ± 0.33 pts | 14 up, 17 down, 0 tied of 31 | +1.35 ± 2.13 pts | NOISE |
+| early: a Q sat vs no Q | 91 vs 126513 | -1.20 ± 0.14 pts | 0 up, 18 down, 0 tied of 18 | -11.76 ± 1.01 pts | PROVEN |
+| late: Q played vs no Q | 47585 vs 198856 | +0.36 ± 0.30 pts | 16 up, 14 down, 1 tied of 31 | +2.62 ± 1.83 pts | NOISE |
+| late: a Q sat vs no Q | 101 vs 144965 | -0.60 ± 0.12 pts | 0 up, 20 down, 1 tied of 21 | -6.46 ± 0.96 pts | PROVEN |
+| early: Q in the top 12 by ADP vs no Q | 11747 vs 33208 | +0.62 ± 0.57 pts | 4 up, 3 down, 0 tied of 7 | +4.24 ± 4.88 pts | NOISE |
+| late: Q in the top 12 by ADP vs no Q | 8077 vs 33177 | +0.30 ± 0.41 pts | 3 up, 3 down, 1 tied of 7 | +3.55 ± 3.30 pts | NOISE |
+| early: Q in the top 36 by ADP vs no Q | 48495 vs 208313 | +0.25 ± 0.32 pts | 14 up, 18 down, 0 tied of 32 | +0.86 ± 2.12 pts | NOISE |
+| late: Q in the top 36 by ADP vs no Q | 47631 vs 209165 | +0.33 ± 0.29 pts | 16 up, 15 down, 1 tied of 32 | +1.80 ± 1.72 pts | NOISE |
+| early: Q in the top 60 by ADP vs no Q | 48495 vs 208313 | +0.25 ± 0.32 pts | 14 up, 18 down, 0 tied of 32 | +0.86 ± 2.12 pts | NOISE |
+| late: Q in the top 60 by ADP vs no Q | 47631 vs 209165 | +0.33 ± 0.29 pts | 16 up, 15 down, 1 tied of 32 | +1.80 ± 1.72 pts | NOISE |
+
+**The H2/H3 contrast**: (late Q − no Q) minus (early Q − no Q), per slate (positive = a Q costs less, or pays more, from the late slots)
+
+| contrast | late − early | slates | tag |
+|---|---|---|---|
+| Q exposure | +0.08 ± 0.26 pts | 21 up, 12 down of 33 | DIRECTIONAL |
+
+## 4. Reach of 6+ by round and slot group (against no such reach in the same group)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| early: a reach in rounds 1-2 | 10650 vs 263784 | -0.69 ± 0.23 pts | 4 up, 30 down, 0 tied of 34 | -7.46 ± 0.92 pts | PROVEN |
+| late: a reach in rounds 1-2 | 28564 vs 245870 | -0.45 ± 0.10 pts | 7 up, 26 down, 1 tied of 34 | -4.36 ± 0.79 pts | PROVEN |
+| early: a reach in rounds 3-4 | 48069 vs 226365 | -0.64 ± 0.13 pts | 8 up, 26 down, 0 tied of 34 | -4.10 ± 0.85 pts | PROVEN |
+| late: a reach in rounds 3-4 | 54813 vs 219621 | -0.28 ± 0.11 pts | 10 up, 23 down, 1 tied of 34 | -2.69 ± 0.57 pts | PROVEN |
+| early: a reach in rounds 5-6 | 52751 vs 221683 | -0.39 ± 0.14 pts | 9 up, 25 down, 0 tied of 34 | -2.41 ± 0.93 pts | PROVEN |
+| late: a reach in rounds 5-6 | 13132 vs 261302 | +0.15 ± 0.17 pts | 18 up, 15 down, 1 tied of 34 | -0.62 ± 0.85 pts | NOISE |
+
+The late − early contrast (positive = a reach costs less from slots 4-6):
+
+| contrast | late − early | slates | tag |
+|---|---|---|---|
+| a reach in rounds 1-2 | +0.24 ± 0.27 pts | 23 up, 11 down of 34 | DIRECTIONAL |
+| a reach in rounds 3-4 | +0.36 ± 0.17 pts | 21 up, 13 down of 34 | PROVEN |
+| a reach in rounds 5-6 | +0.55 ± 0.16 pts | 26 up, 8 down of 34 | PROVEN |
+
+## 5. The turn: back-to-back pairs (slot 1: R2-3, R4-5; slot 6: R1-2, R3-4, R5-6)
+
+| comparison | teams (A vs B) | top-1% A − B | slates | top-10% A − B | tag |
+|---|---|---|---|---|---|
+| slot 1: back-to-back teammates vs not | 9103 vs 82375 | +0.12 ± 0.36 pts | 12 up, 22 down, 0 tied of 34 | -0.73 ± 1.58 pts | NOISE |
+| slot 1: back-to-back from one game vs not | 21061 vs 70417 | -0.21 ± 0.20 pts | 12 up, 22 down, 0 tied of 34 | -1.24 ± 1.11 pts | DIRECTIONAL |
+| slot 6: back-to-back teammates vs not | 13287 vs 78191 | -0.09 ± 0.13 pts | 8 up, 19 down, 7 tied of 34 | +0.42 ± 0.92 pts | DIRECTIONAL |
+| slot 6: back-to-back from one game vs not | 28437 vs 63041 | -0.17 ± 0.13 pts | 9 up, 18 down, 7 tied of 34 | -0.18 ± 0.82 pts | DIRECTIONAL |
+
+## 6. Our pick against the board's best available (played-only), by slot group and round
+
+| slot group | round | picks | the board's best | value left when not, actual pts (slates +) |
+|---|---|---|---|---|
+| early 1-3 | 1 | 969 | 78% | +7.02 ± 2.43 (20 of 26) |
+| early 1-3 | 2 | 969 | 73% | +1.24 ± 1.52 (14 of 27) |
+| early 1-3 | 3 | 969 | 64% | +1.59 ± 1.47 (15 of 27) |
+| early 1-3 | 4 | 969 | 63% | +1.97 ± 1.76 (14 of 27) |
+| early 1-3 | 5 | 969 | 55% | -0.26 ± 1.21 (15 of 27) |
+| early 1-3 | 6 | 969 | 45% | -1.24 ± 1.46 (13 of 26) |
+| early 1-3 | all | 5814 | 63% | +1.52 ± 0.87 (20 of 28) |
+| late 4-6 | 1 | 885 | 76% | -1.34 ± 2.08 (13 of 27) |
+| late 4-6 | 2 | 885 | 72% | +4.99 ± 2.45 (16 of 25) |
+| late 4-6 | 3 | 885 | 61% | -0.10 ± 1.63 (12 of 27) |
+| late 4-6 | 4 | 885 | 60% | +1.47 ± 1.52 (16 of 28) |
+| late 4-6 | 5 | 885 | 53% | +0.03 ± 1.67 (15 of 27) |
+| late 4-6 | 6 | 885 | 38% | -0.46 ± 1.28 (14 of 27) |
+| late 4-6 | all | 5310 | 60% | +0.08 ± 0.93 (14 of 28) |
+
+7. Pick source (autopick, queue): not in Underdog's exports (section 10).
