@@ -1,7 +1,8 @@
 name: DK payouts
 # DraftKings Battle Royale payout tables for the Live page's NBA-DK P&L (owner's OK, 2026-12-01). Lean on Actions
 # minutes: two short runs each evening around NBA lock, plus by hand; ids already fetched are skipped, so a run with
-# nothing new takes seconds. Ids: analysis/nba/dk_br/payouts/ids.txt and the saved standings index.
+# nothing new takes seconds. Ids: analysis/nba/dk_br/payouts/ids.txt, the saved standings index and the Live page's
+# synced NBA-DK index (secret gist).
 on:
   workflow_dispatch:
     inputs:
@@ -24,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}   # the board's secret gist: the Live page's synced NBA-DK contest ids
         run: python3 scripts/dk_payouts.py ${{ github.event.inputs.ids }}
       - name: Commit
         run: |
