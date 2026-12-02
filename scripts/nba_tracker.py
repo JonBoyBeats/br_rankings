@@ -158,7 +158,8 @@ def main():
         "forward_tests.json (scripts/nba_forward.py)")
     add("Least-drafted share (ours 38% vs field 25%)", "PARKED", "2026-12-01", "logged nightly", "no rule (follow-up 3: top-1% and payout NOISE)",
         "revisit at the end of the review, or sooner if our least-drafted payout gap turns −2 SE", "lineup_traits.md; review §follow-ups")
-    add("ETR 'market wrong' study", "PARKED", "?", "–", "not found on file under that name", "needs its parked date and source from the coordinator", "–")
+    add("ETR 'market wrong' study: when ETR and closing ADP disagree, which one predicts the top-1% better, and does the gap pick out spots where we should follow the market?",
+        "PARKED", "2026-12-01", "–", "not started: ETR is the morning projection's target meanwhile", "parked until about 2027-01-02", "operator decision 2026-12-01 (coordinator's chat)")
     L = ["# NBA tracker", "",
          "One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (%s) from the files named in each row; nothing here is computed on its own." % TODAY, "",
          "Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due).", "",
