@@ -1093,6 +1093,12 @@ def autopilot_lines(rows=None):
            "already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1%% rate over the "
            "slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at %d nights (now %d)%s." % (
                AP_REVIEW, len(nights), " — DUE NOW" if len(nights) >= AP_REVIEW else ""), ""]
+    pk = E.read(E.AP_PICKS) if os.path.exists(E.AP_PICKS) else []
+    if pk:
+        v2 = [r for r in pk if r["size"] not in ("", None)]
+        f_ = lambda rs, sz, ex: "mean size %.1f, final = proposal on %d of %d games" % (S.mean(int(r[sz]) for r in rs), sum(int(r[ex]) for r in rs), len(rs))
+        out.append("- best-players sizing (ap_picks.csv; the shown proposal is the one he edits, so agreement leans to it): v2 thin 3 / normal 5 / deep 6 %s; PREVIOUS %s" % (
+            f_(v2, "size", "exact") if v2 else "no build yet", f_(pk, "size_prev", "exact_prev")))
     if not rows:
         return out + ["- no graded autopilot build yet", ""]
     by = defaultdict(list)

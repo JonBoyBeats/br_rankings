@@ -75,7 +75,25 @@ async function runDone(pg, ms) { await pg.waitForFunction(() => !apRun.on && /Au
   await pg.click("#apReview");
   const rv = await pg.evaluate(() => { const g = apGames()[0]; return { g, games: apGames().length, prop: AP_PICKS[g].proposed.slice(), cands: AP_PICKS[g].cands.slice(), boxes: document.querySelectorAll("#apPicks .apgame").length,
     why: document.querySelector("#apPicks .apgame .appl .why").textContent }; });
-  check("review: one card per game, picks proposed with a WHY", rv.boxes === rv.games && rv.prop.length >= 3 && rv.prop.length <= 7 && /min/.test(rv.why) && /ck \d/.test(rv.why), JSON.stringify(rv));
+  check("review: one card per game, picks proposed with a WHY", rv.boxes === rv.games && rv.prop.length >= 3 && rv.prop.length <= 6 && /min/.test(rv.why) && /ck \d/.test(rv.why), JSON.stringify(rv));
+  const tv = await pg.evaluate(() => apGames().map(g => { const p = AP_PICKS[g]; return [p.tier, p.proposed.length, p.proposed_prev.length, p.proposed.every((id, i) => p.proposed_prev[i] === id || p.proposed_prev.length < p.proposed.length)]; }));
+  check("review: each game tiered (thin 3 / normal 5 / deep 6, never above the pool), PREVIOUS proposal kept beside it, both in the same order",
+        tv.every(t => ({ thin: 3, normal: 5, deep: 6 })[t[0]] >= t[1] && t[2] >= 3 && t[2] <= 7 && t[3]), JSON.stringify(tv));
+  // the sizing rule on a stubbed score list: thin / normal / deep and the PREVIOUS (v1) size beside it
+  const tiers = await pg.evaluate(() => {
+    const keepS = apScore, keepM = apMin, ids = rows.filter(r => usable(r)).map(r => r.id).slice(0, 12), mins = {};
+    const run = (sc, n20) => { ids.forEach((id, i) => mins[id] = i < n20 ? 30 : 15);
+      window.apScore = () => sc.map((s, i) => ({ id: ids[i], green: false, blue: false, score: s, why: "" }));
+      const p = apPropose("x"); return [p.tier, p.proposed.length, p.proposed_prev.length]; };
+    window.apMin = r => mins[r.id] || 0;
+    const out = { strong1: run([5, 1.9, 1.5, 1.2, 1.1, 1.0, 1.0, 0.5, 0], 10), strong3: run([5, 4, 2, 1.9, 1, 1, 0], 10), strong4: run([5, 4, 3, 2, 1.9, 1, 0], 10),
+                  strong5: run([5, 4, 3, 2, 2, 1.9, 1.5, 1, 0.5], 10), strong6: run([6, 5, 4, 3, 2.5, 2, 1, 1, 1, 0], 10), min4: run([6, 5, 4, 3, 2.5, 2, 1, 0], 4), pool4: run([3, 3, 3, 3], 4) };
+    window.apScore = keepS; window.apMin = keepM; return out; });
+  check("sizing: 3 or fewer strong (2.0+) -> thin 3", tiers.strong1.join() === "thin,3,7" && tiers.strong3.join() === "thin,3,6", JSON.stringify(tiers));
+  check("sizing: 4-5 strong -> normal 5", tiers.strong4.join() === "normal,5,6" && tiers.strong5.join() === "normal,5,7", JSON.stringify(tiers));
+  check("sizing: 6+ strong -> deep 6 (PREVIOUS 7)", tiers.strong6.join() === "deep,6,7", JSON.stringify(tiers));
+  check("sizing: 4 or fewer projecting 20+ minutes -> thin 3 whatever the scores (PREVIOUS 4)", tiers.min4.join() === "thin,3,4" && tiers.pool4.join() === "thin,3,4", JSON.stringify(tiers));
+  check("stack rule: 3 or fewer ticked, at least 2; more, at least 3", await pg.evaluate(() => [3, 4, 5, 6, 7].map(apStackK).join() === "2,3,3,3,3"));
   // an edit: untick the last proposed, tick the first candidate not proposed
   const off = rv.prop[rv.prop.length - 1], on = rv.cands.find(id => rv.prop.indexOf(id) < 0);
   await pg.click(`#apPicks .apgame[data-game="${rv.g}"] input[data-id="${off}"]`);
@@ -113,12 +131,14 @@ async function runDone(pg, ms) { await pg.waitForFunction(() => !apRun.on && /Au
         full.picks[rv.g].proposed.join() === rv.prop.join() && full.picks[rv.g].final.indexOf(off) < 0 && full.picks[rv.g].final.indexOf(on) >= 0 && st0.ids.join() === full.picks[rv.g].final.join(),
         JSON.stringify([full.picks[rv.g], st0.ids]));
   const tr = await pg.evaluate(t => BANK.tagRules[t], "AP game:" + rv.g + " stack");
-  check("a game stack draws 'at least 3 of' the final picks, the template-5 spread on them", tr && tr.conds.some(r => /^at least 3 of /.test(r.label) && r.ids.join() === st0.ids.join()) && st0.ids.every(id => tr.spread[id] === 10), JSON.stringify(tr && tr.conds));
+  const kk = st0.ids.length <= 3 ? 2 : 3;
+  check("a game stack draws 'at least " + kk + " of' its " + st0.ids.length + " final picks, the template-5 spread on them", st0.k === kk && tr && tr.conds.some(r => new RegExp("^at least " + kk + " of ").test(r.label) && r.ids.join() === st0.ids.join()) && st0.ids.every(id => tr.spread[id] === 10), JSON.stringify(tr && tr.conds));
   const gs = full.steps.find(s => s.tag === "AP game:" + rv.g + " stack");
   const lifted = await pg.evaluate(([t, g]) => { const ids = gameIds(g); if (!BANK.tagRules[t]) return -1; return Object.keys(BANK.tagRules[t].floor).filter(id => ids.indexOf(id) >= 0).length; }, ["AP game:" + rv.g + " stack", rv.g]);
   const had = await pg.evaluate(([b, g]) => { const ids = gameIds(g), st = JSON.parse(b); return Object.keys(st[1]).concat(Object.keys(st[2])).filter(id => ids.indexOf(id) >= 0).length; }, [base, rv.g]);
   check("a game step lifts that game's Min% / Max% (" + had + " set before)", lifted === 0 && gs.drawn > 0 && had > 0, String([lifted, had]));
   check("the build carries the run (sizes, picks proposed / final, steps)", full.bd && full.bd.status === "done" && full.bd.picks[rv.g] && full.bd.steps.length === full.plan.steps.length);
+  check("the build logs both proposals per game (proposed, proposed_prev) with the tier", full.games.every(g => { const p = full.bd.picks[g]; return p && Array.isArray(p.proposed_prev) && p.proposed_prev.length >= 3 && /^(thin|normal|deep)$/.test(p.tier) && p.strong >= 0 && p.n20 >= 0; }), JSON.stringify(full.bd.picks[rv.g]));
   check("base counts as the base bank (checks box 6)", await pg.evaluate(() => isBaseTag("AP base")));
 
   // the greens branch: 3 or fewer greens, all of them; more, at least 3 (greensOf stubbed per game)

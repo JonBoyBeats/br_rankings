@@ -244,6 +244,11 @@ CUT_COLS = ["date", "draft_group", "tag", "group", "lineups", "mean", "best", "c
 # The Bank autopilot's per-step yield (2026-12-02, the operator; shadow, apyield): each saved build's AP-tagged steps
 AP_YIELD = os.path.join(DK, "ap_yield.csv")
 AP_YIELD_COLS = ["date", "draft_group", "step", "kind", "drawn", "banked", "dups", "kept", "entered", "contests", "finish_pct", "top1"]
+# The best-players sizing, v2 (2026-12-02, thin 3 / normal 5 / deep 6) against PREVIOUS (v1, logged as proposed_prev):
+# per saved build and game, each proposal's size and how many of its players the operator kept in his final picks.
+# Builds before v2 carry only the v1 proposal (proposed, then live): it is the prev column, the v2 columns stay blank.
+AP_PICKS = os.path.join(DK, "ap_picks.csv")
+AP_PICKS_COLS = ["date", "draft_group", "game", "tier", "final", "size", "kept", "exact", "size_prev", "kept_prev", "exact_prev"]
 DECISION_SLATES = 30
 CAP_DK = 50000
 PT = ZoneInfo("America/Los_Angeles")
@@ -1883,6 +1888,31 @@ def ap_yield_rows(builds=None, evals=None):
     return out
 
 
+def ap_picks_rows(builds=None):
+    """Per saved build (the latest per draft group) with an autopilot run and game: the v2 and PREVIOUS proposals'
+    sizes, how many of each proposal's players are in the final picks, and whether it matched the final exactly."""
+    if builds is None:
+        builds = {}
+        for f in sorted(glob.glob(os.path.join(BUILDS, "dk_bank_*.json"))):
+            b = json.load(open(f))
+            g = str(b.get("draft_group"))
+            if g not in builds or (b.get("saved_at") or "") >= (builds[g].get("saved_at") or ""):
+                builds[g] = b
+    out = []
+    for g, b in sorted(builds.items(), key=lambda kv: kv[1].get("day") or ""):
+        for game, p in sorted(((b.get("autopilot") or {}).get("picks") or {}).items()):
+            fin = set(p.get("final") or [])
+            v2 = "proposed_prev" in p
+            new, prev = (p.get("proposed") or [], p.get("proposed_prev") or []) if v2 else (None, p.get("proposed") or [])
+            row = {"date": b["day"], "draft_group": g, "game": game, "tier": p.get("tier") or "", "final": len(fin),
+                   "size_prev": len(prev), "kept_prev": len(fin & set(prev)), "exact_prev": int(fin == set(prev)),
+                   "size": "", "kept": "", "exact": ""}
+            if v2:
+                row.update(size=len(new), kept=len(fin & set(new)), exact=int(fin == set(new)))
+            out.append(row)
+    return out
+
+
 def apyield(a=None):
     """The Bank autopilot's per-step yield (shadow, 2026-12-02): analysis/cbb/dk/ap_yield.csv, rebuilt whole each run;
     the scorecard's "Autopilot step yield" reads it."""
@@ -1892,6 +1922,15 @@ def apyield(a=None):
         w.writeheader()
         w.writerows(rows)
     print("  ap_yield.csv: %d rows (%d builds)" % (len(rows), len({r["draft_group"] for r in rows})))
+    pk = ap_picks_rows()
+    with open(AP_PICKS, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=AP_PICKS_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(pk)
+    v2 = [r for r in pk if r["size"] != ""]
+    print("  ap_picks.csv: %d games (%d builds); final = proposal exactly: v2 %s, PREVIOUS %d of %d" % (
+        len(pk), len({r["draft_group"] for r in pk}), "%d of %d" % (sum(r["exact"] for r in v2), len(v2)) if v2 else "n/a (no v2 build yet)",
+        sum(r["exact_prev"] for r in pk), len(pk)))
 
 
 def platoon(a):

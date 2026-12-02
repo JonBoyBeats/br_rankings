@@ -5803,11 +5803,15 @@ $("draw9Stop").addEventListener("click", function () { draw9.stop = true; $("dra
    excluded) projected AP_MINP+ minutes,
      score = 3 x green + scan read (core 2, lean core 1.5, leverage 1, else 0) + z(checks score) + z(projected minutes)
              + z(value: projection / salary x 1000) + 0.5 x 3✓,
-   each z within the game's pool (0 when the pool doesn't vary). Picks: greens first, then by score. How many: 3 when 3
-   or fewer of the pool project 20+ minutes, 4 when 4; otherwise 7 when 7+ score AP_HI or more, 6 when 6, else 5; never
-   more than AP_MAX or the pool. Under 3 in the pool: no stack for that game. The stack rule: at least 3 of the picks. */
+   each z within the game's pool (0 when the pool doesn't vary). Picks: greens first, then by score. How many, by the
+   game's tier (2026-12-02 v2, the operator; ideas.md "Bank autopilot sizing"): strong = the pool's players scoring
+   AP_STRONG+; THIN when 4 or fewer of the pool project 20+ minutes or 3 or fewer are strong: 3 picks, at least 2 of 3;
+   DEEP when 6+ are strong: 6 picks, at least 3 of 6; else NORMAL: 5 picks, at least 3 of 5; never more than the pool.
+   Under 3 in the pool: no stack for that game. The stack rule follows the ticked count: 3 or fewer, at least 2; more,
+   at least 3. PREVIOUS (v1, logged beside it as proposed_prev): 3 when 3 or fewer project 20+ minutes, 4 when 4,
+   otherwise 7 when 7+ score AP_HI or more, 6 when 6, else 5 (max 7), at least 3 of the picks. */
 var AP_DEF = { base: 600, stack: 300, greens: 300, sg: 300, sb: 300, st: { scan: true, base: true, games: true, sg: true, sb: true } };
-var AP_MINP = 10, AP_MIN20 = 20, AP_HI = 1.0, AP_MAX = 7, AP_READ = { core: 2, "lean core": 1.5, leverage: 1 };
+var AP_MINP = 10, AP_MIN20 = 20, AP_HI = 1.0, AP_MAX_PREV = 7, AP_STRONG = 2.0, AP_TIER = { thin: 3, normal: 5, deep: 6 }, AP_READ = { core: 2, "lean core": 1.5, leverage: 1 };
 var AP_IN = { base: "apBase", stack: "apStack", greens: "apGreens", sg: "apSG", sb: "apSB" }, AP_ST = { scan: "apStScan", base: "apStBase", games: "apStGames", sg: "apStSG", sb: "apStSB" };
 var apRun = { on: false, stop: false }, AP_PICKS = null;
 function apOpts() {
@@ -5849,25 +5853,28 @@ function apScore(game) {
 }
 function apPropose(game) {
   var c = apScore(game), why = {}; c.forEach(function (x) { why[x.id] = x.why; });
-  if (c.length < 3) return { cands: c.map(function (x) { return x.id; }), why: why, proposed: [], k: 0, note: "fewer than 3 players project " + AP_MINP + "+ minutes: no stack" };
-  var n20 = c.filter(function (x) { return apMin(byId(x.id)) >= AP_MIN20; }).length, hi = c.filter(function (x) { return x.score >= AP_HI; }).length;
-  var k = Math.min(n20 <= 3 ? 3 : n20 === 4 ? 4 : hi >= 7 ? 7 : hi >= 6 ? 6 : 5, AP_MAX, c.length);
-  return { cands: c.slice(0, Math.max(10, k + 3)).map(function (x) { return x.id; }), why: why, proposed: c.slice(0, k).map(function (x) { return x.id; }), k: k };
+  if (c.length < 3) return { cands: c.map(function (x) { return x.id; }), why: why, proposed: [], proposed_prev: [], k: 0, note: "fewer than 3 players project " + AP_MINP + "+ minutes: no stack" };
+  var n20 = c.filter(function (x) { return apMin(byId(x.id)) >= AP_MIN20; }).length, hi = c.filter(function (x) { return x.score >= AP_HI; }).length,
+      strong = c.filter(function (x) { return x.score >= AP_STRONG; }).length;
+  var tier = n20 <= 4 || strong <= 3 ? "thin" : strong >= 6 ? "deep" : "normal", k = Math.min(AP_TIER[tier], c.length);
+  var kp = Math.min(n20 <= 3 ? 3 : n20 === 4 ? 4 : hi >= 7 ? 7 : hi >= 6 ? 6 : 5, AP_MAX_PREV, c.length);       // PREVIOUS (v1)
+  var ids = function (n) { return c.slice(0, n).map(function (x) { return x.id; }); };
+  return { cands: ids(Math.max(10, k + 3, kp)), why: why, proposed: ids(k), proposed_prev: ids(kp), k: k, tier: tier, strong: strong, n20: n20 };
 }
 function apReviewBuild() {
   AP_PICKS = {};
-  apGames().forEach(function (g) { var p = apPropose(g); AP_PICKS[g] = { proposed: p.proposed, final: p.proposed.slice(), why: p.why, cands: p.cands, note: p.note || "" }; });
+  apGames().forEach(function (g) { var p = apPropose(g); AP_PICKS[g] = { proposed: p.proposed, proposed_prev: p.proposed_prev, tier: p.tier || "", strong: p.strong, n20: p.n20, final: p.proposed.slice(), why: p.why, cands: p.cands, note: p.note || "" }; });
   apReviewPaint();
 }
 function apReviewPaint() {
   if (!AP_PICKS) { $("apPicks").innerHTML = ""; return; }
   var nm = function (id) { var r = byId(id) || {}; return esc((r.name || id) + (r.team ? " " + r.team : "") + (r.salary ? " $" + (r.salary / 1000).toFixed(1) + "k" : "")); };
-  $("apPicks").innerHTML = '<div class="note" style="margin:4px 0">Each game\'s stack draws at least 3 of the ticked players. Proposed: greens first, then the score (ideas.md, Bank autopilot); tick or untick to change. Proposed and final both go in the build.</div>' +
+  $("apPicks").innerHTML = '<div class="note" style="margin:4px 0">Each game\'s stack draws at least 2 of the ticked players when 3 or fewer are ticked, else at least 3. Proposed (thin 3, normal 5, deep 6): greens first, then the score (ideas.md, Bank autopilot); tick or untick to change. Proposed and final both go in the build.</div>' +
     apGames().map(function (g) {
       var p = AP_PICKS[g]; if (!p) return "";
       var gr = greensOf(g).length, tip = tipOf(g);
       return '<div class="apgame" data-game="' + esc(g) + '"><h4>' + esc(g) + ' <span class="mut">' + (tip ? esc(new Date(tip).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + " · " : "") +
-        p.final.length + " picked · " + gr + " green" + (gr ? " (" + (gr <= 3 ? "all" : "at least 3") + ")" : "") + "</span></h4>" +
+        (p.tier ? p.tier + " (" + p.strong + " strong) · " : "") + p.final.length + " picked, at least " + apStackK(p.final.length) + " · " + gr + " green" + (gr ? " (" + (gr <= 3 ? "all" : "at least 3") + ")" : "") + "</span></h4>" +
         (p.note ? '<div class="mut">' + esc(p.note) + "</div>" : "") +
         p.cands.map(function (id) { var on = p.final.indexOf(id) >= 0;
           return '<label class="appl' + (on ? " on" : "") + '"><input type="checkbox" data-id="' + esc(id) + '"' + (on ? " checked" : "") + "><span>" + nm(id) + '<span class="why">' + esc(p.why[id] || "") + (p.proposed.indexOf(id) >= 0 ? " · proposed" : "") + "</span></span></label>"; }).join("") + "</div>";
@@ -5884,13 +5891,14 @@ $("apReview").addEventListener("click", function () { apReviewBuild(); $("apStat
 function apSlateGreens() { var m = checksMap(); return rows.filter(function (r) { return usable(r) && m[r.id] && m[r.id].level === "g"; }).map(function (r) { return r.id; }); }
 function apBlues() { var ag = (BLEND && BLEND.agree) || {}; return rows.filter(function (r) { return usable(r) && ag[r.id]; }).map(function (r) { return r.id; }); }
 function apGreensN(n) { return n <= 3 ? n : 3; }        // a game's greens: 3 or fewer, all of them; more, at least 3
+function apStackK(n) { return n <= 3 ? Math.min(2, n) : 3; }   // a game's stack: 3 or fewer ticked, at least 2; more, at least 3
 function apPlan(o, picks) {
   var st = [];
   if (o.st.scan) st.push({ kind: "scan", tag: "", label: "Scan + scan floors" });
   if (o.st.base && o.base > 0) st.push({ kind: "base", tag: "AP base", n: o.base, label: "Base" });
   if (o.st.games) apGames().forEach(function (g) {
     var p = picks[g] || { final: [] };
-    if (o.stack > 0) st.push({ kind: "stack", game: g, tag: "AP game:" + g + " stack", n: o.stack, ids: p.final.slice(), k: Math.min(3, p.final.length), label: g + " stack" });
+    if (o.stack > 0) st.push({ kind: "stack", game: g, tag: "AP game:" + g + " stack", n: o.stack, ids: p.final.slice(), k: apStackK(p.final.length), label: g + " stack" });
     if (o.greens > 0) { var gr = greensOf(g); st.push({ kind: "greens", game: g, tag: "AP game:" + g + " greens", n: o.greens, ids: gr, k: apGreensN(gr.length), label: g + " greens" }); }
   });
   if (o.st.sg && o.sg > 0) { var sg = apSlateGreens(); [3, 4, 5].forEach(function (k) { st.push({ kind: "sg", tag: "AP slate greens " + k, n: o.sg, ids: sg, k: k, label: "Slate greens " + k }); }); }
@@ -5996,7 +6004,7 @@ async function apExec(p, sink, opt) {
 $("apRun").addEventListener("click", function () {
   if (apRun.on || !slate) return;
   var o = apKeep(); if (!AP_PICKS) apReviewBuild();
-  var picks = {}; Object.keys(AP_PICKS).forEach(function (g) { var x = AP_PICKS[g]; picks[g] = { proposed: x.proposed.slice(), final: x.final.slice(), why: Object.assign({}, x.why) }; });
+  var picks = {}; Object.keys(AP_PICKS).forEach(function (g) { var x = AP_PICKS[g]; picks[g] = { proposed: x.proposed.slice(), proposed_prev: (x.proposed_prev || []).slice(), tier: x.tier || "", strong: x.strong, n20: x.n20, final: x.final.slice(), why: Object.assign({}, x.why) }; });
   var p = { at: new Date().toISOString(), sizes: o, picks: picks, steps: apPlan(o, AP_PICKS), done: 0, counts: [], status: "running" };
   apPlanSave(p); apLogPaint(p);
   apExec(p, apLive).catch(function (e) { $("apStatus").innerHTML = '<span class="bad">' + esc(e.message) + "</span>"; });
