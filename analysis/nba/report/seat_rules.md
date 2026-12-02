@@ -2,6 +2,8 @@
 
 Our teams in 6-drafter pods. Seats are ESTIMATED (the snake slot that best fits each pod's at-pick ADPs; Underdog publishes none). The board: the AM lock for a team drafted 3h+ before lock, else the PM lock; players who didn't play left out of "available". A reach: 6+ picks before his ADP. From scripts/nba_seat_rules.py.
 
+Operator adoption (2026-12-02): from 2026-12-02 the log counts only HAND reaches; a pick that follows the board's built order ((f) in the PM, pm_built / am_built) is exempt from the reach rule. The PREVIOUS baseline is unchanged.
+
 | rule | PREVIOUS (before 2026-12-02) | forward |
 |---|---|---|
 | seats 1-3: round 1 = the board's best | 77% (28 nights) | – |

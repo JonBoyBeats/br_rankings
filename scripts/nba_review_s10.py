@@ -71,7 +71,8 @@ def night_players(date):
     for p in glob.glob(os.path.join(ROOT, "analysis", "nba", "daily", date + "_*_main.csv")):
         for r in csv.DictReader(open(p)):
             out[r["player_id"]] = {"team": r["team"], "opp": r.get("opp") or "", "fp": f(r.get("actual")), "etr": f(r.get("etr_last")),
-                                   "am_rank": f(r.get("am_rank")), "pm_rank": f(r.get("pm_rank")), "min": f(r.get("min"))}
+                                   "am_rank": f(r.get("am_rank")), "pm_rank": f(r.get("pm_rank")), "min": f(r.get("min")),
+                                   "am_built": f(r.get("am_built")), "pm_built": f(r.get("pm_built"))}
     return out
 
 

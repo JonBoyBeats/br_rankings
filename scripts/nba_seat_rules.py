@@ -62,14 +62,20 @@ def slate(mirror, date):
                 seat, plan = st6[i]
                 tm = T.draft_time(t, tables)
                 col = "am_rank" if tm is not None and (sl["lock"] - tm).total_seconds() >= 3 * 3600 else "pm_rank"
-                best, taken = {}, set()
+                bcol = col.replace("_rank", "_built")
+                best, onbuild, taken = {}, {}, set()
                 for _, j, r in seq:
                     pid = st6[j][1][r - 1][0]
                     if j == i:
                         avail = [(info[p][col], p) for p in info if p not in taken and info[p][col] is not None and (info[p]["min"] or 0) > 0]
                         best[r] = (min(avail)[1] == pid) if avail else None
+                        built = [(info[p][bcol], p) for p in info if p not in taken and info[p][bcol] is not None and (info[p]["min"] or 0) > 0]
+                        onbuild[r] = bool(built) and min(built)[1] == pid
                     taken.add(pid)
-                reach = {r: (a - snake(r, seat, 6)) >= 6 for r, (_, a) in enumerate(plan, 1) if a is not None}
+                # operator adoption 2026-12-02: from START only hand reaches count; a pick that follows the board's built
+                # order ((f) in the PM) is exempt from the reach rule. PREVIOUS stays as it was measured.
+                hand = lambda r: date < START or not onbuild.get(r)
+                reach = {r: (a - snake(r, seat, 6)) >= 6 and hand(r) for r, (_, a) in enumerate(plan, 1) if a is not None}
                 early = seat <= 3
                 rules = {"r1_best_early": best.get(1) if early else None,
                          "no_reach_early": (not any(reach.values())) if early else None,
@@ -109,6 +115,8 @@ def main(mirror_path):
          "Our teams in 6-drafter pods. Seats are ESTIMATED (the snake slot that best fits each pod's at-pick ADPs; Underdog publishes none). "
          "The board: the AM lock for a team drafted 3h+ before lock, else the PM lock; players who didn't play left out of \"available\". "
          "A reach: 6+ picks before his ADP. From scripts/nba_seat_rules.py.", "",
+         "Operator adoption (2026-12-02): from %s the log counts only HAND reaches; a pick that follows the board's built "
+         "order ((f) in the PM, pm_built / am_built) is exempt from the reach rule. The PREVIOUS baseline is unchanged." % START, "",
          "| rule | PREVIOUS (before %s) | forward |" % START, "|---|---|---|"]
     for k, nm in (("r1_best_early", "seats 1-3: round 1 = the board's best"), ("no_reach_early", "seats 1-3: no reach in any round"),
                   ("no_reach14_late", "seats 4-6: no reach in rounds 1-4"), ("turn_best", "all seats: rounds 2 and 3 = the board's best"),
