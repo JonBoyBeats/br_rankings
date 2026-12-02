@@ -120,6 +120,7 @@
     .name { font-size: 13px; }
     .fp { font-size: 14px; }
   }
+.uncal { display: inline-block; margin: 6px 2px 0; padding: 1px 8px; border: 1px solid #e0a43a; border-radius: 999px; color: #e0a43a; font-weight: 600; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -1101,6 +1102,17 @@ function detailHtml(r) {
 function spreadK(f) { return f <= 0.25 ? 3.0 : f >= 0.5 ? 2.0 : 3.0 - 4 * (f - 0.25); }
 var SIMS = 1000;
 
+/* Pre-tip without ETR (review 2026-12-01, section 12, operator 2026-12-02): before any game has started, on the morning
+   file's usuals, the sim's top-1% chances ran about twice the real rate (ratio 0.51 over 31 nights), so on NBA-UD they're
+   shown halved and flagged until ETR's file is loaded on the board. With ETR loaded, or once a game tips, unchanged.
+   (K 1.6 at the half is a shadow only: scripts/nba_live_calibration.py logs it beside K 2.0 every night.) */
+var PRETIP_NO_ETR = 0.5;
+function preTipFactor(sport, etrLoaded, rows) {
+  if (sport !== "nba" || etrLoaded) return 1;
+  for (var i = 0; i < rows.length; i++) if (rows[i] && played(rows[i].g) > 0) return 1;
+  return PRETIP_NO_ETR;
+}
+
 function normal() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 /** A lineup's total from its players' points: Underdog adds all six; DraftKings Battle Royale is best ball, all seven
@@ -1202,7 +1214,12 @@ function renderLineups(fld, rowsByApp) {
   fld.users.forEach(function (u, i) { if (u === me) mineIdx.push(i); });
   if (!ME) { host.innerHTML = '<div class="empty">Put your ' + (state.slate.dkbr ? "DraftKings" : "Underdog") + ' username in the Username box (Hide shows the controls).</div>'; return; }
   if (!mineIdx.length) { host.innerHTML = '<div class="empty">None of the ' + fld.entries.toLocaleString() + " lineups in " + fld.title + " is under " + ME + ".</div>"; return; }
-  var r = fieldSim(fld, rowsByApp), expTop = r.mine.reduce(function (a, x) { return a + x.top1; }, 0);
+  var r = fieldSim(fld, rowsByApp), H = preTipFactor(sportKey(state.slate), !!state.projFrom, Object.keys(rowsByApp).map(function (a) { return rowsByApp[a]; }));
+  if (H !== 1) {                         // shown halved, never stored: the cached sim keeps its own numbers
+    var half = function (x) { return Object.assign({}, x, { top1: x.top1 * H }); };
+    r = Object.assign({}, r, { mine: r.mine.map(half), top: r.top.map(half) });
+  }
+  var expTop = r.mine.reduce(function (a, x) { return a + x.top1; }, 0);
   var gold = r.mine.filter(function (x) { return x.top10 >= TOP10_GOLD; }).length;
   host.insertAdjacentHTML("beforeend", '<div class="lsum">' + fld.title + ": <b>" + r.mine.length + "</b> of " + ME + "'s lineups in " + r.nt.toLocaleString() +
     ". Projected top-1% line <b>" + r.line.toFixed(1) + "</b>. Expected top-1% finishes <b>" + expTop.toFixed(1) + "</b> (" +
@@ -1215,6 +1232,7 @@ function renderLineups(fld, rowsByApp) {
       "</b> <span>(" + sign(r.won.lo - cost) + " to " + sign(r.won.hi - cost) + ") · winnings $" + Math.round(r.won.mean).toLocaleString() +
       " on " + r.mine.length + " \u00d7 $" + FEE + "</span></div>");
   }
+  if (H !== 1) host.insertAdjacentHTML("afterbegin", '<div class="uncal" title="Before the tip on the morning numbers the sim\'s top-1% chances have run about twice the real rate (31 nights, ratio 0.51), so they\'re shown halved. Upload today\'s ETR file on the board for calibrated chances.">Uncalibrated: load ETR. Pre-tip top-1% chances shown halved.</div>');
   var lead = r.top[0], mineBest = r.mine.reduce(function (a, x) { return Math.max(a, x.proj); }, 0);
   if (lead) host.querySelector(".lsum").insertAdjacentHTML("beforeend", " Your best projected final is <b>" + (lead.proj - mineBest).toFixed(1) + "</b> behind the field's best.");
   function row(m, user) {
@@ -1222,7 +1240,7 @@ function renderLineups(fld, rowsByApp) {
     var c = chanceColor(m.top1), ch = document.createElement("span");
     ch.className = "ch"; ch.style.background = c.bg; ch.style.color = c.ink;
     ch.textContent = m.top1 >= 0.995 ? "99+" : m.top1 > 0 && m.top1 < 0.01 ? "<1" : String(Math.round(m.top1 * 100));
-    ch.title = Math.round(m.top1 * 100) + "% of " + SIMS + " runs of the rest of the night in the top 1%; top 10 in " +
+    ch.title = Math.round(m.top1 * 100) + "% of " + SIMS + " runs of the rest of the night in the top 1%" + (H !== 1 ? " (halved: pre-tip, no ETR)" : "") + "; top 10 in " +
                (100 * m.top10).toFixed(1) + "%" + (m.win ? "; won " + (100 * m.win).toFixed(1) + "%" : "") +
                (fld.payout ? "; expected winnings $" + m.ev.toFixed(2) : "");
     var cw = document.createElement("span"); cw.className = "chw";

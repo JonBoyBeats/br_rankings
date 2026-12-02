@@ -169,6 +169,25 @@ def build_rows():
                           ("Risers (hourly contest counts)", "DROPPED: never measured; the T2 time-of-day test answered it (NOISE)"),
                           ("Ownership (less-drafted) tiebreak", "not settled on its rule; stays retired with the 11-18 rules")):
         add(what, "CLOSED", "2026-11-05", "window 11-05 to 12-02", verdict, "closed by the operator 2026-12-02", "forward_tests.json (scripts/nba_forward.py)")
+    # ---- live sim (section 12; prereg_s12_live.md)
+    lc = os.path.join(ROOT, "analysis", "nba", "contests", "live_calibration.json")
+    ln = json.load(open(lc)).get("nights", {}) if os.path.exists(lc) else {}
+    fwd_n = {d: r for d, r in ln.items() if d >= "2026-12-02"}
+    pre = [r["morning"]["3|0"] for r in fwd_n.values() if "3|0" in r.get("morning", {})]
+    b = [x for r in pre for x in r["bands"][2:]]                  # lineups the sim put at 2%+ (raw)
+    nl, pp, ya = sum(x[0] for x in b), sum(x[1] for x in b), sum(x[2] for x in b)
+    add("Live sim: pre-tip chances shown halved, flagged 'Uncalibrated: load ETR' (NBA-UD, no ETR loaded)", "ADOPTED-monitoring", "2026-12-02",
+        "%d" % len(pre), "actual / halved predicted, lineups at 2%%+: %s (PREVIOUS 0.51 unhalved, 31 nights)" % (
+            "%.2f on %d lineups" % (ya / (0.5 * pp), nl) if pp else "no nights yet"),
+        "logged only; flag when outside 0.7-1.3 on 300+ lineups", "live_calibration.json (morning|3|0); " + REV + "prereg_s12_live.md")
+    dd = [(r["etr"]["2|0.5"]["ll"] - r["etr"]["1.6|0.5"]["ll"]) / r["etr"]["2|0.5"]["n"] for d, r in sorted(fwd_n.items())
+          if "2|0.5" in r.get("etr", {}) and "1.6|0.5" in r.get("etr", {})]
+    add("Live sim: K 1.6 at the half with ETR loaded (shadow beside the live K 2.0)", "SHADOW", "2026-12-02", "%d of 14" % len(dd),
+        "log loss K 2.0 − K 1.6 per lineup: %s (PREVIOUS +0.0003 ± 0.0003, 19 of 31)" % (
+            "%+.4f ± %.4f, K 1.6 better on %d of %d" % (st.mean(dd), se(dd), sum(x > 0 for x in dd), len(dd)) if len(dd) > 1 else
+            ("%+.4f, 1 night" % dd[0] if dd else "no nights yet")),
+        "decide at 14 nights: adopt K 1.6 if mean − 2 SE > 0, else keep K 2.0 (to the operator either way)",
+        "live_calibration.json (etr|1.6|0.5 vs etr|2|0.5); " + REV + "prereg_s12_live.md")
     add("Least-drafted share (ours 38% vs field 25%)", "PARKED", "2026-12-01", "logged nightly", "no rule (follow-up 3: top-1% and payout NOISE)",
         "revisit at the end of the review, or sooner if our least-drafted payout gap turns −2 SE", "lineup_traits.md; review §follow-ups")
     add("ETR 'market wrong' study: when ETR and closing ADP disagree, which one predicts the top-1% better, and does the gap pick out spots where we should follow the market?",
@@ -178,7 +197,7 @@ def build_rows():
 
 # review dates (the pre-registered decision points) and stop rules, by the start of a row's title
 REVIEW = [("PM default (f)", "2026-12-16"), ("Takes off (f)", None), ("Draft windows", "2026-12-12"), ("H5 ", "2026-12-15"),
-          ("H3 ", "2026-12-16"), ("Boom peer bump", "2026-12-16"), ("AM: the Tiers button", "2026-12-16"), ("ETR 'market wrong'", "2027-01-02")]
+          ("H3 ", "2026-12-16"), ("Boom peer bump", "2026-12-16"), ("AM: the Tiers button", "2026-12-16"), ("ETR 'market wrong'", "2027-01-02"), ("Live sim: K 1.6", "2026-12-16")]
 
 
 def arms(rows):
