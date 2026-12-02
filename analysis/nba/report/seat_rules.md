@@ -6,11 +6,11 @@ Operator adoption (2026-12-02): from 2026-12-02 the log counts only HAND reaches
 
 | rule | PREVIOUS (before 2026-12-02) | forward |
 |---|---|---|
-| seats 1-3: round 1 = the board's best | 77% (28 nights) | – |
-| seats 1-3: no reach in any round | 80% (28 nights) | – |
-| seats 4-6: no reach in rounds 1-4 | 79% (28 nights) | – |
-| all seats: rounds 2 and 3 = the board's best | 48% (28 nights) | – |
-| a team keeping every rule for its seat | 43% (28 nights) | – |
+| seats 1-3: round 1 = the board's best | 77% (29 nights) | – |
+| seats 1-3: no reach in any round | 80% (29 nights) | – |
+| seats 4-6: no reach in rounds 1-4 | 78% (29 nights) | – |
+| all seats: rounds 2 and 3 = the board's best | 48% (29 nights) | – |
+| a team keeping every rule for its seat | 42% (29 nights) | – |
 
 ## By night
 
@@ -44,3 +44,4 @@ Operator adoption (2026-12-02): from 2026-12-02 the log counts only HAND reaches
 | 2026-11-22 (PREVIOUS) | 20 (9 / 11) | 89% | 100% | 100% | 70% | 65% | 0.0% / 0.0% |
 | 2026-11-23 (PREVIOUS) | 62 (31 / 31) | 81% | 100% | 90% | 69% | 66% | 0.0% / 0.0% |
 | 2026-11-30 (PREVIOUS) | 20 (11 / 9) | 55% | 91% | 100% | 70% | 65% | 0.0% / 0.0% |
+| 2026-12-01 (PREVIOUS) | 9 (7 / 2) | 71% | 100% | 50% | 33% | 22% | 0.0% / 0.0% |

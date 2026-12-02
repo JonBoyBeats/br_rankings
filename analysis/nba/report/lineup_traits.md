@@ -6,15 +6,15 @@ Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entr
 
 | trait | ours | field | Top 1% | slates ours above field | slates | our lineups with it |
 |---|---|---|---|---|---|---|
-| ETR's final top quartile | 36.7% | 24.9% | 46.2% | 26 | 33 | 869 of 2337 |
-| CLV top quartile | 20.8% | 25.1% | 35.9% | 11 | 34 | 551 of 2341 |
-| CLV bottom quartile | 23.3% | 27.4% | 19.5% | 11 | 34 | 563 of 2341 |
-| least-drafted six | 37.5% | 25.4% | 22.0% | 22 | 34 | 886 of 2341 |
-| unique 3-man core | 1.8% | 3.6% | 2.1% | 5 | 34 | 35 of 2341 |
-| 3+ team stack | 10.2% | 10.5% | 10.3% | 11 | 34 | 175 of 2341 |
-| no center (avoid) | 26.8% | 24.2% | 18.9% | 17 | 34 | 610 of 2341 |
-| 2+ team stack, no bring-back (avoid) | 35.3% | 33.4% | 29.7% | 20 | 34 | 801 of 2341 |
-| R1 pick's opponent in rounds 5-6 (avoid) | 18.8% | 18.8% | 15.3% | 14 | 34 | 396 of 2341 |
+| ETR's final top quartile | 37.9% | 24.9% | 46.3% | 27 | 34 | 876 of 2346 |
+| CLV top quartile | 21.1% | 25.1% | 35.7% | 12 | 35 | 554 of 2350 |
+| CLV bottom quartile | 22.7% | 27.3% | 19.6% | 11 | 35 | 563 of 2350 |
+| least-drafted six | 36.7% | 25.4% | 22.8% | 22 | 35 | 887 of 2350 |
+| unique 3-man core | 1.7% | 3.6% | 2.1% | 5 | 35 | 35 of 2350 |
+| 3+ team stack | 9.9% | 10.2% | 10.0% | 11 | 35 | 175 of 2350 |
+| no center (avoid) | 28.0% | 24.1% | 19.2% | 18 | 35 | 616 of 2350 |
+| 2+ team stack, no bring-back (avoid) | 35.0% | 33.6% | 29.9% | 20 | 35 | 803 of 2350 |
+| R1 pick's opponent in rounds 5-6 (avoid) | 18.6% | 18.7% | 15.6% | 14 | 35 | 397 of 2350 |
 
 ## By slate (ours / field / Top 1%)
 
@@ -60,3 +60,4 @@ Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entr
 | 2026-11-28 | 0 | – | – | – | – | – | – | – | – | – |
 | 2026-11-29 | 0 | – | – | – | – | – | – | – | – | – |
 | 2026-11-30 | 20 | 15 / 24 / 37 | 0 / 25 / 53 | 100 / 25 / 14 | 40 / 25 / 30 | 0 / 6 / 3 | 5 / 5 / 1 | 10 / 13 / 10 | 50 / 42 / 41 | 20 / 12 / 13 |
+| 2026-12-01 | 9 | 78 / 25 / 52 | 33 / 25 / 31 | 0 / 25 / 21 | 11 / 25 / 51 | 0 / 3 / 2 | 0 / 2 / 2 | 67 / 21 / 29 | 22 / 40 / 36 | 11 / 16 / 29 |
