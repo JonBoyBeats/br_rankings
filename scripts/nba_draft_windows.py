@@ -17,6 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 REP = os.path.join(ROOT, "analysis", "nba", "report")
 DAILY = os.path.join(ROOT, "analysis", "nba", "daily")
 START = "2026-12-01"
+F_FROM = "2026-12-02"     # the PM default (f) from this slate: takes against its built order
 TARGET = {"early": 0.45, "mid": 0.15, "late": 0.40}
 COLS = ["date", "window", "who", "teams", "top1", "fin", "payout", "clv_q4", "clv_t12", "clv_t36", "clv_t60", "clv_all"]
 MIX = ["date", "ours", "early", "mid", "late", "off_target", "count_note", "mid_refreshed", "mid_stale", "mid_cant_tell",
@@ -35,6 +36,9 @@ def pm_etr(slates):
         rows = x["rows"]
         e = lambda r: r["etr_pm"] if r.get("etr_pm") is not None else r["etr_last"]
         p = [r for r in R.pool(rows, R.PM) if r["pm_rank"] is not None and e(r) is not None]
+        # from 2026-12-02 (the PM default (f), prereg_pm_etr.md): the reference is (f)'s built order (pm_built); before it,
+        # ETR rounded with ADP inside a whole number. Either way a pair counts only across whole numbers or a tier line.
+        built = x["date"] >= F_FROM and any(r.get("pm_built") is not None for r in p)
         agree = untag = tag = 0
         for i in range(len(p)):
             for j in range(i + 1, len(p)):
@@ -42,9 +46,14 @@ def pm_etr(slates):
                 if not R.is_decision(a, b, R.PM):
                     continue
                 ra, rb = int(e(a) + 0.5), int(e(b) + 0.5)
-                if ra != rb:
+                cross_tier = a.get("pm_tier") is not None and b.get("pm_tier") is not None and a["pm_tier"] != b["pm_tier"]
+                if built:
+                    if a.get("pm_built") is None or b.get("pm_built") is None or (ra == rb and not cross_tier):
+                        continue
+                    ok = (a["pm_rank"] < b["pm_rank"]) == (a["pm_built"] < b["pm_built"])
+                elif ra != rb:
                     ok = (a["pm_rank"] < b["pm_rank"]) == (ra > rb)
-                elif a.get("pm_tier") is not None and b.get("pm_tier") is not None and a["pm_tier"] != b["pm_tier"]:
+                elif cross_tier:
                     ok = (a["pm_rank"] < b["pm_rank"]) == (a["adp_close"] < b["adp_close"])
                 else:
                     continue

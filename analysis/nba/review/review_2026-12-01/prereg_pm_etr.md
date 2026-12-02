@@ -100,3 +100,32 @@ test still runs (r), as approved. (f) is graded beside it every night in the pod
   - (v) − (f): −1.10 top-1% points (−2.00 to −0.27).
 - **The board stays on (r) until he chooses with the correct labels:** (f) as built, (v), or (r). The adoption
   amendment is held until then.
+
+## Operator adoption of (f) (2026-12-02; the forward test becomes monitoring)
+
+**Decision:** relayed in his words, "Sounds great. Let's proceed with F, and we'll make that the default button starting
+tomorrow". He wrote "dot", which the coordinator read as "that".
+
+- **(f) exactly as built** in the pod replay is the PM default from the 2026-12-02 slate.
+  - It's `scripts/nba_tier_history.build`, base "etr", under the 11-13 ruleset: ETR's ladder tiers moved one tier toward
+    ADP's at 2+ apart; VALUE / rest / PRICEY; the 11-13 PM order rules inside; the T4 PRICEY drop; the Q rules; T5's
+    drafted% line and 20-minute floor.
+  - **On the board:** PM = ETR builds it with the board's own 11-13 code (`nbaBuildLaddersNew`, `NBA_PM_BASE` "etr"), via
+    `nbaBuildPmF`. It reproduced the Python build's order and cut exactly on 6 past slates (11-05, 11-09, 11-13, 11-18,
+    11-24, 11-30; two of them 4-drafter). brrSelfTest checks 11-30 on every run.
+  - ETR rounded and ETR straight stay under More.
+- **Reason:** it was chosen after comparing the variants on 35 PM nights. (f) beat ETR straight on top 1% by +0.75
+  points (+0.20 to +1.36), and beat ETR rounded by +0.81 (+0.27 to +1.42).
+  - (v), the "ADP tiers with rounded ETR inside" reading, came out 1.10 below (f) (−2.00 to −0.27).
+  - Full table: pm_etr_variants_output.txt.
+- **The 2026-12-01 slate** ran under (r) and counts as (r).
+- **Monitoring, not a test:** 14 PM nights from 2026-12-02, in the pod replay.
+  - (f) against (r), (e) and his old list (a), in top-1% and top-10% points with 80% ranges, by band.
+  - **Stop-check:** if (f) − (r) on top 1% over those nights has its 80% range wholly below 0, the review flags it and
+    puts the switch back to the operator.
+- **Takes (from 2026-12-02):**
+  - moves off (f)'s built order (`pm_built`, the build the button saves), across different rounded-ETR values or across
+    a tier line;
+  - reordering inside one whole number in one tier is never a take;
+  - takes involving a player tagged at lock count as tagged reads, as before.
+  - Tracked nightly in analysis/nba/report/draft_windows.md.

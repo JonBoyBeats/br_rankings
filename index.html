@@ -844,8 +844,8 @@
           <button type="button" id="buildTiers" class="nba-more" title="Order everyone by Proj, best first">Order by Proj</button>
           <button type="button" id="tiersBtn" aria-pressed="false" title="Build the tiers from scratch: an ADP ladder and a projection ladder, lines at their biggest gaps, combined into five tiers with VALUE and PRICEY flags. Moves after it are logged as takes">Tiers</button>
           <button type="button" id="rulesCmpBtn" class="nba-more" title="Today's slate under the old button and the new rules, side by side. Changes nothing on your board">Old vs new</button>
-          <button type="button" id="etrOrderBtn" class="nba-data" title="The afternoon forward test (2026-12-01): everyone by ETR's latest file rounded to whole points, ADP order inside each whole number (or straight decimals, chosen in More); tiers at ETR's ladder break and ranks 15/22/30; the rest by ADP below. Saved as the build, so a move across whole numbers or a tier line after it is logged as a take">PM = ETR</button>
-          <select id="etrOrderMode" class="nba-data nba-more" title="PM = ETR: rounded to whole points with ADP inside ties (the default), or ETR's straight decimals"><option value="round">ETR rounded</option><option value="straight">ETR straight</option></select>
+          <button type="button" id="etrOrderBtn" class="nba-data" title="The PM default from 2026-12-02, (f): ETR's tiers moved one toward ADP's at 2+ apart, VALUE / rest / PRICEY, ETR (rounded, ADP ties) inside, the T4 PRICEY drop, the Q rules, T5's drafted% line and 20-minute floor. ETR rounded or straight are in More. Saved as the build, so a move across whole numbers or a tier line after it is logged as a take">PM = ETR</button>
+          <select id="etrOrderMode" class="nba-data nba-more" title="PM = ETR: (f) ETR's tiers moved one toward ADP's (the default from 2026-12-02), ETR rounded to whole points with ADP inside ties, or ETR's straight decimals"><option value="f">ETR tiers (f)</option><option value="round">ETR rounded</option><option value="straight">ETR straight</option></select>
           <button type="button" id="swapBtn" class="nba-data" title="After your last draft and ETR's final: T1-T4 as at your PM lock, everyone else by the latest projection, the top 16 as T5 and the line under them. Then press the green Swap lock">Swaps</button>
           <select id="tiersSrc" class="nba-data nba-more" title="The projection ladder's source: Auto is our Proj until ETR's file is in, then ETR"><option value="auto">Auto</option><option value="ours">Ours</option><option value="etr">ETR</option></select>
           <button type="button" id="copyMain" hidden title="Rank this slate's players exactly as your main slate ranks them, then fill in the rest">Copy main ranks</button>
@@ -4481,18 +4481,35 @@ function nbaEtrOrder(players, vals, pod, mode) {
   return { order: ranked.concat(rest).map(function (p) { return p.player_id; }), ranked: ranked.length,
            starts: [t1 + 1, b[0] + 1, b[1] + 1, b[2] + 1] };
 }
-var NBA_ETR_MODE = "brr:nba:etrmode";      // PM = ETR: "round" (default) or "straight"
+var NBA_ETR_MODE = "brr:nba:etrmode2";     // PM = ETR: "f" (default from 2026-12-02), "round" or "straight"
+/** (f), the operator's PM default from 2026-12-02 (prereg_pm_etr.md): the 11-13 button on ETR's ladder (nbaBuildLaddersNew with
+    NBA_PM_BASE "etr"): ETR's tiers moved one toward ADP's at 2+ apart, VALUE / rest / PRICEY, the PM order rules, the T4 PRICEY
+    drop, the Q rules, the T5 drafted% line and minutes floor. The same build as the pod replay's (f) (scripts/nba_tier_history.py
+    base "etr"), checked against it in brrSelfTest. */
+function nbaBuildPmF() {
+  var was = NBA_RULESET, src = nbaTierSource;
+  NBA_RULESET = "new";
+  nbaTierSource = function () { return { src: "etr", window: "pm", vals: state.proj }; };
+  try { var b = nbaBuildLaddersNew(); b.rule = "pm-etr-f"; return b; }
+  finally { NBA_RULESET = was; nbaTierSource = src; }
+}
 function pressEtrOrder() {
   var s = state.slate, label = s.label;
   if (!state.nbaEtrToday) { setStatus("No ETR file for today on the board yet: upload ETR's latest, then press PM = ETR.", "warn"); return; }
   var prev = load(K.tierBuild(label), null);
   if (prev && prev.moves && prev.moves.length && !window.confirm("Reorder by ETR's file? Your " + prev.moves.length +
       " hand move" + (prev.moves.length === 1 ? "" : "s") + " since the last build stay logged with it.")) return;
-  var mode = load(NBA_ETR_MODE, "round") === "straight" ? "straight" : "round";
-  var pod = nbaPodSize(s) === 4 ? 4 : 6, e = nbaEtrOrder(s.players, state.proj, pod, mode), b = nbaBuildLadders(), seen = {};
+  var mode = load(NBA_ETR_MODE, "f"), seen = {}, pod = nbaPodSize(s) === 4 ? 4 : 6, b, e;
+  if (mode !== "round" && mode !== "straight") mode = "f";
+  if (mode === "f") {
+    b = nbaBuildPmF();
+    e = { order: b.order, ranked: b.cut };
+  } else {
+    e = nbaEtrOrder(s.players, state.proj, pod, mode); b = nbaBuildLadders();
+    b.order = e.order; b.starts = e.starts; b.source = "etr"; b.window = "pm"; b.rule = "pm-etr-" + mode; b.moves = [];
+    b.cut = Math.min(state.cut != null ? state.cut : NBA_DEFAULT_RANKED, e.ranked);
+  }
   e.order.forEach(function (pid) { seen[pid] = 1; });
-  b.order = e.order; b.starts = e.starts; b.source = "etr"; b.window = "pm"; b.rule = "pm-etr-" + mode; b.moves = [];
-  b.cut = Math.min(state.cut != null ? state.cut : NBA_DEFAULT_RANKED, e.ranked);
   if (prev) b.prior = { at: prev.at, window: prev.window, moves: prev.moves || [] };
   state.order = e.order.concat(state.order.filter(function (pid) { return !seen[pid]; }));
   state.cut = b.cut;
@@ -4502,8 +4519,8 @@ function pressEtrOrder() {
   save(K.tiers(label), { on: true, starts: b.starts.slice() });
   if (state.view !== "order") { state.view = "order"; $("view").value = "order"; syncSortHeads(); }
   render();
-  setStatus("PM = ETR (" + (mode === "straight" ? "straight decimals" : "rounded to whole points, ADP inside ties") + "): " + e.ranked +
-    " players in ETR's order, the top " + state.cut + " ranked; tier lines at " + b.starts.join(", ") +
+  setStatus("PM = ETR (" + (mode === "f" ? "(f): ETR's tiers moved one toward ADP's" : mode === "straight" ? "straight decimals" : "rounded to whole points, ADP inside ties") + "): " + e.ranked +
+    " players in this order, the top " + state.cut + " ranked; tier lines at " + b.starts.join(", ") +
     ". Move a player only for late news or a tag ETR's file hasn't caught (moves inside one whole number don't count). Then Lock PM and Export.");
 }
 
@@ -4848,9 +4865,11 @@ function tierTag(t, tiers) {
 function tierNote(t) {
   var note = document.createElement("span");
   note.className = "tiernote" + (t === 1 ? " t1" : "");
-  note.textContent = SPORT_MODE !== "nba" ? "" : NBA_RULESET === "v3" ? NBA_TIER_NOTES_V3[t - 1] || "" :
-    NBA_RULESET === "new" && t === NBA_TIERS && state.slate && nbaPodSize(state.slate) === 4
-    ? NBA_T5_NOTE_4 : (NBA_RULESET === "new" ? NBA_TIER_NOTES_NEW : NBA_TIER_NOTES)[t - 1] || "";
+  var bd = SPORT_MODE === "nba" && state.slate ? load(K.tierBuild(state.slate.label), null) : null;
+  var rs = bd && bd.rule === "pm-etr-f" ? "new" : NBA_RULESET;          // PM = ETR (f) on the board: its rules' notes
+  note.textContent = SPORT_MODE !== "nba" ? "" : rs === "v3" ? NBA_TIER_NOTES_V3[t - 1] || "" :
+    rs === "new" && t === NBA_TIERS && state.slate && nbaPodSize(state.slate) === 4
+    ? NBA_T5_NOTE_4 : (rs === "new" ? NBA_TIER_NOTES_NEW : NBA_TIER_NOTES)[t - 1] || "";
   note.style.borderColor = NBA_TIER_COLORS[t - 1];
   return note;
 }
@@ -7562,7 +7581,7 @@ $("lockPm").addEventListener("click", function () { lockBoard("pm"); });
 $("lockSwap").addEventListener("click", function () { applySwapOrder(true); });
 $("tiersBtn").addEventListener("click", function () { pressTiers(); });
 $("etrOrderBtn").addEventListener("click", function () { pressEtrOrder(); });
-$("etrOrderMode").value = load(NBA_ETR_MODE, "round") === "straight" ? "straight" : "round";
+$("etrOrderMode").value = ["f", "round", "straight"].indexOf(load(NBA_ETR_MODE, "f")) >= 0 ? load(NBA_ETR_MODE, "f") : "f";
 $("etrOrderMode").addEventListener("change", function (e) { save(NBA_ETR_MODE, e.target.value); });
 $("rulesCmpBtn").addEventListener("click", function () { renderRulesCompare(); });
 $("nflTiersBtn").addEventListener("click", function () { pressNflTiers(); });
@@ -7813,6 +7832,10 @@ var FIXTURE_FP_CFB =
   '"RANK","NAME","POS","TEAM","OPP","FPTS","PATT","PCMP","PYDS","PTD","PINT","RUATT","RUYDS","RUTD","TGT","REC","RECYDS","RECTD","FMB","SACK","SACKYDS"\n' +
   '"1","Giovanni Lopez","QB","Wake Forest Demon Deacons","California Golden Bears","27.4","33.2","22.3","289","2","0.4","10.8","38","0.8","","","","","0","0.7","-3.9"\n' +
   '"212","Cedric Baxter","RB","Kentucky Wildcats","Oklahoma Sooners","12.0","","","","","","14","60","0.6","2","1.5","10","0","0.1","",""\n';
+
+/* PM = ETR (f) fixture: the 2026-11-30 PM lock's inputs and scripts/nba_tier_history.build(base="etr")'s order (ids cut to 8
+   characters): [id, ADP at the PM lock, team, tag, ETR at the PM lock, the floor's minutes, drafted%, chance he plays]. */
+var FIXTURE_PM_F = {"date":"2026-11-30","pod":6,"players":[["1acc32d8",1.8,"LAL","",61.5,33.2,100.0,0.995],["54a70cec",2.5,"DEN","",59.9,32.9,100.0,0.995],["dc71a323",3.8,"OKC","",58.2,35.0,100.0,0.996],["280a5afc",4.9,"BOS","",57.0,35.8,100.0,0.995],["aa6e0b60",5.6,"DAL","",52.3,33.0,100.0,0.996],["b612acf0",6.7,"WAS","",48.8,30.6,100.0,0.961],["4d183b00",7.5,"HOU","",50.3,30.7,100.0,0.997],["e8cd9da6",9.8,"SAC","",46.8,32.7,100.0,0.989],["538deb89",10.5,"SAC","",49.6,39.4,100.0,0.989],["b863b59b",11.3,"SA","",49.8,36.6,100.0,0.997],["b56f125f",14.2,"BKN","",42.9,32.3,100.0,0.995],["b220d07d",14.6,"CHA","",44.2,34.1,100.0,0.996],["33847d7f",16.0,"HOU","",39.6,31.0,100.0,0.997],["f4a5e437",17.3,"LAL","",39.5,30.4,100.0,0.992],["56d72f51",18.2,"MIL","",41.0,30.2,100.0,0.942],["a3f4ae1e",19.0,"LAL","",42.0,29.3,100.0,0.995],["f6c11d2b",20.3,"DET","",44.6,32.3,100.0,0.996],["c311d754",21.3,"NO","",46.5,33.7,100.0,0.967],["6aca4dc0",20.2,"WAS","",39.6,34.3,100.0,0.995],["035ea519",21.3,"DAL","",42.1,29.8,100.0,0.971],["7671dd78",22.4,"NO","",44.9,36.2,99.9,0.994],["a15f3504",22.7,"HOU","",41.1,31.3,99.9,0.997],["794f5b4a",25.1,"CHA","",41.5,32.2,100.0,0.992],["ffb41f79",27.1,"BKN","",37.7,25.2,99.9,0.98],["4bc97202",28.7,"WAS","",39.1,29.4,99.9,0.996],["2357ef8a",30.8,"WAS","",39.4,32.6,99.8,0.996],["ecb83876",31.4,"OKC","",41.9,29.4,99.2,0.998],["4e362394",32.3,"DET","",41.4,37.7,96.5,0.994],["ee47b47b",31.9,"CHA","",37.4,26.9,97.9,0.983],["9d687651",32.4,"BKN","",40.6,31.9,94.4,0.994],["4b19c641",33.4,"MIL","",36.7,23.8,89.4,0.979],["23907bb6",33.9,"OKC","",40.2,31.2,85.4,0.997],["d81bde0d",35.2,"SA","",41.1,34.5,71.3,0.995],["35eb0d47",34.7,"CHA","",35.7,28.4,75.4,0.95],["71c33275",35.4,"NO","",35.1,23.6,54.7,0.981],["b34cb97e",35.6,"MIL","",31.4,24.0,39.6,0.993],["ba4fd9b8",35.6,"BOS","",39.4,33.2,37.3,0.995],["260d44ae",35.7,"NO","",38.7,34.5,26.6,0.992],["f120a4ab",35.8,"BOS","",36.9,26.8,16.9,0.995],["4e232109",35.8,"SA","",36.2,35.4,20.4,0.996],["ebef9cbb",35.9,"SAC","",32.6,33.6,10.7,0.976],["031f23d1",35.9,"MIL","",31.7,24.0,9.6,0.989],["55579bc3",36.0,"DET","Questionable",38.4,25.7,6.2,0.544],["64725f3d",36.0,"SA","",33.8,33.2,4.9,0.997],["eef3da66",35.9,"MIL","Questionable",31.4,25.3,7.2,0.412],["7abd07c8",36.0,"SAC","",33.8,34.4,4.1,0.991],["d2af4c28",36.0,"DAL","Probable",29.6,20.7,3.4,0.925],["8e8b48e2",36.0,"OKC","",31.0,30.8,1.9,0.998],["e4383b0e",36.0,"HOU","",34.7,29.5,2.4,0.997],["7814c41f",null,"MIL","",30.7,26.9,null,0.952],["8e9726e9",36.0,"BOS","",33.9,29.9,1.9,0.996],["0553dfc4",36.0,"OKC","",29.3,22.8,1.1,0.988],["47f4506a",36.0,"HOU","",33.1,29.3,1.0,0.997],["7fcb05f5",36.0,"CHA","",30.9,25.2,1.7,0.991],["4bc84c5d",36.0,"BKN","",26.4,24.2,0.8,0.981],["1b95d694",36.0,"BKN","",25.7,22.6,0.7,0.989],["84912f26",36.0,"HOU","",25.4,19.7,1.2,0.993],["6e937eea",36.0,"SA","",30.0,26.1,0.7,null],["ea1d7ab1",36.0,"DET","",28.1,23.5,0.4,0.978],["9edfb9d5",36.0,"DEN","",27.2,26.7,0.3,null],["cfd5197e",null,"NO","",30.0,25.2,null,0.939],["cc019af6",null,"DEN","",18.5,15.1,null,null],["3049edb3",36.0,"WAS","",29.2,20.8,1.9,0.993],["394e185c",36.0,"BKN","",29.8,27.1,1.3,0.975],["4ec23d89",36.0,"DAL","",31.1,26.4,0.8,0.994],["823d4a1d",36.0,"DET","",28.9,25.1,1.1,0.985],["9f91a77a",null,"BOS","",19.4,17.9,null,null],["6c788a40",36.0,"SA","",16.0,16.0,0.5,null],["89d805df",11.6,"DEN","Questionable",43.9,30.2,100.0,0.574],["0ba32eee",36.0,"DEN","Questionable",29.1,26.6,1.0,0.561],["b8220299",null,"DAL","",27.4,23.2,null,0.987],["0fab5b5c",36.0,"DEN","Questionable",28.0,24.2,0.9,0.53]],"order":["1acc32d8","54a70cec","dc71a323","280a5afc","aa6e0b60","4d183b00","b612acf0","538deb89","e8cd9da6","b863b59b","c311d754","7671dd78","f6c11d2b","b220d07d","89d805df","794f5b4a","ecb83876","4e362394","a3f4ae1e","035ea519","56d72f51","a15f3504","b56f125f","9d687651","d81bde0d","23907bb6","ba4fd9b8","4bc97202","2357ef8a","260d44ae","55579bc3","f120a4ab","33847d7f","6aca4dc0","f4a5e437","4e232109","e4383b0e","8e9726e9","64725f3d","7abd07c8","ffb41f79","ee47b47b","4b19c641","35eb0d47","71c33275","47f4506a","ebef9cbb","031f23d1","b34cb97e","eef3da66","4ec23d89","8e8b48e2","7fcb05f5","7814c41f","6e937eea","cfd5197e","394e185c","d2af4c28","0553dfc4","3049edb3","0ba32eee","823d4a1d","ea1d7ab1","0fab5b5c","b8220299","9edfb9d5","4bc84c5d","1b95d694","84912f26","9f91a77a","cc019af6","6c788a40"],"cut":40};
 
 function brrSelfTest() {
   var fails = [];
@@ -8480,6 +8503,28 @@ function brrSelfTest() {
   var pl2 = [{ player_id: "a", adp: 5 }, { player_id: "b", adp: 2 }, { player_id: "c", adp: 9 }], v2 = { a: 30.4, b: 29.6, c: 30.2 };
   ok("PM = ETR rounded (default): whole points first, ADP inside a whole number; straight keeps the decimals",
      nbaEtrOrder(pl2, v2, 6).order.join() === "b,a,c" && nbaEtrOrder(pl2, v2, 6, "straight").order.join() === "a,c,b");
+  (function () {   // PM = ETR (f) against the pod replay's build on a past slate (everything it reads, stubbed, then put back)
+    var F = FIXTURE_PM_F, by = {}, vals = {}, rows = {};
+    F.players.forEach(function (q) { by[q[0]] = q; if (q[4] != null) vals[q[0]] = q[4]; rows[q[0]] = { min: q[5], boom: null }; });
+    var sv = { slate: state.slate, cut: state.cut, proj: state.proj, sh: nbaShading, fc: nbaFieldCtx, dp: nbaDraftedPct, qs: nbaQSeen,
+               sf: nbaSitFor, ps: nbaPodSize, base: NBA_PM_BASE, rs: NBA_RULESET }, got = null;
+    try {
+      state.slate = { label: "selftest-pm-f", players: F.players.map(function (q) { return { player_id: q[0], adp: q[1], team: q[2], injury: q[3] || null, first_name: "", last_name: "" }; }), contests: [] };
+      state.cut = null; state.proj = vals; NBA_PM_BASE = "etr";
+      nbaShading = function () { return { rows: rows }; };
+      nbaFieldCtx = function () { return null; };
+      nbaDraftedPct = function (pid) { return by[pid] && by[pid][6] != null ? by[pid][6] : 0; };
+      nbaQSeen = function () { return {}; };
+      nbaSitFor = function (p) { var q = by[p.player_id]; return q && q[7] != null ? { p: 1 - q[7] } : null; };
+      nbaPodSize = function () { return F.pod; };
+      got = nbaBuildPmF();
+    } finally {
+      state.slate = sv.slate; state.cut = sv.cut; state.proj = sv.proj; nbaShading = sv.sh; nbaFieldCtx = sv.fc; nbaDraftedPct = sv.dp;
+      nbaQSeen = sv.qs; nbaSitFor = sv.sf; nbaPodSize = sv.ps; NBA_PM_BASE = sv.base; NBA_RULESET = sv.rs;
+    }
+    ok("PM = ETR (f) reproduces the pod replay's (f) on 2026-11-30 (nba_tier_history base etr): every rank and the cut",
+       got && got.order.join() === F.order.join() && got.cut === F.cut && got.rule === "pm-etr-f" && NBA_RULESET === sv.rs);
+  })();
   ok("new rules: T5 drafted% bands (under 50, 50-60 gray, 60-70 gray, 70+)",
      nbaT5Band(10) === 0 && nbaT5Band(55) === 1 && nbaT5Band(65) === 2 && nbaT5Band(85) === 3 && nbaT5Band(null) === 0);
   var sw = nbaSwapList(["a", "b", "c", "d", "e", "f", "g"], 4, { a: 50, b: 40, c: 30, d: 10, e: 25, f: null, g: 25 });
