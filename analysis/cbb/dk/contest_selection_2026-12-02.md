@@ -39,3 +39,53 @@ rake (field baseline of our mix), skill (luck-removed − baseline), luck (reali
 ≥ 10 nights; DIRECTIONAL when the point estimate is consistent with ≥ 60% of nights in the direction and a sensible
 mechanism (rake, payout shape); otherwise NOISE. Fewer than 5 nights: "too few nights". No proposal ships without
 the operator.
+
+## Results (run 2026-12-02; `contest_selection_2026-12-02/cs.py`, output `cs.out` / `cs.json`)
+
+**Coverage.** 93 contests on 21 slates, 929 entries, $1,291 fees. 10 contests have no payout table in the mirror
+(listed in `cs.out`) and are left out, so realized ROI on the covered set is **−12.7%**, not the season's −20.5%.
+Our mean finish percentile: 0.473 (field 0.500). Field baseline uses the standings field (entries × fee).
+
+**Verdict table** (luck-removed = our whole-season finishes through each group's own payout curves, fee-weighted;
+80% range from 200 night resamples, seed 11; "vs mains" is the paired difference against our mains).
+
+| cut | group | fees | net | realized | luck-removed (80%) | luck | finish pct | vs mains (80%) | tag |
+|---|---|---|---|---|---|---|---|---|---|
+| type | main | $386 | +102 | +27% | +31% (−7 to +73) | −4 pts | 0.47 | – | base |
+| type | flagship | $705 | −510 | −72% | +21% (−18 to +64) | −93 pts | 0.54 | −10% (−12 to −8) | PROVEN worse |
+| type | qualifier | $200 | +244 | +122% | −17% (−46 to +17) | +139 pts | 0.70 | −48% (−66 to −31) | PROVEN worse |
+| fee | $0.26–$1 | $285 | +105 | +37% | +34% | +3 pts | 0.47 | +3% (+1 to +5) | PROVEN better |
+| fee | $5.01–$20 | $860 | −246 | −29% | +14% | −42 pts | 0.59 | −18% (−21 to −14) | PROVEN worse |
+| size | 100–499 | $684 | −458 | −67% | +19% | −86 pts | 0.50 | −12% (−14 to −10) | PROVEN worse |
+| size | 1,000+ | $210 | +135 | +64% | +38% | +26 pts | 0.49 | +7% (+3 to +12) | PROVEN better |
+| entries | 2–19 | $717 | −367 | −51% | +23% | −74 pts | 0.47 | −8% (−10 to −6) | PROVEN worse |
+| entries | 20+ | $280 | +11 | +4% | +33% | −29 pts | 0.48 | +2% (+1 to +4) | PROVEN better |
+| shape | 1st over 20% | $845 | −231 | −27% | +14% | −41 pts | 0.59 | −17% (−20 to −14) | PROVEN worse |
+
+Full tables for every cut (including rake, $0.25-or-less, $1.01–$5, under 100, 500–999, 1 entry) are in `cs.out`.
+Last 7 slates with a 20+ contest: 19 contests, $185 fees, net −36, realized −20%, luck-removed +32%, finish pct 0.47.
+Hand builds: 1 lineup, $20, won $0 — too few to read.
+
+**Skill vs mix.** Actual mix: realized −12.7% = rake (field baseline −6.4%) + skill (edge +24.6 pts) + luck (−30.8 pts);
+luck-removed +18.2% (−18.7 to +59.9). The same season of finishes played only in our mains: +31.1% (−7.4 to +73.4);
+only flagships: +21.0%; only qualifiers: −17.0%.
+
+**Plain read.**
+1. **The money leaked through luck, concentrated in flagships.** Flagships ($5–$20, top-heavy, 100–499 fields) took
+   $705 of $1,291 in fees and lost $510; their luck gap is −93 pts. With ~3 entries a night in a top-heavy curve,
+   a season of 53 entries mostly misses the top few places — that is variance, not a negative-EV contest.
+2. **Luck removed, every type but qualifiers is positive.** Our finishes earn +31% in mains and +21% in flagships;
+   the whole mix is +18% with rake already paid. The skill edge (+25 pts) is real at the point estimate; the 80%
+   ranges still cross 0, so it is DIRECTIONAL at the season level, not PROVEN.
+3. **The same finishes pay best in mains, large fields and 20+ entries** (+7 pts for 1,000+ fields, +2 for 20+
+   entries, +3 for $0.26–$1). Top-heavy, mid-size, higher-fee rooms convert the same finish profile to less money.
+4. **Qualifiers ran lucky (+139 pts) but are negative luck-removed (−17%)** — consistent with the pause. Their
+   field baseline (+28%) is an overlay/ticket-valuation artefact, so their edge figure is not meaningful.
+5. **Our finishes were worse in flagships (pct 0.54) than in mains (0.47).** Whether that is skill (a different
+   field) or 53 entries of noise cannot be separated here; it is the one open question for flagship sizing.
+
+**Caveats.** Every PROVEN tag above is a paired comparison of one finish sample through two payout curves — it
+measures how each curve converts *our* finish distribution, a mechanical mix effect, not new evidence of skill.
+The "own-finishes ROI" column in `cs.out` crosses each group's finishes with all of that group's curves; for
+small or mixed groups it is dominated by one or two top finishes and should not be read as a ranking.
+Proposals (sizing flagships down, keeping mains / 20+ / $0.26–$1, keeping qualifiers paused) are the operator's call.

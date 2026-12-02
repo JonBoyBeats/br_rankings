@@ -1,0 +1,436 @@
+{
+ "summary": {
+  "realized": -12.7,
+  "lr": 18.2,
+  "rake": -6.4,
+  "skill": 24.6,
+  "luck": -30.8
+ },
+ "cuts": {
+  "type": {
+   "main": {
+    "contests": 60,
+    "entries": 866,
+    "nights": 17,
+    "fees": 385.7,
+    "net": 102.5,
+    "realized_roi": 26.6,
+    "lr_roi": 31.1,
+    "lr80": [
+     -7.4,
+     73.4
+    ],
+    "baseline": -13.2,
+    "edge": 44.3,
+    "finish_pct": 0.466,
+    "own_roi": 16.6,
+    "vs_mains": "",
+    "tag": ""
+   },
+   "flagship": {
+    "contests": 23,
+    "entries": 53,
+    "nights": 16,
+    "fees": 705.0,
+    "net": -510.0,
+    "realized_roi": -72.3,
+    "lr_roi": 21.0,
+    "lr80": [
+     -17.7,
+     63.9
+    ],
+    "baseline": -12.6,
+    "edge": 33.7,
+    "finish_pct": 0.543,
+    "own_roi": -68.4,
+    "vs_mains": "-10% (-12 to -8)",
+    "tag": "PROVEN worse"
+   },
+   "qualifier": {
+    "contests": 10,
+    "entries": 10,
+    "nights": 10,
+    "fees": 200.0,
+    "net": 244.0,
+    "realized_roi": 122.0,
+    "lr_roi": -17.0,
+    "lr80": [
+     -46.0,
+     17.1
+    ],
+    "baseline": 28.4,
+    "edge": -45.4,
+    "finish_pct": 0.696,
+    "own_roi": 122.0,
+    "vs_mains": "-48% (-66 to -31)",
+    "tag": "PROVEN worse"
+   }
+  },
+  "fee": {
+   "$0.25 or less": {
+    "contests": 36,
+    "entries": 581,
+    "nights": 17,
+    "fees": 100.7,
+    "net": -2.5,
+    "realized_roi": -2.5,
+    "lr_roi": 22.5,
+    "lr80": [
+     -11.6,
+     60.1
+    ],
+    "baseline": -13.9,
+    "edge": 36.4,
+    "finish_pct": 0.465,
+    "own_roi": 10.2,
+    "vs_mains": "-9% (-14 to -3)",
+    "tag": "PROVEN worse"
+   },
+   "$0.26-$1": {
+    "contests": 24,
+    "entries": 285,
+    "nights": 17,
+    "fees": 285.0,
+    "net": 105.0,
+    "realized_roi": 36.8,
+    "lr_roi": 34.1,
+    "lr80": [
+     -6.0,
+     77.7
+    ],
+    "baseline": -13.0,
+    "edge": 47.0,
+    "finish_pct": 0.469,
+    "own_roi": 20.5,
+    "vs_mains": "+3% (+1 to +5)",
+    "tag": "PROVEN better"
+   },
+   "$1.01-$5": {
+    "contests": 7,
+    "entries": 9,
+    "nights": 6,
+    "fees": 45.0,
+    "net": -20.0,
+    "realized_roi": -44.4,
+    "lr_roi": -4.5,
+    "lr80": [
+     -32.4,
+     27.0
+    ],
+    "baseline": -15.0,
+    "edge": 10.5,
+    "finish_pct": 0.435,
+    "own_roi": -29.3,
+    "vs_mains": "-36% (-52 to -22)",
+    "tag": "DIRECTIONAL worse"
+   },
+   "$5.01-$20": {
+    "contests": 26,
+    "entries": 54,
+    "nights": 19,
+    "fees": 860.0,
+    "net": -246.0,
+    "realized_roi": -28.6,
+    "lr_roi": 13.5,
+    "lr80": [
+     -22.7,
+     55.3
+    ],
+    "baseline": -3.0,
+    "edge": 16.5,
+    "finish_pct": 0.589,
+    "own_roi": 209.2,
+    "vs_mains": "-18% (-21 to -14)",
+    "tag": "PROVEN worse"
+   }
+  },
+  "size": {
+   "under 100": {
+    "contests": 11,
+    "entries": 13,
+    "nights": 11,
+    "fees": 203.0,
+    "net": 241.0,
+    "realized_roi": 118.7,
+    "lr_roi": -16.5,
+    "lr80": [
+     -45.6,
+     17.4
+    ],
+    "baseline": 28.1,
+    "edge": -44.5,
+    "finish_pct": 0.713,
+    "own_roi": 71.2,
+    "vs_mains": "-48% (-65 to -31)",
+    "tag": "PROVEN worse"
+   },
+   "100-499": {
+    "contests": 32,
+    "entries": 120,
+    "nights": 18,
+    "fees": 683.75,
+    "net": -458.0,
+    "realized_roi": -67.0,
+    "lr_roi": 19.1,
+    "lr80": [
+     -18.3,
+     60.8
+    ],
+    "baseline": -12.4,
+    "edge": 31.5,
+    "finish_pct": 0.5,
+    "own_roi": -56.2,
+    "vs_mains": "-12% (-14 to -10)",
+    "tag": "PROVEN worse"
+   },
+   "500-999": {
+    "contests": 28,
+    "entries": 391,
+    "nights": 17,
+    "fees": 193.95,
+    "net": -81.4,
+    "realized_roi": -42.0,
+    "lr_roi": 29.6,
+    "lr80": [
+     -9.4,
+     73.1
+    ],
+    "baseline": -12.3,
+    "edge": 41.8,
+    "finish_pct": 0.443,
+    "own_roi": 36.5,
+    "vs_mains": "-2% (-3 to +0)",
+    "tag": "NOISE"
+   },
+   "1,000+": {
+    "contests": 22,
+    "entries": 405,
+    "nights": 11,
+    "fees": 210.0,
+    "net": 134.9,
+    "realized_roi": 64.2,
+    "lr_roi": 38.0,
+    "lr80": [
+     -3.6,
+     83.9
+    ],
+    "baseline": -14.9,
+    "edge": 52.9,
+    "finish_pct": 0.486,
+    "own_roi": 4.8,
+    "vs_mains": "+7% (+3 to +12)",
+    "tag": "PROVEN better"
+   }
+  },
+  "entries": {
+   "1 entry": {
+    "contests": 27,
+    "entries": 27,
+    "nights": 18,
+    "fees": 293.7,
+    "net": 192.2,
+    "realized_roi": 65.4,
+    "lr_roi": -7.7,
+    "lr80": [
+     -37.9,
+     27.6
+    ],
+    "baseline": 15.1,
+    "edge": -22.8,
+    "finish_pct": 0.467,
+    "own_roi": 208.1,
+    "vs_mains": "-39% (-52 to -26)",
+    "tag": "PROVEN worse"
+   },
+   "2-19 entries": {
+    "contests": 34,
+    "entries": 262,
+    "nights": 19,
+    "fees": 717.0,
+    "net": -367.1,
+    "realized_roi": -51.2,
+    "lr_roi": 22.8,
+    "lr80": [
+     -15.8,
+     65.9
+    ],
+    "baseline": -12.2,
+    "edge": 34.9,
+    "finish_pct": 0.465,
+    "own_roi": 53.7,
+    "vs_mains": "-8% (-10 to -6)",
+    "tag": "PROVEN worse"
+   },
+   "20+ entries": {
+    "contests": 32,
+    "entries": 640,
+    "nights": 13,
+    "fees": 280.0,
+    "net": 11.4,
+    "realized_roi": 4.1,
+    "lr_roi": 33.4,
+    "lr80": [
+     -5.5,
+     76.4
+    ],
+    "baseline": -14.5,
+    "edge": 47.9,
+    "finish_pct": 0.476,
+    "own_roi": -10.4,
+    "vs_mains": "+2% (+1 to +4)",
+    "tag": "PROVEN better"
+   }
+  },
+  "rake": {
+   "under 13%": {
+    "contests": 28,
+    "entries": 164,
+    "nights": 17,
+    "fees": 447.2,
+    "net": -132.4,
+    "realized_roi": -29.6,
+    "lr_roi": 16.2,
+    "lr80": [
+     -19.4,
+     58.1
+    ],
+    "baseline": 10.0,
+    "edge": 6.2,
+    "finish_pct": 0.539,
+    "own_roi": 5.3,
+    "vs_mains": "-15% (-19 to -11)",
+    "tag": "PROVEN worse"
+   },
+   "13-15%": {
+    "contests": 13,
+    "entries": 72,
+    "nights": 11,
+    "fees": 507.0,
+    "net": -152.55,
+    "realized_roi": -30.1,
+    "lr_roi": 15.7,
+    "lr80": [
+     -20.9,
+     57.0
+    ],
+    "baseline": -14.8,
+    "edge": 30.5,
+    "finish_pct": 0.428,
+    "own_roi": 99.4,
+    "vs_mains": "-15% (-19 to -12)",
+    "tag": "PROVEN worse"
+   },
+   "over 15%": {
+    "contests": 52,
+    "entries": 693,
+    "nights": 17,
+    "fees": 336.5,
+    "net": 121.45,
+    "realized_roi": 36.1,
+    "lr_roi": 24.4,
+    "lr80": [
+     -11.5,
+     64.8
+    ],
+    "baseline": -15.8,
+    "edge": 40.2,
+    "finish_pct": 0.462,
+    "own_roi": 17.0,
+    "vs_mains": "-7% (-9 to -5)",
+    "tag": "PROVEN worse"
+   }
+  },
+  "shape": {
+   "1st 10-20%": {
+    "contests": 68,
+    "entries": 876,
+    "nights": 17,
+    "fees": 445.7,
+    "net": 67.5,
+    "realized_roi": 15.1,
+    "lr_roi": 26.3,
+    "lr80": [
+     -9.9,
+     67.1
+    ],
+    "baseline": -13.4,
+    "edge": 39.7,
+    "finish_pct": 0.466,
+    "own_roi": 13.1,
+    "vs_mains": "-5% (-7 to -3)",
+    "tag": "PROVEN worse"
+   },
+   "1st over 20%": {
+    "contests": 25,
+    "entries": 53,
+    "nights": 18,
+    "fees": 845.0,
+    "net": -231.0,
+    "realized_roi": -27.3,
+    "lr_roi": 13.9,
+    "lr80": [
+     -22.6,
+     55.8
+    ],
+    "baseline": -2.8,
+    "edge": 16.6,
+    "finish_pct": 0.593,
+    "own_roi": 218.5,
+    "vs_mains": "-17% (-20 to -14)",
+    "tag": "PROVEN worse"
+   }
+  }
+ },
+ "excluded": [
+  [
+   "2026-11-21_157017",
+   "CBB $250 High Five [Single Entry]",
+   "no payout table"
+  ],
+  [
+   "2026-11-21_157017",
+   "CBB Satellite to CBB 12-12 $222 Slam Jam Special",
+   "no payout table"
+  ],
+  [
+   "2026-11-22_157019",
+   "CBB $1K Pull Up Jumper [$200 to 1st]",
+   "no payout table"
+  ],
+  [
+   "2026-11-22_157019",
+   "CBB $100 Buzzer Beater",
+   "no payout table"
+  ],
+  [
+   "2026-11-22_157019",
+   "CBB $250 High Five [Single Entry]",
+   "no payout table"
+  ],
+  [
+   "2026-11-22_157019",
+   "CBB Satellite to CBB 12-12 $222 Slam Jam Special",
+   "no payout table"
+  ],
+  [
+   "2026-11-23_157021",
+   "CBB $30 King of the Bracket Qualifier Satellite",
+   "no payout table"
+  ],
+  [
+   "2026-11-23_157021",
+   "CBB $30 King of the Bracket Qualifier Satellite",
+   "no payout table"
+  ],
+  [
+   "2026-11-23_157021",
+   "CBB Satellite to CBB 12-12 $222 Slam Jam Special",
+   "no payout table"
+  ],
+  [
+   "2026-11-30_157386",
+   "CBB $1K Full Court Press [2 Entry Max]",
+   "no payout table"
+  ]
+ ]
+}
