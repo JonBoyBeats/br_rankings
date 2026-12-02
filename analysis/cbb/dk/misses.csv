@@ -592,3 +592,31 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-11-30,157386,own team,UCONN,UCONN,43.35,"summed 114% projected, 158% real",blowout,
 2026-11-30,157386,own team,MONT,MONT,-26.31,"summed 44% projected, 18% real",unexplained,
 2026-11-30,157386,own team,ASU,ASU,-23.32,"summed 126% projected, 103% real",unexplained,
+2026-12-01,157388,minutes,Gavin Doty,SYR,-25.4,"25 projected, 0 played",late news / scratch; stale DK avg,
+2026-12-01,157388,minutes,Jasper Johnson,ORE,-24.6,"25 projected, 0 played",late news / scratch; stale DK avg,
+2026-12-01,157388,minutes,Boogie Fland,UF,-19.2,"19 projected, 0 played",late news / scratch; minutes role change; Q status,
+2026-12-01,157388,minutes,Jalen Washington,TENN,18.7,"4 projected, 23 played",newcomer / few games; Q status,
+2026-12-01,157388,minutes,Dwayne Aristode,ORE,18.6,"10 projected, 29 played",teammate out; minutes role change,
+2026-12-01,157388,shape,DUKE,DUKE,-30.83,top-2 share ours 32% vs real 63%,unexplained,
+2026-12-01,157388,shape,UF,UF,-18.82,top-2 share ours 36% vs real 55%,late news / scratch; Q status,
+2026-12-01,157388,shape,IU,IU,-13.67,top-2 share ours 31% vs real 45%,unexplained,
+2026-12-01,157388,Vegas,RU,RU,-34.55,"implied 73.0, ours 149, real 115",unexplained,
+2026-12-01,157388,Vegas,TENN,TENN,27.75,"implied 78.0, ours 152, real 179",Q status,
+2026-12-01,157388,Vegas,MISS,MISS,-26.25,"implied 72.0, ours 166, real 140",Q status,
+2026-12-01,157388,salary,Aiden Tobiason,SYR,-4.3,"projection -27.2 off the salary line; 4.3 projected, 0.0 real; $8900; vs last 5 -",teammate out; newcomer / few games; Q status,no recent games (below)
+2026-12-01,157388,salary,Mikey Lewis,TEX,-4.2,"projection -21.6 off the salary line; 4.2 projected, 0.0 real; $7700; vs last 5 -",newcomer / few games; Q status,no recent games (below)
+2026-12-01,157388,salary,De'Shayne Montgomery,UL,-4.0,"projection -21.3 off the salary line; 4.0 projected, 0.0 real; $7600; vs last 5 -",newcomer / few games; Q status,no recent games (below)
+2026-12-01,157388,salary,Tae Davis,OU,-3.7,"projection -16.8 off the salary line; 3.7 projected, 0.0 real; $6600; vs last 5 -",newcomer / few games; Q status,no recent games (below)
+2026-12-01,157388,salary,Tyler Hendricks,OU,-3.1,"projection -11.7 off the salary line; 3.1 projected, 0.0 real; $5400; vs last 5 minutes -1.5, EvanMiya +0.0, rate +0.9",Q status,price (DK avg) (below)
+2026-12-01,157388,salary,Chase Thompson,CLEM,-16.0,"projection +8.7 off the salary line; 23.5 projected, 7.5 real; $5400; vs last 5 minutes +3.4, EvanMiya +0.0, rate +0.8",teammate out; minutes role change; blowout; salary-value spot,price (DK avg) (above)
+2026-12-01,157388,salary,Darren Harris,IU,-11.8,"projection +8.5 off the salary line; 22.3 projected, 10.5 real; $5200; vs last 5 minutes -0.3, EvanMiya +0.0, rate +2.5",salary-value spot,price (DK avg) (above)
+2026-12-01,157388,salary,Alex Condon,UF,9.9,"projection -8.2 off the salary line; 26.6 projected, 36.5 real; $9600; vs last 5 minutes -2.8, EvanMiya +0.0, rate -4.8",teammate out,rate (below)
+2026-12-01,157388,salary,Kam Taylor,FSU,7.65,"projection +8.2 off the salary line; 20.1 projected, 27.8 real; $4800; vs last 5 minutes +2.1, EvanMiya +0.0, rate -0.1",teammate out; salary-value spot,price (DK avg) (above)
+2026-12-01,157388,ownership,Sean Stewart,ORE,-24.46,"32% projected, 8% real (CBB $1.25K And-One)",teammate out,
+2026-12-01,157388,ownership,B.J. Edwards,OU,19.21,"14% projected, 33% real (CBB $1.25K And-One)",salary-value spot; chalk concentration,
+2026-12-01,157388,ownership,Terrence Brown,UNC,17.73,"15% projected, 33% real (CBB $1.25K And-One)",teammate out; chalk concentration,
+2026-12-01,157388,ownership,Dylan Faulkner,CLEM,-17.1,"31% projected, 14% real (CBB $1.25K And-One)",teammate out; blowout; salary-value spot,
+2026-12-01,157388,ownership,Trevin Jirak,IOWA,16.11,"32% projected, 48% real (CBB $1.25K And-One)",salary-value spot; chalk concentration,
+2026-12-01,157388,own team,CLEM,CLEM,-40.56,"summed 72% projected, 31% real",teammate out; blowout,
+2026-12-01,157388,own team,UNC,UNC,33.41,"summed 26% projected, 59% real",teammate out,
+2026-12-01,157388,own team,MISS,MISS,-26.71,"summed 59% projected, 32% real",Q status,
