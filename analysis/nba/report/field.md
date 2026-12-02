@@ -72,8 +72,8 @@ Drafted% leaves 100% at ADP 27.0. Tag: at Lock AM / at lock. Tiers: yours at Loc
 | Kel'el Ware | 32.9 | 97.5% | 60-99.5 | - / - | -/5 | 52.7 |
 | Ajay Mitchell | 33.5 | 97.6% | 60-99.5 | - / - | 4/5 | 35.7 |
 | De'Aaron Fox | 34.6 | 91.5% | 60-99.5 | - / - | -/5 | 30.3 |
-| Moussa Diabate | 34.7 | 67.3% | 60-99.5 | - / - | 5/5 | 29.4 |
 | Derik Queen | 34.7 | 81.2% | 60-99.5 | - / - | -/5 | 19.3 |
+| Moussa Diabate | 34.7 | 67.3% | 60-99.5 | - / - | 5/5 | 29.4 |
 | Brayden Burries | 35.6 | 22.5% | 10-60 | - / - | -/- | 16.5 |
 | Saddiq Bey | 35.6 | 31.5% | 10-60 | - / - | 5/5 | 14.6 |
 | Derrick White | 35.6 | 52.5% | 10-60 | - / - | 5/5 | 27.4 |
@@ -215,7 +215,7 @@ FPOE: fantasy points over the average for his ADP round band, summed over a team
 | 2026-11-27 | +111.6 / +34.6 | 4.25 / 2.10 |
 | 2026-11-28 | +58.7 / +4.0 | 4.56 / 2.41 |
 | 2026-11-29 | +65.6 / +10.6 | 4.45 / 1.95 |
-| **2026-11-30** | +92.3 / +27.2 | 3.99 / 2.03 |
+| **2026-11-30** | +92.0 / +26.9 | 3.99 / 2.03 |
 
 ### 10. Forward tests (pre-registered 2026-11-04; slates 2026-11-05 to 2026-12-02, 6-drafter)
 
@@ -253,7 +253,7 @@ Last night: 1/2 turn, Alperen Sengun + Anthony Davis: most-owned (688 teams, 12 
 **Questionable or Doubtful at Lock AM**
 
 74 tagged: 59 played (+4.9 over their closing price on average), 15 sat. Teams that drafted them before noon PT finished top 1% 1.79% (18612 teams), after noon 1.68% (38856). Underdog swaps a ruled-out player, so the sat ones barely show in the leaderboards.
-Last night: Daniel Gafford (Questionable) played, -17.1; Caleb Martin (Doubtful) sat.
+Last night: Daniel Gafford (Questionable) played, -17.2; Caleb Martin (Doubtful) sat.
 
 **Risers**: waits on two weeks of the poller's hourly contest counts (logged from 2026-11-04).
 

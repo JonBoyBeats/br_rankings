@@ -188,14 +188,14 @@
      "drafted": 91.5
     },
     {
-     "player": "Moussa Diabate",
-     "adp": 34.7,
-     "drafted": 67.3
-    },
-    {
      "player": "Derik Queen",
      "adp": 34.7,
      "drafted": 81.2
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 67.3
     },
     {
      "player": "Brayden Burries",
@@ -358,14 +358,14 @@
      "drafted": 0.2
     },
     {
-     "player": "20f4112f",
-     "adp": null,
-     "drafted": 0.4
-    },
-    {
      "player": "02d76150",
      "adp": null,
      "drafted": 0.1
+    },
+    {
+     "player": "20f4112f",
+     "adp": null,
+     "drafted": 0.4
     },
     {
      "player": "e4069d2d",
@@ -410,8 +410,8 @@
     "<10": 35
    },
    "value": {
-    "field_fpoe": 27.2,
-    "top1_fpoe": 92.3,
+    "field_fpoe": 26.9,
+    "top1_fpoe": 92.0,
     "field_breakers": 2.03,
     "top1_breakers": 3.99
    },
@@ -1484,14 +1484,14 @@
      "drafted": 3.2
     },
     {
-     "player": "Ryan Rollins",
-     "adp": 35.9,
-     "drafted": 8.0
-    },
-    {
      "player": "De'Andre Hunter",
      "adp": 35.9,
      "drafted": 4.6
+    },
+    {
+     "player": "Ryan Rollins",
+     "adp": 35.9,
+     "drafted": 8.0
     },
     {
      "player": "Fred VanVleet",
@@ -1621,8 +1621,8 @@
     "<10": 26
    },
    "value": {
-    "field_fpoe": 27.4,
-    "top1_fpoe": 95.3,
+    "field_fpoe": 27.1,
+    "top1_fpoe": 95.1,
     "field_breakers": 2.04,
     "top1_breakers": 4.16
    },
@@ -2301,14 +2301,14 @@
      "drafted": 75.7
     },
     {
-     "player": "Brayden Burries",
-     "adp": 35.6,
-     "drafted": 29.7
-    },
-    {
      "player": "Saddiq Bey",
      "adp": 35.6,
      "drafted": 24.3
+    },
+    {
+     "player": "Brayden Burries",
+     "adp": 35.6,
+     "drafted": 29.7
     },
     {
      "player": "Derrick White",
@@ -2388,8 +2388,8 @@
     "<10": 10
    },
    "value": {
-    "field_fpoe": 27.2,
-    "top1_fpoe": 83.2,
+    "field_fpoe": 26.9,
+    "top1_fpoe": 83.1,
     "field_breakers": 2.02,
     "top1_breakers": 4.0
    },
@@ -3069,14 +3069,14 @@
      "drafted": 88.9
     },
     {
-     "player": "Derrick White",
-     "adp": 35.6,
-     "drafted": 52.8
-    },
-    {
      "player": "Saddiq Bey",
      "adp": 35.6,
      "drafted": 22.2
+    },
+    {
+     "player": "Derrick White",
+     "adp": 35.6,
+     "drafted": 52.8
     },
     {
      "player": "Brayden Burries",
@@ -3136,8 +3136,8 @@
     "<10": 4
    },
    "value": {
-    "field_fpoe": 27.0,
-    "top1_fpoe": 71.0,
+    "field_fpoe": 26.7,
+    "top1_fpoe": 70.7,
     "field_breakers": 2.04,
     "top1_breakers": 4.33
    },
@@ -3798,14 +3798,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Moussa Diabate",
-     "adp": 34.7,
-     "drafted": 100.0
-    },
-    {
      "player": "Derik Queen",
      "adp": 34.7,
      "drafted": 66.7
+    },
+    {
+     "player": "Moussa Diabate",
+     "adp": 34.7,
+     "drafted": 100.0
     },
     {
      "player": "Brayden Burries",
@@ -3835,8 +3835,8 @@
     "<10": 0
    },
    "value": {
-    "field_fpoe": 26.9,
-    "top1_fpoe": 82.2,
+    "field_fpoe": 26.5,
+    "top1_fpoe": 82.0,
     "field_breakers": 2.0,
     "top1_breakers": 3.0
    },
