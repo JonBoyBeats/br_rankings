@@ -6,7 +6,7 @@ own: every read comes from the file named in its row.
 
   python3 scripts/nba_tracker.py
 """
-import csv, datetime as dt, io, json, math, os, statistics as st, sys
+import csv, datetime as dt, io, json, math, os, re, statistics as st, sys
 from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,7 +76,8 @@ def hypotheses():
     return out, None
 
 
-def main():
+def build_rows():
+    """The tracker's rows: (what, status, since, nights, read, rule, source)."""
     rows = []
     add = lambda *r: rows.append(r)
     # ---- PM default (f)
@@ -172,6 +173,40 @@ def main():
         "revisit at the end of the review, or sooner if our least-drafted payout gap turns −2 SE", "lineup_traits.md; review §follow-ups")
     add("ETR 'market wrong' study: when ETR and closing ADP disagree, which one predicts the top-1% better, and does the gap pick out spots where we should follow the market?",
         "PARKED", "2026-12-01", "–", "not started: ETR is the morning projection's target meanwhile", "parked until about 2027-01-02", "operator decision 2026-12-01 (coordinator's chat)")
+    return rows
+
+
+# review dates (the pre-registered decision points) and stop rules, by the start of a row's title
+REVIEW = [("PM default (f)", "2026-12-16"), ("Takes off (f)", None), ("Draft windows", "2026-12-12"), ("H5 ", "2026-12-15"),
+          ("H3 ", "2026-12-16"), ("Boom peer bump", "2026-12-16"), ("AM: the Tiers button", "2026-12-16"), ("ETR 'market wrong'", "2027-01-02")]
+
+
+def arms(rows):
+    """The rows as the shared Results schema's tracker arms (results_schema.md)."""
+    out = []
+    for i, (what, status, since, nights, read, rule, source) in enumerate(rows):
+        rd = next((d for k, d in REVIEW if what.startswith(k)), None)
+        a = {"id": "nba-%d" % i, "title": what, "status": status, "since": since if since not in ("?", "–") else None,
+             "read": read, "rule": rule, "source": source}
+        m = re.match(r"^(\d+) of (\d+)$", str(nights))
+        if m:
+            a["nights"], a["of"] = int(m.group(1)), int(m.group(2))
+            if status in ("ADOPTED-monitoring", "FORWARD TEST"):
+                a["chip"] = "settling %s of %s" % (m.group(1), m.group(2)) if status == "FORWARD TEST" else None
+        elif nights:
+            a["read"] = "%s · %s" % (nights, read)
+        if rd:
+            a["review_date"] = rd
+        if "stop-check" in str(rule):
+            a["stop_rule"] = rule
+        if status == "PARKED":
+            a["chip"] = "PAUSED"
+        out.append({k: v for k, v in a.items() if v is not None})
+    return out
+
+
+def main():
+    rows = build_rows()
     L = ["# NBA tracker", "",
          "One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (%s) from the files named in each row; nothing here is computed on its own." % TODAY, "",
          "Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due) · **CLOSED** (decided; kept for the record).", "",
