@@ -257,5 +257,19 @@
    "pm": "2026-11-18"
   },
   "what": "T5 afternoon: ETR order, pure (no VALUE/normal/PRICEY groups); a projection order is rounded to whole points, ADP breaking ties; replaces the drafted% leverage line (graded on Fridays as a challenger); 20-minute floor kept. Approved 2026-11-18 from the season order grades (order_grades.json); reviewed each Friday."
+ },
+ "pm-etr-f": {
+  "since": "2026-12-02",
+  "windows": {
+   "pm": "2026-12-02"
+  },
+  "what": "PM default (f): PM = ETR builds the 11-13 button on ETR's ladder (operator adoption 2026-12-02)"
+ },
+ "am-button-5am": {
+  "since": "2026-12-02",
+  "windows": {
+   "am": "2026-12-02"
+  },
+  "what": "AM: the Tiers button's list saved at 5am for the 9am auto-drafts (operator adoption 2026-12-02)"
  }
 }

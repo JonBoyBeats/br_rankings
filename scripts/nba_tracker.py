@@ -1,0 +1,176 @@
+"""NBA tracker: ONE page for everything tracked, under test or awaiting a decision (the NBA side's scorecard).
+
+Reads what the nightly job already writes (pod_replay.json, draft_windows*.csv, seat_rules.csv, lineup_traits.csv,
+hypotheses.json through nba_hypotheses, dk_br/tests.json) and writes analysis/nba/report/tracker.md. No numbers of its
+own: every read comes from the file named in its row.
+
+  python3 scripts/nba_tracker.py
+"""
+import csv, datetime as dt, io, json, math, os, statistics as st, sys
+from contextlib import redirect_stdout
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+REP = os.path.join(ROOT, "analysis", "nba", "report")
+REV = "analysis/nba/review/review_2026-12-01/"
+TODAY = dt.date.today().isoformat()
+
+
+def rd(name):
+    p = os.path.join(REP, name)
+    return list(csv.DictReader(open(p))) if os.path.exists(p) else []
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def se(v):
+    return st.pstdev(v) / math.sqrt(len(v)) if len(v) > 1 else float("nan")
+
+
+def nights_since(dates, start):
+    return len({d for d in dates if d >= start})
+
+
+def pod_since(rule, w, key):
+    """(diff, lo, hi, nights) for a paired pod-replay key since a rule_dates rule, top-1% and top-10%."""
+    p = os.path.join(REP, "pod_replay.json")
+    if not os.path.exists(p):
+        return None
+    js = json.load(open(p))
+    blk = next((b for b in js.get("since_rules", []) if rule in b.get("rules", [])), None)
+    return ((blk or {}).get("paired", {}).get(w, {}) or {}).get(key)
+
+
+def pr(cell, k, neg=False):
+    if not cell or k not in cell or cell[k].get("diff") is None:
+        return "no nights yet"
+    c = cell[k]; s = -1 if neg else 1
+    lo, hi = (s * c["lo"], s * c["hi"]) if c["lo"] is not None else (None, None)
+    if neg and lo is not None:
+        lo, hi = hi, lo
+    return "%+.2f (%s), %d nights" % (s * c["diff"], "%+.2f to %+.2f" % (lo, hi) if lo is not None else "no range", c["nights"])
+
+
+def hypotheses():
+    """{id: (summary line, proposal)} from nba_hypotheses' own functions (its printed report, captured)."""
+    import nba_hypotheses as H
+    buf = io.StringIO()
+    try:
+        with redirect_stdout(buf):
+            H.main()
+    except Exception as e:
+        return {}, str(e)
+    out, cur = {}, None
+    for line in buf.getvalue().splitlines():
+        if line.startswith("## H"):
+            cur = line[3:].split(":")[0]; out[cur] = {"fwd": "", "prop": ""}
+        elif cur and line.startswith("- forward"):
+            out[cur]["fwd"] = line[2:]
+        elif cur and line.startswith("- ") and not line.startswith("- backtest"):
+            out[cur]["prop"] = line[2:]
+    return out, None
+
+
+def main():
+    rows = []
+    add = lambda *r: rows.append(r)
+    # ---- PM default (f)
+    fr, fe, fa = pod_since("pm-etr-f", "pm", "r-f"), pod_since("pm-etr-f", "pm", "f-e"), pod_since("pm-etr-f", "pm", "f")
+    stop = ""
+    if fr and fr.get("top1") and fr["top1"].get("lo") is not None and -fr["top1"]["lo"] < 0:
+        stop = " **STOP-CHECK HIT: (f) below (r) beyond noise**"
+    n_f = (fr or {}).get("top1", {}).get("nights", 0) if fr else 0
+    add("PM default (f): PM = ETR builds ETR-ladder tiers nudged toward ADP", "ADOPTED-monitoring", "2026-12-02", "%d of 14" % n_f,
+        "(f)−(r) top 1%% %s; (f)−(e) %s; (f)−(old list) %s%s" % (pr(fr, "top1", neg=True), pr(fe, "top1"), pr(fa, "top1", neg=True), stop),
+        "stop-check: (f)−(r) top-1% 80% range wholly below 0 → back to the operator; review at 14 nights",
+        "pod_replay.json (since pm-etr-f); " + REV + "prereg_pm_etr.md")
+    mix = rd("draft_windows_mix.csv")
+    fwd = [m for m in mix if m["date"] >= "2026-12-02" and m.get("pm_takes_untagged") not in ("", None)]
+    tk = [int(m["pm_takes_untagged"]) for m in fwd]
+    add("Takes off (f): your PM moves across whole-number ETR or a tier line (tagged reads apart)", "ADOPTED-monitoring", "2026-12-02",
+        "%d" % len(fwd), "untagged takes a night: %s; flagged nights (>5): %d" % ("%.1f" % st.mean(tk) if tk else "–", sum(t > 5 for t in tk)),
+        "logged only; PREVIOUS median 22 a night", "draft_windows.md")
+    # ---- draft windows
+    dw = rd("draft_windows.csv")
+    f_all = {}
+    for r in dw:
+        if r["window"] == "all":
+            f_all.setdefault(r["date"], {})[r["who"]] = r
+    diff = lambda keep: [num(v["ours"]["fin"]) - num(v["field"]["fin"]) for d, v in f_all.items() if keep(d) and "ours" in v and "field" in v]
+    fw, pv = diff(lambda d: d >= "2026-12-01"), diff(lambda d: d < "2026-12-01")
+    mx = [m for m in mix if m["date"] >= "2026-12-01"]
+    add("Draft windows: UD 45% early / 15% mid / 40% late (5am, 9am auto, 2:45-3:45); DK all late", "FORWARD TEST", "2026-12-01",
+        "%d of 10" % len(fw), "ours − field finish %s (PREVIOUS %+.3f ± %.3f, %d slates); nights off the target mix: %d of %d" % (
+            "%+.3f ± %.3f, %d of %d better" % (st.mean(fw), se(fw), sum(x < 0 for x in fw), len(fw)) if fw else "no slates yet",
+            st.mean(pv), se(pv), len(pv), sum(m["off_target"] == "1" for m in mx), len(mx)),
+        "review at 10 slates vs PREVIOUS, rule 5 tags (primary: ours − field finish); DK: no draft times in its exports",
+        "draft_windows.md; " + REV + "prereg_draft_windows.md")
+    # ---- hypotheses
+    H, err = hypotheses()
+    for hid, what, status in (("H5", "H5 riser half dose (morning number up for a minutes riser)", "FORWARD TEST"),
+                              ("H1", "H1 minutes trend (project at last-3 minutes when 4+ off usual)", None),
+                              ("H3", "H3 underdog bench (+2 for a sub-20-minute player on a 10+ point dog)", None),
+                              ("H4", "H4 blowout slide (−1 / −2 for a 30-minute player on a 10+ / 13+ favorite)", None)):
+        h = H.get(hid, {})
+        prop = h.get("prop", err or "")
+        st_ = status or ("AWAITING OPERATOR" if "adopt?" in prop or "reject?" in prop else "FORWARD TEST")
+        add(what, st_, {"H5": "2026-12-01", "H1": "2026-10-28", "H3": "2026-11-01", "H4": "2026-11-01"}[hid], "14 nights / 40 players",
+            h.get("fwd", "–"), (prop + "; " if prop else "") + "bar: 14 nights, 40+ players, 90% range above 0, no single player carrying it",
+            "hypotheses.json (scripts/nba_hypotheses.py, the morning report)")
+    # ---- seat rules
+    sr = [r for r in rd("seat_rules.csv")]
+    fs, ps = [r for r in sr if r["date"] >= "2026-12-02"], [r for r in sr if r["date"] < "2026-12-02"]
+    m = lambda rs, k: ("%.0f%%" % (100 * st.mean(num(r[k]) for r in rs if num(r[k]) is not None))) if any(num(r[k]) is not None for r in rs) else "–"
+    add("Seat rules (estimated seats; hand reaches only): seats 1-3 R1 = board's best, no reaches; seats 4-6 no reach R1-4; R2/R3 = board's best",
+        "ADOPTED-monitoring", "2026-12-02", "%d" % len(fs),
+        "every rule kept: %s (PREVIOUS %s); R1 best %s (%s); R2-3 best %s (%s)" % (m(fs, "all_rules"), m(ps, "all_rules"), m(fs, "r1_best_early"),
+                                                                              m(ps, "r1_best_early"), m(fs, "turn_best"), m(ps, "turn_best")),
+        "logged only, against PREVIOUS (28 nights)", "seat_rules.md")
+    # ---- lineup avoids
+    lt = rd("lineup_traits.csv")
+    for k, nm in (("no_center", "no center"), ("stack_nobb", "a 2+ team stack with no bring-back"), ("r1_opp_late", "the R1 pick's opponent in rounds 5-6")):
+        f2 = [r for r in lt if r["date"] >= "2026-12-02" and r.get("ours_" + k) not in ("", None)]
+        p2 = [r for r in lt if r["date"] < "2026-12-02" and r.get("ours_" + k) not in ("", None)]
+        mm = lambda rs, w: "%.0f%%" % (100 * st.mean(num(r[w + k]) for r in rs)) if rs else "–"
+        add("Lineup avoid: %s (board shows C pills, opponents, the avoid line)" % nm, "ADOPTED-monitoring", "2026-12-02", "%d" % len(f2),
+            "ours %s vs field %s (PREVIOUS ours %s, field %s)" % (mm(f2, "ours_"), mm(f2, "field_"), mm(p2, "ours_"), mm(p2, "field_")),
+            "logged only (display, no rule)", "lineup_traits.md")
+    # ---- AM 5am button
+    am = pod_since("am-button-5am", "am", "d")
+    add("AM: the Tiers button's list saved at 5am for the 9am auto-drafts (instead of a hand-built AM list)", "ADOPTED-monitoring", "2026-12-02",
+        "%s of 14" % ((am or {}).get("top1", {}).get("nights", 0) if am else 0),
+        "his AM list − ADP since: %s (season PREVIOUS: +0.53 top-1%%, +2.51 top-10%%)" % pr(am, "top1", neg=True),
+        "review at 14 AM nights: (a)−(d) not below its PREVIOUS beyond noise", "pod_replay.json (since am-button-5am); " + REV + "f_reach_am_output.txt")
+    # ---- DK BR tests
+    tj = os.path.join(ROOT, "analysis", "nba", "dk_br", "tests.json")
+    ns = len(json.load(open(tj)).get("slates", [])) if os.path.exists(tj) else 0
+    add("DK BR's three pre-registered tests: (a) 7 live vs 6 vs 5-, (b) G/F-C shape, (c) Q players", "FORWARD TEST", "2026-11-30", "%d of 8" % ns,
+        "directional only until the bar", "8 slates, 100+ lineups a group, the same sign on 6 of 8 (no change to the bar)",
+        "analysis/nba/dk_br/tests.md; analysis/nba/dk_br/prereg.md")
+    # ---- others
+    add("Contest forward tests (turns, Boom bump, ownership tiebreak, your teams, Q tags, risers)", "AWAITING OPERATOR", "2026-11-05",
+        "window 11-05 to 12-02 closed", "verdicts print in the morning report's Field section", "pre-set bars in scripts/nba_forward.py (e.g. the ownership tiebreak out if its 80% range is below 0)",
+        "forward_tests.json (scripts/nba_forward.py)")
+    add("Least-drafted share (ours 38% vs field 25%)", "PARKED", "2026-12-01", "logged nightly", "no rule (follow-up 3: top-1% and payout NOISE)",
+        "revisit at the end of the review, or sooner if our least-drafted payout gap turns −2 SE", "lineup_traits.md; review §follow-ups")
+    add("ETR 'market wrong' study", "PARKED", "?", "–", "not found on file under that name", "needs its parked date and source from the coordinator", "–")
+    L = ["# NBA tracker", "",
+         "One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (%s) from the files named in each row; nothing here is computed on its own." % TODAY, "",
+         "Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due).", "",
+         "| Item | Status | Since | Nights | Current read | Stop-check / decision rule | Source |", "|---|---|---|---|---|---|---|"]
+    order = {"AWAITING OPERATOR": 0, "ADOPTED-monitoring": 1, "FORWARD TEST": 2, "SHADOW": 3, "PARKED": 4}
+    for r in sorted(rows, key=lambda r: order.get(r[1], 9)):
+        L.append("| " + " | ".join(str(x).replace("|", "/") for x in r) + " |")
+    L += ["", "Retired into this page: shadow.md (its candidates ended 11-24), the 'tiers' block of hypotheses.json (all retired or replaced by 11-18). "
+          "hypotheses.json, pod_replay, draft_windows, seat_rules, lineup_traits and dk_br/tests stay as the data behind the rows."]
+    open(os.path.join(REP, "tracker.md"), "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()
