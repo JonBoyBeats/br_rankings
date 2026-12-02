@@ -2,11 +2,11 @@
  "H1": {
   "title": "Minutes trend: when his last 3 games averaged 4+ minutes off his usual, project him at his last-3 minutes",
   "label": "input fix",
-  "status": "testing",
+  "status": "adopted",
   "opened": "2026-10-28",
-  "since": "2026-10-28",
+  "since": "2026-12-02",
   "rule": "minutes_trend",
-  "notes": "From the misses log: calls leaning into a player running above his usual minutes went 6 of 7 (Oct 26-27), but that used the minutes he went on to play. This is the pre-tip version: recent minutes over the usual (the morning file's last 10). It can't fire until players have 5+ games, when the two differ",
+  "notes": "From the misses log: calls leaning into a player running above his usual minutes went 6 of 7 (Oct 26-27), but that used the minutes he went on to play. This is the pre-tip version: recent minutes over the usual (the morning file's last 10). It can't fire until players have 5+ games, when the two differ Adopted 2026-12-02 (operator, on its forward test): built into the board's morning Proj (index.html NBA_H1_GAP in nbaRecentFp: minutes all the way to the last 3 when 4+ off usual), live from the 2026-12-02 morning run; re-tested on its rolling 14 nights (retire? if it stops beating the base).",
   "plain": "moves a player's projected minutes to his last-3 average when it runs 4+ minutes off his usual, instead of his usual minutes",
   "adopt_plain": "build that minutes trend into the morning Proj"
  },
@@ -28,19 +28,21 @@
   "status": "testing",
   "opened": "2026-11-01",
   "rule": "dog_bench",
-  "notes": "The most consistent effect in the blowout study: +1.4 to +3.3 FP and +2 to +3.5 min at 10+ (fit 2023-25 and test 2025-26); this season so far +2.5 against ETR (n 74). Scored against the base plus the matchup term",
+  "notes": "The most consistent effect in the blowout study: +1.4 to +3.3 FP and +2 to +3.5 min at 10+ (fit 2023-25 and test 2025-26); this season so far +2.5 against ETR (n 74). Scored against the base plus the matchup term Extended 2026-12-02 by 14 nights (operator): decide at 2026-12-16 on the same bar.",
   "plain": "adds 2 points to a bench player (under 20 usual minutes) whose team is a 10-point underdog",
-  "adopt_plain": "raise those bench players in the morning Proj"
+  "adopt_plain": "raise those bench players in the morning Proj",
+  "extended_to": "2026-12-16"
  },
  "H4": {
   "title": "Blowout slide: as H2, but -1 at 10-12.5 and -2 at 13+",
   "label": "situational",
-  "status": "testing",
+  "status": "adopted",
   "opened": "2026-11-01",
   "rule": "blowout_slide",
-  "notes": "The study's open question: net of the opponent the 13+ favorites ran -0.9 (fit) and -2.2 (test). Read against H2 on the same players; it only differs at 13+",
+  "notes": "The study's open question: net of the opponent the 13+ favorites ran -0.9 (fit) and -2.2 (test). Read against H2 on the same players; it only differs at 13+ Adopted 2026-12-02 (operator, on its forward test): built into the board's morning Proj (index.html NBA_H4_SLIDE in nbaValues, morning only), live from the 2026-12-02 morning run; re-tested on its rolling 14 nights (retire? if it stops beating the base).",
   "plain": "takes a point off 30-minute players on 10-12.5-point favorites and 2 points at 13 or more",
-  "adopt_plain": "put that sliding cut into the morning Proj"
+  "adopt_plain": "put that sliding cut into the morning Proj",
+  "since": "2026-12-02"
  },
  "H5": {
   "title": "Riser half dose: when his last 3 games averaged 4+ minutes over his usual, raise our morning number by half of min(25%, half his relative minutes rise)",
@@ -49,7 +51,7 @@
   "opened": "2026-12-01",
   "since": "2026-12-01",
   "rule": "riser_half",
-  "notes": "From the 2026-12-01 review, follow-up 1 (review_2026-12-01.md): the pre-registered full dose overshot (firing-row bias -2.01 to +1.61); the half dose, a post-hoc dose check, was ahead from the top 36 down (+0.042 +/- 0.012, 18 of 19 slates). Operator yes 2026-12-01 to a forward test: 14 nights, 40+ players. Graded against ETR's final (as backtested), with the recorded board (ours_am) as the reference, so 'closer' means closer to ETR's final than the recorded board. The last 3 here are his last 3 graded main-slate nights (H1's definition); the backtest read the morning minutes file",
+  "notes": "From the 2026-12-01 review, follow-up 1 (review_2026-12-01.md): the pre-registered full dose overshot (firing-row bias -2.01 to +1.61); the half dose, a post-hoc dose check, was ahead from the top 36 down (+0.042 +/- 0.012, 18 of 19 slates). Operator yes 2026-12-01 to a forward test: 14 nights, 40+ players. Graded against ETR's final (as backtested), with the recorded board (ours_am) as the reference, so 'closer' means closer to ETR's final than the recorded board. The last 3 here are his last 3 graded main-slate nights (H1's definition); the backtest read the morning minutes file Note 2026-12-02: H1 now moves a riser's box-score minutes all the way to his last 3 in the board's morning Proj, so H5's forward reads measure its raise on top of H1.",
   "plain": "raises a rising player's morning number part of the way toward his recent minutes",
   "adopt_plain": "build the half-dose riser raise into the morning Proj"
  },

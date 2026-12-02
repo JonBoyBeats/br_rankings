@@ -113,12 +113,17 @@ def main():
     # ---- hypotheses
     H, err = hypotheses()
     for hid, what, status in (("H5", "H5 riser half dose (morning number up for a minutes riser)", "FORWARD TEST"),
-                              ("H1", "H1 minutes trend (project at last-3 minutes when 4+ off usual)", None),
+                              ("H1", "H1 minutes trend (morning Proj at last-3 minutes when 4+ off usual)", None),
                               ("H3", "H3 underdog bench (+2 for a sub-20-minute player on a 10+ point dog)", None),
                               ("H4", "H4 blowout slide (−1 / −2 for a 30-minute player on a 10+ / 13+ favorite)", None)):
         h = H.get(hid, {})
         prop = h.get("prop", err or "")
-        st_ = status or ("AWAITING OPERATOR" if "adopt?" in prop or "reject?" in prop else "FORWARD TEST")
+        st_ = status or ("AWAITING OPERATOR" if any(w in prop for w in ("adopt?", "reject?", "retire?")) else
+                         "ADOPTED-monitoring" if hid in ("H1", "H4") else "FORWARD TEST")
+        if hid in ("H1", "H4"):
+            prop = (prop + "; " if prop else "") + "adopted 2026-12-02 into the morning Proj; stop-check: retire? when its rolling 14 nights stop beating the base"
+        if hid == "H3":
+            prop = (prop + "; " if prop else "") + "extended 2026-12-02 by 14 nights: decide 2026-12-16"
         add(what, st_, {"H5": "2026-12-01", "H1": "2026-10-28", "H3": "2026-11-01", "H4": "2026-11-01"}[hid], "14 nights / 40 players",
             h.get("fwd", "–"), (prop + "; " if prop else "") + "bar: 14 nights, 40+ players, 90% range above 0, no single player carrying it",
             "hypotheses.json (scripts/nba_hypotheses.py, the morning report)")
@@ -153,18 +158,25 @@ def main():
         "directional only until the bar", "8 slates, 100+ lineups a group, the same sign on 6 of 8 (no change to the bar)",
         "analysis/nba/dk_br/tests.md; analysis/nba/dk_br/prereg.md")
     # ---- others
-    add("Contest forward tests (turns, Boom bump, ownership tiebreak, your teams, Q tags, risers)", "AWAITING OPERATOR", "2026-11-05",
-        "window 11-05 to 12-02 closed", "verdicts print in the morning report's Field section", "pre-set bars in scripts/nba_forward.py (e.g. the ownership tiebreak out if its 80% range is below 0)",
-        "forward_tests.json (scripts/nba_forward.py)")
+    add("Boom peer bump (the board's Boom with the peer-break shift)", "FORWARD TEST", "2026-11-05", "extended 14 nights from 2026-12-02",
+        "window 11-05 to 11-30: 49 moved players, Boom 23% with the bump vs 20% without, 18% boomed; Brier 0.1523 vs 0.1497 (over-hot)",
+        "operator 2026-12-02: EXTEND; at 2026-12-16, if Brier with the bump is still worse than without, take the bump out",
+        "forward_tests.json (scripts/nba_forward.py), the morning report's Field section")
+    for what, verdict in (("Turns: the most-owned 1/2 and 2/3 combos (no crowding penalty found)", "keep as is: no fade at the turns"),
+                          ("Your teams (breakers, low-drafted picks, turn pairs)", "descriptive; the lineup-traits log covers it"),
+                          ("Q tags at Lock AM (played / sat, before vs after noon)", "descriptive; answered by review 10b and the T1/T2 tests"),
+                          ("Risers (hourly contest counts)", "DROPPED: never measured; the T2 time-of-day test answered it (NOISE)"),
+                          ("Ownership (less-drafted) tiebreak", "not settled on its rule; stays retired with the 11-18 rules")):
+        add(what, "CLOSED", "2026-11-05", "window 11-05 to 12-02", verdict, "closed by the operator 2026-12-02", "forward_tests.json (scripts/nba_forward.py)")
     add("Least-drafted share (ours 38% vs field 25%)", "PARKED", "2026-12-01", "logged nightly", "no rule (follow-up 3: top-1% and payout NOISE)",
         "revisit at the end of the review, or sooner if our least-drafted payout gap turns −2 SE", "lineup_traits.md; review §follow-ups")
     add("ETR 'market wrong' study: when ETR and closing ADP disagree, which one predicts the top-1% better, and does the gap pick out spots where we should follow the market?",
         "PARKED", "2026-12-01", "–", "not started: ETR is the morning projection's target meanwhile", "parked until about 2027-01-02", "operator decision 2026-12-01 (coordinator's chat)")
     L = ["# NBA tracker", "",
          "One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (%s) from the files named in each row; nothing here is computed on its own." % TODAY, "",
-         "Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due).", "",
+         "Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due) · **CLOSED** (decided; kept for the record).", "",
          "| Item | Status | Since | Nights | Current read | Stop-check / decision rule | Source |", "|---|---|---|---|---|---|---|"]
-    order = {"AWAITING OPERATOR": 0, "ADOPTED-monitoring": 1, "FORWARD TEST": 2, "SHADOW": 3, "PARKED": 4}
+    order = {"AWAITING OPERATOR": 0, "ADOPTED-monitoring": 1, "FORWARD TEST": 2, "SHADOW": 3, "PARKED": 4, "CLOSED": 5}
     for r in sorted(rows, key=lambda r: order.get(r[1], 9)):
         L.append("| " + " | ".join(str(x).replace("|", "/") for x in r) + " |")
     L += ["", "Retired into this page: shadow.md (its candidates ended 11-24), the 'tiers' block of hypotheses.json (all retired or replaced by 11-18). "

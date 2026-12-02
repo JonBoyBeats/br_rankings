@@ -1957,6 +1957,8 @@ var NBA_WO_TAU2 = 12;
 var NBA_CEIL = [1.045, 7.31];
 var NBA_ETR_PRIOR_DAYS = 3;
 var NBA_RECENT_MIN_SHARE = 0.5;     // the box-score number's minutes: this share of the way from his usual to his last 3 games
+var NBA_H1_GAP = 4;                 // H1, adopted 2026-12-02 (operator): last 3 games 4+ minutes off his usual -> all the way to them
+var NBA_H4_SLIDE = [[-13, 2], [-10, 1]];   // H4, adopted 2026-12-02: a 30+ minute player whose team is favored by 13+ / 10-12.5 loses 2 / 1 (morning only)
 
 /** His box-score number with its minutes moved NBA_RECENT_MIN_SHARE of the way to his last 3 games
     (mirror nba_minutes.json, played games only), at his usual points a minute. */
@@ -1964,8 +1966,9 @@ function nbaRecentFp(r, key) {
   var m = state.nbaMinutes && state.nbaMinutes.byKey[key];
   var played = m ? m.g.filter(function (g) { return g.length > 1 && g[1] > 0; }).slice(0, 3) : [];
   if (played.length < 3 || !(r.min > 0)) return { fp: r.fp, min: r.min, l3: null };
-  var l3 = played.reduce(function (a, g) { return a + g[1]; }, 0) / 3, mins = r.min + NBA_RECENT_MIN_SHARE * (l3 - r.min);
-  return { fp: r.fp * mins / r.min, min: mins, l3: l3 };
+  var l3 = played.reduce(function (a, g) { return a + g[1]; }, 0) / 3, h1 = Math.abs(l3 - r.min) >= NBA_H1_GAP;
+  var mins = r.min + (h1 ? 1 : NBA_RECENT_MIN_SHARE) * (l3 - r.min);
+  return { fp: r.fp * mins / r.min, min: mins, l3: l3, h1: h1 };
 }
 
 function nbaBump(p, x) {
@@ -2145,7 +2148,8 @@ function nbaValues(players, slate, store, idx, marked, nameMap) {
           (r.crowd[0] > 0 ? "more" : "less") + " of the ball than a normal one)" : "";
       var rf = r ? nbaRecentFp(r, k) : null;
       var minNote = rf && rf.l3 != null && Math.round(rf.min) !== Math.round(r.min)
-        ? " (halfway from his usual " + Math.round(r.min) + " to his last 3 games' " + Math.round(rf.l3) + ")" : "";
+        ? (rf.h1 ? " (his last 3 games' " + Math.round(rf.l3) + ", 4+ off his usual " + Math.round(r.min) + ": H1)"
+                 : " (halfway from his usual " + Math.round(r.min) + " to his last 3 games' " + Math.round(rf.l3) + ")") : "";
       var boxNote = r ? Math.round(rf.min) + " min" + minNote + " \u00d7 " + r.ppm.toFixed(2) + " pts/min from the box scores" + crowdNote + ", put on ETR's level (" +
                         scale[0].toFixed(2) + " \u00d7 it " + (scale[1] < 0 ? "\u2212 " : "+ ") + Math.abs(scale[1]).toFixed(1) + ")" : "";
       var etrNote = avg ? "his last " + avg.days + " ETR projection" + (avg.days === 1 ? "" : "s") +
@@ -2155,6 +2159,8 @@ function nbaValues(players, slate, store, idx, marked, nameMap) {
       // tonight's matchup counts in full: the ETR nights averaged were other opponents
       var tonight = mt ? mt[0] : 0;
       if (r && tonight) base += nbaBoxBlend(nbaBoxToEtr(rf.fp + tonight, scale)) - nbaBoxBlend(nbaBoxToEtr(rf.fp, scale));
+      var slide = r && r.min >= 30 && typeof line === "number" ? (NBA_H4_SLIDE.filter(function (x) { return line <= x[0]; })[0] || [0, 0])[1] : 0;
+      if (slide) { base -= slide; boxNote += "; \u2212" + slide + " as a " + (-line) + "-point favorite's 30-minute player (H4)"; }
       if (avg) byEtr++; else byBox++;
       part = !avg ? { note: boxNote + ", on ETR's projection/ceiling scale", box: r }
            : !r ? { note: "Average of " + etrNote }
@@ -8347,8 +8353,10 @@ function brrSelfTest() {
   state.nbaMinutes = { games: {}, byKey: { up: { g: [["g1", 34, 1], ["g0"], ["g2", 32, 1], ["g3", 36, 1], ["g4", 20, 1]] }, two: { g: [["g1", 34, 1], ["g2", 32, 1]] } } };
   var rUp = nbaRecentFp({ min: 30, fp: 36 }, "up"), rTwo = nbaRecentFp({ min: 30, fp: 36 }, "two");
   state.nbaMinutes = keepMin;
-  ok("the morning box-score number moves its minutes halfway to his last 3 played games (fewer than 3: his usual)",
-     Math.abs(rUp.min - 32) < 1e-9 && Math.abs(rUp.fp - 38.4) < 1e-9 && rUp.l3 === 34 && rTwo.fp === 36 && rTwo.l3 === null);
+  ok("the morning box-score number moves its minutes to his last 3 played games when they're 4+ off his usual (H1), else halfway (fewer than 3: his usual)",
+     Math.abs(rUp.min - 34) < 1e-9 && Math.abs(rUp.fp - 40.8) < 1e-9 && rUp.l3 === 34 && rUp.h1 && rTwo.fp === 36 && rTwo.l3 === null &&
+     (function () { var k2 = state.nbaMinutes; state.nbaMinutes = { byKey: { h: { g: [["a", 32, 1], ["b", 31, 1], ["c", 33, 1]] } } };
+       var x = nbaRecentFp({ min: 30, fp: 36 }, "h"); state.nbaMinutes = k2; return Math.abs(x.min - 31) < 1e-9 && !x.h1; })());
   ok("with no last season on file the ETR average runs over his last " + NBA_AVG_GAMES_NEW,
      nbaEtrAverage("a", { team: "T", crowd: null }, nbaIndex(null), longH).value === 11 &&
      nbaEtrAverage("a", { team: "T", crowd: [0, 1] }, nbaIndex(null), longH).value === 7.5);
@@ -8384,8 +8392,8 @@ function brrSelfTest() {
     var bv = nbaValues(sl.players, sl, h, nbaIndex({ players: [withM] }), [], {});
     state.nbaLines = keep;
     var want = nbaBoxBlend(nbaBoxToEtr(44 + 2, NBA_BOX_TO_ETR)) - nbaBoxBlend(nbaBoxToEtr(44, NBA_BOX_TO_ETR));
-    ok("tonight's matchup counts in full, even with ETR days averaged in, and a big favorite loses nothing (H2 retired)",
-       Math.abs(bv.values.S - a - want) < 1e-9 && bv.parts.S.line === -12);
+    ok("tonight's matchup counts in full, even with ETR days averaged in, and a 30-minute player on a 12-point favorite loses 1 (H4)",
+       Math.abs(bv.values.S - a - want + 1) < 1e-9 && bv.parts.S.line === -12);
   })();
   ok("box scores go to ETR's level: the default line until 40 ETR player-days, then a refit",
      nbaBoxScale({}, mIdx) === NBA_BOX_TO_ETR && (function () {
