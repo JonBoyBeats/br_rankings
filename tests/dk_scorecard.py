@@ -11,6 +11,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import cbb_daily  # noqa: E402
 import dk_arms as A  # noqa: E402
 import dk_scorecard as SC  # noqa: E402
+import tempfile  # noqa: E402
+
+# SC.lines() writes the public per-player triangulation labels; keep the test from rewriting the committed file.
+SC.TRI_LABELS = tempfile.mktemp(suffix=".csv")
 
 ok = bad = 0
 
