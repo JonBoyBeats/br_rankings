@@ -255,6 +255,10 @@ def decisions(md_all, srcdoc):
     if m:
         add("bank", "Bank: plain + projection noise vs Draw-the-9", int(m.group(2)), int(m.group(1)), "graded builds",
             stop_rule="fallback all plain (k 0)")
+    m = find(md_all, r"Review the step sizes at (\d+) nights \(now (\d+)\)")
+    if m:
+        add("autopilot", "Autopilot step yield", int(m.group(2)), int(m.group(1)), "graded autopilot builds",
+            stop_rule="each step's size reviewed against base on finish pct and top-1%")
     m = find(md_all, r"next re-run due at (\d+) graded slates \(now (\d+)\)")
     if m:
         add("pair_rerun", "Projection pair backtest re-run", int(m.group(2)), int(m.group(1)), "graded slates")
@@ -297,7 +301,7 @@ def build(slates=None, arms=None, today=None):
     srcdoc = S.source_grades()
     S.write_tri_labels((srcdoc or {}).get("triangulation"))
     parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()),
-             ("bank", S.bank_lines()), ("core_shadow", S.core_shadow_lines())]
+             ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines())]
     pd = S.pair_due(len(slates))
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")

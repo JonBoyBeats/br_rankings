@@ -437,6 +437,14 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   /* the freshness light after a draw, easier to see (2026-11-23) */
   .sat { font-weight: 700; padding: 2px 9px; border-radius: 10px; } .sat-green { background: rgba(63, 191, 127, .18); }
   .sat-amber { background: rgba(224, 166, 58, .18); } .sat-red { background: rgba(240, 100, 80, .18); }
+#apBox .apgrid { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-end; }
+#apBox .apsteps label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; min-height: 32px; font-size: 13px; }
+#apBox .apgame { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin: 6px 0; max-width: 560px; }
+#apBox .apgame h4 { margin: 0 0 4px; font-size: 13.5px; } #apBox .apgame .mut { font-weight: 400; }
+#apBox .appl { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 2px 0; border-top: 1px solid var(--line); font-size: 13px; }
+#apBox .appl input { width: 20px; height: 20px; flex: none; } #apBox .appl .why { color: var(--muted); font-size: 11.5px; display: block; }
+#apBox .appl.on { font-weight: 600; } #apBox table.contests td, #apBox table.contests th { font-size: 12px; }
+@media (max-width: 620px) { #apBox .apgame { max-width: none; } #apBox .apgrid .field input { width: 64px; } }
 </style>
 </head>
 <body>
@@ -455,7 +463,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-02)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't.</div></details>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-02)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -519,6 +527,22 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="The idea these draws bank under (the bank groups them by it); blank: the rules' own tag. Kept until you rename it."><span class="field-label">Idea name</span><input id="ideaName" type="text" placeholder="e.g. BYU guards" style="width:150px"></label>
     <span class="note" id="tagNow" style="align-self:center;margin:0"></span>
   </div>
+  <details class="news" id="apBox"><summary><b>Autopilot</b> <span class="mut" id="apSum">bank the night in one go: base, each game, slate greens, slate blues</span></summary>
+    <div class="apgrid">
+      <label class="field" title="Step 2: one plain draw under the rules as they stand, tagged AP base"><span class="field-label">Base</span><input class="num" id="apBase" type="number" min="0" max="5000" step="50"></label>
+      <label class="field" title="Step 3, per game: at least 3 of the game's best players (the review below), tagged AP game:&lt;game&gt; stack"><span class="field-label">Per-game stack</span><input class="num" id="apStack" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 3, per game: the game's greens (3 or fewer: all of them; more: at least 3), tagged AP game:&lt;game&gt; greens"><span class="field-label">Per-game greens</span><input class="num" id="apGreens" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 4: at least 3, 4 and 5 of the slate's greens, this many each, tagged AP slate greens 3/4/5"><span class="field-label">Slate greens ×3/4/5</span><input class="num" id="apSG" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 5: at least 3, 4 and 5 of the slate's 3✓ players (source files loaded), this many each, tagged AP slate blues 3/4/5"><span class="field-label">Slate blues ×3/4/5</span><input class="num" id="apSB" type="number" min="0" max="2000" step="50"></label>
+    </div>
+    <div class="apsteps"><label><input type="checkbox" id="apStScan">1 Scan + scan floors</label><label><input type="checkbox" id="apStBase">2 Base</label><label><input type="checkbox" id="apStGames">3 Each game</label><label><input type="checkbox" id="apStSG">4 Slate greens</label><label><input type="checkbox" id="apStSB">5 Slate blues</label></div>
+    <div class="opts" style="padding:2px 0"><button type="button" id="apReview">Review picks</button><button type="button" class="primary" id="apRun">Run autopilot</button>
+      <button type="button" id="apStop" hidden>Stop after this step</button><button type="button" id="apResume" hidden>Resume</button>
+      <label class="field" title="Replays a past build's autopilot (this slate's) into a scratch bank, seeded; the live bank is not touched. Downloads the scratch bank."><span class="field-label">Replay a build</span><input type="file" id="apReplay" accept=".json" style="height:auto;max-width:190px"></label></div>
+    <div class="note" id="apStatus" style="margin:2px 0"></div>
+    <div id="apLog"></div>
+    <div id="apPicks"></div>
+  </details>
   <div class="status" id="buildStatus"></div>
 
   <div class="note" id="bankCheck" style="margin:2px 0 6px"></div>
@@ -1421,6 +1445,7 @@ function pick(keepMem) {
   // a scan saved before the 15% fade bar (2026-11-24) reads its under-15% fades as skips
   if (SCAN && SCAN.players) SCAN.players.forEach(function (r) { if (r.read === "fade" && !(r.fown >= SCAN_FADE_OWN)) r.read = "skip"; });
   renderScan();
+  if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); }     // the Bank autopilot: this slate's review and stored plan
   renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
 }
 
@@ -3462,7 +3487,8 @@ function buildDoc() {
               blend: blendSummary(), own_model: Object.assign({}, VAINFO),
               // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
-              hand_entries: handEntries() };
+              hand_entries: handEntries(),
+              autopilot: state.autopilot || null };     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
   return doc;
 }
 
@@ -5762,6 +5788,254 @@ async function drawSweep() {
 }
 $("bankDraw9").addEventListener("click", function () { if (!draw9.on) drawSweep(); });
 $("draw9Stop").addEventListener("click", function () { draw9.stop = true; $("draw9Stop").textContent = "Stopping after this batch…"; });
+/* Bank autopilot (2026-12-02, the operator; PROVISIONAL, ideas.md "Bank autopilot"): one run banks the night's draws in
+   order, each under its own tag: 1 scan the slate and set its floors (the baseline: everything after starts from it);
+   2 a base draw (AP base); 3 per game, a stack on the game's best players (AP game:<game> stack) and its greens
+   (AP game:<game> greens: 3 or fewer greens, all of them; more, at least 3); 4 at least 3 / 4 / 5 of the slate's greens
+   (AP slate greens 3|4|5); 5 the same of the slate's 3✓ players (AP slate blues 3|4|5; skipped, with a note, without
+   the source files). Each draw is Draw & bank's (drawBank, bankAdd: the template-5 rule and its 10% spread, the Min% /
+   Max% boxes, Max share in bank, the auto-save). A game's steps lift its own Min% / Max% boxes (Clear this game's held
+   set); a slate step lifts its players'. Before the first draw the rules, Min% / Max%, scan marks, held game floors,
+   locks and excludes are copied whole and put back exactly after every step, on Stop and on an error. The run's plan
+   is kept in this browser (dkcbb-ap:<group>) so Resume picks up at the next step; the sizes and steps are remembered
+   (dkcbb:autopilot); the log (picks proposed and final, counts per step, the dedup report) goes in the build.
+   The best-players score, per game (apScore; the rule ideas.md records): over the game's usable players (not Out, not
+   excluded) projected AP_MINP+ minutes,
+     score = 3 x green + scan read (core 2, lean core 1.5, leverage 1, else 0) + z(checks score) + z(projected minutes)
+             + z(value: projection / salary x 1000) + 0.5 x 3✓,
+   each z within the game's pool (0 when the pool doesn't vary). Picks: greens first, then by score. How many: 3 when 3
+   or fewer of the pool project 20+ minutes, 4 when 4; otherwise 7 when 7+ score AP_HI or more, 6 when 6, else 5; never
+   more than AP_MAX or the pool. Under 3 in the pool: no stack for that game. The stack rule: at least 3 of the picks. */
+var AP_DEF = { base: 600, stack: 300, greens: 300, sg: 300, sb: 300, st: { scan: true, base: true, games: true, sg: true, sb: true } };
+var AP_MINP = 10, AP_MIN20 = 20, AP_HI = 1.0, AP_MAX = 7, AP_READ = { core: 2, "lean core": 1.5, leverage: 1 };
+var AP_IN = { base: "apBase", stack: "apStack", greens: "apGreens", sg: "apSG", sb: "apSB" }, AP_ST = { scan: "apStScan", base: "apStBase", games: "apStGames", sg: "apStSG", sb: "apStSB" };
+var apRun = { on: false, stop: false }, AP_PICKS = null;
+function apOpts() {
+  var o = null; try { o = JSON.parse(localStorage.getItem("dkcbb:autopilot") || "null"); } catch (e) {}
+  o = Object.assign({}, AP_DEF, o || {}); o.st = Object.assign({}, AP_DEF.st, (o && o.st) || {});
+  return o;
+}
+function apPaint() { var o = apOpts(); Object.keys(AP_IN).forEach(function (k) { $(AP_IN[k]).value = o[k]; }); Object.keys(AP_ST).forEach(function (k) { $(AP_ST[k]).checked = !!o.st[k]; }); }
+function apKeep() {
+  var o = { st: {} };
+  Object.keys(AP_IN).forEach(function (k) { var v = $(AP_IN[k]).value; o[k] = v === "" ? AP_DEF[k] : Math.max(0, Math.round(+v) || 0); });
+  Object.keys(AP_ST).forEach(function (k) { o.st[k] = $(AP_ST[k]).checked; });
+  try { localStorage.setItem("dkcbb:autopilot", JSON.stringify(o)); } catch (e) {}
+  return o;
+}
+apPaint();
+Object.keys(AP_IN).forEach(function (k) { $(AP_IN[k]).addEventListener("change", apKeep); });
+Object.keys(AP_ST).forEach(function (k) { $(AP_ST[k]).addEventListener("change", apKeep); });
+function apMin(r) { return (r.min || 0) * (minScale[r.id] || 1); }
+function apGames() {
+  var g = {}; rows.forEach(function (r) { if (r.game && r.game.indexOf("@") > 0 && usable(r)) g[r.game] = 1; });
+  return Object.keys(g).sort(function (a, b) { return (tipOf(a) || "~").localeCompare(tipOf(b) || "~") || a.localeCompare(b); });
+}
+function apZ(pool, f) {
+  var v = pool.map(f), m = v.reduce(function (t, x) { return t + x; }, 0) / (v.length || 1);
+  var sd = Math.sqrt(v.reduce(function (t, x) { return t + (x - m) * (x - m); }, 0) / (v.length || 1));
+  return function (r) { return sd > 1e-9 ? (f(r) - m) / sd : 0; };
+}
+function apScore(game) {
+  var ck = checksMap(), S = scanNow(), ag = (BLEND && BLEND.agree) || {};
+  var val = function (r) { return r.salary ? proj(r) / r.salary * 1000 : 0; }, cks = function (r) { return ck[r.id] ? ck[r.id].score : 0; };
+  var pool = gameIds(game).map(byId).filter(function (r) { return r && usable(r) && apMin(r) >= AP_MINP; });
+  var zc = apZ(pool, cks), zm = apZ(pool, apMin), zv = apZ(pool, val);
+  return pool.map(function (r) {
+    var c = ck[r.id] || {}, sr = S ? scanRowOf(r.id) : null, rd = sr ? sr.read : "", g = c.level === "g", b = !!ag[r.id];
+    return { id: r.id, green: g, blue: b, score: 3 * (g ? 1 : 0) + (AP_READ[rd] || 0) + zc(r) + zm(r) + zv(r) + 0.5 * (b ? 1 : 0),
+             why: [g ? "green" : "", AP_READ[rd] ? rd : "", "ck " + cks(r).toFixed(1), Math.round(apMin(r)) + " min", val(r).toFixed(1) + "x", b ? "3✓" : ""].filter(Boolean).join(" · ") };
+  }).sort(function (a, b) { return (b.green - a.green) || (b.score - a.score); });
+}
+function apPropose(game) {
+  var c = apScore(game), why = {}; c.forEach(function (x) { why[x.id] = x.why; });
+  if (c.length < 3) return { cands: c.map(function (x) { return x.id; }), why: why, proposed: [], k: 0, note: "fewer than 3 players project " + AP_MINP + "+ minutes: no stack" };
+  var n20 = c.filter(function (x) { return apMin(byId(x.id)) >= AP_MIN20; }).length, hi = c.filter(function (x) { return x.score >= AP_HI; }).length;
+  var k = Math.min(n20 <= 3 ? 3 : n20 === 4 ? 4 : hi >= 7 ? 7 : hi >= 6 ? 6 : 5, AP_MAX, c.length);
+  return { cands: c.slice(0, Math.max(10, k + 3)).map(function (x) { return x.id; }), why: why, proposed: c.slice(0, k).map(function (x) { return x.id; }), k: k };
+}
+function apReviewBuild() {
+  AP_PICKS = {};
+  apGames().forEach(function (g) { var p = apPropose(g); AP_PICKS[g] = { proposed: p.proposed, final: p.proposed.slice(), why: p.why, cands: p.cands, note: p.note || "" }; });
+  apReviewPaint();
+}
+function apReviewPaint() {
+  if (!AP_PICKS) { $("apPicks").innerHTML = ""; return; }
+  var nm = function (id) { var r = byId(id) || {}; return esc((r.name || id) + (r.team ? " " + r.team : "") + (r.salary ? " $" + (r.salary / 1000).toFixed(1) + "k" : "")); };
+  $("apPicks").innerHTML = '<div class="note" style="margin:4px 0">Each game\'s stack draws at least 3 of the ticked players. Proposed: greens first, then the score (ideas.md, Bank autopilot); tick or untick to change. Proposed and final both go in the build.</div>' +
+    apGames().map(function (g) {
+      var p = AP_PICKS[g]; if (!p) return "";
+      var gr = greensOf(g).length, tip = tipOf(g);
+      return '<div class="apgame" data-game="' + esc(g) + '"><h4>' + esc(g) + ' <span class="mut">' + (tip ? esc(new Date(tip).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + " · " : "") +
+        p.final.length + " picked · " + gr + " green" + (gr ? " (" + (gr <= 3 ? "all" : "at least 3") + ")" : "") + "</span></h4>" +
+        (p.note ? '<div class="mut">' + esc(p.note) + "</div>" : "") +
+        p.cands.map(function (id) { var on = p.final.indexOf(id) >= 0;
+          return '<label class="appl' + (on ? " on" : "") + '"><input type="checkbox" data-id="' + esc(id) + '"' + (on ? " checked" : "") + "><span>" + nm(id) + '<span class="why">' + esc(p.why[id] || "") + (p.proposed.indexOf(id) >= 0 ? " · proposed" : "") + "</span></span></label>"; }).join("") + "</div>";
+    }).join("");
+}
+$("apPicks").addEventListener("change", function (e) {
+  var t = e.target; if (!t.dataset || !t.dataset.id) return;
+  var g = t.closest(".apgame").dataset.game, p = AP_PICKS && AP_PICKS[g]; if (!p) return;
+  var i = p.final.indexOf(t.dataset.id);
+  if (t.checked && i < 0) p.final.push(t.dataset.id); else if (!t.checked && i >= 0) p.final.splice(i, 1);
+  apReviewPaint();
+});
+$("apReview").addEventListener("click", function () { apReviewBuild(); $("apStatus").textContent = "Picks proposed for " + Object.keys(AP_PICKS).length + " games: review, then Run autopilot."; });
+function apSlateGreens() { var m = checksMap(); return rows.filter(function (r) { return usable(r) && m[r.id] && m[r.id].level === "g"; }).map(function (r) { return r.id; }); }
+function apBlues() { var ag = (BLEND && BLEND.agree) || {}; return rows.filter(function (r) { return usable(r) && ag[r.id]; }).map(function (r) { return r.id; }); }
+function apGreensN(n) { return n <= 3 ? n : 3; }        // a game's greens: 3 or fewer, all of them; more, at least 3
+function apPlan(o, picks) {
+  var st = [];
+  if (o.st.scan) st.push({ kind: "scan", tag: "", label: "Scan + scan floors" });
+  if (o.st.base && o.base > 0) st.push({ kind: "base", tag: "AP base", n: o.base, label: "Base" });
+  if (o.st.games) apGames().forEach(function (g) {
+    var p = picks[g] || { final: [] };
+    if (o.stack > 0) st.push({ kind: "stack", game: g, tag: "AP game:" + g + " stack", n: o.stack, ids: p.final.slice(), k: Math.min(3, p.final.length), label: g + " stack" });
+    if (o.greens > 0) { var gr = greensOf(g); st.push({ kind: "greens", game: g, tag: "AP game:" + g + " greens", n: o.greens, ids: gr, k: apGreensN(gr.length), label: g + " greens" }); }
+  });
+  if (o.st.sg && o.sg > 0) { var sg = apSlateGreens(); [3, 4, 5].forEach(function (k) { st.push({ kind: "sg", tag: "AP slate greens " + k, n: o.sg, ids: sg, k: k, label: "Slate greens " + k }); }); }
+  if (o.st.sb && o.sb > 0) {
+    if (!BLEND) st.push({ kind: "note", tag: "", label: "Slate blues", note: "skipped: no source files loaded (Load source files): the 3✓ players come from them" });
+    else { var sb = apBlues(); [3, 4, 5].forEach(function (k) { st.push({ kind: "sb", tag: "AP slate blues " + k, n: o.sb, ids: sb, k: k, label: "Slate blues " + k }); }); }
+  }
+  return st;
+}
+var AP_SNAP_KEYS = ["rules", "floor", "cap", "scanSet", "gameFloors", "lock", "excl"];
+function apSnap() { var o = {}; AP_SNAP_KEYS.forEach(function (k) { o[k] = state[k] === undefined ? undefined : JSON.stringify(state[k]); }); return o; }
+function apRestore(s) {
+  AP_SNAP_KEYS.forEach(function (k) { if (s[k] === undefined) delete state[k]; else state[k] = JSON.parse(s[k]); });
+  save(); renderRules(); renderPlayers();
+}
+function apLift(ids) {          // a slate step's players: their Min% / Max% boxes and scan marks off for the draw
+  state.scanSet = state.scanSet || { floor: {}, cap: {} };
+  ids.forEach(function (id) { ["floor", "cap"].forEach(function (k) { delete state[k][id]; if (state.scanSet[k]) delete state.scanSet[k][id]; }); });
+}
+function apKey(ids) { return ids.slice().sort().join(","); }
+function apOwners(B) { var m = {}; B.lineups.forEach(function (L, i) { m[apKey(L.ids)] = B.tags[i][0]; }); return m; }
+function apDupOf(lineups, own) { var d = {}; lineups.forEach(function (L) { var t = own[apKey(L.ids)]; if (t) d[t] = (d[t] || 0) + 1; }); return d; }
+var apLive = { add: function (L, tag) { var d = apDupOf(L, apOwners(BANK)), a = bankAdd(L, tag); return { added: a, dupOf: d }; } };
+function apScratch() {        // a bank of its own for a replay: Draw & bank's dedup, nothing saved, the live bank untouched
+  var B = { lineups: [], tags: [], tagRules: {} };
+  return { bank: B, add: function (lineups, tag) {
+    var own = apOwners(B), d = apDupOf(lineups, own), seen = {}, a = 0;
+    B.lineups.forEach(function (L, i) { seen[apKey(L.ids)] = i; });
+    lineups.forEach(function (L) { var k = apKey(L.ids); if (seen[k] != null) { if (B.tags[seen[k]].indexOf(tag) < 0) B.tags[seen[k]].push(tag); return; }
+      seen[k] = B.lineups.length; B.lineups.push({ ids: L.ids.slice(), slots: L.slots.slice() }); B.tags.push([tag]); a++; });
+    B.tagRules[tag] = Object.assign(drawRules(), { z: undefined, projSigma: undefined });
+    return { added: a, dupOf: d };
+  } };
+}
+async function apStep(st, sink, cx) {
+  if (st.kind === "note") return { note: st.note };
+  if (st.kind === "scan") {
+    var m1 = scanNow() ? "scan kept (" + new Date(SCAN.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")" : await runScan();
+    return { note: m1 + "; " + applyScanFloors() };
+  }
+  var ids = st.ids || [];
+  if (st.kind !== "base" && (!ids.length || st.k < 1 || st.k > ids.length || (st.kind === "stack" && ids.length < 3)))
+    return { note: "skipped: " + (st.kind === "stack" ? "fewer than 3 picks" : !ids.length ? "no " + (st.kind === "sb" ? "3✓ players" : "greens") : "only " + ids.length + " players") };
+  if (st.game) gameFloorsClear(st.game); else if (st.kind !== "base") apLift(ids);
+  if (st.kind !== "base") state.rules = (state.rules || []).concat([{ type: "min", ids: ids.slice(), n: st.k, ap: st.tag,
+    label: "at least " + st.k + " of " + ids.map(function (id) { return shortName((byId(id) || {}).name || id); }).join(", ") }]);
+  var res = await drawBank(cx, drawRules(), st.n);
+  if (!res.lineups.length) return { drawn: 0, added: 0, dups: 0, dupOf: {}, note: "drew nothing" + (res.why ? ": " + res.why : "") };
+  takeCounts(res);
+  var a = sink.add(res.lineups, st.tag);
+  return { drawn: res.lineups.length, added: a.added, dups: res.lineups.length - a.added, dupOf: a.dupOf, note: res.lineups.length < st.n ? "only " + res.lineups.length + " of " + st.n + (res.why ? ": " + res.why : "") : "" };
+}
+function apPlanKey() { return "dkcbb-ap:" + slate.draft_group_id; }
+function apPlanLoad() { try { return JSON.parse(localStorage.getItem(apPlanKey()) || "null"); } catch (e) { return null; } }
+function apPlanSave(p) { try { localStorage.setItem(apPlanKey(), JSON.stringify(p)); } catch (e) {} }
+function apLogPaint(p) {
+  if (!p) { $("apLog").innerHTML = ""; return; }
+  var nm = function (t) { return t || ""; };
+  $("apLog").innerHTML = '<table class="contests"><tr><th>Step</th><th class="r">Drawn</th><th class="r">New</th><th class="r">Dups</th><th>Note</th></tr>' +
+    p.steps.map(function (st, i) { var c = p.counts[i] || {}, done = i < p.done;
+      var dup = c.dupOf && Object.keys(c.dupOf).length ? Object.keys(c.dupOf).sort(function (a, b) { return c.dupOf[b] - c.dupOf[a]; }).map(function (t) { return c.dupOf[t] + " of " + t; }).join(", ") : "";
+      return "<tr" + (done ? "" : ' class="mut"') + "><td>" + esc((i + 1) + ". " + (st.tag || st.label)) + '</td><td class="m">' + (c.drawn != null ? c.drawn : "") + '</td><td class="m">' + (c.added != null ? c.added : "") + '</td><td class="m">' + (c.dups != null ? c.dups : "") +
+        "</td><td>" + esc([c.note || "", dup ? "dups: " + dup : "", done ? "" : "to do"].filter(Boolean).join("; ")) + "</td></tr>"; }).join("") + "</table>";
+}
+function apResumePaint() { var p = slate ? apPlanLoad() : null; $("apResume").hidden = apRun.on || !p || p.done >= p.steps.length; if (p && !apRun.on) apLogPaint(p); }
+async function apExec(p, sink, opt) {
+  opt = opt || {};
+  apRun = { on: true, stop: false }; $("apStop").hidden = false; $("apRun").disabled = $("apResume").disabled = $("bankDraw").disabled = $("bankDraw9").disabled = true; $("apResume").hidden = true;
+  var snap = null, t0 = p.done;
+  try {
+    for (; p.done < p.steps.length; p.done++) {
+      if (apRun.stop) break;
+      var st = p.steps[p.done], i = p.done, lab = "Step " + (i + 1) + " of " + p.steps.length + ": " + (st.tag || st.label);
+      $("apStatus").textContent = (opt.replay ? "Replay · " : "") + lab + "…";
+      var cx = ctx(); if (opt.seed != null) cx.random = DKSim.seeded((opt.seed ^ Math.imul(i + 1, 2654435761)) >>> 0);
+      cx.progress = function (msg) { $("apStatus").textContent = (opt.replay ? "Replay · " : "") + lab + ": " + msg; return tick(); };
+      if (st.kind !== "scan" && !snap) snap = apSnap();         // the baseline: after the scan's floors
+      try { p.counts[i] = await apStep(st, sink, cx); } finally { if (snap) apRestore(snap); }
+      if (!opt.replay) apPlanSave(Object.assign({}, p, { done: i + 1, status: "running" }));
+      apLogPaint(Object.assign({}, p, { done: i + 1 }));
+      await tick();
+    }
+    p.status = p.done >= p.steps.length ? "done" : "stopped";
+  } catch (e) { p.status = "error"; p.error = e.message; throw e; }
+  finally {
+    if (snap) apRestore(snap);
+    var stopped = apRun.stop;
+    apRun = { on: false, stop: false }; $("apStop").hidden = true; $("apStop").textContent = "Stop after this step";
+    $("apRun").disabled = $("apResume").disabled = $("bankDraw").disabled = $("bankDraw9").disabled = false;
+    if (!opt.replay) {
+      apPlanSave(p);
+      state.autopilot = { at: p.at, sizes: p.sizes, status: p.status, done: p.done, picks: p.picks,
+        steps: p.steps.map(function (st, i) { return Object.assign({ tag: st.tag, kind: st.kind, game: st.game, n: st.n, k: st.k, ids: st.ids, label: st.label }, p.counts[i] || {}); }) };
+      save(); renderBank(); apResumePaint();
+    }
+    var c = p.counts.slice(t0, p.done).reduce(function (t, x) { return { a: t.a + ((x && x.added) || 0), d: t.d + ((x && x.dups) || 0) }; }, { a: 0, d: 0 });
+    $("apStatus").textContent = (opt.replay ? "Replay: " : "Autopilot: ") + (p.status === "done" ? "done" : p.status === "error" ? "stopped by an error (" + p.error + "); your rules and floors are back" : stopped ? "stopped at step " + (p.done + 1) + " of " + p.steps.length + "; Resume picks up there" : p.status) +
+      " · " + c.a + " new, " + c.d + " dups this run" + (opt.replay ? "" : (bankSaveFailed ? " · not saved in this browser: Save build" : "")) + ".";
+    apLogPaint(p);
+  }
+  return p;
+}
+$("apRun").addEventListener("click", function () {
+  if (apRun.on || !slate) return;
+  var o = apKeep(); if (!AP_PICKS) apReviewBuild();
+  var picks = {}; Object.keys(AP_PICKS).forEach(function (g) { var x = AP_PICKS[g]; picks[g] = { proposed: x.proposed.slice(), final: x.final.slice(), why: Object.assign({}, x.why) }; });
+  var p = { at: new Date().toISOString(), sizes: o, picks: picks, steps: apPlan(o, AP_PICKS), done: 0, counts: [], status: "running" };
+  apPlanSave(p); apLogPaint(p);
+  apExec(p, apLive).catch(function (e) { $("apStatus").innerHTML = '<span class="bad">' + esc(e.message) + "</span>"; });
+});
+$("apResume").addEventListener("click", function () {
+  var p = apPlanLoad(); if (apRun.on || !p || p.done >= p.steps.length) return;
+  apExec(p, apLive).catch(function (e) { $("apStatus").innerHTML = '<span class="bad">' + esc(e.message) + "</span>"; });
+});
+$("apStop").addEventListener("click", function () { apRun.stop = true; $("apStop").textContent = "Stopping after this step…"; });
+/* Replay (the autopilot's own check): a past build's autopilot, this slate's, run again into a scratch bank under the
+   build's rules, Min% / Max%, locks and excludes (put back after), seeded from the build's nights seed; the scan step
+   is not rerun (its floors are in the build's Min% / Max%). Max share in bank is off (it would read the live bank).
+   Downloads the scratch bank with its per-step counts. */
+async function apReplay(b) {
+  if (!b || !b.autopilot || !b.autopilot.steps) throw new Error("That build has no autopilot run.");
+  if (String(b.draft_group) !== String(slate.draft_group_id)) throw new Error("That build is another slate's (" + b.draft_group + ").");
+  var snap = apSnap(), bm = $("bankMax").value, sc = apScratch(), op = b.operator || {}, p;
+  try {
+    ["rules", "floor", "cap", "lock", "excl"].forEach(function (k) { if (op[k]) state[k] = JSON.parse(JSON.stringify(op[k])); });
+    state.scanSet = { floor: {}, cap: {} }; $("bankMax").value = "";
+    p = { steps: b.autopilot.steps.filter(function (st) { return st.kind !== "scan"; }).map(function (st) { return { kind: st.kind, game: st.game, tag: st.tag, n: st.n, k: st.k, ids: st.ids, label: st.label, note: st.kind === "note" ? st.note : undefined }; }),
+          done: 0, counts: [] };
+    await apExec(p, sc, { replay: true, seed: (+b.nights_seed || 1) >>> 0 });
+  } finally { apRestore(snap); $("bankMax").value = bm; }
+  var out = { kind: "autopilot_replay", draft_group: b.draft_group, day: b.day, of_saved_at: b.saved_at, replayed_at: new Date().toISOString(),
+              pool: sc.bank.lineups.map(function (L) { return L.ids; }), tags: sc.bank.tags, steps: p.steps.map(function (st, i) { return Object.assign({ tag: st.tag }, p.counts[i] || {}); }) };
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: "application/json" }));
+  a.download = "dk_ap_replay_" + (b.day || "") + "_" + b.draft_group + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  return out;
+}
+$("apReplay").addEventListener("change", function () {
+  var f = this.files && this.files[0]; if (!f || apRun.on) return;
+  var inp = this;
+  f.text().then(function (t) { return apReplay(JSON.parse(t)); }).then(function (o) { $("apStatus").textContent = "Replay: " + o.pool.length + " lineups in the scratch bank (downloaded); the live bank is untouched."; },
+    function (e) { $("apStatus").innerHTML = '<span class="bad">Replay: ' + esc(e.message) + "</span>"; }).then(function () { inp.value = ""; });
+});
+if (slate) apResumePaint();
 $("bankClear").addEventListener("click", function () {
   if (!confirm("Clear the bank (" + BANK.lineups.length + " lineups)?")) return;
   BANK = { lineups: [], tags: [], tagRules: {}, groups: {} }; CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(true); renderBank(); renderEntries(); $("pfExport").disabled = true;

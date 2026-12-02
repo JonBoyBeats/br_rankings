@@ -93,6 +93,8 @@ jobs:
           python3 scripts/dk_eval.py gate || true
           # the cut check: each saved bank's cut / kept / entered lineups, by rule tag, on the real points
           python3 scripts/dk_eval.py cutcheck || true
+          # the Bank autopilot's per-step yield (shadow): banked, dups, kept, entered, finish pct, top-1% (ap_yield.csv)
+          python3 scripts/dk_eval.py apyield || true
           # the ideas: each saved bank's ideas, banked / kept / entered and how they finished
           python3 scripts/dk_eval.py ideas || true
           # risers vs fallers: do the players the cut raises beat their projections?

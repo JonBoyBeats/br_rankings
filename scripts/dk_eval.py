@@ -241,6 +241,9 @@ RISER_MIN, RISER_STEP = 0.03, 0.01
 CUT_EVAL = os.path.join(DK, "cut_eval.csv")
 CUT_COLS = ["date", "draft_group", "tag", "group", "lineups", "mean", "best", "contest_id", "contest", "top10", "cash", "wins",
             "protect", "phase"]
+# The Bank autopilot's per-step yield (2026-12-02, the operator; shadow, apyield): each saved build's AP-tagged steps
+AP_YIELD = os.path.join(DK, "ap_yield.csv")
+AP_YIELD_COLS = ["date", "draft_group", "step", "kind", "drawn", "banked", "dups", "kept", "entered", "contests", "finish_pct", "top1"]
 DECISION_SLATES = 30
 CAP_DK = 50000
 PT = ZoneInfo("America/Los_Angeles")
@@ -1823,6 +1826,72 @@ def cutcheck(a):
             w.writeheader()
             w.writerows(out)
         print("  cut_eval.csv: %d rows" % len(out))
+
+
+def ap_kind(tag):
+    """An autopilot tag's step kind: 'AP game:VT@RICH stack' -> 'game stack', 'AP slate greens 4' -> 'slate greens 4'."""
+    t = tag[3:]
+    return "game " + t.rsplit(" ", 1)[1] if t.startswith("game:") else t
+
+
+def ap_yield_rows(builds=None, evals=None):
+    """Per saved build (the latest per draft group) and autopilot step (tags starting 'AP '): the lineups the step drew
+    (its tag on them), those it banked first, its repeats of lineups already banked, kept by the cut, entered; and those
+    lineups' mean real finish percentile and top-1% rate over the slate's graded LAB_MIN_ENTRIES+ contests (the
+    finish: 100 x (entries - (place - 1)) / entries, as the bank line reads it). Builds without real points are skipped."""
+    if builds is None:
+        builds = {}
+        for f in sorted(glob.glob(os.path.join(BUILDS, "dk_bank_*.json"))):
+            b = json.load(open(f))
+            g = str(b.get("draft_group"))
+            if g not in builds or (b.get("saved_at") or "") >= (builds[g].get("saved_at") or ""):
+                builds[g] = b
+    evals = read(EVAL) if evals is None else evals
+    out = []
+    for g, b in sorted(builds.items(), key=lambda kv: kv[1].get("day") or ""):
+        tags = b.get("tags") or []
+        steps = sorted({t for ts in tags for t in ts if t.startswith("AP ")})
+        if not steps:
+            continue
+        rec = read(os.path.join(DK, "%s_%s.csv" % (b["day"], g)))
+        if not rec or not any(num(r["actual_dk"]) is not None for r in rec):
+            continue
+        fields = []
+        for cid in sorted({r["contest_id"] for r in evals if str(r["draft_group"]) == g}):
+            path = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
+            if not os.path.exists(path):
+                continue
+            entries, players = standings(path)
+            if len(entries) < LAB_MIN_ENTRIES:
+                continue
+            fields.append((night_points(rec, players), sorted((e["points"] for e in entries), reverse=True)))
+        pool = b["pool"]
+        kept = set(b["final"]) if b.get("final") else set(range(len(pool)))
+        entered = {k for ks in (b.get("portfolios") or {}).values() for k in ks}
+        for t in steps:
+            ks = [k for k in range(len(pool)) if t in tags[k]]
+            first = sum(1 for k in ks if tags[k][0] == t)
+            pcs = []
+            for pts, field in fields:
+                n = len(field)
+                pcs.append([100.0 * (n - (placed(sum(pts.get(str(i)) or 0 for i in pool[k]), field) - 1)) / n for k in ks])
+            flat = [x for c in pcs for x in c]
+            out.append({"date": b["day"], "draft_group": g, "step": t, "kind": ap_kind(t), "drawn": len(ks), "banked": first, "dups": len(ks) - first,
+                        "kept": sum(1 for k in ks if k in kept), "entered": sum(1 for k in ks if k in entered), "contests": len(fields),
+                        "finish_pct": round(S.mean(S.mean(c) for c in pcs), 2) if pcs and ks else "",
+                        "top1": round(sum(1 for x in flat if x >= 99) / len(flat), 4) if flat else ""})
+    return out
+
+
+def apyield(a=None):
+    """The Bank autopilot's per-step yield (shadow, 2026-12-02): analysis/cbb/dk/ap_yield.csv, rebuilt whole each run;
+    the scorecard's "Autopilot step yield" reads it."""
+    rows = ap_yield_rows()
+    with open(AP_YIELD, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=AP_YIELD_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    print("  ap_yield.csv: %d rows (%d builds)" % (len(rows), len({r["draft_group"] for r in rows})))
 
 
 def platoon(a):
@@ -3673,6 +3742,7 @@ def main():
     t = sub.add_parser("tiles")
     t.add_argument("--mirror", required=True)
     sub.add_parser("cutcheck")
+    sub.add_parser("apyield")
     sub.add_parser("audit")
     cn = sub.add_parser("calnote")
     cn.add_argument("--mirror", help="the mirror checkout, for the match warning on its DraftKings slates")
@@ -3722,7 +3792,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

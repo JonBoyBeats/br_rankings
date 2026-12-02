@@ -237,5 +237,37 @@ check("strengths: S1 vs blend paired", any(l.startswith("| S1 | 6.50") and "+0.1
 check("strengths: context table when earlier slates exist", any(l.startswith("Context, every graded source slate, all rows") for l in _sl))
 check("strengths: nothing without strengths data", SC.strengths_lines({"slates": [{"slate": "x"}]}) == [])
 
+# the Bank autopilot's step yield (2026-12-02): dk_eval ap_yield_rows on a made-up build, its scorecard section
+import tempfile  # noqa: E402
+import dk_eval as E  # noqa: E402
+_td = tempfile.mkdtemp()
+_keep = (E.DK, E.STANDINGS, E.standings, E.night_points)
+E.DK, E.STANDINGS = _td, _td
+with open(os.path.join(_td, "2026-12-02_9001.csv"), "w", newline="") as _f:
+    _w = csv.writer(_f)
+    _w.writerow(["dk_id", "actual_dk"])
+    _w.writerows([[str(i), str(i * 10)] for i in range(1, 9)])
+for _c in ("c1", "c2"):
+    open(os.path.join(_td, "contest-standings-%s.csv" % _c), "w").close()
+# a field of 200: 100 at 300, 100 at 0; lineup [1..8] scores 360 (1st: pct 100), [1] scores 10 (101st: pct 50)
+E.standings = lambda path: ([{"points": 300.0}] * 100 + [{"points": 0.0}] * 100, None)
+E.night_points = lambda rec, players: {r["dk_id"]: float(r["actual_dk"]) for r in rec}
+_b = {"draft_group": 9001, "day": "2026-12-02", "pool": [list(range(1, 9)), [1], [2], [3]],
+      "tags": [["AP base"], ["AP base", "AP game:A@B stack"], ["AP game:A@B stack"], ["hand"]], "final": [0, 1, 2], "portfolios": {"c1": [0]}}
+_ev = [{"draft_group": "9001", "contest_id": "c1"}, {"draft_group": "9001", "contest_id": "c2"}, {"draft_group": "1", "contest_id": "c3"}]
+try:
+    _y = {r["step"]: r for r in E.ap_yield_rows({"9001": _b}, _ev)}
+finally:
+    E.DK, E.STANDINGS, E.standings, E.night_points = _keep
+_base, _st = _y.get("AP base"), _y.get("AP game:A@B stack")
+check("ap yield: one row per AP step, other tags left out", set(_y) == {"AP base", "AP game:A@B stack"}, sorted(_y))
+check("ap yield: drawn / banked first / dups / kept / entered", _base and (_base["drawn"], _base["banked"], _base["dups"], _base["kept"], _base["entered"]) == (2, 2, 0, 2, 1) and
+      (_st["drawn"], _st["banked"], _st["dups"], _st["kept"], _st["entered"]) == (2, 1, 1, 2, 0), [_base, _st])
+check("ap yield: finish pct over the graded contests and the top-1% rate", _base["contests"] == 2 and _base["finish_pct"] == 75.0 and _base["top1"] == 0.5 and _st["kind"] == "game stack", _base)
+_al = SC.autopilot_lines([dict(r, finish_pct=str(r["finish_pct"]), top1=str(r["top1"])) for r in _y.values()])
+check("ap yield: scorecard section, per kind, review at 10 nights", _al[0].startswith("## Autopilot step yield") and "Review the step sizes at 10 nights (now 1)" in _al[2] and
+      any(l.startswith("- base: 1 night · drew 2 · banked 2 · dups 0 · kept 2 · entered 1 · finish pct 75.0 (1) · top-1% 50.0%") for l in _al), _al)
+check("ap yield: no rows reads as none yet", SC.autopilot_lines([])[-2] == "- no graded autopilot build yet")
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

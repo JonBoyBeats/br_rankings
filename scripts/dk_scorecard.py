@@ -339,6 +339,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + over_trust_lines()
     out += [""] + fill_type_lines()
     out += [""] + bank_lines()
+    out += [""] + autopilot_lines()
     cs_ = core_shadow_lines()
     if cs_:
         out += [""] + cs_
@@ -1074,6 +1075,42 @@ def bank_lines(evals=None):
                f_ms(m, se, n, fmt="%.2f", signed=True), sum(1 for x in d if x > 0), BANK_REVIEW, len(builds), " — DUE NOW" if len(builds) >= BANK_REVIEW else "")]
     if miss:
         out.append("- no Draw-the-9 replay yet for: " + ", ".join(miss) + " (dk_eval.py bankprev, nightly)")
+    return out + [""]
+
+
+# The Bank autopilot's step yield (2026-12-02, the operator; SHADOW: no setting reads it). dk_eval.py apyield writes
+# ap_yield.csv nightly: per graded build and AP step, the lineups it drew, banked first, its repeats, kept, entered, and
+# their real finish percentile and top-1% rate. Read per step kind (each game's stack pooled as "game stack").
+AP_REVIEW = 10
+AP_KIND_ORDER = ("base", "game stack", "game greens", "slate greens 3", "slate greens 4", "slate greens 5", "slate blues 3", "slate blues 4", "slate blues 5")
+
+
+def autopilot_lines(rows=None):
+    rows = E.read(E.AP_YIELD) if rows is None and os.path.exists(E.AP_YIELD) else (rows or [])
+    nights = sorted({r["draft_group"] for r in rows})
+    out = ["## Autopilot step yield (shadow, from 2026-12-02)", "",
+           "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups "
+           "already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1%% rate over the "
+           "slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at %d nights (now %d)%s." % (
+               AP_REVIEW, len(nights), " — DUE NOW" if len(nights) >= AP_REVIEW else ""), ""]
+    if not rows:
+        return out + ["- no graded autopilot build yet", ""]
+    by = defaultdict(list)
+    for r in rows:
+        by[r["kind"]].append(r)
+    n_ = lambda v: int(float(v or 0))
+    for k in sorted(by, key=lambda k: (AP_KIND_ORDER.index(k) if k in AP_KIND_ORDER else 99, k)):
+        rs = by[k]
+        per = defaultdict(list)
+        for r in rs:
+            per[r["draft_group"]].append(r)
+        fin = [S.mean(float(r["finish_pct"]) for r in v if r["finish_pct"] not in ("", None)) for v in per.values() if any(r["finish_pct"] not in ("", None) for r in v)]
+        t1 = [float(r["top1"]) for r in rs if r["top1"] not in ("", None)]
+        m, se, n = agg(fin)
+        out.append("- %s: %d night%s · drew %d · banked %d · dups %d · kept %d · entered %d · finish pct %s · top-1%% %s" % (
+            k, len(per), "" if len(per) == 1 else "s", sum(n_(r["drawn"]) for r in rs), sum(n_(r["banked"]) for r in rs), sum(n_(r["dups"]) for r in rs),
+            sum(n_(r["kept"]) for r in rs), sum(n_(r["entered"]) for r in rs), f_ms(m, se, n, fmt="%.1f") if fin else "n/a",
+            "%.1f%%" % (100 * S.mean(t1)) if t1 else "n/a"))
     return out + [""]
 
 
