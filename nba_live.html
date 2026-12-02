@@ -606,7 +606,7 @@ async function dkSyncPush() {
   try {
     var id = await dkGistId(); if (!id) { setStatus("NBA-DK sync: no board gist found for this token. Connect Sync on the board first.", true); return; }
     var idx = load(DKBR_IDX, []), at = Date.now(), pushed = load("dklive:pushed", {}), files = {}, sent = [];
-    var doc = { at: at, me: DKBR_ME, idx: idx, etr: load("dkbr:etr", null), dk: load("dkbr:dk", null), pay: {}, fee: {} };
+    var doc = { at: at, me: DKBR_ME, idx: idx, etr: load("dkbr:etr", null), dk: load("dkbr:dk", null), pay: {}, fee: {}, expo: localExpos() };
     for (var i = 0; i < idx.length; i++) {
       var m = idx[i];
       doc.pay[m.cid] = load("dklive:pay:" + m.cid, null); doc.fee[m.cid] = load("dklive:fee:" + m.cid, null);
@@ -618,10 +618,30 @@ async function dkSyncPush() {
     files[DKSYNC] = { content: JSON.stringify(doc) };
     await dkGh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: files }) });
     idx.forEach(function (m) { if (sent.indexOf(m.cid) >= 0) pushed[m.cid] = m.at; });
-    save("dklive:pushed", pushed); save("dklive:sync_at", at);
+    save("dklive:pushed", pushed); save("dklive:sync_at", at); save("dklive:expo_at", newestExpo());
     setStatus("NBA-DK sent to your other devices (" + idx.length + " contest" + (idx.length === 1 ? "" : "s") + (doc.etr ? ", ETR" : "") + (doc.dk ? ", DK pre-draft" : "") + ").");
   } catch (e) { setStatus("NBA-DK sync: couldn't write to the gist (" + e.message + "). The upload is still on this device.", true); }
   finally { dkSyncBusy = false; }
+}
+/** Underdog exposure uploads on this device (the board's and this page's key), the last 3 days', and the newest's time. */
+function localExpos() {
+  var out = {}, cut = Date.now() - 3 * 864e5;
+  try { Object.keys(localStorage).forEach(function (k) {
+    if (k.indexOf("brr:expo:") !== 0) return;
+    var v = load(k, null); if (v && v.at && Date.parse(v.at) > cut) out[k.slice(9)] = v;
+  }); } catch (e) {}
+  return out;
+}
+function newestExpo() { var e = localExpos(); return Object.keys(e).reduce(function (m, k) { return Math.max(m, Date.parse(e[k].at) || 0); }, 0); }
+/* The board's projection file in the same gist (its Sync writes it with each save): tonight's ETR medians for the
+   "usual" column, so a device that opens only this page still has them. Newest wins, as the board does. */
+async function boardProjPull(files) {
+  var f = files["br_projections_nba.json"]; if (!f) return false;
+  var remote = JSON.parse(await dkGistText(f)), local = load("brr:proj:nba", null);
+  var ra = remote && remote.current ? Date.parse(remote.current.at) || 0 : 0, la = local && local.current ? Date.parse(local.current.at) || 0 : 0;
+  if (!(ra > la)) return false;
+  save("brr:proj:nba", remote);
+  return true;
 }
 /** Read the gist's NBA-DK uploads when they're newer than this device's. */
 async function dkSyncPull(force) {
@@ -630,8 +650,15 @@ async function dkSyncPull(force) {
   try {
     var id = await dkGistId(); if (!id) return;
     var g = await dkGh("/gists/" + id), files = g.files || {}, f = files[DKSYNC];
+    if (await boardProjPull(files).catch(function () { return false; })) { etrUsual(); render(); }
     if (!f) return;
     var doc = JSON.parse(await dkGistText(f));
+    var ex = doc.expo || {}, exMoved = false;       // UD exposures: each slate's newest upload wins
+    Object.keys(ex).forEach(function (lab) {
+      var mine = load("brr:expo:" + lab, null);
+      if (!mine || (Date.parse(ex[lab].at) || 0) > (Date.parse(mine.at) || 0)) { save("brr:expo:" + lab, ex[lab]); exMoved = true; }
+    });
+    if (exMoved) render();
     if (!(doc.at > load("dklive:sync_at", 0))) return;
     var have = {}; load(DKBR_IDX, []).forEach(function (m) { have[m.cid] = m.at; });
     for (var i = 0; i < (doc.idx || []).length; i++) {
@@ -957,6 +984,7 @@ function ingestExposure(text, fileName) {
     if (c) counts[p.player_id] = c;
   });
   save(expoKey(best.label), { file: fileName, at: new Date().toISOString(), drafts: n, counts: counts });
+  if (dkTok()) dkSyncPush();
   if (best !== state.slate) { state.slate = best; $("slate").value = String(state.slates.indexOf(best)); }
   render();
 }
@@ -1584,7 +1612,9 @@ function etrUsual() {
   render();
   pull();
   // NBA-DK: take your other device's uploads; a device holding uploads it never sent sends them once
-  dkSyncPull(true).then(function () { if (dkTok() && load(DKBR_IDX, []).length && !load("dklive:sync_at", 0)) dkSyncPush(); });
+  dkSyncPull(true).then(function () {
+    if (dkTok() && ((load(DKBR_IDX, []).length && !load("dklive:sync_at", 0)) || newestExpo() > load("dklive:expo_at", 0))) dkSyncPush();
+  });
 })();
 </script>
 </body>
