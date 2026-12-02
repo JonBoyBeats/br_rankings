@@ -463,7 +463,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-02)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks.</div></details>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-02)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -743,6 +743,11 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <input type="search" id="search" placeholder="Search players">
     <button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button>
     <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
+    <button type="button" id="srcPasteBtn" title="Paste Gajewski's sheet (copy the rows with the header, e.g. from your phone): the same as loading his .tsv file">Paste Gajewski</button>
+    <div id="srcPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="srcPasteText" rows="6" placeholder="Paste Gajewski's rows here, header line included (Player, Team, Pos, Salary, ... FPTs)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
+    </div>
     <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
     <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
     <button type="button" id="sfSet" title="Each scanned player's Min% / Max% from his Read times his field ownership (core 1.1, leverage 1.75, lean 1.0 x own; fade 0.6 x own, skip a flat 10%); hand entries are left alone">Set floors from scan</button>
@@ -6658,6 +6663,32 @@ $("resetProj").addEventListener("click", function () { state.proj = {}; save(); 
 $("srcFiles").addEventListener("change", function (e) {
   var fs = Array.from(e.target.files || []); if (!fs.length || !slate) return;
   Promise.all(fs.map(function (f) { return f.text().then(function (t) { return { name: f.name, text: t }; }); })).then(function (files) {
+    e.target.value = ""; srcIngest(files);
+  });
+});
+// Paste Gajewski (2026-12-02, the operator: load his sheet from a phone): the pasted rows become a Gajewski .tsv and go
+// through the same path as a loaded file. Spreadsheet filler rows (no team: "0", #VALUE!) are dropped before it is kept.
+$("srcPasteBtn").addEventListener("click", function () { var b = $("srcPasteBox"); b.hidden = !b.hidden; $("srcPasteMsg").textContent = ""; if (!b.hidden) $("srcPasteText").focus(); });
+$("srcPasteCancel").addEventListener("click", function () { $("srcPasteBox").hidden = true; $("srcPasteText").value = ""; });
+$("srcPasteGo").addEventListener("click", function () {
+  var t = $("srcPasteText").value, msg = $("srcPasteMsg");
+  if (!slate) { msg.textContent = "No slate loaded."; return; }
+  var text = srcPasteClean(t), p = DKBlend.readSource(text);
+  if (p.col.name == null || p.col.team == null || p.col.salary == null || p.col.fp == null || p.col.min == null || !p.rows.length) {
+    msg.textContent = "Couldn't read it: paste the header line too, with the columns still tab-separated (copy straight from the sheet)."; return;
+  }
+  $("srcPasteBox").hidden = true; $("srcPasteText").value = "";
+  srcIngest([{ name: "gajewski_" + slate.day + "_paste.tsv", text: text }]);
+});
+function srcPasteClean(t) {
+  var lines = String(t).replace(/\r\n?/g, "\n").split("\n"), p = DKBlend.readSource(lines.join("\n")), ti = p.col.team, ni = p.col.name;
+  if (ti == null || ni == null) return lines.join("\n").trim() + "\n";
+  var hi = lines.findIndex(function (l) { return /\bplayer\b/i.test(l) && /\bteam\b/i.test(l); });
+  var real = function (v) { v = String(v || "").trim(); return v !== "" && v !== "0"; };
+  return lines.filter(function (l, i) { var c = l.split("\t"); return i <= hi || (real(c[ni]) && real(c[ti])); }).join("\n") + "\n";
+}
+function srcIngest(files) {
+  {
     var have = blendFiles(), at = new Date().toISOString(), prev = srcPrev(), meta = { at: at, src: {}, dismissed: false };
     files.forEach(function (f) {
       var lab = DKBlend.labelOf(f.name, DKBlend.readSource(f.text));
@@ -6670,10 +6701,10 @@ $("srcFiles").addEventListener("change", function (e) {
       have.push({ name: f.name, text: f.text, at: at });
     });
     try { localStorage.setItem(blendKey(), JSON.stringify(have)); localStorage.setItem(srcPrevKey(), JSON.stringify(prev)); localStorage.setItem(srcDiffKey(), JSON.stringify(meta)); } catch (x) {}
-    e.target.value = ""; blendLoad(); renderPlayers();
+    blendLoad(); renderPlayers();
     srcBank(files);
-  });
-});
+  }
+}
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
