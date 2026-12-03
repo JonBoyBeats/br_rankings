@@ -1388,6 +1388,14 @@ function audit(name, L, o) {
         Array.isArray(est) && est.length === bs.final.length && est.every(e => Array.isArray(e) && e.length === bs.cut_state.contests.length) && estN.length === est.length && estN.every(x => x > 0) &&
         ["proj", "lock", "excl", "floor", "cap", "deep_in", "rules", "spread", "lock_fill"].every(k => k in opSt) && "outs" in bs && "ins" in bs && "gate" in bs,
         JSON.stringify({ tiers: bs.idea_board && bs.idea_board.tiers && bs.idea_board.tiers.length, final: bs.final.length, est: est && est.length, op: Object.keys(opSt) }));
+  // 2026-12-03: each kept lineup's predicted top-1% and cash probability (the board's, aligned with final; each idea's
+  // Top 1% / Cash is the mean of its lineups')
+  const ib = bs.idea_board || {}, pOk = a => Array.isArray(a) && a.length === bs.final.length && a.every(x => x >= 0 && x <= 1);
+  const pIdea = await pg.evaluate(() => { const B = CUT.board; return B.rows.length > 0 && B.rows.every(r => { const ks = CUT.keep.map((bi, k) => k).filter(k => lineupGroups(CUT.keep[k]).includes(r.idea));
+    return ks.length && Math.abs(ks.reduce((t, k) => t + B.p_top1[k], 0) / ks.length - r.top1) < 1e-3 && Math.abs(ks.reduce((t, k) => t + B.p_cash[k], 0) / ks.length - r.cash) < 1e-3; }); });
+  check("Save build: each kept lineup's predicted top-1% and cash probability (p_top1 / p_cash, aligned with final, 0-1, cash at or above top 1%), matching the idea board's means",
+        pOk(ib.p_top1) && pOk(ib.p_cash) && ib.p_top1.every((x, k) => x <= ib.p_cash[k] + 1e-4) && ib.p_cash.some(x => x > 0) && pIdea && bs.cut_state.board.p_top1.length === bs.final.length,
+        JSON.stringify({ t1: (ib.p_top1 || []).slice(0, 5), cash: (ib.p_cash || []).slice(0, 5), n: bs.final.length, pIdea }));
   // Load build: Save build carries what it needs (slots, the whole cut, entry counts; no entries file); save -> clear ->
   // load gives the same bank, cut and picks; another draft group is refused
   check("Save build: slots, the whole cut and the entry counts for Load build, no entry IDs",

@@ -3004,8 +3004,11 @@ function ideaBoard(cs, ns, S) {
   var tierA = { n: aIx.length, ideas: Object.keys(aBy).length, top: topIdea || null, topShare: aIx.length ? aBy[topIdea] / aIx.length : 0, sigma: tr.sigma, by: aBy };
   tierA.flag = tierA.n <= 2 || tierA.ideas === 1;
   // tiers: each kept lineup's tier letter, aligned with the cut's keep (2026-11-21, saved with the build for grading)
+  // p_top1 / p_cash (2026-12-03, the operator): each kept lineup's predicted top-1% and cash probability, alone in each
+  // contest on these nights, entries-weighted like values; our sim's outputs only, saved with the build for grading
+  var pr = function (a) { return Array.from(a, function (x) { return Math.round(1e4 * x / Math.max(1, w)) / 1e4; }); };
   return { rows: rows, nights: S, contests: cs.map(function (c) { return c.name; }), tierA: tierA, tiers: tr.tier.join(""),
-           values: Array.from(ret, function (x) { return Math.round(100 * x / Math.max(1, w)) / 100; }) };
+           values: Array.from(ret, function (x) { return Math.round(100 * x / Math.max(1, w)) / 100; }), p_top1: pr(t1), p_cash: pr(cash) };
 }
 /* The Cut step (2026-11-20, the operator's layout part 2): the entries file's summary, one bank line (its red idea
    warnings on hover), the cut's progress while it runs, and ONE idea table (Banked, Kept, Share, Tier A, the board's
