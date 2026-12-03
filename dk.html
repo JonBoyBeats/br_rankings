@@ -843,6 +843,16 @@ function etrApply() {
    the rest at 0.25), seeded by the slate; the field per contest type DKSim.vaFieldPD(pool, ETR's Own, VA_PD[type],
    NBA_FIELD.n, 11), main's as the field. Built once per slate and file, in steps so the page stays live. */
 var NBA_FIELD = { n: 1000, pool: 3000 }, nbaFieldRun = 0;
+/* The standing check (coordinator 2026-12-03): the NBA mode's field should reproduce ETR's ownership, so the main field's
+   player shares are set against ETR's Own on every build: the mean absolute gap in points and the largest gaps. */
+function nbaOwnCheck(F) {
+  var cnt = {}, n = F.field.length; F.field.forEach(function (L) { L.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
+  var g = rows.filter(function (r) { return F.own[r.id] > 0 || cnt[r.id]; }).map(function (r) { var f = 100 * (cnt[r.id] || 0) / n; return { r: r, e: F.own[r.id] || 0, f: f, d: f - (F.own[r.id] || 0) }; });
+  var mae = g.reduce(function (s, x) { return s + Math.abs(x.d); }, 0) / Math.max(1, g.length);
+  var big = g.slice().sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); }).slice(0, 3);
+  return { mae: mae, text: "Field vs ETR's Own: off by " + mae.toFixed(1) + " points a player on average; largest " +
+    big.map(function (x) { return x.r.name + " " + x.e.toFixed(1) + "% → " + x.f.toFixed(1) + "%"; }).join(", ") + "." };
+}
 async function nbaFieldBuild() {
   var dg = String(slate.draft_group_id), F = fieldDoc.slates[dg]; if (!F || F.field) return;
   var pool = [], k = 0, run = ++nbaFieldRun, rnd = DKSim.seeded(+dg % 2147483647), H = DKSim.hall(), t0 = Date.now();
@@ -1376,7 +1386,7 @@ function ownLine() {
   var el = $("ownLine"); if (!el) return;
   el.hidden = !slate; if (!slate) return;
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
-  if (!CBB_ONLY) { el.textContent = ETR ? (NF && NF.field ? "Field: " + NF.field.length + " lineups from " + NF.field_pool.length + " (" + NF.built_s + "s). " : "") + "Proj and Own: ETR's DK file" + (ETR.name ? " (" + ETR.name + ")" : "") + ", loaded " + new Date(ETR.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ": " + Object.keys(ETR.by).length + " of " + rows.length + " players."
+  if (!CBB_ONLY) { el.textContent = ETR ? (NF && NF.field ? "Field: " + NF.field.length + " lineups from " + NF.field_pool.length + " (" + NF.built_s + "s). " + nbaOwnCheck(NF).text + " " : "") + "Proj and Own: ETR's DK file" + (ETR.name ? " (" + ETR.name + ")" : "") + ", loaded " + new Date(ETR.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ": " + Object.keys(ETR.by).length + " of " + rows.length + " players."
     : "No ETR file for this slate yet: Proj and Own are empty until it is loaded (Load ETR file)."; return; }
   el.textContent = VAINFO.model === "VA" ? "Ownership: VA, ours adjusted with Gajewski's value" + (VAINFO.total ? " and the game total" : "") + " (" + VAINFO.gajewski + " players; coefficients " + String(VAINFO.fitted_at || "").slice(0, 10) + ")."
       + (VAINFO.no_line ? " " + VAINFO.no_line + " game" + (VAINFO.no_line > 1 ? "s have" : " has") + " no line: no game total term there." : "")
@@ -2177,6 +2187,7 @@ function fieldBand(c) { var sz = (c && c.size) || 0; return sz >= 300 ? "large" 
    its size); same-user copies at the class rate (VA_PD r). */
 function fieldClass(c) {
   var nm = (c && c.name) || "";
+  if (!CBB_ONLY) { var p0 = typeof profileOf === "function" ? profileOf(c) : null; return p0 === "flagship" || p0 === "lab" ? "main" : p0; }    // NBA: no flagship field
   if (/pull up jumper/i.test(nm)) return "flagship";
   if (/and-one|quarter jukebox|dime time/i.test(nm)) return "main";
   var p = typeof profileOf === "function" ? profileOf(c) : null;
@@ -3474,6 +3485,9 @@ function ticketTables(s) {
 }
 function profileAuto(c) {
   var nm = c.name || "", n = c.size || 0;
+  // NBA (2026-12-03, the operator via the coordinator): And-One, Quarter Jukebox and Dime Time main by name; no flagship
+  // yet, so everything else by size without one (qualifiers as CBB, the rest main)
+  if (!CBB_ONLY) return /and-one|quarter jukebox|dime time/i.test(nm) ? "main" : c.ticket || /qualifier|satellite/i.test(nm) || n < 100 ? "qualifier" : "main";
   if (/pull up jumper/i.test(nm)) return "flagship";
   if (/and-one|quarter jukebox|dime time/i.test(nm)) return "main";     // Dime Time main by default (2026-12-03, was lab): test ideas have no default home; set a contest to Lab by hand
   if (c.ticket || /qualifier|satellite/i.test(nm)) return "qualifier";
@@ -6088,7 +6102,11 @@ function apV2In(r) {         // the clean pool: not Out, PUNT_MIN+ projected min
   if (!CBB_ONLY) return r.status !== "Out" && !state.excl[r.id] && proj(r) > 0;      // NBA: no minutes (prereg)
   return r.status !== "Out" && !state.excl[r.id] && (apMin(r) >= PUNT_MIN || !!state.deepIn[r.id]);
 }
-function apV2Sizes() { return apGames().length >= 4 ? AP2.big : AP2.small; }
+function apV2Sizes() {
+  var z = apGames().length >= 4 ? AP2.big : AP2.small;
+  // NBA (no minutes): the minutes shocks' share goes to the base, the totals unchanged (coordinator 2026-12-03; prereg)
+  return CBB_ONLY ? z : { base: z.base + z.shock, bust: z.bust, shock: 0 };
+}
 function apV2Paint() {
   var v2 = $("apVer").value !== "prev";
   $("apPrevGrid").hidden = $("apPrevSteps").hidden = $("apReview").hidden = $("apPicks").hidden = !v2 ? false : true;   // v2 ignores AP_PICKS: the per-game review shows for previous only
@@ -6184,7 +6202,7 @@ function apPlan(o, picks) {
     var z = apV2Sizes();
     return [{ kind: "v2", step: "base", tag: "AP2 base", n: z.base, label: "Base (v2)" },
             { kind: "v2", step: "bust", tag: "AP2 bust", n: z.bust, label: "Chalk busts (v2)" },
-            { kind: "v2", step: "shock", tag: "AP2 shock", n: z.shock, label: "Minutes shocks (v2)" }];
+            { kind: "v2", step: "shock", tag: "AP2 shock", n: z.shock, label: "Minutes shocks (v2)" }].filter(function (s2) { return CBB_ONLY || s2.n > 0; });
   }
   if (o.st.scan) st.push({ kind: "scan", tag: "", label: "Scan + scan floors" });
   if (o.st.base && o.base > 0) st.push({ kind: "base", tag: "AP base", n: o.base, label: "Base" });

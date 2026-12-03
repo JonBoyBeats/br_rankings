@@ -54,3 +54,15 @@ goes into the field sim, with the P and D settings applied on it. Every later im
    - The NBA mode runs CBB's values, labelled provisional, until the fit has 5 nights. The first fit is then frozen
      and refitted at 14 nights.
    - Nothing changes mid-test, and no pass bar changes after results are in.
+
+## Amendments (2026-12-03, before any night is played; coordinator, from the operator)
+- **ETR rows:** Scenario "Default" only. Slate "MAIN" holds through the DKSlateID join (a draft group's ids are its own),
+  not a row filter.
+- **Contests:** And-One, Quarter Jukebox and Dime Time are main by name. No NBA flagship yet: everything else by size,
+  under 100 entries (or a ticket/qualifier) a qualifier, the rest main; all on the main field.
+- **Autopilot v2, an NBA difference:** no minutes in NBA, so no minutes shocks; their share goes to the base (3 or fewer
+  games 4,000 base + 1,000 busts; 4+ games 9,000 + 1,000), the totals as CBB's.
+- **Field check (standing):** the field's player ownership against ETR's Own, mean absolute gap and the largest gaps, on
+  the page at every build and in the grader. The field is meant to reproduce ETR's Own; a gap is a field-sim defect to
+  fix in D, not noise. First real file (157741, 2026-12-03): 0.9 points a player, largest 3.3 (Adebayo 26.1% to 29.4%).
+- **DK's salary file:** the lobby pull fails loudly on a header it doesn't recognise (NBA; Status and Starting accepted).
