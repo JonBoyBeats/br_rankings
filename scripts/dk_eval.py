@@ -1991,6 +1991,66 @@ def bankcover(a=None):
         len(rows), len(sl), "%+.1f mean" % S.mean(x["lift6"] for x in sl) if sl else "n/a"))
 
 
+FILL_SHADOW = os.path.join(DK, "fill_shadow")
+FILL_SHADOW_EVAL = os.path.join(DK, "fill_shadow_eval.csv")
+FILL_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest", "type", "entries", "fee", "who", "lineups", "dollars", "fees",
+                    "finish_pct", "top100"]
+
+
+def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
+    """The fill shadows graded (2026-12-03, cutfill_prereg amendment 2): for every contest with standings and a shadow
+    file (scripts/dk_fill_shadow.py), three arms on the real standings: entered (the page's pick: the build's portfolio
+    less Quick lineup hand builds), fill_prev_off (Max ROI mains / the flagships' joint top-1%, offline) and
+    fill_shadow_bf (best first by board value). Per arm: dollars back, fees, mean finish percentile (rank - 1) / (n - 1)
+    and the share of its lineups scoring into the real top 100."""
+    import dk_contest_type as CT
+    out = []
+    builds = {}
+    for f in sorted(glob.glob(os.path.join(builds_dir or BUILDS, "dk_bank_*.json"))):
+        b = json.load(open(f))
+        builds["%s_%s" % (b.get("day"), b.get("draft_group"))] = b
+    for f in sorted(glob.glob(os.path.join(shadow_dir or FILL_SHADOW, "*.json"))):
+        sd = json.load(open(f))
+        key = "%s_%s" % (sd["date"], sd["draft_group"])
+        b, rec = builds.get(key), read(os.path.join(DK, key + ".csv"))
+        if not b or not rec:
+            continue
+        for cid, meta in sorted((sd.get("contests") or {}).items()):
+            sp = os.path.join(standings_dir or STANDINGS, "contest-standings-%s.csv" % cid)
+            if not os.path.exists(sp):
+                continue
+            entries, players = standings(sp)
+            if not entries:
+                continue
+            pts = night_points(rec, players)
+            field = sorted((e["points"] for e in entries), reverse=True)
+            n, pay, fee = len(field), pay_table(meta.get("payouts")), num(meta.get("fee")) or 0
+            hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
+            arms = {"entered": [b["pool"][i] for i in ((b.get("portfolios") or {}).get(cid) or []) if i not in hand],
+                    "fill_prev_off": (sd.get("ids") or {}).get("fill_prev", {}).get(cid) or [],
+                    "fill_shadow_bf": (sd.get("ids") or {}).get("fill_shadow_bf", {}).get(cid) or []}
+            for who, Ls in arms.items():
+                if not Ls:
+                    continue
+                ps = [placed(sum(pts.get(str(i)) or 0 for i in L), field) for L in Ls]
+                out.append({"date": sd["date"], "draft_group": sd["draft_group"], "contest_id": cid, "contest": meta.get("name"),
+                            "type": CT.contest_type(meta.get("name"), int(meta.get("size") or n)), "entries": n, "fee": fee, "who": who,
+                            "lineups": len(Ls), "dollars": round(sum(pay.get(p, 0) for p in ps), 2), "fees": round(fee * len(Ls), 2),
+                            "finish_pct": round(S.mean((p - 1) / max(1, n - 1) for p in ps), 4),
+                            "top100": round(sum(1 for p in ps if p <= 100) / len(ps), 4)})
+    return out
+
+
+def fillshadow(a=None):
+    """analysis/cbb/dk/fill_shadow_eval.csv, rebuilt whole each run; the scorecard's mains review reads it."""
+    rows = fill_shadow_rows()
+    with open(FILL_SHADOW_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FILL_SHADOW_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    print("  fill_shadow_eval.csv: %d rows, %d nights" % (len(rows), len({(r["date"], r["draft_group"]) for r in rows})))
+
+
 def ap_picks_rows(builds=None):
     """Per saved build (the latest per draft group) with an autopilot run and game: the v2 and PREVIOUS proposals'
     sizes, how many of each proposal's players are in the final picks, and whether it matched the final exactly."""
@@ -4039,6 +4099,7 @@ def main():
     sub.add_parser("cutcheck")
     sub.add_parser("apyield")
     sub.add_parser("bankcover")
+    sub.add_parser("fillshadow")
     wc = sub.add_parser("wucap")
     wc.add_argument("--mirror", required=True)
     vp = sub.add_parser("vapd")
@@ -4092,7 +4153,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

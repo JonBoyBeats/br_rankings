@@ -1,0 +1,140 @@
+"""The fill shadows (2026-12-03, battle-royale-research cutfill_prereg amendment 2; logging and grading only).
+
+For every saved build with a cut and entries, the page's own fill run twice offline from the build's kept pool on the
+slate as it stood at lock (scripts/dk_fill_shadow.js, headless dk.html): fill_prev (Max ROI mains, the flagships' joint
+top-1%: the fill before 2026-11-28, which Save build stores only when the operator presses it) and fill_shadow_bf (the
+same caps and relax steps, each flagship / main taking lineups best first by the cut's board value). One file per build
+in analysis/cbb/dk/fill_shadow/<day>_<dg>.json (bank indexes and DraftKings player ids; no entry ids, no paid data), and
+one row per attempt in fill_shadow_log.csv (ok / failed and why), which the scorecard shows: a build graded without its
+shadow is a red line, not a silent gap. dk_eval.py nightly grades both arms (who = fill_prev_offline, fill_shadow_bf).
+
+  python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror [--force] [--only DAY_DG]
+"""
+import argparse, csv, datetime as dt, glob, json, os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dk_eval as E                  # noqa: E402
+import dk_core_shadow as CS          # noqa: E402
+
+OUT = os.path.join(E.DK, "fill_shadow")
+LOG = os.path.join(E.DK, "fill_shadow_log.csv")
+LOG_COLS = ["at", "date", "draft_group", "status", "why", "fill_prev", "fill_shadow_bf", "blend"]
+
+
+def wanted(B):
+    """A build the shadows apply to: a cut (board values) and entries."""
+    cs = B.get("cut_state") or {}
+    ent = {k: v for k, v in (B.get("entries_n") or {}).items() if v}
+    return bool(ent) and bool(((cs.get("board") or {}).get("values")) or (B.get("idea_board") or {}).get("values"))
+
+
+def source_files(src_dir, B):
+    """The paid source files the build blended (battle-royale-research data/dk/cbb/sources, private): for each source the
+    build's blend summary lists, the day's file (this slate's own or the all-slates one, any re-upload) whose row count
+    equals the one the build recorded, else the nearest. [{name, text}]; [] when the build blended nothing."""
+    out = []
+    bl = B.get("blend") or {}
+    if not src_dir or not os.path.isdir(src_dir) or not bl.get("loaded"):
+        return out
+    day, g = B.get("day"), str(B.get("draft_group"))
+    for s in bl.get("sources") or []:
+        fs = [f for f in glob.glob(os.path.join(src_dir, s["source"], day + "_*")) if os.path.basename(f).split(".")[0].split("_")[1] in (g, "all")]
+        rows = lambda f: sum(1 for ln in open(f, encoding="utf-8", errors="replace") if ln.strip()) - 1
+        fs.sort(key=lambda f: (abs(rows(f) - (s.get("rows") or 0)), f))
+        if fs:
+            out.append({"name": os.path.basename(fs[0]), "text": open(fs[0], encoding="utf-8", errors="replace").read(), "rows_match": rows(fs[0]) == s.get("rows")})
+    return out
+
+
+def night_files(mirror, B, src_dir=None):
+    slate, start, why = CS.night_for(mirror, B)
+    if not slate:
+        return None, why
+    g = str(B["draft_group"])
+    d = {"dg": g}
+    # the files as the page had them when the build was saved (its fill and Save build's fill_prev ran on those), not
+    # later than lock
+    sv = B.get("saved_at")
+    if sv:
+        t = dt.datetime.fromisoformat(sv.replace("Z", "+00:00"))
+        st0 = start if start.tzinfo else start.replace(tzinfo=dt.timezone.utc)
+        start = min(st0, t) if start.tzinfo else min(st0, t).replace(tzinfo=None)
+    for k, f, by in (("morning", "dk_cbb_morning.json", None), ("field", "dk_cbb_field.json", g), ("own_va", "dk_cbb_own_va.json", None),
+                     ("teams", "dk_cbb_teams.json", None), ("news", "cbb_news.json", None)):
+        d[k] = E.at_lock(mirror, f, start, by)
+    if not any(str(x.get("draft_group_id")) == g for x in (d["morning"] or {}).get("slates") or []):
+        return None, "no morning file with the slate before lock"
+    d["sources"] = source_files(src_dir, B)
+    return d, None
+
+
+def log(row):
+    new = not os.path.exists(LOG)
+    with open(LOG, "a", newline="") as f:
+        w = csv.DictWriter(f, LOG_COLS)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def run(mirror, force=False, only=None, builds=None, sources=None):
+    os.makedirs(OUT, exist_ok=True)
+    done = []
+    for bf in sorted(glob.glob(os.path.join(builds or E.BUILDS, "dk_bank_*.json"))):
+        B = json.load(open(bf))
+        day, g = B.get("day"), str(B.get("draft_group"))
+        key = "%s_%s" % (day, g)
+        if only and key not in only:
+            continue
+        of = os.path.join(OUT, key + ".json")
+        if not wanted(B) or (os.path.exists(of) and not force):
+            continue
+        base = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "date": day, "draft_group": g}
+        night, why = night_files(mirror, B, sources)
+        need = [x["source"] for x in (B.get("blend") or {}).get("sources") or []] if (B.get("blend") or {}).get("loaded") else []
+        if night and len(night.get("sources") or []) < len(need):
+            night, why = None, "the build blended %s; the source files aren't here (--sources: battle-royale-research data/dk/cbb/sources)" % "+".join(need)
+        if not night:
+            log(dict(base, status="pending" if why == "no night record yet" else "failed", why=why))
+            print("  fill shadow %s: %s" % (key, why))
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as t:
+            json.dump(night, t)
+            nf = t.name
+        r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_fill_shadow.js"), nf, bf],
+                           capture_output=True, text=True, timeout=3600)
+        os.unlink(nf)
+        o = None
+        if not r.returncode:
+            try:
+                o = json.loads(r.stdout)
+            except ValueError:
+                o = None
+        if not o or o.get("err") or not o.get("fill_prev") or not o.get("fill_shadow_bf"):
+            why = (o or {}).get("err") or (r.stderr.strip()[-300:] if r.returncode else "") or "an empty fill"
+            log(dict(base, status="failed", why=why))
+            print("  fill shadow %s: FAILED %s" % (key, why))
+            continue
+        doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
+               "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
+               "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or []}
+        json.dump(doc, open(of, "w"), indent=0)
+        n = lambda a: sum(len(v) for v in o[a].values())
+        log(dict(base, status="ok", why="", fill_prev=n("fill_prev"), fill_shadow_bf=n("fill_shadow_bf"), blend=int(bool(o.get("blend")))))
+        print("  fill shadow %s: fill_prev %d, best first %d" % (key, n("fill_prev"), n("fill_shadow_bf")))
+        done.append(key)
+    return done
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mirror", required=True)
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only", nargs="*")
+    ap.add_argument("--builds")
+    ap.add_argument("--sources", help="battle-royale-research data/dk/cbb/sources (private): blend the paid files as the page could")
+    a = ap.parse_args(argv)
+    run(E.Mirror(a.mirror), a.force, set(a.only) if a.only else None, a.builds, a.sources)
+
+
+if __name__ == "__main__":
+    main()

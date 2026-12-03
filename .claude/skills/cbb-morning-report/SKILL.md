@@ -195,6 +195,17 @@ Older `dk_entries_*` files (the former Save lineups + rules) go in `analysis/cbb
 last saved file says which rule templates the owner used that night (the bank file's `rule_set`: every rule any
 draw used); the monthly readout shows his results on nights each was used (directional only).
 
+**The fill shadows, every morning, before grading (2026-12-03, battle-royale-research cutfill_prereg amendment 2):**
+the mains review compares the entries with two fills the page would have made from the same build: Max ROI
+(`fill_prev`, offline) and best first by board value (`fill_shadow_bf`). First make sure last night's synced build
+is in `analysis/cbb/dk/builds/` (copy `builds/dk_bank_<day>_<dg>.json` from the JonBoyBeats/dk-sync clone unchanged
+when it's missing or newer). Then run
+`python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources`
+(headless dk.html on the build, about a minute a build; the private source files make its blend match the page's,
+and a build that blended sources fails loudly without them) and `python3 scripts/dk_eval.py fillshadow`, and commit
+`analysis/cbb/dk/fill_shadow/`, `fill_shadow_log.csv` and `fill_shadow_eval.csv`. A build with graded standings and
+no shadow is a **RED** line in the scorecard's "Mains review, three arms": say it in the report.
+
 **Nightly**, give one line only: which standings were graded, and the projection gate's state
 (`analysis/cbb/dk/gate.json`). No rule-set verdicts from one night.
 

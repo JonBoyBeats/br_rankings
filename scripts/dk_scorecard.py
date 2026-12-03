@@ -334,6 +334,7 @@ def lines(slates=None, arms=None, today=None):
         out += [""] + sl_
     out += [""] + over_trust_lines()
     out += [""] + fill_type_lines()
+    out += [""] + fill_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -818,6 +819,67 @@ def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
         st = "pending (11-27's flagship standings, contest %s, not uploaded)" % P1_GATE_CONTESTS[0]
     out += ["- 11-27 gate (flagship tier on 7 slates since 11-24, must clear 2 × SE): " + st, ""]
     return out
+
+
+# The mains review's three arms (2026-12-03, battle-royale-research cutfill_prereg amendment 2): entered (top-half
+# random), fill_prev_off (Max ROI, offline) and fill_shadow_bf (best first by board value), all from
+# fill_shadow_eval.csv (dk_eval.py fillshadow; the shadows from scripts/dk_fill_shadow.py). A night counts only when all
+# three exist for its main contests. A build with a cut, entries and graded standings but no shadow is a RED line.
+def fill_shadow_lines(rows=None, log=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    if log is None:
+        lp = os.path.join(E.DK, "fill_shadow_log.csv")
+        log = E.read(lp) if os.path.exists(lp) else []
+    why = {"%s_%s" % (r["date"], r["draft_group"]): (r.get("status"), r.get("why")) for r in log}
+    red = []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        cs = b.get("cut_state") or {}
+        if not {k: v for k, v in (b.get("entries_n") or {}).items() if v} or not ((cs.get("board") or {}).get("values") or (b.get("idea_board") or {}).get("values")):
+            continue
+        graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        if graded and not os.path.exists(os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")):
+            st, w = why.get(key, (None, None))
+            red.append("- **RED** fill shadow missing for %s (standings in for %d contest%s): %s" % (
+                key, len(graded), "" if len(graded) == 1 else "s", ("%s: %s" % (st, w)) if st else "not run (python3 scripts/dk_fill_shadow.py)"))
+    by = defaultdict(lambda: defaultdict(dict))        # night -> contest -> who -> row
+    for r in rows:
+        if r.get("type") == "main" and r["date"] >= P1_FROM:      # before 11-28 the entries were the Max ROI fill themselves
+            by["%s_%s" % (r["date"], r["draft_group"])][r["contest_id"]][r["who"]] = r
+    arms = ("fill_prev_off", "fill_shadow_bf")
+    d = {a: {"dollars": [], "finish": [], "top100": []} for a in arms}
+    nights = []
+    for k, cs in sorted(by.items()):
+        full = [c for c in cs.values() if all(w in c for w in ("entered",) + arms)]
+        if not full or len(full) < len(cs):
+            continue
+        nights.append(k)
+        for a in arms:
+            sc = lambda c: num(c["entered"]["lineups"]) / num(c[a]["lineups"]) if num(c[a]["lineups"]) else 1
+            d[a]["dollars"].append(sum(num(c["entered"]["dollars"]) - num(c[a]["dollars"]) * sc(c) for c in full))
+            w = sum(num(c["entered"]["lineups"]) for c in full)
+            d[a]["finish"].append(100 * sum((num(c[a]["finish_pct"]) - num(c["entered"]["finish_pct"])) * num(c["entered"]["lineups"]) for c in full) / w)
+            d[a]["top100"].append(100 * sum((num(c["entered"]["top100"]) - num(c[a]["top100"])) * num(c["entered"]["lineups"]) for c in full) / w)
+    out = ["## Mains review, three arms (nights from %s; amendment 2, 2026-12-03)" % P1_FROM, "",
+           "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline) and fill_shadow_bf "
+           "(best first by board value), main contests only, a night counted only when all three arms exist. Cells: entered minus "
+           "the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus "
+           "entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at %d nights; "
+           "a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate." % MAIN_REVIEW, ""]
+    out += red
+    out.append("- Nights with all three arms: %d of %d needed%s" % (len(nights), MAIN_REVIEW, (" (" + ", ".join(nights) + ")") if nights else ""))
+    for a in arms:
+        cells = []
+        for m_ in ("dollars", "top100", "finish"):
+            v = d[a][m_]
+            m, se, n = agg(v)
+            cells.append("%s %s, ahead %d" % ({"dollars": "$", "top100": "top-100", "finish": "finish pct"}[m_], f_ms(m, se, n, signed=True), sum(1 for x in v if x > 0)))
+        out.append("- entered − %s: %s" % (a, "; ".join(cells)))
+    return out + [""]
 
 
 # The bank (2026-11-28, batch item 2): the bank draws plain with Projection noise k 0.5 (Draw the 1). PREVIOUS = the

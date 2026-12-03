@@ -312,5 +312,28 @@ _vb = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001", ahead=0)] 
 check("vapd: behind on 3 of 5 -> REVERT", "REVERT flagship to the redraw" in _vb[-2], _vb[-2])
 check("vapd: no rows reads as none yet", SC.vapd_lines([])[-2] == "- no graded flagship slate with the field pool at lock yet")
 
+# the mains review's three arms (2026-12-03): a night counts only with all three arms; a graded build with no shadow is RED
+import json as _json  # noqa: E402
+_r = lambda d, c, who, n, dol, fin, t1: {"date": d, "draft_group": "9", "contest_id": c, "type": "main", "who": who, "lineups": str(n),
+                                         "dollars": str(dol), "finish_pct": str(fin), "top100": str(t1)}
+_fr = [_r("2026-12-04", "1", "entered", 10, 30, 0.40, 0.2), _r("2026-12-04", "1", "fill_prev_off", 10, 10, 0.45, 0.1),
+       _r("2026-12-04", "1", "fill_shadow_bf", 5, 20, 0.30, 0.4),
+       _r("2026-12-05", "2", "entered", 10, 0, 0.5, 0), _r("2026-12-05", "2", "fill_prev_off", 10, 5, 0.5, 0)]   # no bf: not counted
+with tempfile.TemporaryDirectory() as _td:
+    _bd, _sd, _st = [os.path.join(_td, x) for x in ("b", "s", "st")]
+    [os.makedirs(x) for x in (_bd, _sd, _st)]
+    _b = {"day": "2026-12-06", "draft_group": 7, "entries_n": {"55": 3}, "portfolios": {"55": [0, 1, 2]}, "cut_state": {"board": {"values": [1, 2]}}}
+    _json.dump(_b, open(os.path.join(_bd, "dk_bank_2026-12-06_7.json"), "w"))
+    open(os.path.join(_st, "contest-standings-55.csv"), "w").write("x")
+    _fs = SC.fill_shadow_lines(_fr, log=[{"date": "2026-12-06", "draft_group": "7", "status": "failed", "why": "no night record"}],
+                               builds_dir=_bd, shadow_dir=_sd, standings_dir=_st)
+    _fs_ok = SC.fill_shadow_lines(_fr, log=[], builds_dir=_bd, shadow_dir=_bd, standings_dir=_sd)
+_txt = "\n".join(_fs)
+check("fill shadows: a graded build with a cut and entries but no shadow is a RED line naming why",
+      "**RED** fill shadow missing for 2026-12-06_7 (standings in for 1 contest): failed: no night record" in _txt and not any("RED" in x for x in _fs_ok), _txt)
+check("fill shadows: only the night with all three arms counts; entered − Max ROI +20 $, entered − best first −10 $ (bf scaled ×2)",
+      "- Nights with all three arms: 1 of 10 needed (2026-12-04_9)" in _txt and "entered − fill_prev_off: $ +20.00 (1), ahead 1" in _txt
+      and "entered − fill_shadow_bf: $ -10.00 (1), ahead 0; top-100 -20.00 (1), ahead 0; finish pct -10.00 (1), ahead 0" in _txt, _txt)
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
