@@ -340,6 +340,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + fill_type_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
+    out += [""] + wucap_lines()
     cs_ = core_shadow_lines()
     if cs_:
         out += [""] + cs_
@@ -1150,6 +1151,46 @@ def autopilot_lines(rows=None):
             k, len(per), "" if len(per) == 1 else "s", sum(n_(r["drawn"]) for r in rs), sum(n_(r["banked"]) for r in rs), sum(n_(r["dups"]) for r in rs),
             sum(n_(r["kept"]) for r in rs), sum(n_(r["entered"]) for r in rs), f_ms(m, se, n, fmt="%.1f") if fin else "n/a",
             "%.1f%%" % (100 * S.mean(t1)) if t1 else "n/a"))
+    return out + [""]
+
+
+# The write-up cap's shadow (2026-12-03, the operator; SHADOW: no setting reads it). dk_eval.py wucap writes
+# wucap_eval.csv nightly: the 8-20 minute band per graded slate, "capped" (the pool rule fires: Max% 8 from 2026-12-03,
+# PREVIOUS excluded) against "kept" (it doesn't). Read per slate and pooled; re-read at E.WU_REVIEW slates.
+def wucap_lines(rows=None):
+    rows = E.read(E.WU_EVAL) if rows is None and os.path.exists(E.WU_EVAL) else (rows or [])
+    nights = sorted({(r["date"], r["draft_group"]) for r in rows})
+    out = ["## Write-up cap: capped vs kept (shadow, from 2026-12-03)", "",
+           "The 8-20 projected-minute band at lock (not the deep bench, 3+ games), split by the write-up's pool rule: capped "
+           "(it fires: in the pool at Max%% 8 from 2026-12-03, PREVIOUS excluded) against kept (it doesn't). Our exposure "
+           "(entered, else kept, else bank), the projected field ownership, the %d+ rate and the share of the real top-1%% "
+           "lineups holding a band player, over the slate's graded 100+ contests (dk_eval.py wucap, wucap_eval.csv). "
+           "Re-read at %d slates (now %d)%s." % (E.WU_HIT, E.WU_REVIEW, len(nights), " — DUE NOW" if len(nights) >= E.WU_REVIEW else ""), ""]
+    if not rows:
+        return out + ["- no graded slate with the write-ups at lock yet", ""]
+    fl = lambda v: float(v) if v not in ("", None) else None
+    n_ = lambda v: int(float(v or 0))
+    line = lambda rs: "%d players · exposure %s · own %s · %d+ %s (%d) · top-1%% %s (%d apps in %d lineups)" % (
+        sum(n_(r["players"]) for r in rs),
+        "%.1f%%" % (100 * sum(fl(r["exposure"]) * n_(r["players"]) for r in rs if fl(r["exposure"]) is not None) /
+                    max(1, sum(n_(r["players"]) for r in rs if fl(r["exposure"]) is not None))) if any(fl(r["exposure"]) is not None for r in rs) else "n/a",
+        "%.1f%%" % (sum((fl(r["own_proj"]) or 0) * n_(r["players"]) for r in rs) / max(1, sum(n_(r["players"]) for r in rs))),
+        E.WU_HIT, "%.1f%%" % (100 * sum(n_(r["hit25"]) for r in rs) / max(1, sum(n_(r["players"]) for r in rs))), sum(n_(r["hit25"]) for r in rs),
+        "%.2f%%" % (100 * sum(n_(r["top1_apps"]) for r in rs) / max(1, sum(n_(r["players"]) * n_(r["top1_lineups"]) for r in rs))),
+        sum(n_(r["top1_apps"]) for r in rs), sum(n_(r["top1_lineups"]) for r in rs))
+    last = [r for r in rows if (r["date"], r["draft_group"]) == nights[-1]]
+    for g in ("capped", "kept"):
+        out.append("- %s, %s %s: %s" % (g, nights[-1][0], nights[-1][1], line([r for r in last if r["group"] == g])))
+    for g in ("capped", "kept"):
+        out.append("- %s, %d slate%s: %s" % (g, len(nights), "" if len(nights) == 1 else "s", line([r for r in rows if r["group"] == g])))
+    by = defaultdict(dict)
+    for r in rows:
+        by[(r["date"], r["draft_group"])][r["group"]] = r
+    both = [v for v in by.values() if fl((v.get("capped") or {}).get("rate25")) is not None and fl((v.get("kept") or {}).get("rate25")) is not None]
+    out.append("- capped at or over kept on the %d+ rate: %d of %d slates; on the top-1%% rate: %d of %d" % (
+        E.WU_HIT, sum(fl(v["capped"]["rate25"]) >= fl(v["kept"]["rate25"]) for v in both), len(both),
+        sum((fl(v["capped"]["top1_rate"]) or 0) >= (fl(v["kept"]["top1_rate"]) or 0) for v in both if fl(v["capped"]["top1_rate"]) is not None),
+        sum(1 for v in both if fl(v["capped"]["top1_rate"]) is not None)))
     return out + [""]
 
 

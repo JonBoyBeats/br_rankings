@@ -463,7 +463,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-03)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line.</div></details>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-03)</summary><div style="padding:4px 0 2px">What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line. A player the write-up's pool rule leaves out (no 5x in his last 5, under 20 minutes) but projected 8+ minutes now stays in your pool at Max% 8 (was out); his row reads 'write-up: capped 8%', and your own Max% overrides it.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -1123,6 +1123,23 @@ function wuPoolIndex() {
   if (s) { o = {}; Object.keys(s).forEach(function (t) { var P = s[t].pool || {}; Object.keys(P).forEach(function (id) { o[id] = P[id]; }); }); }
   return o;
 }
+/* The write-up cap (2026-12-03, the owner; PREVIOUS: excluded): a player the pool rule fires on (no 5x in his last 5
+   and projected under 20 minutes) and projected PUNT_MIN+ minutes stays in the pool at Max% WU_CAP instead of out.
+   The deep bench, under 3 games and under PUNT_MIN minutes stay out as before. A hand Max% wins; clearing it brings the
+   cap back. capOf / capsAll are the one read of a player's Max% (the bank, the cut / fill, Bank Autopilot, the sim). */
+var WU_CAP = 8, WU_CAPS = {};
+function wuCapped(r, p) {
+  return !p.deep && !/^under \d+ games/.test(p.why || "") && (r.min || 0) * (minScale[r.id] || 1) >= PUNT_MIN;
+}
+function capOf(id) {          // his Max% (a number) or null: your hand Max%, else the write-up cap
+  var c = state.cap[id];
+  return c != null && c !== "" ? +c : WU_CAPS[id] != null ? WU_CAPS[id] : null;
+}
+function capsAll() {          // every Max% in force: the write-up caps under your hand ones
+  var o = Object.assign({}, WU_CAPS);
+  Object.keys(state.cap || {}).forEach(function (id) { if (state.cap[id] != null && state.cap[id] !== "") o[id] = state.cap[id]; });
+  return o;
+}
 function applyOuts() {
   minScale = {};
   var deep = deepIds();
@@ -1159,10 +1176,12 @@ function applyOuts() {
     var fit = DKSim.fitMinutes(v.map(function (r) { return r.min + (add[r.id] || 0); }), 200);
     v.forEach(function (r, i) { minScale[r.id] = fit[i] / r.min; });
   });
-  var P = wuPoolIndex();
+  var P = wuPoolIndex(); WU_CAPS = {};
   rows.forEach(function (r) {
     var p = P && r.status !== "Out" ? P[r.id] : null, defOut;
-    if (p) { defOut = p.pool === "out" && !(!p.deep && newsUp(r)); r.poolWhy = p.why; }
+    r.wuCap = false;
+    if (p) { defOut = p.pool === "out" && !(!p.deep && newsUp(r)); r.poolWhy = p.why;
+      if (defOut && wuCapped(r, p)) { defOut = false; r.wuCap = true; WU_CAPS[r.id] = WU_CAP; } }
     else { defOut = !!deep[r.id] || isPunt(r); r.poolWhy = null; }
     r.punt = !deep[r.id] && (p ? p.pool === "out" : isPunt(r));
     // state.deepIn only ever brings a default-out player in: a flip saved under an older default (he's in by default
@@ -1728,7 +1747,7 @@ function sortList(list) {
               dact: function (r) { var a = swapActual(), v = a && a.act[r.id]; return v != null ? v - own(r) : -999; },
               down: function (r) { return 100 * (cutKeptShare()[r.id] || 0) - own(r); },
               minp: function (r) { return state.floor[r.id] != null && state.floor[r.id] !== "" ? +state.floor[r.id] : -1; },
-              maxp: function (r) { return state.cap[r.id] != null && state.cap[r.id] !== "" ? +state.cap[r.id] : 101; },
+              maxp: function (r) { return capOf(r.id) != null ? capOf(r.id) : 101; },
               checks: function (r) { var c = ckSort[r.id]; return (c ? c.score : 0) * 1000 + proj(r); },
               here: function (r) { var f = fillStats(); return f && f[r.id] ? f[r.id].here : 0; },
               tonight: function (r) { var f = fillStats(); return f && f[r.id] ? f[r.id].tonight : 0; },
@@ -1876,10 +1895,11 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       agreeTag(r.id, true) +
       (BLEND && BLEND.split && BLEND.split[r.id] ? '<span class="tag sit srcsplit" title="news: sources split on whether he plays (one has him out, another playing): Proj from the sources only, all play = their median, none = 0, they split = half the median of those that play">split</span>' : "") +
       (sitRisk(r) ? '<span class="tag sit" title="' + esc("Sit risk: " + Math.round(100 * r.p_play) + "% to play" + (r.p_play_why ? " \u2014 " + r.p_play_why : "") + ". Check news before lock.") + '">sit risk</span>' : "");
-    var moreTxt = [], more = (nw ? '<span class="tag k-' + nw.kind + '" title="' + esc("@" + nw.author + ", " + ago(nw.at) + ": " + nw.text) + '">' + (nw.late ? "late " : "") + (nw.kind === "questionable" ? "news: Q" : "news: " + nw.kind) + "</span>" : "") +
+    var moreTxt = [], more = (r.wuCap ? '<span class="tag wucap" title="' + esc("The write-up's pool rule (" + r.poolWhy + "): in your pool at Max% " + WU_CAP + " (a hand Max% wins)") + '">write-up: capped ' + WU_CAP + "%</span>" : "") + (nw ? '<span class="tag k-' + nw.kind + '" title="' + esc("@" + nw.author + ", " + ago(nw.at) + ": " + nw.text) + '">' + (nw.late ? "late " : "") + (nw.kind === "questionable" ? "news: Q" : "news: " + nw.kind) + "</span>" : "") +
       (fragileMap()[r.id] ? '<span class="tag frag" title="' + esc("Fragile: " + fragileMap()[r.id].join("; ")) + '">fragile</span>' : "") +
       (minScale[r.id] && Math.abs(minScale[r.id] - 1) > 0.005 ? '<span class="tag" title="A teammate you ruled out: his minutes ' + (r.min || 0).toFixed(1) +
         " -> " + ((r.min || 0) * minScale[r.id]).toFixed(1) + '">' + (minScale[r.id] > 1 ? "+" : "") + Math.round((r.min || 0) * (minScale[r.id] - 1)) + " min</span>" : "") + statusConflict(r);
+    if (r.wuCap) moreTxt.push("write-up: capped " + WU_CAP + "% (" + r.poolWhy + ")");
     if (nw) moreTxt.push((nw.late ? "late " : "") + "news: " + nw.kind + " (@" + nw.author + ": " + nw.text + ")");
     if (fragileMap()[r.id]) moreTxt.push("Fragile: " + fragileMap()[r.id].join("; "));
     if (minScale[r.id] && Math.abs(minScale[r.id] - 1) > 0.005) moreTxt.push((minScale[r.id] > 1 ? "+" : "") + Math.round((r.min || 0) * (minScale[r.id] - 1)) + " min from a teammate you ruled out");
@@ -1945,7 +1965,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         return hd + '<span class="m r"' + (x.room != null && x.room <= 0 ? ' style="color:var(--bad)"' : "") + ">" + (x.room == null ? "–" : x.room) + "</span>"; })(fs[r.id]) : "") +
       '<span class="col-scan col-pb"><button type="button" class="pbank" title="Bank this: at least 1 of ' + esc(r.name) + ' in your next draw"' + (r.status === "Out" ? " disabled" : "") + ">+</button></span>" +
       '<span class="col-max"><input class="floor' + (byScan("floor", r.id) ? ' byscan" title="Set by scan: ' + esc(byScan("floor", r.id)) : "") + '" type="number" min="0" max="100" step="5" placeholder="–" value="' + (state.floor[r.id] != null ? state.floor[r.id] : "") + '" aria-label="Min exposure for ' + esc(r.name) + (byScan("floor", r.id) ? " (set by scan)" : "") + '"></span>' +
-      '<span class="col-max"><input class="cap' + (byScan("cap", r.id) ? ' byscan" title="Set by scan: ' + esc(byScan("cap", r.id)) : "") + '" type="number" min="0" max="100" step="5" placeholder="–" value="' + (state.cap[r.id] != null ? state.cap[r.id] : "") + '" aria-label="Max exposure for ' + esc(r.name) + (byScan("cap", r.id) ? " (set by scan)" : "") + '"></span>' +
+      '<span class="col-max"><input class="cap' + (byScan("cap", r.id) ? ' byscan" title="Set by scan: ' + esc(byScan("cap", r.id)) : "") + '" type="number" min="0" max="100" step="5" placeholder="' + (r.wuCap ? WU_CAP : "–") + '" value="' + (state.cap[r.id] != null ? state.cap[r.id] : "") + '" aria-label="Max exposure for ' + esc(r.name) + (byScan("cap", r.id) ? " (set by scan)" : "") + '"></span>' +
       "</div>";
   }).join("");
   return head + (body || '<div class="empty">No players match.</div>');
@@ -2006,7 +2026,7 @@ function fieldFor(c) {
   return typeof profileOf === "function" && c && c.id != null && slate && profileOf(c) === "qualifier" ? qualField(fd) : fd;     // contest profiles: the qualifiers' chalk field
 }
 function ctx() {
-  return { rows: rows, proj: proj, own: own, state: state, solver: solver, random: Math.random,
+  return { rows: rows, proj: proj, own: own, state: Object.keys(WU_CAPS).length ? Object.assign({}, state, { cap: capsAll() }) : state, solver: solver, random: Math.random,
            progress: function (msg) { $("buildStatus").textContent = msg; return new Promise(function (r) { setTimeout(r, 0); }); } };
 }
 
@@ -2601,7 +2621,7 @@ function bankAdd(lineups, tag) {
     seen[key] = BANK.lineups.length; BANK.lineups.push({ ids: L.ids.slice(), slots: L.slots.slice() }); BANK.tags.push([tag]); added++;
   });
   if (lineups.length) BANK.tagRules[tag] = Object.assign(drawRules(), { z: undefined, projSigma: undefined, lock: Object.keys(state.lock), excl: Object.keys(state.excl),
-                                                         floor: Object.assign({}, state.floor), cap: Object.assign({}, state.cap),
+                                                         floor: Object.assign({}, state.floor), cap: capsAll(),
                                                          scan_set: scanFloorsOn() ? JSON.parse(JSON.stringify(state.scanSet)) : undefined,
                                                          bankMax: +$("bankMax").value || null });
   CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(); renderBank();
@@ -3113,7 +3133,7 @@ async function pickPortfolios(into, objective, opt) {
       var pool2 = idx2.map(function (bi) { return BANK.lineups[bi]; }), sim2 = DKSim.simulate(shared(seedJ), pool2, fieldFor(c2), fieldDoc.z, c2, n2, S), cxR = ctx(), mine = {};
       have.forEach(function (bi) { BANK.lineups[bi].ids.forEach(function (id) { mine[id] = (mine[id] || 0) + 1; }); });
       if (nl < Infinity) {          // the night cap as his Max% here: his room tonight plus his entries already here
-        var capR = Object.assign({}, state.cap);
+        var capR = capsAll();
         rows.forEach(function (r0) { if (lk[r0.id]) return; var rm = Math.max(0, nl - (nightCount[r0.id] || 0)) + (mine[r0.id] || 0);
           if (rm < n2) capR[r0.id] = Math.min(capR[r0.id] != null && capR[r0.id] !== "" ? +capR[r0.id] : 100, 100 * (rm + 1e-6) / n2); });
         cxR.state = Object.assign({}, state, { cap: capR });
@@ -3186,7 +3206,7 @@ async function pickPortfolios(into, objective, opt) {
     var pairsBefore = Object.assign({}, pairCount);       // the night's pair counts before this contest (for the trials below)
     var cxN = ctx(), nl = nightLimit();     // the night cap, as each player's Max% in this contest: his room left tonight
     if (nl < Infinity) {
-      var capN = Object.assign({}, state.cap);
+      var capN = capsAll();
       rows.forEach(function (r0) {        // every player (bug fix 2026-11-28: one not yet used tonight is capped at the night's limit too)
         var id = r0.id;
         if (fillLock()[id]) return;
@@ -3490,7 +3510,7 @@ function buildDoc() {
               // Mark out / Play him: the night's news tag (dk_eval night_tag)
               // the operator's state at save (2026-11-21): what the page used, so a grade scores exactly that
               operator: { proj: Object.assign({}, state.proj), lock: Object.assign({}, state.lock), excl: Object.assign({}, state.excl),
-                          floor: Object.assign({}, state.floor), cap: Object.assign({}, state.cap), deep_in: Object.assign({}, state.deepIn),
+                          floor: Object.assign({}, state.floor), cap: Object.assign({}, state.cap), wu_cap: Object.keys(WU_CAPS), deep_in: Object.assign({}, state.deepIn),
                           rules: state.rules || [], spread: spreadOf(state.rules), lock_fill: state.lockFill || "draws" },
               // for Load build (2026-11-20): each lineup's slots, the whole cut (rounds, values, variants) and the entry
               // counts per contest (never the entries file: its entry IDs stay out of a build)
@@ -3602,7 +3622,7 @@ function bpRescore() {
 function bpLimits(why) {      // why: {id: "night"} where the night cap is the one that binds
   var o = BP.o, limit = {}, nl = nightLimit(), used = nl < Infinity ? nightUsed(BP.review) : {};
   rows.forEach(function (r) {
-    var cap = Math.min(o.maxExpo, state.cap[r.id] != null && state.cap[r.id] !== "" ? +state.cap[r.id] / 100 : 1);
+    var cap = Math.min(o.maxExpo, capOf(r.id) != null ? capOf(r.id) / 100 : 1);
     limit[r.id] = fillLock()[r.id] ? o.n : DKSim.expoLimit(cap, o.n);
     if (!fillLock()[r.id] && nl < Infinity && nl - (used[r.id] || 0) < limit[r.id]) {
       limit[r.id] = Math.max(0, nl - (used[r.id] || 0));
@@ -3854,7 +3874,7 @@ function nbOverCap(cid, n) {                // a contest's portfolio past a cap:
   (PF[cid] || []).forEach(function (bi) { BANK.lineups[bi].ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
   return Object.keys(cnt).some(function (id) {
     if (fillLock()[id]) return false;
-    var cap = Math.min(mx, state.cap[id] != null && state.cap[id] !== "" ? +state.cap[id] / 100 : 1);
+    var cap = Math.min(mx, capOf(id) != null ? capOf(id) / 100 : 1);
     return cnt[id] > Math.max(1, DKSim.expoLimit(cap, n)) || (nl < Infinity && (night[id] || 0) > nl);
   });
 }
@@ -3882,7 +3902,7 @@ function nbCoreText() {
   var cnt = {}, o = BP.o, nl = nightLimit(), used = nightUsed(null);
   BP.b.picked.forEach(function (k) { BP.pool[k].ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
   return ' · <span id="nbCore">core: ' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3).map(function (id) {
-    var cp = state.cap[id] != null && state.cap[id] !== "" ? +state.cap[id] / 100 : 1, lim = fillLock()[id] ? o.n : DKSim.expoLimit(Math.min(o.maxExpo, cp), o.n);
+    var cp = capOf(id) != null ? capOf(id) / 100 : 1, lim = fillLock()[id] ? o.n : DKSim.expoLimit(Math.min(o.maxExpo, cp), o.n);
     var at = cnt[id] >= lim || (nl < Infinity && !fillLock()[id] && (used[id] || 0) >= nl);
     return "<span" + (at ? ' class="bad"' : "") + ">" + esc(shortName(byId(id).name)) + " " + cnt[id] + "/" + lim + (nl < Infinity ? " (night " + (used[id] || 0) + "/" + nl + ")" : "") + "</span>";
   }).join(", ") + "</span>";
@@ -3989,7 +4009,7 @@ function nbWhy(k) {
 // the cap that holds lineup k, short: "Evans at 60%", "Evans at the night cap 60%", "Min unique 3", "Max core 15%"
 function capShort(k) {
   var o = BP.o, out = bpOver(k).map(function (x) {
-    var cp = state.cap[x.id] != null && state.cap[x.id] !== "" ? +state.cap[x.id] / 100 : 1;
+    var cp = capOf(x.id) != null ? capOf(x.id) / 100 : 1;
     return shortName(x.name) + (x.night ? " at the night cap " + $("maxNight").value + "%" : " at " + Math.round(100 * Math.min(o.maxExpo, cp)) + "%");
   });
   bpBlocks(k).forEach(function (t) { var m = /\((Min unique \d+)\)|\((Max core \d+%)/.exec(t); if (m) out.push(m[1] || m[2]); });
@@ -4672,7 +4692,7 @@ function fcIdeaWhy(g, inPF) {
   var tally = function (test) { var t = {}; cand.forEach(function (bi) { BANK.lineups[bi].ids.forEach(function (id) { if (test(id)) t[id] = (t[id] || 0) + 1; }); });
     return Object.keys(t).sort(function (a, b) { return t[b] - t[a]; })[0]; };
   var nc = tally(fcAtNight); if (nc) return "night cap: " + shortName(byId(nc).name);
-  var mx = tally(function (id) { return state.cap[id] != null && state.cap[id] !== "" && underCapped(id); }); if (mx) return "Max%: " + shortName(byId(mx).name);
+  var mx = tally(function (id) { return capOf(id) != null && underCapped(id); }); if (mx) return "Max%: " + shortName(byId(mx).name);
   var cs = nbContests().filter(function (x) { return fcScope() === "night" || String(x.c.id) === fcContest(); });
   var held = cs.length && cand.every(function (bi) {
     var ids = BANK.lineups[bi].ids;
@@ -5688,7 +5708,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var fl = {}, sp = o.spread || {};
   Object.keys(state.floor || {}).forEach(function (id) { if (state.floor[id] != null && state.floor[id] !== "") fl[id] = +state.floor[id]; });
   Object.keys(sp).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, sp[id]); });
-  var mins = live(fl), maxs = live(state.cap).filter(function (id) { return !state.lock[id]; });
+  var mins = live(fl), maxs = live(capsAll()).filter(function (id) { return !state.lock[id]; });
   // Max share in bank: every unlocked player in at most that share of the bank once this draw joins it
   var gb = opt && opt.noBank ? 0 : +$("bankMax").value || 0, inBank = {}, B = gb ? BANK.lineups.length : 0, global = [];
   if (gb) {
@@ -5702,7 +5722,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var need = {}, cap = {};
   mins.forEach(function (id) { need[id] = Math.ceil(fl[id] / 100 * N - 1e-9); });
   maxs.forEach(function (id) {
-    var c = state.cap[id] != null && state.cap[id] !== "" ? Math.floor(+state.cap[id] / 100 * N + 1e-9) : Infinity;
+    var c = capOf(id) != null ? Math.floor(capOf(id) / 100 * N + 1e-9) : Infinity;
     if (gb) c = Math.min(c, Math.max(0, Math.floor(gb / 100 * (B + N) + 1e-9) - (inBank[id] || 0)));
     cap[id] = c;
   });
@@ -6286,7 +6306,7 @@ function underExposed() {
 // otherwise the fill took less of him because the lineups with him added less than others did
 function underCapped(id) {
   if (fillLock()[id]) return false;
-  var nl = nightLimit(), mx = (+$("maxExpo").value || 100) / 100, cp = state.cap[id] != null && state.cap[id] !== "" ? +state.cap[id] / 100 : 1, cs = nbContests();
+  var nl = nightLimit(), mx = (+$("maxExpo").value || 100) / 100, cp = capOf(id) != null ? capOf(id) / 100 : 1, cs = nbContests();
   if (nl < Infinity && (nightUsed(null)[id] || 0) >= nl) return true;
   return cs.length > 0 && cs.every(function (x) {
     var c = (PF[String(x.c.id)] || []).filter(function (bi) { return BANK.lineups[bi].ids.indexOf(id) >= 0; }).length;
@@ -6321,7 +6341,7 @@ function strandFor(cid, n) {
   var minU = Math.max(1, +$("minUnique").value || 1);
   Object.keys(PF).forEach(function (k) { PF[k].forEach(function (bi) { uses[bi] = (uses[bi] || 0) + 1; }); });
   have.forEach(function (bi) { BANK.lineups[bi].ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
-  var lim = function (id) { var cp = state.cap[id] != null && state.cap[id] !== "" ? +state.cap[id] / 100 : 1; return state.lock[id] ? n : DKSim.expoLimit(Math.min(mx, cp), n); };
+  var lim = function (id) { var cp = capOf(id) != null ? capOf(id) / 100 : 1; return state.lock[id] ? n : DKSim.expoLimit(Math.min(mx, cp), n); };
   var val = {}; if (CUT && CUT.keep && CUT.board && CUT.board.values) CUT.keep.forEach(function (bi, k) { val[bi] = CUT.board.values[k] || 0; });
   var blk = { night: {}, contest: {}, unique: 0 }, best = null;
   finalIdx().forEach(function (bi) {
@@ -6437,8 +6457,8 @@ async function swinFind(opt) {        // opt (fill against the cut): {label, mee
     b.set(have.map(function (_, i) { return i; }));
     var T0 = b.total(), F0 = fee * H, coreK = o.maxCore ? DKSim.cores(ctx(), L) : null, coreLim = DKSim.coreLimit(o, n);
     var cnt0 = {}; have.forEach(function (bi) { BANK.lineups[bi].ids.forEach(function (id) { cnt0[id] = (cnt0[id] || 0) + 1; }); });
-    var capOf = function (id) { return Math.min(o.maxExpo, state.cap[id] != null && state.cap[id] !== "" ? +state.cap[id] / 100 : 1); };
-    var lim = function (id) { return lk[id] ? n : DKSim.expoLimit(capOf(id), n); };
+    var shareOf = function (id) { return Math.min(o.maxExpo, capOf(id) != null ? capOf(id) / 100 : 1); };
+    var lim = function (id) { return lk[id] ? n : DKSim.expoLimit(shareOf(id), n); };
     var best = {};
     for (var j = H < n ? -1 : 0; j < H; j++) {         // -1: a pure add into an open seat
       if (opt && opt.out != null && have[j] !== opt.out) continue;     // fill against the cut: that one lineup out
@@ -6448,7 +6468,7 @@ async function swinFind(opt) {        // opt (fill against the cut): {label, mee
         var ids = L[k].ids, bi = inC[k - H], gain = b.score(k).value, T1 = Tm + gain, F1 = j >= 0 ? F0 : F0 + fee, brk = [];
         ids.forEach(function (id) {
           var was = cnt0[id] || 0, now = was - (jIds.indexOf(id) >= 0 ? 1 : 0) + 1;
-          if (now > lim(id) && now > was) brk.push(shortName(byId(id).name) + " contest " + Math.round(100 * capOf(id)) + "%");
+          if (now > lim(id) && now > was) brk.push(shortName(byId(id).name) + " contest " + Math.round(100 * shareOf(id)) + "%");
           var nw = used[id] || 0, nn = nw - (jIds.indexOf(id) >= 0 ? 1 : 0) + 1;
           if (!lk[id] && nl < Infinity && nn > nl && nn > nw) brk.push(shortName(byId(id).name) + " night " + $("maxNight").value + "%");
         });

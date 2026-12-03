@@ -95,6 +95,8 @@ jobs:
           python3 scripts/dk_eval.py cutcheck || true
           # the Bank autopilot's per-step yield (shadow): banked, dups, kept, entered, finish pct, top-1% (ap_yield.csv)
           python3 scripts/dk_eval.py apyield || true
+          # the write-up cap (shadow): the 8-20 minute band, capped (the pool rule fires) vs kept: exposure, 25+ rate, top-1% (wucap_eval.csv)
+          python3 scripts/dk_eval.py wucap --mirror ../br-adp-mirror || true
           # the ideas: each saved bank's ideas, banked / kept / entered and how they finished
           python3 scripts/dk_eval.py ideas || true
           # risers vs fallers: do the players the cut raises beat their projections?

@@ -249,6 +249,16 @@ AP_YIELD_COLS = ["date", "draft_group", "step", "kind", "drawn", "banked", "dups
 # Builds before v2 carry only the v1 proposal (proposed, then live): it is the prev column, the v2 columns stay blank.
 AP_PICKS = os.path.join(DK, "ap_picks.csv")
 AP_PICKS_COLS = ["date", "draft_group", "game", "tier", "final", "size", "kept", "exact", "size_prev", "kept_prev", "exact_prev"]
+# The write-up cap's shadow (2026-12-03, the operator; wucap): the 8-20 minute band of each graded slate, split by the
+# write-up's pool verdict at lock. "capped": the pool rule fires (no 5x in his last 5 and projected under 20), not the
+# deep bench, 3+ games, projected WU_MIN+ minutes: in the pool at Max% 8 from 2026-12-03 (PREVIOUS: excluded). "kept":
+# the same band where it doesn't fire. Per slate and group: our exposure (share of the entered lineups, else the kept,
+# else the bank), the projected field ownership, the 25+ rate, and the top-1% appearances (the slate's graded
+# LAB_MIN_ENTRIES+ contests' top 1% lineups holding each player). Re-read at WU_REVIEW slates.
+WU_EVAL = os.path.join(DK, "wucap_eval.csv")
+WU_COLS = ["date", "draft_group", "group", "players", "exposure", "exp_src", "own_proj", "hit25", "rate25", "top1_lineups", "top1_apps",
+           "top1_rate", "contests", "version"]
+WU_MIN, WU_MAX, WU_HIT, WU_REVIEW = 8, 20, 25, 25
 DECISION_SLATES = 30
 CAP_DK = 50000
 PT = ZoneInfo("America/Los_Angeles")
@@ -1931,6 +1941,94 @@ def apyield(a=None):
     print("  ap_picks.csv: %d games (%d builds); final = proposal exactly: v2 %s, PREVIOUS %d of %d" % (
         len(pk), len({r["draft_group"] for r in pk}), "%d of %d" % (sum(r["exact"] for r in v2), len(v2)) if v2 else "n/a (no v2 build yet)",
         sum(r["exact_prev"] for r in pk), len(pk)))
+
+
+def wu_group(p, minutes):
+    """A write-up pool entry and his projected minutes at lock -> "capped", "kept" or None (outside the band)."""
+    if not p or p.get("deep") or str(p.get("why") or "").startswith("under ") or minutes is None or not WU_MIN <= minutes < WU_MAX:
+        return None
+    return "capped" if p.get("pool") == "out" else "kept"
+
+
+def wucap_slate(rec, pool, build, fields):
+    """The two rows for one slate. rec: the night record; pool: {dk_id: write-up pool entry} at lock; build: the saved
+    build or None; fields: [[top-1% lineup as a set of player names]] per graded contest."""
+    grp = {"capped": [], "kept": []}
+    for r in rec:
+        g = wu_group(pool.get(r["dk_id"]), num(r.get("min_proj")))
+        if g and num(r.get("actual_dk")) is not None:
+            grp[g].append(r)
+    share, src = {}, ""
+    if build:
+        bp = build["pool"]
+        ent = [k for ks in (build.get("portfolios") or {}).values() for k in ks]
+        idx, src = (ent, "entered") if ent else (build["final"], "kept") if build.get("final") else (list(range(len(bp))), "bank")
+        for k in idx:
+            for i in bp[k]:
+                share[str(i)] = share.get(str(i), 0) + 1.0 / len(idx)
+    t1 = [l for c in fields for l in c]
+    out = []
+    for g in ("capped", "kept"):
+        rs = grp[g]
+        apps = sum(1 for r in rs for l in t1 if r["name"] in l)
+        hit = sum(1 for r in rs if num(r["actual_dk"]) >= WU_HIT)
+        out.append({"group": g, "players": len(rs), "exposure": round(S.mean(share.get(r["dk_id"], 0) for r in rs), 4) if rs and build else "",
+                    "exp_src": src, "own_proj": round(S.mean(num(r.get("own")) or 0 for r in rs), 2) if rs else "", "hit25": hit,
+                    "rate25": round(hit / len(rs), 4) if rs else "", "top1_lineups": len(t1), "top1_apps": apps,
+                    "top1_rate": round(apps / (len(rs) * len(t1)), 4) if rs and t1 else "", "contests": len(fields)})
+    return out
+
+
+def wu_pool_at_lock(mirror, rec):
+    """{dk_id: write-up pool entry} for a night record's slate as the write-ups stood at its lock ({} if none)."""
+    g, d = str(rec[0]["draft_group"]), rec[0]["date"]
+    start = None
+    for _, sha in reversed(mirror.versions("dk_cbb_morning.json", iso(d + "T00:00:00Z") - dt.timedelta(days=1), iso(d + "T00:00:00Z") + dt.timedelta(days=2))):
+        s = next((x for x in mirror.show(sha, "dk_cbb_morning.json").get("slates", []) if str(x["draft_group_id"]) == g), None)
+        if s:
+            start = iso(s["start"])
+            break
+    doc = at_lock(mirror, "dk_cbb_writeups.json", start, g) if start else None
+    out = {}
+    for t in (((doc or {}).get("slates") or {}).get(g) or {}).values():
+        out.update({str(k): v for k, v in (t.get("pool") or {}).items()})
+    return out
+
+
+def wucap(a):
+    """The write-up cap's shadow (see WU_COLS): wucap_eval.csv, rebuilt whole each run; the scorecard reads it."""
+    mirror, ev, out = Mirror(a.mirror), read(EVAL), []
+    builds = {}
+    for f in sorted(glob.glob(os.path.join(BUILDS, "dk_bank_*.json"))):
+        b = json.load(open(f))
+        g = str(b.get("draft_group"))
+        if g not in builds or (b.get("saved_at") or "") >= (builds[g].get("saved_at") or ""):
+            builds[g] = b
+    for f in sorted(glob.glob(os.path.join(DK, "????-??-??_*.csv"))):
+        rec = read(f)
+        if not rec or not any(num(r["actual_dk"]) is not None for r in rec):
+            continue
+        g = str(rec[0]["draft_group"])
+        pool = wu_pool_at_lock(mirror, rec)
+        if not pool:
+            continue
+        fields = []
+        for cid in sorted({r["contest_id"] for r in ev if str(r["draft_group"]) == g}):
+            path = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
+            if not os.path.exists(path):
+                continue
+            entries, _ = standings(path)
+            if len(entries) < LAB_MIN_ENTRIES:
+                continue
+            t = max(1, math.ceil(0.01 * len(entries)))
+            fields.append([set(lineup_names(e.get("lineup") or "")) for e in entries if e["rank"] <= t])
+        for r in wucap_slate(rec, pool, builds.get(g), fields):
+            out.append(dict(r, date=rec[0]["date"], draft_group=g, version=version_of(rec[0]["date"])))
+    with open(WU_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=WU_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(out)
+    print("  wucap_eval.csv: %d rows (%d slates)" % (len(out), len({r["draft_group"] for r in out})))
 
 
 def platoon(a):
@@ -3782,6 +3880,8 @@ def main():
     t.add_argument("--mirror", required=True)
     sub.add_parser("cutcheck")
     sub.add_parser("apyield")
+    wc = sub.add_parser("wucap")
+    wc.add_argument("--mirror", required=True)
     sub.add_parser("audit")
     cn = sub.add_parser("calnote")
     cn.add_argument("--mirror", help="the mirror checkout, for the match warning on its DraftKings slates")
@@ -3831,7 +3931,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "wucap": wucap, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

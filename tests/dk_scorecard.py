@@ -288,5 +288,30 @@ check("ap yield: scorecard section, per kind, review at 10 nights", _al[0].start
       any(l.startswith("- base: 1 night · drew 2 · banked 2 · dups 0 · kept 2 · entered 1 · finish pct 75.0 (1) · top-1% 50.0%") for l in _al), _al)
 check("ap yield: no rows reads as none yet", SC.autopilot_lines([])[-2] == "- no graded autopilot build yet")
 
+# the write-up cap's shadow (2026-12-03): dk_eval wu_group / wucap_slate on a made-up slate, its scorecard section
+_PR = "no 5x game in his last 5 and projected under 20 minutes"
+check("wucap: the band split (capped = pool rule out, kept = in; deep, under 3 games, outside 8-20 left out)",
+      E.wu_group({"pool": "out", "why": _PR, "deep": False}, 12) == "capped" and E.wu_group({"pool": "in", "why": "x", "deep": False}, 8) == "kept" and
+      E.wu_group({"pool": "out", "why": _PR, "deep": False}, 7.9) is None and E.wu_group({"pool": "in", "why": "x", "deep": False}, 20) is None and
+      E.wu_group({"pool": "out", "why": "deep bench, no 5x", "deep": True}, 12) is None and
+      E.wu_group({"pool": "out", "why": "under 3 games: projected under 8 minutes", "deep": False}, 12) is None and E.wu_group(None, 12) is None)
+_rec = [{"dk_id": "1", "name": "A", "min_proj": "12", "actual_dk": "30", "own": "1"}, {"dk_id": "2", "name": "B", "min_proj": "15", "actual_dk": "10", "own": "3"},
+        {"dk_id": "3", "name": "C", "min_proj": "10", "actual_dk": "26", "own": "5"}, {"dk_id": "4", "name": "D", "min_proj": "30", "actual_dk": "40", "own": "20"}]
+_pool = {"1": {"pool": "out", "why": _PR, "deep": False}, "2": {"pool": "out", "why": _PR, "deep": False},
+         "3": {"pool": "in", "why": "x", "deep": False}, "4": {"pool": "in", "why": "x", "deep": False}}
+_bw = {"pool": [["1", "4"], ["3", "4"], ["4"], ["2"]], "final": [0, 1, 2], "portfolios": {"c1": [0, 2], "c2": [1, 2]}}
+_ws = {r["group"]: r for r in E.wucap_slate(_rec, _pool, _bw, [[{"A", "D"}, {"C"}], [{"D"}]])}
+_c, _k = _ws["capped"], _ws["kept"]
+check("wucap: per group players, exposure from the entered lineups, own, 25+ rate, top-1% apps over every contest's top-1% lineups",
+      (_c["players"], _c["exposure"], _c["exp_src"], _c["own_proj"], _c["hit25"], _c["rate25"], _c["top1_lineups"], _c["top1_apps"], _c["top1_rate"], _c["contests"]) ==
+      (2, 0.125, "entered", 2.0, 1, 0.5, 3, 1, round(1 / 6, 4), 2) and (_k["players"], _k["exposure"], _k["hit25"], _k["top1_apps"], _k["top1_rate"]) == (1, 0.25, 1, 1, round(1 / 3, 4)), _ws)
+_ws2 = {r["group"]: r for r in E.wucap_slate(_rec, _pool, None, [])}
+check("wucap: no build -> exposure blank; no contests -> top-1% rate blank", _ws2["capped"]["exposure"] == "" and _ws2["capped"]["top1_rate"] == "", _ws2)
+_wl = SC.wucap_lines([dict(r, date="2026-12-03", draft_group="9001") for r in _ws.values()])
+check("wucap: scorecard section, last slate and pooled per group, re-read at 25 slates", _wl[0].startswith("## Write-up cap: capped vs kept") and "Re-read at 25 slates (now 1)" in _wl[2] and
+      any(l.startswith("- capped, 2026-12-03 9001: 2 players · exposure 12.5% · own 2.0% · 25+ 50.0% (1) · top-1% 16.67% (1 apps in 3 lineups)") for l in _wl) and
+      any(l == "- capped at or over kept on the 25+ rate: 0 of 1 slates; on the top-1% rate: 0 of 1" for l in _wl), _wl)
+check("wucap: no rows reads as none yet", SC.wucap_lines([])[-2] == "- no graded slate with the write-ups at lock yet")
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

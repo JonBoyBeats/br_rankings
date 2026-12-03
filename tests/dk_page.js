@@ -688,30 +688,47 @@ function audit(name, L, o) {
   check("team card: the write-up replaces the rotation table: its prose (bold kept), its numbers table, a pool tag, no rotation table or tag lines; an Out player's with / without table first",
         /Team card · 5 games/.test(card.a) && /<b>Bottom line\.<\/b>/.test(card.html) && /Fade: <b>/.test(card.html) && card.rot === 0 && card.wrows.length === 2 && card.poolTag &&
         !/swingy/.test(card.a) && card.tbl && /is out tonight; when he sat before \(1 of 5 games\)/.test(card.first || "") && /No write-up for this team yet/.test(card.none), JSON.stringify(card));
-  // the default pool follows the write-up's pool rule (2026-11-23): out / in per player, the deep bench in with a 5x, one tap flips it
-  const dpool = await pg.evaluate(() => {
+  // the default pool follows the write-up's pool rule (2026-11-23): out / in per player, the deep bench in with a 5x, one tap flips it.
+  // The write-up cap (2026-12-03): the pool rule's 8-20 minute band stays in at Max% 8 (PREVIOUS: out); under 3 games stays out.
+  const dpool = await pg.evaluate(async () => {
     const t = teamsOf().teams[0], mates = rows.filter(r => r.team === t.team && r.status !== "Out" && r.min > 0).sort((a, b) => b.min - a.min);
-    const hi = mates[0], lo = mates[mates.length - 1], dId = ((t.card && t.card.deep) || [])[0], keepWu = wuDoc, keepDeep = Object.assign({}, state.deepIn);
-    state.deepIn = {};
+    const hi = mates[0], mid = mates[1], lo = mates[mates.length - 1], dId = ((t.card && t.card.deep) || [])[0], keepWu = wuDoc, keepDeep = Object.assign({}, state.deepIn);
+    const keepCap = Object.assign({}, state.cap);
+    state.deepIn = {}; delete state.cap[hi.id];
     const pool = { [hi.id]: { pool: "out", why: "no 5x game in his last 5 and projected under 20 minutes", deep: false },
+                   [mid.id]: { pool: "out", why: "under 3 games: projected under 8 minutes", deep: false },
                    [lo.id]: { pool: "in", why: "the pool rule doesn't fire", deep: false } };
     if (dId) pool[dId] = { pool: "in", why: "deep bench, but a 5x game in his last 5", deep: true };
-    wuDoc = { slates: { [String(slate.draft_group_id)]: { [t.team]: { paras: [], table: [{ id: hi.id, name: hi.name, starts: 5, gp: 5, hits: 0, ceil: 0, floor: 0, pool_out: true }], pool } } } };
-    applyOuts(); renderTeamPanel();
-    const out = { hiOut: hi.deepOut, loIn: !lo.deepOut, deepIn: dId ? !byId(dId).deepOut : true, usable: !usable(hi) && usable(lo) };
-    const chip = () => document.querySelector('.wuchip[data-id="' + hi.id + '"]');
+    wuDoc = { slates: { [String(slate.draft_group_id)]: { [t.team]: { paras: [], table: [{ id: mid.id, name: mid.name, starts: 5, gp: 5, hits: 0, ceil: 0, floor: 0, pool_out: true }], pool } } } };
+    applyOuts(); renderTeamPanel(); renderPlayers();
+    const out = { midOut: mid.deepOut, loIn: !lo.deepOut, deepIn: dId ? !byId(dId).deepOut : true, usable: !usable(mid) && usable(lo) };
+    // the capped one: in the pool, Max% 8 everywhere (capOf, the sim's state, the row's flag and placeholder)
+    const rowEl = () => document.querySelector(`#players .row[data-id="${hi.id}"]`);
+    out.cap = { in: usable(hi) && !hi.deepOut && hi.wuCap, capOf: capOf(hi.id), sim: ctx().state.cap[hi.id], all: capsAll()[hi.id],
+                tag: !!rowEl() && /write-up: capped 8%/.test(rowEl().textContent), ph: rowEl() && rowEl().querySelector("input.cap").placeholder };
+    // the bank's draw keeps him to 8%: a 50-lineup draw has him in at most 4
+    const res = await drawBank(ctx(), drawRules(), 50, { noBank: true });
+    out.cap.drawN = res.lineups.length; out.cap.drawHas = res.lineups.filter(l => l.ids.includes(hi.id)).length;
+    // a hand Max% wins; clearing it brings the 8 back
+    state.cap[hi.id] = 30; out.cap.hand = capOf(hi.id) === 30; delete state.cap[hi.id]; out.cap.back = capOf(hi.id) === 8;
+    // under PUNT_MIN minutes the pool rule still leaves him out
+    const m0 = hi.min; hi.min = PUNT_MIN - 1; applyOuts(); out.cap.under8 = hi.deepOut && !hi.wuCap && capOf(hi.id) == null; hi.min = m0; applyOuts();
+    const chip = () => document.querySelector('.wuchip[data-id="' + mid.id + '"]');
     out.chip0 = chip() && chip().textContent; chip().click();
-    out.flipped = !byId(hi.id).deepOut && !!state.deepIn[hi.id] && /^Drop /.test(chip().textContent);
+    out.flipped = !byId(mid.id).deepOut && !!state.deepIn[mid.id] && /^Drop /.test(chip().textContent);
     // the news exception: a teammate Out and his projection above his season average lets a pool-out player in
-    state.deepIn = {}; const avg = hi.min_avg; hi.min_avg = 0; state.outs[lo.id] = 1; applyOuts();
-    out.news = !byId(hi.id).deepOut; delete state.outs[lo.id]; hi.min_avg = avg;
-    // no write-ups file: the old rule (punts and the deep bench out)
-    wuDoc = null; applyOuts(); out.fallback = byId(lo.id).deepOut === ((lo.min || 0) < PUNT_MIN || !!deepIds()[lo.id]);
-    wuDoc = keepWu; state.deepIn = keepDeep; applyOuts(); renderTeamPanel();
+    state.deepIn = {}; const avg = mid.min_avg; mid.min_avg = 0; state.outs[lo.id] = 1; applyOuts();
+    out.news = !byId(mid.id).deepOut; delete state.outs[lo.id]; mid.min_avg = avg;
+    // no write-ups file: the old rule (punts and the deep bench out), no write-up caps
+    wuDoc = null; applyOuts(); out.fallback = byId(lo.id).deepOut === ((lo.min || 0) < PUNT_MIN || !!deepIds()[lo.id]) && !Object.keys(WU_CAPS).length;
+    wuDoc = keepWu; state.deepIn = keepDeep; state.cap = keepCap; applyOuts(); renderTeamPanel(); renderPlayers();
     return out;
   });
   check("default pool: the write-up's verdicts (out / in, the deep bench in with a 5x), the chip shows the real state and one tap flips it, the news exception, the old rule without the file",
-        dpool.hiOut && dpool.loIn && dpool.deepIn && dpool.usable && /^Use /.test(dpool.chip0 || "") && dpool.flipped && dpool.news && dpool.fallback, JSON.stringify(dpool));
+        dpool.midOut && dpool.loIn && dpool.deepIn && dpool.usable && /^Use /.test(dpool.chip0 || "") && dpool.flipped && dpool.news && dpool.fallback, JSON.stringify(dpool));
+  check("write-up cap: the pool rule's 8-20 band stays in at Max% 8 (the row's flag and placeholder, the sim's caps, the bank draw within 8%), a hand Max% wins, under 8 minutes still out",
+        dpool.cap.in && dpool.cap.capOf === 8 && +dpool.cap.sim === 8 && +dpool.cap.all === 8 && dpool.cap.tag && dpool.cap.ph === "8" &&
+        dpool.cap.drawN > 0 && dpool.cap.drawHas <= Math.floor(0.08 * dpool.cap.drawN + 1e-9) && dpool.cap.hand && dpool.cap.back && dpool.cap.under8, JSON.stringify(dpool.cap));
   check("team card: the write-up's Drop / Use chips are the X action (state.excl) and stay reachable",
         /^Drop /.test(card.c0) && card.dropped && /^Use /.test(card.c1) && card.used, JSON.stringify([card.c0, card.c1, card.dropped, card.used]));
   const an = await pg.evaluate(() => {
