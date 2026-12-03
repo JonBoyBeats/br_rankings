@@ -647,15 +647,20 @@ def construction(today=None):
 
 
 def pd_card(today=None):
+    rows = []
+    for r in E.read(E.VAPD_EVAL) if os.path.exists(E.VAPD_EVAL) else []:
+        g = 1.0 if str(r.get("ahead")) == "1" else -1.0
+        rows.append({"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "g": g, "m": mark(g), "phase": "forward", "v": g})
     return {"id": "field-pd", "kind": "test", "stage": "ADOPTED", "title": "P+D field: pool draw + chalk core + same-user copies",
-            "since": "2026-12-03", "marks": [],
+            "since": "2026-12-03", "marks": rows,
             "backtest": {"n": 5, "tag": "PROVEN", "ref": "battle-royale-research 7b193e73 (vapd_gate_2026-12-03.md)",
                          "result": "Main (5 slates): duplicates 60.5% → 26.3% vs real 24.7% (+31.3 ± 2.4, 5 of 5), top-10 share +1.6 ± 1.9 (3 of 5), "
                                    "own-sum +3.2 ± 1.7 (4 of 5), chalk MAE within noise, calibration +0.122 ± 0.068 (4 of 5). "
                                    "Flagship (2 slates): FAILED top-10 −1.3 ± 0.5 and own-sum −2.1 ± 0.3 (0 of 2); adopted by the operator."},
-            "decision": {"at": 5, "action": "Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. "
+            "decision": {"at": E.VAPD_REVIEW, "action": "Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. "
                                             "Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights."},
-            "mark_rule": "Nightly from 2026-12-03: P+D − PREVIOUS (vaReweight) on duplicates / top-10 share against the real field (the re-gate).",
+            "mark_rule": "▲ the flagship re-gate's slate: P+D closer to the real flagship field than PREVIOUS (vaReweight) on 2+ of "
+                         "duplicated share, top-10 share and own-sum (dk_eval.py vapd, vapd_eval.csv).",
             "details": [["Version", "field P+D, main and flagship (operator override for flagship, Option B, 2026-12-03); qualifier keeps qualField"],
                         ["Flagship", "full-fit r .10 / q .06 / K 5; the re-gate grades it nightly as flagship slates accrue"],
                         ["Source", "battle-royale-research vapd_gate_2026-12-03"]]}
