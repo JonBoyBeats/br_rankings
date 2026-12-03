@@ -1,16 +1,16 @@
-## Field: 2026-12-01, 5 contests (flagship Tuesday Tip-Off, 15126 teams in 6-drafter pods)
+## Field: 2026-12-02, 5 contests (flagship Hump Day Hoops, 14634 teams in 6-drafter pods)
 
 ### Contest summary
 
-- Your results, 6-drafter (29 nights, 2106 teams; 1.00 is the field's rate): top 10% 1.20 (1.06-1.35), top 1% 0.76 (0.43-1.16); at the top 10%, AM teams 1.42 (1.23-1.63), PM teams 1.11 (0.95-1.28).
+- Your results, 6-drafter (30 nights, 2121 teams; 1.00 is the field's rate): top 10% 1.20 (1.08-1.36), top 1% 0.75 (0.42-1.15); at the top 10%, AM teams 1.42 (1.23-1.63), PM teams 1.12 (0.97-1.29).
 - Your results, 4-drafter (6 nights, 244 teams; 1.00 is the field's rate): top 10% 1.60 (1.28-1.86), top 1% 0.82 (0.26-1.63); at the top 10%, AM teams 0.82 (0.34-1.03), PM teams 1.79 (1.46-2.04).
-- Last night, Tuesday Tip-Off (6-drafter): 9 teams, median finish top 17%, top 10% 2.22, top 1% 0.00.
-- Forward tests, 6-drafter: 24 nights in of 11-05 to 12-02; nothing is decided before 12-02.
-  - Less-drafted tiebreak (in use): 967 pairs; teams with the less-drafted player top 1% 1.04% vs 0.83% (80% range of the difference: -0.02 to +0.39 points).
-  - Questionable at Lock AM: 78 tagged, 63 played; teams that drafted them before noon top 1% 1.81% (20164 teams) vs after 1.70% (42647).
-  - Most-owned turn combo vs the rest, top 1%: 2/3 turn 0.56% vs 1.36% (71 cases); 1/2 turn 1.25% vs 0.69% (24 cases).
-  - Boom peer bump: 50 players moved 2+ points so far (too few to read); risers wait on two weeks of entry counts.
-- Last night, where it touched a rule: your takes off the tier rules: 18, 14 right; the field went your way on 2, against on 16; Questionable at Lock AM: Giannis Antetokounmpo (played, on 2 of your 9), Deni Avdija (played, on 1 of your 9), Brandin Podziemski (played, on 0 of your 9), Isaiah Stewart (played, on 0 of your 9), Gui Santos (played, on 0 of your 9).
+- Last night, Hump Day Hoops (6-drafter): 15 teams, median finish top 20%, top 10% 2.00, top 1% 0.00.
+- Forward tests, 6-drafter: 25 nights in of 11-05 to 12-02; nothing is decided before 12-02.
+  - Less-drafted tiebreak (in use): 1063 pairs; teams with the less-drafted player top 1% 1.00% vs 0.81% (80% range of the difference: -0.04 to +0.36 points).
+  - Questionable at Lock AM: 79 tagged, 64 played; teams that drafted them before noon top 1% 1.81% (20167 teams) vs after 1.70% (42648).
+  - Most-owned turn combo vs the rest, top 1%: 2/3 turn 0.55% vs 1.40% (74 cases); 1/2 turn 1.20% vs 0.67% (25 cases).
+  - Boom peer bump: 54 players moved 2+ points so far (too few to read); risers wait on two weeks of entry counts.
+- Last night, where it touched a rule: your takes off the tier rules: 37, 16 right; the field went your way on 20, against on 17; Questionable at Lock AM: Cade Cunningham (sat, on 0 of your 15), Jaylen Brown (sat, on 0 of your 15), LaMelo Ball (sat, on 0 of your 15), Christian Braun (played, on 0 of your 15), Tyrese Haliburton (sat, on 0 of your 15).
 
 The full tables follow; the morning report reads only this block (the rest is reference).
 
@@ -58,28 +58,32 @@ The full tables follow; the morning report reads only this block (the rest is re
 | 2026-11-28 | Saturday Slam | 9564 | 1594 of 6 | 273.0 | 245.8 | 230.1 | 222.0 | 212.2 | 191.7 | +54.1 |
 | 2026-11-29 | Sunday Shootaround | 8706 | 1451 of 6 | 280.8 | 259.0 | 245.2 | 237.5 | 227.8 | 206.4 | +52.6 |
 | 2026-11-30 | Monday Night Hoops | 11304 | 1884 of 6 | 306.2 | 275.6 | 257.0 | 248.3 | 237.7 | 216.4 | +59.2 |
-| **2026-12-01** | Tuesday Tip-Off | 15126 | 2521 of 6 | 297.5 | 265.8 | 252.3 | 245.0 | 235.1 | 215.6 | +50.2 |
+| 2026-12-01 | Tuesday Tip-Off | 15126 | 2521 of 6 | 297.5 | 265.8 | 252.3 | 245.0 | 235.1 | 215.6 | +50.2 |
+| **2026-12-02** | Hump Day Hoops | 14634 | 2439 of 6 | 339.9 | 306.1 | 289.2 | 279.4 | 267.7 | 245.9 | +60.2 |
 
 ### 2. Field ownership (flagship)
 
-Drafted% leaves 100% at ADP 26.9. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
+Drafted% leaves 100% at ADP 8.7. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
 
 | Player | ADP at lock | Drafted | Band | Tag | Tiers | Actual |
 |---|---|---|---|---|---|---|
-| Jusuf Nurkic | 26.9 | 98.8% | 60-99.5 | - / - | 4/5 | 26.9 |
-| Tyrese Haliburton | 29.9 | 93.9% | 60-99.5 | - / - | 4/- | 23.4 |
-| Jarrett Allen | 31.3 | 99.1% | 60-99.5 | - / - | 5/5 | 31.9 |
-| Davion Mitchell | 32.7 | 95.1% | 60-99.5 | - / - | 5/4 | 35.9 |
-| Ivica Zubac | 32.7 | 91.2% | 60-99.5 | - / - | -/5 | 15.7 |
-| OG Anunoby | 34.0 | 78.9% | 60-99.5 | - / - | 5/5 | 28.7 |
-| Onyeka Okongwu | 34.0 | 69.3% | 60-99.5 | - / - | 5/5 | 41.0 |
-| VJ Edgecombe | 34.8 | 51.6% | 10-60 | - / - | 5/5 | 35.2 |
-| Nickeil Alexander-Walker | 35.2 | 53.1% | 10-60 | - / - | 5/4 | 23.9 |
-| Darryn Peterson | 35.2 | 39.7% | 10-60 | - / - | 5/4 | 41.0 |
-| Brandon Ingram | 35.3 | 33.8% | 10-60 | - / - | -/5 | 52.7 |
-| Jrue Holiday | 35.6 | 19.0% | 10-60 | - / - | 5/- | 23.6 |
-| Darius Garland | 35.6 | 20.6% | 10-60 | - / - | 5/5 | 41.9 |
-| Brandin Podziemski | 35.9 | 11.9% | 10-60 | Questionable / Questionable | 5/5 | 36.1 |
+| Scottie Barnes | 8.7 | 0.0% | under 10 (news?) | - / Questionable | 2/2 | 0.0 |
+| Karl-Anthony Towns | 8.8 | 0.0% | under 10 (news?) | - / - | 2/2 | - |
+| Tyler Herro | 31.6 | 98.8% | 60-99.5 | - / - | 5/5 | 32.5 |
+| Kyrie Irving | 32.4 | 99.3% | 60-99.5 | - / - | 5/4 | 37.0 |
+| Brandon Miller | 33.1 | 90.8% | 60-99.5 | - / - | 5/- | 16.1 |
+| Julius Randle | 33.6 | 96.1% | 60-99.5 | - / - | 5/4 | 34.5 |
+| Paul George | 34.5 | 82.2% | 60-99.5 | - / - | 5/5 | 30.7 |
+| Onyeka Okongwu | 34.6 | 80.4% | 60-99.5 | - / - | -/- | 21.1 |
+| Darius Garland | 34.8 | 74.3% | 60-99.5 | - / - | -/4 | 23.6 |
+| Trey Murphy III | 35.2 | 50.6% | 10-60 | Probable / Probable | 5/- | 30.7 |
+| Michael Porter Jr. | 35.5 | 35.8% | 10-60 | - / - | -/5 | 44.4 |
+| Isaiah Joe | 35.6 | 19.6% | 10-60 | - / - | -/- | 25.5 |
+| Ryan Rollins | 35.6 | 14.8% | 10-60 | - / - | -/- | 21.0 |
+| Ajay Mitchell | 35.6 | 22.9% | 10-60 | - / - | -/5 | 19.4 |
+| Ty Jerome | 35.7 | 18.1% | 10-60 | - / - | -/5 | 29.8 |
+| Daniss Jenkins | 35.8 | 13.0% | 10-60 | - / - | -/5 | 31.6 |
+| OG Anunoby | 35.9 | 30.8% | 10-60 | - / - | -/5 | 54.9 |
 
 ### 3. Most-owned pairs and cores (flagship)
 
@@ -87,17 +91,17 @@ Lift: against a pod dealt at random, so the snake's turns are part of it (turn p
 
 | Pair | Rounds (est.) | Share of teams | Lift | Flags |
 |---|---|---|---|---|
-| Giannis Antetokounmpo + Devin Booker | 1/3 | 6.9% | 2.9x | - |
-| Giannis Antetokounmpo + LeBron James | 1/2 | 6.9% | 2.9x | turn pair |
-| Giannis Antetokounmpo + Immanuel Quickley | 1/4 | 5.6% | 2.4x | - |
-| Donovan Mitchell + Keyonte George | 2/4 | 5.2% | 2.2x | - |
-| Bam Adebayo + Cedric Coward | 1/3 | 5.2% | 2.2x | - |
+| Victor Wembanyama + Darius Acuff Jr. | 1/3 | 9.1% | 3.8x | - |
+| Victor Wembanyama + Jamal Murray | 1/2 | 8.3% | 3.5x | turn pair |
+| Luka Doncic + Jalen Brunson | 1/3 | 5.7% | 2.4x | - |
+| Nikola Jokic + Franz Wagner | 1/2 | 5.6% | 2.4x | turn pair |
+| Jalen Johnson + Cooper Flagg | 1/2 | 5.5% | 2.3x | turn pair |
 
 | Core (a team's 3 earliest picks) | Share of teams | Flags |
 |---|---|---|
-| LeBron James + Devin Booker + Giannis Antetokounmpo | 2.4% | - |
-| Tyrese Maxey + Devin Booker + Giannis Antetokounmpo | 1.7% | - |
-| LeBron James + Tyrese Maxey + Giannis Antetokounmpo | 1.2% | - |
+| Darius Acuff Jr. + Jamal Murray + Victor Wembanyama | 3.8% | - |
+| Darius Acuff Jr. + Victor Wembanyama + Jalen Brunson | 1.9% | - |
+| Jamal Murray + Victor Wembanyama + Jalen Brunson | 1.6% | - |
 
 ### 4. Your tiers in the top 1% (flagship)
 
@@ -105,59 +109,57 @@ Picks per team from each of your tiers (each team read with the tiers of the loc
 
 | | T1 | T2 | T3 | T4 | T5 | past your line |
 |---|---|---|---|---|---|---|
-| Top 1% (153 teams) | 0.92 | 1.60 | 0.84 | 1.59 | 0.87 | 0.17 |
-| Field (15126 teams) | 0.62 | 1.72 | 1.12 | 1.26 | 1.03 | 0.25 |
+| Top 1% (147 teams) | 0.84 | 1.57 | 1.18 | 1.35 | 0.67 | 0.37 |
+| Field (14634 teams) | 0.50 | 1.39 | 1.56 | 0.97 | 0.82 | 0.76 |
 
 ### 5. Questionable at Lock AM: the field and you
 
 | Player | ADP at Lock AM | Tag at lock | Played | Field drafted | Your teams with him |
 |---|---|---|---|---|---|
-| Giannis Antetokounmpo | 1.4 | - | yes | 100.0% | 2 of 9 |
-| Deni Avdija | 15.9 | Questionable | yes | 100.0% | 1 of 9 |
-| Brandin Podziemski | 35.9 | Questionable | yes | 11.9% | 0 of 9 |
-| Isaiah Stewart | 35.9 | - | yes | 0.0% | 0 of 9 |
-| Gui Santos | 36.0 | Questionable | yes | 0.0% | 0 of 9 |
+| Cade Cunningham | 14.2 | Questionable | **sat** | 0.1% | 0 of 15 |
+| Jaylen Brown | 35.3 | Questionable | **sat** | 0.0% | 0 of 15 |
+| LaMelo Ball | 35.9 | Questionable | **sat** | 0.0% | 0 of 15 |
+| Christian Braun | 36.0 | - | yes | 0.2% | 0 of 15 |
 
 ### 6. Your takes against the field
 
-18 takes. With the field: the field took the one you put first earlier (by ADP at that lock, or drafted% when level).
+37 takes. With the field: the field took the one you put first earlier (by ADP at that lock, or drafted% when level).
 
 | Lock | Tier | Takes | With the field | Against it | You were right |
 |---|---|---|---|---|---|
-| AM | T2 | 5 | 0 | 5 | 5 |
-| AM | T3 | 3 | 0 | 3 | 2 |
-| AM | T4 | 2 | 0 | 2 | 2 |
-| AM | T5 | 2 | 1 | 1 | 0 |
-| PM | T2 | 4 | 0 | 4 | 4 |
-| PM | T3 | 1 | 0 | 1 | 1 |
-| PM | T4 | 1 | 1 | 0 | 0 |
+| AM | T1 | 1 | 1 | 0 | 0 |
+| AM | T5 | 11 | 11 | 0 | 4 |
+| PM | T2 | 2 | 0 | 2 | 1 |
+| PM | T3 | 6 | 6 | 0 | 2 |
+| PM | T4 | 2 | 2 | 0 | 2 |
+| PM | T5 | 15 | 0 | 15 | 7 |
 
 The 10 furthest from ADP:
 
 | Lock | Tier | You put first | Over | ADP | Drafted | Actual | Right |
 |---|---|---|---|---|---|---|---|
-| AM | T2 | Jalen Brunson | Bam Adebayo | 8.9 / 5.6 | 100% / 100% | 39.8 / 25.5 | yes |
-| AM | T2 | Joel Embiid | Bam Adebayo | 8.4 / 5.6 | 100% / 100% | 46.7 / 25.5 | yes |
-| AM | T5 | Jrue Holiday | Davion Mitchell | 35.6 / 33.4 | 19% / 95% | 23.6 / 35.9 | no |
-| AM | T3 | Keyonte George | Jaden McDaniels | 20.0 / 18.4 | 100% / 100% | 36.3 / 34.4 | yes |
-| AM | T2 | Yaxel Lendeborg | Devin Booker | 14.4 / 13.0 | 100% / 100% | 36.1 / 24.4 | yes |
-| PM | T2 | Joel Embiid | Bam Adebayo | 7.6 / 6.2 | 100% / 100% | 46.7 / 25.5 | yes |
-| PM | T2 | Joel Embiid | Alperen Sengun | 7.6 / 6.2 | 100% / 100% | 46.7 / 44.0 | yes |
-| AM | T2 | Donovan Mitchell | Bam Adebayo | 6.7 / 5.6 | 100% / 100% | 33.7 / 25.5 | yes |
-| PM | T2 | Joel Embiid | Donovan Mitchell | 7.6 / 6.5 | 100% / 100% | 46.7 / 33.7 | yes |
-| AM | T3 | Keyonte George | Ayo Dosunmu | 20.0 / 19.2 | 100% / 100% | 36.3 / 13.8 | yes |
+| PM | T5 | Tyler Herro | Dylan Harper | 31.6 / 27.6 | 99% / 100% | 32.5 / 37.8 | no |
+| PM | T5 | Ajay Mitchell | Tyler Herro | 35.6 / 31.6 | 23% / 99% | 19.4 / 32.5 | no |
+| PM | T5 | Michael Porter Jr. | Tyler Herro | 35.5 / 31.6 | 36% / 99% | 44.4 / 32.5 | yes |
+| PM | T5 | Paul George | Tyler Herro | 34.5 / 31.6 | 82% / 99% | 30.7 / 32.5 | no |
+| PM | T5 | Andrew Nembhard | Paul George | 36.0 / 34.5 | 3% / 82% | 37.4 / 30.7 | yes |
+| PM | T2 | Cooper Flagg | Jayson Tatum | 7.0 / 5.6 | 100% / 100% | 70.6 / 38.7 | yes |
+| PM | T5 | Nickeil Alexander-Walker | Paul George | 35.9 / 34.5 | 5% / 82% | 21.9 / 30.7 | no |
+| PM | T5 | OG Anunoby | Paul George | 35.9 / 34.5 | 31% / 82% | 54.9 / 30.7 | yes |
+| PM | T5 | Naz Reid | Paul George | 35.8 / 34.5 | 9% / 82% | 16.1 / 30.7 | no |
+| PM | T5 | Daniss Jenkins | Paul George | 35.8 / 34.5 | 13% / 82% | 31.6 / 30.7 | yes |
 
 ### 7. Your uniqueness (flagship)
 
-Your 9 teams: the share of the field holding 4+ of your 6 is 0.90% at the median (max 1.40%); 2 have an exact duplicate in the field, 0 repeat another of your own.
+Your 15 teams: the share of the field holding 4+ of your 6 is 1.30% at the median (max 2.70%); 3 have an exact duplicate in the field, 2 repeat another of your own.
 
 | Your most-used | Your teams | Field share |
 |---|---|---|
-| Darryn Peterson + Ty Jerome | 6 | 1.5% |
-| Scottie Barnes + Ty Jerome | 4 | 2.5% |
-| Tyrese Maxey + Darryn Peterson | 3 | 1.3% |
-| LeBron James + Scottie Barnes + Devin Booker | 1 | 0.8% |
-| Tyrese Maxey + Devin Booker + Giannis Antetokounmpo | 1 | 1.7% |
+| Cooper Flagg + Dyson Daniels | 5 | 5.5% |
+| Kyrie Irving + Walker Kessler | 5 | 3.9% |
+| Kyrie Irving + Cooper Flagg | 5 | 3.5% |
+| Walker Kessler + Cooper Flagg + Jalen Johnson | 2 | 1.4% |
+| Darius Acuff Jr. + Victor Wembanyama + Jalen Brunson | 2 | 1.9% |
 
 ### 8. Your results
 
@@ -165,13 +167,13 @@ Tail ratio: the share of your teams in the top X% over X (1.0 is the field's rat
 
 | Contest | Teams | Median finish | Top 1% | Top 5% | Top 10% | Top 20% | AM teams (top 10%) | PM teams (top 10%) |
 |---|---|---|---|---|---|---|---|---|
-| Tuesday Tip-Off | 9 | top 17% | 0.00 | 2.22 | 2.22 | 3.89 | 3 (3.33) | 6 (1.67) |
+| Hump Day Hoops | 15 | top 20% | 0.00 | 1.33 | 2.00 | 2.67 | 0 (-) | 15 (2.00) |
 
 **Running (every contest, by pod size)**
 
 | Drafters | Nights | Teams | Top 1% | Top 5% | Top 10% | Top 20% | AM top 10% | PM top 10% |
 |---|---|---|---|---|---|---|---|---|
-| 6 | 29 | 2106 | 0.76 (0.43-1.16) | 1.19 (1.00-1.43) | 1.20 (1.06-1.35) | 1.17 (1.08-1.27) | 1.42 (1.23-1.63) | 1.11 (0.95-1.28) |
+| 6 | 30 | 2121 | 0.75 (0.42-1.15) | 1.19 (1.00-1.45) | 1.20 (1.08-1.36) | 1.18 (1.09-1.28) | 1.42 (1.23-1.63) | 1.12 (0.97-1.29) |
 | 4 | 6 | 244 | 0.82 (0.26-1.63) | 1.48 (1.22-1.82) | 1.60 (1.28-1.86) | 1.41 (1.03-1.70) | 0.82 (0.34-1.03) | 1.79 (1.46-2.04) |
 
 ### 9. What won (flagship; a description, not a rule)
@@ -220,45 +222,46 @@ FPOE: fantasy points over the average for his ADP round band, summed over a team
 | 2026-11-28 | +58.7 / +4.0 | 4.56 / 2.41 |
 | 2026-11-29 | +65.6 / +10.6 | 4.45 / 1.95 |
 | 2026-11-30 | +92.0 / +26.9 | 3.99 / 2.03 |
-| **2026-12-01** | +73.2 / +20.2 | 4.11 / 2.12 |
+| 2026-12-01 | +73.2 / +20.2 | 4.11 / 2.12 |
+| **2026-12-02** | +112.8 / +52.8 | 4.20 / 1.96 |
 
 ### 10. Forward tests (pre-registered 2026-11-04; slates 2026-11-05 to 2026-12-02, 6-drafter)
 
-24 nights in so far. Ranges: 80%, resampling nights; the turns' crowding bar uses 90%.
+25 nights in so far. Ranges: 80%, resampling nights; the turns' crowding bar uses 90%.
 
 **Turns: the most-owned combo against the rest**
 
 | Turn | Cases | Top 1%: most-owned / rest | Points: most-owned - rest | Cases it outscored | On those: top 1% most-owned / rest | Crowding penalty? |
 |---|---|---|---|---|---|---|
-| 2/3 | 71 | 0.56% / 1.36% | -2.7 | 31 | 1.51% / 1.31% | verdict when the window ends (90% range of the difference: -0.37 to +0.80 percentage points) |
-| 1/2 | 24 | 1.25% / 0.69% | -0.2 | 11 | 2.34% / 0.64% | verdict when the window ends (90% range of the difference: +0.10 to +3.91 percentage points) |
+| 2/3 | 74 | 0.55% / 1.40% | -2.7 | 33 | 1.36% / 1.44% | no (90% range of the difference: -0.73 to +0.62 percentage points) |
+| 1/2 | 25 | 1.20% / 0.67% | +0.3 | 12 | 2.13% / 0.61% | no (90% range of the difference: +0.10 to +3.33 percentage points) |
 
-Last night: 1/2 turn, Donovan Mitchell + Alperen Sengun: most-owned (718 teams, 0 top 1%, 208.9 pts) vs the rest (3112, 8, 204.9); 2/3 turn, Giannis Antetokounmpo + LeBron James + Devin Booker: most-owned (359 teams, 0 top 1%, 207.5 pts) vs the rest (1972, 6, 215.6); 2/3 turn, Scottie Barnes + Tyrese Maxey + Yaxel Lendeborg: most-owned (173 teams, 1 top 1%, 239.8 pts) vs the rest (2117, 95, 230.9); 2/3 turn, Karl-Anthony Towns + Jalen Brunson + Donovan Clingan: most-owned (136 teams, 1 top 1%, 232.2 pts) vs the rest (1904, 11, 218.5).
+Last night: 1/2 turn, Cooper Flagg + Jalen Johnson: most-owned (810 teams, 0 top 1%, 253.8 pts) vs the rest (1275, 0, 239.9); 2/3 turn, Victor Wembanyama + Darius Acuff Jr. + Jamal Murray: most-owned (560 teams, 0 top 1%, 251.2 pts) vs the rest (1331, 6, 247.1); 2/3 turn, Luka Doncic + Tyrese Maxey + Jalen Brunson: most-owned (215 teams, 4 top 1%, 276.1 pts) vs the rest (1466, 94, 274.3); 2/3 turn, Nikola Jokic + Jalen Brunson + Franz Wagner: most-owned (187 teams, 0 top 1%, 232.1 pts) vs the rest (1353, 1, 244.3).
 
 **Boom peer bump: calibration**
 
-- Moved 2+ points: 50 players: Boom 23% with the bump (20% without), 20% boomed; Brier 0.1592 with the bump, 0.1574 without (lower is better).
-- The rest: 1505 players: Boom 17% with the bump (17% without), 15% boomed.
+- Moved 2+ points: 54 players: Boom 23% with the bump (20% without), 20% boomed; Brier 0.1610 with the bump, 0.1599 without (lower is better).
+- The rest: 1588 players: Boom 17% with the bump (17% without), 16% boomed.
 
 **Ownership tiebreak: the lower- against the higher-drafted player in tied pairs**
 
-967 pairs: teams carrying the lower-drafted player finished top 1% 1.04%, the higher 0.83% (80% range of the difference -0.02 to +0.39 percentage points); adopted 2026-11-04; checked when the window ends. Points, context only: the lower one outscored 49%, breakers 42% vs 33%.
+1063 pairs: teams carrying the lower-drafted player finished top 1% 1.00%, the higher 0.81% (80% range of the difference -0.04 to +0.36 percentage points); not settled: stays on your prior. Points, context only: the lower one outscored 48%, breakers 41% vs 34%.
 
 **Your teams**
 
 | | Last night | Running |
 |---|---|---|
-| Breakers a team: yours | 2.56 | 2.09 |
-| Breakers a team: top 1% | 4.11 | 4.23 |
-| Breakers a team: field | 2.12 | 2.04 |
-| Picks under 50% drafted a team: yours | 0.78 | 0.51 |
-| Picks under 50% drafted a team: field | 0.28 | 0.31 |
-| 2/3 turn: most-owned / rarer / other pair | 1 / 4 / 2 | 44 / 119 / 270 |
+| Breakers a team: yours | 2.33 | 2.10 |
+| Breakers a team: top 1% | 4.20 | 4.23 |
+| Breakers a team: field | 1.96 | 2.03 |
+| Picks under 50% drafted a team: yours | 0.47 | 0.51 |
+| Picks under 50% drafted a team: field | 0.38 | 0.31 |
+| 2/3 turn: most-owned / rarer / other pair | 0 / 4 / 0 | 44 / 123 / 270 |
 
 **Questionable or Doubtful at Lock AM**
 
-78 tagged: 63 played (+5.0 over their closing price on average), 15 sat. Teams that drafted them before noon PT finished top 1% 1.81% (20164 teams), after noon 1.70% (42647). Underdog swaps a ruled-out player, so the sat ones barely show in the leaderboards.
-Last night: Giannis Antetokounmpo (Questionable) played, -0.3; Deni Avdija (Questionable) played, +18.6; Brandin Podziemski (Questionable) played, +12.2; Isaiah Stewart (Questionable) played, -7.5.
+79 tagged: 64 played (+4.8 over their closing price on average), 15 sat. Teams that drafted them before noon PT finished top 1% 1.81% (20167 teams), after noon 1.70% (42648). Underdog swaps a ruled-out player, so the sat ones barely show in the leaderboards.
+Last night: Christian Braun (Questionable) played, -10.0.
 
 **Risers**: waits on two weeks of the poller's hourly contest counts (logged from 2026-11-04).
 

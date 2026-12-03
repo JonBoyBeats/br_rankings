@@ -150,3 +150,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-12-01,nba_tue_main,22112e72-97d7-40e0-81cb-617f2cdecad9,3eafecba-77a7-4e71-b4cf-6238227bf1c4,The Layup Line,6 person drafts - $1k to first!,27,894,149,6,2026-12-01T23:41:00Z,2026-12-02T10:19:16+00:00
 2026-12-01,nba_tue_main,22112e72-97d7-40e0-81cb-617f2cdecad9,077befcd-24a8-48d7-827d-9209adaef6fb,The Crossover,5 entry max - $2k to first!,5,216,36,6,2026-12-01T23:41:00Z,2026-12-02T10:19:04+00:00
 2026-12-01,nba_tue_main,22112e72-97d7-40e0-81cb-617f2cdecad9,c1bc3e1f-c186-4819-bd04-02a82312e357,Pick & Roll,Single Entry - $1k to first!,1,24,4,6,2026-12-01T23:41:00Z,2026-12-02T10:23:03+00:00
+2026-12-02,nba_wed_main,2b43bb48-72e8-4ce3-b54e-12d4e0376f58,4a9eeeed-9a59-411f-95b5-f9c6fb113d53,Hump Day Hoops,6 person drafts - $10k to first!,150,14634,2439,6,2026-12-02T23:41:00Z,2026-12-03T10:21:48+00:00
+2026-12-02,nba_wed_main,2b43bb48-72e8-4ce3-b54e-12d4e0376f58,8f404124-73c7-43e0-991c-2586cc26040c,Buzzer Beater,20 entry max - $1k to first!,20,3006,501,6,2026-12-02T23:41:00Z,2026-12-03T10:22:50+00:00
+2026-12-02,nba_wed_main,2b43bb48-72e8-4ce3-b54e-12d4e0376f58,8501cede-cbc1-44c8-b1fd-06c0d23e5c57,The Layup Line,6 person drafts - $1k to first!,27,780,130,6,2026-12-02T23:41:00Z,2026-12-03T10:22:01+00:00
+2026-12-02,nba_wed_main,2b43bb48-72e8-4ce3-b54e-12d4e0376f58,7eaa2cac-2bb0-4940-814e-9e2c69140b8a,The Crossover,5 entry max - $2k to first!,5,216,36,6,2026-12-02T23:41:00Z,2026-12-03T10:21:52+00:00
+2026-12-02,nba_wed_main,2b43bb48-72e8-4ce3-b54e-12d4e0376f58,c9ef1966-5f71-4bd5-a4ee-2dd9f6970b1f,Pick & Roll,Single Entry - $1k to first!,1,24,4,6,2026-12-02T23:41:00Z,2026-12-03T10:22:51+00:00
