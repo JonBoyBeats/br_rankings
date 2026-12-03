@@ -145,6 +145,14 @@
      "2026-12-01 | OWN VA: the correction + Gajewski's value (PROVISIONAL) | The ownership the DK page uses is VA whe"
     ],
     "note": "VA when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS V0; review at 10 Gajewski slates with real ownership"
+   },
+   {
+    "tag": "own-2026-12-03-va-total",
+    "from": "2026-12-03",
+    "rows": [
+     "2026-12-03 | OWN VA + game total (PROVISIONAL) | VA gains one term: ou_c, the player's ga"
+    ],
+    "note": "VA + the game total term (ou_c) when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS VA (own-2026-12-01-va); review at 7 slates"
    }
   ],
   "field": [

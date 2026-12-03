@@ -28,6 +28,15 @@ const pl = { a: { team: "X", salary: 8000, fp_dk: 40, dk_avg: 35, last5: [["d", 
 const v = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, { a: 44 });
 check("ownVA: a = 40 - 30 - 2 + 4 + 8 x 5.5 = 56 before the scale; under FROM untouched", Math.abs(v.a - 56 * 800 / 89) < 0.01 && Math.abs(v.d - 5 * 800 / 89) < 0.01, JSON.stringify(v));
 check("ownVA: sums to 800", Math.abs(Object.values(v).reduce((t, x) => t + x, 0) - 800) < 0.05);
+// the game total term (2026-12-03): G1 150, G2 140 (mean 145); a game with no line gets 0 and is counted
+const pt = { a: Object.assign({}, pl.a, { game: "G1", ou: 150 }), b: Object.assign({}, pl.b, { game: "G1", ou: "150" }), d: Object.assign({}, pl.d, { game: "H" }), e: { team: "Z", salary: 4000, fp_dk: 10, game: "G2", ou: 140 } };
+const oc = B.ouCentred(pt);
+check("ouCentred: +5 / -5 around the games' mean; no line -> 0, counted", oc.c.a === 5 && oc.c.e === -5 && oc.c.d === 0 && oc.noLine === 1, JSON.stringify(oc));
+const ct = Object.assign({}, coef.current, { b: Object.assign({}, coef.current.b, { ou_c: 2 }) });
+const vt = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, ct, { a: 44 }), vn = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, coef.current, { a: 44 });
+// a: 56 + 2 x 5 = 66; b: 20 - 30 - 2 + 8 x 5 + 2 x 5 = 38; d under FROM 5; e under FROM 0 -> total 109
+check("ownVA with ou_c: the term on players over FROM, then the scale", Math.abs(vt.a - 66 * 800 / 109) < 0.01 && Math.abs(vt.b - 38 * 800 / 109) < 0.01, JSON.stringify(vt));
+check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a) < 1e-9);
 
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });

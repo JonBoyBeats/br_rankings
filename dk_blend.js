@@ -267,8 +267,20 @@
      row) on players the raw field owns coef.from%+, clipped at 0, then all scaled so the slate sums to 800. The same
      rule as battle-royale-research scripts/dk_own_va.py own_va (its tests check both agree). players {id: row};
      raw {id: own}; coef from the mirror's dk_cbb_own_va.json (coefficients only); gjFp {id: Gajewski's DK points}. */
+  // the game total term (2026-12-03, own-2026-12-03-va-total; battle-royale-research dk_own_va.ou_centred): his game's
+  // over/under minus the mean over the slate's games with a line, 0 where his game has none; nol = games without a line
+  function ouCentred(players) {
+    var games = {}, seen = {}, out = {}, n = 0, m = 0, nol = 0;
+    Object.keys(players).forEach(function (k) { var r = players[k], g = r.game, ou = r.ou == null || r.ou === "" ? NaN : Number(r.ou);
+      if (g == null) return; seen[g] = 1; if (isFinite(ou)) games[g] = ou; });
+    Object.keys(games).forEach(function (g) { m += games[g]; n++; });
+    m = n ? m / n : 0;
+    Object.keys(seen).forEach(function (g) { if (!(g in games)) nol++; });
+    Object.keys(players).forEach(function (k) { var g = players[k].game; out[k] = g in games ? games[g] - m : 0; });
+    return { c: out, noLine: nol };
+  }
   function ownVA(players, raw, coef, gjFp) {
-    var live = {}, teamN = {}, out = {}, tot = 0;
+    var live = {}, teamN = {}, out = {}, tot = 0, ouc = coef.b && "ou_c" in coef.b ? ouCentred(players).c : {};
     Object.keys(raw).forEach(function (k) { var r = players[k]; if (r && r.status !== "Out" && raw[k] != null) live[k] = 1; });
     Object.keys(live).forEach(function (k) { if (raw[k] >= coef.chalk) { var t = players[k].team; teamN[t] = (teamN[t] || 0) + 1; } });
     Object.keys(raw).forEach(function (k) {
@@ -276,7 +288,7 @@
       if (live[k] && v >= coef.from) {
         var sal = r.salary || 0, fp = sal ? (gjFp[k] != null ? gjFp[k] : (r.fp_dk || 0)) : 0, last = (r.last5 || [null])[(r.last5 || [null]).length - 1];
         var big = Array.isArray(last) && last.length > 2 && r.dk_avg != null && last[2] != null && last[2] >= r.dk_avg + (coef.big_pts != null ? coef.big_pts : 10);
-        var x = { chalk_team: teamN[r.team] || 0, big: big ? 1 : 0, q: r.status === "Questionable" ? 1 : 0, val_gj: sal ? fp / (sal / 1000) : 0 };
+        var x = { chalk_team: teamN[r.team] || 0, big: big ? 1 : 0, q: r.status === "Questionable" ? 1 : 0, val_gj: sal ? fp / (sal / 1000) : 0, ou_c: ouc[k] || 0 };
         v = coef.c0; Object.keys(coef.b).forEach(function (t) { v += coef.b[t] * (x[t] || 0); }); v = Math.max(0, raw[k] + v);
       }
       out[k] = v; tot += v;
@@ -285,7 +297,7 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);
