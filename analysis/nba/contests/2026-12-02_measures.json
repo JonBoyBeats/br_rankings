@@ -133,24 +133,24 @@
      "drafted": 100.0
     },
     {
-     "player": "Cedric Coward",
-     "adp": 25.8,
-     "drafted": 99.9
-    },
-    {
      "player": "Ausar Thompson",
      "adp": 25.8,
      "drafted": 100.0
     },
     {
-     "player": "Dylan Harper",
-     "adp": 27.6,
+     "player": "Cedric Coward",
+     "adp": 25.8,
      "drafted": 99.9
     },
     {
      "player": "Jaden McDaniels",
      "adp": 27.6,
      "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 27.6,
+     "drafted": 99.9
     },
     {
      "player": "VJ Edgecombe",
@@ -228,14 +228,14 @@
      "drafted": 18.1
     },
     {
-     "player": "Daniss Jenkins",
-     "adp": 35.8,
-     "drafted": 13.0
-    },
-    {
      "player": "Ivica Zubac",
      "adp": 35.8,
      "drafted": 7.1
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 35.8,
+     "drafted": 13.0
     },
     {
      "player": "Naz Reid",
@@ -1428,14 +1428,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Dylan Harper",
-     "adp": 27.6,
-     "drafted": 99.6
-    },
-    {
      "player": "Jaden McDaniels",
      "adp": 27.6,
      "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 27.6,
+     "drafted": 99.6
     },
     {
      "player": "VJ Edgecombe",
@@ -1598,14 +1598,14 @@
      "drafted": 0.2
     },
     {
-     "player": "Anfernee Simons",
-     "adp": 36.0,
-     "drafted": 0.2
-    },
-    {
      "player": "Jakob Poeltl",
      "adp": 36.0,
      "drafted": 0.8
+    },
+    {
+     "player": "Anfernee Simons",
+     "adp": 36.0,
+     "drafted": 0.2
     },
     {
      "player": "Miles Bridges",
@@ -1648,12 +1648,12 @@
      "drafted": 0.2
     },
     {
-     "player": "Jalen Suggs",
+     "player": "Mikal Bridges",
      "adp": 36.0,
      "drafted": 0.2
     },
     {
-     "player": "Mikal Bridges",
+     "player": "Jalen Suggs",
      "adp": 36.0,
      "drafted": 0.2
     },
@@ -2283,22 +2283,22 @@
      "drafted": 100.0
     },
     {
-     "player": "Cedric Coward",
-     "adp": 25.8,
-     "drafted": 99.2
-    },
-    {
      "player": "Ausar Thompson",
      "adp": 25.8,
      "drafted": 100.0
     },
     {
-     "player": "Dylan Harper",
+     "player": "Cedric Coward",
+     "adp": 25.8,
+     "drafted": 99.2
+    },
+    {
+     "player": "Jaden McDaniels",
      "adp": 27.6,
      "drafted": 100.0
     },
     {
-     "player": "Jaden McDaniels",
+     "player": "Dylan Harper",
      "adp": 27.6,
      "drafted": 100.0
     },
@@ -3083,22 +3083,22 @@
      "drafted": 100.0
     },
     {
-     "player": "Cedric Coward",
-     "adp": 25.8,
-     "drafted": 100.0
-    },
-    {
      "player": "Ausar Thompson",
      "adp": 25.8,
      "drafted": 100.0
     },
     {
-     "player": "Dylan Harper",
-     "adp": 27.6,
+     "player": "Cedric Coward",
+     "adp": 25.8,
      "drafted": 100.0
     },
     {
      "player": "Jaden McDaniels",
+     "adp": 27.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
      "adp": 27.6,
      "drafted": 100.0
     },
@@ -3228,12 +3228,12 @@
      "drafted": 16.7
     },
     {
-     "player": "Moussa Diabate",
+     "player": "Derik Queen",
      "adp": 36.0,
      "drafted": 2.8
     },
     {
-     "player": "Derik Queen",
+     "player": "Moussa Diabate",
      "adp": 36.0,
      "drafted": 2.8
     },
@@ -3852,22 +3852,22 @@
      "drafted": 100.0
     },
     {
-     "player": "Cedric Coward",
-     "adp": 25.8,
-     "drafted": 100.0
-    },
-    {
      "player": "Ausar Thompson",
      "adp": 25.8,
      "drafted": 100.0
     },
     {
-     "player": "Dylan Harper",
-     "adp": 27.6,
+     "player": "Cedric Coward",
+     "adp": 25.8,
      "drafted": 100.0
     },
     {
      "player": "Jaden McDaniels",
+     "adp": 27.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
      "adp": 27.6,
      "drafted": 100.0
     },
@@ -3932,14 +3932,14 @@
      "drafted": 25.0
     },
     {
-     "player": "Nickeil Alexander-Walker",
-     "adp": 35.9,
-     "drafted": 25.0
-    },
-    {
      "player": "OG Anunoby",
      "adp": 35.9,
      "drafted": 50.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 35.9,
+     "drafted": 25.0
     },
     {
      "player": "Desmond Bane",
@@ -3952,12 +3952,12 @@
      "drafted": 25.0
     },
     {
-     "player": "Jalen Suggs",
+     "player": "Jamal Shead",
      "adp": 36.0,
      "drafted": 25.0
     },
     {
-     "player": "Jamal Shead",
+     "player": "Jalen Suggs",
      "adp": 36.0,
      "drafted": 25.0
     }
