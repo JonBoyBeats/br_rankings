@@ -256,10 +256,10 @@ function audit(name, L, o) {
   });
   check("deep bench: out of the pool by default (page and sim), shown excluded; Use brings him back",
         dp.deep === true && dp.page === false && dp.sim === false && dp.cls && dp.back, JSON.stringify(dp));
-  // no punts without news: under 15 projected minutes is out of the pool by default, unless a teammate is out and his
+  // no punts without news: under PUNT_MIN (8 from 2026-12-03; was 15) projected minutes is out of the pool by default, unless a teammate is out and his
   // refit minutes pass his season average; Use brings him back
   const pu = await pg.evaluate(() => {
-    const r = rows.find(x => x.status !== "Out" && x.min > 3 && x.min < 12 && !deepIds()[x.id] && rows.filter(y => y.team === x.team && y.status !== "Out" && y.min > 0).length >= 6 &&
+    const r = rows.find(x => x.status !== "Out" && x.min > 3 && x.min < PUNT_MIN - 0.5 && !deepIds()[x.id] && rows.filter(y => y.team === x.team && y.status !== "Out" && y.min > 0).length >= 6 &&
       !rows.some(y => y.team === x.team && y.status === "Out"));
     const was = { min_avg: r.min_avg }; r.min_avg = r.min - 0.5;
     applyOuts(); const def = { punt: r.punt, out: r.deepOut, usable: usable(r), sim: DKSim.usable(ctx(), r) };
@@ -271,7 +271,7 @@ function audit(name, L, o) {
     state.deepIn = {}; r.min_avg = was.min_avg; applyOuts(); renderPlayers();
     return { def, news, back };
   });
-  check("no punts without news: under 15 projected minutes out by default (page and sim); a teammate out raising him past his average lets him in; Use brings him back",
+  check("no punts without news: under PUNT_MIN projected minutes out by default (page and sim); a teammate out raising him past his average lets him in; Use brings him back",
         pu.def.punt && pu.def.out && !pu.def.usable && pu.def.sim === false && (pu.news.min > pu.news.avg ? !pu.news.punt : true) && pu.back, JSON.stringify(pu));
   // X is the one pool toggle (2026-11-23): on when he's out of the pool for any reason (a Questionable player out by
   // default too); one tap in, one tap out; the row has no separate use / drop button
