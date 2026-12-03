@@ -101,10 +101,16 @@
   // A team's minutes refit the pipeline's way after statuses change (the DK page's Mark out / Play): each card playing
   // tonight starts from his pre-fit minutes (min_pre), with min_ctx's value in place for each top-5 teammate whose
   // availability changed (flipped: their ids), then fitShare to 200 and steepen. cards: [{id, min_pre, min_ctx}] playing.
+  /* F1 (2026-12-03, battle-royale-research cbb_nightly.bench_refit): on a projection that carries it (min_f1_from on
+     the row), a bench card's pre-fit minutes (min_pre under BENCH_PRE) are weighted by his chance to play (p_play)
+     before the fit, as the pipeline does, so a refit with nothing flipped gives the pipeline's minutes. F2 (points a
+     minute x 0.90 at min_pre 21+) is already in fp_dk, and the page holds points a minute through a refit. */
+  var BENCH_PRE = 10;
   function refitTeam(cards, flipped) {
     var pre = cards.map(function (r) {
       var x = r.min_pre;
       (flipped || []).forEach(function (o) { var c = r.min_ctx && r.min_ctx[o]; if (c != null) x += c - r.min_pre; });
+      if (r.min_f1_from != null && r.min_pre < BENCH_PRE && r.p_play != null) x *= r.p_play;
       return Math.max(0, Math.min(40, x));
     });
     var out = {}, v = steepen(fitShare(pre, 200), STEEP_REBUILD);
