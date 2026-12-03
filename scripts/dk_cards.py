@@ -709,25 +709,47 @@ def bank_cover_board(sl, today=None):
                         ["Source", "bank_cover.csv (dk_eval.py bankcover, nightly); battle-royale-research bank_b1_2026-12-03 is the same measure"]]}
 
 
-def ap2_card(sl, today=None):
-    prev = [x["lift6"] for x in sl if x["date"] < AP2_FROM]
-    base = St.mean(prev) if prev else None
-    rows = []
-    for x in sl:
-        if x["date"] >= AP2_FROM and base is not None:
-            g = x["lift6"] - base
-            rows.append({"date": x["date"], "slate": x["slate"], "g": g, "m": mark(g), "phase": "forward", "v": x["lift6"]})
+AP2_PAIRED = os.path.join(os.path.dirname(E.BANK_COVER), "ap2_paired.csv")
+
+
+def ap2_paired(rows=None):
+    """The paired v2 test (coordinator 2026-12-03, pending operator): per v2 slate after standings, the bake-off generator
+    builds a v2 bank and an Autopilot (previous) bank on the slate's saved inputs (2 seeds, sizes as entered); d1 / d2 =
+    v2 minus previous in real top-100 coverage within 1 / within 2 (points, mean over seeds)."""
+    rows = (E.read(AP2_PAIRED) if os.path.exists(AP2_PAIRED) else []) if rows is None else rows
+    return [{"date": r["date"], "slate": r["slate"], "d1": float(r["d1"]), "d2": float(r["d2"])} for r in rows]
+
+
+def ap2_verdict(pr):
+    """At AP2_REVIEW slates: revert if previous is ahead on within 1 on 7+ of 10, or the mean paired within-1 difference
+    is negative with its 2-SE range excluding 0; else keep."""
+    d = [x["d1"] for x in pr[:AP2_REVIEW]]
+    if len(d) < AP2_REVIEW:
+        return None
+    m, se = St.mean(d), St.stdev(d) / len(d) ** 0.5
+    return "revert" if sum(1 for v in d if v < 0) >= 7 or (m < 0 and m + 2 * se < 0) else "keep"
+
+
+def ap2_card(sl, today=None, paired=None):
+    pr = sorted(ap2_paired() if paired is None else paired, key=lambda x: x["date"])
+    rows = [{"date": x["date"], "slate": x["slate"], "g": x["d1"], "m": mark(x["d1"]), "phase": "forward", "v": x["d1"]} for x in pr]
+    live = [x["lift6"] for x in sl if x["date"] >= AP2_FROM]
+    v = ap2_verdict(pr)
     return {"id": "bank-ap2", "kind": "test", "stage": "ADOPTED", "title": "Autopilot v2: base + chalk busts + minutes shocks",
             "since": AP2_FROM, "marks": rows,
             "backtest": {"n": 19, "tag": "PROVEN", "ref": "battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md)",
                          "result": "19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 "
                                    "coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL."},
-            "decision": {"at": AP2_REVIEW, "action": "Monitoring. At %d v2 slates: keep v2 unless its top-100 lift (within 2) is behind the pre-v2 "
-                                                   "mean on most of them; then revert to Autopilot (previous), still selectable on the page." % AP2_REVIEW},
-            "mark_rule": "▲ the v2 slate's top-100 coverage lift (within 2) above the pre-v2 slates' mean (%s), ▼ below." % (
-                ("%+.1f over %d slates" % (base, len(prev))) if base is not None else "none yet"),
+            "decision": {"at": AP2_REVIEW, "action": ("Review at %d v2 slates (paired; coordinator, pending operator): keep v2 unless Autopilot (previous) "
+                                                    "is ahead on within 1 on 7+ of %d, or the mean paired within-1 difference is negative with its 2-SE "
+                                                    "range excluding 0; either reverts to Autopilot (previous), still selectable." % (AP2_REVIEW, AP2_REVIEW)) +
+                                                   (" Verdict: %s." % v.upper() if v else "")},
+            "mark_rule": "▲ v2 ahead of Autopilot (previous) on that slate's real top-100 coverage within 1, both banks rebuilt on its saved "
+                         "inputs (2 seeds, sizes as entered), ▼ behind.",
             "details": [["Version", "bank-2026-12-03-apv2: clean pool, noise 0.20 / 0.5; 3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+"],
                         ["PREVIOUS", "Autopilot (previous): scan + floors, base, per-game stacks / greens, slate greens / blues"],
+                        ["Live lift (display, not the test)", ("%+.1f over %d v2 slates (within 2, vs a random field sample; bank_cover.csv)" % (St.mean(live), len(live))) if live else "–"],
+                        ["Paired source", "ap2_paired.csv: the bake-off generator (battle-royale-research autopilot_v2 gen.js) per v2 slate after standings"],
                         ["Per tag", "AP2 base / bust / shock graded nightly in the scorecard's Autopilot step yield (ap_yield.csv)"]]}
 
 
