@@ -1,0 +1,22 @@
+Pod replay, PM, 35 nights (2026-10-21 to 2026-11-30), same pods and seats; 80% ranges from resampling nights
+
+| list | top 1% | top 10% |
+|---|---|---|
+| (a) his old list | 1.28% | 11.77% |
+| (d) ADP | 1.06% | 10.38% |
+| (e) ETR straight | 2.20% | 16.85% |
+| (r) = M1, ETR rounded, ADP ties | 2.14% | 16.06% |
+| M2 avg of ETR and ADP ranks | 1.53% | 14.08% |
+| (f) PM default | 2.96% | 16.99% |
+
+| difference | top 1% (80% range) | top 10% (80% range) | nights ahead / behind (top 1%) |
+|---|---|---|---|
+| m2 − f | -1.43 (-2.18 to -0.67) PROVEN | -2.91 (-5.56 to -0.30) NOISE | 14 / 21 |
+| m2 − r | -0.61 (-1.03 to -0.22) NOISE | -1.98 (-3.48 to -0.46) PROVEN | 17 / 17 |
+| m2 − e | -0.67 (-1.19 to -0.21) NOISE | -2.77 (-4.70 to -0.79) PROVEN | 18 / 17 |
+| m2 − d | +0.48 (+0.13 to +0.84) PROVEN | +3.70 (+1.95 to +5.39) PROVEN | 18 / 17 |
+| m2 − a | +0.25 (-0.15 to +0.65) NOISE | +2.31 (+0.58 to +3.94) PROVEN | 18 / 16 |
+| r − f | -0.81 (-1.41 to -0.26) PROVEN | -0.93 (-2.91 to +1.03) NOISE | 16 / 17 |
+| f − e | +0.75 (+0.19 to +1.36) PROVEN | +0.14 (-1.69 to +2.06) NOISE | 23 / 12 |
+| f − d | +1.90 (+0.97 to +2.85) PROVEN | +6.61 (+3.34 to +9.90) PROVEN | 18 / 17 |
+| r − d | +1.09 (+0.55 to +1.68) PROVEN | +5.68 (+3.12 to +8.23) PROVEN | 19 / 15 |
