@@ -92,6 +92,12 @@ check("selection: 3 flagship entries and no qualifier pass", nd["2026-12-02"]["f
 check("selection: a qualifier entered and no flagship are flagged",
       nd["2026-12-03"]["flags"] == ["qualifier entered (paused)", "no flagship (don't quit)"], nd["2026-12-03"]["flags"])
 check("selection: 5 flagship entries flagged as sizing up", nd["2026-12-04"]["flags"] == ["flagship sized up (5 entries)"], nd["2026-12-04"]["flags"])
+# Pull Up Jumper's own standard (operator, 2026-12-03): about 10 a night, not counted against the other flagships' 4
+pj = [dict(row("2026-12-05", "flagship", 15, 500, 10, "8"), contest="CBB $15 Pull Up Jumper"), row("2026-12-05", "flagship", 8, 300, 4, "9"),
+      dict(row("2026-12-06", "flagship", 15, 500, 13, "10"), contest="CBB $15 Pull Up Jumper")]
+pd = {n["date"]: n for n in R.selection(pj, {}, cs)["nights"]}
+check("selection: 10 Pull Up Jumper + 4 other flagship entries pass", pd["2026-12-05"]["flags"] == [] and pd["2026-12-05"]["puj_entries"] == 10, pd["2026-12-05"])
+check("selection: 13 Pull Up Jumper entries flagged on their own", pd["2026-12-06"]["flags"] == ["Pull Up Jumper sized up (13 entries)"], pd["2026-12-06"]["flags"])
 n2 = nd["2026-12-02"]
 check("selection: fees by type and shares", n2["fees_by_type"] == {"main": 5.0, "flagship": 60.0, "qualifier": 0.0}
       and n2["share_main"] == round(5 / 65, 3) and n2["share_1000"] == 0 and n2["share_20"] == round(5 / 65, 3) and n2["share_low_fee"] == 0, n2)

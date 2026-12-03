@@ -34,6 +34,10 @@ PAUSED_TYPES = {"qualifier": "2026-12-01"}      # the operator's hard pause on s
 # The operator's contest-selection rules (2026-12-02; the study at br_rankings 5d1d430, contest_selection_2026-12-02.md)
 RULES_FROM = "2026-12-02"
 FLAGSHIP_TARGET, FLAGSHIP_MAX = 3, 4             # "about 3 entries a night": 5+ is sizing up, 0 is quitting
+# Pull Up Jumper's own standard (operator, 2026-12-03): about 10 entries a night, no special tracking; its entries are
+# checked against PUJ_MAX and left out of the other flagships' FLAGSHIP_MAX count
+PUJ_TARGET, PUJ_MAX = 10, 12
+PUJ = re.compile(r"pull up jumper", re.I)
 FLAGSHIP_REVIEW_AT = 30                          # flagship nights
 CS_JSON = os.path.join(E.DK, "contest_selection_2026-12-02", "cs.json")
 
@@ -201,15 +205,18 @@ def selection(mine, pcts, cs=None):
             return r2(sum(r["fees"] for r in rs if f(r)) / fees, 3) if fees else None
         ft = {t: r2(sum(r["fees"] for r in rs if r["type"] == t)) for t in ("main", "flagship", "qualifier")}
         fl = sum(r["lineups"] for r in rs if r["type"] == "flagship")
+        puj = sum(r["lineups"] for r in rs if r["type"] == "flagship" and PUJ.search(r.get("contest") or ""))
         flags = []
         if d >= RULES_FROM:
             if ft["qualifier"]:
                 flags.append("qualifier entered (paused)")
-            if fl > FLAGSHIP_MAX:
-                flags.append("flagship sized up (%d entries)" % fl)
+            if fl - puj > FLAGSHIP_MAX:
+                flags.append("flagship sized up (%d entries)" % (fl - puj))
+            if puj > PUJ_MAX:
+                flags.append("Pull Up Jumper sized up (%d entries)" % puj)
             if not fl:
                 flags.append("no flagship (don't quit)")
-        nights.append({"date": d, "fees": r2(fees), "fees_by_type": ft, "flagship_entries": fl,
+        nights.append({"date": d, "fees": r2(fees), "fees_by_type": ft, "flagship_entries": fl, "puj_entries": puj,
                        "share_main": share(lambda r: r["type"] == "main"), "share_1000": share(lambda r: r["size"] >= 1000),
                        "share_20": share(lambda r: r["lineups"] >= 20), "share_low_fee": share(lambda r: fee_band(r["fee"]) == "$0.26-$1"),
                        "checked": d >= RULES_FROM, "flags": flags})
@@ -244,15 +251,17 @@ def selection_lines(sel):
                "–" if f["mains"]["finish_pct"] is None else "%.2f" % f["mains"]["finish_pct"], f["mains"]["entries"]),
            "- Qualifiers: PAUSED from %s; %d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0), "",
            "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
-           "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit); 4 watch the flagship "
-           "finish pct against mains. Nights from %s are checked; a flag is a qualifier entered, flagship entries over %d, or none. "
-           "Fees $ by type; shares are of the night's fees." % (FLAGSHIP_TARGET, sel["rules_from"], FLAGSHIP_MAX), "",
+           "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit), Pull Up Jumper about %d "
+           "(operator, 2026-12-03); 4 watch the flagship finish pct against mains. Nights from %s are checked; a flag is a qualifier "
+           "entered, other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
+           "the night's fees; flagship entries include Pull Up Jumper's (in brackets)." % (
+               FLAGSHIP_TARGET, PUJ_TARGET, sel["rules_from"], FLAGSHIP_MAX, PUJ_MAX), "",
            "| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     for n in sel["nights"]:
         t = n["fees_by_type"]
-        out.append("| %s | %.2f | %.2f | %.2f | %d | %s | %s | %s | %s | %s |" % (
-            n["date"], t["main"] or 0, t["flagship"] or 0, t["qualifier"] or 0, n["flagship_entries"],
+        out.append("| %s | %.2f | %.2f | %.2f | %d (%d) | %s | %s | %s | %s | %s |" % (
+            n["date"], t["main"] or 0, t["flagship"] or 0, t["qualifier"] or 0, n["flagship_entries"], n.get("puj_entries", 0),
             *("–" if n[k] is None else "%.0f%%" % (100 * n[k]) for k in ("share_main", "share_1000", "share_20", "share_low_fee")),
             "; ".join(n["flags"]) or "ok" if n["checked"] else "before the rules"))
     return out

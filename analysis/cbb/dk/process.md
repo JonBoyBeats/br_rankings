@@ -141,12 +141,13 @@ br_rankings 5d1d430; season figures there, cs.json):
 1. **Qualifiers stay PAUSED** (the 2026-12-01 hard pause above; luck-removed −17%, the only negative type).
 2. **Marginal volume goes to mains / 1,000+ fields / 20+-entry contests / low fees ($0.26–$1).**
 3. **Flagships stay small, about 3 entries a night: don't size up, don't quit** (realized −72%, luck-removed +21%, 80% −18 to +64).
+   Pull Up Jumper is the exception (operator, 2026-12-03): about 10 entries a night is its standard, counted apart from the other flagships.
 4. **Watch the flagship finish pct** (0.54 vs mains 0.47; lower = better, the field 0.50).
 
 Tracked on the CBB Results tab and scorecard.md ("Contest selection vs the rules"; results.json money.selection;
 scripts/dk_results.py): per night, fees by type, flagship entries against about 3, and the share of fees in mains /
-1,000+ / 20+-entry / $0.26–$1 contests; nights from 2026-12-02 are flagged when a qualifier is entered or flagship
-entries are over 4 or none. The flagships' realized ROI and finish pct vs mains update nightly from eval.csv and the
+1,000+ / 20+-entry / $0.26–$1 contests; nights from 2026-12-02 are flagged when a qualifier is entered, other
+flagship entries are over 4, Pull Up Jumper entries are over 12, or there is no flagship. The flagships' realized ROI and finish pct vs mains update nightly from eval.csv and the
 standings; the luck-removed ROI is the study's season figure (cs.py needs the mirror's payout tables and is re-run by
 hand). The decision row flagship_review counts flagship nights to a **REVIEW at 30**: size up, hold or quit on the
 luck-removed ROI and the finish pct vs mains. The qualifier pause is its own PAUSED row (qualifier_pause), beside the
