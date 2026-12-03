@@ -66,3 +66,37 @@ goes into the field sim, with the P and D settings applied on it. Every later im
   the page at every build and in the grader. The field is meant to reproduce ETR's Own; a gap is a field-sim defect to
   fix in D, not noise. First real file (157741, 2026-12-03): 0.9 points a player, largest 3.3 (Adebayo 26.1% to 29.4%).
 - **DK's salary file:** the lobby pull fails loudly on a header it doesn't recognise (NBA; Status and Starting accepted).
+
+## The graders, exactly (2026-12-03, before any NBA night is graded; scripts/nba_dk_classic.py)
+Inputs per night, all banked in battle-royale-research: ETR's file (`nba/inputs/dk_classic/etr/<date>_<group>_*.csv`,
+the last by name), DraftKings' standings (`nba/inputs/dk_classic/standings/<date>_<contest id>_*.csv`), the salary file
+(`data/dk/nba/<date>_<group>.csv`) and the page's build (dk-sync `builds/dk_bank_<date>_<group>.json`, field shares).
+The night's contest is its largest with standings.
+
+**1. ETR's Own against %Drafted** (`own`; `analysis/nba/dk_classic/own_grade.csv` and `own_grade.md`).
+- Realised ownership: each player's count in the standings' lineups / entries when every lineup is complete, else his
+  summed %Drafted. Every ETR player is graded, 0 where nobody drafted him.
+- Per night and pooled over the last 14: MAE in points; bias (real minus ETR) by ETR band 0-5, 5-10, 10-20, 20-30,
+  30+; Spearman rank correlation; the chalk miss (ETR 25%+: ETR against real, each player).
+- The bias call: a band's nightly mean error the same sign on 10 of 14 nights, and its slate-clustered 80% range
+  (mean of the nightly band errors ± 1.2816 x SD / sqrt(nights)) wholly on that side. Short of that: directional.
+- Field vs Own (standing check): the build's field shares against ETR's Own, MAE and the three largest gaps, per night.
+
+**2. The NBA noise fit** (`fit`; `analysis/nba/dk_classic/noise_fit.csv`, `noise.json`).
+- Each night: the slate at lock (salary file + ETR's file), the projected optimum (the best legal lineup on ETR's
+  FPTS), and the real top 100 of the night's contest. A lineup's gap is (optimum - its summed FPTS) / optimum.
+- Arms: night noise 0.10 / 0.20 / 0.35 / 0.50 x projection noise 0 / 0.5 / 1.0 x spread default (miss 0.35 x Proj)
+  / ceiling (miss c x (Ceiling - FPTS), c set so the median of c x (Ceiling - FPTS) / FPTS over the night's players is
+  0.35): 24 arms, 1,000 plain-night lineups each (the page's v2 night: projection jiggle, then one night), on the
+  page's NBA roster, seeded by night and arm. Projection noise tiers (<$5k, $5-7k, $7k+): ETR's FPTS against actual,
+  MAE / mean, over the graded nights (played, FPTS 5+); CBB's study tiers until 5 nights.
+- The score: the 1-Wasserstein distance between the arm's gap distribution and the real top 100's, averaged over
+  nights; the lowest wins. Top-100 coverage within 1 (7+ of 8) is reported beside it, not used to pick.
+- `noise.json` (what the page reads) is written first at 5 graded nights and frozen; refitted once at 14 and frozen
+  again. Nothing in this section changes after the first night is graded.
+- **How they run:** ETR's file is paid and banked only in the private repo, so the public nightly workflow can't grade.
+  When a night's DraftKings NBA standings are uploaded (the operator, to a chat), the chat banks them
+  (`nba/inputs/dk_classic/standings/<date>_<contest id>_<contest>.csv`, and ETR's lock file if not yet banked), then runs
+  `python3 scripts/nba_dk_classic.py own` and `fit` and commits `analysis/nba/dk_classic/`. A night's fit scores are
+  kept while the tiers are unchanged (about 6 minutes a new night); the tiers change only at the first fit and the
+  refit, when every night is rescored.
