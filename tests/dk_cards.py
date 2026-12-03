@@ -1,0 +1,90 @@
+"""The Results page's cards (scripts/dk_cards.py): rule 5 tags, marks, the trend sentence's rules, eras, and the sections'
+discipline (at most 3 open tests, each naming its decision).   python3 tests/dk_cards.py"""
+import os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+import dk_cards as C  # noqa: E402
+
+ok = bad = 0
+
+
+def check(name, cond, info=""):
+    global ok, bad
+    if cond:
+        ok += 1
+        print("PASS " + name)
+    else:
+        bad += 1
+        print("FAIL %s %s" % (name, info))
+
+
+def nights(ms, phase="forward", start=1):
+    return [{"date": "2026-12-%02d" % (start + i), "m": m, "g": {"+": 1.0, "-": -1.0, "0": None}[m], "phase": phase} for i, m in enumerate(ms)]
+
+
+check("eras: 11-27 is Era 1, 11-28 Era 2, 12-03 Era 3", (C.era_of("2026-11-27"), C.era_of("2026-11-28"), C.era_of("2026-12-03")) == ("Era 1", "Era 2", "Era 3"))
+check("tag: ahead on most and mean > 2 SE is PROVEN", C.tag([1.0, 1.1, 0.9, 1.2]) == "PROVEN")
+check("tag: 60%+ ahead with a positive mean is DIRECTIONAL", C.tag([1.0, 2.0, 1.5, -3.0, 0.4]) == "DIRECTIONAL")
+check("tag: flips are NOISE; under 3 nights no tag", C.tag([1.0, -1.0, 1.0, -1.2]) == "NOISE" and C.tag([1.0, 1.0]) is None)
+check("mark: tolerance makes a tie", (C.mark(0.3, 0.5), C.mark(0.6, 0.5), C.mark(-0.6, 0.5), C.mark(None)) == ("0", "+", "-", "0"))
+
+t = C.finish({"kind": "test", "marks": nights("++++++++++"), "decision": {"at": 10, "action": "x"}, "backtest": None})
+check("trend 1: DECISION DUE when the forward count reaches the decision", t["trend"] == "DECISION DUE: 10 of 10 in, ahead 10.", t["trend"])
+t = C.finish({"kind": "test", "marks": nights("+++++-----"), "decision": {"at": 20, "action": "x"}})
+check("trend 2: the last 5 vs the earlier nights, worse", t["trend"] == "Trending worse over the last 5 nights.", t["trend"])
+t = C.finish({"kind": "test", "marks": nights("+-+-"), "decision": {"at": 10, "action": "x"}})
+check("trend 3: a NOISE test", t["trend"] == "Noisy on all 4 nights, no signal.", t["trend"])
+t = C.finish({"kind": "test", "marks": nights("+++"), "decision": {"at": 10, "action": "x"}, "backtest": {"n": 6, "tag": "PROVEN", "result": "r", "ref": "c"}})
+check("trend 4: backtest word and forward nights", t["trend"] == "Backtested strong on 6 nights; first 3 forward nights all ahead.", t["trend"])
+t = C.finish({"kind": "test", "marks": [], "decision": {"at": 7, "action": "x"}, "backtest": None})
+check("trend 4: no backtest, no forward nights", t["trend"] == "No backtest; no forward nights yet." and t["read"] == "Forward: no graded nights yet.", t)
+t = C.finish({"kind": "scoreboard", "marks": nights("+-+0+-", phase=None)})
+check("trend 5: a scoreboard counts its marks, no tag", t["trend"] == "▲ on 3 of 6 nights, 2 of the last 5." and t["tag"] is None, t["trend"])
+
+rows = C.scoreboard_marks([{"date": "2026-11-20", "v": 1.0}, {"date": "2026-11-21", "v": 2.0}, {"date": "2026-11-29", "v": 3.0}], "low")
+check("scoreboard marks: against the season median, lower better", [r["m"] for r in rows] == ["+", "0", "-"], rows)
+h, c = C.era_lines(rows, "%.1f", "MAE", today="2026-12-03")
+check("era lines: the current era first, then one line on the prior era", h == "Era 3: no graded nights yet" and c == "Prior era: Era 2 3.0 over 1 night (MAE)", (h, c))
+
+doc = {"blend": {"slates": [{"slate": "2026-11-29_157384", "status": "graded", "all": {"mae_us": 5.0, "mae_blend": 4.5},
+                             "tiers": {"T1": {"n": 10, "min": {"US": {"mae": 4.0, "n": 10}, "GJ": {"mae": 3.0, "n": 10}},
+                                              "ppm": {"US": {"mae": 0.2, "n": 9}, "GJ": {"mae": 0.3, "n": 9}}, "pts": {"US": 8.0, "blend": 7.5}}}}]}}
+m = C.proj_minutes_tier(doc, today="2026-12-03")
+check("minutes by tier: ours vs the better source, a mark per slate and the tier table",
+      m["marks"][0]["m"] == "-" and m["table"]["rows"][0][:3] == ["T1 27+", "4.00", "3.00"], m["marks"])
+p = C.proj_ppm(doc, today="2026-12-03")
+check("ppm: ours ahead of the source that slate", p["marks"][0]["m"] == "+", p["marks"])
+b = C.blend_card(doc, loaded={"2026-11-29_157384": True}, today="2026-12-03")
+check("blend card: a counted slate's ours − blend gain", b["marks"][0]["g"] == 0.5 and b["marks"][0]["phase"] == "forward")
+check("blend card: an uncounted slate is left out", C.blend_card(doc, loaded={}, today="2026-12-03")["marks"] == [])
+
+rec = {"2026-12-03_1": [{"team": "A", "pts": "40", "actual_dk": "60", "fp_dk": "50", "spread": "-5", "ou": "150", "status": "", "min": "30", "min_proj": "30"},
+                        {"team": "A", "pts": "35", "actual_dk": "40", "fp_dk": "45", "spread": "-5", "ou": "150", "status": "Out", "min": "5", "min_proj": "0"},
+                        {"team": "B", "pts": "70", "actual_dk": "90", "fp_dk": "80", "spread": "5", "ou": "150", "status": "", "min": "2", "min_proj": "28"}]}
+tt = C.proj_team_totals(rec, today="2026-12-03")
+check("team totals: implied = ou/2 − spread/2 against the box-score sum", abs(tt["marks"][0]["v"] - (abs(77.5 - 75) + abs(72.5 - 70)) / 2) < 1e-9, tt["marks"])
+ls = C.proj_lock_status(rec, today="2026-12-03")
+check("lock status: an Out who played, a 27+ starter under 8 minutes", ls["marks"][0]["false_out"] == 1 and ls["marks"][0]["missed"] == 1
+      and ls["marks"][0]["starters"] == 2, ls["marks"])
+
+own = [{"date": "2026-12-01", "draft_group": "1", "contest_id": "c", "dk_id": str(i), "p": p_, "a": a_, "n": 500, "type": "main"}
+       for i, (p_, a_) in enumerate([(40, 30), (30, 45), (20, 10), (10, 25), (3, 1), (2, 4), (1, 0), (1, 1), (1, 0)])]
+sb = {c["id"]: c for c in C.own_scoreboards(own, today="2026-12-03")}
+check("top-3 hit rate: 2 of the real top 3 in our top 3", abs(sb["own-top3"]["marks"][0]["v"] - 200 / 3) < 1e-9, sb["own-top3"]["marks"])
+check("top-8 concentration: |real top 8 − projected top 8|", sb["own-top8"]["marks"][0]["v"] == abs(sum(sorted([30, 45, 10, 25, 1, 4, 0, 1, 0], reverse=True)[:8]) - 107))
+check("grid: rows by predicted band", sb["own-grid"]["table"]["rows"][2][0] == "projected 20+" and sb["own-grid"]["table"]["rows"][2][-1] == "3", sb["own-grid"]["table"])
+
+try:
+    import dk_scorecard as S
+    S.blend_loaded = lambda: {}
+    out = C.sections(today="2026-12-03", doc={}, recs={}, evals=[])
+    ok_disc = all(len(s["tests"]) <= 3 and all(t["decision"]["action"] for t in s["tests"]) for s in out["sections"])
+    check("sections: three sections, at most 3 open tests each, every test names its decision",
+          [s["id"] for s in out["sections"]] == ["projections", "ownership", "field"] and ok_disc and out["current_era"] == "Era 3")
+    check("sections: every card has a trend sentence and only known stages",
+          all(c["trend"] and c.get("stage") in (None, "BACKTEST", "FORWARD TEST", "ADOPTED") for s in out["sections"] for c in s["tests"] + s["scoreboards"]))
+except Exception as e:
+    check("sections build on empty inputs", False, repr(e))
+
+print("\n%d passed, %d failed" % (ok, bad))
+sys.exit(1 if bad else 0)

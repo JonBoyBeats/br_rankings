@@ -114,6 +114,40 @@ ruler would be a new file with a new id, and the old one would keep running.
   - points-per-minute MAE and bias for ours and the source, by tier, on players with 10+ actual minutes.
 - **Nothing feeds the live model** until the operator approves.
 
+## Tracked items: one lifecycle (the operator, 2026-12-03)
+
+Every tracked item is a card on the CBB Results page and in [tracker.md](tracker.md). Both are generated from
+results.json by `scripts/dk_cards.py`, which is where the rules below live in code.
+
+- **Stages:** BACKTEST → FORWARD TEST → ADOPTED (monitoring) → RETIRED.
+- **What a card shows:**
+  - a trend sentence written by the code from its numbers, never by hand;
+  - one mark per night: ▲ ahead or better, ▼ behind or worse, · a tie;
+  - the backtest verdict (n and the result, with its commit);
+  - the forward count (k of N);
+  - the decision count and the pre-registered action;
+  - the details behind a tap.
+- **Scoreboards** (standing grades, not tests) look the same but have no stage.
+- **At most 3 open tests per section.** A fourth waits until one closes.
+- **Every test names the decision it drives:** "adopt if …, revert / retire if …". dk_cards.py refuses a test card without one (and a fourth open test).
+- **RETIRED means removed:**
+  - removed from the page, the tracker, the scorecard lines and the nightly jobs;
+  - git history is the archive;
+  - there is no "retired" section anywhere.
+- **Eras:**
+
+  | Era | Dates | What changed |
+  |---|---|---|
+  | Era 1 | to 11-27 | no sources loaded |
+  | Era 2 | 11-28 to 12-02 | Gajewski / RotoWire loaded |
+  | Era 3 | from 12-03 | F1+F2, ownership VA + game total, the P+D field |
+
+  - Cards grade within the current era by default, with one comparison line to the prior era.
+  - The coordinator or the operator declares a new era when a change shifts the system (`ERAS` in dk_cards.py).
+- **Sections so far:** Projections, Ownership and Field simulation. Bank, cut, fill, contest selection and money keep
+  their scorecard.md sections until they get the same treatment. The write-up cap shadow moves to the bank/pool section
+  then.
+
 ## Reading the scorecard
 
 The scorecard has:

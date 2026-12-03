@@ -68,6 +68,57 @@
       h("summary", {}, [h("div", { class: "t", text: a.title }), chips, a.read ? h("div", { class: "r", text: a.read + range(a) }) : null]), x]);
   }
 
+  // The card sections (CBB, 2026-12-03; results_schema.md "sections"): one card per tracked item, a stage for tests, a
+  // trend sentence, one mark per night, details behind a tap. Scoreboards share the look without a stage.
+  var STAGE = { "BACKTEST": "test", "FORWARD TEST": "test", "ADOPTED": "adopted" };
+  function strip(marks) {
+    if (!marks || !marks.length) return null;
+    var s = h("div", { class: "brr-strip", "aria-label": "One mark per night" }), era = null;
+    marks.forEach(function (m) {
+      if (era && m.era !== era) s.appendChild(h("span", { class: "sep", title: m.era + " from " + m.date }));
+      era = m.era;
+      s.appendChild(h("span", { class: "m " + (m.m === "+" ? "up" : m.m === "-" ? "dn" : "eq"), title: m.date + (m.era ? " · " + m.era : ""), text: m.mark || "·" }));
+    });
+    return s;
+  }
+  function kv(label, value) { return value ? h("div", {}, [h("b", { text: label + ": " }), String(value)]) : null; }
+  function itemCard(c) {
+    var chips = h("div", { class: "brr-chips" });
+    if (c.stage) chips.appendChild(h("span", { class: "brr-chip " + (STAGE[c.stage] || ""), text: c.stage === "ADOPTED" ? "ADOPTED · monitoring" : c.stage }));
+    if (c.tag) chips.appendChild(h("span", { class: "brr-chip", text: c.tag }));
+    if (c.forward && c.forward.of) chips.appendChild(h("span", { class: "brr-chip" + (c.forward.k >= c.forward.of ? " due" : ""), text: "forward " + c.forward.k + " of " + c.forward.of }));
+    var head = h("summary", {}, [h("div", { class: "t", text: c.title }), chips.childNodes.length ? chips : null,
+      h("div", { class: "brr-trend" + (/^DECISION DUE/.test(c.trend || "") ? " due" : /worse/.test(c.trend || "") ? " worse" : ""), text: c.trend }),
+      strip(c.marks), c.read ? h("div", { class: "r", text: c.read }) : null,
+      c.era_line ? h("div", { class: "r brr-prior", text: c.era_line }) : null]);
+    var x = h("div", { class: "x" });
+    [["Also", c.sub],
+     ["Backtest", c.kind === "test" ? (c.backtest ? "n " + c.backtest.n + ": " + c.backtest.result + " (" + c.backtest.ref + ")" : "none: forward test only") : null],
+     ["Forward", c.forward ? c.forward.k + " of " + (c.forward.of || "–") + " nights, ahead " + c.forward.ahead : null],
+     ["Decision", c.decision ? (c.decision.date ? c.decision.date + " · " : "") + (c.decision.at ? "at " + c.decision.at + " nights · " : "") + c.decision.action : null],
+     ["Since", c.since], ["Marks", c.mark_rule]].forEach(function (p) { var e = kv(p[0], p[1]); if (e) x.appendChild(e); });
+    if (c.table && c.table.columns) {
+      x.appendChild(table(c.table.columns, c.table.rows, c.table.columns.map(function (_, i) { return i > 0; })));
+      if (c.table.note) x.appendChild(h("div", { class: "brr-note", text: c.table.note }));
+    }
+    (c.details || []).forEach(function (d) { var e = kv(d[0], d[1]); if (e) x.appendChild(e); });
+    return h("details", { class: "brr-arm brr-item" + (/^DECISION DUE/.test(c.trend || "") ? " due" : ""), id: "card-" + c.id }, [head, x]);
+  }
+  function sectionCard(s, eras) {
+    var c = card(s.id, s.title);
+    var open = (s.tests || []).length;
+    c.appendChild(h("h3", { text: "Open tests (" + open + " of 3)" }));
+    if (!open) c.appendChild(h("div", { class: "brr-empty", text: "No open test." }));
+    (s.tests || []).forEach(function (t) { c.appendChild(itemCard(t)); });
+    c.appendChild(h("h3", { text: "Scoreboards" }));
+    (s.scoreboards || []).forEach(function (t) { c.appendChild(itemCard(t)); });
+    if ((s.to_build || []).length) {
+      c.appendChild(h("h3", { text: "To build (not a test)" }));
+      s.to_build.forEach(function (t) { c.appendChild(h("div", { class: "brr-empty", text: t })); });
+    }
+    return c;
+  }
+
   function lineChart(series) {
     var pts = series.filter(function (p) { return num(p.net_cum); });
     if (pts.length < 2) return null;
@@ -150,6 +201,16 @@
         c2.appendChild(nf);
       }
       sections.push(["finishes", "Finishes", c2]);
+    }
+    // 2b the card sections (optional): projections, ownership, field simulation
+    var CS = D.cards;
+    if (CS && (CS.sections || []).length) {
+      if (CS.eras && CS.eras.length) {
+        root.appendChild(h("p", { class: "brr-note brr-eras", text: "Eras: " + CS.eras.map(function (e) {
+          return e.name + " " + (e.from || "").slice(5) + (e.to ? "–" + e.to.slice(5) : " on") + " (" + e.what + ")"; }).join(" · ") +
+          ". Cards grade within " + CS.current_era + "; ▲ ahead / better, ▼ behind / worse, · tie, one mark per night." }));
+      }
+      CS.sections.forEach(function (s) { sections.push([s.id, s.title, sectionCard(s, CS.eras)]); });
     }
     // 3 tracker
     if (arms.length || (tr.shadows || []).length) {

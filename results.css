@@ -50,3 +50,13 @@
 .brr a { color: var(--me); }
 .brr-empty { font-size: 12.5px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 9px 11px; }
 @media (min-width: 760px) { .brr-card { padding: 16px 18px; } }
+/* the card sections (CBB, 2026-12-03): trend sentence, the night strip */
+.brr-trend { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 5px; }
+.brr-trend.due { color: var(--neg); } .brr-trend.worse { color: var(--warn); }
+.brr-strip { display: flex; flex-wrap: wrap; gap: 1px; margin-top: 5px; font-size: 12px; line-height: 1; font-family: var(--mono); }
+.brr-strip .m { width: 12px; text-align: center; }
+.brr-strip .up { color: var(--pos); } .brr-strip .dn { color: var(--neg); } .brr-strip .eq { color: var(--muted); }
+.brr-strip .sep { width: 1px; background: var(--line-strong); margin: 0 4px; align-self: stretch; }
+.brr-item .x > div { margin-top: 3px; }
+.brr-eras { margin-top: 12px; }
+.brr-prior { color: var(--muted); }

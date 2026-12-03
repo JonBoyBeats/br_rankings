@@ -46,8 +46,12 @@ check("every ARM has id / title / status in the schema's set", all(a.get("id") a
 
 # 2. decisions: every review listed once, the qualifier PAUSED
 ids = [a["id"] for a in doc["decisions"] + doc["tracker"]["arms"]]
-for k in ("blend", "own_va", "green_core", "fill_main", "bank", "pair_rerun", "value_own", "qualifier"):
+for k in ("green_core", "fill_main", "bank", "pair_rerun", "value_own", "qualifier"):
     check("review listed: " + k, ids.count(k) == 1, ids)
+# the reviews drawn as cards (dk_cards.py, 2026-12-03) are listed once, as cards, not in the tracker
+cids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["tests"]]
+for k in ("blend", "own-va"):
+    check("review carded once, not in the tracker: " + k, cids.count(k) == 1 and k.replace("-", "_") not in ids, (cids, ids))
 q = [a for a in doc["tracker"]["arms"] + doc["decisions"] if a["id"] == "qualifier"]
 check("qualifier arm PARKED / PAUSED", q and q[0]["status"] == "PARKED" and "PAUSED" in (q[0].get("chip") or ""))
 check("DUE items are AWAITING OPERATOR", all(a["status"] == "AWAITING OPERATOR" for a in doc["decisions"]))
