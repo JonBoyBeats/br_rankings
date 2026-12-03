@@ -809,7 +809,7 @@ function etrRead(text) {
   var cell = function (r, k) { return c[k] == null ? "" : String(r[c[k]] == null ? "" : r[c[k]]).trim(); };
   // prereg: Scenario "Default" rows only (Slate "MAIN" is kept by the DKSlateID join: a slate's ids are its own)
   return t.slice(1).filter(function (r) { return r.length > 1 && (c.Scenario == null || /^(default)?$/i.test(cell(r, "Scenario"))); }).map(function (r) {
-    return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")) };
+    return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")), ceil: num(cell(r, "Ceiling")) };
   });
 }
 function etrNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
@@ -819,7 +819,7 @@ function etrIngest(text, name) {
   rows.forEach(function (r) { ids[r.id] = 1; nm[etrNorm(r.name) + "|" + r.team] = r.id; });
   list.forEach(function (e) {
     var id = ids[e.id] ? e.id : nm[etrNorm(e.name) + "|" + e.team];
-    if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0 }; n++; }
+    if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0, ceil: e.ceil }; n++; }
   });
   if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
   try { localStorage.setItem(etrKey(), JSON.stringify({ at: new Date().toISOString(), name: name || "", rows: list.length, by: by })); } catch (x) { return "Couldn't keep it in this browser (storage full?)."; }
@@ -833,6 +833,9 @@ function etrApply() {
   rows.forEach(function (r) {
     var e = ETR && ETR.by[r.id];
     r.fp_dk = e ? e.fp : null;
+    // the spread arm (prereg E): a fitted "ceiling" spread makes each player's miss ceil_k x (Ceiling - FPTS); else the
+    // sim's default, 35% of Proj
+    r.miss_dk = e && NBA_NOISE && NBA_NOISE.spread === "ceiling" && e.ceil > e.fp ? NBA_NOISE.ceil_k * (e.ceil - e.fp) : undefined;
     if (e && e.fp === 0) r.status = r._status0 = "Out";
     own[r.id] = e ? e.own : 0;
   });
@@ -1572,7 +1575,10 @@ async function load() {
     var ff = await fetch(FIELD_FIT + "?t=" + Date.now(), { cache: "no-store" }), fd = ff.ok ? await ff.json() : null;
     $("fieldFit").textContent = fieldFitText(fd); $("fieldFit").hidden = !$("fieldFit").textContent;
   } catch (e) { $("fieldFit").hidden = true; }
-  if (!CBB_ONLY) fieldDoc = { z: NBA_Z, slates: {} };      // NBA: the field is built in this page from ETR's file (etrApply)
+  if (!CBB_ONLY) fieldDoc = { z: NBA_Z, slates: {} };
+  if (!CBB_ONLY) try {      // NBA's fitted bank noise (step D); none on file yet means CBB's, provisional
+    var nn = await fetch(NBA_NOISE_URL + "?t=" + Date.now(), { cache: "no-store" }); NBA_NOISE = nn.ok ? await nn.json() : null;
+  } catch (e) { NBA_NOISE = null; }      // NBA: the field is built in this page from ETR's file (etrApply)
   var sel = $("slate"), keep = sel.value;
   sel.innerHTML = "";
   (doc.slates || []).forEach(function (s) {
@@ -2217,9 +2223,17 @@ function nightsSeed() {
    salary tier's measured miss (MAE of fp_dk against actual, played, projected 5+) / the tier's mean projection, from
    bank_noise.json (dk_eval.py banknoise, nightly from the graded slates); the study's sizes if it isn't there. */
 var BANK_NOISE_URL = "https://raw.githubusercontent.com/JonBoyBeats/br_rankings/main/analysis/cbb/dk/bank_noise.json";
+/* The bank noise per sport (2026-12-03, NBA step D): CBB's AP2 values; NBA's from analysis/nba/dk_classic/noise.json once
+   the NBA fit has 5 graded nights (scripts/nba_dk_classic.py fit: night noise, projection noise, salary tiers and the
+   spread arm), CBB's until then, labelled provisional (prereg). */
+var NBA_NOISE_URL = "https://raw.githubusercontent.com/JonBoyBeats/br_rankings/main/analysis/nba/dk_classic/noise.json", NBA_NOISE = null;
+function apNoise() {
+  if (CBB_ONLY || !NBA_NOISE) return { nightS: AP2.nightS, projK: AP2.projK, provisional: !CBB_ONLY };
+  return { nightS: NBA_NOISE.nightS, projK: NBA_NOISE.projK, provisional: false };
+}
 var BANK_NOISE_DEF = { lt5: [6.09, 10.6], "5to7": [7.92, 19.0], "7p": [8.33, 29.0] }, bankNoise = null;
 function projSigmaFn(k) {
-  var t = (bankNoise && bankNoise.tiers) || BANK_NOISE_DEF;
+  var t = (CBB_ONLY ? bankNoise && bankNoise.tiers : NBA_NOISE && NBA_NOISE.tiers) || BANK_NOISE_DEF;
   return function (r) { var s = r.salary || 0, x = s < 5000 ? t.lt5 : s < 7000 ? t["5to7"] : t["7p"]; return x && x[1] ? k * x[0] / x[1] : 0; };
 }
 function nightsCtx(c) { return Object.assign(ctx(), { random: DKSim.seeded((nightsSeed() ^ Math.imul(+c.id || 0, 2654435761)) >>> 0) }); }
@@ -3703,7 +3717,15 @@ function buildDoc() {
               // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
-              autopilot: state.autopilot || null };     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
+              autopilot: state.autopilot || null };
+  // NBA (2026-12-03): the field's player shares and ETR's Own beside them, for the grader's field-vs-Own check (E), and
+  // the noise the bank was drawn at
+  var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
+  if (NF && NF.field) {
+    var fc = {}; NF.field.forEach(function (L) { L.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
+    doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise(),
+                field_own: Object.keys(fc).reduce(function (o, id) { o[id] = Math.round(1000 * fc[id] / NF.field.length) / 10; return o; }, {}) };
+  }     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
   return doc;
 }
 
@@ -6112,7 +6134,8 @@ function apV2Paint() {
   $("apPrevGrid").hidden = $("apPrevSteps").hidden = $("apReview").hidden = $("apPicks").hidden = !v2 ? false : true;   // v2 ignores AP_PICKS: the per-game review shows for previous only
   if (!v2 || !slate) { $("apV2Note").textContent = ""; return; }
   var z = apV2Sizes(), n = rows.filter(apV2In).length;
-  $("apV2Note").textContent = "v2: base " + z.base + " + chalk busts " + z.bust + " + minutes shocks " + z.shock + " = " + (z.base + z.bust + z.shock) + " on " + apGames().length + " games; clean pool " + n + " players.";
+  $("apV2Note").textContent = "v2: base " + z.base + " + chalk busts " + z.bust + " + minutes shocks " + z.shock + " = " + (z.base + z.bust + z.shock) + " on " + apGames().length + " games; clean pool " + n + " players." +
+    (CBB_ONLY ? "" : (function (nz) { return " Noise " + nz.nightS + " / " + nz.projK + (nz.provisional ? " (CBB's, provisional until the NBA fit has 5 graded nights)." : " (the NBA fit, " + String(NBA_NOISE.fitted_at || "").slice(0, 10) + ", " + NBA_NOISE.nights + " nights; spread " + (NBA_NOISE.spread || "default") + ")."); })(apNoise()));
 }
 var AP_MINP = 10, AP_MIN20 = 20, AP_HI = 1.0, AP_MAX_PREV = 7, AP_STRONG = 2.0, AP_TIER = { thin: 3, normal: 5, deep: 6 }, AP_READ = { core: 2, "lean core": 1.5, leverage: 1 };
 var AP_IN = { base: "apBase", stack: "apStack", greens: "apGreens", sg: "apSG", sb: "apSB" }, AP_ST = { scan: "apStScan", base: "apStBase", games: "apStGames", sg: "apStSG", sb: "apStSB" };
@@ -6245,7 +6268,7 @@ function apScratch() {        // a bank of its own for a replay: Draw & bank's d
 }
 function apV2Rules(st) {     // a v2 step's draw settings: the page's, at the v2 noise, plus the step's pointed nights
   var o = drawRules(), pool = rows.filter(apV2In);
-  o.nightS = AP2.nightS; o.projK = AP2.projK; o.projSigma = projSigmaFn(AP2.projK);
+  var nz = apNoise(); o.nightS = nz.nightS; o.projK = nz.projK; o.projSigma = projSigmaFn(nz.projK);
   // a player projected at 0 (e.g. the sources' in/out rule zeroed him) has no bottom tail to bust: not a target (2026-12-03)
   if (st.step === "bust") o.v2 = { type: "bust", ids: pool.filter(function (r) { return proj(r) > 0; }).sort(function (a, b) { return (own(b) || 0) - (own(a) || 0); }).slice(0, AP2.bustN).map(function (r) { return r.id; }) };
   if (st.step === "shock") {
@@ -6269,7 +6292,7 @@ async function apV2Step(st, sink, cx) {
   if (!res.lineups.length) return { drawn: 0, added: 0, dups: 0, dupOf: {}, note: "drew nothing" + (res.why ? ": " + res.why : "") };
   takeCounts(res);
   var a = sink.add(res.lineups, st.tag), tr = sink === apLive ? BANK.tagRules : sink.bank && sink.bank.tagRules;
-  if (tr && tr[st.tag]) Object.assign(tr[st.tag], { nightS: AP2.nightS, projK: AP2.projK, ap2: st.step, ap2_ids: o.v2 ? o.v2.ids.slice() : undefined, pool: "clean" });
+  if (tr && tr[st.tag]) Object.assign(tr[st.tag], { nightS: apNoise().nightS, projK: apNoise().projK, ap2: st.step, ap2_ids: o.v2 ? o.v2.ids.slice() : undefined, pool: "clean" });
   if (sink === apLive) bankSaveState();
   return { drawn: res.lineups.length, added: a.added, dups: res.lineups.length - a.added, dupOf: a.dupOf, ids: o.v2 ? o.v2.ids.slice() : undefined,
            note: res.lineups.length < st.n ? "only " + res.lineups.length + " of " + st.n + (res.why ? ": " + res.why : "") : "" };
