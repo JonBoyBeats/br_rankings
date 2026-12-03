@@ -13,8 +13,6 @@ import dk_arms as A  # noqa: E402
 import dk_scorecard as SC  # noqa: E402
 import tempfile  # noqa: E402
 
-# SC.lines() writes the public per-player triangulation labels; keep the test from rewriting the committed file.
-SC.TRI_LABELS = tempfile.mktemp(suffix=".csv")
 
 ok = bad = 0
 
@@ -92,8 +90,8 @@ check("results read over 20+ nights only", any("20+ nights only" in l for l in l
 # 5. the night record carries the ruler and the version tags
 check("night record columns", all(c in cbb_daily.DK_COLS for c in ("ruler_min", "ruler_fp", "ruler_fp_gate", "own_ruler", "ver_projection", "ver_late_swap")))
 
-check("the night record logs gp (games played at lock) and the scorecard splits by it",
-      "gp" in cbb_daily.DK_COLS and any("games played at lock" in x for x in SC.lines()))
+check("the night record logs gp (games played at lock); the games-played split is retired (2026-12-03)",
+      "gp" in cbb_daily.DK_COLS and not any("games played at lock" in x for x in SC.lines()))
 _doc = {"sources": {"gajewski": {"slates": [
     {"slate": "2026-11-27_157547", "status": "graded", "rows": 200,
      "rot_min": {"ours": 8.0, "source": 7.0, "ruler": 8.5, "n": 60}, "stars_pts": {"ours": 9.0, "source": 9.5, "ruler": 9.2, "n": 20},
@@ -110,26 +108,6 @@ check("the shadow source section: aggregates, the not-final slate, the blend tri
       and any("-1.00" in x and "1 of 1" in x for x in _sl) and any("due at 10 graded slates (now 1)" in x for x in _sl)
       and any("the source closer on 3, ours on 2" in x for x in _sl) and any("ours MAE 0.250" in x for x in _sl) and any("hybrid" in x for x in _sl)
       and any("RotoWire (shadow): 0 graded slates" in x for x in _sl) and any("ours with a source row 175 of 305, teams 19 of 20" in x for x in _sl))
-# source value vs ownership (pre-registered 2026-11-28): the nightly aggregates read into the sources section
-_vo = SC.value_own_lines({"source_nights": 6, "first_read_at": 5, "decision_at": 10, "previous_terms": ["chalk_team", "big"], "status": "first read",
-                          "test1": {"all": {"bins": [{"err_live": -2.0}, {"err_live": -1.0}, {"err_live": 0.0}, {"err_live": 1.0}, {"err_live": 3.0}],
-                                            "q5_minus_q1": 5.0, "se": 1.0, "positive": 6, "n": 6}},
-                          "test2": {"src_edge": {"n": 6, "gain": 0.5, "se": 0.2, "better": 5, "off10_gain": 0.01, "off10_se": 0.01,
-                                                 "mae_prev": 11.0, "mae_cand": 10.5, "tag": "(no tag before 10 nights; read: PROVEN)"}}})
-check("source value vs ownership: count, status, Test 1 quintiles, Test 2 read",
-      "source nights with real ownership: 6" in _vo[0] and "first read" in _vo[0] and any("-2.0 / -1.0 / +0.0 / +1.0 / +3.0" in x and "positive on 6 of 6" in x for x in _vo)
-      and any("11.00 → 10.50" in x and "no tag before 10" in x for x in _vo), _vo)
-_vo2 = SC.value_own_lines({"source_nights": 6, "status": "first read", "test2": {},
-                           "per_source": {"all": {"alone": {"us": {"value": {"mean": 0.5, "se": 0.05, "n": 6, "leads": 0}, "proj": None, "value_in_tier": {"mean": 0.4, "se": 0.05, "n": 6, "leads": 0}},
-                                                            "gj": {"value": {"mean": 0.6, "se": 0.05, "n": 6, "leads": 0}, "proj": None, "value_in_tier": {"mean": 0.5, "se": 0.05, "n": 6, "leads": 0}}},
-                                                  "paired": {"gj_vs_us": {"value": None, "proj": None, "value_in_tier": {"mean": 0.1, "se": 0.02, "n": 6, "leads": 5}, "players": 400}}}},
-                           "variants": {"val_gj": {"n": 6, "gain": 0.3, "se": 0.1, "better": 5}, "val_us": {"n": 0, "note": "x"}},
-                           "triangulation": {"G1": {"miss": -1.0, "se": 0.5, "nights": 6}, "G5": {"miss": 4.0, "se": 1.0, "nights": 6}}})
-check("source value vs ownership amendment: per source, paired within tier, variants, triangulation groups",
-      any("GJ value 0.60" in x and "US value 0.50" in x for x in _vo2) and any("GJ − US on common players (400" in x and "GJ leads on 5 of 6" in x for x in _vo2)
-      and any("+ val_gj gain +0.30" in x for x in _vo2) and any("G5 +4.0" in x for x in _vo2), _vo2)
-check("source value vs ownership amendment: labels pending reads as such", any("pending labels" in x for x in SC.value_own_lines({"source_nights": 1, "status": "context", "test2": {}, "triangulation": "pending labels"})))
-check("source value vs ownership: nothing yet reads as context with no tests", SC.value_own_lines({"source_nights": 0, "status": "context", "test2": {}})[0].endswith("context."))
 # fill arm on a main-only night (2026-11-28): small fees, no flagship; the gap also reads as % of the night's fees
 import tempfile  # noqa: E402
 with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as f:
@@ -157,7 +135,7 @@ _ev = [dict(date="2026-11-29", draft_group="999101", contest_id="1", contest="CB
 _ev += [dict(date="2026-11-29", draft_group="999101", contest_id="4", contest="CBB $10 King of the Bracket Qualifier", entries="20", who="mine", dollars_back="0", fees="10"),
         dict(date="2026-11-29", draft_group="999101", contest_id="4", contest="CBB $10 King of the Bracket Qualifier", entries="20", who="fill_prev", dollars_back="0", fees="10")]
 _fl = SC.fill_type_lines(_ev, gate={}, standings_in=False)   # {}: no verdict (gate=None reads the live fill_p1_gate.json)
-check("fill by type: the qualifier tier reads PAUSED (operator, 2026-12-01) with its 10-field review on hold", any("qualifier (PROVISIONAL)" in x and "PAUSED (operator, 2026-12-01)" in x and "review on hold (1 so far)" in x for x in _fl), _fl)
+check("fill by type: the qualifier tier reads PAUSED (operator, 2026-12-01); its QUAL_CHALK review is retired", any("qualifier (PROVISIONAL)" in x and "PAUSED (operator, 2026-12-01)" in x and "QUAL_CHALK" not in x for x in _fl), _fl)
 check("fill by type: flagship +20 ahead 1, main -3 ahead 0 with the 10-slate review count; gate pending without standings",
       any("flagship (PROVEN): +20.00 (1), ahead 1" in x for x in _fl) and any("main (PROVISIONAL): -3.00 (1), ahead 0" in x and "(now 1)" in x for x in _fl)
       and any("pending (11-27's flagship standings" in x for x in _fl), _fl)
@@ -186,30 +164,6 @@ _ot = SC.over_trust_lines([{"slate": "2026-12-01_1", "ours": -8.0, "field": -1.0
                            {"slate": "2026-12-02_2", "ours": -6.0, "field": -2.0, "d": -4.0, "n": 10}])
 check("over-trust gauge: ours, field and ours minus field, rolling and last night",
       any("ours -7.0 ± 1.0 (2), field -1.5 ± 0.5 (2), ours − field -5.5 ± 1.5 (2)" in x for x in _ot) and any("last night (2026-12-02_2, 10 entries): ours -6.0, field -2.0" in x for x in _ot), _ot)
-# source triangulation (shadow, 2026-11-28): per-group counts, recipe MAEs, closest source, the decision trigger; labels carry no numbers
-_rec = lambda pts: {"pts": pts, "min": 5.0, "ppm": 0.25, "n": 10, "n_ppm": 8}
-_tri = {"bank_sigma": {"lt5": 0.56}, "labels": [{"date": "2026-11-27", "dg": "1", "dk_id": "9", "name": "A", "group": "G2", "minutes_outlier": "RW", "ppm_outlier": ""}],
-        "slates": [{"slate": "2026-11-27_1", "status": "graded", "counts": {"G1": 3, "G2": 10},
-                    "groups": {"G2": {"n": 10, "recipes": {"US": _rec(7.5), "COMBO": _rec(7.0)}, "closest": {"minutes": {"n": 10, "closest": {"RW": 6, "US": 4},
-                               "outlier_closest": 5, "outlier_n": 8}}, "noise": {"rel_miss_us": 0.5, "n": 9}},
-                               "_combo_vs_us": {"us": 9.0, "combo": 8.5, "gain": 0.5, "n": 13}}},
-                   {"slate": "2026-11-28_2", "status": "not final", "counts": {"G1": 9}}]}
-_tl = SC.triangulation_lines(_tri)
-check("triangulation: counts, recipe table, closest, COMBO gain, 10-slate trigger",
-      any("2 slates, 1 graded" in x for x in _tl) and any("2026-11-27_1 G1 3 G2 10" in x for x in _tl) and any("| G2 minutes split, ppm agree | 10 | 7.50 (1)" in x for x in _tl)
-      and any("closest RW 6, US 4 of 10; the outlier was right 5 of 8" in x for x in _tl) and any("+0.50 (1), ahead on 1 of 1" in x for x in _tl)
-      and any("due at 10 graded source slates (now 1)" in x for x in _tl), _tl)
-_old = SC.TRI_LABELS
-SC.TRI_LABELS = tempfile.mktemp(suffix=".csv")
-SC.write_tri_labels(_tri)
-_lab = list(csv.DictReader(open(SC.TRI_LABELS)))
-SC.TRI_LABELS = _old
-check("triangulation labels: the seven number-free columns", _lab and list(_lab[0]) == ["date", "dg", "dk_id", "name", "group", "minutes_outlier", "ppm_outlier"])
-# the GM×RP / H shadows (2026-12-03): live blend − shadow, T1–T3 and all tiers; none graded yet says so
-_sh = SC.shadow_lines({"slates": [{"slate": "x", "status": "graded", "shadow": {"all": {"mae_blend": 5.0, "mae_gm": 4.8, "mae_h": 4.7},
-                                                                                "T1_T3": {"mae_blend": 7.0, "mae_gm": 7.2, "mae_h": 6.9}}}]})
-check("shadows: GM×RP and H vs the live blend on T1–T3 and all tiers", any("T1–T3: GM×RP -0.20" in x and "H +0.10" in x for x in _sh)
-      and any("all tiers: GM×RP +0.20" in x for x in _sh) and "none graded yet" in SC.shadow_lines({"slates": []})[0], _sh)
 # the source blend (2026-11-28): counted only where the build says it was loaded; the 7-slate review
 _bd = {"slates": [{"slate": "2026-11-28_1", "status": "graded", "all": {"n": 30, "mae_us": 8.0, "mae_blend": 7.5, "bias_us": 2.0, "bias_blend": 1.0},
                    "by_group": {"G1": {"n": 9, "mae_us": 7.0, "mae_blend": 6.9, "bias_us": 1.0, "bias_blend": 1.0}}},
@@ -220,13 +174,6 @@ check("source blend: counts loaded nights only, flags the rest, 7-slate review",
       any("1 counted slate" in x for x in _bdl) and any("+0.50 (1); blend ahead on 1 of 1" in x for x in _bdl) and any("G1 +0.10 (1)" in x for x in _bdl)
       and any("2026-11-29_2 sources not loaded" in x for x in _bdl) and any("2026-11-30_3 no saved build (sources not loaded)" in x for x in _bdl)
       and any("review at 7 counted slates (now 1)" in x for x in _bdl), _bdl)
-_gl = SC.gj_lean_lines({"slates": 4, "decision_at": 10, "status": "context", "all": {"n": 4,
-    **{l: {"mae": {"mean": 10.0}, "off10": {"mean": 0.4}, "spear": {"mean": 0.5}, "conc": {"mean": 20.0}} for l in ("V0", "VA", "V0r", "VB", "VC")},
-    "vs_V0": {l: {"gain": 0.5, "se": 0.2, "better": 3, "n": 4} for l in ("VA", "VB", "VC", "V0r")},
-    "VB_vs_VA": {"gain": 0.1, "se": 0.3, "better": 2, "n": 4}, "VB_vs_V0r": {"gain": 0.2, "se": 0.1, "better": 3, "n": 4}}})
-check("gj lean: headline with slate count and the decision point", "Gajewski slates with real ownership: 4; decision at 10" in _gl[0], _gl)
-check("gj lean: per-variant cells and head-to-heads", any("VB full lean" in x and "VB vs VA" in x for x in _gl), _gl)
-check("gj lean: nothing yet shows the note", SC.gj_lean_lines({"slates": 1, "status": "context", "note": "needs 2+ Gajewski slates with graded ownership"})[1].startswith("- needs 2+"))
 _ov = SC.own_va_lines({"n": 2, "review_at": 10, "status": "settling (2 of 10)", "va_vs_v0": {"gain": 1.2, "se": 0.5, "better": 2, "n": 2},
                        "conc": {"V0": 50.0, "VA": 40.0}, "fallback_nights": [{"slate": "157999", "why": "no Gajewski file", "page": "V0"}]},
                       {"fitted_at": "2026-12-01T06:00:00Z", "slates": ["a", "b"], "c0": -34.1, "b": {"chalk_team": -0.85, "val_gj": 8.74}}, None)

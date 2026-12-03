@@ -12,7 +12,7 @@ The rules for changing the live model, and how each change is graded. The number
 | per-minute | STARS band (ours 25+) points MAE | projection | `old_fp` |
 | ownership | chalk band MAE and share off by 10+ | ownership | `own_raw` |
 | field model | sim minus real cash line and top-10% line, 100+ contests | field | not logged yet |
-| qualifier field (from 2026-11-28; PAUSED 2026-12-01) | entered minus `fill_prev` on qualifier contests (QUAL_CHALK 0.35 vs 0.8) | field | `fill_prev` (its qualifier picks made under the 0.8 field) |
+| qualifier field (from 2026-11-28; PAUSED 2026-12-01; the QUAL_CHALK review RETIRED 2026-12-03) | entered minus `fill_prev` on qualifier contests (QUAL_CHALK 0.35 vs 0.8) | field | `fill_prev` (its qualifier picks made under the 0.8 field) |
 | pool | kept minus whole bank, mean real finish percentile | cut | not logged yet |
 | bank (from 2026-11-28) | live bank minus the night's Draw-the-9 replay at lock, mean real finish percentile | cut (bank draw) | `bank_prev/` (dk_eval.py bankprev) |
 | fill | entered minus random fills, dollars and percentile; entered minus `fill_prev` per contest type (from 2026-11-28) | fill | `fill_prev` (Save build, from 2026-11-28) |
@@ -91,12 +91,7 @@ ruler would be a new file with a new id, and the old one would keep running.
 - **The decision:** PROVEN needs dollars and finish pct ahead of the page's pick on 7 of 10 counted main slates. The 7 cc44bc8 nights are pre-registration and don't count.
 - **A main night with no saved build can't be graded.** The scorecard names it.
 
-**The projection pair backtest re-runs every 10 graded slates** (added 2026-11-28).
-- **What runs:** `analysis/cbb/dk/projection_pair_backtest_2026-11-28/ppb.py`, `MIN_GP=5` and `MIN_GP=7` of it, and `ppb_trend.py`. Run them from that folder, with battle-royale-research beside br_rankings.
-- **What it covers:** the minutes switch, the per-minute level and the pair, replayed on every graded slate.
-- **When it's due:** the scorecard prints "next re-run due at N graded slates" from [pair_backtest_runs.json](pair_backtest_runs.json).
-- **After a run:** append the run there and add the results to the write-up.
-- **No CI job runs it;** it is run by hand when due.
+**The projection pair backtest re-run was RETIRED on 2026-12-03** (the operator's tracker redesign; git history keeps it).
 
 **External projection sources in shadow** (added 2026-11-28).
 - **Where they come from:** battle-royale-research `scripts/dk_source.py` grades each banked source (first: Gajewski) against ours and the ruler, and publishes aggregates to the mirror. The scorecard shows them as "External projection sources (shadow)".
@@ -165,7 +160,7 @@ never stored. The ruler is logged from 2026-11-25 on.
 
 ## Paused contest types
 
-- 2026-12-01, the operator: a HARD PAUSE on small-field contests (satellites, qualifiers, small contests): "Seems like I'm just shoving money away there." The qualifier arm, including the QUAL_CHALK 0.35 PROVISIONAL review at 10 qualifier fields, reads PAUSED (operator, 2026-12-01) on the scorecard: on hold, not failing or pending. The setting stays live in the page (the field is only built for qualifiers, which aren't played). Contest types are graded separately (scripts/dk_contest_type.py), so the flagship and main review counts never included qualifier contests and need no exclusion. A qualifier entered anyway is still graded, under the paused tier.
+- 2026-12-01, the operator: a HARD PAUSE on small-field contests (satellites, qualifiers, small contests): "Seems like I'm just shoving money away there." The qualifier arm reads PAUSED (operator, 2026-12-01) on the scorecard: on hold, not failing or pending. Its QUAL_CHALK 0.35 review at 10 qualifier fields was RETIRED on 2026-12-03. The setting stays live in the page (the field is only built for qualifiers, which aren't played). Contest types are graded separately (scripts/dk_contest_type.py), so the flagship and main review counts never included qualifier contests and need no exclusion. A qualifier entered anyway is still graded, under the paused tier.
 
 ## Contest selection rules (operator, 2026-12-02)
 
@@ -187,5 +182,5 @@ scripts/dk_results.py): per night, fees by type, flagship entries against about 
 flagship entries are over 4, Pull Up Jumper entries are over 12, or there is no flagship. The flagships' realized ROI and finish pct vs mains update nightly from eval.csv and the
 standings; the luck-removed ROI is the study's season figure (cs.py needs the mirror's payout tables and is re-run by
 hand). The decision row flagship_review counts flagship nights to a **REVIEW at 30**: size up, hold or quit on the
-luck-removed ROI and the finish pct vs mains. The qualifier pause is its own PAUSED row (qualifier_pause), beside the
-paused QUAL_CHALK review.
+luck-removed ROI and the finish pct vs mains. The qualifier pause is its own PAUSED row (qualifier_pause); the QUAL_CHALK
+review was retired on 2026-12-03.

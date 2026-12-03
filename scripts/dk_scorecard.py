@@ -329,11 +329,7 @@ def lines(slates=None, arms=None, today=None):
         if c:
             checks.append("- %s: %s" % (name, c))
     out += ["", "Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first %d slates):" % LAST, ""] + checks
-    out += ["", "## Minutes and per-minute by games played at lock", "",
-            "The same headlines split by how many games the player had played this season at lock (season, every graded slate; "
-            "gp from the night record or analysis/cbb/dk/gp_at_lock.csv). Cells: mean over slates ± SE (slates).", ""] + gp_lines()
     sl_ = source_lines()
-    write_tri_labels((source_grades() or {}).get("triangulation"))
     if sl_:
         out += [""] + sl_
     out += [""] + over_trust_lines()
@@ -344,74 +340,9 @@ def lines(slates=None, arms=None, today=None):
     cs_ = core_shadow_lines()
     if cs_:
         out += [""] + cs_
-    pd = pair_due(len(slates))
-    if pd:
-        out += ["", pd]
     out += ["", "Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
             "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only."]
     return out
-
-
-# The games-played split (2026-11-28, the operator: the in-season pieces were starved on the early slates, so read the
-# projection headlines by how many games a player had at lock). gp from the night record's gp column (cbb_daily.py from
-# 2026-11-28) or, before that, analysis/cbb/dk/gp_at_lock.csv (scripts/dk_gp_backfill.py).
-GP_BUCKETS = (("<=3 games", 0, 3), ("4-6 games", 4, 6), ("7+ games", 7, 10 ** 6))
-GP_SIDECAR = os.path.join(E.DK, "gp_at_lock.csv")
-PAIR_RUNS = os.path.join(E.DK, "pair_backtest_runs.json")
-
-
-def gp_map():
-    out = {}
-    if os.path.exists(GP_SIDECAR):
-        for r in E.read(GP_SIDECAR):
-            out[(r["slate"], r["dk_id"])] = int(float(r["gp"]))
-    return out
-
-
-def gp_lines(window=None):
-    """The minutes and per-minute headlines by games played at lock: per bucket, LIVE (mean over slates ± SE) and
-    LIVE - PREV, LIVE - RULER (paired per slate on the rows both logged)."""
-    side = gp_map()
-    per = []
-    for name, rows in PG.slates():
-        g = name.split("_")[1]
-        for r in rows:
-            v = num(r.get("gp"))
-            r["_gp"] = v if v is not None else side.get((name, r["dk_id"]))
-        G = PG.graded(rows)
-        mp, pp = logged(rows, "min_old", "min_proj"), logged(rows, "old_fp", "fp_dk")
-        cells = {}
-        for lab, lo, hi in GP_BUCKETS:
-            B = [r for r in G if r["_gp"] is not None and lo <= r["_gp"] <= hi]
-            rot = [r for r in PG.band(B, *PG.ROTATION) if num(r.get("min")) is not None and num(r.get("min_proj")) is not None]
-            stars = PG.band(B, *PG.STARS)
-            cells[lab] = (
-                three_way(rot, lambda r: num(r["min"]), lambda r: num(r["min_proj"]), (lambda r: num(r.get("min_old"))) if mp else (lambda r: None),
-                          ruler_col(rows, g, "ruler_min", "min_proj")) if rot else None,
-                three_way(stars, lambda r: num(r["actual_dk"]), lambda r: num(r["fp_dk"]), (lambda r: num(r.get("old_fp"))) if pp else (lambda r: None),
-                          ruler_col(rows, g, "ruler_fp", "fp_dk")) if stars else None)
-        per.append(cells)
-    if window:
-        per = per[-window:]
-    out = ["| Headline | Games at lock | LIVE | LIVE − PREV | LIVE − RULER | rows (season) |", "|---|---|---|---|---|---|"]
-    for i, head in ((0, HEAD["minutes"]), (1, HEAD["per-minute"])):
-        for lab, _, _ in GP_BUCKETS:
-            xs = [c[lab][i] for c in per if c[lab][i]]
-            out.append("| %s | %s | %s | %s | %s | %d |" % (head, lab, f_ms(*agg([x["live"] for x in xs])), f_ms(*agg([x["d_prev"] for x in xs]), signed=True),
-                                                         f_ms(*agg([x["d_ruler"] for x in xs]), signed=True), sum(x["n"] for x in xs)))
-    return out
-
-
-def pair_due(n_graded):
-    """The standing pair-backtest re-run: the last run's graded-slate count and when the next is due."""
-    if not os.path.exists(PAIR_RUNS):
-        return None
-    d = json.load(open(PAIR_RUNS))
-    last = d["runs"][-1]
-    due = last["graded_slates"] + d["every"]
-    return ("Projection pair backtest (analysis/cbb/dk/projection_pair_backtest_2026-11-28/ppb.py, ppb_trend.py): last run %s at %d graded "
-            "slates; next re-run due at %d graded slates (now %d)%s." % (last["date"], last["graded_slates"], due, n_graded,
-                                                                         " — DUE NOW" if n_graded >= due else ""))
 
 
 # External projection sources in shadow (2026-11-28): battle-royale-research scripts/dk_source.py grades each source
@@ -498,7 +429,7 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + own_misses_lines(doc.get("own_misses")) + mixture_lines(doc.get("mixture")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + own_misses_lines(doc.get("own_misses")) + mixture_lines(doc.get("mixture")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
 
 
 def own_va_lines(v, coef=None, lean=None):
@@ -568,96 +499,6 @@ def mixture_lines(v):
                    "lowest %.0f%%, over %d slates (%s)." % (100 * rc["mean"], 100 * rc["min"], rc["slates"],
                                                            ", ".join("%s %.0f%%" % (k, 100 * x) for k, x in sorted((rc.get("by_slate") or {}).items()))))
     return out
-
-
-def gj_lean_lines(v):
-    """Gajewski full lean vs blend as the field's value input (pre-registered analysis/cbb/dk/gj_ownership_lean_2026-12-01.md);
-    aggregates from battle-royale-research dk_gj_lean.py. Display only."""
-    if not v:
-        return []
-    al = v.get("all") or {}
-    out = ["Gajewski lean vs blend, ownership (pre-registered; Gajewski slates with real ownership: %d; decision at %d): %s." % (
-        v.get("slates", 0), v.get("decision_at", 10), v.get("status"))]
-    if al.get("n", 0) >= 2 and al.get("V0"):
-        cell = lambda lab: "%s chalk MAE %.2f, off 10+ %.1f%%, Spearman %.3f, top-8 miss %+.1f" % (
-            lab, al[lab]["mae"]["mean"], 100 * al[lab]["off10"]["mean"], al[lab]["spear"]["mean"], al[lab]["conc"]["mean"])
-        out.append("- Held out, mean over %d slates: %s." % (al["n"], "; ".join(cell(l) for l in ("V0", "VA", "V0r", "VB", "VC") if al.get(l))))
-        h = lambda d: "%s, better on %d of %d" % (f_ms(d["gain"], d.get("se"), d["n"], signed=True), d["better"], d["n"])
-        out.append("- Chalk MAE gain vs V0 (current): VA blend %s; VB full lean %s; VC %s. VB vs VA %s; VB vs its own re-run of ours (V0r) %s." % (
-            h(al["vs_V0"]["VA"]), h(al["vs_V0"]["VB"]), h(al["vs_V0"]["VC"]), h(al["VB_vs_VA"]), h(al["VB_vs_V0r"])))
-    elif v.get("note"):
-        out.append("- %s." % v["note"])
-    return out
-
-
-def value_own_lines(v):
-    """Do source value scores predict ownership? (pre-registered analysis/cbb/dk/source_value_own_2026-11-28.md):
-    the nightly aggregates from battle-royale-research dk_source.py value_own. Display only."""
-    if not v:
-        return []
-    n = v.get("source_nights", 0)
-    out = ["Source value vs ownership (pre-registered; source nights with real ownership: %d; first read at %d, decision at %d; "
-           "PREVIOUS = the live correction %s): %s." % (n, v.get("first_read_at", 5), v.get("decision_at", 10),
-                                                        " + ".join(v.get("previous_terms") or []), v.get("status"))]
-    t1 = (v.get("test1") or {}).get("all")
-    if t1 and t1.get("q5_minus_q1") is not None:
-        out.append("- Test 1, our ownership miss (real − ours) by quintile of the sources' value minus ours, Q1 → Q5: %s; Q5 − Q1 %s, positive on %d of %d." % (
-            " / ".join("%+.1f" % b["err_live"] if b.get("err_live") is not None else "–" for b in t1["bins"]),
-            f_ms(t1["q5_minus_q1"], t1.get("se"), t1["n"], fmt="%.1f", signed=True), t1["positive"], t1["n"]))
-    t2 = (v.get("test2") or {}).get("src_edge") or {}
-    if t2.get("gain") is not None:
-        out.append("- Test 2, + source edge on the correction, held out: chalk MAE %.2f → %.2f, gain %s, better on %d of %d; off 10+ gain %s; %s." % (
-            t2["mae_prev"], t2["mae_cand"], f_ms(t2["gain"], t2.get("se"), t2["n"], signed=True), t2["better"], t2["n"],
-            f_ms(t2["off10_gain"], t2.get("off10_se"), t2["n"], fmt="%.3f", signed=True), t2["tag"]))
-    elif n:
-        out.append("- Test 2: %s." % (t2.get("note") or "not run"))
-    ps = (v.get("per_source") or {}).get("all") or {}
-    nm = {"us": "US", "gj": "GJ", "rw": "RW"}
-    if ps.get("alone"):
-        cell = lambda d: f_ms(d["mean"], d.get("se"), d["n"]) if d else "n/a"
-        out.append("- Per source, Spearman with real ownership (mean over nights): " + "; ".join(
-            "%s value %s, projection %s, value within tier %s" % (nm.get(s_, s_), cell(d.get("value")), cell(d.get("proj")), cell(d.get("value_in_tier")))
-            for s_, d in sorted(ps["alone"].items(), key=lambda x: ["us", "gj", "rw"].index(x[0]) if x[0] in nm else 9)) + ".")
-    for k, d in sorted((ps.get("paired") or {}).items()):
-        a_, b_ = k.split("_vs_")
-        w = d.get("value_in_tier")
-        if w:
-            out.append("- %s − %s on common players (%d player-contests), within-tier value Spearman %s; %s leads on %d of %d nights." % (
-                nm.get(a_, a_), nm.get(b_, b_), d.get("players", 0), f_ms(w["mean"], w.get("se"), w["n"], fmt="%.3f", signed=True), nm.get(a_, a_), w["leads"], w["n"]))
-    var = v.get("variants") or {}
-    if any((x or {}).get("gain") is not None for x in var.values()):
-        out.append("- Model variants, the live correction + one term, held out (context): " + "; ".join(
-            "+ %s gain %s, better on %d of %d" % (t, f_ms(x["gain"], x.get("se"), x["n"], signed=True), x["better"], x["n"])
-            for t, x in sorted(var.items()) if (x or {}).get("gain") is not None) + ".")
-    tri = v.get("triangulation")
-    if isinstance(tri, dict) and tri:
-        out.append("- Ownership miss (real − ours) by triangulation group: " + "; ".join(
-            "%s %s" % (g, f_ms(x["miss"], x.get("se"), x["nights"], fmt="%.1f", signed=True)) for g, x in sorted(tri.items())) + ".")
-    elif tri:
-        out.append("- Triangulation groups: %s." % tri)
-    return out + [""]
-
-
-# Source triangulation (shadow; pre-registered analysis/cbb/dk/source_triangulation.md): battle-royale-research
-# scripts/dk_triangulate.py groups each player by whether ours / Gajewski / RotoWire agree on minutes and points per
-# minute and grades projection recipes per group. Aggregates from the mirror; the per-player group / outlier labels (no
-# numbers) are written to analysis/cbb/dk/triangulation_labels.csv. Display only.
-TRI_LABELS = os.path.join(E.DK, "triangulation_labels.csv")
-TRI_GROUPS = (("G1", "minutes + ppm agree"), ("G2", "minutes split, ppm agree"), ("G3", "minutes agree, ppm split"),
-              ("G4", "both split (toss-up)"), ("G5", "in/out split"), ("U", "ungrouped (one source)"))
-TRI_RECIPES = ("US", "GJ", "RW", "MEAN", "MEDIAN", "COMBO", "BEST", "MEAN_R", "MEDIAN_R", "COMBO_R", "BEST_R")   # _R: team minutes rescaled to 200 (graded, not live)
-TRI_DECIDE = 10
-
-
-def write_tri_labels(t):
-    """The public per-player labels (date, dg, dk_id, name, group, minutes_outlier, ppm_outlier): no numbers."""
-    if not t or not t.get("labels"):
-        return
-    cols = ["date", "dg", "dk_id", "name", "group", "minutes_outlier", "ppm_outlier"]
-    with open(TRI_LABELS, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(t["labels"])
 
 
 # The source blend (2026-11-28, the operator; PROVISIONAL on the projection arm, ideas.md): the DK page blends ours with
@@ -757,28 +598,12 @@ def blend_lines(t, loaded=None):
             cells.append("%s %s" % (g, f_ms(*agg(d), signed=True)))
         if cells:
             out.append("- by triangulation group (MAE ours − blend): " + "; ".join(cells))
-    out += g5_lines(t, rows) + shadow_lines(t)
+    out += g5_lines(t, rows)
     out.append("- review at %d counted slates (now %d)%s; reverted if the blend is behind on most" % (
         BLEND_REVIEW, len(rows), " — DUE NOW" + (" (behind on most: REVERT)" if ahead * 2 < len(gain) else "") if len(rows) >= BLEND_REVIEW else ""))
     if notes:
         out.append("- not counted: " + "; ".join(notes))
     return out + [""]
-
-
-def shadow_lines(t):
-    """GM×RP and the hybrid H (2026-12-03; not live: their gates failed on T1–T3, battle-royale-research 19dc0ed5 / 36593503):
-    graded nightly on every graded source slate, gain = live blend MAE − theirs (positive: they miss less)."""
-    xs = [x["shadow"] for x in t.get("slates", []) if x.get("status") == "graded" and (x.get("shadow") or {}).get("all")]
-    if not xs:
-        return ["- shadows GM×RP / H (from 2026-12-03, not live): none graded yet"]
-    out = []
-    for lab, k in (("T1–T3", "T1_T3"), ("all tiers", "all")):
-        cells = []
-        for nm, f in (("GM×RP", "mae_gm"), ("H", "mae_h")):
-            d = [z[k]["mae_blend"] - z[k][f] for z in xs if z.get(k)]
-            cells.append("%s %s, ahead on %d of %d" % (nm, f_ms(*agg(d), signed=True), sum(1 for v in d if v > 0), len(d)))
-        out.append("- shadows (not live), MAE live blend − shadow, %s: %s" % (lab, "; ".join(cells)))
-    return out
 
 
 def g5_lines(t, rows):
@@ -799,82 +624,6 @@ def g5_lines(t, rows):
     a = line(rows, "counted")
     b = line([x for x in t.get("slates", []) if x.get("status") == "graded"], "context, every graded source slate")
     return [z for z in (a, b) if z]
-
-
-def triangulation_lines(t):
-    if not t or not t.get("slates"):
-        return []
-    sl = t["slates"]
-    g = [x for x in sl if x.get("status") == "graded"]
-    out = ["### Source triangulation (shadow): %d slate%s, %d graded" % (len(sl), "" if len(sl) == 1 else "s", len(g)), "",
-           "Pre-registered (analysis/cbb/dk/source_triangulation.md): minutes agree within 15%, points per minute within 10% "
-           "(max − min over mean); G5 = one source has him out while another has him at 10+. COMBO = ours in G1 / G4 / G5, the "
-           "other sources' minutes x our ppm in G2, all sources' minutes x our ppm in G3; BEST = the per-group minutes and ppm "
-           "source with the lowest MAE on earlier days. Per-player labels: analysis/cbb/dk/triangulation_labels.csv.", ""]
-    out.append("Group counts per slate: " + "; ".join("%s %s" % (x["slate"], " ".join("%s %d" % (k, x["counts"].get(k, 0)) for k, _ in TRI_GROUPS if x["counts"].get(k)))
-                                                    for x in sl) + ".")
-    if g:
-        out += ["", "Points MAE by group and recipe (mean over graded slates ± SE (slates); each source only where it lists the player; "
-                "|actual − ours| is the US column):", "",
-                "| Group | rows | " + " | ".join(TRI_RECIPES) + " |", "|---|---|" + "---|" * len(TRI_RECIPES)]
-        for k, lab in TRI_GROUPS:
-            gs = [x["groups"][k] for x in g if (x.get("groups") or {}).get(k)]
-            if not gs:
-                continue
-            cells = [f_ms(*agg([(z["recipes"].get(r) or {}).get("pts") for z in gs])) for r in TRI_RECIPES]
-            out.append("| %s %s | %d | %s |" % (k, lab, sum(z["n"] for z in gs), " | ".join(cells)))
-        out += ["", "Minutes MAE / ppm MAE (10+ actual minutes), same layout:", "",
-                "| Group | " + " | ".join(TRI_RECIPES) + " |", "|---|" + "---|" * len(TRI_RECIPES)]
-        for k, lab in TRI_GROUPS:
-            gs = [x["groups"][k] for x in g if (x.get("groups") or {}).get(k)]
-            if not gs:
-                continue
-            cells = []
-            for r in TRI_RECIPES:
-                m = agg([(z["recipes"].get(r) or {}).get("min") for z in gs])
-                p = agg([(z["recipes"].get(r) or {}).get("ppm") for z in gs])
-                cells.append("%s / %s" % ("%.2f" % m[0] if m[2] else "n/a", "%.3f" % p[0] if p[2] else "n/a"))
-            out.append("| %s | %s |" % (k, " | ".join(cells)))
-        cl = []
-        for k, _ in TRI_GROUPS:
-            for dim in ("minutes", "ppm"):
-                ts = [x["groups"][k]["closest"][dim] for x in g if (x.get("groups") or {}).get(k) and dim in (x["groups"][k].get("closest") or {})]
-                n = sum(z["n"] for z in ts)
-                if n:
-                    tot = {}
-                    for z in ts:
-                        for s_, c in z["closest"].items():
-                            tot[s_] = tot.get(s_, 0) + c
-                    on = sum(z["outlier_n"] for z in ts)
-                    cl.append("- %s %s split: closest %s of %d%s" % (k, dim, ", ".join("%s %d" % kv for kv in sorted(tot.items(), key=lambda kv: -kv[1])), n,
-                                                                    ("; the outlier was right %d of %d" % (sum(z["outlier_closest"] for z in ts), on)) if on else ""))
-        if cl:
-            out += ["", "Who was closest on the split dimension (pooled):"] + cl
-        g5 = [x["groups"]["G5"] for x in g if (x.get("groups") or {}).get("G5")]
-        if g5:
-            calls = {}
-            for z in g5:
-                for s_, c in (z.get("g5_calls") or {}).items():
-                    a = calls.setdefault(s_, [0, 0])
-                    a[0] += c["right"]; a[1] += c["n"]
-            out += ["", "G5 in/out calls right (in = 10+ minutes, out = under 8; played = any minutes): " + ", ".join(
-                "%s %d of %d" % (s_, a[0], a[1]) for s_, a in sorted(calls.items())) + "; played %d of %d." % (sum(z.get("g5_played", 0) for z in g5), sum(z["n"] for z in g5))]
-        nz = []
-        for k, _ in TRI_GROUPS:
-            v = agg([(x["groups"].get(k) or {}).get("noise", {}).get("rel_miss_us") for x in g if (x.get("groups") or {}).get(k)])
-            if v[2]:
-                nz.append("%s %.2f" % (k, v[0]))
-        if nz:
-            bs = t.get("bank_sigma") or {}
-            out += ["", "Realised |actual − ours| / ours by group (projected 10+): " + ", ".join(nz) +
-                    ("; the bank's per-tier miss / mean: " + ", ".join("%s %.2f" % kv for kv in sorted(bs.items())) if bs else "") + "."]
-        cv = [x["groups"]["_combo_vs_us"] for x in g if (x.get("groups") or {}).get("_combo_vs_us")]
-        d_ = [z["gain"] for z in cv]
-        out += ["", "COMBO vs ours, points MAE gain (positive = COMBO better): %s, ahead on %d of %d slates." % (
-            f_ms(*agg(d_), signed=True), sum(v > 0 for v in d_), len(d_))]
-    out += ["", "Triangulation decision (the per-group recipe with the lowest held-out points MAE, against ours under rule 5): due at %d graded "
-            "source slates (now %d)%s." % (TRI_DECIDE, len(g), " — DUE NOW" if len(g) >= TRI_DECIDE else ""), ""]
-    return out
 
 
 # The green-core shadow (2026-11-28, the operator): scripts/dk_core_shadow.py logs, for every main contest of every saved
@@ -980,9 +729,8 @@ def core_shadow_lines(rows=None, evals=None):
 # it reverts. The verdict goes in P1_GATE ({"status": "passes" | "fails", "note": ...}) by hand after that run.
 P1_FROM = "2026-11-28"
 MAIN_REVIEW = 10
-QUAL_REVIEW = 10
 # The operator hard-paused small-field contests (satellites, qualifiers, small) on 2026-12-01: "Seems like I'm just shoving
-# money away there." The qualifier tier and its QUAL_CHALK 0.35 review read PAUSED, not pending; contest types stay
+# money away there." The qualifier tier reads PAUSED, not pending (its QUAL_CHALK review retired 2026-12-03); contest types stay
 # separate, so the flagship and main review counts never included them.
 PAUSED = {"qualifier": "PAUSED (operator, 2026-12-01)"}
 P1_GATE = os.path.join(E.DK, "fill_p1_gate.json")
@@ -1036,12 +784,8 @@ def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
         line = "- %s (%s): %s, ahead %d" % (t, tier, f_ms(m, se, n, fmt="%.2f", signed=True), sum(1 for x in d if x > 0))
         if t == "main":
             line += "; review on dollars at %d graded main slates (now %d)%s" % (MAIN_REVIEW, n, " — DUE NOW" if n >= MAIN_REVIEW else "")
-        if t == "qualifier":     # batch item 3 (2026-11-28): the qualifier field at QUAL_CHALK 0.35; PREVIOUS the fill under 0.8
-            nq = sum(1 for cs in by[t].values() for c in cs.values() if "mine" in c and "fill_prev" in c)
-            if t in PAUSED:
-                line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); %s: small-field contests not played, the %d-field review on hold (%d so far)" % (PAUSED[t], QUAL_REVIEW, nq)
-            else:
-                line += " (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); review at %d qualifier fields (now %d)%s" % (QUAL_REVIEW, nq, " — DUE NOW" if nq >= QUAL_REVIEW else "")
+        if t == "qualifier" and t in PAUSED:     # the QUAL_CHALK review is retired (2026-12-03); the tier reads its pause
+            line += "; %s: small-field contests not played" % PAUSED[t]
         out.append(line)
     # per night (2026-11-29): the main tier's result beside the caps the page's pick ran under
     caps = night_caps() if caps is None else caps

@@ -376,19 +376,6 @@ def decisions(md_all, srcdoc, sel=None):
     if m:
         add("autopilot", "Autopilot step yield", int(m.group(2)), int(m.group(1)), "graded autopilot builds",
             stop_rule="each step's size reviewed against base on finish pct and top-1%")
-    m = find(md_all, r"next re-run due at (\d+) graded slates \(now (\d+)\)")
-    if m:
-        add("pair_rerun", "Projection pair backtest re-run", int(m.group(2)), int(m.group(1)), "graded slates")
-    vo = (srcdoc or {}).get("value_own") or {}
-    if vo:
-        add("value_own", "Source value vs ownership", vo.get("source_nights"), vo.get("decision_at", 10),
-            "source nights with real ownership", status=None, stop_rule="first read at %s" % vo.get("first_read_at", 5))
-    m = find(md_all, r"Triangulation decision .*?due at (\d+) graded source slates \(now (\d+)\)")
-    if m:
-        add("triangulation", "Triangulation per-group recipe", int(m.group(2)), int(m.group(1)), "graded source slates")
-    m = find(md_all, r"review at (\d+) qualifier fields \(now (\d+)\)")
-    add("qualifier", "Qualifier field QUAL_CHALK 0.35", int(m.group(2)) if m else None, int(m.group(1)) if m else 10,
-        "qualifier fields", status="PAUSED (operator, 2026-12-01): small-field contests not played")
     if sel:
         f = sel["flagship"]
         add("flagship_review", "Flagships small (about %d a night): luck-removed ROI and finish pct vs mains" % FLAGSHIP_TARGET,
@@ -422,17 +409,12 @@ def build(slates=None, arms=None, today=None):
             "`python3 scripts/dk_eval.py scorecard`." % (len(slates), slates[0]["slate"], slates[-1]["slate"], len(last),
                                                         last[0]["slate"], last[-1]["slate"], S.RULER), ""]
     arm_list = arms_rows(slates, arms, today)
-    gp = ["## Minutes and per-minute by games played at lock", "",
-          "The same headlines split by how many games the player had played this season at lock (season, every graded slate; "
-          "gp from the night record or analysis/cbb/dk/gp_at_lock.csv). Cells: mean over slates ± SE (slates).", ""] + S.gp_lines()
     srcdoc = S.source_grades()
-    S.write_tri_labels((srcdoc or {}).get("triangulation"))
     evals = E.read(E.EVAL)
     mine = my_rows(evals)
     sel = selection(mine, finish_pcts(mine))
-    parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()),
+    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()),
              ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
-    pd = S.pair_due(len(slates))
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
     shadows = []
@@ -443,8 +425,8 @@ def build(slates=None, arms=None, today=None):
             sec["headline"] = first_line(sec["md"]) if sec["title"] else (next((x for x in sec["md"] if x.strip()), None))
             sec["research_detail"] = area in ("research", "sources") or sec["level"] == 3
             shadows.append(sec)
-    md_all = "\n".join(x for _, ls in parts for x in ls) + "\n" + (pd or "")
-    sc = {"head": head, "arms": arm_list, "sections": shadows, "pair_due": pd, "notes": notes}
+    md_all = "\n".join(x for _, ls in parts for x in ls)
+    sc = {"head": head, "arms": arm_list, "sections": shadows, "notes": notes}
     dec = decisions(md_all, srcdoc, sel)
     mon, fin = money(mine, hand_rows(evals)), finishes(mine)
     mon["selection"] = sel
@@ -566,8 +548,6 @@ def render_md(doc):
             out.append("")
             area_prev = sec["area"]
         out += sec["md"]
-    if t.get("pair_due"):
-        out += ["", t["pair_due"]]
     out += ["", t["notes"]]
     return out
 
