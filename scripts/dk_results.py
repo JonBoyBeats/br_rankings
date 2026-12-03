@@ -252,7 +252,9 @@ def selection_lines(sel):
            "- Qualifiers: PAUSED from %s; %d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0), "",
            "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
            "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit), Pull Up Jumper about %d "
-           "(operator, 2026-12-03); 4 watch the flagship finish pct against mains. Nights from %s are checked; a flag is a qualifier "
+           "(operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field "
+           "versions (its top-1%% share of the pool steepens with size; our mains top-1%% rate is about 2.3x the field's, DIRECTIONAL; "
+           "operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from %s are checked; a flag is a qualifier "
            "entered, other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
            "the night's fees; flagship entries include Pull Up Jumper's (in brackets)." % (
                FLAGSHIP_TARGET, PUJ_TARGET, sel["rules_from"], FLAGSHIP_MAX, PUJ_MAX), "",

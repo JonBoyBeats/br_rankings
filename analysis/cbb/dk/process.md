@@ -143,6 +143,9 @@ br_rankings 5d1d430; season figures there, cs.json):
 3. **Flagships stay small, about 3 entries a night: don't size up, don't quit** (realized −72%, luck-removed +21%, 80% −18 to +64).
    Pull Up Jumper is the exception (operator, 2026-12-03): about 10 entries a night is its standard, counted apart from the other flagships.
 4. **Watch the flagship finish pct** (0.54 vs mains 0.47; lower = better, the field 0.50).
+5. **Lean into And-One, especially the larger-field versions** (operator, 2026-12-03): its top-1% share of the pool
+   steepens with size (39%, 47% in its 1,486-entry version), and our mains top-1% rate is about 2.3x the field's
+   (DIRECTIONAL; BRR contest_classes_2026-12-03.md). Its realized edge is mostly luck; the payout-curve part is the real one.
 
 Tracked on the CBB Results tab and scorecard.md ("Contest selection vs the rules"; results.json money.selection;
 scripts/dk_results.py): per night, fees by type, flagship entries against about 3, and the share of fees in mains /
