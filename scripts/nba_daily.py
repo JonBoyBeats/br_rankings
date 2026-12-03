@@ -74,6 +74,7 @@ COLS += ["adp_pm", "injury_pm", "etr_pm", "play_am", "play_pm"]
 COLS += ["on_rank", "adp_on"]   # the overnight window: your board's order and ADP when your first overnight draft went in
 COLS += ["%s_%s" % (w, k) for w in ("am", "pm") for k in LADDER]
 COLS += ["swap_rank"]   # your rank on the swap lock (the board's Swap button, after your last draft), when you pressed it
+COLS += ["pool_add"]    # 1: a pool player on your PM board (never priced, so in no ADP snapshot) with an ETR line at the PM lock (2026-12-03)
 
 
 def norm_name(s):
@@ -164,6 +165,12 @@ class Mirror:
         d = self.show(v[-1][1], "nba_sit.json")
         d = d if d.get("date") == day else (d.get("days") or {}).get(day) or {}
         return {norm_name(k): round(1 - x["p"], 3) for k, x in (d.get("players") or {}).items() if isinstance(x.get("p"), (int, float))}
+
+    def pool_at(self, slate_id, t):
+        """The slate's pool (pool/<slate_id>.json: every player in the contest, priced or not, with his tag) as it stood at t."""
+        f = "pool/%s.json" % slate_id
+        v = self.versions(f, t - dt.timedelta(days=2), t)
+        return (self.show(v[-1][1], f).get("players") or []) if v else []
 
     def morning_at(self, t):
         """nba_morning.json as it stood at t."""
@@ -565,6 +572,16 @@ def build(mirror, gist, slate, name_map):
     s_pm = adp_at(snaps, pm_at)
     adp_pm = adp(s_pm)
     injury_pm = {p["player_id"]: p.get("injury") or "" for p in (s_pm[1] if s_pm else [])}
+    # pool players on the PM board (added from the pool on that device, never priced) that ETR's PM file projects: the
+    # board ranks them in PM = ETR, so the record carries them for the replay to grade what the board built (2026-12-03)
+    pool_add = {}
+    if pm and parts.get("etr_pm"):
+        on_pm = set(pm.get("order") or [])
+        cand = {q["player_id"]: q for q in mirror.pool_at(slate["slate_id"], pm_at) if q["player_id"] in on_pm and q["player_id"] not in players}
+        hit = join_etr(plist + list(cand.values()), parts["etr_pm"]["entries"], name_map)
+        pool_add = {pid: q for pid, q in cand.items() if pid in hit and hit[pid].get("proj") is not None}
+        plist += list(pool_add.values())
+        injury_pm.update({pid: q.get("injury") or "" for pid, q in pool_add.items()})
     etr_pm = join_etr(plist, parts["etr_pm"]["entries"] if parts.get("etr_pm") else None, name_map)
     am_at = iso(am["at"]) if am else at_pt(day, MORNING_ADP_HOUR)
     sit_am, sit_pm = mirror.sit_at(am_at, day), mirror.sit_at(pm_at, day)
@@ -628,7 +645,8 @@ def build(mirror, gist, slate, name_map):
             rows[-1].update({"%s_%s" % (w, k): v for k, v in ladder(b, pid).items()})
         rows[-1].update({"adp_pm": r1(adp_pm.get(pid)), "injury_pm": injury_pm.get(pid, ""),
                          "etr_pm": r1(etr_pm[pid].get("proj")) if pid in etr_pm else "",
-                         "play_am": sit_am.get(key, ""), "play_pm": sit_pm.get(key, ""), "swap_rank": swap_rank.get(pid, "")})
+                         "play_am": sit_am.get(key, ""), "play_pm": sit_pm.get(key, ""), "swap_rank": swap_rank.get(pid, ""),
+                         "pool_add": 1 if pid in pool_add else ""})
     when = lambda x: {"at": x["at"], "from": x["source"], "ours": bool(x.get("ours")),
                       "tiers": (x.get("tiers") or {}).get("starts") if (x.get("tiers") or {}).get("on") else None} if x else None
     meta = {"lock": slate["lock"].isoformat(), "adp_am_at": s_am[0].isoformat() if s_am else None,
