@@ -1577,8 +1577,8 @@ function audit(name, L, o) {
              q: profileOf(kotb), ticket: !!kotb.ticket && JSON.stringify(kotb.payouts) === JSON.stringify([[1, 1, kotb.prizes]]),
              late: [late(50), late(300), late(1000)], du: profileOf(slate.contests.find(c => c.name === "CBB $5 Double Up" && c.size === 46)) };
   });
-  check("profiles: recognised by name (Pull Up Jumper flagship, And-One and Quarter Jukebox the main block, Dime Time the lab, qualifiers / satellites max ROI on a ticket table) and a late add by size (<100 qualifier, 100-800 flagship, 800+ main)",
-        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "lab" && pr0.q === "qualifier" && pr0.ticket &&
+  check("profiles: recognised by name (Pull Up Jumper flagship, And-One, Quarter Jukebox and Dime Time the main block (Dime Time was the lab to 2026-12-03), qualifiers / satellites max ROI on a ticket table) and a late add by size (<100 qualifier, 100-800 flagship, 800+ main)",
+        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "qualifier" && pr0.ticket &&
         JSON.stringify(pr0.late) === JSON.stringify(["qualifier", "flagship", "main"]) && pr0.du === "qualifier", JSON.stringify(pr0));
   const pr1 = await pg.evaluate(() => {
     renderProfiles();
@@ -1616,6 +1616,7 @@ function audit(name, L, o) {
     const set = (cid, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); i.value = String(v); };
     set("197791874", 4); set("197791875", 4); set("197873654", 3); set("197873655", 2);
     const g = Object.entries(ideaCounts(finalIdx())).sort((a, b) => a[1] - b[1]).map(x => x[0]).find(x => !/Variants of the top/.test(x));   // the smallest idea
+    const po = store(profKey()) || {}; po["197873654"] = "lab"; store(profKey(), po);      // Dime Time defaults to main since 2026-12-03: set to Lab by hand to test the lab path
     BANK.test = { [g]: true }; bankSaveState(); renderBank(); renderEntries(); QUAL_CHALK_N = 60;     // the qualifier's chalk batch: 60 here, for time
     return { keep, g, pf: JSON.stringify(PF), maxUse: $("maxUse").value, bankN: BANK.lineups.length };
   });
