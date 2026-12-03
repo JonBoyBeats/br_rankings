@@ -753,6 +753,11 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
     </div>
     <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
+    <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
+    <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center"><button type="button" id="etrPasteGo">Load pasted</button><button type="button" id="etrPasteCancel">Cancel</button></div>
+    </div>
     <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
     <button type="button" id="sfSet" title="Each scanned player's Min% / Max% from his Read times his field ownership (core 1.1, leverage 1.75, lean 1.0 x own; fade 0.6 x own, skip a flat 10%); hand entries are left alone">Set floors from scan</button>
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
@@ -782,6 +787,49 @@ function nbaDoc(d) {
     s.locked = Date.parse(s.start) <= Date.now();
   });
   return d;
+}
+/* NBA mode: ETR's DK file (DK_NBA_DFS_Projections.csv) is Proj and Own (analysis/nba/dk_classic/prereg.md). Kept in this
+   browser per draft group (dknba-etr:<group>; paid content, and this page is public), joined by DKSlateID (DraftKings'
+   player id on the slate), else DKName + Team. FPTS becomes the row's fp_dk, so Proj, the Questionable gate (none in NBA)
+   and the sim read it as they read ours in CBB; 0 FPTS is Out. ProjOwn (percent) is the field's ownership. */
+var NBA_Z = [-2.51, -2.17, -2.01, -1.88, -1.77, -1.7, -1.63, -1.57, -1.51, -1.47, -1.42, -1.37, -1.33, -1.29, -1.25, -1.21, -1.18, -1.14, -1.11, -1.08, -1.05, -1.02, -0.99, -0.96, -0.93, -0.9, -0.87, -0.85, -0.82, -0.79, -0.77, -0.74, -0.71, -0.68, -0.65, -0.63, -0.6, -0.57, -0.55, -0.52, -0.49, -0.47, -0.44, -0.41, -0.38, -0.35, -0.32, -0.3, -0.27, -0.24, -0.21, -0.19, -0.16, -0.13, -0.1, -0.07, -0.04, -0.0, 0.03, 0.06, 0.1, 0.13, 0.17, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.45, 0.49, 0.53, 0.58, 0.62, 0.67, 0.71, 0.76, 0.81, 0.86, 0.91, 0.97, 1.02, 1.09, 1.15, 1.22, 1.28, 1.35, 1.43, 1.52, 1.61, 1.71, 1.81, 1.92, 2.05, 2.21, 2.4, 2.64, 2.93, 3.34, 4.34];   // provisional: CBB's outcome shape (dk_cbb_field SIM_Z) until NBA's is fitted (prereg D)
+var ETR = null;
+function etrKey() { return "dknba-etr:" + slate.draft_group_id; }
+function etrRead(text) {
+  var t = DKSwap.parseCsv(text), c = {};
+  (t[0] || []).forEach(function (x, i) { c[String(x).trim()] = i; });
+  if (c.FPTS == null || c.ProjOwn == null || (c.DKSlateID == null && c.DKName == null)) return null;
+  var num = function (v) { v = parseFloat(String(v == null ? "" : v).replace(/[$,%\s]/g, "")); return isNaN(v) ? null : v; };
+  var cell = function (r, k) { return c[k] == null ? "" : String(r[c[k]] == null ? "" : r[c[k]]).trim(); };
+  return t.slice(1).filter(function (r) { return r.length > 1; }).map(function (r) {
+    return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")) };
+  });
+}
+function etrNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
+function etrIngest(text, name) {
+  var list = etrRead(text); if (!list) return "Not ETR's DK file: it needs FPTS, ProjOwn and DKSlateID (or DKName) columns.";
+  var ids = {}, nm = {}, by = {}, n = 0;
+  rows.forEach(function (r) { ids[r.id] = 1; nm[etrNorm(r.name) + "|" + r.team] = r.id; });
+  list.forEach(function (e) {
+    var id = ids[e.id] ? e.id : nm[etrNorm(e.name) + "|" + e.team];
+    if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0 }; n++; }
+  });
+  if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
+  try { localStorage.setItem(etrKey(), JSON.stringify({ at: new Date().toISOString(), name: name || "", rows: list.length, by: by })); } catch (x) { return "Couldn't keep it in this browser (storage full?)."; }
+  pick(true);
+  return "";
+}
+// on every slate load: the stored file onto the rows, and the slate's field (ownership; field lineups come with step C)
+function etrApply() {
+  try { ETR = JSON.parse(localStorage.getItem(etrKey()) || "null"); } catch (e) { ETR = null; }
+  var own = {};
+  rows.forEach(function (r) {
+    var e = ETR && ETR.by[r.id];
+    r.fp_dk = e ? e.fp : null;
+    if (e && e.fp === 0) r.status = r._status0 = "Out";
+    own[r.id] = e ? e.own : 0;
+  });
+  if (ETR) fieldDoc.slates[String(slate.draft_group_id)] = { own: own, etr: true }; else delete fieldDoc.slates[String(slate.draft_group_id)];
 }
 var SLOTS = DKSim.SLOTS;
 var doc = null, slate = null, rows = [], state = null, news = [], newsUnsourced = [], analyst = [], fieldDoc = null, gate = null, BP = null, wuDoc = null;
@@ -1280,6 +1328,8 @@ function vaField(F0) {
 function ownLine() {
   var el = $("ownLine"); if (!el) return;
   el.hidden = !slate; if (!slate) return;
+  if (!CBB_ONLY) { el.textContent = ETR ? "Proj and Own: ETR's DK file" + (ETR.name ? " (" + ETR.name + ")" : "") + ", loaded " + new Date(ETR.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ": " + Object.keys(ETR.by).length + " of " + rows.length + " players."
+    : "No ETR file for this slate yet: Proj and Own are empty until it is loaded (Load ETR file)."; return; }
   el.textContent = VAINFO.model === "VA" ? "Ownership: VA, ours adjusted with Gajewski's value" + (VAINFO.total ? " and the game total" : "") + " (" + VAINFO.gajewski + " players; coefficients " + String(VAINFO.fitted_at || "").slice(0, 10) + ")."
       + (VAINFO.no_line ? " " + VAINFO.no_line + " game" + (VAINFO.no_line > 1 ? "s have" : " has") + " no line: no game total term there." : "")
     : "Ownership: " + VAINFO.why + ", using ours.";
@@ -1463,6 +1513,7 @@ async function load() {
     var ff = await fetch(FIELD_FIT + "?t=" + Date.now(), { cache: "no-store" }), fd = ff.ok ? await ff.json() : null;
     $("fieldFit").textContent = fieldFitText(fd); $("fieldFit").hidden = !$("fieldFit").textContent;
   } catch (e) { $("fieldFit").hidden = true; }
+  if (!CBB_ONLY) fieldDoc = { z: NBA_Z, slates: {} };      // NBA: the field is built in this page from ETR's file (etrApply)
   var sel = $("slate"), keep = sel.value;
   sel.innerHTML = "";
   (doc.slates || []).forEach(function (s) {
@@ -1488,6 +1539,7 @@ function pick(keepMem) {
   if (!CBB_ONLY) { var nd = nbaDgs(); if (!nd[slate.draft_group_id]) { nd[slate.draft_group_id] = 1; try { localStorage.setItem("dknba:dgs", JSON.stringify(nd)); } catch (e) {} } }
   ticketTables(slate);
   rows = Object.keys(slate.players).map(function (id) { var r = Object.assign({ id: id }, slate.players[id]); r._status0 = r.status; return r; });
+  if (!CBB_ONLY) etrApply();
   state = Object.assign({ proj: {}, lock: {}, excl: {}, cap: {}, floor: {}, outs: {}, ins: {}, deepIn: {}, stars: {}, rules: [] }, store(key()) || {});
   state.scanSet = state.scanSet || { floor: {}, cap: {} }; state.scanSet.floor = state.scanSet.floor || {}; state.scanSet.cap = state.scanSet.cap || {};
   state.outs = state.outs || {}; state.stars = state.stars || {}; state.ins = state.ins || {}; state.deepIn = state.deepIn || {}; state.qplay = state.qplay || {};
@@ -4985,7 +5037,25 @@ $("slate").addEventListener("change", function (e) {       // a hand pick holds 
 });
 $("reload").addEventListener("click", load);
 $("sport").value = SPORT;
-if (!CBB_ONLY) document.title = "DK NBA";
+if (!CBB_ONLY) {
+  document.title = "DK NBA";
+  ["srcPick", "srcPasteBtn"].forEach(function (id) { $(id).hidden = true; }); $("etrBox").hidden = false;
+  var etrDone = function (m) { $("etrMsg").textContent = m || ""; };
+  $("etrFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f || !slate) return;
+    f.text().then(function (t) { e.target.value = ""; etrDone(etrIngest(t, f.name)); });
+  });
+  $("etrPasteBtn").addEventListener("click", function () { var b = $("etrPasteBox"); b.hidden = !b.hidden; if (!b.hidden) $("etrPasteText").focus(); });
+  $("etrPasteCancel").addEventListener("click", function () { $("etrPasteBox").hidden = true; $("etrPasteText").value = ""; });
+  $("etrPasteGo").addEventListener("click", function () {
+    if (!slate) return;
+    var t = $("etrPasteText").value;      // a sheet's paste is tab-separated: to CSV, cells quoted ("$11,100")
+    if (/\t/.test(t)) t = t.split(/\r?\n/).map(function (l) { return l.split("\t").map(function (v) { return /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+    var m = etrIngest(t, "pasted");
+    if (!m) { $("etrPasteBox").hidden = true; $("etrPasteText").value = ""; }
+    etrDone(m);
+  });
+}
 $("sport").addEventListener("change", function () {       // a sport is its own page load: the address carries it
   var u = new URL(location.href); if ($("sport").value === "nba") u.searchParams.set("sport", "nba"); else u.searchParams.delete("sport"); location.href = u.toString();
 });
