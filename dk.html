@@ -1245,7 +1245,7 @@ function vaField(F0) {
   if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return F0; }
   if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return F0; }
   var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou }; });
-  var own = DKBlend.ownVA(players, F0.own_raw, cf, gj), bands = null;
+  var own = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, cf, gj)), bands = null;   // no player over OWN_CAP (2026-12-03)
   // the game total term (2026-12-03): games without a line at lock get no term, flagged on the ownership line
   var total = !!(cf.b && "ou_c" in cf.b), noLine = total ? DKBlend.ouCentred(players).noLine : 0;
   if (F0.bands) { bands = {}; Object.keys(F0.bands).forEach(function (k) { bands[k] = Object.assign({}, F0.bands[k], { field: vaReweight(F0.bands[k].field || [], own) }); }); }
@@ -6081,7 +6081,8 @@ function apScratch() {        // a bank of its own for a replay: Draw & bank's d
 function apV2Rules(st) {     // a v2 step's draw settings: the page's, at the v2 noise, plus the step's pointed nights
   var o = drawRules(), pool = rows.filter(apV2In);
   o.nightS = AP2.nightS; o.projK = AP2.projK; o.projSigma = projSigmaFn(AP2.projK);
-  if (st.step === "bust") o.v2 = { type: "bust", ids: pool.slice().sort(function (a, b) { return (own(b) || 0) - (own(a) || 0); }).slice(0, AP2.bustN).map(function (r) { return r.id; }) };
+  // a player projected at 0 (e.g. the sources' in/out rule zeroed him) has no bottom tail to bust: not a target (2026-12-03)
+  if (st.step === "bust") o.v2 = { type: "bust", ids: pool.filter(function (r) { return proj(r) > 0; }).sort(function (a, b) { return (own(b) || 0) - (own(a) || 0); }).slice(0, AP2.bustN).map(function (r) { return r.id; }) };
   if (st.step === "shock") {
     var sh = pool.filter(function (r) { return (r.min || 0) >= PUNT_MIN && (r.min || 0) <= AP2.shockMax; }), mn = {};
     sh.forEach(function (r) { mn[r.id] = r.min; });

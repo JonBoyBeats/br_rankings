@@ -297,7 +297,29 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  // the ownership cap (2026-12-03 hotfix, the operator): VA's scale to 800 put a 3-game slate's chalk over 100%
+  // (Dalton 109%). No player above cap (85%: the most any player has been owned in our 116 real standings files,
+  // the tiny-field contests aside, is 80.7%); the excess goes to the others in proportion to their ownership, capping
+  // again where that pushes one over, so the slate still sums to its total when it can.
+  var OWN_CAP = 85;
+  function capOwn(own, cap) {
+    cap = cap == null ? OWN_CAP : cap;
+    var out = Object.assign({}, own), keys = Object.keys(out), total = 0, fixed = {};
+    keys.forEach(function (k) { total += out[k] || 0; });
+    for (var it = 0; it < keys.length; it++) {
+      var over = keys.filter(function (k) { return !fixed[k] && out[k] > cap; });
+      if (!over.length) break;
+      over.forEach(function (k) { out[k] = cap; fixed[k] = 1; });
+      var free = keys.filter(function (k) { return !fixed[k]; }), fs = 0, left = total - cap * Object.keys(fixed).length;
+      free.forEach(function (k) { fs += out[k] || 0; });
+      if (fs <= 0) break;
+      free.forEach(function (k) { out[k] = (out[k] || 0) * left / fs; });
+    }
+    keys.forEach(function (k) { out[k] = Math.round(Math.min(out[k], cap) * 100) / 100; });
+    return out;
+  }
+
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);

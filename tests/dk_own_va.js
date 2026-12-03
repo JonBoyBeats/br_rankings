@@ -27,6 +27,12 @@ fs.writeFileSync(gjf, ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tFPTs", "Milan M
 const pl = { a: { team: "X", salary: 8000, fp_dk: 40, dk_avg: 35, last5: [["d", 30, 50]] }, b: { team: "X", salary: 5000, fp_dk: 25 }, d: { team: "Y", salary: 3000, fp_dk: 9 } };
 const v = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, { a: 44 });
 check("ownVA: a = 40 - 30 - 2 + 4 + 8 x 5.5 = 56 before the scale; under FROM untouched", Math.abs(v.a - 56 * 800 / 89) < 0.01 && Math.abs(v.d - 5 * 800 / 89) < 0.01, JSON.stringify(v));
+// the ownership cap (2026-12-03 hotfix): nobody over OWN_CAP, the excess spread in proportion, the sum kept
+{ const o = { a: 109, b: 81, c: 76, d: 63, e: 63 }; for (let i = 0; i < 60; i++) o["p" + i] = 408 / 60;
+  const c = B.capOwn(o), sum = Object.values(c).reduce((t, x) => t + x, 0);
+  check("capOwn: max at OWN_CAP 85, sum still 800, order kept", B.OWN_CAP === 85 && Math.max(...Object.values(c)) <= 85 && Math.abs(sum - 800) < 0.5 && c.b > c.c && c.c > c.d && c.p0 > o.p0, JSON.stringify([c.a, c.b, c.c, c.p0, sum]));
+  const u = B.capOwn({ a: 50, b: 30 });
+  check("capOwn: nothing over the cap -> unchanged", u.a === 50 && u.b === 30, JSON.stringify(u)); }
 check("ownVA: sums to 800", Math.abs(Object.values(v).reduce((t, x) => t + x, 0) - 800) < 0.05);
 // the game total term (2026-12-03): G1 150, G2 140 (mean 145); a game with no line gets 0 and is counted
 const pt = { a: Object.assign({}, pl.a, { game: "G1", ou: 150 }), b: Object.assign({}, pl.b, { game: "G1", ou: "150" }), d: Object.assign({}, pl.d, { game: "H" }), e: { team: "Z", salary: 4000, fp_dk: 10, game: "G2", ou: 140 } };
