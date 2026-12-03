@@ -8,16 +8,16 @@
 | minutes | ROTATION minutes MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 3 of 7 | season 25 | 6.92 ± 0.27 (25) | 6.78 ± 0.54 (11) | 6.81 ± 0.48 (13)* | +0.14 ± 0.11 (11) | +0.13 ± 0.08 (13) |
 | per-minute | STARS points MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 3 of 7 | last 7 | 9.68 ± 0.95 (7) | 9.41 ± 0.98 (7) | 9.83 ± 0.94 (7) | +0.27 ± 0.18 (7) | -0.15 ± 0.26 (7) |
 | per-minute | STARS points MAE | proj-2026-11-30-blend-g5 (2026-11-30 from 157386) | settling 3 of 7 | season 25 | 9.65 ± 0.37 (25) | 9.68 ± 0.63 (11) | 9.84 ± 0.51 (13)* | +0.07 ± 0.17 (11) | -0.02 ± 0.15 (13) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 2 of 7 | last 7 | 13.19 ± 1.24 (7) (56%) | 12.67 ± 1.09 (7) (52%) | 12.78 ± 1.20 (7) (51%) | -0.04 ± 0.31 (7) | -0.26 ± 0.72 (7) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 2 of 7 | season 25 | 12.18 ± 0.57 (23) (50%) | 12.29 ± 0.80 (12) (48%) | 12.55 ± 0.79 (13) (51%)* | +0.04 ± 0.19 (12) | -0.31 ± 0.41 (13) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 2 of 7 | last 7 | 13.22 ± 1.23 (7) (56%) | 12.71 ± 1.07 (7) (52%) | 12.81 ± 1.19 (7) (51%) | -0.04 ± 0.30 (7) | -0.27 ± 0.72 (7) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-01-va (2026-12-01 from 157388) | settling 2 of 7 | season 25 | 12.19 ± 0.57 (23) (50%) | 12.31 ± 0.79 (12) (48%) | 12.57 ± 0.79 (13) (51%)* | +0.03 ± 0.19 (12) | -0.31 ± 0.41 (13) |
 | field | sim - real: cash line (top 10%) | field-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | +3.5 ± 5.7 (4) (+3.6 ± 5.1 (4)) | n/a | n/a | n/a | n/a |
 | field | sim - real: cash line (top 10%) | field-2026-11-28 (2026-11-28) | settling 5 of 7 | season 25 | +6.2 ± 4.7 (17) (+7.4 ± 4.6 (17)) | n/a | n/a | n/a | n/a |
-| pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | +5.1 ± 2.9 (5) | n/a | n/a | n/a | n/a |
+| pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | +5.2 ± 2.9 (5) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 5 of 7 | season 25 | +5.5 ± 1.4 (19) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | -20.74 ± 9.24 (4) (57 pct); -41 ± 21 (4) % of fees | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settling 5 of 7 | season 25 | +14.78 ± 14.15 (18) (59 pct); +28 ± 25 (18) % of fees | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | last 7 | +1.01 ± 38.96 (7) (+41%) | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | season 25 | -0.35 ± 21.74 (23) (+11%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | last 7 | -11.14 ± 36.10 (7) (+16%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | season 25 | -4.05 ± 21.35 (23) (+3%) | n/a | n/a | n/a | n/a |
 
 Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first 7 slates):
 
@@ -222,16 +222,16 @@ Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out
 
 Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).
 
-- last 7: ours -10.4 ± 9.8 (7), field +1.3 ± 5.4 (7), ours − field -11.8 ± 7.3 (7)
+- last 7: ours -10.4 ± 9.8 (7), field +1.4 ± 5.4 (7), ours − field -11.8 ± 7.3 (7)
 - season 19: ours -9.0 ± 4.5 (19), field +2.9 ± 4.0 (19), ours − field -11.9 ± 3.5 (19)
-- last night (2026-12-02_157583, 74 entries): ours +14.2, field +5.4
+- last night (2026-12-02_157583, 74 entries): ours +14.2, field +5.8
 
 
 ## Fill by contest type (proposal 1, from 2026-11-28)
 
 Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS.
 
-- flagship (PROVEN): -128.00 (1), ahead 0
+- flagship (PROVEN): -1138.00 (1), ahead 0
 - main (PROVISIONAL): -22.61 ± 21.12 (4), ahead 0; review on dollars at 10 graded main slates (now 4)
 - qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0 (the field at QUAL_CHALK 0.35, PREVIOUS under 0.8); PAUSED (operator, 2026-12-01): small-field contests not played, the 10-field review on hold (2 so far)
 - Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15):
@@ -246,7 +246,7 @@ Flagship and main contests fill by a random draw from the kept pool's top half b
 
 The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests.
 
-- live bank − Draw-the-9 replay: +11.34 ± 4.04 (5), ahead 5; PROVISIONAL, review at 10 builds (now 5); fallback all plain (k 0)
+- live bank − Draw-the-9 replay: +11.35 ± 4.04 (5), ahead 5; PROVISIONAL, review at 10 builds (now 5); fallback all plain (k 0)
 
 
 ## Autopilot step yield (shadow, from 2026-12-02)
@@ -286,7 +286,7 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 
 ## Contest selection vs the rules (operator, 2026-12-02)
 
-- Flagships: 18 nights; REVIEW at 30 flagship nights (now 18). Realized ROI -72% on $740 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.55 (58 entries) vs mains 0.45 (1006).
+- Flagships: 18 nights; REVIEW at 30 flagship nights (now 18). Realized ROI -69% on $890 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (68 entries) vs mains 0.45 (1006).
 - Qualifiers: PAUSED from 2026-12-01; 0 entered since ($0.00).
 
 The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit); 4 watch the flagship finish pct against mains. Nights from 2026-12-02 are checked; a flag is a qualifier entered, flagship entries over 4, or none. Fees $ by type; shares are of the night's fees.
@@ -309,7 +309,7 @@ The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to 
 | 2026-11-29 | 22.20 | 0.00 | 20.00 | 0 | 53% | 0% | 0% | 40% | before the rules |
 | 2026-11-30 | 35.45 | 0.00 | 53.00 | 0 | 40% | 23% | 28% | 30% | before the rules |
 | 2026-12-01 | 38.75 | 0.00 | 0.00 | 0 | 100% | 57% | 70% | 77% | before the rules |
-| 2026-12-02 | 30.00 | 20.00 | 0.00 | 4 | 60% | 44% | 54% | 46% | ok |
+| 2026-12-02 | 30.00 | 170.00 | 0.00 | 14 | 15% | 11% | 14% | 12% | flagship sized up (14 entries) |
 
 Projection pair backtest (analysis/cbb/dk/projection_pair_backtest_2026-11-28/ppb.py, ppb_trend.py): last run 2026-11-28 at 18 graded slates; next re-run due at 28 graded slates (now 25).
 
