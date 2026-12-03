@@ -1,0 +1,248 @@
+{
+"date": "2026-11-26",
+"draft_group": "157380",
+"saved_at": "2026-11-26T14:36:18.951Z",
+"made_at": "2026-12-03T23:54Z",
+"bank_n": 3919,
+"fill_prev": {
+"198229888": [
+3607,
+3888,
+3839,
+3663
+],
+"198230480": [
+3899
+]
+},
+"fill_shadow_bf": {
+"198229888": [
+3607,
+838,
+3745,
+3899
+],
+"198230480": [
+3919
+]
+},
+"ids": {
+"fill_prev": {
+"198229888": [
+[
+"45108541",
+"45108609",
+"45108613",
+"45108631",
+"45108636",
+"45108638",
+"45108640",
+"45108727"
+],
+[
+"45108520",
+"45108585",
+"45108603",
+"45108636",
+"45108638",
+"45108640",
+"45108715",
+"45108764"
+],
+[
+"45108541",
+"45108561",
+"45108585",
+"45108634",
+"45108638",
+"45108689",
+"45108715",
+"45108727"
+],
+[
+"45108541",
+"45108583",
+"45108603",
+"45108613",
+"45108621",
+"45108679",
+"45108689",
+"45108746"
+]
+],
+"198230480": [
+[
+"45108520",
+"45108585",
+"45108631",
+"45108636",
+"45108640",
+"45108648",
+"45108689",
+"45108764"
+]
+]
+},
+"fill_shadow_bf": {
+"198229888": [
+[
+"45108541",
+"45108609",
+"45108613",
+"45108631",
+"45108636",
+"45108638",
+"45108640",
+"45108727"
+],
+[
+"45108541",
+"45108589",
+"45108603",
+"45108631",
+"45108634",
+"45108638",
+"45108689",
+"45108727"
+],
+[
+"45108520",
+"45108541",
+"45108636",
+"45108638",
+"45108640",
+"45108679",
+"45108725",
+"45108792"
+],
+[
+"45108520",
+"45108585",
+"45108631",
+"45108636",
+"45108640",
+"45108648",
+"45108689",
+"45108764"
+]
+],
+"198230480": [
+[
+"45108517",
+"45108520",
+"45108621",
+"45108648",
+"45108689",
+"45108725",
+"45108727",
+"45108792"
+]
+]
+}
+},
+"profiles": {
+"198229888": "flagship",
+"198230480": "qualifier"
+},
+"contests": {
+"198229888": {
+"name": "CBB $3K Pull Up Jumper [$1K to 1st] (Early)",
+"size": 235,
+"fee": 15,
+"payouts": [
+[
+1,
+1,
+1000
+],
+[
+2,
+2,
+300
+],
+[
+3,
+3,
+200
+],
+[
+4,
+4,
+150
+],
+[
+5,
+5,
+125
+],
+[
+6,
+6,
+100
+],
+[
+7,
+7,
+80
+],
+[
+8,
+8,
+70
+],
+[
+9,
+9,
+60
+],
+[
+10,
+11,
+50
+],
+[
+12,
+14,
+40
+],
+[
+15,
+21,
+25
+],
+[
+22,
+47,
+20
+]
+],
+"max_per_user": 7,
+"profile": "flagship"
+},
+"198230480": {
+"name": "CBB Satellite to CBB 12-12 $222 Slam Jam Special (Early)",
+"size": 13,
+"fee": 20,
+"payouts": [
+[
+1,
+1,
+222
+]
+],
+"max_per_user": 2,
+"profile": "qualifier"
+}
+},
+"entries": {
+"198229888": 4,
+"198230480": 1
+},
+"msgs": {
+"fill_prev": "Largest core across the night's 5 entries: Arenas / Jacobsen / Davis in 1 (20%). Portfolios from the final 1319 on the slate's nights (#827962150), each lineup in at most 3 contests, the flagships first (together), then the main contests, then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] (Early) [Flagship (top-1% coverage)]: 4 of 4, top 1% 12.3%, P(1st) 4.1% (at 2 / 3 / 4: 2.2% / 3.2% / 4.1%), largest core Arenas / Jacobsen / Davis in 1 (25%) (expected back $112.69 on $60.00) (fresh nights, in-sim); CBB Satellite to CBB 12-12 $222 Slam Jam Special (Early) [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 108% vs the field's median 155%, P(1st) 11.6% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 200 lineups the pool lacked, the best alone $33.60 against the kept pool's best $33.08), largest core Falslev / Lewis / Freeman in 1 (100%) (expected back $30.93 on $20.00, one cashes in 14% of nights). Review any one below. Load the entries file to export them.",
+"fill_shadow_bf": "Largest core across the night's 5 entries: Arenas / Jacobsen / Davis in 1 (20%). Portfolios from the final 1319 on the slate's nights (#827962150), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] (Early) [Flagship (top-half random)]: 4 of 4, largest core Arenas / Jacobsen / Davis in 1 (25%) (expected back $119.10 on $60.00, one cashes in 72% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special (Early) [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 122% vs the field's median 129%, P(1st) 8.0% (fresh nights), 1 from the chalk batch and 0 from the kept pool (the batch: 200 lineups the pool lacked, the best alone $29.60 against the kept pool's best $27.38), largest core Juzenas / Falslev / Hill in 1 (100%) (expected back $22.64 on $20.00, one cashes in 10% of nights). Review any one below. Load the entries file to export them."
+},
+"blend": false,
+"sources": [],
+"page_errors": []
+}

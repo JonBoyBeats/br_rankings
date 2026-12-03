@@ -1,0 +1,213 @@
+{
+"date": "2026-11-27",
+"draft_group": "157547",
+"saved_at": "2026-11-27T23:01:10.031Z",
+"made_at": "2026-12-03T23:55Z",
+"bank_n": 3751,
+"fill_prev": {
+"198269753": [
+932,
+1045,
+2445
+],
+"198278517": [
+616
+]
+},
+"fill_shadow_bf": {
+"198269753": [
+2040,
+932,
+1045
+],
+"198278517": []
+},
+"ids": {
+"fill_prev": {
+"198269753": [
+[
+"45134134",
+"45134144",
+"45134158",
+"45134178",
+"45134211",
+"45134227",
+"45134269",
+"45134273"
+],
+[
+"45134134",
+"45134136",
+"45134144",
+"45134170",
+"45134211",
+"45134269",
+"45134299",
+"45134333"
+],
+[
+"45134114",
+"45134134",
+"45134192",
+"45134198",
+"45134211",
+"45134247",
+"45134269",
+"45134295"
+]
+],
+"198278517": [
+[
+"45134114",
+"45134136",
+"45134144",
+"45134198",
+"45134253",
+"45134273",
+"45134295",
+"45134333"
+]
+]
+},
+"fill_shadow_bf": {
+"198269753": [
+[
+"45134134",
+"45134136",
+"45134144",
+"45134178",
+"45134211",
+"45134269",
+"45134285",
+"45134299"
+],
+[
+"45134134",
+"45134144",
+"45134158",
+"45134178",
+"45134211",
+"45134227",
+"45134269",
+"45134273"
+],
+[
+"45134134",
+"45134136",
+"45134144",
+"45134170",
+"45134211",
+"45134269",
+"45134299",
+"45134333"
+]
+],
+"198278517": []
+}
+},
+"profiles": {
+"198269753": "flagship",
+"198278517": "qualifier"
+},
+"contests": {
+"198269753": {
+"name": "CBB $3K Pull Up Jumper [$1K to 1st]",
+"size": 235,
+"fee": 15,
+"payouts": [
+[
+1,
+1,
+1000
+],
+[
+2,
+2,
+300
+],
+[
+3,
+3,
+200
+],
+[
+4,
+4,
+150
+],
+[
+5,
+5,
+125
+],
+[
+6,
+6,
+100
+],
+[
+7,
+7,
+80
+],
+[
+8,
+8,
+70
+],
+[
+9,
+9,
+60
+],
+[
+10,
+11,
+50
+],
+[
+12,
+14,
+40
+],
+[
+15,
+21,
+25
+],
+[
+22,
+47,
+20
+]
+],
+"max_per_user": 7,
+"profile": "flagship"
+},
+"198278517": {
+"name": "CBB Satellite to CBB 12-12 $222 Slam Jam Special",
+"size": 13,
+"fee": 20,
+"payouts": [
+[
+1,
+1,
+222
+]
+],
+"max_per_user": 2,
+"profile": "qualifier"
+}
+},
+"entries": {
+"198269753": 4,
+"198278517": 1
+},
+"msgs": {
+"fill_prev": "Largest core across the night's 4 entries: Henderson / Diallo / Lewis in 1 (25%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first (together), then the main contests, then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-1% coverage)]: 3 of 4, top 1% 16.1%, P(1st) 5.5% (at 2 / 3 / 4: 4.2% / 5.5% / 6.9%), largest core Henderson / Diallo / Lewis in 1 (33%) (expected back $139.77 on $45.00) (fresh nights, in-sim); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 90% vs the field's median 178%, P(1st) 15.0% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 184 lineups the pool lacked, the best alone $67.04 against the kept pool's best $64.08), largest core Johnson / Hubbard / Diallo in 1 (100%) (expected back $33.37 on $20.00, one cashes in 15% of nights). Review any one below. Load the entries file to export them.",
+"fill_shadow_bf": "Largest core across the night's 3 entries: Henderson / Hubbard / Diallo in 2 (67%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 3 of 4, short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it, largest core Henderson / Hubbard / Diallo in 2 (67%) (expected back $159.96 on $45.00, one cashes in 77% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 0 of 1, own sum  vs the field's median 153%, P(1st) 0.0% (fresh nights), 0 from the chalk batch and 0 from the kept pool (the batch: 185 lineups the pool lacked, the best alone $53.80 against the kept pool's best $51.58), short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it (expected back $0.00 on $0.00, one cashes in 0% of nights). Review any one below. Load the entries file to export them."
+},
+"blend": false,
+"sources": [],
+"page_errors": []
+}
