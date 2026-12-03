@@ -79,12 +79,30 @@ try:
     S.blend_loaded = lambda: {}
     out = C.sections(today="2026-12-03", doc={}, recs={}, evals=[])
     ok_disc = all(len(s["tests"]) <= 3 and all(t["decision"]["action"] for t in s["tests"]) for s in out["sections"])
-    check("sections: three sections, at most 3 open tests each, every test names its decision",
-          [s["id"] for s in out["sections"]] == ["projections", "ownership", "field"] and ok_disc and out["current_era"] == "Era 3")
+    check("sections: four sections (Bank from 2026-12-03), at most 3 open tests each, every test names its decision",
+          [s["id"] for s in out["sections"]] == ["projections", "ownership", "field", "bank"] and ok_disc and out["current_era"] == "Era 3")
     check("sections: every card has a trend sentence and only known stages",
           all(c["trend"] and c.get("stage") in (None, "BACKTEST", "FORWARD TEST", "ADOPTED") for s in out["sections"] for c in s["tests"] + s["scoreboards"]))
 except Exception as e:
     check("sections build on empty inputs", False, repr(e))
+
+# the Bank card (2026-12-03): coverage lift per slate, and Autopilot v2's forward marks against the pre-v2 mean
+_sl = [{"date": "2026-12-01", "slate": "2026-12-01_1", "lift6": 4.0, "lift7": 1.0}, {"date": "2026-12-02", "slate": "2026-12-02_2", "lift6": 8.0, "lift7": 0.0},
+       {"date": "2026-12-03", "slate": "2026-12-03_3", "lift6": 9.0, "lift7": 2.0}, {"date": "2026-12-04", "slate": "2026-12-04_4", "lift6": 3.0, "lift7": 2.0}]
+_ap = C.finish(C.ap2_card(_sl, today="2026-12-05"), today="2026-12-05")
+check("bank: v2 marks only from 2026-12-03, against the pre-v2 mean (+6.0): ahead then behind",
+      [m["m"] for m in _ap["marks"]] == ["+", "-"] and _ap["forward"] == {"k": 2, "ahead": 1, "of": 10} and _ap["stage"] == "ADOPTED" and "+6.0 over 2 slates" in _ap["mark_rule"], _ap)
+_bd = C.finish(C.bank_cover_board(_sl, today="2026-12-05"), today="2026-12-05")
+check("bank: coverage scoreboard marks against the season median", [m["m"] for m in _bd["marks"]] == ["-", "+", "+", "-"] and "+1.2 mean over 4 slates" in _bd["details"][1][1], _bd["marks"])
+import dk_eval as E  # noqa: E402
+_br = E.bank_cover_rows({"7": {"day": "2026-12-03", "draft_group": 7, "pool": [["1", "2", "3", "4", "5", "6", "7", "8"]]}},
+                        [{"draft_group": "7", "contest_id": "c", "contest_type": "main", "rank": str(i + 1),
+                          "lineup": " ".join(["1", "2", "3", "4", "5", "6", "x%d" % i, "y%d" % i] if i < 100 else ["z%d" % j for j in range(8)])} for i in range(250)])
+check("bank_cover_rows: top 100 all within 2 (6/8), none within 1; the random sample in between; under 200 entries skipped",
+      len(_br) == 1 and _br[0]["top_6"] == 100.0 and _br[0]["top_7"] == 0.0 and 0 < _br[0]["rand_6"] < 100 and
+      E.bank_cover_slates(_br)[0]["lift6"] == round(100.0 - _br[0]["rand_6"], 1), _br)
+check("bank_cover_rows: a contest under 200 entries is skipped", E.bank_cover_rows({"7": {"day": "d", "draft_group": 7, "pool": [["1"]]}},
+      [{"draft_group": "7", "contest_id": "c", "contest_type": "main", "rank": "1", "lineup": "1 2"}]) == [])
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

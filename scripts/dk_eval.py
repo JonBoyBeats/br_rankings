@@ -1856,13 +1856,17 @@ def cutcheck(a):
 
 
 def ap_kind(tag):
-    """An autopilot tag's step kind: 'AP game:VT@RICH stack' -> 'game stack', 'AP slate greens 4' -> 'slate greens 4'."""
+    """An autopilot tag's step kind: 'AP game:VT@RICH stack' -> 'game stack', 'AP slate greens 4' -> 'slate greens 4';
+    Autopilot v2 (2026-12-03): 'AP2 base' / 'AP2 bust' / 'AP2 shock' -> 'v2 base' / 'v2 bust' / 'v2 shock'."""
+    if tag.startswith("AP2 "):
+        return "v2 " + tag[4:]
     t = tag[3:]
     return "game " + t.rsplit(" ", 1)[1] if t.startswith("game:") else t
 
 
 def ap_yield_rows(builds=None, evals=None):
-    """Per saved build (the latest per draft group) and autopilot step (tags starting 'AP '): the lineups the step drew
+    """Per saved build (the latest per draft group) and autopilot step (tags starting 'AP ', and v2's 'AP2 ' base / bust /
+    shock from 2026-12-03): the lineups the step drew
     (its tag on them), those it banked first, its repeats of lineups already banked, kept by the cut, entered; and those
     lineups' mean real finish percentile and top-1% rate over the slate's graded LAB_MIN_ENTRIES+ contests (the
     finish: 100 x (entries - (place - 1)) / entries, as the bank line reads it). Builds without real points are skipped."""
@@ -1877,7 +1881,7 @@ def ap_yield_rows(builds=None, evals=None):
     out = []
     for g, b in sorted(builds.items(), key=lambda kv: kv[1].get("day") or ""):
         tags = b.get("tags") or []
-        steps = sorted({t for ts in tags for t in ts if t.startswith("AP ")})
+        steps = sorted({t for ts in tags for t in ts if t.startswith(("AP ", "AP2 "))})
         if not steps:
             continue
         rec = read(os.path.join(DK, "%s_%s.csv" % (b["day"], g)))
@@ -1908,6 +1912,83 @@ def ap_yield_rows(builds=None, evals=None):
                         "finish_pct": round(S.mean(S.mean(c) for c in pcs), 2) if pcs and ks else "",
                         "top1": round(sum(1 for x in flat if x >= 99) / len(flat), 4) if flat else ""})
     return out
+
+
+# The bank's top-100 coverage (2026-12-03; the Bank card, scripts/dk_cards.py): battle-royale-research bank_b1's measure,
+# nightly. Per graded build (the latest per draft group) and contest of BANK_COVER_MIN+ field lineups (field_lineups.csv,
+# names the night record couldn't place left out): the share of the real top 100 that our bank holds or comes within 1 / 2
+# players of (7/8, 6/8 overlap with the nearest bank lineup), against a same-size random sample of that contest's field
+# (seeded per contest). Lift = top 100 minus random; the slate is the unit (contests pooled, as B1).
+BANK_COVER = os.path.join(DK, "bank_cover.csv")
+BANK_COVER_COLS = ["date", "draft_group", "contest_id", "contest_type", "entries", "n", "top_exact", "top_7", "top_6", "rand_exact", "rand_7", "rand_6"]
+BANK_COVER_MIN = 200
+FIELD_LINEUPS = os.path.join(DK, "field_lineups.csv")
+
+
+def bank_cover_rows(builds=None, field_rows=None):
+    if builds is None:
+        builds = {}
+        for f in sorted(glob.glob(os.path.join(BUILDS, "dk_bank_*.json"))):
+            b = json.load(open(f))
+            g = str(b.get("draft_group"))
+            if g not in builds or (b.get("saved_at") or "") >= (builds[g].get("saved_at") or ""):
+                builds[g] = b
+    if field_rows is None:
+        field_rows = read(FIELD_LINEUPS) if os.path.exists(FIELD_LINEUPS) else []
+    by = defaultdict(lambda: defaultdict(list))
+    for r in field_rows:
+        L = (r.get("lineup") or "").split()
+        if L and "?" not in L:
+            by[str(r["draft_group"])][r["contest_id"]].append((int(r["rank"]), L, r.get("contest_type") or ""))
+    out = []
+    for g, b in sorted(builds.items(), key=lambda kv: kv[1].get("day") or ""):
+        if g not in by or not b.get("pool"):
+            continue
+        bank = [set(L) for L in b["pool"]]
+        inv = defaultdict(list)
+        for j, L in enumerate(bank):
+            for x in L:
+                inv[x].append(j)
+
+        def near(L):
+            c = Counter(j for x in L for j in inv.get(x, ()))
+            return max(c.values()) if c else 0
+        for cid, lst in sorted(by[g].items()):
+            if len(lst) < BANK_COVER_MIN:
+                continue
+            lst.sort(key=lambda t: t[0])
+            top, rnd = lst[:100], random.Random("%s:%s" % (g, cid)).sample(lst, min(100, len(lst)))
+            nt, nr = [near(L) for _, L, _ in top], [near(L) for _, L, _ in rnd]
+            f = lambda xs, k: round(100.0 * sum(1 for v in xs if v >= k) / len(xs), 1)
+            out.append({"date": b["day"], "draft_group": g, "contest_id": cid, "contest_type": lst[0][2], "entries": len(lst), "n": len(top),
+                        "top_exact": f(nt, 8), "top_7": f(nt, 7), "top_6": f(nt, 6), "rand_exact": f(nr, 8), "rand_7": f(nr, 7), "rand_6": f(nr, 6)})
+    return out
+
+
+def bank_cover_slates(rows):
+    """[{date, slate, lift6, lift7, top6, rand6, contests}] per slate, contests pooled by lineups (each contest's n)."""
+    per = defaultdict(list)
+    for r in rows:
+        per[(r["date"], str(r["draft_group"]))].append(r)
+    out = []
+    for (d, g), rs in sorted(per.items()):
+        w = sum(float(r["n"]) for r in rs)
+        m = lambda k: sum(float(r[k]) * float(r["n"]) for r in rs) / w
+        out.append({"date": d, "slate": "%s_%s" % (d, g), "contests": len(rs), "top6": round(m("top_6"), 1), "rand6": round(m("rand_6"), 1),
+                    "lift6": round(m("top_6") - m("rand_6"), 1), "lift7": round(m("top_7") - m("rand_7"), 1)})
+    return out
+
+
+def bankcover(a=None):
+    """The bank's top-100 coverage (2026-12-03): analysis/cbb/dk/bank_cover.csv, rebuilt whole each run; the Bank card reads it."""
+    rows = bank_cover_rows()
+    with open(BANK_COVER, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=BANK_COVER_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    sl = bank_cover_slates(rows)
+    print("  bank_cover.csv: %d contests, %d slates; top-100 within 2 minus random: %s" % (
+        len(rows), len(sl), "%+.1f mean" % S.mean(x["lift6"] for x in sl) if sl else "n/a"))
 
 
 def ap_picks_rows(builds=None):
@@ -3957,6 +4038,7 @@ def main():
     t.add_argument("--mirror", required=True)
     sub.add_parser("cutcheck")
     sub.add_parser("apyield")
+    sub.add_parser("bankcover")
     wc = sub.add_parser("wucap")
     wc.add_argument("--mirror", required=True)
     vp = sub.add_parser("vapd")
@@ -4010,7 +4092,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

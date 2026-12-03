@@ -204,15 +204,15 @@ The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the ni
 The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 1).
 
 - best-players sizing (ap_picks.csv; the shown proposal is the one he edits, so agreement leans to it): v2 thin 3 / normal 5 / deep 6 no build yet; PREVIOUS mean size 6.3, final = proposal on 9 of 9 games
-- base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.7 (1) · top-1% 0.5%
-- game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.6 (1) · top-1% 1.1%
-- game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.7 (1) · top-1% 1.1%
-- slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.6 (1) · top-1% 1.5%
-- slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.4 (1) · top-1% 1.7%
-- slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 59.0 (1) · top-1% 1.3%
-- slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.4 (1) · top-1% 0.7%
-- slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.4 (1) · top-1% 0.9%
-- slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.5 (1) · top-1% 0.3%
+- base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.3 (1) · top-1% 0.5%
+- game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.3 (1) · top-1% 1.1%
+- game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.3 (1) · top-1% 1.1%
+- slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.2 (1) · top-1% 1.6%
+- slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.1 (1) · top-1% 1.7%
+- slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 58.6 (1) · top-1% 1.3%
+- slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.0 (1) · top-1% 0.7%
+- slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.0 (1) · top-1% 0.9%
+- slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.1 (1) · top-1% 0.3%
 
 
 ## Green-core shadow (mains)

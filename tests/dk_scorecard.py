@@ -245,6 +245,22 @@ check("ap yield: finish pct over the graded contests and the top-1% rate", _base
 _al = SC.autopilot_lines([dict(r, finish_pct=str(r["finish_pct"]), top1=str(r["top1"])) for r in _y.values()])
 check("ap yield: scorecard section, per kind, review at 10 nights", _al[0].startswith("## Autopilot step yield") and "Review the step sizes at 10 nights (now 1)" in _al[2] and
       any(l.startswith("- base: 1 night · drew 2 · banked 2 · dups 0 · kept 2 · entered 1 · finish pct 75.0 (1) · top-1% 50.0%") for l in _al), _al)
+# Autopilot v2's tags (2026-12-03): AP2 base / bust / shock graded per tag, listed before the previous Autopilot's kinds
+_keep = (E.DK, E.STANDINGS, E.standings, E.night_points)
+E.DK, E.STANDINGS = _td, _td
+E.standings = lambda path: ([{"points": 300.0}] * 100 + [{"points": 0.0}] * 100, None)
+E.night_points = lambda rec, players: {r["dk_id"]: float(r["actual_dk"]) for r in rec}
+_b2 = dict(_b, tags=[["AP2 base"], ["AP2 bust"], ["AP2 shock"], ["AP2 base"]], final=[0, 1, 2, 3], portfolios={"c1": [0]})
+try:
+    _y2 = {r["step"]: r for r in E.ap_yield_rows({"9001": _b2}, _ev)}
+finally:
+    E.DK, E.STANDINGS, E.standings, E.night_points = _keep
+check("ap yield v2: one row per AP2 tag, kinds v2 base / bust / shock", set(_y2) == {"AP2 base", "AP2 bust", "AP2 shock"} and
+      (_y2["AP2 base"]["kind"], _y2["AP2 bust"]["kind"], _y2["AP2 shock"]["kind"]) == ("v2 base", "v2 bust", "v2 shock") and
+      (_y2["AP2 base"]["drawn"], _y2["AP2 base"]["entered"], _y2["AP2 base"]["finish_pct"]) == (2, 1, 75.0), _y2)
+_al2 = SC.autopilot_lines([dict(r, finish_pct=str(r["finish_pct"]), top1=str(r["top1"])) for r in list(_y.values()) + list(_y2.values())])
+_kinds = [l.split(":")[0] for l in _al2 if l.startswith("- ") and " night" in l]
+check("ap yield v2: the scorecard lists v2 base, bust, shock first", _kinds[:3] == ["- v2 base", "- v2 bust", "- v2 shock"], _kinds)
 check("ap yield: no rows reads as none yet", SC.autopilot_lines([])[-2] == "- no graded autopilot build yet")
 
 # the write-up cap's shadow (2026-12-03): dk_eval wu_group / wucap_slate on a made-up slate, its scorecard section

@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-03T16:14:16+00:00",
+  "generated": "2026-12-03T23:07:47+00:00",
   "through": "2026-12-02",
   "nights": 17,
   "note": "25 graded slates (2026-11-16_156660 to 2026-12-02_157583). Totals and rates only; small-field contests paused from 2026-12-01."
@@ -1549,7 +1549,7 @@
   },
   {
    "title": "Autopilot step yield (shadow, from 2026-12-02)",
-   "note": "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 1). - best-players sizing (ap_picks.csv; the shown proposal is the one he edits, so agreement leans to it): v2 thin 3 / normal 5 / deep 6 no build yet; PREVIOUS mean size 6.3, final = proposal on 9 of 9 games - base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.7 (1) · top-1% 0.5% - game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.6 (1) · top-1% 1.1% - game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.7 (1) · top-1% 1.1% - slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.6 (1) · top-1% 1.5% - slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.4 (1) · top-1% 1.7% - slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 59.0 (1) · top-1% 1.3% - slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.4 (1) · top-1% 0.7% - slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.4 (1) · top-1% 0.9% - slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.5 (1) · top-1% 0.3%"
+   "note": "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 1). - best-players sizing (ap_picks.csv; the shown proposal is the one he edits, so agreement leans to it): v2 thin 3 / normal 5 / deep 6 no build yet; PREVIOUS mean size 6.3, final = proposal on 9 of 9 games - base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.3 (1) · top-1% 0.5% - game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.3 (1) · top-1% 1.1% - game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.3 (1) · top-1% 1.1% - slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.2 (1) · top-1% 1.6% - slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.1 (1) · top-1% 1.7% - slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 58.6 (1) · top-1% 1.3% - slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.0 (1) · top-1% 0.7% - slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.0 (1) · top-1% 0.9% - slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.1 (1) · top-1% 0.3%"
   },
   {
    "title": "Green-core shadow (mains)",
@@ -2642,15 +2642,15 @@
      "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 1).",
      "",
      "- best-players sizing (ap_picks.csv; the shown proposal is the one he edits, so agreement leans to it): v2 thin 3 / normal 5 / deep 6 no build yet; PREVIOUS mean size 6.3, final = proposal on 9 of 9 games",
-     "- base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.7 (1) · top-1% 0.5%",
-     "- game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.6 (1) · top-1% 1.1%",
-     "- game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.7 (1) · top-1% 1.1%",
-     "- slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.6 (1) · top-1% 1.5%",
-     "- slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.4 (1) · top-1% 1.7%",
-     "- slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 59.0 (1) · top-1% 1.3%",
-     "- slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.4 (1) · top-1% 0.7%",
-     "- slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.4 (1) · top-1% 0.9%",
-     "- slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.5 (1) · top-1% 0.3%",
+     "- base: 1 night · drew 600 · banked 600 · dups 0 · kept 146 · entered 7 · finish pct 43.3 (1) · top-1% 0.5%",
+     "- game stack: 1 night · drew 2700 · banked 2700 · dups 0 · kept 614 · entered 13 · finish pct 46.3 (1) · top-1% 1.1%",
+     "- game greens: 1 night · drew 2100 · banked 2100 · dups 0 · kept 414 · entered 11 · finish pct 46.3 (1) · top-1% 1.1%",
+     "- slate greens 3: 1 night · drew 300 · banked 300 · dups 0 · kept 89 · entered 2 · finish pct 50.2 (1) · top-1% 1.6%",
+     "- slate greens 4: 1 night · drew 300 · banked 300 · dups 0 · kept 91 · entered 2 · finish pct 54.1 (1) · top-1% 1.7%",
+     "- slate greens 5: 1 night · drew 300 · banked 300 · dups 0 · kept 97 · entered 2 · finish pct 58.6 (1) · top-1% 1.3%",
+     "- slate blues 3: 1 night · drew 300 · banked 300 · dups 0 · kept 28 · entered 2 · finish pct 47.0 (1) · top-1% 0.7%",
+     "- slate blues 4: 1 night · drew 300 · banked 300 · dups 0 · kept 16 · entered 0 · finish pct 43.0 (1) · top-1% 0.9%",
+     "- slate blues 5: 1 night · drew 300 · banked 300 · dups 0 · kept 5 · entered 0 · finish pct 47.1 (1) · top-1% 0.3%",
      ""
     ],
     "headline": "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 1).",
@@ -5829,6 +5829,263 @@
     ],
     "to_build": [
      "One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md)."
+    ]
+   },
+   {
+    "id": "bank",
+    "title": "Bank",
+    "scoreboards": [
+     {
+      "id": "bank-cover",
+      "kind": "scoreboard",
+      "title": "Top-100 coverage lift: bank vs the field",
+      "read": "Era 3: no graded nights yet",
+      "era_line": "Prior era: Era 2 +13.5 ± 4.7 over 5 nights (higher is better)",
+      "marks": [
+       {
+        "date": "2026-11-16",
+        "slate": "2026-11-16_156660",
+        "v": 19.8,
+        "m": "+",
+        "g": 13.4,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-17",
+        "slate": "2026-11-17_156663",
+        "v": -3.0,
+        "m": "-",
+        "g": -9.4,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-18",
+        "slate": "2026-11-18_157033",
+        "v": 13.8,
+        "m": "+",
+        "g": 7.4,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157138",
+        "v": 3.3,
+        "m": "-",
+        "g": -3.1000000000000005,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157139",
+        "v": 2.5,
+        "m": "-",
+        "g": -3.9000000000000004,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157013",
+        "v": 2.2,
+        "m": "-",
+        "g": -4.2,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157015",
+        "v": 5.8,
+        "m": "-",
+        "g": -0.6000000000000005,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-23",
+        "slate": "2026-11-23_157021",
+        "v": 3.7,
+        "m": "-",
+        "g": -2.7,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157024",
+        "v": 0.2,
+        "m": "-",
+        "g": -6.2,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157026",
+        "v": 12.8,
+        "m": "+",
+        "g": 6.4,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157293",
+        "v": 13.0,
+        "m": "+",
+        "g": 6.6,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157295",
+        "v": -17.8,
+        "m": "-",
+        "g": -24.200000000000003,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157380",
+        "v": 7.0,
+        "m": "+",
+        "g": 0.5999999999999996,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157382",
+        "v": 21.0,
+        "m": "+",
+        "g": 14.6,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-27",
+        "slate": "2026-11-27_157547",
+        "v": 10.0,
+        "m": "+",
+        "g": 3.5999999999999996,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "v": 2.7,
+        "m": "-",
+        "g": -3.7,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "v": 12.0,
+        "m": "+",
+        "g": 5.6,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "v": 25.0,
+        "m": "+",
+        "g": 18.6,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-01",
+        "slate": "2026-12-01_157388",
+        "v": 4.2,
+        "m": "-",
+        "g": -2.2,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "v": 23.4,
+        "m": "+",
+        "g": 17.0,
+        "era": "Era 2",
+        "mark": "▲"
+       }
+      ],
+      "mark_rule": "▲ that slate's lift above the season median, ▼ below.",
+      "details": [
+       [
+        "Lift",
+        "share of each 200+ contest's real top 100 that the bank holds or comes within 2 players of (6/8), minus a same-size random sample of that contest's field; contests pooled per slate"
+       ],
+       [
+        "Within 1",
+        "+3.1 mean over 20 slates"
+       ],
+       [
+        "Source",
+        "bank_cover.csv (dk_eval.py bankcover, nightly); battle-royale-research bank_b1_2026-12-03 is the same measure"
+       ]
+      ],
+      "tag": null,
+      "trend": "▲ on 10 of 20 nights, 3 of the last 5.",
+      "era": "Era 3"
+     }
+    ],
+    "tests": [
+     {
+      "id": "bank-ap2",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "Autopilot v2: base + chalk busts + minutes shocks",
+      "since": "2026-12-03",
+      "marks": [],
+      "backtest": {
+       "n": 19,
+       "tag": "PROVEN",
+       "ref": "battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md)",
+       "result": "19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL."
+      },
+      "decision": {
+       "at": 10,
+       "action": "Monitoring. At 10 v2 slates: keep v2 unless its top-100 lift (within 2) is behind the pre-v2 mean on most of them; then revert to Autopilot (previous), still selectable on the page."
+      },
+      "mark_rule": "▲ the v2 slate's top-100 coverage lift (within 2) above the pre-v2 slates' mean (+8.1 over 20 slates), ▼ below.",
+      "details": [
+       [
+        "Version",
+        "bank-2026-12-03-apv2: clean pool, noise 0.20 / 0.5; 3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+"
+       ],
+       [
+        "PREVIOUS",
+        "Autopilot (previous): scan + floors, base, per-game stacks / greens, slate greens / blues"
+       ],
+       [
+        "Per tag",
+        "AP2 base / bust / shock graded nightly in the scorecard's Autopilot step yield (ap_yield.csv)"
+       ]
+      ],
+      "forward": {
+       "k": 0,
+       "ahead": 0,
+       "of": 10
+      },
+      "tag": null,
+      "read": "Forward: no graded nights yet.",
+      "trend": "Backtested strong on 19 nights; no forward nights yet.",
+      "era": "Era 3"
+     }
     ]
    }
   ]

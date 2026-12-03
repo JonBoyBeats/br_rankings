@@ -95,6 +95,8 @@ jobs:
           python3 scripts/dk_eval.py cutcheck || true
           # the Bank autopilot's per-step yield (shadow): banked, dups, kept, entered, finish pct, top-1% (ap_yield.csv)
           python3 scripts/dk_eval.py apyield || true
+          # the bank's top-100 coverage: the real top 100 within 2 players of the bank vs a random field sample (bank_cover.csv; the Bank card)
+          python3 scripts/dk_eval.py bankcover || true
           # the write-up cap (shadow): the 8-20 minute band, capped (the pool rule fires) vs kept: exposure, 25+ rate, top-1% (wucap_eval.csv)
           python3 scripts/dk_eval.py wucap --mirror ../br-adp-mirror || true
           # the flagship P+D re-gate: flagship P+D vs the redraw on the real flagship lineups, read at 5 slates (vapd_eval.csv)

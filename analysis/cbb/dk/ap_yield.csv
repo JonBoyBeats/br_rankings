@@ -1,24 +1,24 @@
 date,draft_group,step,kind,drawn,banked,dups,kept,entered,contests,finish_pct,top1
-2026-12-02,157583,AP base,base,600,600,0,146,7,5,43.7,0.005
-2026-12-02,157583,AP game:BAMA@MIA greens,game greens,300,300,0,64,0,5,55.61,0.0287
-2026-12-02,157583,AP game:BAMA@MIA stack,game stack,300,300,0,65,0,5,57.33,0.0033
-2026-12-02,157583,AP game:CAL@UTAH stack,game stack,300,300,0,48,1,5,43.26,0.014
-2026-12-02,157583,AP game:GRACA@OKST greens,game greens,300,300,0,112,3,5,48.81,0.0133
-2026-12-02,157583,AP game:GRACA@OKST stack,game stack,300,300,0,151,7,5,50.47,0.0327
-2026-12-02,157583,AP game:MINN@MSU stack,game stack,300,300,0,5,0,5,42.58,0.0033
-2026-12-02,157583,AP game:OSU@NEB greens,game greens,300,300,0,87,4,5,48.93,0.01
-2026-12-02,157583,AP game:OSU@NEB stack,game stack,300,300,0,64,1,5,47.23,0.0187
-2026-12-02,157583,AP game:STAN@TA&M greens,game greens,300,300,0,17,0,5,40.66,0.012
-2026-12-02,157583,AP game:STAN@TA&M stack,game stack,300,300,0,23,0,5,44.77,0.0067
-2026-12-02,157583,AP game:UK@UVA greens,game greens,300,300,0,77,3,5,34.23,0.0033
-2026-12-02,157583,AP game:UK@UVA stack,game stack,300,300,0,78,1,5,50.26,0.0133
-2026-12-02,157583,AP game:UW@USC greens,game greens,300,300,0,36,0,5,58.42,0.0067
-2026-12-02,157583,AP game:UW@USC stack,game stack,300,300,0,92,0,5,47.85,0.0033
-2026-12-02,157583,AP game:VAND@ND greens,game greens,300,300,0,21,1,5,39.99,0.0033
-2026-12-02,157583,AP game:VAND@ND stack,game stack,300,300,0,88,3,5,36.09,0.0
-2026-12-02,157583,AP slate blues 3,slate blues 3,300,300,0,28,2,5,47.39,0.0067
-2026-12-02,157583,AP slate blues 4,slate blues 4,300,300,0,16,0,5,43.36,0.0087
-2026-12-02,157583,AP slate blues 5,slate blues 5,300,300,0,5,0,5,47.5,0.0033
-2026-12-02,157583,AP slate greens 3,slate greens 3,300,300,0,89,2,5,50.57,0.0153
-2026-12-02,157583,AP slate greens 4,slate greens 4,300,300,0,91,2,5,54.42,0.0167
-2026-12-02,157583,AP slate greens 5,slate greens 5,300,300,0,97,2,5,58.98,0.0133
+2026-12-02,157583,AP base,base,600,600,0,146,7,6,43.31,0.005
+2026-12-02,157583,AP game:BAMA@MIA greens,game greens,300,300,0,64,0,6,55.26,0.0289
+2026-12-02,157583,AP game:BAMA@MIA stack,game stack,300,300,0,65,0,6,57.02,0.0033
+2026-12-02,157583,AP game:CAL@UTAH stack,game stack,300,300,0,48,1,6,42.86,0.0144
+2026-12-02,157583,AP game:GRACA@OKST greens,game greens,300,300,0,112,3,6,48.42,0.0133
+2026-12-02,157583,AP game:GRACA@OKST stack,game stack,300,300,0,151,7,6,50.12,0.0333
+2026-12-02,157583,AP game:MINN@MSU stack,game stack,300,300,0,5,0,6,42.16,0.0033
+2026-12-02,157583,AP game:OSU@NEB greens,game greens,300,300,0,87,4,6,48.56,0.01
+2026-12-02,157583,AP game:OSU@NEB stack,game stack,300,300,0,64,1,6,46.84,0.0189
+2026-12-02,157583,AP game:STAN@TA&M greens,game greens,300,300,0,17,0,6,40.23,0.0122
+2026-12-02,157583,AP game:STAN@TA&M stack,game stack,300,300,0,23,0,6,44.37,0.0067
+2026-12-02,157583,AP game:UK@UVA greens,game greens,300,300,0,77,3,6,33.81,0.0033
+2026-12-02,157583,AP game:UK@UVA stack,game stack,300,300,0,78,1,6,49.87,0.0133
+2026-12-02,157583,AP game:UW@USC greens,game greens,300,300,0,36,0,6,58.04,0.0067
+2026-12-02,157583,AP game:UW@USC stack,game stack,300,300,0,92,0,6,47.46,0.0033
+2026-12-02,157583,AP game:VAND@ND greens,game greens,300,300,0,21,1,6,39.58,0.0033
+2026-12-02,157583,AP game:VAND@ND stack,game stack,300,300,0,88,3,6,35.67,0.0
+2026-12-02,157583,AP slate blues 3,slate blues 3,300,300,0,28,2,6,47.02,0.0067
+2026-12-02,157583,AP slate blues 4,slate blues 4,300,300,0,16,0,6,42.96,0.0089
+2026-12-02,157583,AP slate blues 5,slate blues 5,300,300,0,5,0,6,47.08,0.0033
+2026-12-02,157583,AP slate greens 3,slate greens 3,300,300,0,89,2,6,50.22,0.0156
+2026-12-02,157583,AP slate greens 4,slate greens 4,300,300,0,91,2,6,54.07,0.0167
+2026-12-02,157583,AP slate greens 5,slate greens 5,300,300,0,97,2,6,58.6,0.0133

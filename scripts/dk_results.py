@@ -572,7 +572,7 @@ def tracker_md(doc):
              "· tie or no reading, one per night.", "",
              "Eras: " + "; ".join("%s %s%s (%s)" % (e["name"], e["from"], (" to " + e["to"]) if e["to"] else " on", e["what"]) for e in c["eras"]) +
              ". Cards grade within %s, with one line on the prior era." % c["current_era"], "",
-             "Bank, cut, fill, contest selection and money keep their scorecard.md sections for now.", ""] + dk_cards.md_lines(c))
+             "Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md sections; cut, fill, contest selection and money keep their scorecard.md sections for now.", ""] + dk_cards.md_lines(c))
 
 
 def main(a=None):

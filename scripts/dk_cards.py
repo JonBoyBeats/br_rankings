@@ -687,6 +687,50 @@ def mixture_card(doc, today=None):
                         ["Source", "battle-royale-research dk_mixture (the mirror's dk_cbb_source_grades.json mixture)"]]}
 
 
+# ---- BANK ---------------------------------------------------------------------------------------------------------
+AP2_FROM = "2026-12-03"      # Autopilot v2 live (br_rankings 4cc3031)
+AP2_REVIEW = 10
+
+
+def bank_cover(rows=None):
+    rows = (E.read(E.BANK_COVER) if os.path.exists(E.BANK_COVER) else []) if rows is None else rows
+    return E.bank_cover_slates(rows)
+
+
+def bank_cover_board(sl, today=None):
+    rows = [{"date": x["date"], "slate": x["slate"], "v": x["lift6"]} for x in sl]
+    marks = scoreboard_marks(rows, better="high")
+    h, c = era_lines(marks, "%+.1f", "higher is better", today)
+    return {"id": "bank-cover", "kind": "scoreboard", "title": "Top-100 coverage lift: bank vs the field", "read": h, "era_line": c, "marks": marks,
+            "mark_rule": "▲ that slate's lift above the season median, ▼ below.",
+            "details": [["Lift", "share of each 200+ contest's real top 100 that the bank holds or comes within 2 players of (6/8), "
+                                 "minus a same-size random sample of that contest's field; contests pooled per slate"],
+                        ["Within 1", ("%+.1f mean over %d slates" % (St.mean(x["lift7"] for x in sl), len(sl))) if sl else "–"],
+                        ["Source", "bank_cover.csv (dk_eval.py bankcover, nightly); battle-royale-research bank_b1_2026-12-03 is the same measure"]]}
+
+
+def ap2_card(sl, today=None):
+    prev = [x["lift6"] for x in sl if x["date"] < AP2_FROM]
+    base = St.mean(prev) if prev else None
+    rows = []
+    for x in sl:
+        if x["date"] >= AP2_FROM and base is not None:
+            g = x["lift6"] - base
+            rows.append({"date": x["date"], "slate": x["slate"], "g": g, "m": mark(g), "phase": "forward", "v": x["lift6"]})
+    return {"id": "bank-ap2", "kind": "test", "stage": "ADOPTED", "title": "Autopilot v2: base + chalk busts + minutes shocks",
+            "since": AP2_FROM, "marks": rows,
+            "backtest": {"n": 19, "tag": "PROVEN", "ref": "battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md)",
+                         "result": "19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 "
+                                   "coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL."},
+            "decision": {"at": AP2_REVIEW, "action": "Monitoring. At %d v2 slates: keep v2 unless its top-100 lift (within 2) is behind the pre-v2 "
+                                                   "mean on most of them; then revert to Autopilot (previous), still selectable on the page." % AP2_REVIEW},
+            "mark_rule": "▲ the v2 slate's top-100 coverage lift (within 2) above the pre-v2 slates' mean (%s), ▼ below." % (
+                ("%+.1f over %d slates" % (base, len(prev))) if base is not None else "none yet"),
+            "details": [["Version", "bank-2026-12-03-apv2: clean pool, noise 0.20 / 0.5; 3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+"],
+                        ["PREVIOUS", "Autopilot (previous): scan + floors, base, per-game stacks / greens, slate greens / blues"],
+                        ["Per tag", "AP2 base / bust / shock graded nightly in the scorecard's Autopilot step yield (ap_yield.csv)"]]}
+
+
 # ---- the sections ------------------------------------------------------------------------------------------------
 def sections(today=None, doc=None, recs=None, evals=None):
     doc = S.source_grades() if doc is None else doc
@@ -704,8 +748,10 @@ def sections(today=None, doc=None, recs=None, evals=None):
            "tests": [pd_card(today), mixture_card(doc, today)],
            "to_build": ["One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; "
                         "Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md)."]}
+    sl = bank_cover()
+    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today)]}
     out = []
-    for s in (proj, own, fld):
+    for s in (proj, own, fld, bank):
         s["scoreboards"] = [finish(c, today) for c in s["scoreboards"]]
         s["tests"] = [finish(c, today) for c in s["tests"]]
         assert len(s["tests"]) <= 3, "process.md: at most 3 open tests per section (%s)" % s["id"]

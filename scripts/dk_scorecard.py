@@ -885,7 +885,7 @@ def bank_lines(evals=None):
 # ap_yield.csv nightly: per graded build and AP step, the lineups it drew, banked first, its repeats, kept, entered, and
 # their real finish percentile and top-1% rate. Read per step kind (each game's stack pooled as "game stack").
 AP_REVIEW = 10
-AP_KIND_ORDER = ("base", "game stack", "game greens", "slate greens 3", "slate greens 4", "slate greens 5", "slate blues 3", "slate blues 4", "slate blues 5")
+AP_KIND_ORDER = ("v2 base", "v2 bust", "v2 shock", "base", "game stack", "game greens", "slate greens 3", "slate greens 4", "slate greens 5", "slate blues 3", "slate blues 4", "slate blues 5")
 
 
 def autopilot_lines(rows=None):
