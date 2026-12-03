@@ -10,8 +10,8 @@
 | per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settling 0 of 7 | season 25 | 9.65 ± 0.37 (25) | 9.68 ± 0.63 (11) | 9.84 ± 0.51 (13)* | +0.07 ± 0.17 (11) | -0.02 ± 0.15 (13) |
 | ownership | chalk-band MAE (off 10+) | own-2026-12-03-va-total (2026-12-03) | settling 0 of 7 | last 7 | 13.22 ± 1.23 (7) (56%) | 12.71 ± 1.07 (7) (52%) | 12.81 ± 1.19 (7) (51%) | -0.04 ± 0.30 (7) | -0.27 ± 0.72 (7) |
 | ownership | chalk-band MAE (off 10+) | own-2026-12-03-va-total (2026-12-03) | settling 0 of 7 | season 25 | 12.19 ± 0.57 (23) (50%) | 12.31 ± 0.79 (12) (48%) | 12.57 ± 0.79 (13) (51%)* | +0.03 ± 0.19 (12) | -0.31 ± 0.41 (13) |
-| field | sim - real: cash line (top 10%) | field-2026-12-03-va-pd (2026-12-03 from 157585) | settling 0 of 7 | last 7 | +3.5 ± 5.7 (4) (+3.6 ± 5.1 (4)) | n/a | n/a | n/a | n/a |
-| field | sim - real: cash line (top 10%) | field-2026-12-03-va-pd (2026-12-03 from 157585) | settling 0 of 7 | season 25 | +6.2 ± 4.7 (17) (+7.4 ± 4.6 (17)) | n/a | n/a | n/a | n/a |
+| field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settling 0 of 7 | last 7 | +3.5 ± 5.7 (4) (+3.6 ± 5.1 (4)) | n/a | n/a | n/a | n/a |
+| field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settling 0 of 7 | season 25 | +6.2 ± 4.7 (17) (+7.4 ± 4.6 (17)) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | +5.2 ± 2.9 (5) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 5 of 7 | season 25 | +5.5 ± 1.4 (19) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settling 5 of 7 | last 7 | -20.74 ± 9.24 (4) (57 pct); -41 ± 21 (4) % of fees | n/a | n/a | n/a | n/a |
@@ -24,7 +24,7 @@ Same-night-pair check (process.md: after a change, PREVIOUS logged on each of th
 - minutes: proj-2026-12-03-f1f2 since 2026-12-03: no graded slate yet; PREVIOUS must be logged on its first 7
 - per-minute: proj-2026-12-03-f1f2 since 2026-12-03: no graded slate yet; PREVIOUS must be logged on its first 7
 - ownership: own-2026-12-03-va-total since 2026-12-03: no graded slate yet; PREVIOUS must be logged on its first 7
-- field: field-2026-12-03-va-pd: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
+- field: field-2026-12-03-classes: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - pool: cut-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - fill: fill-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 

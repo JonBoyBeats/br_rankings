@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-03T15:56:41+00:00",
+  "generated": "2026-12-03T16:04:29+00:00",
   "through": "2026-12-02",
   "nights": 17,
   "note": "25 graded slates (2026-11-16_156660 to 2026-12-02_157583). Totals and rates only; small-field contests paused from 2026-12-01."
@@ -1034,7 +1034,7 @@
     "status": "FORWARD TEST",
     "chip": "settling 0 of 7",
     "since": "2026-12-03 from 157585",
-    "tag": "field-2026-12-03-va-pd",
+    "tag": "field-2026-12-03-classes",
     "read": "last 7: +3.5 ± 5.7 (4) (+3.6 ± 5.1 (4))",
     "rule": "no PREVIOUS column",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
@@ -2491,7 +2491,7 @@
    {
     "arm": "field",
     "headline": "sim - real: cash line (top 10%)",
-    "version": "field-2026-12-03-va-pd",
+    "version": "field-2026-12-03-classes",
     "since": "2026-12-03 from 157585",
     "status": "settling 0 of 7",
     "settled_k": 0,
@@ -2542,7 +2542,7 @@
       }
      }
     ],
-    "prev_check": "field-2026-12-03-va-pd: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)",
+    "prev_check": "field-2026-12-03-classes: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)",
     "prev_chip": "no PREVIOUS column"
    },
    {
@@ -6139,7 +6139,7 @@
        "at": 5,
        "action": "Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights."
       },
-      "mark_rule": "Nightly from 2026-12-03: P+D − PREVIOUS (vaReweight) on duplicates / top-10 share against the real field (the re-gate).",
+      "mark_rule": "▲ the flagship re-gate's slate: P+D closer to the real flagship field than PREVIOUS (vaReweight) on 2+ of duplicated share, top-10 share and own-sum (dk_eval.py vapd, vapd_eval.csv).",
       "details": [
        [
         "Version",
