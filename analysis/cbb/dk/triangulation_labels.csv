@@ -671,7 +671,7 @@ date,dg,dk_id,name,group,minutes_outlier,ppm_outlier
 2026-12-02,157583,45177454,Alijah Arenas,G2,GJ,
 2026-12-02,157583,45177456,PJ Haggerty,G2,US,
 2026-12-02,157583,45177458,Rodney Rice,G3,,RW
-2026-12-02,157583,45177460,Shelton Henderson,G3,,GJ
+2026-12-02,157583,45177460,Shelton Henderson,G1,,
 2026-12-02,157583,45177462,Malachi Moreno,G4,RW,GJ
 2026-12-02,157583,45177464,Isaac Asuma,G1,,
 2026-12-02,157583,45177466,Amari Allen,G1,,
@@ -716,7 +716,7 @@ date,dg,dk_id,name,group,minutes_outlier,ppm_outlier
 2026-12-02,157583,45177545,Amarion Dickerson,G1,,
 2026-12-02,157583,45177548,Bobby Durkin,G2,RW,
 2026-12-02,157583,45177550,Jordan Ross,G2,US,
-2026-12-02,157583,45177552,Logan Duncomb,G2,RW,
+2026-12-02,157583,45177552,Logan Duncomb,G4,RW,GJ
 2026-12-02,157583,45177554,Damon Wilkinson,G3,,GJ
 2026-12-02,157583,45177556,Chandler Bing,G2,RW,
 2026-12-02,157583,45177559,Coen Carr,G1,,
@@ -750,7 +750,7 @@ date,dg,dk_id,name,group,minutes_outlier,ppm_outlier
 2026-12-02,157583,45177619,Blake Barkley,G1,,
 2026-12-02,157583,45177621,Cale Jacobsen,G4,RW,RW
 2026-12-02,157583,45177623,Sebastian Williams-Adams,G4,RW,GJ
-2026-12-02,157583,45177625,Robert Miller III,G1,,
+2026-12-02,157583,45177625,Robert Miller III,G2,RW,
 2026-12-02,157583,45177627,Cam Ward,G2,GJ,
 2026-12-02,157583,45177629,Jasiah Jervis,G1,,
 2026-12-02,157583,45177631,Grayson Grove,G3,,RW
@@ -781,7 +781,7 @@ date,dg,dk_id,name,group,minutes_outlier,ppm_outlier
 2026-12-02,157583,45177684,Jaden Zimmerman,G2,tie,
 2026-12-02,157583,45177686,Dominykas Daubaris,G4,US,RW
 2026-12-02,157583,45177688,Malick Kordel,G2,GJ,
-2026-12-02,157583,45177692,Cole Cloer,G4,US,GJ
+2026-12-02,157583,45177692,Cole Cloer,G2,US,
 2026-12-02,157583,45177694,Jesse McCulloch,G3,,tie
 2026-12-02,157583,45177696,Franck Kepnang,G4,RW,GJ
 2026-12-02,157583,45177698,Jaxon Richardson,G3,,tie
@@ -822,7 +822,7 @@ date,dg,dk_id,name,group,minutes_outlier,ppm_outlier
 2026-12-02,157583,45177778,Fynn Schott,G3,,tie
 2026-12-02,157583,45177786,Anderson Diaz,G3,,tie
 2026-12-02,157583,45177788,Tyshawn Archie,G5,out: GJ/US,
-2026-12-02,157583,45177790,Carlos Medlock Jr.,G2,tie,
+2026-12-02,157583,45177790,Carlos Medlock Jr.,G4,tie,tie
 2026-12-02,157583,45177798,Tarris Bouie,G4,tie,tie
 2026-12-02,157583,45177804,Jovani Ruff,G1,,
 2026-12-02,157583,45177821,Devin Brown,G5,out: GJ/US,
