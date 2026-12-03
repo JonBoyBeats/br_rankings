@@ -205,6 +205,11 @@ SC.write_tri_labels(_tri)
 _lab = list(csv.DictReader(open(SC.TRI_LABELS)))
 SC.TRI_LABELS = _old
 check("triangulation labels: the seven number-free columns", _lab and list(_lab[0]) == ["date", "dg", "dk_id", "name", "group", "minutes_outlier", "ppm_outlier"])
+# the GM×RP / H shadows (2026-12-03): live blend − shadow, T1–T3 and all tiers; none graded yet says so
+_sh = SC.shadow_lines({"slates": [{"slate": "x", "status": "graded", "shadow": {"all": {"mae_blend": 5.0, "mae_gm": 4.8, "mae_h": 4.7},
+                                                                                "T1_T3": {"mae_blend": 7.0, "mae_gm": 7.2, "mae_h": 6.9}}}]})
+check("shadows: GM×RP and H vs the live blend on T1–T3 and all tiers", any("T1–T3: GM×RP -0.20" in x and "H +0.10" in x for x in _sh)
+      and any("all tiers: GM×RP +0.20" in x for x in _sh) and "none graded yet" in SC.shadow_lines({"slates": []})[0], _sh)
 # the source blend (2026-11-28): counted only where the build says it was loaded; the 7-slate review
 _bd = {"slates": [{"slate": "2026-11-28_1", "status": "graded", "all": {"n": 30, "mae_us": 8.0, "mae_blend": 7.5, "bias_us": 2.0, "bias_blend": 1.0},
                    "by_group": {"G1": {"n": 9, "mae_us": 7.0, "mae_blend": 6.9, "bias_us": 1.0, "bias_blend": 1.0}}},

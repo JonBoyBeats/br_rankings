@@ -714,12 +714,28 @@ def blend_lines(t, loaded=None):
             cells.append("%s %s" % (g, f_ms(*agg(d), signed=True)))
         if cells:
             out.append("- by triangulation group (MAE ours − blend): " + "; ".join(cells))
-    out += g5_lines(t, rows)
+    out += g5_lines(t, rows) + shadow_lines(t)
     out.append("- review at %d counted slates (now %d)%s; reverted if the blend is behind on most" % (
         BLEND_REVIEW, len(rows), " — DUE NOW" + (" (behind on most: REVERT)" if ahead * 2 < len(gain) else "") if len(rows) >= BLEND_REVIEW else ""))
     if notes:
         out.append("- not counted: " + "; ".join(notes))
     return out + [""]
+
+
+def shadow_lines(t):
+    """GM×RP and the hybrid H (2026-12-03; not live: their gates failed on T1–T3, battle-royale-research 19dc0ed5 / 36593503):
+    graded nightly on every graded source slate, gain = live blend MAE − theirs (positive: they miss less)."""
+    xs = [x["shadow"] for x in t.get("slates", []) if x.get("status") == "graded" and (x.get("shadow") or {}).get("all")]
+    if not xs:
+        return ["- shadows GM×RP / H (from 2026-12-03, not live): none graded yet"]
+    out = []
+    for lab, k in (("T1–T3", "T1_T3"), ("all tiers", "all")):
+        cells = []
+        for nm, f in (("GM×RP", "mae_gm"), ("H", "mae_h")):
+            d = [z[k]["mae_blend"] - z[k][f] for z in xs if z.get(k)]
+            cells.append("%s %s, ahead on %d of %d" % (nm, f_ms(*agg(d), signed=True), sum(1 for v in d if v > 0), len(d)))
+        out.append("- shadows (not live), MAE live blend − shadow, %s: %s" % (lab, "; ".join(cells)))
+    return out
 
 
 def g5_lines(t, rows):
