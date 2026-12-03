@@ -1,21 +1,21 @@
 {
  "tiers": {
   "lt5": [
-   6.08,
-   10.84,
-   1032
+   6.16,
+   10.8,
+   1102
   ],
   "5to7": [
-   7.98,
-   19.53,
-   827
+   7.99,
+   19.56,
+   881
   ],
   "7p": [
-   8.43,
-   27.53,
-   426
+   8.41,
+   27.62,
+   456
   ]
  },
- "slates": 24,
+ "slates": 25,
  "how": "MAE of fp_dk vs actual_dk and mean fp_dk by salary tier (<$5k, $5-7k, $7k+), played, projected 5+, not Out; sigma = k x MAE / mean"
 }
