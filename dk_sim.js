@@ -34,6 +34,60 @@
 
   function isG(r) { return /(^|\/)G(\/|$)/.test(r.roster); }
   function isF(r) { return /(^|\/)F(\/|$)/.test(r.roster); }
+  /* The roster (2026-12-03, the NBA Classic mode; analysis/nba/dk_classic/prereg.md): CBB's G G G F F F UTIL UTIL by
+     default, NBA's PG SG SF PF C G F UTIL after setRoster("nba") (SLOTS changed in place, so a page's alias follows). An NBA
+     player fits the slots DraftKings lists in his roster ("SG/SF/F/G/UTIL"). The solver keeps an NBA lineup seatable with
+     Hall's condition: for every set U of the five positions, at least as many players with a position in U as slots that
+     only U's positions can fill. CBB's code paths are unchanged. */
+  var ROSTER = "cbb", NBA_POS = ["PG", "SG", "SF", "PF", "C"], HALL = null;
+  var SLOT_POS = { PG: ["PG"], SG: ["SG"], SF: ["SF"], PF: ["PF"], C: ["C"], G: ["PG", "SG"], F: ["SF", "PF"], UTIL: NBA_POS };
+  function setRoster(k) {
+    ROSTER = k === "nba" ? "nba" : "cbb";
+    var sl = ROSTER === "nba" ? ["PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"] : ["G", "G", "G", "F", "F", "F", "UTIL", "UTIL"];
+    SLOTS.length = 0; sl.forEach(function (x) { SLOTS.push(x); });
+    HALL = null;
+    if (ROSTER === "nba") {
+      HALL = [];
+      for (var m = 1; m < 31; m++) {            // every proper non-empty set of the five positions
+        var U = NBA_POS.filter(function (_, i) { return m & (1 << i); });
+        var k2 = SLOTS.filter(function (t) { return SLOT_POS[t].every(function (q) { return U.indexOf(q) >= 0; }); }).length;
+        if (k2) HALL.push({ U: U, k: k2 });
+      }
+    }
+  }
+  function nbaPos(r) { return String((r && r.roster) || "").split("/").filter(function (q) { return NBA_POS.indexOf(q) >= 0; }); }
+  function slotFits(slot, r) {
+    if (ROSTER === "nba") return String((r && r.roster) || "").split("/").indexOf(slot) >= 0;
+    return slot === "UTIL" ? isG(r) || isF(r) : slot === "G" ? isG(r) : isF(r);
+  }
+  // can these players (up to 8) sit in distinct slots? (a matching, by backtracking)
+  function canSeat(rs) {
+    if (rs.length > SLOTS.length) return false;
+    var used = SLOTS.map(function () { return false; });
+    return (function rec(k) {
+      if (k === rs.length) return true;
+      for (var i = 0; i < SLOTS.length; i++) if (!used[i] && slotFits(SLOTS[i], rs[k])) { used[i] = true; if (rec(k + 1)) return true; used[i] = false; }
+      return false;
+    })(0);
+  }
+  /* NBA seating for late swap: of the legal seatings, UTIL the latest tip, then G and F (the earlier of the two first, then
+     their sum), the higher salary in UTIL breaking ties; the first such seating with the players by salary. ids in SLOTS order. */
+  function nbaSeat(ctx, ids) {
+    var by = {}; ctx.rows.forEach(function (r) { by[r.id] = r; });
+    var tip = function (id) { return Date.parse((by[id] || {}).game_start || "") || 0; };
+    var ps = ids.slice().sort(function (a, b) { return ((by[b] || {}).salary || 0) - ((by[a] || {}).salary || 0); });
+    var cur = [], used = {}, best = null, bestKey = null, iG = SLOTS.indexOf("G"), iF = SLOTS.indexOf("F"), iU = SLOTS.indexOf("UTIL");
+    (function rec(k) {
+      if (k === SLOTS.length) {
+        var key = [tip(cur[iU]), Math.min(tip(cur[iG]), tip(cur[iF])), tip(cur[iG]) + tip(cur[iF]), (by[cur[iU]] || {}).salary || 0];
+        for (var j = 0; j < key.length; j++) { if (bestKey && key[j] < bestKey[j]) return; if (!bestKey || key[j] > bestKey[j]) break; }
+        if (bestKey && j === key.length) return;
+        bestKey = key; best = cur.slice(); return;
+      }
+      ps.forEach(function (id) { if (!used[id] && by[id] && slotFits(SLOTS[k], by[id])) { used[id] = 1; cur[k] = id; rec(k + 1); used[id] = 0; } });
+    })(0);
+    return best || ids.slice();
+  }
 
   // a seeded uniform draw (mulberry32), for shadow portfolios that rebuild the same way
   function seeded(seed) {
@@ -150,6 +204,7 @@
   // earlier of the two first, then their sum), the higher salary breaking ties; G and F slots as assign() orders them.
   // A reorder only: the same eight players.
   function lateSlots(ctx, ids) {
+    if (ROSTER === "nba") return nbaSeat(ctx, ids);
     var by = {}; ctx.rows.forEach(function (r) { by[r.id] = r; });
     var tip = function (id) { return Date.parse((by[id] || {}).game_start || "") || 0; }, best = null, bestKey = null;
     for (var a = 0; a < ids.length; a++) for (var b = a + 1; b < ids.length; b++) {
@@ -171,6 +226,7 @@
 
   // G slots from guards first, F slots from forwards first, G/F players where needed, the rest to UTIL
   function assign(ctx, ids) {
+    if (ROSTER === "nba") return nbaSeat(ctx, ids);
     var by = {}; ctx.rows.forEach(function (r) { by[r.id] = r; });
     var ps = ids.map(function (id) { return by[id]; }).sort(function (a, b) { return b.salary - a.salary; });
     var g = ps.filter(function (r) { return isG(r) && !isF(r); }), f = ps.filter(function (r) { return isF(r) && !isG(r); }), gf = ps.filter(function (r) { return isG(r) && isF(r); });
@@ -197,6 +253,7 @@
       if (k % 5 === 4 && ctx.progress) await ctx.progress((o.label || "Building") + "… " + k + " of " + o.n);
       var cons = { n: { equal: 8 }, g: { min: 3 }, f: { min: 3 }, sal: { max: CAP, min: o.minSal } }, vars = {}, ints = {};
       teams.forEach(function (t) { cons["t_" + t] = { max: o.maxTeam }; });
+      if (HALL) { delete cons.g; delete cons.f; HALL.forEach(function (h, i) { cons["h" + i] = { min: h.k }; }); }
       out.forEach(function (L, i) { cons["u" + i] = { max: 8 - o.minUnique }; });
       if (o.maxOwn != null) cons.own = { max: o.maxOwn };
       if (o.lowN) cons.low = { min: o.lowN };
@@ -227,8 +284,11 @@
         var ex = extra[r.id];
         if (ex) for (var c in ex) v[c] = (v[c] || 0) + ex[c];
         v["t_" + r.team] = 1;
+        if (HALL) { var rp = nbaPos(r); HALL.forEach(function (h, i) { if (rp.some(function (q) { return h.U.indexOf(q) >= 0; })) v["h" + i] = 1; }); }
+        else {
         if (isG(r)) v.g = 1;
         if (isF(r)) v.f = 1;
+        }
         if (o.maxOwn != null) v.own = own(r);
         if (o.lowN && own(r) < o.lowPct) v.low = 1;
         if (o.stackN) {
@@ -1127,7 +1187,7 @@
     return o;
   }
 
-  return { CAP: CAP, v2Night: v2Night, SLOTS: SLOTS, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
+  return { CAP: CAP, v2Night: v2Night, SLOTS: SLOTS, setRoster: setRoster, slotFits: slotFits, canSeat: canSeat, nbaPos: nbaPos, hall: function () { return HALL; }, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
            gatedProj: gatedProj, seeded: seeded, fitMinutes: fitMinutes, fitShare: fitShare, steepen: steepen, refitTeam: refitTeam, STEEP_REBUILD: STEEP_REBUILD, usable: usable, aloneStats: aloneStats, tiers: tiers, fieldOwnPctile: fieldOwnPctile, assign: assign, solve: solve, payTable: payTable,
            simulate: simulate, builder: builder, pick: pick, expoLimit: expoLimit, lateSlots: lateSlots, variants: variants, fits: fits, value: value, topAlone: topAlone, diversity: diversity,
            pool: pool, poolDraw: poolDraw, simPick: simPick, pickJoint: pickJoint, rulesFor: rulesFor, passes: passes, underRules: underRules,

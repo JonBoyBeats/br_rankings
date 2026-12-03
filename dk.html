@@ -738,6 +738,11 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   <div class="note" id="fieldFit" hidden></div>
   <div class="filters">
     <button type="button" data-pos="all" aria-pressed="true">All</button>
+    <button type="button" data-pos="PG" aria-pressed="false" class="nbaOnly" hidden>PG</button>
+    <button type="button" data-pos="SG" aria-pressed="false" class="nbaOnly" hidden>SG</button>
+    <button type="button" data-pos="SF" aria-pressed="false" class="nbaOnly" hidden>SF</button>
+    <button type="button" data-pos="PF" aria-pressed="false" class="nbaOnly" hidden>PF</button>
+    <button type="button" data-pos="C" aria-pressed="false" class="nbaOnly" hidden>C</button>
     <button type="button" data-pos="G" aria-pressed="false">G</button>
     <button type="button" data-pos="F" aria-pressed="false">F</button>
     <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
@@ -779,6 +784,7 @@ var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/"
 /* The sport (2026-12-03, analysis/nba/dk_classic/prereg.md): CBB unless the address says ?sport=nba. NBA mode reads the
    mirror's dk_nba_latest.json (DraftKings' NBA Classic slates) and ETR's DK file; CBB's own layers and files stay off. */
 var SPORT = /[?&]sport=nba(&|$)/i.test(location.search) ? "nba" : "cbb", CBB_ONLY = SPORT !== "nba";
+if (!CBB_ONLY) { DKSim.setRoster("nba"); DKSwap.setRoster("nba"); }      // PG SG SF PF C G F UTIL (DKSim.SLOTS, in place)
 function nbaDgs() { try { return JSON.parse(localStorage.getItem("dknba:dgs") || "{}") || {}; } catch (e) { return {}; } }
 /* dk_nba_latest.json in the page's slate shape: players keyed by DraftKings id */
 function nbaDoc(d) {
@@ -801,7 +807,8 @@ function etrRead(text) {
   if (c.FPTS == null || c.ProjOwn == null || (c.DKSlateID == null && c.DKName == null)) return null;
   var num = function (v) { v = parseFloat(String(v == null ? "" : v).replace(/[$,%\s]/g, "")); return isNaN(v) ? null : v; };
   var cell = function (r, k) { return c[k] == null ? "" : String(r[c[k]] == null ? "" : r[c[k]]).trim(); };
-  return t.slice(1).filter(function (r) { return r.length > 1; }).map(function (r) {
+  // prereg: Scenario "Default" rows only (Slate "MAIN" is kept by the DKSlateID join: a slate's ids are its own)
+  return t.slice(1).filter(function (r) { return r.length > 1 && (c.Scenario == null || /^(default)?$/i.test(cell(r, "Scenario"))); }).map(function (r) {
     return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")) };
   });
 }
@@ -830,6 +837,45 @@ function etrApply() {
     own[r.id] = e ? e.own : 0;
   });
   if (ETR) fieldDoc.slates[String(slate.draft_group_id)] = { own: own, etr: true }; else delete fieldDoc.slates[String(slate.draft_group_id)];
+}
+/* The NBA field (prereg: ETR's Own into the field sim, P and D applied on it). The pool: NBA_FIELD.pool lineups, each the
+   best legal lineup under ETR's FPTS redrawn per lineup (CBB's two build styles' noise, provisional: one in five at 0.10,
+   the rest at 0.25), seeded by the slate; the field per contest type DKSim.vaFieldPD(pool, ETR's Own, VA_PD[type],
+   NBA_FIELD.n, 11), main's as the field. Built once per slate and file, in steps so the page stays live. */
+var NBA_FIELD = { n: 1000, pool: 3000 }, nbaFieldRun = 0;
+async function nbaFieldBuild() {
+  var dg = String(slate.draft_group_id), F = fieldDoc.slates[dg]; if (!F || F.field) return;
+  var pool = [], k = 0, run = ++nbaFieldRun, rnd = DKSim.seeded(+dg % 2147483647), H = DKSim.hall(), t0 = Date.now();
+  var gauss = function () { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); };
+  // the file's players (your Mark-outs are taken out afterwards by adjustField's refill, as CBB's field)
+  var live = rows.filter(function (r) { return r._status0 !== "Out" && r.fp_dk > 0 && r.salary; });
+  var ck = "dknba-pool:" + dg, sig = ETR.at + "|" + live.map(function (r) { return r.id; }).join(","), cached = null;
+  try { cached = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
+  if (cached && cached.sig === sig) { pool = cached.pool; k = NBA_FIELD.pool; }       // this file and these players: built before
+  var cons = { n: { equal: 8 }, sal: { max: DKSim.CAP } }, vars = {}, ints = {};
+  H.forEach(function (h, i) { cons["h" + i] = { min: h.k }; });
+  live.forEach(function (r) {
+    var v = { n: 1, sal: r.salary, score: 0 }, rp = DKSim.nbaPos(r);
+    H.forEach(function (h, i) { if (rp.some(function (q) { return h.U.indexOf(q) >= 0; })) v["h" + i] = 1; });
+    v["b_" + r.id] = 1; cons["b_" + r.id] = { max: 1 }; vars[r.id] = v; ints[r.id] = 1;
+  });
+  for (; k < NBA_FIELD.pool; k++) {
+    if (k % 100 === 0) {
+      $("ownLine").textContent = "Building the NBA field from ETR's file… " + k + " of " + NBA_FIELD.pool + " lineups";
+      await new Promise(function (r) { setTimeout(r, 0); });
+      if (run !== nbaFieldRun || !slate || String(slate.draft_group_id) !== dg || fieldDoc.slates[dg] !== F) return;   // a newer build or slate
+    }
+    var noise = k % 5 === 0 ? 0.10 : 0.25;
+    live.forEach(function (r) { vars[r.id].score = r.fp_dk * (1 + noise * gauss()); });
+    var res = solver.Solve({ optimize: "score", opType: "max", constraints: cons, variables: vars, ints: ints });
+    if (!res.feasible) break;
+    var ids = live.filter(function (r) { return res[r.id] > 0.5; }).map(function (r) { return r.id; });
+    if (ids.length === 8) pool.push(ids);
+  }
+  if (!cached || cached.sig !== sig) try { localStorage.setItem(ck, JSON.stringify({ sig: sig, pool: pool })); } catch (e) {}
+  var types = {}; Object.keys(VA_PD).forEach(function (t) { types[t] = DKSim.vaFieldPD(pool, F.own, VA_PD[t], NBA_FIELD.n, 11); });
+  Object.assign(F, { field: types.main, field_pool: pool, types: types, built_s: Math.round((Date.now() - t0) / 100) / 10 });
+  adjustField(); renderPlayers();
 }
 var SLOTS = DKSim.SLOTS;
 var doc = null, slate = null, rows = [], state = null, news = [], newsUnsourced = [], analyst = [], fieldDoc = null, gate = null, BP = null, wuDoc = null;
@@ -1169,6 +1215,7 @@ function deepIds() {
    the refit, above his season average). The same one tap (state.deepIn) brings him back. The bank only: the cut's
    nights, the field and the shadow sets are unchanged. */
 function isPunt(r) {
+  if (!CBB_ONLY) return false;            // NBA: no minutes, no deep-bench filter (prereg); ETR's 0 FPTS is Out
   if (r.status === "Out" || (r.min || 0) * (minScale[r.id] || 1) >= PUNT_MIN) return false;
   return !newsUp(r);
 }
@@ -1328,7 +1375,8 @@ function vaField(F0) {
 function ownLine() {
   var el = $("ownLine"); if (!el) return;
   el.hidden = !slate; if (!slate) return;
-  if (!CBB_ONLY) { el.textContent = ETR ? "Proj and Own: ETR's DK file" + (ETR.name ? " (" + ETR.name + ")" : "") + ", loaded " + new Date(ETR.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ": " + Object.keys(ETR.by).length + " of " + rows.length + " players."
+  var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
+  if (!CBB_ONLY) { el.textContent = ETR ? (NF && NF.field ? "Field: " + NF.field.length + " lineups from " + NF.field_pool.length + " (" + NF.built_s + "s). " : "") + "Proj and Own: ETR's DK file" + (ETR.name ? " (" + ETR.name + ")" : "") + ", loaded " + new Date(ETR.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ": " + Object.keys(ETR.by).length + " of " + rows.length + " players."
     : "No ETR file for this slate yet: Proj and Own are empty until it is loaded (Load ETR file)."; return; }
   el.textContent = VAINFO.model === "VA" ? "Ownership: VA, ours adjusted with Gajewski's value" + (VAINFO.total ? " and the game total" : "") + " (" + VAINFO.gajewski + " players; coefficients " + String(VAINFO.fitted_at || "").slice(0, 10) + ")."
       + (VAINFO.no_line ? " " + VAINFO.no_line + " game" + (VAINFO.no_line > 1 ? "s have" : " has") + " no line: no game total term there." : "")
@@ -1356,6 +1404,7 @@ function adjustField() {
     return f * (DKSim.gatedProj(r, gate) * m + (r.dk_avg || DKSim.gatedProj(r, gate)) * m) / 2; };
   var rnd = DKSim.seeded(7), gauss = function () { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); };
   var slotsOk = function (ids) {
+    if (!CBB_ONLY) return DKSim.canSeat(ids.map(function (id) { return by[id]; }));
     var g = 0, f = 0, b = 0;
     ids.forEach(function (id) { var r = by[id], G = isG(r), Fw = isF(r); g += G; f += Fw; b += G && Fw; });
     return g >= 3 && f >= 3 && g + f - b >= 6;
@@ -1576,6 +1625,7 @@ function pick(keepMem) {
   renderScan();
   if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); apV2Paint(); }     // the Bank autopilot: this slate's review and stored plan
   renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
+  if (!CBB_ONLY && ETR) nbaFieldBuild();
 }
 
 // The match warning: players whose game found no ESPN match (no event on their row) are on DraftKings' season
@@ -1624,7 +1674,7 @@ function qbSlots() {
   return QB.slots;
 }
 function qbSave() { try { localStorage.setItem("dkcbb-qb:" + QB.dg, JSON.stringify(QB.slots)); } catch (e) {} }
-function qbFits(r, i) { return SLOTS[i] === "G" ? isG(r) : SLOTS[i] === "F" ? isF(r) : true; }
+function qbFits(r, i) { if (!CBB_ONLY) return DKSim.slotFits(SLOTS[i], r); return SLOTS[i] === "G" ? isG(r) : SLOTS[i] === "F" ? isF(r) : true; }
 function qbInfo() {
   var sl = qbSlots(), has = {}, used = 0, open = [], pr = 0, ow = 0;
   sl.forEach(function (id, i) { var r = id && byId(id); if (r) { has[id] = 1; used += r.salary; pr += proj(r); ow += own(r); } else open.push(i); });
@@ -1633,6 +1683,7 @@ function qbInfo() {
 }
 // the players can sit in the eight slots in some order (G-only to G or UTIL, F-only to F or UTIL, G/F anywhere)
 function qbCanSeat(rs) {
+  if (!CBB_ONLY) return DKSim.canSeat(rs);
   var nG = SLOTS.filter(function (s) { return s === "G"; }).length, nF = SLOTS.filter(function (s) { return s === "F"; }).length, nU = SLOTS.length - nG - nF;
   var g = 0, f = 0, u = 0;
   rs.forEach(function (r) { var a = isG(r), b = isF(r); if (a && !b) g++; else if (b && !a) f++; else if (!a && !b) u++; });
@@ -1650,6 +1701,7 @@ function qbSeatScore(rs, typ) {
   var pat = typ.map(function (t) { return t === "UTIL" ? "1" : "0"; }).join("");
   return [v, -late, nu, pat];   // smaller is better, item by item
 }
+function QB_TYPES() { return CBB_ONLY ? ["G", "F", "UTIL"] : SLOTS.slice(); }     // NBA: every slot its own type
 function qbBetter(a, b) { for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; }
 function qbArrange(ids, pin) {
   var rs = ids.map(byId).filter(Boolean); if (!qbCanSeat(rs)) return null;
@@ -1662,14 +1714,14 @@ function qbArrange(ids, pin) {
       if (!bestSc || qbBetter(sc, bestSc)) { bestSc = sc; best = cur.slice(); }
       return;
     }
-    ["G", "F", "UTIL"].forEach(function (t) {
-      if (!left[t] || !(t === "UTIL" || (t === "G" ? isG(rs[k]) : isF(rs[k])))) return;
+    QB_TYPES().forEach(function (t) {
+      if (!left[t] || !(CBB_ONLY ? t === "UTIL" || (t === "G" ? isG(rs[k]) : isF(rs[k])) : DKSim.slotFits(t, rs[k]))) return;
       left[t]--; cur[k] = t; rec(k + 1, left); left[t]++;
     });
   })(0, Object.assign({}, cap));
   if (!best) return null;
   var out = SLOTS.map(function () { return null; });
-  ["G", "F", "UTIL"].forEach(function (t) {
+  QB_TYPES().forEach(function (t) {
     var who = rs.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return best[o.i] === t; })
       .sort(function (a, b) { return qbTip(a.r) < qbTip(b.r) ? -1 : qbTip(a.r) > qbTip(b.r) ? 1 : a.i - b.i; }).map(function (o) { return o.r; });
     var at = SLOTS.map(function (s, i) { return s === t ? i : -1; }).filter(function (i) { return i >= 0; });
@@ -1801,6 +1853,7 @@ function renderPlayers() {
   var list = rows.filter(function (r) {
     if (view.pos === "G" && !isG(r)) return false;
     if (view.pos === "F" && !isF(r)) return false;
+    if (!CBB_ONLY && view.pos !== "all" && !DKSim.slotFits(view.pos, r)) return false;
     if (view.team && r.team !== view.team) return false;
     if (view.q && r.name.toLowerCase().indexOf(view.q) < 0) return false;
     if (view.qOnly && !isQ(r)) return false;
@@ -3033,7 +3086,7 @@ function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? 
 function loadEntries(text) {
   var t = parseCsv(text.replace(/^\ufeff/, ""));
   var header = (t[0] || []).slice(0, 12);
-  if (header[0] !== "Entry ID" || header[4] !== "G" || header[11] !== "UTIL") return "That isn't DraftKings' entries file (Entry ID, Contest Name, Contest ID, Entry Fee, G ... UTIL).";
+  if (header[0] !== "Entry ID" || header[4] !== SLOTS[0] || header[11] !== "UTIL") return "That isn't DraftKings' entries file (Entry ID, Contest Name, Contest ID, Entry Fee, " + SLOTS[0] + " ... UTIL).";
   var entries = t.slice(1).filter(function (r) { return /^\d+$/.test((r[0] || "").trim()); }).map(function (r) { return r.slice(0, 12).map(function (x) { return x.trim(); }); });
   var here = {}; (slate.contests || []).forEach(function (c) { here[String(c.id)] = 1; });
   var other = entries.filter(function (r) { return !here[r[2]]; }).length;
@@ -5039,6 +5092,7 @@ $("reload").addEventListener("click", load);
 $("sport").value = SPORT;
 if (!CBB_ONLY) {
   document.title = "DK NBA";
+  document.querySelectorAll(".nbaOnly").forEach(function (b) { b.hidden = false; });
   ["srcPick", "srcPasteBtn"].forEach(function (id) { $(id).hidden = true; }); $("etrBox").hidden = false;
   var etrDone = function (m) { $("etrMsg").textContent = m || ""; };
   $("etrFile").addEventListener("change", function (e) {
@@ -6031,6 +6085,7 @@ var AP_DEF = { ver: "v2", base: 600, stack: 300, greens: 300, sg: 300, sb: 300, 
    Each lineup carries its step's tag (AP2 base / bust / shock) in the build for the nightly grade. */
 var AP2 = { nightS: 0.20, projK: 0.5, bustN: 8, bump: 12, shockMax: 20, small: { base: 3500, bust: 1000, shock: 500 }, big: { base: 8500, bust: 1000, shock: 500 } };
 function apV2In(r) {         // the clean pool: not Out, PUNT_MIN+ projected minutes (or brought in by hand), not excluded by hand
+  if (!CBB_ONLY) return r.status !== "Out" && !state.excl[r.id] && proj(r) > 0;      // NBA: no minutes (prereg)
   return r.status !== "Out" && !state.excl[r.id] && (apMin(r) >= PUNT_MIN || !!state.deepIn[r.id]);
 }
 function apV2Sizes() { return apGames().length >= 4 ? AP2.big : AP2.small; }

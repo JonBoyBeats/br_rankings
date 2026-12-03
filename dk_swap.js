@@ -75,7 +75,7 @@
     return { entries: entries, own: own, fpts: fpts };
   }
   function lineupSlots(s) {         // [{slot, name or null}] from a Lineup cell
-    var parts = (" " + String(s).trim()).split(/(?:^|\s)(G|F|UTIL)(?=\s|$)/), out = [];
+    var parts = (" " + String(s).trim()).split(NBA ? /(?:^|\s)(PG|SG|SF|PF|C|G|F|UTIL)(?=\s|$)/ : /(?:^|\s)(G|F|UTIL)(?=\s|$)/), out = [];
     for (var i = 1; i < parts.length; i += 2) {
       var nm = (parts[i + 1] || "").trim();
       out.push({ slot: parts[i], name: !nm || /^LOCKED$/i.test(nm) ? null : nm });
@@ -89,8 +89,8 @@
      read, in extra, for the export to write back unchanged. */
   function parseEntries(text) {
     var t = parseCsv(text), header = t[0] || [];
-    if ((header[0] || "").trim() !== "Entry ID" || (header[4] || "").trim() !== "G" || (header[11] || "").trim() !== "UTIL")
-      return { error: "That isn't DraftKings' entries file (Entry ID, Contest Name, Contest ID, Entry Fee, G ... UTIL)." };
+    if ((header[0] || "").trim() !== "Entry ID" || (header[4] || "").trim() !== SLOTS[0] || (header[11] || "").trim() !== "UTIL")
+      return { error: "That isn't DraftKings' entries file (Entry ID, Contest Name, Contest ID, Entry Fee, " + SLOTS[0] + " ... UTIL)." };
     var rows = [], extra = [];
     t.slice(1).forEach(function (r, k) {
       if (!/^\d+$/.test((r[0] || "").trim())) { extra.push({ at: k + 1, row: r }); return; }
@@ -125,7 +125,17 @@
   // --- 2. the rules -------------------------------------------------------------------------------------------------
   function isG(r) { return /(^|\/)G(\/|$)/.test(r.roster || r.position || ""); }
   function isF(r) { return /(^|\/)F(\/|$)/.test(r.roster || r.position || ""); }
-  function fits(slot, r) { return slot === "UTIL" ? (isG(r) || isF(r)) : slot === "G" ? isG(r) : isF(r); }
+  function fits(slot, r) {
+    if (NBA) return String(r.roster || r.position || "").split("/").indexOf(slot) >= 0;      // DraftKings' roster lists his slots
+    return slot === "UTIL" ? (isG(r) || isF(r)) : slot === "G" ? isG(r) : isF(r);
+  }
+  /* NBA Classic (2026-12-03): PG SG SF PF C G F UTIL in place of CBB's slots (SLOTS changed in place); CBB unchanged */
+  var NBA = false, SLOT_N = { PG: 1, SG: 1, SF: 1, PF: 1, C: 1, G: 2, F: 2, UTIL: 5 };     // NBA fill order: the narrowest slot first
+  function setRoster(k) {
+    NBA = k === "nba";
+    var sl = NBA ? ["PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"] : ["G", "G", "G", "F", "F", "F", "UTIL", "UTIL"];
+    SLOTS.length = 0; sl.forEach(function (x) { SLOTS.push(x); });
+  }
 
   /* Would DraftKings take this edit? before / after: 8 ids in SLOTS order; by: {id: card}; started(id): his game has
      begun. {ok, errors: [text]}. A started player must stay in the exact slot he was in (DraftKings refuses the upload
@@ -163,7 +173,7 @@
     permute(movers, function (p) {
       for (var i = 0; i < p.length; i++) if (!fits(SLOTS[open[i]], by[p[i]] || {})) return;
       var u = [], gf = 0;
-      p.forEach(function (id, i) { if (SLOTS[open[i]] === "UTIL") u.push(id); else gf += (by[id] || {}).salary * (open[i] < 3 ? 3 - open[i] : 6 - open[i]); });
+      p.forEach(function (id, i) { if (SLOTS[open[i]] === "UTIL") u.push(id); else if (!NBA) gf += (by[id] || {}).salary * (open[i] < 3 ? 3 - open[i] : 6 - open[i]); });
       var key = [u.length ? Math.min.apply(null, u.map(tip)) : 0, u.reduce(function (t, id) { return t + tip(id); }, 0),
                  u.reduce(function (t, id) { return t + ((by[id] || {}).salary || 0); }, 0), gf];
       for (var j = 0; j < key.length; j++) {
@@ -297,7 +307,7 @@
      stats: {draws, fallback} counted. */
   function fieldDraw(random, open, left, pool, w, stats, keep) {
     keep = keep == null ? LEFT_KEEP : keep;
-    var order = open.map(function (s, k) { return { s: s, k: k }; }).sort(function (a, b) { return (a.s === "UTIL") - (b.s === "UTIL"); });
+    var order = open.map(function (s, k) { return { s: s, k: k }; }).sort(NBA ? function (a, b) { return SLOT_N[a.s] - SLOT_N[b.s] || a.k - b.k; } : function (a, b) { return (a.s === "UTIL") - (b.s === "UTIL"); });
     var pick = function (cands) {
       var tot = 0; cands.forEach(function (r) { tot += Math.max(w[r.id] || 0, 1e-6); });
       var x = random() * tot;
@@ -503,7 +513,7 @@
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, swaps: swaps, propose: propose, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
+  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, swaps: swaps, propose: propose, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
            parseEntries: parseEntries, cellId: cellId, norm: norm, matchNames: matchNames, fits: fits, validate: validate,
            arrangeOpen: arrangeOpen };
 });
