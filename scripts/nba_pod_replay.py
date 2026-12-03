@@ -150,8 +150,8 @@ def lists_for(rec, w, extra=None):
         etr = {p: num(rec[p].get("etr_pm")) for p in pool}
         if sum(v is not None for v in etr.values()) >= 0.5 * len(rank):
             L["e"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-etr[p], adp[p] or 999)))
-            # (r) the operator's reading (2026-12-01): ETR rounded to whole points, ADP order within the same whole number
-            L["r"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-int(etr[p] + 0.5), adp[p] or 999)))
+            # (r) the operator's reading (2026-12-01): ETR rounded to whole points, ADP order within the same whole number, ETR's decimal inside an ADP tie
+            L["r"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-int(etr[p] + 0.5), adp[p] or 999, -etr[p], p)))   # ETR's decimal third, then player id as the board (2026-12-03)
             # (m2) the operator's "merge" (2026-12-03, prereg_pm_merge.md): the average of ETR rank and ADP rank, ADP within ties
             ep = [p for p in pool if etr[p] is not None]
             er = {p: i for i, p in enumerate(sorted(ep, key=lambda p: (-etr[p], adp[p] or 999)))}

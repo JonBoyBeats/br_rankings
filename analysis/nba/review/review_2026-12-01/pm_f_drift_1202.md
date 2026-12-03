@@ -22,3 +22,7 @@ The replay's (f) is `nba_tier_history.build(base="etr")` on the daily CSV.
 - **Cause 3, two pairs: precision.** Brunson/Acuff and Reid/Anunoby tie in the CSV, which keeps ETR to 0.1. The board
   broke the ties on ETR's raw decimals.
 - With all three accounted for, every one of the press's top 36 is reproduced.
+
+**Closed 2026-12-03 (coordinator):** none of the fixes is applied to (f), which is PREVIOUS. The 12-16 review notes that
+the board's (f) and the replay's (f) differ only through device inputs: Q tags on pool players, the cut at the press,
+and ties at 0.1.

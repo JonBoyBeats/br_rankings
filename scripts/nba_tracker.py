@@ -91,8 +91,8 @@ def build_rows():
     fr, fe = pod_since("pm-etr-f", "pm", "r-f"), pod_since("pm-etr-f", "pm", "f-e")
     add("(f) ETR-ladder tiers nudged toward ADP: the PM default 2026-12-02 only, PREVIOUS (under More)", "SHADOW", "2026-12-02", "graded nightly",
         "since 12-02: (f)−(r) top 1%% %s; (f)−(e) %s" % (pr(fr, "top1", neg=True), pr(fe, "top1")),
-        "replaced 2026-12-03 by (r): the PRICEY / drafted% and VALUE-first layers gave rankings the operator won't draft from, and the board's (f) build drifted from the replay's on 12-02",
-        "pod_replay.json; " + REV + "prereg_pm_etr.md")
+        "replaced 2026-12-03 by (r): the PRICEY / drafted% and VALUE-first layers gave rankings the operator won't draft from, and the board's (f) build drifted from the replay's on 12-02. For the 12-16 review: board and replay (f) differ only through device inputs (Q tags on pool players, the cut at the press, ties at 0.1); no fix applied, (f) is PREVIOUS",
+        "pod_replay.json; " + REV + "prereg_pm_etr.md, pm_f_drift_1202.md")
     mix = rd("draft_windows_mix.csv")
     fwd = [m for m in mix if m["date"] >= "2026-12-02" and m.get("pm_takes_untagged") not in ("", None)]
     tk = [int(m["pm_takes_untagged"]) for m in fwd]

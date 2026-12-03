@@ -4480,7 +4480,7 @@ function nbaEtrOrder(players, vals, pod, mode) {
   // rounded (the PM default from 2026-12-03, first 2026-12-01: the operator reads ETR in whole points, ADP inside a whole number), or straight decimals
   var v = mode === "straight" ? function (p) { return vals[p.player_id]; } : function (p) { return Math.floor(vals[p.player_id] + 0.5); };
   var ranked = players.filter(function (p) { return typeof vals[p.player_id] === "number"; })
-    .sort(function (x, y) { return v(y) - v(x) || tie(x, y); });
+    .sort(function (x, y) { return v(y) - v(x) || adp(x) - adp(y) || vals[y.player_id] - vals[x.player_id] || tie(x, y); });   // ETR's decimal third (2026-12-03)
   var rest = players.filter(function (p) { return typeof vals[p.player_id] !== "number"; }).sort(tie);
   var b = NBA_V3_BANDS[pod], t1 = nbaV3T1(ranked.map(function (p) { return Math.max(vals[p.player_id], 0); }), pod, NBA_LADDER[pod]);
   t1 = Math.min(t1, b[0] - 1);
