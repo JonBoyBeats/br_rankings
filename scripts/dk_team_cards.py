@@ -31,9 +31,10 @@ TIGHT_PCT and DEEP_PCT percentiles of the top-7 share instead."""
 TIGHT_PCT, DEEP_PCT = 2 / 3, 1 / 3
 """Rotation shape from the reference: a top-7 minutes share at or above the reference's 67th percentile is tight, under
 its 33rd deep, between standard (the top third, the bottom third)."""
-POOL_MIN_GAMES, PUNT_MIN = 3, 15.0
+POOL_MIN_GAMES, PUNT_MIN = 3, 8.0
 """The page's default pool (pool_verdict): a player with fewer than 3 games this season falls back to the old punt rule
-(out when projected under 15 minutes; the page keeps its news exception)."""
+(out when projected under 8 minutes; the page keeps its news exception). 2026-12-03 (the operator): 8, the page's
+PUNT_MIN since pool-2026-12-03-punt8; PREVIOUS = 15."""
 REF_THIN = 30
 """A reference of fewer teams than this is called thin in the wording."""
 MPG_BAR = 15.0

@@ -91,6 +91,8 @@ check("pool default: a recent 5x -> in", C.pool_verdict(5, [10, 21, 9, 11, 8], 4
 check("pool default: 20+ projected -> in", C.pool_verdict(5, [10, 12, 9], 4000, 22, False)[0] == "in")
 check("pool default: deep bench out without a 5x", C.pool_verdict(5, [1, 2, 0, 3, 1], 3000, 5, True)[0] == "out")
 check("pool default: deep bench in with a 5x in his last 5", C.pool_verdict(5, [1, 16, 0, 3, 1], 3000, 5, True)[0] == "in")
-check("pool default: under 3 games, the old punt rule", C.pool_verdict(2, [10, 12], 4000, 14, False)[0] == "out" and C.pool_verdict(2, [], 4000, 16, False)[0] == "in")
+check("pool default: under 3 games, the old punt rule at 8 minutes (PREVIOUS 15)", C.PUNT_MIN == 8 and C.pool_verdict(2, [10, 12], 4000, 7.9, False)[0] == "out" and
+      C.pool_verdict(2, [], 4000, 8, False)[0] == "in" and C.pool_verdict(2, [10, 12], 4000, 14, False) == ("in", "under 3 games: projected 8+ minutes") and
+      C.pool_verdict(2, [], 4000, 5, False) == ("out", "under 3 games: projected under 8 minutes"))
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
