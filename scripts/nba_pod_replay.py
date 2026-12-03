@@ -30,8 +30,9 @@ import nba_tier_history as T  # noqa: E402  the Tiers button rebuilt (ADP tiers,
 REP = M.REP
 OUT_MD = os.path.join(REP, "pod_replay.md")
 OUT_JSON = os.path.join(REP, "pod_replay.json")
-LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "r", "v", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
+LISTS = ["a", "b", "c1", "c2", "c3", "c4", "c5", "d", "e", "r", "m2", "v", "f1", "f2", "f3", "f4", "f5", "bp", "f", "g", "fn"] + ["d%d" % k for k in range(1, 6)] + ["p%d" % k for k in range(1, 6)] + ["pj"]
 NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP", "e": "(e) ETR (PM)", "r": "(r) ETR rounded to whole points, ADP within ties (PM)",
+         "m2": "(m2) the average of ETR rank and ADP rank, ADP within ties (PM)",
          "v": "(v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM)",
          **{"c%d" % k: "(c%d) mine, T%d's moves undone" % (k, k) for k in range(1, 6)},
          **{"f%d" % k: "(f%d) mine (PM), T%d in ETR's order" % (k, k) for k in range(1, 6)},
@@ -41,7 +42,7 @@ NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP"
          **{"p%d" % k: "(p%d) mine (AM), T%d in our Proj's order" % (k, k) for k in range(1, 6)},
          "pj": "(pj) our Proj's order (AM)"}
 PAIRS = [("a", y) for y in LISTS[1:]] + [("r", "e"), ("r", "f"), ("v", "f"), ("v", "r"), ("v", "e"), ("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
-                                         ] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
+                                         ("m2", "f"), ("m2", "r"), ("m2", "e"), ("m2", "d")] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
 ETR_BUTTON = "2026-11-17"     # the PM button on ETR tiers from this night: which ETR version the PM should use
 ETR_PAIRS = [("f", "e"), ("g", "f"), ("g", "e"), ("fn", "f"), ("fn", "e")]
 META = os.path.join(M.NBA, "daily", "meta.json")
@@ -151,6 +152,11 @@ def lists_for(rec, w, extra=None):
             L["e"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-etr[p], adp[p] or 999)))
             # (r) the operator's reading (2026-12-01): ETR rounded to whole points, ADP order within the same whole number
             L["r"] = finish(sorted((p for p in pool if etr[p] is not None), key=lambda p: (-int(etr[p] + 0.5), adp[p] or 999)))
+            # (m2) the operator's "merge" (2026-12-03, prereg_pm_merge.md): the average of ETR rank and ADP rank, ADP within ties
+            ep = [p for p in pool if etr[p] is not None]
+            er = {p: i for i, p in enumerate(sorted(ep, key=lambda p: (-etr[p], adp[p] or 999)))}
+            ar = {p: i for i, p in enumerate(sorted(ep, key=lambda p: (adp[p] is None, adp[p] or 999, p)))}
+            L["m2"] = finish(sorted(ep, key=lambda p: ((er[p] + ar[p]) / 2, adp[p] or 999)))
         mt = col(w + "_tier")                                   # my tiers at the lock
         if "e" in L and mt:
             for k in range(1, 6):                               # tier k's places in my list, filled in ETR's order
