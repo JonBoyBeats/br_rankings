@@ -498,7 +498,7 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + own_misses_lines(doc.get("own_misses")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + own_misses_lines(doc.get("own_misses")) + mixture_lines(doc.get("mixture")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
 
 
 def own_va_lines(v, coef=None, lean=None):
@@ -543,6 +543,21 @@ def own_misses_lines(v):
     out.append("- Primary tags over %d graded slates: %s%s." % (v.get("slates", 0), ", ".join("%s %d" % (t, n) for t, n in pc.items() if n),
                "" if v.get("recency", True) else " (recency off: no mirror history)"))
     return out
+
+
+def mixture_lines(v):
+    """Mixture valuation shadow (battle-royale-research dk_mixture.nightly, pre-registered 4d48bb61): each sim world's means
+    from one source (ours / GJ / RW at 1/3), mix − live paired by slate; aggregates only. Nothing live changes."""
+    if not v:
+        return []
+    if v.get("status") != "ok":
+        return ["Mixture valuation (shadow, prereg 4d48bb61): %s." % v.get("status")]
+    s = v["summary"]
+    f = lambda m, fmt="%+.3f": ("%s ± %s (%d up, %d down)" % (fmt % m["mean"], fmt.replace("+", "") % (m.get("se") or 0), m["pos"], m["neg"])) if m.get("n") else "n/a"
+    return ["Mixture valuation (shadow, prereg 4d48bb61), %d source slates, latest %s: %s. Mix − live, paired by slate: "
+            "quintile ρ %s [%s]; Q5 − Q1 realised ROI %s; over-trust gap %s; fill real net $ %s; finish pct %s." % (
+                v["slates"], v.get("latest"), s.get("verdict"), f(s["d_rho"]), s.get("d_rho_tier"), f(s["d_spread"]),
+                f(s["d_gap"], "%+.2f"), f(s["d_net"], "%+.1f"), f(s["d_pct"]))]
 
 
 def gj_lean_lines(v):

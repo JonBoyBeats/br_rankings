@@ -241,6 +241,12 @@ check("own misses: header, one line per miss with tags, primary counts (zeros dr
       len(_om) == 4 and "157583" in _om[0] and _om[2] == "- C D (OKST) +20.7: late out / replacement, Vegas total"
       and "late out / replacement 1, other 1." in _om[3].replace(" (recency off: no mirror history)", "") and "chalk team" not in _om[3] and "recency off" in _om[3], _om)
 check("own misses: nothing -> no lines", SC.own_misses_lines(None) == [] and SC.own_misses_lines({"status": "no graded slates", "slates": 0}) == [])
+_m = {"n": 4, "mean": 0.2, "se": 0.1, "pos": 3, "neg": 1}
+_mx = SC.mixture_lines({"status": "ok", "slates": 4, "latest": "2026-12-02_157583",
+                        "summary": {"verdict": "pre-decision (4 of 10 source slates)", "d_rho_tier": "NOISE", "d_rho": _m, "d_spread": _m, "d_gap": _m, "d_net": _m, "d_pct": _m}})
+check("mixture: one aggregate line, pre-decision, rho with its tier", len(_mx) == 1 and "4 source slates" in _mx[0] and "pre-decision" in _mx[0]
+      and "quintile ρ +0.200 ± 0.100 (3 up, 1 down) [NOISE]" in _mx[0], _mx)
+check("mixture: nothing -> no lines; no sources -> status", SC.mixture_lines(None) == [] and "no sources" in SC.mixture_lines({"status": "no sources", "slates": 0})[0])
 _tp = SC.own_va_lines({"n": 1, "review_at": 10, "status": "settling (1 of 10)", "total_vs_prev": {"gain": 0.2, "se": None, "better": 1, "n": 1, "review_at": 7}})
 check("own VA: the game total term vs PREVIOUS line", any("Game total term" in x and "better on 1 of 1; review at 7" in x for x in _tp), _tp)
 
