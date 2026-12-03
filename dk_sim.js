@@ -443,7 +443,7 @@
     var fieldIx = field.map(function (L) { return L.map(idx); });
     var P = mean.length, K = cand.length, size = contest.size || 0, paid = payTable(contest).length - 1;
     var w = Math.max(0, size - N) / fieldIx.length;               // each field lineup stands for w entries
-    var pts = new Float32Array(P), cs = new Float32Array(K * S), fa = new Float32Array(K * S), cut = { win: 0, top10: 0, cash: 0, top1: 0 };
+    var pts = new Float32Array(P), cs = new Float32Array(K * S), fa = new Float32Array(K * S), cut = { win: 0, top10: 0, cash: 0 };
     var fsc = new Float64Array(fieldIx.length), fieldPts = 0;
     function scoreAtPlace(place) {                                // the field's score at a place (1 = best)
       var i = fsc.length - Math.min(fsc.length, Math.max(1, Math.ceil(place / w)));
@@ -479,7 +479,6 @@
       for (var f = 0; f < fieldIx.length; f++) { var t = 0, L = fieldIx[f]; for (var j = 0; j < 8; j++) t += pts[L[j]]; fsc[f] = t; fieldPts += t / fieldIx.length / S; }
       fsc.sort();                                                  // ascending
       cut.win += scoreAtPlace(1) / S; cut.top10 += scoreAtPlace(Math.ceil(0.1 * size)) / S; cut.cash += scoreAtPlace(paid) / S;
-      cut.top1 += scoreAtPlace(Math.max(1, Math.ceil(0.01 * size))) / S;      // the top-1% line (2026-12-03: logged by the shrinkage shadow, sim minus real; reads nothing)
       for (var k = 0; k < K; k++) {
         var t2 = 0, L2 = candIx[k]; for (var j2 = 0; j2 < 8; j2++) t2 += pts[L2[j2]];
         var lo = 0, hi = fsc.length, t2e = t2 + 1e-6;              // field lineups scoring above t2 (an identical one ties)
