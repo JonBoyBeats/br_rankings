@@ -902,14 +902,40 @@
         ctx.rows.forEach(function (r) { var sg = +o.projSigma(r) || 0; mJ[r.id] = sg > 0 ? ctx.proj(r) * Math.exp(sg * gauss(ctx.random) - sg * sg / 2) : ctx.proj(r); });
         cx = Object.assign({}, ctx, { proj: function (r) { return mJ[r.id] != null ? mJ[r.id] : ctx.proj(r); } });
       }
+      var night = o.z ? nightPoints(cx, o.z, o.nightS) : null;
+      if (night && o.v2) v2Night(cx, o, night);
       var r = await solve(cx, Object.assign({}, o, { n: 1, minUnique: 1, rand: o.poolRand != null ? o.poolRand : CAND_RAND, noCaps: true,
-                                                      night: o.z ? nightPoints(cx, o.z, o.nightS) : null }));
+                                                      night: night }));
       tries++;
       if (!r.lineups.length) return { lineups: out, why: r.why };
       var key = r.lineups[0].ids.slice().sort().join(",");
       if (!seen[key]) { seen[key] = 1; out.push(r.lineups[0]); }
     }
     return { lineups: out, why: out.length < K ? "only " + out.length + " distinct lineups fit these rules" + (o.nightS != null && o.nightS < 1 ? " at this bank noise (" + o.nightS + ")" : "") + " in " + tries + " draws" : "" };
+  }
+
+  // Autopilot v2's pointed nights (2026-12-03, the operator; battle-royale-research analysis/cbb/dk/autopilot_v2_2026-12-03
+  // gen.js A3 / A4): one player per night, round robin over o.v2.ids, has his night redrawn after nightPoints.
+  //   bust     ("chalk busts", A4): his deviation drawn from the bottom 15% of the outcome shape z
+  //   minutes  ("minutes shocks", A3): his (jiggled) projection x (min + bump) / min, then a fresh draw from z
+  // the miss is his miss_dk, else 35% of that projection, as nightPoints; s = o.nightS (the bank noise)
+  function v2Night(cx, o, night) {
+    var v = o.v2, ids = v.ids || [];
+    if (!ids.length || !o.z) return;
+    v.k = (v.k || 0) + 1;
+    var id = String(ids[v.k % ids.length]), r = null;
+    for (var i = 0; i < cx.rows.length; i++) if (String(cx.rows[i].id) === id) { r = cx.rows[i]; break; }
+    if (!r || r.status === "Out") return;
+    var z = o.z, s = o.nightS == null ? 1 : o.nightS, m = cx.proj(r), d;
+    if (v.type === "bust") {
+      if (!v.low) { var zs = z.slice().sort(function (a, b) { return a - b; }); v.low = zs.slice(0, Math.max(1, Math.round(0.15 * zs.length))); }
+      d = v.low[(cx.random() * v.low.length) | 0];
+    } else if (v.type === "minutes") {
+      var mn = (v.min && v.min[id]) || r.min || 0;
+      if (mn > 0) m = m * (mn + (v.bump || 12)) / mn;
+      d = z[(cx.random() * z.length) | 0];
+    } else return;
+    night[id] = Math.max(0, m + s * d * (r.miss_dk || 0.35 * m));
   }
 
   // Variants around a lineup (the DK page's Variants of the top, 2026-11-19): M draws, each locking a random K of the
@@ -1101,7 +1127,7 @@
     return o;
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
+  return { CAP: CAP, v2Night: v2Night, SLOTS: SLOTS, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
            gatedProj: gatedProj, seeded: seeded, fitMinutes: fitMinutes, fitShare: fitShare, steepen: steepen, refitTeam: refitTeam, STEEP_REBUILD: STEEP_REBUILD, usable: usable, aloneStats: aloneStats, tiers: tiers, fieldOwnPctile: fieldOwnPctile, assign: assign, solve: solve, payTable: payTable,
            simulate: simulate, builder: builder, pick: pick, expoLimit: expoLimit, lateSlots: lateSlots, variants: variants, fits: fits, value: value, topAlone: topAlone, diversity: diversity,
            pool: pool, poolDraw: poolDraw, simPick: simPick, pickJoint: pickJoint, rulesFor: rulesFor, passes: passes, underRules: underRules,

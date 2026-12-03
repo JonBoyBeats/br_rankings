@@ -26,6 +26,7 @@ async function settings(pg, o) {
     const ids = { base: "apBase", stack: "apStack", greens: "apGreens", sg: "apSG", sb: "apSB" }, st = { scan: "apStScan", base: "apStBase", games: "apStGames", sg: "apStSG", sb: "apStSB" };
     Object.keys(ids).forEach(k => { if (o[k] != null) $(ids[k]).value = o[k]; });
     Object.keys(st).forEach(k => { if (o.st && o.st[k] != null) $(st[k]).checked = o.st[k]; });
+    $("apVer").value = o.ver || "prev";      // these checks are the previous Autopilot's (v2: tests/dk_autopilot_v2.js)
     apKeep();
   }, o);
 }
