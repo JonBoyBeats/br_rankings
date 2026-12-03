@@ -1,0 +1,48 @@
+// The CBB guard for the NBA Classic mode (2026-12-03, analysis/nba/dk_classic/prereg.md): a seeded CBB run on the
+// fixture slate (Autopilot v2 at small sizes, the cut, the fill, the late-swap slot order and the entries export)
+// written as one JSON. Run it on main and on the change: the two files must be byte-identical.
+//   node tests/dk_cbb_guard.js [root dir] > out.json
+const { chromium } = require("playwright");
+const fs = require("fs"), os = require("os"), path = require("path");
+const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "..")), FIX = path.join(__dirname, "dk_fixture");
+
+async function routes(pg) {
+  await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  for (const [re, f] of [[/dk_cbb_morning/, "dk_cbb_morning.json"], [/dk_cbb_field/, "dk_cbb_field.json"], [/cbb_news/, "cbb_news.json"], [/dk_cbb_teams/, "dk_cbb_teams.json"]])
+    await pg.route(re, r => r.fulfill({ path: path.join(FIX, f), contentType: "application/json" }));
+  await pg.route(/dk_cbb_writeups|gate\.json|own_watch\.json|field_fit\.json|lab\.json|api\.github\.com|bank_noise|triangulation|own_va/, r => r.fulfill({ status: 404, body: "" }));
+}
+
+(async () => {
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "cbbguard-")), { viewport: { width: 1440, height: 1000 } });
+  // every Math.random draw seeded, so two runs of the same code give the same output
+  await ctx.addInitScript(() => { let a = 20261203; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
+  const pg = await ctx.newPage(), errors = [];
+  pg.on("pageerror", e => errors.push(e.message));
+  await routes(pg);
+  await pg.goto("file://" + path.join(ROOT, "dk.html"));
+  await pg.waitForSelector("#players .row");
+  const c0 = await pg.evaluate(() => {
+    const c = slate.contests.find(c => c.payouts && document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'));
+    const i = document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'); i.value = 5; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(c.id);
+  });
+  await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(() => { $("apBox").open = true; });
+  await pg.evaluate(() => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; });
+  await pg.click("#apRun");
+  await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
+  const out = await pg.evaluate(async cid => {
+    $("cutKeep").value = 30; $("cutNights").value = 300;
+    const cutMsg = await runCut();
+    const into = {}; const fillMsg = await pickPortfolios(into);
+    const cx = ctx(), lines = BANK.lineups.map(L => L.ids);
+    return { cid, entries: entriesN(), bank: BANK.lineups.map(L => [L.ids, L.slots]), tags: BANK.tags, cut: CUT && CUT.keep, cutMsg: typeof cutMsg === "string" ? cutMsg : null,
+             fill: into, fillMsg: typeof fillMsg === "string" ? fillMsg : null,
+             late: lines.slice(0, 40).map(ids => DKSim.lateSlots(cx, ids)), assign: lines.slice(0, 40).map(ids => DKSim.assign ? DKSim.assign(cx, ids) : null),
+             slots: DKSim.SLOTS };
+  }, c0);
+  out.errors = errors;
+  process.stdout.write(JSON.stringify(out));
+  await ctx.close();
+})().catch(e => { console.error(e); process.exit(1); });
