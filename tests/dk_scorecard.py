@@ -233,6 +233,16 @@ _ov = SC.own_va_lines({"n": 2, "review_at": 10, "status": "settling (2 of 10)", 
 check("own VA: header counts toward the 10-slate review", _ov[0].startswith("Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 2 of 10"), _ov[0])
 check("own VA: coefficients, VA vs V0 with the top-8 miss, the V0 nights listed", "val_gj +8.740" in _ov[1] and "better on 2 of 2" in _ov[2] and "V0 +50.0, VA +40.0" in _ov[2] and "157999 (no Gajewski file" in _ov[3], _ov)
 check("own VA: nothing yet -> no lines", SC.own_va_lines(None) == [])
+_om = SC.own_misses_lines({"status": "ok", "slates": 3, "recency": False, "date": "2026-12-02", "slate": "157583",
+                           "misses": [{"name": "A B", "team": "ND", "miss": -25.4, "primary": "other", "all_tags": "other"},
+                                      {"name": "C D", "team": "OKST", "miss": 20.7, "primary": "late out / replacement", "all_tags": "late out / replacement|Vegas total"}],
+                           "primary_counts": {"late out / replacement": 1, "chalk team": 0, "other": 1}})
+check("own misses: header, one line per miss with tags, primary counts (zeros dropped), recency flag",
+      len(_om) == 4 and "157583" in _om[0] and _om[2] == "- C D (OKST) +20.7: late out / replacement, Vegas total"
+      and "late out / replacement 1, other 1." in _om[3].replace(" (recency off: no mirror history)", "") and "chalk team" not in _om[3] and "recency off" in _om[3], _om)
+check("own misses: nothing -> no lines", SC.own_misses_lines(None) == [] and SC.own_misses_lines({"status": "no graded slates", "slates": 0}) == [])
+_tp = SC.own_va_lines({"n": 1, "review_at": 10, "status": "settling (1 of 10)", "total_vs_prev": {"gain": 0.2, "se": None, "better": 1, "n": 1, "review_at": 7}})
+check("own VA: the game total term vs PREVIOUS line", any("Game total term" in x and "better on 1 of 1; review at 7" in x for x in _tp), _tp)
 
 # strengths recipe section (amendment 2026-12-01)
 _mk = lambda b, s1: {"n": 10, "US": {"pts": 7.0, "bias": 0.5, "min": 5.0, "ppm": 0.25}, "BLEND": {"pts": b, "bias": 1.0, "min": None, "ppm": None},

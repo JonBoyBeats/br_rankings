@@ -497,7 +497,7 @@ def source_lines(doc=None):
         out += ["", "%s blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x "
                 "our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at %d graded slates "
                 "(now %d)%s." % (name, BLEND_AT, len(g), " — DUE NOW" if len(g) >= BLEND_AT else ""), ""]
-    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
+    return out + own_va_lines(doc.get("own_va"), doc.get("own_va_coef"), doc.get("gj_lean")) + own_misses_lines(doc.get("own_misses")) + value_own_lines(doc.get("value_own")) + gj_lean_lines(doc.get("gj_lean")) + triangulation_lines(doc.get("triangulation")) + strengths_lines(doc.get("triangulation")) + blend_lines(doc.get("blend"))
 
 
 def own_va_lines(v, coef=None, lean=None):
@@ -515,6 +515,10 @@ def own_va_lines(v, coef=None, lean=None):
         c = v.get("conc") or {}
         out.append("- Chalk MAE, VA vs V0: %s, better on %d of %d; top-8 miss (real - predicted) V0 %+.1f, VA %+.1f." % (
             f_ms(d["gain"], d.get("se"), d["n"], signed=True), d["better"], d["n"], c.get("V0", 0), c.get("VA", 0)))
+    tp = v.get("total_vs_prev")
+    if tp:
+        out.append("- Game total term (from 2026-12-03) vs PREVIOUS (VA without it), chalk MAE: %s, better on %d of %d; review at %d." % (
+            f_ms(tp["gain"], tp.get("se"), tp["n"], signed=True), tp["better"], tp["n"], tp.get("review_at", 7)))
     fb = v.get("fallback_nights") or []
     if fb:
         out.append("- Not counted (V0 that night): %s." % "; ".join("%s (%s%s)" % (x["slate"], x["why"], ", page " + x["page"] if x.get("page") else "") for x in fb))
@@ -524,6 +528,19 @@ def own_va_lines(v, coef=None, lean=None):
             h = lambda x: "%+.2f (%d of %d)" % (x["gain"], x["better"], x["n"])
             out.append("- Head to head at the review (gj_lean, held out): VA %s; VB %s; VC %s vs V0; VB vs VA %s." % (
                 h(al["vs_V0"]["VA"]), h(al["vs_V0"]["VB"]), h(al["vs_V0"]["VC"]), h(al["VB_vs_VA"])))
+    return out
+
+
+def own_misses_lines(v):
+    """The night's 5 biggest ownership misses with their cause tags (battle-royale-research dk_own_misslog.nightly,
+    pre-registered b9a8c78f): names, tags and real - ours only; the per-player log stays private."""
+    if not v or not v.get("misses"):
+        return []
+    out = ["Ownership misses, %s (%s; real - ours, primary tag first):" % (v.get("date"), v.get("slate"))]
+    out += ["- %s (%s) %+.1f: %s" % (m["name"], m["team"], m["miss"], m["all_tags"].replace("|", ", ")) for m in v["misses"]]
+    pc = v.get("primary_counts") or {}
+    out.append("- Primary tags over %d graded slates: %s%s." % (v.get("slates", 0), ", ".join("%s %d" % (t, n) for t, n in pc.items() if n),
+               "" if v.get("recency", True) else " (recency off: no mirror history)"))
     return out
 
 
