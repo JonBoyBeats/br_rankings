@@ -5945,7 +5945,7 @@ function apV2In(r) {         // the clean pool: not Out, PUNT_MIN+ projected min
 function apV2Sizes() { return apGames().length >= 4 ? AP2.big : AP2.small; }
 function apV2Paint() {
   var v2 = $("apVer").value !== "prev";
-  $("apPrevGrid").hidden = $("apPrevSteps").hidden = $("apReview").hidden = !v2 ? false : true;
+  $("apPrevGrid").hidden = $("apPrevSteps").hidden = $("apReview").hidden = $("apPicks").hidden = !v2 ? false : true;   // v2 ignores AP_PICKS: the per-game review shows for previous only
   if (!v2 || !slate) { $("apV2Note").textContent = ""; return; }
   var z = apV2Sizes(), n = rows.filter(apV2In).length;
   $("apV2Note").textContent = "v2: base " + z.base + " + chalk busts " + z.bust + " + minutes shocks " + z.shock + " = " + (z.base + z.bust + z.shock) + " on " + apGames().length + " games; clean pool " + n + " players.";

@@ -86,9 +86,11 @@ const SNAP = () => JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloo
   check("run: no scan step, no scan floors", !res.floorsTag && !/[Ss]can/.test(res.steps.map(s => s[0]).join()));
 
   // Autopilot (previous) still there
+  const picksV2 = await pg.evaluate(() => $("apPicks").hidden);
   await pg.evaluate(() => { $("apVer").value = "prev"; $("apVer").dispatchEvent(new Event("change")); });
-  const pv = await pg.evaluate(() => ({ grid: $("apPrevGrid").hidden, plan: apPlan(apOpts(), {}).map(s => s.kind), ver: apOpts().ver }));
+  const pv = await pg.evaluate(() => ({ grid: $("apPrevGrid").hidden, picks: $("apPicks").hidden, plan: apPlan(apOpts(), {}).map(s => s.kind), ver: apOpts().ver }));
   check("Autopilot (previous) selectable: its steps and settings back", !pv.grid && pv.ver === "prev" && pv.plan.indexOf("v2") < 0 && pv.plan.indexOf("base") >= 0, JSON.stringify(pv));
+  check("per-game picks review hidden under v2 (it ignores AP_PICKS), shown under previous", picksV2 === true && pv.picks === false, JSON.stringify({ picksV2, picksPrev: pv.picks }));
   check("no page errors", errors.length === 0, errors.join(" | "));
   await ctx.close();
   passes.forEach(p => console.log("ok   " + p)); fails.forEach(f => console.log("FAIL " + f));
