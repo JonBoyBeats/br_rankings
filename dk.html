@@ -1942,6 +1942,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         '<button type="button" class="qout act" title="' +
         (state.outs[r.id] ? "Undo out: put him back as Questionable" : "Mark out: rule him out, his teammates share his minutes (200 for the team)") + '">' +
         (state.outs[r.id] ? "undo" : "out") + "</button>" :
+      r.status !== "Out" ? '<button type="button" class="qout act" title="Mark out: rule him out (late news), his teammates share his minutes (200 for the team) and the field swaps him">out</button>' :
       false ? '<button type="button" class="deepin act" data-id="' + esc(r.id) + '" title="' + (r.poolWhy ?
         (r.deepOut ? "Out of the pool by default (the write-up's pool rule: " + esc(r.poolWhy) + "). Use him" : "In the pool (" + esc(r.poolWhy) + "): leave him out") : r.punt ?
         (r.deepOut ? "Projected under " + PUNT_MIN + " minutes with no news raising them: out of the pool by default. Use him" : "Brought back (under " + PUNT_MIN + " minutes): leave him out again") :

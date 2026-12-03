@@ -2762,7 +2762,7 @@ function audit(name, L, o) {
                 whoMoved: Math.abs(at(".who") - who0), lxMoved: Math.abs(at(".lx") - lx0), third, moved: p.scrollLeft };
     p.scrollLeft = 0;
     // +set in the pinned L / X group on one line with L and X, the scan's + hidden; a tap adds him to the set and says so
-    const sr = [...p.querySelectorAll(".row")].find(x => x.querySelector(".setadd") && !x.querySelector(".act")), sb = sr.querySelector(".setadd");
+    const rws = [...p.querySelectorAll(".row")], sr = rws.find(x => x.querySelector(".setadd") && !x.querySelector(".act")) || rws.find(x => x.querySelector(".setadd")), sb = sr.querySelector(".setadd");
     const sel0 = [...document.getElementById("rtList").selectedOptions].map(o => o.value), type0 = document.getElementById("rtType").value;
     r.setTop = Math.abs(sb.getBoundingClientRect().top - sr.querySelector(".lock").getBoundingClientRect().top) < 3;
     r.setIn = sb.getBoundingClientRect().right <= sr.querySelector(".who").getBoundingClientRect().left + 1 && getComputedStyle(sb).display !== "none";
