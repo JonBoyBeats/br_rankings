@@ -210,6 +210,15 @@
      "2026-12-03 | FIELD page VA field P+D: pool draw + chalk core + same-user copies | dk.html vaField / fieldFor, dk_sim.js DK"
     ],
     "note": "page VA field P+D (main; flagship operator-adopted over its failed n = 2 gate, read at 5 flagship slates); PREVIOUS vaReweight"
+   },
+   {
+    "tag": "field-2026-12-03-classes",
+    "from": "2026-12-03",
+    "first_slate": "157585",
+    "rows": [
+     "2026-12-03 | FIELD contest classes: And-One / Quarter Jukebox / Dime Time share main's field, Pull Up Jumper flagship's | dk.html fieldClass / fieldFor: the P+D f"
+    ],
+    "note": "field by contest family (main: And-One / Quarter Jukebox / Dime Time; flagship: Pull Up Jumper); payouts per contest; PREVIOUS by profile"
    }
   ],
   "cut": [

@@ -85,6 +85,29 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   });
   check("with field_pool: main's and flagship's fields are DKSim.vaFieldPD on the pool (main's the field), fieldFor by type",
         pv.field === "pd" && pv.main && pv.isMain && pv.flagPD && pv.forMain && pv.forFlag && pv.n === pv.n0 && pv.dup && pv.dup.main, JSON.stringify(pv));
+  // the contest classes (2026-12-03): And-One, Quarter Jukebox, Dime Time share main's field, Pull Up Jumper flagship's,
+  // by family whatever profile a contest is set to; the cut values each contest on its own payout table
+  const cl2 = await pg.evaluate(async () => {
+    const F0 = fieldDoc.slates[String(slate.draft_group_id)], pool = F0.field.concat(F0.field.map(L => L.slice().reverse()));
+    const r = vaField(Object.assign({}, F0, { field_pool: pool })), saved = fieldAdj; fieldAdj = r;
+    const mk = (id, name, size) => ({ id, name, size, entry_fee: 1, payouts: [[1, 1, 100], [2, 5, 20], [6, Math.round(size / 5), 2]] });
+    const ao = mk(11, "CBB $1K And-One", 1000), qj = mk(12, "CBB $200 Quarter Jukebox", 800), dt = mk(13, "CBB $50 Dime Time [Just $0.10!]", 500), puj = mk(14, "CBB $4K Pull Up Jumper", 300);
+    const P = {}; P[String(ao.id)] = "flagship"; P[String(puj.id)] = "main"; store(profKey(), P);      // profiles set against their family
+    const o = { cls: [ao, qj, dt, puj].map(fieldClass), fld: [ao, qj, dt, puj].map(c => fieldFor(c) === r.types[fieldClass(c)]),
+                other: fieldClass({ id: 15, name: "CBB $500 High Five", size: 118 }) };
+    store(profKey(), {});
+    // cut: two contests on one field; changing one's payout table leaves the other's values alone and moves its own
+    const bank = r.types.main.slice(0, 12).map(ids => ({ ids: ids.slice() })), cx = ctx();
+    const run = async q => { const res = await DKSim.cutPool(Object.assign(cx, { random: DKSim.seeded(5) }), bank, [{ contest: ao, n: 1, field: fieldFor(ao) }, { contest: q, n: 1, field: fieldFor(q) }],
+                                                             r.field, fieldDoc.z, bank.length, 0.1, 200, null, null, { mode: "equal" }); return bank.map((L, i) => res.est(i)); };
+    const a = await run(qj), b = await run(Object.assign({}, qj, { payouts: [[1, 1, 400], [2, 5, 5]] }));
+    o.aoSame = a.every((v, i) => Math.abs(v[0] - b[i][0]) < 1e-9); o.qjMoved = a.some((v, i) => Math.abs(v[1] - b[i][1]) > 1e-6);
+    fieldAdj = saved; adjustField();
+    return o;
+  });
+  check("contest classes: And-One / Quarter Jukebox / Dime Time on main's field, Pull Up Jumper on flagship's, whatever the profile; others by profile",
+        JSON.stringify(cl2.cls) === JSON.stringify(["main", "main", "main", "flagship"]) && cl2.fld.every(Boolean) && cl2.other === "flagship", JSON.stringify(cl2));
+  check("contest classes: the cut values each contest on its own payout table", cl2.aoSame && cl2.qjMoved, JSON.stringify(cl2));
   await pg.click("#srcClear");
   const cl = await pg.evaluate(() => ({ model: VAINFO.model, line: $("ownLine").textContent, adj: !!fieldAdj }));
   check("Clear sources: back to ours, flagged", cl.model === "V0" && /using ours/.test(cl.line) && !cl.adj, JSON.stringify(cl));

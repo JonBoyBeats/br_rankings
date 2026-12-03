@@ -2046,10 +2046,21 @@ function fieldFitText(fd) {
   }).join("; ");
 }
 function fieldBand(c) { var sz = (c && c.size) || 0; return sz >= 300 ? "large" : sz >= 30 ? "medium" : "small"; }
+/* The field class (2026-12-03, BRR contest_classes_2026-12-03): And-One, Quarter Jukebox and Dime Time share one field
+   (main), Pull Up Jumper has its own (flagship), by the contest's family whatever profile it is set to; any other contest
+   by its profile (lab as main). Payouts stay per contest (DKSim.payTable on the contest's own table, its field scaled to
+   its size); same-user copies at the class rate (VA_PD r). */
+function fieldClass(c) {
+  var nm = (c && c.name) || "";
+  if (/pull up jumper/i.test(nm)) return "flagship";
+  if (/and-one|quarter jukebox|dime time/i.test(nm)) return "main";
+  var p = typeof profileOf === "function" ? profileOf(c) : null;
+  return p === "lab" ? "main" : p;
+}
 function fieldFor(c) {
   var F = fieldOf(); if (!F) return null;
-  // P+D's field for the contest's type (main, lab as main, flagship)
-  var pt = F.types && c && c.id != null && slate && typeof profileOf === "function" ? profileOf(c) : null, tk = pt === "lab" ? "main" : pt;
+  // P+D's field for the contest's field class (fieldClass)
+  var tk = F.types && c && c.id != null && slate ? fieldClass(c) : null;
   if (tk && F.types[tk] && F.types[tk].length) return F.types[tk];
   var b = F.bands && F.bands[fieldBand(c)], fd = b && b.field && b.field.length ? b.field : F.field;
   return typeof profileOf === "function" && c && c.id != null && slate && profileOf(c) === "qualifier" ? qualField(fd) : fd;     // contest profiles: the qualifiers' chalk field
