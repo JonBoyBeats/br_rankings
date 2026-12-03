@@ -42,7 +42,7 @@ NAMES = {"a": "(a) my locked list", "b": "(b) the button's list", "d": "(d) ADP"
          **{"p%d" % k: "(p%d) mine (AM), T%d in our Proj's order" % (k, k) for k in range(1, 6)},
          "pj": "(pj) our Proj's order (AM)"}
 PAIRS = [("a", y) for y in LISTS[1:]] + [("r", "e"), ("r", "f"), ("v", "f"), ("v", "r"), ("v", "e"), ("g", "e"), ("bp", "f"), ("f", "e"), ("g", "f"), ("fn", "f"), ("fn", "e"),
-                                         ("m2", "f"), ("m2", "r"), ("m2", "e"), ("m2", "d")] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
+                                         ("m2", "f"), ("m2", "r"), ("m2", "e"), ("m2", "d"), ("r", "d")] + [(x % k, "d%d" % k) for k in range(1, 6) for x in ("f%d", "p%d")]   # each tier: ETR (PM) or Proj (AM) vs ADP
 ETR_BUTTON = "2026-11-17"     # the PM button on ETR tiers from this night: which ETR version the PM should use
 ETR_PAIRS = [("f", "e"), ("g", "f"), ("g", "e"), ("fn", "f"), ("fn", "e")]
 META = os.path.join(M.NBA, "daily", "meta.json")

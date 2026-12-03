@@ -80,20 +80,23 @@ def build_rows():
     """The tracker's rows: (what, status, since, nights, read, rule, source)."""
     rows = []
     add = lambda *r: rows.append(r)
-    # ---- PM default (f)
-    fr, fe, fa = pod_since("pm-etr-f", "pm", "r-f"), pod_since("pm-etr-f", "pm", "f-e"), pod_since("pm-etr-f", "pm", "f")
-    stop = ""
-    if fr and fr.get("top1") and fr["top1"].get("lo") is not None and -fr["top1"]["lo"] < 0:
-        stop = " **STOP-CHECK HIT: (f) below (r) beyond noise**"
-    n_f = (fr or {}).get("top1", {}).get("nights", 0) if fr else 0
-    add("PM default (f): PM = ETR builds ETR-ladder tiers nudged toward ADP", "ADOPTED-monitoring", "2026-12-02", "%d of 14" % n_f,
-        "(f)−(r) top 1%% %s; (f)−(e) %s; (f)−(old list) %s%s" % (pr(fr, "top1", neg=True), pr(fe, "top1"), pr(fa, "top1", neg=True), stop),
-        "stop-check: (f)−(r) top-1% 80% range wholly below 0 → back to the operator; review at 14 nights",
-        "pod_replay.json (since pm-etr-f); " + REV + "prereg_pm_etr.md")
+    # ---- PM default (r) = M1 from 2026-12-03 (prereg_pm_merge.md; operator 2026-12-03); (f) PREVIOUS
+    rr = {k: pod_since("pm-etr-round", "pm", k) for k in ("r-f", "r-e", "m2-r", "r-d", "r")}
+    n_r = (rr["r-f"] or {}).get("top1", {}).get("nights", 0) if rr["r-f"] else 0
+    add("PM default (r) = M1: PM = ETR orders by ETR rounded to whole points, ADP inside ties", "ADOPTED-monitoring", "2026-12-03", "%d of 14" % n_r,
+        "(r)−(f) top 1%% %s, top 10%% %s; (r)−(e) %s; (r)−M2 %s; (r)−ADP %s; (r)−(old list) %s" % (
+            pr(rr["r-f"], "top1"), pr(rr["r-f"], "top10"), pr(rr["r-e"], "top1"), pr(rr["m2-r"], "top1", neg=True), pr(rr["r-d"], "top1"), pr(rr["r"], "top1", neg=True)),
+        "review at 14 PM nights against (f), (e), M2 and ADP, rule 5 tags; PREVIOUS (f): backtest (r)−(f) −0.81 top-1% (−1.41 to −0.26), level on top 10%, 35 nights (selection favours (f))",
+        "pod_replay.json (since pm-etr-round); " + REV + "prereg_pm_merge.md, pm_merge_output.txt")
+    fr, fe = pod_since("pm-etr-f", "pm", "r-f"), pod_since("pm-etr-f", "pm", "f-e")
+    add("(f) ETR-ladder tiers nudged toward ADP: the PM default 2026-12-02 only, PREVIOUS (under More)", "SHADOW", "2026-12-02", "graded nightly",
+        "since 12-02: (f)−(r) top 1%% %s; (f)−(e) %s" % (pr(fr, "top1", neg=True), pr(fe, "top1")),
+        "replaced 2026-12-03 by (r): the PRICEY / drafted% and VALUE-first layers gave rankings the operator won't draft from, and the board's (f) build drifted from the replay's on 12-02",
+        "pod_replay.json; " + REV + "prereg_pm_etr.md")
     mix = rd("draft_windows_mix.csv")
     fwd = [m for m in mix if m["date"] >= "2026-12-02" and m.get("pm_takes_untagged") not in ("", None)]
     tk = [int(m["pm_takes_untagged"]) for m in fwd]
-    add("Takes off (f): your PM moves across whole-number ETR or a tier line (tagged reads apart)", "ADOPTED-monitoring", "2026-12-02",
+    add("Takes off the PM build: your PM moves across whole-number ETR or a tier line (tagged reads apart)", "ADOPTED-monitoring", "2026-12-02",
         "%d" % len(fwd), "untagged takes a night: %s; flagged nights (>5): %d" % ("%.1f" % st.mean(tk) if tk else "–", sum(t > 5 for t in tk)),
         "logged only; PREVIOUS median 22 a night", "draft_windows.md")
     # ---- draft windows
@@ -196,7 +199,7 @@ def build_rows():
 
 
 # review dates (the pre-registered decision points) and stop rules, by the start of a row's title
-REVIEW = [("PM default (f)", "2026-12-16"), ("Takes off (f)", None), ("Draft windows", "2026-12-12"), ("H5 ", "2026-12-15"),
+REVIEW = [("PM default (r)", "2026-12-16"), ("Takes off the PM build", None), ("Draft windows", "2026-12-12"), ("H5 ", "2026-12-15"),
           ("H3 ", "2026-12-16"), ("Boom peer bump", "2026-12-16"), ("AM: the Tiers button", "2026-12-16"), ("ETR 'market wrong'", "2027-01-02"), ("Live sim: K 1.6", "2026-12-16")]
 
 

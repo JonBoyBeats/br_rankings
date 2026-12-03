@@ -160,7 +160,8 @@ def main():
     pj = os.path.join(REP, "pod_replay.json")
     if os.path.exists(pj):
         P = json.load(open(pj)).get("paired", {}).get("pm", {})
-        for key, nm in (("f", "(f) ETR tiers nudged to ADP: the PM default"), ("r", "(r) ETR rounded, ADP ties"), ("e", "(e) ETR straight"), ("v", "(v) ADP tiers, ETR rounded inside")):
+        for key, nm in (("r", "(r) ETR rounded, ADP ties: the PM default from 12-03"), ("f", "(f) ETR tiers nudged to ADP: PREVIOUS (12-02)"), ("e", "(e) ETR straight"),
+                        ("m2", "(m2) average of ETR rank and ADP rank"), ("v", "(v) ADP tiers, ETR rounded inside")):
             c = (P.get(key) or {}).get("top1")
             if c and c.get("diff") is not None:
                 shadows.append({"id": "shadow-" + key, "title": nm, "status": "SHADOW",

@@ -844,8 +844,8 @@
           <button type="button" id="buildTiers" class="nba-more" title="Order everyone by Proj, best first">Order by Proj</button>
           <button type="button" id="tiersBtn" aria-pressed="false" title="Build the tiers from scratch: an ADP ladder and a projection ladder, lines at their biggest gaps, combined into five tiers with VALUE and PRICEY flags. Moves after it are logged as takes">Tiers</button>
           <button type="button" id="rulesCmpBtn" class="nba-more" title="Today's slate under the old button and the new rules, side by side. Changes nothing on your board">Old vs new</button>
-          <button type="button" id="etrOrderBtn" class="nba-data" title="The PM default from 2026-12-02, (f): ETR's tiers moved one toward ADP's at 2+ apart, VALUE / rest / PRICEY, ETR (rounded, ADP ties) inside, the T4 PRICEY drop, the Q rules, T5's drafted% line and 20-minute floor. ETR rounded or straight are in More. Saved as the build, so a move across whole numbers or a tier line after it is logged as a take">PM = ETR</button>
-          <select id="etrOrderMode" class="nba-data nba-more" title="PM = ETR: (f) ETR's tiers moved one toward ADP's (the default from 2026-12-02), ETR rounded to whole points with ADP inside ties, or ETR's straight decimals"><option value="f">ETR tiers (f)</option><option value="round">ETR rounded</option><option value="straight">ETR straight</option></select>
+          <button type="button" id="etrOrderBtn" class="nba-data" title="The PM default from 2026-12-03: ETR's latest file rounded to whole points, highest first, ADP inside a whole number; tier lines on ETR's rank ladder. (f), the 2026-12-02 default, and ETR straight are in More. Saved as the build, so a move across whole numbers or a tier line after it is logged as a take">PM = ETR</button>
+          <select id="etrOrderMode" class="nba-data nba-more" title="PM = ETR: ETR rounded to whole points with ADP inside ties (the default from 2026-12-03), (f) ETR's tiers moved one toward ADP's (PREVIOUS, the default 2026-12-02), or ETR's straight decimals"><option value="round">ETR rounded</option><option value="f">ETR tiers (f), PREVIOUS</option><option value="straight">ETR straight</option></select>
           <button type="button" id="swapBtn" class="nba-data" title="After your last draft and ETR's final: T1-T4 as at your PM lock, everyone else by the latest projection, the top 16 as T5 and the line under them. Then press the green Swap lock">Swaps</button>
           <select id="tiersSrc" class="nba-data nba-more" title="The projection ladder's source: Auto is our Proj until ETR's file is in, then ETR"><option value="auto">Auto</option><option value="ours">Ours</option><option value="etr">ETR</option></select>
           <button type="button" id="copyMain" hidden title="Rank this slate's players exactly as your main slate ranks them, then fill in the rest">Copy main ranks</button>
@@ -4477,7 +4477,7 @@ function pressTiers() {
 function nbaEtrOrder(players, vals, pod, mode) {
   var adp = function (p) { return hasAdp(p) ? p.adp : 999; };
   var tie = function (x, y) { return adp(x) - adp(y) || (x.player_id < y.player_id ? -1 : 1); };
-  // rounded (the default, 2026-12-01: the operator reads ETR in whole points, ADP inside a whole number), or straight decimals
+  // rounded (the PM default from 2026-12-03, first 2026-12-01: the operator reads ETR in whole points, ADP inside a whole number), or straight decimals
   var v = mode === "straight" ? function (p) { return vals[p.player_id]; } : function (p) { return Math.floor(vals[p.player_id] + 0.5); };
   var ranked = players.filter(function (p) { return typeof vals[p.player_id] === "number"; })
     .sort(function (x, y) { return v(y) - v(x) || tie(x, y); });
@@ -4487,8 +4487,8 @@ function nbaEtrOrder(players, vals, pod, mode) {
   return { order: ranked.concat(rest).map(function (p) { return p.player_id; }), ranked: ranked.length,
            starts: [t1 + 1, b[0] + 1, b[1] + 1, b[2] + 1] };
 }
-var NBA_ETR_MODE = "brr:nba:etrmode2";     // PM = ETR: "f" (default from 2026-12-02), "round" or "straight"
-/** (f), the operator's PM default from 2026-12-02 (prereg_pm_etr.md): the 11-13 button on ETR's ladder (nbaBuildLaddersNew with
+var NBA_ETR_MODE = "brr:nba:etrmode3";     // PM = ETR: "round" (default from 2026-12-03), "f" (PREVIOUS, 2026-12-02) or "straight"; a new key so a saved "f" doesn't carry over
+/** (f), the operator's PM default on 2026-12-02 only, PREVIOUS from 2026-12-03 (under More; prereg_pm_etr.md): the 11-13 button on ETR's ladder (nbaBuildLaddersNew with
     NBA_PM_BASE "etr"): ETR's tiers moved one toward ADP's at 2+ apart, VALUE / rest / PRICEY, the PM order rules, the T4 PRICEY
     drop, the Q rules, the T5 drafted% line and minutes floor. The same build as the pod replay's (f) (scripts/nba_tier_history.py
     base "etr"), checked against it in brrSelfTest. */
@@ -4505,8 +4505,8 @@ function pressEtrOrder() {
   var prev = load(K.tierBuild(label), null);
   if (prev && prev.moves && prev.moves.length && !window.confirm("Reorder by ETR's file? Your " + prev.moves.length +
       " hand move" + (prev.moves.length === 1 ? "" : "s") + " since the last build stay logged with it.")) return;
-  var mode = load(NBA_ETR_MODE, "f"), seen = {}, pod = nbaPodSize(s) === 4 ? 4 : 6, b, e;
-  if (mode !== "round" && mode !== "straight") mode = "f";
+  var mode = load(NBA_ETR_MODE, "round"), seen = {}, pod = nbaPodSize(s) === 4 ? 4 : 6, b, e;
+  if (mode !== "f" && mode !== "straight") mode = "round";
   if (mode === "f") {
     b = nbaBuildPmF();
     e = { order: b.order, ranked: b.cut };
@@ -7587,7 +7587,7 @@ $("lockPm").addEventListener("click", function () { lockBoard("pm"); });
 $("lockSwap").addEventListener("click", function () { applySwapOrder(true); });
 $("tiersBtn").addEventListener("click", function () { pressTiers(); });
 $("etrOrderBtn").addEventListener("click", function () { pressEtrOrder(); });
-$("etrOrderMode").value = ["f", "round", "straight"].indexOf(load(NBA_ETR_MODE, "f")) >= 0 ? load(NBA_ETR_MODE, "f") : "f";
+$("etrOrderMode").value = ["f", "round", "straight"].indexOf(load(NBA_ETR_MODE, "round")) >= 0 ? load(NBA_ETR_MODE, "round") : "round";
 $("etrOrderMode").addEventListener("change", function (e) { save(NBA_ETR_MODE, e.target.value); });
 $("rulesCmpBtn").addEventListener("click", function () { renderRulesCompare(); });
 $("nflTiersBtn").addEventListener("click", function () { pressNflTiers(); });

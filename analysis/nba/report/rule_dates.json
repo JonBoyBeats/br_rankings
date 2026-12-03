@@ -271,5 +271,12 @@
    "am": "2026-12-02"
   },
   "what": "AM: the Tiers button's list saved at 5am for the 9am auto-drafts (operator adoption 2026-12-02)"
+ },
+ "pm-etr-round": {
+  "since": "2026-12-03",
+  "windows": {
+   "pm": "2026-12-03"
+  },
+  "what": "PM default (r) = M1: PM = ETR orders by ETR rounded to whole points, ADP inside ties; (f) moved under More as PREVIOUS (operator 2026-12-03)"
  }
 }

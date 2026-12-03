@@ -129,3 +129,20 @@ tomorrow". He wrote "dot", which the coordinator read as "that".
   - reordering inside one whole number in one tier is never a take;
   - takes involving a player tagged at lock count as tagged reads, as before.
   - Tracked nightly in analysis/nba/report/draft_windows.md.
+
+## Amendment 2026-12-03: the PM default goes to (r), (f) to PREVIOUS
+
+- **Decision (operator, 2026-12-03):** the PM default is M1 = (r), ETR's latest file rounded to whole points, highest
+  first, ADP inside a whole number, tier lines on ETR's rank ladder. Effective the 2026-12-03 slate. (f) stays under
+  More as PREVIOUS; ETR straight stays under More.
+- **Reason:** 2026-12-02 showed the PRICEY / drafted% and VALUE-first layers producing rankings the operator won't draft
+  from, and the board's build of (f) drifted from the replay's on 12-02 (T2 order, T5 tail). The drift is being chased
+  separately; (f)'s code does not change until its cause is reported.
+- **Cost, recorded before any forward night:** on the 35-night backtest (r) − (f) was −0.81 top-1% (−1.42 to −0.27),
+  level on top 10%. That backtest flatters (f): (f) was selected on those same nights.
+- **Unchanged:** the morning board and the AM button.
+- **Monitoring:** (f), (r), (e), M2 and ADP graded nightly in the pod replay from 2026-12-03 (`pm-etr-round` in
+  rule_dates.json); review 2026-12-16 at 14 PM nights with rule-5 tags (PROVEN / DIRECTIONAL / NOISE). No pass bar
+  changes after results are in.
+- **Takes:** from 2026-12-03 they are moves off the built PM order the button saves, which is now (r); the rest of the
+  takes rule stands.
