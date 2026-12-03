@@ -80,6 +80,21 @@ fs.writeFileSync(gj, GJ); fs.writeFileSync(rw, RW); fs.writeFileSync(gj2, GJ.rep
   const p2 = pG.replace(/\.tsv$/, "_2.tsv");
   check("different content: saved as <stem>_2, the banked file untouched", puts.length === n0 + 1 && puts[puts.length - 1].p === p2 && store[pG] === GJ, JSON.stringify(puts.slice(n0).map(x => x.p)));
 
+  // the other extension holds the next suffix (2026-12-03: a pasted .tsv beside an uploaded .csv took the same suffix):
+  // a third Gajewski file skips it and lands on the suffix after; the same content under the other extension is already banked
+  const p3csv = pG.replace(/\.tsv$/, "_3.csv"), GJ3 = GJ.replace("31.8", "34.4"), gj3 = path.join(tmp, "gajewski-3.tsv");
+  store[p3csv] = "Player,Team\nSomebody,UK\n"; fs.writeFileSync(gj3, GJ3);
+  const nx = puts.length;
+  await pg.setInputFiles("#srcFiles", [gj3]);
+  await pg.waitForFunction(() => /_4\.tsv/.test($("srcBankLine").textContent));
+  check("the other extension at a suffix counts as taken: saved as <stem>_4.tsv, nothing overwritten",
+        puts.length === nx + 1 && puts[puts.length - 1].p === pG.replace(/\.tsv$/, "_4.tsv") && store[p3csv].startsWith("Player,Team"), JSON.stringify(puts.slice(nx).map(x => x.p)));
+  store[pG.replace(/\.tsv$/, "_5.csv")] = GJ.replace("31.8", "36.6"); fs.writeFileSync(gj3, GJ.replace("31.8", "36.6"));
+  const ny = puts.length;
+  await pg.setInputFiles("#srcFiles", [gj3]);
+  await pg.waitForFunction(() => /already banked \(.*_5\.csv\)/.test($("srcBankLine").textContent));
+  check("the same content already banked under the other extension: not sent again", puts.length === ny, JSON.stringify(puts.slice(ny).map(x => x.p)));
+
   // a public repo: refused
   isPrivate = false; const n1 = puts.length;
   await pg.setInputFiles("#srcFiles", [rw]);

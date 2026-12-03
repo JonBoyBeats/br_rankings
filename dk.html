@@ -1062,13 +1062,19 @@ async function srcBank(files) {
     try {
       var want = [await gitBlobSha(f.text), await gitBlobSha(String(f.text).replace(/\r\n?/g, "\n"))], done = false;
       for (var k = 1; k <= 9 && !done; k++) {
-        var path = pl.stem + (k > 1 ? "_" + k : "") + "." + pl.ext, g = await api("/contents/" + path);
-        if (g.ok) {
-          var gj = await g.json();
-          if (want.indexOf(gj.sha) >= 0) { msgs.push(who + ": already banked" + (k > 1 ? " (" + path.split("/").pop() + ")" : "")); done = true; }
-          continue;                     // a different file already there: never overwrite, try the next suffix
+        // a suffix is free only when neither extension holds it (2026-12-03: a pasted .tsv beside an uploaded .csv took the
+        // same suffix, and the grader couldn't tell which came later); the file keeps its own extension
+        var path = pl.stem + (k > 1 ? "_" + k : "") + "." + pl.ext, taken = false, bad = 0;
+        for (var e of [pl.ext, pl.ext === "csv" ? "tsv" : "csv"]) {
+          var pth = pl.stem + (k > 1 ? "_" + k : "") + "." + e, g = await api("/contents/" + pth);
+          if (g.ok) {
+            var gj = await g.json(); taken = true;
+            if (want.indexOf(gj.sha) >= 0) { msgs.push(who + ": already banked" + (k > 1 || e !== pl.ext ? " (" + pth.split("/").pop() + ")" : "")); done = true; break; }
+          } else if (g.status !== 404) { bad = g.status; break; }
         }
-        if (g.status !== 404) { msgs.push(who + ": error: " + g.status); done = true; break; }
+        if (done) break;
+        if (bad) { msgs.push(who + ": error: " + bad); done = true; break; }
+        if (taken) continue;            // a different file already there: never overwrite, try the next suffix
         var put = await api("/contents/" + path, { method: "PUT", body: JSON.stringify({
           message: "Bank external CBB projection source (" + pl.source + ") for " + slate.day + " from the DK page", content: b64utf8(f.text) }) });
         msgs.push(put.ok ? who + ": banked to private repo \u2713" + (k > 1 ? " as " + path.split("/").pop() + " (differs from the file already banked)" : "")
