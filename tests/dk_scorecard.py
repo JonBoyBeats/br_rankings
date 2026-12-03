@@ -246,6 +246,12 @@ _mx = SC.mixture_lines({"status": "ok", "slates": 4, "latest": "2026-12-02_15758
                         "summary": {"verdict": "pre-decision (4 of 10 source slates)", "d_rho_tier": "NOISE", "d_rho": _m, "d_spread": _m, "d_gap": _m, "d_net": _m, "d_pct": _m}})
 check("mixture: one aggregate line, pre-decision, rho with its tier", len(_mx) == 1 and "4 source slates" in _mx[0] and "pre-decision" in _mx[0]
       and "quintile ρ +0.200 ± 0.100 (3 up, 1 down) [NOISE]" in _mx[0], _mx)
+_mw = SC.mixture_lines({"status": "ok", "slates": 4, "latest": "x", "summary": {"verdict": "pre-decision", "d_rho_tier": "NOISE", "d_rho": _m, "d_spread": _m, "d_gap": _m, "d_net": _m, "d_pct": _m},
+                        "summary_w": {"verdict": "pre-decision", "d_rho_tier": "NOISE", "d_rho": _m, "d_spread": _m, "d_gap": _m, "d_net": _m, "d_pct": _m},
+                        "w_vs_eq": {"verdict": "pre-decision", "d_rho_tier": "NOISE", "d_rho": _m, "d_spread": _m, "d_gap": _m, "d_net": _m, "d_pct": _m},
+                        "rw_cover": {"mean": 0.5784, "min": 0.2693, "slates": 2, "by_slate": {"a": 0.2693, "b": 0.8875}}})
+check("mixture: weighted vs live, weighted vs equal, RW coverage lines", len(_mw) == 4 and "Weighted (ours 0.30" in _mw[1] and "read, not gated" in _mw[2]
+      and "mean 58%, lowest 27%, over 2 slates (a 27%, b 89%)" in _mw[3], _mw)
 check("mixture: nothing -> no lines; no sources -> status", SC.mixture_lines(None) == [] and "no sources" in SC.mixture_lines({"status": "no sources", "slates": 0})[0])
 _tp = SC.own_va_lines({"n": 1, "review_at": 10, "status": "settling (1 of 10)", "total_vs_prev": {"gain": 0.2, "se": None, "better": 1, "n": 1, "review_at": 7}})
 check("own VA: the game total term vs PREVIOUS line", any("Game total term" in x and "better on 1 of 1; review at 7" in x for x in _tp), _tp)

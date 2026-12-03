@@ -554,10 +554,20 @@ def mixture_lines(v):
         return ["Mixture valuation (shadow, prereg 4d48bb61): %s." % v.get("status")]
     s = v["summary"]
     f = lambda m, fmt="%+.3f": ("%s ± %s (%d up, %d down)" % (fmt % m["mean"], fmt.replace("+", "") % (m.get("se") or 0), m["pos"], m["neg"])) if m.get("n") else "n/a"
-    return ["Mixture valuation (shadow, prereg 4d48bb61), %d source slates, latest %s: %s. Mix − live, paired by slate: "
-            "quintile ρ %s [%s]; Q5 − Q1 realised ROI %s; over-trust gap %s; fill real net $ %s; finish pct %s." % (
-                v["slates"], v.get("latest"), s.get("verdict"), f(s["d_rho"]), s.get("d_rho_tier"), f(s["d_spread"]),
-                f(s["d_gap"], "%+.2f"), f(s["d_net"], "%+.1f"), f(s["d_pct"]))]
+    body = lambda s: "quintile ρ %s [%s]; Q5 − Q1 realised ROI %s; over-trust gap %s; fill real net $ %s; finish pct %s." % (
+        f(s["d_rho"]), s.get("d_rho_tier"), f(s["d_spread"]), f(s["d_gap"], "%+.2f"), f(s["d_net"], "%+.1f"), f(s["d_pct"]))
+    out = ["Mixture valuation (shadow, prereg 4d48bb61), %d source slates, latest %s: %s. Mix − live, paired by slate: %s" % (
+        v["slates"], v.get("latest"), s.get("verdict"), body(s))]
+    if v.get("summary_w"):        # the weighted arm, ours 0.30 / GJ 0.50 / RW 0.20 (prereg 2d133964)
+        out.append("- Weighted (ours 0.30 / GJ 0.50 / RW 0.20, prereg 2d133964) − live: %s %s" % (v["summary_w"].get("verdict"), body(v["summary_w"])))
+    if v.get("w_vs_eq"):
+        out.append("- Weighted − equal (read, not gated): %s" % body(v["w_vs_eq"]))
+    rc = v.get("rw_cover")
+    if rc:
+        out.append("- RotoWire coverage of the kept pool's player slots (uncovered players use ours in RW worlds): mean %.0f%%, "
+                   "lowest %.0f%%, over %d slates (%s)." % (100 * rc["mean"], 100 * rc["min"], rc["slates"],
+                                                           ", ".join("%s %.0f%%" % (k, 100 * x) for k, x in sorted((rc.get("by_slate") or {}).items()))))
+    return out
 
 
 def gj_lean_lines(v):
