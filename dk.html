@@ -1222,6 +1222,20 @@ function vaReweight(lines, target) {
     while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid] < u) lo = mid + 1; else hi = mid; } out.push(lines[lo]); }
   return out;
 }
+// P+D's parameters by contest type (battle-royale-research vapd_gate_2026-12-03, full fit on the six GJ slates;
+// dk_cbb_field.py VA_PD the same): r same-user copies, q the chalk core's share on K lineups. Main (lab as main) passed its
+// gate; flagship is operator-adopted over a failed n = 2 flagship gate (top-10 -1.3, own-sum -2.1), re-gated nightly as
+// flagship slates accrue and read at 5 (reverts if behind on most; ideas.md). A type left out keeps vaReweight's redraw.
+var VA_PD = { main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.10, q: 0.06, K: 5 } };
+// The page field's duplication, saved with the build (own_model.field_dup): share of entries on a repeated lineup and
+// on the 10 most-entered
+function fieldDup(F) {
+  var cnt = {}, n = Math.max(1, (F || []).length);
+  (F || []).forEach(function (L) { var k = L.slice().map(String).sort().join(","); cnt[k] = (cnt[k] || 0) + 1; });
+  var v = Object.keys(cnt).map(function (k) { return cnt[k]; }).sort(function (a, b) { return b - a; });
+  return { dup_any: Math.round(1000 * v.filter(function (c) { return c > 1; }).reduce(function (a, b) { return a + b; }, 0) / n) / 10,
+           top10: Math.round(1000 * v.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / n) / 10 };
+}
 function vaField(F0) {
   var gj = {}, ng = 0;
   if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp != null) { gj[id] = x.fp; ng++; } });
@@ -1233,8 +1247,19 @@ function vaField(F0) {
   // the game total term (2026-12-03): games without a line at lock get no term, flagged on the ownership line
   var total = !!(cf.b && "ou_c" in cf.b), noLine = total ? DKBlend.ouCentred(players).noLine : 0;
   if (F0.bands) { bands = {}; Object.keys(F0.bands).forEach(function (k) { bands[k] = Object.assign({}, F0.bands[k], { field: vaReweight(F0.bands[k].field || [], own) }); }); }
-  VAINFO = { model: "VA", version: cf.version, fitted_at: cf.fitted_at, gajewski: ng, total: total, no_line: noLine };
-  return Object.assign({}, F0, { own: own, own_v0: F0.own, field: vaReweight(F0.field || [], own), va: true }, bands ? { bands: bands } : {});
+  // P+D (2026-12-03, pre-registered battle-royale-research 8e22ddb6): with the field file's pool, a field per contest type
+  // (DKSim.vaFieldPD, VA_PD's parameters; fieldFor serves the contest's), main's as the field; a file without a pool
+  // keeps vaReweight's redraw (PREVIOUS)
+  var types = null, fld;
+  if (F0.field_pool && F0.field_pool.length && F0.field && F0.field.length) {
+    types = {}; Object.keys(VA_PD).forEach(function (t) { types[t] = DKSim.vaFieldPD(F0.field_pool, own, VA_PD[t], F0.field.length, 11); });
+    if (!types.flagship) types.flagship = vaReweight(F0.field, own);      // a flagship without its own P+D keeps PREVIOUS
+    fld = types.main;
+  } else fld = vaReweight(F0.field || [], own);
+  var dupLog = { field: fieldDup(fld) }; if (types) Object.keys(types).forEach(function (t) { dupLog[t] = fieldDup(types[t]); });
+  VAINFO = { model: "VA", version: cf.version, fitted_at: cf.fitted_at, gajewski: ng, total: total, no_line: noLine,
+             field: types ? "pd" : "redraw", field_dup: dupLog };
+  return Object.assign({}, F0, { own: own, own_v0: F0.own, field: fld, va: true }, bands ? { bands: bands } : {}, types ? { types: types } : {});
 }
 function ownLine() {
   var el = $("ownLine"); if (!el) return;
@@ -1287,12 +1312,13 @@ function adjustField() {
     if (keep.length === 8) field.push(keep);
   });
   return field; };
-  var field = refill(F.field), bands = null;
+  var field = refill(F.field), bands = null, types = null;
   // each size band's field (fieldFor) gets the same Out rebuild; the ownership shown stays the main field's
   if (F.bands) { bands = {}; Object.keys(F.bands).forEach(function (k) { bands[k] = Object.assign({}, F.bands[k], { field: refill(F.bands[k].field || []) }); }); }
+  if (F.types) { types = {}; Object.keys(F.types).forEach(function (k) { types[k] = refill(F.types[k]); }); }
   var cnt = {}; field.forEach(function (L) { L.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
   var own = {}; Object.keys(cnt).forEach(function (id) { own[id] = 100 * cnt[id] / field.length; });
-  fieldAdj = Object.assign({}, F, { field: field, own: own, adjusted: n }, bands ? { bands: bands } : {});
+  fieldAdj = Object.assign({}, F, { field: field, own: own, adjusted: n }, bands ? { bands: bands } : {}, types ? { types: types } : {});
 }
 function value(r) { return proj(r) / (r.salary / 1000); }
 function usable(r) { return r.status !== "Out" && !state.excl[r.id] && !r.deepOut; }
@@ -2022,6 +2048,9 @@ function fieldFitText(fd) {
 function fieldBand(c) { var sz = (c && c.size) || 0; return sz >= 300 ? "large" : sz >= 30 ? "medium" : "small"; }
 function fieldFor(c) {
   var F = fieldOf(); if (!F) return null;
+  // P+D's field for the contest's type (main, lab as main, flagship)
+  var pt = F.types && c && c.id != null && slate && typeof profileOf === "function" ? profileOf(c) : null, tk = pt === "lab" ? "main" : pt;
+  if (tk && F.types[tk] && F.types[tk].length) return F.types[tk];
   var b = F.bands && F.bands[fieldBand(c)], fd = b && b.field && b.field.length ? b.field : F.field;
   return typeof profileOf === "function" && c && c.id != null && slate && profileOf(c) === "qualifier" ? qualField(fd) : fd;     // contest profiles: the qualifiers' chalk field
 }

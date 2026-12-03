@@ -67,6 +67,24 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   check("the field re-weighted at its size", va.n === va.n0, va.n + " vs " + va.n0);
   const md = await pg.evaluate(() => { var b = null; try { b = Object.assign({}, VAINFO); } catch (e) {} return b; });
   check("the build's own_model reads VA", md && md.model === "VA" && md.version === "own-2026-12-01-va", JSON.stringify(md));
+  check("a field file without field_pool keeps vaReweight's redraw (PREVIOUS), logged with its duplication",
+        md && md.field === "redraw" && md.field_dup && md.field_dup.field && md.field_dup.field.dup_any >= 0, JSON.stringify(md));
+  // P+D (2026-12-03): with field_pool, main's field is DKSim.vaFieldPD on the pool at the field's size, flagship's with
+  // its own (VA_PD.flagship); fieldFor serves the contest's type
+  const pv = await pg.evaluate(() => {
+    const F0 = fieldDoc.slates[String(slate.draft_group_id)], pool = F0.field.concat(F0.field.map(L => L.slice().reverse()));
+    const r = vaField(Object.assign({}, F0, { field_pool: pool }));
+    const saved = fieldAdj; fieldAdj = r;
+    const main = { id: 1, name: "CBB $5 And-One", size: 5000 }, flag = { id: 2, name: "CBB $3 Pull Up Jumper", size: 400 };
+    const out = { field: VAINFO.field, dup: VAINFO.field_dup, n: r.field.length, n0: F0.field.length,
+                  main: JSON.stringify(r.types.main) === JSON.stringify(DKSim.vaFieldPD(pool, r.own, VA_PD.main, F0.field.length, 11)),
+                  isMain: r.field === r.types.main, flagPD: JSON.stringify(r.types.flagship) === JSON.stringify(DKSim.vaFieldPD(pool, r.own, VA_PD.flagship, F0.field.length, 11)),
+                  forMain: fieldFor(main) === r.types.main, forFlag: fieldFor(flag) === r.types.flagship };
+    fieldAdj = saved; adjustField();
+    return out;
+  });
+  check("with field_pool: main's and flagship's fields are DKSim.vaFieldPD on the pool (main's the field), fieldFor by type",
+        pv.field === "pd" && pv.main && pv.isMain && pv.flagPD && pv.forMain && pv.forFlag && pv.n === pv.n0 && pv.dup && pv.dup.main, JSON.stringify(pv));
   await pg.click("#srcClear");
   const cl = await pg.evaluate(() => ({ model: VAINFO.model, line: $("ownLine").textContent, adj: !!fieldAdj }));
   check("Clear sources: back to ours, flagged", cl.model === "V0" && /using ours/.test(cl.line) && !cl.adj, JSON.stringify(cl));

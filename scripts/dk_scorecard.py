@@ -1219,6 +1219,30 @@ def wucap_lines(rows=None):
     return out + [""]
 
 
+def vapd_lines(rows=None):
+    """The flagship P+D re-gate (dk_eval.py vapd, vapd_eval.csv): per slate and pooled, read at E.VAPD_REVIEW."""
+    rows = E.read(E.VAPD_EVAL) if rows is None and os.path.exists(E.VAPD_EVAL) else (rows or [])
+    n, ah = len(rows), sum(int(r["ahead"]) for r in rows)
+    due = n >= E.VAPD_REVIEW
+    out = ["## Field P+D flagship re-gate (from 2026-12-03)", "",
+           "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum "
+           "-2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship "
+           "lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate "
+           "when it is closer on 2+ of the 3. Read at %d slates (now %d)%s. Pre-set rule: if P+D is behind on most of them, "
+           "flagship reverts to the redraw." % (E.VAPD_REVIEW, n, " — DUE NOW" if due else ""), ""]
+    if not rows:
+        return out + ["- no graded flagship slate with the field pool at lock yet", ""]
+    fl = float
+    for r in rows:
+        out.append("- %s %s (%s contests): dup real %s / redraw %s / P+D %s · top-10 %s / %s / %s · own-sum %s / %s / %s — P+D %s" % (
+            r["date"], r["draft_group"], r["contests"], r["real_dup"], r["old_dup"], r["new_dup"], r["real_top10"], r["old_top10"],
+            r["new_top10"], r["real_own"], r["old_own"], r["new_own"], "ahead" if int(r["ahead"]) else "behind"))
+    m = lambda k: sum(fl(r[k]) for r in rows) / n
+    out.append("- P+D ahead on %d of %d slates; mean gain dup %+.2f, top-10 %+.2f, own-sum %+.2f%s" % (
+        ah, n, m("gain_dup"), m("gain_top10"), m("gain_own"),
+        ("; VERDICT: %s" % ("keep P+D" if ah * 2 >= n else "REVERT flagship to the redraw")) if due else ""))
+    return out + [""]
+
 # The over-trust gauge (2026-11-28, batch item 5): how far our entered lineups finish under what the sim expected of
 # them at lock, against the field's lineups on the same slate. The sim's mean of a lineup is its projected points
 # (fp_dk at lock, the night record), so the gauge is real minus projected, ours (the saved build's portfolios) and the

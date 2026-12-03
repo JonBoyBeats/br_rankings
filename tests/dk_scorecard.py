@@ -325,5 +325,29 @@ check("wucap: scorecard section, last slate and pooled per group, re-read at 25 
       any(l == "- capped at or over kept on the 25+ rate: 0 of 1 slates; on the top-1% rate: 0 of 1" for l in _wl), _wl)
 check("wucap: no rows reads as none yet", SC.wucap_lines([])[-2] == "- no graded slate with the write-ups at lock yet")
 
+# the flagship P+D re-gate (2026-12-03): vapd_slate on made-up lineups, the node helper against dk_sim.js, the section
+_rl = {"1": [["a", "b"], ["a", "b"], ["c", "d"], ["e", "f"]]}
+_vr = E.vapd_slate(_rl, [["a", "b"]] * 4, [["a", "b"], ["a", "b"], ["c", "d"], ["d", "e"]], {"a": 50, "b": 30, "c": 10, "d": 10, "e": 0, "f": 0})
+check("vapd: real 50% dup / redraw 100 / P+D 50; P+D closer on dup and top-10, ahead",
+      _vr["real_dup"] == 50 and _vr["old_dup"] == 100 and _vr["new_dup"] == 50 and _vr["gain_dup"] == 50 and _vr["ahead"] == 1, _vr)
+import json, subprocess as _sp
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+_pool = [[str(i), str(i + 1), str(i + 2)] for i in range(30)]
+_own = {str(i): 100.0 * 3 / 32 for i in range(32)}
+_o = json.loads(_sp.run(["node", os.path.join(ROOT, "scripts", "dk_vapd.js")], input=json.dumps({"field": _pool[:20], "pool": _pool, "own": _own}),
+                        capture_output=True, text=True, check=True).stdout)
+_js = _sp.run(["node", "-e", "const S=require(process.argv[1]);process.stdout.write(JSON.stringify(S.vaFieldPD(JSON.parse(process.argv[2]),"
+               "JSON.parse(process.argv[3]),{r:0.10,q:0.06,K:5},20,11)))", os.path.join(ROOT, "dk_sim.js"), json.dumps(_pool), json.dumps(_own)],
+              capture_output=True, text=True, check=True).stdout
+check("vapd: dk_vapd.js NEW = DKSim.vaFieldPD at flagship's params; OLD the redraw at the field's size",
+      _o["new"] == json.loads(_js) and _o["params"] == {"r": 0.10, "q": 0.06, "K": 5} and len(_o["old"]) == 20, _o["params"])
+_vl = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001")] * 5)
+check("vapd: scorecard section, due at 5, the pre-set rule, verdict keep when ahead on most",
+      _vl[0].startswith("## Field P+D flagship re-gate") and "Read at 5 slates (now 5) — DUE NOW" in _vl[2] and "behind on most" in _vl[2]
+      and "VERDICT: keep P+D" in _vl[-2], _vl)
+_vb = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001", ahead=0)] * 3 + [dict(_vr, date="2026-12-04", draft_group="9002")] * 2)
+check("vapd: behind on 3 of 5 -> REVERT", "REVERT flagship to the redraw" in _vb[-2], _vb[-2])
+check("vapd: no rows reads as none yet", SC.vapd_lines([])[-2] == "- no graded flagship slate with the field pool at lock yet")
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

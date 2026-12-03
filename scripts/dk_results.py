@@ -427,7 +427,7 @@ def build(slates=None, arms=None, today=None):
     evals = E.read(E.EVAL)
     mine = my_rows(evals)
     sel = selection(mine, finish_pcts(mine))
-    parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()),
+    parts = [("research", gp), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()),
              ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     pd = S.pair_due(len(slates))
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "

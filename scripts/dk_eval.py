@@ -149,6 +149,7 @@ import os
 import random
 import re
 import statistics as S
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
@@ -260,6 +261,17 @@ WU_COLS = ["date", "draft_group", "group", "players", "exposure", "exp_src", "ow
            "top1_rate", "contests", "version"]
 WU_MIN, WU_MAX, WU_HIT, WU_REVIEW = 8, 20, 25, 25
 DECISION_SLATES = 30
+# The flagship P+D re-gate (2026-12-03, the operator: flagship P+D adopted over its failed n = 2 gate): per graded slate
+# from VAPD_FROM whose mirror field at lock carries field_pool, the page's flagship field both ways, OLD (vaReweight's
+# redraw, PREVIOUS) and NEW (DKSim.vaFieldPD at VA_PD.flagship), via scripts/dk_vapd.js, against the real flagship
+# lineups in field_lineups.csv, each contest at its size (a seeded sample of the page field): duplicated-entry share,
+# top-10 share, mean ownership sum. The ownership target is the field file's own scaled to 800 (the page's VA ownership
+# needs the private Gajewski file). A metric's gain is |OLD - real| - |NEW - real|; NEW is ahead on a slate when it gains
+# on 2+ of the 3. Read at VAPD_REVIEW slates: flagship reverts to the redraw if NEW is behind on most of them.
+VAPD_EVAL = os.path.join(DK, "vapd_eval.csv")
+VAPD_COLS = ["date", "draft_group", "contests", "entries", "real_dup", "old_dup", "new_dup", "real_top10", "old_top10", "new_top10",
+             "real_own", "old_own", "new_own", "gain_dup", "gain_top10", "gain_own", "ahead"]
+VAPD_FROM, VAPD_REVIEW = "2026-12-03", 5
 CAP_DK = 50000
 PT = ZoneInfo("America/Los_Angeles")
 VERSIONS = os.path.join(DK, "versions.csv")   # every change, with the slate date it takes effect (version_of)
@@ -2029,6 +2041,71 @@ def wucap(a):
         w.writeheader()
         w.writerows(out)
     print("  wucap_eval.csv: %d rows (%d slates)" % (len(out), len({r["draft_group"] for r in out})))
+
+
+def vapd_stats(Ls, own):
+    """Duplicated-entry share, top-10 share (percent) and the mean ownership sum of a list of sorted-id lineups."""
+    from collections import Counter
+    n, c = len(Ls), Counter(Ls)
+    return (100 * sum(c[L] > 1 for L in Ls) / n, 100 * sum(v for _, v in c.most_common(10)) / n,
+            sum(sum(own.get(i, 0) for i in L) for L in Ls) / n)
+
+
+def vapd_at(Ls, n, cid, own):
+    if n >= len(Ls):
+        return vapd_stats(Ls, own)
+    ix = random.Random(int(cid)).sample(range(len(Ls)), n)
+    return vapd_stats([Ls[i] for i in ix], own)
+
+
+def vapd_slate(real, old, new, own):
+    """One slate's row: real = {contest_id: [lineup]}; old/new the page fields (lists of id lists)."""
+    key = lambda L: tuple(sorted(str(i) for i in L))
+    old, new = [key(L) for L in old], [key(L) for L in new]
+    R = [vapd_stats([key(L) for L in Ls], own) for Ls in real.values()]
+    O = [vapd_at(old, len(Ls), cid, own) for cid, Ls in real.items()]
+    N = [vapd_at(new, len(Ls), cid, own) for cid, Ls in real.items()]
+    m = lambda T, j: sum(t[j] for t in T) / len(T)
+    row = {"contests": len(real), "entries": sum(len(v) for v in real.values())}
+    ahead = 0
+    for j, k in enumerate(("dup", "top10", "own")):
+        r_, o_, n_ = m(R, j), m(O, j), m(N, j)
+        g = abs(o_ - r_) - abs(n_ - r_)
+        ahead += g > 1e-9
+        row.update({"real_" + k: round(r_, 2), "old_" + k: round(o_, 2), "new_" + k: round(n_, 2), "gain_" + k: round(g, 2)})
+    row["ahead"] = int(ahead >= 2)
+    return row
+
+
+def vapd(a):
+    """The flagship P+D re-gate (see VAPD_COLS): vapd_eval.csv, rebuilt whole each run; the scorecard reads it."""
+    mirror, out = Mirror(a.mirror), []
+    FL = defaultdict(lambda: defaultdict(list))
+    for r in read(FIELD_LINEUPS):
+        ids = (r.get("lineup") or "").split()
+        if r["contest_type"] == "flagship" and r["date"] >= VAPD_FROM and len(ids) == 8 and "?" not in ids:
+            FL[(r["date"], str(r["draft_group"]))][r["contest_id"]].append(ids)
+    for (day, g), real in sorted(FL.items()):
+        p = os.path.join(DK, "%s_%s.csv" % (day, g))
+        rec = read(p) if os.path.exists(p) else []
+        start = iso(rec[0]["start"]) if rec and rec[0].get("start") else slate_for(mirror, next(iter(real)))[2]
+        if start is None:
+            continue
+        doc = at_lock(mirror, "dk_cbb_field.json", start, g) or {}
+        F = (doc.get("slates") or {}).get(g) or {}
+        if not F.get("field_pool") or not F.get("field"):
+            continue
+        own = {str(k): float(v) for k, v in (F.get("own") or {}).items()}
+        s = sum(own.values()) or 1
+        own = {k: v * 800 / s for k, v in own.items()}
+        res = json.loads(subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_vapd.js")], input=json.dumps(
+            {"field": F["field"], "pool": F["field_pool"], "own": own}), capture_output=True, text=True, check=True).stdout)
+        out.append(dict(vapd_slate(real, res["old"], res["new"], own), date=day, draft_group=g))
+    with open(VAPD_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=VAPD_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(out)
+    print("  vapd_eval.csv: %d flagship slates" % len(out))
 
 
 def platoon(a):
@@ -3882,6 +3959,8 @@ def main():
     sub.add_parser("apyield")
     wc = sub.add_parser("wucap")
     wc.add_argument("--mirror", required=True)
+    vp = sub.add_parser("vapd")
+    vp.add_argument("--mirror", required=True)
     sub.add_parser("audit")
     cn = sub.add_parser("calnote")
     cn.add_argument("--mirror", help="the mirror checkout, for the match warning on its DraftKings slates")
@@ -3931,7 +4010,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "wucap": wucap, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

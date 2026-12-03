@@ -511,6 +511,56 @@
              tieSplit: ctx.tieSplit != null ? !!ctx.tieSplit : TIE_SPLIT };
   }
 
+  // The DK page's VA field, P+D (2026-12-03, pre-registered battle-royale-research 8e22ddb6): n entries from the field
+  // file's pool as users. A chalk core (round(q n) entries on K pool lineups drawn by exp(sum log own), Zipf-shared),
+  // distinct users drawn WITHOUT replacement by vaReweight's fit toward the ownership the core leaves over, and round(r n)
+  // same-user copies; P = {r, q, K} by contest type (VA_PD). dk_cbb_field.py va_field_pd is the same algorithm on the
+  // same draws (battle-royale-research tests/dk_vapd.py checks they agree).
+  function dupIpf(base, target) {
+    var n = base.length, w = [], idx = {}, i, k;
+    for (i = 0; i < n; i++) w.push(1);
+    base.forEach(function (L, i2) { L.forEach(function (k2) { (idx[k2] = idx[k2] || []).push(i2); }); });
+    var keys = Object.keys(idx);
+    for (var it = 0; it < 60; it++) {
+      var tot = 0; for (i = 0; i < n; i++) tot += w[i];
+      var lf = {};
+      for (var a = 0; a < keys.length; a++) { k = keys[a]; var sh = 0, ix = idx[k]; for (var b = 0; b < ix.length; b++) sh += w[ix[b]];
+        lf[k] = Math.log(Math.max(target[k] || 0, 1e-3) / Math.max(1e-9, 100 * sh / tot)); }
+      for (i = 0; i < n; i++) { var m = 0, L = base[i]; for (var j = 0; j < L.length; j++) m += lf[L[j]]; w[i] = w[i] * Math.exp(m / L.length); }
+      var mean = 0; for (i = 0; i < n; i++) mean += w[i]; mean /= n;
+      for (i = 0; i < n; i++) w[i] = Math.min(w[i], 50 * mean);
+    }
+    return w;
+  }
+  function vaFieldPD(base, own, P, n, seed) {
+    base = base.map(function (L) { return L.map(String); });
+    var M = base.length, N = n || M, rnd = seeded(seed == null ? 11 : seed);
+    if (!M) return [];
+    var r = +P.r || 0, q = +P.q || 0, K = +P.K || 0, ncore = K > 0 ? Math.round(q * N) : 0, out = [], ce = {}, i;
+    var byKey = function (keys) { return function (x, y) { return keys[y] - keys[x] || x - y; }; }, range = [];
+    for (i = 0; i < M; i++) range.push(i);
+    if (ncore > 0) {
+      var c = base.map(function (L) { var s = 0; for (var j = 0; j < L.length; j++) s += Math.log(Math.max(own[L[j]] || 0, 0.01) / 100); return s; });
+      var cmax = Math.max.apply(null, c);
+      var keys = c.map(function (ci) { return ci - cmax > -700 ? Math.log(1 - rnd()) / Math.exp(ci - cmax) : -Infinity; });
+      var order = range.slice().sort(byKey(keys)).slice(0, Math.min(K, M)), hs = 0;
+      for (i = 0; i < order.length; i++) hs += 1 / (i + 1);
+      var raw = order.map(function (x, j) { return ncore * (1 / (j + 1)) / hs; }), cnt = raw.map(Math.floor);
+      var left = ncore - cnt.reduce(function (s2, x) { return s2 + x; }, 0);
+      order.map(function (x, j) { return j; }).sort(function (x, y) { return (raw[y] - cnt[y]) - (raw[x] - cnt[x]) || x - y; })
+        .slice(0, left).forEach(function (j) { cnt[j]++; });
+      order.forEach(function (bi, j) { for (var t = 0; t < cnt[j]; t++) { out.push(base[bi]); base[bi].forEach(function (k) { ce[k] = (ce[k] || 0) + 1; }); } });
+    }
+    var nr = N - out.length, tgt = {};
+    Object.keys(own).forEach(function (k) { tgt[k] = Math.max(0, (N * own[k] / 100 - (ce[k] || 0)) / nr * 100); });
+    var w = dupIpf(base, tgt), nd = Math.max(1, nr - Math.round(r * N));
+    var keys2 = w.map(function (x) { return Math.log(1 - rnd()) / Math.max(x, 1e-300); });
+    var dist = range.slice().sort(byKey(keys2)).slice(0, nd);
+    dist.forEach(function (bi) { out.push(base[bi]); });
+    while (out.length < N) out.push(base[dist[Math.floor(rnd() * dist.length)]]);
+    return out;
+  }
+
   // The portfolio builder: a set of picked lineups, and what each other lineup would ADD to it, on the given nights.
   // On every night our own lineups are ranked among the field and among each other, so a lineup that scores on the
   // same nights as one already picked mostly pushes ours down a place: its added value is small (self-competition),
@@ -1052,7 +1102,7 @@
     return o;
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded,
+  return { CAP: CAP, SLOTS: SLOTS, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
            gatedProj: gatedProj, seeded: seeded, fitMinutes: fitMinutes, fitShare: fitShare, steepen: steepen, refitTeam: refitTeam, STEEP_REBUILD: STEEP_REBUILD, usable: usable, aloneStats: aloneStats, tiers: tiers, fieldOwnPctile: fieldOwnPctile, assign: assign, solve: solve, payTable: payTable,
            simulate: simulate, builder: builder, pick: pick, expoLimit: expoLimit, lateSlots: lateSlots, variants: variants, fits: fits, value: value, topAlone: topAlone, diversity: diversity,
            pool: pool, poolDraw: poolDraw, simPick: simPick, pickJoint: pickJoint, rulesFor: rulesFor, passes: passes, underRules: underRules,
