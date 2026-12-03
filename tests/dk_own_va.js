@@ -37,6 +37,14 @@ const vt = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, ct, { a: 44 }), vn = B.ownV
 // a: 56 + 2 x 5 = 66; b: 20 - 30 - 2 + 8 x 5 + 2 x 5 = 38; d under FROM 5; e under FROM 0 -> total 109
 check("ownVA with ou_c: the term on players over FROM, then the scale", Math.abs(vt.a - 66 * 800 / 109) < 0.01 && Math.abs(vt.b - 38 * 800 / 109) < 0.01, JSON.stringify(vt));
 check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a) < 1e-9);
+// the team total term (2026-12-03, own-2026-12-03-va-team): X 150/2 + 3 = 78 (spread -6), Z 140/2 - 2 = 68 (spread +4),
+// mean 73; Y (no line) 0 and counted
+const pm = { a: Object.assign({}, pt.a, { spread: -6 }), b: Object.assign({}, pt.b, { spread: "-6" }), d: pt.d, e: Object.assign({}, pt.e, { spread: 4 }) };
+const tc = B.ttCentred(pm);
+check("ttCentred: +5 / -5 around the teams' mean; no line -> 0, counted", tc.c.a === 5 && tc.c.b === 5 && tc.c.e === -5 && tc.c.d === 0 && tc.noLine === 1, JSON.stringify(tc));
+const ctt = Object.assign({}, coef.current, { b: Object.assign({}, coef.current.b, { tt_c: 2 }) });
+const vtt = B.ownVA(pm, { a: 40, b: 20, d: 5, e: 0 }, ctt, { a: 44 });
+check("ownVA with tt_c: the term on players over FROM, then the scale", Math.abs(vtt.a - 66 * 800 / 109) < 0.01 && Math.abs(vtt.b - 38 * 800 / 109) < 0.01, JSON.stringify(vtt));
 
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });

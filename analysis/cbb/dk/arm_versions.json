@@ -153,6 +153,14 @@
      "2026-12-03 | OWN VA + game total (PROVISIONAL) | VA gains one term: ou_c, the player's ga"
     ],
     "note": "VA + the game total term (ou_c) when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS VA (own-2026-12-01-va); review at 7 slates"
+   },
+   {
+    "tag": "own-2026-12-03-va-team",
+    "from": "2026-12-03",
+    "rows": [
+     "2026-12-03 | OWN VA + team total (PROVISIONAL) | VA's game total term (ou_c) is replaced "
+    ],
+    "note": "VA + the team total term (tt_c) in place of the game total when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS VA + game total (own-2026-12-03-va-total); review at 7 slates"
    }
   ],
   "field": [
