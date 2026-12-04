@@ -210,9 +210,14 @@ is in `analysis/cbb/dk/builds/` (copy `builds/dk_bank_<day>_<dg>.json` from the 
 when it's missing or newer). Then run
 `python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources`
 (headless dk.html on the build, about a minute a build; the private source files make its blend match the page's,
-and a build that blended sources fails loudly without them) and `python3 scripts/dk_eval.py fillshadow`, and commit
-`analysis/cbb/dk/fill_shadow/`, `fill_shadow_log.csv` and `fill_shadow_eval.csv`. A build with graded standings and
-no shadow is a **RED** line in the scorecard's "Mains review, three arms": say it in the report.
+and a build that blended sources fails loudly without them), `python3 scripts/dk_eval.py fillshadow` and
+`python3 scripts/dk_eval.py cutshadow`, and commit `analysis/cbb/dk/fill_shadow/`, `fill_shadow_log.csv`,
+`fill_shadow_eval.csv` and `cut_shadow_eval.csv`. A build with graded standings and no shadow is a **RED** line in the
+scorecard's "Mains review, three arms": say it in the report. **The cut shadow (2026-12-04):** a build cut by sim cash %
+(the default since 2026-12-04) also gets a board-value re-cut of its bank in the same shadow file (about a minute more);
+`cutshadow` grades the live cut against it on the real top 100 within 2. A cash-cut build with standings and no cut
+shadow is a **RED** line in the scorecard's "Cut rank" section and on the Bank card: say it in the report, with the
+slate count toward the review at 10.
 
 **Nightly**, give one line only: which standings were graded, and the projection gate's state
 (`analysis/cbb/dk/gate.json`). No rule-set verdicts from one night.

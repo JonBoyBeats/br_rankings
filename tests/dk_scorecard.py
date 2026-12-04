@@ -335,5 +335,14 @@ check("fill shadows: only the night with all three arms counts; entered − Max 
       "- Nights with all three arms: 1 of 10 needed (2026-12-04_9)" in _txt and "entered − fill_prev_off: $ +20.00 (1), ahead 1" in _txt
       and "entered − fill_shadow_bf: $ -10.00 (1), ahead 0; top-100 -20.00 (1), ahead 0; finish pct -10.00 (1), ahead 0" in _txt, _txt)
 
+# the cut rank (2026-12-04): live cash-% cut minus the board-value shadow, RED for a missing shadow
+_cl = SC.cut_shadow_lines([{"date": "2026-12-05", "draft_group": "1", "n": "100", "live_6": "50", "shadow_6": "47", "live_7": "20", "shadow_7": "21"}],
+                          missing=[("2026-12-06_7", 2, "failed: no night record")])
+_ct = "\n".join(_cl)
+check("cut shadow: a missing shadow is a RED line naming why; the slate's within 2 / within 1 differences and the count to 10",
+      "**RED** cut shadow missing for 2026-12-06_7 (standings in for 2 contests): failed: no night record" in _ct
+      and "- Slates: 1 of 10 (2026-12-05_1 +3.0 / -1.0)" in _ct and "+3.0 over 1, ahead 1, behind 0; verdict NOT YET" in _ct, _ct)
+check("cut shadow: nothing missing, no RED", not any("RED" in x for x in SC.cut_shadow_lines([], missing=[])))
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

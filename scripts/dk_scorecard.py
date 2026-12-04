@@ -335,6 +335,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + over_trust_lines()
     out += [""] + fill_type_lines()
     out += [""] + fill_shadow_lines()
+    out += [""] + cut_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -825,6 +826,26 @@ def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
 # random), fill_prev_off (Max ROI, offline) and fill_shadow_bf (best first by board value), all from
 # fill_shadow_eval.csv (dk_eval.py fillshadow; the shadows from scripts/dk_fill_shadow.py). A night counts only when all
 # three exist for its main contests. A build with a cut, entries and graded standings but no shadow is a RED line.
+def cut_shadow_lines(rows=None, missing=None):
+    """The cut rank (2026-12-04): the live cash-% cut minus its board-value shadow per slate, the review count, and a RED
+    line for each cash-cut build with standings in and no shadow."""
+    import dk_cards as C
+    sl = C.cut_shadow(rows)
+    missing = E.cut_shadow_missing() if missing is None else missing
+    out = ["## Cut rank: cash %% vs the board-value shadow (from %s; the operator, 2026-12-04)" % C.CUT_FROM, "",
+           "The live cut (sim cash %%) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests "
+           "pooled: within 2 / within 1, live minus shadow, pts. Review at %d slates: back to board value if the shadow is ahead on "
+           "within 2 on 7+ of %d, or the mean is negative with its 2-SE range excluding 0." % (C.CUT_REVIEW, C.CUT_REVIEW), ""]
+    out += ["- **RED** cut shadow missing for %s (standings in for %d contest%s): %s" % (k, n, "" if n == 1 else "s", w) for k, n, w in missing]
+    d = [x["d6"] for x in sl]
+    m, se, k = C.mean_se(d)
+    out.append("- Slates: %d of %d%s" % (len(sl), C.CUT_REVIEW, (" (" + ", ".join("%s %+.1f / %+.1f" % (x["slate"], x["d6"], x["d7"]) for x in sl) + ")") if sl else ""))
+    if d:
+        out.append("- Within 2, live minus shadow: %+.1f%s over %d, ahead %d, behind %d; verdict %s" % (
+            m, (" ± %.1f" % se) if se is not None else "", k, sum(1 for v in d if v > 0), sum(1 for v in d if v < 0), (C.cut_verdict(sl) or "not yet").upper()))
+    return out
+
+
 def fill_shadow_lines(rows=None, log=None, builds_dir=None, shadow_dir=None, standings_dir=None):
     rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
     if log is None:

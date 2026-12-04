@@ -7,6 +7,8 @@ same caps and relax steps, each flagship / main taking lineups best first by the
 in analysis/cbb/dk/fill_shadow/<day>_<dg>.json (bank indexes and DraftKings player ids; no entry ids, no paid data), and
 one row per attempt in fill_shadow_log.csv (ok / failed and why), which the scorecard shows: a build graded without its
 shadow is a red line, not a silent gap. dk_eval.py nightly grades both arms (who = fill_prev_offline, fill_shadow_bf).
+The cut shadow (2026-12-04): a build cut by sim cash % (cut.rank "cash") is also re-cut by board value, the previous
+ranking (cut_shadow_board in the same file); dk_eval.py cutshadow grades it against the live cut.
 
   python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror [--force] [--only DAY_DG]
 """
@@ -116,7 +118,9 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
             continue
         doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
                "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
-               "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or []}
+               "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],
+               # the cut shadow (2026-12-04): a cash-ranked cut re-cut by board value (the previous ranking), kept bank indexes
+               "cut_rank": (B.get("cut") or {}).get("rank") or "board", "cut_shadow_board": o.get("cut_shadow_board")}
         json.dump(doc, open(of, "w"), indent=0)
         n = lambda a: sum(len(v) for v in o[a].values())
         log(dict(base, status="ok", why="", fill_prev=n("fill_prev"), fill_shadow_bf=n("fill_shadow_bf"), blend=int(bool(o.get("blend")))))

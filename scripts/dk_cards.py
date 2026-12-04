@@ -720,14 +720,20 @@ def ap2_paired(rows=None):
     return [{"date": r["date"], "slate": r["slate"], "d1": float(r["d1"]), "d2": float(r["d2"])} for r in rows]
 
 
+def review_verdict(d, at):
+    """At `at` paired slates (d = live minus PREVIOUS, oldest first): revert if PREVIOUS is ahead on 7+ of 10 (the same share
+    of `at`), or the mean paired difference is negative with its 2-SE range excluding 0; else keep. None before `at`."""
+    d = d[:at]
+    if len(d) < at:
+        return None
+    m, se = St.mean(d), St.stdev(d) / len(d) ** 0.5
+    return "revert" if sum(1 for v in d if v < 0) >= 0.7 * at or (m < 0 and m + 2 * se < 0) else "keep"
+
+
 def ap2_verdict(pr):
     """At AP2_REVIEW slates: revert if previous is ahead on within 1 on 7+ of 10, or the mean paired within-1 difference
     is negative with its 2-SE range excluding 0; else keep."""
-    d = [x["d1"] for x in pr[:AP2_REVIEW]]
-    if len(d) < AP2_REVIEW:
-        return None
-    m, se = St.mean(d), St.stdev(d) / len(d) ** 0.5
-    return "revert" if sum(1 for v in d if v < 0) >= 7 or (m < 0 and m + 2 * se < 0) else "keep"
+    return review_verdict([x["d1"] for x in pr], AP2_REVIEW)
 
 
 def ap2_card(sl, today=None, paired=None):
@@ -753,6 +759,45 @@ def ap2_card(sl, today=None, paired=None):
                         ["Per tag", "AP2 base / bust / shock graded nightly in the scorecard's Autopilot step yield (ap_yield.csv)"]]}
 
 
+CUT_FROM = "2026-12-04"       # the cut ranks by sim cash % (the operator, 2026-12-04; br_rankings 576e791)
+CUT_REVIEW = 10
+
+
+def cut_shadow(rows=None):
+    rows = (E.read(E.CUT_SHADOW_EVAL) if os.path.exists(E.CUT_SHADOW_EVAL) else []) if rows is None else rows
+    return E.cut_shadow_slates(rows)
+
+
+def cut_verdict(sl):
+    """At CUT_REVIEW slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean paired
+    within-2 difference is negative with its 2-SE range excluding 0; else keep cash %."""
+    return review_verdict([x["d6"] for x in sorted(sl, key=lambda x: x["date"])], CUT_REVIEW)
+
+
+def cut_card(sl=None, today=None, missing=None):
+    sl = sorted(cut_shadow() if sl is None else sl, key=lambda x: x["date"])
+    missing = E.cut_shadow_missing() if missing is None else missing
+    rows = [{"date": x["date"], "slate": x["slate"], "g": x["d6"], "m": mark(x["d6"]), "phase": "forward", "v": x["d6"]} for x in sl]
+    v = cut_verdict(sl)
+    return {"id": "bank-cut-rank", "kind": "test", "stage": "ADOPTED", "title": "Cut rank: cash %",
+            "since": CUT_FROM, "marks": rows,
+            "backtest": {"n": 19, "tag": "PROVEN", "ref": "battle-royale-research C3 (94c81aa8 / final) and C6 3fa7d783",
+                         "result": "C3, 19 slates x 2 seeds, the page's cut re-run at today's keep, cash % minus board value on real top-100 "
+                                   "coverage: within 2 +3.5 ± 1.1 (14/19) on the pre-v2 bank and +4.2 ± 1.3 (16/19) on the v2 bank, within 1 "
+                                   "+1.2 / +1.4, all PROVEN; C6 (14 slates, ranking within the contest) within 2 +8.5 ± 2.1 (12/14), PROVEN."},
+            "decision": {"at": CUT_REVIEW, "action": ("Review at %d slates (paired; the operator, 2026-12-04): keep cash %% unless the board-value "
+                                                    "shadow is ahead on within 2 on 7+ of %d, or the mean paired within-2 difference is negative "
+                                                    "with its 2-SE range excluding 0; either goes back to Cut rank: Board value (previous), "
+                                                    "still selectable." % (CUT_REVIEW, CUT_REVIEW)) + (" Verdict: %s." % v.upper() if v else "")},
+            "mark_rule": "▲ the live cash-% cut ahead of the board-value shadow (the same bank re-cut nightly) on that slate's real top-100 "
+                         "coverage within 2 (6 of 8 players), 200+ contests pooled, ▼ behind.",
+            "details": [["Version", "cut-2026-12-04-cash: each round ranks by sim cash % (nights in a paid place), weighted by your entries in each contest"],
+                        ["PREVIOUS", "Cut rank: Board value (previous): each lineup's best rank by mean payout across the contests"],
+                        ["Within 1", ("%+.1f mean over %d slates (live minus shadow)" % (St.mean(x["d7"] for x in sl), len(sl))) if sl else "–"],
+                        ["Missing shadows", ("RED: " + "; ".join("%s (%s)" % (k, w) for k, _, w in missing)) if missing else "none"],
+                        ["Source", "cut_shadow_eval.csv (dk_eval.py cutshadow, nightly) from the shadow files' cut_shadow_board (dk_fill_shadow.py)"]]}
+
+
 # ---- the sections ------------------------------------------------------------------------------------------------
 def sections(today=None, doc=None, recs=None, evals=None):
     doc = S.source_grades() if doc is None else doc
@@ -771,7 +816,7 @@ def sections(today=None, doc=None, recs=None, evals=None):
            "to_build": ["One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; "
                         "Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md)."]}
     sl = bank_cover()
-    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today)]}
+    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), cut_card(today=today)]}
     out = []
     for s in (proj, own, fld, bank):
         s["scoreboards"] = [finish(c, today) for c in s["scoreboards"]]

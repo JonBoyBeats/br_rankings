@@ -8,7 +8,8 @@
 //                   the cut's board value instead of in a random order, under the same caps and relax steps
 // Inputs (files python wrote): night.json { dg, morning, field, own_va, teams, news } (the mirror's files at lock) and
 // the build. Output (stdout, JSON): { fill_prev: {cid: [bank idx]}, fill_shadow_bf: {...}, ids: {arm: {cid: [[ids]]}},
-// msgs, errors }. Bank indexes past the build's pool are chalk lineups a qualifier fill added; ids carry them.
+// msgs, errors, cut_shadow_board: the board-value re-cut of a cash-ranked build's cut, or null }. Bank indexes past
+// the build's pool are chalk lineups a qualifier fill added; ids carry them.
 //   node scripts/dk_fill_shadow.js <night.json> <build.json>
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -74,7 +75,20 @@ async function routes(pg) {
     const prof = {}, contests = {};
     Object.keys(entriesN()).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c) { prof[cid] = profileOf(c);
       contests[cid] = { name: c.name, size: c.size, fee: c.entry_fee, payouts: c.payouts, max_per_user: c.max_per_user, profile: prof[cid] }; } });
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
+    // the cut shadow (2026-12-04): a build cut by sim cash % (cut.rank "cash", the default since 2026-12-04) is re-cut with
+    // the previous ranking, board value, on the bank as it stood at the cut, the same contests,
+    // entries, keep, Cut %, nights and mode as runCut (the bank as cut: cut_state.bankAt, else bankN); run after both fills so
+    // their draws are unchanged
+    let cutShadow = null;
+    const cst = B.cut_state || {};
+    if (B.cut && B.cut.rank === "cash" && (cst.bankAt || cst.bankN)) {
+      const t0 = Date.now(), ns = entriesN(), F = fieldOf(), bank = BANK.lineups.slice(0, cst.bankAt || cst.bankN);
+      const cs = (slate.contests || []).filter(c => ns[String(c.id)] && c.payouts);
+      const r = await DKSim.cutPool(ctx(), bank, cs.map(c => ({ contest: c, n: ns[String(c.id)], field: fieldFor(c) })), F.field, fieldDoc.z,
+        B.cut.keep || 500, (B.cut.pct || 10) / 100, B.cut.nights || 2000, null, bank.map((L, i) => lineupGroup(i)), { mode: B.cut.mode === "equal" ? "equal" : "merit" });
+      cutShadow = { rank: "board", keep: r.keep, rounds: r.rounds.map(x => x.survivors), bankN: bank.length, contests: cs.map(c => String(c.id)), secs: (Date.now() - t0) / 1000 };
+    }
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, cut_shadow_board: cutShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
              kept: CUT && CUT.keep ? CUT.keep.length : 0, board: !!(CUT && CUT.board && CUT.board.values), blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
   out.errors = errors;

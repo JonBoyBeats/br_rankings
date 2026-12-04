@@ -111,5 +111,44 @@ check("bank_cover_rows: top 100 all within 2 (6/8), none within 1; the random sa
 check("bank_cover_rows: a contest under 200 entries is skipped", E.bank_cover_rows({"7": {"day": "d", "draft_group": 7, "pool": [["1"]]}},
       [{"draft_group": "7", "contest_id": "c", "contest_type": "main", "rank": "1", "lineup": "1 2"}]) == [])
 
+# the cut rank (2026-12-04): the live cash-% cut against the nightly board-value shadow, paired on real top-100 within 2
+import json, tempfile  # noqa: E402
+_cs = [{"date": "2026-12-05", "slate": "2026-12-05_1", "contests": 1, "live6": 50.0, "shadow6": 47.0, "d6": 3.0, "d7": 1.0},
+       {"date": "2026-12-06", "slate": "2026-12-06_2", "contests": 2, "live6": 40.0, "shadow6": 42.0, "d6": -2.0, "d7": 0.0}]
+_cc = C.finish(C.cut_card(_cs, today="2026-12-07", missing=[("2026-12-06_9", 2, "failed: no night record")]), today="2026-12-07")
+check("cut rank: marks are live minus shadow within 2, ADOPTED, review at 10, a missing shadow is RED in the card",
+      [m["m"] for m in _cc["marks"]] == ["+", "-"] and _cc["forward"] == {"k": 2, "ahead": 1, "of": 10} and _cc["stage"] == "ADOPTED"
+      and "7+ of 10" in _cc["decision"]["action"] and "Verdict" not in _cc["decision"]["action"]
+      and dict(_cc["details"])["Missing shadows"].startswith("RED: 2026-12-06_9") and "+0.5 mean over 2 slates" in dict(_cc["details"])["Within 1"], _cc)
+check("cut rank: no missing shadow reads none", dict(C.cut_card(_cs, missing=[])["details"])["Missing shadows"] == "none")
+_mc = lambda ds: [{"date": "2026-12-%02d" % (i + 5), "slate": str(i), "d6": d, "d7": 0.0} for i, d in enumerate(ds)]
+check("cut rank verdict: none before 10; shadow ahead on 7 reverts; negative mean beyond 2 SE reverts; else keep (shared with v2's)",
+      C.cut_verdict(_mc([1.0] * 9)) is None and C.cut_verdict(_mc([-0.1] * 7 + [5.0] * 3)) == "revert"
+      and C.cut_verdict(_mc([-2.0, -2.1, -1.9, -2.0, -2.2, -1.8, 0.1, 0.2, 0.1, 0.3])) == "revert"
+      and C.cut_verdict(_mc([1.0, -1.0] * 5)) == "keep" and C.cut_verdict(list(reversed(_mc([-0.1] * 7 + [5.0] * 3 + [9.0] * 5)))) == "revert"
+      and C.review_verdict([-1.0] * 6 + [1.0] * 4, 10) == "keep", "")
+with tempfile.TemporaryDirectory() as _t:
+    _P = [["1", "2", "3", "4", "5", "6", "7", "8"], ["1", "2", "3", "4", "5", "6", "7", "q"], ["a", "b", "c", "d", "e", "f", "g", "h"], ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]]
+    _B = {"day": "2026-12-05", "draft_group": 7, "pool": _P, "cut": {"rank": "cash"}, "portfolios": {"c": [0]},
+          "cut_state": {"keep": [0, 3], "est": [[1.0]], "bankAt": 3}}       # 3: a variant joined after the cut, not graded
+    json.dump(_B, open(os.path.join(_t, "dk_bank_x.json"), "w"))
+    _fr = [{"draft_group": "7", "contest_id": "c", "contest_type": "main", "rank": str(i + 1),
+            "lineup": " ".join((["1", "2", "3", "4", "5", "6", "7", "x%d" % i] if i < 50 else ["a", "b", "c", "d", "e", "f", "y%d" % i, "z%d" % i]) if i < 100
+                               else ["w%d" % j for j in range(8)])} for i in range(250)]
+    os.makedirs(os.path.join(_t, "sh"))
+    check("cut_shadow_rows: no shadow file, no rows", E.cut_shadow_rows(os.path.join(_t, "sh"), _t, _fr) == [])
+    json.dump({"date": "2026-12-05", "draft_group": "7", "cut_shadow_board": {"keep": [2]}}, open(os.path.join(_t, "sh", "2026-12-05_7.json"), "w"))
+    _cr = E.cut_shadow_rows(os.path.join(_t, "sh"), _t, _fr)
+    check("cut_shadow_rows: live keep (before variants) vs the shadow on the top 100: within 2 / within 1 each side; slate d = live - shadow",
+          len(_cr) == 1 and _cr[0]["live_6"] == 50.0 and _cr[0]["live_7"] == 50.0 and _cr[0]["shadow_6"] == 50.0 and _cr[0]["shadow_7"] == 0.0
+          and _cr[0]["live_kept"] == 1 and E.cut_shadow_slates(_cr)[0]["d6"] == 0.0 and E.cut_shadow_slates(_cr)[0]["d7"] == 50.0, _cr)
+    _sd = os.path.join(_t, "st")
+    os.makedirs(_sd)
+    open(os.path.join(_sd, "contest-standings-c.csv"), "w").write("x\n")
+    _ms = E.cut_shadow_missing(_t, os.path.join(_t, "none"), _sd)
+    check("cut_shadow_missing: a cash build with standings and no shadow is listed; with the shadow it is not; a board build never",
+          [k for k, _, _ in _ms] == ["2026-12-05_7"] and E.cut_shadow_missing(_t, os.path.join(_t, "sh"), _sd) == []
+          and E.cut_shadow_missing(_t, os.path.join(_t, "none"), os.path.join(_t, "none")) == [], _ms)
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

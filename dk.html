@@ -3152,6 +3152,7 @@ async function runCut() {
           // what the cut saw, not a rebuild)
           est: res.keep.map(function (i) { return res.est(i).map(function (x) { return Math.round(100 * x) / 100; }); }),
           estNights: res.keep.map(function (i) { return res.nights[i]; }) };
+  if (cash) CUT.bankAt = BANK.lineups.length;     // the bank as cut (bankN grows with later variants / hand / chalk lineups): the nightly board-value cut shadow re-cuts these
   $("cutStatus").textContent = "Scoring the kept lineups for the idea scoreboard…"; await tick();
   CUT.board = ideaBoard(cs, ns, +$("nSims").value || 3000);
   $("cutProgress").hidden = true;

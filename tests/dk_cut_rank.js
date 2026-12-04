@@ -39,15 +39,15 @@ async function routes(pg) {
 
   const run = await pg.evaluate(async () => {
     $("cutKeep").value = 30; $("cutNights").value = 300;
-    $("cutRank").value = "cash"; const m1 = await runCut(); const s1 = Object.assign({}, CUT.settings), d1 = buildDoc().cut;
-    $("cutRank").value = "board"; const m2 = await runCut(); const s2 = Object.assign({}, CUT.settings), d2 = buildDoc().cut;
+    $("cutRank").value = "cash"; const m1 = await runCut(); const s1 = Object.assign({}, CUT.settings), d1 = buildDoc().cut, a1 = buildDoc().cut_state.bankAt;
+    $("cutRank").value = "board"; const m2 = await runCut(); const s2 = Object.assign({}, CUT.settings), d2 = buildDoc().cut, a2 = buildDoc().cut_state.bankAt;
     $("cutRank").value = "cash";
-    return { m1, m2, s1, s2, d1, d2, n: BANK.lineups.length };
+    return { m1, m2, s1, s2, d1, d2, a1, a2, n: BANK.lineups.length };
   });
-  check("cut rank: a cash cut records rank \"cash\" in the cut settings and the build (cut.rank), and says so",
-        run.s1.rank === "cash" && run.d1 && run.d1.rank === "cash" && /Ranked by sim cash %/.test(run.m1), JSON.stringify({ s1: run.s1, d1: run.d1, m1: run.m1 }));
-  check("cut rank: Board value (previous) records no rank (as every build before 2026-12-04) and its message is unchanged",
-        !("rank" in run.s2) && run.d2 && !("rank" in run.d2) && !/cash %/.test(run.m2), JSON.stringify({ s2: run.s2, d2: run.d2 }));
+  check("cut rank: a cash cut records rank \"cash\" in the cut settings and the build (cut.rank) and the bank as cut (cut_state.bankAt, for the nightly shadow), and says so",
+        run.s1.rank === "cash" && run.d1 && run.d1.rank === "cash" && /Ranked by sim cash %/.test(run.m1) && run.a1 === run.n, JSON.stringify({ s1: run.s1, d1: run.d1, m1: run.m1 }));
+  check("cut rank: Board value (previous) records no rank and no bankAt (as every build before 2026-12-04) and its message is unchanged",
+        !("rank" in run.s2) && run.d2 && !("rank" in run.d2) && !/cash %/.test(run.m2) && run.a2 === undefined, JSON.stringify({ s2: run.s2, d2: run.d2, a2: run.a2 }));
 
   // the ranking against the C3 definition: one round of cutting (cut 50%, keep half), the first round's nights recomputed
   const def = await pg.evaluate(async cids => {

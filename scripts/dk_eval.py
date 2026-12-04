@@ -1925,6 +1925,31 @@ BANK_COVER_MIN = 200
 FIELD_LINEUPS = os.path.join(DK, "field_lineups.csv")
 
 
+def nearest(lineups):
+    """near(L): the most players L shares with any lineup in lineups (an inverted index on player ids)."""
+    inv = defaultdict(list)
+    for j, L in enumerate(lineups):
+        for x in set(L):
+            inv[x].append(j)
+
+    def near(L):
+        c = Counter(j for x in L for j in inv.get(x, ()))
+        return max(c.values()) if c else 0
+    return near
+
+
+def field_tops(field_rows=None):
+    """{draft_group: {contest_id: [(rank, lineup, contest_type)]}} from field_lineups.csv, unknown players dropped."""
+    if field_rows is None:
+        field_rows = read(FIELD_LINEUPS) if os.path.exists(FIELD_LINEUPS) else []
+    by = defaultdict(lambda: defaultdict(list))
+    for r in field_rows:
+        L = (r.get("lineup") or "").split()
+        if L and "?" not in L:
+            by[str(r["draft_group"])][r["contest_id"]].append((int(r["rank"]), L, r.get("contest_type") or ""))
+    return by
+
+
 def bank_cover_rows(builds=None, field_rows=None):
     if builds is None:
         builds = {}
@@ -1933,26 +1958,12 @@ def bank_cover_rows(builds=None, field_rows=None):
             g = str(b.get("draft_group"))
             if g not in builds or (b.get("saved_at") or "") >= (builds[g].get("saved_at") or ""):
                 builds[g] = b
-    if field_rows is None:
-        field_rows = read(FIELD_LINEUPS) if os.path.exists(FIELD_LINEUPS) else []
-    by = defaultdict(lambda: defaultdict(list))
-    for r in field_rows:
-        L = (r.get("lineup") or "").split()
-        if L and "?" not in L:
-            by[str(r["draft_group"])][r["contest_id"]].append((int(r["rank"]), L, r.get("contest_type") or ""))
+    by = field_tops(field_rows)
     out = []
     for g, b in sorted(builds.items(), key=lambda kv: kv[1].get("day") or ""):
         if g not in by or not b.get("pool"):
             continue
-        bank = [set(L) for L in b["pool"]]
-        inv = defaultdict(list)
-        for j, L in enumerate(bank):
-            for x in L:
-                inv[x].append(j)
-
-        def near(L):
-            c = Counter(j for x in L for j in inv.get(x, ()))
-            return max(c.values()) if c else 0
+        near = nearest(b["pool"])
         for cid, lst in sorted(by[g].items()):
             if len(lst) < BANK_COVER_MIN:
                 continue
@@ -1989,6 +2000,89 @@ def bankcover(a=None):
     sl = bank_cover_slates(rows)
     print("  bank_cover.csv: %d contests, %d slates; top-100 within 2 minus random: %s" % (
         len(rows), len(sl), "%+.1f mean" % S.mean(x["lift6"] for x in sl) if sl else "n/a"))
+
+
+# The cut shadow (2026-12-04, the operator adopted the cash-% cut; PREVIOUS = the board-value cut): on every slate whose
+# build was cut by sim cash %, the live cut's kept lineups (cut_state.keep before variants joined) against the board-value
+# re-cut of the same bank (scripts/dk_fill_shadow.py, cut_shadow_board), on each 200+ contest's real top 100 (as the bank
+# cover, C1's measure): the share within 2 players (6 of 8 shared with a kept lineup) and within 1 (7 of 8).
+CUT_SHADOW_EVAL = os.path.join(DK, "cut_shadow_eval.csv")
+CUT_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest_type", "entries", "n", "live_kept", "shadow_kept", "live_6", "shadow_6", "live_7", "shadow_7"]
+
+
+def cut_shadow_rows(shadow_dir=None, builds_dir=None, field_rows=None):
+    builds = {}
+    for f in sorted(glob.glob(os.path.join(builds_dir or BUILDS, "dk_bank_*.json"))):
+        b = json.load(open(f))
+        builds["%s_%s" % (b.get("day"), b.get("draft_group"))] = b
+    by = field_tops(field_rows)
+    out = []
+    for f in sorted(glob.glob(os.path.join(shadow_dir or FILL_SHADOW, "*.json"))):
+        sd = json.load(open(f))
+        key, g = "%s_%s" % (sd["date"], sd["draft_group"]), str(sd["draft_group"])
+        b, sh = builds.get(key), sd.get("cut_shadow_board")
+        if not b or not sh or g not in by:
+            continue
+        cs = b.get("cut_state") or {}
+        live = (cs.get("keep") or [])[:len(cs.get("est") or cs.get("keep") or [])]
+        if not live:
+            continue
+        nl, ns = nearest([b["pool"][i] for i in live]), nearest([b["pool"][i] for i in sh["keep"]])
+        for cid, lst in sorted(by[g].items()):
+            if len(lst) < BANK_COVER_MIN:
+                continue
+            top = sorted(lst, key=lambda t: t[0])[:100]
+            a, z = [nl(L) for _, L, _ in top], [ns(L) for _, L, _ in top]
+            f_ = lambda xs, k: round(100.0 * sum(1 for v in xs if v >= k) / len(xs), 1)
+            out.append({"date": sd["date"], "draft_group": g, "contest_id": cid, "contest_type": lst[0][2], "entries": len(lst), "n": len(top),
+                        "live_kept": len(live), "shadow_kept": len(sh["keep"]), "live_6": f_(a, 6), "shadow_6": f_(z, 6), "live_7": f_(a, 7), "shadow_7": f_(z, 7)})
+    return out
+
+
+def cut_shadow_slates(rows):
+    """[{date, slate, contests, live6, shadow6, d6, d7}] per slate, contests pooled by lineups (each contest's n); d = live - shadow."""
+    per = defaultdict(list)
+    for r in rows:
+        per[(r["date"], str(r["draft_group"]))].append(r)
+    out = []
+    for (d, g), rs in sorted(per.items()):
+        w = sum(float(r["n"]) for r in rs)
+        m = lambda k: sum(float(r[k]) * float(r["n"]) for r in rs) / w
+        out.append({"date": d, "slate": "%s_%s" % (d, g), "contests": len(rs), "live6": round(m("live_6"), 1), "shadow6": round(m("shadow_6"), 1),
+                    "d6": round(m("live_6") - m("shadow_6"), 1), "d7": round(m("live_7") - m("shadow_7"), 1)})
+    return out
+
+
+def cut_shadow_missing(builds_dir=None, shadow_dir=None, standings_dir=None):
+    """[(slate, graded contests, why)] for each build cut by sim cash % with standings in and no board-value cut shadow."""
+    lp = os.path.join(DK, "fill_shadow_log.csv")
+    why = {"%s_%s" % (r["date"], r["draft_group"]): "%s: %s" % (r.get("status"), r.get("why")) for r in (read(lp) if os.path.exists(lp) else [])}
+    out = []
+    for f in sorted(glob.glob(os.path.join(builds_dir or BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("cut") or {}).get("rank") != "cash":
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or STANDINGS, "contest-standings-%s.csv" % c))]
+        sf = os.path.join(shadow_dir or FILL_SHADOW, key + ".json")
+        if graded and not (os.path.exists(sf) and json.load(open(sf)).get("cut_shadow_board")):
+            out.append((key, len(graded), why.get(key) or ("the shadow file has no cut shadow" if os.path.exists(sf) else "not run (python3 scripts/dk_fill_shadow.py)")))
+    return out
+
+
+def cutshadow(a=None):
+    """analysis/cbb/dk/cut_shadow_eval.csv, rebuilt whole each run; the Bank card "Cut rank: cash %" reads it."""
+    rows = cut_shadow_rows()
+    with open(CUT_SHADOW_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CUT_SHADOW_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    sl = cut_shadow_slates(rows)
+    print("  cut_shadow_eval.csv: %d contests, %d slates; live cut minus board-value shadow, top-100 within 2: %s" % (
+        len(rows), len(sl), "%+.1f mean" % S.mean(x["d6"] for x in sl) if sl else "n/a"))
 
 
 FILL_SHADOW = os.path.join(DK, "fill_shadow")
@@ -4100,6 +4194,7 @@ def main():
     sub.add_parser("apyield")
     sub.add_parser("bankcover")
     sub.add_parser("fillshadow")
+    sub.add_parser("cutshadow")
     wc = sub.add_parser("wucap")
     wc.add_argument("--mirror", required=True)
     vp = sub.add_parser("vapd")
@@ -4153,7 +4248,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":
