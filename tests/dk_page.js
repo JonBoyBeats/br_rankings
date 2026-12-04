@@ -3036,6 +3036,11 @@ function audit(name, L, o) {
   const pulled = await pg.evaluate(async id0 => { await syncPull(); return { out: !!state.outs[id0], idea: document.getElementById("ideaName").value, status: rows.find(r => r.id === id0).status }; }, sy.id0);
   check("sync: a newer copy from another device is taken when the slate opens (outs, Proj edits, idea name)", pulled.out && pulled.idea === "from phone" && pulled.status === "Out", JSON.stringify(pulled));
   await pg.evaluate(id0 => { localStorage.removeItem("dkcbb:sync"); delete state.outs[id0]; state.proj = {}; state.idea = ""; save(); applyOuts(); syncSumText(); }, sy.id0);
+  // F6 (2026-12-04): CBB's flagship P+D refitted; the NBA field keeps the previous constants (NBA unchanged)
+  const pdk = await pg.evaluate(() => ({ cbb: VA_PD, nba: VA_PD_NBA }));
+  check("F6: CBB flagship P+D r 0.00, q 0.14, main unchanged; the NBA field keeps r 0.10 / q 0.06 flagship and r 0.10 / q 0.10 main",
+        JSON.stringify(pdk.cbb) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.00, q: 0.14, K: 5 } }) &&
+        JSON.stringify(pdk.nba) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.10, q: 0.06, K: 5 } }), JSON.stringify(pdk));
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();
   passes.forEach(p => console.log("PASS " + p));

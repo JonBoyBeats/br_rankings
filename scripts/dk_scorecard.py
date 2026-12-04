@@ -339,6 +339,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + cut_shadow_lines()
     out += [""] + keep_shadow_lines()
     out += [""] + pd_field_lines()
+    out += [""] + f6_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -1229,7 +1230,7 @@ def vapd_lines(rows=None):
     n, ah = len(rows), sum(int(r["ahead"]) for r in rows)
     due = n >= E.VAPD_REVIEW
     out = ["## Field P+D flagship re-gate (from 2026-12-03)", "",
-           "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum "
+           "Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum "
            "-2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship "
            "lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate "
            "when it is closer on 2+ of the 3. Read at %d slates (now %d)%s. Pre-set rule: if P+D is behind on most of them, "
@@ -1245,6 +1246,37 @@ def vapd_lines(rows=None):
     out.append("- P+D ahead on %d of %d slates; mean gain dup %+.2f, top-10 %+.2f, own-sum %+.2f%s" % (
         ah, n, m("gain_dup"), m("gain_top10"), m("gain_own"),
         ("; VERDICT: %s" % ("keep P+D" if ah * 2 >= n else "REVERT flagship to the redraw")) if due else ""))
+    return out + [""]
+
+
+def vapd_missing():
+    """Flagship slates from E.F6_FROM with real lineups in field_lineups.csv and no graded F6 shadow row."""
+    have = {(r["date"], r["draft_group"]) for r in (E.read(E.VAPD_EVAL) if os.path.exists(E.VAPD_EVAL) else []) if r.get("prev_dup") not in (None, "")}
+    fl = E.read(E.FIELD_LINEUPS) if os.path.exists(E.FIELD_LINEUPS) else []
+    return sorted({(r["date"], str(r["draft_group"])) for r in fl if r["contest_type"] == "flagship" and r["date"] >= E.F6_FROM} - have)
+
+
+def f6_shadow_lines(rows=None, missing=None):
+    """F6 (2026-12-04): the flagship P+D at the refitted constants against PREVIOUS (r 0.10, q 0.06) on the real flagship
+    lineups' duplicated share, per slate; review at E.F6_REVIEW, revert if PREVIOUS is closer on dup on E.F6_REVERT+;
+    a flagship slate with real lineups and no shadow row is RED."""
+    rows = (E.read(E.VAPD_EVAL) if os.path.exists(E.VAPD_EVAL) else []) if rows is None else rows
+    rows = [r for r in rows if r["date"] >= E.F6_FROM and r.get("prev_dup") not in (None, "")]
+    missing = vapd_missing() if missing is None else missing
+    n, pc = len(rows), sum(int(r["prev_closer_dup"]) for r in rows)
+    due = n >= E.F6_REVIEW
+    out = ["## Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)", "",
+           "Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated "
+           "share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at %d slates (now %d)%s: revert to r 0.10, q 0.06 if PREVIOUS "
+           "is closer on dup on %d or more." % (E.F6_REVIEW, n, " — DUE NOW" if due else "", E.F6_REVERT), ""]
+    out += ["- **RED** F6 shadow missing for %s %s (real flagship lineups in; run dk_eval.py vapd)" % k for k in missing]
+    for r in rows:
+        out.append("- %s %s: dup real %s / live %s / PREVIOUS %s — %s closer" % (
+            r["date"], r["draft_group"], r["real_dup"], r["new_dup"], r["prev_dup"], "PREVIOUS" if int(r["prev_closer_dup"]) else "live"))
+    if not rows and not missing:
+        return out + ["- no graded flagship slate from 2026-12-04 yet", ""]
+    out.append("- PREVIOUS closer on dup on %d of %d%s" % (pc, n, ("; VERDICT: %s" % (
+        "REVERT flagship to r 0.10, q 0.06" if pc >= E.F6_REVERT else "keep the refit")) if due else ""))
     return out + [""]
 
 # The over-trust gauge (2026-11-28, batch item 5): how far our entered lineups finish under what the sim expected of

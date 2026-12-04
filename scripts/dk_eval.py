@@ -270,8 +270,13 @@ DECISION_SLATES = 30
 # on 2+ of the 3. Read at VAPD_REVIEW slates: flagship reverts to the redraw if NEW is behind on most of them.
 VAPD_EVAL = os.path.join(DK, "vapd_eval.csv")
 VAPD_COLS = ["date", "draft_group", "contests", "entries", "real_dup", "old_dup", "new_dup", "real_top10", "old_top10", "new_top10",
-             "real_own", "old_own", "new_own", "gain_dup", "gain_top10", "gain_own", "ahead"]
+             "real_own", "old_own", "new_own", "gain_dup", "gain_top10", "gain_own", "ahead",
+             "prev_dup", "prev_top10", "prev_own", "prev_closer_dup"]
 VAPD_FROM, VAPD_REVIEW = "2026-12-03", 5
+# F6 (2026-12-04, battle-royale-research f6_flagship_pd 2349560a / 3c1f1527): VA_PD.flagship refitted to r 0.00, q 0.14;
+# PREVIOUS (r 0.10, q 0.06) is graded beside it from F6_FROM (prev_*; prev_closer_dup = 1 when PREVIOUS is closer to real
+# on dup). Review at F6_REVIEW graded flagship slates: revert if PREVIOUS is closer on dup on F6_REVERT or more.
+F6_FROM, F6_REVIEW, F6_REVERT = "2026-12-04", 10, 7
 CAP_DK = 50000
 PT = ZoneInfo("America/Los_Angeles")
 VERSIONS = os.path.join(DK, "versions.csv")   # every change, with the slate date it takes effect (version_of)
@@ -2383,8 +2388,9 @@ def vapd_at(Ls, n, cid, own):
     return vapd_stats([Ls[i] for i in ix], own)
 
 
-def vapd_slate(real, old, new, own):
-    """One slate's row: real = {contest_id: [lineup]}; old/new the page fields (lists of id lists)."""
+def vapd_slate(real, old, new, own, prev=None):
+    """One slate's row: real = {contest_id: [lineup]}; old/new the page fields (lists of id lists); prev the flagship
+    field at the previous constants (the F6 shadow), graded the same way when given."""
     key = lambda L: tuple(sorted(str(i) for i in L))
     old, new = [key(L) for L in old], [key(L) for L in new]
     R = [vapd_stats([key(L) for L in Ls], own) for Ls in real.values()]
@@ -2399,6 +2405,12 @@ def vapd_slate(real, old, new, own):
         ahead += g > 1e-9
         row.update({"real_" + k: round(r_, 2), "old_" + k: round(o_, 2), "new_" + k: round(n_, 2), "gain_" + k: round(g, 2)})
     row["ahead"] = int(ahead >= 2)
+    if prev is not None:
+        prev = [key(L) for L in prev]
+        P = [vapd_at(prev, len(Ls), cid, own) for cid, Ls in real.items()]
+        for j, k in enumerate(("dup", "top10", "own")):
+            row["prev_" + k] = round(m(P, j), 2)
+        row["prev_closer_dup"] = int(abs(row["prev_dup"] - row["real_dup"]) < abs(row["new_dup"] - row["real_dup"]) - 1e-9)
     return row
 
 
@@ -2425,7 +2437,7 @@ def vapd(a):
         own = {k: v * 800 / s for k, v in own.items()}
         res = json.loads(subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_vapd.js")], input=json.dumps(
             {"field": F["field"], "pool": F["field_pool"], "own": own}), capture_output=True, text=True, check=True).stdout)
-        out.append(dict(vapd_slate(real, res["old"], res["new"], own), date=day, draft_group=g))
+        out.append(dict(vapd_slate(real, res["old"], res["new"], own, res["prev"] if day >= F6_FROM else None), date=day, draft_group=g))
     with open(VAPD_EVAL, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=VAPD_COLS, lineterminator="\r\n")
         w.writeheader()

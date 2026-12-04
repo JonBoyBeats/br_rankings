@@ -299,11 +299,29 @@ _pool = [[str(i), str(i + 1), str(i + 2)] for i in range(30)]
 _own = {str(i): 100.0 * 3 / 32 for i in range(32)}
 _o = json.loads(_sp.run(["node", os.path.join(ROOT, "scripts", "dk_vapd.js")], input=json.dumps({"field": _pool[:20], "pool": _pool, "own": _own}),
                         capture_output=True, text=True, check=True).stdout)
-_js = _sp.run(["node", "-e", "const S=require(process.argv[1]);process.stdout.write(JSON.stringify(S.vaFieldPD(JSON.parse(process.argv[2]),"
-               "JSON.parse(process.argv[3]),{r:0.10,q:0.06,K:5},20,11)))", os.path.join(ROOT, "dk_sim.js"), json.dumps(_pool), json.dumps(_own)],
-              capture_output=True, text=True, check=True).stdout
-check("vapd: dk_vapd.js NEW = DKSim.vaFieldPD at flagship's params; OLD the redraw at the field's size",
-      _o["new"] == json.loads(_js) and _o["params"] == {"r": 0.10, "q": 0.06, "K": 5} and len(_o["old"]) == 20, _o["params"])
+_pd = lambda P: json.loads(_sp.run(["node", "-e", "const S=require(process.argv[1]);process.stdout.write(JSON.stringify(S.vaFieldPD(JSON.parse(process.argv[2]),"
+               "JSON.parse(process.argv[3]),JSON.parse(process.argv[4]),20,11)))", os.path.join(ROOT, "dk_sim.js"), json.dumps(_pool), json.dumps(_own),
+               json.dumps(P)], capture_output=True, text=True, check=True).stdout)
+check("vapd: dk_vapd.js NEW = DKSim.vaFieldPD at flagship's params (F6: r 0.00, q 0.14); OLD the redraw at the field's size",
+      _o["new"] == _pd({"r": 0.00, "q": 0.14, "K": 5}) and _o["params"] == {"r": 0.00, "q": 0.14, "K": 5} and len(_o["old"]) == 20, _o["params"])
+check("F6: dk_vapd.js PREV = DKSim.vaFieldPD at the previous flagship constants (r 0.10, q 0.06)",
+      _o["prev"] == _pd({"r": 0.10, "q": 0.06, "K": 5}) and _o["prev_params"] == {"r": 0.10, "q": 0.06, "K": 5} and _o["prev"] != _o["new"], _o["prev_params"])
+# F6 shadow: prev graded like new; prev_closer_dup when PREVIOUS is nearer real on dup
+_v6 = E.vapd_slate(_rl, [["a", "b"]] * 4, [["a", "b"], ["a", "b"], ["c", "d"], ["d", "e"]], {"a": 50, "b": 30, "c": 10, "d": 10, "e": 0, "f": 0},
+                   prev=[["a", "b"]] * 4)
+check("F6: vapd_slate grades PREVIOUS (100% dup vs real 50, live 50): live closer", _v6["prev_dup"] == 100 and _v6["prev_closer_dup"] == 0 and
+      "prev_dup" not in _vr, _v6)
+_v6b = E.vapd_slate(_rl, [["a", "b"]] * 4, [["a", "b"]] * 4, {"a": 50}, prev=[["a", "b"], ["a", "b"], ["c", "d"], ["d", "e"]])
+check("F6: PREVIOUS closer when it is", _v6b["prev_closer_dup"] == 1, _v6b)
+_f6 = SC.f6_shadow_lines([dict(_v6b, date="2026-12-04", draft_group="9001")] * 7 + [dict(_v6, date="2026-12-05", draft_group="9002")] * 3, missing=[])
+check("F6: scorecard, due at 10, PREVIOUS closer on 7 -> REVERT", "Review at 10 slates (now 10) — DUE NOW" in _f6[2] and
+      "VERDICT: REVERT flagship to r 0.10, q 0.06" in _f6[-2], _f6)
+_f6k = SC.f6_shadow_lines([dict(_v6b, date="2026-12-04", draft_group="9001")] * 6 + [dict(_v6, date="2026-12-05", draft_group="9002")] * 4, missing=[])
+check("F6: PREVIOUS closer on 6 of 10 -> keep", "VERDICT: keep the refit" in _f6k[-2], _f6k[-2])
+_f6r = SC.f6_shadow_lines([dict(_vr, date="2026-12-03", draft_group="9000")], missing=[("2026-12-04", "9003")])
+check("F6: a flagship slate with real lineups and no shadow row is RED; pre-F6 rows not counted",
+      any(l.startswith("- **RED** F6 shadow missing for 2026-12-04 9003") for l in _f6r) and "(now 0)" in _f6r[2], _f6r)
+check("F6: none yet", SC.f6_shadow_lines([], missing=[])[-2] == "- no graded flagship slate from 2026-12-04 yet")
 _vl = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001")] * 5)
 check("vapd: scorecard section, due at 5, the pre-set rule, verdict keep when ahead on most",
       _vl[0].startswith("## Field P+D flagship re-gate") and "Read at 5 slates (now 5) — DUE NOW" in _vl[2] and "behind on most" in _vl[2]
