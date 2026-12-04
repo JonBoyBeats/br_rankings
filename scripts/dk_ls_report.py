@@ -3,7 +3,7 @@ rule-5 tags (battle-royale-research analysis/cbb/dk/lateswap_prereg_2026-12-04.m
 
   python3 scripts/dk_ls.py report [--brr ../battle-royale-research]
 """
-import collections, json, os, random
+import collections, csv, json, os, random
 import statistics as S
 
 import dk_ls as D
@@ -24,12 +24,15 @@ def night(d, sel=lambda c: True):
     sw = [s for r in rs for s in r["swaps"]]
     nws = [r for r in rs if r["n_sw"] and all(s["news"] for s in r["swaps"])]
     prj = [r for r in rs if r["n_sw"] and not all(s["news"] for s in r["swaps"])]
+    dnp = [r for r in rs if any(s.get("dnp") for s in r["swaps"])]
+    rest = [r for r in rs if r["n_sw"] and not any(s.get("dnp") for s in r["swaps"])]
     per = lambda x: S.mean(sum(r["pay1"] - r["pay0"] for r in x if r["k"] == k) for k in ks)
     return {"key": d["key"], "date": d["date"], "dpay": dpay, "dpts": S.mean(r["pts1"] - r["pts0"] for r in rs), "dpct": S.mean(r["pct1"] - r["pct0"] for r in rs),
             "eb": len(rs), "rate": S.mean(1.0 if r["n_sw"] else 0.0 for r in rs), "spe": S.mean(r["n_sw"] for r in rs), "nsw": len(sw),
             "pts_sw": S.mean(s["dpts"] for s in sw) if sw else None, "news_sw": sum(s["news"] for s in sw),
             "dpay_news": per(nws), "dpay_proj": per(prj), "pts_news": S.mean(s["dpts"] for s in sw if s["news"]) if any(s["news"] for s in sw) else None,
             "pts_proj": S.mean(s["dpts"] for s in sw if not s["news"]) if any(not s["news"] for s in sw) else None,
+            "dpay_dnp": per(dnp), "dpay_rest": per(rest), "dnp_sw": sum(1 for s in sw if s.get("dnp")),
             "dpay_eb": S.mean(r["pay1"] - r["pay0"] for r in rs), "fees": sum(c["fee"] * c["ours"] for c in d["contests"] if sel(c["cls"])),
             "ev1_0": sum(r["ev0"] for r in rs if r["k"] == 1), "paid1": sum(r["pay0"] for r in rs if r["k"] == 1),
             "pit": [r["pit"] for r in rs], "miss1": [r["sim_mean"] - r["pts0"] for r in rs if r["k"] == 1]}
@@ -78,7 +81,8 @@ def table(docs_by_seed, sel=lambda c: True, keep=lambda d: True):
 def measures(T):
     out = {}
     for name, key, kind in (("payout per slate", "dpay", "$"), ("payout, news swaps", "dpay_news", "$"), ("payout, projection / leverage swaps", "dpay_proj", "$"),
-                            ("points per entry-break", "dpts", "s"), ("finish percentile per entry-break", "dpct", "s"), ("points per swap", "pts_sw", "s"),
+                            ("payout, swaps out of a player who then did not play (hindsight)", "dpay_dnp", "$"),
+                            ("payout, every other swapped entry-break", "dpay_rest", "$"), ("points per entry-break", "dpts", "s"), ("finish percentile per entry-break", "dpct", "s"), ("points per swap", "pts_sw", "s"),
                             ("points per news swap", "pts_news", "s"), ("points per projection / leverage swap", "pts_proj", "s")):
         f = dollar_tag if kind == "$" else slate_tag
         ts, tag = both([[n[key] for n in t] for t in T], f)
@@ -146,9 +150,25 @@ def calib(T):
     return ev, paid, S.mean(pit), 100 * S.mean(1.0 if 0.05 <= p <= 0.95 else 0.0 for p in pit), S.mean(m for n in T for m in n["miss1"])
 
 
+def mark_dnp(docs_by_seed):
+    """Each swap flagged when its outgoing player played no minutes (the graded slate file): hindsight, not news the
+    page could have had (the morning card is frozen at lock)."""
+    G = {}
+    for docs in docs_by_seed:
+        for d in docs:
+            if d["key"] not in G:
+                f = os.path.join(D.DK, d["key"] + ".csv")
+                G[d["key"]] = {r["dk_id"]: r.get("min") for r in csv.DictReader(open(f))} if os.path.exists(f) else {}
+            for r in d["rows"]:
+                for s in r["swaps"]:
+                    m = G[d["key"]].get(s["out"])
+                    s["dnp"] = m not in (None, "") and float(m) == 0
+    return docs_by_seed
+
+
 def main(a):
     brr = a.brr
-    ls1 = [D.load(brr, "ls1", s) for s in SEEDS]
+    ls1 = mark_dnp([D.load(brr, "ls1", s) for s in SEEDS])
     out = os.path.join(brr, "analysis", "cbb", "dk")
     skipped = sorted({os.path.basename(f)[:-5] for s in SEEDS for f in __import__("glob").glob(os.path.join(brr, "data", "dk", "cbb", "ls", "ls1_s%d" % s, "*.json"))
                       if json.load(open(f)).get("skip")})
@@ -162,8 +182,19 @@ def main(a):
     s2, m_wo, T_wo = section("Without 12-03", ls1, keep=lambda d: d["date"] != LAST)
     ok = edge(m_all), edge(m_wo)
     chk = [d["check"] for docs in ls1 for d in docs if d.get("check")]
-    L += ["## Verdict", "", "EDGE_LINE", ""]
+    big = [max(t, key=lambda n: n["dpay"]) for t in T_all]
+    ctx = [dollar_tag([n["dpay"] for n in t if n is not b]) for t, b in zip(T_all, big)]
+    L += ["## Verdict", "", "EDGE_LINE", "",
+          "Context, not pre-registered: the largest night is %s (seed 11, %s) / %s (seed 12, %s); without each seed's largest night, payout per slate is %s (80%%: %s to %s) / %s (80%%: %s to %s)." % (
+              big[0]["key"], money(big[0]["dpay"]), big[1]["key"], money(big[1]["dpay"]), money(ctx[0][0]), money(ctx[0][1][0]), money(ctx[0][1][1]),
+              money(ctx[1][0]), money(ctx[1][1][0]), money(ctx[1][1][1])), ""]
     L += s1 + s2
+    L += ["## Which changes reach late swap (confirmed in this run, dk.html swapRun / swapOwn and scripts/dk_ls_inputs.js)", "",
+          "- **Flow in:** Proj as the page computes it (the source blend where loaded, the minutes rescale, the marked outs: an Out player projects 0, "
+          "his teammates take his minutes, and swapOwn moves his ownership to them); the field's ownership (`fieldOf().own`, VA where Gajewski is loaded); "
+          "the night noise (`fieldDoc.z`); and anything marked Out by the time of the button.",
+          "- **Do not flow in:** the simulated P+D field lineups (the swap places us among the real standings, hidden players imputed from that ownership); "
+          "the bank, the cut (rank, cash %), Keep and the fill. Late swap starts from whatever lineups were entered.", ""]
     L += ["## Per night", ""] + per_night(T_all) + [""]
     ev, paid, pit, cov, miss = calib(T_all[0])
     L += ["## Notes", "",
@@ -172,7 +203,11 @@ def main(a):
               sum(c["checked"] for c in chk), sum(c["mismatch"] for c in chk)),
           "- Outs at a decision: the build's marked outs plus any player the morning card had Out before that tip (a player ruled out after lock); both project 0 and leave the pools.",
           "- News: the outgoing player Out at the decision, or the incoming player's card projection moved by %.1f+ points since lock. A swap's outgoing player can't have "
-          "played minutes by the decision (only players not started swap), so the prereg's \"no minutes\" clause adds nothing. An entry-break counts as news when all its swaps are." % D.NEWS_FP,
+          "played minutes by the decision (only players not started swap), so the prereg's \"no minutes\" clause adds nothing. An entry-break counts as news when all its swaps are. "
+          "**No swap qualified as news on any night:** the mirror's morning card for a slate is frozen at lock (it carries `locked`), so no Out and no projection "
+          "change after lock is visible to a replay, and none was marked in a build after lock. The news / projection split is therefore empty by construction, not "
+          "a finding; every swap here is a projection / leverage swap. As a stand-in, swaps out of a player who then played no minutes are split out (hindsight: "
+          "the page didn't know)." % D.NEWS_FP,
           "- Placement: each entry among the contest's other real totals and our other entries as the proposals leave them; tied places split the prizes. Finish "
           "percentile = share of the other entries beaten (ties half).",
           "- Calibration at the first break (seed 11, no haircut): stated $%s against $%s paid (%.2fx); mean percentile of our final totals %.3f; %.1f%% inside the 5–95%% band; "
@@ -191,9 +226,14 @@ def main(a):
                    "pay_wo": [t[0] for t in m_wo["payout per slate"][1]], "tag_wo": m_wo["payout per slate"][2],
                    "pct": m_all["finish percentile per entry-break"][1][0][0], "pct_tag": m_all["finish percentile per entry-break"][2],
                    "proj": [t[0] for t in m_all["payout, projection / leverage swaps"][1]], "news": [t[0] for t in m_all["payout, news swaps"][1]],
-                   "rate": S.mean(n["rate"] for n in T_all[0]), "nights": len(T_all[0]), "calib": (ev, paid, pit, cov, miss)}
+                   "rate": S.mean(n["rate"] for n in T_all[0]), "ctx": [c[0] for c in ctx], "ctx_rng": [c[1] for c in ctx],
+                   "dnp": [t[0] for t in m_all["payout, swaps out of a player who then did not play (hindsight)"][1]],
+                   "rest": [t[0] for t in m_all["payout, every other swapped entry-break"][1]], "pts": [t[0] for t in m_all["points per entry-break"][1]],
+                   "pts_tag": m_all["points per entry-break"][2], "flag": None, "nights": len(T_all[0]), "calib": (ev, paid, pit, cov, miss)}
     # --- LS2
     hc = [D.load(brr, "hc", s) for s in SEEDS]
+    if all(hc):
+        hc = mark_dnp(hc)
     if all(hc):
         L2 = ["# LATE SWAP LS2: the flat haircut (2026-12-04)", "",
               "Pre-registered in `lateswap_prereg_2026-12-04.md` (507b3a7f). h per night = the mean first-break miss (simulated mean minus real) of our entries "
