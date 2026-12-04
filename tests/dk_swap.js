@@ -263,6 +263,16 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   const a = W.run(Object.assign({ random: seedR(), chalk: 1 }, base7)), b = W.run(Object.assign({ random: seedR(), chalk: 2 }, base7));
   check("chalk: run takes the field's lean to the chalk (the weights to a power), records it, and moves the hidden field (the entry's scores differ)",
         a.stats.chalk === 1 && b.stats.chalk === 2 && Math.abs(a.proposals[0].cur.ev - b.proposals[0].cur.ev) > 1e-6, JSON.stringify([a.proposals[0].cur, b.proposals[0].cur])); }
+// the display haircut (2026-12-04, LS2): hc re-scores the stated figures lower and never changes the swaps
+{ const base7 = { by, own: C.own, standings: st, ours: OURS.rows, plays, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 2, chalk: 1 };
+  const seedR = () => { let x = 5; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const a = W.run(Object.assign({ random: seedR() }, base7)), b = W.run(Object.assign({ random: seedR(), hc: 7.17 }, base7));
+  const sw = r => JSON.stringify(r.proposals.map(p => [p.steps.map(x => x.swap), p.next]));
+  const pa = a.proposals[0], pb = b.proposals[0];
+  check("display haircut: the same swaps and lineups, the unhaircut figures kept in raw, the stated EV no higher (hc 0 is the page before)",
+        sw(a) === sw(b) && JSON.stringify(pb.raw.cur) === JSON.stringify(pa.cur) && pb.cur.ev <= pa.cur.ev && pb.cur.top1 <= pa.cur.top1 &&
+        pb.steps.every((x, k) => x.score.ev <= pa.steps[k].score.ev + 1e-12) && pb.paysNow.length === pa.paysNow.length && !("raw" in pa),
+        JSON.stringify([pa.cur, pb.cur])); }
 
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));

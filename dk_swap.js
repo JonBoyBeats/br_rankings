@@ -358,6 +358,7 @@
       var opts = mineSet[e] || !(o.draws[e] && o.draws[e].length) ? [hid] : o.draws[e];
       for (var s = 0; s < S; s++) {
         var v = b; st.forEach(function (id) { v += at(s, id) * (o.left[id] != null ? o.left[id] : 1); });
+        if (o.hc && mineSet[e]) v -= o.hc;       // the display haircut's board only (restate below); choices use o.hc unset
         START[s][e] = v;
         var h = opts[s % opts.length], hv = 0;
         h.forEach(function (id) { hv += o.started[id] && !mineSet[e] ? (o.base[id] || 0) + at(s, id) * (o.left[id] != null ? o.left[id] : 1) : at(s, id); });
@@ -423,6 +424,20 @@
     return { cur: cur, steps: steps, paysNow: full.pays, paysAfter: after.pays };
   }
 
+  /* The display haircut (2026-12-04, the operator; battle-royale-research analysis/cbb/dk/lateswap_ls2_2026-12-04.md): the
+     proposer overstates our own entries (they finished 7.2 points under their simulated mean; stated first-break payout
+     2.78x paid, 1.67x with the haircut). Bh is the board with our entries' totals lowered by hc points (LS2's flat
+     haircut); p's figures (cur, each step's score, the nights' payouts) are re-scored on it for the same lineups. The
+     swaps p holds were chosen on the board without it and are not touched. p.raw keeps the unhaircut figures. */
+  function restate(Bh, e, lu, p) {
+    var f = Bh.score(e, lu.map(function (x) { return x[1]; }), true);
+    p.raw = { cur: p.cur, steps: p.steps.map(function (x) { return x.score; }) };
+    p.cur = { top1: f.top1, cash: f.cash, ev: f.ev }; p.paysNow = f.pays;
+    p.steps.forEach(function (x) { x.score = Bh.score(e, x.ids); });
+    p.paysAfter = p.steps.length ? Bh.score(e, p.steps[p.steps.length - 1].ids, true).pays : f.pays;
+    return p;
+  }
+
   // --- 6. the export ------------------------------------------------------------------------------------------------
   /* ids: an entry's 8 ids (SLOTS order); steps: [[out, in], ...]. Each out replaced in place by its in, then the open
      part re-seated (arrangeOpen: the started players where they are, the latest tips in UTIL). null if no legal seating. */
@@ -462,7 +477,8 @@
      (optional: the name fallback for a card without an ESPN id), at (ms: the decision),
      nights: S rows aligned with ids (the full-game simulated points), ids, table: {place: payout}, M, random, maxSwaps,
      chalk: the field's lean to the chalk in its hidden slots, the ownership weights raised to it (1 as projected, 2
-     chalk-heavy: small top-heavy contests turn on it, 2026-11-21's winner-take-all flipped between the two)}.
+     chalk-heavy: small top-heavy contests turn on it, 2026-11-21's winner-take-all flipped between the two), hc (optional,
+     2026-12-04: the display haircut in points, restate; the swaps chosen as without it)}.
      -> {proposals: [{entryId, ids, cur, steps, next}], stats: {entries, field, unmatched, unknownGames, nolive (started
      players with no live score), draws, fallback, hiddenMass}} */
   function run(o) {
@@ -500,20 +516,24 @@
       for (var m = 0; m < (o.M || 6); m++) { var x = fieldDraw(o.random, open[e], lefts[e], fieldPool, w, stats); if (x) d.push(x); }
       draws[e] = d;
     });
-    var B = board({ ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table });
+    var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table };
+    var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
     var pool = hidden.map(function (r) { return r.id; });
     var proposals = mine.map(function (e) {
       var r = rowOf[e], p = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2);
+      if (Bh) restate(Bh, e, lineups[e], p);
       var next = p.steps.length ? applySwaps(r.ids, p.steps.map(function (x) { return x.swap; }), by, started) : r.ids.slice();
       var now = r.ids.reduce(function (t, id) { return t + (stMap[id] ? base[id] || 0 : 0); }, 0);
-      return { entryId: r.entryId, ids: r.ids, cur: p.cur, steps: p.steps, next: next, now: Math.round(now * 100) / 100, paysNow: p.paysNow, paysAfter: p.paysAfter };
+      var q = { entryId: r.entryId, ids: r.ids, cur: p.cur, steps: p.steps, next: next, now: Math.round(now * 100) / 100, paysNow: p.paysNow, paysAfter: p.paysAfter };
+      if (p.raw) q.raw = p.raw;
+      return q;
     });
     return { proposals: proposals, stats: { entries: o.standings.entries.length, field: lineups.length, unmatched: unmatched, unknownGames: live.unknown, nolive: live.nolive,
              draws: stats.draws, fallback: stats.fallback, hiddenMass: mass, chalk: o.chalk || 1,
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, swaps: swaps, propose: propose, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
+  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
            parseEntries: parseEntries, cellId: cellId, norm: norm, matchNames: matchNames, fits: fits, validate: validate,
            arrangeOpen: arrangeOpen };
 });
