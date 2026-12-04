@@ -11,36 +11,37 @@ Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md se
 ### Open tests
 
 - **F1+F2: bench refit before the team fit** · ADOPTED · since 2026-12-03
-  - Backtested directional on 6 nights; no forward nights yet.
-  - Forward: no graded nights yet.
+  - Backtested directional on 6 nights; first forward night ahead.
+  - Nights: ▲
+  - Forward: gain +0.156 over 1 night (too few nights to tag).
   - Backtest: n 6: T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS. (battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md))
-  - Forward: 0 of 7; decision: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
+  - Forward: 1 of 7; decision: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
 - **Source blend: the 7-slate review** · FORWARD TEST · since 2026-11-28
-  - No backtest; first 5 forward nights all ahead.
-  - Nights: ▲▲▲▲▲
-  - Forward: gain +0.360 ± 0.086 over 5 nights (PROVEN).
+  - No backtest; ahead on 5 of the first 6 forward nights.
+  - Nights: ▲▲▲▲▲▼
+  - Forward: gain +0.276 ± 0.110 over 6 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 5 of 7; decision: Keep the blend if ahead on most counted slates; revert to ours if behind on most. The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired.
+  - Forward: 6 of 7; decision: Keep the blend if ahead on most counted slates; revert to ours if behind on most. The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired.
 ### Scoreboards
 
 - **Minutes by tier, per source**
-  - ▲ on 1 of 7 nights, 0 of the last 5.
-  - Nights: ▲▼·▼▼▼▼
-  - Era 3: no graded nights yet; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
+  - ▲ on 1 of 8 nights, 0 of the last 5.
+  - Nights: ▲▼·▼▼▼▼▼
+  - Era 3 5.45 over 1 night; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
 - **Points per minute, rolling, per source**
-  - ▲ on 1 of 7 nights, 1 of the last 5.
-  - Nights: ▼▼▲▼··▼
-  - Era 3: no graded nights yet; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
+  - ▲ on 1 of 8 nights, 0 of the last 5.
+  - Nights: ▼▼▲▼··▼▼
+  - Era 3 0.240 over 1 night; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
 - **Starters and outs at lock**
-  - ▲ on 0 of 25 nights, 0 of the last 5.
-  - Nights: ········▼··▼·▼▼▼···▼·▼···
-  - Era 3: no graded nights yet; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8)
-  - Outs at lock that played: 2 of 28; starters under 8 minutes: 1 of 122 (last 5 slates).
+  - ▲ on 0 of 26 nights, 0 of the last 5.
+  - Nights: ········▼··▼·▼▼▼···▼·▼····
+  - Era 3 0.0% over 1 night; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8)
+  - Outs at lock that played: 0 of 0; starters under 8 minutes: 0 of 17 (this era).
 - **Team totals vs Vegas**
-  - ▲ on 9 of 25 nights, 3 of the last 5.
-  - Nights: ▲▲▼▼▲▲▼▼▼▼▼▲·▼▼▼▲▼··▼▲▲▲·
-  - Era 3: no graded nights yet; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
-  - Season: bias (actual − implied) +0.9 ± 1.0 points over 25 nights; our team DK points vs actual, MAE 17.3 ± 1.0.
+  - Trending better over the last 5 nights.
+  - Nights: ▲▲▼▼▲▲▼▼▼▼▼▲·▼▼▼▲▼··▼▲▲▲·▲
+  - Era 3 4.9 over 1 night; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
+  - Season: bias (actual − implied) +0.8 ± 0.9 points over 26 nights; our team DK points vs actual, MAE 17.5 ± 1.0.
 
 ## Ownership
 
@@ -55,21 +56,21 @@ Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md se
 ### Scoreboards
 
 - **Chalk miss**
-  - ▲ on 10 of 23 nights, 2 of the last 5.
-  - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼
-  - Era 3: no graded nights yet; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
+  - ▲ on 11 of 24 nights, 2 of the last 5.
+  - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼▲
+  - Era 3 8.16 over 1 night; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
 - **Top-8 concentration**
-  - ▲ on 10 of 23 nights, 3 of the last 5.
-  - Nights: ▲▲▲▲▼·▼▼▲▲·▼▼▲▼▼▼▼▲▼▲▲▼
-  - Era 3: no graded nights yet; Prior era: Era 2 29.1 ± 10.3 over 5 nights (|real top-8 − projected top-8| ownership sum)
-  - Signed (real − projected): +20.9, mean over 5 nights; positive = the field more concentrated than projected.
+  - ▲ on 10 of 24 nights, 3 of the last 5.
+  - Nights: ▲▲▲▲▼·▼▼▲▲·▼▼·▼▼▼▼▲▼▲▲▼▲
+  - Era 3 12.2 over 1 night; Prior era: Era 2 29.1 ± 10.3 over 5 nights (|real top-8 − projected top-8| ownership sum)
+  - Signed (real − projected): -12.2, mean over 1 nights; positive = the field more concentrated than projected.
 - **Top-3 chalk hit rate**
-  - ▲ on 11 of 23 nights, 1 of the last 5.
-  - Nights: ▼·▼▲▼▲▲▲▼▲▼▼▲▲▲▲▼▲▲▼▼▼▼
-  - Era 3: no graded nights yet; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
+  - Trending worse over the last 5 nights.
+  - Nights: ▼▲▼▲▼▲▲▲▼▲▼▼▲▲▲▲▼▲▲▼▼▼▼▼
+  - Era 3 40% over 1 night; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
 - **Ownership grid by PREDICTED band**
   - A standing table, no nightly mark.
-  - Era 2: 87% of player-contests land in their predicted band (4118 player-contests).
+  - Era 3: 91% of player-contests land in their predicted band (435 player-contests).
 - **Chalk miss by contest type**
   - A standing table, no nightly mark.
   - Chalk-band MAE per contest, by type and era.
@@ -97,26 +98,26 @@ Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md se
 ### Scoreboards
 
 - **Over-trust gauge**
-  - ▲ on 3 of 19 nights, 2 of the last 5.
-  - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲
-  - Era 3: no graded nights yet; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
+  - ▲ on 3 of 20 nights, 2 of the last 5.
+  - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲·
+  - Era 3 -0.7 over 1 night; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
 - **Calibration**
   - ▲ on 3 of 4 nights, 3 of the last 4.
   - Nights: ▲▼▲▲
   - Era 3: no graded nights yet; Prior era: Era 2 +0.45 ± 0.49 over 4 nights (quintile monotonicity of the live valuation)
-  - Predicted top-1% / cash (saved in builds from 2026-12-03) against realised: no graded build yet.
+  - Predicted vs realised over 1 graded build: top 1% 2.49% vs 1.43%; cash 28.9% vs 21.4%.
 - **Score bar: cash line**
-  - ▲ on 0 of 17 nights, 0 of the last 5.
-  - Nights: ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
-  - Era 3: no graded nights yet; Prior era: Era 2 +3.5 ± 5.7 over 4 nights (sim − real points)
+  - ▲ on 0 of 18 nights, 0 of the last 5.
+  - Nights: ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
+  - Era 3 -4.8 over 1 night; Prior era: Era 2 +3.5 ± 5.7 over 4 nights (sim − real points)
 - **Score bar: top 10%**
-  - ▲ on 2 of 17 nights, 1 of the last 5.
-  - Nights: ▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼
-  - Era 3: no graded nights yet; Prior era: Era 2 +3.6 ± 5.1 over 4 nights (sim − real points)
+  - ▲ on 2 of 18 nights, 1 of the last 5.
+  - Nights: ▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼
+  - Era 3 -2.1 over 1 night; Prior era: Era 2 +3.6 ± 5.1 over 4 nights (sim − real points)
 - **Field construction, sim vs real**
-  - ▲ on 3 of 23 nights, 2 of the last 5.
-  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▲▼▼
-  - Era 3: no graded nights yet; Prior era: Era 2 -19.0 ± 4.7 over 5 nights (sim − real own-sum)
+  - ▲ on 3 of 24 nights, 1 of the last 5.
+  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▲▼▼▼
+  - Era 3 -35.0 over 1 night; Prior era: Era 2 -19.4 ± 5.0 over 5 nights (sim − real own-sum)
 
 ### To build (not a test)
 
@@ -130,11 +131,16 @@ Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md se
   - Backtested strong on 19 nights; no forward nights yet.
   - Forward: no graded nights yet.
   - Backtest: n 19: 19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL. (battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md))
-  - Forward: 0 of 10; decision: Monitoring. At 10 v2 slates: keep v2 unless its top-100 lift (within 2) is behind the pre-v2 mean on most of them; then revert to Autopilot (previous), still selectable on the page.
+  - Forward: 0 of 10; decision: Review at 10 v2 slates (paired; the operator, 2026-12-03): keep v2 unless Autopilot (previous) is ahead on within 1 on 7+ of 10, or the mean paired within-1 difference is negative with its 2-SE range excluding 0; either reverts to Autopilot (previous), still selectable.
+- **Cut rank: cash %** · ADOPTED · since 2026-12-04
+  - Backtested strong on 19 nights; no forward nights yet.
+  - Forward: no graded nights yet.
+  - Backtest: n 19: C3, 19 slates x 2 seeds, the page's cut re-run at today's keep, cash % minus board value on real top-100 coverage: within 2 +3.5 ± 1.1 (14/19) on the pre-v2 bank and +4.2 ± 1.3 (16/19) on the v2 bank, within 1 +1.2 / +1.4, all PROVEN; C6 (14 slates, ranking within the contest) within 2 +8.5 ± 2.1 (12/14), PROVEN. (battle-royale-research C3 (94c81aa8 / final) and C6 3fa7d783)
+  - Forward: 0 of 10; decision: Review at 10 slates (paired; the operator, 2026-12-04): keep cash % unless the board-value shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to Cut rank: Board value (previous), still selectable.
 ### Scoreboards
 
 - **Top-100 coverage lift: bank vs the field**
-  - ▲ on 10 of 20 nights, 3 of the last 5.
-  - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▲▲▲▼▲▲▼▲
-  - Era 3: no graded nights yet; Prior era: Era 2 +13.5 ± 4.7 over 5 nights (higher is better)
+  - ▲ on 10 of 21 nights, 3 of the last 5.
+  - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▲▲▲▼▲▲▼▲·
+  - Era 3 +6.0 over 1 night; Prior era: Era 2 +13.5 ± 4.7 over 5 nights (higher is better)
 

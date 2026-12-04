@@ -22,3 +22,6 @@ date,draft_group,step,kind,drawn,banked,dups,kept,entered,contests,finish_pct,to
 2026-12-02,157583,AP slate greens 3,slate greens 3,300,300,0,89,2,6,50.22,0.0156
 2026-12-02,157583,AP slate greens 4,slate greens 4,300,300,0,91,2,6,54.07,0.0167
 2026-12-02,157583,AP slate greens 5,slate greens 5,300,300,0,97,2,6,58.6,0.0133
+2026-12-03,157585,AP2 base,v2 base,3500,3500,0,680,37,5,49.27,0.0234
+2026-12-03,157585,AP2 bust,v2 bust,1000,926,74,262,14,5,49.05,0.0302
+2026-12-03,157585,AP2 shock,v2 shock,500,458,42,109,8,5,45.51,0.02

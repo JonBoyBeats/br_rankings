@@ -17885,458 +17885,689 @@ date,draft_group,tag,group,lineups,mean,best,contest_id,contest,top10,cash,wins,
 2026-12-01,157388,"salary ≥ 49000 + at least 2 of Johnson, Wooley + SCANFLOOR L0 U0",kept,300,187.72,258.75,,,,,,,counted
 2026-12-01,157388,"salary ≥ 49000 + at least 3 of Sherrell, Burton, Yigitoglu, Harris, Mark, Francis + SCANFLOOR L0 U0",kept,300,182.27,246.75,,,,,,,counted
 2026-12-01,157388,"salary ≥ 49000 + at least 3 of Vokietaitis, Johnson, Punch, Trimble, Wooley, Knox + SCANFLOOR L0 U0",kept,300,182.23,244.25,,,,,,,counted
+2026-12-02,157583,all,cut,5700,184.6,275.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0575,0.1312,3,,counted
 2026-12-02,157583,all,cut,5700,184.6,275.75,198439039,CBB $500 Big Five,0.046,0.1009,31,,counted
 2026-12-02,157583,all,cut,5700,184.6,275.75,198439040,CBB $1.25K And-One,0.0625,0.17,2,,counted
 2026-12-02,157583,all,cut,5700,184.6,275.75,198439041,CBB $200 Quarter Jukebox,0.057,0.1475,2,,counted
 2026-12-02,157583,all,cut,5700,184.6,275.75,198439044,CBB $1K High Five [Single Entry],0.0604,0.1421,2,,counted
 2026-12-02,157583,all,cut,5700,184.6,275.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0886,0.1926,2,,counted
+2026-12-02,157583,all,kept,1993,205.53,296.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2052,0.3713,11,,counted
 2026-12-02,157583,all,kept,1993,205.53,296.0,198439039,CBB $500 Big Five,0.1741,0.3086,68,,counted
 2026-12-02,157583,all,kept,1993,205.53,296.0,198439040,CBB $1.25K And-One,0.2178,0.4501,7,,counted
 2026-12-02,157583,all,kept,1993,205.53,296.0,198439041,CBB $200 Quarter Jukebox,0.2032,0.4104,7,,counted
 2026-12-02,157583,all,kept,1993,205.53,296.0,198439044,CBB $1K High Five [Single Entry],0.2132,0.3974,7,,counted
 2026-12-02,157583,all,kept,1993,205.53,296.0,198439355,CBB $100 Dime Time [Just $0.10!],0.28,0.4862,7,,counted
+2026-12-02,157583,all,entered,74,204.46,265.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1486,0.3514,0,,counted
 2026-12-02,157583,all,entered,74,204.46,265.75,198439039,CBB $500 Big Five,0.1216,0.2568,3,,counted
 2026-12-02,157583,all,entered,74,204.46,265.75,198439040,CBB $1.25K And-One,0.1757,0.4189,0,,counted
 2026-12-02,157583,all,entered,74,204.46,265.75,198439041,CBB $200 Quarter Jukebox,0.1486,0.3649,0,,counted
 2026-12-02,157583,all,entered,74,204.46,265.75,198439044,CBB $1K High Five [Single Entry],0.1622,0.3649,0,,counted
 2026-12-02,157583,all,entered,74,204.46,265.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2432,0.473,0,,counted
+2026-12-02,157583,AP base,cut,454,179.25,256.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0352,0.0881,0,,counted
 2026-12-02,157583,AP base,cut,454,179.25,256.25,198439039,CBB $500 Big Five,0.0242,0.0595,2,,counted
 2026-12-02,157583,AP base,cut,454,179.25,256.25,198439040,CBB $1.25K And-One,0.0374,0.1256,0,,counted
 2026-12-02,157583,AP base,cut,454,179.25,256.25,198439041,CBB $200 Quarter Jukebox,0.0352,0.1013,0,,counted
 2026-12-02,157583,AP base,cut,454,179.25,256.25,198439044,CBB $1K High Five [Single Entry],0.0352,0.0947,0,,counted
 2026-12-02,157583,AP base,cut,454,179.25,256.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0573,0.1608,0,,counted
+2026-12-02,157583,AP base,kept,146,198.94,269.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1712,0.3219,1,,counted
 2026-12-02,157583,AP base,kept,146,198.94,269.25,198439039,CBB $500 Big Five,0.1164,0.2397,1,,counted
 2026-12-02,157583,AP base,kept,146,198.94,269.25,198439040,CBB $1.25K And-One,0.1781,0.363,0,,counted
 2026-12-02,157583,AP base,kept,146,198.94,269.25,198439041,CBB $200 Quarter Jukebox,0.1712,0.3425,0,,counted
 2026-12-02,157583,AP base,kept,146,198.94,269.25,198439044,CBB $1K High Five [Single Entry],0.1781,0.3288,0,,counted
 2026-12-02,157583,AP base,kept,146,198.94,269.25,198439355,CBB $100 Dime Time [Just $0.10!],0.2192,0.3904,0,,counted
+2026-12-02,157583,AP base,entered,7,192.68,229.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1429,0.1429,0,,counted
 2026-12-02,157583,AP base,entered,7,192.68,229.0,198439039,CBB $500 Big Five,0.0,0.1429,0,,counted
 2026-12-02,157583,AP base,entered,7,192.68,229.0,198439040,CBB $1.25K And-One,0.1429,0.1429,0,,counted
 2026-12-02,157583,AP base,entered,7,192.68,229.0,198439041,CBB $200 Quarter Jukebox,0.1429,0.1429,0,,counted
 2026-12-02,157583,AP base,entered,7,192.68,229.0,198439044,CBB $1K High Five [Single Entry],0.1429,0.1429,0,,counted
 2026-12-02,157583,AP base,entered,7,192.68,229.0,198439355,CBB $100 Dime Time [Just $0.10!],0.1429,0.1429,0,,counted
+2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0763,0.1949,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439039,CBB $500 Big Five,0.0508,0.1525,1,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439040,CBB $1.25K And-One,0.0847,0.2458,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439041,CBB $200 Quarter Jukebox,0.0763,0.2203,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439044,CBB $1K High Five [Single Entry],0.0805,0.2119,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,cut,236,191.96,253.75,198439355,CBB $100 Dime Time [Just $0.10!],0.1271,0.2839,0,,counted
+2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.3125,0.5,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439039,CBB $500 Big Five,0.2344,0.4688,6,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439040,CBB $1.25K And-One,0.3438,0.5312,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439041,CBB $200 Quarter Jukebox,0.3125,0.5156,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439044,CBB $1K High Five [Single Entry],0.3438,0.5156,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA greens,kept,64,213.34,268.0,198439355,CBB $100 Dime Time [Just $0.10!],0.3906,0.5781,0,,counted
+2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0894,0.2298,1,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439039,CBB $500 Big Five,0.0766,0.1702,1,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439040,CBB $1.25K And-One,0.0936,0.3149,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439041,CBB $200 Quarter Jukebox,0.0894,0.2766,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439044,CBB $1K High Five [Single Entry],0.0936,0.2638,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,cut,235,192.84,268.75,198439355,CBB $100 Dime Time [Just $0.10!],0.1404,0.3319,0,,counted
+2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.3231,0.6,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439039,CBB $500 Big Five,0.2615,0.5692,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439040,CBB $1.25K And-One,0.3538,0.6615,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439041,CBB $200 Quarter Jukebox,0.3231,0.6308,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439044,CBB $1K High Five [Single Entry],0.3385,0.6,0,,counted
 2026-12-02,157583,AP game:BAMA@MIA stack,kept,65,215.97,247.75,198439355,CBB $100 Dime Time [Just $0.10!],0.5077,0.7077,0,,counted
+2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0476,0.0992,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439039,CBB $500 Big Five,0.0476,0.0794,1,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439040,CBB $1.25K And-One,0.0476,0.127,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439041,CBB $200 Quarter Jukebox,0.0476,0.1071,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439044,CBB $1K High Five [Single Entry],0.0476,0.1071,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,cut,252,181.92,258.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0714,0.1468,0,,counted
+2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1875,0.2708,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439039,CBB $500 Big Five,0.1667,0.2292,1,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439040,CBB $1.25K And-One,0.1875,0.3125,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439041,CBB $200 Quarter Jukebox,0.1875,0.3125,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439044,CBB $1K High Five [Single Entry],0.1875,0.2917,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,kept,48,199.4,253.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2292,0.3958,0,,counted
+2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439040,CBB $1.25K And-One,0.0,1.0,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439041,CBB $200 Quarter Jukebox,0.0,1.0,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439044,CBB $1K High Five [Single Entry],0.0,1.0,0,,counted
 2026-12-02,157583,AP game:CAL@UTAH stack,entered,1,214.5,214.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0,1.0,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0426,0.0904,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439039,CBB $500 Big Five,0.0266,0.0798,2,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439040,CBB $1.25K And-One,0.0585,0.117,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439041,CBB $200 Quarter Jukebox,0.0426,0.1064,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439044,CBB $1K High Five [Single Entry],0.0532,0.1064,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,cut,188,183.15,261.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0691,0.1383,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0982,0.2679,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439039,CBB $500 Big Five,0.0804,0.1964,2,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439040,CBB $1.25K And-One,0.0982,0.3661,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439041,CBB $200 Quarter Jukebox,0.0982,0.3393,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439044,CBB $1K High Five [Single Entry],0.0982,0.3214,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,kept,112,200.47,262.25,198439355,CBB $100 Dime Time [Just $0.10!],0.1786,0.3839,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST greens,entered,3,185.58,200.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0671,0.1342,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439039,CBB $500 Big Five,0.047,0.094,3,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439040,CBB $1.25K And-One,0.0671,0.1611,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439041,CBB $200 Quarter Jukebox,0.0671,0.1409,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439044,CBB $1K High Five [Single Entry],0.0671,0.1409,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,cut,149,183.19,258.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0872,0.1611,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1987,0.3245,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439039,CBB $500 Big Five,0.1722,0.2715,4,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439040,CBB $1.25K And-One,0.2119,0.404,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439041,CBB $200 Quarter Jukebox,0.1921,0.3642,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439044,CBB $1K High Five [Single Entry],0.2053,0.3576,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,kept,151,199.57,265.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2583,0.4437,0,,counted
+2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1429,0.2857,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439039,CBB $500 Big Five,0.1429,0.1429,1,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439040,CBB $1.25K And-One,0.1429,0.2857,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439041,CBB $200 Quarter Jukebox,0.1429,0.2857,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439044,CBB $1K High Five [Single Entry],0.1429,0.2857,0,,counted
 2026-12-02,157583,AP game:GRACA@OKST stack,entered,7,196.61,265.75,198439355,CBB $100 Dime Time [Just $0.10!],0.1429,0.4286,0,,counted
+2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0475,0.1153,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439039,CBB $500 Big Five,0.0339,0.0881,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439040,CBB $1.25K And-One,0.0576,0.1424,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439041,CBB $200 Quarter Jukebox,0.0475,0.1322,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439044,CBB $1K High Five [Single Entry],0.0508,0.1288,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,cut,295,183.57,244.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0814,0.1525,0,,counted
+2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.6,0.6,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439039,CBB $500 Big Five,0.4,0.6,1,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439040,CBB $1.25K And-One,0.6,0.6,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439041,CBB $200 Quarter Jukebox,0.6,0.6,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439044,CBB $1K High Five [Single Entry],0.6,0.6,0,,counted
 2026-12-02,157583,AP game:MINN@MSU stack,kept,5,224.85,254.0,198439355,CBB $100 Dime Time [Just $0.10!],0.6,0.6,0,,counted
+2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.061,0.1408,1,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439039,CBB $500 Big Five,0.0516,0.108,1,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439040,CBB $1.25K And-One,0.0704,0.1737,1,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439041,CBB $200 Quarter Jukebox,0.061,0.1549,1,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439044,CBB $1K High Five [Single Entry],0.0704,0.1502,1,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,cut,213,184.29,273.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0892,0.1925,1,,counted
+2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1954,0.2989,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439039,CBB $500 Big Five,0.1839,0.2644,2,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439040,CBB $1.25K And-One,0.2184,0.4138,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439041,CBB $200 Quarter Jukebox,0.1954,0.3563,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439044,CBB $1K High Five [Single Entry],0.2069,0.3448,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,kept,87,203.99,267.5,198439355,CBB $100 Dime Time [Just $0.10!],0.2414,0.4483,0,,counted
+2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.25,0.25,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439039,CBB $500 Big Five,0.25,0.25,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439040,CBB $1.25K And-One,0.25,0.5,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439041,CBB $200 Quarter Jukebox,0.25,0.25,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439044,CBB $1K High Five [Single Entry],0.25,0.25,0,,counted
 2026-12-02,157583,AP game:OSU@NEB greens,entered,4,206.0,245.75,198439355,CBB $100 Dime Time [Just $0.10!],0.25,0.5,0,,counted
+2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0636,0.161,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439039,CBB $500 Big Five,0.0593,0.1314,2,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439040,CBB $1.25K And-One,0.0805,0.1737,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439041,CBB $200 Quarter Jukebox,0.0636,0.1695,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439044,CBB $1K High Five [Single Entry],0.0763,0.1653,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,cut,236,186.33,263.0,198439355,CBB $100 Dime Time [Just $0.10!],0.1059,0.2076,0,,counted
+2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.125,0.2344,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439039,CBB $500 Big Five,0.1094,0.1719,3,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439040,CBB $1.25K And-One,0.1406,0.2969,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439041,CBB $200 Quarter Jukebox,0.1094,0.2812,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439044,CBB $1K High Five [Single Entry],0.1406,0.2656,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,kept,64,196.75,267.0,198439355,CBB $100 Dime Time [Just $0.10!],0.1719,0.3125,0,,counted
+2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,1.0,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439039,CBB $500 Big Five,0.0,1.0,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439040,CBB $1.25K And-One,1.0,1.0,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439041,CBB $200 Quarter Jukebox,0.0,1.0,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439044,CBB $1K High Five [Single Entry],1.0,1.0,0,,counted
 2026-12-02,157583,AP game:OSU@NEB stack,entered,1,226.5,226.5,198439355,CBB $100 Dime Time [Just $0.10!],1.0,1.0,0,,counted
+2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0283,0.0989,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439039,CBB $500 Big Five,0.0212,0.0565,3,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439040,CBB $1.25K And-One,0.0283,0.1449,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439041,CBB $200 Quarter Jukebox,0.0283,0.1166,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439044,CBB $1K High Five [Single Entry],0.0283,0.1131,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,cut,283,180.01,265.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0424,0.159,0,,counted
+2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1176,0.2353,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439039,CBB $500 Big Five,0.0588,0.2353,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439040,CBB $1.25K And-One,0.1176,0.3529,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439041,CBB $200 Quarter Jukebox,0.1176,0.3529,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439044,CBB $1K High Five [Single Entry],0.1176,0.3529,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M greens,kept,17,203.85,241.5,198439355,CBB $100 Dime Time [Just $0.10!],0.2353,0.4118,0,,counted
+2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0505,0.1011,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439039,CBB $500 Big Five,0.0469,0.0794,1,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439040,CBB $1.25K And-One,0.0578,0.148,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439041,CBB $200 Quarter Jukebox,0.0505,0.1227,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439044,CBB $1K High Five [Single Entry],0.0578,0.1119,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,cut,277,182.98,254.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0722,0.1552,0,,counted
+2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2174,0.5217,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439039,CBB $500 Big Five,0.2174,0.4348,1,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439040,CBB $1.25K And-One,0.3043,0.6957,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439041,CBB $200 Quarter Jukebox,0.2174,0.6522,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439044,CBB $1K High Five [Single Entry],0.2609,0.6087,0,,counted
 2026-12-02,157583,AP game:STAN@TA&M stack,kept,23,219.26,258.5,198439355,CBB $100 Dime Time [Just $0.10!],0.3913,0.7391,0,,counted
+2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0314,0.0448,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439039,CBB $500 Big Five,0.0269,0.0448,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439040,CBB $1.25K And-One,0.0314,0.0583,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439041,CBB $200 Quarter Jukebox,0.0314,0.0493,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439044,CBB $1K High Five [Single Entry],0.0314,0.0448,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,cut,223,170.59,241.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0404,0.0628,0,,counted
+2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.013,0.1169,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439039,CBB $500 Big Five,0.013,0.0649,1,,counted
 2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439040,CBB $1.25K And-One,0.013,0.1688,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439041,CBB $200 Quarter Jukebox,0.013,0.1299,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439044,CBB $1K High Five [Single Entry],0.013,0.1169,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,kept,77,186.77,253.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0519,0.1688,0,,counted
+2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA greens,entered,3,187.67,201.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0631,0.1441,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439039,CBB $500 Big Five,0.0586,0.1126,2,,counted
 2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439040,CBB $1.25K And-One,0.0721,0.1937,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439041,CBB $200 Quarter Jukebox,0.0631,0.1622,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439044,CBB $1K High Five [Single Entry],0.0676,0.1577,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,cut,222,187.87,256.5,198439355,CBB $100 Dime Time [Just $0.10!],0.1036,0.2207,0,,counted
+2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1667,0.3077,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439039,CBB $500 Big Five,0.141,0.2436,2,,counted
 2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439040,CBB $1.25K And-One,0.1667,0.4103,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439041,CBB $200 Quarter Jukebox,0.1667,0.3205,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439044,CBB $1K High Five [Single Entry],0.1667,0.3205,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,kept,78,201.4,262.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2179,0.4231,0,,counted
+2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:UK@UVA stack,entered,1,180.75,180.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1136,0.2348,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439039,CBB $500 Big Five,0.0871,0.1818,1,,counted
 2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439040,CBB $1.25K And-One,0.1174,0.2917,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439041,CBB $200 Quarter Jukebox,0.1136,0.2538,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439044,CBB $1K High Five [Single Entry],0.1136,0.2462,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,cut,264,197.47,253.25,198439355,CBB $100 Dime Time [Just $0.10!],0.1477,0.322,0,,counted
+2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1389,0.4444,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439039,CBB $500 Big Five,0.1389,0.3056,1,,counted
 2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439040,CBB $1.25K And-One,0.1667,0.5833,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439041,CBB $200 Quarter Jukebox,0.1389,0.5556,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439044,CBB $1K High Five [Single Entry],0.1389,0.5278,0,,counted
 2026-12-02,157583,AP game:UW@USC greens,kept,36,209.34,259.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2222,0.5833,0,,counted
+2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0337,0.1058,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439039,CBB $500 Big Five,0.0096,0.0673,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439040,CBB $1.25K And-One,0.0337,0.1394,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439041,CBB $200 Quarter Jukebox,0.0337,0.1154,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439044,CBB $1K High Five [Single Entry],0.0337,0.1106,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,cut,208,185.03,246.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0673,0.1875,0,,counted
+2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1087,0.2391,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439039,CBB $500 Big Five,0.087,0.2065,1,,counted
 2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439040,CBB $1.25K And-One,0.1087,0.3043,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439041,CBB $200 Quarter Jukebox,0.1087,0.2609,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439044,CBB $1K High Five [Single Entry],0.1087,0.25,0,,counted
 2026-12-02,157583,AP game:UW@USC stack,kept,92,197.2,253.5,198439355,CBB $100 Dime Time [Just $0.10!],0.2065,0.337,0,,counted
+2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0215,0.0789,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439039,CBB $500 Big Five,0.0143,0.0645,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439040,CBB $1.25K And-One,0.0287,0.1183,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439041,CBB $200 Quarter Jukebox,0.0215,0.0932,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439044,CBB $1K High Five [Single Entry],0.0215,0.0896,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,cut,279,178.93,240.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0573,0.1362,0,,counted
+2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1429,0.381,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439039,CBB $500 Big Five,0.1429,0.3333,1,,counted
 2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439040,CBB $1.25K And-One,0.1429,0.4762,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439041,CBB $200 Quarter Jukebox,0.1429,0.4286,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439044,CBB $1K High Five [Single Entry],0.1429,0.4286,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,kept,21,204.73,264.0,198439355,CBB $100 Dime Time [Just $0.10!],0.2381,0.5714,0,,counted
+2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439040,CBB $1.25K And-One,0.0,1.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND greens,entered,1,212.0,212.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0,1.0,0,,counted
+2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0189,0.0849,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439039,CBB $500 Big Five,0.0094,0.0377,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439040,CBB $1.25K And-One,0.0189,0.0943,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439041,CBB $200 Quarter Jukebox,0.0189,0.0896,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439044,CBB $1K High Five [Single Entry],0.0189,0.0896,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,cut,212,172.2,235.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0236,0.1085,0,,counted
+2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0227,0.0682,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439039,CBB $500 Big Five,0.0,0.0455,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439040,CBB $1.25K And-One,0.0227,0.1136,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439041,CBB $200 Quarter Jukebox,0.0227,0.0909,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439044,CBB $1K High Five [Single Entry],0.0227,0.0795,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,kept,88,185.88,229.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0341,0.125,0,,counted
+2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.3333,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439040,CBB $1.25K And-One,0.0,0.3333,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439041,CBB $200 Quarter Jukebox,0.0,0.3333,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439044,CBB $1K High Five [Single Entry],0.0,0.3333,0,,counted
 2026-12-02,157583,AP game:VAND@ND stack,entered,3,182.42,215.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.3333,0,,counted
+2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0846,0.1765,0,,counted
 2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439039,CBB $500 Big Five,0.0662,0.1434,2,,counted
 2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439040,CBB $1.25K And-One,0.0993,0.2279,0,,counted
 2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439041,CBB $200 Quarter Jukebox,0.0772,0.2059,0,,counted
 2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439044,CBB $1K High Five [Single Entry],0.0919,0.2022,0,,counted
 2026-12-02,157583,AP slate blues 3,cut,272,187.48,264.5,198439355,CBB $100 Dime Time [Just $0.10!],0.1434,0.2426,0,,counted
+2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0714,0.2143,0,,counted
 2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439039,CBB $500 Big Five,0.0714,0.1786,0,,counted
 2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439040,CBB $1.25K And-One,0.0714,0.3214,0,,counted
 2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439041,CBB $200 Quarter Jukebox,0.0714,0.2857,0,,counted
 2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439044,CBB $1K High Five [Single Entry],0.0714,0.25,0,,counted
 2026-12-02,157583,AP slate blues 3,kept,28,195.88,240.5,198439355,CBB $100 Dime Time [Just $0.10!],0.1429,0.3214,0,,counted
+2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.5,0,,counted
 2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439039,CBB $500 Big Five,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439040,CBB $1.25K And-One,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439041,CBB $200 Quarter Jukebox,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439044,CBB $1K High Five [Single Entry],0.0,0.5,0,,counted
 2026-12-02,157583,AP slate blues 3,entered,2,212.38,221.5,198439355,CBB $100 Dime Time [Just $0.10!],0.5,0.5,0,,counted
+2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0669,0.1162,0,,counted
 2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439039,CBB $500 Big Five,0.0563,0.0915,2,,counted
 2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439040,CBB $1.25K And-One,0.0704,0.1479,0,,counted
 2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439041,CBB $200 Quarter Jukebox,0.0669,0.1232,0,,counted
 2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439044,CBB $1K High Five [Single Entry],0.0704,0.1232,0,,counted
 2026-12-02,157583,AP slate blues 4,cut,284,183.26,257.0,198439355,CBB $100 Dime Time [Just $0.10!],0.088,0.1796,0,,counted
+2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1875,0.375,0,,counted
 2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439039,CBB $500 Big Five,0.125,0.3125,0,,counted
 2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439040,CBB $1.25K And-One,0.1875,0.5,0,,counted
 2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439041,CBB $200 Quarter Jukebox,0.1875,0.5,0,,counted
 2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439044,CBB $1K High Five [Single Entry],0.1875,0.5,0,,counted
 2026-12-02,157583,AP slate blues 4,kept,16,207.62,237.75,198439355,CBB $100 Dime Time [Just $0.10!],0.1875,0.5625,0,,counted
+2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0576,0.1458,0,,counted
 2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439039,CBB $500 Big Five,0.0475,0.122,1,,counted
 2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439040,CBB $1.25K And-One,0.0576,0.1763,0,,counted
 2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439041,CBB $200 Quarter Jukebox,0.0576,0.1593,0,,counted
 2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439044,CBB $1K High Five [Single Entry],0.0576,0.1492,0,,counted
 2026-12-02,157583,AP slate blues 5,cut,295,188.55,257.25,198439355,CBB $100 Dime Time [Just $0.10!],0.1017,0.2,0,,counted
+2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439040,CBB $1.25K And-One,0.0,0.4,0,,counted
 2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439041,CBB $200 Quarter Jukebox,0.0,0.2,0,,counted
 2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP slate blues 5,kept,5,196.3,212.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.6,0,,counted
+2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0758,0.1232,0,,counted
 2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439039,CBB $500 Big Five,0.0616,0.109,2,,counted
 2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439040,CBB $1.25K And-One,0.0758,0.1659,0,,counted
 2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439041,CBB $200 Quarter Jukebox,0.0711,0.1517,0,,counted
 2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439044,CBB $1K High Five [Single Entry],0.0758,0.1374,0,,counted
 2026-12-02,157583,AP slate greens 3,cut,211,184.33,263.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0948,0.1943,0,,counted
+2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1573,0.382,1,,counted
 2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439039,CBB $500 Big Five,0.1461,0.3258,2,,counted
 2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439040,CBB $1.25K And-One,0.1573,0.4944,1,,counted
 2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439041,CBB $200 Quarter Jukebox,0.1573,0.4382,1,,counted
 2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439044,CBB $1K High Five [Single Entry],0.1573,0.4382,1,,counted
 2026-12-02,157583,AP slate greens 3,kept,89,207.63,272.0,198439355,CBB $100 Dime Time [Just $0.10!],0.2584,0.5393,1,,counted
+2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,1.0,0,,counted
 2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439039,CBB $500 Big Five,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439040,CBB $1.25K And-One,0.0,1.0,0,,counted
 2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439041,CBB $200 Quarter Jukebox,0.0,1.0,0,,counted
 2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439044,CBB $1K High Five [Single Entry],0.0,1.0,0,,counted
 2026-12-02,157583,AP slate greens 3,entered,2,219.62,224.5,198439355,CBB $100 Dime Time [Just $0.10!],0.5,1.0,0,,counted
+2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0909,0.1627,1,,counted
 2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439039,CBB $500 Big Five,0.0861,0.1388,1,,counted
 2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439040,CBB $1.25K And-One,0.0909,0.2105,1,,counted
 2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439041,CBB $200 Quarter Jukebox,0.0909,0.1722,1,,counted
 2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439044,CBB $1K High Five [Single Entry],0.0909,0.1675,1,,counted
 2026-12-02,157583,AP slate greens 4,cut,209,189.57,275.75,198439355,CBB $100 Dime Time [Just $0.10!],0.1196,0.2344,1,,counted
+2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2418,0.3956,1,,counted
 2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439039,CBB $500 Big Five,0.1758,0.3407,3,,counted
 2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439040,CBB $1.25K And-One,0.2527,0.4725,0,,counted
 2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439041,CBB $200 Quarter Jukebox,0.2308,0.4396,0,,counted
 2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439044,CBB $1K High Five [Single Entry],0.2527,0.4286,0,,counted
 2026-12-02,157583,AP slate greens 4,kept,91,208.12,269.25,198439355,CBB $100 Dime Time [Just $0.10!],0.3407,0.4945,0,,counted
+2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 4,entered,2,203.75,206.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0837,0.1872,0,,counted
 2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439039,CBB $500 Big Five,0.069,0.1429,3,,counted
 2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439040,CBB $1.25K And-One,0.0837,0.2463,0,,counted
 2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439041,CBB $200 Quarter Jukebox,0.0837,0.2069,0,,counted
 2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439044,CBB $1K High Five [Single Entry],0.0837,0.197,0,,counted
 2026-12-02,157583,AP slate greens 5,cut,203,195.35,264.75,198439355,CBB $100 Dime Time [Just $0.10!],0.133,0.2759,0,,counted
+2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1856,0.3402,0,,counted
 2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439039,CBB $500 Big Five,0.1546,0.2784,1,,counted
 2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439040,CBB $1.25K And-One,0.1959,0.4433,0,,counted
 2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439041,CBB $200 Quarter Jukebox,0.1753,0.3711,0,,counted
 2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439044,CBB $1K High Five [Single Entry],0.1959,0.3711,0,,counted
 2026-12-02,157583,AP slate greens 5,kept,97,207.99,267.0,198439355,CBB $100 Dime Time [Just $0.10!],0.2165,0.5155,0,,counted
+2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.5,0,,counted
 2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439040,CBB $1.25K And-One,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439041,CBB $200 Quarter Jukebox,0.0,0.5,0,,counted
 2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439044,CBB $1K High Five [Single Entry],0.0,0.5,0,,counted
 2026-12-02,157583,AP slate greens 5,entered,2,203.5,215.5,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.5,0,,counted
+2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2051,0.4615,0,,counted
 2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439039,CBB $500 Big Five,0.2051,0.3077,1,,counted
 2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439040,CBB $1.25K And-One,0.2051,0.5641,0,,counted
 2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439041,CBB $200 Quarter Jukebox,0.2051,0.4872,0,,counted
 2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439044,CBB $1K High Five [Single Entry],0.2051,0.4872,0,,counted
 2026-12-02,157583,variant of #1,kept,39,207.26,257.5,198439355,CBB $100 Dime Time [Just $0.10!],0.3077,0.5641,0,,counted
+2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.3846,0.4615,0,,counted
 2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439039,CBB $500 Big Five,0.359,0.4359,2,,counted
 2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439040,CBB $1.25K And-One,0.3846,0.5128,0,,counted
 2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439041,CBB $200 Quarter Jukebox,0.3846,0.4615,0,,counted
 2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439044,CBB $1K High Five [Single Entry],0.3846,0.4615,0,,counted
 2026-12-02,157583,variant of #10,kept,39,214.94,262.25,198439355,CBB $100 Dime Time [Just $0.10!],0.4103,0.6154,0,,counted
+2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #10,entered,1,177.25,177.25,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1613,0.4516,0,,counted
 2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439039,CBB $500 Big Five,0.1613,0.3548,2,,counted
 2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439040,CBB $1.25K And-One,0.1613,0.5484,0,,counted
 2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439041,CBB $200 Quarter Jukebox,0.1613,0.4839,0,,counted
 2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439044,CBB $1K High Five [Single Entry],0.1613,0.4516,0,,counted
 2026-12-02,157583,variant of #12,kept,31,208.53,256.75,198439355,CBB $100 Dime Time [Just $0.10!],0.3226,0.6129,0,,counted
+2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.5,0.5,0,,counted
 2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439039,CBB $500 Big Five,0.5,0.5,1,,counted
 2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439040,CBB $1.25K And-One,0.5,0.5,0,,counted
 2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439041,CBB $200 Quarter Jukebox,0.5,0.5,0,,counted
 2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439044,CBB $1K High Five [Single Entry],0.5,0.5,0,,counted
 2026-12-02,157583,variant of #12,entered,2,219.38,256.5,198439355,CBB $100 Dime Time [Just $0.10!],0.5,0.5,0,,counted
+2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.4194,0.8065,0,,counted
 2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439039,CBB $500 Big Five,0.3548,0.6774,0,,counted
 2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439040,CBB $1.25K And-One,0.4839,0.8065,0,,counted
 2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439041,CBB $200 Quarter Jukebox,0.4194,0.8065,0,,counted
 2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439044,CBB $1K High Five [Single Entry],0.4839,0.8065,0,,counted
 2026-12-02,157583,variant of #13,kept,31,225.11,252.25,198439355,CBB $100 Dime Time [Just $0.10!],0.6129,0.9032,0,,counted
+2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,1.0,0,,counted
 2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439039,CBB $500 Big Five,0.0,1.0,0,,counted
 2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439040,CBB $1.25K And-One,0.0,1.0,0,,counted
 2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439041,CBB $200 Quarter Jukebox,0.0,1.0,0,,counted
 2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439044,CBB $1K High Five [Single Entry],0.0,1.0,0,,counted
 2026-12-02,157583,variant of #13,entered,1,219.75,219.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,1.0,0,,counted
+2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2727,0.5152,0,,counted
 2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439039,CBB $500 Big Five,0.1818,0.4242,1,,counted
 2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439040,CBB $1.25K And-One,0.2727,0.5758,0,,counted
 2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439041,CBB $200 Quarter Jukebox,0.2727,0.5455,0,,counted
 2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439044,CBB $1K High Five [Single Entry],0.2727,0.5455,0,,counted
 2026-12-02,157583,variant of #14,kept,33,214.65,263.75,198439355,CBB $100 Dime Time [Just $0.10!],0.3333,0.6061,0,,counted
+2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.2,0,,counted
 2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439039,CBB $500 Big Five,0.0,0.2,0,,counted
 2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439040,CBB $1.25K And-One,0.0,0.4,0,,counted
 2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439041,CBB $200 Quarter Jukebox,0.0,0.2,0,,counted
 2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439044,CBB $1K High Five [Single Entry],0.0,0.2,0,,counted
 2026-12-02,157583,variant of #14,entered,5,205.0,223.25,198439355,CBB $100 Dime Time [Just $0.10!],0.2,0.4,0,,counted
+2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.8,0.96,0,,counted
 2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439039,CBB $500 Big Five,0.76,0.88,3,,counted
 2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439040,CBB $1.25K And-One,0.88,1.0,0,,counted
 2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439041,CBB $200 Quarter Jukebox,0.8,0.96,0,,counted
 2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439044,CBB $1K High Five [Single Entry],0.84,0.96,0,,counted
 2026-12-02,157583,variant of #15,kept,25,238.9,267.0,198439355,CBB $100 Dime Time [Just $0.10!],0.88,1.0,0,,counted
+2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.4,1.0,0,,counted
 2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439039,CBB $500 Big Five,0.4,0.6,0,,counted
 2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439040,CBB $1.25K And-One,0.6,1.0,0,,counted
 2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439041,CBB $200 Quarter Jukebox,0.4,1.0,0,,counted
 2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439044,CBB $1K High Five [Single Entry],0.4,1.0,0,,counted
 2026-12-02,157583,variant of #15,entered,5,229.4,247.75,198439355,CBB $100 Dime Time [Just $0.10!],0.6,1.0,0,,counted
+2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.3111,0.4889,0,,counted
 2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439039,CBB $500 Big Five,0.2889,0.4,1,,counted
 2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439040,CBB $1.25K And-One,0.3111,0.6444,0,,counted
 2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439041,CBB $200 Quarter Jukebox,0.3111,0.5556,0,,counted
 2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439044,CBB $1K High Five [Single Entry],0.3111,0.5111,0,,counted
 2026-12-02,157583,variant of #2,kept,45,213.63,254.5,198439355,CBB $100 Dime Time [Just $0.10!],0.3556,0.6444,0,,counted
+2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2,0.4,0,,counted
 2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439039,CBB $500 Big Five,0.2,0.4,0,,counted
 2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439040,CBB $1.25K And-One,0.2,0.6,0,,counted
 2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439041,CBB $200 Quarter Jukebox,0.2,0.4,0,,counted
 2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439044,CBB $1K High Five [Single Entry],0.2,0.4,0,,counted
 2026-12-02,157583,variant of #2,entered,5,210.6,245.5,198439355,CBB $100 Dime Time [Just $0.10!],0.4,0.6,0,,counted
+2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2308,0.4615,0,,counted
 2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439039,CBB $500 Big Five,0.1923,0.3462,1,,counted
 2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439040,CBB $1.25K And-One,0.2692,0.4615,0,,counted
 2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439041,CBB $200 Quarter Jukebox,0.2308,0.4615,0,,counted
 2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439044,CBB $1K High Five [Single Entry],0.2308,0.4615,0,,counted
 2026-12-02,157583,variant of #21,kept,26,207.63,262.75,198439355,CBB $100 Dime Time [Just $0.10!],0.3077,0.5,0,,counted
+2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #21,entered,1,171.75,171.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.4242,0.6667,1,,counted
 2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439039,CBB $500 Big Five,0.3636,0.6061,3,,counted
 2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439040,CBB $1.25K And-One,0.4242,0.7273,1,,counted
 2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439041,CBB $200 Quarter Jukebox,0.4242,0.697,1,,counted
 2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439044,CBB $1K High Five [Single Entry],0.4242,0.697,1,,counted
 2026-12-02,157583,variant of #25,kept,33,224.61,282.25,198439355,CBB $100 Dime Time [Just $0.10!],0.6061,0.7576,1,,counted
+2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.5,0.5,0,,counted
 2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439039,CBB $500 Big Five,0.5,0.5,0,,counted
 2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439040,CBB $1.25K And-One,0.5,0.5,0,,counted
 2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439041,CBB $200 Quarter Jukebox,0.5,0.5,0,,counted
 2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439044,CBB $1K High Five [Single Entry],0.5,0.5,0,,counted
 2026-12-02,157583,variant of #25,entered,2,230.12,251.75,198439355,CBB $100 Dime Time [Just $0.10!],0.5,1.0,0,,counted
+2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.5455,0.8485,3,,counted
 2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439039,CBB $500 Big Five,0.5152,0.7273,7,,counted
 2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439040,CBB $1.25K And-One,0.5758,0.9394,1,,counted
 2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439041,CBB $200 Quarter Jukebox,0.5455,0.9091,1,,counted
 2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439044,CBB $1K High Five [Single Entry],0.5758,0.8788,1,,counted
 2026-12-02,157583,variant of #4,kept,33,234.12,277.5,198439355,CBB $100 Dime Time [Just $0.10!],0.6667,0.9697,1,,counted
+2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],1.0,1.0,0,,counted
 2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439039,CBB $500 Big Five,0.0,1.0,0,,counted
 2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439040,CBB $1.25K And-One,1.0,1.0,0,,counted
 2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439041,CBB $200 Quarter Jukebox,1.0,1.0,0,,counted
 2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439044,CBB $1K High Five [Single Entry],1.0,1.0,0,,counted
 2026-12-02,157583,variant of #4,entered,1,229.25,229.25,198439355,CBB $100 Dime Time [Just $0.10!],1.0,1.0,0,,counted
+2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.7097,0.9032,4,,counted
 2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439039,CBB $500 Big Five,0.6452,0.8065,11,,counted
 2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439040,CBB $1.25K And-One,0.7419,0.9355,4,,counted
 2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439041,CBB $200 Quarter Jukebox,0.7097,0.9032,4,,counted
 2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439044,CBB $1K High Five [Single Entry],0.7419,0.9032,4,,counted
 2026-12-02,157583,variant of #44,kept,31,242.31,296.0,198439355,CBB $100 Dime Time [Just $0.10!],0.8065,0.9677,4,,counted
+2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.6667,0.6667,0,,counted
 2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439039,CBB $500 Big Five,0.6667,0.6667,1,,counted
 2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439040,CBB $1.25K And-One,0.6667,0.6667,0,,counted
 2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439041,CBB $200 Quarter Jukebox,0.6667,0.6667,0,,counted
 2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439044,CBB $1K High Five [Single Entry],0.6667,0.6667,0,,counted
 2026-12-02,157583,variant of #44,entered,3,234.42,255.0,198439355,CBB $100 Dime Time [Just $0.10!],0.6667,1.0,0,,counted
+2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.2333,0.4333,0,,counted
 2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439039,CBB $500 Big Five,0.1667,0.3667,1,,counted
 2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439040,CBB $1.25K And-One,0.2667,0.5333,0,,counted
 2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439041,CBB $200 Quarter Jukebox,0.2333,0.4667,0,,counted
 2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439044,CBB $1K High Five [Single Entry],0.2333,0.4667,0,,counted
 2026-12-02,157583,variant of #48,kept,30,212.33,263.5,198439355,CBB $100 Dime Time [Just $0.10!],0.3667,0.6,0,,counted
+2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.2,0,,counted
 2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439040,CBB $1.25K And-One,0.0,0.2,0,,counted
 2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439041,CBB $200 Quarter Jukebox,0.0,0.2,0,,counted
 2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439044,CBB $1K High Five [Single Entry],0.0,0.2,0,,counted
 2026-12-02,157583,variant of #48,entered,5,190.5,217.0,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.2,0,,counted
+2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1316,0.2632,0,,counted
 2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439039,CBB $500 Big Five,0.1316,0.2105,0,,counted
 2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439040,CBB $1.25K And-One,0.1842,0.3684,0,,counted
 2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439041,CBB $200 Quarter Jukebox,0.1316,0.3158,0,,counted
 2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439044,CBB $1K High Five [Single Entry],0.1579,0.2895,0,,counted
 2026-12-02,157583,variant of #5,kept,38,203.48,250.75,198439355,CBB $100 Dime Time [Just $0.10!],0.2105,0.3947,0,,counted
+2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.1786,0.3571,0,,counted
 2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439039,CBB $500 Big Five,0.1429,0.2857,0,,counted
 2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439040,CBB $1.25K And-One,0.1786,0.4643,0,,counted
 2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439041,CBB $200 Quarter Jukebox,0.1786,0.4286,0,,counted
 2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439044,CBB $1K High Five [Single Entry],0.1786,0.3571,0,,counted
 2026-12-02,157583,variant of #65,kept,28,206.73,248.75,198439355,CBB $100 Dime Time [Just $0.10!],0.25,0.5,0,,counted
+2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439039,CBB $500 Big Five,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439040,CBB $1.25K And-One,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439041,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
 2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439044,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
 2026-12-02,157583,variant of #65,entered,1,204.75,204.75,198439355,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.129,0.2903,0,,counted
 2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439039,CBB $500 Big Five,0.129,0.1935,2,,counted
 2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439040,CBB $1.25K And-One,0.129,0.3548,0,,counted
 2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439041,CBB $200 Quarter Jukebox,0.129,0.3226,0,,counted
 2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439044,CBB $1K High Five [Single Entry],0.129,0.2903,0,,counted
 2026-12-02,157583,variant of #8,kept,31,207.47,257.25,198439355,CBB $100 Dime Time [Just $0.10!],0.1613,0.4839,0,,counted
+2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439038,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.3333,0,,counted
 2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439039,CBB $500 Big Five,0.0,0.3333,0,,counted
 2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439040,CBB $1.25K And-One,0.0,0.3333,0,,counted
 2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439041,CBB $200 Quarter Jukebox,0.0,0.3333,0,,counted
 2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439044,CBB $1K High Five [Single Entry],0.0,0.3333,0,,counted
 2026-12-02,157583,variant of #8,entered,3,206.33,225.75,198439355,CBB $100 Dime Time [Just $0.10!],0.3333,0.6667,0,,counted
+2026-12-03,157585,all,cut,3884,177.01,268.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1068,0.1864,71,,counted
+2026-12-03,157585,all,cut,3884,177.01,268.0,198470527,CBB $1K And-One,0.1256,0.2199,38,,counted
+2026-12-03,157585,all,cut,3884,177.01,268.0,198470528,CBB $200 Quarter Jukebox,0.1187,0.2397,38,,counted
+2026-12-03,157585,all,cut,3884,177.01,268.0,198470530,CBB $500 High Five [Single Entry],0.0989,0.182,51,,counted
+2026-12-03,157585,all,cut,3884,177.01,268.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1452,0.2636,20,,counted
+2026-12-03,157585,all,kept,1039,180.98,241.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1222,0.2204,19,,counted
+2026-12-03,157585,all,kept,1039,180.98,241.25,198470527,CBB $1K And-One,0.1482,0.2724,9,,counted
+2026-12-03,157585,all,kept,1039,180.98,241.25,198470528,CBB $200 Quarter Jukebox,0.1386,0.2859,9,,counted
+2026-12-03,157585,all,kept,1039,180.98,241.25,198470530,CBB $500 High Five [Single Entry],0.1136,0.2156,14,,counted
+2026-12-03,157585,all,kept,1039,180.98,241.25,198470635,CBB $50 Dime Time [Just $0.10!],0.1694,0.308,2,,counted
+2026-12-03,157585,all,entered,59,180.11,229.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0678,0.1695,1,,counted
+2026-12-03,157585,all,entered,59,180.11,229.0,198470527,CBB $1K And-One,0.1017,0.2542,0,,counted
+2026-12-03,157585,all,entered,59,180.11,229.0,198470528,CBB $200 Quarter Jukebox,0.1017,0.2542,0,,counted
+2026-12-03,157585,all,entered,59,180.11,229.0,198470530,CBB $500 High Five [Single Entry],0.0678,0.1525,1,,counted
+2026-12-03,157585,all,entered,59,180.11,229.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1017,0.3051,0,,counted
+2026-12-03,157585,AP2 base,cut,2820,177.55,268.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1082,0.1926,46,,counted
+2026-12-03,157585,AP2 base,cut,2820,177.55,268.0,198470527,CBB $1K And-One,0.1291,0.2266,25,,counted
+2026-12-03,157585,AP2 base,cut,2820,177.55,268.0,198470528,CBB $200 Quarter Jukebox,0.1223,0.2475,25,,counted
+2026-12-03,157585,AP2 base,cut,2820,177.55,268.0,198470530,CBB $500 High Five [Single Entry],0.0989,0.1883,32,,counted
+2026-12-03,157585,AP2 base,cut,2820,177.55,268.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1507,0.272,14,,counted
+2026-12-03,157585,AP2 base,kept,680,181.15,241.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1309,0.2221,11,,counted
+2026-12-03,157585,AP2 base,kept,680,181.15,241.25,198470527,CBB $1K And-One,0.1574,0.2765,6,,counted
+2026-12-03,157585,AP2 base,kept,680,181.15,241.25,198470528,CBB $200 Quarter Jukebox,0.15,0.2912,6,,counted
+2026-12-03,157585,AP2 base,kept,680,181.15,241.25,198470530,CBB $500 High Five [Single Entry],0.1206,0.2162,9,,counted
+2026-12-03,157585,AP2 base,kept,680,181.15,241.25,198470635,CBB $50 Dime Time [Just $0.10!],0.175,0.3118,2,,counted
+2026-12-03,157585,AP2 base,entered,37,183.43,229.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0811,0.1892,1,,counted
+2026-12-03,157585,AP2 base,entered,37,183.43,229.0,198470527,CBB $1K And-One,0.1351,0.2703,0,,counted
+2026-12-03,157585,AP2 base,entered,37,183.43,229.0,198470528,CBB $200 Quarter Jukebox,0.1351,0.2703,0,,counted
+2026-12-03,157585,AP2 base,entered,37,183.43,229.0,198470530,CBB $500 High Five [Single Entry],0.0811,0.1892,1,,counted
+2026-12-03,157585,AP2 base,entered,37,183.43,229.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1351,0.2973,0,,counted
+2026-12-03,157585,AP2 bust,cut,738,177.08,254.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1098,0.1938,19,,counted
+2026-12-03,157585,AP2 bust,cut,738,177.08,254.0,198470527,CBB $1K And-One,0.1247,0.2304,10,,counted
+2026-12-03,157585,AP2 bust,cut,738,177.08,254.0,198470528,CBB $200 Quarter Jukebox,0.1165,0.252,10,,counted
+2026-12-03,157585,AP2 bust,cut,738,177.08,254.0,198470530,CBB $500 High Five [Single Entry],0.1057,0.187,14,,counted
+2026-12-03,157585,AP2 bust,cut,738,177.08,254.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1396,0.2791,4,,counted
+2026-12-03,157585,AP2 bust,kept,262,182.15,239.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1145,0.2214,6,,counted
+2026-12-03,157585,AP2 bust,kept,262,182.15,239.25,198470527,CBB $1K And-One,0.1374,0.2786,3,,counted
+2026-12-03,157585,AP2 bust,kept,262,182.15,239.25,198470528,CBB $200 Quarter Jukebox,0.126,0.2939,3,,counted
+2026-12-03,157585,AP2 bust,kept,262,182.15,239.25,198470530,CBB $500 High Five [Single Entry],0.1069,0.2099,5,,counted
+2026-12-03,157585,AP2 bust,kept,262,182.15,239.25,198470635,CBB $50 Dime Time [Just $0.10!],0.1603,0.3206,1,,counted
+2026-12-03,157585,AP2 bust,entered,14,177.77,199.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.1429,0,,counted
+2026-12-03,157585,AP2 bust,entered,14,177.77,199.25,198470527,CBB $1K And-One,0.0,0.2143,0,,counted
+2026-12-03,157585,AP2 bust,entered,14,177.77,199.25,198470528,CBB $200 Quarter Jukebox,0.0,0.2143,0,,counted
+2026-12-03,157585,AP2 bust,entered,14,177.77,199.25,198470530,CBB $500 High Five [Single Entry],0.0,0.0714,0,,counted
+2026-12-03,157585,AP2 bust,entered,14,177.77,199.25,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.2857,0,,counted
+2026-12-03,157585,AP2 shock,cut,391,174.29,251.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0972,0.1381,6,,counted
+2026-12-03,157585,AP2 shock,cut,391,174.29,251.75,198470527,CBB $1K And-One,0.1049,0.1611,3,,counted
+2026-12-03,157585,AP2 shock,cut,391,174.29,251.75,198470528,CBB $200 Quarter Jukebox,0.0997,0.1714,3,,counted
+2026-12-03,157585,AP2 shock,cut,391,174.29,251.75,198470530,CBB $500 High Five [Single Entry],0.0921,0.133,5,,counted
+2026-12-03,157585,AP2 shock,cut,391,174.29,251.75,198470635,CBB $50 Dime Time [Just $0.10!],0.1176,0.1867,2,,counted
+2026-12-03,157585,AP2 shock,kept,109,180.46,229.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.1009,0.2385,3,,counted
+2026-12-03,157585,AP2 shock,kept,109,180.46,229.0,198470527,CBB $1K And-One,0.1376,0.2752,0,,counted
+2026-12-03,157585,AP2 shock,kept,109,180.46,229.0,198470528,CBB $200 Quarter Jukebox,0.1193,0.2844,0,,counted
+2026-12-03,157585,AP2 shock,kept,109,180.46,229.0,198470530,CBB $500 High Five [Single Entry],0.0917,0.2294,1,,counted
+2026-12-03,157585,AP2 shock,kept,109,180.46,229.0,198470635,CBB $50 Dime Time [Just $0.10!],0.1743,0.3119,0,,counted
+2026-12-03,157585,AP2 shock,entered,8,178.62,197.5,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,AP2 shock,entered,8,178.62,197.5,198470527,CBB $1K And-One,0.0,0.25,0,,counted
+2026-12-03,157585,AP2 shock,entered,8,178.62,197.5,198470528,CBB $200 Quarter Jukebox,0.0,0.25,0,,counted
+2026-12-03,157585,AP2 shock,entered,8,178.62,197.5,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,AP2 shock,entered,8,178.62,197.5,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.25,0,,counted
+2026-12-03,157585,variant of #1,kept,6,182.33,199.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.1667,0,,counted
+2026-12-03,157585,variant of #1,kept,6,182.33,199.0,198470527,CBB $1K And-One,0.0,0.1667,0,,counted
+2026-12-03,157585,variant of #1,kept,6,182.33,199.0,198470528,CBB $200 Quarter Jukebox,0.0,0.1667,0,,counted
+2026-12-03,157585,variant of #1,kept,6,182.33,199.0,198470530,CBB $500 High Five [Single Entry],0.0,0.1667,0,,counted
+2026-12-03,157585,variant of #1,kept,6,182.33,199.0,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.1667,0,,counted
+2026-12-03,157585,variant of #11,kept,5,192.6,221.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.6,0.6,0,,counted
+2026-12-03,157585,variant of #11,kept,5,192.6,221.0,198470527,CBB $1K And-One,0.6,0.6,0,,counted
+2026-12-03,157585,variant of #11,kept,5,192.6,221.0,198470528,CBB $200 Quarter Jukebox,0.6,0.6,0,,counted
+2026-12-03,157585,variant of #11,kept,5,192.6,221.0,198470530,CBB $500 High Five [Single Entry],0.6,0.6,0,,counted
+2026-12-03,157585,variant of #11,kept,5,192.6,221.0,198470635,CBB $50 Dime Time [Just $0.10!],0.6,0.6,0,,counted
+2026-12-03,157585,variant of #11,entered,1,221.0,221.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],1.0,1.0,0,,counted
+2026-12-03,157585,variant of #11,entered,1,221.0,221.0,198470527,CBB $1K And-One,1.0,1.0,0,,counted
+2026-12-03,157585,variant of #11,entered,1,221.0,221.0,198470528,CBB $200 Quarter Jukebox,1.0,1.0,0,,counted
+2026-12-03,157585,variant of #11,entered,1,221.0,221.0,198470530,CBB $500 High Five [Single Entry],1.0,1.0,0,,counted
+2026-12-03,157585,variant of #11,entered,1,221.0,221.0,198470635,CBB $50 Dime Time [Just $0.10!],1.0,1.0,0,,counted
+2026-12-03,157585,variant of #19,kept,6,172.25,188.5,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,kept,6,172.25,188.5,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,kept,6,172.25,188.5,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,kept,6,172.25,188.5,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,kept,6,172.25,188.5,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,entered,1,148.75,148.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,entered,1,148.75,148.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,entered,1,148.75,148.75,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,entered,1,148.75,148.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #19,entered,1,148.75,148.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,kept,7,183.82,193.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,kept,7,183.82,193.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,kept,7,183.82,193.75,198470528,CBB $200 Quarter Jukebox,0.0,0.1429,0,,counted
+2026-12-03,157585,variant of #2,kept,7,183.82,193.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,kept,7,183.82,193.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.2857,0,,counted
+2026-12-03,157585,variant of #2,entered,2,179.88,191.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,entered,2,179.88,191.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,entered,2,179.88,191.75,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,entered,2,179.88,191.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #2,entered,2,179.88,191.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.5,0,,counted
+2026-12-03,157585,variant of #3,kept,1,184.25,184.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #3,kept,1,184.25,184.25,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #3,kept,1,184.25,184.25,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #3,kept,1,184.25,184.25,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #3,kept,1,184.25,184.25,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,kept,3,166.0,171.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,kept,3,166.0,171.25,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,kept,3,166.0,171.25,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,kept,3,166.0,171.25,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,kept,3,166.0,171.25,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,entered,1,162.0,162.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,entered,1,162.0,162.0,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,entered,1,162.0,162.0,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,entered,1,162.0,162.0,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #32,entered,1,162.0,162.0,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #34,kept,2,176.0,187.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #34,kept,2,176.0,187.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #34,kept,2,176.0,187.75,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #34,kept,2,176.0,187.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #34,kept,2,176.0,187.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,kept,4,168.88,184.25,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,kept,4,168.88,184.25,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,kept,4,168.88,184.25,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,kept,4,168.88,184.25,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,kept,4,168.88,184.25,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,entered,1,146.75,146.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,entered,1,146.75,146.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,entered,1,146.75,146.75,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,entered,1,146.75,146.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #7,entered,1,146.75,146.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #8,kept,1,147.0,147.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #8,kept,1,147.0,147.0,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #8,kept,1,147.0,147.0,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #8,kept,1,147.0,147.0,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #8,kept,1,147.0,147.0,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #9,kept,4,185.06,232.0,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.25,0.5,1,,counted
+2026-12-03,157585,variant of #9,kept,4,185.06,232.0,198470527,CBB $1K And-One,0.25,0.5,1,,counted
+2026-12-03,157585,variant of #9,kept,4,185.06,232.0,198470528,CBB $200 Quarter Jukebox,0.25,0.5,1,,counted
+2026-12-03,157585,variant of #9,kept,4,185.06,232.0,198470530,CBB $500 High Five [Single Entry],0.25,0.5,1,,counted
+2026-12-03,157585,variant of #9,kept,4,185.06,232.0,198470635,CBB $50 Dime Time [Just $0.10!],0.25,0.5,0,,counted
+2026-12-03,157585,variant of #9,entered,1,154.75,154.75,198470525,CBB $4K Pull Up Jumper [$1K to 1st],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #9,entered,1,154.75,154.75,198470527,CBB $1K And-One,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #9,entered,1,154.75,154.75,198470528,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-03,157585,variant of #9,entered,1,154.75,154.75,198470530,CBB $500 High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-03,157585,variant of #9,entered,1,154.75,154.75,198470635,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
