@@ -72,8 +72,8 @@ Drafted% leaves 100% at ADP 20.4. Tag: at Lock AM / at lock. Tiers: yours at Loc
 | Ace Bailey | 21.1 | 96.6% | 60-99.5 | - / - | 5/5 | 38.6 |
 | Tre Jones | 22.0 | 88.9% | 60-99.5 | - / - | -/5 | 22.3 |
 | Peyton Watson | 23.0 | 69.9% | 60-99.5 | - / - | 5/5 | 34.8 |
-| Klay Thompson | 23.6 | 23.2% | 10-60 | - / - | -/5 | 23.3 |
 | Scoot Henderson | 23.6 | 39.4% | 10-60 | - / - | 5/5 | 32.6 |
+| Klay Thompson | 23.6 | 23.2% | 10-60 | - / - | -/5 | 23.3 |
 | Brice Sensabaugh | 23.8 | 22.5% | 10-60 | - / - | -/5 | 27.5 |
 | Buddy Hield | 23.8 | 19.3% | 10-60 | - / - | -/5 | 29.1 |
 | Toumani Camara | 23.8 | 22.4% | 10-60 | - / - | 5/5 | 41.1 |
