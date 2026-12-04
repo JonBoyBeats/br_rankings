@@ -1,0 +1,322 @@
+{
+ "contestDetail": {
+  "contestSummary": "This 2376-player contest features $2,000.00 in total prizes and pays out the top 616 finishing positions. First place wins $200.00.",
+  "payoutSummary": [
+   {
+    "minPosition": 1,
+    "maxPosition": 1,
+    "tierPayoutDescriptions": {
+     "Cash": "$200.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$200.00",
+      "quantity": 1,
+      "value": 200.0
+     }
+    ]
+   },
+   {
+    "minPosition": 2,
+    "maxPosition": 2,
+    "tierPayoutDescriptions": {
+     "Cash": "$100.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$100.00",
+      "quantity": 1,
+      "value": 100.0
+     }
+    ]
+   },
+   {
+    "minPosition": 3,
+    "maxPosition": 3,
+    "tierPayoutDescriptions": {
+     "Cash": "$60.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$60.00",
+      "quantity": 1,
+      "value": 60.0
+     }
+    ]
+   },
+   {
+    "minPosition": 4,
+    "maxPosition": 4,
+    "tierPayoutDescriptions": {
+     "Cash": "$45.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$45.00",
+      "quantity": 1,
+      "value": 45.0
+     }
+    ]
+   },
+   {
+    "minPosition": 5,
+    "maxPosition": 5,
+    "tierPayoutDescriptions": {
+     "Cash": "$35.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$35.00",
+      "quantity": 1,
+      "value": 35.0
+     }
+    ]
+   },
+   {
+    "minPosition": 6,
+    "maxPosition": 7,
+    "tierPayoutDescriptions": {
+     "Cash": "$25.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$25.00",
+      "quantity": 1,
+      "value": 25.0
+     }
+    ]
+   },
+   {
+    "minPosition": 8,
+    "maxPosition": 10,
+    "tierPayoutDescriptions": {
+     "Cash": "$20.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$20.00",
+      "quantity": 1,
+      "value": 20.0
+     }
+    ]
+   },
+   {
+    "minPosition": 11,
+    "maxPosition": 15,
+    "tierPayoutDescriptions": {
+     "Cash": "$15.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$15.00",
+      "quantity": 1,
+      "value": 15.0
+     }
+    ]
+   },
+   {
+    "minPosition": 16,
+    "maxPosition": 20,
+    "tierPayoutDescriptions": {
+     "Cash": "$10.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$10.00",
+      "quantity": 1,
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "minPosition": 21,
+    "maxPosition": 25,
+    "tierPayoutDescriptions": {
+     "Cash": "$8.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$8.00",
+      "quantity": 1,
+      "value": 8.0
+     }
+    ]
+   },
+   {
+    "minPosition": 26,
+    "maxPosition": 35,
+    "tierPayoutDescriptions": {
+     "Cash": "$6.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$6.00",
+      "quantity": 1,
+      "value": 6.0
+     }
+    ]
+   },
+   {
+    "minPosition": 36,
+    "maxPosition": 55,
+    "tierPayoutDescriptions": {
+     "Cash": "$5.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$5.00",
+      "quantity": 1,
+      "value": 5.0
+     }
+    ]
+   },
+   {
+    "minPosition": 56,
+    "maxPosition": 95,
+    "tierPayoutDescriptions": {
+     "Cash": "$4.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$4.00",
+      "quantity": 1,
+      "value": 4.0
+     }
+    ]
+   },
+   {
+    "minPosition": 96,
+    "maxPosition": 165,
+    "tierPayoutDescriptions": {
+     "Cash": "$3.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$3.00",
+      "quantity": 1,
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "minPosition": 166,
+    "maxPosition": 322,
+    "tierPayoutDescriptions": {
+     "Cash": "$2.00"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$2.00",
+      "quantity": 1,
+      "value": 2.0
+     }
+    ]
+   },
+   {
+    "minPosition": 323,
+    "maxPosition": 616,
+    "tierPayoutDescriptions": {
+     "Cash": "$1.50"
+    },
+    "payoutDescriptions": [
+     {
+      "payoutDescriptionType": "Text",
+      "order": 1,
+      "payoutDescription": "$1.50",
+      "quantity": 1,
+      "value": 1.5
+     }
+    ]
+   }
+  ],
+  "PayoutDescription": "$2,000",
+  "IsCashPrizeOnly": true,
+  "scoringStyleId": 1,
+  "contestStateDetail": "Completed",
+  "tournamentKey": "0CDD04F1EEC311F18E5C12FFDDCD4169",
+  "tournamentRound": 2,
+  "sport": "NBA",
+  "isGuaranteed": true,
+  "isPrivate": true,
+  "isResizable": false,
+  "wasResized": false,
+  "exclusions": [
+   "AllContests",
+   "ContestTypeBlackList-383",
+   "GameTypeBlackList-383",
+   "DenyLeagueList-4",
+   "SportsBlackList-0"
+  ],
+  "acceptedTickets": [
+   18231
+  ],
+  "payoutDescriptions": {
+   "Cash": "$2,000.00"
+  },
+  "payoutDescriptionMetadata": [
+   {
+    "payoutDescriptionType": "Text",
+    "order": 0,
+    "payoutDescription": "$2,000.00",
+    "quantity": 1,
+    "value": 2000.0
+   }
+  ],
+  "fppAward": 0,
+  "sortOrder": -1001,
+  "filters": [],
+  "contestStartTime": "2026-12-04T00:14:00.0000000Z",
+  "gameTypeId": 383,
+  "ticketOnlyEntry": true,
+  "gameSetKey": "94FAC08162D819BD96435B653A85E738",
+  "contestKey": "198476296",
+  "name": "NBA Battle Royale $2K And-One",
+  "draftGroupId": 157770,
+  "playTypeId": 185276,
+  "entries": 2376,
+  "maximumEntries": 2376,
+  "maximumEntriesPerUser": 20,
+  "entryFee": 0,
+  "totalPayouts": 2000.0,
+  "contestState": "Completed",
+  "attributes": {
+   "IsGuranteed": "true",
+   "Ignore EntryFeeMin": "true",
+   "IsTournament": "true",
+   "ContestApproved": "true",
+   "TournamentKey": "0cdd04f1eec311f18e5c12ffddcd4169"
+  },
+  "crownsAwarded": 0
+ },
+ "errorStatus": {}
+}

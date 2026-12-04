@@ -5,3 +5,5 @@ date,contest_id,label,stage,lineups,users,max_per_user,mine,source
 2026-11-30,198390961,5K-Zone,pretip,1188,735,35,2,2026-11-30_198390961_5K-Zone_pretip.csv
 2026-12-01,198416379,75K-Special,final,3540,876,132,17,2026-12-01_198416379_75K-Special_final.csv
 2026-12-02,198441884,70K,final,3660,895,123,5,2026-12-02_198441884_70K_final.csv
+2026-12-03,198476295,40K-Shootaround,final,1760,424,70,20,2026-12-03_198476295_40K-Shootaround_final.csv
+2026-12-03,198476296,2K-And-One,final,2376,1177,20,10,2026-12-03_198476296_2K-And-One_final.csv
