@@ -904,7 +904,13 @@ def pd_trigger(cls, nights):
     return n, len(first), n >= PD_NEED
 
 
-def pd_field_lines(rows=None, field_rows=None):
+def pd_games(night):
+    """A night's game count: distinct games in its slate file (analysis/cbb/dk/<date>_<dg>.csv); None without one."""
+    p = os.path.join(E.DK, night + ".csv")
+    return len({r.get("game") for r in E.read(p)}) if os.path.exists(p) else None
+
+
+def pd_field_lines(rows=None, field_rows=None, games=pd_games):
     rows = (E.read(E.PD_FIELD_EVAL) if os.path.exists(E.PD_FIELD_EVAL) else []) if rows is None else rows
     fr = (E.read(E.FIELD_LINEUPS) if os.path.exists(E.FIELD_LINEUPS) else []) if field_rows is None else field_rows
     nights = pd_nights(rows)
@@ -918,7 +924,7 @@ def pd_field_lines(rows=None, field_rows=None):
     out = ["## P+D field vs the real field (from %s; fill_diag_prereg amendment 2)" % E.PD_FROM, "",
            "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in "
            "battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, "
-           "MAE on the real top-10 owned, share of lineups duplicated (pts). Triggers, both seeds needed: mains top-5 above +15, "
+           "MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Triggers, both seeds needed: mains top-5 above +15, "
            "flagship duplication below -10, on %d of the first %d P+D nights: bring the coordinator a refit of that class's r / q." % (PD_NEED, PD_FIRST), ""]
     out += ["- **RED** P+D field line missing for %s %s (real field lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)" % (cls, k)
             for cls, k in sorted(want - have)]
@@ -927,7 +933,8 @@ def pd_field_lines(rows=None, field_rows=None):
         out.append("- %s:" % cls.capitalize())
         for k, sv in v:
             f = lambda m: " / ".join(("%.1f" if m == "top10_mae" else "%+.1f") % sv[sd][m] if sd in sv else "–" for sd in ("11", "12"))
-            out.append("  - %s: top-5 %s; top-10 MAE %s; duplicated %s" % (k, f("top5"), f("top10_mae"), f("dup_share")))
+            g = games(k)
+            out.append("  - %s (%s games): top-5 %s; top-10 MAE %s; duplicated %s" % (k, "?" if g is None else g, f("top5"), f("top10_mae"), f("dup_share")))
         n, of, fired = pd_trigger(cls, v)
         out.append("  - Trigger (%s): %d of the first %d (%d P+D nights so far)" % (PD_TRIGGERS[cls][2], n, PD_FIRST, of))
         if fired:

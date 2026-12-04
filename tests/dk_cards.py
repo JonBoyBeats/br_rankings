@@ -188,9 +188,10 @@ check("pd field trigger: the flagship counts duplication below -10, the first 5 
 _ln = SC2.pd_field_lines(_mn([("2026-12-03", (34, 35)), ("2026-12-04", (16, 18)), ("2026-12-05", (20, 21))]),
                          [{"date": "2026-12-03", "draft_group": "9", "contest": "CBB $1K And-One", "lineup": "a b"},
                           {"date": "2026-12-03", "draft_group": "9", "contest": "CBB $4K Pull Up Jumper", "lineup": "a b"},
-                          {"date": "2026-12-02", "draft_group": "8", "contest": "CBB $4K Pull Up Jumper", "lineup": "a b"}])
-check("pd field section: both seeds per night, the trigger count, TRIGGERED when it fires, RED for a P+D night with real lineups and no line (none before 12-03)",
-      any("2026-12-03_9: top-5 +34.0 / +35.0" in x for x in _ln) and any("3 of the first 5" in x for x in _ln) and any("TRIGGERED" in x and "main" in x for x in _ln)
+                          {"date": "2026-12-02", "draft_group": "8", "contest": "CBB $4K Pull Up Jumper", "lineup": "a b"}],
+                         games=lambda k: {"2026-12-03_9": 3}.get(k))
+check("pd field section: both seeds per night with its game count (? without a slate file), the trigger count, TRIGGERED when it fires, RED for a P+D night with real lineups and no line (none before 12-03)",
+      any("2026-12-03_9 (3 games): top-5 +34.0 / +35.0" in x for x in _ln) and any("(? games)" in x for x in _ln) and any("3 of the first 5" in x for x in _ln) and any("TRIGGERED" in x and "main" in x for x in _ln)
       and [x for x in _ln if "**RED**" in x] == ["- **RED** P+D field line missing for flagship 2026-12-03_9 (real field lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)"], _ln)
 _fr = [{"date": "2026-12-03", "draft_group": "9", "contest_id": "77", "contest": "CBB $1K And-One", "rank": str(i + 1), "lineup": " ".join(["a", "b", "c", "d", "e", "f", "g", "h%d" % (i % 2)])} for i in range(10)]
 with tempfile.TemporaryDirectory() as _t:
