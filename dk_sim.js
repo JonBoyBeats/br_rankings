@@ -1110,13 +1110,18 @@
   // share, skipping a lineup that shares 7+ of 8 players with a better-ranked one it has kept.
   // opts.mode "merit" (the page's default since 2026-11-20, adopted from the C2 test; without it, equal share): each round ranks every lineup together and keeps
   // the best overall down to Keep, each idea keeping a floor (its best max(5, 1% of its bank)) so none vanishes
+  // opts.rank "cash" (the default on the page since 2026-12-04, the operator; CUT/FILL C6 / C3): each round ranks the
+  // survivors by their sim cash % (nights in a paid place, over every night they have been through) in each contest,
+  // weighted by our entries in it (c.n), ties by bank order; the floors, near-copy skip and rounds are unchanged.
+  // Without it, the board-value rank above (each lineup's best rank by mean payout across the contests; PREVIOUS)
   async function cutPool(ctx, bank, contests, field, z, keep, cut, nights, progress, tags, opts) {
-    var merit = opts && opts.mode === "merit";
+    var merit = opts && opts.mode === "merit", cash = !!(opts && opts.rank === "cash");
     var F = field.length, idx = bank.map(function (L, i) { return i; });
     var tagOf = bank.map(function (L, i) { return (tags && tags[i]) || "all"; }), size = {}, quota = {};
     tagOf.forEach(function (t) { size[t] = (size[t] || 0) + 1; });
     Object.keys(size).forEach(function (t) { quota[t] = Math.max(1, Math.round(size[t] * Math.min(1, keep / bank.length))); });
     var sum = contests.map(function () { return new Float64Array(bank.length); }), seen = new Float64Array(bank.length);
+    var cnt = cash ? contests.map(function () { return new Float64Array(bank.length); }) : null;
     var raw = { size: F + 1, payouts: [] };               // a contest where each field lineup stands for one entry
     var rounds = [];
     var over = function () { if (merit) return idx.length > keep; var n = {}; idx.forEach(function (i) { n[tagOf[i]] = (n[tagOf[i]] || 0) + 1; }); return Object.keys(n).some(function (t) { return n[t] > quota[t]; }); };
@@ -1133,19 +1138,26 @@
         var fld = c.field && c.field.length ? c.field : field, sim = simOf(fld);
         var pay = payTable(c.contest), w = Math.max(0, (c.contest.size || 0) - c.n) / fld.length;
         for (var k = 0; k < lineups.length; k++) {
-          var t = 0, base = k * nights, ties = sim.tieSplit ? sim.dup[k] * w : 0;
-          for (var s = 0; s < nights; s++) t += placePay(pay, 1 + sim.fa[base + s] * w, ties);
-          sum[ci][idx[k]] += t;
+          var t = 0, h = 0, base = k * nights, ties = sim.tieSplit ? sim.dup[k] * w : 0;
+          if (cash) for (var s = 0; s < nights; s++) { var pp = placePay(pay, 1 + sim.fa[base + s] * w, ties); t += pp; if (pp > 0) h++; }
+          else for (var s2 = 0; s2 < nights; s2++) t += placePay(pay, 1 + sim.fa[base + s2] * w, ties);
+          sum[ci][idx[k]] += t; if (cash) cnt[ci][idx[k]] += h;
         }
       });
       idx.forEach(function (i) { seen[i] += nights; });
       if (!over()) { rounds.push({ round: round, survivors: idx.length, ids: idx.slice() }); if (progress) await progress(rounds[rounds.length - 1]); break; }
       var best = {};                                       // each lineup's best rank across the contests
-      idx.forEach(function (i) { best[i] = Infinity; });
-      contests.forEach(function (c, ci) {
-        idx.slice().sort(function (a, b) { return sum[ci][b] / seen[b] - sum[ci][a] / seen[a]; })
-          .forEach(function (i, r) { if (r + 1 < best[i]) best[i] = r + 1; });
-      });
+      if (cash) {                                          // or its rank by entry-weighted sim cash %
+        var W = 0, sc = {}; contests.forEach(function (c) { W += c.n; });
+        idx.forEach(function (i) { var v = 0; contests.forEach(function (c, ci) { v += c.n * cnt[ci][i] / seen[i]; }); sc[i] = v / W; });
+        idx.slice().sort(function (a, b) { return sc[b] - sc[a] || a - b; }).forEach(function (i, r) { best[i] = r + 1; });
+      } else {
+        idx.forEach(function (i) { best[i] = Infinity; });
+        contests.forEach(function (c, ci) {
+          idx.slice().sort(function (a, b) { return sum[ci][b] / seen[b] - sum[ci][a] / seen[a]; })
+            .forEach(function (i, r) { if (r + 1 < best[i]) best[i] = r + 1; });
+        });
+      }
       var byTag = {};
       idx.slice().sort(function (a, b) { return best[a] - best[b]; }).forEach(function (i) { (byTag[tagOf[i]] = byTag[tagOf[i]] || []).push(i); });
       var before = idx.length, next = [];
@@ -1176,7 +1188,9 @@
       if (idx.length >= before) break;                     // nothing left to cut (every idea at its share)
     }
     var est = function (i) { return contests.map(function (c, ci) { return sum[ci][i] / seen[i]; }); };
-    return { keep: idx, rounds: rounds, est: est, nights: seen, quota: quota, size: size, tagOf: tagOf };
+    var res = { keep: idx, rounds: rounds, est: est, nights: seen, quota: quota, size: size, tagOf: tagOf };
+    if (cash) res.cash = function (i) { return contests.map(function (c, ci) { return cnt[ci][i] / seen[i]; }); };
+    return res;
   }
 
   // A frozen rule set's rules as solve() takes them, on top of BASE

@@ -2,6 +2,7 @@
 // fixture slate (Autopilot v2 at small sizes, the cut, the fill, the late-swap slot order and the entries export)
 // written as one JSON. Run it on main and on the change: the two files must be byte-identical.
 //   node tests/dk_cbb_guard.js [root dir] > out.json
+// GUARD_CUT_RANK=board runs the cut on Board value (previous): byte-identical to the page before the cash % cut (2026-12-04)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "..")), FIX = path.join(__dirname, "dk_fixture");
@@ -32,8 +33,9 @@ async function routes(pg) {
   await pg.evaluate(() => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; });
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
-  const out = await pg.evaluate(async cid => {
+  const out = await pg.evaluate(async ([cid, rank]) => {
     $("cutKeep").value = 30; $("cutNights").value = 300;
+    if (rank && $("cutRank")) $("cutRank").value = rank;      // GUARD_CUT_RANK=board: the previous cut (byte-identical to before 2026-12-04)
     const cutMsg = await runCut();
     const into = {}; const fillMsg = await pickPortfolios(into);
     const cx = ctx(), lines = BANK.lineups.map(L => L.ids);
@@ -41,7 +43,7 @@ async function routes(pg) {
              fill: into, fillMsg: typeof fillMsg === "string" ? fillMsg : null,
              late: lines.slice(0, 40).map(ids => DKSim.lateSlots(cx, ids)), assign: lines.slice(0, 40).map(ids => DKSim.assign ? DKSim.assign(cx, ids) : null),
              slots: DKSim.SLOTS };
-  }, c0);
+  }, [c0, process.env.GUARD_CUT_RANK || ""]);
   out.errors = errors;
   process.stdout.write(JSON.stringify(out));
   await ctx.close();
