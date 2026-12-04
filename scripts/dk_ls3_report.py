@@ -93,7 +93,7 @@ def main():
     ap.add_argument("--mirror", default=os.path.join(D.HERE, "..", "..", "br-adp-mirror"))
     ap.add_argument("--cache", default=os.path.join(__import__("tempfile").gettempdir(), "dk_ls_pbp"))
     a = ap.parse_args()
-    arms = {n: [D.load(a.brr, n, s) for s in SEEDS] for n in ("ls3_b1_S1000", "ls3_b2_S1000", "ls3_b3_S1000", "ls3_b4_S1000", "ls3_e0_S1000")}
+    arms = {n: [D.load(a.brr, n, s) for s in SEEDS] for n in ("ls3_b1_S1000", "ls3_b2_S1000", "ls3_b3_S1000", "ls3_b4_S1000", "ls3_b5_S1000", "ls3_e0_S1000", "ls3_f_S1000")}
     out, summ = [], {}
     for title, keep in (("All nights", lambda d: True), ("Without 12-03", lambda d: d["date"] != LAST)):
         base = [[d for d in docs if keep(d)] for docs in arms["ls3_b1_S1000"]]
@@ -126,14 +126,14 @@ def main():
                                                           for lab in ("before 6 PM ET only", "6-8 PM ET only (the commute)", "after 8 PM ET only")) + ".", ""]
         # --- (b)
         L += ["### (b) Ownership source and the proxy field (cap 2, Nights 1,000)", ""] + HDR
-        Tb = {k: T([[d for d in docs if keep(d)] for docs in arms[k]]) for k in ("ls3_b2_S1000", "ls3_b3_S1000", "ls3_b4_S1000")}
-        lab = {"ls3_b2_S1000": "b2 each contest's realised", "ls3_b3_S1000": "b3 And-One's realised for the mains", "ls3_b4_S1000": "b4 And-One's standings as every main's field"}
+        Tb = {k: T([[d for d in docs if keep(d)] for docs in arms[k]]) for k in ("ls3_b2_S1000", "ls3_b3_S1000", "ls3_b4_S1000", "ls3_b5_S1000")}
+        lab = {"ls3_b2_S1000": "b2 each contest's realised", "ls3_b3_S1000": "b3 And-One's realised for the mains", "ls3_b4_S1000": "b4 And-One's standings as every main's field", "ls3_b5_S1000": "b5 no upload (field drawn from projected ownership)"}
         L.append(row("b1 projected (LS1)", b1, "dpay")[0])
         rb = {}
         for k in Tb:
             L.append(row(lab[k], Tb[k], "dpay")[0])
         for nm, A_, B_ in (("b2 − b1 (uploading each contest)", b1, Tb["ls3_b2_S1000"]), ("b3 − b2 (one main's ownership vs each)", Tb["ls3_b2_S1000"], Tb["ls3_b3_S1000"]),
-                           ("b3 − b1", b1, Tb["ls3_b3_S1000"]), ("b4 − b1 (one main's standings as the field)", b1, Tb["ls3_b4_S1000"])):
+                           ("b3 − b1", b1, Tb["ls3_b3_S1000"]), ("b4 − b1 (one main's standings as the field)", b1, Tb["ls3_b4_S1000"]), ("b5 − b1 (no upload)", b1, Tb["ls3_b5_S1000"])):
             line, res = row(nm, paired(A_, B_, "dpay"), "dpay")
             L.append(line)
             rb[nm] = res
@@ -143,6 +143,9 @@ def main():
         proxy_ok = not neg(rb["b3 − b2 (one main's ownership vs each)"]) and (rb["b3 − b1"][0][0][0] * rb["b2 − b1 (uploading each contest)"][0][0][0] >= 0)
         b4own = row("b4", Tb["ls3_b4_S1000"], "dpay")[1]
         field_ok = not neg(rb["b4 − b1 (one main's standings as the field)"]) and pos(b4own)
+        b5own = row("b5", Tb["ls3_b5_S1000"], "dpay")[1]
+        none_ok = not neg(rb["b5 − b1 (no upload)"]) and pos(b5own)
+        L += ["", "No upload at all good enough (amendment 2): **%s**." % ("yes" if none_ok else "no")]
         L += ["", "Uploading each contest's ownership worth it: **%s**. One main as the ownership proxy good enough: **%s**. One main's standings as every main's field good enough: **%s**." %
               ("yes" if upload else "no", "yes" if proxy_ok else "no", "yes" if field_ok else "no"), ""]
         # --- (c)
@@ -171,15 +174,51 @@ def main():
             L.append(line)
             re_[nm] = res
         L.append("")
+        # --- (f)
+        F = [[d for d in docs if keep(d)] for docs in arms["ls3_f_S1000"]]
+        first = lambda d, arm, f: (d["late"][0][arm][f] if d["late"] else 0.0)
+        Tf = {arm: [[{"key": d["key"], "dpay": first(d, arm, "dpay"), "d10": first(d, arm, "d10")} for d in ds] for ds in F] for arm in ("th1", "th2", "ev1", "ev2")}
+        nlate = sum(1 for d in F[0] if d["late"])
+        L += ["### (f) Phone after 8 PM ET: the night's best 1 or 2 swaps at one check (projected ownership, live scores, Nights 1,000)", "",
+              "Top-heavy equity = expected payout from finishing 10th or better (each contest's payout table, places 1–10). %d of %d slates have a break after 8 PM ET; the others count 0. "
+              "Against no swaps after 8 PM ET (the entered lineups)." % (nlate, len(F[0])), ""] + HDR
+        rf = {}
+        for arm, lab in (("th1", "best 1 by top-heavy equity, first break after 8 PM"), ("th2", "best 2 by top-heavy equity, first break after 8 PM"),
+                         ("ev1", "best 1 by EV (the page's objective)"), ("ev2", "best 2 by EV")):
+            l1, r1 = row(lab + ", $", Tf[arm], "dpay")
+            l2, r2 = row(lab + ", top-10 finishes", Tf[arm], "d10", False)
+            L += [l1, l2]
+            rf[arm] = (r1, r2)
+        for n in ("1", "2"):
+            pd_ = paired(Tf["ev" + n], Tf["th" + n], "dpay")
+            p10 = paired(Tf["ev" + n], Tf["th" + n], "d10")
+            l1, r1 = row("top-heavy − EV, best %s, $" % n, pd_, "dpay")
+            l2, r2 = row("top-heavy − EV, best %s, top-10 finishes" % n, p10, "d10", False)
+            L += [l1, l2]
+            rf["diff" + n] = (r1, r2)
+        sb = [b for d in F[0] for b in d["late"]]
+        L += ["", "Where the objectives part (seed 11): the best swap of the night differs at %d of %d late slate-breaks; each entry's best single swap differs for %d of %d entry-breaks." % (
+            sum(b["differ_best"] for b in sb), len(sb), sum(b["entry_differ"] for b in sb), sum(b["entries"] for b in sb)), "",
+              "Which single check would be best (best 1 / best 2 by top-heavy equity, $ per slate over the slates that have that break; seeds 11 / 12):", "",
+              "| Break after 8 PM ET | Slates | Best 1 | Best 2 | Top-10 finishes (best 1) |", "|---|---|---|---|---|"]
+        byj = {}
+        for j in range(1, 1 + max((len(d["late"]) for d in F[0]), default=0)):
+            v = [[b for d in ds for b in d["late"] if b["order"] == j] for ds in F]
+            mm = lambda arm, f: " / ".join("%+.2f" % S.mean(b[arm][f] for b in v[i]) if f == "d10" else money(S.mean(b[arm][f] for b in v[i])) for i in range(2))
+            L.append("| %d | %d | %s | %s | %s |" % (j, len(v[0]), mm("th1", "dpay"), mm("th2", "dpay"), mm("th1", "d10")))
+            byj[j] = (len(v[0]), [S.mean(b["th1"]["dpay"] for b in v[i]) for i in range(2)], [S.mean(b["th2"]["dpay"] for b in v[i]) for i in range(2)])
+        L.append("")
         out += L
         summ[title] = {"a": {k: ([t[0] for t in v[0]], v[1]) for k, v in sa.items()}, "a_tot": tot_m, "bins": bins,
                        "b": {k: ([t[0] for t in v[0]], v[1]) for k, v in rb.items()}, "b_abs": {k: row("", Tb[k], "dpay")[1][0] and [t[0] for t in row("", Tb[k], "dpay")[1][0]] for k in Tb},
-                       "b_tags": {k: row("", Tb[k], "dpay")[1][1] for k in Tb}, "upload": upload, "proxy_ok": proxy_ok, "field_ok": field_ok,
+                       "b_tags": {k: row("", Tb[k], "dpay")[1][1] for k in Tb}, "upload": upload, "proxy_ok": proxy_ok, "field_ok": field_ok, "none_ok": none_ok,
                        "c": {c: ([t[0] for t in rc[c][0]], rc[c][1], [t[0] for t in rc[c][2]] if rc[c][2] else None, rc[c][3]) for c in CAPS},
                        "c_swaps": {c: [S.mean(n["swaps"] for n in Tc[c][i]) for i in range(2)] for c in CAPS},
                        "c_pts": {c: [S.mean(n["dpts"] for n in Tc[c][i]) for i in range(2)] for c in CAPS},
                        "c_pct": {c: [S.mean(n["dpct"] for n in Tc[c][i]) for i in range(2)] for c in CAPS}, "raise": higher,
-                       "e": {k: ([t[0] for t in v[0]], v[1]) for k, v in re_.items()}, "e0": [S.mean(n["dpay"] for n in t) for t in e0]}
+                       "e": {k: ([t[0] for t in v[0]], v[1]) for k, v in re_.items()}, "e0": [S.mean(n["dpay"] for n in t) for t in e0],
+                       "f": {k: ([t[0] for t in v[0][0]], v[0][1], [t[0] for t in v[1][0]], v[1][1]) for k, v in rf.items()}, "f_byj": byj, "f_nlate": nlate,
+                       "f_differ": (sum(b["differ_best"] for b in sb), len(sb), sum(b["entry_differ"] for b in sb), sum(b["entries"] for b in sb))}
     rb_ = rebuild(arms["ls3_b1_S1000"][0], a)
     gate = rb_["within1"] >= 95 and rb_["nopbp"] < 5
     txt = ("**The rebuild check %s.** Rebuilt at full time from ESPN's play-by-play (the plays scored by DraftKings' college rules, a card without an ESPN id "
@@ -205,10 +244,15 @@ def main():
              "- **(b) Ownership:** uploading each contest's ownership %s (b2 − b1 %s, %s); And-One as the ownership proxy %s (b3 − b2 %s, %s); And-One's standings as every main's field %s (b4 − b1 %s, %s)." % (
                  "is worth it" if A["upload"] else "is not worth it", m(A["b"]["b2 − b1 (uploading each contest)"]), A["b"]["b2 − b1 (uploading each contest)"][1],
                  "is good enough" if A["proxy_ok"] else "is not good enough", m(A["b"]["b3 − b2 (one main's ownership vs each)"]), A["b"]["b3 − b2 (one main's ownership vs each)"][1],
-                 "is good enough" if A["field_ok"] else "is not good enough", m(A["b"]["b4 − b1 (one main's standings as the field)"]), A["b"]["b4 − b1 (one main's standings as the field)"][1]),
+                 "is good enough" if A["field_ok"] else "is not good enough", m(A["b"]["b4 − b1 (one main's standings as the field)"]), A["b"]["b4 − b1 (one main's standings as the field)"][1]) + " No upload at all (b5, the field drawn from projected ownership) %s (b5 − b1 %s, %s)." % (
+                 "is good enough" if A["none_ok"] else "is not good enough", m(A["b"]["b5 − b1 (no upload)"]), A["b"]["b5 − b1 (no upload)"][1]),
              "- **(c) Swap cap:** %s. Cap 1 %s, cap 3 %s, cap 4 %s, no cap %s a slate against cap 2's %s." % (
                  "keep 2" if not A["raise"] else "raise to " + A["raise"][0], *("%s / %s (%s)" % (money(A["c"][c][2][0]), money(A["c"][c][2][1]), A["c"][c][3]) for c in ("1", "3", "4", "8")),
                  "%s / %s" % (money(A["c"]["2"][0][0]), money(A["c"]["2"][0][1]))),
+             "- **(f) Phone after 8 PM ET:** the best 1 swap by top-10 equity at the first break after 8 PM ET is worth %s a slate (%s), top-10 finishes %+.2f / %+.2f (%s); best 2 %s (%s). Top-heavy minus EV: best 1 %s (%s), best 2 %s (%s)." % (
+                 "%s / %s" % (money(A["f"]["th1"][0][0]), money(A["f"]["th1"][0][1])), A["f"]["th1"][1], A["f"]["th1"][2][0], A["f"]["th1"][2][1], A["f"]["th1"][3],
+                 "%s / %s" % (money(A["f"]["th2"][0][0]), money(A["f"]["th2"][0][1])), A["f"]["th2"][1],
+                 "%s / %s" % (money(A["f"]["diff1"][0][0]), money(A["f"]["diff1"][0][1])), A["f"]["diff1"][1], "%s / %s" % (money(A["f"]["diff2"][0][0]), money(A["f"]["diff2"][0][1])), A["f"]["diff2"][1]),
              "- **(e) Live scores:** %s" % (("live minus projection-only %s a slate (%s); points %+.2f / %+.2f (%s)." % (
                  m(A["e"]["e1 − e0, payout per slate"]), A["e"]["e1 − e0, payout per slate"][1], A["e"]["e1 − e0, points per entry-break"][0][0],
                  A["e"]["e1 − e0, points per entry-break"][0][1], A["e"]["e1 − e0, points per entry-break"][1])) if A["gate"] else "not read: the rebuild check failed.")]
