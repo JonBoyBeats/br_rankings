@@ -200,5 +200,17 @@ with tempfile.TemporaryDirectory() as _t:
     check("pd_field_rows: both seeds per contest, sim minus real (a one-lineup field: top-5 equal, duplication 100 - 100 = 0, top-10 MAE 0..50)",
           len(_pd) == 2 and {r["seed"] for r in _pd} == {11, 12} and all(r["top5"] == 0.0 and r["dup_share"] == 0.0 for r in _pd), _pd)
 
+_fr2 = [{"date": "2026-12-03", "draft_group": "9", "contest_id": "78", "contest": "CBB $1K And-One", "rank": str(i + 1), "lineup": " ".join(["a", "b", "c", "d", "e", "f", "g", "x%d" % i])} for i in range(10)]
+with tempfile.TemporaryDirectory() as _t:
+    json.dump({"types": {"main": [["a", "b", "c", "d", "e", "f", "g", "y%d" % i] for i in range(5)]}}, open(os.path.join(_t, "2026-12-03_9.json"), "w"))
+    _pd2 = E.pd_field_rows(_t, _fr2)
+    check("pd_field_rows (amendment 3): a contest larger than the field draws the field's size without replacement (no manufactured duplicates); the old draw kept beside",
+          len(_pd2) == 2 and all(r["dup_share"] == 0.0 and r["dup_share_old"] > 0 for r in _pd2), _pd2)
+_ln2 = SC2.pd_field_lines([dict(_pr("2026-12-03", "main", sd, 34, 0.5), dup_share_old=40.0) for sd in (11, 12)] +
+                          [dict(_pr("2026-12-03", "flagship", sd, -14, -14), dup_share_old=-14) for sd in (11, 12)], [], games=lambda k: 3)
+check("pd field section: the old draw's duplication shown beside where it differs (mains), not where it doesn't (flagship)",
+      any("duplicated +0.5 / +0.5 (old draw, before amendment 3: +40.0 / +40.0)" in x for x in _ln2)
+      and not any("old draw" in x for x in _ln2 if "top-5 -14.0" in x), _ln2)
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

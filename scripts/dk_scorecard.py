@@ -891,7 +891,10 @@ def pd_nights(rows):
         by[r["class"]][(r["date"], str(r["draft_group"]))][str(r["seed"])].append(r)
     out = {}
     for cls, nights in by.items():
-        out[cls] = [("%s_%s" % k, {sd: {m: sum(num(x[m]) for x in rs) / len(rs) for m in ("top5", "top10_mae", "dup_share")} for sd, rs in seeds.items()})
+        out[cls] = [("%s_%s" % k, {sd: dict({m: sum(num(x[m]) for x in rs) / len(rs) for m in ("top5", "top10_mae", "dup_share")},
+                                           **({"dup_share_old": sum(num(x["dup_share_old"]) for x in rs) / len(rs)}
+                                              if all(num(x.get("dup_share_old")) is not None for x in rs) else {}))
+                                     for sd, rs in seeds.items()})
                     for k, seeds in sorted(nights.items())]
     return out
 
@@ -924,7 +927,7 @@ def pd_field_lines(rows=None, field_rows=None, games=pd_games):
     out = ["## P+D field vs the real field (from %s; fill_diag_prereg amendment 2)" % E.PD_FROM, "",
            "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in "
            "battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, "
-           "MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Triggers, both seeds needed: mains top-5 above +15, "
+           "MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Drawn at most the field's size, without replacement (amendment 3); where the old draw (contest size, with replacement) read differently its duplication is shown beside. Triggers, both seeds needed: mains top-5 above +15, "
            "flagship duplication below -10, on %d of the first %d P+D nights: bring the coordinator a refit of that class's r / q." % (PD_NEED, PD_FIRST), ""]
     out += ["- **RED** P+D field line missing for %s %s (real field lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)" % (cls, k)
             for cls, k in sorted(want - have)]
@@ -934,7 +937,11 @@ def pd_field_lines(rows=None, field_rows=None, games=pd_games):
         for k, sv in v:
             f = lambda m: " / ".join(("%.1f" if m == "top10_mae" else "%+.1f") % sv[sd][m] if sd in sv else "–" for sd in ("11", "12"))
             g = games(k)
-            out.append("  - %s (%s games): top-5 %s; top-10 MAE %s; duplicated %s" % (k, "?" if g is None else g, f("top5"), f("top10_mae"), f("dup_share")))
+            old = all("dup_share_old" in sv.get(sd, {}) for sd in ("11", "12")) and any(
+                abs(sv[sd]["dup_share_old"] - sv[sd]["dup_share"]) > 0.05 for sd in ("11", "12"))
+            out.append("  - %s (%s games): top-5 %s; top-10 MAE %s; duplicated %s%s" % (
+                k, "?" if g is None else g, f("top5"), f("top10_mae"), f("dup_share"),
+                " (old draw, before amendment 3: %s)" % f("dup_share_old") if old else ""))
         n, of, fired = pd_trigger(cls, v)
         out.append("  - Trigger (%s): %d of the first %d (%d P+D nights so far)" % (PD_TRIGGERS[cls][2], n, PD_FIRST, of))
         if fired:

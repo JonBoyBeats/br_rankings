@@ -194,13 +194,13 @@ Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a fail
 
 ## P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)
 
-The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Triggers, both seeds needed: mains top-5 above +15, flagship duplication below -10, on 3 of the first 5 P+D nights: bring the coordinator a refit of that class's r / q.
+The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Drawn at most the field's size, without replacement (amendment 3); where the old draw (contest size, with replacement) read differently its duplication is shown beside. Triggers, both seeds needed: mains top-5 above +15, flagship duplication below -10, on 3 of the first 5 P+D nights: bring the coordinator a refit of that class's r / q.
 
 - Flagship:
   - 2026-12-03_157585 (3 games): top-5 -14.4 / -12.4; top-10 MAE 8.4 / 6.9; duplicated -14.8 / -13.4
   - Trigger (share duplicated below -10): 1 of the first 5 (1 P+D nights so far)
 - Main:
-  - 2026-12-03_157585 (3 games): top-5 +34.4 / +35.6; top-10 MAE 11.4 / 11.7; duplicated +13.4 / +12.4
+  - 2026-12-03_157585 (3 games): top-5 +35.5 / +35.7; top-10 MAE 11.5 / 11.7; duplicated -0.4 / -1.2 (old draw, before amendment 3: +13.4 / +12.4)
   - Trigger (top-5 summed ownership above +15): 1 of the first 5 (1 P+D nights so far)
 
 ## Bank (batch item 2, from 2026-11-28)

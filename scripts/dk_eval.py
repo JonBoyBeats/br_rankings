@@ -2109,7 +2109,7 @@ def cutshadow(a=None):
 # size at seeds 11 and 12, sim minus real: top-5 summed ownership, MAE on the real top-10 owned, share of lineups
 # duplicated. Aggregates only. Without --pd-dir (the nightly job, which has no private checkout) the CSV is kept as is.
 PD_FIELD_EVAL = os.path.join(DK, "pd_field_eval.csv")
-PD_FIELD_COLS = ["date", "draft_group", "contest_id", "class", "entries", "seed", "top5", "top10_mae", "dup_share"]
+PD_FIELD_COLS = ["date", "draft_group", "contest_id", "class", "entries", "seed", "top5", "top10_mae", "dup_share", "dup_share_old"]
 PD_FROM = "2026-12-03"
 PD_CLASS = {"flagship": re.compile(r"pull up jumper", re.I), "main": re.compile(r"and-one|quarter jukebox|dime time", re.I)}
 
@@ -2145,12 +2145,16 @@ def pd_field_rows(pd_dir, field_rows=None):
         own_r, t5_r, dup_r = pd_fstats(Ls)
         top10 = sorted(own_r, key=lambda k: -own_r[k])[:10]
         for sd in (11, 12):
+            # amendment 3 (2026-12-04): at most the field's size, without replacement (drawing past it with replacement
+            # manufactured duplicates); dup_share_old keeps the old draw (contest size, with replacement past the field)
             rng = np.random.default_rng((sd, int(cid) % (2 ** 31)))
-            S = [field[i] for i in rng.choice(len(field), size=n, replace=n > len(field))]
+            S = [field[i] for i in rng.choice(len(field), size=min(n, len(field)), replace=False)]
+            rng = np.random.default_rng((sd, int(cid) % (2 ** 31)))
+            dup_old = pd_fstats([field[i] for i in rng.choice(len(field), size=n, replace=n > len(field))])[2]
             own_s, t5_s, dup_s = pd_fstats(S)
             out.append({"date": day, "draft_group": g, "contest_id": cid, "class": cls, "entries": n, "seed": sd,
                         "top5": round(t5_s - t5_r, 2), "top10_mae": round(sum(abs(own_s.get(k, 0) - own_r[k]) for k in top10) / len(top10), 2),
-                        "dup_share": round(dup_s - dup_r, 2)})
+                        "dup_share": round(dup_s - dup_r, 2), "dup_share_old": round(dup_old - dup_r, 2)})
     return out
 
 
