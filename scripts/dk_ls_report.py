@@ -152,6 +152,8 @@ def main(a):
     out = os.path.join(brr, "analysis", "cbb", "dk")
     skipped = sorted({os.path.basename(f)[:-5] for s in SEEDS for f in __import__("glob").glob(os.path.join(brr, "data", "dk", "cbb", "ls", "ls1_s%d" % s, "*.json"))
                       if json.load(open(f)).get("skip")})
+    have = {d["key"] for d in ls1[0]} | set(skipped)
+    skipped += ["%s (no LS run: the build saved no portfolios or entries)" % k for k, _, _ in D.builds() if k not in have]
     summ = {}
     L = ["# LATE SWAP LS1: does swapping earn money? (2026-12-04)", "",
          "Pre-registered in `lateswap_prereg_2026-12-04.md` (507b3a7f). `python3 scripts/dk_ls.py run --seed 11|12` then `report` (br_rankings). "
