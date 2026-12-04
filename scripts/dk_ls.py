@@ -16,7 +16,7 @@ battle-royale-research repo (--brr): data/dk/cbb/ls_inputs/<key>.json and data/d
 report there carries aggregates only. Usernames are read in memory only, to tell our entries apart; no file names a
 user or an entry.
 """
-import argparse, collections, datetime as dt, glob, json, math, os, random, subprocess, sys, tempfile
+import argparse, collections, datetime as dt, glob, json, math, os, random, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
 import statistics as S
 
@@ -117,6 +117,40 @@ def contests(sl):
     return out
 
 
+def realised(L_):
+    """A contest's realised ownership: each player's share of its standings lineups, in % (DraftKings' %Drafted)."""
+    n = collections.Counter(i for lu in L_ for _, i in lu)
+    return {i: 100.0 * v / len(L_) for i, v in n.items()} if L_ else {}
+
+
+def ls3_sources(sl, cs, a):
+    """LS3 (b): each contest's ownership (b2 real, b3 proxy) and field (b4 proxy) in place, from the slate's standings."""
+    allc = [c for c in sl["contests"] if c.get("L")]
+    name = lambda c: ((c.get("pay") or {}).get("name") or "")
+    mains = [c for c in allc if cls(name(c)) == "main"]
+    ao = [c for c in mains if "and-one" in name(c).lower()]
+    px = max(ao or mains, key=lambda c: len(c["L"])) if (ao or mains) else None
+    fl = {c["id"]: c for c in allc if cls(name(c)) == "flagship"}
+    own = {c["id"]: realised(c["L"]) for c in allc}
+    for c in cs:
+        k = cls(c["name"])
+        if a.own == "real":
+            c["own"] = own.get(c["id"])
+        elif a.own == "proxy":
+            c["own"] = own.get(c["id"]) if k == "flagship" else (own[px["id"]] if px else None)
+            if k == "flagship" and c["id"] not in fl:
+                c["own"] = None
+        if not c.get("own"):
+            c.pop("own", None)
+        if a.field == "proxy" and k != "flagship" and px and px["id"] != c["id"]:
+            pool = [lu for lu, u in zip(px["L"], px["users"]) if u != E.USER]
+            n = sum(1 for e in c["entries"] if not e["ours"])
+            rng = random.Random(a.seed * 100003 + int(c["id"]) % 100003)
+            pick = rng.sample(pool, min(n, len(pool))) + [rng.choice(pool) for _ in range(max(0, n - len(pool)))]
+            c["entries"] = [e for e in c["entries"] if e["ours"]] + [{"slots": [[s_, i] for s_, i in lu], "ours": False, "points": 0.0} for lu in pick]
+    return {"proxy": px["id"] if px else None, "proxy_name": name(px) if px else None}
+
+
 def run_night(args):
     key, bf, a = args
     out = os.path.join(a.brr, "data", "dk", "cbb", "ls", "%s_s%d" % (a.arm, a.seed), key + ".json")
@@ -132,6 +166,7 @@ def run_night(args):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         json.dump({"key": key, "skip": "no break" if len(sl["tips"]) < 2 else "no contest of ours with standings and a payout table"}, open(out, "w"))
         return key, "skipped"
+    src = ls3_sources(sl, cs, a) if (a.own != "proj" or a.field != "own") else None
     hc = 0.0
     if a.arm == "hc":
         hc = json.load(open(os.path.join(a.brr, "data", "dk", "cbb", "ls", "hc_fit_s%d.json" % a.seed)))[key]
@@ -155,21 +190,24 @@ def run_night(args):
         breaks.append({"k": k + 1, "at": sl["tips"][k + 1], "started": started, "base": base, "left": left, "outs": outs, "summ": summ})
     with tempfile.TemporaryDirectory() as d:
         fi, fo = os.path.join(d, "in.json"), os.path.join(d, "out.json")
-        json.dump({"rows": rows, "cards": cards, "own": sl["own"], "z": sl["z"], "S": a.S, "seed": a.seed, "g": int(g), "hc": hc, "check": a.check,
-                   "contests": [{"id": c["id"], "table": c["table"], "entries": c["entries"]} for c in cs], "breaks": breaks}, open(fi, "w"))
+        json.dump({"rows": rows, "cards": cards, "own": sl["own"], "z": sl["z"], "S": a.S, "seed": a.seed, "g": int(g), "hc": hc, "check": a.check, "maxSwaps": a.cap,
+                   "contests": [dict({"id": c["id"], "table": c["table"], "entries": c["entries"]}, **({"own": c["own"]} if c.get("own") else {})) for c in cs], "breaks": breaks}, open(fi, "w"))
+        t0 = time.time()
         r = subprocess.run(["node", "--max-old-space-size=3000", os.path.join(HERE, "dk_ls.js"), fi, fo], capture_output=True, text=True)
         if r.returncode:
             return key, "node failed: " + r.stderr[-400:]
         res = json.load(open(fo))
+        secs = time.time() - t0
     chk = None
     if a.check:
         chk, res = {"checked": res["checked"], "mismatch": res["mismatch"]}, res["rows"]
-    graded = grade(sl, cs, res, news)
-    doc = {"key": key, "date": day, "g": g, "hc": hc, "seed": a.seed, "S": a.S, "W": len(sl["tips"]), "check": chk,
+    graded = grade(sl, cs, res, news, [1, 2, 3, 4, a.cap] if a.cap > 2 else [a.cap])
+    doc = {"key": key, "date": day, "g": g, "hc": hc, "seed": a.seed, "S": a.S, "W": len(sl["tips"]), "check": chk, "secs": secs, "cap": a.cap,
+           "own": a.own, "field": a.field, "src": src,
            "blend": inp.get("blend"), "own_model": inp.get("own_model"), "sources_needed": inp.get("sources_needed"), "sources_found": inp.get("sources_found"),
            "contests": [{"id": c["id"], "cls": cls(c["name"]), "N": c["N"], "fee": c["fee"], "ours": sum(e["ours"] for e in c["entries"]),
                          "ours_unmatched": c["ours_unmatched"]} for c in cs],
-           "breaks": [{"k": b["k"], "summ": b["summ"], "outs_new": len(news[b["k"]]["out"])} for b in breaks], "rows": graded}
+           "breaks": [{"k": b["k"], "at": b["at"], "summ": b["summ"], "outs_new": len(news[b["k"]]["out"])} for b in breaks], "rows": graded}
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(doc, open(out, "w"))
     return key, "%d rows" % len(graded)
@@ -185,7 +223,7 @@ def placed(x, others, table):
     return pay, pct
 
 
-def grade(sl, cs, res, news):
+def grade(sl, cs, res, news, caps=(2,)):
     act = sl["actual"]
     meta = {c["id"]: c for c in cs}
     by = collections.defaultdict(list)
@@ -196,7 +234,8 @@ def grade(sl, cs, res, news):
         c = meta[cid]
         table = c["table"]
         real0 = {r["e"]: c["entries"][r["e"]]["points"] for r in rs}
-        real1 = {r["e"]: real0[r["e"]] + sum(act.get(i_, 0.0) - act.get(o_, 0.0) for o_, i_ in r["steps"]) for r in rs}
+        R1 = {cap: {r["e"]: real0[r["e"]] + sum(act.get(i_, 0.0) - act.get(o_, 0.0) for o_, i_ in r["steps"][:cap]) for r in rs} for cap in set(caps) | {2}}
+        real1 = R1[2]
         # our entries not on the board (an unmatched name) stay as entered among the others
         for r in rs:
             e = r["e"]
@@ -206,7 +245,13 @@ def grade(sl, cs, res, news):
             p1, f1 = placed(real1[e], oth1, table)
             nw = news.get(k, {"out": [], "moved": []})
             sw = [{"out": o_, "in": i_, "news": o_ in nw["out"] or i_ in nw["moved"], "dpts": act.get(i_, 0.0) - act.get(o_, 0.0)} for o_, i_ in r["steps"]]
-            out.append({"cid": cid, "k": k, "e": e, "n_sw": len(sw), "swaps": sw, "pts0": real0[e], "pts1": real1[e], "pay0": p0, "pay1": p1,
+            cp = {}
+            for cap in caps:
+                o1 = c["others"] + [R1[cap][x] for x in R1[cap] if x != e]
+                pc, fc = placed(R1[cap][e], o1, table)
+                cp[str(cap)] = {"pts1": R1[cap][e], "pay1": pc, "pct1": fc, "n_sw": min(cap, len(r["steps"]))}
+            sw = sw[:2]
+            out.append({"cid": cid, "k": k, "e": e, "n_sw": len(sw), "swaps": sw, "caps": cp, "pts0": real0[e], "pts1": real1[e], "pay0": p0, "pay1": p1,
                         "pct0": f0, "pct1": f1, "ev0": r["cur"]["ev"], "ev1": r["after"]["ev"], "sim_mean": r["sim_mean"], "sim_sd": r["sim_sd"], "pit": r["pit"]})
     return out
 
@@ -235,7 +280,10 @@ def main():
     ap.add_argument("--mirror", default=os.path.join(HERE, "..", "..", "br-adp-mirror"))
     ap.add_argument("--brr", default=os.path.join(HERE, "..", "..", "battle-royale-research"))
     ap.add_argument("--seed", type=int, default=11)
-    ap.add_argument("--arm", default="ls1", choices=["ls1", "hc"])
+    ap.add_argument("--arm", default="ls1")
+    ap.add_argument("--own", default="proj", choices=["proj", "real", "proxy"])
+    ap.add_argument("--field", default="own", choices=["own", "proxy"])
+    ap.add_argument("--cap", type=int, default=2)
     ap.add_argument("--S", type=int, default=1000)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", nargs="*")

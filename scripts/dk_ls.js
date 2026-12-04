@@ -138,8 +138,9 @@ a.breaks.forEach(b => {
     const mass = DKSwap.hiddenMass(shown.map(lu => ({ slots: lu.map(x => ({ slot: x[0], name: x[1] })) })));
     const revGames = {}; shown.forEach(lu => lu.forEach(x => { if (x[1]) revGames[by[x[1]].event || by[x[1]].game] = 1; }));
     const fieldPool = rows.filter(r => !revGames[r.event || r.game] && r.status !== "Out");
-    const chalk = chalkFit(shown, a.own);
-    const w = DKSwap.hiddenOwn(a.own, fieldPool.map(r => r.id), mass);
+    const own = c.own || a.own;          // LS3 (b): a contest's own ownership source where given
+    const chalk = chalkFit(shown, own);
+    const w = DKSwap.hiddenOwn(own, fieldPool.map(r => r.id), mass);
     if (chalk !== 1) Object.keys(w).forEach(id => { w[id] = Math.pow(w[id], chalk); });
     const random = DKSim.seeded((a.seed * 7777 + b.k * 131 + (+c.id % 100000)) >>> 0), draws = {};
     lineups.forEach((lu, e) => {
@@ -151,9 +152,9 @@ a.breaks.forEach(b => {
     const bo = { ids, nights: NT, started: st, base: b.base, left: b.left, lineups, mine, draws, table: c.table }, B = board(bo, HC);
     const B0 = a.check && !HC ? DKSwap.board(bo) : null;
     mine.forEach((e, n) => {
-      const lu = lineups[e], p = propose(B, e, lu, st, hidden, by, 2);
+      const lu = lineups[e], p = propose(B, e, lu, st, hidden, by, a.maxSwaps || 2);
       if (B0 && n < a.check) {        // the equivalence check: the page's own board and proposer give the same answer
-        const q = DKSwap.propose(B0, e, lu, st, hidden, by, 2);
+        const q = DKSwap.propose(B0, e, lu, st, hidden, by, a.maxSwaps || 2);
         checked++;
         if (JSON.stringify(q.steps.map(x => [x.swap, x.score])) !== JSON.stringify(p.steps.map(x => [x.swap, x.score])) || JSON.stringify(q.cur) !== JSON.stringify(p.cur)) mismatch++;
       }
