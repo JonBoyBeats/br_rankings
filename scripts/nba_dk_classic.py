@@ -3,8 +3,8 @@
   python3 scripts/nba_dk_classic.py own [--brr DIR]          ETR's Own vs realised %Drafted, and the field vs Own
   python3 scripts/nba_dk_classic.py fit [--brr DIR] [--n N]  the NBA bank-noise fit (bake-off method; 24 arms)
 
-Inputs (battle-royale-research, private): nba/inputs/dk_classic/etr/<date>_<group>_*.csv (ETR's DK file),
-nba/inputs/dk_classic/standings/<date>_<contest id>_*.csv (DraftKings standings), data/dk/nba/<date>_<group>.csv and
+Inputs: ETR's DK file (battle-royale-research data/dk/nba/sources/etr/, banked by the page; or nba/inputs/dk_classic/etr/),
+DraftKings standings (analysis/cbb/dk/standings/contest-standings-<id>.csv, as CBB), BRR data/dk/nba/<date>_<group>.csv and
 _lobby.json (salaries, contests). The page's build (field shares) from the dk-sync repo. A night is graded once its
 ETR file and standings are both banked; its contest is the largest with standings.
 Outputs: analysis/nba/dk_classic/own_grade.csv, own_grade.md, noise_fit.csv, noise.json (the page reads noise.json).
@@ -88,22 +88,33 @@ def standings(path):
     return entries, players
 
 
-def nights(brr):
-    """Every night with ETR's file and standings banked: [{date, group, cid, etr, standings, salaries}]."""
+def etr_files(brr, date, g):
+    """ETR's files for a night, oldest first: the page's bank (data/dk/nba/sources/etr/<date>_<group>[_k].csv, a later
+    load of a different file takes the next suffix), then any banked by hand (nba/inputs/dk_classic/etr/)."""
+    def suf(f):
+        m = re.fullmatch(r"%s_%s_(\d+)\.csv" % (date, g), os.path.basename(f))
+        return int(m.group(1)) if m else 1
+    d = os.path.join(brr, "data", "dk", "nba", "sources", "etr")
+    page = sorted(glob.glob(os.path.join(d, "%s_%s.csv" % (date, g))) + glob.glob(os.path.join(d, "%s_%s_*.csv" % (date, g))), key=suf)
+    return sorted(glob.glob(os.path.join(brr, "nba", "inputs", "dk_classic", "etr", "%s_%s_*.csv" % (date, g)))) + page
+
+
+def nights(brr, sdir=None):
+    """Every night with ETR's file and standings banked: [{date, group, cid, etr, standings, salaries}]. Standings
+    take CBB's path (analysis/cbb/dk/standings/contest-standings-<contest id>.csv, saved unchanged by the chat they're
+    sent to); a contest is NBA when it is in a saved NBA lobby."""
     lobby = {}
     for f in glob.glob(os.path.join(brr, "data", "dk", "nba", "*_lobby.json")):
         d = json.load(open(f))
         for c in d.get("contests", []):
-            lobby[str(c["id"])] = (os.path.basename(f).split("_")[1], c)
+            lobby[str(c["id"])] = (os.path.basename(f).split("_")[0], os.path.basename(f).split("_")[1], c)
     by = {}
-    for f in sorted(glob.glob(os.path.join(brr, "nba", "inputs", "dk_classic", "standings", "*.csv"))):
-        b = os.path.basename(f).split("_")
-        date, cid = b[0], b[1]
+    for f in sorted(glob.glob(os.path.join(sdir or os.path.join(ROOT, "analysis", "cbb", "dk", "standings"), "contest-standings-*.csv"))):
+        cid = re.sub(r"\D", "", os.path.basename(f))
         if cid not in lobby:
-            print("  %s: contest %s not in any saved NBA lobby; skipped" % (os.path.basename(f), cid))
-            continue
-        g, c = lobby[cid]
-        ef = sorted(glob.glob(os.path.join(brr, "nba", "inputs", "dk_classic", "etr", "%s_%s_*.csv" % (date, g))))
+            continue                     # a CBB contest
+        date, g, c = lobby[cid]
+        ef = etr_files(brr, date, g)
         sf = os.path.join(brr, "data", "dk", "nba", "%s_%s.csv" % (date, g))
         if not ef or not os.path.exists(sf):
             print("  %s %s: no ETR file or salary file banked; skipped" % (date, g))
@@ -149,7 +160,7 @@ def band(x):
 
 def own(a):
     rows, nightly = [], []
-    for n in nights(a.brr):
+    for n in nights(a.brr, a.standings):
         E, (entries, P) = etr(n["etr"]), standings(n["standings"])
         byname = {norm(k): v for k, v in P.items()}
         b = build(n["date"], n["group"])
@@ -227,7 +238,7 @@ def tiers(ns):
 
 
 def fit(a):
-    ns = nights(a.brr)
+    ns = nights(a.brr, a.standings)
     os.makedirs(OUT, exist_ok=True)
     if not ns:
         print("  fit: no graded NBA night yet; it starts with the first night whose ETR file and standings are banked")
@@ -300,6 +311,7 @@ def main(argv=None):
     p.add_argument("cmd", choices=["own", "fit"])
     p.add_argument("--brr", default=os.path.join(os.path.dirname(ROOT), "battle-royale-research"))
     p.add_argument("--n", type=int, default=1000)
+    p.add_argument("--standings", help="the standings folder (default analysis/cbb/dk/standings; tests)")
     p.add_argument("--out", help="write here instead of analysis/nba/dk_classic (tests)")
     a = p.parse_args(argv)
     global OUT

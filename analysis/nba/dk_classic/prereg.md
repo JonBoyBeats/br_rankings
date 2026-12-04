@@ -68,9 +68,11 @@ goes into the field sim, with the P and D settings applied on it. Every later im
 - **DK's salary file:** the lobby pull fails loudly on a header it doesn't recognise (NBA; Status and Starting accepted).
 
 ## The graders, exactly (2026-12-03, before any NBA night is graded; scripts/nba_dk_classic.py)
-Inputs per night, all banked in battle-royale-research: ETR's file (`nba/inputs/dk_classic/etr/<date>_<group>_*.csv`,
-the last by name), DraftKings' standings (`nba/inputs/dk_classic/standings/<date>_<contest id>_*.csv`), the salary file
-(`data/dk/nba/<date>_<group>.csv`) and the page's build (dk-sync `builds/dk_bank_<date>_<group>.json`, field shares).
+Inputs per night: ETR's file (battle-royale-research `data/dk/nba/sources/etr/<date>_<group>[_k].csv`, banked by the
+page, the last version; or `nba/inputs/dk_classic/etr/`), DraftKings' standings (br_rankings
+`analysis/cbb/dk/standings/contest-standings-<contest id>.csv`, as CBB's), the salary file (battle-royale-research
+`data/dk/nba/<date>_<group>.csv`) and the page's build (dk-sync `builds/dk_bank_<date>_<group>.json`, field shares).
+(Paths amended the same day, before any night was graded: no rule changed.)
 The night's contest is its largest with standings.
 
 **1. ETR's Own against %Drafted** (`own`; `analysis/nba/dk_classic/own_grade.csv` and `own_grade.md`).
@@ -94,9 +96,10 @@ The night's contest is its largest with standings.
   nights; the lowest wins. Top-100 coverage within 1 (7+ of 8) is reported beside it, not used to pick.
 - `noise.json` (what the page reads) is written first at 5 graded nights and frozen; refitted once at 14 and frozen
   again. Nothing in this section changes after the first night is graded.
-- **How they run:** ETR's file is paid and banked only in the private repo, so the public nightly workflow can't grade.
-  When a night's DraftKings NBA standings are uploaded (the operator, to a chat), the chat banks them
-  (`nba/inputs/dk_classic/standings/<date>_<contest id>_<contest>.csv`, and ETR's lock file if not yet banked), then runs
-  `python3 scripts/nba_dk_classic.py own` and `fit` and commits `analysis/nba/dk_classic/`. A night's fit scores are
-  kept while the tiers are unchanged (about 6 minutes a new night); the tiers change only at the first fit and the
-  refit, when every night is rescored.
+- **How they run (2026-12-03, the coordinator: nothing extra from the operator beyond CBB's routine):** ETR's file is
+  banked to battle-royale-research by the page when he loads it (`data/dk/nba/sources/etr/<date>_<group>[_k].csv`, the
+  Gajewski / RotoWire path); NBA standings are saved as CBB's are (`analysis/cbb/dk/standings/contest-standings-<contest
+  id>.csv`; a contest is NBA by the saved NBA lobbies). The CBB morning report runs `own` and `fit` and commits
+  `analysis/nba/dk_classic/` (the public 2:17am job can't read the private repo). A night's fit scores are kept while
+  the tiers are unchanged (about 6 minutes a new night); the tiers change only at the first fit and the refit, when
+  every night is rescored.

@@ -184,6 +184,14 @@ features in the report; point to that file.
 push; the 2:17am job grades it (`scripts/dk_eval.py nightly`), or run it now:
 `python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror`.
 
+**NBA Classic standings take the same path** (2026-12-03, the NBA DK Classic mode): an NBA contest's standings are
+saved the same way, in the same folder. The 2:17am job can't grade them, because ETR's file is banked only in
+battle-royale-research (the page saves it there when it is loaded). So every morning, with both repos checked out,
+run `python3 scripts/nba_dk_classic.py own && python3 scripts/nba_dk_classic.py fit` (it finds the NBA contests by
+the saved NBA lobbies, about 6 minutes for each new night's fit) and commit `analysis/nba/dk_classic/`. Give one
+line: the nights graded, ETR's ownership MAE and the field-vs-Own MAE, and whether noise.json was written (first at 5
+nights, refit at 14). With no NBA standings it prints 0 nights: say nothing.
+
 **When the owner sends a saved build** (`dk_bank_<day>_<draft group>.json` from the DK page's Save build: the
 night's bank of drawn lineups, each tagged with the idea it was drawn under, the final cut and each contest's
 portfolio): save it unchanged in `analysis/cbb/dk/builds/`. The owner's own entries are graded against the bank

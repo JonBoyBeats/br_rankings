@@ -824,6 +824,8 @@ function etrIngest(text, name) {
   if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
   try { localStorage.setItem(etrKey(), JSON.stringify({ at: new Date().toISOString(), name: name || "", rows: list.length, by: by })); } catch (x) { return "Couldn't keep it in this browser (storage full?)."; }
   pick(true);
+  // banked as received to the private research repo for the graders (scripts/nba_dk_classic.py), as CBB's source files
+  srcBank([{ name: name || "etr.csv", text: text }], function () { return { source: "etr", stem: "data/dk/nba/sources/etr/" + slate.day + "_" + slate.draft_group_id, ext: "csv" }; });
   return "";
 }
 // on every slate load: the stored file onto the rows, and the slate's field (ownership; field lineups come with step C)
@@ -1166,8 +1168,9 @@ function srcBankPlan(f) {                // {source, path stem, ext} for one pic
   var scope = n < p.rows.length ? "all" : String(slate.draft_group_id);
   return { source: lab, stem: "data/dk/cbb/sources/" + lab + "/" + slate.day + "_" + scope, ext: ext };
 }
-async function srcBank(files) {
-  var c = srcBankCfg(), tok = c.token || syncCfg().token, msgs = [], nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
+// plan (optional, NBA mode): the file's {source, stem, ext} in place of srcBankPlan's (ETR's DK file, etrIngest)
+async function srcBank(files, plan) {
+  var c = srcBankCfg(), tok = c.token || syncCfg().token, msgs = [], nm = { gajewski: "Gajewski", rotowire: "RotoWire", etr: "ETR" };
   if (!tok) { srcBankLine(["not banked: no token (Sync, Private repo token)"]); return; }
   var api = function (path, opt) { return fetch("https://api.github.com/repos/" + c.repo + path, Object.assign({ cache: "no-store",
     headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } }, opt || {})); };
@@ -1180,7 +1183,7 @@ async function srcBank(files) {
   srcBankLine(["banking…"]);
   for (var i = 0; i < files.length; i++) {
     var f = files[i], pl, who;
-    try { pl = srcBankPlan(f); } catch (e) { msgs.push(f.name + ": error: unreadable"); continue; }
+    try { pl = plan ? plan(f) : srcBankPlan(f); } catch (e) { msgs.push(f.name + ": error: unreadable"); continue; }
     who = nm[pl.source] || pl.source;
     try {
       var want = [await gitBlobSha(f.text), await gitBlobSha(String(f.text).replace(/\r\n?/g, "\n"))], done = false;
@@ -1199,7 +1202,7 @@ async function srcBank(files) {
         if (bad) { msgs.push(who + ": error: " + bad); done = true; break; }
         if (taken) continue;            // a different file already there: never overwrite, try the next suffix
         var put = await api("/contents/" + path, { method: "PUT", body: JSON.stringify({
-          message: "Bank external CBB projection source (" + pl.source + ") for " + slate.day + " from the DK page", content: b64utf8(f.text) }) });
+          message: "Bank external " + (CBB_ONLY ? "CBB" : "NBA") + " projection source (" + pl.source + ") for " + slate.day + " from the DK page", content: b64utf8(f.text) }) });
         msgs.push(put.ok ? who + ": banked to private repo \u2713" + (k > 1 ? " as " + path.split("/").pop() + " (differs from the file already banked)" : "")
                          : who + ": error: " + put.status);
         done = true;
