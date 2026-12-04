@@ -476,6 +476,14 @@
   // make. A shared draw can only add correlation, and the data show none (slightly the reverse, minutes being shared),
   // so both are 0: the sim's draws stay independent. ctx.corr ({team, game}) overrides them, for checking.
   var CORR = { team: 0, game: 0 };
+  // Teammate zero-sum (F8, battle-royale-research f8_teammate_zs_prereg_2026-12-04): with ctx.teamZS = {lambda, min}, on
+  // each simulated night each team's players whose mean is min or more (rated) have lambda x their team's mean shape
+  // deviation (d - the shape's mean, over the team's rated players) taken off their own draw, so a team's summed
+  // deviation swings (1 - lambda) as much and teammates trade (real: teammates -0.032, a team's total 0.80x independent).
+  // Applied after every player's draw, in the same order, with no extra random numbers: teamZS absent or null = the sim
+  // as before, to the bit. Only with independent draws (CORR / ctx.corr 0). The CBB page sets it; NBA doesn't.
+  function zsOf(ctx) { var t = ctx.teamZS; return t && t.lambda > 0 ? t : null; }
+  function zsMean(z) { var m = 0; z.forEach(function (v) { m += v / z.length; }); return m; }
   // The prize split among exact ties with the simulated field (placePay). Off from 2026-11-17 while the simulated field
   // duplicated too little overall and too much of our own lineups; back on once the field was calibrated against the real
   // fields (battle-royale-research scripts/dk_field_calibrate.py: duplication with another user 7.1% simulated against
@@ -526,9 +534,20 @@
       ids.forEach(function (id) { var q = ix[id]; bOf[q] = corr.gameIds[id] ? cb : 0; ownOf[q] = Math.sqrt(Math.max(0, 1 - ca * ca - bOf[q] * bOf[q])); });
     }
     function normal() { var u = 1 - ctx.random(), v = ctx.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    var zs = shared ? null : zsOf(ctx), zsZm = 0, zsRated = null, zsD = null, zsSum = null, zsN = null;
+    if (zs) {
+      zsZm = zsMean(z); zsRated = new Uint8Array(P); zsD = new Float64Array(P);
+      zsSum = new Float64Array(Object.keys(teams).length); zsN = new Float64Array(Object.keys(teams).length);
+      for (var pz = 0; pz < P; pz++) if (mean[pz] >= zs.min) { zsRated[pz] = 1; zsN[tOf[pz]]++; }
+    }
     for (var s = 0; s < S; s++) {
-      if (!shared) for (var p = 0; p < P; p++) pts[p] = Math.max(0, mean[p] + z[(ctx.random() * z.length) | 0] * err[p]);
-      else {
+      if (!shared && !zs) for (var p = 0; p < P; p++) pts[p] = Math.max(0, mean[p] + z[(ctx.random() * z.length) | 0] * err[p]);
+      else if (!shared) {
+        zsSum.fill(0);
+        for (var p4 = 0; p4 < P; p4++) { zsD[p4] = z[(ctx.random() * z.length) | 0]; if (zsRated[p4]) zsSum[tOf[p4]] += zsD[p4] - zsZm; }
+        for (var p5 = 0; p5 < P; p5++)
+          pts[p5] = Math.max(0, mean[p5] + (zsRated[p5] ? zsD[p5] - zs.lambda * zsSum[tOf[p5]] / zsN[tOf[p5]] : zsD[p5]) * err[p5]);
+      } else {
         for (var ti = 0; ti < T.length; ti++) T[ti] = normal();
         for (var gi = 0; gi < G.length; gi++) G[gi] = normal();
         for (var p3 = 0; p3 < P; p3++) {
@@ -932,7 +951,16 @@
       z.forEach(function (v) { zsd += (v - zm) * (v - zm) / z.length; });
       zsd = Math.sqrt(zsd);
     }
-    var own = Math.sqrt(Math.max(0, 1 - ca * ca - cb * cb));
+    var own = Math.sqrt(Math.max(0, 1 - ca * ca - cb * cb)), zs = ca > 0 || cb > 0 ? null : zsOf(ctx);
+    if (zs) {                                     // teammate zero-sum (F8): the draws first, then each team's rated mean off
+      var zm2 = zsMean(z), P2 = ctx.rows.map(function (r) {
+        var m = r.status === "Out" ? 0 : ctx.proj(r);
+        return { r: r, m: m, err: r.miss_dk || 0.35 * m, d: z[(ctx.random() * z.length) | 0], t: r.team || "?" };
+      }), sum = {}, cnt = {};
+      P2.forEach(function (x) { if (x.m >= zs.min) { sum[x.t] = (sum[x.t] || 0) + x.d - zm2; cnt[x.t] = (cnt[x.t] || 0) + 1; } });
+      P2.forEach(function (x) { out[x.r.id] = Math.max(0, x.m + s * (x.m >= zs.min ? x.d - zs.lambda * sum[x.t] / cnt[x.t] : x.d) * x.err); });
+      return out;
+    }
     ctx.rows.forEach(function (r) {
       var m = r.status === "Out" ? 0 : ctx.proj(r), err = r.miss_dk || 0.35 * m, d = z[(ctx.random() * z.length) | 0];
       if (ca > 0 || cb > 0) {

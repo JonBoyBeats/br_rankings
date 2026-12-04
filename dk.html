@@ -2217,8 +2217,12 @@ function fieldFor(c) {
   var b = F.bands && F.bands[fieldBand(c)], fd = b && b.field && b.field.length ? b.field : F.field;
   return typeof profileOf === "function" && c && c.id != null && slate && profileOf(c) === "qualifier" ? qualField(fd) : fd;     // contest profiles: the qualifiers' chalk field
 }
+// Teammate zero-sum in the sim (F8, battle-royale-research f8_teammate_zs: lambda fitted leave one night out on 11-03..12-03's
+// box scores, teammates -0.032 and a team's total 0.80x independent; dk_sim.js teamZS). CBB only: the NBA page passes none.
+var TEAM_ZS = { lambda: 0.12, min: 10 };
 function ctx() {
   return { rows: rows, proj: proj, own: own, state: Object.keys(WU_CAPS).length ? Object.assign({}, state, { cap: capsAll() }) : state, solver: solver, random: Math.random,
+           teamZS: CBB_ONLY ? TEAM_ZS : null,
            progress: function (msg) { $("buildStatus").textContent = msg; return new Promise(function (r) { setTimeout(r, 0); }); } };
 }
 
