@@ -2843,7 +2843,13 @@ function audit(name, L, o) {
                document.getElementById("swapSort").closest("label").nextElementSibling === document.getElementById("swapRun"); })() }; });
   check("Swap tab (#7): one short line under Late swap, the how-to in the heading's (i); Nights / As of / Field leans chalk in a closed Advanced fold at their defaults; the slate scan shows on Bank only; the other controls kept",
         sw7.advClosed && sw7.inAdv && sw7.nights === "1000" && sw7.at === "" && sw7.chalk === "auto" && sw7.noteLen < 140 && sw7.tip && sw7.noLong && sw7.scanSwap && !sw7.scanBank && sw7.scanFill && sw7.keep, JSON.stringify(sw7));
-  check("Swap follow-up: Propose swaps on the Contest / Order row, right after Order; no Save swap log button (the log still written on export)", sw7.row && sw7.noLogBtn, JSON.stringify(sw7));
+  check("Swap follow-up: Late swap on the Contest / Order row, right after Order; no Save swap log button (the log still written on export)", sw7.row && sw7.noLogBtn, JSON.stringify(sw7));
+  // the standings path (Advanced → Field: Contest standings, previous) for the checks below; the default (no standings) after them
+  const swDef = await pg.evaluate(() => { const d = { field: document.getElementById("swapField").value, standHidden: document.getElementById("swapStandF").hidden, chalkHidden: document.getElementById("swapChalkF").hidden,
+    btn: document.getElementById("swapRun").textContent };
+    const f = document.getElementById("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); d.standShown = !document.getElementById("swapStandF").hidden; return d; });
+  check("late-swap build: the field from projected ownership by default (the standings and chalk controls hidden), the button Late swap; Contest standings brings them back",
+        swDef.field === "own" && swDef.standHidden && swDef.chalkHidden && swDef.btn === "Late swap" && swDef.standShown, JSON.stringify(swDef));
   await pg.setInputFiles("#swapStand", { name: "contest-standings-" + swIn.cid + ".csv", mimeType: "text/csv", buffer: Buffer.from(swIn.stand) });
   await pg.setInputFiles("#swapEnt", { name: "DKEntries.csv", mimeType: "text/csv", buffer: Buffer.from(swIn.ent) });
   await pg.fill("#swapAt", swIn.local); await pg.fill("#swapNights", "300");
@@ -2936,6 +2942,58 @@ function audit(name, L, o) {
   check("Swap: with Export on, the edited entries file is the proposal, its started players' cells exactly as read (or nothing to export when it keeps)",
         swEx && (!sw1.res[0].steps || (swOut && swOut.ids.join() === sw1.res[0].next.join() && swIn.started.every(id => swOut.cells[swIn.ours.indexOf(id)].indexOf("(LOCKED)") > 0))),
         JSON.stringify(swOut));
+  // the late-swap build (2026-12-04): no standings, Late swap runs each contest of the entries file with its field drawn from
+  // projected ownership at the contest's size; canFill (matching) checked against canFillPermute on the page; Uploaded ✓
+  // moves the state; a fresh entries file is diffed against it; the first night's note
+  const b5a = await pg.evaluate(() => { SWAP.pend = null; renderSwapUp(); const f = document.getElementById("swapField"); f.value = "own"; f.dispatchEvent(new Event("change"));
+    return { opts: [...document.querySelectorAll("#swapOnly option")].map(o => o.value), cids: [...new Set(SWAP.ent.rows.map(r => r.contestId))], upHidden: document.getElementById("swapUp").hidden }; });
+  await pg.click("#swapRun");
+  await pg.waitForFunction(() => !document.getElementById("swapRun").disabled && /entr/.test(document.getElementById("swapStatus").textContent), null, { timeout: 120000 });
+  const b5 = await pg.evaluate(() => {
+    const p = SWAP.res[0], c = slate.contests.find(x => String(x.id) === p.cid), at = SWAP.at, st = id => Date.parse(byId(id).game_start || "") < at;
+    // equivalence on the page: every candidate set the swaps try for this entry, matching vs every order
+    const stm = {}; Object.keys(SWAP.by).forEach(id => { if (st(id)) stm[id] = 1; });
+    const lu = p.ids.map((id, k) => [DKSwap.SLOTS[k], id]), open = lu.filter(x => !stm[x[1]]), hid = open.map(x => x[1]), slots = open.map(x => x[0]);
+    const pool = rows.filter(r => !st(r.id) && r.status !== "Out").map(r => r.id);
+    let n = 0, diff = 0, yes = 0;
+    hid.forEach(o => pool.forEach(i => { const nh = hid.filter(x => x !== o).concat([i]); n++; const a = DKSwap.canFill(nh, slots, SWAP.by), b = DKSwap.canFillPermute(nh, slots, SWAP.by); if (a) yes++; if (a !== b) diff++; }));
+    return { n: SWAP.res.length, N: p.N, size: c.size, chalk: p.chalk, alt: !!p.alt, status: document.getElementById("swapStatus").textContent,
+             keepStarted: p.next.every((id, k) => !st(p.ids[k]) || id === p.ids[k]), eq: { n, diff, yes } };
+  });
+  check("late-swap build: Late swap with no standings, one run per contest (no other-chalk run), the field at the contest's size drawn from projected ownership, started players kept; the Contest picker lists the entries file's contests",
+        b5.n === 1 && b5.N === b5.size && b5.chalk === 1 && !b5.alt && b5.keepStarted && /entries \(1 yours\), the field drawn from projected ownership/.test(b5.status) &&
+        JSON.stringify(b5a.opts) === JSON.stringify([""].concat(b5a.cids)) && b5a.upHidden, JSON.stringify([b5, b5a]));
+  check("late-swap build: on the page, canFill (matching) gives canFillPermute's answer on every candidate set the swaps try (" + b5.eq.n + " sets, " + b5.eq.yes + " fillable)", b5.eq.n > 100 && b5.eq.diff === 0 && b5.eq.yes > 0 && b5.eq.yes < b5.eq.n, JSON.stringify(b5.eq));
+  const b5x = await pg.evaluate(() => {      // an export with one legal swap in it, then Uploaded ✓
+    try { localStorage.removeItem("dkcbb:swapUpDay"); } catch (e) {}
+    const at = SWAP.at, st = id => Date.parse(byId(id).game_start || "") < at, r0 = SWAP.ent.rows[0], stm = {};
+    Object.keys(SWAP.by).forEach(id => { if (st(id)) stm[id] = 1; });
+    const pool = rows.filter(r => !st(r.id) && r.status !== "Out").map(r => r.id), c = DKSwap.swaps(r0.ids.map((id, k) => [DKSwap.SLOTS[k], id]), stm, pool, SWAP.by)[0];
+    const x = DKSwap.exportEntries(SWAP.ent, { [r0.entryId]: DKSwap.applySwaps(r0.ids, [c.swap], SWAP.by, st) }, SWAP.by, st).csv, before = r0.ids.join();
+    SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp();
+    const up = { shown: !document.getElementById("swapUp").hidden, btn: !!document.getElementById("swapUploaded"), first: (document.getElementById("swapUpFirst") || {}).textContent || "", entSame: SWAP.ent.rows[0].ids.join() === before };
+    document.getElementById("swapUploaded").click();
+    up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && document.getElementById("swapUp").hidden;
+    up.day = localStorage.getItem("dkcbb:swapUpDay") === slate.day; up.msg = document.getElementById("swapStatus").textContent;
+    SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp(); up.firstSameDay = !!document.getElementById("swapUpFirst");
+    localStorage.setItem("dkcbb:swapUpDay", "2000-01-01"); renderSwapUp(); up.laterNight = !document.getElementById("swapUpFirst") && !!document.getElementById("swapUploaded");
+    SWAP.pend = null; renderSwapUp();
+    return { up, x };
+  });
+  check("late-swap build: an export waits for Uploaded ✓ (the state as it was, the note 'First swap tonight: confirm DK accepted the upload' on the first night); the tap moves the state to the export; later nights no note",
+        b5x.up.shown && b5x.up.btn && /^First swap tonight: confirm DK accepted the upload/.test(b5x.up.first) && /fresh Edit Entries file/.test(b5x.up.first) && b5x.up.entSame && b5x.up.moved && b5x.up.pendGone &&
+        b5x.up.day && /^Uploaded/.test(b5x.up.msg) && b5x.up.firstSameDay && b5x.up.laterNight, JSON.stringify(b5x.up));
+  const entLoad = async (txt, pend) => { await pg.evaluate(([x, pd]) => { SWAP.pend = pd ? { ent: DKSwap.parseEntries(pd), text: pd } : null; document.getElementById("swapStatus").textContent = ""; }, [txt, pend]);
+    await pg.setInputFiles("#swapEnt", { name: "DKEntries.csv", mimeType: "text/csv", buffer: Buffer.from(txt) });
+    await pg.waitForFunction(() => /entries read/.test(document.getElementById("swapStatus").textContent), null, { timeout: 10000 });
+    return pg.evaluate(() => ({ msg: document.getElementById("swapStatus").textContent, pend: !!SWAP.pend })); };
+  const dOld = await entLoad(swIn.ent, null), dSame = await entLoad(swIn.ent, null), dNot = await entLoad(swIn.ent, b5x.x), dTook = await entLoad(b5x.x, b5x.x);
+  await entLoad(swIn.ent, null);       // back to the file as read for the checks below
+  check("late-swap build: a fresh entries file is diffed against your lineups here (and a pending export): which entries differ, a match, DK took the upload, DK did not; it becomes the state",
+        /1 entry differs from your lineups here \(…\d{4}\): the fresh file is now your lineups/.test(dOld.msg) && /It matches your lineups here \(all 1\)/.test(dSame.msg) &&
+        /It matches your last export: DraftKings took the upload/.test(dTook.msg) && /DraftKings did not take the upload/.test(dNot.msg) && !dOld.pend && !dTook.pend && !dNot.pend,
+        JSON.stringify([dOld, dSame, dTook, dNot]));
+  await pg.evaluate(() => { try { localStorage.removeItem("dkcbb:swapUpDay"); } catch (e) {} const f = document.getElementById("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); });
   // the chalk assumption fitted per contest: revealed slots that pile onto the top-owned players fit power 2, slots
   // spread as projected fit power 1; under SWAP_FIT_MIN revealed players, as projected
   const swFit = await pg.evaluate(() => {

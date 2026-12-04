@@ -274,6 +274,24 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
         pb.steps.every((x, k) => x.score.ev <= pa.steps[k].score.ev + 1e-12) && pb.paysNow.length === pa.paysNow.length && !("raw" in pa),
         JSON.stringify([pa.cur, pb.cur])); }
 
+// the late-swap build (2026-12-04, LS3 b5): no standings, the field o.field entries drawn whole from projected ownership
+{ let x = 9; const rnd = () => { x = (x * 16807) % 2147483647; return x / 2147483647; };
+  const N = 120, R = W.run({ by, own: C.own, ours: OURS.rows, field: N, plays, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, random: rnd, maxSwaps: 2 });
+  const P = R.proposals[0], isSt = id => Date.parse(by[id].game_start || "") < AT;
+  check("no standings (b5): ours plus the field's entries, every slot hidden (mass 800), 6 draws each, chalk 1; the swaps take only players not yet started and export",
+        R.stats.entries === N + 1 && R.stats.field === N + 1 && R.stats.unmatched === 0 && R.stats.hiddenMass === 800 && R.stats.draws === 6 * N && R.stats.chalk === 1 &&
+        R.proposals.length === 1 && P.steps.every(y => !isSt(y.swap[0]) && !isSt(y.swap[1])) && !!W.exportEntries(OURS, { [OURS.rows[0].entryId]: P.next }, by, isSt).csv,
+        JSON.stringify(R.stats)); }
+// canFill by matching = canFill over every order (the swaps' own calls on the replay entry, then random sets)
+{ let n = 0, diff = 0; const stR2 = {}; RP.started.forEach(id => { stR2[id] = 1; });
+  const open = luR.filter(y => !stR2[y[1]]), hid = open.map(y => y[1]), slots = open.map(y => y[0]);
+  hid.forEach(o_ => poolR.forEach(i_ => { const nh = hid.filter(y => y !== o_).concat([i_]); n++; if (W.canFill(nh, slots, byR) !== W.canFillPermute(nh, slots, byR)) diff++; }));
+  let x = 13; const rnd = () => { x = (x * 16807) % 2147483647; return x / 2147483647; }, ids8 = Object.keys(byR);
+  for (let t = 0; t < 3000; t++) { const k = 1 + Math.floor(rnd() * 8), sl = [], ps = [];
+    for (let j = 0; j < k; j++) { sl.push(W.SLOTS[Math.floor(rnd() * 8)]); ps.push(ids8[Math.floor(rnd() * ids8.length)]); }
+    n++; if (W.canFill(ps, sl, byR) !== W.canFillPermute(ps, sl, byR)) diff++; }
+  check("canFill (matching) gives canFillPermute's answer on every set (" + n + ")", diff === 0, diff + " of " + n); }
+
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
 console.log(`${passes.length} passed, ${fails.length} failed`);

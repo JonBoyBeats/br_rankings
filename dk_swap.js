@@ -383,11 +383,30 @@
     }
     return { S: S, N: N, score: score };
   }
-  function canFill(ids, slots, by) {   // can these players fill these slot labels, one each?
+  function canFillPermute(ids, slots, by) {   // can these players fill these slot labels, one each? (every order: NBA's, and the reference)
     if (ids.length !== slots.length) return false;
     var ok = false;
     permute(ids, function (p) { if (!ok && p.every(function (id, i) { return fits(slots[i], by[id] || {}); })) ok = true; });
     return ok;
+  }
+  /* CBB (2026-12-04, the late-swap build): the same yes / no from a bipartite matching (augmenting paths) instead of
+     walking all 8! orders; scripts/dk_ls.js's, which matched the permute proposals on 1,168 of 1,168 entry-breaks, and
+     tests/dk_page.js checks it against canFillPermute on the page. NBA keeps canFillPermute. */
+  function canFill(ids, slots, by) {
+    if (NBA) return canFillPermute(ids, slots, by);
+    if (ids.length !== slots.length) return false;
+    var m = [];
+    for (var j = 0; j < slots.length; j++) m.push(-1);
+    function tryP(i, seen) {
+      for (var j = 0; j < slots.length; j++) {
+        if (seen[j] || !fits(slots[j], by[ids[i]] || {})) continue;
+        seen[j] = 1;
+        if (m[j] < 0 || tryP(m[j], seen)) { m[j] = i; return true; }
+      }
+      return false;
+    }
+    for (var i = 0; i < ids.length; i++) if (!tryP(i, {})) return false;
+    return true;
   }
   /* The single swaps for a lineup ([[slot, id] x 8]): one unstarted player out, one unstarted player of pool in, the
      salary within the cap and the open slots still fillable (the study's candidates). [{swap: [out, in], ids}] */
@@ -473,7 +492,7 @@
 
   // --- 7. run --------------------------------------------------------------------------------------------------------
   /* o: {by: {id: card (name, team, roster, salary, game_start, event, espn, status)}, own: {id: our projected %},
-     standings (parseStandings), ours: [entries-file rows of this contest], plays: {event: plays}, roster: {event: athletes()}
+     standings (parseStandings; absent: field, the count of other entries, drawn whole from own), ours: [entries-file rows of this contest], plays: {event: plays}, roster: {event: athletes()}
      (optional: the name fallback for a card without an ESPN id), at (ms: the decision),
      nights: S rows aligned with ids (the full-game simulated points), ids, table: {place: payout}, M, random, maxSwaps,
      chalk: the field's lean to the chalk in its hidden slots, the ownership weights raised to it (1 as projected, 2
@@ -482,6 +501,14 @@
      -> {proposals: [{entryId, ids, cur, steps, next}], stats: {entries, field, unmatched, unknownGames, nolive (started
      players with no live score), draws, fallback, hiddenMass}} */
   function run(o) {
+    /* no standings (2026-12-04, the late-swap build; LS3 b5, battle-royale-research lateswap_ls3_2026-12-04.md): our
+       entries and o.field other entries, every slot hidden, so the whole field is drawn from projected ownership
+       (hiddenMass 800, every game in the pool, a started player at his live points) */
+    if (!o.standings) {
+      var blank = function (id) { return { entryId: id, slots: SLOTS.map(function (s) { return { slot: s, name: null }; }) }; }, fe = (o.ours || []).map(function (r) { return blank(r.entryId); });
+      for (var f = 0; f < (o.field || 0); f++) fe.push(blank(""));
+      o = Object.assign({}, o, { standings: { entries: fe } });
+    }
     var by = o.by, at = o.at, started = function (id) { return !!by[id] && Date.parse(by[id].game_start || "") < at; };
     var live = liveState(by, o.plays || {}, at, o.roster), stMap = {}, base = {}, left = {};
     Object.keys(by).forEach(function (id) { if (started(id)) stMap[id] = 1; });
@@ -533,7 +560,7 @@
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
+  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
            parseEntries: parseEntries, cellId: cellId, norm: norm, matchNames: matchNames, fits: fits, validate: validate,
            arrangeOpen: arrangeOpen };
 });

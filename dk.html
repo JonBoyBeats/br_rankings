@@ -465,7 +465,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-04)</summary><div style="padding:4px 0 2px">2026-12-04: the sim now has teammates trade off: when one player on a team has a big night, his teammates score a little less (from this season's box scores, a team's total swings about 80% as much as independent draws would give). It runs in every college sim (the bank, the cut, the fill, the board, late swap); NBA is unchanged. Replaying past builds, the cut and fill scored the same within noise. 2026-12-04: Swap step: the EV, cash, top 1% and P&amp;L figures for your entries now count them 7.17 points lower, because the sim has overstated our own lineups (stated payout was 2.8x what was paid; about 1.7x with this). Display only: the swaps it proposes are exactly the same. 2026-12-04: the simulated Pull Up Jumper (flagship) field with Gajewski loaded is refitted: fewer same-user copies, more of it on the chalk core, so its duplicate lineups track the real flagship's more closely (tested on 19 past nights). The main contests' field is unchanged. 2026-12-04: main contests (And-One, Quarter Jukebox, Dime Time) now fill best first: the kept lineups with the highest board value (sim average payout) go in first, under the same caps; the flagship is still a random draw from the top half. Main fill: Top-half random (previous) brings back the old way. Keep is now 2,000 on every slate (the cut keeps 2,000 lineups for the fill; it was often set to 1,000); the backtest kept more of the real top-100 lineups at 2,000, with no extra wait. Type a smaller Keep to go back for one cut; a reload starts at 2,000 again. The cut now keeps the lineups that cash most often in the sim (weighted by your entries in each contest) instead of the ones with the best average payout; in the backtest it kept more of the real top-100 lineups. Cut rank: Board value (previous) brings back the old cut. What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line. A player the write-up's pool rule leaves out (no 5x in his last 5, under 20 minutes) but projected 8+ minutes now stays in your pool at Max% 8 (was out); his row reads 'write-up: capped 8%', and your own Max% overrides it. Autopilot v2 (the default; Version: Autopilot (previous) keeps the old run): base, chalk busts and minutes shocks (3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+) on the clean pool (not Out, 8+ projected minutes, your excludes and your own Min% / Max% kept; no write-up pool rule or cap, no scan floors or caps), bank noise 0.20; tagged AP2 base / bust / shock. Dime Time now defaults to Main (it was Lab), so ideas marked test have no default contest: set one to Lab in Contest profiles to use them.</div></details>
+    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-04)</summary><div style="padding:4px 0 2px">2026-12-04: Late swap no longer needs contest standings. Add your entries file in the morning; at each tip press Late swap: each contest's field is drawn from our projected ownership at the contest's size, with live scores from the first tip on and up to 2 swaps per entry. On 20 replayed nights this gained as much as the standings way (+$31 and +$29 a slate over no swaps, on two seeds). Export DK entries writes one file for every contest; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups (tonight, the first time: check DK took it). Adding a fresh entries file shows which entries differ from your lineups here, or whether DK took the last upload. Advanced → Field: Contest standings (previous) brings back the old way. 2026-12-04: the sim now has teammates trade off: when one player on a team has a big night, his teammates score a little less (from this season's box scores, a team's total swings about 80% as much as independent draws would give). It runs in every college sim (the bank, the cut, the fill, the board, late swap); NBA is unchanged. Replaying past builds, the cut and fill scored the same within noise. 2026-12-04: Swap step: the EV, cash, top 1% and P&amp;L figures for your entries now count them 7.17 points lower, because the sim has overstated our own lineups (stated payout was 2.8x what was paid; about 1.7x with this). Display only: the swaps it proposes are exactly the same. 2026-12-04: the simulated Pull Up Jumper (flagship) field with Gajewski loaded is refitted: fewer same-user copies, more of it on the chalk core, so its duplicate lineups track the real flagship's more closely (tested on 19 past nights). The main contests' field is unchanged. 2026-12-04: main contests (And-One, Quarter Jukebox, Dime Time) now fill best first: the kept lineups with the highest board value (sim average payout) go in first, under the same caps; the flagship is still a random draw from the top half. Main fill: Top-half random (previous) brings back the old way. Keep is now 2,000 on every slate (the cut keeps 2,000 lineups for the fill; it was often set to 1,000); the backtest kept more of the real top-100 lineups at 2,000, with no extra wait. Type a smaller Keep to go back for one cut; a reload starts at 2,000 again. The cut now keeps the lineups that cash most often in the sim (weighted by your entries in each contest) instead of the ones with the best average payout; in the backtest it kept more of the real top-100 lineups. Cut rank: Board value (previous) brings back the old cut. What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line. A player the write-up's pool rule leaves out (no 5x in his last 5, under 20 minutes) but projected 8+ minutes now stays in your pool at Max% 8 (was out); his row reads 'write-up: capped 8%', and your own Max% overrides it. Autopilot v2 (the default; Version: Autopilot (previous) keeps the old run): base, chalk busts and minutes shocks (3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+) on the clean pool (not Out, 8+ projected minutes, your excludes and your own Min% / Max% kept; no write-up pool rule or cap, no scan floors or caps), bank noise 0.20; tagged AP2 base / bust / shock. Dime Time now defaults to Main (it was Lab), so ideas marked test have no default contest: set one to Lab in Contest profiles to use them.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -686,19 +686,20 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </div>
   </section>
   <section class="step" id="stepSwap" data-step="swap" hidden>
-  <h2>Late swap <span class="mut" style="font-size:12px;font-weight:400;cursor:help" title="At a tip: export each contest's standings from DraftKings (the contest → Export standings; keep the file's name, it carries the contest) and download your entries file (Lineups → Edit Entries). Add them here (one at a time adds up; a zip is read too). The live score is taken when you press Propose swaps. Each entry gets the swaps that most raise its expected payout in its own contest; players already started stay. Export DK entries writes one file with the swaps you accept. The files stay in this browser for the slate (Forget files removes them).">(i)</span></h2>
-  <div class="note">Add each contest's standings and your entries file, then Propose swaps: the live score is taken when you press it.</div>
+  <h2>Late swap <span class="mut" style="font-size:12px;font-weight:400;cursor:help" title="In the morning: download your entries file (Lineups → Edit Entries) and add it here; it stays in this browser for the slate. At each tip press Late swap: the live score is taken then, and each contest's field is drawn from our projected ownership at the contest's size (no standings needed). Each entry gets up to 2 swaps that most raise its expected payout in its own contest; players already started stay. Export DK entries writes one file for every contest with the swaps you accept; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups. Loading a fresh entries file shows what differs from your lineups here. Advanced → Field: Contest standings brings back the standings path (previous).">(i)</span></h2>
+  <div class="note" id="swapNote">Add your entries file in the morning, then press Late swap at each tip: the live score is taken when you press it.</div>
   <div class="opts">
-    <label class="field"><span class="field-label">Contest standings</span><input type="file" id="swapStand" accept=".csv,.zip" multiple style="height:auto"></label>
+    <label class="field" id="swapStandF"><span class="field-label">Contest standings</span><input type="file" id="swapStand" accept=".csv,.zip" multiple style="height:auto"></label>
     <label class="field"><span class="field-label">Entries file</span><input type="file" id="swapEnt" accept=".csv" style="height:auto"></label>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex-basis:100%">
     <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
     <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
-    <button type="button" class="primary" id="swapRun">Propose swaps</button></div>
+    <button type="button" class="primary" id="swapRun">Late swap</button></div>
     <details id="swapAdv" style="flex-basis:100%"><summary class="mut" style="cursor:pointer;font-size:12px">Advanced</summary><div class="opts" style="padding:4px 0">
     <label class="field" title="Simulated nights (1,000: the replay's choice; fewer is quicker and noisier)"><span class="field-label">Nights</span><input class="num" id="swapNights" type="number" min="200" max="5000" step="100" value="1000"></label>
     <label class="field" title="The decision moment: blank for now, or a time to replay a past tip"><span class="field-label">As of</span><input id="swapAt" type="datetime-local"></label>
-    <label class="field" title="How hard the field leans to the chalk in the slots still hidden: the ownership weights raised to this (1: as projected; 2: chalk-heavy). The other one is run too, and a card shows both answers when they differ (small, top-heavy contests turn on it)"><span class="field-label">Field leans chalk</span><select id="swapChalk"><option value="auto" selected>Auto: fit each contest</option><option value="1">1: as projected</option><option value="2">2: on the chalk</option></select></label>
+    <label class="field" title="Where each contest's field comes from: our projected ownership at the contest's size (the default, no standings: LS3's b5), or the contest standings files you add (previous)"><span class="field-label">Field</span><select id="swapField"><option value="own" selected>Projected ownership</option><option value="stand">Contest standings (previous)</option></select></label>
+    <label class="field" id="swapChalkF" title="How hard the field leans to the chalk in the slots still hidden: the ownership weights raised to this (1: as projected; 2: chalk-heavy). The other one is run too, and a card shows both answers when they differ (small, top-heavy contests turn on it)"><span class="field-label">Field leans chalk</span><select id="swapChalk"><option value="auto" selected>Auto: fit each contest</option><option value="1">1: as projected</option><option value="2">2: on the chalk</option></select></label>
     </div></details>
   </div>
   <div class="opts" style="padding:0"><button type="button" id="swapPackSave" title="One file with the standings and entries file loaded here, to open this on your phone (AirDrop, email, Drive); it carries your entry IDs, keep it private">Save swap pack</button>
@@ -709,6 +710,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   <div id="swapBox"></div>
   <div class="opts" id="swapActs" hidden><button type="button" id="swapAll">Accept all</button><button type="button" id="swapNone">Accept none</button>
     <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
+  <div class="note" id="swapUp" hidden></div>
   <div id="swapOwn"></div>
   </section>
 
@@ -5338,6 +5340,39 @@ function swapOwn(at) {
 }
 // an entry's proposal in use: the main run's, or the other chalk assumption's where the operator picked it
 function swapPick(p) { return SWAP.use[p.entryId] === "alt" && p.alt ? p.alt : p; }
+/* The late-swap build (2026-12-04, the operator's GO on LS3, battle-royale-research lateswap_ls3_2026-12-04.md, d02a9678):
+   no standings. The entries file, loaded in the morning, is the state; Late swap runs each contest of it once, its field
+   drawn whole from projected ownership (swapOwn) at the contest's size (DKSwap.run's o.field: LS3's b5, +$31.24 / +$28.85
+   a slate PROVEN against no swaps, b5 - b1 NOISE), cap 2, live points from the first tip on. The export is one file for
+   every contest; the state moves to it on Uploaded ✓ (SWAP.pend until then), and a fresh entries file is diffed against
+   the state. CBB only: NBA keeps the standings path, its export moving the state at once. Advanced → Field: Contest
+   standings is the previous path (the live fallback). */
+function swapB5() { return CBB_ONLY && $("swapField").value !== "stand"; }
+function swapFieldUi() {
+  if (!CBB_ONLY) {            // NBA: as before the build
+    $("swapField").value = "stand"; $("swapField").closest("label").hidden = true; $("swapRun").textContent = "Propose swaps";
+    $("swapNote").textContent = "Add each contest's standings and your entries file, then Propose swaps: the live score is taken when you press it.";
+  }
+  $("swapStandF").hidden = swapB5(); $("swapChalkF").hidden = swapB5();
+}
+function swapFirstNight() { var d = null; try { d = localStorage.getItem("dkcbb:swapUpDay"); } catch (e) {} return !d || !!(slate && d === slate.day); }
+function renderSwapUp() {
+  var el = $("swapUp"); if (!el) return;
+  el.hidden = !SWAP.pend;
+  el.innerHTML = !SWAP.pend ? "" : '<button type="button" id="swapUploaded">Uploaded \u2713</button> Tap once DraftKings has taken the file: the next Late swap starts from the swapped lineups.' +
+    (swapFirstNight() ? '<div class="bad" id="swapUpFirst"><b>First swap tonight: confirm DK accepted the upload</b> (Lineups \u2192 Edit Entries shows the new players). If DK rejected it, download a fresh Edit Entries file and add it as your entries file before the next tip.</div>' : "");
+}
+/* a fresh entries file against the state (and a pending export): {msg} naming what differs */
+function swapDiff(fresh, state, pend) {
+  var key = function (r) { return r.ids.slice().sort().join(); }, map = function (P) { var m = {}; (P ? P.rows : []).forEach(function (r) { m[r.entryId] = key(r); }); return m; };
+  var off = function (P) { var m = map(P); return fresh.rows.filter(function (r) { return m[r.entryId] !== key(r); }).map(function (r) { return r.entryId; })
+    .concat((P ? P.rows : []).filter(function (r) { return !fresh.rows.some(function (x) { return x.entryId === r.entryId; }); }).map(function (r) { return r.entryId; })); };
+  if (pend && !off(pend).length) return "It matches your last export: DraftKings took the upload.";
+  var d = off(state);
+  if (!d.length) return pend ? "It matches your lineups before the last export: DraftKings did not take the upload; Late swap again from these." : "It matches your lineups here (all " + fresh.rows.length + ").";
+  return d.length + " entr" + (d.length === 1 ? "y differs" : "ies differ") + " from your lineups here (" + d.slice(0, 6).map(function (id) { return "\u2026" + id.slice(-4); }).join(", ") + (d.length > 6 ? ", \u2026" : "") +
+    "): the fresh file is now your lineups.";
+}
 var ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=";
 /* A big contest's standings download as a .zip (2026-11-23, the owner): its CSV(s) read straight from the zip (stored or
    deflated entries; the browser's DecompressionStream inflates), named as inside the zip (it carries the contest id),
@@ -5375,7 +5410,7 @@ function swapNoLiveHtml() {     // the started players no live score found, in r
 }
 async function swapRun() {
   if (!slate) return "No slate.";
-  if (!SWAP.stand.length) return "Add at least one contest's standings.";
+  if (!SWAP.stand.length && !swapB5()) return "Add at least one contest's standings.";
   if (!SWAP.ent) return "Add your entries file.";
   var at = $("swapAt").value ? Date.parse($("swapAt").value) : Date.now(), S = Math.max(200, Math.min(5000, +$("swapNights").value || 1000));
   var by = {}; rows.forEach(function (r) { by[r.id] = r; });
@@ -5391,7 +5426,24 @@ async function swapRun() {
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
   for (var k = 0; k < S; k++) { var pp = DKSim.nightPoints(cx, fieldDoc.z, 1); nights.push(ids.map(function (id) { return pp[id] || 0; })); }
   var own = swapOwn(at), out = [], notes = [], rnd = DKSim.seeded(20261121);
-  var standO = swapFlagFirst(SWAP.stand, function (f) { return swapCid(f.name); });     // the flagship's standings first
+  if (swapB5()) {             // no standings: each contest of the entries file once, its field from projected ownership
+    var cids = []; SWAP.ent.rows.forEach(function (r) { if (cids.indexOf(r.contestId) < 0) cids.push(r.contestId); });
+    cids = swapFlagFirst(cids, function (x) { return x; });
+    if (SWAP.pend) notes.push("your last export isn't marked Uploaded \u2713: this run starts from your lineups before it");
+    for (var j = 0; j < cids.length; j++) {
+      var cid5 = cids[j], c5 = (slate.contests || []).find(function (x) { return String(x.id) === cid5; });
+      if ($("swapOnly").value && cid5 !== $("swapOnly").value) continue;
+      if (!c5) { notes.push("contest " + cid5 + ": not on this slate"); continue; }
+      var ours5 = SWAP.ent.rows.filter(function (r) { return r.contestId === cid5; }), table5 = {};
+      (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
+      $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
+      var res5 = DKSwap.run({ by: by, own: own, ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table5, M: 6, random: rnd, maxSwaps: 2, chalk: 1, hc: SWAP_HC });
+      res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; out.push(p); });
+      notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" +
+        (res5.stats.unknownGames.length ? ", " + res5.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
+    }
+  }
+  var standO = swapB5() ? [] : swapFlagFirst(SWAP.stand, function (f) { return swapCid(f.name); });     // the flagship's standings first
   for (var i = 0; i < standO.length; i++) {
     var f = standO[i], m = /(\d{6,})/.exec(f.name), cid = m ? m[1] : null;
     if ($("swapOnly").value && cid !== $("swapOnly").value) continue;
@@ -5500,8 +5552,10 @@ function swapExport() {
   document.body.appendChild(a); a.click(); a.remove();
   swapLog(edits); syncBuild();          // a late swap exported: the auto-save (2026-12-02)
   // what's entered now (once uploaded): the next run, the swap pack and the Live page start from the swapped lineups
-  var pe = DKSwap.parseEntries(x.csv); if (pe && !pe.error) { SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = pe; SWAP.entText = x.csv; swapSave(); swapMine(); renderSwapList(); }
-  return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries.";
+  var pe = DKSwap.parseEntries(x.csv);
+  if (pe && !pe.error && CBB_ONLY) { SWAP.pend = { ent: pe, text: x.csv }; renderSwapUp(); }      // the state moves on Uploaded ✓
+  else if (pe && !pe.error) { SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = pe; SWAP.entText = x.csv; swapSave(); swapMine(); renderSwapList(); }
+  return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries" + (CBB_ONLY ? ", then tap Uploaded \u2713." : ".");
 }
 /* Your lineups as entered (2026-11-23, the owner: the Live page showed the build's exposure after late swaps): the entries
    file's lineups (swapped ones once exported), for the Live page (dkcbb-mylu:<group>, player ids only, no entry IDs). */
@@ -5742,7 +5796,7 @@ function swapSave(fromSync) {
   }).catch(function () {});
 }
 function swapRestore() {
-  SWAP.stand = []; SWAP.ent = null; SWAP.entText = null; SWAP.res = null; SWAP.syncAt = 0; renderSwapList();
+  SWAP.stand = []; SWAP.ent = null; SWAP.entText = null; SWAP.res = null; SWAP.syncAt = 0; SWAP.pend = null; renderSwapList(); renderSwapUp();
   if (!slate) return Promise.resolve();
   var dg = String(slate.draft_group_id);
   return swapDB().then(function (db) {
@@ -5762,7 +5816,8 @@ function swapFlagFirst(list, cidOf) {
 }
 function swapOnlyFill() {        // the Contest picker: the contests with standings loaded
   var sel = $("swapOnly"), keep = sel.value;
-  sel.innerHTML = '<option value="">All contests</option>' + swapFlagFirst(SWAP.stand, function (f) { return swapCid(f.name); }).map(function (f) { var cid = swapCid(f.name), c = slate && (slate.contests || []).find(function (x) { return String(x.id) === cid; });
+  var src = !swapB5() ? SWAP.stand : (SWAP.ent ? SWAP.ent.rows : []).map(function (r) { return r.contestId; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return { name: x }; });
+  sel.innerHTML = '<option value="">All contests</option>' + swapFlagFirst(src, function (f) { return swapCid(f.name); }).map(function (f) { var cid = swapCid(f.name), c = slate && (slate.contests || []).find(function (x) { return String(x.id) === cid; });
     return '<option value="' + esc(cid) + '">' + esc(c ? c.name : cid) + "</option>"; }).join("");
   sel.value = Array.from(sel.options).some(function (o) { return o.value === keep; }) ? keep : "";
 }
@@ -5911,13 +5966,20 @@ $("swapStand").addEventListener("change", function (e) { var inp = e.target, see
   inp.value = ""; renderSwapList(); swapSave();
   $("swapStatus").textContent = ""; }, function (err) { inp.value = ""; $("swapStatus").innerHTML = '<span class="bad">' + esc(err.message) + "</span>"; }); });
 document.addEventListener("click", function (e) {
+  if (e.target && e.target.id === "swapUploaded" && SWAP.pend) {     // the state moves to the uploaded file
+    SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = SWAP.pend.ent; SWAP.entText = SWAP.pend.text; SWAP.pend = null;
+    try { if (!localStorage.getItem("dkcbb:swapUpDay") && slate) localStorage.setItem("dkcbb:swapUpDay", slate.day); } catch (e2) {}
+    swapSave(); swapMine(); renderSwapList(); renderSwapUp(); $("swapStatus").textContent = "Uploaded: the next Late swap starts from your swapped lineups.";
+  }
   if (e.target && e.target.id === "swapClear") { SWAP.stand = []; renderSwapList(); swapSave(); $("swapStatus").textContent = "Standings cleared."; }
-  if (e.target && e.target.id === "swapForget") { SWAP.stand = []; SWAP.ent = null; SWAP.entText = null; renderSwapList(); swapSave(); $("swapStatus").textContent = "Standings and entries file forgotten in this browser."; }
+  if (e.target && e.target.id === "swapForget") { SWAP.stand = []; SWAP.ent = null; SWAP.entText = null; SWAP.pend = null; renderSwapUp(); renderSwapList(); swapSave(); $("swapStatus").textContent = "Standings and entries file forgotten in this browser."; }
 });
 $("swapEnt").addEventListener("change", function (e) { swapFiles(e.target).then(function (f) {
-  var p = f.length ? DKSwap.parseEntries(f[0].text) : null; SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; swapSave(); swapMine();
-  $("swapStatus").textContent = !p ? "" : p.error ? p.error : p.rows.length + " entries read (kept in this browser for this slate)."; renderSwapList(); }); });
+  var p = f.length ? DKSwap.parseEntries(f[0].text) : null, diff = p && !p.error && (SWAP.ent || SWAP.pend) ? " " + swapDiff(p, SWAP.ent, SWAP.pend && SWAP.pend.ent) : "";
+  SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; if (SWAP.ent) SWAP.pend = null; swapSave(); swapMine(); renderSwapUp();
+  $("swapStatus").textContent = !p ? "" : p.error ? p.error : p.rows.length + " entries read (kept in this browser for this slate)." + diff; renderSwapList(); }); });
 $("swapSort").addEventListener("change", function () { if (SWAP.res) renderSwap(); });
+$("swapField").addEventListener("change", function () { swapFieldUi(); renderSwapList(); }); swapFieldUi();
 /* The swap pack (2026-11-23, the owner: late swap from a phone after the computer's done): the standings and entries
    file loaded here in one file to open on the phone; nothing leaves the device but the file you send yourself. */
 $("swapPackSave").addEventListener("click", function () {
@@ -5933,7 +5995,7 @@ $("swapPackLoad").addEventListener("change", function (e) { var inp = e.target, 
     var d = JSON.parse(t); if (!d || d.kind !== "dk-swap-pack") throw new Error("That isn't a swap pack.");
     if (slate && d.slate && d.slate !== String(slate.draft_group_id)) throw new Error("That pack is for slate " + d.slate + ", not this one.");
     SWAP.stand = d.stand || [];
-    if (d.ent) { var p = DKSwap.parseEntries(d.ent); if (p && !p.error) { SWAP.ent0 = null; SWAP.ent = p; SWAP.entText = d.ent; } }
+    if (d.ent) { var p = DKSwap.parseEntries(d.ent); if (p && !p.error) { SWAP.ent0 = null; SWAP.ent = p; SWAP.entText = d.ent; SWAP.pend = null; renderSwapUp(); } }
     if (d.marks && state) { Object.assign(state.outs, d.marks.outs || {}); Object.assign(state.ins, d.marks.ins || {}); Object.assign(state.proj, d.marks.proj || {}); Object.assign(state.qplay, d.marks.qplay || {}); save(); applyOuts(); renderPlayers(); }
     inp.value = ""; renderSwapList(); swapSave(); swapMine();
     $("swapStatus").textContent = "Swap pack loaded: " + SWAP.stand.length + " contest standings" + (SWAP.ent ? " and your entries file (" + SWAP.ent.rows.length + " entries)" : "") + ".";
