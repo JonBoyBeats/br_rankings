@@ -190,9 +190,16 @@ def run_night(args):
         moved = [i for i in R if i in fp and abs(fp[i] - sl["lock_fp"].get(i, fp[i])) >= NEWS_FP]
         news[k + 1] = {"out": outs, "moved": moved}
         breaks.append({"k": k + 1, "at": sl["tips"][k + 1], "started": started, "base": base, "left": left, "outs": outs, "summ": summ})
+    if a.late:          # LS3 (f): only the breaks decided after 8 PM ET (EST: 01:00Z the next day)
+        cut = dt.datetime.fromisoformat(day + "T00:00:00+00:00") + dt.timedelta(hours=25)
+        breaks = [b for b in breaks if L.iso(b["at"]) > cut]
+        if not breaks:
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            json.dump({"key": key, "date": day, "g": g, "late": [], "contests": [{"id": c["id"], "cls": cls(c["name"])} for c in cs]}, open(out, "w"))
+            return key, "no break after 8 PM ET"
     with tempfile.TemporaryDirectory() as d:
         fi, fo = os.path.join(d, "in.json"), os.path.join(d, "out.json")
-        json.dump({"rows": rows, "cards": cards, "own": sl["own"], "z": sl["z"], "S": a.S, "seed": a.seed, "g": int(g), "hc": hc, "check": a.check, "maxSwaps": a.cap,
+        json.dump({"late": a.late, "rows": rows, "cards": cards, "own": sl["own"], "z": sl["z"], "S": a.S, "seed": a.seed, "g": int(g), "hc": hc, "check": a.check, "maxSwaps": a.cap,
                    "contests": [dict({"id": c["id"], "table": c["table"], "entries": c["entries"]}, **({"own": c["own"]} if c.get("own") else {}), **({"simField": True} if a.field == "sim" else {})) for c in cs], "breaks": breaks}, open(fi, "w"))
         t0 = time.time()
         r = subprocess.run(["node", "--max-old-space-size=3000", os.path.join(HERE, "dk_ls.js"), fi, fo], capture_output=True, text=True)
@@ -200,6 +207,12 @@ def run_night(args):
             return key, "node failed: " + r.stderr[-400:]
         res = json.load(open(fo))
         secs = time.time() - t0
+    if a.late:
+        doc = {"key": key, "date": day, "g": g, "seed": a.seed, "secs": secs, "late": grade_late(cs, res, breaks, sl["actual"]),
+               "contests": [{"id": c["id"], "cls": cls(c["name"])} for c in cs]}
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        json.dump(doc, open(out, "w"))
+        return key, "%d late breaks" % len(doc["late"])
     chk = None
     if a.check:
         chk, res = {"checked": res["checked"], "mismatch": res["mismatch"]}, res["rows"]
@@ -258,6 +271,50 @@ def grade(sl, cs, res, news, caps=(2,)):
     return out
 
 
+def grade_late(cs, res, breaks, act):
+    """LS3 (f): at each late break, the night's best 1 / 2 single swaps across all our entries (distinct entries, positive
+    gain), by top-heavy equity (th) and by expected payout (evb); each set applied alone (everything else as entered) and
+    placed among the real standings: payout and top-10 finishes, swapped minus entered."""
+    meta = {c["id"]: c for c in cs}
+    out = []
+    for j, b in enumerate(breaks):
+        rs = [r for r in res if r["k"] == b["k"]]
+        base = {}
+        for c in cs:
+            base[c["id"]] = {i: e["points"] for i, e in enumerate(c["entries"]) if e["ours"]}
+
+        def apply(picks):
+            dpay, d10 = 0.0, 0
+            for cid in {r["cid"] for r in picks}:
+                c = meta[cid]
+                now = dict(base[cid])
+                for r in picks:
+                    if r["cid"] == cid:
+                        o_, i_ = r["pick"]["swap"]
+                        now[r["e"]] += act.get(i_, 0.0) - act.get(o_, 0.0)
+                for e in base[cid]:
+                    o0 = c["others"] + [v for x, v in base[cid].items() if x != e]
+                    o1 = c["others"] + [v for x, v in now.items() if x != e]
+                    p0, _ = placed(base[cid][e], o0, c["table"])
+                    p1, _ = placed(now[e], o1, c["table"])
+                    dpay += p1 - p0
+                    d10 += (sum(1 for y in o1 if y > now[e]) < 10) - (sum(1 for y in o0 if y > base[cid][e]) < 10)
+            return dpay, d10
+
+        res_b = {"k": b["k"], "order": j + 1, "at": b["at"]}
+        for nm, key, gain in (("th", "th", "d10"), ("ev", "evb", "dev")):
+            cand = sorted([dict(r, pick=r[key]) for r in rs if r.get(key) and r[key][gain] > 1e-9], key=lambda r: -r[key][gain])
+            for n in (1, 2):
+                dp, d10 = apply(cand[:n])
+                res_b["%s%d" % (nm, n)] = {"dpay": dp, "d10": d10, "n": len(cand[:n]), "gain": sum(r[key][gain] for r in cand[:n])}
+            res_b[nm + "_top"] = [(r["cid"], r["e"], r[key]["swap"]) for r in cand[:2]]
+        res_b["differ_best"] = res_b["th_top"][:1] != res_b["ev_top"][:1]
+        res_b["entry_differ"] = sum(1 for r in rs if r.get("th") and r.get("evb") and r["th"]["swap"] != r["evb"]["swap"] and (r["th"]["d10"] > 1e-9 or r["evb"]["dev"] > 1e-9))
+        res_b["entries"] = len(rs)
+        out.append(res_b)
+    return out
+
+
 def fit_hc(brr, seed):
     """LS2's h per night, leave-one-night-out: the mean first-break miss (simulated mean minus real final) of our entries
     on the other nights (each night weighted by its entry-breaks, as one pool of entries)."""
@@ -287,6 +344,7 @@ def main():
     ap.add_argument("--field", default="own", choices=["own", "proxy", "sim"])
     ap.add_argument("--cap", type=int, default=2)
     ap.add_argument("--live", default="on", choices=["on", "off"])
+    ap.add_argument("--late", action="store_true", help="LS3 (f): the best single swaps at the breaks after 8 PM ET")
     ap.add_argument("--S", type=int, default=1000)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", nargs="*")

@@ -55,7 +55,7 @@ function board(o, hc) {
   var T1 = Math.max(1, Math.ceil(0.01 * N)), places = Object.keys(o.table || {}).map(Number);
   var paid = places.length ? Math.max.apply(null, places) : Math.max(1, Math.floor(0.2 * N));
   function score(e, lineupIds, keep) {
-    var hid = lineupIds.filter(function (id) { return !o.started[id]; }), a1 = 0, c = 0, pay = 0, pays = keep ? new Float32Array(S) : null;
+    var hid = lineupIds.filter(function (id) { return !o.started[id]; }), a1 = 0, c = 0, pay = 0, pays = keep ? new Float32Array(S) : null, p10 = 0, e10 = 0;
     for (var s = 0; s < S; s++) {
       var x = START[s][e]; hid.forEach(function (id) { x += at(s, id); });
       var row = sorted[s], lo = 0, hi = N;
@@ -64,8 +64,11 @@ function board(o, hc) {
       if (place <= T1) a1++;
       if (place <= paid) c++;
       var w = (o.table && o.table[place]) || 0; pay += w; if (pays) pays[s] = w;
+      if (place <= 10) { p10++; e10 += w; }     // LS3 (f): top-heavy equity, the payout from 10th or better
     }
-    return pays ? { top1: a1 / S, cash: c / S, ev: pay / S, pays: pays } : { top1: a1 / S, cash: c / S, ev: pay / S };
+    var r = pays ? { top1: a1 / S, cash: c / S, ev: pay / S, pays: pays } : { top1: a1 / S, cash: c / S, ev: pay / S };
+    Object.defineProperty(r, "ev10", { value: e10 / S }); Object.defineProperty(r, "p10", { value: p10 / S });   // not enumerable: the equivalence check compares as before
+    return r;
   }
   return { S: S, N: N, score: score };
 }
@@ -152,6 +155,19 @@ a.breaks.forEach(b => {
     });
     const bo = { ids, nights: NT, started: st, base: b.base, left: b.left, lineups, mine, draws, table: c.table }, B = board(bo, HC);
     const B0 = a.check && !HC ? DKSwap.board(bo) : null;
+    if (a.late) {                 // LS3 (f): each entry's best single swap by top-heavy equity and by expected payout
+      mine.forEach(e => {
+        const lu = lineups[e], cur = B.score(e, lu.map(x => x[1]));
+        let th = null, ev = null;
+        swaps(lu, st, hidden, by).forEach(cd => {
+          const sc = B.score(e, cd.ids), g = { swap: cd.swap, d10: sc.ev10 - cur.ev10, dev: sc.ev - cur.ev, dp10: sc.p10 - cur.p10 };
+          if (!th || g.d10 > th.d10 || (g.d10 === th.d10 && g.dev > th.dev)) th = g;
+          if (!ev || sc.ev > ev.ev || (sc.ev === ev.ev && sc.top1 > ev.top1)) ev = Object.assign({ ev: sc.ev, top1: sc.top1 }, g);
+        });
+        out.push({ cid: c.id, k: b.k, e, cur: { ev: cur.ev, ev10: cur.ev10, p10: cur.p10 }, th, evb: ev });
+      });
+      return;
+    }
     mine.forEach((e, n) => {
       const lu = lineups[e], p = propose(B, e, lu, st, hidden, by, a.maxSwaps || 2);
       if (B0 && n < a.check) {        // the equivalence check: the page's own board and proposer give the same answer
