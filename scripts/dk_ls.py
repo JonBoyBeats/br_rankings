@@ -166,7 +166,7 @@ def run_night(args):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         json.dump({"key": key, "skip": "no break" if len(sl["tips"]) < 2 else "no contest of ours with standings and a payout table"}, open(out, "w"))
         return key, "skipped"
-    src = ls3_sources(sl, cs, a) if (a.own != "proj" or a.field != "own") else None
+    src = ls3_sources(sl, cs, a) if (a.own != "proj" or a.field == "proxy") else None
     hc = 0.0
     if a.arm == "hc":
         hc = json.load(open(os.path.join(a.brr, "data", "dk", "cbb", "ls", "hc_fit_s%d.json" % a.seed)))[key]
@@ -193,7 +193,7 @@ def run_night(args):
     with tempfile.TemporaryDirectory() as d:
         fi, fo = os.path.join(d, "in.json"), os.path.join(d, "out.json")
         json.dump({"rows": rows, "cards": cards, "own": sl["own"], "z": sl["z"], "S": a.S, "seed": a.seed, "g": int(g), "hc": hc, "check": a.check, "maxSwaps": a.cap,
-                   "contests": [dict({"id": c["id"], "table": c["table"], "entries": c["entries"]}, **({"own": c["own"]} if c.get("own") else {})) for c in cs], "breaks": breaks}, open(fi, "w"))
+                   "contests": [dict({"id": c["id"], "table": c["table"], "entries": c["entries"]}, **({"own": c["own"]} if c.get("own") else {}), **({"simField": True} if a.field == "sim" else {})) for c in cs], "breaks": breaks}, open(fi, "w"))
         t0 = time.time()
         r = subprocess.run(["node", "--max-old-space-size=3000", os.path.join(HERE, "dk_ls.js"), fi, fo], capture_output=True, text=True)
         if r.returncode:
@@ -284,7 +284,7 @@ def main():
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--arm", default="ls1")
     ap.add_argument("--own", default="proj", choices=["proj", "real", "proxy"])
-    ap.add_argument("--field", default="own", choices=["own", "proxy"])
+    ap.add_argument("--field", default="own", choices=["own", "proxy", "sim"])
     ap.add_argument("--cap", type=int, default=2)
     ap.add_argument("--live", default="on", choices=["on", "off"])
     ap.add_argument("--S", type=int, default=1000)

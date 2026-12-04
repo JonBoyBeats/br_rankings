@@ -129,7 +129,8 @@ a.breaks.forEach(b => {
     const lineups = [], mine = [], open = [], lefts = [];
     c.entries.forEach((e, i) => {
       if (e.ours) { mine.push(i); lineups.push(e.slots.map(x => [x[0], x[1]])); open.push(null); lefts.push(null); return; }
-      const lu = e.slots.map(x => [x[0], st[x[1]] ? x[1] : null]);
+      // LS3 b5 (no upload): nothing revealed, the whole lineup drawn from projected ownership
+      const lu = e.slots.map(x => [x[0], !c.simField && st[x[1]] ? x[1] : null]);
       lineups.push(lu); open.push(lu.filter(x => !x[1]).map(x => x[0]));
       lefts.push(DKSwap.CAP - lu.reduce((t, x) => t + (x[1] ? by[x[1]].salary || 0 : 0), 0));
     });
