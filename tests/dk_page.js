@@ -3041,6 +3041,32 @@ function audit(name, L, o) {
   check("F6: CBB flagship P+D r 0.00, q 0.14, main unchanged; the NBA field keeps r 0.10 / q 0.06 flagship and r 0.10 / q 0.10 main",
         JSON.stringify(pdk.cbb) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.00, q: 0.14, K: 5 } }) &&
         JSON.stringify(pdk.nba) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.10, q: 0.06, K: 5 } }), JSON.stringify(pdk));
+  // F8 (2026-12-04): the sim's teammate zero-sum, CBB only; teamZS null = the sim before, to the bit
+  const f8 = await pg.evaluate(() => {
+    const cx = ctx(), cbbZS = cx.teamZS, z = fieldDoc.z;
+    CBB_ONLY = false; const nbaZS = ctx().teamZS; CBB_ONLY = true;
+    const run = zs => { const c = Object.assign({}, cx, { teamZS: zs, random: DKSim.seeded(7) }); return DKSim.nightPoints(c, z, 1); };
+    const off = run(null), und = run(undefined), on = run(TEAM_ZS);
+    const pool = BANK.lineups.slice(0, 20), c = slate.contests.find(x => x.payouts) || slate.contests[0];
+    const sim = zs => { const s = DKSim.simulate(Object.assign({}, cx, { teamZS: zs, random: DKSim.seeded(9) }), pool, fieldOf().field, z, c, 1, 200);
+      return JSON.stringify(Object.keys(s).map(k => s[k] && s[k].length != null ? Array.from(s[k]).slice(0, 400) : null)); };
+    // the team identity: over each team's rated players (mean 10+) with no zero clip, sum of (pts - m) / err in shape units
+    // scales by exactly (1 - lambda) against the same draws without it
+    const zm = z.reduce((a, v) => a + v / z.length, 0); let ok = 0, bad = 0;
+    const teams = {}; rows.forEach(r => { const m = r.status === "Out" ? 0 : cx.proj(r); if (m >= TEAM_ZS.min) (teams[r.team] = teams[r.team] || []).push({ r, m, err: r.miss_dk || 0.35 * m }); });
+    Object.values(teams).forEach(ps => {
+      if (ps.some(x => !(off[x.r.id] > 0) || !(on[x.r.id] > 0))) return;
+      const so = ps.reduce((a, x) => a + (off[x.r.id] - x.m) / x.err - zm, 0), sn = ps.reduce((a, x) => a + (on[x.r.id] - x.m) / x.err - zm, 0);
+      Math.abs(sn - (1 - TEAM_ZS.lambda) * so) < 1e-6 ? ok++ : bad++;
+    });
+    return { cbbZS, nbaZS, same: JSON.stringify(off) === JSON.stringify(und), differs: JSON.stringify(off) !== JSON.stringify(on),
+             simSame: sim(null) === sim(undefined), simDiffers: sim(null) !== sim(TEAM_ZS), ok, bad };
+  });
+  check("F8: TEAM_ZS lambda 0.12, min 10 in the CBB ctx; the NBA ctx gets null",
+        JSON.stringify(f8.cbbZS) === JSON.stringify({ lambda: 0.12, min: 10 }) && f8.nbaZS === null, JSON.stringify([f8.cbbZS, f8.nbaZS]));
+  check("F8: teamZS null = absent, to the bit (nightPoints and simulate); on, the draws differ",
+        f8.same && f8.simSame && f8.differs && f8.simDiffers, JSON.stringify(f8));
+  check("F8: each team's rated summed shape deviation scales by exactly (1 - lambda)", f8.ok > 0 && f8.bad === 0, JSON.stringify(f8));
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();
   passes.forEach(p => console.log("PASS " + p));

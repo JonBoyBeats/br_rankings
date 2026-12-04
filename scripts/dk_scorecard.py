@@ -340,6 +340,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + keep_shadow_lines()
     out += [""] + pd_field_lines()
     out += [""] + f6_shadow_lines()
+    out += [""] + f8_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -1278,6 +1279,58 @@ def f6_shadow_lines(rows=None, missing=None):
     out.append("- PREVIOUS closer on dup on %d of %d%s" % (pc, n, ("; VERDICT: %s" % (
         "REVERT flagship to r 0.10, q 0.06" if pc >= E.F6_REVERT else "keep the refit")) if due else ""))
     return out + [""]
+
+# Teammate zero-sum (F8, 2026-12-04; battle-royale-research f8_teammate_zs_2026-12-04.md): the sim's TEAM_ZS (lambda 0.12)
+# against PREVIOUS (teamZS off). Each build's cut and fill replayed both ways on the bank as cut, same seeds
+# (dk_fill_shadow.js fill_shadow_zs / fill_shadow_nozs); per night, live minus PREVIOUS in dollars over its graded contests.
+F8_FROM, F8_REVIEW = "2026-12-04", 10
+
+
+def f8_shadow_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    import dk_cards as C
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    red = []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("day") or "") < F8_FROM or not b.get("cut"):
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        sf = os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")
+        try:
+            has = os.path.exists(sf) and bool(json.load(open(sf)).get("fill_shadow_nozs"))
+        except (OSError, ValueError):
+            has = False
+        if graded and not has:
+            red.append("- **RED** teammate zero-sum shadow (fill_shadow_nozs) missing for %s (standings in for %d contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
+    by = defaultdict(lambda: defaultdict(dict))
+    for r in rows:
+        if r["date"] >= F8_FROM and r.get("who") in ("fill_shadow_zs", "fill_shadow_nozs"):
+            by["%s_%s" % (r["date"], r["draft_group"])][r["contest_id"]][r["who"]] = r
+    d, nights = [], []
+    for k, cs in sorted(by.items()):
+        full = [c for c in cs.values() if "fill_shadow_zs" in c and "fill_shadow_nozs" in c]
+        if not full:
+            continue
+        nights.append(k)
+        d.append(sum(num(c["fill_shadow_zs"]["dollars"]) - num(c["fill_shadow_nozs"]["dollars"]) for c in full))
+    v = C.review_verdict(d, F8_REVIEW)
+    out = ["## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)", "",
+           "Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, "
+           "lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at %d "
+           "nights: back to teamZS off if PREVIOUS is ahead on 7+ of %d, or the mean is negative with its 2-SE range excluding 0."
+           % (F8_REVIEW, F8_REVIEW), ""]
+    out += red
+    m, se, n = agg(d)
+    out.append("- Nights: %d of %d%s" % (len(nights), F8_REVIEW, (" (" + ", ".join(nights) + ")") if nights else ""))
+    if nights:
+        out.append("- live − PREVIOUS: $ %s, PREVIOUS ahead %d" % (f_ms(m, se, n, signed=True), sum(1 for x in d if x < 0)))
+        out.append("- Verdict (teammate zero-sum): %s" % ({"revert": "REVERT to teamZS off"}.get(v, v) or "not yet").upper())
+    return out + [""]
+
 
 # The over-trust gauge (2026-11-28, batch item 5): how far our entered lineups finish under what the sim expected of
 # them at lock, against the field's lineups on the same slate. The sim's mean of a lineup is its projected points

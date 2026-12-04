@@ -12,6 +12,9 @@ ranking (cut_shadow_board in the same file); dk_eval.py cutshadow grades it agai
 Caps off (2026-12-04, amendment 5): fill_shadow_capsoff, the page's fill with each main contest's Max exposure and night
 cap removed, main contests only. A file made before it gets the arm added on the next run (no --force needed) only when
 the rerun's fill_prev and fill_shadow_bf equal the stored ones; the stored arms are never rewritten that way.
+Teammate zero-sum (F8, 2026-12-04; battle-royale-research f8_teammate_zs_2026-12-04.md): builds from 2026-12-04 also get the
+build's cut and fill replayed twice on the bank as cut with the same seeds, fill_shadow_zs (TEAM_ZS, live) and
+fill_shadow_nozs (teamZS off, PREVIOUS); dk_eval.py grades the pair (zs_pair: bank_at, kept, secs).
 
   python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror [--force] [--only DAY_DG]
 """
@@ -137,6 +140,7 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
             continue
         doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
                "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "fill_shadow_capsoff": o["fill_shadow_capsoff"], "fill_shadow_rand": o.get("fill_shadow_rand"),
+               "fill_shadow_zs": o.get("fill_shadow_zs"), "fill_shadow_nozs": o.get("fill_shadow_nozs"), "zs_pair": o.get("zs_pair"),
                "main_fill": (B.get("pick") or {}).get("mainFill") or "random", "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
                "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],
                # the cut shadow (2026-12-04): a cash-ranked cut re-cut by board value (the previous ranking), kept bank indexes

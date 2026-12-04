@@ -119,8 +119,36 @@ async function routes(pg) {
     { const ro = {}; msgs.fill_shadow_rand = await pickPortfolios(ro); res.fill_shadow_rand = ro; }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
-             kept: CUT && CUT.keep ? CUT.keep.length : 0, board: !!(CUT && CUT.board && CUT.board.values), blend: !!BLEND, nSims: +$("nSims").value };
+    const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
+    // teammate zero-sum (F8, 2026-12-04; PREVIOUS = teamZS off): the build's cut and the live fill replayed twice on the bank
+    // as cut, the same cut settings, nights seed and random stream, once with TEAM_ZS (fill_shadow_zs) and once with it off
+    // (fill_shadow_nozs), so dk_eval grades the pair like for like (variants and hand lineups added after the cut are in
+    // neither). Run last (it truncates the bank and re-cuts), so every arm above is unchanged. Bank indexes < bank_at.
+    let zsPair = null;
+    const bankAt = cst.bankAt || cst.bankN;
+    if (B.day >= "2026-12-04" && B.cut && bankAt) {
+      const t0 = Date.now(), seedRand = () => { let a = 20261204; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+      BANK.lineups.length = bankAt;
+      $("cutKeep").value = B.cut.keep || 500; $("cutPct").value = B.cut.pct || 10; $("cutNights").value = B.cut.nights || 2000;
+      $("cutMode").value = B.cut.mode === "equal" ? "equal" : "merit"; $("cutRank").value = B.cut.rank === "cash" ? "cash" : "board";
+      if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
+      const zs0 = TEAM_ZS, ns0 = state.nightsSeed;
+      zsPair = { bank_at: bankAt };
+      try {
+        for (const arm of ["fill_shadow_zs", "fill_shadow_nozs"]) {
+          TEAM_ZS = arm === "fill_shadow_zs" ? zs0 : null; state.nightsSeed = ns0; seedRand();
+          const cm = await runCut(), o = {}; msgs[arm] = [cm, await pickPortfolios(o)];
+          res[arm] = o; ids[arm] = {};
+          Object.keys(o).forEach(cid => { ids[arm][cid] = o[cid].map(bi => BANK.lineups[bi].ids.slice()); });
+          zsPair[arm] = { team_zs: TEAM_ZS, kept: CUT && CUT.keep ? CUT.keep.length : 0 };
+        }
+      } finally { TEAM_ZS = zs0; state.nightsSeed = ns0; }
+      zsPair.secs = (Date.now() - t0) / 1000;
+    }
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand,
+             fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
+             kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
   out.errors = errors;
   process.stdout.write(JSON.stringify(out));

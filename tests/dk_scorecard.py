@@ -322,6 +322,28 @@ _f6r = SC.f6_shadow_lines([dict(_vr, date="2026-12-03", draft_group="9000")], mi
 check("F6: a flagship slate with real lineups and no shadow row is RED; pre-F6 rows not counted",
       any(l.startswith("- **RED** F6 shadow missing for 2026-12-04 9003") for l in _f6r) and "(now 0)" in _f6r[2], _f6r)
 check("F6: none yet", SC.f6_shadow_lines([], missing=[])[-2] == "- no graded flagship slate from 2026-12-04 yet")
+# F8: teammate zero-sum shadow; nights live (fill_shadow_zs) minus PREVIOUS (fill_shadow_nozs) in dollars, review at 10
+import tempfile as _tf8
+_r8 = lambda day, z, nz: [dict(date=day, draft_group="9100", contest_id="c1", who="fill_shadow_zs", dollars=z),
+                          dict(date=day, draft_group="9100", contest_id="c1", who="fill_shadow_nozs", dollars=nz)]
+_e8 = _tf8.mkdtemp()
+_rows8 = sum([_r8("2026-12-%02d" % (5 + i), 0, 5) for i in range(7)] + [_r8("2026-12-%02d" % (12 + i), 5, 0) for i in range(3)], [])
+_f8 = SC.f8_shadow_lines(_rows8, builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8)
+check("F8: PREVIOUS ahead on 7 of 10 nights -> REVERT", "- Verdict (teammate zero-sum): REVERT TO TEAMZS OFF" in _f8 and "- Nights: 10 of 10" in "\n".join(_f8), _f8)
+_f8k = SC.f8_shadow_lines(sum([_r8("2026-12-%02d" % (5 + i), 0, 5) for i in range(4)] + [_r8("2026-12-%02d" % (12 + i), 5, 0) for i in range(6)], []),
+                          builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8)
+check("F8: PREVIOUS ahead on 4 of 10 -> keep", "- Verdict (teammate zero-sum): KEEP" in _f8k, _f8k)
+check("F8: rows before 2026-12-04 not counted; fewer than 10 -> not yet",
+      "- Verdict (teammate zero-sum): NOT YET" in SC.f8_shadow_lines(_r8("2026-12-03", 0, 5) + _r8("2026-12-05", 0, 5), builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8)
+      and "- Nights: 1 of 10 (2026-12-05_9100)" in SC.f8_shadow_lines(_r8("2026-12-03", 0, 5) + _r8("2026-12-05", 0, 5), builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8))
+json.dump({"day": "2026-12-05", "draft_group": 9101, "cut": {"keep": 2000}, "portfolios": {"c9": [0]}}, open(os.path.join(_e8, "dk_bank_2026-12-05_9101.json"), "w"))
+open(os.path.join(_e8, "contest-standings-c9.csv"), "w").write("x\n")
+json.dump({"day": "2026-12-03", "draft_group": 9102, "cut": {"keep": 2000}, "portfolios": {"c9": [0]}}, open(os.path.join(_e8, "dk_bank_2026-12-03_9102.json"), "w"))
+_f8r = SC.f8_shadow_lines([], builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8)
+check("F8: a build from 2026-12-04 with standings and no fill_shadow_nozs is RED; earlier builds are not",
+      any(l.startswith("- **RED** teammate zero-sum shadow (fill_shadow_nozs) missing for 2026-12-05_9101") for l in _f8r) and not any("9102" in l for l in _f8r), _f8r)
+json.dump({"fill_shadow_nozs": {"c9": [1]}}, open(os.path.join(_e8, "2026-12-05_9101.json"), "w"))
+check("F8: no RED once the shadow is there", not any("RED" in l for l in SC.f8_shadow_lines([], builds_dir=_e8, shadow_dir=_e8, standings_dir=_e8)))
 _vl = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001")] * 5)
 check("vapd: scorecard section, due at 5, the pre-set rule, verdict keep when ahead on most",
       _vl[0].startswith("## Field P+D flagship re-gate") and "Read at 5 slates (now 5) — DUE NOW" in _vl[2] and "behind on most" in _vl[2]

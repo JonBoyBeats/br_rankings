@@ -4,6 +4,7 @@
 //   node tests/dk_cbb_guard.js [root dir] > out.json
 // GUARD_CUT_RANK=board runs the cut on Board value (previous): byte-identical to the page before the cash % cut (2026-12-04)
 // GUARD_MAIN_FILL=random fills the mains Top-half random (previous): byte-identical to the page before best first (2026-12-04)
+// GUARD_TEAM_ZS=off runs the sim without the teammate zero-sum (previous, teamZS null): byte-identical to the page before F8 (2026-12-04)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "..")), FIX = path.join(__dirname, "dk_fixture");
@@ -31,7 +32,7 @@ async function routes(pg) {
     return String(c.id);
   });
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(() => { $("apBox").open = true; });
-  await pg.evaluate(() => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; });
+  await pg.evaluate(off => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; if (off) TEAM_ZS = null; }, process.env.GUARD_TEAM_ZS === "off");
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
   const out = await pg.evaluate(async ([cid, rank, mf]) => {

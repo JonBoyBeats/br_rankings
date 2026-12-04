@@ -413,7 +413,7 @@ def build(slates=None, arms=None, today=None):
     evals = E.read(E.EVAL)
     mine = my_rows(evals)
     sel = selection(mine, finish_pcts(mine))
-    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("pd_field", S.pd_field_lines()),
+    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
