@@ -215,24 +215,24 @@ The order grades (order_grades.json): the score is how fast swap value drops dow
 - Since the Q rules went in: kept his tier 139, below the cut (ADP fell 6+) 7, T1 to T2 6.
 - **Q picks, their fall, their teammates, and crowd swaps** (contest results, top 10% against the field's rate):
   - no Q pick: season 0.96x (0.94-0.99; 565392 teams); since 2026-11-13: 0.93x (0.89-0.98; 261520 teams)
-  - T3 played: season 1.36x (1.07-1.75; 17992 teams); since 2026-11-13: 1.40x (1.02-1.89; 12668 teams)
   - played: season 1.36x (1.19-1.52; 74639 teams); since 2026-11-13: 1.49x (1.28-1.71; 43524 teams)
-  - any Q pick: season 1.18x (1.07-1.30; 106640 teams); since 2026-11-13: 1.31x (1.12-1.50; 55795 teams)
+  - T3 played: season 1.36x (1.07-1.75; 17992 teams); since 2026-11-13: 1.40x (1.02-1.89; 12668 teams)
   - T3: season 1.13x (0.94-1.34; 30030 teams); since 2026-11-13: 1.36x (1.03-1.81; 13435 teams)
+  - any Q pick: season 1.18x (1.07-1.30; 106640 teams); since 2026-11-13: 1.31x (1.12-1.50; 55795 teams)
   - sat: season 0.77x (0.70-0.85; 36744 teams); since 2026-11-13: 0.72x (0.58-0.91; 14735 teams)
   - T5 sat: season 1.11x (0.86-1.20; 3754 teams); since 2026-11-13: 0.88x (0.72-1.04; 962 teams)
   - T5: season 1.27x (1.01-1.56; 15315 teams); since 2026-11-13: 1.75x (1.02-2.30; 4634 teams)
   - T4 sat: season 0.73x (0.56-0.95; 2466 teams); since 2026-11-13: 0.76x (0.50-1.33; 970 teams)
   - T4: season 1.04x (0.82-1.31; 13301 teams); since 2026-11-13: 1.19x (0.94-1.37; 6667 teams)
   - T5 played: season 1.32x (0.99-1.75; 11571 teams); since 2026-11-13: 1.98x (1.11-2.57; 3680 teams)
-  - T2: season 1.28x (0.97-1.55; 35630 teams); since 2026-11-13: 1.27x (0.73-1.77; 18624 teams)
   - T2 played: season 1.60x (1.16-1.99; 22614 teams); since 2026-11-13: 1.78x (0.95-2.38; 10107 teams)
+  - T2: season 1.28x (0.97-1.55; 35630 teams); since 2026-11-13: 1.27x (0.73-1.77; 18624 teams)
   - T? sat: season 0.91x (0.61-1.39; 4930 teams); since 2026-11-13: 1.11x (0.60-1.78; 3081 teams)
   - T?: season 1.22x (0.95-1.44; 13803 teams); since 2026-11-13: 1.32x (1.06-1.55; 11952 teams)
   - T? played: season 1.42x (1.14-1.79; 9064 teams); since 2026-11-13: 1.42x (1.14-1.79; 9062 teams)
   - T3 sat: season 0.77x (0.69-0.85; 12254 teams); since 2026-11-13: 0.72x (0.65-0.75; 832 teams)
-  - T1 played: season 1.30x (0.86-1.67; 6307 teams); since 2026-11-13: 1.51x (0.86-1.86; 4338 teams)
   - T1: season 1.30x (0.86-1.67; 6307 teams); since 2026-11-13: 1.51x (0.86-1.86; 4338 teams)
+  - T1 played: season 1.30x (0.86-1.67; 6307 teams); since 2026-11-13: 1.51x (0.86-1.86; 4338 teams)
   - T4 played: season 1.11x (0.86-1.47; 10866 teams); since 2026-11-13: 1.27x (1.06-1.47; 5728 teams)
   - T2 sat: season 0.64x (0.50-0.74; 13466 teams); since 2026-11-13: 0.57x (0.44-0.71; 8941 teams)
   - T2 teammate of a Q player who sat: season 0.96x (0.87-1.05; 124173 teams); since 2026-11-13: 1.03x (0.84-1.25; 44930 teams)
@@ -271,6 +271,6 @@ The order grades (order_grades.json): the score is how fast swap value drops dow
 
 ## Data
 
-- Today's inputs: our Proj ready 11:23pm; chance to play NOT READY (due 4:30am); Q-tags polled 11:23pm
+- Everything came in on time this week.
 
 Contest-result reads from the contest side: money_friday.json (generated 2026-12-04, 42 nights).
