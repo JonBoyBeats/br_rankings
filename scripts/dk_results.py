@@ -33,7 +33,16 @@ import dk_scorecard as S
 RESULTS = os.path.join(E.DK, "results.json")
 TRACKER = os.path.join(E.DK, "tracker.md")
 CARDED = {"blend", "own_va"}     # decisions now drawn as cards (dk_cards.py); the tracker no longer repeats them
-PAUSED_TYPES = {"qualifier": "2026-12-01"}      # the operator's hard pause on small-field contests
+PAUSED_TYPES = {"qualifier": "2026-12-01", "small": "2026-12-01"}      # the operator's hard pause on small-field contests
+KLASSES = ["main", "flagship", "qualifier", "small"]
+
+
+def klass(r):
+    """The Results tab's contest class (operator, 2026-12-04): dk_contest_type's three types, with its "qualifier" split
+    into true qualifiers / satellites (by name) and small fields (any other contest under 100 entries)."""
+    if r["type"] == "qualifier" and not re.search(r"qualifier|satellite", r.get("contest") or "", re.I):
+        return "small"
+    return r["type"]
 # The operator's contest-selection rules (2026-12-02; the study at br_rankings 5d1d430, contest_selection_2026-12-02.md)
 RULES_FROM = "2026-12-02"
 FLAGSHIP_TARGET, FLAGSHIP_MAX = 3, 4             # "about 3 entries a night": 5+ is sizing up, 0 is quitting
@@ -43,6 +52,28 @@ PUJ_TARGET, PUJ_MAX = 10, 12
 PUJ = re.compile(r"pull up jumper", re.I)
 FLAGSHIP_REVIEW_AT = 30                          # flagship nights
 CS_JSON = os.path.join(E.DK, "contest_selection_2026-12-02", "cs.json")
+
+
+# The scheduled reviews (the operator, 2026-12-04). COUNTED: (key, title, the scorecard line giving "k of N", the rule);
+# reviews already drawn as cards (cash cut, Autopilot v2) are listed only once due. DATED: (key, date, title, card id or None).
+COUNTED = [
+    ("main_best", "Mains best first vs top-half random", r"## Mains best first.*?\n- Nights: (?P<n>\d+) of (?P<at>\d+)",
+     "back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative beyond 2 SE"),
+    ("keep2000", "Keep 2,000 vs the keep-1,000 shadow", r"## Keep 2,000.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
+     "back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE"),
+    ("cut_rank", "Cut rank: cash % vs the board-value shadow", r"## Cut rank: cash %.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
+     "back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE"),
+    ("f6", "F6: flagship P+D refit vs its previous constants", r"F6, the operator\)\n\n.*?Review at (?P<at>\d+) slates \(now (?P<n>\d+)\)",
+     "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10"),
+    ("f8", "F8: teammate zero-sum in the sim vs PREVIOUS", r"F8, the operator\)\n\n.*?\n- Nights: (?P<n>\d+) of (?P<at>\d+)",
+     "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE"),
+]
+CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2"}
+DATED = [("blend_review", "2026-12-05", "Source blend: the 7-slate review", "blend"),
+         ("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights)", "field-pd"),
+         ("mixture", "2026-12-10", "Mixture valuation: equal vs weighted", "field-mixture"),
+         ("tiers", "2026-12-16", "Tiers re-check (20 nights)", None),
+         ("f9_rerun", "2026-12-16", "F9 rerun: salary-tier term in VA ownership (10 more nights a class)", None)]
 
 
 def r2(x, k=2):
@@ -109,7 +140,7 @@ def money(mine, hand):
             g[key(r)].append(r)
         ks = order or sorted(g)
         return [dict(roll(g[k]), key=k, **(extra(k) if extra else {})) for k in ks if k in g]
-    by_type = group(lambda r: r["type"], ["main", "flagship", "qualifier"],
+    by_type = group(klass, KLASSES,
                     lambda k: {"paused": k in PAUSED_TYPES, "paused_from": PAUSED_TYPES.get(k)})
     by_fee = group(lambda r: fee_band(r["fee"]), ["$0.25 or less", "$0.26-$1", "$1.01-$5", "$5.01-$20", "over $20"])
     by_entries = group(lambda r: entries_band(r["lineups"]), ["1 entry", "2-19 entries", "20+ entries"])
@@ -148,7 +179,7 @@ def finishes(mine):
             continue
         paid = sum(1 for e in entries if r["field_cash"] is not None and e["points"] >= r["field_cash"])
         t1, t10 = math.ceil(0.01 * n), math.ceil(0.1 * n)
-        for d in (per[r["slate"]], per_type[r["type"]], per_date[r["date"]]):
+        for d in (per[r["slate"]], per_type[klass(r)], per_date[r["date"]]):
             d["entries"] += len(ours)
             d["top1"] += sum(e["rank"] <= t1 for e in ours)
             d["top10"] += sum(e["rank"] <= t10 for e in ours)
@@ -209,13 +240,15 @@ def selection(mine, pcts, cs=None):
 
         def share(f):
             return r2(sum(r["fees"] for r in rs if f(r)) / fees, 3) if fees else None
-        ft = {t: r2(sum(r["fees"] for r in rs if r["type"] == t)) for t in ("main", "flagship", "qualifier")}
+        ft = {t: r2(sum(r["fees"] for r in rs if klass(r) == t)) for t in KLASSES}
         fl = sum(r["lineups"] for r in rs if r["type"] == "flagship")
         puj = sum(r["lineups"] for r in rs if r["type"] == "flagship" and PUJ.search(r.get("contest") or ""))
         flags = []
         if d >= RULES_FROM:
             if ft["qualifier"]:
                 flags.append("qualifier entered (paused)")
+            if ft["small"]:
+                flags.append("small field entered (paused)")
             if fl - puj > FLAGSHIP_MAX:
                 flags.append("flagship sized up (%d entries)" % (fl - puj))
             if puj > PUJ_MAX:
@@ -235,8 +268,10 @@ def selection(mine, pcts, cs=None):
     flagship = dict(roll(fls), nights=len({r["slate"] for r in fls}), review_at=FLAGSHIP_REVIEW_AT,
                     luck_removed={"roi": c.get("lr_roi"), "lr80": c.get("lr80"), "nights": c.get("nights"), "as_of": "5d1d430"},
                     flagship=fp(fls), mains=fp(mns))
-    qs = [r for r in mine if r["type"] == "qualifier" and r["date"] >= PAUSED_TYPES["qualifier"]]
-    qual = {"paused_from": PAUSED_TYPES["qualifier"], "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs))}
+    qs = [r for r in mine if klass(r) == "qualifier" and r["date"] >= PAUSED_TYPES["qualifier"]]
+    sm = [r for r in mine if klass(r) == "small" and r["date"] >= PAUSED_TYPES["small"]]
+    qual = {"paused_from": PAUSED_TYPES["qualifier"], "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs)),
+            "small_since": len(sm), "small_fees_since": r2(sum(r["fees"] for r in sm))}
     return {"rules_from": RULES_FROM, "nights": nights, "flagship": flagship, "qualifier": qual}
 
 
@@ -255,21 +290,23 @@ def selection_lines(sel):
                "–" if not lr["lr80"] else "%+.0f to %+.0f" % tuple(lr["lr80"]), lr["nights"] if lr["nights"] is not None else "–",
                "–" if f["flagship"]["finish_pct"] is None else "%.2f" % f["flagship"]["finish_pct"], f["flagship"]["entries"],
                "–" if f["mains"]["finish_pct"] is None else "%.2f" % f["mains"]["finish_pct"], f["mains"]["entries"]),
-           "- Qualifiers: PAUSED from %s; %d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0), "",
+           "- Qualifiers / satellites: PAUSED from %s; %d entered since ($%.2f). Small field (any other contest under 100 entries): PAUSED from %s; "
+           "%d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0, PAUSED_TYPES["small"],
+                                          q.get("small_since", 0), q.get("small_fees_since") or 0), "",
            "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
            "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit), Pull Up Jumper about %d "
            "(operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field "
            "versions (its top-1%% share of the pool steepens with size; our mains top-1%% rate is about 2.3x the field's, DIRECTIONAL; "
            "operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from %s are checked; a flag is a qualifier "
-           "entered, other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
+           "or small-field contest entered, other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
            "the night's fees; flagship entries include Pull Up Jumper's (in brackets)." % (
                FLAGSHIP_TARGET, PUJ_TARGET, sel["rules_from"], FLAGSHIP_MAX, PUJ_MAX), "",
-           "| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
-           "|---|---|---|---|---|---|---|---|---|---|"]
+           "| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in sel["nights"]:
         t = n["fees_by_type"]
-        out.append("| %s | %.2f | %.2f | %.2f | %d (%d) | %s | %s | %s | %s | %s |" % (
-            n["date"], t["main"] or 0, t["flagship"] or 0, t["qualifier"] or 0, n["flagship_entries"], n.get("puj_entries", 0),
+        out.append("| %s | %.2f | %.2f | %.2f | %.2f | %d (%d) | %s | %s | %s | %s | %s |" % (
+            n["date"], t["main"] or 0, t["flagship"] or 0, t["qualifier"] or 0, t.get("small") or 0, n["flagship_entries"], n.get("puj_entries", 0),
             *("–" if n[k] is None else "%.0f%%" % (100 * n[k]) for k in ("share_main", "share_1000", "share_20", "share_low_fee")),
             "; ".join(n["flags"]) or "ok" if n["checked"] else "before the rules"))
     return out
@@ -338,6 +375,8 @@ def first_line(md):
 def chip(n, at, status=None):
     if status and "PAUSED" in status.upper():
         return "PAUSED"
+    if status == "SHADOW":
+        return "SHADOW"
     if n is None or at is None:
         return status or "SETTLING"
     return "DUE" if n >= at else "SETTLING"
@@ -369,8 +408,10 @@ def decisions(md_all, srcdoc, sel=None):
             stop_rule="PROVEN needs ahead on both on 7 of 10")
     m = find(md_all, r"review on dollars at (\d+) graded main slates \(now (\d+)\)")
     if m:
-        add("fill_main", "Fill: mains top-half random (PROVISIONAL)", int(m.group(2)), int(m.group(1)), "graded main slates",
-            stop_rule="mains alone revert if behind on $")
+        # retired as a forward test 2026-12-04 (the operator): mains fill best first; top-half random is its nightly shadow
+        add("fill_main", "Previous: mains top-half random, nightly shadow of best-first", None, None,
+            "re-run on every build (fill_shadow_rand) and graded in 'Mains best first vs top-half random'", status="SHADOW",
+            stop_rule="graded against best first: back to top-half random if it is ahead on dollars on 7+ of 10 nights")
     m = find(md_all, r"live bank .*?review at (\d+) builds \(now (\d+)\)")
     if m:
         add("bank", "Bank: plain + projection noise vs Draw-the-9", int(m.group(2)), int(m.group(1)), "graded builds",
@@ -389,7 +430,12 @@ def decisions(md_all, srcdoc, sel=None):
         add("qualifier_pause", "Qualifiers (contest-selection rule 1)", q["contests_since"], None,
             "qualifier contests entered since %s" % q["paused_from"],
             status="PAUSED (operator, 2026-12-02): qualifiers stay paused")
-    order = {"DUE": 0, "SETTLING": 1, "PAUSED": 3}
+    # the reviews with a count (the operator, 2026-12-04): DUE when the count reaches its review, so the Due section fires
+    for key, title, pat, rule in COUNTED:
+        m = re.search(pat, md_all, re.S)
+        if m:
+            add(key, title, int(m.group("n")), int(m.group("at")), "graded nights toward the review", stop_rule=rule)
+    order = {"DUE": 0, "SETTLING": 1, "PAUSED": 3, "SHADOW": 2}
     return sorted(out, key=lambda d: (order.get(d["chip"], 2), -(d["n"] or 0) / (d["of"] or 1)))
 
 
@@ -416,8 +462,12 @@ def build(slates=None, arms=None, today=None):
     evals = E.read(E.EVAL)
     mine = my_rows(evals)
     sel = selection(mine, finish_pcts(mine))
-    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
-             ("bank", S.bank_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
+    # fill_shadow / main_best / cut / keep / wucap (2026-12-04 tidy-up): written by dk_scorecard but missing here, so their
+    # sections and RED lines never reached scorecard.md or the Results tab
+    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
+             ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
+             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
+             ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
     shadows = []
@@ -433,13 +483,35 @@ def build(slates=None, arms=None, today=None):
     dec = decisions(md_all, srcdoc, sel)
     mon, fin = money(mine, hand_rows(evals)), finishes(mine)
     mon["selection"] = sel
+    pr = dk_cards.ap2_paired()
+    dec.append({"key": "ap2_paired", "title": "Autopilot v2 vs Autopilot (previous), paired", "n": len(pr), "of": dk_cards.AP2_REVIEW,
+                "trigger": "paired v2 slates (ap2_paired.csv)", "chip": chip(len(pr), dk_cards.AP2_REVIEW), "status": None,
+                "stop_rule": "keep v2 unless previous is ahead on within 1 on 7+ of 10, or the mean is negative beyond 2 SE", "review_date": None})
+    dec = [d for d in dec if d["key"] not in CARDED_UNTIL_DUE or d["chip"] == "DUE"]       # the card shows it until then
     doc = conform(sc, dec, mon, fin, slates, last)
     doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals)
+    reviews_dated(doc, today)
     return doc
 
 
+def reviews_dated(doc, today):
+    """The dated reviews (the operator, 2026-12-04). A carded item gets the date on its card's decision and joins the Due list
+    from 2 days before; any other is a tracker row with its review_date (the page pins it as due from 2 days before)."""
+    cards = {c["id"]: c for sec in (doc.get("cards") or {}).get("sections", []) for c in sec.get("tests", [])}
+    for key, date, title, cid in DATED:
+        a = {"id": key, "title": title, "status": "FORWARD TEST", "chip": "review " + date, "read": "scheduled review",
+             "review_date": date, "source": "the operator's review schedule (2026-12-04)"}
+        if cid and cid in cards:
+            cards[cid].setdefault("decision", {})["date"] = date
+            days = (dt.date.fromisoformat(date) - dt.date.fromisoformat(today)).days
+            if days <= 2:
+                doc["decisions"].append(dict(a, status="AWAITING OPERATOR", chip="DUE " + date, read="see its card: " + cards[cid]["title"]))
+        else:
+            doc["tracker"]["arms"].append(a)
+
+
 # ---- the shared schema (results_schema.md, c2d1617) ---------------------------------------------------------------
-STATUS_OF = {"DUE": "AWAITING OPERATOR", "SETTLING": "FORWARD TEST", "PAUSED": "PARKED"}
+STATUS_OF = {"DUE": "AWAITING OPERATOR", "SETTLING": "FORWARD TEST", "PAUSED": "PARKED", "SHADOW": "SHADOW"}
 
 
 def week_monday(d):
@@ -452,9 +524,10 @@ def group(g, label=None):
             **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})}
 
 
-CLASS_LABEL = {"main": "Mains", "flagship": "Flagship", "qualifier": "Other"}
+CLASS_LABEL = {"main": "Mains", "flagship": "Flagship", "qualifier": "Qualifiers / satellites", "small": "Small field"}
 CLASS_WHAT = {"main": "And-One, Quarter Jukebox, Dime Time", "flagship": "Pull Up Jumper, Big Five, High Five",
-              "qualifier": "qualifiers, satellites and any other contest under 100 entries (dk_contest_type); paused from %s" % PAUSED_TYPES["qualifier"]}
+              "qualifier": "contests named qualifier or satellite; paused from %s" % PAUSED_TYPES["qualifier"],
+              "small": "any other contest under 100 entries (Big Five, High Five, Buzzer Beater, Full Court Press); paused from %s" % PAUSED_TYPES["small"]}
 # The Results tab's order (operator, 2026-12-04): season P&L, then by contest class, then nightly, then the rest
 LAYOUT = ["season", "classes", "nightly", "decisions", "cards", "tracker", "research"]
 
@@ -540,7 +613,7 @@ def conform(sc, dec, mon, fin, slates, last):
         if d["key"] in CARDED:
             continue
         a = {"id": d["key"], "title": d["title"], "status": STATUS_OF.get(d["chip"], "FORWARD TEST"),
-             "chip": (d["status"].split(":")[0] if d["chip"] == "PAUSED" else "DUE" if d["chip"] == "DUE"
+             "chip": (d["status"].split(":")[0] if d["chip"] == "PAUSED" else "DUE" if d["chip"] == "DUE" else "nightly shadow" if d["chip"] == "SHADOW"
                       else "settling %s of %s" % (d["n"], d["of"]) if d["n"] is not None else "settling"),
              "nights": d["n"], "of": d["of"], "read": d["trigger"], "stop_rule": d.get("stop_rule"),
              "review_date": d.get("review_date"), "source": "scorecard.md"}

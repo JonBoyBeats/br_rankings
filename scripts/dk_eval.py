@@ -408,6 +408,14 @@ def placed(points, field_desc):
     return lo + 1
 
 
+def split_prize(points, field_desc, pay):
+    """DraftKings' prize for an entry: entries tied on points split the places they cover (2026-12-04, the operator;
+    before, a tied entry was paid its rank's full place). field_desc: every entry's points, high to low."""
+    first = placed(points, field_desc)
+    k = sum(1 for p in field_desc[first - 1:] if p == points) or 1
+    return sum(pay.get(i, 0) for i in range(first, first + k)) / k
+
+
 def pay_table(payouts):
     t = {}
     for a, b, v in payouts or []:
@@ -462,6 +470,7 @@ def nightly(a):
             print("  %s: no graded DraftKings slate lists contest %s yet" % (os.path.basename(path), cid))
             continue
         contest = next(c for c in slate["contests"] if str(c["id"]) == cid)
+        contest = contest_info(slate, cid) or contest      # a lobby without payouts: contests_supplement.json (2026-12-04)
         pay, fee, n = pay_table(contest.get("payouts")), contest.get("entry_fee") or 0, len(entries)
         paid = max(pay) if pay else 0
         field = sorted((e["points"] for e in entries), reverse=True)
@@ -537,7 +546,7 @@ def nightly(a):
                 grade("page_pick", [lineup(b["pool"][i]) for i in pp], b["pool"], "the bank's")
         mine = [e for e in entries if e["name"].lower().startswith(USER)]
         if mine:
-            grade("mine", [(e["rank"] <= top10, e["rank"] <= paid, pay.get(e["rank"], 0), e["points"]) for e in mine],
+            grade("mine", [(e["rank"] <= top10, e["rank"] <= paid, split_prize(e["points"], field, pay), e["points"]) for e in mine],
                   mine_pool, "the bank's" if banks else "the build's" if builds else "none's",
                   {"rules": (" ".join(used) if saved else "not saved") + protected})
         # each team against the real field: its actual share of the points against its real ownership share, and how

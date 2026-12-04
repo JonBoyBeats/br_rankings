@@ -34,9 +34,25 @@ check("money series cumulative", abs(doc["money"]["series"][-1]["net_cum"] - doc
 for g in ("by_type", "by_fee", "by_week"):
     check("money %s GROUP labels" % g, all("label" in x and "net" in x for x in doc["money"][g]))
 check("by_week labelled by Monday", all(__import__("datetime").date.fromisoformat(x["label"]).weekday() == 0 for x in doc["money"]["by_week"]))
-check("by_type labelled by class (Mains / Flagship / Other)", {x["label"] for x in doc["money"]["by_type"]} <= {"Mains", "Flagship", "Other"})
-check("by_type Other (qualifiers) noted PAUSED", any(x["label"] == "Other" and "PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"]) or
-      not any(x["label"] == "Other" for x in doc["money"]["by_type"]))
+check("by_type labelled by class", {x["label"] for x in doc["money"]["by_type"]} <= {"Mains", "Flagship", "Qualifiers / satellites", "Small field"})
+for lab in ("Qualifiers / satellites", "Small field"):
+    check("by_type %s noted PAUSED" % lab, all("PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"] if x["label"] == lab))
+check("klass: a qualifier / satellite by name, any other under-100 contest a small field",
+      R.klass({"type": "qualifier", "contest": "CBB $30 King of the Bracket Qualifier Satellite"}) == "qualifier"
+      and R.klass({"type": "qualifier", "contest": "CBB $200 Big Five"}) == "small" and R.klass({"type": "main", "contest": "CBB $1K And-One"}) == "main")
+# ties split as DraftKings pays (2026-12-04): two entries tied for 1st share 1st + 2nd
+check("split_prize: a tie splits the places it covers", E.split_prize(100, [100, 100, 90], {1: 10, 2: 6, 3: 2}) == 8 and E.split_prize(90, [100, 100, 90], {1: 10, 2: 6, 3: 2}) == 2)
+# the operator's review schedule (2026-12-04): dated reviews carry their date; the counted ones are listed with their count
+allarms = doc["tracker"]["arms"] + doc["decisions"]
+for k in ("tiers", "f9_rerun"):
+    check("dated review listed: " + k, any(a["id"] == k and a.get("review_date") == "2026-12-16" for a in allarms))
+cardd = {c["id"]: (c.get("decision") or {}).get("date") for s_ in doc["cards"]["sections"] for c in s_["tests"]}
+check("dated reviews on their cards: blend 12-05, field-pd 12-09, mixture 12-10",
+      (cardd.get("blend"), cardd.get("field-pd"), cardd.get("field-mixture")) == ("2026-12-05", "2026-12-09", "2026-12-10"), cardd)
+for k in ("main_best", "keep2000", "f6", "f8"):
+    check("counted review listed: " + k, any(a["id"] == k and a.get("of") == 10 for a in allarms), [a["id"] for a in allarms])
+fm = [a for a in allarms if a["id"] == "fill_main"]
+check("fill_main retired to the shadow of best first", fm and fm[0]["status"] == "SHADOW" and fm[0]["title"].startswith("Previous: mains top-half random"), fm)
 # the tidy-up (2026-12-04): season P&L, then by class, then nightly; every total adds up to the season's
 check("layout: season, classes, nightly first", (doc.get("layout") or [])[:3] == ["season", "classes", "nightly"], doc.get("layout"))
 C, N, T = doc["money"]["classes"], doc["money"]["nights"], doc["money"]["totals"]
@@ -100,7 +116,7 @@ def row(date, typ, fee, size, lineups, cid, won=0.0):
             "lineups": lineups, "fees": fee * lineups, "won": won, "field_cash": None}
 mine = [row("2026-12-01", "flagship", 20, 300, 6, "1", 50), row("2026-12-01", "main", 1, 1500, 20, "2", 30),
         row("2026-12-02", "main", 0.25, 900, 20, "3"), row("2026-12-02", "flagship", 20, 300, 3, "4"),
-        row("2026-12-03", "main", 1, 1200, 20, "5"), row("2026-12-03", "qualifier", 10, 50, 1, "6"),
+        row("2026-12-03", "main", 1, 1200, 20, "5"), dict(row("2026-12-03", "qualifier", 10, 50, 1, "6"), contest="CBB Qualifier"),
         row("2026-12-04", "flagship", 20, 300, 5, "7")]
 cs = {"cuts": {"type": {"flagship": {"lr_roi": 21.0, "lr80": [-17.7, 63.9], "nights": 16}}}}
 sel = R.selection(mine, {"1": [0.6, 0.4], "4": [0.5], "2": [0.4], "5": [0.5]}, cs)
@@ -117,14 +133,17 @@ pd = {n["date"]: n for n in R.selection(pj, {}, cs)["nights"]}
 check("selection: 10 Pull Up Jumper + 4 other flagship entries pass", pd["2026-12-05"]["flags"] == [] and pd["2026-12-05"]["puj_entries"] == 10, pd["2026-12-05"])
 check("selection: 13 Pull Up Jumper entries flagged on their own", pd["2026-12-06"]["flags"] == ["Pull Up Jumper sized up (13 entries)"], pd["2026-12-06"]["flags"])
 n2 = nd["2026-12-02"]
-check("selection: fees by type and shares", n2["fees_by_type"] == {"main": 5.0, "flagship": 60.0, "qualifier": 0.0}
+check("selection: fees by type and shares", n2["fees_by_type"] == {"main": 5.0, "flagship": 60.0, "qualifier": 0.0, "small": 0.0}
       and n2["share_main"] == round(5 / 65, 3) and n2["share_1000"] == 0 and n2["share_20"] == round(5 / 65, 3) and n2["share_low_fee"] == 0, n2)
 check("selection: $0.26-$1 and 1,000+ shares", nd["2026-12-03"]["share_low_fee"] == round(20 / 30, 3) and nd["2026-12-03"]["share_1000"] == round(20 / 30, 3))
 f = sel["flagship"]
 check("selection: flagship nights, realized ROI and the study's luck-removed ROI",
       f["nights"] == 3 and f["fees"] == 280 and f["roi"] == round((50 - 280) / 280, 4) and f["luck_removed"]["roi"] == 21.0, f)
 check("selection: finish pct flagship vs mains", f["flagship"] == {"finish_pct": 0.5, "entries": 3} and f["mains"] == {"finish_pct": 0.45, "entries": 2}, f)
-check("selection: the qualifier pause counts contests since 2026-12-01", sel["qualifier"] == {"paused_from": "2026-12-01", "contests_since": 1, "fees_since": 10.0})
+check("selection: the qualifier pause counts contests since 2026-12-01", sel["qualifier"] == {"paused_from": "2026-12-01", "contests_since": 1, "fees_since": 10.0,
+      "small_since": 0, "small_fees_since": 0})
+sm = R.selection([row("2026-12-03", "flagship", 20, 300, 3, "11"), dict(row("2026-12-03", "qualifier", 5, 47, 3, "12"), contest="CBB $200 Big Five")], {}, cs)
+check("selection: a small field reads 'small field entered (paused)'", sm["nights"][0]["flags"] == ["small field entered (paused)"], sm["nights"][0]["flags"])
 md = R.selection_lines(sel)
 check("selection md: heading, REVIEW count, a row per night", md[0].startswith("## Contest selection vs the rules") and "REVIEW at 30 flagship nights (now 3)" in md[2]
       and sum(1 for x in md if x.startswith("| 2026-12-")) == 4)

@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-04T19:31:09+00:00",
+  "generated": "2026-12-04T22:18:44+00:00",
   "through": "2026-12-03",
   "nights": 18,
   "note": "18 nights (26 slates), 2026-11-16 to 2026-12-03. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -16,14 +16,24 @@
   "tracker",
   "research"
  ],
- "decisions": [],
+ "decisions": [
+  {
+   "id": "blend_review",
+   "title": "Source blend: the 7-slate review",
+   "status": "AWAITING OPERATOR",
+   "chip": "DUE 2026-12-05",
+   "read": "see its card: Source blend: the 7-slate review",
+   "review_date": "2026-12-05",
+   "source": "the operator's review schedule (2026-12-04)"
+  }
+ ],
  "money": {
   "totals": {
    "entries": 1164,
    "fees": 1839.15,
-   "won": 1610.85,
-   "net": -228.3,
-   "roi": -0.1241
+   "won": 1604.5,
+   "net": -234.65,
+   "roi": -0.1276
   },
   "series": [
    {
@@ -47,92 +57,92 @@
    {
     "date": "2026-11-19",
     "fees": 108.0,
-    "won": 45.1,
-    "net_cum": -4.0
+    "won": 44.85,
+    "net_cum": -4.25
    },
    {
     "date": "2026-11-20",
     "fees": 135.2,
-    "won": 186.0,
-    "net_cum": 46.8
+    "won": 184.9,
+    "net_cum": 45.45
    },
    {
     "date": "2026-11-21",
     "fees": 41.35,
     "won": 2.9,
-    "net_cum": 8.35
+    "net_cum": 7.0
    },
    {
     "date": "2026-11-22",
     "fees": 44.35,
     "won": 2.5,
-    "net_cum": -33.5
+    "net_cum": -34.85
    },
    {
     "date": "2026-11-23",
     "fees": 127.75,
     "won": 2.0,
-    "net_cum": -159.25
+    "net_cum": -160.6
    },
    {
     "date": "2026-11-24",
     "fees": 190.0,
-    "won": 402.25,
-    "net_cum": 53.0
+    "won": 402.0,
+    "net_cum": 51.4
    },
    {
     "date": "2026-11-25",
     "fees": 194.0,
     "won": 265.85,
-    "net_cum": 124.85
+    "net_cum": 123.25
    },
    {
     "date": "2026-11-26",
     "fees": 160.0,
     "won": 20.0,
-    "net_cum": -15.15
+    "net_cum": -16.75
    },
    {
     "date": "2026-11-27",
     "fees": 160.0,
     "won": 0.0,
-    "net_cum": -175.15
+    "net_cum": -176.75
    },
    {
     "date": "2026-11-28",
     "fees": 46.7,
-    "won": 24.85,
-    "net_cum": -197.0
+    "won": 23.13,
+    "net_cum": -200.32
    },
    {
     "date": "2026-11-29",
     "fees": 42.2,
     "won": 12.35,
-    "net_cum": -226.85
+    "net_cum": -230.17
    },
    {
     "date": "2026-11-30",
     "fees": 88.45,
-    "won": 23.8,
-    "net_cum": -291.5
+    "won": 22.72,
+    "net_cum": -295.9
    },
    {
     "date": "2026-12-01",
     "fees": 38.75,
     "won": 231.7,
-    "net_cum": -98.55
+    "net_cum": -102.95
    },
    {
     "date": "2026-12-02",
     "fees": 200.0,
-    "won": 205.45,
-    "net_cum": -93.1
+    "won": 203.5,
+    "net_cum": -99.45
    },
    {
     "date": "2026-12-03",
     "fees": 181.7,
     "won": 46.5,
-    "net_cum": -228.3
+    "net_cum": -234.65
    }
   ],
   "by_type": [
@@ -140,25 +150,34 @@
     "label": "Mains",
     "entries": 1063,
     "fees": 481.15,
-    "won": 869.85,
-    "net": 388.7,
-    "roi": 0.8079
+    "won": 880.17,
+    "net": 399.02,
+    "roi": 0.8293
    },
    {
     "label": "Flagship",
     "entries": 78,
     "fees": 1030.0,
-    "won": 297.0,
-    "net": -733.0,
-    "roi": -0.7117
+    "won": 280.33,
+    "net": -749.67,
+    "roi": -0.7278
    },
    {
-    "label": "Other",
-    "entries": 23,
-    "fees": 328.0,
+    "label": "Qualifiers / satellites",
+    "entries": 16,
+    "fees": 267.0,
     "won": 444.0,
-    "net": 116.0,
-    "roi": 0.3537,
+    "net": 177.0,
+    "roi": 0.6629,
+    "note": "PAUSED from 2026-12-01"
+   },
+   {
+    "label": "Small field",
+    "entries": 7,
+    "fees": 61.0,
+    "won": 0.0,
+    "net": -61.0,
+    "roi": -1.0,
     "note": "PAUSED from 2026-12-01"
    }
   ],
@@ -167,17 +186,17 @@
     "label": "$0.25 or less",
     "entries": 705,
     "fees": 123.15,
-    "won": 130.35,
-    "net": 7.2,
-    "roi": 0.0585
+    "won": 127.86,
+    "net": 4.71,
+    "roi": 0.0382
    },
    {
     "label": "$0.26-$1",
     "entries": 360,
     "fees": 360.0,
-    "won": 739.5,
-    "net": 379.5,
-    "roi": 1.0542
+    "won": 752.31,
+    "net": 392.31,
+    "roi": 1.0897
    },
    {
     "label": "$1.01-$5",
@@ -191,9 +210,9 @@
     "label": "$5.01-$20",
     "entries": 77,
     "fees": 1220.0,
-    "won": 704.0,
-    "net": -516.0,
-    "roi": -0.423
+    "won": 687.33,
+    "net": -532.67,
+    "roi": -0.4366
    },
    {
     "label": "over $20",
@@ -209,27 +228,27 @@
     "label": "2026-11-16",
     "entries": 394,
     "fees": 409.6,
-    "won": 376.1,
-    "net": -33.5,
-    "roi": -0.0818,
+    "won": 374.75,
+    "net": -34.85,
+    "roi": -0.0851,
     "n_nights": 9
    },
    {
     "label": "2026-11-23",
     "entries": 473,
     "fees": 920.65,
-    "won": 727.3,
-    "net": -193.35,
-    "roi": -0.21,
+    "won": 725.33,
+    "net": -195.32,
+    "roi": -0.2122,
     "n_nights": 11
    },
    {
     "label": "2026-11-30",
     "entries": 297,
     "fees": 508.9,
-    "won": 507.45,
-    "net": -1.45,
-    "roi": -0.0028,
+    "won": 504.42,
+    "net": -4.48,
+    "roi": -0.0088,
     "n_nights": 4
    }
   ],
@@ -240,9 +259,9 @@
     "contests": 72,
     "entries": 1063,
     "fees": 481.15,
-    "won": 869.85,
-    "net": 388.7,
-    "roi": 0.8079,
+    "won": 880.17,
+    "net": 399.02,
+    "roi": 0.8293,
     "top1": 0.0235,
     "top10": 0.1261,
     "cash": 0.2841,
@@ -256,9 +275,9 @@
     "contests": 29,
     "entries": 78,
     "fees": 1030.0,
-    "won": 297.0,
-    "net": -733.0,
-    "roi": -0.7117,
+    "won": 280.33,
+    "net": -749.67,
+    "roi": -0.7278,
     "top1": 0.0,
     "top10": 0.0769,
     "cash": 0.1667,
@@ -267,20 +286,37 @@
     "exp_cash": 0.2123
    },
    {
-    "label": "Other",
-    "what": "qualifiers, satellites and any other contest under 100 entries (dk_contest_type); paused from 2026-12-01",
-    "contests": 20,
-    "entries": 23,
-    "fees": 328.0,
+    "label": "Qualifiers / satellites",
+    "what": "contests named qualifier or satellite; paused from 2026-12-01",
+    "contests": 15,
+    "entries": 16,
+    "fees": 267.0,
     "won": 444.0,
-    "net": 116.0,
-    "roi": 0.3537,
-    "top1": 0.087,
-    "top10": 0.087,
-    "cash": 0.087,
-    "exp_top1": 0.0807,
-    "exp_top10": 0.1217,
-    "exp_cash": 0.0503,
+    "net": 177.0,
+    "roi": 0.6629,
+    "top1": 0.125,
+    "top10": 0.125,
+    "cash": 0.125,
+    "exp_top1": 0.1063,
+    "exp_top10": 0.1278,
+    "exp_cash": 0.0723,
+    "note": "PAUSED from 2026-12-01"
+   },
+   {
+    "label": "Small field",
+    "what": "any other contest under 100 entries (Big Five, High Five, Buzzer Beater, Full Court Press); paused from 2026-12-01",
+    "contests": 5,
+    "entries": 7,
+    "fees": 61.0,
+    "won": 0.0,
+    "net": -61.0,
+    "roi": -1.0,
+    "top1": 0.0,
+    "top10": 0.0,
+    "cash": 0.0,
+    "exp_top1": 0.0222,
+    "exp_top10": 0.1077,
+    "exp_cash": 0.0,
     "note": "PAUSED from 2026-12-01"
    }
   ],
@@ -332,9 +368,9 @@
     "contests": 9,
     "entries": 94,
     "fees": 108.0,
-    "won": 45.1,
-    "net": -62.9,
-    "net_cum": -4.0,
+    "won": 44.85,
+    "net": -63.15,
+    "net_cum": -4.25,
     "top1": 0.0,
     "top10": 0.0745,
     "cash": 0.2979,
@@ -346,9 +382,9 @@
     "contests": 10,
     "entries": 120,
     "fees": 135.2,
-    "won": 186.0,
-    "net": 50.8,
-    "net_cum": 46.8,
+    "won": 184.9,
+    "net": 49.7,
+    "net_cum": 45.45,
     "top1": 0.0333,
     "top10": 0.2417,
     "cash": 0.425,
@@ -362,7 +398,7 @@
     "fees": 41.35,
     "won": 2.9,
     "net": -38.45,
-    "net_cum": 8.35,
+    "net_cum": 7.0,
     "top1": 0.0,
     "top10": 0.3333,
     "cash": 0.3333,
@@ -376,7 +412,7 @@
     "fees": 44.35,
     "won": 2.5,
     "net": -41.85,
-    "net_cum": -33.5,
+    "net_cum": -34.85,
     "top1": 0.0,
     "top10": 0.0,
     "cash": 0.2857,
@@ -390,7 +426,7 @@
     "fees": 127.75,
     "won": 2.0,
     "net": -125.75,
-    "net_cum": -159.25,
+    "net_cum": -160.6,
     "top1": 0.0,
     "top10": 0.0241,
     "cash": 0.0361,
@@ -402,9 +438,9 @@
     "contests": 13,
     "entries": 133,
     "fees": 190.0,
-    "won": 402.25,
-    "net": 212.25,
-    "net_cum": 53.0,
+    "won": 402.0,
+    "net": 212.0,
+    "net_cum": 51.4,
     "top1": 0.0451,
     "top10": 0.2406,
     "cash": 0.4586,
@@ -418,7 +454,7 @@
     "fees": 194.0,
     "won": 265.85,
     "net": 71.85,
-    "net_cum": 124.85,
+    "net_cum": 123.25,
     "top1": 0.0077,
     "top10": 0.0692,
     "cash": 0.1615,
@@ -432,7 +468,7 @@
     "fees": 160.0,
     "won": 20.0,
     "net": -140.0,
-    "net_cum": -15.15,
+    "net_cum": -16.75,
     "top1": 0.0,
     "top10": 0.0,
     "cash": 0.1,
@@ -446,7 +482,7 @@
     "fees": 160.0,
     "won": 0.0,
     "net": -160.0,
-    "net_cum": -175.15,
+    "net_cum": -176.75,
     "top1": 0.0,
     "top10": 0.0,
     "cash": 0.0,
@@ -458,9 +494,9 @@
     "contests": 4,
     "entries": 58,
     "fees": 46.7,
-    "won": 24.85,
-    "net": -21.85,
-    "net_cum": -197.0,
+    "won": 23.13,
+    "net": -23.57,
+    "net_cum": -200.32,
     "top1": 0.0345,
     "top10": 0.1207,
     "cash": 0.3276,
@@ -474,7 +510,7 @@
     "fees": 42.2,
     "won": 12.35,
     "net": -29.85,
-    "net_cum": -226.85,
+    "net_cum": -230.17,
     "top1": 0.0204,
     "top10": 0.1633,
     "cash": 0.2857,
@@ -486,9 +522,9 @@
     "contests": 7,
     "entries": 73,
     "fees": 88.45,
-    "won": 23.8,
-    "net": -64.65,
-    "net_cum": -291.5,
+    "won": 22.72,
+    "net": -65.73,
+    "net_cum": -295.9,
     "top1": 0.0,
     "top10": 0.0685,
     "cash": 0.3014,
@@ -502,7 +538,7 @@
     "fees": 38.75,
     "won": 231.7,
     "net": 192.95,
-    "net_cum": -98.55,
+    "net_cum": -102.95,
     "top1": 0.0649,
     "top10": 0.1558,
     "cash": 0.3506,
@@ -514,9 +550,9 @@
     "contests": 7,
     "entries": 77,
     "fees": 200.0,
-    "won": 205.45,
-    "net": 5.45,
-    "net_cum": -93.1,
+    "won": 203.5,
+    "net": 3.5,
+    "net_cum": -99.45,
     "top1": 0.0649,
     "top10": 0.2208,
     "cash": 0.4026,
@@ -530,12 +566,12 @@
     "fees": 181.7,
     "won": 46.5,
     "net": -135.2,
-    "net_cum": -228.3,
+    "net_cum": -234.65,
     "top1": 0.0143,
     "top10": 0.1,
     "cash": 0.2143,
     "exp_cash": 0.2219,
-    "check": "qualifier entered (paused)"
+    "check": "small field entered (paused)"
    }
   ],
   "by_entries": [
@@ -551,17 +587,17 @@
     "label": "2-19 entries",
     "entries": 326,
     "fees": 1050.45,
-    "won": 453.4,
-    "net": -597.05,
-    "roi": -0.5684
+    "won": 451.1,
+    "net": -599.35,
+    "roi": -0.5706
    },
    {
     "label": "20+ entries",
     "entries": 800,
     "fees": 359.0,
-    "won": 659.55,
-    "net": 300.55,
-    "roi": 0.8372
+    "won": 655.5,
+    "net": 296.5,
+    "roi": 0.8259
    }
   ],
   "hand": {
@@ -581,7 +617,8 @@
      "fees_by_type": {
       "main": 12.0,
       "flagship": 15.0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 1,
      "puj_entries": 1,
@@ -598,7 +635,8 @@
      "fees_by_type": {
       "main": 18.7,
       "flagship": 0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 0,
      "puj_entries": 0,
@@ -615,7 +653,8 @@
      "fees_by_type": {
       "main": 20.0,
       "flagship": 15.0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 1,
      "puj_entries": 1,
@@ -632,7 +671,8 @@
      "fees_by_type": {
       "main": 48.0,
       "flagship": 60.0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 4,
      "puj_entries": 4,
@@ -649,7 +689,8 @@
      "fees_by_type": {
       "main": 55.2,
       "flagship": 80.0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 6,
      "puj_entries": 5,
@@ -666,7 +707,8 @@
      "fees_by_type": {
       "main": 1.35,
       "flagship": 15.0,
-      "qualifier": 25.0
+      "qualifier": 20.0,
+      "small": 5.0
      },
      "flagship_entries": 1,
      "puj_entries": 1,
@@ -683,7 +725,8 @@
      "fees_by_type": {
       "main": 1.35,
       "flagship": 15.0,
-      "qualifier": 28.0
+      "qualifier": 20.0,
+      "small": 8.0
      },
      "flagship_entries": 1,
      "puj_entries": 1,
@@ -700,7 +743,8 @@
      "fees_by_type": {
       "main": 35.75,
       "flagship": 65.0,
-      "qualifier": 27.0
+      "qualifier": 27.0,
+      "small": 0
      },
      "flagship_entries": 5,
      "puj_entries": 4,
@@ -717,7 +761,8 @@
      "fees_by_type": {
       "main": 55.0,
       "flagship": 115.0,
-      "qualifier": 20.0
+      "qualifier": 20.0,
+      "small": 0
      },
      "flagship_entries": 11,
      "puj_entries": 6,
@@ -734,7 +779,8 @@
      "fees_by_type": {
       "main": 54.0,
       "flagship": 100.0,
-      "qualifier": 40.0
+      "qualifier": 40.0,
+      "small": 0
      },
      "flagship_entries": 8,
      "puj_entries": 6,
@@ -751,7 +797,8 @@
      "fees_by_type": {
       "main": 0,
       "flagship": 120.0,
-      "qualifier": 40.0
+      "qualifier": 40.0,
+      "small": 0
      },
      "flagship_entries": 8,
      "puj_entries": 8,
@@ -768,7 +815,8 @@
      "fees_by_type": {
       "main": 0,
       "flagship": 120.0,
-      "qualifier": 40.0
+      "qualifier": 40.0,
+      "small": 0
      },
      "flagship_entries": 8,
      "puj_entries": 8,
@@ -785,7 +833,8 @@
      "fees_by_type": {
       "main": 26.7,
       "flagship": 0,
-      "qualifier": 20.0
+      "qualifier": 20.0,
+      "small": 0
      },
      "flagship_entries": 0,
      "puj_entries": 0,
@@ -802,7 +851,8 @@
      "fees_by_type": {
       "main": 22.2,
       "flagship": 0,
-      "qualifier": 20.0
+      "qualifier": 20.0,
+      "small": 0
      },
      "flagship_entries": 0,
      "puj_entries": 0,
@@ -819,7 +869,8 @@
      "fees_by_type": {
       "main": 35.45,
       "flagship": 0,
-      "qualifier": 53.0
+      "qualifier": 20.0,
+      "small": 33.0
      },
      "flagship_entries": 0,
      "puj_entries": 0,
@@ -836,7 +887,8 @@
      "fees_by_type": {
       "main": 38.75,
       "flagship": 0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 0,
      "puj_entries": 0,
@@ -853,7 +905,8 @@
      "fees_by_type": {
       "main": 30.0,
       "flagship": 170.0,
-      "qualifier": 0
+      "qualifier": 0,
+      "small": 0
      },
      "flagship_entries": 14,
      "puj_entries": 10,
@@ -870,7 +923,8 @@
      "fees_by_type": {
       "main": 26.7,
       "flagship": 140.0,
-      "qualifier": 15.0
+      "qualifier": 0,
+      "small": 15.0
      },
      "flagship_entries": 10,
      "puj_entries": 9,
@@ -880,7 +934,7 @@
      "share_low_fee": 0.11,
      "checked": true,
      "flags": [
-      "qualifier entered (paused)"
+      "small field entered (paused)"
      ]
     }
    ],
@@ -888,9 +942,9 @@
     "contests": 29,
     "entries": 78,
     "fees": 1030.0,
-    "won": 297.0,
-    "net": -733.0,
-    "roi": -0.7117,
+    "won": 280.33,
+    "net": -749.67,
+    "roi": -0.7278,
     "nights": 19,
     "review_at": 30,
     "luck_removed": {
@@ -913,8 +967,10 @@
    },
    "qualifier": {
     "paused_from": "2026-12-01",
-    "contests_since": 1,
-    "fees_since": 15.0
+    "contests_since": 0,
+    "fees_since": 0,
+    "small_since": 1,
+    "small_fees_since": 15.0
    }
   }
  },
@@ -1263,18 +1319,6 @@
     "source": "scorecard.md"
    },
    {
-    "id": "fill_main",
-    "title": "Fill: mains top-half random (PROVISIONAL)",
-    "status": "FORWARD TEST",
-    "chip": "settling 4 of 10",
-    "nights": 4,
-    "of": 10,
-    "read": "graded main slates",
-    "stop_rule": "mains alone revert if behind on $",
-    "review_date": null,
-    "source": "scorecard.md"
-   },
-   {
     "id": "autopilot",
     "title": "Autopilot step yield",
     "status": "FORWARD TEST",
@@ -1287,11 +1331,71 @@
     "source": "scorecard.md"
    },
    {
+    "id": "main_best",
+    "title": "Mains best first vs top-half random",
+    "status": "FORWARD TEST",
+    "chip": "settling 0 of 10",
+    "nights": 0,
+    "of": 10,
+    "read": "graded nights toward the review",
+    "stop_rule": "back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative beyond 2 SE",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "keep2000",
+    "title": "Keep 2,000 vs the keep-1,000 shadow",
+    "status": "FORWARD TEST",
+    "chip": "settling 0 of 10",
+    "nights": 0,
+    "of": 10,
+    "read": "graded nights toward the review",
+    "stop_rule": "back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "f6",
+    "title": "F6: flagship P+D refit vs its previous constants",
+    "status": "FORWARD TEST",
+    "chip": "settling 0 of 10",
+    "nights": 0,
+    "of": 10,
+    "read": "graded nights toward the review",
+    "stop_rule": "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "f8",
+    "title": "F8: teammate zero-sum in the sim vs PREVIOUS",
+    "status": "FORWARD TEST",
+    "chip": "settling 0 of 10",
+    "nights": 0,
+    "of": 10,
+    "read": "graded nights toward the review",
+    "stop_rule": "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
+    "id": "fill_main",
+    "title": "Previous: mains top-half random, nightly shadow of best-first",
+    "status": "SHADOW",
+    "chip": "nightly shadow",
+    "nights": null,
+    "of": null,
+    "read": "re-run on every build (fill_shadow_rand) and graded in 'Mains best first vs top-half random'",
+    "stop_rule": "graded against best first: back to top-half random if it is ahead on dollars on 7+ of 10 nights",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
     "id": "qualifier_pause",
     "title": "Qualifiers (contest-selection rule 1)",
     "status": "PARKED",
     "chip": "PAUSED (operator, 2026-12-02)",
-    "nights": 1,
+    "nights": 0,
     "of": null,
     "read": "qualifier contests entered since 2026-12-01",
     "stop_rule": null,
@@ -1371,9 +1475,27 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: -19.02 ± 39.33 (7) (+19%)",
+    "read": "last 7: -19.70 ± 39.33 (7) (+19%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+   },
+   {
+    "id": "tiers",
+    "title": "Tiers re-check (20 nights)",
+    "status": "FORWARD TEST",
+    "chip": "review 2026-12-16",
+    "read": "scheduled review",
+    "review_date": "2026-12-16",
+    "source": "the operator's review schedule (2026-12-04)"
+   },
+   {
+    "id": "f9_rerun",
+    "title": "F9 rerun: salary-tier term in VA ownership (10 more nights a class)",
+    "status": "FORWARD TEST",
+    "chip": "review 2026-12-16",
+    "read": "scheduled review",
+    "review_date": "2026-12-16",
+    "source": "the operator's review schedule (2026-12-04)"
    }
   ],
   "shadows": []
@@ -1789,7 +1911,23 @@
   },
   {
    "title": "Fill by contest type (proposal 1, from 2026-11-28)",
-   "note": "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS. - flagship (PROVEN): -1138.00 (1), ahead 0 - main (PROVISIONAL): -22.61 ± 21.12 (4), ahead 0; review on dollars at 10 graded main slates (now 4) - qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0; PAUSED (operator, 2026-12-01): small-field contests not played - Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15): - 2026-11-28_157555: main -0.85 $ · caps 60/2/30 (off default: minUnique, maxCore) - 2026-11-29_157384: main -0.50 $ · caps 60/2/40 (off default: minUnique, maxCore) - 2026-11-30_157386: main -3.15 $ · caps 60/3/15 - 2026-12-02_157583: main -85.95 $ · caps 60/3/15 - 11-27 gate (flagship tier on 7 slates since 11-24, must clear 2 × SE): passes (top-half random - entered +31.45 ± 12.91 $ per slate, ahead 7 of 7, 2xSE 25.81; 12 flagship contests on 7 slates 11-24..11-27 (fr_p1_recut.out))"
+   "note": "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS. - flagship (PROVEN): -1154.67 (1), ahead 0 - main (PROVISIONAL): -23.63 ± 21.21 (4), ahead 0; review on dollars at 10 graded main slates (now 4) - qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0; PAUSED (operator, 2026-12-01): small-field contests not played - Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15): - 2026-11-28_157555: main -2.57 $ · caps 60/2/30 (off default: minUnique, maxCore) - 2026-11-29_157384: main -0.50 $ · caps 60/2/40 (off default: minUnique, maxCore) - 2026-11-30_157386: main -4.23 $ · caps 60/3/15 - 2026-12-02_157583: main -87.23 $ · caps 60/3/15 - 11-27 gate (flagship tier on 7 slates since 11-24, must clear 2 × SE): passes (top-half random - entered +31.45 ± 12.91 $ per slate, ahead 7 of 7, 2xSE 25.81; 12 flagship contests on 7 slates 11-24..11-27 (fr_p1_recut.out))"
+  },
+  {
+   "title": "Mains review, four arms (nights from 2026-11-28; amendments 2 and 5, 2026-12-03/04)",
+   "note": "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate. - Nights with all four arms: 5 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585) - entered − fill_prev_off: $ -16.26 ± 16.85 (5), ahead 1; top-100 -4.54 ± 4.43 (5), ahead 1; finish pct -3.72 ± 4.22 (5), ahead 2 - entered − fill_shadow_bf: $ -1.05 ± 5.26 (5), ahead 2; top-100 -8.29 ± 4.82 (5), ahead 1; finish pct -3.22 ± 2.46 (5), ahead 1 - entered − fill_shadow_capsoff: $ +0.04 ± 4.20 (5), ahead 3; top-100 -0.61 ± 2.18 (5), ahead 3; finish pct -0.37 ± 1.10 (5), ahead 2"
+  },
+  {
+   "title": "Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)",
+   "note": "Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when all arms exist: fill_shadow_rand (top-half random, PREVIOUS), fill_prev_off (Max ROI) and fill_shadow_capsoff. Dollars (the arm scaled to the entered count) and top-100 rate, pts. Review at 10 nights: back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Nights: 0 of 10 - entered − fill_shadow_rand: $ n/a, ahead 0; top-100 n/a, ahead 0 - entered − fill_prev_off: $ n/a, ahead 0; top-100 n/a, ahead 0 - entered − fill_shadow_capsoff: $ n/a, ahead 0; top-100 n/a, ahead 0"
+  },
+  {
+   "title": "Cut rank: cash % vs the board-value shadow (from 2026-12-04; the operator, 2026-12-04)",
+   "note": "The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Slates: 0 of 10"
+  },
+  {
+   "title": "Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)",
+   "note": "The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Slates: 0 of 10"
   },
   {
    "title": "Field P+D flagship re-gate (from 2026-12-03)",
@@ -1810,6 +1948,10 @@
   {
    "title": "Bank (batch item 2, from 2026-11-28)",
    "note": "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests. - live bank − Draw-the-9 replay: +11.35 ± 4.04 (5), ahead 5; PROVISIONAL, review at 10 builds (now 6); fallback all plain (k 0) - no Draw-the-9 replay yet for: 2026-12-03_157585 (dk_eval.py bankprev, nightly)"
+  },
+  {
+   "title": "Write-up cap: capped vs kept (shadow, from 2026-12-03)",
+   "note": "The 8-20 projected-minute band at lock (not the deep bench, 3+ games), split by the write-up's pool rule: capped (it fires: in the pool at Max% 8 from 2026-12-03, PREVIOUS excluded) against kept (it doesn't). Our exposure (entered, else kept, else bank), the projected field ownership, the 25+ rate and the share of the real top-1% lineups holding a band player, over the slate's graded 100+ contests (dk_eval.py wucap, wucap_eval.csv). Re-read at 25 slates (now 14). - capped, 2026-12-02 157583: 27 players · exposure 0.0% · own 0.2% · 25+ 3.7% (1) · top-1% 0.05% (1 apps in 72 lineups) - kept, 2026-12-02 157583: 47 players · exposure 1.3% · own 2.3% · 25+ 12.8% (6) · top-1% 1.48% (50 apps in 72 lineups) - capped, 14 slates: 277 players · exposure 0.7% · own 0.5% · 25+ 6.9% (19) · top-1% 0.92% (80 apps in 484 lineups) - kept, 14 slates: 395 players · exposure 1.2% · own 2.4% · 25+ 7.8% (31) · top-1% 3.12% (439 apps in 484 lineups) - capped at or over kept on the 25+ rate: 7 of 14 slates; on the top-1% rate: 2 of 14"
   },
   {
    "title": "Autopilot step yield (shadow, from 2026-12-02)",
@@ -1893,12 +2035,13 @@
   },
   {
    "title": "Contest selection vs the rules (operator, 2026-12-02)",
-   "note": "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -71% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063). - Qualifiers: PAUSED from 2026-12-01; 1 entered since ($15.00). The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+   "note": "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -73% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063). - Qualifiers / satellites: PAUSED from 2026-12-01; 0 entered since ($0.00). Small field (any other contest under 100 entries): PAUSED from 2026-12-01; 1 entered since ($15.00). The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
    "columns": [
     "Night",
     "Main $",
     "Flagship $",
     "Qualifier $",
+    "Small field $",
     "Flagship entries",
     "Mains",
     "1,000+",
@@ -1912,6 +2055,7 @@
      "12.00",
      "15.00",
      "0.00",
+     "0.00",
      "1 (1)",
      "44%",
      "26%",
@@ -1922,6 +2066,7 @@
     [
      "2026-11-17",
      "18.70",
+     "0.00",
      "0.00",
      "0.00",
      "0 (0)",
@@ -1936,6 +2081,7 @@
      "20.00",
      "15.00",
      "0.00",
+     "0.00",
      "1 (1)",
      "57%",
      "34%",
@@ -1947,6 +2093,7 @@
      "2026-11-19",
      "48.00",
      "60.00",
+     "0.00",
      "0.00",
      "4 (4)",
      "44%",
@@ -1960,6 +2107,7 @@
      "55.20",
      "80.00",
      "0.00",
+     "0.00",
      "6 (5)",
      "41%",
      "16%",
@@ -1971,7 +2119,8 @@
      "2026-11-21",
      "1.35",
      "15.00",
-     "25.00",
+     "20.00",
+     "5.00",
      "1 (1)",
      "3%",
      "0%",
@@ -1983,7 +2132,8 @@
      "2026-11-22",
      "1.35",
      "15.00",
-     "28.00",
+     "20.00",
+     "8.00",
      "1 (1)",
      "3%",
      "0%",
@@ -1996,6 +2146,7 @@
      "35.75",
      "65.00",
      "27.00",
+     "0.00",
      "5 (4)",
      "28%",
      "17%",
@@ -2008,6 +2159,7 @@
      "55.00",
      "115.00",
      "20.00",
+     "0.00",
      "11 (6)",
      "29%",
      "23%",
@@ -2020,6 +2172,7 @@
      "54.00",
      "100.00",
      "40.00",
+     "0.00",
      "8 (6)",
      "28%",
      "23%",
@@ -2032,6 +2185,7 @@
      "0.00",
      "120.00",
      "40.00",
+     "0.00",
      "8 (8)",
      "0%",
      "0%",
@@ -2044,6 +2198,7 @@
      "0.00",
      "120.00",
      "40.00",
+     "0.00",
      "8 (8)",
      "0%",
      "0%",
@@ -2056,6 +2211,7 @@
      "26.70",
      "0.00",
      "20.00",
+     "0.00",
      "0 (0)",
      "57%",
      "0%",
@@ -2068,6 +2224,7 @@
      "22.20",
      "0.00",
      "20.00",
+     "0.00",
      "0 (0)",
      "53%",
      "0%",
@@ -2079,7 +2236,8 @@
      "2026-11-30",
      "35.45",
      "0.00",
-     "53.00",
+     "20.00",
+     "33.00",
      "0 (0)",
      "40%",
      "23%",
@@ -2090,6 +2248,7 @@
     [
      "2026-12-01",
      "38.75",
+     "0.00",
      "0.00",
      "0.00",
      "0 (0)",
@@ -2104,6 +2263,7 @@
      "30.00",
      "170.00",
      "0.00",
+     "0.00",
      "14 (10)",
      "15%",
      "11%",
@@ -2115,13 +2275,14 @@
      "2026-12-03",
      "26.70",
      "140.00",
+     "0.00",
      "15.00",
      "10 (9)",
      "15%",
      "11%",
      "14%",
      "11%",
-     "qualifier entered (paused)"
+     "small field entered (paused)"
     ]
    ]
   }
@@ -2614,7 +2775,7 @@
      {
       "window": "last 7",
       "cells": [
-       "-19.02 ± 39.33 (7) (+19%)",
+       "-19.70 ± 39.33 (7) (+19%)",
        "n/a",
        "n/a",
        "n/a",
@@ -2622,13 +2783,13 @@
       ],
       "fields": {
        "net": {
-        "mean": -19.021,
-        "se": 39.326,
+        "mean": -19.7,
+        "se": 39.331,
         "n": 7
        },
        "roi": {
-        "mean": 0.194,
-        "se": 0.807,
+        "mean": 0.185,
+        "se": 0.808,
         "n": 7
        }
       }
@@ -2636,7 +2797,7 @@
      {
       "window": "season 26",
       "cells": [
-       "-9.51 ± 21.16 (24) (+0%)",
+       "-9.78 ± 21.16 (24) (-0%)",
        "n/a",
        "n/a",
        "n/a",
@@ -2644,13 +2805,13 @@
       ],
       "fields": {
        "net": {
-        "mean": -9.513,
-        "se": 21.157,
+        "mean": -9.777,
+        "se": 21.156,
         "n": 24
        },
        "roi": {
-        "mean": 0.001,
-        "se": 0.323,
+        "mean": -0.003,
+        "se": 0.324,
         "n": 24
        }
       }
@@ -2864,18 +3025,82 @@
      "",
      "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS.",
      "",
-     "- flagship (PROVEN): -1138.00 (1), ahead 0",
-     "- main (PROVISIONAL): -22.61 ± 21.12 (4), ahead 0; review on dollars at 10 graded main slates (now 4)",
+     "- flagship (PROVEN): -1154.67 (1), ahead 0",
+     "- main (PROVISIONAL): -23.63 ± 21.21 (4), ahead 0; review on dollars at 10 graded main slates (now 4)",
      "- qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0; PAUSED (operator, 2026-12-01): small-field contests not played",
      "- Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15):",
-     "  - 2026-11-28_157555: main -0.85 $ · caps 60/2/30 (off default: minUnique, maxCore)",
+     "  - 2026-11-28_157555: main -2.57 $ · caps 60/2/30 (off default: minUnique, maxCore)",
      "  - 2026-11-29_157384: main -0.50 $ · caps 60/2/40 (off default: minUnique, maxCore)",
-     "  - 2026-11-30_157386: main -3.15 $ · caps 60/3/15",
-     "  - 2026-12-02_157583: main -85.95 $ · caps 60/3/15",
+     "  - 2026-11-30_157386: main -4.23 $ · caps 60/3/15",
+     "  - 2026-12-02_157583: main -87.23 $ · caps 60/3/15",
      "- 11-27 gate (flagship tier on 7 slates since 11-24, must clear 2 × SE): passes (top-half random - entered +31.45 ± 12.91 $ per slate, ahead 7 of 7, 2xSE 25.81; 12 flagship contests on 7 slates 11-24..11-27 (fr_p1_recut.out))",
      ""
     ],
     "headline": "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS.",
+    "research_detail": false
+   },
+   {
+    "area": "fill_shadow",
+    "title": "Mains review, four arms (nights from 2026-11-28; amendments 2 and 5, 2026-12-03/04)",
+    "level": 2,
+    "md": [
+     "## Mains review, four arms (nights from 2026-11-28; amendments 2 and 5, 2026-12-03/04)",
+     "",
+     "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate.",
+     "",
+     "- Nights with all four arms: 5 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585)",
+     "- entered − fill_prev_off: $ -16.26 ± 16.85 (5), ahead 1; top-100 -4.54 ± 4.43 (5), ahead 1; finish pct -3.72 ± 4.22 (5), ahead 2",
+     "- entered − fill_shadow_bf: $ -1.05 ± 5.26 (5), ahead 2; top-100 -8.29 ± 4.82 (5), ahead 1; finish pct -3.22 ± 2.46 (5), ahead 1",
+     "- entered − fill_shadow_capsoff: $ +0.04 ± 4.20 (5), ahead 3; top-100 -0.61 ± 2.18 (5), ahead 3; finish pct -0.37 ± 1.10 (5), ahead 2",
+     ""
+    ],
+    "headline": "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate.",
+    "research_detail": false
+   },
+   {
+    "area": "main_best",
+    "title": "Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)",
+    "level": 2,
+    "md": [
+     "## Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)",
+     "",
+     "Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when all arms exist: fill_shadow_rand (top-half random, PREVIOUS), fill_prev_off (Max ROI) and fill_shadow_capsoff. Dollars (the arm scaled to the entered count) and top-100 rate, pts. Review at 10 nights: back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+     "",
+     "- Nights: 0 of 10",
+     "- entered − fill_shadow_rand: $ n/a, ahead 0; top-100 n/a, ahead 0",
+     "- entered − fill_prev_off: $ n/a, ahead 0; top-100 n/a, ahead 0",
+     "- entered − fill_shadow_capsoff: $ n/a, ahead 0; top-100 n/a, ahead 0",
+     ""
+    ],
+    "headline": "Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when all arms exist: fill_shadow_rand (top-half random, PREVIOUS), fill_prev_off (Max ROI) and fill_shadow_capsoff. Dollars (the arm scaled to the entered count) and top-100 rate, pts. Review at 10 nights: back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+    "research_detail": false
+   },
+   {
+    "area": "cut",
+    "title": "Cut rank: cash % vs the board-value shadow (from 2026-12-04; the operator, 2026-12-04)",
+    "level": 2,
+    "md": [
+     "## Cut rank: cash % vs the board-value shadow (from 2026-12-04; the operator, 2026-12-04)",
+     "",
+     "The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+     "",
+     "- Slates: 0 of 10"
+    ],
+    "headline": "The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+    "research_detail": false
+   },
+   {
+    "area": "keep",
+    "title": "Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)",
+    "level": 2,
+    "md": [
+     "## Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)",
+     "",
+     "The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+     "",
+     "- Slates: 0 of 10"
+    ],
+    "headline": "The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
     "research_detail": false
    },
    {
@@ -2959,6 +3184,25 @@
     "research_detail": false
    },
    {
+    "area": "wucap",
+    "title": "Write-up cap: capped vs kept (shadow, from 2026-12-03)",
+    "level": 2,
+    "md": [
+     "## Write-up cap: capped vs kept (shadow, from 2026-12-03)",
+     "",
+     "The 8-20 projected-minute band at lock (not the deep bench, 3+ games), split by the write-up's pool rule: capped (it fires: in the pool at Max% 8 from 2026-12-03, PREVIOUS excluded) against kept (it doesn't). Our exposure (entered, else kept, else bank), the projected field ownership, the 25+ rate and the share of the real top-1% lineups holding a band player, over the slate's graded 100+ contests (dk_eval.py wucap, wucap_eval.csv). Re-read at 25 slates (now 14).",
+     "",
+     "- capped, 2026-12-02 157583: 27 players · exposure 0.0% · own 0.2% · 25+ 3.7% (1) · top-1% 0.05% (1 apps in 72 lineups)",
+     "- kept, 2026-12-02 157583: 47 players · exposure 1.3% · own 2.3% · 25+ 12.8% (6) · top-1% 1.48% (50 apps in 72 lineups)",
+     "- capped, 14 slates: 277 players · exposure 0.7% · own 0.5% · 25+ 6.9% (19) · top-1% 0.92% (80 apps in 484 lineups)",
+     "- kept, 14 slates: 395 players · exposure 1.2% · own 2.4% · 25+ 7.8% (31) · top-1% 3.12% (439 apps in 484 lineups)",
+     "- capped at or over kept on the 25+ rate: 7 of 14 slates; on the top-1% rate: 2 of 14",
+     ""
+    ],
+    "headline": "The 8-20 projected-minute band at lock (not the deep bench, 3+ games), split by the write-up's pool rule: capped (it fires: in the pool at Max% 8 from 2026-12-03, PREVIOUS excluded) against kept (it doesn't). Our exposure (entered, else kept, else bank), the projected field ownership, the 25+ rate and the share of the real top-1% lineups holding a band player, over the slate's graded 100+ contests (dk_eval.py wucap, wucap_eval.csv). Re-read at 25 slates (now 14).",
+    "research_detail": false
+   },
+   {
     "area": "autopilot",
     "title": "Autopilot step yield (shadow, from 2026-12-02)",
     "level": 2,
@@ -3037,33 +3281,33 @@
     "md": [
      "## Contest selection vs the rules (operator, 2026-12-02)",
      "",
-     "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -71% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).",
-     "- Qualifiers: PAUSED from 2026-12-01; 1 entered since ($15.00).",
+     "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -73% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).",
+     "- Qualifiers / satellites: PAUSED from 2026-12-01; 0 entered since ($0.00). Small field (any other contest under 100 entries): PAUSED from 2026-12-01; 1 entered since ($15.00).",
      "",
-     "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+     "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
      "",
-     "| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
-     "|---|---|---|---|---|---|---|---|---|---|",
-     "| 2026-11-16 | 12.00 | 15.00 | 0.00 | 1 (1) | 44% | 26% | 26% | 18% | before the rules |",
-     "| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0 (0) | 100% | 91% | 37% | 54% | before the rules |",
-     "| 2026-11-18 | 20.00 | 15.00 | 0.00 | 1 (1) | 57% | 34% | 20% | 37% | before the rules |",
-     "| 2026-11-19 | 48.00 | 60.00 | 0.00 | 4 (4) | 44% | 20% | 25% | 37% | before the rules |",
-     "| 2026-11-20 | 55.20 | 80.00 | 0.00 | 6 (5) | 41% | 16% | 35% | 32% | before the rules |",
-     "| 2026-11-21 | 1.35 | 15.00 | 25.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |",
-     "| 2026-11-22 | 1.35 | 15.00 | 28.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |",
-     "| 2026-11-23 | 35.75 | 65.00 | 27.00 | 5 (4) | 28% | 17% | 21% | 23% | before the rules |",
-     "| 2026-11-24 | 55.00 | 115.00 | 20.00 | 11 (6) | 29% | 23% | 28% | 22% | before the rules |",
-     "| 2026-11-25 | 54.00 | 100.00 | 40.00 | 8 (6) | 28% | 23% | 28% | 21% | before the rules |",
-     "| 2026-11-26 | 0.00 | 120.00 | 40.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |",
-     "| 2026-11-27 | 0.00 | 120.00 | 40.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |",
-     "| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0 (0) | 57% | 0% | 54% | 43% | before the rules |",
-     "| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0 (0) | 53% | 0% | 0% | 40% | before the rules |",
-     "| 2026-11-30 | 35.45 | 0.00 | 53.00 | 0 (0) | 40% | 23% | 28% | 30% | before the rules |",
-     "| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0 (0) | 100% | 57% | 70% | 77% | before the rules |",
-     "| 2026-12-02 | 30.00 | 170.00 | 0.00 | 14 (10) | 15% | 11% | 14% | 12% | ok |",
-     "| 2026-12-03 | 26.70 | 140.00 | 15.00 | 10 (9) | 15% | 11% | 14% | 11% | qualifier entered (paused) |"
+     "| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
+     "|---|---|---|---|---|---|---|---|---|---|---|",
+     "| 2026-11-16 | 12.00 | 15.00 | 0.00 | 0.00 | 1 (1) | 44% | 26% | 26% | 18% | before the rules |",
+     "| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 91% | 37% | 54% | before the rules |",
+     "| 2026-11-18 | 20.00 | 15.00 | 0.00 | 0.00 | 1 (1) | 57% | 34% | 20% | 37% | before the rules |",
+     "| 2026-11-19 | 48.00 | 60.00 | 0.00 | 0.00 | 4 (4) | 44% | 20% | 25% | 37% | before the rules |",
+     "| 2026-11-20 | 55.20 | 80.00 | 0.00 | 0.00 | 6 (5) | 41% | 16% | 35% | 32% | before the rules |",
+     "| 2026-11-21 | 1.35 | 15.00 | 20.00 | 5.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |",
+     "| 2026-11-22 | 1.35 | 15.00 | 20.00 | 8.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |",
+     "| 2026-11-23 | 35.75 | 65.00 | 27.00 | 0.00 | 5 (4) | 28% | 17% | 21% | 23% | before the rules |",
+     "| 2026-11-24 | 55.00 | 115.00 | 20.00 | 0.00 | 11 (6) | 29% | 23% | 28% | 22% | before the rules |",
+     "| 2026-11-25 | 54.00 | 100.00 | 40.00 | 0.00 | 8 (6) | 28% | 23% | 28% | 21% | before the rules |",
+     "| 2026-11-26 | 0.00 | 120.00 | 40.00 | 0.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |",
+     "| 2026-11-27 | 0.00 | 120.00 | 40.00 | 0.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |",
+     "| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0.00 | 0 (0) | 57% | 0% | 54% | 43% | before the rules |",
+     "| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0.00 | 0 (0) | 53% | 0% | 0% | 40% | before the rules |",
+     "| 2026-11-30 | 35.45 | 0.00 | 20.00 | 33.00 | 0 (0) | 40% | 23% | 28% | 30% | before the rules |",
+     "| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 57% | 70% | 77% | before the rules |",
+     "| 2026-12-02 | 30.00 | 170.00 | 0.00 | 0.00 | 14 (10) | 15% | 11% | 14% | 12% | ok |",
+     "| 2026-12-03 | 26.70 | 140.00 | 0.00 | 15.00 | 10 (9) | 15% | 11% | 14% | 11% | small field entered (paused) |"
     ],
-    "headline": "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -71% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).",
+    "headline": "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -73% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).",
     "research_detail": false
    }
   ],
@@ -4210,7 +4454,8 @@
       "backtest": null,
       "decision": {
        "at": 7,
-       "action": "Keep the blend if ahead on most counted slates; revert to ours if behind on most. The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired."
+       "action": "Keep the blend if ahead on most counted slates; revert to ours if behind on most. The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired.",
+       "date": "2026-12-05"
       },
       "mark_rule": "▲ ours − blend DK points MAE > 0 on the covered players (a counted slate: files loaded on the page).",
       "details": [
@@ -6213,7 +6458,8 @@
       },
       "decision": {
        "at": 5,
-       "action": "Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights."
+       "action": "Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights.",
+       "date": "2026-12-09"
       },
       "mark_rule": "▲ the flagship re-gate's slate: P+D closer to the real flagship field than PREVIOUS (vaReweight) on 2+ of duplicated share, top-10 share and own-sum (dk_eval.py vapd, vapd_eval.csv).",
       "details": [
@@ -6296,7 +6542,8 @@
       "backtest": null,
       "decision": {
        "at": 10,
-       "action": "At 10 source slates: adopt the arm ahead of live on quintile ρ by rule 5 (weighted vs equal reported, not gated); retire both if neither is ahead on most."
+       "action": "At 10 source slates: adopt the arm ahead of live on quintile ρ by rule 5 (weighted vs equal reported, not gated); retire both if neither is ahead on most.",
+       "date": "2026-12-10"
       },
       "mark_rule": "▲ mixed − live quintile ρ > 0 that source slate (equal arm).",
       "details": [

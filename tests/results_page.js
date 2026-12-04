@@ -54,7 +54,8 @@ async function render(b, page, js) {
   const rows = (c.html.match(/<section class="brr-card" id="brr-nightly">[\s\S]*?<\/section>/) || [""])[0].match(/<tr>/g) || [];
   check("CBB nightly: one row per night (plus the header)", rows.length === doc.money.nights.length + 1 && doc.money.nights.length === doc.meta.nights, [rows.length, doc.money.nights.length, doc.meta.nights]);
   const cls = (c.html.match(/<section class="brr-card" id="brr-classes">[\s\S]*?<\/section>/) || [""])[0];
-  check("CBB classes: Mains, Flagship, Other", /Mains/.test(cls) && /Flagship/.test(cls) && /Other/.test(cls));
+  check("CBB classes: Mains, Flagship, Qualifiers / satellites, Small field", /Mains/.test(cls) && /Flagship/.test(cls) && /Qualifiers \/ satellites/.test(cls) && /Small field/.test(cls));
+  check("CBB: the Due section lists what's due", /brr-decisions/.test(c.ids.join()) && !/Nothing waiting on you/.test((c.html.match(/id="brr-decisions">[\s\S]*?<\/section>/) || [""])[0]) === (doc.decisions.length > 0));
   await b.close();
   console.log(ok + " passed, " + bad + " failed");
   process.exit(bad ? 1 : 0);

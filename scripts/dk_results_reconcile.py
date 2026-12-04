@@ -15,11 +15,12 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dk_contest_type as CT  # noqa: E402
 import dk_eval as E  # noqa: E402
+import dk_results as DR  # noqa: E402
 from nba_daily import Mirror  # noqa: E402
 
 OUT = os.path.join(E.DK, "results_reconcile")
 RESULTS = os.path.join(E.DK, "results.json")
-CLASS = {"main": "Mains", "flagship": "Flagship", "qualifier": "Other"}
+CLASS = DR.CLASS_LABEL
 TOL = 0.005
 
 
@@ -60,7 +61,7 @@ def main(argv=None):
             continue
         cid = str(r["contest_id"])
         x = {"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "contest_id": cid, "contest": r["contest"],
-             "class": CLASS.get(CT.contest_type(r["contest"], int(num(r.get("entries")) or 0)), "Other"),
+             "class": CLASS[DR.klass({"type": CT.contest_type(r["contest"], int(num(r.get("entries")) or 0)), "contest": r["contest"]})],
              "tab_lineups": int(num(r.get("lineups")) or 0), "tab_fees": round(num(r["fees"]), 2), "tab_won": round(num(r.get("dollars_back")) or 0.0, 2),
              "std_lineups": None, "std_fees": None, "std_won": None, "note": ""}
         p = files.get(cid)
@@ -111,7 +112,7 @@ def main(argv=None):
     out.append(l)
     out += ["", "## By contest class", ""] + hdr
     tab_type = {CLASS.get(g["label"], g["label"]): g for g in M["by_type"]}
-    for c in ("Mains", "Flagship", "Other"):
+    for c in [CLASS[k] for k in DR.KLASSES]:
         rs = [x for x in rows if x["class"] == c]
         g = tab_type.get(c) or {"fees": 0, "won": 0}
         out.append(line(c, rs, g["fees"] or 0, g["won"] or 0)[0])
@@ -125,7 +126,8 @@ def main(argv=None):
         out.append(l)
         if not ok:
             bad_nights.append(d)
-    diffs = [x for x in rows if x["note"] or x["std_fees"] is None or abs(x["std_fees"] - x["tab_fees"]) > TOL or abs(x["std_won"] - x["tab_won"]) > TOL
+    nopay = [x for x in rows if x["note"] == "no payout table"]
+    diffs = [x for x in rows if x["std_fees"] is None or abs(x["std_fees"] - x["tab_fees"]) > TOL or abs(x["std_won"] - x["tab_won"]) > TOL
              or x["std_lineups"] != x["tab_lineups"]]
     out += ["", "## Contests that differ (%d of %d)" % (len(diffs), len(rows)), ""]
     if diffs:
@@ -136,6 +138,9 @@ def main(argv=None):
                 "–" if x["std_fees"] is None else "%.2f" % x["std_fees"], x["tab_won"], "–" if x["std_won"] is None else "%.2f" % x["std_won"], x["note"]))
     else:
         out.append("None.")
+    out += ["", "## No payout table (%d contests, counted $0 won)" % len(nopay), "",
+            "Neither the lobby nor contests_supplement.json has these contests' payout tables, so they count $0 won in the tab and here.", ""]
+    out += ["- %s %s (%s): %d entries, $%.2f fees" % (x["date"], x["contest"].strip(), x["class"], x["std_lineups"] or 0, x["std_fees"] or 0) for x in nopay] or ["None."]
     out += ["", "Season %s; %d of %d nights differ%s." % ("reconciles" if ok_season else "DIFFERS", len(bad_nights),
                                                        len({x['date'] for x in rows}), (": " + ", ".join(bad_nights)) if bad_nights else "")]
     with open(os.path.join(OUT, "reconcile.md"), "w", newline="\n") as f:

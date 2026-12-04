@@ -16,8 +16,8 @@
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settling 6 of 7 | season 26 | +5.4 ± 1.3 (20) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settling 6 of 7 | last 7 | -20.74 ± 9.24 (4) (57 pct); -41 ± 21 (4) % of fees | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settling 6 of 7 | season 26 | +14.78 ± 14.15 (18) (59 pct); +28 ± 25 (18) % of fees | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | last 7 | -19.02 ± 39.33 (7) (+19%) | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | season 26 | -9.51 ± 21.16 (24) (+0%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | last 7 | -19.70 ± 39.33 (7) (+19%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | season 26 | -9.78 ± 21.16 (24) (-0%) | n/a | n/a | n/a | n/a |
 
 Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first 7 slates):
 
@@ -174,16 +174,48 @@ Our entered lineups' real points minus their projected points (the sim's mean at
 
 Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS.
 
-- flagship (PROVEN): -1138.00 (1), ahead 0
-- main (PROVISIONAL): -22.61 ± 21.12 (4), ahead 0; review on dollars at 10 graded main slates (now 4)
+- flagship (PROVEN): -1154.67 (1), ahead 0
+- main (PROVISIONAL): -23.63 ± 21.21 (4), ahead 0; review on dollars at 10 graded main slates (now 4)
 - qualifier (PROVISIONAL): +0.00 ± 0.00 (2), ahead 0; PAUSED (operator, 2026-12-01): small-field contests not played
 - Per night, main tier (entered − PREVIOUS, $) and the pick's caps (max exposure / min unique / max core; default 60/3/15):
-  - 2026-11-28_157555: main -0.85 $ · caps 60/2/30 (off default: minUnique, maxCore)
+  - 2026-11-28_157555: main -2.57 $ · caps 60/2/30 (off default: minUnique, maxCore)
   - 2026-11-29_157384: main -0.50 $ · caps 60/2/40 (off default: minUnique, maxCore)
-  - 2026-11-30_157386: main -3.15 $ · caps 60/3/15
-  - 2026-12-02_157583: main -85.95 $ · caps 60/3/15
+  - 2026-11-30_157386: main -4.23 $ · caps 60/3/15
+  - 2026-12-02_157583: main -87.23 $ · caps 60/3/15
 - 11-27 gate (flagship tier on 7 slates since 11-24, must clear 2 × SE): passes (top-half random - entered +31.45 ± 12.91 $ per slate, ahead 7 of 7, 2xSE 25.81; 12 flagship contests on 7 slates 11-24..11-27 (fr_p1_recut.out))
 
+
+## Mains review, four arms (nights from 2026-11-28; amendments 2 and 5, 2026-12-03/04)
+
+Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate.
+
+- Nights with all four arms: 5 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585)
+- entered − fill_prev_off: $ -16.26 ± 16.85 (5), ahead 1; top-100 -4.54 ± 4.43 (5), ahead 1; finish pct -3.72 ± 4.22 (5), ahead 2
+- entered − fill_shadow_bf: $ -1.05 ± 5.26 (5), ahead 2; top-100 -8.29 ± 4.82 (5), ahead 1; finish pct -3.22 ± 2.46 (5), ahead 1
+- entered − fill_shadow_capsoff: $ +0.04 ± 4.20 (5), ahead 3; top-100 -0.61 ± 2.18 (5), ahead 3; finish pct -0.37 ± 1.10 (5), ahead 2
+
+
+## Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)
+
+Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when all arms exist: fill_shadow_rand (top-half random, PREVIOUS), fill_prev_off (Max ROI) and fill_shadow_capsoff. Dollars (the arm scaled to the entered count) and top-100 rate, pts. Review at 10 nights: back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.
+
+- Nights: 0 of 10
+- entered − fill_shadow_rand: $ n/a, ahead 0; top-100 n/a, ahead 0
+- entered − fill_prev_off: $ n/a, ahead 0; top-100 n/a, ahead 0
+- entered − fill_shadow_capsoff: $ n/a, ahead 0; top-100 n/a, ahead 0
+
+
+## Cut rank: cash % vs the board-value shadow (from 2026-12-04; the operator, 2026-12-04)
+
+The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.
+
+- Slates: 0 of 10
+
+## Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)
+
+The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.
+
+- Slates: 0 of 10
 
 ## Field P+D flagship re-gate (from 2026-12-03)
 
@@ -223,6 +255,17 @@ The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the ni
 
 - live bank − Draw-the-9 replay: +11.35 ± 4.04 (5), ahead 5; PROVISIONAL, review at 10 builds (now 6); fallback all plain (k 0)
 - no Draw-the-9 replay yet for: 2026-12-03_157585 (dk_eval.py bankprev, nightly)
+
+
+## Write-up cap: capped vs kept (shadow, from 2026-12-03)
+
+The 8-20 projected-minute band at lock (not the deep bench, 3+ games), split by the write-up's pool rule: capped (it fires: in the pool at Max% 8 from 2026-12-03, PREVIOUS excluded) against kept (it doesn't). Our exposure (entered, else kept, else bank), the projected field ownership, the 25+ rate and the share of the real top-1% lineups holding a band player, over the slate's graded 100+ contests (dk_eval.py wucap, wucap_eval.csv). Re-read at 25 slates (now 14).
+
+- capped, 2026-12-02 157583: 27 players · exposure 0.0% · own 0.2% · 25+ 3.7% (1) · top-1% 0.05% (1 apps in 72 lineups)
+- kept, 2026-12-02 157583: 47 players · exposure 1.3% · own 2.3% · 25+ 12.8% (6) · top-1% 1.48% (50 apps in 72 lineups)
+- capped, 14 slates: 277 players · exposure 0.7% · own 0.5% · 25+ 6.9% (19) · top-1% 0.92% (80 apps in 484 lineups)
+- kept, 14 slates: 395 players · exposure 1.2% · own 2.4% · 25+ 7.8% (31) · top-1% 3.12% (439 apps in 484 lineups)
+- capped at or over kept on the 25+ rate: 7 of 14 slates; on the top-1% rate: 2 of 14
 
 
 ## Autopilot step yield (shadow, from 2026-12-02)
@@ -265,30 +308,30 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 
 ## Contest selection vs the rules (operator, 2026-12-02)
 
-- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -71% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).
-- Qualifiers: PAUSED from 2026-12-01; 1 entered since ($15.00).
+- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -73% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).
+- Qualifiers / satellites: PAUSED from 2026-12-01; 0 entered since ($0.00). Small field (any other contest under 100 entries): PAUSED from 2026-12-01; 1 entered since ($15.00).
 
-The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).
+The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).
 
-| Night | Main $ | Flagship $ | Qualifier $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |
-|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-16 | 12.00 | 15.00 | 0.00 | 1 (1) | 44% | 26% | 26% | 18% | before the rules |
-| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0 (0) | 100% | 91% | 37% | 54% | before the rules |
-| 2026-11-18 | 20.00 | 15.00 | 0.00 | 1 (1) | 57% | 34% | 20% | 37% | before the rules |
-| 2026-11-19 | 48.00 | 60.00 | 0.00 | 4 (4) | 44% | 20% | 25% | 37% | before the rules |
-| 2026-11-20 | 55.20 | 80.00 | 0.00 | 6 (5) | 41% | 16% | 35% | 32% | before the rules |
-| 2026-11-21 | 1.35 | 15.00 | 25.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |
-| 2026-11-22 | 1.35 | 15.00 | 28.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |
-| 2026-11-23 | 35.75 | 65.00 | 27.00 | 5 (4) | 28% | 17% | 21% | 23% | before the rules |
-| 2026-11-24 | 55.00 | 115.00 | 20.00 | 11 (6) | 29% | 23% | 28% | 22% | before the rules |
-| 2026-11-25 | 54.00 | 100.00 | 40.00 | 8 (6) | 28% | 23% | 28% | 21% | before the rules |
-| 2026-11-26 | 0.00 | 120.00 | 40.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |
-| 2026-11-27 | 0.00 | 120.00 | 40.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |
-| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0 (0) | 57% | 0% | 54% | 43% | before the rules |
-| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0 (0) | 53% | 0% | 0% | 40% | before the rules |
-| 2026-11-30 | 35.45 | 0.00 | 53.00 | 0 (0) | 40% | 23% | 28% | 30% | before the rules |
-| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0 (0) | 100% | 57% | 70% | 77% | before the rules |
-| 2026-12-02 | 30.00 | 170.00 | 0.00 | 14 (10) | 15% | 11% | 14% | 12% | ok |
-| 2026-12-03 | 26.70 | 140.00 | 15.00 | 10 (9) | 15% | 11% | 14% | 11% | qualifier entered (paused) |
+| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-16 | 12.00 | 15.00 | 0.00 | 0.00 | 1 (1) | 44% | 26% | 26% | 18% | before the rules |
+| 2026-11-17 | 18.70 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 91% | 37% | 54% | before the rules |
+| 2026-11-18 | 20.00 | 15.00 | 0.00 | 0.00 | 1 (1) | 57% | 34% | 20% | 37% | before the rules |
+| 2026-11-19 | 48.00 | 60.00 | 0.00 | 0.00 | 4 (4) | 44% | 20% | 25% | 37% | before the rules |
+| 2026-11-20 | 55.20 | 80.00 | 0.00 | 0.00 | 6 (5) | 41% | 16% | 35% | 32% | before the rules |
+| 2026-11-21 | 1.35 | 15.00 | 20.00 | 5.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |
+| 2026-11-22 | 1.35 | 15.00 | 20.00 | 8.00 | 1 (1) | 3% | 0% | 0% | 2% | before the rules |
+| 2026-11-23 | 35.75 | 65.00 | 27.00 | 0.00 | 5 (4) | 28% | 17% | 21% | 23% | before the rules |
+| 2026-11-24 | 55.00 | 115.00 | 20.00 | 0.00 | 11 (6) | 29% | 23% | 28% | 22% | before the rules |
+| 2026-11-25 | 54.00 | 100.00 | 40.00 | 0.00 | 8 (6) | 28% | 23% | 28% | 21% | before the rules |
+| 2026-11-26 | 0.00 | 120.00 | 40.00 | 0.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |
+| 2026-11-27 | 0.00 | 120.00 | 40.00 | 0.00 | 8 (8) | 0% | 0% | 0% | 0% | before the rules |
+| 2026-11-28 | 26.70 | 0.00 | 20.00 | 0.00 | 0 (0) | 57% | 0% | 54% | 43% | before the rules |
+| 2026-11-29 | 22.20 | 0.00 | 20.00 | 0.00 | 0 (0) | 53% | 0% | 0% | 40% | before the rules |
+| 2026-11-30 | 35.45 | 0.00 | 20.00 | 33.00 | 0 (0) | 40% | 23% | 28% | 30% | before the rules |
+| 2026-12-01 | 38.75 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 57% | 70% | 77% | before the rules |
+| 2026-12-02 | 30.00 | 170.00 | 0.00 | 0.00 | 14 (10) | 15% | 11% | 14% | 12% | ok |
+| 2026-12-03 | 26.70 | 140.00 | 0.00 | 15.00 | 10 (9) | 15% | 11% | 14% | 11% | small field entered (paused) |
 
 Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.
