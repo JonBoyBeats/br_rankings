@@ -179,6 +179,8 @@ def run_night(args):
     os.makedirs(a.cache, exist_ok=True)
     for k in range(len(sl["tips"]) - 1):
         base, left, summ = L.knowledge(sl, k, a.cache)
+        if a.live == "off":          # LS3 (e0): locked players from the projection only (nothing so far, the whole game left)
+            base, left = {}, {}
         started = [i for i, r in R.items() if r["tip"] and r["tip"] <= sl["tips"][k]]
         dec = L.iso(sl["tips"][k + 1])
         card, _ = K.lock_doc(a.mirror, "dk_cbb_morning.json", day, g, start=dec)
@@ -203,7 +205,7 @@ def run_night(args):
         chk, res = {"checked": res["checked"], "mismatch": res["mismatch"]}, res["rows"]
     graded = grade(sl, cs, res, news, [1, 2, 3, 4, a.cap] if a.cap > 2 else [a.cap])
     doc = {"key": key, "date": day, "g": g, "hc": hc, "seed": a.seed, "S": a.S, "W": len(sl["tips"]), "check": chk, "secs": secs, "cap": a.cap,
-           "own": a.own, "field": a.field, "src": src,
+           "own": a.own, "field": a.field, "live": a.live, "src": src,
            "blend": inp.get("blend"), "own_model": inp.get("own_model"), "sources_needed": inp.get("sources_needed"), "sources_found": inp.get("sources_found"),
            "contests": [{"id": c["id"], "cls": cls(c["name"]), "N": c["N"], "fee": c["fee"], "ours": sum(e["ours"] for e in c["entries"]),
                          "ours_unmatched": c["ours_unmatched"]} for c in cs],
@@ -284,6 +286,7 @@ def main():
     ap.add_argument("--own", default="proj", choices=["proj", "real", "proxy"])
     ap.add_argument("--field", default="own", choices=["own", "proxy"])
     ap.add_argument("--cap", type=int, default=2)
+    ap.add_argument("--live", default="on", choices=["on", "off"])
     ap.add_argument("--S", type=int, default=1000)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", nargs="*")
