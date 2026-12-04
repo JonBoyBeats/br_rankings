@@ -713,7 +713,7 @@ AP2_PAIRED = os.path.join(os.path.dirname(E.BANK_COVER), "ap2_paired.csv")
 
 
 def ap2_paired(rows=None):
-    """The paired v2 test (coordinator 2026-12-03, pending operator): per v2 slate after standings, the bake-off generator
+    """The paired v2 test (the operator, 2026-12-03): per v2 slate after standings, the bake-off generator
     builds a v2 bank and an Autopilot (previous) bank on the slate's saved inputs (2 seeds, sizes as entered); d1 / d2 =
     v2 minus previous in real top-100 coverage within 1 / within 2 (points, mean over seeds)."""
     rows = (E.read(AP2_PAIRED) if os.path.exists(AP2_PAIRED) else []) if rows is None else rows
@@ -740,7 +740,7 @@ def ap2_card(sl, today=None, paired=None):
             "backtest": {"n": 19, "tag": "PROVEN", "ref": "battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md)",
                          "result": "19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 "
                                    "coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL."},
-            "decision": {"at": AP2_REVIEW, "action": ("Review at %d v2 slates (paired; coordinator, pending operator): keep v2 unless Autopilot (previous) "
+            "decision": {"at": AP2_REVIEW, "action": ("Review at %d v2 slates (paired; the operator, 2026-12-03): keep v2 unless Autopilot (previous) "
                                                     "is ahead on within 1 on 7+ of %d, or the mean paired within-1 difference is negative with its 2-SE "
                                                     "range excluding 0; either reverts to Autopilot (previous), still selectable." % (AP2_REVIEW, AP2_REVIEW)) +
                                                    (" Verdict: %s." % v.upper() if v else "")},
