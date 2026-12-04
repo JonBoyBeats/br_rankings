@@ -125,7 +125,8 @@
 ]
 ],
 "198230492": []
-}
+},
+"fill_shadow_capsoff": {}
 },
 "profiles": {
 "198229904": "flagship",
@@ -227,9 +228,12 @@
 },
 "msgs": {
 "fill_prev": "Largest core across the night's 5 entries: Ellis / Yessoufou / Jackson in 1 (20%). Portfolios from the final 1254 on the slate's nights (#1959007519), each lineup in at most 3 contests, the flagships first (together), then the main contests, then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-1% coverage)]: 4 of 4, top 1% 8.6%, P(1st) 2.7% (at 2 / 3 / 4: 1.4% / 2.3% / 2.7%), largest core Ellis / Yessoufou / Jackson in 1 (25%) (expected back $81.46 on $60.00) (fresh nights, in-sim); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 104% vs the field's median 242%, P(1st) 5.9% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 196 lineups the pool lacked, the best alone $25.75 against the kept pool's best $28.19), largest core Dent / Ellis / Mingo in 1 (100%) (expected back $15.76 on $20.00, one cashes in 7% of nights). Review any one below. Load the entries file to export them.",
-"fill_shadow_bf": "Largest core across the night's 4 entries: Ellis / Yessoufou / Jackson in 1 (25%). Portfolios from the final 1254 on the slate's nights (#1959007519), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 4 of 4, largest core Ellis / Yessoufou / Jackson in 1 (25%) (expected back $87.29 on $60.00, one cashes in 67% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 0 of 1, own sum  vs the field's median 197%, P(1st) 0.0% (fresh nights), 0 from the chalk batch and 0 from the kept pool (the batch: 196 lineups the pool lacked, the best alone $23.31 against the kept pool's best $23.01), short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it (expected back $0.00 on $0.00, one cashes in 0% of nights). Review any one below. Load the entries file to export them."
+"fill_shadow_bf": "Largest core across the night's 4 entries: Ellis / Yessoufou / Jackson in 1 (25%). Portfolios from the final 1254 on the slate's nights (#1959007519), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 4 of 4, largest core Ellis / Yessoufou / Jackson in 1 (25%) (expected back $87.29 on $60.00, one cashes in 67% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 0 of 1, own sum  vs the field's median 197%, P(1st) 0.0% (fresh nights), 0 from the chalk batch and 0 from the kept pool (the batch: 196 lineups the pool lacked, the best alone $23.31 against the kept pool's best $23.01), short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it (expected back $0.00 on $0.00, one cashes in 0% of nights). Review any one below. Load the entries file to export them.",
+"fill_shadow_capsoff": "Largest core across the night's 5 entries: Yessoufou / Allen / Harding in 1 (20%). Portfolios from the final 1254 on the slate's nights (#1959007519), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 4 of 4, largest core Yessoufou / Allen / Harding in 1 (25%) (expected back $71.81 on $60.00, one cashes in 67% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 179% vs the field's median 197%, P(1st) 8.2% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 193 lineups the pool lacked, the best alone $23.31 against the kept pool's best $23.01), largest core Ellis / Mingo / Harding in 1 (100%) (expected back $18.20 on $20.00, one cashes in 8% of nights). Review any one below. Load the entries file to export them."
 },
 "blend": false,
 "sources": [],
-"page_errors": []
+"page_errors": [],
+"fill_shadow_capsoff": {},
+"capsoff_made_at": "2026-12-04T05:33Z"
 }
