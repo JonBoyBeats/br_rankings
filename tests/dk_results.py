@@ -34,8 +34,19 @@ check("money series cumulative", abs(doc["money"]["series"][-1]["net_cum"] - doc
 for g in ("by_type", "by_fee", "by_week"):
     check("money %s GROUP labels" % g, all("label" in x and "net" in x for x in doc["money"][g]))
 check("by_week labelled by Monday", all(__import__("datetime").date.fromisoformat(x["label"]).weekday() == 0 for x in doc["money"]["by_week"]))
-check("by_type qualifier noted PAUSED", any(x["label"] == "qualifier" and "PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"]) or
-      not any(x["label"] == "qualifier" for x in doc["money"]["by_type"]))
+check("by_type labelled by class (Mains / Flagship / Other)", {x["label"] for x in doc["money"]["by_type"]} <= {"Mains", "Flagship", "Other"})
+check("by_type Other (qualifiers) noted PAUSED", any(x["label"] == "Other" and "PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"]) or
+      not any(x["label"] == "Other" for x in doc["money"]["by_type"]))
+# the tidy-up (2026-12-04): season P&L, then by class, then nightly; every total adds up to the season's
+check("layout: season, classes, nightly first", (doc.get("layout") or [])[:3] == ["season", "classes", "nightly"], doc.get("layout"))
+C, N, T = doc["money"]["classes"], doc["money"]["nights"], doc["money"]["totals"]
+for k in ("fees", "won", "entries"):
+    check("classes add up to the season: " + k, abs(sum(c[k] for c in C) - T[k]) < 0.05, (sum(c[k] for c in C), T[k]))
+    check("nights add up to the season: " + k, abs(sum(n[k] for n in N) - T[k]) < 0.05, (sum(n[k] for n in N), T[k]))
+check("one nightly row per night", len(N) == len({n["date"] for n in N}) == doc["meta"]["nights"], (len(N), doc["meta"]["nights"]))
+check("nightly running net ends at the season net", abs(N[-1]["net_cum"] - T["net"]) < 0.05 if N else True)
+check("no duplicated sections (tracker shadows = research folds, listed once)", not doc["tracker"]["shadows"])
+check("research titles unique", len({r["title"] for r in doc["research"]}) == len(doc["research"]))
 s = doc["finishes"]["season"]
 check("finishes season rates are fractions", all(0 <= (s[k] or 0) <= 1 for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")))
 check("finishes nights have teams", all("teams" in n and "date" in n for n in doc["finishes"]["nights"]))

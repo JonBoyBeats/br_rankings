@@ -134,6 +134,7 @@ def finishes(mine):
     """Per contest from its standings: our entries' ranks against 1% / 10% / paid places of the field."""
     files = standings_files()
     per = defaultdict(lambda: defaultdict(float))
+    per_type, per_date = defaultdict(lambda: defaultdict(float)), defaultdict(lambda: defaultdict(float))
     for r in mine:
         p = files.get(str(r["contest_id"]))
         if not p:
@@ -147,14 +148,14 @@ def finishes(mine):
             continue
         paid = sum(1 for e in entries if r["field_cash"] is not None and e["points"] >= r["field_cash"])
         t1, t10 = math.ceil(0.01 * n), math.ceil(0.1 * n)
-        d = per[r["slate"]]
-        d["entries"] += len(ours)
-        d["top1"] += sum(e["rank"] <= t1 for e in ours)
-        d["top10"] += sum(e["rank"] <= t10 for e in ours)
-        d["cash"] += sum(e["rank"] <= paid for e in ours) if paid else 0
-        d["exp_top1"] += len(ours) * t1 / n
-        d["exp_top10"] += len(ours) * t10 / n
-        d["exp_cash"] += len(ours) * (paid / n if paid else 0)
+        for d in (per[r["slate"]], per_type[r["type"]], per_date[r["date"]]):
+            d["entries"] += len(ours)
+            d["top1"] += sum(e["rank"] <= t1 for e in ours)
+            d["top10"] += sum(e["rank"] <= t10 for e in ours)
+            d["cash"] += sum(e["rank"] <= paid for e in ours) if paid else 0
+            d["exp_top1"] += len(ours) * t1 / n
+            d["exp_top10"] += len(ours) * t10 / n
+            d["exp_cash"] += len(ours) * (paid / n if paid else 0)
     fill = S.fill_arm()
     nights, tot = [], defaultdict(float)
     for sl in sorted(per):
@@ -171,7 +172,9 @@ def finishes(mine):
     season = {"entries": int(tot["entries"]), **{k: r2(tot[k] / e, 4) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
               "vs_random_dollars": ms([n["vs_random_dollars"] for n in nights]),
               "note": "rates per entry; exp = the field's rate (1% / 10% / paid places over entries); vs_random = entered minus random fills from the kept pool, $ per slate"}
-    return {"season": season, "nights": nights}
+    rates = lambda d: {"entries": int(d["entries"]), **{k: r2(d[k] / d["entries"], 4) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")}}
+    return {"season": season, "nights": nights, "by_type": {k: rates(v) for k, v in per_type.items()},
+            "by_date": {k: rates(v) for k, v in per_date.items()}}
 
 
 # ---- contest selection vs the rules ------------------------------------------------------------------------------
@@ -449,6 +452,43 @@ def group(g, label=None):
             **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})}
 
 
+CLASS_LABEL = {"main": "Mains", "flagship": "Flagship", "qualifier": "Other"}
+CLASS_WHAT = {"main": "And-One, Quarter Jukebox, Dime Time", "flagship": "Pull Up Jumper, Big Five, High Five",
+              "qualifier": "qualifiers, satellites and any other contest under 100 entries (dk_contest_type); paused from %s" % PAUSED_TYPES["qualifier"]}
+# The Results tab's order (operator, 2026-12-04): season P&L, then by contest class, then nightly, then the rest
+LAYOUT = ["season", "classes", "nightly", "decisions", "cards", "tracker", "research"]
+
+
+def classes(mon, fin):
+    """Money and finishes per contest class (mains / flagship / other), the same rows as the season totals."""
+    ft, out = fin.get("by_type") or {}, []
+    for g in mon.get("by_type", []):
+        f = ft.get(g["key"]) or {}
+        out.append({"label": CLASS_LABEL.get(g["key"], g["key"]), "what": CLASS_WHAT.get(g["key"]), "contests": g["contests"],
+                    "entries": g["entries"], "fees": g["fees"], "won": g["won"], "net": g["net"], "roi": g["roi"],
+                    **{k: f.get(k) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
+                    **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})})
+    return out
+
+
+def nights_table(mon, fin, series):
+    """One row per night (every slate that date together): contests, entries, fees, won, net, running net, finishes,
+    and the contest-selection check from 2026-12-02."""
+    cnt = defaultdict(lambda: [0, 0])
+    for r in mon.get("series", []):
+        cnt[r["date"]][0] += r["contests"]
+        cnt[r["date"]][1] += r["entries"]
+    fd = fin.get("by_date") or {}
+    flags = {n["date"]: ("; ".join(n["flags"]) or "ok") if n["checked"] else None for n in (mon.get("selection") or {}).get("nights", [])}
+    out = []
+    for s in series:
+        d, f = s["date"], fd.get(s["date"]) or {}
+        out.append({"date": d, "contests": cnt[d][0], "entries": cnt[d][1], "fees": s["fees"], "won": s["won"],
+                    "net": r2(s["won"] - s["fees"]), "net_cum": s["net_cum"],
+                    **{k: f.get(k) for k in ("top1", "top10", "cash", "exp_cash")}, "check": flags.get(d)})
+    return out
+
+
 def md_table(lines):
     rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines if ln.startswith("|")]
     rows = [r for r in rows if not all(set(c) <= set("-: ") for c in r)]
@@ -483,8 +523,10 @@ def conform(sc, dec, mon, fin, slates, last):
                         "roi": r2((w - f) / f, 4) if f else None, "n_nights": len(wk[k])})
     t = mon.get("totals") or {}
     money_s = {"totals": {k: t.get(k) for k in ("entries", "fees", "won", "net", "roi")}, "series": series,
-               "by_type": [group(g) for g in mon.get("by_type", [])], "by_fee": [group(g) for g in mon.get("by_fee", [])],
+               "by_type": [group(g, CLASS_LABEL.get(g["key"])) for g in mon.get("by_type", [])], "by_fee": [group(g) for g in mon.get("by_fee", [])],
                "by_week": by_week,
+               "classes": classes(mon, fin),                                         # optional (CBB): money and finishes by class
+               "nights": nights_table(mon, fin, series),                             # optional (CBB): money and finishes per night
                "by_entries": [group(g) for g in mon.get("by_entries", [])],          # optional (CBB)
                "hand": mon.get("hand"),                                              # optional (CBB)
                "selection": mon.get("selection")}                                    # optional (CBB): contest mix vs the rules
@@ -508,19 +550,24 @@ def conform(sc, dec, mon, fin, slates, last):
                        "status": "ADOPTED-monitoring" if a["status"] in ("settled", "-") else "FORWARD TEST",
                        "chip": a["status"] if a["status"] != "-" else None, "since": a["since"], "tag": a["version"],
                        "read": arm_read(a), "rule": a.get("prev_chip"), "source": "scorecard.md (LIVE / PREVIOUS / RULER)"})
-    shadows_s, research = [], []
+    shadows_s, research, parent = [], [], None
     for i, sec in enumerate(sc["sections"]):
         title = sec["title"] or (sec["headline"] or "")[:80]
         if not title:
             continue
-        shadows_s.append({"id": "sc-%d" % i, "title": title, "status": "SHADOW", "read": sec["headline"], "source": "scorecard.md"})
+        if sec["level"] == 2:
+            parent = (sec["area"], title)
+        elif sec["level"] == 3 and parent and parent[0] == sec["area"]:
+            title = "%s: %s" % (parent[1], title)          # a sub-heading says which section it belongs to
+        # the shadows list repeated these same sections as one-liners; the Research folds carry them once (2026-12-04 tidy-up)
         cols, rows = md_table(sec["md"])
         note = " ".join(x.strip() for x in sec["md"][1 if sec["title"] else 0:] if x.strip() and not x.startswith("|"))
         research.append({"title": title, "note": note[:4000] or None, **({"columns": cols, "rows": rows} if cols else {})})
     return {"meta": {"sport": "cbb", "title": "CBB DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                      "through": slates[-1]["date"], "nights": len({s["date"] for s in slates}),
-                     "note": "%d graded slates (%s to %s). Totals and rates only; small-field contests paused from 2026-12-01." % (
-                         len(slates), slates[0]["slate"], slates[-1]["slate"])},
+                     "note": "%d nights (%d slates), %s to %s. Totals and rates only; qualifiers and small fields paused from 2026-12-01." % (
+                         len({s["date"] for s in slates}), len(slates), slates[0]["date"], slates[-1]["date"])},
+            "layout": LAYOUT,                                                      # optional (CBB): section order
             "decisions": decisions_s, "money": money_s, "finishes": fin_s,
             "tracker": {"arms": arms_s, "shadows": shadows_s}, "research": research,
             "scorecard": sc}                                                       # optional (CBB): the md's own source

@@ -1,0 +1,61 @@
+// The Results pages (results.js): node tests/results_page.js
+// CBB (2026-12-04 tidy-up): season P&L, then by class, then nightly, then the rest; every section titled; the class and
+// night tables add up to the season. NBA: the page renders byte-identically to results.js at git HEAD~ (REF, default
+// origin/main) since the layout is opt-in from the data.
+const { chromium } = require("playwright");
+const path = require("path"), fs = require("fs"), cp = require("child_process");
+const ROOT = path.join(__dirname, "..");
+const REF = process.env.RESULTS_REF || "origin/main";
+let ok = 0, bad = 0;
+const check = (name, cond, info) => { console.log((cond ? "PASS " : "FAIL ") + name + (cond || info === undefined ? "" : "  " + JSON.stringify(info).slice(0, 300))); cond ? ok++ : bad++; };
+
+async function render(b, page, js) {
+  const pg = await b.newPage({ viewport: { width: 1000, height: 900 } });
+  const errors = [];
+  pg.on("pageerror", e => errors.push(e.message));
+  await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await pg.route(/sitenav\.js/, r => r.fulfill({ body: "", contentType: "text/javascript" }));
+  await pg.route(/^http:\/\/results\.test\//, r => {           // the repo served from disk under a made-up origin (no server)
+    const f = path.join(ROOT, decodeURIComponent(new URL(r.request().url()).pathname));
+    fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" });
+  });
+  await pg.route(/results\.js(\?|$)/, r => r.fulfill({ body: js, contentType: "text/javascript" }));
+  await pg.addInitScript(() => { Date.now = () => Date.parse("2026-12-04T20:00:00Z"); });
+  await pg.goto("http://results.test/" + page);
+  await pg.waitForFunction(() => document.querySelector("#results .brr-card, #results .brr-empty:not(:empty)") && !/Loading/.test(document.getElementById("results").textContent));
+  const out = await pg.evaluate(() => ({ html: document.getElementById("results").innerHTML,
+    text: (document.querySelectorAll("#results details").forEach(d => d.open = true), document.getElementById("results").innerText),
+    ids: [...document.querySelectorAll("#results > section.brr-card")].map(s => s.id),
+    titles: [...document.querySelectorAll("#results > section.brr-card > h2")].map(x => x.textContent),
+    nav: [...document.querySelectorAll("#results .brr-bar a")].map(a => a.textContent) }));
+  out.errors = errors;
+  await pg.close();
+  return out;
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const now = fs.readFileSync(path.join(ROOT, "results.js"), "utf8");
+  const ref = cp.execSync("git show " + REF + ":results.js", { cwd: ROOT }).toString();
+  // NBA: unchanged
+  const n0 = await render(b, "nba_results.html", ref), n1 = await render(b, "nba_results.html", now);
+  check("NBA Results renders byte-identically to " + REF, n0.html === n1.html && n0.html.length > 1000, { len: [n0.html.length, n1.html.length] });
+  check("NBA: no page errors", !n1.errors.length, n1.errors);
+  check("NBA data carries no layout (the CBB order is opt-in)", !JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/nba/report/results.json"), "utf8")).layout);
+  // CBB: the order and the sums
+  const c = await render(b, "cbb_results.html", now);
+  check("CBB: no page errors", !c.errors.length, c.errors);
+  if (process.env.RESULTS_DUMP) fs.writeFileSync(process.env.RESULTS_DUMP, c.text);     // the page as text, for review
+  check("CBB order: season P&L, by class, nightly first", c.ids.slice(0, 3).join() === "brr-season,brr-classes,brr-nightly", c.ids);
+  check("CBB: decisions, the card sections, tracker, research after", c.ids.slice(3).join() === "brr-decisions,brr-projections,brr-ownership,brr-field,brr-bank,brr-tracker,brr-research", c.ids);
+  check("CBB: every section titled, nav matches", c.titles.every(t => t.trim()) && c.nav.length === c.ids.length, [c.titles, c.nav]);
+  check("CBB: money and finishes are not drawn twice", !c.ids.includes("brr-money") && !c.ids.includes("brr-finishes"), c.ids);
+  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cbb/dk/results.json"), "utf8"));
+  const rows = (c.html.match(/<section class="brr-card" id="brr-nightly">[\s\S]*?<\/section>/) || [""])[0].match(/<tr>/g) || [];
+  check("CBB nightly: one row per night (plus the header)", rows.length === doc.money.nights.length + 1 && doc.money.nights.length === doc.meta.nights, [rows.length, doc.money.nights.length, doc.meta.nights]);
+  const cls = (c.html.match(/<section class="brr-card" id="brr-classes">[\s\S]*?<\/section>/) || [""])[0];
+  check("CBB classes: Mains, Flagship, Other", /Mains/.test(cls) && /Flagship/.test(cls) && /Other/.test(cls));
+  await b.close();
+  console.log(ok + " passed, " + bad + " failed");
+  process.exit(bad ? 1 : 0);
+})();

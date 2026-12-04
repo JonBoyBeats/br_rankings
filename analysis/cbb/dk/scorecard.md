@@ -187,9 +187,23 @@ Flagship and main contests fill by a random draw from the kept pool's top half b
 
 ## Field P+D flagship re-gate (from 2026-12-03)
 
-Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.
+Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.
 
 - no graded flagship slate with the field pool at lock yet
+
+
+## Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)
+
+Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 0): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more.
+
+- no graded flagship slate from 2026-12-04 yet
+
+
+## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)
+
+Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.
+
+- Nights: 0 of 10
 
 
 ## P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)

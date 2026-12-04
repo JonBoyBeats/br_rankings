@@ -242,10 +242,53 @@
       });
       sections.push(["research", "Research", c4]);
     }
+    if ((D.layout || []).length) sections = laidOut(D, sections);       // optional (CBB): the page's own section order
     sections.forEach(function (s) {
       bar.appendChild(h("a", { href: "#brr-" + s[0], class: s[3] ? "due" : "", text: s[1] }));
       root.appendChild(s[2]);
     });
+  }
+
+  // The layout (optional; CBB, 2026-12-04): season P&L, then by contest class, then nightly, then the rest. Season merges
+  // the money and finishes tiles; classes and nightly draw money.classes / money.nights.
+  function rate(v, e) { return pct(v, 1) + (num(e) ? " (" + pct(e, 1) + ")" : ""); }
+  function laidOut(D, built) {
+    var M = D.money || {}, F = D.finishes || {}, t = M.totals || {}, s = F.season || {}, by = {}, out = [];
+    built.forEach(function (b) { (by[b[0]] = by[b[0]] || []).push(b); });
+    var c = card("season", "Season P&L", "Every contest we entered, all nights. Rates in brackets are what an average entry gets.");
+    c.appendChild(h("div", { class: "brr-tiles" }, [
+      tile("Net", signed(t.net), num(t.fees) ? "on " + money(t.fees) + " in fees, " + money(t.won) + " won" : null, tone(t.net)),
+      tile("ROI", spct(t.roi), num(t.entries) ? t.entries.toLocaleString() + " entries" : null, tone(t.roi)),
+      tile("Top 1%", pct(s.top1, 2), "average entry " + pct(s.exp_top1, 1), tone(s.top1 - s.exp_top1)),
+      tile("Cashed", pct(s.cash), "average entry " + pct(s.exp_cash), tone(s.cash - s.exp_cash))]));
+    var ch = M.series ? lineChart(M.series) : null;
+    if (ch) { c.appendChild(h("h3", { text: "Running net" })); c.appendChild(ch); }
+    var more = h("details", { class: "brr-fold" }, [h("summary", { text: "Other splits: entry fee, entries per contest, week" })]);
+    [["By entry fee", M.by_fee], ["By our entries in a contest", M.by_entries], ["By week (starting Monday)", M.by_week]]
+      .forEach(function (g) { moneyGroups(g[0], g[1]).forEach(function (e) { more.appendChild(e); }); });
+    if (M.hand && M.hand.lineups) more.appendChild(h("p", { class: "brr-note", text: "Hand builds (inside the totals): " + M.hand.lineups +
+      " lineups, " + money(M.hand.fees) + " fees, " + signed(M.hand.net) + " net." }));
+    c.appendChild(more);
+    var own = { season: ["season", "Season", c] };
+    var cl = card("classes", "By contest class", "Mains, flagship and other: the same contests as the season, split. Rates in brackets: an average entry.");
+    cl.appendChild(table(["Class", "Contests", "Entries", "Fees", "Won", "Net", "ROI", "Top 1%", "Top 10%", "Cashed"], (M.classes || []).map(function (g) {
+      return [g.label, g.contests, num(g.entries) ? g.entries.toLocaleString() : "–", money(g.fees), money(g.won), h("span", { class: tone(g.net), text: signed(g.net) }),
+        spct(g.roi), rate(g.top1, g.exp_top1), rate(g.top10, g.exp_top10), rate(g.cash, g.exp_cash)]; }), [0, 1, 1, 1, 1, 1, 1, 1, 1, 1]));
+    (M.classes || []).forEach(function (g) { cl.appendChild(h("div", { class: "brr-note", text: g.label + ": " + (g.what || "") + (g.note && (g.what || "").indexOf("paused") < 0 ? "; " + g.note : "") + "." })); });
+    own.classes = ["classes", "By class", cl];
+    var nt = card("nightly", "Night by night", "One row per night, newest first; every slate that date together. Cashed in brackets: an average entry. Check: the night's contest mix against the selection rules (checked from 12-02).");
+    nt.appendChild(table(["Night", "Contests", "Entries", "Fees", "Won", "Net", "Running net", "Top 1%", "Top 10%", "Cashed", "Check"],
+      (M.nights || []).slice().reverse().map(function (n) {
+        return [n.date, n.contests, n.entries, money(n.fees), money(n.won), h("span", { class: tone(n.net), text: signed(n.net) }), signed(n.net_cum),
+          pct(n.top1, 1), pct(n.top10, 0), rate(n.cash, n.exp_cash), n.check || "–"]; }), [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]));
+    own.nightly = ["nightly", "Nightly", nt];
+    var cardIds = ((D.cards || {}).sections || []).map(function (x) { return x.id; });
+    D.layout.forEach(function (k) {
+      if (k === "cards") cardIds.forEach(function (id) { (by[id] || []).forEach(function (b) { out.push(b); }); });
+      else if (own[k]) out.push(own[k]);
+      else (by[k] || []).forEach(function (b) { out.push(b); });
+    });
+    return out;
   }
 
   function load(url, root) {

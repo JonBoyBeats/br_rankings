@@ -2,11 +2,20 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-04T13:55:25+00:00",
+  "generated": "2026-12-04T19:31:09+00:00",
   "through": "2026-12-03",
   "nights": 18,
-  "note": "26 graded slates (2026-11-16_156660 to 2026-12-03_157585). Totals and rates only; small-field contests paused from 2026-12-01."
+  "note": "18 nights (26 slates), 2026-11-16 to 2026-12-03. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
  },
+ "layout": [
+  "season",
+  "classes",
+  "nightly",
+  "decisions",
+  "cards",
+  "tracker",
+  "research"
+ ],
  "decisions": [],
  "money": {
   "totals": {
@@ -128,7 +137,7 @@
   ],
   "by_type": [
    {
-    "label": "main",
+    "label": "Mains",
     "entries": 1063,
     "fees": 481.15,
     "won": 869.85,
@@ -136,7 +145,7 @@
     "roi": 0.8079
    },
    {
-    "label": "flagship",
+    "label": "Flagship",
     "entries": 78,
     "fees": 1030.0,
     "won": 297.0,
@@ -144,7 +153,7 @@
     "roi": -0.7117
    },
    {
-    "label": "qualifier",
+    "label": "Other",
     "entries": 23,
     "fees": 328.0,
     "won": 444.0,
@@ -222,6 +231,311 @@
     "net": -1.45,
     "roi": -0.0028,
     "n_nights": 4
+   }
+  ],
+  "classes": [
+   {
+    "label": "Mains",
+    "what": "And-One, Quarter Jukebox, Dime Time",
+    "contests": 72,
+    "entries": 1063,
+    "fees": 481.15,
+    "won": 869.85,
+    "net": 388.7,
+    "roi": 0.8079,
+    "top1": 0.0235,
+    "top10": 0.1261,
+    "cash": 0.2841,
+    "exp_top1": 0.0105,
+    "exp_top10": 0.1006,
+    "exp_cash": 0.2401
+   },
+   {
+    "label": "Flagship",
+    "what": "Pull Up Jumper, Big Five, High Five",
+    "contests": 29,
+    "entries": 78,
+    "fees": 1030.0,
+    "won": 297.0,
+    "net": -733.0,
+    "roi": -0.7117,
+    "top1": 0.0,
+    "top10": 0.0769,
+    "cash": 0.1667,
+    "exp_top1": 0.0128,
+    "exp_top10": 0.1016,
+    "exp_cash": 0.2123
+   },
+   {
+    "label": "Other",
+    "what": "qualifiers, satellites and any other contest under 100 entries (dk_contest_type); paused from 2026-12-01",
+    "contests": 20,
+    "entries": 23,
+    "fees": 328.0,
+    "won": 444.0,
+    "net": 116.0,
+    "roi": 0.3537,
+    "top1": 0.087,
+    "top10": 0.087,
+    "cash": 0.087,
+    "exp_top1": 0.0807,
+    "exp_top10": 0.1217,
+    "exp_cash": 0.0503,
+    "note": "PAUSED from 2026-12-01"
+   }
+  ],
+  "nights": [
+   {
+    "date": "2026-11-16",
+    "contests": 4,
+    "entries": 46,
+    "fees": 27.0,
+    "won": 0.2,
+    "net": -26.8,
+    "net_cum": -26.8,
+    "top1": 0.0,
+    "top10": 0.0,
+    "cash": 0.0217,
+    "exp_cash": 0.236,
+    "check": null
+   },
+   {
+    "date": "2026-11-17",
+    "contests": 4,
+    "entries": 67,
+    "fees": 18.7,
+    "won": 8.0,
+    "net": -10.7,
+    "net_cum": -37.5,
+    "top1": 0.0149,
+    "top10": 0.0299,
+    "cash": 0.1642,
+    "exp_cash": 0.2571,
+    "check": null
+   },
+   {
+    "date": "2026-11-18",
+    "contests": 5,
+    "entries": 54,
+    "fees": 35.0,
+    "won": 131.4,
+    "net": 96.4,
+    "net_cum": 58.9,
+    "top1": 0.0185,
+    "top10": 0.0556,
+    "cash": 0.1481,
+    "exp_cash": 0.2373,
+    "check": null
+   },
+   {
+    "date": "2026-11-19",
+    "contests": 9,
+    "entries": 94,
+    "fees": 108.0,
+    "won": 45.1,
+    "net": -62.9,
+    "net_cum": -4.0,
+    "top1": 0.0,
+    "top10": 0.0745,
+    "cash": 0.2979,
+    "exp_cash": 0.2451,
+    "check": null
+   },
+   {
+    "date": "2026-11-20",
+    "contests": 10,
+    "entries": 120,
+    "fees": 135.2,
+    "won": 186.0,
+    "net": 50.8,
+    "net_cum": 46.8,
+    "top1": 0.0333,
+    "top10": 0.2417,
+    "cash": 0.425,
+    "exp_cash": 0.2333,
+    "check": null
+   },
+   {
+    "date": "2026-11-21",
+    "contests": 6,
+    "entries": 6,
+    "fees": 41.35,
+    "won": 2.9,
+    "net": -38.45,
+    "net_cum": 8.35,
+    "top1": 0.0,
+    "top10": 0.3333,
+    "cash": 0.3333,
+    "exp_cash": 0.1584,
+    "check": null
+   },
+   {
+    "date": "2026-11-22",
+    "contests": 7,
+    "entries": 7,
+    "fees": 44.35,
+    "won": 2.5,
+    "net": -41.85,
+    "net_cum": -33.5,
+    "top1": 0.0,
+    "top10": 0.0,
+    "cash": 0.2857,
+    "exp_cash": 0.1009,
+    "check": null
+   },
+   {
+    "date": "2026-11-23",
+    "contests": 10,
+    "entries": 83,
+    "fees": 127.75,
+    "won": 2.0,
+    "net": -125.75,
+    "net_cum": -159.25,
+    "top1": 0.0,
+    "top10": 0.0241,
+    "cash": 0.0361,
+    "exp_cash": 0.2244,
+    "check": null
+   },
+   {
+    "date": "2026-11-24",
+    "contests": 13,
+    "entries": 133,
+    "fees": 190.0,
+    "won": 402.25,
+    "net": 212.25,
+    "net_cum": 53.0,
+    "top1": 0.0451,
+    "top10": 0.2406,
+    "cash": 0.4586,
+    "exp_cash": 0.2341,
+    "check": null
+   },
+   {
+    "date": "2026-11-25",
+    "contests": 12,
+    "entries": 130,
+    "fees": 194.0,
+    "won": 265.85,
+    "net": 71.85,
+    "net_cum": 124.85,
+    "top1": 0.0077,
+    "top10": 0.0692,
+    "cash": 0.1615,
+    "exp_cash": 0.2455,
+    "check": null
+   },
+   {
+    "date": "2026-11-26",
+    "contests": 4,
+    "entries": 10,
+    "fees": 160.0,
+    "won": 20.0,
+    "net": -140.0,
+    "net_cum": -15.15,
+    "top1": 0.0,
+    "top10": 0.0,
+    "cash": 0.1,
+    "exp_cash": 0.1867,
+    "check": null
+   },
+   {
+    "date": "2026-11-27",
+    "contests": 4,
+    "entries": 10,
+    "fees": 160.0,
+    "won": 0.0,
+    "net": -160.0,
+    "net_cum": -175.15,
+    "top1": 0.0,
+    "top10": 0.0,
+    "cash": 0.0,
+    "exp_cash": 0.1828,
+    "check": null
+   },
+   {
+    "date": "2026-11-28",
+    "contests": 4,
+    "entries": 58,
+    "fees": 46.7,
+    "won": 24.85,
+    "net": -21.85,
+    "net_cum": -197.0,
+    "top1": 0.0345,
+    "top10": 0.1207,
+    "cash": 0.3276,
+    "exp_cash": 0.2437,
+    "check": null
+   },
+   {
+    "date": "2026-11-29",
+    "contests": 4,
+    "entries": 49,
+    "fees": 42.2,
+    "won": 12.35,
+    "net": -29.85,
+    "net_cum": -226.85,
+    "top1": 0.0204,
+    "top10": 0.1633,
+    "cash": 0.2857,
+    "exp_cash": 0.2279,
+    "check": null
+   },
+   {
+    "date": "2026-11-30",
+    "contests": 7,
+    "entries": 73,
+    "fees": 88.45,
+    "won": 23.8,
+    "net": -64.65,
+    "net_cum": -291.5,
+    "top1": 0.0,
+    "top10": 0.0685,
+    "cash": 0.3014,
+    "exp_cash": 0.237,
+    "check": null
+   },
+   {
+    "date": "2026-12-01",
+    "contests": 5,
+    "entries": 77,
+    "fees": 38.75,
+    "won": 231.7,
+    "net": 192.95,
+    "net_cum": -98.55,
+    "top1": 0.0649,
+    "top10": 0.1558,
+    "cash": 0.3506,
+    "exp_cash": 0.2364,
+    "check": null
+   },
+   {
+    "date": "2026-12-02",
+    "contests": 7,
+    "entries": 77,
+    "fees": 200.0,
+    "won": 205.45,
+    "net": 5.45,
+    "net_cum": -93.1,
+    "top1": 0.0649,
+    "top10": 0.2208,
+    "cash": 0.4026,
+    "exp_cash": 0.2285,
+    "check": "ok"
+   },
+   {
+    "date": "2026-12-03",
+    "contests": 6,
+    "entries": 70,
+    "fees": 181.7,
+    "won": 46.5,
+    "net": -135.2,
+    "net_cum": -228.3,
+    "top1": 0.0143,
+    "top10": 0.1,
+    "cash": 0.2143,
+    "exp_cash": 0.2219,
+    "check": "qualifier entered (paused)"
    }
   ],
   "by_entries": [
@@ -1062,113 +1376,7 @@
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
    }
   ],
-  "shadows": [
-   {
-    "id": "sc-0",
-    "title": "External projection sources (shadow)",
-    "status": "SHADOW",
-    "read": "Graded by battle-royale-research `scripts/dk_source.py` on the rows each source projects (aggregates only: the per-player values stay in the private repo). Bands by OUR projection; ours = 0 for a player Out at lock. Cells: mean over graded slates ± SE (slates); source − ours is paired per slate (negative = the source better); 'better on' counts slates.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-1",
-    "title": "Gajewski (shadow): 7 graded slates",
-    "status": "SHADOW",
-    "read": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-2",
-    "title": "RotoWire (shadow): 8 graded slates",
-    "status": "SHADOW",
-    "read": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157545 ours with a source row 175 of 305, teams 19 of 20; 2026-11-27_157547 ours with a source row 117 of 230, teams 13 of 16; 2026-11-28_157555 ours with a source row 34 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 24 of 88, teams 3 of 6; 2026-11-30_157386 ours with a source row 17 of 115, teams 2 of 8; 2026-12-01_157388 ours with a source row 178 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 152 of 275, teams 17 of 18; 2026-12-03_157585 ours with a source row 8 of 87, teams 1 of 6.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-3",
-    "title": "Strengths recipe (shadow): 8 graded slates, 6 counted toward the blend's 7-slate review",
-    "status": "SHADOW",
-    "read": "S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of blend / S1 / MEAN_PPM / MEDIAN_PPM (S2 = S1, dropped; amendment 2026-12-01 b), the one ahead on paired points MAE by rule 5.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-4",
-    "title": "Source blend (projection arm, PROVISIONAL from 2026-11-28): 6 counted slates",
-    "status": "SHADOW",
-    "read": "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-5",
-    "title": "Over-trust gauge (batch item 5, 2026-11-28)",
-    "status": "SHADOW",
-    "read": "Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-6",
-    "title": "Fill by contest type (proposal 1, from 2026-11-28)",
-    "status": "SHADOW",
-    "read": "Flagship and main contests fill by a random draw from the kept pool's top half by sim value (dk.html, 2026-11-28); PREVIOUS = the fill as it was (fill_prev: flagships' joint top-1%, mains' Max ROI) from the same pool, graded on the same contests. Cells: entered minus PREVIOUS, $ per slate (summed over the slate's contests of that type), mean ± SE (slates), ahead = slates entered beat PREVIOUS.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-7",
-    "title": "Field P+D flagship re-gate (from 2026-12-03)",
-    "status": "SHADOW",
-    "read": "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-8",
-    "title": "P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)",
-    "status": "SHADOW",
-    "read": "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Drawn at most the field's size, without replacement (amendment 3); where the old draw (contest size, with replacement) read differently its duplication is shown beside. Triggers, both seeds needed: mains top-5 above +15, flagship duplication below -10, on 3 of the first 5 P+D nights: bring the coordinator a refit of that class's r / q.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-9",
-    "title": "Bank (batch item 2, from 2026-11-28)",
-    "status": "SHADOW",
-    "read": "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-10",
-    "title": "Autopilot step yield (shadow, from 2026-12-02)",
-    "status": "SHADOW",
-    "read": "The Bank autopilot's steps (tags AP ...) per graded build: lineups the step drew, banked first, repeats of lineups already banked, kept by the cut, entered; and those lineups' mean real finish percentile and top-1% rate over the slate's graded 100+ contests (dk_eval.py apyield, ap_yield.csv). Review the step sizes at 10 nights (now 2).",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-11",
-    "title": "Green-core shadow (mains)",
-    "status": "SHADOW",
-    "read": "What two picks would have entered in each main contest (`scripts/dk_core_shadow.py`, logging only; nothing played changes): the page's pick from the top 5 cores (a core = the lineup's 3 highest salaries; cores ranked by their best board value), and from the top 5 cores holding 2+ greens at lock (the checks green flag). Each is compared with the page's own pick on the whole kept pool (replayed on the same machinery) and with the lineups really entered, on the real standings. Cells: per-slate deltas (the mean over the slate's main contests; $ per lineup, each contest weighted alike), mean ± SE (slates), ahead = slates the variant beat the reference. Decision (process.md rule 5): PROVEN needs dollars AND finish pct ahead of the page's pick on 7 of 10 counted main slates. Pre-registration: the 7 nights graded in cc44bc8 (through 2026-11-26), context only, outside the count. A restricted pick can fill short (the build's max exposure and min-unique caps within 5 cores): finish pct and $ are per lineup picked, net % of fees on the fees those lineups would cost, and the last column shows the shortfall.",
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-12",
-    "title": "Counted (from 2026-11-28_157555): 4 main slates",
-    "status": "SHADOW",
-    "read": null,
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-13",
-    "title": "Pre-registration: 7 main slates",
-    "status": "SHADOW",
-    "read": null,
-    "source": "scorecard.md"
-   },
-   {
-    "id": "sc-14",
-    "title": "Contest selection vs the rules (operator, 2026-12-02)",
-    "status": "SHADOW",
-    "read": "- Flagships: 19 nights; REVIEW at 30 flagship nights (now 19). Realized ROI -71% on $1030 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (78 entries) vs mains 0.45 (1063).",
-    "source": "scorecard.md"
-   }
-  ]
+  "shadows": []
  },
  "research": [
   {
@@ -1176,7 +1384,7 @@
    "note": "Graded by battle-royale-research `scripts/dk_source.py` on the rows each source projects (aggregates only: the per-player values stay in the private repo). Bands by OUR projection; ours = 0 for a player Out at lock. Cells: mean over graded slates ± SE (slates); source − ours is paired per slate (negative = the source better); 'better on' counts slates."
   },
   {
-   "title": "Gajewski (shadow): 7 graded slates",
+   "title": "External projection sources (shadow): Gajewski (shadow): 7 graded slates",
    "note": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6. Disagreements (|source − ours| ≥ 4 points), pooled over graded slates: - below $7k: 186 players; the source closer on 47%; |error| ours minus source -0.38 points - $7k+: 64 players; the source closer on 50%; |error| ours minus source +0.54 points Minutes disagreements (|source − ours| ≥ 6 minutes), pooled over graded slates, who was closer on actual minutes: - below $7k: 59 players; the source closer on 37, ours on 22; |minutes error| ours minus source +2.24 - $7k+: 8 players; the source closer on 3, ours on 5; |minutes error| ours minus source +1.82 DK points per minute, players with 10+ actual minutes (MAE; bias = actual − projected), by tier: - below $7k: ours MAE 0.253 ± 0.007 (7), bias -0.016 ± 0.010 (7) | source MAE 0.269 ± 0.008 (7), bias -0.094 ± 0.012 (7) | rows 488 - $7k+: ours MAE 0.226 ± 0.017 (7), bias -0.093 ± 0.019 (7) | source MAE 0.235 ± 0.017 (7), bias -0.148 ± 0.012 (7) | rows 111 Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 7).",
    "columns": [
     "Headline",
@@ -1245,7 +1453,7 @@
    ]
   },
   {
-   "title": "RotoWire (shadow): 8 graded slates",
+   "title": "External projection sources (shadow): RotoWire (shadow): 8 graded slates",
    "note": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157545 ours with a source row 175 of 305, teams 19 of 20; 2026-11-27_157547 ours with a source row 117 of 230, teams 13 of 16; 2026-11-28_157555 ours with a source row 34 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 24 of 88, teams 3 of 6; 2026-11-30_157386 ours with a source row 17 of 115, teams 2 of 8; 2026-12-01_157388 ours with a source row 178 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 152 of 275, teams 17 of 18; 2026-12-03_157585 ours with a source row 8 of 87, teams 1 of 6. Disagreements (|source − ours| ≥ 4 points), pooled over graded slates: - below $7k: 143 players; the source closer on 45%; |error| ours minus source -0.36 points - $7k+: 39 players; the source closer on 64%; |error| ours minus source +1.37 points Minutes disagreements (|source − ours| ≥ 6 minutes), pooled over graded slates, who was closer on actual minutes: - below $7k: 104 players; the source closer on 41, ours on 61; |minutes error| ours minus source -1.49 - $7k+: 11 players; the source closer on 4, ours on 7; |minutes error| ours minus source -4.47 DK points per minute, players with 10+ actual minutes (MAE; bias = actual − projected), by tier: - below $7k: ours MAE 0.264 ± 0.027 (8), bias -0.045 ± 0.018 (8) | source MAE 0.266 ± 0.030 (8), bias -0.026 ± 0.024 (8) | rows 389 - $7k+: ours MAE 0.217 ± 0.020 (8), bias -0.095 ± 0.026 (8) | source MAE 0.194 ± 0.013 (8), bias -0.054 ± 0.036 (8) | rows 118 RotoWire (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 8). Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 2 of 10 for the review): settling (2 of 10). - Coefficients in force (fitted 2026-12-03 on 6 slates): c0 -34.14; chalk_team +0.215, big +0.000, val_gj +7.619, ou_c +0.196. - Chalk MAE, VA vs V0: +1.41 ± 0.27 (2), better on 2 of 2; top-8 miss (real - predicted) V0 +37.2, VA +22.1. Ownership misses, 2026-12-02 (157583; real - ours, primary tag first): - LeJuan Watts (UW) +31.3: other - Braeden Shrewsberry (ND) -25.4: other - Julius Halaifonua (OKST) +20.7: late out / replacement, Vegas total - Jordan Scott (MSU) -18.4: Vegas total - Adonis Ratliff (USC) -17.1: other - Primary tags over 23 graded slates: late out / replacement 17, chalk team 39, Vegas total 22, value concentration 9, price point 2, other 26 (recency off: no mirror history). Mixture valuation (shadow, prereg 4d48bb61), 4 source slates, latest 2026-12-02_157583: pre-decision (4 of 10 source slates). Mix − live, paired by slate: quintile ρ +0.200 ± 0.178 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.558 ± 0.557 (3 up, 1 down); over-trust gap +9.99 ± 5.56 (3 up, 1 down); fill real net $ +127.6 ± 129.0 (3 up, 1 down); finish pct +0.069 ± 0.062 (2 up, 2 down). - Weighted (ours 0.30 / GJ 0.50 / RW 0.20, prereg 2d133964) − live: pre-decision (4 of 10 source slates) quintile ρ +0.300 ± 0.274 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.552 ± 0.448 (3 up, 1 down); over-trust gap +13.03 ± 3.81 (4 up, 0 down); fill real net $ +47.2 ± 27.8 (3 up, 1 down); finish pct +0.114 ± 0.053 (4 up, 0 down). - Weighted − equal (read, not gated): quintile ρ +0.100 ± 0.100 (1 up, 0 down) [NOISE]; Q5 − Q1 realised ROI -0.006 ± 0.196 (3 up, 1 down); over-trust gap +3.05 ± 3.21 (3 up, 1 down); fill real net $ -80.4 ± 107.7 (3 up, 1 down); finish pct +0.045 ± 0.035 (3 up, 1 down). - RotoWire coverage of the kept pool's player slots (uncovered players use ours in RW worlds): mean 58%, lowest 27%, over 4 slates (2026-11-28_157555 83%, 2026-11-29_157384 27%, 2026-11-30_157386 35%, 2026-12-02_157583 86%).",
    "columns": [
     "Headline",
@@ -1314,7 +1522,7 @@
    ]
   },
   {
-   "title": "Strengths recipe (shadow): 8 graded slates, 6 counted toward the blend's 7-slate review",
+   "title": "External projection sources (shadow): Strengths recipe (shadow): 8 graded slates, 6 counted toward the blend's 7-slate review",
    "note": "S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of blend / S1 / MEAN_PPM / MEDIAN_PPM (S2 = S1, dropped; amendment 2026-12-01 b), the one ahead on paired points MAE by rule 5. Counted, all rows (6 slates, 564 player-rows): Counted, RotoWire-covered rows (6 slates, 365 player-rows): Context, every graded source slate, all rows (8 slates, 861 player-rows): Context, every graded source slate, RotoWire-covered rows (8 slates, 622 player-rows):",
    "columns": [
     "Recipe",
@@ -1572,7 +1780,7 @@
    ]
   },
   {
-   "title": "Source blend (projection arm, PROVISIONAL from 2026-11-28): 6 counted slates",
+   "title": "External projection sources (shadow): Source blend (projection arm, PROVISIONAL from 2026-11-28): 6 counted slates",
    "note": "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded. - MAE ours − blend (positive: the blend misses less): +0.28 ± 0.11 (6); blend ahead on 5 of 6 - bias ours 0.35 ± 0.28 (6), blend 0.77 ± 0.25 (6) - by triangulation group (MAE ours − blend): G1 -0.11 ± 0.14 (6); G2 +0.13 ± 0.14 (6); G3 +0.07 ± 0.15 (6); G4 +0.32 ± 0.43 (6); G5 +0.59 ± 1.28 (6); off board +0.51 ± 0.10 (6) - in/out splits (G5), counted: 59 players on 6 slates (32 played); MAE rule 4.72 vs ours (old keep-ours) 5.17; per slate ours − rule +0.59 ± 1.28 (6), rule ahead on 4 of 6 - in/out splits (G5), context, every graded source slate: 89 players on 8 slates (47 played); MAE rule 5.99 vs ours (old keep-ours) 7.11; per slate ours − rule +1.09 ± 1.10 (8), rule ahead on 6 of 8 - review at 7 counted slates (now 6); reverted if the blend is behind on most - not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded"
   },
   {
@@ -1585,7 +1793,15 @@
   },
   {
    "title": "Field P+D flagship re-gate (from 2026-12-03)",
-   "note": "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw. - no graded flagship slate with the field pool at lock yet"
+   "note": "Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw. - no graded flagship slate with the field pool at lock yet"
+  },
+  {
+   "title": "Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)",
+   "note": "Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 0): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more. - no graded flagship slate from 2026-12-04 yet"
+  },
+  {
+   "title": "Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)",
+   "note": "Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Nights: 0 of 10"
   },
   {
    "title": "P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)",
@@ -1604,7 +1820,7 @@
    "note": "What two picks would have entered in each main contest (`scripts/dk_core_shadow.py`, logging only; nothing played changes): the page's pick from the top 5 cores (a core = the lineup's 3 highest salaries; cores ranked by their best board value), and from the top 5 cores holding 2+ greens at lock (the checks green flag). Each is compared with the page's own pick on the whole kept pool (replayed on the same machinery) and with the lineups really entered, on the real standings. Cells: per-slate deltas (the mean over the slate's main contests; $ per lineup, each contest weighted alike), mean ± SE (slates), ahead = slates the variant beat the reference. Decision (process.md rule 5): PROVEN needs dollars AND finish pct ahead of the page's pick on 7 of 10 counted main slates. Pre-registration: the 7 nights graded in cc44bc8 (through 2026-11-26), context only, outside the count. A restricted pick can fill short (the build's max exposure and min-unique caps within 5 cores): finish pct and $ are per lineup picked, net % of fees on the fees those lineups would cost, and the last column shows the shortfall."
   },
   {
-   "title": "Counted (from 2026-11-28_157555): 4 main slates",
+   "title": "Green-core shadow (mains): Counted (from 2026-11-28_157555): 4 main slates",
    "note": null,
    "columns": [
     "Variant",
@@ -1640,7 +1856,7 @@
    ]
   },
   {
-   "title": "Pre-registration: 7 main slates",
+   "title": "Green-core shadow (mains): Pre-registration: 7 main slates",
    "note": null,
    "columns": [
     "Variant",
@@ -2669,12 +2885,42 @@
     "md": [
      "## Field P+D flagship re-gate (from 2026-12-03)",
      "",
-     "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.",
+     "Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.",
      "",
      "- no graded flagship slate with the field pool at lock yet",
      ""
     ],
-    "headline": "Flagship's page field is P+D (r 0.10, q 0.06, K 5), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.",
+    "headline": "Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 0). Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw.",
+    "research_detail": false
+   },
+   {
+    "area": "f6",
+    "title": "Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)",
+    "level": 2,
+    "md": [
+     "## Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)",
+     "",
+     "Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 0): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more.",
+     "",
+     "- no graded flagship slate from 2026-12-04 yet",
+     ""
+    ],
+    "headline": "Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 0): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more.",
+    "research_detail": false
+   },
+   {
+    "area": "f8",
+    "title": "Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)",
+    "level": 2,
+    "md": [
+     "## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)",
+     "",
+     "Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
+     "",
+     "- Nights: 0 of 10",
+     ""
+    ],
+    "headline": "Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.",
     "research_detail": false
    },
    {
