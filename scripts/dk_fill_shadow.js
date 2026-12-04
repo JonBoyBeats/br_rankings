@@ -87,6 +87,16 @@ async function routes(pg) {
         B.cut.keep || 500, (B.cut.pct || 10) / 100, B.cut.nights || 2000, null, bank.map((L, i) => lineupGroup(i)), { mode: B.cut.mode === "equal" ? "equal" : "merit" });
       cutShadow = { rank: "board", keep: r.keep, rounds: r.rounds.map(x => x.survivors), bankN: bank.length, contests: cs.map(c => String(c.id)), secs: (Date.now() - t0) / 1000 };
     }
+    // the keep shadow (2026-12-04, the operator adopted Keep 2,000; PREVIOUS = keep 1,000): a cash-cut build whose cut ran
+    // above keep_prev is re-cut by cash % at keep_prev, everything else as runCut; run after the board shadow, so it is unchanged
+    let keepShadow = null;
+    if (B.cut && B.cut.rank === "cash" && B.cut.keep_prev && (B.cut.keep || 0) > B.cut.keep_prev && (cst.bankAt || cst.bankN)) {
+      const t0 = Date.now(), ns = entriesN(), F = fieldOf(), bank = BANK.lineups.slice(0, cst.bankAt || cst.bankN);
+      const cs = (slate.contests || []).filter(c => ns[String(c.id)] && c.payouts);
+      const r = await DKSim.cutPool(ctx(), bank, cs.map(c => ({ contest: c, n: ns[String(c.id)], field: fieldFor(c) })), F.field, fieldDoc.z,
+        B.cut.keep_prev, (B.cut.pct || 10) / 100, B.cut.nights || 2000, null, bank.map((L, i) => lineupGroup(i)), { mode: B.cut.mode === "equal" ? "equal" : "merit", rank: "cash" });
+      keepShadow = { rank: "cash", keep_at: B.cut.keep_prev, keep: r.keep, rounds: r.rounds.map(x => x.survivors), bankN: bank.length, contests: cs.map(c => String(c.id)), secs: (Date.now() - t0) / 1000 };
+    }
     // caps off (2026-12-04, amendment 5): the page's fill again, each main contest's draw with its Max exposure and the night
     // cap removed (Min unique, Max contests per lineup, Max core, his own Max% and the top-up as the page has them; the
     // flagships and the rest under their caps, so the mains see the same taken lineups); kept for the main contests only.
@@ -103,7 +113,7 @@ async function routes(pg) {
       Object.keys(co).forEach(cid => { if (isMain(slate.contests.find(x => String(x.id) === cid))) res.fill_shadow_capsoff[cid] = co[cid]; }); } finally { DKSim.pick = pick0; }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, cut_shadow_board: cutShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
              kept: CUT && CUT.keep ? CUT.keep.length : 0, board: !!(CUT && CUT.board && CUT.board.values), blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
   out.errors = errors;

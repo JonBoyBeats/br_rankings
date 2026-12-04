@@ -336,6 +336,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + fill_type_lines()
     out += [""] + fill_shadow_lines()
     out += [""] + cut_shadow_lines()
+    out += [""] + keep_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -838,6 +839,28 @@ def cut_shadow_lines(rows=None, missing=None):
            "pooled: within 2 / within 1, live minus shadow, pts. Review at %d slates: back to board value if the shadow is ahead on "
            "within 2 on 7+ of %d, or the mean is negative with its 2-SE range excluding 0." % (C.CUT_REVIEW, C.CUT_REVIEW), ""]
     out += ["- **RED** cut shadow missing for %s (standings in for %d contest%s): %s" % (k, n, "" if n == 1 else "s", w) for k, n, w in missing]
+    d = [x["d6"] for x in sl]
+    m, se, k = C.mean_se(d)
+    out.append("- Slates: %d of %d%s" % (len(sl), C.CUT_REVIEW, (" (" + ", ".join("%s %+.1f / %+.1f" % (x["slate"], x["d6"], x["d7"]) for x in sl) + ")") if sl else ""))
+    if d:
+        out.append("- Within 2, live minus shadow: %+.1f%s over %d, ahead %d, behind %d; verdict %s" % (
+            m, (" ± %.1f" % se) if se is not None else "", k, sum(1 for v in d if v > 0), sum(1 for v in d if v < 0), (C.cut_verdict(sl) or "not yet").upper()))
+    return out
+
+
+def keep_shadow_lines(rows=None, missing=None):
+    """Keep 2,000 (2026-12-04, the operator): the live cut minus its keep-1,000 shadow (cash %, the same bank) per slate on
+    real top-100 within 2, the review count and verdict (the cut rank's rule shape), and a RED line for each due build
+    with standings in and no keep shadow."""
+    import dk_cards as C
+    rows = (E.read(E.KEEP_SHADOW_EVAL) if os.path.exists(E.KEEP_SHADOW_EVAL) else []) if rows is None else rows
+    sl = E.cut_shadow_slates(rows)
+    missing = E.cut_shadow_missing(arm="cut_shadow_keep") if missing is None else missing
+    out = ["## Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)", "",
+           "The live cut (cash %%, Keep 2,000) against the same bank re-cut by cash %% at keep 1,000 (PREVIOUS) on each slate's real "
+           "top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at %d slates: back to keep 1,000 if the "
+           "shadow is ahead on within 2 on 7+ of %d, or the mean is negative with its 2-SE range excluding 0." % (C.CUT_REVIEW, C.CUT_REVIEW), ""]
+    out += ["- **RED** keep shadow missing for %s (standings in for %d contest%s): %s" % (k, n, "" if n == 1 else "s", w) for k, n, w in missing]
     d = [x["d6"] for x in sl]
     m, se, k = C.mean_se(d)
     out.append("- Slates: %d of %d%s" % (len(sl), C.CUT_REVIEW, (" (" + ", ".join("%s %+.1f / %+.1f" % (x["slate"], x["d6"], x["d7"]) for x in sl) + ")") if sl else ""))

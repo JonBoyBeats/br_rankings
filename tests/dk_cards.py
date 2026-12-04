@@ -149,6 +149,23 @@ with tempfile.TemporaryDirectory() as _t:
     check("cut_shadow_missing: a cash build with standings and no shadow is listed; with the shadow it is not; a board build never",
           [k for k, _, _ in _ms] == ["2026-12-05_7"] and E.cut_shadow_missing(_t, os.path.join(_t, "sh"), _sd) == []
           and E.cut_shadow_missing(_t, os.path.join(_t, "none"), os.path.join(_t, "none")) == [], _ms)
+    # the keep shadow (2026-12-04, Keep 2,000 adopted): due only on a cash cut above cut.keep_prev; graded from cut_shadow_keep
+    check("keep shadow: not due on a build without keep_prev (every build before 2026-12-04), so no RED there",
+          not E.keep_shadow_due(_B) and E.cut_shadow_missing(_t, os.path.join(_t, "none"), _sd, arm="cut_shadow_keep") == [], "")
+    _B["cut"] = {"rank": "cash", "keep": 2000, "keep_prev": 1000}
+    json.dump(_B, open(os.path.join(_t, "dk_bank_x.json"), "w"))
+    _mk = E.cut_shadow_missing(_t, os.path.join(_t, "sh"), _sd, arm="cut_shadow_keep")
+    check("keep shadow: a Keep 2,000 cash build with standings and no cut_shadow_keep is listed (RED), even beside a board shadow; keep 1,000 by hand is not due",
+          E.keep_shadow_due(_B) and [k for k, _, _ in _mk] == ["2026-12-05_7"] and "cut_shadow_keep" in _mk[0][2]
+          and not E.keep_shadow_due({"cut": {"rank": "cash", "keep": 1000, "keep_prev": 1000}}), _mk)
+    json.dump({"date": "2026-12-05", "draft_group": "7", "cut_shadow_board": {"keep": [2]}, "cut_shadow_keep": {"keep": [2]}}, open(os.path.join(_t, "sh", "2026-12-05_7.json"), "w"))
+    _kr = E.cut_shadow_rows(os.path.join(_t, "sh"), _t, _fr, arm="cut_shadow_keep")
+    check("keep shadow: graded like the cut shadow (same columns), and no RED once it exists",
+          _kr == _cr and E.cut_shadow_missing(_t, os.path.join(_t, "sh"), _sd, arm="cut_shadow_keep") == [], _kr)
+    import dk_scorecard as SC
+    _kl = SC.keep_shadow_lines(_kr, missing=[("2026-12-06_9", 2, "not run")])
+    check("keep shadow: the scorecard section counts slates of 10 and prints a RED line for a missing shadow",
+          any("Slates: 1 of 10" in x for x in _kl) and any(x.startswith("- **RED** keep shadow missing for 2026-12-06_9") for x in _kl), _kl)
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

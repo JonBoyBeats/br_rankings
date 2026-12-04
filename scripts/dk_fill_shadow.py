@@ -139,7 +139,9 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "fill_shadow_capsoff": o["fill_shadow_capsoff"], "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
                "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],
                # the cut shadow (2026-12-04): a cash-ranked cut re-cut by board value (the previous ranking), kept bank indexes
-               "cut_rank": (B.get("cut") or {}).get("rank") or "board", "cut_shadow_board": o.get("cut_shadow_board")}
+               "cut_rank": (B.get("cut") or {}).get("rank") or "board", "cut_shadow_board": o.get("cut_shadow_board"),
+               # the keep shadow (2026-12-04): a cash cut above keep_prev re-cut by cash % at keep_prev (1,000, the PREVIOUS keep)
+               "cut_shadow_keep": o.get("cut_shadow_keep")}
         json.dump(doc, open(of, "w"), indent=0)
         n = lambda a: sum(len(v) for v in o[a].values())
         log(dict(base, status="ok", why="", fill_prev=n("fill_prev"), fill_shadow_bf=n("fill_shadow_bf"), blend=int(bool(o.get("blend")))))

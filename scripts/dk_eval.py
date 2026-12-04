@@ -2007,10 +2007,13 @@ def bankcover(a=None):
 # re-cut of the same bank (scripts/dk_fill_shadow.py, cut_shadow_board), on each 200+ contest's real top 100 (as the bank
 # cover, C1's measure): the share within 2 players (6 of 8 shared with a kept lineup) and within 1 (7 of 8).
 CUT_SHADOW_EVAL = os.path.join(DK, "cut_shadow_eval.csv")
+# The keep shadow (2026-12-04, the operator adopted Keep 2,000; PREVIOUS = keep 1,000): the same columns, the live cut
+# against the bank re-cut by cash % at keep_prev (cut_shadow_keep in the shadow file).
+KEEP_SHADOW_EVAL = os.path.join(DK, "keep_shadow_eval.csv")
 CUT_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest_type", "entries", "n", "live_kept", "shadow_kept", "live_6", "shadow_6", "live_7", "shadow_7"]
 
 
-def cut_shadow_rows(shadow_dir=None, builds_dir=None, field_rows=None):
+def cut_shadow_rows(shadow_dir=None, builds_dir=None, field_rows=None, arm="cut_shadow_board"):
     builds = {}
     for f in sorted(glob.glob(os.path.join(builds_dir or BUILDS, "dk_bank_*.json"))):
         b = json.load(open(f))
@@ -2020,7 +2023,7 @@ def cut_shadow_rows(shadow_dir=None, builds_dir=None, field_rows=None):
     for f in sorted(glob.glob(os.path.join(shadow_dir or FILL_SHADOW, "*.json"))):
         sd = json.load(open(f))
         key, g = "%s_%s" % (sd["date"], sd["draft_group"]), str(sd["draft_group"])
-        b, sh = builds.get(key), sd.get("cut_shadow_board")
+        b, sh = builds.get(key), sd.get(arm)
         if not b or not sh or g not in by:
             continue
         cs = b.get("cut_state") or {}
@@ -2053,8 +2056,15 @@ def cut_shadow_slates(rows):
     return out
 
 
-def cut_shadow_missing(builds_dir=None, shadow_dir=None, standings_dir=None):
-    """[(slate, graded contests, why)] for each build cut by sim cash % with standings in and no board-value cut shadow."""
+def keep_shadow_due(b):
+    """A build the keep shadow applies to (2026-12-04): cut by sim cash % above its cut.keep_prev (Keep 2,000 adopted; PREVIOUS 1,000)."""
+    c = b.get("cut") or {}
+    return c.get("rank") == "cash" and bool(c.get("keep_prev")) and (c.get("keep") or 0) > c["keep_prev"]
+
+
+def cut_shadow_missing(builds_dir=None, shadow_dir=None, standings_dir=None, arm="cut_shadow_board"):
+    """[(slate, graded contests, why)] for each build cut by sim cash % with standings in and no board-value cut shadow
+    (arm "cut_shadow_keep": each build keep_shadow_due with no keep-1,000 shadow)."""
     lp = os.path.join(DK, "fill_shadow_log.csv")
     why = {"%s_%s" % (r["date"], r["draft_group"]): "%s: %s" % (r.get("status"), r.get("why")) for r in (read(lp) if os.path.exists(lp) else [])}
     out = []
@@ -2063,13 +2073,13 @@ def cut_shadow_missing(builds_dir=None, shadow_dir=None, standings_dir=None):
             b = json.load(open(f))
         except (OSError, ValueError):
             continue
-        if (b.get("cut") or {}).get("rank") != "cash":
+        if (b.get("cut") or {}).get("rank") != "cash" or (arm == "cut_shadow_keep" and not keep_shadow_due(b)):
             continue
         key = "%s_%s" % (b.get("day"), b.get("draft_group"))
         graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or STANDINGS, "contest-standings-%s.csv" % c))]
         sf = os.path.join(shadow_dir or FILL_SHADOW, key + ".json")
-        if graded and not (os.path.exists(sf) and json.load(open(sf)).get("cut_shadow_board")):
-            out.append((key, len(graded), why.get(key) or ("the shadow file has no cut shadow" if os.path.exists(sf) else "not run (python3 scripts/dk_fill_shadow.py)")))
+        if graded and not (os.path.exists(sf) and json.load(open(sf)).get(arm)):
+            out.append((key, len(graded), why.get(key) or ("the shadow file has no %s" % arm if os.path.exists(sf) else "not run (python3 scripts/dk_fill_shadow.py)")))
     return out
 
 
@@ -2082,6 +2092,14 @@ def cutshadow(a=None):
         w.writerows(rows)
     sl = cut_shadow_slates(rows)
     print("  cut_shadow_eval.csv: %d contests, %d slates; live cut minus board-value shadow, top-100 within 2: %s" % (
+        len(rows), len(sl), "%+.1f mean" % S.mean(x["d6"] for x in sl) if sl else "n/a"))
+    rows = cut_shadow_rows(arm="cut_shadow_keep")
+    with open(KEEP_SHADOW_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CUT_SHADOW_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    sl = cut_shadow_slates(rows)
+    print("  keep_shadow_eval.csv: %d contests, %d slates; live cut (keep 2,000) minus keep-1,000 shadow, top-100 within 2: %s" % (
         len(rows), len(sl), "%+.1f mean" % S.mean(x["d6"] for x in sl) if sl else "n/a"))
 
 

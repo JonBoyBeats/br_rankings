@@ -24,6 +24,8 @@ async function routes(pg) {
   await pg.waitForSelector("#players .row");
   const sel = await pg.evaluate(() => ({ v: $("cutRank").value, opts: [...$("cutRank").options].map(o => o.value) }));
   check("cut rank: Cash % is the default, Board value (previous) selectable", sel.v === "cash" && sel.opts.join() === "cash,board", JSON.stringify(sel));
+  const kp = await pg.evaluate(() => ({ v: $("cutKeep").value, dv: $("cutKeep").defaultValue, ac: $("cutKeep").getAttribute("autocomplete") }));
+  check("keep: 2,000 by default on load (adopted 2026-12-04), and a typed value is not restored by the browser (autocomplete off)", kp.v === "2000" && kp.dv === "2000" && kp.ac === "off", JSON.stringify(kp));
 
   // a small bank (Autopilot v2 at test sizes) and two entered contests
   const cids = await pg.evaluate(() => {
@@ -46,6 +48,8 @@ async function routes(pg) {
   });
   check("cut rank: a cash cut records rank \"cash\" in the cut settings and the build (cut.rank) and the bank as cut (cut_state.bankAt, for the nightly shadow), and says so",
         run.s1.rank === "cash" && run.d1 && run.d1.rank === "cash" && /Ranked by sim cash %/.test(run.m1) && run.a1 === run.n, JSON.stringify({ s1: run.s1, d1: run.d1, m1: run.m1 }));
+  check("keep: every cut records keep_prev 1000 (PREVIOUS, the nightly keep-1,000 shadow) beside the Keep it ran at, in the settings and the build",
+        run.s1.keep_prev === 1000 && run.d1.keep_prev === 1000 && run.s1.keep === 30 && run.s2.keep_prev === 1000, JSON.stringify({ s1: run.s1, s2: run.s2 }));
   check("cut rank: Board value (previous) records no rank and no bankAt (as every build before 2026-12-04) and its message is unchanged",
         !("rank" in run.s2) && run.d2 && !("rank" in run.d2) && !/cash %/.test(run.m2) && run.a2 === undefined, JSON.stringify({ s2: run.s2, d2: run.d2, a2: run.a2 }));
 
