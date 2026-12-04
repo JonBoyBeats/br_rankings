@@ -1256,6 +1256,23 @@ function audit(name, L, o) {
   });
   check("fill proposal 1: the random objective takes the highest key first under the caps; flagship/main fill from the top half; the previous fill still picks",
         rnd.n >= 1 && rnd.first === rnd.top && rnd.half !== false && rnd.prev !== false, JSON.stringify(rnd));
+  // best first for the mains (2026-12-04, the operator): Main fill defaults to Best first; a main contest's first pick is the kept
+  // lineup with the highest board value, its picks in board-value order; the flagships unchanged; Top-half random (previous) draws
+  const bfm = await pg.evaluate(async () => {
+    if (!(CUT && CUT.keep && CUT.board && CUT.board.values)) return { skip: true };
+    const tv = {}; CUT.keep.forEach((bi, k) => { tv[bi] = CUT.board.values[k] || 0; });
+    const prof = cid => profileOf(slate.contests.find(x => String(x.id) === cid));
+    const def = $("mainFill").value, a = {}; const ma = await pickPortfolios(a);
+    $("mainFill").value = "random"; const b = {}; const mb = await pickPortfolios(b); $("mainFill").value = "best";
+    const mains = Object.keys(a).filter(cid => prof(cid) === "main"), flags = Object.keys(a).filter(cid => prof(cid) === "flagship");
+    const best = Math.max.apply(null, Object.values(tv));
+    return { def, mains: mains.length, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
+             ordered: mains.every(cid => a[cid].every((bi, k) => k === 0 || (tv[bi] || 0) <= (tv[a[cid][k - 1]] || 0) + 1e-9)),
+             flagSame: flags.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), mainDiff: mains.some(cid => JSON.stringify(a[cid]) !== JSON.stringify(b[cid])),
+             msgA: /best first by board value/.test(ma) && /\[Main \(best first\)\]/.test(ma), msgB: /\[Main \(top-half random\)\]/.test(mb), doc: buildDoc().pick.mainFill };
+  });
+  check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best",
+        !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
   dialogs = [];
   await pg.selectOption("#pfObj", "cover");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
@@ -1290,7 +1307,7 @@ function audit(name, L, o) {
         new Set(pf[c]).size === pf[c].length), JSON.stringify(pf));
   const pfAll = Object.values(pf).flat();
   check("portfolios: each lineup in one contest only, the flagship first (its profile named)", new Set(pfAll).size === pfAll.length &&
-        /the flagships first, then the main contests \(each a random draw from the kept pool's top half by sim value\), then the rest by stake: CBB \$6K Pull Up Jumper \[\$2K to 1st\] \[Flagship \(top-half random\)\]: 1 of 1/.test(pmsg), pmsg);
+        /the flagships first, then the main contests \(each best first by board value\), then the rest by stake: CBB \$6K Pull Up Jumper \[\$2K to 1st\] \[Flagship \(top-half random\)\]: 1 of 1/.test(pmsg), pmsg);
   check("portfolios: each fills its entries, or says what stops it", Object.keys(size).every(c => pf[c].length === size[c]) || /short: .* stops it|runs out/.test(pmsg), pmsg);
   // a short set completes itself by relaxing one cap a step (C4) and says so: the audit holds it to what it reports
   const rxExpo = /Max exposure relaxed to 70%/.test(pmsg) ? 0.7 : 0.6, rxCore = /Max core relaxed to 25%/.test(pmsg) ? 0.25 : /Max core relaxed to 20%/.test(pmsg) ? 0.2 : 0.15;
@@ -1479,7 +1496,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first$/.test(await pg.textContent("#fillSetSum")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -1590,7 +1607,7 @@ function audit(name, L, o) {
     return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
   });
   check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(top-half random\) 2 · Main \(top-half random\) 1$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(top-half random\) 2 · Main \(best first\) 1$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
         pr1.joint === "" &&
         pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the
@@ -1631,10 +1648,10 @@ function audit(name, L, o) {
     const flag = (PF["197791872"] || []).concat(PF["197791877"] || []);
     return { A: A.length, Q: Q.length, D: D.length, testOut: !A.concat(Q, flag).some(testIn), maxUses: Math.max(...Object.values(uses)),
              nightMax: Math.max(...Object.keys(used).filter(id => !lk[id]).map(id => used[id])), nightLim: nightLimit(),
-             own: /\$1\.25K And-One \[Main \(top-half random\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(top-half random\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main · lab\]: \d of 3/.test(st),
+             own: /\$1\.25K And-One \[Main \(best first\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(best first\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main · lab\]: \d of 3/.test(st),
              lab: (document.querySelector('#profList .prow[data-cid="197873654"] .pstat') || {}).textContent || "" };
   }, blk0.g);
-  check("main contests: And-One and Quarter Jukebox each a top-half random draw, Dime Time by its own Max ROI; a lineup in up to 3 contests; a test idea never outside Dime Time; no player past the night cap",
+  check("main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; a lineup in up to 3 contests; a test idea never outside Dime Time; no player past the night cap",
         blk.A >= 3 && blk.Q >= 3 && blk.D >= 1 && blk.own && blk.testOut && blk.maxUses <= 3 && blk.nightMax <= blk.nightLim && /^Test ideas: /.test(blk.lab), JSON.stringify(blk));
   const chk = await pg.evaluate(async () => {      // the chalk batch: near the top projections (above the kept pool on projection and ownership)
     const n0 = QUAL_CHALK_N, noise = QUAL_NOISE; QUAL_CHALK_N = 60;
@@ -2307,7 +2324,7 @@ function audit(name, L, o) {
     heads: [...document.querySelectorAll("#fillPlayersSlot #players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "stepBank" &&
-        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)?$/.test(fb.sum) &&
+        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first$/.test(fb.sum) &&
         ["Here", "Tonight", "\u0394 cut", "Cut"].every(h => fb.heads.includes(h)) && !fb.heads.includes("Bank") && !fb.heads.includes("Room"), JSON.stringify(fb));
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {

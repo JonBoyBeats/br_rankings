@@ -2142,7 +2142,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
             arms = {"entered": [b["pool"][i] for i in ((b.get("portfolios") or {}).get(cid) or []) if i not in hand],
                     "fill_prev_off": (sd.get("ids") or {}).get("fill_prev", {}).get(cid) or [],
                     "fill_shadow_bf": (sd.get("ids") or {}).get("fill_shadow_bf", {}).get(cid) or [],
-                    "fill_shadow_capsoff": (sd.get("ids") or {}).get("fill_shadow_capsoff", {}).get(cid) or []}
+                    "fill_shadow_capsoff": (sd.get("ids") or {}).get("fill_shadow_capsoff", {}).get(cid) or [],
+                    # top-half random, PREVIOUS since the mains went best first (2026-12-04)
+                    "fill_shadow_rand": (sd.get("ids") or {}).get("fill_shadow_rand", {}).get(cid) or []}
             for who, Ls in arms.items():
                 if not Ls:
                     continue

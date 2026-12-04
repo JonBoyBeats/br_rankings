@@ -166,6 +166,15 @@ with tempfile.TemporaryDirectory() as _t:
     _kl = SC.keep_shadow_lines(_kr, missing=[("2026-12-06_9", 2, "not run")])
     check("keep shadow: the scorecard section counts slates of 10 and prints a RED line for a missing shadow",
           any("Slates: 1 of 10" in x for x in _kl) and any(x.startswith("- **RED** keep shadow missing for 2026-12-06_9") for x in _kl), _kl)
+    # mains best first (2026-12-04): RED without fill_shadow_rand on a best-first build; nights read entered minus random
+    _B["pick"] = {"mainFill": "best"}
+    json.dump(_B, open(os.path.join(_t, "dk_bank_x.json"), "w"))
+    _ml = SC.main_best_lines([], _t, os.path.join(_t, "sh"), _sd)
+    check("mains best first: a best-first build with standings and no fill_shadow_rand is RED", any(x.startswith("- **RED** top-half random shadow missing for 2026-12-05_7") for x in _ml), _ml)
+    _rw = lambda who, d: {"date": "2026-12-05", "draft_group": "7", "contest_id": "c", "type": "main", "who": who, "lineups": "5", "dollars": str(d), "top100": "0.2", "finish_pct": "0.5"}
+    _ml2 = SC.main_best_lines([_rw("entered", 30), _rw("fill_shadow_rand", 10), _rw("fill_prev_off", 40), _rw("fill_shadow_capsoff", 30)], _t, os.path.join(_t, "sh"), _sd)
+    check("mains best first: a night with every arm counts, entered minus random +$20 ahead, verdict not yet before 10",
+          any("Nights: 1 of 10" in x for x in _ml2) and any("entered − fill_shadow_rand: $ +20" in x for x in _ml2) and any("NOT YET" in x for x in _ml2), _ml2)
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

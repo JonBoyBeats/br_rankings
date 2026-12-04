@@ -335,6 +335,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + over_trust_lines()
     out += [""] + fill_type_lines()
     out += [""] + fill_shadow_lines()
+    out += [""] + main_best_lines()
     out += [""] + cut_shadow_lines()
     out += [""] + keep_shadow_lines()
     out += [""] + bank_lines()
@@ -935,6 +936,69 @@ def fill_shadow_lines(rows=None, log=None, builds_dir=None, shadow_dir=None, sta
             m, se, n = agg(v)
             cells.append("%s %s, ahead %d" % ({"dollars": "$", "top100": "top-100", "finish": "finish pct"}[m_], f_ms(m, se, n, signed=True), sum(1 for x in v if x > 0)))
         out.append("- entered − %s: %s" % (a, "; ".join(cells)))
+    return out + [""]
+
+
+# Mains best first (2026-12-04, the operator; F3 / C4): from the first build whose pick.mainFill is "best", the entered
+# main fill against fill_shadow_rand (top-half random, PREVIOUS) on dollars (the arm scaled to the entered count), with
+# Max ROI and caps off beside it. Review at MAIN_REVIEW nights (dk_cards.review_verdict on dollars): back to top-half
+# random if it is ahead on 7+ of 10, or the mean is negative beyond 2 SE. A best-first build with graded standings and no
+# fill_shadow_rand is RED.
+def main_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    import dk_cards as C
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    best, red = set(), []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("pick") or {}).get("mainFill") != "best":
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        best.add(key)
+        graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        sf = os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")
+        try:
+            has = os.path.exists(sf) and bool(json.load(open(sf)).get("fill_shadow_rand"))
+        except (OSError, ValueError):
+            has = False
+        if graded and not has:
+            red.append("- **RED** top-half random shadow missing for %s (standings in for %d contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
+    by = defaultdict(lambda: defaultdict(dict))
+    for r in rows:
+        k = "%s_%s" % (r["date"], r["draft_group"])
+        if r.get("type") == "main" and k in best:
+            by[k][r["contest_id"]][r["who"]] = r
+    arms = ("fill_shadow_rand", "fill_prev_off", "fill_shadow_capsoff")
+    d = {a: {"dollars": [], "top100": []} for a in arms}
+    nights = []
+    for k, cs in sorted(by.items()):
+        full = [c for c in cs.values() if all(w in c for w in ("entered",) + arms)]
+        if not full or len(full) < len(cs):
+            continue
+        nights.append(k)
+        for a in arms:
+            sc = lambda c: num(c["entered"]["lineups"]) / num(c[a]["lineups"]) if num(c[a]["lineups"]) else 1
+            d[a]["dollars"].append(sum(num(c["entered"]["dollars"]) - num(c[a]["dollars"]) * sc(c) for c in full))
+            w = sum(num(c["entered"]["lineups"]) for c in full)
+            d[a]["top100"].append(100 * sum((num(c["entered"]["top100"]) - num(c[a]["top100"])) * num(c["entered"]["lineups"]) for c in full) / w)
+    v = C.review_verdict(d["fill_shadow_rand"]["dollars"], MAIN_REVIEW)
+    out = ["## Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)", "",
+           "Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when "
+           "all arms exist: fill_shadow_rand (top-half random, PREVIOUS), fill_prev_off (Max ROI) and fill_shadow_capsoff. Dollars "
+           "(the arm scaled to the entered count) and top-100 rate, pts. Review at %d nights: back to top-half random if it is "
+           "ahead on dollars on 7+ of %d, or the mean is negative with its 2-SE range excluding 0." % (MAIN_REVIEW, MAIN_REVIEW), ""]
+    out += red
+    out.append("- Nights: %d of %d%s" % (len(nights), MAIN_REVIEW, (" (" + ", ".join(nights) + ")") if nights else ""))
+    for a in arms:
+        cells = []
+        for m_ in ("dollars", "top100"):
+            m, se, n = agg(d[a][m_])
+            cells.append("%s %s, ahead %d" % ({"dollars": "$", "top100": "top-100"}[m_], f_ms(m, se, n, signed=True), sum(1 for x in d[a][m_] if x > 0)))
+        out.append("- entered − %s: %s" % (a, "; ".join(cells)))
+    if nights:
+        out.append("- Verdict (best first vs top-half random): %s" % (v or "not yet").upper())
     return out + [""]
 
 

@@ -60,6 +60,9 @@ async function routes(pg) {
     if (pk.maxExpo != null) $("maxExpo").value = pk.maxExpo;
     if (pk.minUnique != null) $("minUnique").value = pk.minUnique;
     if (pk.maxCore != null) $("maxCore").value = pk.maxCore;
+    // Main fill (2026-12-04): the arms below were defined on the top-half random main fill, so they run with it; the live
+    // fill's choice is the build's pick.mainFill ("best" from 2026-12-04; absent before: random)
+    if ($("mainFill")) $("mainFill").value = "random";
     const msgs = {}, res = {};
     const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
     // best first: the random fill's keys replaced by the cut's board value (higher first), so the same caps and relax
@@ -111,9 +114,12 @@ async function routes(pg) {
     };
     try { const co = {}; msgs.fill_shadow_capsoff = await pickPortfolios(co); res.fill_shadow_capsoff = {};
       Object.keys(co).forEach(cid => { if (isMain(slate.contests.find(x => String(x.id) === cid))) res.fill_shadow_capsoff[cid] = co[cid]; }); } finally { DKSim.pick = pick0; }
+    // fill_shadow_rand (2026-12-04, the operator adopted best first for the mains; PREVIOUS = top-half random): the page's
+    // fill with Main fill on Top-half random, every contest kept; run last, so every arm above is unchanged
+    { const ro = {}; msgs.fill_shadow_rand = await pickPortfolios(ro); res.fill_shadow_rand = ro; }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
              kept: CUT && CUT.keep ? CUT.keep.length : 0, board: !!(CUT && CUT.board && CUT.board.values), blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
   out.errors = errors;
