@@ -47,7 +47,7 @@ async function render(b, page, js) {
   check("CBB: no page errors", !c.errors.length, c.errors);
   if (process.env.RESULTS_DUMP) fs.writeFileSync(process.env.RESULTS_DUMP, c.text);     // the page as text, for review
   check("CBB order: season P&L, by class, nightly first", c.ids.slice(0, 3).join() === "brr-season,brr-classes,brr-nightly", c.ids);
-  check("CBB: decisions, the card sections, tracker, research after", c.ids.slice(3).join() === "brr-decisions,brr-projections,brr-ownership,brr-field,brr-bank,brr-tracker,brr-research", c.ids);
+  check("CBB: decisions, the card sections, tracker, research after", c.ids.slice(3).join() === "brr-decisions,brr-projections,brr-ownership,brr-field,brr-bank,brr-cut,brr-fill,brr-selection,brr-tracker,brr-research", c.ids);
   check("CBB: every section titled, nav matches", c.titles.every(t => t.trim()) && c.nav.length === c.ids.length, [c.titles, c.nav]);
   check("CBB: money and finishes are not drawn twice", !c.ids.includes("brr-money") && !c.ids.includes("brr-finishes"), c.ids);
   const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cbb/dk/results.json"), "utf8"));

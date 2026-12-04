@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-04T22:18:44+00:00",
+  "generated": "2026-12-04T22:31:51+00:00",
   "through": "2026-12-03",
   "nights": 18,
   "note": "18 nights (26 slates), 2026-11-16 to 2026-12-03. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -947,6 +947,7 @@
     "roi": -0.7278,
     "nights": 19,
     "review_at": 30,
+    "target": 3,
     "luck_removed": {
      "roi": 21.0,
      "lr80": [
@@ -963,7 +964,123 @@
     "mains": {
      "finish_pct": 0.448,
      "entries": 1063
-    }
+    },
+    "slates": [
+     {
+      "slate": "2026-11-16_156660",
+      "date": "2026-11-16",
+      "flagship": 0.775,
+      "mains": 0.635
+     },
+     {
+      "slate": "2026-11-18_157033",
+      "date": "2026-11-18",
+      "flagship": 0.328,
+      "mains": 0.588
+     },
+     {
+      "slate": "2026-11-19_157138",
+      "date": "2026-11-19",
+      "flagship": 0.162,
+      "mains": 0.385
+     },
+     {
+      "slate": "2026-11-19_157139",
+      "date": "2026-11-19",
+      "flagship": 0.69,
+      "mains": 0.44
+     },
+     {
+      "slate": "2026-11-20_157013",
+      "date": "2026-11-20",
+      "flagship": 0.37,
+      "mains": 0.385
+     },
+     {
+      "slate": "2026-11-20_157015",
+      "date": "2026-11-20",
+      "flagship": 0.405,
+      "mains": 0.335
+     },
+     {
+      "slate": "2026-11-21_157017",
+      "date": "2026-11-21",
+      "flagship": 0.388,
+      "mains": 0.142
+     },
+     {
+      "slate": "2026-11-22_157019",
+      "date": "2026-11-22",
+      "flagship": 0.39,
+      "mains": 0.169
+     },
+     {
+      "slate": "2026-11-23_157021",
+      "date": "2026-11-23",
+      "flagship": 0.838,
+      "mains": 0.737
+     },
+     {
+      "slate": "2026-11-24_157024",
+      "date": "2026-11-24",
+      "flagship": 0.142,
+      "mains": 0.198
+     },
+     {
+      "slate": "2026-11-24_157026",
+      "date": "2026-11-24",
+      "flagship": 0.466,
+      "mains": 0.344
+     },
+     {
+      "slate": "2026-11-25_157293",
+      "date": "2026-11-25",
+      "flagship": 0.668,
+      "mains": 0.64
+     },
+     {
+      "slate": "2026-11-25_157295",
+      "date": "2026-11-25",
+      "flagship": 0.594,
+      "mains": 0.462
+     },
+     {
+      "slate": "2026-11-26_157380",
+      "date": "2026-11-26",
+      "flagship": 0.618,
+      "mains": null
+     },
+     {
+      "slate": "2026-11-26_157382",
+      "date": "2026-11-26",
+      "flagship": 0.527,
+      "mains": null
+     },
+     {
+      "slate": "2026-11-27_157545",
+      "date": "2026-11-27",
+      "flagship": 0.597,
+      "mains": null
+     },
+     {
+      "slate": "2026-11-27_157547",
+      "date": "2026-11-27",
+      "flagship": 0.649,
+      "mains": null
+     },
+     {
+      "slate": "2026-12-02_157583",
+      "date": "2026-12-02",
+      "flagship": 0.517,
+      "mains": 0.309
+     },
+     {
+      "slate": "2026-12-03_157585",
+      "date": "2026-12-03",
+      "flagship": 0.572,
+      "mains": 0.473
+     }
+    ]
    },
    "qualifier": {
     "paused_from": "2026-12-01",
@@ -1283,30 +1400,6 @@
  "tracker": {
   "arms": [
    {
-    "id": "flagship_review",
-    "title": "Flagships small (about 3 a night): luck-removed ROI and finish pct vs mains",
-    "status": "FORWARD TEST",
-    "chip": "settling 19 of 30",
-    "nights": 19,
-    "of": 30,
-    "read": "flagship nights (season)",
-    "stop_rule": "REVIEW at 30 flagship nights: size up, hold or quit on luck-removed ROI and finish pct vs mains (contest-selection rules, 5d1d430)",
-    "review_date": null,
-    "source": "scorecard.md"
-   },
-   {
-    "id": "bank",
-    "title": "Bank: plain + projection noise vs Draw-the-9",
-    "status": "FORWARD TEST",
-    "chip": "settling 6 of 10",
-    "nights": 6,
-    "of": 10,
-    "read": "graded builds",
-    "stop_rule": "fallback all plain (k 0)",
-    "review_date": null,
-    "source": "scorecard.md"
-   },
-   {
     "id": "green_core",
     "title": "Green-core shadow (mains): top-5 green cores vs the page's pick",
     "status": "FORWARD TEST",
@@ -1327,30 +1420,6 @@
     "of": 10,
     "read": "graded autopilot builds",
     "stop_rule": "each step's size reviewed against base on finish pct and top-1%",
-    "review_date": null,
-    "source": "scorecard.md"
-   },
-   {
-    "id": "main_best",
-    "title": "Mains best first vs top-half random",
-    "status": "FORWARD TEST",
-    "chip": "settling 0 of 10",
-    "nights": 0,
-    "of": 10,
-    "read": "graded nights toward the review",
-    "stop_rule": "back to top-half random if it is ahead on dollars on 7+ of 10, or the mean is negative beyond 2 SE",
-    "review_date": null,
-    "source": "scorecard.md"
-   },
-   {
-    "id": "keep2000",
-    "title": "Keep 2,000 vs the keep-1,000 shadow",
-    "status": "FORWARD TEST",
-    "chip": "settling 0 of 10",
-    "nights": 0,
-    "of": 10,
-    "read": "graded nights toward the review",
-    "stop_rule": "back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE",
     "review_date": null,
     "source": "scorecard.md"
    },
@@ -1443,28 +1512,6 @@
     "since": "2026-12-03 from 157585",
     "tag": "field-2026-12-03-classes",
     "read": "last 7: +1.9 ± 4.7 (5) (+2.5 ± 4.1 (5))",
-    "rule": "no PREVIOUS column",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
-   },
-   {
-    "id": "arm-pool",
-    "title": "pool: kept - bank, finish pct",
-    "status": "FORWARD TEST",
-    "chip": "settling 6 of 7",
-    "since": "2026-11-28",
-    "tag": "cut-2026-11-28",
-    "read": "last 7: +4.9 ± 2.4 (6)",
-    "rule": "no PREVIOUS column",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
-   },
-   {
-    "id": "arm-fill",
-    "title": "fill: entered - random fills: $ (pct); % of fees",
-    "status": "FORWARD TEST",
-    "chip": "settling 6 of 7",
-    "since": "2026-11-28",
-    "tag": "fill-2026-11-28",
-    "read": "last 7: -20.74 ± 9.24 (4) (57 pct); -41 ± 21 (4) % of fees",
     "rule": "no PREVIOUS column",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
    },
@@ -6848,6 +6895,309 @@
       "era": "Era 3"
      },
      {
+      "id": "bank-draw",
+      "kind": "test",
+      "stage": "FORWARD TEST",
+      "title": "Bank draw: plain + projection noise vs Draw-the-9",
+      "since": "2026-11-28",
+      "marks": [
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "g": 4.115811055653246,
+        "m": "+",
+        "phase": "forward",
+        "v": 4.115811055653246,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "g": 23.796880324938844,
+        "m": "+",
+        "phase": "forward",
+        "v": 23.796880324938844,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "g": 1.0157959805050922,
+        "m": "+",
+        "phase": "forward",
+        "v": 1.0157959805050922,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-01",
+        "slate": "2026-12-01_157388",
+        "g": 13.768619031763878,
+        "m": "+",
+        "phase": "forward",
+        "v": 13.768619031763878,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "g": 14.057073747227625,
+        "m": "+",
+        "phase": "forward",
+        "v": 14.057073747227625,
+        "era": "Era 2",
+        "mark": "▲"
+       }
+      ],
+      "backtest": null,
+      "decision": {
+       "at": 10,
+       "action": "PROVISIONAL; review at 10 builds (now 6, batch item 2): the fallback is all plain (k 0)."
+      },
+      "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the slate's graded 100+ contests, ▼ behind.",
+      "details": [
+       [
+        "Version",
+        "plain with Projection noise k 0.5 (Draw the 1)"
+       ],
+       [
+        "PREVIOUS",
+        "the night's Draw-the-9 replay at lock (bank_prev/)"
+       ],
+       [
+        "No replay yet",
+        "2026-12-03_157585"
+       ],
+       [
+        "Source",
+        "dk_eval.py bankprev (nightly) and the scorecard's Bank section"
+       ]
+      ],
+      "forward": {
+       "k": 5,
+       "ahead": 5,
+       "of": 10
+      },
+      "tag": "PROVEN",
+      "read": "Forward: gain +11.351 ± 4.045 over 5 nights (PROVEN).",
+      "trend": "No backtest; first 5 forward nights all ahead.",
+      "era": "Era 3"
+     }
+    ]
+   },
+   {
+    "id": "cut",
+    "title": "Cut and keep",
+    "scoreboards": [
+     {
+      "id": "cut-pool",
+      "kind": "scoreboard",
+      "title": "Kept minus bank, finish pct",
+      "read": "Era 3 +3.8 over 1 night",
+      "era_line": "Prior era: Era 2 +6.7 ± 3.2 over 4 nights (higher is better)",
+      "marks": [
+       {
+        "date": "2026-11-16",
+        "slate": "2026-11-16_156660",
+        "v": 2.5401212915784104,
+        "m": "-",
+        "g": -1.150258078548588,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-17",
+        "slate": "2026-11-17_156663",
+        "v": 5.820788511469279,
+        "m": "+",
+        "g": 2.1304091413422803,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-18",
+        "slate": "2026-11-18_157033",
+        "v": 8.61237250656804,
+        "m": "+",
+        "g": 4.921993136441041,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157138",
+        "v": 3.571653394750806,
+        "m": "-",
+        "g": -0.11872597537619267,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157139",
+        "v": 1.339595474435648,
+        "m": "-",
+        "g": -2.3507838956913503,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157013",
+        "v": 11.265722173919272,
+        "m": "+",
+        "g": 7.575342803792274,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157015",
+        "v": 15.483791160330686,
+        "m": "+",
+        "g": 11.793411790203688,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-23",
+        "slate": "2026-11-23_157021",
+        "v": 1.964495149134112,
+        "m": "-",
+        "g": -1.7258842209928864,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157024",
+        "v": 2.4799203548107442,
+        "m": "-",
+        "g": -1.2104590153162542,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157026",
+        "v": 18.220658718640315,
+        "m": "+",
+        "g": 14.530279348513318,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157293",
+        "v": 6.367511958765367,
+        "m": "+",
+        "g": 2.6771325886383686,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157295",
+        "v": -3.3150734872734033,
+        "m": "-",
+        "g": -7.005452857400401,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157380",
+        "v": -2.670699426686255,
+        "m": "-",
+        "g": -6.361078796813254,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157382",
+        "v": 7.486836835315827,
+        "m": "+",
+        "g": 3.796457465188829,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-27",
+        "slate": "2026-11-27_157547",
+        "v": -1.2340144302898324,
+        "m": "-",
+        "g": -4.924393800416831,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "v": 1.1712107840629287,
+        "m": "-",
+        "g": -2.51916858606407,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "v": 3.162889850322147,
+        "m": "-",
+        "g": -0.5274895198048513,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "v": 7.120115415472441,
+        "m": "+",
+        "g": 3.429736045345442,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "v": 15.52990448386315,
+        "m": "+",
+        "g": 11.839525113736151,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03_157585",
+        "v": 3.809105345503191,
+        "m": "+",
+        "g": 0.11872597537619267,
+        "era": "Era 3",
+        "mark": "▲"
+       }
+      ],
+      "mark_rule": "▲ that slate above the season median, ▼ below.",
+      "details": [
+       [
+        "Measure",
+        "the kept pool's mean real finish percentile minus the whole bank's, per slate (points)"
+       ],
+       [
+        "Source",
+        "the scorecard's pool arm (dk_scorecard.py)"
+       ]
+      ],
+      "tag": null,
+      "trend": "▲ on 10 of 20 nights, 3 of the last 5.",
+      "era": "Era 3"
+     }
+    ],
+    "tests": [
+     {
       "id": "bank-cut-rank",
       "kind": "test",
       "stage": "ADOPTED",
@@ -6895,6 +7245,568 @@
       "tag": null,
       "read": "Forward: no graded nights yet.",
       "trend": "Backtested strong on 19 nights; no forward nights yet.",
+      "era": "Era 3"
+     },
+     {
+      "id": "cut-keep",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "Keep 2,000",
+      "since": "2026-12-04",
+      "marks": [],
+      "backtest": null,
+      "decision": {
+       "at": 10,
+       "action": "Review at 10 slates (paired; the operator, 2026-12-04): keep 2,000 unless the keep-1,000 shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to keep 1,000."
+      },
+      "mark_rule": "▲ the live cut (keep 2,000) ahead of the same bank re-cut by cash % at keep 1,000 on that slate's real top-100 coverage within 2, 200+ contests pooled, ▼ behind.",
+      "details": [
+       [
+        "PREVIOUS",
+        "keep 1,000 (cut_shadow_keep), the same bank and cut rank"
+       ],
+       [
+        "Within 1",
+        "–"
+       ],
+       [
+        "Missing shadows",
+        "none"
+       ],
+       [
+        "Source",
+        "keep_shadow_eval.csv (dk_eval.py keepshadow, nightly)"
+       ]
+      ],
+      "forward": {
+       "k": 0,
+       "ahead": 0,
+       "of": 10
+      },
+      "tag": null,
+      "read": "Forward: no graded nights yet.",
+      "trend": "No backtest; no forward nights yet.",
+      "era": "Era 3"
+     }
+    ]
+   },
+   {
+    "id": "fill",
+    "title": "Fill",
+    "scoreboards": [
+     {
+      "id": "fill-vs-random",
+      "kind": "scoreboard",
+      "title": "Entered minus random fills, $",
+      "read": "Era 3: no graded nights yet",
+      "era_line": "Prior era: Era 2 -18.28 ± 12.59 over 3 nights (higher is better)",
+      "marks": [
+       {
+        "date": "2026-11-16",
+        "slate": "2026-11-16_156660",
+        "v": -3.3699999999999997,
+        "m": "+",
+        "g": 3.5450000000000004,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-17",
+        "slate": "2026-11-17_156663",
+        "v": -0.4299999999999997,
+        "m": "+",
+        "g": 6.485,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-18",
+        "slate": "2026-11-18_157033",
+        "v": 126.80000000000001,
+        "m": "+",
+        "g": 133.715,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157138",
+        "v": 20.28,
+        "m": "+",
+        "g": 27.195,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157139",
+        "v": -14.139999999999999,
+        "m": "-",
+        "g": -7.224999999999999,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157013",
+        "v": 13.54,
+        "m": "+",
+        "g": 20.455,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157015",
+        "v": 53.980000000000004,
+        "m": "+",
+        "g": 60.895,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-23",
+        "slate": "2026-11-23_157021",
+        "v": -10.46,
+        "m": "-",
+        "g": -3.545000000000001,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157024",
+        "v": 97.70999999999998,
+        "m": "+",
+        "g": 104.62499999999999,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157026",
+        "v": -25.2,
+        "m": "-",
+        "g": -18.285,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157293",
+        "v": -16.830000000000002,
+        "m": "-",
+        "g": -9.915000000000003,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157295",
+        "v": 172.77999999999997,
+        "m": "+",
+        "g": 179.69499999999996,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157380",
+        "v": -38.65,
+        "m": "-",
+        "g": -31.735,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157382",
+        "v": -26.97,
+        "m": "-",
+        "g": -20.055,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-27",
+        "slate": "2026-11-27_157547",
+        "v": -28.1,
+        "m": "-",
+        "g": -21.185000000000002,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "v": -19.54,
+        "m": "-",
+        "g": -12.625,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "v": -39.44,
+        "m": "-",
+        "g": -32.525,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "v": 4.129999999999999,
+        "m": "+",
+        "g": 11.044999999999998,
+        "era": "Era 2",
+        "mark": "▲"
+       }
+      ],
+      "mark_rule": "▲ that slate above the season median, ▼ below.",
+      "details": [
+       [
+        "Measure",
+        "our entered lineups' dollars minus random fills from the same kept pool, per slate"
+       ],
+       [
+        "Source",
+        "the scorecard's fill arm (dk_scorecard.py)"
+       ]
+      ],
+      "tag": null,
+      "trend": "Trending worse over the last 5 nights.",
+      "era": "Era 3"
+     }
+    ],
+    "tests": [
+     {
+      "id": "fill-main-best",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "Mains fill: best first by board value",
+      "since": "2026-12-04",
+      "marks": [],
+      "backtest": null,
+      "decision": {
+       "at": 10,
+       "action": "Review at 10 nights (paired; the operator, 2026-12-04): keep best first unless top-half random is ahead on dollars on 7+ of 10, or the mean paired difference is negative with its 2-SE range excluding 0; either goes back to top-half random."
+      },
+      "mark_rule": "▲ the entered mains fill ahead of the top-half random shadow from the same build on dollars (the shadow scaled to the entered count), main contests only, ▼ behind.",
+      "details": [
+       [
+        "PREVIOUS",
+        "mains top-half random, re-run on every build as the nightly shadow (fill_shadow_rand)"
+       ],
+       [
+        "Before adoption",
+        "the mains review's four arms (Research: Mains review, four arms), entered minus fill_shadow_bf"
+       ],
+       [
+        "Missing shadows",
+        "none"
+       ],
+       [
+        "Source",
+        "fill_shadow_eval.csv (dk_eval.py fillshadow, nightly); Max ROI and caps off beside it in Research"
+       ]
+      ],
+      "forward": {
+       "k": 0,
+       "ahead": 0,
+       "of": 10
+      },
+      "tag": null,
+      "read": "Forward: no graded nights yet.",
+      "trend": "No backtest; no forward nights yet.",
+      "era": "Era 3"
+     }
+    ]
+   },
+   {
+    "id": "selection",
+    "title": "Contest selection",
+    "scoreboards": [
+     {
+      "id": "sel-rules",
+      "kind": "scoreboard",
+      "title": "Contest mix vs the rules",
+      "marks": [
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02",
+        "v": 0,
+        "m": "+",
+        "g": null,
+        "note": "ok",
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03",
+        "v": 1,
+        "m": "-",
+        "g": null,
+        "note": "small field entered (paused)",
+        "era": "Era 3",
+        "mark": "▼"
+       }
+      ],
+      "read": "1 of 2 checked nights with no flag",
+      "era_line": null,
+      "mark_rule": "▲ a night with no flag, ▼ a night with any (a qualifier or small-field contest entered, flagships or Pull Up Jumper sized up, or no flagship).",
+      "details": [
+       [
+        "Paused",
+        "qualifiers / satellites and small field (under 100 entries) from 2026-12-01; entered since: 0 and 1 contests"
+       ],
+       [
+        "Nightly table",
+        "Research: Contest selection vs the rules (fees by class, shares, flags)"
+       ],
+       [
+        "Rules",
+        "br_rankings 5d1d430 and the operator, 2026-12-02/03"
+       ]
+      ],
+      "tag": null,
+      "trend": "▲ on 1 of 2 nights, 1 of the last 2.",
+      "era": "Era 3"
+     }
+    ],
+    "tests": [
+     {
+      "id": "sel-flagship",
+      "kind": "test",
+      "stage": "FORWARD TEST",
+      "title": "Flagships small: about 3 entries a night",
+      "since": "2026-11-16",
+      "marks": [
+       {
+        "date": "2026-11-16",
+        "slate": "2026-11-16_156660",
+        "g": -14.000000000000002,
+        "m": "-",
+        "phase": "forward",
+        "v": -14.000000000000002,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-18",
+        "slate": "2026-11-18_157033",
+        "g": 25.999999999999996,
+        "m": "+",
+        "phase": "forward",
+        "v": 25.999999999999996,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157138",
+        "g": 22.3,
+        "m": "+",
+        "phase": "forward",
+        "v": 22.3,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-19",
+        "slate": "2026-11-19_157139",
+        "g": -24.999999999999993,
+        "m": "-",
+        "phase": "forward",
+        "v": -24.999999999999993,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157013",
+        "g": 1.5000000000000013,
+        "m": "+",
+        "phase": "forward",
+        "v": 1.5000000000000013,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-20",
+        "slate": "2026-11-20_157015",
+        "g": -7.000000000000001,
+        "m": "-",
+        "phase": "forward",
+        "v": -7.000000000000001,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-21",
+        "slate": "2026-11-21_157017",
+        "g": -24.6,
+        "m": "-",
+        "phase": "forward",
+        "v": -24.6,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-22",
+        "slate": "2026-11-22_157019",
+        "g": -22.1,
+        "m": "-",
+        "phase": "forward",
+        "v": -22.1,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-23",
+        "slate": "2026-11-23_157021",
+        "g": -10.099999999999998,
+        "m": "-",
+        "phase": "forward",
+        "v": -10.099999999999998,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157024",
+        "g": 5.600000000000002,
+        "m": "+",
+        "phase": "forward",
+        "v": 5.600000000000002,
+        "era": "Era 1",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-24",
+        "slate": "2026-11-24_157026",
+        "g": -12.200000000000005,
+        "m": "-",
+        "phase": "forward",
+        "v": -12.200000000000005,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157293",
+        "g": -2.8000000000000025,
+        "m": "-",
+        "phase": "forward",
+        "v": -2.8000000000000025,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-25",
+        "slate": "2026-11-25_157295",
+        "g": -13.199999999999996,
+        "m": "-",
+        "phase": "forward",
+        "v": -13.199999999999996,
+        "era": "Era 1",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157380",
+        "g": null,
+        "m": "0",
+        "phase": "forward",
+        "v": null,
+        "era": "Era 1",
+        "mark": "·"
+       },
+       {
+        "date": "2026-11-26",
+        "slate": "2026-11-26_157382",
+        "g": null,
+        "m": "0",
+        "phase": "forward",
+        "v": null,
+        "era": "Era 1",
+        "mark": "·"
+       },
+       {
+        "date": "2026-11-27",
+        "slate": "2026-11-27_157545",
+        "g": null,
+        "m": "0",
+        "phase": "forward",
+        "v": null,
+        "era": "Era 1",
+        "mark": "·"
+       },
+       {
+        "date": "2026-11-27",
+        "slate": "2026-11-27_157547",
+        "g": null,
+        "m": "0",
+        "phase": "forward",
+        "v": null,
+        "era": "Era 1",
+        "mark": "·"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "g": -20.8,
+        "m": "-",
+        "phase": "forward",
+        "v": -20.8,
+        "era": "Era 2",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03_157585",
+        "g": -9.899999999999999,
+        "m": "-",
+        "phase": "forward",
+        "v": -9.899999999999999,
+        "era": "Era 3",
+        "mark": "▼"
+       }
+      ],
+      "backtest": null,
+      "decision": {
+       "at": 30,
+       "action": "Review at 30 flagship nights (contest-selection rules, 5d1d430): size up, hold or quit on luck-removed ROI and finish pct against mains."
+      },
+      "mark_rule": "▲ our flagship entries' mean finish percentile better than our mains' on that slate (lower is better; points), ▼ worse; · no mains that slate.",
+      "details": [
+       [
+        "Realized ROI",
+        "-73% on $1030.00 fees"
+       ],
+       [
+        "Luck-removed ROI",
+        "+21% (80%: -18 to +64) over 16 nights at 5d1d430, not re-run nightly"
+       ],
+       [
+        "Finish pct, season",
+        "flagships 0.54 (78 entries) vs mains 0.45 (1063); field 0.50, lower is better"
+       ],
+       [
+        "Source",
+        "eval.csv and the standings; luck-removed from contest_selection_2026-12-02/cs.json"
+       ]
+      ],
+      "forward": {
+       "k": 19,
+       "ahead": 4,
+       "of": 30
+      },
+      "tag": "NOISE",
+      "read": "Forward: gain -7.087 ± 4.012 over 15 nights (NOISE).",
+      "trend": "Noisy on all 19 nights, no signal.",
       "era": "Era 3"
      }
     ]

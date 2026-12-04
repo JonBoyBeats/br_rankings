@@ -798,9 +798,117 @@ def cut_card(sl=None, today=None, missing=None):
                         ["Source", "cut_shadow_eval.csv (dk_eval.py cutshadow, nightly) from the shadow files' cut_shadow_board (dk_fill_shadow.py)"]]}
 
 
+def keep_card(sl=None, today=None, missing=None):
+    """Keep 2,000 (the operator, 2026-12-04): the live cut minus its keep-1,000 shadow on real top-100 within 2, per slate."""
+    sl = sorted(E.cut_shadow_slates(E.read(E.KEEP_SHADOW_EVAL) if os.path.exists(E.KEEP_SHADOW_EVAL) else []) if sl is None else sl, key=lambda x: x["date"])
+    missing = E.cut_shadow_missing(arm="cut_shadow_keep") if missing is None else missing
+    rows = [{"date": x["date"], "slate": x["slate"], "g": x["d6"], "m": mark(x["d6"]), "phase": "forward", "v": x["d6"]} for x in sl]
+    v = review_verdict([x["d6"] for x in sl], CUT_REVIEW)
+    return {"id": "cut-keep", "kind": "test", "stage": "ADOPTED", "title": "Keep 2,000", "since": CUT_FROM, "marks": rows, "backtest": None,
+            "decision": {"at": CUT_REVIEW, "action": ("Review at %d slates (paired; the operator, 2026-12-04): keep 2,000 unless the keep-1,000 "
+                                                    "shadow is ahead on within 2 on 7+ of %d, or the mean paired within-2 difference is negative "
+                                                    "with its 2-SE range excluding 0; either goes back to keep 1,000." % (CUT_REVIEW, CUT_REVIEW))
+                                                   + (" Verdict: %s." % v.upper() if v else "")},
+            "mark_rule": "▲ the live cut (keep 2,000) ahead of the same bank re-cut by cash % at keep 1,000 on that slate's real top-100 "
+                         "coverage within 2, 200+ contests pooled, ▼ behind.",
+            "details": [["PREVIOUS", "keep 1,000 (cut_shadow_keep), the same bank and cut rank"],
+                        ["Within 1", ("%+.1f mean over %d slates (live minus shadow)" % (St.mean(x["d7"] for x in sl), len(sl))) if sl else "–"],
+                        ["Missing shadows", ("RED: " + "; ".join("%s (%s)" % (k, w) for k, _, w in missing)) if missing else "none"],
+                        ["Source", "keep_shadow_eval.csv (dk_eval.py keepshadow, nightly)"]]}
+
+
+def arm_board(slates, arm, key, cid, title, fmt, what, source, today=None):
+    """A scoreboard from a scorecard arm's per-slate value (dk_scorecard.collect), marked against its season median, higher better."""
+    rows = [{"date": x["date"], "slate": x["slate"], "v": (x["arms"].get(arm) or {}).get(key)} for x in slates
+            if (x["arms"].get(arm) or {}).get(key) is not None]
+    marks = scoreboard_marks(rows, better="high")
+    h, c = era_lines(marks, fmt, "higher is better", today)
+    return {"id": cid, "kind": "scoreboard", "title": title, "read": h, "era_line": c, "marks": marks,
+            "mark_rule": "▲ that slate above the season median, ▼ below.", "details": [["Measure", what], ["Source", source]]}
+
+
+def main_best_card(today=None, data=None):
+    """Mains best first (the operator, 2026-12-04; F3 / C4): entered minus the top-half random shadow, dollars, per night."""
+    nights, d, red = S.main_best_data() if data is None else data
+    dl = d["fill_shadow_rand"]["dollars"]
+    rows = [{"date": k[:10], "slate": k, "g": g, "m": mark(g), "phase": "forward", "v": g} for k, g in zip(nights, dl)]
+    v = review_verdict(dl, S.MAIN_REVIEW)
+    return {"id": "fill-main-best", "kind": "test", "stage": "ADOPTED", "title": "Mains fill: best first by board value", "since": "2026-12-04",
+            "marks": rows, "backtest": None,
+            "decision": {"at": S.MAIN_REVIEW, "action": ("Review at %d nights (paired; the operator, 2026-12-04): keep best first unless top-half "
+                                                       "random is ahead on dollars on 7+ of %d, or the mean paired difference is negative with its "
+                                                       "2-SE range excluding 0; either goes back to top-half random." % (S.MAIN_REVIEW, S.MAIN_REVIEW))
+                                                      + (" Verdict: %s." % v.upper() if v else "")},
+            "mark_rule": "▲ the entered mains fill ahead of the top-half random shadow from the same build on dollars (the shadow scaled to "
+                         "the entered count), main contests only, ▼ behind.",
+            "details": [["PREVIOUS", "mains top-half random, re-run on every build as the nightly shadow (fill_shadow_rand)"],
+                        ["Before adoption", "the mains review's four arms (Research: Mains review, four arms), entered minus fill_shadow_bf"],
+                        ["Missing shadows", ("RED: " + "; ".join(x.split("missing for ", 1)[-1] for x in red)) if red else "none"],
+                        ["Source", "fill_shadow_eval.csv (dk_eval.py fillshadow, nightly); Max ROI and caps off beside it in Research"]]}
+
+
+def bank_draw_card(today=None, data=None, evals=None):
+    """The bank's draw (batch item 2, 2026-11-28): plain + projection noise k 0.5 minus the night's Draw-the-9 replay."""
+    sl, miss, builds = S.bank_slates(evals) if data is None else data
+    rows = [{"date": day, "slate": k, "g": x, "m": mark(x), "phase": "forward", "v": x} for k, day, x in sl]
+    return {"id": "bank-draw", "kind": "test", "stage": "FORWARD TEST", "title": "Bank draw: plain + projection noise vs Draw-the-9",
+            "since": S.BANK_FROM, "marks": rows, "backtest": None,
+            "decision": {"at": S.BANK_REVIEW, "action": "PROVISIONAL; review at %d builds (now %d, batch item 2): the fallback is all plain (k 0)."
+                                                       % (S.BANK_REVIEW, len(builds))},
+            "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the "
+                         "slate's graded 100+ contests, ▼ behind.",
+            "details": [["Version", "plain with Projection noise k 0.5 (Draw the 1)"],
+                        ["PREVIOUS", "the night's Draw-the-9 replay at lock (bank_prev/)"],
+                        ["No replay yet", ", ".join(miss) if miss else "none"],
+                        ["Source", "dk_eval.py bankprev (nightly) and the scorecard's Bank section"]]}
+
+
+def flagship_card(sel, today=None):
+    """Flagships small (contest-selection rule 3): per flagship slate, our flagship finish pct against our mains' that slate."""
+    f = (sel or {}).get("flagship") or {}
+    rows = []
+    for x in f.get("slates", []):
+        a, b = x["flagship"], x["mains"]
+        g = None if a is None or b is None else 100 * (b - a)
+        rows.append({"date": x["date"], "slate": x["slate"], "g": g, "m": mark(g), "phase": "forward", "v": g})
+    lr = f.get("luck_removed") or {}
+    pc = lambda x: "–" if x is None else "%.2f" % x
+    return {"id": "sel-flagship", "kind": "test", "stage": "FORWARD TEST", "title": "Flagships small: about %s entries a night" % f.get("target", "–"),
+            "since": rows[0]["date"] if rows else None, "marks": rows, "backtest": None,
+            "decision": {"at": f.get("review_at"), "action": "Review at %s flagship nights (contest-selection rules, 5d1d430): size up, hold or quit "
+                                                             "on luck-removed ROI and finish pct against mains." % f.get("review_at")},
+            "mark_rule": "▲ our flagship entries' mean finish percentile better than our mains' on that slate (lower is better; points), ▼ worse; "
+                         "· no mains that slate.",
+            "details": [["Realized ROI", "–" if f.get("roi") is None else "%+.0f%% on $%.2f fees" % (100 * f["roi"], f.get("fees") or 0)],
+                        ["Luck-removed ROI", "–" if lr.get("roi") is None else "%+.0f%% (80%%: %s) over %s nights at %s, not re-run nightly" % (
+                            lr["roi"], "–" if not lr.get("lr80") else "%+.0f to %+.0f" % tuple(lr["lr80"]), lr.get("nights"), lr.get("as_of"))],
+                        ["Finish pct, season", "flagships %s (%d entries) vs mains %s (%d); field 0.50, lower is better" % (
+                            pc((f.get("flagship") or {}).get("finish_pct")), (f.get("flagship") or {}).get("entries", 0),
+                            pc((f.get("mains") or {}).get("finish_pct")), (f.get("mains") or {}).get("entries", 0))],
+                        ["Source", "eval.csv and the standings; luck-removed from contest_selection_2026-12-02/cs.json"]]}
+
+
+def rules_board(sel, today=None):
+    """The contest mix against the operator's rules, per checked night: ▲ no flag, ▼ any flag."""
+    sel = sel or {}
+    rows = [{"date": n["date"], "slate": n["date"], "v": len(n["flags"]), "m": "-" if n["flags"] else "+", "g": None,
+             "note": "; ".join(n["flags"]) or "ok"} for n in sel.get("nights", []) if n.get("checked")]
+    ok = sum(1 for r in rows if r["m"] == "+")
+    q = sel.get("qualifier") or {}
+    return {"id": "sel-rules", "kind": "scoreboard", "title": "Contest mix vs the rules", "marks": rows,
+            "read": ("%d of %d checked nights with no flag" % (ok, len(rows))) if rows else "no checked night yet", "era_line": None,
+            "mark_rule": "▲ a night with no flag, ▼ a night with any (a qualifier or small-field contest entered, flagships or Pull Up "
+                         "Jumper sized up, or no flagship).",
+            "details": [["Paused", "qualifiers / satellites and small field (under 100 entries) from %s; entered since: %d and %d contests" % (
+                            q.get("paused_from", "–"), q.get("contests_since", 0), q.get("small_since", 0))],
+                        ["Nightly table", "Research: Contest selection vs the rules (fees by class, shares, flags)"],
+                        ["Rules", "br_rankings 5d1d430 and the operator, 2026-12-02/03"]]}
+
+
 # ---- the sections ------------------------------------------------------------------------------------------------
-def sections(today=None, doc=None, recs=None, evals=None):
+def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None):
     doc = S.source_grades() if doc is None else doc
+    slates = S.collect() if slates is None else slates
     recs = night_records() if recs is None else recs
     evals = E.read(E.EVAL) if evals is None else evals
     orows = own_rows()
@@ -816,9 +924,21 @@ def sections(today=None, doc=None, recs=None, evals=None):
            "to_build": ["One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; "
                         "Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md)."]}
     sl = bank_cover()
-    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), cut_card(today=today)]}
+    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), bank_draw_card(today, evals=evals)]}
+    # cut, fill and selection as cards (the operator, 2026-12-04, item 6); the tracker no longer repeats them
+    cut = {"id": "cut", "title": "Cut and keep",
+           "scoreboards": [arm_board(slates, "pool", "diff", "cut-pool", "Kept minus bank, finish pct", "%+.1f",
+                                     "the kept pool's mean real finish percentile minus the whole bank's, per slate (points)",
+                                     "the scorecard's pool arm (dk_scorecard.py)", today)],
+           "tests": [cut_card(today=today), keep_card(today=today)]}
+    fill = {"id": "fill", "title": "Fill",
+            "scoreboards": [arm_board(slates, "fill", "dollars", "fill-vs-random", "Entered minus random fills, $", "%+.2f",
+                                      "our entered lineups' dollars minus random fills from the same kept pool, per slate",
+                                      "the scorecard's fill arm (dk_scorecard.py)", today)],
+            "tests": [main_best_card(today)]}
+    selc = {"id": "selection", "title": "Contest selection", "scoreboards": [rules_board(sel, today)], "tests": [flagship_card(sel, today)]}
     out = []
-    for s in (proj, own, fld, bank):
+    for s in (proj, own, fld, bank, cut, fill, selc):
         s["scoreboards"] = [finish(c, today) for c in s["scoreboards"]]
         s["tests"] = [finish(c, today) for c in s["tests"]]
         assert len(s["tests"]) <= 3, "process.md: at most 3 open tests per section (%s)" % s["id"]

@@ -68,7 +68,9 @@ COUNTED = [
     ("f8", "F8: teammate zero-sum in the sim vs PREVIOUS", r"F8, the operator\)\n\n.*?\n- Nights: (?P<n>\d+) of (?P<at>\d+)",
      "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE"),
 ]
-CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2"}
+CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "bank": "bank-draw", "keep2000": "cut-keep",
+                    "main_best": "fill-main-best", "flagship_review": "sel-flagship"}
+CARDED_ARMS = {"pool": "cut-pool", "fill": "fill-vs-random"}      # scorecard arms drawn as scoreboard cards (item 6, 2026-12-04)
 DATED = [("blend_review", "2026-12-05", "Source blend: the 7-slate review", "blend"),
          ("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights)", "field-pd"),
          ("mixture", "2026-12-10", "Mixture valuation: equal vs weighted", "field-mixture"),
@@ -264,10 +266,12 @@ def selection(mine, pcts, cs=None):
         xs = [u for r in rs for u in pcts.get(str(r["contest_id"]), [])]
         return {"finish_pct": r2(St.mean(xs), 3) if xs else None, "entries": len(xs)}
     fls, mns = [r for r in mine if r["type"] == "flagship"], [r for r in mine if r["type"] == "main"]
+    per = [{"slate": k, "date": k[:10], "flagship": fp([r for r in fls if r["slate"] == k])["finish_pct"],
+            "mains": fp([r for r in mns if r["slate"] == k])["finish_pct"]} for k in sorted({r["slate"] for r in fls})]
     c = ((cs.get("cuts") or {}).get("type") or {}).get("flagship") or {}
-    flagship = dict(roll(fls), nights=len({r["slate"] for r in fls}), review_at=FLAGSHIP_REVIEW_AT,
+    flagship = dict(roll(fls), nights=len({r["slate"] for r in fls}), review_at=FLAGSHIP_REVIEW_AT, target=FLAGSHIP_TARGET,
                     luck_removed={"roi": c.get("lr_roi"), "lr80": c.get("lr80"), "nights": c.get("nights"), "as_of": "5d1d430"},
-                    flagship=fp(fls), mains=fp(mns))
+                    flagship=fp(fls), mains=fp(mns), slates=per)
     qs = [r for r in mine if klass(r) == "qualifier" and r["date"] >= PAUSED_TYPES["qualifier"]]
     sm = [r for r in mine if klass(r) == "small" and r["date"] >= PAUSED_TYPES["small"]]
     qual = {"paused_from": PAUSED_TYPES["qualifier"], "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs)),
@@ -489,7 +493,7 @@ def build(slates=None, arms=None, today=None):
                 "stop_rule": "keep v2 unless previous is ahead on within 1 on 7+ of 10, or the mean is negative beyond 2 SE", "review_date": None})
     dec = [d for d in dec if d["key"] not in CARDED_UNTIL_DUE or d["chip"] == "DUE"]       # the card shows it until then
     doc = conform(sc, dec, mon, fin, slates, last)
-    doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals)
+    doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals, slates=slates, sel=sel)
     reviews_dated(doc, today)
     return doc
 
@@ -619,6 +623,8 @@ def conform(sc, dec, mon, fin, slates, last):
              "review_date": d.get("review_date"), "source": "scorecard.md"}
         (decisions_s if d["chip"] == "DUE" else arms_s).append(a)
     for a in sc["arms"]:
+        if a["arm"] in CARDED_ARMS:
+            continue
         arms_s.append({"id": "arm-" + a["arm"], "title": "%s: %s" % (a["arm"], a["headline"]),
                        "status": "ADOPTED-monitoring" if a["status"] in ("settled", "-") else "FORWARD TEST",
                        "chip": a["status"] if a["status"] != "-" else None, "since": a["since"], "tag": a["version"],
@@ -692,7 +698,7 @@ def tracker_md(doc):
              "· tie or no reading, one per night.", "",
              "Eras: " + "; ".join("%s %s%s (%s)" % (e["name"], e["from"], (" to " + e["to"]) if e["to"] else " on", e["what"]) for e in c["eras"]) +
              ". Cards grade within %s, with one line on the prior era." % c["current_era"], "",
-             "Bank has its card (coverage lift and Autopilot v2) and keeps its scorecard.md sections; cut, fill, contest selection and money keep their scorecard.md sections for now.", ""] + dk_cards.md_lines(c))
+             "Bank, cut, fill and contest selection have their cards (2026-12-04) and keep their scorecard.md sections as the full write-up; money is the Results tab's season P&L.", ""] + dk_cards.md_lines(c))
 
 
 def main(a=None):

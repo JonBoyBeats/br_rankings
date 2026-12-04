@@ -1024,8 +1024,8 @@ def fill_shadow_lines(rows=None, log=None, builds_dir=None, shadow_dir=None, sta
 # Max ROI and caps off beside it. Review at MAIN_REVIEW nights (dk_cards.review_verdict on dollars): back to top-half
 # random if it is ahead on 7+ of 10, or the mean is negative beyond 2 SE. A best-first build with graded standings and no
 # fill_shadow_rand is RED.
-def main_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
-    import dk_cards as C
+def main_best_data(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    """(nights, {arm: {"dollars": [], "top100": []}} aligned to nights, RED lines) for the mains best-first review."""
     rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
     best, red = set(), []
     for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
@@ -1063,6 +1063,13 @@ def main_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=N
             d[a]["dollars"].append(sum(num(c["entered"]["dollars"]) - num(c[a]["dollars"]) * sc(c) for c in full))
             w = sum(num(c["entered"]["lineups"]) for c in full)
             d[a]["top100"].append(100 * sum((num(c["entered"]["top100"]) - num(c[a]["top100"])) * num(c["entered"]["lineups"]) for c in full) / w)
+    return nights, d, red
+
+
+def main_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    import dk_cards as C
+    nights, d, red = main_best_data(rows, builds_dir, shadow_dir, standings_dir)
+    arms = ("fill_shadow_rand", "fill_prev_off", "fill_shadow_capsoff")
     v = C.review_verdict(d["fill_shadow_rand"]["dollars"], MAIN_REVIEW)
     out = ["## Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)", "",
            "Entered (best first by board value) minus each shadow from the same build, main contests only, a night counted when "
@@ -1112,7 +1119,8 @@ def bank_slate_diff(b, prev_lineups, contests):
     return S.mean(diffs) if diffs else None
 
 
-def bank_lines(evals=None):
+def bank_slates(evals=None):
+    """([(slate, day, live minus PREVIOUS)], slates with no Draw-the-9 replay, builds) for the bank's review."""
     evals = E.read(E.EVAL) if evals is None else evals
     contests = defaultdict(set)
     for r in evals:
@@ -1131,7 +1139,13 @@ def bank_lines(evals=None):
             continue
         x = bank_slate_diff(b, json.load(open(pf)).get("lineups") or [], contests.get(g, ()))
         if x is not None:
-            d.append(x)
+            d.append(("%s_%s" % (b["day"], g), b["day"], x))
+    return d, miss, builds
+
+
+def bank_lines(evals=None):
+    sl, miss, builds = bank_slates(evals)
+    d = [x for _, _, x in sl]
     m, se, n = agg(d)
     out = ["## Bank (batch item 2, from %s)" % BANK_FROM, "",
            "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). "

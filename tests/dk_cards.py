@@ -77,10 +77,10 @@ check("grid: rows by predicted band", sb["own-grid"]["table"]["rows"][2][0] == "
 try:
     import dk_scorecard as S
     S.blend_loaded = lambda: {}
-    out = C.sections(today="2026-12-03", doc={}, recs={}, evals=[])
+    out = C.sections(today="2026-12-03", doc={}, recs={}, evals=[], slates=[], sel={})
     ok_disc = all(len(s["tests"]) <= 3 and all(t["decision"]["action"] for t in s["tests"]) for s in out["sections"])
-    check("sections: four sections (Bank from 2026-12-03), at most 3 open tests each, every test names its decision",
-          [s["id"] for s in out["sections"]] == ["projections", "ownership", "field", "bank"] and ok_disc and out["current_era"] == "Era 3")
+    check("sections: seven sections (Bank from 2026-12-03; cut, fill, selection from 2026-12-04), at most 3 open tests each, every test names its decision",
+          [s["id"] for s in out["sections"]] == ["projections", "ownership", "field", "bank", "cut", "fill", "selection"] and ok_disc and out["current_era"] == "Era 3")
     check("sections: every card has a trend sentence and only known stages",
           all(c["trend"] and c.get("stage") in (None, "BACKTEST", "FORWARD TEST", "ADOPTED") for s in out["sections"] for c in s["tests"] + s["scoreboards"]))
 except Exception as e:
@@ -211,6 +211,25 @@ _ln2 = SC2.pd_field_lines([dict(_pr("2026-12-03", "main", sd, 34, 0.5), dup_shar
 check("pd field section: the old draw's duplication shown beside where it differs (mains), not where it doesn't (flagship)",
       any("duplicated +0.5 / +0.5 (old draw, before amendment 3: +40.0 / +40.0)" in x for x in _ln2)
       and not any("old draw" in x for x in _ln2 if "top-5 -14.0" in x), _ln2)
+
+
+# item 6 (2026-12-04): the selection cards and the keep card
+_sel = {"nights": [{"date": "2026-12-01", "checked": False, "flags": []}, {"date": "2026-12-02", "checked": True, "flags": []},
+                   {"date": "2026-12-03", "checked": True, "flags": ["small field entered (paused)"]}],
+        "flagship": {"target": 3, "review_at": 30, "nights": 2, "roi": -0.5, "fees": 10.0, "luck_removed": {},
+                     "slates": [{"slate": "2026-12-02_1", "date": "2026-12-02", "flagship": 0.40, "mains": 0.50},
+                                {"slate": "2026-12-03_2", "date": "2026-12-03", "flagship": 0.60, "mains": None}]},
+        "qualifier": {"paused_from": "2026-12-01", "contests_since": 0, "small_since": 1}}
+_rb = C.finish(C.rules_board(_sel), today="2026-12-04")
+check("rules board: checked nights only, ▲ no flag, ▼ any flag", [m["m"] for m in _rb["marks"]] == ["+", "-"] and _rb["read"].startswith("1 of 2"), _rb["marks"])
+_fc = C.finish(C.flagship_card(_sel), today="2026-12-04")
+check("flagship card: one mark per flagship slate, ▲ when flagships finish better than mains, · with no mains",
+      [m["m"] for m in _fc["marks"]] == ["+", "0"] and abs(_fc["marks"][0]["g"] - 10.0) < 1e-9 and _fc["forward"]["k"] == 2 and _fc["decision"]["at"] == 30, _fc["marks"])
+_kc = C.finish(C.keep_card([{"date": "2026-12-05", "slate": "2026-12-05_1", "d6": -1.0, "d7": 0.5}], missing=[]), today="2026-12-05")
+check("keep card: marks live minus the keep-1,000 shadow, reviewed at 10", _kc["marks"][0]["m"] == "-" and _kc["decision"]["at"] == 10
+      and dict(_kc["details"])["Missing shadows"] == "none")
+_mb = C.finish(C.main_best_card(data=(["2026-12-05_1"], {"fill_shadow_rand": {"dollars": [2.5], "top100": [0.0]}}, [])), today="2026-12-05")
+check("mains best-first card: marks entered minus top-half random dollars", _mb["marks"][0]["m"] == "+" and _mb["marks"][0]["slate"] == "2026-12-05_1")
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

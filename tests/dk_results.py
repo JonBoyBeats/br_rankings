@@ -49,8 +49,20 @@ for k in ("tiers", "f9_rerun"):
 cardd = {c["id"]: (c.get("decision") or {}).get("date") for s_ in doc["cards"]["sections"] for c in s_["tests"]}
 check("dated reviews on their cards: blend 12-05, field-pd 12-09, mixture 12-10",
       (cardd.get("blend"), cardd.get("field-pd"), cardd.get("field-mixture")) == ("2026-12-05", "2026-12-09", "2026-12-10"), cardd)
-for k in ("main_best", "keep2000", "f6", "f8"):
+for k in ("f6", "f8"):
     check("counted review listed: " + k, any(a["id"] == k and a.get("of") == 10 for a in allarms), [a["id"] for a in allarms])
+# item 6 (2026-12-04): bank / cut / fill / selection as cards; the tracker drops them until they are due
+_ct = {c["id"]: c for s_ in doc["cards"]["sections"] for c in s_["tests"] + s_["scoreboards"]}
+check("sections: bank, cut, fill, selection after the field", [s_["id"] for s_ in doc["cards"]["sections"]][3:] == ["bank", "cut", "fill", "selection"],
+      [s_["id"] for s_ in doc["cards"]["sections"]])
+for k, cid in (("main_best", "fill-main-best"), ("keep2000", "cut-keep"), ("bank", "bank-draw"), ("flagship_review", "sel-flagship")):
+    check("carded until due, not in the tracker: " + k, cid in _ct and (_ct[cid]["decision"]["at"] or 0) >= 10
+          and (k not in [a["id"] for a in allarms] or any(a["id"] == k and a["status"] == "AWAITING OPERATOR" for a in doc["decisions"])), [a["id"] for a in allarms])
+for k, cid in (("arm-pool", "cut-pool"), ("arm-fill", "fill-vs-random")):
+    check("scorecard arm drawn as a scoreboard, not in the tracker: " + k, cid in _ct and k not in [a["id"] for a in doc["tracker"]["arms"]])
+_fl = _ct.get("sel-flagship") or {}
+check("flagship card counts the same nights as the review", (_fl.get("forward") or {}).get("k") == doc["money"]["selection"]["flagship"]["nights"],
+      (_fl.get("forward"), doc["money"]["selection"]["flagship"]["nights"]))
 fm = [a for a in allarms if a["id"] == "fill_main"]
 check("fill_main retired to the shadow of best first", fm and fm[0]["status"] == "SHADOW" and fm[0]["title"].startswith("Previous: mains top-half random"), fm)
 # the tidy-up (2026-12-04): season P&L, then by class, then nightly; every total adds up to the season's
@@ -73,7 +85,7 @@ check("every ARM has id / title / status in the schema's set", all(a.get("id") a
 
 # 2. decisions: every review listed once, the qualifier PAUSED
 ids = [a["id"] for a in doc["decisions"] + doc["tracker"]["arms"]]
-for k in ("green_core", "fill_main", "bank"):
+for k in ("green_core", "fill_main"):
     check("review listed: " + k, ids.count(k) == 1, ids)
 # retired 2026-12-03 (process.md: RETIRED = removed from the page, tracker, scorecard lines and nightly jobs)
 for k in ("pair_rerun", "value_own", "triangulation", "qualifier"):
@@ -153,7 +165,9 @@ check("selection decisions: flagship REVIEW settling 3 of 30, the qualifier paus
       and dec["qualifier_pause"]["chip"] == "PAUSED")
 live = doc["money"].get("selection") or {}
 check("results.json money.selection: nights, flagship, qualifier", live.get("nights") and "flagship" in live and "qualifier" in live)
-check("results.json lists the flagship REVIEW and the qualifier pause", ids.count("flagship_review") == 1 and ids.count("qualifier_pause") == 1, ids)
+_cids = [c["id"] for s_ in doc["cards"]["sections"] for c in s_["tests"]]
+check("results.json lists the flagship REVIEW (its card until due) and the qualifier pause",
+      ids.count("flagship_review") + _cids.count("sel-flagship") >= 1 and ids.count("flagship_review") <= 1 and ids.count("qualifier_pause") == 1, (ids, _cids))
 check("scorecard.md carries the contest-selection section", "## Contest selection vs the rules" in md_all if (md_all := open(os.path.join(E.DK, "scorecard.md")).read()) else False)
 
 print("%d passed, %d failed" % (ok, bad))
