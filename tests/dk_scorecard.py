@@ -312,12 +312,15 @@ _vb = SC.vapd_lines([dict(_vr, date="2026-12-03", draft_group="9001", ahead=0)] 
 check("vapd: behind on 3 of 5 -> REVERT", "REVERT flagship to the redraw" in _vb[-2], _vb[-2])
 check("vapd: no rows reads as none yet", SC.vapd_lines([])[-2] == "- no graded flagship slate with the field pool at lock yet")
 
-# the mains review's three arms (2026-12-03): a night counts only with all three arms; a graded build with no shadow is RED
+# the mains review's four arms (2026-12-03, caps off 12-04): a night counts only with all four; a graded build with no shadow,
+# or a shadow without the caps-off arm, is RED
 import json as _json  # noqa: E402
 _r = lambda d, c, who, n, dol, fin, t1: {"date": d, "draft_group": "9", "contest_id": c, "type": "main", "who": who, "lineups": str(n),
                                          "dollars": str(dol), "finish_pct": str(fin), "top100": str(t1)}
 _fr = [_r("2026-12-04", "1", "entered", 10, 30, 0.40, 0.2), _r("2026-12-04", "1", "fill_prev_off", 10, 10, 0.45, 0.1),
-       _r("2026-12-04", "1", "fill_shadow_bf", 5, 20, 0.30, 0.4),
+       _r("2026-12-04", "1", "fill_shadow_bf", 5, 20, 0.30, 0.4), _r("2026-12-04", "1", "fill_shadow_capsoff", 10, 25, 0.42, 0.3),
+       _r("2026-12-07", "3", "entered", 10, 9, 0.5, 0), _r("2026-12-07", "3", "fill_prev_off", 10, 5, 0.5, 0),
+       _r("2026-12-07", "3", "fill_shadow_bf", 10, 5, 0.5, 0),   # no caps off: not counted
        _r("2026-12-05", "2", "entered", 10, 0, 0.5, 0), _r("2026-12-05", "2", "fill_prev_off", 10, 5, 0.5, 0)]   # no bf: not counted
 with tempfile.TemporaryDirectory() as _td:
     _bd, _sd, _st = [os.path.join(_td, x) for x in ("b", "s", "st")]
@@ -328,11 +331,20 @@ with tempfile.TemporaryDirectory() as _td:
     _fs = SC.fill_shadow_lines(_fr, log=[{"date": "2026-12-06", "draft_group": "7", "status": "failed", "why": "no night record"}],
                                builds_dir=_bd, shadow_dir=_sd, standings_dir=_st)
     _fs_ok = SC.fill_shadow_lines(_fr, log=[], builds_dir=_bd, shadow_dir=_bd, standings_dir=_sd)
+    _json.dump({"fill_prev": {}, "fill_shadow_bf": {}}, open(os.path.join(_sd, "2026-12-06_7.json"), "w"))
+    _fs_nc = SC.fill_shadow_lines(_fr, log=[], builds_dir=_bd, shadow_dir=_sd, standings_dir=_st)
+    _json.dump({"fill_prev": {}, "fill_shadow_bf": {}, "fill_shadow_capsoff": {}}, open(os.path.join(_sd, "2026-12-06_7.json"), "w"))
+    _fs_4 = SC.fill_shadow_lines(_fr, log=[], builds_dir=_bd, shadow_dir=_sd, standings_dir=_st)
 _txt = "\n".join(_fs)
 check("fill shadows: a graded build with a cut and entries but no shadow is a RED line naming why",
       "**RED** fill shadow missing for 2026-12-06_7 (standings in for 1 contest): failed: no night record" in _txt and not any("RED" in x for x in _fs_ok), _txt)
-check("fill shadows: only the night with all three arms counts; entered − Max ROI +20 $, entered − best first −10 $ (bf scaled ×2)",
-      "- Nights with all three arms: 1 of 10 needed (2026-12-04_9)" in _txt and "entered − fill_prev_off: $ +20.00 (1), ahead 1" in _txt
+check("fill shadows: a shadow file without the caps-off arm is a RED line; with it, none",
+      any("**RED** caps-off shadow missing for 2026-12-06_7 (standings in for 1 contest)" in x for x in _fs_nc)
+      and not any("RED" in x for x in _fs_4), _fs_nc)
+check("fill shadows: only the night with all four arms counts; entered − Max ROI +20 $, entered − best first −10 $ (bf scaled ×2), "
+      "entered − caps off +5 $",
+      "- Nights with all four arms: 1 of 10 needed (2026-12-04_9)" in _txt and _fs[0].startswith("## Mains review, four arms")
+      and "entered − fill_shadow_capsoff: $ +5.00 (1), ahead 1; top-100 -10.00 (1), ahead 0; finish pct +2.00 (1), ahead 1" in _txt and "entered − fill_prev_off: $ +20.00 (1), ahead 1" in _txt
       and "entered − fill_shadow_bf: $ -10.00 (1), ahead 0; top-100 -20.00 (1), ahead 0; finish pct -10.00 (1), ahead 0" in _txt, _txt)
 
 # the cut rank (2026-12-04): live cash-% cut minus the board-value shadow, RED for a missing shadow

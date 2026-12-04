@@ -103,7 +103,8 @@
 ]
 ],
 "198278517": []
-}
+},
+"fill_shadow_capsoff": {}
 },
 "profiles": {
 "198269753": "flagship",
@@ -205,9 +206,12 @@
 },
 "msgs": {
 "fill_prev": "Largest core across the night's 4 entries: Henderson / Diallo / Lewis in 1 (25%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first (together), then the main contests, then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-1% coverage)]: 3 of 4, top 1% 16.1%, P(1st) 5.5% (at 2 / 3 / 4: 4.2% / 5.5% / 6.9%), largest core Henderson / Diallo / Lewis in 1 (33%) (expected back $139.77 on $45.00) (fresh nights, in-sim); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 90% vs the field's median 178%, P(1st) 15.0% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 184 lineups the pool lacked, the best alone $67.04 against the kept pool's best $64.08), largest core Johnson / Hubbard / Diallo in 1 (100%) (expected back $33.37 on $20.00, one cashes in 15% of nights). Review any one below. Load the entries file to export them.",
-"fill_shadow_bf": "Largest core across the night's 3 entries: Henderson / Hubbard / Diallo in 2 (67%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 3 of 4, short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it, largest core Henderson / Hubbard / Diallo in 2 (67%) (expected back $159.96 on $45.00, one cashes in 77% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 0 of 1, own sum  vs the field's median 153%, P(1st) 0.0% (fresh nights), 0 from the chalk batch and 0 from the kept pool (the batch: 185 lineups the pool lacked, the best alone $53.80 against the kept pool's best $51.58), short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it (expected back $0.00 on $0.00, one cashes in 0% of nights). Review any one below. Load the entries file to export them."
+"fill_shadow_bf": "Largest core across the night's 3 entries: Henderson / Hubbard / Diallo in 2 (67%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 3 of 4, short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it, largest core Henderson / Hubbard / Diallo in 2 (67%) (expected back $159.96 on $45.00, one cashes in 77% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 0 of 1, own sum  vs the field's median 153%, P(1st) 0.0% (fresh nights), 0 from the chalk batch and 0 from the kept pool (the batch: 185 lineups the pool lacked, the best alone $53.80 against the kept pool's best $51.58), short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it (expected back $0.00 on $0.00, one cashes in 0% of nights). Review any one below. Load the entries file to export them.",
+"fill_shadow_capsoff": "Largest core across the night's 4 entries: Berg / Henderson / Brown in 1 (25%). Portfolios from the final 1190 on the slate's nights (#1641235004), each lineup in at most 3 contests, the flagships first, then the main contests (each a random draw from the kept pool's top half by sim value), then the rest by stake: CBB $3K Pull Up Jumper [$1K to 1st] [Flagship (top-half random)]: 3 of 4, short: Max exposure, night stops it (relaxing it fills it); raise Keep, or loosen it, largest core Berg / Henderson / Brown in 1 (33%) (expected back $106.90 on $45.00, one cashes in 78% of nights); CBB Satellite to CBB 12-12 $222 Slam Jam Special [Qualifier (max ROI, chalk field)]: 1 of 1, own sum 90% vs the field's median 153%, P(1st) 10.6% (fresh nights), 0 from the chalk batch and 1 from the kept pool (the batch: 185 lineups the pool lacked, the best alone $53.80 against the kept pool's best $51.58), largest core Johnson / Hubbard / Diallo in 1 (100%) (expected back $23.38 on $20.00, one cashes in 11% of nights). Review any one below. Load the entries file to export them."
 },
 "blend": false,
 "sources": [],
-"page_errors": []
+"page_errors": [],
+"fill_shadow_capsoff": {},
+"capsoff_made_at": "2026-12-04T05:12Z"
 }

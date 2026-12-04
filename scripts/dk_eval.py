@@ -2093,9 +2093,10 @@ FILL_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest", "type", "ent
 
 def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
     """The fill shadows graded (2026-12-03, cutfill_prereg amendment 2): for every contest with standings and a shadow
-    file (scripts/dk_fill_shadow.py), three arms on the real standings: entered (the page's pick: the build's portfolio
-    less Quick lineup hand builds), fill_prev_off (Max ROI mains / the flagships' joint top-1%, offline) and
-    fill_shadow_bf (best first by board value). Per arm: dollars back, fees, mean finish percentile (rank - 1) / (n - 1)
+    file (scripts/dk_fill_shadow.py), four arms on the real standings: entered (the page's pick: the build's portfolio
+    less Quick lineup hand builds), fill_prev_off (Max ROI mains / the flagships' joint top-1%, offline),
+    fill_shadow_bf (best first by board value) and fill_shadow_capsoff (main contests only, the mains' Max exposure and
+    night cap off; amendment 5, 2026-12-04). Per arm: dollars back, fees, mean finish percentile (rank - 1) / (n - 1)
     and the share of its lineups scoring into the real top 100."""
     import dk_contest_type as CT
     out = []
@@ -2122,7 +2123,8 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
             hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
             arms = {"entered": [b["pool"][i] for i in ((b.get("portfolios") or {}).get(cid) or []) if i not in hand],
                     "fill_prev_off": (sd.get("ids") or {}).get("fill_prev", {}).get(cid) or [],
-                    "fill_shadow_bf": (sd.get("ids") or {}).get("fill_shadow_bf", {}).get(cid) or []}
+                    "fill_shadow_bf": (sd.get("ids") or {}).get("fill_shadow_bf", {}).get(cid) or [],
+                    "fill_shadow_capsoff": (sd.get("ids") or {}).get("fill_shadow_capsoff", {}).get(cid) or []}
             for who, Ls in arms.items():
                 if not Ls:
                     continue

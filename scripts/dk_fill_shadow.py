@@ -9,6 +9,9 @@ one row per attempt in fill_shadow_log.csv (ok / failed and why), which the scor
 shadow is a red line, not a silent gap. dk_eval.py nightly grades both arms (who = fill_prev_offline, fill_shadow_bf).
 The cut shadow (2026-12-04): a build cut by sim cash % (cut.rank "cash") is also re-cut by board value, the previous
 ranking (cut_shadow_board in the same file); dk_eval.py cutshadow grades it against the live cut.
+Caps off (2026-12-04, amendment 5): fill_shadow_capsoff, the page's fill with each main contest's Max exposure and night
+cap removed, main contests only. A file made before it gets the arm added on the next run (no --force needed) only when
+the rerun's fill_prev and fill_shadow_bf equal the stored ones; the stored arms are never rewritten that way.
 
   python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror [--force] [--only DAY_DG]
 """
@@ -88,7 +91,8 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
         if only and key not in only:
             continue
         of = os.path.join(OUT, key + ".json")
-        if not wanted(B) or (os.path.exists(of) and not force):
+        old = json.load(open(of)) if os.path.exists(of) and not force else None
+        if not wanted(B) or (old is not None and "fill_shadow_capsoff" in old):
             continue
         base = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "date": day, "draft_group": g}
         night, why = night_files(mirror, B, sources)
@@ -111,20 +115,35 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                 o = json.loads(r.stdout)
             except ValueError:
                 o = None
-        if not o or o.get("err") or not o.get("fill_prev") or not o.get("fill_shadow_bf"):
+        if not o or o.get("err") or not o.get("fill_prev") or not o.get("fill_shadow_bf") or o.get("fill_shadow_capsoff") is None:
             why = (o or {}).get("err") or (r.stderr.strip()[-300:] if r.returncode else "") or "an empty fill"
             log(dict(base, status="failed", why=why))
             print("  fill shadow %s: FAILED %s" % (key, why))
             continue
+        if old is not None:          # the caps-off backfill: the stored arms stay as they are; the rerun must reproduce them
+            same = all(o[a] == old.get(a) and o["ids"].get(a) == (old.get("ids") or {}).get(a) for a in ("fill_prev", "fill_shadow_bf"))
+            if not same:
+                log(dict(base, status="failed", why="caps off: the rerun's fill_prev / fill_shadow_bf differ from the stored ones"))
+                print("  fill shadow %s: caps off FAILED, the stored arms not reproduced" % key)
+                continue
+            old["fill_shadow_capsoff"] = o["fill_shadow_capsoff"]
+            old["ids"]["fill_shadow_capsoff"] = o["ids"]["fill_shadow_capsoff"]
+            old.setdefault("msgs", {})["fill_shadow_capsoff"] = (o.get("msgs") or {}).get("fill_shadow_capsoff")
+            old["capsoff_made_at"] = base["at"]
+            json.dump(old, open(of, "w"), indent=0)
+            log(dict(base, status="ok", why="caps off added (%d lineups); fill_prev and fill_shadow_bf reproduced" % sum(len(v) for v in o["fill_shadow_capsoff"].values())))
+            print("  fill shadow %s: caps off %d (stored arms reproduced)" % (key, sum(len(v) for v in o["fill_shadow_capsoff"].values())))
+            done.append(key)
+            continue
         doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
-               "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
+               "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "fill_shadow_capsoff": o["fill_shadow_capsoff"], "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
                "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],
                # the cut shadow (2026-12-04): a cash-ranked cut re-cut by board value (the previous ranking), kept bank indexes
                "cut_rank": (B.get("cut") or {}).get("rank") or "board", "cut_shadow_board": o.get("cut_shadow_board")}
         json.dump(doc, open(of, "w"), indent=0)
         n = lambda a: sum(len(v) for v in o[a].values())
         log(dict(base, status="ok", why="", fill_prev=n("fill_prev"), fill_shadow_bf=n("fill_shadow_bf"), blend=int(bool(o.get("blend")))))
-        print("  fill shadow %s: fill_prev %d, best first %d" % (key, n("fill_prev"), n("fill_shadow_bf")))
+        print("  fill shadow %s: fill_prev %d, best first %d, caps off %d" % (key, n("fill_prev"), n("fill_shadow_bf"), n("fill_shadow_capsoff")))
         done.append(key)
     return done
 

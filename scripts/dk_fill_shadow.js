@@ -1,13 +1,14 @@
 // The fill shadows (2026-12-03, battle-royale-research cutfill_prereg amendment 2; logging and grading only, nothing
 // played changes). For one saved build, the real page (dk.html, headless) on the slate as it stood at lock: Load build,
 // the operator's saved state, the build's pick caps and nights seed; then two fills from the build's kept pool, into
-// scratch objects (the page's own portfolios untouched):
+// scratch objects (the page's own portfolios untouched), and a third (amendment 5, 2026-12-04):
 //   fill_prev       pickPortfolios(prev, undefined, { prev: true }): the fill as it was before 2026-11-28 (the
 //                   flagships' joint top-1%, the mains' Max ROI) - what Save build stores as fill_prev
 //   fill_shadow_bf  the page's fill with each top-half-random contest (flagship, main) taking its lineups best first by
 //                   the cut's board value instead of in a random order, under the same caps and relax steps
+//   fill_shadow_capsoff  the page's fill with each main contest's Max exposure and night cap removed (main contests only)
 // Inputs (files python wrote): night.json { dg, morning, field, own_va, teams, news } (the mirror's files at lock) and
-// the build. Output (stdout, JSON): { fill_prev: {cid: [bank idx]}, fill_shadow_bf: {...}, ids: {arm: {cid: [[ids]]}},
+// the build. Output (stdout, JSON): { fill_prev: {cid: [bank idx]}, fill_shadow_bf: {...}, fill_shadow_capsoff: {...}, ids: {arm: {cid: [[ids]]}},
 // msgs, errors, cut_shadow_board: the board-value re-cut of a cash-ranked build's cut, or null }. Bank indexes past
 // the build's pool are chalk lineups a qualifier fill added; ids carry them.
 //   node scripts/dk_fill_shadow.js <night.json> <build.json>
@@ -70,8 +71,6 @@ async function routes(pg) {
       return pick0.call(this, cx, o, pool, sim, c, n);
     };
     try { const bfo = {}; msgs.fill_shadow_bf = await pickPortfolios(bfo); res.fill_shadow_bf = bfo; } finally { DKSim.pick = pick0; }
-    const ids = {};
-    Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const prof = {}, contests = {};
     Object.keys(entriesN()).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c) { prof[cid] = profileOf(c);
       contests[cid] = { name: c.name, size: c.size, fee: c.entry_fee, payouts: c.payouts, max_per_user: c.max_per_user, profile: prof[cid] }; } });
@@ -88,7 +87,23 @@ async function routes(pg) {
         B.cut.keep || 500, (B.cut.pct || 10) / 100, B.cut.nights || 2000, null, bank.map((L, i) => lineupGroup(i)), { mode: B.cut.mode === "equal" ? "equal" : "merit" });
       cutShadow = { rank: "board", keep: r.keep, rounds: r.rounds.map(x => x.survivors), bankN: bank.length, contests: cs.map(c => String(c.id)), secs: (Date.now() - t0) / 1000 };
     }
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, cut_shadow_board: cutShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
+    // caps off (2026-12-04, amendment 5): the page's fill again, each main contest's draw with its Max exposure and the night
+    // cap removed (Min unique, Max contests per lineup, Max core, his own Max% and the top-up as the page has them; the
+    // flagships and the rest under their caps, so the mains see the same taken lineups); kept for the main contests only.
+    // Run last, so fill_prev, fill_shadow_bf and the cut shadow are unchanged; its draws are seeded by nights_seed
+    const isMain = c => !!c && profileOf(c) === "main";
+    DKSim.pick = function (cx, o, pool, sim, c, n) {
+      if (isMain(c) && o && o.objective === "random") {
+        o = Object.assign({}, o, { maxExpo: 1 });
+        cx = Object.assign({}, cx, { state: Object.assign({}, cx.state, { cap: capsAll() }) });
+      }
+      return pick0.call(this, cx, o, pool, sim, c, n);
+    };
+    try { const co = {}; msgs.fill_shadow_capsoff = await pickPortfolios(co); res.fill_shadow_capsoff = {};
+      Object.keys(co).forEach(cid => { if (isMain(slate.contests.find(x => String(x.id) === cid))) res.fill_shadow_capsoff[cid] = co[cid]; }); } finally { DKSim.pick = pick0; }
+    const ids = {};
+    Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, cut_shadow_board: cutShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: BANK.lineups.length,
              kept: CUT && CUT.keep ? CUT.keep.length : 0, board: !!(CUT && CUT.board && CUT.board.values), blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
   out.errors = errors;
