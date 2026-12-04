@@ -1265,14 +1265,29 @@ function audit(name, L, o) {
     const def = $("mainFill").value, a = {}; const ma = await pickPortfolios(a);
     $("mainFill").value = "random"; const b = {}; const mb = await pickPortfolios(b); $("mainFill").value = "best";
     const mains = Object.keys(a).filter(cid => prof(cid) === "main"), flags = Object.keys(a).filter(cid => prof(cid) === "flagship");
-    const best = Math.max.apply(null, Object.values(tv));
-    return { def, mains: mains.length, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
+    // the best the mains can take: the flagships fill first (top-half random on the slate's nights seed, a fresh random
+    // seed a slate) and a lineup goes in at most maxUses() contests, so a flagship holding the top lineup leaves the mains
+    // the next one (2026-12-04: this check failed when the seed's flagship draw took it, 2 of 40 seeds on the fixture)
+    const fUse = {}; flags.forEach(cid => a[cid].forEach(bi => { fUse[bi] = (fUse[bi] || 0) + 1; }));
+    const best = Math.max.apply(null, Object.keys(tv).filter(bi => (fUse[bi] || 0) < maxUses()).map(bi => tv[bi]));
+    // the same over 20 fixed seeds (the run's own seed is random): best first holds on every one, and the seeds where a
+    // flagship took the top lineup are counted
+    const seed0 = state.nightsSeed, sweep = { n: 0, ok: 0, flagTook: 0 }, top = Math.max.apply(null, Object.values(tv));
+    for (let sd = 1; sd <= 20; sd++) {
+      state.nightsSeed = sd; const x = {}; await pickPortfolios(x); const u = {};
+      Object.keys(x).filter(cid => prof(cid) === "flagship").forEach(cid => x[cid].forEach(bi => { u[bi] = (u[bi] || 0) + 1; }));
+      const bx = Math.max.apply(null, Object.keys(tv).filter(bi => (u[bi] || 0) < maxUses()).map(bi => tv[bi]));
+      const mx = Object.keys(x).filter(cid => prof(cid) === "main");
+      sweep.n++; if (mx.every(cid => !x[cid].length || tv[x[cid][0]] === bx)) sweep.ok++; if (bx < top) sweep.flagTook++;
+    }
+    state.nightsSeed = seed0;
+    return { def, mains: mains.length, sweep, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
              ordered: mains.every(cid => a[cid].every((bi, k) => k === 0 || (tv[bi] || 0) <= (tv[a[cid][k - 1]] || 0) + 1e-9)),
              flagSame: flags.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), mainDiff: mains.some(cid => JSON.stringify(a[cid]) !== JSON.stringify(b[cid])),
              msgA: /best first by board value/.test(ma) && /\[Main \(best first\)\]/.test(ma), msgB: /\[Main \(top-half random\)\]/.test(mb), doc: buildDoc().pick.mainFill };
   });
-  check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best",
-        !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
+  check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (" + (bfm.sweep ? bfm.sweep.flagTook : "?") + " where a flagship took the top lineup)",
+        !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.sweep.n === 20 && bfm.sweep.ok === 20 && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
   dialogs = [];
   await pg.selectOption("#pfObj", "cover");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
