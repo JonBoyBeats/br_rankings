@@ -70,6 +70,47 @@ function board(o, hc) {
   return { S: S, N: N, score: score };
 }
 
+/* dk_swap.js swaps / propose, verbatim but for canFill: the same yes/no from a bipartite matching instead of walking all
+   8! orders (the page's permute). a.check compares both against DKSwap at hc 0 (scripts/dk_ls.py --check). */
+function canFill(ids, slots, by) {
+  if (ids.length !== slots.length) return false;
+  const m = new Array(slots.length).fill(-1);
+  const tryP = (i, seen) => { for (let j = 0; j < slots.length; j++) { if (seen[j] || !DKSwap.fits(slots[j], by[ids[i]] || {})) continue; seen[j] = 1;
+    if (m[j] < 0 || tryP(m[j], seen)) { m[j] = i; return true; } } return false; };
+  for (let i = 0; i < ids.length; i++) if (!tryP(i, {})) return false;
+  return true;
+}
+function swaps(lu, started, pool, by) {
+  const ids = lu.map(x => x[1]), open = lu.filter(x => !started[x[1]]);
+  const hid = open.map(x => x[1]), slots = open.map(x => x[0]);
+  const sal = ids.reduce((t, id) => t + ((by[id] || {}).salary || 0), 0), out = [];
+  hid.forEach(o_ => {
+    pool.forEach(i_ => {
+      if (ids.indexOf(i_) >= 0 || started[i_] || sal - by[o_].salary + by[i_].salary > DKSwap.CAP) return;
+      const nh = hid.filter(x => x !== o_).concat([i_]);
+      if (!canFill(nh, slots, by)) return;
+      out.push({ swap: [o_, i_], ids: ids.map(x => x === o_ ? i_ : x) });
+    });
+  });
+  return out;
+}
+function propose(B, e, lu, started, pool, by, maxSwaps) {
+  const full = B.score(e, lu.map(x => x[1]), true), cur = { top1: full.top1, cash: full.cash, ev: full.ev }, steps = [];
+  let best = cur, L = lu;
+  for (let k = 0; k < (maxSwaps || 2); k++) {
+    let top = null;
+    swaps(L, started, pool, by).forEach(c => {
+      const sc = B.score(e, c.ids);
+      if (!top || sc.ev > top.score.ev || (sc.ev === top.score.ev && sc.top1 > top.score.top1)) top = { swap: c.swap, ids: c.ids, score: sc };
+    });
+    if (!top || top.score.ev <= best.ev + 1e-9) break;
+    steps.push(top); best = top.score;
+    L = L.map(x => [x[0], x[1] === top.swap[0] ? top.swap[1] : x[1]]);
+  }
+  return { cur, steps };
+}
+let checked = 0, mismatch = 0;
+
 const ids = a.rows.map(r => String(r.id)), col = {};
 ids.forEach((id, j) => { col[id] = j; });
 const out = [];
@@ -107,9 +148,15 @@ a.breaks.forEach(b => {
       for (let m = 0; m < 6; m++) { const x = DKSwap.fieldDraw(random, open[e], lefts[e], fieldPool, w, {}); if (x) d.push(x); }
       draws[e] = d;
     });
-    const B = board({ ids, nights: NT, started: st, base: b.base, left: b.left, lineups, mine, draws, table: c.table }, HC);
-    mine.forEach(e => {
-      const lu = lineups[e], p = DKSwap.propose(B, e, lu, st, hidden, by, 2);
+    const bo = { ids, nights: NT, started: st, base: b.base, left: b.left, lineups, mine, draws, table: c.table }, B = board(bo, HC);
+    const B0 = a.check && !HC ? DKSwap.board(bo) : null;
+    mine.forEach((e, n) => {
+      const lu = lineups[e], p = propose(B, e, lu, st, hidden, by, 2);
+      if (B0 && n < a.check) {        // the equivalence check: the page's own board and proposer give the same answer
+        const q = DKSwap.propose(B0, e, lu, st, hidden, by, 2);
+        checked++;
+        if (JSON.stringify(q.steps.map(x => [x.swap, x.score])) !== JSON.stringify(p.steps.map(x => [x.swap, x.score])) || JSON.stringify(q.cur) !== JSON.stringify(p.cur)) mismatch++;
+      }
       let L = lu.map(x => x[1]);
       p.steps.forEach(x => { L = L.map(id => id === x.swap[0] ? x.swap[1] : id); });
       const after = p.steps.length ? p.steps[p.steps.length - 1].score : p.cur;
@@ -126,4 +173,4 @@ a.breaks.forEach(b => {
     });
   });
 });
-fs.writeFileSync(outp, JSON.stringify(out));
+fs.writeFileSync(outp, JSON.stringify(a.check ? { rows: out, checked, mismatch } : out));
