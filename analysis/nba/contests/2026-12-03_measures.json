@@ -1,0 +1,3766 @@
+{
+ "date": "2026-12-03",
+ "slate": "nba_thu_main",
+ "contests": [
+  {
+   "contest": "Thursday Night Hoops",
+   "contest_id": "9f76c301-8841-4ee6-a925-98ebe5c2d0c8",
+   "entries": 12964,
+   "pods": 3241,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 12964,
+    "win": 281.4,
+    "median": 216.7,
+    "top1": 260.0,
+    "top1_over_median": 43.3,
+    "top5": 248.7,
+    "top5_over_median": 32.0,
+    "top10": 242.2,
+    "top10_over_median": 25.5,
+    "top20": 233.9,
+    "top20_over_median": 17.2
+   },
+   "drafted_curve": [
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 5.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 7.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 12.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darryn Peterson",
+     "adp": 14.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 14.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 15.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 17.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "adp": 19.3,
+     "drafted": 99.6
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 20.4,
+     "drafted": 99.2
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 21.1,
+     "drafted": 96.6
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 22.0,
+     "drafted": 88.9
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 23.0,
+     "drafted": 69.9
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 23.6,
+     "drafted": 39.4
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.6,
+     "drafted": 23.2
+    },
+    {
+     "player": "Brice Sensabaugh",
+     "adp": 23.8,
+     "drafted": 22.5
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.8,
+     "drafted": 19.3
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 23.8,
+     "drafted": 22.4
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 23.9,
+     "drafted": 9.3
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Jaylon Tyson",
+     "adp": 24.0,
+     "drafted": 2.6
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Meleek Thomas",
+     "adp": 24.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Jordan Hawkins",
+     "adp": 24.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Andrew Wiggins",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jaxson Hayes",
+     "adp": 24.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Kyle Filipowski",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Nikola Jovic",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Tyrese Proctor",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Cam Thomas",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Ryan Conwell",
+     "adp": null,
+     "drafted": 0.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Jrue Holiday",
+    "adp": 20.4,
+    "drafted": 99.2
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 5,
+    "<10": 17
+   },
+   "value": {
+    "field_fpoe": 0.9,
+    "top1_fpoe": 50.3,
+    "field_breakers": 2.97,
+    "top1_breakers": 4.61
+   },
+   "pairs": [
+    {
+     "pair": "Giannis Antetokounmpo + Trae Young",
+     "rounds": "1/2",
+     "share": 13.0,
+     "lift": 2.39
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Keyonte George",
+     "rounds": "1/3",
+     "share": 12.8,
+     "lift": 2.36
+    },
+    {
+     "pair": "Bam Adebayo + Jrue Holiday",
+     "rounds": "2/5",
+     "share": 12.1,
+     "lift": 2.25
+    },
+    {
+     "pair": "Deni Avdija + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 12.1,
+     "lift": 2.23
+    },
+    {
+     "pair": "Deni Avdija + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 11.6,
+     "lift": 2.15
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 11.0,
+     "lift": 2.03
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Kyshawn George",
+     "rounds": "1/5",
+     "share": 10.5,
+     "lift": 1.93
+    },
+    {
+     "pair": "Anthony Davis + Josh Giddey",
+     "rounds": "1/2",
+     "share": 9.9,
+     "lift": 1.82
+    },
+    {
+     "pair": "Deni Avdija + Davion Mitchell",
+     "rounds": "1/3",
+     "share": 9.9,
+     "lift": 1.81
+    },
+    {
+     "pair": "Deni Avdija + Ace Bailey",
+     "rounds": "1/6",
+     "share": 9.2,
+     "lift": 1.76
+    },
+    {
+     "pair": "Keyonte George + Kyshawn George",
+     "rounds": "3/5",
+     "share": 9.2,
+     "lift": 1.7
+    },
+    {
+     "pair": "Donovan Mitchell + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 9.2,
+     "lift": 1.7
+    },
+    {
+     "pair": "Bam Adebayo + Davion Mitchell",
+     "rounds": "2/3",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Davion Mitchell + Jrue Holiday",
+     "rounds": "3/5",
+     "share": 9.0,
+     "lift": 1.67
+    },
+    {
+     "pair": "Trae Young + Kyshawn George",
+     "rounds": "2/5",
+     "share": 9.0,
+     "lift": 1.65
+    },
+    {
+     "pair": "Bam Adebayo + Ace Bailey",
+     "rounds": "2/6",
+     "share": 8.8,
+     "lift": 1.67
+    },
+    {
+     "pair": "Trae Young + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Donovan Mitchell + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Donovan Mitchell + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 8.5,
+     "lift": 1.57
+    },
+    {
+     "pair": "Bam Adebayo + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 8.5,
+     "lift": 1.57
+    },
+    {
+     "pair": "Donovan Clingan + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 8.3,
+     "lift": 1.54
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Ja Morant",
+     "rounds": "1/5",
+     "share": 8.3,
+     "lift": 1.52
+    },
+    {
+     "pair": "Trae Young + Keyonte George",
+     "rounds": "2/3",
+     "share": 8.2,
+     "lift": 1.5
+    },
+    {
+     "pair": "Keyonte George + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 8.2,
+     "lift": 1.5
+    },
+    {
+     "pair": "Josh Giddey + Ja Morant",
+     "rounds": "2/5",
+     "share": 8.1,
+     "lift": 1.49
+    }
+   ],
+   "cores": [
+    {
+     "core": "Keyonte George + Trae Young + Giannis Antetokounmpo",
+     "share": 6.5
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + AJ Dybantsa",
+     "share": 3.6
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + Davion Mitchell",
+     "share": 2.8
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Deni Avdija",
+     "share": 2.6
+    },
+    {
+     "core": "Donovan Mitchell + AJ Dybantsa + Donovan Clingan",
+     "share": 2.4
+    },
+    {
+     "core": "Keyonte George + Anthony Davis + Josh Giddey",
+     "share": 2.4
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Bam Adebayo",
+     "share": 2.2
+    },
+    {
+     "core": "Donovan Mitchell + Bam Adebayo + AJ Dybantsa",
+     "share": 2.2
+    },
+    {
+     "core": "Keyonte George + Josh Giddey + Giannis Antetokounmpo",
+     "share": 2.2
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Donovan Clingan",
+     "share": 2.2
+    },
+    {
+     "core": "Trae Young + Anthony Davis + Josh Giddey",
+     "share": 2.2
+    },
+    {
+     "core": "Deni Avdija + Davion Mitchell + Donovan Clingan",
+     "share": 1.9
+    },
+    {
+     "core": "Deni Avdija + AJ Dybantsa + Donovan Clingan",
+     "share": 1.9
+    },
+    {
+     "core": "Trae Young + Josh Giddey + Giannis Antetokounmpo",
+     "share": 1.8
+    },
+    {
+     "core": "Jarrett Allen + Anthony Davis + Josh Giddey",
+     "share": 1.8
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Deni Avdija (4) + Bam Adebayo (5)",
+      "share": 12.1,
+      "lift": 2.23,
+      "top1": 59,
+      "avg_points": 235.3
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Donovan Clingan (6)",
+      "share": 9.2,
+      "lift": 1.7,
+      "top1": 0,
+      "avg_points": 210.1
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Bam Adebayo (5)",
+      "share": 8.5,
+      "lift": 1.57,
+      "top1": 27,
+      "avg_points": 229.7
+     },
+     {
+      "pair": "Deni Avdija (4) + Donovan Clingan (6)",
+      "share": 7.9,
+      "lift": 1.44,
+      "top1": 0,
+      "avg_points": 215.6
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Deni Avdija (4)",
+      "share": 0.7,
+      "lift": 0.13,
+      "top1": 3,
+      "avg_points": 224.3
+     },
+     {
+      "pair": "Bam Adebayo (5) + Donovan Clingan (6)",
+      "share": 0.5,
+      "lift": 0.09,
+      "top1": 0,
+      "avg_points": 221.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 1,
+      "teams": 3241,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Keyonte George (9)",
+        "of_anchor": 26.3,
+        "share": 6.6,
+        "top1": 0,
+        "avg_points": 202.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 203.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 208.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Jarrett Allen (10)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 215.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + AJ Dybantsa (11)",
+        "of_anchor": 5.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 219.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + Jarrett Allen (10)",
+        "of_anchor": 5.8,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 212.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + AJ Dybantsa (11)",
+        "of_anchor": 5.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 216.9
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Davion Mitchell (12)",
+        "of_anchor": 4.8,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 214.2
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 2,
+      "teams": 3241,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 9.5,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 203.5
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 8.8,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 221.0
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 8.6,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 206.9
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 1,
+        "avg_points": 223.2
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 222.7
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 5.9,
+        "share": 1.5,
+        "top1": 2,
+        "avg_points": 221.8
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 1,
+        "avg_points": 219.9
+       },
+       {
+        "combo": "Anthony Davis + Trae Young (8) + AJ Dybantsa (11)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 1,
+        "avg_points": 220.8
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Mitchell",
+      "adp_rank": 3,
+      "teams": 3241,
+      "combos": [
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Davion Mitchell (12)",
+        "of_anchor": 11.4,
+        "share": 2.8,
+        "top1": 12,
+        "avg_points": 234.2
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 11.2,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 215.7
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Jarrett Allen (10)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 9,
+        "avg_points": 231.6
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 11.0,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 213.8
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 215.0
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + AJ Dybantsa (11)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 13,
+        "avg_points": 236.7
+       },
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 208.9
+       },
+       {
+        "combo": "Donovan Mitchell + AJ Dybantsa (11) + Davion Mitchell (12)",
+        "of_anchor": 5.7,
+        "share": 1.4,
+        "top1": 4,
+        "avg_points": 229.3
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 20,
+    "share4_median": 4.1,
+    "share4_max": 8.2,
+    "teams_with_dupes": 13,
+    "repeats_of_mine": 0,
+    "top_pairs": [
+     [
+      "Bam Adebayo + Darryn Peterson",
+      6
+     ],
+     [
+      "Jusuf Nurkic + Darryn Peterson",
+      5
+     ],
+     [
+      "Anthony Davis + Darryn Peterson",
+      5
+     ],
+     [
+      "Bam Adebayo + Jrue Holiday",
+      5
+     ],
+     [
+      "Bam Adebayo + Ace Bailey",
+      5
+     ]
+    ],
+    "top_cores": [
+     [
+      "Keyonte George + Trae Young + Giannis Antetokounmpo",
+      4
+     ],
+     [
+      "Keyonte George + Anthony Davis + Josh Giddey",
+      3
+     ],
+     [
+      "Donovan Mitchell + Jarrett Allen + Bam Adebayo",
+      2
+     ],
+     [
+      "Donovan Mitchell + Jarrett Allen + Donovan Clingan",
+      2
+     ],
+     [
+      "Trae Young + Bam Adebayo + Anthony Davis",
+      1
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 12964,
+    "am_share": 38.9,
+    "by_hour_pt": {
+     "03": 589,
+     "05": 863,
+     "06": 65,
+     "07": 1443,
+     "10": 795,
+     "11": 1293,
+     "12": 382,
+     "13": 1333,
+     "14": 1796,
+     "15": 2712,
+     "17": 26,
+     "18": 50,
+     "19": 439,
+     "23": 1178
+    }
+   },
+   "mine": {
+    "teams": 20,
+    "median_pct": 27.7,
+    "tail1": 0.0,
+    "tail5": 2.0,
+    "tail10": 1.5,
+    "tail20": 2.0,
+    "payout": 101.0,
+    "am_teams": 10,
+    "am_tail10": 2.0,
+    "pm_teams": 10,
+    "pm_tail10": 1.0
+   },
+   "my_teams": [
+    {
+     "place": 3589,
+     "points": 228.6,
+     "payout": 0.0,
+     "draft_id": "13dc4da6-4854-4743-84c6-d700684d4e78",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3",
+      "229d1d81-7208-4255-b777-bc5848774535"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 1923,
+     "points": 237.8,
+     "payout": 10.0,
+     "draft_id": "1aee7fde-b7cd-4219-ae75-ef779274538b",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "9e719478-77ae-485a-912c-17dba230ed8a",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 5700,
+     "points": 219.8,
+     "payout": 0.0,
+     "draft_id": "1e8b3415-cead-4e2c-9a84-fc36a9fc6384",
+     "picks": [
+      "fa5b03cd-b8c1-4b1f-8ce7-bf1da13c0744",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "1dc5f283-636c-4460-b9a2-c96298249439",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "b999fa17-fd5a-42e1-aea2-2d1a5229f88f"
+     ],
+     "drafted_at": "2026-12-03T14:23:43+00:00"
+    },
+    {
+     "place": 4198,
+     "points": 225.8,
+     "payout": 0.0,
+     "draft_id": "2a21ab16-64a1-4ade-bbba-b37fcef2588d",
+     "picks": [
+      "fa5b03cd-b8c1-4b1f-8ce7-bf1da13c0744",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "229d1d81-7208-4255-b777-bc5848774535"
+     ],
+     "drafted_at": "2026-12-03T14:23:43+00:00"
+    },
+    {
+     "place": 3726,
+     "points": 228.0,
+     "payout": 0.0,
+     "draft_id": "50efad01-8608-45dc-b3bb-afa03a3ce8a3",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "ee1a8262-108e-425a-86af-4d87b4e9d67c",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "229d1d81-7208-4255-b777-bc5848774535"
+     ],
+     "drafted_at": "2026-12-03T14:23:43+00:00"
+    },
+    {
+     "place": 7560,
+     "points": 212.6,
+     "payout": 0.0,
+     "draft_id": "6005547c-65c9-4d79-8738-09e22f78821c",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "ee1a8262-108e-425a-86af-4d87b4e9d67c",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "6feb1f03-50b0-4d21-a30e-832a8aec443e"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 6221,
+     "points": 217.7,
+     "payout": 0.0,
+     "draft_id": "70655791-4dcf-46e9-b922-b8117d87a369",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3",
+      "229d1d81-7208-4255-b777-bc5848774535"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 2535,
+     "points": 234.2,
+     "payout": 10.0,
+     "draft_id": "764c4d0a-5bdc-4bd1-8b70-d97d6a368514",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "9e719478-77ae-485a-912c-17dba230ed8a"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 3572,
+     "points": 228.7,
+     "payout": 0.0,
+     "draft_id": "856b3e2e-8be9-473d-99ae-d9c51088b767",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3",
+      "6feb1f03-50b0-4d21-a30e-832a8aec443e"
+     ],
+     "drafted_at": "2026-12-03T22:22:59+00:00"
+    },
+    {
+     "place": 10972,
+     "points": 196.8,
+     "payout": 0.0,
+     "draft_id": "9e249887-4350-4cca-a9cf-5f4f51a348b7",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "ee1a8262-108e-425a-86af-4d87b4e9d67c",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 2504,
+     "points": 234.3,
+     "payout": 10.0,
+     "draft_id": "a2cc9896-0dda-4577-b93c-27781725108b",
+     "picks": [
+      "fa5b03cd-b8c1-4b1f-8ce7-bf1da13c0744",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152"
+     ],
+     "drafted_at": "2026-12-03T22:22:59+00:00"
+    },
+    {
+     "place": 2504,
+     "points": 234.3,
+     "payout": 10.0,
+     "draft_id": "a83d7f21-cc7e-404e-aa94-8a9123bcdb1e",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T22:22:59+00:00"
+    },
+    {
+     "place": 600,
+     "points": 249.2,
+     "payout": 15.0,
+     "draft_id": "af7a9373-6d6d-45db-b2d8-1f0bbd114fce",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "9e719478-77ae-485a-912c-17dba230ed8a",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 3276,
+     "points": 230.4,
+     "payout": 0.0,
+     "draft_id": "b844ae9b-b85e-46b7-86a0-80ad125d7860",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "1dc5f283-636c-4460-b9a2-c96298249439",
+      "9e719478-77ae-485a-912c-17dba230ed8a"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 1954,
+     "points": 237.6,
+     "payout": 10.0,
+     "draft_id": "c470699c-4b55-42de-81cb-9928513d7858",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "6aca4dc0-4521-444c-9cf8-e1736c04562d",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "229d1d81-7208-4255-b777-bc5848774535"
+     ],
+     "drafted_at": "2026-12-03T14:23:43+00:00"
+    },
+    {
+     "place": 219,
+     "points": 256.0,
+     "payout": 24.0,
+     "draft_id": "db05f650-131d-41b1-b0b2-e3605c6cbda8",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "6aca4dc0-4521-444c-9cf8-e1736c04562d",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "9e719478-77ae-485a-912c-17dba230ed8a",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 8207,
+     "points": 210.1,
+     "payout": 0.0,
+     "draft_id": "e4ce89fd-dca7-4b93-8c47-f8be74dbadda",
+     "picks": [
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 12080,
+     "points": 187.9,
+     "payout": 0.0,
+     "draft_id": "ecaaee16-265b-49f5-bf2e-733278fe906a",
+     "picks": [
+      "fa5b03cd-b8c1-4b1f-8ce7-bf1da13c0744",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "20ac0001-bd5e-42f8-9b9c-c445e2ac326b",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "6feb1f03-50b0-4d21-a30e-832a8aec443e"
+     ],
+     "drafted_at": "2026-12-03T23:23:05+00:00"
+    },
+    {
+     "place": 850,
+     "points": 246.2,
+     "payout": 12.0,
+     "draft_id": "f07e6b8e-0c8a-4db6-9d98-6ce7c0bc6193",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "50e02dbc-3d90-4aa7-a733-ddc33730a9ae",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "9e719478-77ae-485a-912c-17dba230ed8a",
+      "a6d2ff8d-3be2-4a6a-966d-930efc2e10d6"
+     ],
+     "drafted_at": "2026-12-03T13:56:42+00:00"
+    },
+    {
+     "place": 7493,
+     "points": 212.9,
+     "payout": 0.0,
+     "draft_id": "fe4fb8f0-0881-4faf-adbe-9f4e98dc7c9b",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "bab5de80-ca38-465a-82f8-65cef19c2ad6",
+      "66451c82-4c18-4220-8196-f26a9b2323a7",
+      "2f2752d1-f67b-4579-9d50-4afe84ba4ea3",
+      "6feb1f03-50b0-4d21-a30e-832a8aec443e"
+     ],
+     "drafted_at": "2026-12-03T22:22:59+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "dab2ad22-7455-49b7-84c8-09582dfe8e2f",
+   "entries": 3012,
+   "pods": 753,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 3012,
+    "win": 279.8,
+    "median": 216.4,
+    "top1": 260.7,
+    "top1_over_median": 44.3,
+    "top5": 248.4,
+    "top5_over_median": 32.0,
+    "top10": 242.4,
+    "top10_over_median": 26.0,
+    "top20": 234.2,
+    "top20_over_median": 17.8
+   },
+   "drafted_curve": [
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 5.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 7.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 12.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darryn Peterson",
+     "adp": 14.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 14.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 15.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 17.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "adp": 19.3,
+     "drafted": 99.1
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 20.4,
+     "drafted": 98.7
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 21.1,
+     "drafted": 98.1
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 22.0,
+     "drafted": 90.7
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 23.0,
+     "drafted": 64.3
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 23.6,
+     "drafted": 40.2
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.6,
+     "drafted": 30.3
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 23.8,
+     "drafted": 21.6
+    },
+    {
+     "player": "Brice Sensabaugh",
+     "adp": 23.8,
+     "drafted": 17.3
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.8,
+     "drafted": 21.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 23.9,
+     "drafted": 7.0
+    },
+    {
+     "player": "Jordan Hawkins",
+     "adp": 24.0,
+     "drafted": 1.1
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 3.2
+    },
+    {
+     "player": "Cam Thomas",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Jaxson Hayes",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Jaylon Tyson",
+     "adp": 24.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Meleek Thomas",
+     "adp": 24.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Andrew Wiggins",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Nikola Jovic",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 24.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Bobby Portis",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 24.0,
+     "drafted": 0.3
+    }
+   ],
+   "first_below_100": {
+    "player": "Jusuf Nurkic",
+    "adp": 19.3,
+    "drafted": 99.1
+   },
+   "drafted_bands": {
+    "99.5+": 18,
+    "60-99.5": 5,
+    "10-60": 5,
+    "<10": 15
+   },
+   "value": {
+    "field_fpoe": 0.7,
+    "top1_fpoe": 46.8,
+    "field_breakers": 2.96,
+    "top1_breakers": 4.52
+   },
+   "pairs": [
+    {
+     "pair": "Giannis Antetokounmpo + Keyonte George",
+     "rounds": "1/3",
+     "share": 13.9,
+     "lift": 2.56
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Trae Young",
+     "rounds": "1/2",
+     "share": 13.3,
+     "lift": 2.44
+    },
+    {
+     "pair": "Deni Avdija + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 12.1,
+     "lift": 2.23
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 11.5,
+     "lift": 2.12
+    },
+    {
+     "pair": "Bam Adebayo + Jrue Holiday",
+     "rounds": "2/5",
+     "share": 11.4,
+     "lift": 2.12
+    },
+    {
+     "pair": "Anthony Davis + Josh Giddey",
+     "rounds": "1/2",
+     "share": 10.6,
+     "lift": 1.95
+    },
+    {
+     "pair": "Deni Avdija + Ace Bailey",
+     "rounds": "1/6",
+     "share": 10.4,
+     "lift": 1.95
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Kyshawn George",
+     "rounds": "1/5",
+     "share": 10.4,
+     "lift": 1.91
+    },
+    {
+     "pair": "Deni Avdija + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 10.2,
+     "lift": 1.89
+    },
+    {
+     "pair": "Keyonte George + Kyshawn George",
+     "rounds": "3/5",
+     "share": 9.8,
+     "lift": 1.8
+    },
+    {
+     "pair": "Donovan Mitchell + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Bam Adebayo + Ace Bailey",
+     "rounds": "2/6",
+     "share": 9.4,
+     "lift": 1.77
+    },
+    {
+     "pair": "Deni Avdija + Davion Mitchell",
+     "rounds": "1/3",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Donovan Clingan + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 9.2,
+     "lift": 1.7
+    },
+    {
+     "pair": "Trae Young + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Bam Adebayo + James Harden",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 1.61
+    },
+    {
+     "pair": "Keyonte George + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.61
+    },
+    {
+     "pair": "Donovan Mitchell + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 8.7,
+     "lift": 1.62
+    },
+    {
+     "pair": "Deni Avdija + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 8.6,
+     "lift": 1.6
+    },
+    {
+     "pair": "Bam Adebayo + Davion Mitchell",
+     "rounds": "2/3",
+     "share": 8.5,
+     "lift": 1.57
+    },
+    {
+     "pair": "Trae Young + Kyshawn George",
+     "rounds": "2/5",
+     "share": 8.5,
+     "lift": 1.56
+    },
+    {
+     "pair": "Donovan Mitchell + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 8.3,
+     "lift": 1.55
+    },
+    {
+     "pair": "Bam Adebayo + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 8.2,
+     "lift": 1.52
+    },
+    {
+     "pair": "Donovan Clingan + Tre Jones",
+     "rounds": "2/6",
+     "share": 8.1,
+     "lift": 1.65
+    },
+    {
+     "pair": "Deni Avdija + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 8.1,
+     "lift": 1.49
+    }
+   ],
+   "cores": [
+    {
+     "core": "Keyonte George + Trae Young + Giannis Antetokounmpo",
+     "share": 6.7
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + AJ Dybantsa",
+     "share": 3.1
+    },
+    {
+     "core": "Keyonte George + Josh Giddey + Giannis Antetokounmpo",
+     "share": 3.0
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Deni Avdija",
+     "share": 3.0
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + Davion Mitchell",
+     "share": 2.8
+    },
+    {
+     "core": "Donovan Mitchell + AJ Dybantsa + Donovan Clingan",
+     "share": 2.6
+    },
+    {
+     "core": "Keyonte George + Anthony Davis + Josh Giddey",
+     "share": 2.4
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Donovan Clingan",
+     "share": 2.4
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Bam Adebayo",
+     "share": 2.4
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Trae Young + Anthony Davis + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Jarrett Allen + Deni Avdija + Donovan Clingan",
+     "share": 2.0
+    },
+    {
+     "core": "Donovan Mitchell + Bam Adebayo + AJ Dybantsa",
+     "share": 1.9
+    },
+    {
+     "core": "Trae Young + AJ Dybantsa + Giannis Antetokounmpo",
+     "share": 1.9
+    },
+    {
+     "core": "Trae Young + Josh Giddey + Giannis Antetokounmpo",
+     "share": 1.8
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Deni Avdija (4) + Bam Adebayo (5)",
+      "share": 12.1,
+      "lift": 2.23,
+      "top1": 12,
+      "avg_points": 235.4
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Donovan Clingan (6)",
+      "share": 9.7,
+      "lift": 1.79,
+      "top1": 0,
+      "avg_points": 208.0
+     },
+     {
+      "pair": "Deni Avdija (4) + Donovan Clingan (6)",
+      "share": 8.1,
+      "lift": 1.49,
+      "top1": 0,
+      "avg_points": 214.7
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Bam Adebayo (5)",
+      "share": 8.0,
+      "lift": 1.48,
+      "top1": 8,
+      "avg_points": 229.3
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Deni Avdija (4)",
+      "share": 1.0,
+      "lift": 0.19,
+      "top1": 1,
+      "avg_points": 224.1
+     },
+     {
+      "pair": "Bam Adebayo (5) + Donovan Clingan (6)",
+      "share": 0.7,
+      "lift": 0.12,
+      "top1": 0,
+      "avg_points": 222.4
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 1,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Keyonte George (9)",
+        "of_anchor": 26.8,
+        "share": 6.7,
+        "top1": 0,
+        "avg_points": 202.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 12.0,
+        "share": 3.0,
+        "top1": 0,
+        "avg_points": 206.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + AJ Dybantsa (11)",
+        "of_anchor": 8.2,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 221.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 209.9
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + AJ Dybantsa (11)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 218.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + Jarrett Allen (10)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 213.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Jarrett Allen (10)",
+        "of_anchor": 5.8,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 218.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Davion Mitchell (12)",
+        "of_anchor": 4.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 217.7
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 2,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 217.9
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 9.8,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 203.8
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 9.4,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 207.6
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 219.2
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 7.2,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 223.8
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 6.8,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 220.9
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 5.8,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 224.9
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Davion Mitchell (12)",
+        "of_anchor": 5.8,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 214.6
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Mitchell",
+      "adp_rank": 3,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 11.6,
+        "share": 2.9,
+        "top1": 0,
+        "avg_points": 210.8
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 11.0,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 213.7
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Jarrett Allen (10)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 4,
+        "avg_points": 232.4
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 212.6
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Davion Mitchell (12)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 2,
+        "avg_points": 235.6
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + AJ Dybantsa (11)",
+        "of_anchor": 8.2,
+        "share": 2.1,
+        "top1": 2,
+        "avg_points": 233.5
+       },
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 211.3
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Keyonte George (9)",
+        "of_anchor": 4.9,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 191.6
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 3012,
+    "am_share": 46.6,
+    "by_hour_pt": {
+     "03": 204,
+     "05": 214,
+     "06": 17,
+     "07": 410,
+     "10": 228,
+     "11": 332,
+     "12": 104,
+     "13": 351,
+     "14": 574,
+     "15": 168,
+     "17": 2,
+     "18": 6,
+     "19": 86,
+     "23": 316
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "4c71d941-e270-4b01-9852-988a6926cfca",
+   "entries": 672,
+   "pods": 168,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 672,
+    "win": 276.3,
+    "median": 216.3,
+    "top1": 266.0,
+    "top1_over_median": 49.7,
+    "top5": 249.1,
+    "top5_over_median": 32.8,
+    "top10": 243.4,
+    "top10_over_median": 27.1,
+    "top20": 234.3,
+    "top20_over_median": 18.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 5.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 7.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 12.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darryn Peterson",
+     "adp": 14.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 14.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 15.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 17.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "adp": 19.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 20.4,
+     "drafted": 98.8
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 21.1,
+     "drafted": 97.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 22.0,
+     "drafted": 88.7
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 23.0,
+     "drafted": 65.5
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 23.6,
+     "drafted": 49.4
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.6,
+     "drafted": 24.4
+    },
+    {
+     "player": "Brice Sensabaugh",
+     "adp": 23.8,
+     "drafted": 15.5
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 23.8,
+     "drafted": 19.6
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.8,
+     "drafted": 21.4
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 23.9,
+     "drafted": 11.3
+    },
+    {
+     "player": "Jaylon Tyson",
+     "adp": 24.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Meleek Thomas",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Andrew Wiggins",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Jaxson Hayes",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Kyle Filipowski",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 24.0,
+     "drafted": 1.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Jrue Holiday",
+    "adp": 20.4,
+    "drafted": 98.8
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 6,
+    "<10": 8
+   },
+   "value": {
+    "field_fpoe": 0.9,
+    "top1_fpoe": 57.4,
+    "field_breakers": 2.96,
+    "top1_breakers": 5.0
+   },
+   "pairs": [
+    {
+     "pair": "Giannis Antetokounmpo + Trae Young",
+     "rounds": "1/2",
+     "share": 14.1,
+     "lift": 2.6
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Keyonte George",
+     "rounds": "1/3",
+     "share": 13.7,
+     "lift": 2.52
+    },
+    {
+     "pair": "Bam Adebayo + Jrue Holiday",
+     "rounds": "2/5",
+     "share": 12.4,
+     "lift": 2.3
+    },
+    {
+     "pair": "Deni Avdija + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 12.1,
+     "lift": 2.22
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Kyshawn George",
+     "rounds": "1/5",
+     "share": 11.9,
+     "lift": 2.19
+    },
+    {
+     "pair": "Bam Adebayo + Ace Bailey",
+     "rounds": "2/6",
+     "share": 11.3,
+     "lift": 2.14
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 11.3,
+     "lift": 2.08
+    },
+    {
+     "pair": "Deni Avdija + Ace Bailey",
+     "rounds": "1/6",
+     "share": 11.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Deni Avdija + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 10.6,
+     "lift": 1.97
+    },
+    {
+     "pair": "Donovan Mitchell + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 10.4,
+     "lift": 1.92
+    },
+    {
+     "pair": "Keyonte George + Kyshawn George",
+     "rounds": "3/5",
+     "share": 10.3,
+     "lift": 1.89
+    },
+    {
+     "pair": "Trae Young + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 10.1,
+     "lift": 1.86
+    },
+    {
+     "pair": "Donovan Clingan + Tre Jones",
+     "rounds": "2/6",
+     "share": 9.8,
+     "lift": 2.04
+    },
+    {
+     "pair": "Anthony Davis + Josh Giddey",
+     "rounds": "1/2",
+     "share": 9.7,
+     "lift": 1.78
+    },
+    {
+     "pair": "Donovan Mitchell + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Keyonte George + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Trae Young + Kyshawn George",
+     "rounds": "2/5",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Davion Mitchell + Ace Bailey",
+     "rounds": "3/6",
+     "share": 9.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "AJ Dybantsa + Jusuf Nurkic",
+     "rounds": "3/5",
+     "share": 9.2,
+     "lift": 1.7
+    },
+    {
+     "pair": "Deni Avdija + Davion Mitchell",
+     "rounds": "1/3",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Deni Avdija + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Josh Giddey + Ja Morant",
+     "rounds": "2/5",
+     "share": 8.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Bam Adebayo + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 8.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Bam Adebayo + Davion Mitchell",
+     "rounds": "2/3",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Deni Avdija + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 8.6,
+     "lift": 1.59
+    }
+   ],
+   "cores": [
+    {
+     "core": "Keyonte George + Trae Young + Giannis Antetokounmpo",
+     "share": 6.8
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + AJ Dybantsa",
+     "share": 3.7
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Deni Avdija",
+     "share": 3.3
+    },
+    {
+     "core": "Keyonte George + Josh Giddey + Giannis Antetokounmpo",
+     "share": 3.0
+    },
+    {
+     "core": "Keyonte George + Anthony Davis + Josh Giddey",
+     "share": 2.7
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + Davion Mitchell",
+     "share": 2.5
+    },
+    {
+     "core": "Deni Avdija + AJ Dybantsa + Donovan Clingan",
+     "share": 2.4
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Bam Adebayo",
+     "share": 2.4
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Josh Giddey",
+     "share": 2.2
+    },
+    {
+     "core": "Trae Young + Josh Giddey + Giannis Antetokounmpo",
+     "share": 2.2
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Donovan Clingan",
+     "share": 2.1
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Donovan Clingan",
+     "share": 1.9
+    },
+    {
+     "core": "Donovan Mitchell + James Harden + Donovan Clingan",
+     "share": 1.8
+    },
+    {
+     "core": "Donovan Mitchell + Bam Adebayo + AJ Dybantsa",
+     "share": 1.8
+    },
+    {
+     "core": "Jarrett Allen + Deni Avdija + Donovan Clingan",
+     "share": 1.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Deni Avdija (4) + Bam Adebayo (5)",
+      "share": 12.1,
+      "lift": 2.22,
+      "top1": 5,
+      "avg_points": 238.4
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Donovan Clingan (6)",
+      "share": 10.4,
+      "lift": 1.92,
+      "top1": 0,
+      "avg_points": 205.7
+     },
+     {
+      "pair": "Deni Avdija (4) + Donovan Clingan (6)",
+      "share": 8.6,
+      "lift": 1.59,
+      "top1": 0,
+      "avg_points": 213.7
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Bam Adebayo (5)",
+      "share": 7.9,
+      "lift": 1.45,
+      "top1": 0,
+      "avg_points": 229.8
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Deni Avdija (4)",
+      "share": 0.9,
+      "lift": 0.16,
+      "top1": 0,
+      "avg_points": 214.7
+     },
+     {
+      "pair": "Bam Adebayo (5) + Donovan Clingan (6)",
+      "share": 0.1,
+      "lift": 0.03,
+      "top1": 0,
+      "avg_points": 214.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 1,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Keyonte George (9)",
+        "of_anchor": 27.4,
+        "share": 6.8,
+        "top1": 0,
+        "avg_points": 202.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 12.5,
+        "share": 3.1,
+        "top1": 0,
+        "avg_points": 210.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 9.5,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 207.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 218.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + AJ Dybantsa (11)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 216.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Davion Mitchell (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 219.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Jarrett Allen (10)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 210.9
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + AJ Dybantsa (11)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 224.6
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 2,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 11.3,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 201.0
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 9.5,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 214.4
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 216.4
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 221.3
+       },
+       {
+        "combo": "Anthony Davis + Trae Young (8) + Davion Mitchell (12)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 220.4
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 202.2
+       },
+       {
+        "combo": "Anthony Davis + Bam Adebayo (5) + Jarrett Allen (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 1,
+        "avg_points": 246.1
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 221.6
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Mitchell",
+      "adp_rank": 3,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Jarrett Allen (10)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 231.2
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 211.1
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Davion Mitchell (12)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 236.6
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 216.1
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + AJ Dybantsa (11)",
+        "of_anchor": 9.5,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 233.9
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 207.4
+       },
+       {
+        "combo": "Donovan Mitchell + AJ Dybantsa (11) + Davion Mitchell (12)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 232.6
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Keyonte George (9)",
+        "of_anchor": 7.1,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 200.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 660,
+    "am_share": 41.2,
+    "by_hour_pt": {
+     "03": 52,
+     "05": 44,
+     "06": 6,
+     "07": 57,
+     "10": 41,
+     "11": 72,
+     "12": 15,
+     "13": 47,
+     "14": 50,
+     "15": 209,
+     "16": 12,
+     "17": 10,
+     "18": 5,
+     "19": 13,
+     "23": 27
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "2191b926-ce32-485f-acde-77ab9ed551d6",
+   "entries": 216,
+   "pods": 54,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 216,
+    "win": 262.2,
+    "median": 216.2,
+    "top1": 258.8,
+    "top1_over_median": 42.6,
+    "top5": 251.5,
+    "top5_over_median": 35.3,
+    "top10": 242.2,
+    "top10_over_median": 26.0,
+    "top20": 233.8,
+    "top20_over_median": 17.6
+   },
+   "drafted_curve": [
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 5.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 7.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 12.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darryn Peterson",
+     "adp": 14.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 14.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 15.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 17.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "adp": 19.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 20.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 21.1,
+     "drafted": 92.6
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 22.0,
+     "drafted": 90.7
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 23.0,
+     "drafted": 81.5
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.6,
+     "drafted": 22.2
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 23.6,
+     "drafted": 46.3
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 23.8,
+     "drafted": 29.6
+    },
+    {
+     "player": "Brice Sensabaugh",
+     "adp": 23.8,
+     "drafted": 18.5
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.8,
+     "drafted": 11.1
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 24.0,
+     "drafted": 1.9
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 1.9
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 24.0,
+     "drafted": 1.9
+    },
+    {
+     "player": "Cam Thomas",
+     "adp": 24.0,
+     "drafted": 1.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Ace Bailey",
+    "adp": 21.1,
+    "drafted": 92.6
+   },
+   "drafted_bands": {
+    "99.5+": 20,
+    "60-99.5": 3,
+    "10-60": 5,
+    "<10": 4
+   },
+   "value": {
+    "field_fpoe": 1.5,
+    "top1_fpoe": 43.3,
+    "field_breakers": 3.01,
+    "top1_breakers": 5.33
+   },
+   "pairs": [
+    {
+     "pair": "Giannis Antetokounmpo + Trae Young",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Keyonte George",
+     "rounds": "1/3",
+     "share": 15.3,
+     "lift": 2.81
+    },
+    {
+     "pair": "Deni Avdija + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 14.8,
+     "lift": 2.73
+    },
+    {
+     "pair": "Bam Adebayo + Jrue Holiday",
+     "rounds": "2/5",
+     "share": 14.4,
+     "lift": 2.64
+    },
+    {
+     "pair": "Trae Young + Kyshawn George",
+     "rounds": "2/5",
+     "share": 13.0,
+     "lift": 2.39
+    },
+    {
+     "pair": "Deni Avdija + Davion Mitchell",
+     "rounds": "1/3",
+     "share": 13.0,
+     "lift": 2.39
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Kyshawn George",
+     "rounds": "1/5",
+     "share": 13.0,
+     "lift": 2.39
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 12.0,
+     "lift": 2.21
+    },
+    {
+     "pair": "Bam Adebayo + Davion Mitchell",
+     "rounds": "2/3",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Deni Avdija + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Deni Avdija + Ace Bailey",
+     "rounds": "1/6",
+     "share": 11.1,
+     "lift": 2.21
+    },
+    {
+     "pair": "Anthony Davis + Josh Giddey",
+     "rounds": "1/2",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Deni Avdija + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Donovan Clingan + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Bam Adebayo + Ace Bailey",
+     "rounds": "2/6",
+     "share": 10.6,
+     "lift": 2.12
+    },
+    {
+     "pair": "Keyonte George + Kyshawn George",
+     "rounds": "3/5",
+     "share": 10.2,
+     "lift": 1.87
+    },
+    {
+     "pair": "Donovan Mitchell + James Harden",
+     "rounds": "1/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Bam Adebayo + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Davion Mitchell + Jrue Holiday",
+     "rounds": "3/5",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Trae Young + Keyonte George",
+     "rounds": "2/3",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Trae Young + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Keyonte George + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Davion Mitchell + Ace Bailey",
+     "rounds": "3/6",
+     "share": 9.3,
+     "lift": 1.84
+    },
+    {
+     "pair": "Donovan Mitchell + Donovan Clingan",
+     "rounds": "1/2",
+     "share": 9.3,
+     "lift": 1.7
+    }
+   ],
+   "cores": [
+    {
+     "core": "Keyonte George + Trae Young + Giannis Antetokounmpo",
+     "share": 9.3
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Deni Avdija",
+     "share": 6.0
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + Davion Mitchell",
+     "share": 3.7
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + AJ Dybantsa",
+     "share": 3.7
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Josh Giddey",
+     "share": 3.7
+    },
+    {
+     "core": "Jarrett Allen + Anthony Davis + Donovan Clingan",
+     "share": 2.8
+    },
+    {
+     "core": "Donovan Mitchell + James Harden + Donovan Clingan",
+     "share": 2.8
+    },
+    {
+     "core": "Donovan Mitchell + AJ Dybantsa + Donovan Clingan",
+     "share": 2.8
+    },
+    {
+     "core": "Trae Young + Anthony Davis + Josh Giddey",
+     "share": 2.8
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Deni Avdija + AJ Dybantsa + Donovan Clingan",
+     "share": 2.3
+    },
+    {
+     "core": "Trae Young + Josh Giddey + Giannis Antetokounmpo",
+     "share": 2.3
+    },
+    {
+     "core": "James Harden + Anthony Davis + Josh Giddey",
+     "share": 1.9
+    },
+    {
+     "core": "Donovan Mitchell + Bam Adebayo + AJ Dybantsa",
+     "share": 1.9
+    },
+    {
+     "core": "Keyonte George + James Harden + Giannis Antetokounmpo",
+     "share": 1.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Deni Avdija (4) + Bam Adebayo (5)",
+      "share": 14.8,
+      "lift": 2.73,
+      "top1": 0,
+      "avg_points": 236.2
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Donovan Clingan (6)",
+      "share": 9.3,
+      "lift": 1.7,
+      "top1": 0,
+      "avg_points": 207.1
+     },
+     {
+      "pair": "Deni Avdija (4) + Donovan Clingan (6)",
+      "share": 7.9,
+      "lift": 1.45,
+      "top1": 0,
+      "avg_points": 216.2
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Bam Adebayo (5)",
+      "share": 6.0,
+      "lift": 1.11,
+      "top1": 0,
+      "avg_points": 226.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 1,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Keyonte George (9)",
+        "of_anchor": 37.0,
+        "share": 9.3,
+        "top1": 0,
+        "avg_points": 203.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 210.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Jarrett Allen (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 218.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Davion Mitchell (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 237.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + Jarrett Allen (10)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 227.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + AJ Dybantsa (11)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 227.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + AJ Dybantsa (11) + Davion Mitchell (12)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 244.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + AJ Dybantsa (11)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 218.3
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 2,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 14.8,
+        "share": 3.7,
+        "top1": 0,
+        "avg_points": 220.4
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 222.9
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 208.7
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Trae Young (8)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 200.0
+       },
+       {
+        "combo": "Anthony Davis + Bam Adebayo (5) + AJ Dybantsa (11)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 244.7
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 199.4
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 1,
+        "avg_points": 236.2
+       },
+       {
+        "combo": "Anthony Davis + Jarrett Allen (10) + Davion Mitchell (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 225.9
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Mitchell",
+      "adp_rank": 3,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 18.5,
+        "share": 4.6,
+        "top1": 0,
+        "avg_points": 216.2
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 211.7
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + AJ Dybantsa (11)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 236.0
+       },
+       {
+        "combo": "Donovan Mitchell + Bam Adebayo (5) + Davion Mitchell (12)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 232.1
+       },
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 224.7
+       },
+       {
+        "combo": "Donovan Mitchell + Jarrett Allen (10) + AJ Dybantsa (11)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 220.0
+       },
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 187.8
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 206.0
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 38.4,
+    "by_hour_pt": {
+     "03": 6,
+     "05": 13,
+     "06": 2,
+     "07": 18,
+     "10": 22,
+     "11": 22,
+     "12": 5,
+     "13": 31,
+     "14": 63,
+     "15": 17,
+     "19": 2,
+     "23": 15
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "8bc66c57-d343-4f9a-972c-15185ece97aa",
+   "entries": 24,
+   "pods": 6,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 24,
+    "win": 252.5,
+    "median": 215.8,
+    "top1": 252.5,
+    "top1_over_median": 36.7,
+    "top5": 246.5,
+    "top5_over_median": 30.7,
+    "top10": 244.6,
+    "top10_over_median": 28.8,
+    "top20": 235.5,
+    "top20_over_median": 19.7
+   },
+   "drafted_curve": [
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Deni Avdija",
+     "adp": 3.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 5.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 7.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 11.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 12.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darryn Peterson",
+     "adp": 14.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Smith",
+     "adp": 14.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 15.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 17.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "adp": 19.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": 20.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 21.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 22.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 23.0,
+     "drafted": 83.3
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 23.6,
+     "drafted": 16.7
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.6,
+     "drafted": 16.7
+    },
+    {
+     "player": "Brice Sensabaugh",
+     "adp": 23.8,
+     "drafted": 33.3
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.8,
+     "drafted": 16.7
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 23.8,
+     "drafted": 33.3
+    }
+   ],
+   "first_below_100": {
+    "player": "Peyton Watson",
+    "adp": 23.0,
+    "drafted": 83.3
+   },
+   "drafted_bands": {
+    "99.5+": 22,
+    "60-99.5": 1,
+    "10-60": 5,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 1.7,
+    "top1_fpoe": 33.5,
+    "field_breakers": 3.04,
+    "top1_breakers": 5.0
+   },
+   "pairs": [
+    {
+     "pair": "Giannis Antetokounmpo + Trae Young",
+     "rounds": "1/2",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Keyonte George + Kyshawn George",
+     "rounds": "3/5",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Keyonte George",
+     "rounds": "1/3",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Bam Adebayo + Jusuf Nurkic",
+     "rounds": "2/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Deni Avdija + Jusuf Nurkic",
+     "rounds": "1/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Deni Avdija + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Davion Mitchell + Ace Bailey",
+     "rounds": "3/6",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Jalen Smith + Matas Buzelis",
+     "rounds": "4/4",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Josh Giddey + Ja Morant",
+     "rounds": "2/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Donovan Clingan + Davion Mitchell",
+     "rounds": "2/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Jrue Holiday + Ace Bailey",
+     "rounds": "5/6",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Darryn Peterson + Jusuf Nurkic",
+     "rounds": "4/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Trae Young + Keyonte George",
+     "rounds": "2/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Kyshawn George",
+     "rounds": "1/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Donovan Mitchell + Josh Giddey",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Bam Adebayo + Ace Bailey",
+     "rounds": "2/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Deni Avdija + Davion Mitchell",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Deni Avdija + Ace Bailey",
+     "rounds": "1/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Donovan Mitchell + Jrue Holiday",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "AJ Dybantsa + Tre Jones",
+     "rounds": "3/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Donovan Clingan + Tre Jones",
+     "rounds": "2/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Donovan Clingan + Darryn Peterson",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Keyonte George + Ja Morant",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Kyshawn George + Ja Morant",
+     "rounds": "5/5",
+     "share": 12.5,
+     "lift": 2.3
+    }
+   ],
+   "cores": [
+    {
+     "core": "Keyonte George + Trae Young + Giannis Antetokounmpo",
+     "share": 16.7
+    },
+    {
+     "core": "Bam Adebayo + Deni Avdija + AJ Dybantsa",
+     "share": 8.3
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Josh Giddey",
+     "share": 8.3
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Deni Avdija",
+     "share": 4.2
+    },
+    {
+     "core": "Donovan Mitchell + AJ Dybantsa + Donovan Clingan",
+     "share": 4.2
+    },
+    {
+     "core": "James Harden + Trae Young + Giannis Antetokounmpo",
+     "share": 4.2
+    },
+    {
+     "core": "Keyonte George + Anthony Davis + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "Donovan Mitchell + Jarrett Allen + Donovan Clingan",
+     "share": 4.2
+    },
+    {
+     "core": "James Harden + Bam Adebayo + Deni Avdija",
+     "share": 4.2
+    },
+    {
+     "core": "Deni Avdija + AJ Dybantsa + Donovan Clingan",
+     "share": 4.2
+    },
+    {
+     "core": "Jarrett Allen + Bam Adebayo + Anthony Davis",
+     "share": 4.2
+    },
+    {
+     "core": "Donovan Mitchell + James Harden + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "Jarrett Allen + Anthony Davis + Donovan Clingan",
+     "share": 4.2
+    },
+    {
+     "core": "Donovan Mitchell + Davion Mitchell + Josh Giddey",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Deni Avdija (4) + Bam Adebayo (5)",
+      "share": 16.7,
+      "lift": 3.07,
+      "top1": 0,
+      "avg_points": 239.7
+     },
+     {
+      "pair": "Donovan Mitchell (3) + Donovan Clingan (6)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 220.2
+     },
+     {
+      "pair": "Deni Avdija (4) + Donovan Clingan (6)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 229.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 1,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Trae Young (8) + Keyonte George (9)",
+        "of_anchor": 66.7,
+        "share": 16.7,
+        "top1": 0,
+        "avg_points": 193.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Keyonte George (9) + AJ Dybantsa (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 215.8
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 2,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + Keyonte George (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 201.5
+       },
+       {
+        "combo": "Anthony Davis + Josh Giddey (7) + AJ Dybantsa (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 226.1
+       },
+       {
+        "combo": "Anthony Davis + Bam Adebayo (5) + Jarrett Allen (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 230.0
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 231.5
+       },
+       {
+        "combo": "Anthony Davis + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 1,
+        "avg_points": 252.5
+       },
+       {
+        "combo": "Anthony Davis + Bam Adebayo (5) + Trae Young (8)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 228.9
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Mitchell",
+      "adp_rank": 3,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Jarrett Allen (10)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 197.8
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + AJ Dybantsa (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 215.5
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Jarrett Allen (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 224.9
+       },
+       {
+        "combo": "Donovan Mitchell + Donovan Clingan (6) + Davion Mitchell (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 224.9
+       },
+       {
+        "combo": "Donovan Mitchell + Jarrett Allen (10) + Davion Mitchell (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 224.9
+       },
+       {
+        "combo": "Donovan Mitchell + Josh Giddey (7) + Davion Mitchell (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 194.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 29.2,
+    "by_hour_pt": {
+     "05": 1,
+     "07": 3,
+     "11": 3,
+     "12": 1,
+     "13": 4,
+     "14": 4,
+     "15": 8
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}

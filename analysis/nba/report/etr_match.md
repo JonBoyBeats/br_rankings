@@ -1,33 +1,33 @@
 # Our morning Proj vs ETR's final upload, against ADP
 
-Written nightly by scripts/nba_etr_match.py (its docstring has the definitions). Value = projection minus the average of the 6 players nearest by morning ADP, for ours at Lock AM and for ETR's last upload before lock (its first carries a random multiplier); the top 60 by ADP graded (40 on a 4-drafter slate), in four groups: the elite (ETR's top 2-4, cut at the biggest drop), then next / middle / 6th round on by morning ADP: under 19, 19-31 and 32 on with 6 drafters; under 13, 13-20 and 21 on with 4. 25 slates, 2026-10-28 to 2026-12-02. Rookie gap: ETR's value minus ours for players with no last season (+: we're lower); the board averages their last 3 ETR nights from 2026-11-07.
+Written nightly by scripts/nba_etr_match.py (its docstring has the definitions). Value = projection minus the average of the 6 players nearest by morning ADP, for ours at Lock AM and for ETR's last upload before lock (its first carries a random multiplier); the top 60 by ADP graded (40 on a 4-drafter slate), in four groups: the elite (ETR's top 2-4, cut at the biggest drop), then next / middle / 6th round on by morning ADP: under 19, 19-31 and 32 on with 6 drafters; under 13, 13-20 and 21 on with 4. 26 slates, 2026-10-28 to 2026-12-03. Rookie gap: ETR's value minus ours for players with no last season (+: we're lower); the board averages their last 3 ETR nights from 2026-11-07.
 
 ## Season
 
 | | players | corr | direction (ETR 2+ off ADP) | ETR's top 5 we had above | ETR's bottom 5 we had below | big misses (3+) | CLV ours / ETR | rookie gap (n) |
 |---|---|---|---|---|---|---|---|---|
-| elite | 69 | 0.82 | 49/51 (96%) | 31/32 (97%) | - | 21 (30%) | 0.03 / 0.00 | - (0) |
-| next | 345 | 0.62 | 137/166 (83%) | 14/15 (93%) | 23/26 (88%) | 86 (25%) | 0.20 / 0.52 | +1.3 (24) |
-| middle | 298 | 0.62 | 103/116 (89%) | 9/10 (90%) | 12/12 (100%) | 70 (23%) | 0.20 / 0.55 | +2.3 (23) |
-| 6th round on | 725 | 0.77 | 356/414 (86%) | 62/68 (91%) | 87/87 (100%) | 212 (29%) | 0.08 / 0.26 | +0.8 (34) |
-| **all** | 1437 | 0.76 | 645/747 (86%) | 116/125 (93%) | 122/125 (98%) | 389 (27%) | 0.11 / 0.31 | +1.4 (81) |
+| elite | 73 | 0.83 | 50/53 (94%) | 32/33 (97%) | - | 23 (32%) | 0.02 / 0.01 | - (0) |
+| next | 353 | 0.62 | 139/168 (83%) | 14/15 (93%) | 24/27 (89%) | 88 (25%) | 0.20 / 0.52 | +1.2 (25) |
+| middle | 306 | 0.62 | 106/119 (89%) | 10/11 (91%) | 13/13 (100%) | 71 (23%) | 0.20 / 0.55 | +2.2 (24) |
+| 6th round on | 745 | 0.78 | 367/426 (86%) | 65/71 (92%) | 90/90 (100%) | 218 (29%) | 0.07 / 0.26 | +0.8 (35) |
+| **all** | 1477 | 0.76 | 662/766 (86%) | 121/130 (93%) | 127/130 (98%) | 400 (27%) | 0.11 / 0.31 | +1.3 (84) |
 
 ## Last 7 slates
 
 | | players | corr | direction (ETR 2+ off ADP) | ETR's top 5 we had above | ETR's bottom 5 we had below | big misses (3+) | CLV ours / ETR | rookie gap (n) |
 |---|---|---|---|---|---|---|---|---|
-| elite | 20 | 0.85 | 14/15 (93%) | 8/9 (89%) | - | 8 (40%) | 0.01 / 0.00 | - (0) |
-| next | 98 | 0.57 | 39/47 (83%) | 4/5 (80%) | 8/8 (100%) | 29 (30%) | 0.21 / 0.45 | +1.0 (8) |
-| middle | 82 | 0.61 | 32/36 (89%) | 4/4 (100%) | 4/4 (100%) | 20 (24%) | 0.13 / 0.51 | +2.3 (4) |
-| 6th round on | 220 | 0.69 | 112/131 (85%) | 16/17 (94%) | 23/23 (100%) | 83 (38%) | 0.04 / 0.30 | +0.0 (10) |
-| **all** | 420 | 0.70 | 197/229 (86%) | 32/35 (91%) | 35/35 (100%) | 140 (33%) | 0.06 / 0.30 | +0.8 (22) |
+| elite | 21 | 0.87 | 13/15 (87%) | 8/9 (89%) | - | 8 (38%) | -0.12 / -0.06 | - (0) |
+| next | 93 | 0.57 | 39/44 (89%) | 3/4 (75%) | 8/8 (100%) | 28 (30%) | 0.21 / 0.44 | +0.6 (8) |
+| middle | 78 | 0.60 | 28/32 (88%) | 5/5 (100%) | 3/3 (100%) | 18 (23%) | 0.21 / 0.60 | +1.2 (3) |
+| 6th round on | 208 | 0.73 | 111/127 (87%) | 16/17 (94%) | 24/24 (100%) | 75 (36%) | 0.05 / 0.28 | +0.1 (9) |
+| **all** | 400 | 0.73 | 191/218 (88%) | 32/35 (91%) | 35/35 (100%) | 129 (32%) | 0.08 / 0.31 | +0.4 (20) |
 
 ## Rookies (no last season), before and after the last-3 average
 
 | | n | ETR minus ours | big misses |
 |---|---|---|---|
 | before 2026-11-07 | 25 | +2.78 | 9 |
-| from 2026-11-07 | 56 | +0.77 | 14 |
+| from 2026-11-07 | 59 | +0.73 | 14 |
 
 ## By slate
 
@@ -58,21 +58,22 @@ Written nightly by scripts/nba_etr_match.py (its docstring has the definitions).
 | 2026-11-30 (6 drafters) | 60 | 0.52 | 30/39 (77%) | 4/5 (80%) | 5/5 (100%) | 24 (40%) | 0.22 / 0.50 | +1.9 (3) |
 | 2026-12-01 (6 drafters) | 60 | 0.73 | 25/26 (96%) | 5/5 (100%) | 5/5 (100%) | 21 (35%) | 0.22 / 0.35 | -0.9 (2) |
 | 2026-12-02 (6 drafters) | 60 | 0.65 | 27/31 (87%) | 4/5 (80%) | 5/5 (100%) | 20 (33%) | -0.04 / 0.38 | +3.3 (1) |
+| 2026-12-03 (4 drafters) | 40 | 0.84 | 17/19 (89%) | 5/5 (100%) | 5/5 (100%) | 11 (28%) | 0.21 / 0.35 | -0.1 (3) |
 
-## Biggest misses, 2026-12-02
+## Biggest misses, 2026-12-03
 
 | player | ADP | ours vs ADP | ETR vs ADP | usual min | min | tag |
 |---|---|---|---|---|---|---|
-| Isaiah Joe DET | 35.9 | -13.1 | -3.8 | 22.2 | 36.0 |  |
-| VJ Edgecombe PHI | 33.7 | -5.4 | +3.3 | 34.9 | 32.0 |  |
-| Kel'el Ware MIL | 23.6 | -12.2 | -3.9 | 23.2 | 30.0 |  |
-| Anthony Black ORL | 36.0 | +6.4 | -0.5 | 33.6 | 32.0 |  |
-| Isaiah Hartenstein OKC | 35.8 | +6.1 | -0.2 | 28.6 | 26.0 |  |
-| Brandon Miller CHA | 32.3 | -0.9 | -7.1 | 29.4 | 35.0 |  |
-| Tyrese Maxey PHI | 12.8 | -1.5 | +4.2 | 34.1 | 33.0 |  |
-| Ryan Rollins MIL | 35.6 | -8.8 | -3.3 | 26.9 | 33.0 |  |
-| Victor Wembanyama SA | 1.0 | -1.0 | +4.4 | 31.3 | 35.0 |  |
-| Rui Hachimura LA | 35.9 | -6.4 | -1.1 | 31.1 |  | Questionable |
+| Scoot Henderson POR | 23.4 | +5.0 | -2.4 | 26.7 | 33.0 |  |
+| Jaxson Hayes UTA | 24.0 | +10.1 | +4.5 | 22.4 | 25.0 |  |
+| Alex Sarr WAS | 23.9 | +7.8 | +2.7 | 26.9 | 29.0 |  |
+| Keyonte George UTA | 8.8 | +3.2 | -1.4 | 35.8 | 40.0 |  |
+| Buddy Hield CHI | 23.7 | -4.7 | -0.3 | 24.9 | 30.0 |  |
+| Deni Avdija POR | 3.8 | -4.1 | +0.2 | 32.3 | 33.0 |  |
+| Brice Sensabaugh UTA | 23.9 | +1.6 | +5.8 | 24.6 | 28.0 |  |
+| Tre Jones CHI | 21.6 | -4.9 | -1.4 | 21.8 | 19.0 |  |
+| Davion Mitchell MIA | 12.1 | -4.6 | -1.6 | 36.2 | 37.0 |  |
+| Matas Buzelis CHI | 15.8 | -3.5 | -0.4 | 31.1 | 30.0 |  |
 
 ## Missed the same way on 3+ of the last 10 slates
 
@@ -81,8 +82,8 @@ Written nightly by scripts/nba_etr_match.py (its docstring has the definitions).
 - Quentin Grimes: ETR above ours by 7.9, 6.3, 5.5
 - Mo Bamba: ETR above ours by 5.0, 8.4, 5.5
 - Ajay Mitchell: ETR below ours by 6.0, 6.6, 5.3
-- Davion Mitchell: ETR above ours by 6.6, 3.2, 5.3
 - Brandon Miller: ETR below ours by 5.3, 3.2, 6.2
 - Shai Gilgeous-Alexander: ETR below ours by 3.5, 5.3, 6.9, 3.6
 - Rudy Gobert: ETR below ours by 5.8, 3.2, 4.2, 5.5
-- Isaiah Hartenstein: ETR below ours by 3.6, 3.8, 3.0, 6.4
+- Isaiah Hartenstein: ETR below ours by 3.8, 3.0, 6.4
+- Davion Mitchell: ETR above ours by 3.2, 5.3, 3.0
