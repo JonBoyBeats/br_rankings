@@ -218,6 +218,15 @@ scorecard's "Mains review, three arms": say it in the report. **The cut shadow (
 `cutshadow` grades the live cut against it on the real top 100 within 2. A cash-cut build with standings and no cut
 shadow is a **RED** line in the scorecard's "Cut rank" section and on the Bank card: say it in the report, with the
 slate count toward the review at 10.
+**The P+D field check (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):** after the fill
+shadows, run `python3 scripts/dk_pd_field.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources
+--out ../battle-royale-research/data/dk/cbb/pd_field` (the page's live P+D fields per class for each new build from 12-03 on;
+they carry paid-source ownership, so commit them in battle-royale-research only), then
+`python3 scripts/dk_eval.py pdfield --pd-dir ../battle-royale-research/data/dk/cbb/pd_field` and commit
+`analysis/cbb/dk/pd_field_eval.csv` (aggregates only). The scorecard's "P+D field vs the real field" section gives, per class
+and night, sim minus real top-5 summed ownership, top-10 MAE and duplication (seeds 11 / 12) and the trigger count: say a
+**TRIGGERED** line (mains top-5 above +15, or flagship duplication below -10, on 3 of the first 5 P+D nights) to the
+coordinator with a refit of that class's r / q, and say any **RED** line (a P+D night with real lineups and no field line).
 
 **Nightly**, give one line only: which standings were graded, and the projection gate's state
 (`analysis/cbb/dk/gate.json`). No rule-set verdicts from one night.

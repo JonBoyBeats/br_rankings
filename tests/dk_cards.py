@@ -176,5 +176,28 @@ with tempfile.TemporaryDirectory() as _t:
     check("mains best first: a night with every arm counts, entered minus random +$20 ahead, verdict not yet before 10",
           any("Nights: 1 of 10" in x for x in _ml2) and any("entered − fill_shadow_rand: $ +20" in x for x in _ml2) and any("NOT YET" in x for x in _ml2), _ml2)
 
+# the P+D field check (2026-12-04, fill_diag_prereg amendment 2)
+import dk_scorecard as SC2
+_pr = lambda day, cls, sd, t5, dup: {"date": day, "draft_group": "9", "contest_id": "c" + cls, "class": cls, "entries": "100", "seed": str(sd), "top5": str(t5), "top10_mae": "8", "dup_share": str(dup)}
+_mn = lambda days_vals: [r for d, (a, b) in days_vals for r in (_pr(d, "main", 11, a, 0), _pr(d, "main", 12, b, 0))]
+_nm = SC2.pd_nights(_mn([("2026-12-03", (34, 35)), ("2026-12-04", (16, 14)), ("2026-12-05", (20, 21)), ("2026-12-06", (16, 18))]))["main"]
+check("pd field trigger: a night counts only when both seeds cross (+15 on top-5); fires at 3 of the first 5",
+      SC2.pd_trigger("main", _nm[:3]) == (2, 3, False) and SC2.pd_trigger("main", _nm) == (3, 4, True), SC2.pd_trigger("main", _nm))
+_fl = SC2.pd_nights([_pr("2026-12-0%d" % d, "flagship", sd, 0, -12) for d in range(3, 9) for sd in (11, 12)])["flagship"]
+check("pd field trigger: the flagship counts duplication below -10, the first 5 nights only", SC2.pd_trigger("flagship", _fl) == (5, 5, True), SC2.pd_trigger("flagship", _fl))
+_ln = SC2.pd_field_lines(_mn([("2026-12-03", (34, 35)), ("2026-12-04", (16, 18)), ("2026-12-05", (20, 21))]),
+                         [{"date": "2026-12-03", "draft_group": "9", "contest": "CBB $1K And-One", "lineup": "a b"},
+                          {"date": "2026-12-03", "draft_group": "9", "contest": "CBB $4K Pull Up Jumper", "lineup": "a b"},
+                          {"date": "2026-12-02", "draft_group": "8", "contest": "CBB $4K Pull Up Jumper", "lineup": "a b"}])
+check("pd field section: both seeds per night, the trigger count, TRIGGERED when it fires, RED for a P+D night with real lineups and no line (none before 12-03)",
+      any("2026-12-03_9: top-5 +34.0 / +35.0" in x for x in _ln) and any("3 of the first 5" in x for x in _ln) and any("TRIGGERED" in x and "main" in x for x in _ln)
+      and [x for x in _ln if "**RED**" in x] == ["- **RED** P+D field line missing for flagship 2026-12-03_9 (real field lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)"], _ln)
+_fr = [{"date": "2026-12-03", "draft_group": "9", "contest_id": "77", "contest": "CBB $1K And-One", "rank": str(i + 1), "lineup": " ".join(["a", "b", "c", "d", "e", "f", "g", "h%d" % (i % 2)])} for i in range(10)]
+with tempfile.TemporaryDirectory() as _t:
+    json.dump({"types": {"main": [["a", "b", "c", "d", "e", "f", "g", "h0"]] * 5}}, open(os.path.join(_t, "2026-12-03_9.json"), "w"))
+    _pd = E.pd_field_rows(_t, _fr)
+    check("pd_field_rows: both seeds per contest, sim minus real (a one-lineup field: top-5 equal, duplication 100 - 100 = 0, top-10 MAE 0..50)",
+          len(_pd) == 2 and {r["seed"] for r in _pd} == {11, 12} and all(r["top5"] == 0.0 and r["dup_share"] == 0.0 for r in _pd), _pd)
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

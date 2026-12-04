@@ -104,6 +104,9 @@ jobs:
           # the cut shadow (2026-12-04): the live cash-% cut vs the board-value re-cut in the same shadow files, on the real
           # top 100 within 2 / within 1 (cut_shadow_eval.csv; the Bank card "Cut rank: cash %"; missing shadows are RED)
           python3 scripts/dk_eval.py cutshadow || true
+          # the P+D field vs the real field (fill_diag_prereg amendment 2): the fields are private, so the nightly job keeps
+          # pd_field_eval.csv as the morning report wrote it; the scorecard's P+D section reads it (missing nights are RED)
+          python3 scripts/dk_eval.py pdfield || true
           # the write-up cap (shadow): the 8-20 minute band, capped (the pool rule fires) vs kept: exposure, 25+ rate, top-1% (wucap_eval.csv)
           python3 scripts/dk_eval.py wucap --mirror ../br-adp-mirror || true
           # the flagship P+D re-gate: flagship P+D vs the redraw on the real flagship lineups, read at 5 slates (vapd_eval.csv)

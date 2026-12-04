@@ -338,6 +338,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + main_best_lines()
     out += [""] + cut_shadow_lines()
     out += [""] + keep_shadow_lines()
+    out += [""] + pd_field_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
     out += [""] + wucap_lines()
@@ -868,6 +869,69 @@ def keep_shadow_lines(rows=None, missing=None):
     if d:
         out.append("- Within 2, live minus shadow: %+.1f%s over %d, ahead %d, behind %d; verdict %s" % (
             m, (" ± %.1f" % se) if se is not None else "", k, sum(1 for v in d if v > 0), sum(1 for v in d if v < 0), (C.cut_verdict(sl) or "not yet").upper()))
+    return out
+
+
+# The live P+D field against the real field (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):
+# per class and P+D night (12-03 on), sim minus real top-5 summed ownership, MAE on the real top-10 owned and share
+# duplicated, both seeds, from pd_field_eval.csv (dk_eval.py pdfield). Triggers, a night counting only when both seeds
+# cross: the mains' top-5 above +15 on 3 of the first 5 P+D nights, the flagship's duplication below -10 on 3 of the first
+# 5; either brings the coordinator a refit of that class's r / q. A P+D night with real field lineups for a class and no
+# graded field line is RED.
+PD_TRIGGERS = {"main": ("top5", lambda v: v > 15.0, "top-5 summed ownership above +15"),
+               "flagship": ("dup_share", lambda v: v < -10.0, "share duplicated below -10")}
+PD_FIRST = 5
+PD_NEED = 3
+
+
+def pd_nights(rows):
+    """{class: [(night, {seed: {measure: mean over the night's contests}})]}, oldest first."""
+    by = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    for r in rows:
+        by[r["class"]][(r["date"], str(r["draft_group"]))][str(r["seed"])].append(r)
+    out = {}
+    for cls, nights in by.items():
+        out[cls] = [("%s_%s" % k, {sd: {m: sum(num(x[m]) for x in rs) / len(rs) for m in ("top5", "top10_mae", "dup_share")} for sd, rs in seeds.items()})
+                    for k, seeds in sorted(nights.items())]
+    return out
+
+
+def pd_trigger(cls, nights):
+    """(nights crossing among the first PD_FIRST, of how many, fired)."""
+    m, test, _ = PD_TRIGGERS[cls]
+    first = nights[:PD_FIRST]
+    n = sum(1 for _, sv in first if len(sv) == 2 and all(test(v[m]) for v in sv.values()))
+    return n, len(first), n >= PD_NEED
+
+
+def pd_field_lines(rows=None, field_rows=None):
+    rows = (E.read(E.PD_FIELD_EVAL) if os.path.exists(E.PD_FIELD_EVAL) else []) if rows is None else rows
+    fr = (E.read(E.FIELD_LINEUPS) if os.path.exists(E.FIELD_LINEUPS) else []) if field_rows is None else field_rows
+    nights = pd_nights(rows)
+    have = {(cls, k) for cls, v in nights.items() for k, _ in v}
+    want = set()
+    for r in fr:
+        if (r.get("date") or "") >= E.PD_FROM and r.get("lineup"):
+            cls = next((k for k, rx in E.PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
+            if cls:
+                want.add((cls, "%s_%s" % (r["date"], r["draft_group"])))
+    out = ["## P+D field vs the real field (from %s; fill_diag_prereg amendment 2)" % E.PD_FROM, "",
+           "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in "
+           "battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, "
+           "MAE on the real top-10 owned, share of lineups duplicated (pts). Triggers, both seeds needed: mains top-5 above +15, "
+           "flagship duplication below -10, on %d of the first %d P+D nights: bring the coordinator a refit of that class's r / q." % (PD_NEED, PD_FIRST), ""]
+    out += ["- **RED** P+D field line missing for %s %s (real field lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)" % (cls, k)
+            for cls, k in sorted(want - have)]
+    for cls in ("flagship", "main"):
+        v = nights.get(cls, [])
+        out.append("- %s:" % cls.capitalize())
+        for k, sv in v:
+            f = lambda m: " / ".join(("%.1f" if m == "top10_mae" else "%+.1f") % sv[sd][m] if sd in sv else "–" for sd in ("11", "12"))
+            out.append("  - %s: top-5 %s; top-10 MAE %s; duplicated %s" % (k, f("top5"), f("top10_mae"), f("dup_share")))
+        n, of, fired = pd_trigger(cls, v)
+        out.append("  - Trigger (%s): %d of the first %d (%d P+D nights so far)" % (PD_TRIGGERS[cls][2], n, PD_FIRST, of))
+        if fired:
+            out.append("  - **TRIGGERED**: bring the coordinator a refit of the %s class's r / q" % cls)
     return out
 
 

@@ -2103,6 +2103,70 @@ def cutshadow(a=None):
         len(rows), len(sl), "%+.1f mean" % S.mean(x["d6"] for x in sl) if sl else "n/a"))
 
 
+# The live P+D field against the real field (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):
+# per P+D night (2026-12-03 on), each flagship (Pull Up Jumper) and main (And-One, Quarter Jukebox, Dime Time) contest
+# in field_lineups.csv, the page's P+D field for its class (saved privately by scripts/dk_pd_field.py) drawn at contest
+# size at seeds 11 and 12, sim minus real: top-5 summed ownership, MAE on the real top-10 owned, share of lineups
+# duplicated. Aggregates only. Without --pd-dir (the nightly job, which has no private checkout) the CSV is kept as is.
+PD_FIELD_EVAL = os.path.join(DK, "pd_field_eval.csv")
+PD_FIELD_COLS = ["date", "draft_group", "contest_id", "class", "entries", "seed", "top5", "top10_mae", "dup_share"]
+PD_FROM = "2026-12-03"
+PD_CLASS = {"flagship": re.compile(r"pull up jumper", re.I), "main": re.compile(r"and-one|quarter jukebox|dime time", re.I)}
+
+
+def pd_fstats(Ls):
+    """(ownership % by player, top-5 summed ownership, share of lineups duplicated) of a list of lineups."""
+    c = Counter(i for L in Ls for i in set(L) if i != "?")
+    own = {k: 100.0 * v / len(Ls) for k, v in c.items()}
+    keys = [tuple(sorted(L)) for L in Ls]
+    cnt = Counter(keys)
+    return own, sum(sorted(own.values(), reverse=True)[:5]), 100.0 * sum(1 for k in keys if cnt[k] > 1) / len(keys)
+
+
+def pd_field_rows(pd_dir, field_rows=None):
+    import numpy as np
+    real = defaultdict(list)
+    for r in (field_rows if field_rows is not None else read(FIELD_LINEUPS)):
+        if not r.get("lineup") or (r.get("date") or "") < PD_FROM:
+            continue
+        cls = next((k for k, rx in PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
+        if cls:
+            real[(r["date"], str(r["draft_group"]), str(r["contest_id"]), cls)].append((int(r["rank"]), r["lineup"].split()))
+    out = []
+    for (day, g, cid, cls), R in sorted(real.items()):
+        pf = os.path.join(pd_dir, "%s_%s.json" % (day, g))
+        if not os.path.exists(pf):
+            continue
+        field = (json.load(open(pf)).get("types") or {}).get(cls)
+        if not field:
+            continue
+        Ls = [L for _, L in sorted(R, key=lambda t: t[0])]
+        n = len(Ls)
+        own_r, t5_r, dup_r = pd_fstats(Ls)
+        top10 = sorted(own_r, key=lambda k: -own_r[k])[:10]
+        for sd in (11, 12):
+            rng = np.random.default_rng((sd, int(cid) % (2 ** 31)))
+            S = [field[i] for i in rng.choice(len(field), size=n, replace=n > len(field))]
+            own_s, t5_s, dup_s = pd_fstats(S)
+            out.append({"date": day, "draft_group": g, "contest_id": cid, "class": cls, "entries": n, "seed": sd,
+                        "top5": round(t5_s - t5_r, 2), "top10_mae": round(sum(abs(own_s.get(k, 0) - own_r[k]) for k in top10) / len(top10), 2),
+                        "dup_share": round(dup_s - dup_r, 2)})
+    return out
+
+
+def pdfield(a=None):
+    """analysis/cbb/dk/pd_field_eval.csv, rebuilt whole from the private fields (--pd-dir); kept as is without it."""
+    if not a or not getattr(a, "pd_dir", None):
+        print("  pd_field_eval.csv: kept (no --pd-dir; the fields are graded where battle-royale-research is checked out)")
+        return
+    rows = pd_field_rows(a.pd_dir)
+    with open(PD_FIELD_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=PD_FIELD_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    print("  pd_field_eval.csv: %d rows, %d nights" % (len(rows), len({(r["date"], r["draft_group"]) for r in rows})))
+
+
 FILL_SHADOW = os.path.join(DK, "fill_shadow")
 FILL_SHADOW_EVAL = os.path.join(DK, "fill_shadow_eval.csv")
 FILL_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest", "type", "entries", "fee", "who", "lineups", "dollars", "fees",
@@ -4217,6 +4281,8 @@ def main():
     sub.add_parser("bankcover")
     sub.add_parser("fillshadow")
     sub.add_parser("cutshadow")
+    pdf = sub.add_parser("pdfield")
+    pdf.add_argument("--pd-dir", dest="pd_dir", help="battle-royale-research data/dk/cbb/pd_field (private): the saved P+D fields")
     wc = sub.add_parser("wucap")
     wc.add_argument("--mirror", required=True)
     vp = sub.add_parser("vapd")
@@ -4270,7 +4336,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":
