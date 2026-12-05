@@ -2,20 +2,20 @@
 
 Pre-registered in [prereg_draft_windows.md](../review/review_2026-12-01/prereg_draft_windows.md). Windows by hours before lock from inferred draft times: early 8h+, mid 3-8h, late under 3h. Target mix 45 / 15 / 40; PREVIOUS 19.9 / 8.5 / 71.6. From scripts/nba_draft_windows.py.
 
-Forward slates so far: 3 of 10 for the review.
+Forward slates so far: 4 of 10 for the review.
 
 ## Ours − field, PREVIOUS vs forward (per-slate means ± SE)
 
 | window | period | slates | finish (lower = better) | ours better on | top-1% rate | payout/entry | our CLV Q4 | field CLV Q4 |
 |---|---|---|---|---|---|---|---|---|
 | early | PREVIOUS | 23 | -0.023 ± 0.021 | 14 of 23 | -0.45 ± 0.32 pts | -1.55 ± 0.87 | 50.8% | 44.5% |
-| early | forward | 2 | -0.265 ± 0.031 | 2 of 2 | -0.99 ± 0.08 pts | +3.75 ± 2.38 | 65.0% | 39.9% |
+| early | forward | 3 | -0.220 ± 0.042 | 3 of 3 | -1.06 ± 0.08 pts | +1.84 ± 2.23 | 55.2% | 36.9% |
 | mid | PREVIOUS | 16 | -0.003 ± 0.022 | 10 of 16 | -0.33 ± 0.66 pts | -1.82 ± 0.33 | 53.5% | 34.3% |
-| mid | forward | 0 | – | – | – | – | – | – |
+| mid | forward | 1 | -0.492 ± nan | 1 of 1 | +99.02 ± nan pts | +1012.72 ± nan | 0.0% | 25.6% |
 | late | PREVIOUS | 34 | -0.051 ± 0.016 | 24 of 34 | -0.04 ± 0.34 pts | +3.61 ± 4.52 | 8.0% | 6.9% |
-| late | forward | 3 | -0.146 ± 0.051 | 3 of 3 | -0.84 ± 0.08 pts | +0.46 ± 1.65 | 0.0% | 8.4% |
+| late | forward | 4 | -0.126 ± 0.042 | 4 of 4 | +0.40 ± 1.07 pts | +0.25 ± 1.25 | 21.2% | 18.1% |
 | all | PREVIOUS | 34 | -0.045 ± 0.014 | 26 of 34 | -0.11 ± 0.32 pts | +3.50 ± 4.53 | 19.7% | 24.3% |
-| all | forward | 3 | -0.168 ± 0.047 | 3 of 3 | -0.99 ± 0.04 pts | +0.70 ± 1.94 | 9.8% | 23.0% |
+| all | forward | 4 | -0.150 ± 0.038 | 4 of 4 | +0.44 ± 1.24 pts | +7.61 ± 6.16 | 23.0% | 25.9% |
 
 ## Our mix by night
 
@@ -60,14 +60,15 @@ PM = ETR adherence (prereg_pm_etr.md): the share of PM decision pairs where your
 | 2026-12-01 | 7 | 14% | 0% | 86% | **yes** | 0 / 0 / 0 | 100% | 1 / 0 | outside 60-80 (pulled contests only) |
 | 2026-12-02 | 2 | 0% | 0% | 100% | **yes** | 0 / 0 / 0 | 98% **off rule** | 9 / 0 | outside 60-80 (pulled contests only) |
 | 2026-12-03 | 20 | 50% | 0% | 50% | no | 0 / 0 / 0 | 97% | 5 / 5 | outside 60-80 (pulled contests only) |
+| 2026-12-04 | 35 | 40% | 3% | 57% | **yes** | 0 / 0 / 1 | 97% **off rule** | 6 / 0 | outside 60-80 (pulled contests only) |
 
 ## CLV per pick by band, forward (ours / field)
 
 | window | top 12 | top 36 | top 60 | full |
 |---|---|---|---|---|
-| early | -0.11 / +0.06 | +0.21 / +0.00 | +0.20 / -0.00 | +0.20 / -0.00 |
-| mid | – | – | – | – |
-| late | +0.00 / +0.02 | +0.00 / +0.04 | +0.00 / +0.04 | +0.00 / +0.04 |
-| all | -0.01 / +0.06 | +0.02 / +0.12 | +0.02 / +0.12 | +0.02 / +0.12 |
+| early | -0.06 / +0.04 | +0.15 / +0.00 | +0.14 / +0.00 | +0.14 / +0.00 |
+| mid | +0.03 / +0.01 | +0.03 / +0.01 | +0.03 / +0.01 | +0.03 / +0.01 |
+| late | +0.00 / +0.01 | +0.00 / +0.03 | +0.00 / +0.03 | +0.00 / +0.03 |
+| all | -0.00 / +0.04 | +0.02 / +0.09 | +0.02 / +0.09 | +0.02 / +0.09 |
 
 DK Battle Royale: the DK exports have no draft times or at-pick ADP, so no by-window split from them (all late by plan).

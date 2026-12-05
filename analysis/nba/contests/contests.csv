@@ -160,3 +160,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-12-03,nba_thu_main,d5ded514-3a61-4f0a-9816-a899876a8fb4,4c71d941-e270-4b01-9852-988a6926cfca,The Layup Line,4 person drafts - $500 to first!,20,672,168,4,2026-12-04T00:17:00Z,2026-12-04T10:18:40+00:00
 2026-12-03,nba_thu_main,d5ded514-3a61-4f0a-9816-a899876a8fb4,2191b926-ce32-485f-acde-77ab9ed551d6,The Crossover,5 entry max - $2k to first!,5,216,54,4,2026-12-04T00:17:00Z,2026-12-04T10:18:32+00:00
 2026-12-03,nba_thu_main,d5ded514-3a61-4f0a-9816-a899876a8fb4,8bc66c57-d343-4f9a-972c-15185ece97aa,Pick & Roll,Single Entry - $1k to first!,1,24,6,4,2026-12-04T00:17:00Z,2026-12-04T10:18:40+00:00
+2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,5dc7924b-f7b2-4d00-a220-936a5cc41b73,Fast Break Friday,4 person drafts - $7.5k to first!,150,10804,2701,4,2026-12-04T23:47:00Z,2026-12-05T10:21:56+00:00
+2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,1273563a-c54e-4796-9379-e22d59888ab2,Fast Break Friday 2,4 person drafts - $3k to first!,97,3236,809,4,2026-12-04T23:47:00Z,2026-12-05T10:19:00+00:00
+2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,14d7f738-2f96-44b4-a057-3d49f420068b,Buzzer Beater,20 entry max - $1k to first!,20,3008,752,4,2026-12-04T23:47:00Z,2026-12-05T10:19:36+00:00
+2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,e575a941-6b05-48ca-9285-52ee429df0af,The Layup Line,4 person drafts - $500 to first!,20,672,168,4,2026-12-04T23:47:00Z,2026-12-05T10:22:05+00:00
+2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,c4c59311-4b85-44e4-b8e0-7104cfb811fe,Pick & Roll,Single Entry - $1k to first!,1,24,6,4,2026-12-04T23:47:00Z,2026-12-05T10:21:56+00:00

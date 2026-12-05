@@ -1,16 +1,18 @@
-## Field: 2026-12-03, 5 contests (flagship Thursday Night Hoops, 12964 teams in 4-drafter pods)
+## Field: 2026-12-04, 5 contests (flagship Fast Break Friday, 10804 teams in 4-drafter pods)
 
 ### Contest summary
 
 - Your results, 6-drafter (30 nights, 2121 teams; 1.00 is the field's rate): top 10% 1.20 (1.08-1.36), top 1% 0.75 (0.42-1.15); at the top 10%, AM teams 1.42 (1.23-1.63), PM teams 1.12 (0.97-1.29).
-- Your results, 4-drafter (7 nights, 264 teams; 1.00 is the field's rate): top 10% 1.59 (1.32-1.85), top 1% 0.76 (0.25-1.36); at the top 10%, AM teams 1.02 (0.67-1.36), PM teams 1.76 (1.43-2.00).
-- Last night, Thursday Night Hoops (4-drafter): 20 teams, median finish top 28%, top 10% 1.50, top 1% 0.00.
+- Your results, 4-drafter (8 nights, 314 teams; 1.00 is the field's rate): top 10% 1.59 (1.33-1.82), top 1% 1.59 (0.50-2.96); at the top 10%, AM teams 1.27 (0.87-1.63), PM teams 1.70 (1.37-1.96).
+- Last night, Fast Break Friday (4-drafter): 20 teams, median finish top 28%, top 10% 2.00, top 1% 5.00.
+- Last night, Fast Break Friday 2 (4-drafter): 20 teams, median finish top 52%, top 10% 1.00, top 1% 5.00.
+- Last night, The Layup Line (4-drafter): 10 teams, median finish top 63%, top 10% 2.00, top 1% 10.00.
 - Forward tests, 4-drafter: 2 nights in of 11-05 to 12-02; nothing is decided before 12-02.
   - Less-drafted tiebreak (in use): 28 pairs; teams with the less-drafted player top 1% 0.81% vs 0.66%.
   - Questionable at Lock AM: 2 tagged, 1 played; teams that drafted them before noon top 1% 0.83% (241 teams) vs after 0.95% (316).
   - Most-owned turn combo vs the rest, top 1%: 2/3 turn 0.00% vs 1.81% (6 cases); 1/2 turn 0.03% vs 3.59% (2 cases).
   - Boom peer bump: 5 players moved 2+ points so far (too few to read); risers wait on two weeks of entry counts.
-- Last night, where it touched a rule: your takes off the tier rules: 13, 8 right; the field went your way on 5, against on 7; Questionable at Lock AM: James Harden (played, on 3 of your 20).
+- Last night, where it touched a rule: your takes off the tier rules: 15, 8 right; the field went your way on 8, against on 7; Questionable at Lock AM: Caleb Martin (sat, on 0 of your 50).
 
 The full tables follow; the morning report reads only this block (the rest is reference).
 
@@ -60,23 +62,22 @@ The full tables follow; the morning report reads only this block (the rest is re
 | 2026-11-30 | Monday Night Hoops | 11304 | 1884 of 6 | 306.2 | 275.6 | 257.0 | 248.3 | 237.7 | 216.4 | +59.2 |
 | 2026-12-01 | Tuesday Tip-Off | 15126 | 2521 of 6 | 297.5 | 265.8 | 252.3 | 245.0 | 235.1 | 215.6 | +50.2 |
 | 2026-12-02 | Hump Day Hoops | 14634 | 2439 of 6 | 339.9 | 306.1 | 289.2 | 279.4 | 267.7 | 245.9 | +60.2 |
-| **2026-12-03** (4-drafter) | Thursday Night Hoops | 12964 | 3241 of 4 | 281.4 | 260.0 | 248.7 | 242.2 | 233.9 | 216.7 | +43.3 |
+| 2026-12-03 (4-drafter) | Thursday Night Hoops | 12964 | 3241 of 4 | 281.4 | 260.0 | 248.7 | 242.2 | 233.9 | 216.7 | +43.3 |
+| **2026-12-04** (4-drafter) | Fast Break Friday | 10804 | 2701 of 4 | 285.9 | 265.8 | 248.8 | 238.3 | 224.3 | 195.5 | +70.3 |
 
 ### 2. Field ownership (flagship)
 
-Drafted% leaves 100% at ADP 20.4. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
+Drafted% leaves 100% at ADP 20.1. Tag: at Lock AM / at lock. Tiers: yours at Lock AM / Lock PM.
 
 | Player | ADP at lock | Drafted | Band | Tag | Tiers | Actual |
 |---|---|---|---|---|---|---|
-| Jrue Holiday | 20.4 | 99.2% | 60-99.5 | - / - | 4/4 | 18.5 |
-| Ace Bailey | 21.1 | 96.6% | 60-99.5 | - / - | 5/5 | 38.6 |
-| Tre Jones | 22.0 | 88.9% | 60-99.5 | - / - | -/5 | 22.3 |
-| Peyton Watson | 23.0 | 69.9% | 60-99.5 | - / - | 5/5 | 34.8 |
-| Scoot Henderson | 23.6 | 39.4% | 10-60 | - / - | 5/5 | 32.6 |
-| Klay Thompson | 23.6 | 23.2% | 10-60 | - / - | -/5 | 23.3 |
-| Brice Sensabaugh | 23.8 | 22.5% | 10-60 | - / - | -/5 | 27.5 |
-| Buddy Hield | 23.8 | 19.3% | 10-60 | - / - | -/5 | 29.1 |
-| Toumani Camara | 23.8 | 22.4% | 10-60 | - / - | 5/5 | 41.1 |
+| Aaron Wiggins | 20.1 | 99.5% | 60-99.5 | - / - | 4/4 | 34.9 |
+| Lu Dort | 21.4 | 96.7% | 60-99.5 | - / - | 5/4 | 3.0 |
+| Naji Marshall | 22.1 | 91.1% | 60-99.5 | - / - | 5/5 | 1.2 |
+| Zaccharie Risacher | 22.6 | 82.2% | 60-99.5 | - / - | 5/5 | 14.8 |
+| Kingston Flemings | 23.2 | 64.3% | 60-99.5 | - / - | 5/5 | 28.7 |
+| Jabari Walker | 23.8 | 13.3% | 10-60 | - / - | -/- | 8.8 |
+| Anfernee Simons | 23.8 | 11.6% | 10-60 | - / - | 5/5 | 6.0 |
 
 ### 3. Most-owned pairs and cores (flagship)
 
@@ -84,17 +85,17 @@ Lift: against a pod dealt at random, so the snake's turns are part of it (turn p
 
 | Pair | Rounds (est.) | Share of teams | Lift | Flags |
 |---|---|---|---|---|
-| Giannis Antetokounmpo + Trae Young | 1/2 | 13.0% | 2.4x | turn pair, opposing stars, spread 10.5 |
-| Giannis Antetokounmpo + Keyonte George | 1/3 | 12.8% | 2.4x | - |
-| Bam Adebayo + Jrue Holiday | 2/5 | 12.1% | 2.2x | - |
-| Deni Avdija + Bam Adebayo | 1/2 | 12.1% | 2.2x | turn pair |
-| Deni Avdija + Jrue Holiday | 1/5 | 11.6% | 2.1x | - |
+| Joel Embiid + Tyrese Maxey | 1/2 | 16.2% | 3.0x | turn pair |
+| Victor Wembanyama + PJ Washington | 1/4 | 15.6% | 2.9x | - |
+| Joel Embiid + Onyeka Okongwu | 1/4 | 15.3% | 2.8x | - |
+| Tyrese Maxey + Onyeka Okongwu | 2/4 | 14.6% | 2.7x | - |
+| Victor Wembanyama + Kyrie Irving | 1/3 | 14.3% | 2.6x | - |
 
 | Core (a team's 3 earliest picks) | Share of teams | Flags |
 |---|---|---|
-| Keyonte George + Trae Young + Giannis Antetokounmpo | 6.5% | opposing stars, spread 10.5 |
-| Bam Adebayo + Deni Avdija + AJ Dybantsa | 3.6% | - |
-| Bam Adebayo + Deni Avdija + Davion Mitchell | 2.8% | - |
+| Joel Embiid + Nickeil Alexander-Walker + Tyrese Maxey | 8.5% | - |
+| Kyrie Irving + Stephon Castle + Victor Wembanyama | 7.8% | - |
+| Joel Embiid + VJ Edgecombe + Tyrese Maxey | 3.3% | same-position teammates |
 
 ### 4. Your tiers in the top 1% (flagship)
 
@@ -102,53 +103,53 @@ Picks per team from each of your tiers (each team read with the tiers of the loc
 
 | | T1 | T2 | T3 | T4 | T5 | past your line |
 |---|---|---|---|---|---|---|
-| Top 1% (132 teams) | 1.05 | 1.11 | 1.59 | 0.89 | 1.33 | 0.02 |
-| Field (12964 teams) | 1.00 | 1.41 | 1.34 | 1.24 | 0.85 | 0.15 |
+| Top 1% (110 teams) | 0.94 | 1.65 | 1.41 | 1.33 | 0.67 | 0.00 |
+| Field (10804 teams) | 0.75 | 1.63 | 1.25 | 1.24 | 1.05 | 0.09 |
 
 ### 5. Questionable at Lock AM: the field and you
 
-| Player | ADP at Lock AM | Tag at lock | Played | Field drafted | Your teams with him |
-|---|---|---|---|---|---|
-| James Harden | 13.2 | Questionable | yes | 100.0% | 3 of 20 |
+Nobody was Questionable at Lock AM.
 
 ### 6. Your takes against the field
 
-13 takes. With the field: the field took the one you put first earlier (by ADP at that lock, or drafted% when level).
+15 takes. With the field: the field took the one you put first earlier (by ADP at that lock, or drafted% when level).
 
 | Lock | Tier | Takes | With the field | Against it | You were right |
 |---|---|---|---|---|---|
-| AM | T2 | 1 | 0 | 1 | 0 |
-| AM | T3 | 3 | 0 | 3 | 2 |
-| AM | T4 | 2 | 0 | 2 | 1 |
-| PM | T3 | 3 | 3 | 0 | 3 |
-| PM | T5 | 4 | 2 | 1 | 2 |
+| AM | T1 | 1 | 1 | 0 | 0 |
+| AM | T2 | 2 | 0 | 2 | 2 |
+| AM | T5 | 3 | 2 | 1 | 2 |
+| PM | T2 | 1 | 0 | 1 | 0 |
+| PM | T3 | 4 | 2 | 2 | 2 |
+| PM | T4 | 1 | 0 | 1 | 0 |
+| PM | T5 | 3 | 3 | 0 | 2 |
 
 The 10 furthest from ADP:
 
 | Lock | Tier | You put first | Over | ADP | Drafted | Actual | Right |
 |---|---|---|---|---|---|---|---|
-| AM | T3 | Darryn Peterson | Davion Mitchell | 14.6 / 12.1 | 100% / 100% | 47.9 / 43.4 | yes |
-| AM | T4 | Ja Morant | Matas Buzelis | 17.7 / 15.8 | 100% / 100% | 19.2 / 30.3 | no |
-| AM | T3 | Darryn Peterson | Jalen Smith | 14.6 / 13.7 | 100% / 100% | 47.9 / 33.0 | yes |
-| AM | T4 | Kyshawn George | Matas Buzelis | 16.6 / 15.8 | 100% / 100% | 41.7 / 30.3 | yes |
-| AM | T2 | Keyonte George | Trae Young | 8.8 / 8.4 | 100% / 100% | 24.1 / 28.4 | no |
-| AM | T3 | Jarrett Allen | AJ Dybantsa | 11.6 / 11.2 | 100% / 100% | 43.9 / 46.3 | no |
-| PM | T5 | Jaxson Hayes | Jaylon Tyson | 24.0 / 24.0 | 1% / 3% | 41.5 / 17.5 | yes |
-| PM | T5 | Jaxson Hayes | Pelle Larsson | 24.0 / 24.0 | 1% / 1% | 41.5 / 6.2 | yes |
-| PM | T3 | Kyshawn George | Ja Morant | 16.8 / 17.0 | 100% / 100% | 41.7 / 19.2 | yes |
-| PM | T3 | Matas Buzelis | Ja Morant | 15.7 / 17.0 | 100% / 100% | 30.3 / 19.2 | yes |
+| PM | T3 | Onyeka Okongwu | VJ Edgecombe | 12.7 / 10.7 | 100% / 100% | 21.8 / 34.2 | no |
+| PM | T2 | Kyrie Irving | Stephon Castle | 9.3 / 7.6 | 100% / 100% | 32.8 / 37.8 | no |
+| AM | T2 | Stephon Castle | Dyson Daniels | 7.4 / 6.7 | 100% / 100% | 37.8 / 30.5 | yes |
+| PM | T4 | Dominick Barlow | Daniel Gafford | 18.3 / 17.7 | 100% / 100% | 20.0 / 63.7 | no |
+| PM | T3 | Onyeka Okongwu | Nickeil Alexander-Walker | 12.7 / 12.1 | 100% / 100% | 21.8 / 28.6 | no |
+| AM | T2 | LeBron James | Dyson Daniels | 7.0 / 6.7 | 100% / 100% | 40.8 / 30.5 | yes |
+| AM | T5 | Keldon Johnson | Anfernee Simons | 23.9 / 23.9 | 10% / 12% | 18.5 / 6.0 | yes |
+| PM | T5 | Anfernee Simons | Morez Johnson Jr. | 23.8 / 23.9 | 12% / 9% | 6.0 / 7.9 | no |
+| AM | T1 | Jalen Johnson | Cooper Flagg | 2.5 / 2.8 | 100% / 100% | 39.8 / 57.4 | no |
+| AM | T5 | Zaccharie Risacher | Anfernee Simons | 22.7 / 23.9 | 82% / 12% | 14.8 / 6.0 | yes |
 
 ### 7. Your uniqueness (flagship)
 
-Your 20 teams: the share of the field holding 4+ of your 6 is 4.10% at the median (max 8.20%); 13 have an exact duplicate in the field, 0 repeat another of your own.
+Your 20 teams: the share of the field holding 4+ of your 6 is 4.30% at the median (max 14.50%); 15 have an exact duplicate in the field, 2 repeat another of your own.
 
 | Your most-used | Your teams | Field share |
 |---|---|---|
-| Bam Adebayo + Darryn Peterson | 6 | 5.3% |
-| Jusuf Nurkic + Darryn Peterson | 5 | 5.6% |
-| Anthony Davis + Darryn Peterson | 5 | 6.4% |
-| Keyonte George + Trae Young + Giannis Antetokounmpo | 4 | 6.5% |
-| Keyonte George + Anthony Davis + Josh Giddey | 3 | 2.4% |
+| Kyrie Irving + Stephon Castle | 7 | 9.6% |
+| LeBron James + Cooper Flagg | 6 | 7.9% |
+| Kyrie Irving + Julian Champagnie | 5 | 4.1% |
+| LeBron James + Dylan Harper + Cooper Flagg | 3 | 2.7% |
+| VJ Edgecombe + LeBron James + Cooper Flagg | 3 | 2.3% |
 
 ### 8. Your results
 
@@ -156,14 +157,16 @@ Tail ratio: the share of your teams in the top X% over X (1.0 is the field's rat
 
 | Contest | Teams | Median finish | Top 1% | Top 5% | Top 10% | Top 20% | AM teams (top 10%) | PM teams (top 10%) |
 |---|---|---|---|---|---|---|---|---|
-| Thursday Night Hoops (4-drafter) | 20 | top 28% | 0.00 | 2.00 | 1.50 | 2.00 | 10 (2.00) | 10 (1.00) |
+| Fast Break Friday (4-drafter) | 20 | top 28% | 5.00 | 2.00 | 2.00 | 1.75 | 20 (2.00) | 0 (-) |
+| Fast Break Friday 2 (4-drafter) | 20 | top 52% | 5.00 | 2.00 | 1.00 | 1.25 | 0 (-) | 20 (1.00) |
+| The Layup Line (4-drafter) | 10 | top 63% | 10.00 | 2.00 | 2.00 | 2.00 | 0 (-) | 10 (2.00) |
 
 **Running (every contest, by pod size)**
 
 | Drafters | Nights | Teams | Top 1% | Top 5% | Top 10% | Top 20% | AM top 10% | PM top 10% |
 |---|---|---|---|---|---|---|---|---|
 | 6 | 30 | 2121 | 0.75 (0.42-1.15) | 1.19 (1.00-1.45) | 1.20 (1.08-1.36) | 1.18 (1.09-1.28) | 1.42 (1.23-1.63) | 1.12 (0.97-1.29) |
-| 4 | 7 | 264 | 0.76 (0.25-1.36) | 1.52 (1.28-1.79) | 1.59 (1.32-1.85) | 1.46 (1.16-1.72) | 1.02 (0.67-1.36) | 1.76 (1.43-2.00) |
+| 4 | 8 | 314 | 1.59 (0.50-2.96) | 1.59 (1.35-1.88) | 1.59 (1.33-1.82) | 1.48 (1.20-1.71) | 1.27 (0.87-1.63) | 1.70 (1.37-1.96) |
 
 ### 9. What won (flagship; a description, not a rule)
 
@@ -213,7 +216,8 @@ FPOE: fantasy points over the average for his ADP round band, summed over a team
 | 2026-11-30 | +92.0 / +26.9 | 3.99 / 2.03 |
 | 2026-12-01 | +73.2 / +20.2 | 4.11 / 2.12 |
 | 2026-12-02 | +112.8 / +52.8 | 4.20 / 1.96 |
-| **2026-12-03** (4-drafter) | +50.3 / +0.9 | 4.61 / 2.97 |
+| 2026-12-03 (4-drafter) | +50.3 / +0.9 | 4.61 / 2.97 |
+| **2026-12-04** (4-drafter) | +52.2 / -15.5 | 4.87 / 3.16 |
 
 ### 10. Forward tests (pre-registered 2026-11-04; slates 2026-11-05 to 2026-12-02, 4-drafter)
 
