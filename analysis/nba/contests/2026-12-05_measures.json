@@ -1,0 +1,4394 @@
+{
+ "date": "2026-12-05",
+ "slate": "nba_sat_main",
+ "contests": [
+  {
+   "contest": "Saturday Slam",
+   "contest_id": "c7dcd9a6-a218-4b0a-8971-0909d3dde3bf",
+   "entries": 11892,
+   "pods": 2973,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 11892,
+    "win": 243.0,
+    "median": 167.1,
+    "top1": 211.1,
+    "top1_over_median": 44.0,
+    "top5": 198.8,
+    "top5_over_median": 31.7,
+    "top10": 191.7,
+    "top10_over_median": 24.6,
+    "top20": 183.1,
+    "top20_over_median": 16.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Deni Avdija",
+     "adp": 1.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cedric Coward",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ty Jerome",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 8.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 10.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 10.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 12.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cam Spencer",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 16.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 17.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zach Edey",
+     "adp": 20.2,
+     "drafted": 99.6
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 21.2,
+     "drafted": 96.8
+    },
+    {
+     "player": "Kris Murray",
+     "adp": 21.5,
+     "drafted": 96.7
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 22.6,
+     "drafted": 89.7
+    },
+    {
+     "player": "Jaylen Wells",
+     "adp": 23.3,
+     "drafted": 65.9
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 23.4,
+     "drafted": 57.5
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 23.5,
+     "drafted": 43.4
+    },
+    {
+     "player": "Taylor Hendricks",
+     "adp": 23.7,
+     "drafted": 29.0
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 23.9,
+     "drafted": 8.5
+    },
+    {
+     "player": "Isaiah Stewart",
+     "adp": 23.9,
+     "drafted": 7.0
+    },
+    {
+     "player": "Javonte Green",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Ron Holland",
+     "adp": 24.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Javon Small",
+     "adp": 24.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Sam Hauser",
+     "adp": 24.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Lucas Williamson",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Jordan Walsh",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Jahmai Mashack",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Ron Harper Jr.",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Hugo Gonzalez",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Micah Potter",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Mike Conley",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Jrue Holiday",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "394d5bb3",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Duncan Robinson",
+    "adp": 21.2,
+    "drafted": 96.8
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 3,
+    "<10": 16
+   },
+   "value": {
+    "field_fpoe": -41.6,
+    "top1_fpoe": 5.5,
+    "field_breakers": 2.98,
+    "top1_breakers": 4.99
+   },
+   "pairs": [
+    {
+     "pair": "Deni Avdija + Isaiah Joe",
+     "rounds": "1/3",
+     "share": 12.1,
+     "lift": 2.23
+    },
+    {
+     "pair": "Ausar Thompson + Derrick White",
+     "rounds": "1/3",
+     "share": 12.1,
+     "lift": 2.23
+    },
+    {
+     "pair": "Deni Avdija + John Collins",
+     "rounds": "1/4",
+     "share": 11.8,
+     "lift": 2.17
+    },
+    {
+     "pair": "Ausar Thompson + Toumani Camara",
+     "rounds": "1/4",
+     "share": 11.3,
+     "lift": 2.09
+    },
+    {
+     "pair": "Deni Avdija + Ja Morant",
+     "rounds": "1/2",
+     "share": 10.8,
+     "lift": 1.98
+    },
+    {
+     "pair": "Isaiah Joe + John Collins",
+     "rounds": "3/4",
+     "share": 10.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Jayson Tatum + Ja Morant",
+     "rounds": "1/2",
+     "share": 10.2,
+     "lift": 1.88
+    },
+    {
+     "pair": "Ausar Thompson + Duncan Robinson",
+     "rounds": "1/5",
+     "share": 10.2,
+     "lift": 1.93
+    },
+    {
+     "pair": "Ja Morant + Neemias Queta",
+     "rounds": "2/5",
+     "share": 9.8,
+     "lift": 1.81
+    },
+    {
+     "pair": "Ja Morant + John Collins",
+     "rounds": "2/4",
+     "share": 9.8,
+     "lift": 1.81
+    },
+    {
+     "pair": "Jayson Tatum + Neemias Queta",
+     "rounds": "1/5",
+     "share": 9.5,
+     "lift": 1.74
+    },
+    {
+     "pair": "Jayson Tatum + Ty Jerome",
+     "rounds": "1/2",
+     "share": 9.4,
+     "lift": 1.74
+    },
+    {
+     "pair": "Ausar Thompson + Cedric Coward",
+     "rounds": "1/2",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Ausar Thompson + Zach Edey",
+     "rounds": "1/5",
+     "share": 9.1,
+     "lift": 1.68
+    },
+    {
+     "pair": "Paul George + Derrick White",
+     "rounds": "2/3",
+     "share": 9.0,
+     "lift": 1.66
+    },
+    {
+     "pair": "Paul George + Toumani Camara",
+     "rounds": "2/4",
+     "share": 8.9,
+     "lift": 1.63
+    },
+    {
+     "pair": "Cedric Coward + Duncan Robinson",
+     "rounds": "2/5",
+     "share": 8.7,
+     "lift": 1.66
+    },
+    {
+     "pair": "Cedric Coward + Derrick White",
+     "rounds": "2/3",
+     "share": 8.7,
+     "lift": 1.61
+    },
+    {
+     "pair": "Daniss Jenkins + Neemias Queta",
+     "rounds": "3/5",
+     "share": 8.7,
+     "lift": 1.61
+    },
+    {
+     "pair": "Cedric Coward + Toumani Camara",
+     "rounds": "2/4",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Ausar Thompson + Paul George",
+     "rounds": "1/2",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Deni Avdija + Neemias Queta",
+     "rounds": "1/5",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Toumani Camara + Kris Murray",
+     "rounds": "4/6",
+     "share": 8.5,
+     "lift": 1.63
+    },
+    {
+     "pair": "Donovan Clingan + Paul George",
+     "rounds": "1/2",
+     "share": 8.5,
+     "lift": 1.57
+    },
+    {
+     "pair": "Ausar Thompson + Kris Murray",
+     "rounds": "1/6",
+     "share": 8.4,
+     "lift": 1.61
+    }
+   ],
+   "cores": [
+    {
+     "core": "Ja Morant + Deni Avdija + Isaiah Joe",
+     "share": 4.7
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Ausar Thompson",
+     "share": 3.3
+    },
+    {
+     "core": "Paul George + Derrick White + Ausar Thompson",
+     "share": 3.1
+    },
+    {
+     "core": "Deni Avdija + Ty Jerome + Isaiah Joe",
+     "share": 2.9
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Daniss Jenkins",
+     "share": 2.9
+    },
+    {
+     "core": "Paul George + Paul Reed + Donovan Clingan",
+     "share": 2.5
+    },
+    {
+     "core": "Jayson Tatum + Daniss Jenkins + Ty Jerome",
+     "share": 2.5
+    },
+    {
+     "core": "Paul George + Daniss Jenkins + Donovan Clingan",
+     "share": 2.4
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Isaiah Joe",
+     "share": 2.4
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Donovan Clingan",
+     "share": 2.3
+    },
+    {
+     "core": "Paul George + Paul Reed + Ausar Thompson",
+     "share": 2.3
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Ausar Thompson",
+     "share": 2.2
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Ty Jerome",
+     "share": 2.0
+    },
+    {
+     "core": "Jayson Tatum + Ty Jerome + Isaiah Joe",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + Paul Reed + Ty Jerome",
+     "share": 1.7
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Ausar Thompson (4) + Cedric Coward (6)",
+      "share": 9.4,
+      "lift": 1.73,
+      "top1": 3,
+      "avg_points": 174.0
+     },
+     {
+      "pair": "Ausar Thompson (4) + Paul George (5)",
+      "share": 8.7,
+      "lift": 1.6,
+      "top1": 44,
+      "avg_points": 179.6
+     },
+     {
+      "pair": "Donovan Clingan (3) + Paul George (5)",
+      "share": 8.5,
+      "lift": 1.57,
+      "top1": 0,
+      "avg_points": 155.4
+     },
+     {
+      "pair": "Donovan Clingan (3) + Cedric Coward (6)",
+      "share": 7.5,
+      "lift": 1.37,
+      "top1": 0,
+      "avg_points": 145.8
+     },
+     {
+      "pair": "Donovan Clingan (3) + Ausar Thompson (4)",
+      "share": 3.5,
+      "lift": 0.64,
+      "top1": 26,
+      "avg_points": 182.0
+     },
+     {
+      "pair": "Paul George (5) + Cedric Coward (6)",
+      "share": 1.5,
+      "lift": 0.28,
+      "top1": 0,
+      "avg_points": 145.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 1,
+      "teams": 2973,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 18.7,
+        "share": 4.7,
+        "top1": 0,
+        "avg_points": 170.2
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 11.8,
+        "share": 2.9,
+        "top1": 0,
+        "avg_points": 164.1
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 2,
+        "avg_points": 178.2
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 6.8,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 164.9
+       },
+       {
+        "combo": "Deni Avdija + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 147.7
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 170.9
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 5.5,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 142.6
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Paul Reed (11)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 150.2
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 2973,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 11.9,
+        "share": 3.0,
+        "top1": 3,
+        "avg_points": 185.1
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 10.4,
+        "share": 2.6,
+        "top1": 0,
+        "avg_points": 177.9
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 9.4,
+        "share": 2.4,
+        "top1": 2,
+        "avg_points": 178.1
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 8.2,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 172.8
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 172.5
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 7.4,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 153.3
+       },
+       {
+        "combo": "Jayson Tatum + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 4.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 156.4
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Paul Reed (11)",
+        "of_anchor": 4.1,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 156.8
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Clingan",
+      "adp_rank": 3,
+      "teams": 2973,
+      "combos": [
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 140.2
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 10.5,
+        "share": 2.6,
+        "top1": 0,
+        "avg_points": 166.3
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Paul Reed (11)",
+        "of_anchor": 9.9,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 132.1
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Derrick White (12)",
+        "of_anchor": 9.7,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 167.0
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Derrick White (12)",
+        "of_anchor": 8.4,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 157.1
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Daniss Jenkins (10)",
+        "of_anchor": 7.2,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 157.3
+       },
+       {
+        "combo": "Donovan Clingan + Paul Reed (11) + Derrick White (12)",
+        "of_anchor": 5.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 153.0
+       },
+       {
+        "combo": "Donovan Clingan + Daniss Jenkins (10) + Derrick White (12)",
+        "of_anchor": 4.9,
+        "share": 1.2,
+        "top1": 9,
+        "avg_points": 183.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 30,
+    "share4_median": 4.3,
+    "share4_max": 9.4,
+    "teams_with_dupes": 26,
+    "repeats_of_mine": 8,
+    "top_pairs": [
+     [
+      "Zach Edey + Daniss Jenkins",
+      13
+     ],
+     [
+      "Kevin Huerter + Zach Edey",
+      12
+     ],
+     [
+      "Jayson Tatum + Zach Edey",
+      9
+     ],
+     [
+      "Zach Edey + Cam Spencer",
+      9
+     ],
+     [
+      "Zach Edey + Neemias Queta",
+      9
+     ]
+    ],
+    "top_cores": [
+     [
+      "Jayson Tatum + Daniss Jenkins + Ty Jerome",
+      4
+     ],
+     [
+      "Ja Morant + Jayson Tatum + Daniss Jenkins",
+      4
+     ],
+     [
+      "Paul George + Derrick White + Ausar Thompson",
+      3
+     ],
+     [
+      "Derrick White + Cedric Coward + Donovan Clingan",
+      2
+     ],
+     [
+      "Paul George + Daniss Jenkins + Deni Avdija",
+      2
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 11892,
+    "am_share": 42.4,
+    "by_hour_pt": {
+     "03": 586,
+     "06": 685,
+     "07": 507,
+     "08": 410,
+     "09": 915,
+     "11": 1938,
+     "12": 304,
+     "13": 2403,
+     "16": 2323,
+     "18": 68,
+     "19": 375,
+     "23": 1378
+    }
+   },
+   "mine": {
+    "teams": 30,
+    "median_pct": 29.3,
+    "tail1": 0.0,
+    "tail5": 1.33,
+    "tail10": 1.33,
+    "tail20": 1.17,
+    "payout": 112.65,
+    "am_teams": 15,
+    "am_tail10": 2.0,
+    "pm_teams": 15,
+    "pm_tail10": 0.67
+   },
+   "my_teams": [
+    {
+     "place": 1634,
+     "points": 187.9,
+     "payout": 10.0,
+     "draft_id": "01056526-3e71-4186-a05a-975cf41aee95",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 7957,
+     "points": 157.7,
+     "payout": 0.0,
+     "draft_id": "08aaa4b0-c9c3-4102-be9b-75961065d216",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 2757,
+     "points": 181.2,
+     "payout": 5.65,
+     "draft_id": "0b542add-5c05-4493-a794-79ff4da94958",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 2889,
+     "points": 180.6,
+     "payout": 0.0,
+     "draft_id": "12b00abe-b8e5-416b-b56e-8681d37fa52d",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 5373,
+     "points": 169.6,
+     "payout": 0.0,
+     "draft_id": "17266e76-7570-40a8-8635-7520df4371ac",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 4037,
+     "points": 175.4,
+     "payout": 0.0,
+     "draft_id": "2190fc5c-1db1-4ced-b324-bcd64531f221",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "96eed52e-3732-48e7-ba61-b141b1d2366c"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 509,
+     "points": 200.1,
+     "payout": 15.0,
+     "draft_id": "309872d2-dfae-4a21-a958-67b28c5f4266",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 4211,
+     "points": 174.7,
+     "payout": 0.0,
+     "draft_id": "38fcac4f-1be3-4c23-9d28-b1912aa9943f",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 6228,
+     "points": 165.6,
+     "payout": 0.0,
+     "draft_id": "3a69d0bb-e1cb-4af4-accb-94678094d2e8",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ea1d7ab1-e551-4f87-9328-6b4d979decf5",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 3482,
+     "points": 177.9,
+     "payout": 0.0,
+     "draft_id": "4ccef9a6-25dc-4581-8801-61f5809b948b",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 10212,
+     "points": 143.9,
+     "payout": 0.0,
+     "draft_id": "536b523b-e16a-44c4-bab5-6074c7159f23",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 7542,
+     "points": 159.9,
+     "payout": 0.0,
+     "draft_id": "606798b4-60ce-4eb1-bb7c-9025163a9615",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 5488,
+     "points": 169.0,
+     "payout": 0.0,
+     "draft_id": "6366c227-a878-4d41-b9c6-56b67d17eff5",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 589,
+     "points": 198.8,
+     "payout": 15.0,
+     "draft_id": "67802309-6d6c-44e6-802f-3bb15dac17be",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 2592,
+     "points": 182.0,
+     "payout": 10.0,
+     "draft_id": "6dbc77ae-90ce-4e2e-9fe8-f15b80f089a1",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 4392,
+     "points": 174.0,
+     "payout": 0.0,
+     "draft_id": "746a90e8-ae2e-4f27-95fc-d8fc9036558a",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 5469,
+     "points": 169.1,
+     "payout": 0.0,
+     "draft_id": "755e2359-26ff-4cad-a7a8-1d24c6990f42",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 2889,
+     "points": 180.6,
+     "payout": 0.0,
+     "draft_id": "7b80781b-ec39-498a-bbe3-903881b26ff3",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 1073,
+     "points": 192.7,
+     "payout": 12.0,
+     "draft_id": "8793950c-e33e-42d9-922f-a8bc86717bc5",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "ea1d7ab1-e551-4f87-9328-6b4d979decf5",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 3122,
+     "points": 179.6,
+     "payout": 0.0,
+     "draft_id": "8a23ae43-cd9e-40e4-ba53-9327131f53a2",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1634,
+     "points": 187.9,
+     "payout": 10.0,
+     "draft_id": "91d5875a-0495-44e3-9a57-3c84964b7b01",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 4548,
+     "points": 173.3,
+     "payout": 0.0,
+     "draft_id": "9673b247-9b48-413b-a34c-b93a98352045",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 3383,
+     "points": 178.3,
+     "payout": 0.0,
+     "draft_id": "98b99aec-a6b3-4c86-a5c9-69428986393a",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 662,
+     "points": 197.6,
+     "payout": 15.0,
+     "draft_id": "b988dffb-5a43-4b13-b3c2-775187e90c4b",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 8696,
+     "points": 153.7,
+     "payout": 0.0,
+     "draft_id": "c87e0ab8-a504-42b9-811a-4992850bd855",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "ea1d7ab1-e551-4f87-9328-6b4d979decf5",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 2592,
+     "points": 182.0,
+     "payout": 10.0,
+     "draft_id": "d676b161-b4ca-4ca1-8a65-ec81b7065ce5",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 6649,
+     "points": 163.8,
+     "payout": 0.0,
+     "draft_id": "d86389a5-4d20-4f7d-b3e2-6b9c6d6ab84f",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1550,
+     "points": 188.5,
+     "payout": 10.0,
+     "draft_id": "ded2ec8a-f484-4831-a4e7-c71d12ef1246",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 3383,
+     "points": 178.3,
+     "payout": 0.0,
+     "draft_id": "f0bb133d-3187-49dc-983a-a89540e42153",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 5488,
+     "points": 169.0,
+     "payout": 0.0,
+     "draft_id": "f43ed610-6e3b-4668-bf92-fdb6db5e4b5d",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "c3b818cc-8e11-45bf-b987-2c8320d40989",
+   "entries": 3012,
+   "pods": 753,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 3012,
+    "win": 228.8,
+    "median": 166.9,
+    "top1": 209.5,
+    "top1_over_median": 42.6,
+    "top5": 198.3,
+    "top5_over_median": 31.4,
+    "top10": 191.4,
+    "top10_over_median": 24.5,
+    "top20": 182.7,
+    "top20_over_median": 15.8
+   },
+   "drafted_curve": [
+    {
+     "player": "Deni Avdija",
+     "adp": 1.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cedric Coward",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ty Jerome",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 8.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 10.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 10.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 12.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cam Spencer",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 16.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 17.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 18.1,
+     "drafted": 99.9
+    },
+    {
+     "player": "Zach Edey",
+     "adp": 20.2,
+     "drafted": 99.9
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 21.2,
+     "drafted": 96.5
+    },
+    {
+     "player": "Kris Murray",
+     "adp": 21.5,
+     "drafted": 96.7
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 22.6,
+     "drafted": 88.7
+    },
+    {
+     "player": "Jaylen Wells",
+     "adp": 23.3,
+     "drafted": 73.0
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 23.4,
+     "drafted": 51.5
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 23.5,
+     "drafted": 42.2
+    },
+    {
+     "player": "Taylor Hendricks",
+     "adp": 23.7,
+     "drafted": 30.1
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 23.9,
+     "drafted": 9.2
+    },
+    {
+     "player": "Isaiah Stewart",
+     "adp": 23.9,
+     "drafted": 6.0
+    },
+    {
+     "player": "Sam Hauser",
+     "adp": 24.0,
+     "drafted": 2.3
+    },
+    {
+     "player": "Ron Holland",
+     "adp": 24.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Lucas Williamson",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Jordan Walsh",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Javonte Green",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Hugo Gonzalez",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Mike Conley",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Javon Small",
+     "adp": 24.0,
+     "drafted": 0.3
+    }
+   ],
+   "first_below_100": {
+    "player": "Duncan Robinson",
+    "adp": 21.2,
+    "drafted": 96.5
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 3,
+    "<10": 11
+   },
+   "value": {
+    "field_fpoe": -41.6,
+    "top1_fpoe": 4.6,
+    "field_breakers": 2.98,
+    "top1_breakers": 4.71
+   },
+   "pairs": [
+    {
+     "pair": "Deni Avdija + Isaiah Joe",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Deni Avdija + John Collins",
+     "rounds": "1/4",
+     "share": 11.8,
+     "lift": 2.17
+    },
+    {
+     "pair": "Ausar Thompson + Toumani Camara",
+     "rounds": "1/4",
+     "share": 11.8,
+     "lift": 2.16
+    },
+    {
+     "pair": "Ausar Thompson + Derrick White",
+     "rounds": "1/3",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Ausar Thompson + Duncan Robinson",
+     "rounds": "1/5",
+     "share": 11.3,
+     "lift": 2.16
+    },
+    {
+     "pair": "Isaiah Joe + John Collins",
+     "rounds": "3/4",
+     "share": 10.7,
+     "lift": 1.97
+    },
+    {
+     "pair": "Deni Avdija + Ja Morant",
+     "rounds": "1/2",
+     "share": 10.5,
+     "lift": 1.93
+    },
+    {
+     "pair": "Jayson Tatum + Ja Morant",
+     "rounds": "1/2",
+     "share": 10.4,
+     "lift": 1.91
+    },
+    {
+     "pair": "Ausar Thompson + Zach Edey",
+     "rounds": "1/5",
+     "share": 9.8,
+     "lift": 1.8
+    },
+    {
+     "pair": "Ja Morant + John Collins",
+     "rounds": "2/4",
+     "share": 9.7,
+     "lift": 1.78
+    },
+    {
+     "pair": "Ja Morant + Neemias Queta",
+     "rounds": "2/5",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Ausar Thompson + Cedric Coward",
+     "rounds": "1/2",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Jayson Tatum + Ty Jerome",
+     "rounds": "1/2",
+     "share": 9.5,
+     "lift": 1.74
+    },
+    {
+     "pair": "Cedric Coward + Duncan Robinson",
+     "rounds": "2/5",
+     "share": 9.3,
+     "lift": 1.77
+    },
+    {
+     "pair": "Paul George + Toumani Camara",
+     "rounds": "2/4",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Derrick White + Zach Edey",
+     "rounds": "3/5",
+     "share": 8.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Cedric Coward + Derrick White",
+     "rounds": "2/3",
+     "share": 8.9,
+     "lift": 1.63
+    },
+    {
+     "pair": "Scoot Henderson + Kris Murray",
+     "rounds": "4/6",
+     "share": 8.8,
+     "lift": 1.68
+    },
+    {
+     "pair": "Jayson Tatum + Neemias Queta",
+     "rounds": "1/5",
+     "share": 8.8,
+     "lift": 1.61
+    },
+    {
+     "pair": "Cedric Coward + Toumani Camara",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Derrick White + Duncan Robinson",
+     "rounds": "3/5",
+     "share": 8.4,
+     "lift": 1.61
+    },
+    {
+     "pair": "Donovan Clingan + Paul George",
+     "rounds": "1/2",
+     "share": 8.4,
+     "lift": 1.55
+    },
+    {
+     "pair": "Donovan Clingan + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 8.3,
+     "lift": 1.52
+    },
+    {
+     "pair": "Ausar Thompson + Paul George",
+     "rounds": "1/2",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Ausar Thompson + Kris Murray",
+     "rounds": "1/6",
+     "share": 8.1,
+     "lift": 1.54
+    }
+   ],
+   "cores": [
+    {
+     "core": "Ja Morant + Deni Avdija + Isaiah Joe",
+     "share": 4.8
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Ausar Thompson",
+     "share": 3.5
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Ty Jerome",
+     "share": 2.8
+    },
+    {
+     "core": "Paul George + Derrick White + Ausar Thompson",
+     "share": 2.7
+    },
+    {
+     "core": "Paul George + Daniss Jenkins + Donovan Clingan",
+     "share": 2.6
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Donovan Clingan",
+     "share": 2.5
+    },
+    {
+     "core": "Paul George + Paul Reed + Donovan Clingan",
+     "share": 2.4
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Isaiah Joe",
+     "share": 2.4
+    },
+    {
+     "core": "Deni Avdija + Ty Jerome + Isaiah Joe",
+     "share": 2.4
+    },
+    {
+     "core": "Daniss Jenkins + Cedric Coward + Donovan Clingan",
+     "share": 2.2
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Daniss Jenkins",
+     "share": 2.1
+    },
+    {
+     "core": "Jayson Tatum + Ty Jerome + Isaiah Joe",
+     "share": 2.0
+    },
+    {
+     "core": "Ja Morant + Deni Avdija + Ty Jerome",
+     "share": 2.0
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Ausar Thompson",
+     "share": 2.0
+    },
+    {
+     "core": "Paul Reed + Deni Avdija + Isaiah Joe",
+     "share": 1.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Ausar Thompson (4) + Cedric Coward (6)",
+      "share": 9.6,
+      "lift": 1.77,
+      "top1": 0,
+      "avg_points": 174.1
+     },
+     {
+      "pair": "Donovan Clingan (3) + Paul George (5)",
+      "share": 8.4,
+      "lift": 1.55,
+      "top1": 0,
+      "avg_points": 155.4
+     },
+     {
+      "pair": "Ausar Thompson (4) + Paul George (5)",
+      "share": 8.1,
+      "lift": 1.49,
+      "top1": 5,
+      "avg_points": 178.5
+     },
+     {
+      "pair": "Donovan Clingan (3) + Cedric Coward (6)",
+      "share": 7.6,
+      "lift": 1.41,
+      "top1": 0,
+      "avg_points": 145.3
+     },
+     {
+      "pair": "Donovan Clingan (3) + Ausar Thompson (4)",
+      "share": 3.2,
+      "lift": 0.58,
+      "top1": 8,
+      "avg_points": 183.5
+     },
+     {
+      "pair": "Paul George (5) + Cedric Coward (6)",
+      "share": 1.5,
+      "lift": 0.28,
+      "top1": 0,
+      "avg_points": 141.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 1,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 19.4,
+        "share": 4.8,
+        "top1": 0,
+        "avg_points": 170.7
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 9.6,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 161.1
+       },
+       {
+        "combo": "Deni Avdija + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 8.2,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 149.0
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 166.9
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 6.2,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 175.5
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 171.9
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Derrick White (12)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 1,
+        "avg_points": 177.9
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 4.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 147.4
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 11.2,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 174.2
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 9.7,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 178.3
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 9.0,
+        "share": 2.3,
+        "top1": 3,
+        "avg_points": 185.6
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 173.3
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 8.0,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 179.3
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 154.1
+       },
+       {
+        "combo": "Jayson Tatum + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 157.2
+       },
+       {
+        "combo": "Jayson Tatum + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 4.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 185.9
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Clingan",
+      "adp_rank": 3,
+      "teams": 753,
+      "combos": [
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 10.9,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 167.7
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Paul Reed (11)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 131.5
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 140.5
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Daniss Jenkins (10)",
+        "of_anchor": 9.8,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 155.5
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Derrick White (12)",
+        "of_anchor": 9.2,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 166.2
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Derrick White (12)",
+        "of_anchor": 9.0,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 154.2
+       },
+       {
+        "combo": "Donovan Clingan + Paul Reed (11) + Derrick White (12)",
+        "of_anchor": 6.6,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 151.0
+       },
+       {
+        "combo": "Donovan Clingan + Daniss Jenkins (10) + Derrick White (12)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 5,
+        "avg_points": 181.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 19,
+    "share4_median": 4.0,
+    "share4_max": 9.5,
+    "teams_with_dupes": 11,
+    "repeats_of_mine": 7,
+    "top_pairs": [
+     [
+      "Paul George + Derrick White",
+      9
+     ],
+     [
+      "Paul George + Zach Edey",
+      8
+     ],
+     [
+      "Paul George + Ausar Thompson",
+      8
+     ],
+     [
+      "Derrick White + Ausar Thompson",
+      8
+     ],
+     [
+      "Zach Edey + Daniss Jenkins",
+      7
+     ]
+    ],
+    "top_cores": [
+     [
+      "Paul George + Derrick White + Ausar Thompson",
+      5
+     ],
+     [
+      "Paul George + Daniss Jenkins + Donovan Clingan",
+      4
+     ],
+     [
+      "Paul George + Paul Reed + Ausar Thompson",
+      3
+     ],
+     [
+      "Ja Morant + Jayson Tatum + Daniss Jenkins",
+      1
+     ],
+     [
+      "Daniss Jenkins + Deni Avdija + Ty Jerome",
+      1
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 3012,
+    "am_share": 45.4,
+    "by_hour_pt": {
+     "03": 216,
+     "06": 146,
+     "07": 139,
+     "08": 102,
+     "09": 196,
+     "11": 567,
+     "12": 84,
+     "13": 579,
+     "16": 494,
+     "18": 12,
+     "19": 93,
+     "23": 384
+    }
+   },
+   "mine": {
+    "teams": 19,
+    "median_pct": 25.3,
+    "tail1": 0.0,
+    "tail5": 1.05,
+    "tail10": 0.53,
+    "tail20": 1.32,
+    "payout": 36.0,
+    "am_teams": 10,
+    "am_tail10": 0.0,
+    "pm_teams": 9,
+    "pm_tail10": 1.11
+   },
+   "my_teams": [
+    {
+     "place": 830,
+     "points": 178.3,
+     "payout": 0.0,
+     "draft_id": "1e44c8d4-1cb0-4903-a2be-a0ea01d1c4d4",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 438,
+     "points": 187.1,
+     "payout": 6.0,
+     "draft_id": "1f4236fb-28ec-494d-bc5a-3aebe205c5c7",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 721,
+     "points": 180.2,
+     "payout": 0.0,
+     "draft_id": "2d3c8dbc-408e-4e0e-885c-1cd72b70f918",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 763,
+     "points": 179.6,
+     "payout": 0.0,
+     "draft_id": "3f3839ca-7b3b-4029-8d88-7deb1131dcc4",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 2354,
+     "points": 151.0,
+     "payout": 0.0,
+     "draft_id": "51067bcd-63e6-478a-be0f-c75a681418c7",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 750,
+     "points": 179.9,
+     "payout": 0.0,
+     "draft_id": "6b58d201-9f2f-41da-a7ae-4139446a5147",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 581,
+     "points": 183.1,
+     "payout": 6.0,
+     "draft_id": "85682e0a-f011-43d3-9234-6df39d184e6f",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 117,
+     "points": 200.5,
+     "payout": 12.0,
+     "draft_id": "871219ba-40e9-4973-a6ab-24ab439487bf",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 1668,
+     "points": 164.5,
+     "payout": 0.0,
+     "draft_id": "88153d81-e47f-4349-a70b-37481d9360e6",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 721,
+     "points": 180.2,
+     "payout": 0.0,
+     "draft_id": "8c72ad73-bad8-40f0-8df5-49a7e13d63c9",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 562,
+     "points": 183.5,
+     "payout": 6.0,
+     "draft_id": "8dcc812f-53c9-4700-9b0e-0ce641d0cad0",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1078,
+     "points": 174.1,
+     "payout": 0.0,
+     "draft_id": "b92d8504-70ed-4a24-9aa7-be2c21cb7317",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 461,
+     "points": 186.5,
+     "payout": 6.0,
+     "draft_id": "b94127eb-8b9e-41b2-8481-8b6ad70ba2ff",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1124,
+     "points": 173.3,
+     "payout": 0.0,
+     "draft_id": "cb314166-545d-4760-aa7d-0e7019170036",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 763,
+     "points": 179.6,
+     "payout": 0.0,
+     "draft_id": "d1fd0372-1ec3-4579-8da2-afc5c491aadf",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1071,
+     "points": 174.2,
+     "payout": 0.0,
+     "draft_id": "deb1a05a-ff74-4cd3-a201-0e61a098a897",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 763,
+     "points": 179.6,
+     "payout": 0.0,
+     "draft_id": "ec411115-2a12-42f1-9dbe-2561d5f497cb",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 1124,
+     "points": 173.3,
+     "payout": 0.0,
+     "draft_id": "f1a993b2-a73d-4c4b-becd-3f4db2db0baf",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 1339,
+     "points": 169.6,
+     "payout": 0.0,
+     "draft_id": "fdf5d736-f302-4350-ba42-b7d1d39f393f",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "7800fc83-0036-47ca-a2de-3c58d8c79ac1",
+   "entries": 540,
+   "pods": 135,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 540,
+    "win": 216.0,
+    "median": 167.1,
+    "top1": 207.3,
+    "top1_over_median": 40.2,
+    "top5": 196.3,
+    "top5_over_median": 29.2,
+    "top10": 191.2,
+    "top10_over_median": 24.1,
+    "top20": 182.1,
+    "top20_over_median": 15.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Deni Avdija",
+     "adp": 1.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cedric Coward",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ty Jerome",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 8.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 10.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 10.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 12.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cam Spencer",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 16.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 17.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zach Edey",
+     "adp": 20.2,
+     "drafted": 99.3
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 21.2,
+     "drafted": 96.3
+    },
+    {
+     "player": "Kris Murray",
+     "adp": 21.5,
+     "drafted": 97.8
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 22.6,
+     "drafted": 82.2
+    },
+    {
+     "player": "Jaylen Wells",
+     "adp": 23.3,
+     "drafted": 60.7
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 23.4,
+     "drafted": 63.0
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 23.5,
+     "drafted": 45.9
+    },
+    {
+     "player": "Taylor Hendricks",
+     "adp": 23.7,
+     "drafted": 45.9
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 23.9,
+     "drafted": 5.2
+    },
+    {
+     "player": "Isaiah Stewart",
+     "adp": 23.9,
+     "drafted": 1.5
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Lucas Williamson",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Ron Holland",
+     "adp": 24.0,
+     "drafted": 0.7
+    }
+   ],
+   "first_below_100": {
+    "player": "Zach Edey",
+    "adp": 20.2,
+    "drafted": 99.3
+   },
+   "drafted_bands": {
+    "99.5+": 18,
+    "60-99.5": 6,
+    "10-60": 2,
+    "<10": 5
+   },
+   "value": {
+    "field_fpoe": -41.7,
+    "top1_fpoe": -0.1,
+    "field_breakers": 2.95,
+    "top1_breakers": 5.67
+   },
+   "pairs": [
+    {
+     "pair": "Deni Avdija + John Collins",
+     "rounds": "1/4",
+     "share": 14.8,
+     "lift": 2.73
+    },
+    {
+     "pair": "Ausar Thompson + Toumani Camara",
+     "rounds": "1/4",
+     "share": 13.5,
+     "lift": 2.49
+    },
+    {
+     "pair": "Ausar Thompson + Cedric Coward",
+     "rounds": "1/2",
+     "share": 12.8,
+     "lift": 2.35
+    },
+    {
+     "pair": "Deni Avdija + Ja Morant",
+     "rounds": "1/2",
+     "share": 12.6,
+     "lift": 2.32
+    },
+    {
+     "pair": "Ja Morant + Neemias Queta",
+     "rounds": "2/5",
+     "share": 12.0,
+     "lift": 2.21
+    },
+    {
+     "pair": "Isaiah Joe + John Collins",
+     "rounds": "3/4",
+     "share": 11.7,
+     "lift": 2.15
+    },
+    {
+     "pair": "Donovan Clingan + Scoot Henderson",
+     "rounds": "1/4",
+     "share": 11.5,
+     "lift": 2.11
+    },
+    {
+     "pair": "Deni Avdija + Isaiah Joe",
+     "rounds": "1/3",
+     "share": 11.3,
+     "lift": 2.08
+    },
+    {
+     "pair": "Ja Morant + John Collins",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Ausar Thompson + Derrick White",
+     "rounds": "1/3",
+     "share": 10.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Daniss Jenkins + Neemias Queta",
+     "rounds": "3/5",
+     "share": 10.2,
+     "lift": 1.87
+    },
+    {
+     "pair": "Jayson Tatum + Neemias Queta",
+     "rounds": "1/5",
+     "share": 10.2,
+     "lift": 1.87
+    },
+    {
+     "pair": "Cedric Coward + Kris Murray",
+     "rounds": "2/6",
+     "share": 10.2,
+     "lift": 1.92
+    },
+    {
+     "pair": "Jayson Tatum + Ja Morant",
+     "rounds": "1/2",
+     "share": 10.0,
+     "lift": 1.84
+    },
+    {
+     "pair": "Ausar Thompson + Kris Murray",
+     "rounds": "1/6",
+     "share": 10.0,
+     "lift": 1.88
+    },
+    {
+     "pair": "Daniss Jenkins + Zach Edey",
+     "rounds": "3/5",
+     "share": 9.8,
+     "lift": 1.82
+    },
+    {
+     "pair": "Ausar Thompson + Duncan Robinson",
+     "rounds": "1/5",
+     "share": 9.8,
+     "lift": 1.88
+    },
+    {
+     "pair": "Cedric Coward + Toumani Camara",
+     "rounds": "2/4",
+     "share": 9.4,
+     "lift": 1.74
+    },
+    {
+     "pair": "Ja Morant + Isaiah Joe",
+     "rounds": "2/3",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Donovan Clingan + Paul George",
+     "rounds": "1/2",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Jayson Tatum + Cam Spencer",
+     "rounds": "1/4",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Cedric Coward + Duncan Robinson",
+     "rounds": "2/5",
+     "share": 9.1,
+     "lift": 1.73
+    },
+    {
+     "pair": "Ausar Thompson + Paul Reed",
+     "rounds": "1/3",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Toumani Camara + Kris Murray",
+     "rounds": "4/6",
+     "share": 8.9,
+     "lift": 1.67
+    },
+    {
+     "pair": "Cedric Coward + Derrick White",
+     "rounds": "2/3",
+     "share": 8.7,
+     "lift": 1.6
+    }
+   ],
+   "cores": [
+    {
+     "core": "Ja Morant + Deni Avdija + Isaiah Joe",
+     "share": 6.5
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Ausar Thompson",
+     "share": 4.4
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Ausar Thompson",
+     "share": 4.1
+    },
+    {
+     "core": "Paul George + Daniss Jenkins + Donovan Clingan",
+     "share": 3.3
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Daniss Jenkins",
+     "share": 3.1
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Isaiah Joe",
+     "share": 2.6
+    },
+    {
+     "core": "Paul George + Paul Reed + Ausar Thompson",
+     "share": 2.4
+    },
+    {
+     "core": "Jayson Tatum + Daniss Jenkins + Ty Jerome",
+     "share": 2.2
+    },
+    {
+     "core": "Daniss Jenkins + Deni Avdija + Ty Jerome",
+     "share": 2.0
+    },
+    {
+     "core": "Jayson Tatum + Paul Reed + Ty Jerome",
+     "share": 2.0
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Donovan Clingan",
+     "share": 1.9
+    },
+    {
+     "core": "Paul George + Derrick White + Donovan Clingan",
+     "share": 1.9
+    },
+    {
+     "core": "Ja Morant + Daniss Jenkins + Deni Avdija",
+     "share": 1.7
+    },
+    {
+     "core": "Paul George + Paul Reed + Donovan Clingan",
+     "share": 1.7
+    },
+    {
+     "core": "Jayson Tatum + Ty Jerome + Isaiah Joe",
+     "share": 1.7
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Ausar Thompson (4) + Cedric Coward (6)",
+      "share": 12.8,
+      "lift": 2.35,
+      "top1": 1,
+      "avg_points": 171.2
+     },
+     {
+      "pair": "Donovan Clingan (3) + Paul George (5)",
+      "share": 9.3,
+      "lift": 1.7,
+      "top1": 0,
+      "avg_points": 159.2
+     },
+     {
+      "pair": "Donovan Clingan (3) + Cedric Coward (6)",
+      "share": 6.7,
+      "lift": 1.23,
+      "top1": 0,
+      "avg_points": 148.2
+     },
+     {
+      "pair": "Ausar Thompson (4) + Paul George (5)",
+      "share": 6.1,
+      "lift": 1.12,
+      "top1": 2,
+      "avg_points": 171.0
+     },
+     {
+      "pair": "Donovan Clingan (3) + Ausar Thompson (4)",
+      "share": 2.6,
+      "lift": 0.48,
+      "top1": 0,
+      "avg_points": 180.8
+     },
+     {
+      "pair": "Paul George (5) + Cedric Coward (6)",
+      "share": 0.7,
+      "lift": 0.14,
+      "top1": 0,
+      "avg_points": 144.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 1,
+      "teams": 135,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 25.9,
+        "share": 6.5,
+        "top1": 0,
+        "avg_points": 170.4
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 167.2
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 174.1
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 5.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 167.1
+       },
+       {
+        "combo": "Deni Avdija + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 141.3
+       },
+       {
+        "combo": "Deni Avdija + Paul George (5) + Ja Morant (8)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 169.9
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Derrick White (12)",
+        "of_anchor": 4.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 173.3
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 4.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 164.7
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 135,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 12.6,
+        "share": 3.1,
+        "top1": 1,
+        "avg_points": 185.6
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 10.4,
+        "share": 2.6,
+        "top1": 0,
+        "avg_points": 182.8
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 176.6
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 156.1
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 173.1
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 5.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 177.3
+       },
+       {
+        "combo": "Jayson Tatum + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 155.3
+       },
+       {
+        "combo": "Jayson Tatum + Paul George (5) + Isaiah Joe (9)",
+        "of_anchor": 4.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 187.1
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Clingan",
+      "adp_rank": 3,
+      "teams": 135,
+      "combos": [
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 14.1,
+        "share": 3.5,
+        "top1": 0,
+        "avg_points": 165.9
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Derrick White (12)",
+        "of_anchor": 12.6,
+        "share": 3.1,
+        "top1": 0,
+        "avg_points": 164.6
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Derrick White (12)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 155.6
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Derrick White (12)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 159.3
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 151.6
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Daniss Jenkins (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 149.7
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 145.8
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 131.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 10,
+    "share4_median": 3.5,
+    "share4_max": 6.9,
+    "teams_with_dupes": 1,
+    "repeats_of_mine": 0,
+    "top_pairs": [
+     [
+      "Ja Morant + Jayson Tatum",
+      4
+     ],
+     [
+      "Duncan Robinson + Cedric Coward",
+      4
+     ],
+     [
+      "Duncan Robinson + Cam Spencer",
+      4
+     ],
+     [
+      "Cedric Coward + Cam Spencer",
+      4
+     ],
+     [
+      "Paul George + Duncan Robinson",
+      3
+     ]
+    ],
+    "top_cores": [
+     [
+      "Paul George + Paul Reed + Ausar Thompson",
+      2
+     ],
+     [
+      "Ja Morant + Jayson Tatum + Daniss Jenkins",
+      2
+     ],
+     [
+      "Ja Morant + Jayson Tatum + Ty Jerome",
+      1
+     ],
+     [
+      "Paul George + Paul Reed + Donovan Clingan",
+      1
+     ],
+     [
+      "Derrick White + Cedric Coward + Donovan Clingan",
+      1
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 528,
+    "am_share": 36.0,
+    "by_hour_pt": {
+     "03": 16,
+     "06": 17,
+     "07": 21,
+     "08": 20,
+     "09": 57,
+     "11": 59,
+     "12": 4,
+     "13": 102,
+     "16": 162,
+     "17": 12,
+     "18": 20,
+     "19": 3,
+     "23": 35
+    }
+   },
+   "mine": {
+    "teams": 10,
+    "median_pct": 50.9,
+    "tail1": 0.0,
+    "tail5": 0.0,
+    "tail10": 1.0,
+    "tail20": 0.5,
+    "payout": 31.0,
+    "am_teams": 5,
+    "am_tail10": 2.0,
+    "pm_teams": 5,
+    "pm_tail10": 0.0
+   },
+   "my_teams": [
+    {
+     "place": 440,
+     "points": 148.6,
+     "payout": 0.0,
+     "draft_id": "0b76001b-f0c3-4a4f-9e93-769a6324b0eb",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 275,
+     "points": 166.8,
+     "payout": 0.0,
+     "draft_id": "12c279fa-c364-4fda-9fc6-6842e82a41ab",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "c47d3b6a-9d07-48fc-9469-f8616d33b187",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "192d86a6-5fb1-459a-9283-8b396357f073"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 321,
+     "points": 162.4,
+     "payout": 0.0,
+     "draft_id": "2845ce37-8527-4085-9f03-29e520e7ec58",
+     "picks": [
+      "f6c11d2b-49dc-4311-940d-ebb700ba3c9e",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 336,
+     "points": 160.5,
+     "payout": 0.0,
+     "draft_id": "2957423d-85a6-435f-8a7d-a23c81fd929f",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "24e6e69c-b95e-4a87-92d0-7dd3f3d93926",
+      "55579bc3-8de8-420a-bd89-c23cd4a4edc0",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 48,
+     "points": 192.4,
+     "payout": 15.0,
+     "draft_id": "596ecc8b-f5d3-42c1-89b3-236ac9833594",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "b9cd2968-7ad3-4798-b7b3-c64ce5eee152",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 118,
+     "points": 180.9,
+     "payout": 8.0,
+     "draft_id": "5e0106ad-aa76-4314-942d-77889fd47899",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "ba4fd9b8-c122-4109-982c-366f8f7ecef7",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "8e9726e9-ed27-4e4b-8c4a-9b7971094472",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 138,
+     "points": 179.2,
+     "payout": 0.0,
+     "draft_id": "640e703d-7352-43b6-8ad8-16da7276e023",
+     "picks": [
+      "5b2ab3bd-8796-4500-ac13-662a6b057bd0",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:23:10+00:00"
+    },
+    {
+     "place": 109,
+     "points": 182.0,
+     "payout": 8.0,
+     "draft_id": "9f945afc-aca2-425e-a857-97eb033b8979",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 144,
+     "points": 178.3,
+     "payout": 0.0,
+     "draft_id": "c2ea7b37-e0e1-4203-906a-331a701a6802",
+     "picks": [
+      "280a5afc-a318-428e-8d67-3f1e13232277",
+      "1137ff4c-2db0-43ff-a94c-daba4282b2b2",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "f120a4ab-5e6e-42ce-8d6a-905ab0778fc6",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "f57e23b4-cbd9-43dd-ac00-7e2847a5bb35"
+     ],
+     "drafted_at": "2026-12-05T21:23:13+00:00"
+    },
+    {
+     "place": 303,
+     "points": 163.8,
+     "payout": 0.0,
+     "draft_id": "fdfdfe8c-1230-4d05-ac18-aa3705975dff",
+     "picks": [
+      "d1b1331c-7d12-481a-aab3-8903f7342e3b",
+      "ba7e0647-7bf4-4a58-8357-b092ed9f7635",
+      "4e362394-7dec-4301-907a-3cc7217768bf",
+      "ed7b7236-22d1-4cf8-aa75-e3498df98dc1",
+      "2d6719b1-774e-43bd-94a8-96d15c28eb32",
+      "4828df48-12ab-4982-b9c3-01ad3dd107f5"
+     ],
+     "drafted_at": "2026-12-05T19:53:05+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "9920646e-8ced-41f9-bfcb-1e1cc84ee2f4",
+   "entries": 188,
+   "pods": 47,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 188,
+    "win": 229.4,
+    "median": 168.6,
+    "top1": 204.9,
+    "top1_over_median": 36.3,
+    "top5": 194.5,
+    "top5_over_median": 25.9,
+    "top10": 188.3,
+    "top10_over_median": 19.7,
+    "top20": 181.2,
+    "top20_over_median": 12.6
+   },
+   "drafted_curve": [
+    {
+     "player": "Deni Avdija",
+     "adp": 1.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cedric Coward",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ty Jerome",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 8.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 10.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 10.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 12.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cam Spencer",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 16.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 17.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zach Edey",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 21.2,
+     "drafted": 93.6
+    },
+    {
+     "player": "Kris Murray",
+     "adp": 21.5,
+     "drafted": 89.4
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 22.6,
+     "drafted": 95.7
+    },
+    {
+     "player": "Jaylen Wells",
+     "adp": 23.3,
+     "drafted": 42.6
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 23.4,
+     "drafted": 74.5
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 23.5,
+     "drafted": 59.6
+    },
+    {
+     "player": "Taylor Hendricks",
+     "adp": 23.7,
+     "drafted": 31.9
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 23.9,
+     "drafted": 8.5
+    },
+    {
+     "player": "Isaiah Stewart",
+     "adp": 23.9,
+     "drafted": 2.1
+    },
+    {
+     "player": "Sam Hauser",
+     "adp": 24.0,
+     "drafted": 2.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Duncan Robinson",
+    "adp": 21.2,
+    "drafted": 93.6
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 3,
+    "<10": 3
+   },
+   "value": {
+    "field_fpoe": -42.2,
+    "top1_fpoe": 2.8,
+    "field_breakers": 2.97,
+    "top1_breakers": 4.5
+   },
+   "pairs": [
+    {
+     "pair": "Ausar Thompson + Toumani Camara",
+     "rounds": "1/4",
+     "share": 12.8,
+     "lift": 2.35
+    },
+    {
+     "pair": "Ausar Thompson + Zach Edey",
+     "rounds": "1/5",
+     "share": 12.2,
+     "lift": 2.25
+    },
+    {
+     "pair": "Deni Avdija + Neemias Queta",
+     "rounds": "1/5",
+     "share": 11.7,
+     "lift": 2.15
+    },
+    {
+     "pair": "Ausar Thompson + Derrick White",
+     "rounds": "1/3",
+     "share": 11.7,
+     "lift": 2.15
+    },
+    {
+     "pair": "Jayson Tatum + Ja Morant",
+     "rounds": "1/2",
+     "share": 11.2,
+     "lift": 2.06
+    },
+    {
+     "pair": "Deni Avdija + Isaiah Joe",
+     "rounds": "1/3",
+     "share": 11.2,
+     "lift": 2.06
+    },
+    {
+     "pair": "Isaiah Joe + John Collins",
+     "rounds": "3/4",
+     "share": 11.2,
+     "lift": 2.06
+    },
+    {
+     "pair": "Toumani Camara + Duncan Robinson",
+     "rounds": "4/5",
+     "share": 10.6,
+     "lift": 2.09
+    },
+    {
+     "pair": "Donovan Clingan + Derrick White",
+     "rounds": "1/3",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Cedric Coward + Derrick White",
+     "rounds": "2/3",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Ja Morant + Neemias Queta",
+     "rounds": "2/5",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Cam Spencer + Payton Pritchard",
+     "rounds": "4/5",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Cedric Coward + Zach Edey",
+     "rounds": "2/5",
+     "share": 10.1,
+     "lift": 1.86
+    },
+    {
+     "pair": "Ausar Thompson + Cedric Coward",
+     "rounds": "1/2",
+     "share": 10.1,
+     "lift": 1.86
+    },
+    {
+     "pair": "Donovan Clingan + Paul Reed",
+     "rounds": "1/3",
+     "share": 10.1,
+     "lift": 1.86
+    },
+    {
+     "pair": "Deni Avdija + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Daniss Jenkins + Neemias Queta",
+     "rounds": "3/5",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Cedric Coward + Scoot Henderson",
+     "rounds": "2/4",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Derrick White + Kris Murray",
+     "rounds": "3/6",
+     "share": 9.6,
+     "lift": 1.97
+    },
+    {
+     "pair": "Cedric Coward + Kris Murray",
+     "rounds": "2/6",
+     "share": 9.6,
+     "lift": 1.97
+    },
+    {
+     "pair": "Ausar Thompson + Paul Reed",
+     "rounds": "1/3",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Ausar Thompson + Duncan Robinson",
+     "rounds": "1/5",
+     "share": 9.6,
+     "lift": 1.88
+    },
+    {
+     "pair": "Cedric Coward + Toumani Camara",
+     "rounds": "2/4",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Daniss Jenkins + Zach Edey",
+     "rounds": "3/5",
+     "share": 9.6,
+     "lift": 1.76
+    },
+    {
+     "pair": "Deni Avdija + John Collins",
+     "rounds": "1/4",
+     "share": 9.6,
+     "lift": 1.76
+    }
+   ],
+   "cores": [
+    {
+     "core": "Paul George + Paul Reed + Donovan Clingan",
+     "share": 4.8
+    },
+    {
+     "core": "Deni Avdija + Ty Jerome + Isaiah Joe",
+     "share": 4.3
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Ausar Thompson",
+     "share": 4.3
+    },
+    {
+     "core": "Ja Morant + Daniss Jenkins + Deni Avdija",
+     "share": 4.3
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Daniss Jenkins",
+     "share": 4.3
+    },
+    {
+     "core": "Derrick White + Cedric Coward + Donovan Clingan",
+     "share": 3.2
+    },
+    {
+     "core": "Paul George + Paul Reed + Ausar Thompson",
+     "share": 3.2
+    },
+    {
+     "core": "Paul Reed + Cedric Coward + Ausar Thompson",
+     "share": 2.7
+    },
+    {
+     "core": "Jayson Tatum + Ty Jerome + Isaiah Joe",
+     "share": 2.7
+    },
+    {
+     "core": "Ja Morant + Deni Avdija + Isaiah Joe",
+     "share": 2.7
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Isaiah Joe",
+     "share": 2.7
+    },
+    {
+     "core": "Daniss Jenkins + Deni Avdija + Ty Jerome",
+     "share": 2.1
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Ty Jerome",
+     "share": 2.1
+    },
+    {
+     "core": "Paul Reed + Donovan Clingan + Ausar Thompson",
+     "share": 2.1
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Daniss Jenkins",
+     "share": 1.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Ausar Thompson (4) + Cedric Coward (6)",
+      "share": 10.1,
+      "lift": 1.86,
+      "top1": 1,
+      "avg_points": 172.8
+     },
+     {
+      "pair": "Donovan Clingan (3) + Paul George (5)",
+      "share": 9.0,
+      "lift": 1.66,
+      "top1": 0,
+      "avg_points": 152.7
+     },
+     {
+      "pair": "Ausar Thompson (4) + Paul George (5)",
+      "share": 8.0,
+      "lift": 1.47,
+      "top1": 0,
+      "avg_points": 170.3
+     },
+     {
+      "pair": "Donovan Clingan (3) + Cedric Coward (6)",
+      "share": 6.4,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 148.6
+     },
+     {
+      "pair": "Donovan Clingan (3) + Ausar Thompson (4)",
+      "share": 4.3,
+      "lift": 0.78,
+      "top1": 0,
+      "avg_points": 176.1
+     },
+     {
+      "pair": "Paul George (5) + Cedric Coward (6)",
+      "share": 1.1,
+      "lift": 0.2,
+      "top1": 0,
+      "avg_points": 162.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 1,
+      "teams": 47,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 17.0,
+        "share": 4.3,
+        "top1": 0,
+        "avg_points": 170.2
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 17.0,
+        "share": 4.3,
+        "top1": 0,
+        "avg_points": 175.3
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 176.7
+       },
+       {
+        "combo": "Deni Avdija + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 161.0
+       },
+       {
+        "combo": "Deni Avdija + Paul George (5) + Isaiah Joe (9)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 181.4
+       },
+       {
+        "combo": "Deni Avdija + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 141.0
+       },
+       {
+        "combo": "Deni Avdija + Cedric Coward (6) + Daniss Jenkins (10)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 158.1
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 131.8
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 47,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 17.0,
+        "share": 4.3,
+        "top1": 0,
+        "avg_points": 178.5
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 171.9
+       },
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Isaiah Joe (9)",
+        "of_anchor": 10.6,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 179.2
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 8.5,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 175.7
+       },
+       {
+        "combo": "Jayson Tatum + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 191.5
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Derrick White (12)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 182.8
+       },
+       {
+        "combo": "Jayson Tatum + Paul George (5) + Isaiah Joe (9)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 188.8
+       },
+       {
+        "combo": "Jayson Tatum + Cedric Coward (6) + Daniss Jenkins (10)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 161.0
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Clingan",
+      "adp_rank": 3,
+      "teams": 47,
+      "combos": [
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 19.1,
+        "share": 4.8,
+        "top1": 0,
+        "avg_points": 142.4
+       },
+       {
+        "combo": "Donovan Clingan + Paul Reed (11) + Derrick White (12)",
+        "of_anchor": 12.8,
+        "share": 3.2,
+        "top1": 0,
+        "avg_points": 152.6
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Derrick White (12)",
+        "of_anchor": 12.8,
+        "share": 3.2,
+        "top1": 0,
+        "avg_points": 166.8
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Derrick White (12)",
+        "of_anchor": 12.8,
+        "share": 3.2,
+        "top1": 0,
+        "avg_points": 163.4
+       },
+       {
+        "combo": "Donovan Clingan + Cedric Coward (6) + Paul Reed (11)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 130.8
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Isaiah Joe (9)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 151.2
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 166.5
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Paul Reed (11)",
+        "of_anchor": 4.3,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 138.1
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 188,
+    "am_share": 38.3,
+    "by_hour_pt": {
+     "03": 5,
+     "06": 8,
+     "07": 8,
+     "08": 10,
+     "09": 19,
+     "11": 22,
+     "12": 7,
+     "13": 59,
+     "16": 45,
+     "23": 5
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "46bb9ebe-fbd0-43fa-b5c5-6283177da7a7",
+   "entries": 20,
+   "pods": 5,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 20,
+    "win": 189.2,
+    "median": 169.6,
+    "top1": 189.2,
+    "top1_over_median": 19.6,
+    "top5": 189.2,
+    "top5_over_median": 19.6,
+    "top10": 188.9,
+    "top10_over_median": 19.3,
+    "top20": 180.0,
+    "top20_over_median": 10.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Deni Avdija",
+     "adp": 1.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Clingan",
+     "adp": 3.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cedric Coward",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ty Jerome",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja Morant",
+     "adp": 8.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 9.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 10.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 10.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Toumani Camara",
+     "adp": 12.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Cam Spencer",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Scoot Henderson",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 16.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 17.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 18.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zach Edey",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 21.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kris Murray",
+     "adp": 21.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 22.6,
+     "drafted": 80.0
+    },
+    {
+     "player": "Jaylen Wells",
+     "adp": 23.3,
+     "drafted": 40.0
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 23.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Sidy Cissoko",
+     "adp": 23.5,
+     "drafted": 60.0
+    },
+    {
+     "player": "Taylor Hendricks",
+     "adp": 23.7,
+     "drafted": 20.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Kevin Huerter",
+    "adp": 22.6,
+    "drafted": 80.0
+   },
+   "drafted_bands": {
+    "99.5+": 22,
+    "60-99.5": 2,
+    "10-60": 2,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": -42.0,
+    "top1_fpoe": -29.0,
+    "field_breakers": 2.95,
+    "top1_breakers": 5.0
+   },
+   "pairs": [
+    {
+     "pair": "Scoot Henderson + Kris Murray",
+     "rounds": "4/6",
+     "share": 20.0,
+     "lift": 3.68
+    },
+    {
+     "pair": "Ausar Thompson + Toumani Camara",
+     "rounds": "1/4",
+     "share": 20.0,
+     "lift": 3.68
+    },
+    {
+     "pair": "Paul George + Robert Williams",
+     "rounds": "2/6",
+     "share": 20.0,
+     "lift": 3.68
+    },
+    {
+     "pair": "Ausar Thompson + Derrick White",
+     "rounds": "1/3",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Ja Morant + Duncan Robinson",
+     "rounds": "2/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Ja Morant + Neemias Queta",
+     "rounds": "2/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Jayson Tatum + Daniss Jenkins",
+     "rounds": "1/3",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Jayson Tatum + Neemias Queta",
+     "rounds": "1/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Zach Edey + Duncan Robinson",
+     "rounds": "5/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Daniss Jenkins + Neemias Queta",
+     "rounds": "3/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "John Collins + Robert Williams",
+     "rounds": "4/6",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Deni Avdija + Isaiah Joe",
+     "rounds": "1/3",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Isaiah Joe + John Collins",
+     "rounds": "3/4",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Ty Jerome + Cam Spencer",
+     "rounds": "2/4",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Paul Reed + Kevin Huerter",
+     "rounds": "3/6",
+     "share": 15.0,
+     "lift": 3.45
+    },
+    {
+     "pair": "Paul George + Toumani Camara",
+     "rounds": "2/4",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Donovan Clingan + Paul George",
+     "rounds": "1/2",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Paul Reed + Payton Pritchard",
+     "rounds": "3/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Cedric Coward + Zach Edey",
+     "rounds": "2/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Isaiah Joe + Payton Pritchard",
+     "rounds": "3/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Donovan Clingan + John Collins",
+     "rounds": "1/4",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Deni Avdija + Sidy Cissoko",
+     "rounds": "1/7",
+     "share": 15.0,
+     "lift": 4.6
+    },
+    {
+     "pair": "Ja Morant + Scoot Henderson",
+     "rounds": "2/4",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Deni Avdija + Payton Pritchard",
+     "rounds": "1/5",
+     "share": 15.0,
+     "lift": 2.76
+    },
+    {
+     "pair": "Ausar Thompson + Scoot Henderson",
+     "rounds": "1/4",
+     "share": 10.0,
+     "lift": 1.84
+    }
+   ],
+   "cores": [
+    {
+     "core": "Derrick White + Cedric Coward + Ausar Thompson",
+     "share": 10.0
+    },
+    {
+     "core": "Ja Morant + Jayson Tatum + Daniss Jenkins",
+     "share": 10.0
+    },
+    {
+     "core": "Deni Avdija + Ty Jerome + Isaiah Joe",
+     "share": 5.0
+    },
+    {
+     "core": "Paul George + Paul Reed + Donovan Clingan",
+     "share": 5.0
+    },
+    {
+     "core": "Jayson Tatum + Paul Reed + Isaiah Joe",
+     "share": 5.0
+    },
+    {
+     "core": "Paul George + Daniss Jenkins + Donovan Clingan",
+     "share": 5.0
+    },
+    {
+     "core": "Ja Morant + Deni Avdija + Ty Jerome",
+     "share": 5.0
+    },
+    {
+     "core": "Derrick White + Ty Jerome + Donovan Clingan",
+     "share": 5.0
+    },
+    {
+     "core": "Deni Avdija + Cedric Coward + Isaiah Joe",
+     "share": 5.0
+    },
+    {
+     "core": "Paul George + Paul Reed + Ausar Thompson",
+     "share": 5.0
+    },
+    {
+     "core": "Jayson Tatum + Daniss Jenkins + Ty Jerome",
+     "share": 5.0
+    },
+    {
+     "core": "Ja Morant + Toumani Camara + Ausar Thompson",
+     "share": 5.0
+    },
+    {
+     "core": "Paul George + Donovan Clingan + Isaiah Joe",
+     "share": 5.0
+    },
+    {
+     "core": "Paul Reed + Deni Avdija + Cedric Coward",
+     "share": 5.0
+    },
+    {
+     "core": "Daniss Jenkins + Deni Avdija + Isaiah Joe",
+     "share": 5.0
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Donovan Clingan (3) + Paul George (5)",
+      "share": 15.0,
+      "lift": 2.76,
+      "top1": 0,
+      "avg_points": 156.3
+     },
+     {
+      "pair": "Ausar Thompson (4) + Cedric Coward (6)",
+      "share": 10.0,
+      "lift": 1.84,
+      "top1": 0,
+      "avg_points": 176.6
+     },
+     {
+      "pair": "Ausar Thompson (4) + Paul George (5)",
+      "share": 10.0,
+      "lift": 1.84,
+      "top1": 0,
+      "avg_points": 161.8
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Deni Avdija",
+      "adp_rank": 1,
+      "teams": 5,
+      "combos": [
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Isaiah Joe (9)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 170.2
+       },
+       {
+        "combo": "Deni Avdija + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 148.0
+       },
+       {
+        "combo": "Deni Avdija + Cedric Coward (6) + Isaiah Joe (9)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 154.7
+       },
+       {
+        "combo": "Deni Avdija + Cedric Coward (6) + Paul Reed (11)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 141.4
+       },
+       {
+        "combo": "Deni Avdija + Isaiah Joe (9) + Daniss Jenkins (10)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 179.8
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 5,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Ja Morant (8) + Daniss Jenkins (10)",
+        "of_anchor": 40.0,
+        "share": 10.0,
+        "top1": 0,
+        "avg_points": 184.4
+       },
+       {
+        "combo": "Jayson Tatum + Isaiah Joe (9) + Paul Reed (11)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 169.8
+       },
+       {
+        "combo": "Jayson Tatum + Ty Jerome (7) + Daniss Jenkins (10)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 1,
+        "avg_points": 189.2
+       },
+       {
+        "combo": "Jayson Tatum + Cedric Coward (6) + Paul Reed (11)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 157.7
+       }
+      ]
+     },
+     {
+      "anchor": "Donovan Clingan",
+      "adp_rank": 3,
+      "teams": 5,
+      "combos": [
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Paul Reed (11)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 135.6
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Daniss Jenkins (10)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 169.2
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Derrick White (12)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 169.6
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Isaiah Joe (9)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 164.2
+       },
+       {
+        "combo": "Donovan Clingan + Paul George (5) + Derrick White (12)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 164.2
+       },
+       {
+        "combo": "Donovan Clingan + Isaiah Joe (9) + Derrick White (12)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 164.2
+       },
+       {
+        "combo": "Donovan Clingan + Ty Jerome (7) + Ja Morant (8)",
+        "of_anchor": 20.0,
+        "share": 5.0,
+        "top1": 0,
+        "avg_points": 145.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 20,
+    "am_share": 20.0,
+    "by_hour_pt": {
+     "06": 1,
+     "07": 3,
+     "13": 9,
+     "16": 7
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}

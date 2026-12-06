@@ -165,3 +165,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,14d7f738-2f96-44b4-a057-3d49f420068b,Buzzer Beater,20 entry max - $1k to first!,20,3008,752,4,2026-12-04T23:47:00Z,2026-12-05T10:19:36+00:00
 2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,e575a941-6b05-48ca-9285-52ee429df0af,The Layup Line,4 person drafts - $500 to first!,20,672,168,4,2026-12-04T23:47:00Z,2026-12-05T10:22:05+00:00
 2026-12-04,nba_fri_main,789b4ea5-30d4-409e-81ea-49ef2e25b026,c4c59311-4b85-44e4-b8e0-7104cfb811fe,Pick & Roll,Single Entry - $1k to first!,1,24,6,4,2026-12-04T23:47:00Z,2026-12-05T10:21:56+00:00
+2026-12-05,nba_sat_main,3019517f-b7b1-4fa4-bb62-1321daa97320,c7dcd9a6-a218-4b0a-8971-0909d3dde3bf,Saturday Slam,4 person drafts - $7.5k to first!,150,11892,2973,4,2026-12-06T00:17:00Z,2026-12-06T10:21:51+00:00
+2026-12-05,nba_sat_main,3019517f-b7b1-4fa4-bb62-1321daa97320,c3b818cc-8e11-45bf-b987-2c8320d40989,Buzzer Beater,20 entry max - $1k to first!,20,3012,753,4,2026-12-06T00:17:00Z,2026-12-06T10:19:07+00:00
+2026-12-05,nba_sat_main,3019517f-b7b1-4fa4-bb62-1321daa97320,7800fc83-0036-47ca-a2de-3c58d8c79ac1,The Layup Line,4 person drafts - $500 to first!,20,540,135,4,2026-12-06T00:17:00Z,2026-12-06T10:18:23+00:00
+2026-12-05,nba_sat_main,3019517f-b7b1-4fa4-bb62-1321daa97320,9920646e-8ced-41f9-bfcb-1e1cc84ee2f4,The Crossover,5 entry max - $2k to first!,5,188,47,4,2026-12-06T00:17:00Z,2026-12-06T10:18:25+00:00
+2026-12-05,nba_sat_main,3019517f-b7b1-4fa4-bb62-1321daa97320,46bb9ebe-fbd0-43fa-b5c5-6283177da7a7,Pick & Roll,Single Entry - $1k to first!,1,20,5,4,2026-12-06T00:17:00Z,2026-12-06T10:18:15+00:00
