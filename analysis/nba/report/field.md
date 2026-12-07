@@ -77,8 +77,8 @@ Drafted% leaves 100% at ADP 17.4. Tag: at Lock AM / at lock. Tiers: yours at Loc
 | Terrence Shannon Jr. | 34.6 | 98.5% | 60-99.5 | - / - | -/5 | 33.9 |
 | Christian Braun | 34.7 | 83.2% | 60-99.5 | - / - | -/5 | 18.4 |
 | Rui Hachimura | 35.0 | 73.0% | 60-99.5 | - / - | -/5 | 15.4 |
-| Brook Lopez | 35.3 | 41.7% | 10-60 | - / - | -/5 | 15.9 |
 | Jalen Suggs | 35.3 | 74.4% | 60-99.5 | - / - | -/5 | 28.5 |
+| Brook Lopez | 35.3 | 41.7% | 10-60 | - / - | -/5 | 15.9 |
 | Aday Mara | 35.4 | 36.5% | 10-60 | - / - | -/5 | 33.3 |
 | Peyton Watson | 35.7 | 21.8% | 10-60 | - / - | -/5 | 33.8 |
 | Keegan Murray | 35.7 | 29.3% | 10-60 | - / - | -/5 | 32.2 |
