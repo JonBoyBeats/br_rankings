@@ -77,6 +77,9 @@ function audit(name, L, o) {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1100, height: 900 } });
   // the classic layout for the checks below (the one-screen builder is checked at the end)
+  // DK_PAGE_SEED=<n> seeds the page's Math.random (the bank, the cut and the nights seed), so a run that failed can be replayed
+  // exactly (2026-12-07: DK_PAGE_SEED=29 gives an And-One fill with a C4 relax step, the "mains best first" case below)
+  if (process.env.DK_PAGE_SEED) await pg.addInitScript(sd => { let t = sd >>> 0; Math.random = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }, +process.env.DK_PAGE_SEED);
   await pg.addInitScript(() => { try { if (!sessionStorage.getItem("nbInit")) { localStorage.setItem("dkcbb:nb", "false"); sessionStorage.setItem("nbInit", "1"); } } catch (e) {} });
   let dialogs = [];
   pg.on("dialog", d => { dialogs.push(d.message()); d.accept(); });       // Fill all contests asks before replacing
@@ -1286,11 +1289,27 @@ function audit(name, L, o) {
     state.nightsSeed = seed0;
     const o1 = store(profKey()) || {}; if (hf0 === undefined) delete o1["197791877"]; else o1["197791877"] = hf0; store(profKey(), o1);
     return { def, mains: mains.length, sweep, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
-             ordered: mains.every(cid => a[cid].every((bi, k) => k === 0 || (tv[bi] || 0) <= (tv[a[cid][k - 1]] || 0) + 1e-9)),
+             // in board-value order within each pass: the strict pass, then each C4 relax step (dk.html, "a short set completes
+             // itself"), which keeps what it had and adds lineups the tighter cap had blocked, so a relaxed slot can carry a higher
+             // value than the strict pass's last pick (2026-12-07, pinned: DK_PAGE_SEED=29, And-One 6.93 6.54 5.21 3.88 | 4.32 with
+             // "Max exposure relaxed to 70% to fill 1 slot"); the slot counts come from the contest's own fill message
+             ordered: mains.every(cid => {
+               const c = slate.contests.find(x => String(x.id) === cid), at = ma.indexOf(c.name + " [");
+               const m = at < 0 ? null : ma.slice(at + c.name.length).match(/^ \[[^\]]*\]: \d+ of \d+(?: \(([^)]*)\))?/);
+               const steps = m && m[1] ? [...m[1].matchAll(/to fill (\d+) slots?/g)].map(x => +x[1]) : [];
+               const cuts = [a[cid].length - steps.reduce((t, x) => t + x, 0)]; steps.forEach(x => cuts.push(cuts[cuts.length - 1] + x));
+               return !!m && cuts[0] >= 0 && a[cid].every((bi, k) => k === 0 || cuts.includes(k) || (tv[bi] || 0) <= (tv[a[cid][k - 1]] || 0) + 1e-9);
+             }),
+             passes: mains.map(cid => { const c = slate.contests.find(x => String(x.id) === cid), at = ma.indexOf(c.name + " [");
+               return at < 0 ? null : (ma.slice(at + c.name.length).match(/^ \[[^\]]*\]: \d+ of \d+(?: \(([^)]*)\))?/) || [])[1] || ""; }),
              flagSame: flags.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), mainDiff: mains.some(cid => JSON.stringify(a[cid]) !== JSON.stringify(b[cid])),
-             seq: mains.map(cid => a[cid].map(bi => Math.round(1000 * (tv[bi] || 0)) / 1000)), ma: ma.slice(0, 1500), msgA: /best first by board value/.test(ma) && /\[Main \(best first\)\]/.test(ma), msgB: /\[Main \(top-half random\)\]/.test(mb), doc: buildDoc().pick.mainFill };
+             seq: mains.map(cid => a[cid].map(bi => Math.round(1000 * (tv[bi] || 0)) / 1000)), msgA: /best first by board value/.test(ma) && /\[Main \(best first\)\]/.test(ma), msgB: /\[Main \(top-half random\)\]/.test(mb), doc: buildDoc().pick.mainFill };
   });
-  check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (" + (bfm.sweep ? bfm.sweep.flagTook : "?") + " where a flagship took the top lineup)",
+  // the pinned case (DK_PAGE_SEED=29): the And-One fills 4 strictly then 1 under "Max exposure relaxed to 70%", the relaxed slot
+  // above the strict pass's last pick, and the per-pass order above holds
+  if (process.env.DK_PAGE_SEED === "29") check("mains best first, pinned DK_PAGE_SEED=29: a C4 relax slot above the strict pass's last pick, ordered within each pass",
+        bfm.ordered && bfm.passes.some(x => /relaxed to 70% to fill 1 slot/.test(x)) && bfm.seq.some(q => q.some((v, k) => k > 0 && v > q[k - 1] + 1e-9)), JSON.stringify({ seq: bfm.seq, passes: bfm.passes }));
+  check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order within each pass (the strict pass, then each C4 relax step); the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (" + (bfm.sweep ? bfm.sweep.flagTook : "?") + " where a flagship took the top lineup)",
         !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.sweep.n === 20 && bfm.sweep.ok === 20 && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
   // the High Five a main (2026-12-07): it fills best first beside the And-One, from the kept pool, after the flagship
   const hf = await pg.evaluate(async () => {
@@ -1679,7 +1698,7 @@ function audit(name, L, o) {
     return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
   });
   check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(top-half random\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
         pr1.joint === "" &&
         pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the

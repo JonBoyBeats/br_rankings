@@ -3540,7 +3540,7 @@ async function pickPortfolios(into, objective, opt) {
         " (fresh nights), " + fromChalk + " from the chalk batch and " + qs.kept + " from the kept pool (the batch: " + qs.batch + " lineups the pool lacked, the best alone " +
         cents(bestC) + " against the kept pool's best " + cents(bestK) + ")";
     }
-    msgs.push(c.name + " [" + (obj === "random" && flagBest && pr === "flagship" && perV[String(c.id)] ? "Flagship (best first, own payout)" : randFill(pr) && pr === "main" && !mainBest ? "Main (top-half random)" : randFill(pr) || (pr !== "flagship" && pr !== "main") ? PROF_NAMES[pr] : pr === "flagship" ? "Flagship (top-1% coverage)" : "Main (max ROI)") + "]: " + r.chosen.length + " of " + n + p1 + (relaxed.length ? " (" + relaxed.join("; ") + ")" : "") + why + (tc ? ", largest core " + coreName(tc.key) + " in " + tc.n + " (" + Math.round(100 * tc.share) + "%)" : "") + " (expected back " + cents(r.builder.total()) + " on " + cents((c.entry_fee || 0) * r.chosen.length) +
+    msgs.push(c.name + " [" + (obj === "random" && pr === "flagship" ? (flagBest && perV[String(c.id)] ? "Flagship (best first, own payout)" : "Flagship (top-half random)") : randFill(pr) && pr === "main" && !mainBest ? "Main (top-half random)" : randFill(pr) || (pr !== "flagship" && pr !== "main") ? PROF_NAMES[pr] : pr === "flagship" ? "Flagship (top-1% coverage)" : "Main (max ROI)") + "]: " + r.chosen.length + " of " + n + p1 + (relaxed.length ? " (" + relaxed.join("; ") + ")" : "") + why + (tc ? ", largest core " + coreName(tc.key) + " in " + tc.n + " (" + Math.round(100 * tc.share) + "%)" : "") + " (expected back " + cents(r.builder.total()) + " on " + cents((c.entry_fee || 0) * r.chosen.length) +
       ", one cashes in " + Math.round(100 * r.builder.coverage().cash) + "% of nights)");
   }
   if (addedChalk) { bankSaveState(); cutSave(); renderBank(); }
@@ -3568,7 +3568,7 @@ async function pickPortfolios(into, objective, opt) {
      standard   the fill as before (Start from)
    A lineup goes in up to Max contests per lineup (the flagships' included) under the 60% night cap; the 60/60 caps and
    Auto top-up apply to every profile. */
-var PROF_NAMES = { flagship: "Flagship (top-half random)", main: "Main (best first)", lab: "Main · lab", qualifier: "Qualifier (max ROI, chalk field)", standard: "Standard" };
+var PROF_NAMES = { flagship: "Flagship (best first, own payout)", main: "Main (best first)", lab: "Main · lab", qualifier: "Qualifier (max ROI, chalk field)", standard: "Standard" };
 var PROF_STATS = {};      // after a fill: each flagship's {at, set, top1, n, ev, fee}, _joint, each qualifier's {own, fieldMed}
 /* A qualifier or satellite pays one ticket to 1st (winner-take-all, the operator 2026-11-24); DraftKings' lobby lists
    no payout table for them, so the prize pool is the ticket. */
