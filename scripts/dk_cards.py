@@ -379,7 +379,7 @@ def own_rows():
         if r["n"] < 100:
             continue
         nm, size = names.get(r["contest_id"], (None, None))
-        out.append(dict(r, type=CT.contest_type(nm, size or r["n"])))
+        out.append(dict(r, type=CT.contest_type(nm, size or r["n"], date=r.get("date"))))
     return out
 
 
@@ -888,19 +888,25 @@ def flagship_card(sel, today=None):
                         ["Source", "eval.csv and the standings; luck-removed from contest_selection_2026-12-02/cs.json"]]}
 
 
+def R_cap_text(c):
+    return ("%s; $%.0f of fees across them" % (", ".join("%d %s" % (v, k) for k, v in c["entries"].items()), c["fees"])) if c else "not set"
+
+
 def rules_board(sel, today=None):
     """The contest mix against the operator's rules, per checked night: ▲ no flag, ▼ any flag."""
     sel = sel or {}
     rows = [{"date": n["date"], "slate": n["date"], "v": len(n["flags"]), "m": "-" if n["flags"] else "+", "g": None,
              "note": "; ".join(n["flags"]) or "ok"} for n in sel.get("nights", []) if n.get("checked")]
     ok = sum(1 for r in rows if r["m"] == "+")
-    q = sel.get("qualifier") or {}
+    q, sm = sel.get("qualifier") or {}, sel.get("small") or {}
     return {"id": "sel-rules", "kind": "scoreboard", "title": "Contest mix vs the rules", "marks": rows,
             "read": ("%d of %d checked nights with no flag" % (ok, len(rows))) if rows else "no checked night yet", "era_line": None,
-            "mark_rule": "▲ a night with no flag, ▼ a night with any (a qualifier or small-field contest entered, flagships or Pull Up "
-                         "Jumper sized up, or no flagship).",
-            "details": [["Paused", "qualifiers / satellites and small field (under 100 entries) from %s; entered since: %d and %d contests" % (
-                            q.get("paused_from", "–"), q.get("contests_since", 0), q.get("small_since", 0))],
+            "mark_rule": "▲ a night with no flag, ▼ a night with any (a qualifier or small-field contest entered in the 12-02 to 12-06 pause, "
+                         "the nightly cap broken from 12-07, flagships or Pull Up Jumper sized up, or no flagship).",
+            "details": [["Paused", "qualifiers / satellites and small field (under 100 entries) from %s until %s; entered then: %d and %d contests" % (
+                            q.get("paused_from", "–"), q.get("paused_to", "–"), q.get("contests_since", 0), q.get("small_since", 0))],
+                        ["Small group", "a capped data-gathering bet from %s (the owner via the hub): %d contests of %d for the review; nightly cap: %s" % (
+                            sm.get("since", "–"), sm.get("contests", 0), sm.get("review_at", 30), R_cap_text(sm.get("cap")))],
                         ["Nightly table", "Research: Contest selection vs the rules (fees by class, shares, flags)"],
                         ["Rules", "br_rankings 5d1d430 and the operator, 2026-12-02/03"]]}
 

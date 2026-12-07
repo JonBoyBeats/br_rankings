@@ -1260,6 +1260,9 @@ function audit(name, L, o) {
   // lineup with the highest board value, its picks in board-value order; the flagships unchanged; Top-half random (previous) draws
   const bfm = await pg.evaluate(async () => {
     if (!(CUT && CUT.keep && CUT.board && CUT.board.values)) return { skip: true };
+    // the High Five is a main from 2026-12-07; this check keeps its one-main fixture (the High Five set to Flagship by hand),
+    // and the High Five as a second main is checked below
+    const o0 = store(profKey()) || {}, hf0 = o0["197791877"]; o0["197791877"] = "flagship"; store(profKey(), o0);
     const tv = {}; CUT.keep.forEach((bi, k) => { tv[bi] = CUT.board.values[k] || 0; });
     const prof = cid => profileOf(slate.contests.find(x => String(x.id) === cid));
     const def = $("mainFill").value, a = {}; const ma = await pickPortfolios(a);
@@ -1281,6 +1284,7 @@ function audit(name, L, o) {
       sweep.n++; if (mx.every(cid => !x[cid].length || tv[x[cid][0]] === bx)) sweep.ok++; if (bx < top) sweep.flagTook++;
     }
     state.nightsSeed = seed0;
+    const o1 = store(profKey()) || {}; if (hf0 === undefined) delete o1["197791877"]; else o1["197791877"] = hf0; store(profKey(), o1);
     return { def, mains: mains.length, sweep, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
              ordered: mains.every(cid => a[cid].every((bi, k) => k === 0 || (tv[bi] || 0) <= (tv[a[cid][k - 1]] || 0) + 1e-9)),
              flagSame: flags.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), mainDiff: mains.some(cid => JSON.stringify(a[cid]) !== JSON.stringify(b[cid])),
@@ -1288,6 +1292,14 @@ function audit(name, L, o) {
   });
   check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (" + (bfm.sweep ? bfm.sweep.flagTook : "?") + " where a flagship took the top lineup)",
         !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.sweep.n === 20 && bfm.sweep.ok === 20 && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
+  // the High Five a main (2026-12-07): it fills best first beside the And-One, from the kept pool, after the flagship
+  const hf = await pg.evaluate(async () => {
+    const a = {}; const m = await pickPortfolios(a), keep = new Set(CUT && CUT.keep || []);
+    return { prof: profileOf(slate.contests.find(x => String(x.id) === "197791877")), n: (a["197791877"] || []).length,
+             kept: (a["197791877"] || []).every(bi => keep.has(bi)), msg: /High Five \[Single Entry\] \[Main \(best first\)\]/.test(m),
+             order: Object.keys(a).indexOf("197791872") < Object.keys(a).indexOf("197791877") };
+  });
+  check("the High Five is a main (2026-12-07): it fills best first from the kept pool, after the flagship", hf.prof === "main" && hf.n >= 1 && hf.kept && hf.msg, JSON.stringify(hf));
   dialogs = [];
   await pg.selectOption("#pfObj", "cover");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
@@ -1607,11 +1619,16 @@ function audit(name, L, o) {
     const kotb = slate.contests.find(c => /King of the Bracket Qualifier/.test(c.name) && c.size >= 10);
     return { puj: profileOf(by("197791872")), and1: profileOf(by("197791874")), qj: profileOf(by("197791875")), dime: profileOf(by("197873654")),
              q: profileOf(kotb), ticket: !!kotb.ticket && JSON.stringify(kotb.payouts) === JSON.stringify([[1, 1, kotb.prizes]]),
-             late: [late(50), late(300), late(1000)], du: profileOf(slate.contests.find(c => c.name === "CBB $5 Double Up" && c.size === 46)) };
+             late: [late(50), late(300), late(1000)], du: profileOf(slate.contests.find(c => c.name === "CBB $5 Double Up" && c.size === 46)),
+             named: [late(118, "CBB $500 High Five [Single Entry]"), late(59, "CBB High Five"), late(45, "CBB $300 Big Five [3 Entry Max]"), late(26, "CBB $750 Full Court Press [2 Entry Max]")],
+             fc: [fieldClass({ id: 1, name: "CBB $500 High Five [Single Entry]", size: 118 }), fieldClass(kotb), fieldClass({ id: 2, name: "CBB $300 Big Five [3 Entry Max]", size: 45 }),
+                  fieldClass({ id: 3, name: "CBB Late Add", size: 40 }), fieldClass(by("197791872")), fieldClass(by("197791874"))] };
   });
-  check("profiles: recognised by name (Pull Up Jumper flagship, And-One, Quarter Jukebox and Dime Time the main block (Dime Time was the lab to 2026-12-03), qualifiers / satellites max ROI on a ticket table) and a late add by size (<100 qualifier, 100-800 flagship, 800+ main)",
-        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "qualifier" && pr0.ticket &&
-        JSON.stringify(pr0.late) === JSON.stringify(["qualifier", "flagship", "main"]) && pr0.du === "qualifier", JSON.stringify(pr0));
+  check("profiles: recognised by name (Pull Up Jumper flagship; And-One, Quarter Jukebox, Dime Time and, from 2026-12-07, the High Five main; the small group, qualifiers / satellites on a ticket table, the Big Five, the Full Court Press and a late add under 100, the flagship's field and fill) and a late add by size (<800 flagship, 800+ main)",
+        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "flagship" && pr0.ticket &&
+        JSON.stringify(pr0.late) === JSON.stringify(["flagship", "flagship", "main"]) && pr0.du === "flagship" &&
+        JSON.stringify(pr0.named) === JSON.stringify(["main", "main", "flagship", "flagship"]) &&
+        JSON.stringify(pr0.fc) === JSON.stringify(["main", "flagship", "flagship", "flagship", "flagship", "main"]), JSON.stringify(pr0));
   const pr1 = await pg.evaluate(() => {
     renderProfiles();
     const rowsP = [...document.querySelectorAll("#profList .prow")].map(r => r.dataset.cid), sel = document.querySelector('#profList select[data-cid="197791874"]');
@@ -1622,7 +1639,7 @@ function audit(name, L, o) {
     return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
   });
   check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(top-half random\) 2 · Main \(best first\) 1$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(top-half random\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
         pr1.joint === "" &&
         pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the
@@ -1678,6 +1695,8 @@ function audit(name, L, o) {
   check("qualifier chalk batch: 200 by default at low noise (0.15), no leverage or rules; its lineups project above the kept pool's and own more (" + Math.round(chk.ownC) + "% vs " + Math.round(chk.ownK) + "%)",
         chk.def === 200 && chk.noise === 0.15 && chk.n >= 30 && chk.legal && chk.projC > chk.projK && chk.ownC > chk.ownK, JSON.stringify(chk));
   const bankN0 = await pg.evaluate(() => ({ n: BANK.lineups.length, keep: CUT && CUT.keep ? CUT.keep.length : null }));
+  // the qualifier is a flagship by default from 2026-12-07 (the small group); set by hand here, the qualifier fill as before
+  await pg.evaluate(() => { const o = store(profKey()) || {}; o["197873655"] = "qualifier"; store(profKey(), o); });
   const mnQ = await pg.evaluate(() => { const v = $("maxNight").value; $("maxNight").value = ""; QUAL_CHALK_N = 60; return v; });   // the fixture's 15-entry night: the cap can shut the qualifier out
   await pg.click("#pfRun");
   await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
@@ -1709,7 +1728,7 @@ function audit(name, L, o) {
   check("bank: a test toggle on each idea row, kept with the bank", tt.on0 === "true" && tt.off && tt.on, JSON.stringify(tt));
   // the Swap step: the flagship's contest first
   const soP = await pg.evaluate(() => swapFlagFirst([{ name: "contest-standings-197791874.csv" }, { name: "contest-standings-197791877.csv" }, { name: "contest-standings-197791872.csv" }], f => swapCid(f.name)).map(f => swapCid(f.name)));
-  check("swap step: the flagship profile's contests first in the order (the rest as they were)", JSON.stringify(soP) === JSON.stringify(["197791877", "197791872", "197791874"]), JSON.stringify(soP));
+  check("swap step: the flagship profile's contests first in the order (the rest as they were)", JSON.stringify(soP) === JSON.stringify(["197791872", "197791874", "197791877"]), JSON.stringify(soP));
   await pg.evaluate(b => { BANK.test = {}; BANK.lineups.length = b.bankN; BANK.tags.length = b.bankN; delete BANK.tagRules["Qualifier chalk"]; if (CUT) { CUT.bankN = b.bankN; cutSave(); } bankSaveState(); renderBank(); Object.keys(b.keep).forEach(cid => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); if (i) i.value = b.keep[cid]; }); PF = JSON.parse(b.pf); pfSave(); renderEntries(); }, blk0);
   await pg.fill("#maxUse", blk0.maxUse);
   await pg.fill("#maxUse", "1");

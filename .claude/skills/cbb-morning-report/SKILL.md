@@ -165,6 +165,12 @@ finish, tail ratios, payout). If `analysis/nba/expo.json` has your exposures for
 them against what scored. Rounds are estimates (pick order isn't public). The first weeks of
 results are noise: say so, and propose no rule from them.
 
+## FREEZE until the field review (the hub, 2026-12-07; about 12-18 to 12-21)
+
+No adoptions to the projection settings or the blend, the ownership model, the field settings (beyond T3, adopted 12-07), or the
+cut and fill until the field review. Bug fixes are allowed. Scheduled reviews still run, read and report, but any adoption they
+call for waits for the field review; the 12-04 reviews continue as written. A finding goes in `analysis/cbb/dk/ideas.md`.
+
 ## FREEZE on the DK tools (the owner's revised freeze, 2026-11-16)
 
 Week 1 (through 2026-11-23) is open for tweaks to anything. After that, until about 30 graded slates, these
@@ -227,6 +233,26 @@ they carry paid-source ownership, so commit them in battle-royale-research only)
 and night, sim minus real top-5 summed ownership, top-10 MAE and duplication (seeds 11 / 12) and the trigger count: say a
 **TRIGGERED** line (mains top-5 above +15, or flagship duplication below -10, on 3 of the first 5 P+D nights) to the
 coordinator with a refit of that class's r / q, and say any **RED** line (a P+D night with real lineups and no field line).
+**T3, the Pull Up Jumper target (2026-12-07, the hub, PROVISIONAL):** the Pull Up Jumper's P+D field draws toward the field
+file's ownership ^ 1.25 (mains stay at gamma 1). `dk_pd_field.py` also saves the PREVIOUS field (gamma 1) and `dk_eval.py pdfield`
+writes `analysis/cbb/dk/t3_shadow_eval.csv` (commit it with pd_field_eval.csv). The scorecard's "Pull Up Jumper field target"
+section counts graded Pull Up Jumper slates from 12-08 toward the review at 10 (revert if PREVIOUS is closer on KS on 7 or more;
+top-5 and top-10 MAE reported only): give the count, say any **RED** line (a Pull Up Jumper slate with real lineups and no
+PREVIOUS shadow), and take the VERDICT to the hub when it shows.
+**The gamma dial, nightly (2026-12-07, the hub; tracking only):** after pdfield, in battle-royale-research run
+`python3 scripts/dk_gamma_dial.py ../br_rankings ../br-adp-mirror <a scratch cache dir>` (new graded nights only; it writes
+br_rankings' `analysis/cbb/dk/gamma_dial.csv`, aggregates only: commit it there). The scorecard's "Gamma dial" section gives each
+class's best-fit gamma last night and running: give both in one line. Nothing live moves on it; at the T3 review gamma is refitted
+once per class on top-5 and top-10 MAE together and taken to the hub before anything is set.
+
+**Contest classes and the small group (2026-12-07, the owner via the hub):** the High Five is a main; the small group
+(qualifiers / satellites, the Big Five, the Full Court Press, anything under 100) gets the flagship's field and fill. Small play is
+a CAPPED data-gathering bet: each night at most 1 qualifier, 1 Full Court Press, 3 Big Five and 1 High Five entries, $73 across
+them (`SMALL_CAP` in scripts/dk_results.py). The contest-selection section flags a night that breaks the cap: say it. It grades
+the small group apart (finish pct first, then top-10% and dollars; review at 30 small contests: take it to the hub when due). The
+High Five and the small group never count in the 12-04 reviews or the T3 review (dk_contest_type.review_type). With a late
+swap on a small contest, run `python3 scripts/dk_eval.py smallswap --mirror ../br-adp-mirror --sync ../dk-sync` (after a
+`git pull` in the dk-sync clone) and commit `analysis/cbb/dk/small_swap.csv`: one line, entered minus no swap.
 
 **Nightly**, give one line only: which standings were graded, and the projection gate's state
 (`analysis/cbb/dk/gate.json`). No rule-set verdicts from one night.

@@ -1959,8 +1959,12 @@ def field_tops(field_rows=None):
     if field_rows is None:
         field_rows = read(FIELD_LINEUPS) if os.path.exists(FIELD_LINEUPS) else []
     by = defaultdict(lambda: defaultdict(list))
+    import dk_contest_type as CT
     for r in field_rows:
         L = (r.get("lineup") or "").split()
+        # the reviews' contests only (2026-12-07): the High Five and the small group stay out of the cut, keep and bank reviews
+        if r.get("date") and CT.review_type(r.get("contest"), num(r.get("size")) or 0, date=r["date"]) is None:
+            continue
         if L and "?" not in L:
             by[str(r["draft_group"])][r["contest_id"]].append((int(r["rank"]), L, r.get("contest_type") or ""))
     return by
@@ -2295,7 +2299,8 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     continue
                 ps = [placed(sum(pts.get(str(i)) or 0 for i in L), field) for L in Ls]
                 out.append({"date": sd["date"], "draft_group": sd["draft_group"], "contest_id": cid, "contest": meta.get("name"),
-                            "type": CT.contest_type(meta.get("name"), int(meta.get("size") or n)), "entries": n, "fee": fee, "who": who,
+                            # the reviews' type (2026-12-07): the High Five and the small group "other", outside every review
+                            "type": CT.review_type(meta.get("name"), int(meta.get("size") or n), date=sd["date"]) or "other", "entries": n, "fee": fee, "who": who,
                             "lineups": len(Ls), "dollars": round(sum(pay.get(p, 0) for p in ps), 2), "fees": round(fee * len(Ls), 2),
                             "finish_pct": round(S.mean((p - 1) / max(1, n - 1) for p in ps), 4),
                             "top100": round(sum(1 for p in ps if p <= 100) / len(ps), 4)})
@@ -3897,6 +3902,66 @@ def swaps(a):
     print("%d rows to %s" % (len(rows), SWAP_GRADES))
 
 
+SMALL_SWAP = os.path.join(DK, "small_swap.csv")
+SMALL_SWAP_COLS = ["date", "draft_group", "contest_id", "contest", "field", "standings_loaded", "exports", "swaps", "entries",
+                   "entered_finish", "noswap_finish", "entered_dollars", "noswap_dollars", "fees"]
+
+
+def smallswap(a):
+    """The small group's late swap, measured (the owner via the hub, 2026-12-07; logging and grading only, no swap logic):
+    for each small-group contest (dk_contest_type, from 2026-12-07) in a night's swap log (the sync repo's
+    cbb/<group>/swaplog.json, from a local clone), the field the swaps were drawn against (own / stand; blank in logs
+    before the page logged it), whether the contest's real lineups (standings) were loaded, the exports and accepted swap
+    steps, and on the real standings the entered lineups (the last export's: after if accepted, else before) against no
+    swap (the first export's befores): mean finish percentile (rank - 1) / (n - 1) and dollars (ties split). Rewrites
+    small_swap.csv; aggregates only (no entry IDs, no lineups)."""
+    import dk_contest_type as CT
+    mirror, out = Mirror(a.mirror), []
+    for lp in sorted(glob.glob(os.path.join(a.sync, "cbb", "*", "swaplog.json"))):
+        try:
+            d = json.load(open(lp))
+        except (OSError, ValueError):
+            continue
+        if d.get("kind") != "dk-swap-log" or not d.get("log") or (d.get("day") or "") < CT.CLASSES_FROM:
+            continue
+        log = sorted(d["log"], key=lambda x: x.get("exported") or "")
+        by = defaultdict(list)          # contest -> [(export index, entry)]
+        for k, ex in enumerate(log):
+            for e in ex.get("entries") or []:
+                if e.get("contest"):
+                    by[str(e["contest"])].append((k, e, ex))
+        for cid, es in sorted(by.items()):
+            sp = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
+            rec, sl, _ = slate_for(mirror, cid)
+            c = (contest_info(sl, cid) if sl else None) or next((x for x in (sl or {}).get("contests") or [] if str(x.get("id")) == cid), None)
+            if not c or CT.contest_type(c.get("name"), num(c.get("size")) or 0, date=d["day"]) != "small":
+                continue
+            first, last = min(k for k, _, _ in es), max(k for k, _, _ in es)
+            noswap = [e.get("before") for k, e, _ in es if k == first]
+            entered = [(e.get("after") if e.get("accepted") else e.get("before")) for k, e, _ in es if k == last]
+            row = {"date": d["day"], "draft_group": d.get("slate"), "contest_id": cid, "contest": c.get("name"),
+                   "field": "/".join(sorted({ex.get("field") for _, _, ex in es if ex.get("field")})),
+                   "standings_loaded": int(any(cid in (ex.get("stand") or []) for _, _, ex in es)) if any("stand" in ex for _, _, ex in es) else "",
+                   "exports": len({k for k, _, _ in es}), "swaps": sum(len(e.get("steps") or []) for _, e, _ in es if e.get("accepted")),
+                   "entries": len(entered), "fees": round((num(c.get("entry_fee")) or 0) * len(entered), 2)}
+            if os.path.exists(sp) and rec:
+                entries, players = standings(sp)
+                if entries:
+                    pts, field = night_points(rec, players), sorted((e["points"] for e in entries), reverse=True)
+                    pay, n = pay_table(c.get("payouts")), len(entries)
+                    for lab, Ls in (("entered", entered), ("noswap", noswap)):
+                        sc = [sum(pts.get(str(i)) or 0 for i in L or []) for L in Ls if L]
+                        if sc:
+                            row[lab + "_finish"] = round(S.mean((placed(x, field) - 1) / max(1, n - 1) for x in sc), 4)
+                            row[lab + "_dollars"] = round(sum(split_prize(x, field, pay) for x in sc), 2)
+            out.append(row)
+    with open(SMALL_SWAP, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SMALL_SWAP_COLS, lineterminator="\r\n"); w.writeheader(); w.writerows(out)
+    g = [r for r in out if r.get("entered_finish") is not None and r.get("noswap_finish") is not None]
+    print("small-group late swap: %d contests logged, %d graded%s -> %s" % (len(out), len(g), (": entered minus no swap, finish %+.3f, $%+.2f" % (
+        S.mean(r["entered_finish"] - r["noswap_finish"] for r in g), sum(r["entered_dollars"] - r["noswap_dollars"] for r in g))) if g else "", SMALL_SWAP))
+
+
 FIELD_USERS = os.path.join(DK, "field_users.csv")
 FIELD_USERS_COLS = ["date", "draft_group", "contest_id", "contest", "size", "user", "entries", "lineups",
                     "own_sum", "own_avg", "sub5"]
@@ -3955,11 +4020,11 @@ FIELD_LINEUPS = os.path.join(DK, "field_lineups.csv")
 FIELD_LINEUPS_COLS = ["date", "draft_group", "contest_id", "contest", "contest_type", "size", "user", "rank", "points", "lineup"]
 
 
-def contest_type(c):
+def contest_type(c, date=None):
     """The contest's type, the DK page's profile (scripts/dk_contest_type.py, the one definition): flagship / main /
-    qualifier."""
+    qualifier (to 2026-12-06), flagship / main / small (the slate's date from 2026-12-07)."""
     import dk_contest_type
-    return dk_contest_type.contest_type((c or {}).get("name"), num((c or {}).get("size")) or 0, num((c or {}).get("prizes")) or 0)
+    return dk_contest_type.contest_type((c or {}).get("name"), num((c or {}).get("size")) or 0, num((c or {}).get("prizes")) or 0, date)
 
 
 def lineup_ids(lineup, ids):
@@ -4020,7 +4085,7 @@ def fieldlineups(a):
             seen[r["name"]] += 1
             ids[r["name"]] = r["dk_id"]
         ids = {nm: i for nm, i in ids.items() if seen[nm] == 1}
-        kind = contest_type(c)
+        kind = contest_type(c, rows[0]["date"])
         for e in entries:
             u = re.sub(r"\s*\(\d+/\d+\)$", "", e["name"]).strip()
             if u.lower() == USER:          # the field only: the owner's own entries are graded elsewhere
@@ -4387,6 +4452,7 @@ def main():
     sub.add_parser("ownaudit")
     sw = sub.add_parser("swaps"); sw.add_argument("--log", help="a saved swap log file"); sw.add_argument("--group", help="a draft group: its log from the sync repo")
     sw.add_argument("--sync-repo", default="JonBoyBeats/dk-sync")
+    ss = sub.add_parser("smallswap"); ss.add_argument("--mirror", required=True); ss.add_argument("--sync", default=os.path.join(os.path.dirname(__file__), "..", "..", "dk-sync"))
     ow = sub.add_parser("ownwatch")
     ow.add_argument("--mirror", required=True)
     ms = sub.add_parser("misses")
@@ -4424,7 +4490,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

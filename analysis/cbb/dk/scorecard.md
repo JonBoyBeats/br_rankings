@@ -86,17 +86,17 @@ DK points per minute, players with 10+ actual minutes (MAE; bias = actual − pr
 
 RotoWire (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 12) — DUE NOW.
 
-Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 3 of 10 for the review): settling (3 of 10).
-- Coefficients in force (fitted 2026-12-04 on 7 slates): c0 -32.20; chalk_team +0.451, big +0.000, val_gj +7.112, ou_c +0.195.
-- Chalk MAE, VA vs V0: +1.05 ± 0.40 (3), better on 3 of 3; top-8 miss (real - predicted) V0 +23.5, VA +5.3.
-- Game total term (from 2026-12-03) vs PREVIOUS (VA without it), chalk MAE: -0.03 (1), better on 0 of 1; review at 7.
-Ownership misses, 2026-12-03 (157585; real - ours, primary tag first):
-- Daivion Traylor (WIU) -39.5: Vegas total
-- Adrian Myers (JMU) +13.5: other
-- Jeremiah Jackson (SIU) -11.9: chalk team
-- Trevor Manhertz (IU) +11.4: price point
-- Josh Dalton (ELON) -10.9: other
-- Primary tags over 24 graded slates: late out / replacement 17, chalk team 40, Vegas total 23, value concentration 9, price point 3, other 28 (recency off: no mirror history).
+Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 7 of 10 for the review): settling (7 of 10).
+- Coefficients in force (fitted 2026-12-07 on 11 slates): c0 -34.63; chalk_team +0.281, big +0.000, val_gj +7.729, ou_c +0.118.
+- Chalk MAE, VA vs V0: +1.30 ± 0.62 (7), better on 6 of 7; top-8 miss (real - predicted) V0 +11.3, VA -12.0.
+- Game total term (from 2026-12-03) vs PREVIOUS (VA without it), chalk MAE: +0.03 ± 0.08 (5), better on 3 of 5; review at 7.
+Ownership misses, 2026-12-06 (157593; real - ours, primary tag first):
+- Nojus Indrusaitis (CAL) -23.2: value concentration
+- Maximo Adams (UNC) +16.7: Vegas total
+- Tyler Tanner (VAND) +11.4: chalk team, price point
+- Justin Pippen (OSU) +11.2: other
+- Paul McNeil Jr. (NCST) -10.1: Vegas total
+- Primary tags over 28 graded slates: late out / replacement 21, chalk team 45, Vegas total 29, value concentration 10, price point 3, other 32 (recency off: no mirror history).
 Mixture valuation (shadow, prereg 4d48bb61), 4 source slates, latest 2026-12-02_157583: pre-decision (4 of 10 source slates). Mix − live, paired by slate: quintile ρ +0.200 ± 0.178 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.558 ± 0.557 (3 up, 1 down); over-trust gap +9.99 ± 5.56 (3 up, 1 down); fill real net $ +127.6 ± 129.0 (3 up, 1 down); finish pct +0.069 ± 0.062 (2 up, 2 down).
 - Weighted (ours 0.30 / GJ 0.50 / RW 0.20, prereg 2d133964) − live: pre-decision (4 of 10 source slates) quintile ρ +0.300 ± 0.274 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.552 ± 0.448 (3 up, 1 down); over-trust gap +13.03 ± 3.81 (4 up, 0 down); fill real net $ +47.2 ± 27.8 (3 up, 1 down); finish pct +0.114 ± 0.053 (4 up, 0 down).
 - Weighted − equal (read, not gated): quintile ρ +0.100 ± 0.100 (1 up, 0 down) [NOISE]; Q5 − Q1 realised ROI -0.006 ± 0.196 (3 up, 1 down); over-trust gap +3.05 ± 3.21 (3 up, 1 down); fill real net $ -80.4 ± 107.7 (3 up, 1 down); finish pct +0.045 ± 0.035 (3 up, 1 down).
@@ -242,6 +242,20 @@ Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each gra
 - PREVIOUS closer on dup on 2 of 3
 
 
+## Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL)
+
+The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, t3_shadow_eval.csv). Review at 10 slates (now 0): revert to gamma 1 if PREVIOUS is closer on KS on 7 or more.
+
+- Slates: 0 of 10 (no graded Pull Up Jumper slate from 2026-12-08 yet)
+
+
+## Gamma dial (tracking only; the hub 2026-12-07)
+
+The best-fit gamma of the P+D field's ownership target (field file's ownership ^ gamma, T3's grid 0.60–1.80, scored as T3 scored: lowest |top-5 error| within 0.1, then top-10 MAE), per graded night and running over all graded nights (battle-royale-research scripts/dk_gamma_dial.py, gamma_dial.csv). Nothing live moves on it: at the T3 review (10 Pull Up Jumper slates) gamma is refitted once per class on top-5 and top-10 MAE together and taken to the hub.
+
+- No nights yet (run dk_gamma_dial.py)
+
+
 ## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)
 
 Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.
@@ -329,9 +343,11 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 ## Contest selection vs the rules (operator, 2026-12-02)
 
 - Flagships: 22 nights; REVIEW at 30 flagship nights (now 22). Realized ROI -75% on $1225 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.56 (91 entries) vs mains 0.44 (1278).
-- Qualifiers / satellites: PAUSED from 2026-12-01; 0 entered since ($0.00). Small field (any other contest under 100 entries): PAUSED from 2026-12-01; 1 entered since ($15.00).
+- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 0 contests of 30 for the review (when a small-field gamma can be fitted too), 0 nights, $0.00 fees, $0.00 won (net +0.00); finish pct – (primary; 0 graded entries, field 0.50); top-10% – vs the field's –. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).
 
-The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered, other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).
+- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): none logged yet.
+
+The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).
 
 | Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -35,8 +35,9 @@ for g in ("by_type", "by_fee", "by_week"):
     check("money %s GROUP labels" % g, all("label" in x and "net" in x for x in doc["money"][g]))
 check("by_week labelled by Monday", all(__import__("datetime").date.fromisoformat(x["label"]).weekday() == 0 for x in doc["money"]["by_week"]))
 check("by_type labelled by class", {x["label"] for x in doc["money"]["by_type"]} <= {"Mains", "Flagship", "Qualifiers / satellites", "Small field"})
-for lab in ("Qualifiers / satellites", "Small field"):
-    check("by_type %s noted PAUSED" % lab, all("PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"] if x["label"] == lab))
+check("by_type Qualifiers / satellites noted PAUSED", all("PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"] if x["label"] == "Qualifiers / satellites"))
+check("by_type Small field noted CAPPED from 2026-12-07 (the small group; PAUSED until then)",
+      all((x.get("note") or "").startswith("CAPPED from 2026-12-07") for x in doc["money"]["by_type"] if x["label"] == "Small field"))
 check("klass: a qualifier / satellite by name, any other under-100 contest a small field",
       R.klass({"type": "qualifier", "contest": "CBB $30 King of the Bracket Qualifier Satellite"}) == "qualifier"
       and R.klass({"type": "qualifier", "contest": "CBB $200 Big Five"}) == "small" and R.klass({"type": "main", "contest": "CBB $1K And-One"}) == "main")
@@ -94,8 +95,9 @@ for k in ("pair_rerun", "value_own", "triangulation", "qualifier"):
 cids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["tests"]]
 for k in ("blend", "own-va"):
     check("review carded once, not in the tracker: " + k, cids.count(k) == 1 and k.replace("-", "_") not in ids, (cids, ids))
-q = [a for a in doc["tracker"]["arms"] + doc["decisions"] if a["id"] == "qualifier_pause"]
-check("the qualifier pause stays PARKED / PAUSED", q and q[0]["status"] == "PARKED" and "PAUSED" in (q[0].get("chip") or ""))
+q = [a for a in doc["tracker"]["arms"] + doc["decisions"] if a["id"] == "small_group"]
+check("the small group (2026-12-07) is a counted review at 30 small contests, not PAUSED; the qualifier pause gone",
+      len(q) == 1 and q[0]["of"] == 30 and "PAUSED" not in (q[0].get("chip") or "") and "qualifier_pause" not in ids, q)
 check("DUE items are AWAITING OPERATOR", all(a["status"] == "AWAITING OPERATOR" for a in doc["decisions"]))
 
 # 3. privacy
@@ -152,22 +154,56 @@ f = sel["flagship"]
 check("selection: flagship nights, realized ROI and the study's luck-removed ROI",
       f["nights"] == 3 and f["fees"] == 280 and f["roi"] == round((50 - 280) / 280, 4) and f["luck_removed"]["roi"] == 21.0, f)
 check("selection: finish pct flagship vs mains", f["flagship"] == {"finish_pct": 0.5, "entries": 3} and f["mains"] == {"finish_pct": 0.45, "entries": 2}, f)
-check("selection: the qualifier pause counts contests since 2026-12-01", sel["qualifier"] == {"paused_from": "2026-12-01", "contests_since": 1, "fees_since": 10.0,
-      "small_since": 0, "small_fees_since": 0})
+check("selection: the qualifier pause counts contests from 2026-12-01 until 2026-12-07", sel["qualifier"] == {"paused_from": "2026-12-01", "paused_to": "2026-12-07",
+      "contests_since": 1, "fees_since": 10.0, "small_since": 0, "small_fees_since": 0})
+# the small group (the owner via the hub, 2026-12-07): capped, not paused; a night over the cap is flagged, small play itself is not
+sg = [dict(row("2026-12-07", "small", 5, 45, 3, "21"), contest="CBB $200 Big Five"), dict(row("2026-12-07", "small", 3, 26, 2, "22"), contest="CBB Full Court Press"),
+      dict(row("2026-12-07", "main", 5, 118, 1, "23"), contest="CBB $500 High Five [Single Entry]"), dict(row("2026-12-07", "flagship", 15, 313, 10, "24"), contest="CBB Pull Up Jumper")]
+s0 = R.selection(sg, {"21": [0.2, 0.4, 0.6], "22": [0.1, 0.3]}, cs)
+check("selection: small play within the cap is not flagged (Big Five 3, Full Court Press 2 is past its 1)",
+      s0["nights"][0]["flags"] == ["full court press past the cap (2 entries of 1)"], s0["nights"][0])
+check("selection: the High Five from 2026-12-07 counts as a main, not a flagship", s0["nights"][0]["flagship_entries"] == 10 and s0["nights"][0]["fees_by_type"]["main"] == 5.0)
+check("selection: the small group graded apart (finish pct primary, fees, review at 30)",
+      s0["small"]["contests"] == 2 and s0["small"]["fees"] == 21.0 and s0["small"]["finish_pct"] == 0.32 and s0["small"]["review_at"] == 30 and s0["small"]["since"] == "2026-12-07", s0["small"])
+check("the cap: 1 qualifier, 1 Full Court Press, 3 Big Five, 1 High Five, $73", R.SMALL_CAP == {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1}})
+ok_n = [dict(row("2026-12-08", "small", 20, 45, 3, "31"), contest="CBB $200 Big Five"), dict(row("2026-12-08", "small", 5, 26, 1, "32"), contest="CBB Full Court Press"),
+        dict(row("2026-12-08", "small", 3, 35, 1, "33"), contest="CBB KotB Qualifier"), dict(row("2026-12-08", "main", 5, 118, 1, "34"), contest="CBB $500 High Five")]
+check("selection: exactly the cap ($73, every count at its limit) is not flagged", R.selection(ok_n, {}, cs)["nights"][0]["flags"] == ["no flagship (don't quit)"])
+over = ok_n + [dict(row("2026-12-08", "small", 1, 40, 1, "35"), contest="CBB $5 Double Up"), dict(row("2026-12-08", "main", 5, 118, 1, "36"), contest="CBB $500 High Five")]
+check("selection: past a count, a small contest outside the list and over $73 each flagged",
+      R.selection(over, {}, cs)["nights"][0]["flags"] == ["high five past the cap (2 entries of 1)", "small contest outside the cap list (1 entries)",
+                                                         "small group and High Five over the cap ($79.00 of $73.00)", "no flagship (don't quit)"],
+      R.selection(over, {}, cs)["nights"][0]["flags"])
+import dk_contest_type as CT  # noqa: E402
+check("classes: before 2026-12-07 the old types; from it the High Five main, the small group small",
+      CT.contest_type("CBB High Five", 118, date="2026-12-06") == "flagship" and CT.contest_type("CBB High Five", 118, date="2026-12-07") == "main"
+      and CT.contest_type("CBB Big Five", 45, date="2026-12-07") == "small" and CT.contest_type("CBB KotB Qualifier", 35, date="2026-12-07") == "small"
+      and CT.contest_type("CBB Full Court Press", 26, date="2026-12-07") == "small" and CT.contest_type("CBB Late Add", 300, date="2026-12-07") == "flagship"
+      and CT.contest_type("CBB Big Five", 45) == "qualifier")
+check("review_type: the old types before 2026-12-07; from it the High Five and the small group out of every review, the old main set and the Pull Up Jumper in",
+      [CT.review_type(n, z, date=d) for n, z, d in (("CBB High Five", 118, "2026-12-05"), ("CBB Big Five", 45, "2026-12-05"), ("CBB High Five", 118, "2026-12-07"),
+                                                   ("CBB Big Five", 118, "2026-12-07"), ("CBB $5 Double Up", 46, "2026-12-07"), ("CBB And-One", 1189, "2026-12-07"),
+                                                   ("CBB Quarter Jukebox", 900, "2026-12-07"), ("CBB Dime Time", 600, "2026-12-07"), ("CBB Pull Up Jumper", 313, "2026-12-07"))]
+      == ["flagship", "qualifier", None, None, None, "main", "main", "main", "flagship"])
+ft = E.field_tops([{"date": "2026-12-07", "draft_group": "9", "contest_id": c, "contest": n, "size": z, "rank": "1", "lineup": "1 2 3 4 5 6 7 8", "contest_type": ""}
+                   for c, n, z in (("a", "CBB And-One", 1189), ("b", "CBB $500 High Five", 237), ("c", "CBB Pull Up Jumper", 313), ("d", "CBB Big Five", 45))]
+                  + [{"date": "2026-12-06", "draft_group": "8", "contest_id": "e", "contest": "CBB $500 High Five", "size": 237, "rank": "1", "lineup": "1 2 3 4 5 6 7 8", "contest_type": ""}])
+check("field_tops (the cut, keep and bank reviews): the High Five and the small group out from 2026-12-07, earlier nights as they were",
+      sorted(ft["9"]) == ["a", "c"] and sorted(ft["8"]) == ["e"], {k: sorted(v) for k, v in ft.items()})
 sm = R.selection([row("2026-12-03", "flagship", 20, 300, 3, "11"), dict(row("2026-12-03", "qualifier", 5, 47, 3, "12"), contest="CBB $200 Big Five")], {}, cs)
 check("selection: a small field reads 'small field entered (paused)'", sm["nights"][0]["flags"] == ["small field entered (paused)"], sm["nights"][0]["flags"])
 md = R.selection_lines(sel)
 check("selection md: heading, REVIEW count, a row per night", md[0].startswith("## Contest selection vs the rules") and "REVIEW at 30 flagship nights (now 3)" in md[2]
       and sum(1 for x in md if x.startswith("| 2026-12-")) == 4)
 dec = {d["key"]: d for d in R.decisions("", None, sel)}
-check("selection decisions: flagship REVIEW settling 3 of 30, the qualifier pause PAUSED",
+check("selection decisions: flagship REVIEW settling 3 of 30, the small group 0 of 30 (none from 2026-12-07)",
       dec["flagship_review"]["n"] == 3 and dec["flagship_review"]["of"] == 30 and dec["flagship_review"]["chip"] == "SETTLING"
-      and dec["qualifier_pause"]["chip"] == "PAUSED")
+      and dec["small_group"]["n"] == 0 and dec["small_group"]["of"] == 30 and "qualifier_pause" not in dec)
 live = doc["money"].get("selection") or {}
 check("results.json money.selection: nights, flagship, qualifier", live.get("nights") and "flagship" in live and "qualifier" in live)
 _cids = [c["id"] for s_ in doc["cards"]["sections"] for c in s_["tests"]]
-check("results.json lists the flagship REVIEW (its card until due) and the qualifier pause",
-      ids.count("flagship_review") + _cids.count("sel-flagship") >= 1 and ids.count("flagship_review") <= 1 and ids.count("qualifier_pause") == 1, (ids, _cids))
+check("results.json lists the flagship REVIEW (its card until due) and the small group once",
+      ids.count("flagship_review") + _cids.count("sel-flagship") >= 1 and ids.count("flagship_review") <= 1 and ids.count("small_group") == 1, (ids, _cids))
 check("scorecard.md carries the contest-selection section", "## Contest selection vs the rules" in md_all if (md_all := open(os.path.join(E.DK, "scorecard.md")).read()) else False)
 
 print("%d passed, %d failed" % (ok, bad))

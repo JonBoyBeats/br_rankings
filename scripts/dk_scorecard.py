@@ -341,6 +341,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + pd_field_lines()
     out += [""] + f6_shadow_lines()
     out += [""] + t3_shadow_lines()
+    out += [""] + gamma_dial_lines()
     out += [""] + f8_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
@@ -722,7 +723,7 @@ def core_shadow_lines(rows=None, evals=None):
     # main nights played with no saved build (can't be graded): from eval.csv, after the pre-registration window
     builds = {os.path.basename(f)[8:-5] for f in glob.glob(os.path.join(E.BUILDS, "dk_bank_*.json"))}
     miss = sorted({"%s_%s" % (r["date"], r["draft_group"]) for r in evals if r.get("who") == "mine" and r["date"] > PREREG_END
-                   and CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0))) == "main"
+                   and CT.review_type(r.get("contest"), int(float(r.get("entries") or 0)), date=r["date"]) == "main"
                    and "%s_%s" % (r["date"], r["draft_group"]) not in builds})
     if miss:
         out += ["Main nights with no saved build (can't be graded): " + ", ".join("%s — no saved build, press Save build" % m for m in miss) + ".", ""]
@@ -769,7 +770,7 @@ def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
     for r in evals:
         if r.get("who") not in ("mine", "fill_prev", "page_pick") or r["date"] < P1_FROM or num(r.get("fees")) is None:
             continue
-        t = CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0)))
+        t = CT.review_type(r.get("contest"), int(float(r.get("entries") or 0)), date=r["date"])     # the High Five and small group out (2026-12-07)
         if t not in ("flagship", "main", "qualifier"):
             continue
         k = "%s_%s" % (r["date"], r["draft_group"])
@@ -1334,6 +1335,51 @@ def t3_shadow_lines(rows=None, missing=None):
     return out + [""]
 
 
+# The gamma dial (the hub, 2026-12-07 item 2; tracking only): battle-royale-research scripts/dk_gamma_dial.py writes, per graded
+# night and class, the signed top-5 error and top-10 MAE of the P+D field toward the field file's ownership ^ gamma on T3's grid.
+GAMMA_DIAL = os.path.join(E.DK, "gamma_dial.csv")
+GAMMA_LIVE = {"main": 1.00, "flagship": 1.25}
+
+
+def gamma_best(grid):
+    """T3's fit rule on {gamma: (|top-5 error|, top-10 MAE)}: the lowest top-5 error within 0.1, then the lowest top-10 MAE, then
+    nearest 1."""
+    lo = min(v[0] for v in grid.values())
+    return min((g for g in grid if grid[g][0] <= lo + 0.1), key=lambda g: (grid[g][1], abs(g - 1.0), g))
+
+
+def gamma_dial_lines(rows=None):
+    rows = (E.read(GAMMA_DIAL) if os.path.exists(GAMMA_DIAL) else []) if rows is None else rows
+    by, skip = defaultdict(lambda: defaultdict(dict)), []
+    for r in rows:
+        if r.get("note"):
+            skip.append(r)
+        else:
+            by[r["cls"]][(r["date"], r["draft_group"])][float(r["gamma"])] = (float(r["top5"]), float(r["top10"]))
+    out = ["## Gamma dial (tracking only; the hub 2026-12-07)", "",
+           "The best-fit gamma of the P+D field's ownership target (field file's ownership ^ gamma, T3's grid 0.60–1.80, scored as T3 "
+           "scored: lowest |top-5 error| within 0.1, then top-10 MAE), per graded night and running over all graded nights "
+           "(battle-royale-research scripts/dk_gamma_dial.py, gamma_dial.csv). Nothing live moves on it: at the T3 review (10 Pull "
+           "Up Jumper slates) gamma is refitted once per class on top-5 and top-10 MAE together and taken to the hub.", ""]
+    if not by and not skip:
+        return out + ["- No nights yet (run dk_gamma_dial.py)", ""]
+    for cls in ("main", "flagship"):
+        ns = by.get(cls) or {}
+        if not ns:
+            continue
+        ks = sorted(ns)
+        run = {g: (S.mean(abs(ns[k][g][0]) for k in ks), S.mean(ns[k][g][1] for k in ks)) for g in ns[ks[-1]] if all(g in ns[k] for k in ks)}
+        rb = gamma_best(run)
+        last = ks[-1]
+        nb = gamma_best({g: (abs(v[0]), v[1]) for g, v in ns[last].items()})
+        out.append("- %s (live gamma %.2f): last night %s %s best %.2f (top-5 %+.1f, top-10 MAE %.2f); running best %.2f over %d nights "
+                   "(|top-5| %.2f, top-10 MAE %.2f; at live gamma %.2f / %.2f)" % (
+                       cls.capitalize(), GAMMA_LIVE[cls], last[0], last[1], nb, ns[last][nb][0], ns[last][nb][1], rb, len(ks),
+                       run[rb][0], run[rb][1], run[GAMMA_LIVE[cls]][0], run[GAMMA_LIVE[cls]][1]))
+    out += ["- No fit for %s %s %s: %s" % (r["date"], r["draft_group"], r["cls"], r["note"]) for r in skip[-5:]]
+    return out + [""]
+
+
 # Teammate zero-sum (F8, 2026-12-04; battle-royale-research f8_teammate_zs_2026-12-04.md): the sim's TEAM_ZS (lambda 0.12)
 # against PREVIOUS (teamZS off). Each build's cut and fill replayed both ways on the bank as cut, same seeds
 # (dk_fill_shadow.js fill_shadow_zs / fill_shadow_nozs); per night, live minus PREVIOUS in dollars over its graded contests.
@@ -1362,7 +1408,7 @@ def f8_shadow_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=N
             red.append("- **RED** teammate zero-sum shadow (fill_shadow_nozs) missing for %s (standings in for %d contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
     by = defaultdict(lambda: defaultdict(dict))
     for r in rows:
-        if r["date"] >= F8_FROM and r.get("who") in ("fill_shadow_zs", "fill_shadow_nozs"):
+        if r["date"] >= F8_FROM and r.get("who") in ("fill_shadow_zs", "fill_shadow_nozs") and r.get("type") != "other":     # the High Five and small group out (2026-12-07)
             by["%s_%s" % (r["date"], r["draft_group"])][r["contest_id"]][r["who"]] = r
     d, nights = [], []
     for k, cs in sorted(by.items()):

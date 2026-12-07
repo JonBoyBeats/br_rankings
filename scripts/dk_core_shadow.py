@@ -160,7 +160,7 @@ def run(mirror, sims=500, log=LOG):
             continue
         cs = {str(c["id"]): c for c in slate.get("contests") or []}
         mains = [cid for cid, ks in (B.get("portfolios") or {}).items() if ks and cid in cs
-                 and CT.contest_type(cs[cid].get("name"), num(cs[cid].get("size")) or 0) == "main"
+                 and CT.review_type(cs[cid].get("name"), num(cs[cid].get("size")) or 0, date=day) == "main"     # the old main set (2026-12-07)
                  and (day, g, cid) not in done and os.path.exists(os.path.join(E.STANDINGS, "contest-standings-%s.csv" % cid))]
         if not mains:
             continue

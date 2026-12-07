@@ -48,11 +48,11 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 ### Open tests
 
 - **Ownership: Gajewski value + game total (VA + T)** · ADOPTED · since 2026-12-01 (VA); 2026-12-03 (game-total term)
-  - Backtested strong on 6 nights; first 3 forward nights all ahead.
-  - Nights: ▲▲▲
-  - Forward: gain +1.046 ± 0.397 over 3 nights (PROVEN).
+  - Backtested strong on 6 nights; ahead on 6 of the first 7 forward nights.
+  - Nights: ▲▲▲▼▲▲▲
+  - Forward: gain +1.305 ± 0.619 over 7 nights (PROVEN).
   - Backtest: n 6: VA vs V0 chalk MAE +1.09 ± 0.13 (6 of 6); the game-total term on VA +0.173 ± 0.068 (5 of 6, PROVEN), off-10+ +0.031 ± 0.010 (6 of 6), top-8 not worse. (versions.csv own-2026-12-03-va-total; battle-royale-research own_ship 43d97cb0)
-  - Forward: 3 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
+  - Forward: 7 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
 ### Scoreboards
 
 - **Chalk miss**
@@ -76,8 +76,8 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Chalk-band MAE per contest, by type and era.
 - **Nightly top-5 ownership misses**
   - A standing table, no nightly mark.
-  - 2026-12-03 (slate 157585): the five biggest misses, real − projected ownership.
-  - Causes over 24 slates: chalk team 40, other 28, Vegas total 23, late out / replacement 17, value concentration 9, price point 3.
+  - 2026-12-06 (slate 157593): the five biggest misses, real − projected ownership.
+  - Causes over 28 slates: chalk team 45, other 32, Vegas total 29, late out / replacement 21, value concentration 10, price point 3.
 
 ## Field simulation
 

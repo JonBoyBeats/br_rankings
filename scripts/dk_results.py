@@ -34,6 +34,17 @@ RESULTS = os.path.join(E.DK, "results.json")
 TRACKER = os.path.join(E.DK, "tracker.md")
 CARDED = {"blend", "own_va"}     # decisions now drawn as cards (dk_cards.py); the tracker no longer repeats them
 PAUSED_TYPES = {"qualifier": "2026-12-01", "small": "2026-12-01"}      # the operator's hard pause on small-field contests
+# The small group (the owner via the hub, 2026-12-07): qualifiers / satellites, the Big Five, the Full Court Press and
+# anything under 100, back from PAUSED as a CAPPED data-gathering bet from SMALL_FROM (dk_contest_type.CLASSES_FROM; the
+# pause ends the day before). SMALL_CAP: the owner's nightly cap (the hub, 2026-12-07 17:47Z), the one setting: each night
+# at most 1 qualifier / satellite entry, 1 Full Court Press, 3 Big Five and 1 High Five entries, $73 of fees across the
+# four (the High Five is graded with the mains but counted here). Any other small contest has no allowance, so it is over.
+# The selection check flags a night over the fees or past any count; small play itself is not flagged. Graded apart from
+# the mains and the Pull Up Jumper: finish percentile (primary), top-10% and dollars; reviewed at SMALL_REVIEW_AT small
+# contests (qualifiers, Full Court Press, Big Five; by contest), when a small-field gamma can be fitted too.
+SMALL_FROM = CT.CLASSES_FROM
+SMALL_CAP = {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1}}
+SMALL_REVIEW_AT = 30
 KLASSES = ["main", "flagship", "qualifier", "small"]
 
 
@@ -116,7 +127,7 @@ def my_rows(evals):
             continue
         n, fee = int(S.num(r.get("entries")) or 0), S.num(r.get("fee")) or 0
         out.append({"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "contest_id": r["contest_id"],
-                    "contest": r["contest"], "type": CT.contest_type(r["contest"], n), "fee": fee, "size": n,
+                    "contest": r["contest"], "type": CT.contest_type(r["contest"], n, date=r["date"]), "fee": fee, "size": n,
                     "lineups": int(S.num(r.get("lineups")) or 0), "fees": S.num(r["fees"]), "won": S.num(r.get("dollars_back")) or 0.0,
                     "field_cash": S.num(r.get("field_cash"))})
     return sorted(out, key=lambda r: (r["date"], r["slate"], r["contest_id"]))
@@ -145,7 +156,8 @@ def money(mine, hand):
         ks = order or sorted(g)
         return [dict(roll(g[k]), key=k, **(extra(k) if extra else {})) for k in ks if k in g]
     by_type = group(klass, KLASSES,
-                    lambda k: {"paused": k in PAUSED_TYPES, "paused_from": PAUSED_TYPES.get(k)})
+                    lambda k: {"paused": k == "qualifier", "paused_from": PAUSED_TYPES.get(k)} if k != "small" else
+                    {"capped": True, "capped_from": SMALL_FROM, "paused_from": PAUSED_TYPES[k]})
     by_fee = group(lambda r: fee_band(r["fee"]), ["$0.25 or less", "$0.26-$1", "$1.01-$5", "$5.01-$20", "over $20"])
     by_entries = group(lambda r: entries_band(r["lineups"]), ["1 entry", "2-19 entries", "20+ entries"])
     by_week = group(lambda r: "%d-W%02d" % dt.date.fromisoformat(r["date"]).isocalendar()[:2])
@@ -248,11 +260,14 @@ def selection(mine, pcts, cs=None):
         fl = sum(r["lineups"] for r in rs if r["type"] == "flagship")
         puj = sum(r["lineups"] for r in rs if r["type"] == "flagship" and PUJ.search(r.get("contest") or ""))
         flags = []
-        if d >= RULES_FROM:
+        if RULES_FROM <= d < SMALL_FROM:      # the pause, 2026-12-01 to 2026-12-06
             if ft["qualifier"]:
                 flags.append("qualifier entered (paused)")
             if ft["small"]:
                 flags.append("small field entered (paused)")
+        if d >= SMALL_FROM and SMALL_CAP:      # capped from 2026-12-07
+            flags += cap_flags(rs)
+        if d >= RULES_FROM:
             if fl - puj > FLAGSHIP_MAX:
                 flags.append("flagship sized up (%d entries)" % (fl - puj))
             if puj > PUJ_MAX:
@@ -274,17 +289,92 @@ def selection(mine, pcts, cs=None):
     flagship = dict(roll(fls), nights=len({r["slate"] for r in fls}), review_at=FLAGSHIP_REVIEW_AT, target=FLAGSHIP_TARGET,
                     luck_removed={"roi": c.get("lr_roi"), "lr80": c.get("lr80"), "nights": c.get("nights"), "as_of": "5d1d430"},
                     flagship=fp(fls), mains=fp(mns), slates=per)
-    qs = [r for r in mine if klass(r) == "qualifier" and r["date"] >= PAUSED_TYPES["qualifier"]]
-    sm = [r for r in mine if klass(r) == "small" and r["date"] >= PAUSED_TYPES["small"]]
-    qual = {"paused_from": PAUSED_TYPES["qualifier"], "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs)),
+    qs = [r for r in mine if klass(r) == "qualifier" and PAUSED_TYPES["qualifier"] <= r["date"] < SMALL_FROM]
+    sm = [r for r in mine if klass(r) == "small" and PAUSED_TYPES["small"] <= r["date"] < SMALL_FROM]
+    qual = {"paused_from": PAUSED_TYPES["qualifier"], "paused_to": SMALL_FROM, "contests_since": len(qs), "fees_since": r2(sum(r["fees"] for r in qs)),
             "small_since": len(sm), "small_fees_since": r2(sum(r["fees"] for r in sm))}
-    return {"rules_from": RULES_FROM, "nights": nights, "flagship": flagship, "qualifier": qual}
+    return {"rules_from": RULES_FROM, "nights": nights, "flagship": flagship, "qualifier": qual, "small": small_group(mine, pcts)}
+
+
+def cap_kind(r):
+    """The cap's bucket for a contest of ours from SMALL_FROM: qualifier / full court press / big five / high five, "other"
+    for any other small contest, None outside the cap (mains, flagships)."""
+    nm = (r.get("contest") or "").lower()
+    if CT.HIGH_FIVE.search(nm):
+        return "high five"
+    if klass(r) != "small":
+        return None
+    for k in ("full court press", "big five"):
+        if k in nm:
+            return k
+    return "qualifier" if re.search(r"qualifier|satellite", nm) else "other"
+
+
+def cap_flags(rs):
+    """A night's flags against SMALL_CAP: past any count, any other small contest, or the fees across them over the cap."""
+    n, fees, out = defaultdict(int), 0.0, []
+    for r in rs:
+        k = cap_kind(r)
+        if k:
+            n[k] += r["lineups"]
+            fees += r["fees"]
+    for k, lim in SMALL_CAP["entries"].items():
+        if n[k] > lim:
+            out.append("%s past the cap (%d entries of %d)" % (k, n[k], lim))
+    if n["other"]:
+        out.append("small contest outside the cap list (%d entries)" % n["other"])
+    if fees > SMALL_CAP["fees"] + 1e-9:
+        out.append("small group and High Five over the cap ($%.2f of $%.2f)" % (fees, SMALL_CAP["fees"]))
+    return out
+
+
+def small_group(mine, pcts):
+    """The small group from SMALL_FROM (the capped bet), graded apart: finish percentile (primary; lower = better, the
+    field's 0.50), the top-10% rate against the field's, and dollars; the review count toward SMALL_REVIEW_AT contests."""
+    rs = [r for r in mine if klass(r) == "small" and r["date"] >= SMALL_FROM]
+    files, top10, exp10, n_e = standings_files(), 0, 0.0, 0
+    for r in rs:
+        p = files.get(str(r["contest_id"]))
+        if not p:
+            continue
+        entries, _ = E.standings(p)
+        n = len(entries)
+        ours = [e for e in entries if e["name"].lower().startswith(E.USER)]
+        if not n or not ours:
+            continue
+        t10 = math.ceil(0.1 * n)
+        top10 += sum(e["rank"] <= t10 for e in ours)
+        exp10 += len(ours) * t10 / n
+        n_e += len(ours)
+    xs = [u for r in rs for u in pcts.get(str(r["contest_id"]), [])]
+    return dict(roll(rs), since=SMALL_FROM, cap=SMALL_CAP, review_at=SMALL_REVIEW_AT, nights=len({r["date"] for r in rs}),
+                finish_pct=r2(St.mean(xs), 3) if xs else None, graded_entries=n_e,
+                top10=r2(top10 / n_e, 4) if n_e else None, exp_top10=r2(exp10 / n_e, 4) if n_e else None)
+
+
+def cap_text():
+    c = SMALL_CAP
+    return ("%s; $%.0f of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over)" % (
+        ", ".join("%d %s" % (v, k) for k, v in c["entries"].items()), c["fees"])) if c else "not set"
+
+
+def small_swap_line(rows=None):
+    """The small group's late swap (2026-12-07, logging only; dk_eval.py smallswap, small_swap.csv)."""
+    rows = (E.read(E.SMALL_SWAP) if os.path.exists(E.SMALL_SWAP) else []) if rows is None else rows
+    g = [r for r in rows if r.get("entered_finish") not in (None, "") and r.get("noswap_finish") not in (None, "")]
+    if not rows:
+        return "- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): none logged yet."
+    d = [float(r["entered_finish"]) - float(r["noswap_finish"]) for r in g]
+    return ("- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): %d contests logged (%d with standings loaded, %d swap steps "
+            "accepted), %d graded: entered minus no swap, finish pct %s, $%s." % (
+                len(rows), sum(1 for r in rows if str(r.get("standings_loaded")) == "1"), sum(int(r.get("swaps") or 0) for r in rows), len(g),
+                "%+.3f" % St.mean(d) if d else "–", "%+.2f" % sum(float(r["entered_dollars"]) - float(r["noswap_dollars"]) for r in g) if g else "–"))
 
 
 def selection_lines(sel):
     if not sel or not sel["nights"]:
         return []
-    f, q = sel["flagship"], sel["qualifier"]
+    f, q, sm = sel["flagship"], sel["qualifier"], sel["small"]
     lr = f["luck_removed"]
     pc = lambda x: "–" if x is None else "%+.0f%%" % (100 * x)
     out = ["## Contest selection vs the rules (operator, 2026-12-02)", "",
@@ -296,15 +386,22 @@ def selection_lines(sel):
                "–" if not lr["lr80"] else "%+.0f to %+.0f" % tuple(lr["lr80"]), lr["nights"] if lr["nights"] is not None else "–",
                "–" if f["flagship"]["finish_pct"] is None else "%.2f" % f["flagship"]["finish_pct"], f["flagship"]["entries"],
                "–" if f["mains"]["finish_pct"] is None else "%.2f" % f["mains"]["finish_pct"], f["mains"]["entries"]),
-           "- Qualifiers / satellites: PAUSED from %s; %d entered since ($%.2f). Small field (any other contest under 100 entries): PAUSED from %s; "
-           "%d entered since ($%.2f)." % (q["paused_from"], q["contests_since"], q["fees_since"] or 0, PAUSED_TYPES["small"],
-                                          q.get("small_since", 0), q.get("small_fees_since") or 0), "",
-           "The rules (br_rankings 5d1d430): 1 qualifiers stay paused; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
+           "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet "
+           "from %s (the owner via the hub, 2026-12-07; paused from %s until %s: %d qualifiers and %d other small entered, $%.2f). Since %s: %d contests "
+           "of %d for the review (when a small-field gamma can be fitted too), %d nights, $%.2f fees, $%.2f won (net %s); finish pct %s "
+           "(primary; %d graded entries, field 0.50); top-10%% %s vs the field's %s. Nightly cap: %s." % (
+               sm["since"], q["paused_from"], SMALL_FROM, q["contests_since"], q.get("small_since", 0), (q["fees_since"] or 0) + (q.get("small_fees_since") or 0),
+               sm["since"], sm["contests"], sm["review_at"], sm["nights"], sm["fees"] or 0, sm["won"] or 0, "–" if sm["net"] is None else "%+.2f" % sm["net"],
+               "–" if sm["finish_pct"] is None else "%.2f" % sm["finish_pct"], sm["graded_entries"],
+               "–" if sm["top10"] is None else "%.0f%%" % (100 * sm["top10"]), "–" if sm["exp_top10"] is None else "%.0f%%" % (100 * sm["exp_top10"]),
+               cap_text()), "",
+           small_swap_line(), "",
+           "The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
            "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit), Pull Up Jumper about %d "
            "(operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field "
            "versions (its top-1%% share of the pool steepens with size; our mains top-1%% rate is about 2.3x the field's, DIRECTIONAL; "
            "operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from %s are checked; a flag is a qualifier "
-           "or small-field contest entered, other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
+           "or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five entries, any other small contest, or over $73 across them), other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
            "the night's fees; flagship entries include Pull Up Jumper's (in brackets)." % (
                FLAGSHIP_TARGET, PUJ_TARGET, sel["rules_from"], FLAGSHIP_MAX, PUJ_MAX), "",
            "| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
@@ -432,10 +529,11 @@ def decisions(md_all, srcdoc, sel=None):
             f["nights"], f["review_at"], "flagship nights (season)",
             stop_rule="REVIEW at %d flagship nights: size up, hold or quit on luck-removed ROI and finish pct vs mains "
                       "(contest-selection rules, 5d1d430)" % f["review_at"])
-        q = sel["qualifier"]
-        add("qualifier_pause", "Qualifiers (contest-selection rule 1)", q["contests_since"], None,
-            "qualifier contests entered since %s" % q["paused_from"],
-            status="PAUSED (operator, 2026-12-02): qualifiers stay paused")
+        sm = sel["small"]
+        add("small_group", "Small group (qualifiers / satellites, Big Five, Full Court Press, under 100): capped data-gathering bet",
+            sm["contests"], sm["review_at"], "small contests since %s" % sm["since"],
+            stop_rule="REVIEW at %d small contests on finish pct (primary), top-10%% and dollars; a small-field gamma fitted then; "
+                      "nightly cap: %s" % (sm["review_at"], cap_text()))
     # the reviews with a count (the operator, 2026-12-04): DUE when the count reaches its review, so the Due section fires
     for key, title, pat, rule in COUNTED:
         m = re.search(pat, md_all, re.S)
@@ -472,7 +570,7 @@ def build(slates=None, arms=None, today=None):
     # sections and RED lines never reached scorecard.md or the Results tab
     parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
              ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
-             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
+             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("gamma", S.gamma_dial_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")
@@ -527,13 +625,17 @@ def week_monday(d):
 
 def group(g, label=None):
     return {"label": label or g["key"], "entries": g["entries"], "fees": g["fees"], "won": g["won"], "net": g["net"], "roi": g["roi"],
-            **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})}
+            **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else
+               {"note": "CAPPED from %s (PAUSED from %s until then)" % (g["capped_from"], g["paused_from"])} if g.get("capped") else {})}
 
 
 CLASS_LABEL = {"main": "Mains", "flagship": "Flagship", "qualifier": "Qualifiers / satellites", "small": "Small field"}
-CLASS_WHAT = {"main": "And-One, Quarter Jukebox, Dime Time", "flagship": "Pull Up Jumper, Big Five, High Five",
-              "qualifier": "contests named qualifier or satellite; paused from %s" % PAUSED_TYPES["qualifier"],
-              "small": "any other contest under 100 entries (Big Five, High Five, Buzzer Beater, Full Court Press); paused from %s" % PAUSED_TYPES["small"]}
+CLASS_WHAT = {"main": "And-One, Quarter Jukebox, Dime Time; the High Five from %s" % SMALL_FROM,
+              "flagship": "Pull Up Jumper (to %s also the Big Five and High Five of 100+)" % SMALL_FROM,
+              "qualifier": "contests named qualifier or satellite, to %s (paused from %s); from %s in the small group" % (SMALL_FROM, PAUSED_TYPES["qualifier"], SMALL_FROM),
+              "small": "the small group from %s: qualifiers / satellites, the Big Five, the Full Court Press, anything under 100; a capped "
+                       "data-gathering bet, graded apart (finish pct, top-10%%, dollars; review at %d contests). Before: any other contest "
+                       "under 100, paused from %s" % (SMALL_FROM, SMALL_REVIEW_AT, PAUSED_TYPES["small"])}
 # The Results tab's order (operator, 2026-12-04): season P&L, then by contest class, then nightly, then the rest
 LAYOUT = ["season", "classes", "nightly", "decisions", "cards", "tracker", "research"]
 
@@ -546,7 +648,8 @@ def classes(mon, fin):
         out.append({"label": CLASS_LABEL.get(g["key"], g["key"]), "what": CLASS_WHAT.get(g["key"]), "contests": g["contests"],
                     "entries": g["entries"], "fees": g["fees"], "won": g["won"], "net": g["net"], "roi": g["roi"],
                     **{k: f.get(k) for k in ("top1", "top10", "cash", "exp_top1", "exp_top10", "exp_cash")},
-                    **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else {})})
+                    **({"note": "PAUSED from %s" % g["paused_from"]} if g.get("paused") else
+                       {"note": "CAPPED from %s (PAUSED from %s until then)" % (g["capped_from"], g["paused_from"])} if g.get("capped") else {})})
     return out
 
 
