@@ -2610,5 +2610,55 @@
   "swap": null,
   "on": null,
   "orders": 17
+ },
+ "2026-12-06_sun_main.csv": {
+  "lock": "2026-12-06T22:52:00+00:00",
+  "adp_am_at": "2026-12-06T11:23:02+00:00",
+  "adp_etr_at": "2026-12-06T20:22:57+00:00",
+  "adp_close_at": "2026-12-06T22:23:04+00:00",
+  "morning_through": "2026-12-05",
+  "etr_first": {
+   "at": "2026-12-06T20:26:31.500Z",
+   "file": "pasted text"
+  },
+  "etr_last": {
+   "at": "2026-12-06T20:26:31.500Z",
+   "file": "pasted text"
+  },
+  "etr_pm": {
+   "at": "2026-12-06T20:26:31.500Z",
+   "file": "pasted text"
+  },
+  "adp_pm_at": "2026-12-06T20:22:57+00:00",
+  "am": null,
+  "pm": {
+   "at": "2026-12-06T20:32:07.279Z",
+   "from": "Lock PM",
+   "ours": true,
+   "tiers": [
+    4,
+    16,
+    25,
+    31
+   ]
+  },
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-06T12:00:00-08:00",
+   "am_by_from": "noon (no AM draft found)",
+   "close": "2026-12-06T22:52:00+00:00",
+   "swaps_at": "2026-12-06T23:00:00+00:00",
+   "seen": {
+    "am": [],
+    "pm": [
+     "2026-12-06T20:32:07.279Z"
+    ],
+    "exp": [],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": null,
+  "orders": 12
  }
 }

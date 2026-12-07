@@ -1,0 +1,2414 @@
+{
+ "date": "2026-12-06",
+ "slate": "nba_sun_main",
+ "contests": [
+  {
+   "contest": "Sunday Shootaround",
+   "contest_id": "e2ea2642-7e3e-4733-a9dd-e841059334ca",
+   "entries": 8640,
+   "pods": 1440,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 8640,
+    "win": 284.3,
+    "median": 214.4,
+    "top1": 264.6,
+    "top1_over_median": 50.2,
+    "top5": 251.7,
+    "top5_over_median": 37.3,
+    "top10": 244.3,
+    "top10_over_median": 29.9,
+    "top20": 234.0,
+    "top20_over_median": 19.6
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 4.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 6.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 9.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 15.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 15.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 17.4,
+     "drafted": 0.3
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 18.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 24.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 24.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Garland",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 26.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 26.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bones Hyland",
+     "adp": 27.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 30.6,
+     "drafted": 99.9
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 31.2,
+     "drafted": 99.9
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 98.1
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "adp": 34.6,
+     "drafted": 98.5
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 34.7,
+     "drafted": 83.2
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 35.0,
+     "drafted": 73.0
+    },
+    {
+     "player": "Brook Lopez",
+     "adp": 35.3,
+     "drafted": 41.7
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 35.3,
+     "drafted": 74.4
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 35.4,
+     "drafted": 36.5
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 35.7,
+     "drafted": 21.8
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 35.7,
+     "drafted": 29.3
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.9,
+     "drafted": 4.0
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.9,
+     "drafted": 8.1
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.9,
+     "drafted": 9.7
+    },
+    {
+     "player": "Aaron Gordon",
+     "adp": 35.9,
+     "drafted": 2.3
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 35.9,
+     "drafted": 2.5
+    },
+    {
+     "player": "Mohamed Diawara",
+     "adp": 36.0,
+     "drafted": 3.3
+    },
+    {
+     "player": "Thomas Bryant",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Marvin Bagley",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Joan Beringer",
+     "adp": 36.0,
+     "drafted": 3.2
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Landry Shamet",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Keaton Wagler",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Matisse Thybulle",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Jaylon Tyson",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Isaiah Jackson",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Nikola Vucevic",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": null,
+     "drafted": 0.3
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Mikal Bridges",
+    "adp": 33.4,
+    "drafted": 98.1
+   },
+   "drafted_bands": {
+    "99.5+": 30,
+    "60-99.5": 5,
+    "10-60": 4,
+    "<10": 26
+   },
+   "value": {
+    "field_fpoe": 17.9,
+    "top1_fpoe": 73.1,
+    "field_breakers": 1.88,
+    "top1_breakers": 4.37
+   },
+   "pairs": [
+    {
+     "pair": "Luka Doncic + James Harden",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.47
+    },
+    {
+     "pair": "Nikola Jokic + Domantas Sabonis",
+     "rounds": "1/2",
+     "share": 8.1,
+     "lift": 3.41
+    },
+    {
+     "pair": "Franz Wagner + Jamal Murray",
+     "rounds": "1/2",
+     "share": 7.9,
+     "lift": 3.31
+    },
+    {
+     "pair": "Luka Doncic + Walker Kessler",
+     "rounds": "1/3",
+     "share": 7.8,
+     "lift": 3.27
+    },
+    {
+     "pair": "Luka Doncic + Desmond Bane",
+     "rounds": "1/4",
+     "share": 6.6,
+     "lift": 2.76
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Jamal Murray + Kyshawn George",
+     "rounds": "2/3",
+     "share": 6.4,
+     "lift": 2.7
+    },
+    {
+     "pair": "James Harden + Desmond Bane",
+     "rounds": "2/4",
+     "share": 6.4,
+     "lift": 2.67
+    },
+    {
+     "pair": "Karl-Anthony Towns + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 6.4,
+     "lift": 2.67
+    },
+    {
+     "pair": "Donovan Mitchell + Brandon Ingram",
+     "rounds": "2/4",
+     "share": 6.3,
+     "lift": 2.66
+    },
+    {
+     "pair": "Anthony Davis + Donovan Mitchell",
+     "rounds": "1/2",
+     "share": 6.3,
+     "lift": 2.65
+    },
+    {
+     "pair": "Franz Wagner + Kyshawn George",
+     "rounds": "1/3",
+     "share": 6.2,
+     "lift": 2.59
+    },
+    {
+     "pair": "Jamal Murray + Trae Young",
+     "rounds": "2/4",
+     "share": 6.1,
+     "lift": 2.55
+    },
+    {
+     "pair": "Franz Wagner + Wendell Carter Jr.",
+     "rounds": "1/6",
+     "share": 6.0,
+     "lift": 2.51
+    },
+    {
+     "pair": "Luka Doncic + Domantas Sabonis",
+     "rounds": "1/2",
+     "share": 5.9,
+     "lift": 2.5
+    },
+    {
+     "pair": "Franz Wagner + Brandon Ingram",
+     "rounds": "1/4",
+     "share": 5.9,
+     "lift": 2.5
+    },
+    {
+     "pair": "Luka Doncic + Darius Garland",
+     "rounds": "1/5",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "Franz Wagner + Anthony Black",
+     "rounds": "1/5",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "Walker Kessler + Desmond Bane",
+     "rounds": "3/4",
+     "share": 5.6,
+     "lift": 2.36
+    },
+    {
+     "pair": "Franz Wagner + Donovan Mitchell",
+     "rounds": "1/2",
+     "share": 5.6,
+     "lift": 2.35
+    },
+    {
+     "pair": "Franz Wagner + Trae Young",
+     "rounds": "1/4",
+     "share": 5.6,
+     "lift": 2.34
+    },
+    {
+     "pair": "Jamal Murray + Wendell Carter Jr.",
+     "rounds": "2/6",
+     "share": 5.5,
+     "lift": 2.33
+    },
+    {
+     "pair": "Karl-Anthony Towns + Austin Reaves",
+     "rounds": "1/3",
+     "share": 5.3,
+     "lift": 2.24
+    },
+    {
+     "pair": "Kyshawn George + Wendell Carter Jr.",
+     "rounds": "3/6",
+     "share": 5.3,
+     "lift": 2.23
+    }
+   ],
+   "cores": [
+    {
+     "core": "Luka Doncic + James Harden + Walker Kessler",
+     "share": 3.3
+    },
+    {
+     "core": "Kyshawn George + Jamal Murray + Franz Wagner",
+     "share": 3.0
+    },
+    {
+     "core": "Darius Acuff Jr. + Karl-Anthony Towns + Austin Reaves",
+     "share": 2.3
+    },
+    {
+     "core": "Nikola Jokic + Walker Kessler + Domantas Sabonis",
+     "share": 2.3
+    },
+    {
+     "core": "Luka Doncic + Walker Kessler + Domantas Sabonis",
+     "share": 2.2
+    },
+    {
+     "core": "Nikola Jokic + AJ Dybantsa + Domantas Sabonis",
+     "share": 2.1
+    },
+    {
+     "core": "AJ Dybantsa + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 2.0
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Domantas Sabonis",
+     "share": 1.7
+    },
+    {
+     "core": "Jalen Brunson + Shai Gilgeous-Alexander + Austin Reaves",
+     "share": 1.7
+    },
+    {
+     "core": "Kyshawn George + Donovan Mitchell + Franz Wagner",
+     "share": 1.6
+    },
+    {
+     "core": "Ayo Dosunmu + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "Kyshawn George + Donovan Mitchell + Anthony Davis",
+     "share": 1.6
+    },
+    {
+     "core": "Luka Doncic + James Harden + AJ Dybantsa",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + Jamal Murray + Franz Wagner",
+     "share": 1.5
+    },
+    {
+     "core": "Kyshawn George + Jamal Murray + Anthony Davis",
+     "share": 1.4
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Franz Wagner (6) + Jamal Murray (7)",
+      "share": 7.9,
+      "lift": 3.31,
+      "top1": 0,
+      "avg_points": 214.8
+     },
+     {
+      "pair": "Anthony Davis (5) + Donovan Mitchell (8)",
+      "share": 6.3,
+      "lift": 2.65,
+      "top1": 36,
+      "avg_points": 242.8
+     },
+     {
+      "pair": "Franz Wagner (6) + Donovan Mitchell (8)",
+      "share": 5.6,
+      "lift": 2.35,
+      "top1": 3,
+      "avg_points": 235.0
+     },
+     {
+      "pair": "Anthony Davis (5) + Jamal Murray (7)",
+      "share": 4.5,
+      "lift": 1.87,
+      "top1": 1,
+      "avg_points": 225.3
+     },
+     {
+      "pair": "Anthony Davis (5) + Franz Wagner (6)",
+      "share": 1.0,
+      "lift": 0.41,
+      "top1": 21,
+      "avg_points": 252.8
+     },
+     {
+      "pair": "Jamal Murray (7) + Donovan Mitchell (8)",
+      "share": 0.6,
+      "lift": 0.24,
+      "top1": 0,
+      "avg_points": 198.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 1440,
+      "combos": [
+       {
+        "combo": "Luka Doncic + James Harden (12) + Walker Kessler (13)",
+        "of_anchor": 20.1,
+        "share": 3.3,
+        "top1": 0,
+        "avg_points": 197.6
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + Walker Kessler (13)",
+        "of_anchor": 13.3,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 199.5
+       },
+       {
+        "combo": "Luka Doncic + James Harden (12) + AJ Dybantsa (14)",
+        "of_anchor": 9.3,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 200.7
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + James Harden (12)",
+        "of_anchor": 7.6,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 188.3
+       },
+       {
+        "combo": "Luka Doncic + James Harden (12) + Ayo Dosunmu (16)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 178.7
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + AJ Dybantsa (14)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 203.3
+       },
+       {
+        "combo": "Luka Doncic + Walker Kessler (13) + AJ Dybantsa (14)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 210.5
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + Ayo Dosunmu (16)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 181.6
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 1440,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + Walker Kessler (13)",
+        "of_anchor": 13.7,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 213.1
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + AJ Dybantsa (14)",
+        "of_anchor": 12.6,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 217.3
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + James Harden (12)",
+        "of_anchor": 10.3,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 205.5
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Walker Kessler (13)",
+        "of_anchor": 8.4,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 212.0
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Ayo Dosunmu (16)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 190.5
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + AJ Dybantsa (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 215.8
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Austin Reaves (15)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 221.8
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + Austin Reaves (15)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 224.0
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 1440,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + AJ Dybantsa (14)",
+        "of_anchor": 11.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 232.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Austin Reaves (15)",
+        "of_anchor": 10.1,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 238.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Ayo Dosunmu (16)",
+        "of_anchor": 9.9,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 205.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Austin Reaves (15)",
+        "of_anchor": 7.4,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 225.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Walker Kessler (13)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 223.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + AJ Dybantsa (14)",
+        "of_anchor": 6.9,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 217.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Ayo Dosunmu (16)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 194.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Walker Kessler (13)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 213.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 30,
+    "share4_median": 1.5,
+    "share4_max": 3.7,
+    "teams_with_dupes": 6,
+    "repeats_of_mine": 4,
+    "top_pairs": [
+     [
+      "Desmond Bane + Austin Reaves",
+      10
+     ],
+     [
+      "Anthony Black + Brandon Ingram",
+      9
+     ],
+     [
+      "James Harden + Austin Reaves",
+      9
+     ],
+     [
+      "Donovan Mitchell + Anthony Black",
+      8
+     ],
+     [
+      "James Harden + Desmond Bane",
+      8
+     ]
+    ],
+    "top_cores": [
+     [
+      "Donovan Mitchell + Brandon Ingram + Franz Wagner",
+      6
+     ],
+     [
+      "Luka Doncic + James Harden + Austin Reaves",
+      6
+     ],
+     [
+      "James Harden + Nikola Jokic + Austin Reaves",
+      3
+     ],
+     [
+      "Darius Acuff Jr. + Anthony Davis + Brandon Ingram",
+      2
+     ],
+     [
+      "Jalen Brunson + Shai Gilgeous-Alexander + Austin Reaves",
+      2
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 8640,
+    "am_share": 41.2,
+    "by_hour_pt": {
+     "03": 485,
+     "06": 434,
+     "07": 342,
+     "08": 316,
+     "09": 515,
+     "10": 685,
+     "11": 781,
+     "12": 964,
+     "13": 1581,
+     "14": 1379,
+     "18": 4,
+     "19": 99,
+     "23": 1055
+    }
+   },
+   "mine": {
+    "teams": 30,
+    "median_pct": 26.2,
+    "tail1": 0.0,
+    "tail5": 0.0,
+    "tail10": 2.0,
+    "tail20": 2.0,
+    "payout": 159.67,
+    "am_teams": 0,
+    "am_tail10": null,
+    "pm_teams": 30,
+    "pm_tail10": 2.0
+   },
+   "my_teams": [
+    {
+     "place": 1389,
+     "points": 237.5,
+     "payout": 10.0,
+     "draft_id": "09b7d6c1-100d-4afa-bc55-c5ff8b2b7f4d",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "0ba32eee-bd42-4efd-8e6f-14d3251932d8",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 2325,
+     "points": 228.7,
+     "payout": 0.0,
+     "draft_id": "10c3627f-3632-4cb9-912b-5a0c8706e948",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 3603,
+     "points": 218.9,
+     "payout": 0.0,
+     "draft_id": "1130543a-3dec-4904-9372-7aecfefe9cf6",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 6392,
+     "points": 200.1,
+     "payout": 0.0,
+     "draft_id": "2245c1df-fa04-4dfe-ba28-cece2ac2dc9d",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "48851f98-0d68-4b55-8709-f0c942959642",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 1510,
+     "points": 236.1,
+     "payout": 10.0,
+     "draft_id": "3eaba1ae-2070-4193-a500-d476eff7d7fc",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "23907bb6-4b50-4b28-9772-dc7a2a298250",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "48851f98-0d68-4b55-8709-f0c942959642",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 6099,
+     "points": 202.3,
+     "payout": 0.0,
+     "draft_id": "45fd8c3d-5103-449c-9828-111d016cee71",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 4068,
+     "points": 216.0,
+     "payout": 0.0,
+     "draft_id": "4e657dad-442c-4f36-a225-8387555f0ff6",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "a488038a-7548-46a6-bbf9-7ca1e409ed69",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 6591,
+     "points": 198.5,
+     "payout": 0.0,
+     "draft_id": "555e8abe-9963-49bf-987a-033e03dcf491",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 1856,
+     "points": 232.7,
+     "payout": 10.0,
+     "draft_id": "5c5b8d15-6fb7-4f86-837c-325ac4635842",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "0ba32eee-bd42-4efd-8e6f-14d3251932d8",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 443,
+     "points": 251.3,
+     "payout": 14.0,
+     "draft_id": "633b1376-ac40-4826-a0cc-f08ad0987167",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 2262,
+     "points": 229.3,
+     "payout": 0.0,
+     "draft_id": "65f0c364-d9c5-4af8-8b14-76864eccd70c",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 720,
+     "points": 246.5,
+     "payout": 12.0,
+     "draft_id": "69b6725d-f442-41a1-952d-79b4709bd82e",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 1089,
+     "points": 241.4,
+     "payout": 10.0,
+     "draft_id": "74345ecf-a09a-4872-a752-0960f8a1de40",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 641,
+     "points": 247.7,
+     "payout": 13.67,
+     "draft_id": "81c8bbcc-1078-40d4-958a-1674f2491305",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "2357ef8a-ae80-4698-9fb9-1a94525c56b1",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "48851f98-0d68-4b55-8709-f0c942959642"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 4371,
+     "points": 214.1,
+     "payout": 0.0,
+     "draft_id": "9033a81b-d145-41b4-845a-7e1ce481eebd",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 627,
+     "points": 248.0,
+     "payout": 14.0,
+     "draft_id": "9472d077-2e4a-4a8c-b4d8-82c9d8ed8e33",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 1469,
+     "points": 236.5,
+     "payout": 10.0,
+     "draft_id": "9849806b-39ab-4ecd-bd36-2ae6ddbf6a55",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 720,
+     "points": 246.5,
+     "payout": 12.0,
+     "draft_id": "9b8c3d66-5a60-407b-a127-6917ed696b10",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 1809,
+     "points": 233.1,
+     "payout": 10.0,
+     "draft_id": "9cd74dd9-c222-4cd0-ba30-08e5adfcecc0",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "0ba32eee-bd42-4efd-8e6f-14d3251932d8",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 477,
+     "points": 250.6,
+     "payout": 14.0,
+     "draft_id": "a029435f-9277-47f6-8621-757dab15fa7f",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "23907bb6-4b50-4b28-9772-dc7a2a298250",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "48851f98-0d68-4b55-8709-f0c942959642"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 1469,
+     "points": 236.5,
+     "payout": 10.0,
+     "draft_id": "abd31671-0adf-430c-9446-d92bb5da8255",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 2495,
+     "points": 227.2,
+     "payout": 0.0,
+     "draft_id": "acee2556-0ba8-458f-b298-4d0e144b4961",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "cbcf7977-934a-402a-bbdc-b7795400fcac",
+      "a3f4ae1e-0cbe-424d-accf-f57c2aaa5a33",
+      "23907bb6-4b50-4b28-9772-dc7a2a298250",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "48851f98-0d68-4b55-8709-f0c942959642"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 1539,
+     "points": 235.8,
+     "payout": 10.0,
+     "draft_id": "b746106e-9b15-41c9-8ded-958f4d3044f3",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "cbcf7977-934a-402a-bbdc-b7795400fcac",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 8568,
+     "points": 163.7,
+     "payout": 0.0,
+     "draft_id": "c8f2a804-3a49-4c69-9ea3-913faea6a8a6",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "a488038a-7548-46a6-bbf9-7ca1e409ed69",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 7039,
+     "points": 194.7,
+     "payout": 0.0,
+     "draft_id": "c90699b5-5b8a-44c6-bcb2-39c44fed540d",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 5609,
+     "points": 205.8,
+     "payout": 0.0,
+     "draft_id": "c94773fe-2ee5-46fc-b030-c11d45436b93",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 1923,
+     "points": 232.2,
+     "payout": 0.0,
+     "draft_id": "ca64bf28-a388-4cb0-a9d3-3b8155b09231",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "cbcf7977-934a-402a-bbdc-b7795400fcac",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "0ba32eee-bd42-4efd-8e6f-14d3251932d8"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 6622,
+     "points": 198.2,
+     "payout": 0.0,
+     "draft_id": "cbd2dd01-4c92-45e6-a299-a6ba3b0bf369",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "a488038a-7548-46a6-bbf9-7ca1e409ed69",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 2788,
+     "points": 224.7,
+     "payout": 0.0,
+     "draft_id": "e0ded04d-a158-418b-b6a4-33d340e5aa08",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 3682,
+     "points": 218.3,
+     "payout": 0.0,
+     "draft_id": "e5fdd912-bf90-4eba-8946-62b182b91e14",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "6aca4dc0-4521-444c-9cf8-e1736c04562d",
+      "23907bb6-4b50-4b28-9772-dc7a2a298250",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    }
+   ]
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "26554b66-136c-4fdb-9b5a-9319bde20ea2",
+   "entries": 672,
+   "pods": 112,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 672,
+    "win": 287.8,
+    "median": 214.1,
+    "top1": 266.6,
+    "top1_over_median": 52.5,
+    "top5": 250.6,
+    "top5_over_median": 36.5,
+    "top10": 244.4,
+    "top10_over_median": 30.3,
+    "top20": 234.3,
+    "top20_over_median": 20.2
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 3.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 4.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Franz Wagner",
+     "adp": 6.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Acuff Jr.",
+     "adp": 9.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Domantas Sabonis",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 14.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 15.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 15.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 17.4,
+     "drafted": 0.9
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 18.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 24.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 24.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Darius Garland",
+     "adp": 24.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 26.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 26.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bones Hyland",
+     "adp": 27.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 28.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 30.6,
+     "drafted": 99.1
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 31.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 99.1
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "adp": 34.6,
+     "drafted": 99.1
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 34.7,
+     "drafted": 86.6
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 35.0,
+     "drafted": 73.2
+    },
+    {
+     "player": "Brook Lopez",
+     "adp": 35.3,
+     "drafted": 41.1
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 35.3,
+     "drafted": 80.4
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 35.4,
+     "drafted": 36.6
+    },
+    {
+     "player": "Keegan Murray",
+     "adp": 35.7,
+     "drafted": 20.5
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 35.7,
+     "drafted": 19.6
+    },
+    {
+     "player": "De'Andre Hunter",
+     "adp": 35.9,
+     "drafted": 6.2
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 35.9,
+     "drafted": 7.1
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 35.9,
+     "drafted": 2.7
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.9,
+     "drafted": 6.2
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 35.9,
+     "drafted": 8.0
+    },
+    {
+     "player": "Aaron Gordon",
+     "adp": 35.9,
+     "drafted": 0.9
+    },
+    {
+     "player": "Mohamed Diawara",
+     "adp": 36.0,
+     "drafted": 4.5
+    },
+    {
+     "player": "Joan Beringer",
+     "adp": 36.0,
+     "drafted": 3.6
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Keaton Wagler",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Landry Shamet",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Jaylon Tyson",
+     "adp": 36.0,
+     "drafted": 0.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Anthony Black",
+    "adp": 30.6,
+    "drafted": 99.1
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 6,
+    "10-60": 4,
+    "<10": 14
+   },
+   "value": {
+    "field_fpoe": 17.7,
+    "top1_fpoe": 76.7,
+    "field_breakers": 1.88,
+    "top1_breakers": 4.71
+   },
+   "pairs": [
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 8.0,
+     "lift": 3.38
+    },
+    {
+     "pair": "Franz Wagner + Kyshawn George",
+     "rounds": "1/3",
+     "share": 7.9,
+     "lift": 3.31
+    },
+    {
+     "pair": "Franz Wagner + Jamal Murray",
+     "rounds": "1/2",
+     "share": 7.9,
+     "lift": 3.31
+    },
+    {
+     "pair": "Luka Doncic + James Harden",
+     "rounds": "1/2",
+     "share": 7.3,
+     "lift": 3.06
+    },
+    {
+     "pair": "Luka Doncic + Domantas Sabonis",
+     "rounds": "1/2",
+     "share": 7.3,
+     "lift": 3.06
+    },
+    {
+     "pair": "Luka Doncic + Desmond Bane",
+     "rounds": "1/4",
+     "share": 7.3,
+     "lift": 3.06
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 7.3,
+     "lift": 3.06
+    },
+    {
+     "pair": "Franz Wagner + Anthony Black",
+     "rounds": "1/5",
+     "share": 7.1,
+     "lift": 3.03
+    },
+    {
+     "pair": "James Harden + Darius Garland",
+     "rounds": "2/5",
+     "share": 7.0,
+     "lift": 2.94
+    },
+    {
+     "pair": "Jamal Murray + Wendell Carter Jr.",
+     "rounds": "2/6",
+     "share": 7.0,
+     "lift": 2.94
+    },
+    {
+     "pair": "Karl-Anthony Towns + Darius Acuff Jr.",
+     "rounds": "1/2",
+     "share": 6.5,
+     "lift": 2.75
+    },
+    {
+     "pair": "Luka Doncic + Walker Kessler",
+     "rounds": "1/3",
+     "share": 6.4,
+     "lift": 2.69
+    },
+    {
+     "pair": "Kyshawn George + Wendell Carter Jr.",
+     "rounds": "3/6",
+     "share": 6.4,
+     "lift": 2.69
+    },
+    {
+     "pair": "Jamal Murray + Kyshawn George",
+     "rounds": "2/3",
+     "share": 6.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Nikola Jokic + Domantas Sabonis",
+     "rounds": "1/2",
+     "share": 6.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Franz Wagner + Brandon Ingram",
+     "rounds": "1/4",
+     "share": 6.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Domantas Sabonis + Desmond Bane",
+     "rounds": "2/4",
+     "share": 6.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Luka Doncic + Darius Garland",
+     "rounds": "1/5",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Nikola Jokic + Darius Garland",
+     "rounds": "1/5",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "James Harden + Desmond Bane",
+     "rounds": "2/4",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Walker Kessler + Desmond Bane",
+     "rounds": "3/4",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Franz Wagner + Wendell Carter Jr.",
+     "rounds": "1/6",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Karl-Anthony Towns + Austin Reaves",
+     "rounds": "1/3",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Nikola Jokic + Walker Kessler",
+     "rounds": "1/3",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Jamal Murray + Brandon Ingram",
+     "rounds": "2/4",
+     "share": 5.7,
+     "lift": 2.38
+    }
+   ],
+   "cores": [
+    {
+     "core": "Kyshawn George + Jamal Murray + Franz Wagner",
+     "share": 3.9
+    },
+    {
+     "core": "Luka Doncic + James Harden + Walker Kessler",
+     "share": 2.7
+    },
+    {
+     "core": "Nikola Jokic + AJ Dybantsa + Domantas Sabonis",
+     "share": 2.2
+    },
+    {
+     "core": "Darius Acuff Jr. + Karl-Anthony Towns + Austin Reaves",
+     "share": 2.2
+    },
+    {
+     "core": "Luka Doncic + Walker Kessler + Domantas Sabonis",
+     "share": 2.1
+    },
+    {
+     "core": "AJ Dybantsa + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.9
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Walker Kessler",
+     "share": 1.9
+    },
+    {
+     "core": "Luka Doncic + AJ Dybantsa + Domantas Sabonis",
+     "share": 1.8
+    },
+    {
+     "core": "Luka Doncic + James Harden + Domantas Sabonis",
+     "share": 1.6
+    },
+    {
+     "core": "Ayo Dosunmu + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Ayo Dosunmu",
+     "share": 1.5
+    },
+    {
+     "core": "Kyshawn George + Donovan Mitchell + Franz Wagner",
+     "share": 1.5
+    },
+    {
+     "core": "Kyshawn George + Donovan Mitchell + Anthony Davis",
+     "share": 1.3
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Domantas Sabonis",
+     "share": 1.3
+    },
+    {
+     "core": "Jamal Murray + Austin Reaves + Franz Wagner",
+     "share": 1.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Franz Wagner (6) + Jamal Murray (7)",
+      "share": 7.9,
+      "lift": 3.31,
+      "top1": 0,
+      "avg_points": 219.0
+     },
+     {
+      "pair": "Anthony Davis (5) + Donovan Mitchell (8)",
+      "share": 5.4,
+      "lift": 2.25,
+      "top1": 2,
+      "avg_points": 241.9
+     },
+     {
+      "pair": "Franz Wagner (6) + Donovan Mitchell (8)",
+      "share": 4.9,
+      "lift": 2.06,
+      "top1": 0,
+      "avg_points": 233.0
+     },
+     {
+      "pair": "Anthony Davis (5) + Jamal Murray (7)",
+      "share": 4.0,
+      "lift": 1.69,
+      "top1": 0,
+      "avg_points": 227.3
+     },
+     {
+      "pair": "Anthony Davis (5) + Franz Wagner (6)",
+      "share": 1.8,
+      "lift": 0.75,
+      "top1": 1,
+      "avg_points": 253.1
+     },
+     {
+      "pair": "Jamal Murray (7) + Donovan Mitchell (8)",
+      "share": 1.3,
+      "lift": 0.56,
+      "top1": 0,
+      "avg_points": 205.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Luka Doncic + James Harden (12) + Walker Kessler (13)",
+        "of_anchor": 16.1,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 194.4
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + Walker Kessler (13)",
+        "of_anchor": 12.5,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 194.6
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + AJ Dybantsa (14)",
+        "of_anchor": 10.7,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 198.2
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + James Harden (12)",
+        "of_anchor": 9.8,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 190.0
+       },
+       {
+        "combo": "Luka Doncic + James Harden (12) + AJ Dybantsa (14)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 199.1
+       },
+       {
+        "combo": "Luka Doncic + Domantas Sabonis (11) + Ayo Dosunmu (16)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 183.3
+       },
+       {
+        "combo": "Luka Doncic + James Harden (12) + Ayo Dosunmu (16)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 180.9
+       },
+       {
+        "combo": "Luka Doncic + James Harden (12) + Austin Reaves (15)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 213.0
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + AJ Dybantsa (14)",
+        "of_anchor": 13.4,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 219.7
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Walker Kessler (13)",
+        "of_anchor": 12.5,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 213.5
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Ayo Dosunmu (16)",
+        "of_anchor": 8.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 188.6
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + James Harden (12)",
+        "of_anchor": 8.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 201.9
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + Ayo Dosunmu (16)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 193.4
+       },
+       {
+        "combo": "Nikola Jokic + Domantas Sabonis (11) + Walker Kessler (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 225.8
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (10) + Walker Kessler (13)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 226.1
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Austin Reaves (15)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 226.3
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + AJ Dybantsa (14)",
+        "of_anchor": 11.6,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 233.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Ayo Dosunmu (16)",
+        "of_anchor": 10.7,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 202.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Ayo Dosunmu (16)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 197.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Austin Reaves (15)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 230.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Walker Kessler (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 229.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + AJ Dybantsa (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 219.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Darius Acuff Jr. (9) + Walker Kessler (13)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 211.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (10) + Domantas Sabonis (11)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 212.1
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": {
+    "teams": 14,
+    "share4_median": 0.7,
+    "share4_max": 3.6,
+    "teams_with_dupes": 1,
+    "repeats_of_mine": 0,
+    "top_pairs": [
+     [
+      "Aday Mara + Austin Reaves",
+      5
+     ],
+     [
+      "Jalen Suggs + Austin Reaves",
+      4
+     ],
+     [
+      "Darius Acuff Jr. + Aday Mara",
+      3
+     ],
+     [
+      "Darius Acuff Jr. + Terrence Shannon Jr.",
+      3
+     ],
+     [
+      "Darius Acuff Jr. + Isaiah Hartenstein",
+      3
+     ]
+    ],
+    "top_cores": [
+     [
+      "Darius Acuff Jr. + Karl-Anthony Towns + Austin Reaves",
+      2
+     ],
+     [
+      "Jalen Brunson + Shai Gilgeous-Alexander + Domantas Sabonis",
+      1
+     ],
+     [
+      "Donovan Mitchell + AJ Dybantsa + Franz Wagner",
+      1
+     ],
+     [
+      "Darius Acuff Jr. + Shai Gilgeous-Alexander + Austin Reaves",
+      1
+     ],
+     [
+      "Darius Acuff Jr. + Karl-Anthony Towns + Walker Kessler",
+      1
+     ]
+    ]
+   },
+   "draft_time": {
+    "matched": 666,
+    "am_share": 36.5,
+    "by_hour_pt": {
+     "03": 23,
+     "06": 15,
+     "07": 23,
+     "08": 21,
+     "09": 42,
+     "10": 35,
+     "11": 84,
+     "12": 49,
+     "13": 76,
+     "14": 239,
+     "18": 13,
+     "19": 8,
+     "23": 38
+    }
+   },
+   "mine": {
+    "teams": 14,
+    "median_pct": 32.9,
+    "tail1": 0.0,
+    "tail5": 1.43,
+    "tail10": 0.71,
+    "tail20": 1.43,
+    "payout": 39.0,
+    "am_teams": 0,
+    "am_tail10": null,
+    "pm_teams": 14,
+    "pm_tail10": 0.71
+   },
+   "my_teams": [
+    {
+     "place": 283,
+     "points": 217.9,
+     "payout": 0.0,
+     "draft_id": "1483845f-1861-4e55-8993-3b48e47a6ed5",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "cbcf7977-934a-402a-bbdc-b7795400fcac",
+      "e8cd9da6-71e3-4555-afc9-bfa4a331f6f5",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 90,
+     "points": 240.6,
+     "payout": 8.0,
+     "draft_id": "1a4a4a74-8a7b-4a91-a397-52f98d487a77",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "6aca4dc0-4521-444c-9cf8-e1736c04562d",
+      "06df3427-6b4f-4ca0-9a29-59a0ee3957f6",
+      "7abd07c8-545c-4f1e-804b-7be5455a5955",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 189,
+     "points": 227.4,
+     "payout": 0.0,
+     "draft_id": "32cb1740-f6cd-4765-91d5-e8c62c6d7372",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 566,
+     "points": 191.6,
+     "payout": 0.0,
+     "draft_id": "4662f7eb-c188-4335-8539-e0beaf290179",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "a3f4ae1e-0cbe-424d-accf-f57c2aaa5a33",
+      "4bc97202-8305-42e7-b615-c0b8db8fef2a",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 366,
+     "points": 211.8,
+     "payout": 0.0,
+     "draft_id": "5a64b0fd-323f-4daf-a93b-99c1cce9341a",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "a488038a-7548-46a6-bbf9-7ca1e409ed69",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "48851f98-0d68-4b55-8709-f0c942959642"
+     ],
+     "drafted_at": "2026-12-06T20:22:57+00:00"
+    },
+    {
+     "place": 165,
+     "points": 230.0,
+     "payout": 0.0,
+     "draft_id": "700dbaf8-4eb6-4504-be6c-b5014446877d",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 87,
+     "points": 241.3,
+     "payout": 8.0,
+     "draft_id": "7377cf6d-6248-4f8f-bb14-9e6863166bf9",
+     "picks": [
+      "54a70cec-9c34-4113-bd3e-17b7531f06f5",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "7c7c4ed8-3b4e-4466-9107-11904a6c4b00",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 425,
+     "points": 205.9,
+     "payout": 0.0,
+     "draft_id": "95d9cffc-e81e-4f6c-afbf-83ee5792ef14",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 113,
+     "points": 237.9,
+     "payout": 8.0,
+     "draft_id": "9a510b3b-12f7-45e9-aee4-2636061033ed",
+     "picks": [
+      "b612acf0-6267-48a2-ac48-f52d45c27ece",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 182,
+     "points": 228.1,
+     "payout": 0.0,
+     "draft_id": "a4509173-8121-428a-a68e-6f45b59defa6",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "cbcf7977-934a-402a-bbdc-b7795400fcac",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 371,
+     "points": 211.5,
+     "payout": 0.0,
+     "draft_id": "bd0eda03-fe5d-4ecb-8f32-e90f9b512a04",
+     "picks": [
+      "553255f7-79bb-4b22-a925-7384cc42ec27",
+      "538deb89-cae1-4376-a228-56bea3c4fe3b",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "ecb83876-9303-4f2f-b504-4285e15fa660",
+      "e35ffb21-780b-4da5-a266-f52d4663bbe9",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 34,
+     "points": 250.6,
+     "payout": 15.0,
+     "draft_id": "e028ff86-cbef-4e97-a499-81422539d2df",
+     "picks": [
+      "ffad7c30-f8a5-4125-bbd3-34b4226aa611",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "d65091bf-0afe-4979-b4a4-3daabc154ee6",
+      "23907bb6-4b50-4b28-9772-dc7a2a298250",
+      "629e40dc-68c1-4e21-ab3c-92d15f4629b3",
+      "48851f98-0d68-4b55-8709-f0c942959642"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 278,
+     "points": 218.3,
+     "payout": 0.0,
+     "draft_id": "e740d1c1-389f-470c-bf0f-8f755b7bdb11",
+     "picks": [
+      "1acc32d8-5c04-496b-a643-64df26aafc57",
+      "446ae12c-b571-45ea-a1ee-0afe159d53b8",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "4768b110-abba-451e-ac80-c6f4962ef4af",
+      "61f78bac-2767-4012-adb9-eeaa4970fdf7",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    },
+    {
+     "place": 221,
+     "points": 223.7,
+     "payout": 0.0,
+     "draft_id": "e79bab41-900b-4c67-8dc6-0169ab28a6d0",
+     "picks": [
+      "dc71a323-ed03-4779-8fa1-1130280a6ef9",
+      "251127ed-be4a-4102-91f0-19678a44dcf5",
+      "f4a5e437-76b9-4864-bbdf-ca4f71762c63",
+      "60a5e271-34d5-48b0-b7ff-5d7c97d02663",
+      "6ba6c22c-9b99-4cc7-9a4a-e4d001a01606",
+      "c469edc9-5641-4ed7-bb54-3a32d24ac8c4"
+     ],
+     "drafted_at": "2026-12-06T21:22:56+00:00"
+    }
+   ]
+  }
+ ]
+}
