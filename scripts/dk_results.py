@@ -65,6 +65,8 @@ COUNTED = [
      "back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE"),
     ("f6", "F6: flagship P+D refit vs its previous constants", r"F6, the operator\)\n\n.*?Review at (?P<at>\d+) slates \(now (?P<n>\d+)\)",
      "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10"),
+    ("t3", "T3: Pull Up Jumper field target ^ 1.25 vs PREVIOUS", r"## Pull Up Jumper field target.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
+     "back to gamma 1 if PREVIOUS is closer on KS on 7 or more of 10 (PROVISIONAL)"),
     ("f8", "F8: teammate zero-sum in the sim vs PREVIOUS", r"F8, the operator\)\n\n.*?\n- Nights: (?P<n>\d+) of (?P<at>\d+)",
      "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE"),
 ]
@@ -72,7 +74,7 @@ CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "bank
                     "main_best": "fill-main-best", "flagship_review": "sel-flagship"}
 CARDED_ARMS = {"pool": "cut-pool", "fill": "fill-vs-random"}      # scorecard arms drawn as scoreboard cards (item 6, 2026-12-04)
 DATED = [("blend_review", "2026-12-05", "Source blend: the 7-slate review", "blend"),
-         ("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights)", "field-pd"),
+         ("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)", "field-pd"),
          ("mixture", "2026-12-10", "Mixture valuation: equal vs weighted", "field-mixture"),
          ("tiers", "2026-12-16", "Tiers re-check (20 nights)", None),
          ("f9_rerun", "2026-12-16", "F9 rerun: salary-tier term in VA ownership (10 more nights a class)", None)]
@@ -470,7 +472,7 @@ def build(slates=None, arms=None, today=None):
     # sections and RED lines never reached scorecard.md or the Results tab
     parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
              ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
-             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
+             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")

@@ -340,6 +340,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + keep_shadow_lines()
     out += [""] + pd_field_lines()
     out += [""] + f6_shadow_lines()
+    out += [""] + t3_shadow_lines()
     out += [""] + f8_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
@@ -1293,6 +1294,45 @@ def f6_shadow_lines(rows=None, missing=None):
     out.append("- PREVIOUS closer on dup on %d of %d%s" % (pc, n, ("; VERDICT: %s" % (
         "REVERT flagship to r 0.10, q 0.06" if pc >= E.F6_REVERT else "keep the refit")) if due else ""))
     return out + [""]
+
+def t3_shadow_lines(rows=None, missing=None):
+    """T3 (2026-12-07, PROVISIONAL): the Pull Up Jumper P+D field toward the field file's ownership ^ 1.25 against PREVIOUS (the
+    shown ownership, gamma 1), per graded Pull Up Jumper slate from E.T3_FROM: KS distance (mean over contests and seeds 11 / 12)
+    decides; top-5 and top-10 MAE reported. Review at E.T3_REVIEW: revert if PREVIOUS is closer on KS on 7 or more. A Pull Up
+    Jumper slate with real lineups and no PREVIOUS row is RED."""
+    rows = (E.read(E.T3_SHADOW_EVAL) if os.path.exists(E.T3_SHADOW_EVAL) else []) if rows is None else rows
+    missing = E.t3_missing() if missing is None else missing
+    by = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        by[(r["date"], r["draft_group"])][r["arm"]].append(r)
+    sl = []
+    for k in sorted(by):
+        a = by[k]
+        if not a.get("t3") or not a.get("prev"):
+            continue
+        m = {arm: {x: S.mean(float(r[x]) for r in a[arm]) for x in ("ks", "top5", "top10_mae")} for arm in ("t3", "prev")}
+        sl.append((k, m))
+    sl = sl[:E.T3_REVIEW]
+    n, pc = len(sl), sum(1 for _, m in sl if m["prev"]["ks"] < m["t3"]["ks"])
+    due = n >= E.T3_REVIEW
+    out = ["## Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL)", "",
+           "The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, "
+           "amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance "
+           "between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, "
+           "t3_shadow_eval.csv). Review at %d slates (now %d)%s: revert to gamma 1 if PREVIOUS is closer on KS on 7 or more." % (
+               E.T3_REVIEW, n, " — DUE NOW" if due else ""), ""]
+    out += ["- **RED** T3 shadow missing for %s %s (real Pull Up Jumper lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)" % k
+            for k in missing]
+    for (d, g), m in sl:
+        out.append("- %s %s: KS live %.3f / PREVIOUS %.3f — %s closer; top-5 (sim − real) %+.1f / %+.1f; top-10 MAE %.1f / %.1f" % (
+            d, g, m["t3"]["ks"], m["prev"]["ks"], "PREVIOUS" if m["prev"]["ks"] < m["t3"]["ks"] else "live",
+            m["t3"]["top5"], m["prev"]["top5"], m["t3"]["top10_mae"], m["prev"]["top10_mae"]))
+    if not sl and not missing:
+        return out + ["- Slates: 0 of %d (no graded Pull Up Jumper slate from 2026-12-08 yet)" % E.T3_REVIEW, ""]
+    out.append("- Slates: %d of %d; PREVIOUS closer on KS on %d%s" % (n, E.T3_REVIEW, pc, ("; VERDICT: %s" % (
+        "REVERT the Pull Up Jumper target to gamma 1" if pc >= 7 else "keep gamma 1.25")) if due else ""))
+    return out + [""]
+
 
 # Teammate zero-sum (F8, 2026-12-04; battle-royale-research f8_teammate_zs_2026-12-04.md): the sim's TEAM_ZS (lambda 0.12)
 # against PREVIOUS (teamZS off). Each build's cut and fill replayed both ways on the bank as cut, same seeds

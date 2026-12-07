@@ -1,0 +1,653 @@
+# T3 adoption tests, 2026-12-07 (full output)
+
+===== dk_page_t3.out
+PASS shadow lab scoreboard: one row per experiment (a cell per Draw the 9 cell under its heading), slates of planned, the paired difference with its noise, ahead / behind, top-10% difference, verdict, the look-back marked; in the Bank step
+PASS field fit line: real vs simulated dupes and punts by band, bands with no contests left out
+PASS ownership watch (B3): the note shows confirmed patterns only
+PASS page loads the slate
+PASS the status says Proj is ours (no DraftKings-average blend, 2026-11-25)
+PASS player table: the out / play / use / drop actions sit in the L / X group, clickable at 1280px; Q stays beside a truncated name; scan columns hidden with no scan; Show all / in pool / left out
+PASS default slate: today's main (most games; on a tie the soonest unlocked, else the later) locked or not; none today, the newest unlocked, else the most recent; a hand pick holds for its day only
+PASS Q filter: only the Questionable players, counted on the button
+PASS Q filter: X on a Q player excludes him
+PASS Q filter: off, everyone again
+PASS mark out: he's Out, his teammates share exactly 200 minutes, projections moving with them; undo restores
+PASS mark out on the rebuilt minutes: the team refit the pipeline's way (min_pre, min_ctx for the ruled-out teammate, 200, steepen 0.18)
+PASS doubtful: out by default (the server's flag: its projection already refit his team, so no refit here); Play him back as Questionable, his team at 200; Undo out again; a doubtful news item: out, his team refit to 200
+PASS deep bench: out of the pool by default (page and sim), shown excluded; Use brings him back
+PASS no punts without news: under PUNT_MIN projected minutes out by default (page and sim); a teammate out raising him past his average lets him in; Use brings him back
+PASS X is the one pool toggle: on for a player out by default (a Q player too), one tap in, one tap back out; no use / drop button
+PASS mark out moves the field: he's in no field lineup, every lineup legal, ownership recounted (8 a lineup), his teammates owned more; undo restores
+PASS size bands: each contest simmed against its band's field (300+ / 30-299 / under 30), the one field without bands; a Mark out rebuilds the bands
+PASS fitMinutes: down to 200 and up to 200, none over 40
+PASS DK avg hover: his last games, newest first, minutes, DK points and per minute
+PASS EvanMiya in the name's tooltip: position, role and possessions, with what his possessions imply
+PASS Players list: Pos / Team / Opp columns, matchup and line in the name's tooltip, fragile in the tooltip, no ± column or grey line
+PASS fragile (A4): a badge only where 2+ lenses disagree (few a slate), its reasons in the hover; information only
+PASS match warning: none when every game matched
+PASS status: outs file against DraftKings shows both where they disagree, nothing where they agree
+PASS match warning: a red line naming the unmatched game and its players
+PASS layout: draw settings, then the cut, then the pick's Max exposure and Min unique, then review
+PASS layout: the old one-contest flow is gone
+PASS tag line shows the next draw's idea, defaults
+PASS Draw & bank, defaults: 20 lineups legal and within the rules
+PASS Draw & bank, defaults: tagged with its idea
+PASS tag line shows the next draw's idea, game stack 3, both teams
+PASS Draw & bank, game stack 3, both teams: 20 lineups legal and within the rules
+PASS Draw & bank, game stack 3, both teams: tagged with its idea
+PASS tag line shows the next draw's idea, max total own 150%
+PASS Draw & bank, max total own 150%: 20 lineups legal and within the rules
+PASS Draw & bank, max total own 150%: tagged with its idea
+PASS tag line shows the next draw's idea, 2 players under 10% owned
+PASS Draw & bank, 2 players under 10% owned: 20 lineups legal and within the rules
+PASS Draw & bank, 2 players under 10% owned: tagged with its idea
+PASS tag line shows the next draw's idea, all three
+PASS Draw & bank, all three: 20 lineups legal and within the rules
+PASS Draw & bank, all three: tagged with its idea
+PASS idea name: the draw banks under it (grouped, its rules' tag underneath), the tag line and status say so, kept for the slate; Clear players empties the set
+PASS bank check: the bank's and the field's average projection and ownership, before Re-sim & cut; the idea's bank noise saved
+PASS bank check: ownership position, the field's own-sum 10th / 25th / median / 75th and the bank's percentile in it
+PASS sim-night draw: each lineup is the best one for its simulated night
+PASS bank noise: 0.35 by default; a bank drawn at 0.35 projects above one at 1; each night's deviation scales by it
+PASS tag line carries the Leverage weight
+PASS saturation light: new · repeats · near-copies after each Draw & bank, coloured by the fresh share (green 75%+, amber 50-75, red under 50 or tapped out)
+PASS bank: the sweep defaults to 0 / 0 (Draw the 1); Projection noise k 0.5 gives each salary tier sigma = k x miss / mean (wider for cheap players); k 0 is plain; a jittered draw banks lineups
+PASS Draw the 9: one batch per leverage x under (here 2 x 2), each tagged '<idea> L.. U..' and grouped under the idea, its rules recording its own levW / lowN; the panel put back; remembered sweep; the status line
+PASS spread: a 3-of-6 rule with each of the 6 in at least 10% of a 50-lineup draw (topped up), every lineup still 3 of 6; the rule's field defaults to 10 and edits its spread; a status line
+PASS spread: the rule off leaves no floors (nothing written to Min%)
+PASS spread: Draw the 9 applies it per batch (each batch's six at 10%+) and records it in each tag's rules; the status names it
+PASS spread: Quick sim's 10x draw honours it and its note names it
+PASS rule template 5: +set adds each player as a chip (switching the editor to template 5); Add rule saves at least N of them; every lineup drawn holds N
+PASS Leverage weight: lineups drawn with it hold less projected ownership
+PASS Max exposure: 60% by default (the operator, 2026-11-20)
+PASS Max exposure and Min unique don't limit the draw
+PASS Draw & bank, a lock and an exclude: 15 lineups legal and within the rules
+PASS a lock and an exclude are in the tag
+PASS no DraftKings-average blend even where a gate band is open: Proj is ours
+PASS and in a closed band too
+PASS questionable: projected at his projection x the factor
+PASS questionable: others unchanged
+PASS questionable kept whole: his full projection, the Q tag only; the field's fade noted
+PASS team bar: one button per team, slate line shown
+PASS team bar: chips grouped by game (away | home in one chip), ordered by o/u (highest first, a tie by the earlier tip), each team keeping its colour
+PASS team card: the write-up replaces the rotation table: its prose (bold kept), its numbers table, a pool tag, no rotation table or tag lines; an Out player's with / without table first
+PASS default pool: the write-up's verdicts (out / in, the deep bench in with a 5x), the chip shows the real state and one tap flips it, the news exception, the old rule without the file
+PASS write-up cap: the pool rule's 8-20 band stays in at Max% 8 (the row's flag and placeholder, the sim's caps, the bank draw within 8%), a hand Max% wins, under 8 minutes still out
+PASS team card: the write-up's Drop / Use chips are the X action (state.excl) and stay reachable
+PASS analyst: a writeup of tonight's game is a chip on the tile, linked, and in the card with the analysts' posts at the bottom; the week's notes in their own section; never a player's news tag
+PASS game view: the clicked team's tile only (a toggle for the other)
+PASS game view: the header, a toggle for the two teams and one team's card with its Scan block (– and a Scan the slate link before a scan); each team's players in its own list, by boxes met then projection by default; both chips pressed
+PASS game view: Min with the main list's hover (ours / sources / MPG / last 5) in place of MPG; Proj carries the same hover
+PASS game view: the other team's chip opens the game on that team; a header click sorts each team's list on its own (the main list's sort untouched)
+PASS team panel: only players at 2x value or better
+PASS team panel: the full player list hides while a team is open
+PASS team panel: Show all shows every player
+PASS colour: Value and Own in a green gradient
+PASS layout: slate details folded away, the old contest list gone
+PASS news: collapsed by default
+PASS tile button min1 writes its rule
+PASS rules, tile min1: 12 lineups drawn obey every rule
+PASS tile button min2 writes its rule
+PASS rules, tile min2: 12 lineups drawn obey every rule
+PASS tile button min3 writes its rule
+PASS rules, tile min3: 12 lineups drawn obey every rule
+PASS tile button stack writes its rules
+PASS rules, tile stack: 12 lineups drawn obey every rule
+PASS tile button excl writes its rule
+PASS rules, tile excl: 12 lineups drawn obey every rule
+PASS rules stay in the box after a draw
+PASS rules list shows the pass counts after a draw
+PASS tile shortcuts: pivot and bring-back
+PASS rules: a shortcut can be edited after
+PASS rules, pivot and bring-back (edited): 12 lineups drawn obey every rule
+PASS rules, template 1, condition met (he's locked): 12 lineups drawn obey every rule
+PASS template 1: met in every lineup
+PASS rules, template 1, condition not met (he's excluded): 12 lineups drawn obey every rule
+PASS template 1: not met, lineups free of it
+PASS template 2: list starts as his team's #2 and #3
+PASS rules, template 2, condition met (he's excluded): 12 lineups drawn obey every rule
+PASS rules, template 2, condition not met (he's locked): 12 lineups drawn obey every rule
+PASS template 2: not met in every lineup
+PASS search: the starting list shows as chips
+PASS search: matches listed as you type
+PASS search: Enter adds the first match as a chip
+PASS search: a team code lists only that team
+PASS search: clicking a match adds it and keeps the search open
+PASS search: the rule holds the chips' players
+PASS rule toggle: off stays listed, greyed, saved off
+PASS rule toggle: the draw and the tag skip an off rule
+PASS rule toggle: on again, back in the draw
+PASS platoon: off the game view's tile (2026-11-23: Min 1 / 2 / 3 and Stack only)
+PASS platoon: one click adds Never together, marked for grading
+PASS baseline: folded by default, counted in its summary
+PASS baseline: opened, it stays open through a re-render
+PASS platoon: an edit keeping the pair keeps the mark
+PASS baseline: a platoon rule starts in the baseline block, in the draw, out of the idea name
+PASS baseline: To ideas puts it in the idea name
+PASS baseline: To baseline takes it back out
+PASS platoon log: one entry for the draw, with blocked of the rule-free lineups
+PASS platoon log: the sample holds blocked lineups (both players), at most 20
+PASS platoon log: kept with the bank across a reload
+PASS platoon: no BENCH flag on the tile now (the tile flags are gone)
+PASS min/max: both show in the Baseline block
+PASS min/max: not in the idea name
+PASS min/max: Zoom Diallo (drawn 0 of 20 free) in at least 25% of the draw
+PASS min/max: Amani Hansberry (drawn 13 of 20 free) in at most 20%
+PASS min/max: the status reports them
+PASS min/max: recorded with the idea
+PASS min/max: Remove clears the player's box
+PASS bank storage: 12,000 lineups with long idea names save
+PASS bank storage: they come back exactly
+PASS bank storage: a failed save warns on the page, and the warning clears once saved
+PASS storage: a bank and cut in localStorage move to IndexedDB at load and come back whole (localStorage copy deleted only after); the DK page's localStorage stays under its cap, a write past it skipped, never thrown
+PASS max share in bank: Ben Hammond drawn 13 of 20 freely; at 25% no one passes a quarter of the bank
+PASS max share in bank: the status says who is at it
+PASS max share in bank: recorded with the idea
+PASS rules, template 3, condition met (a Min 2 from the team): 12 lineups drawn obey every rule
+PASS rules, template 3, condition not met (the team excluded): 12 lineups drawn obey every rule
+PASS rules, template 4, one of them locked: 12 lineups drawn obey every rule
+PASS template 4: never the other with him
+PASS template 4: both locked is refused, not broken
+PASS tiles: no verdict heading, scores, reason or flags; the slate line without the quadrant note; the actions kept
+PASS quadrant FOCUS button writes its draw rule
+PASS rules, quadrant FOCUS: 12 lineups drawn obey every rule
+PASS quadrant CHALK button writes its draw rule
+PASS rules, quadrant CHALK: 12 lineups drawn obey every rule
+PASS quadrant CHALK leaves Max% alone
+PASS quadrant LEVERAGE button writes its draw rule
+PASS rules, quadrant LEVERAGE: 12 lineups drawn obey every rule
+PASS quadrant FADE button excludes the team
+PASS old share rules load as draw rules
+PASS team bar marks borderline quadrants
+PASS bank: duplicates dropped
+PASS bank: each lineup tagged with the idea it was drawn under
+PASS bank: the tag table shows each tag
+PASS entries file: fills each contest's entries
+PASS entries file: says which aren't on the slate
+PASS entries file: contests not on the slate's list named in the entries box (with entries and id), rechecked from the mirror; Check now takes the new list, the bank untouched
+PASS cut: by merit (floor 5) is the default, equal share an option
+PASS cut: rounds shrinking, no lineup twice
+PASS cut: each idea keeps its share of its own lineups (Keep / bank), no more
+PASS cut: no two kept lineups in an idea share 7+ players
+PASS cut by merit: the status says by merit (floor 5) with the kept counts by idea, not each idea's share
+PASS cut by merit: kept down to Keep (or the ideas' floors), each idea at its floor or more, no lineup twice, settings say merit
+PASS cut: ranked against each contest with entries
+PASS cut: the Bank step's table banked, kept and share (no rounds); the rounds in the Cut step's closed Round by round fold
+PASS idea scoreboard: a row per idea, each counting every kept lineup that idea drew (a shared lineup for each of its ideas)
+PASS cut step: one idea table (Idea, Banked, Kept, Share, Top tenth, Sim ROI, Top 10%, Top 1%, Cash, Avg own, Cores), best Sim ROI first and sortable; the top tenth by idea sums to at least the top tenth; the bank line and the entries summary
+PASS the top tenth by sim value after the cut (2026-11-23: the tiers de-emphasized): max(10, 10%) of the kept, the best by value, its ideas and top idea's share shown, no red flag; each kept lineup's value saved
+PASS idea scoreboard: best ROI first; rates, ownership and cores in range
+PASS cut: kept across a refresh while the bank is unchanged
+PASS cut shares: a row per player in 3%+ of the bank or the kept
+PASS cut shares: bank, kept and change match the lineups
+PASS cut shares: biggest risers first
+PASS start from: each start fills what the caps allow; first picks are the best lineup by value (Max ROI) and by coverage (Max coverage)
+PASS fill proposal 1: the random objective takes the highest key first under the caps; flagship/main fill from the top half; the previous fill still picks
+PASS mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order; the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (2 where a flagship took the top lineup)
+PASS start from: replacing filled portfolios asks first
+PASS start from: the same nights, so Max ROI again repeats the first fill's picks
+PASS undo fill: the replaced portfolios are back, the button spent
+PASS same nights: a lineup's every night is the same in any pool (seeded, players in a fixed order)
+PASS new nights: a new seed for the slate, said so
+PASS portfolios: one per contest, from the final pool
+PASS portfolios: each lineup in one contest only, the flagship first (its profile named)
+PASS portfolios: each fills its entries, or says what stops it
+PASS portfolio 197791872 within Max exposure 60% and Min unique 3: 1 lineups legal and within the rules
+PASS portfolio 197791874 within Max exposure 60% and Min unique 3: 5 lineups legal and within the rules
+PASS portfolio 197791877 within Max exposure 60% and Min unique 3: 1 lineups legal and within the rules
+PASS portfolios: no core in more than 15% of a contest's lineups (at least one each), or the relaxed cap it reports
+PASS portfolios: the largest core is shown, each contest and the night
+PASS review: other contests' lineups aren't on offer
+PASS review: Build opens the contest's portfolio in the builder
+PASS review: ROI-first columns, the dollar columns gone
+PASS review: ROI % is (expected payout alone - fee) / fee
+PASS review: tiers A/B/C follow the sim value, split by its measured noise
+PASS review: top-1%, top-10% and cash rates from the sim's nights
+PASS review: Added value is the set's payout with it minus without
+PASS review: Remove takes a pick out
+PASS review: Auto-fill within Max exposure and Min unique (or the relaxed cap it reports): 5 lineups legal and within the rules
+PASS review: Auto-fill keeps each core to one lineup of 5 (Max core 15%)
+PASS review: the summary shows the largest core
+PASS review: summary shows coverage and diversity
+PASS review: the picks save to the contest as they change
+PASS export: DraftKings' header, first 12 columns
+PASS export: only the entries with a lineup (the off-slate one and any past a short portfolio left out)
+PASS export: each entry ID keeps its contest and gets its portfolio's lineup, slot for slot (latest tips in UTIL)
+PASS export: 197791872's lineups: 1 lineups legal and within the rules
+PASS export: 197791874's lineups: 4 lineups legal and within the rules
+PASS export: 197791877's lineups: 1 lineups legal and within the rules
+PASS export: no lineup twice across the night's contests
+PASS Save build (bank): the pool, its tags, the final cut and the portfolios
+PASS Save build: each kept lineup's tier (aligned with final) and cut value per contest with its nights; the board's sigma; the operator's state (proj, locks, excludes, Min% / Max%, rules, spread, lock mode) and the gate
+PASS Save build: each kept lineup's predicted top-1% and cash probability (p_top1 / p_cash, aligned with final, 0-1, cash at or above top 1%), matching the idea board's means
+PASS Save build: slots, the whole cut and the entry counts for Load build, no entry IDs
+PASS Load build: another draft group refused; save -> clear -> load gives the same bank, slots, tags, groups, cut, picks, entry counts and nights seed, and says what came back
+PASS Save build: the Auto-fill benchmark for each contest with entries, from the final pool, each lineup once
+PASS Save build: your portfolios untouched by the benchmark
+PASS Reload keeps the page's bank on the same slate and takes the mirror's contests
+PASS portfolios survive a reload (the Live page reads them for your exposures)
+PASS ties: an identical field lineup is counted and (the default, the field calibrated) the prize split among the tie
+PASS ties: switched off, the place's whole prize; on by default
+PASS night-wide pair cap: no pair past 30% of the night's entries
+PASS night view: players, pairs and cores against the field
+PASS stranded seats: a fill left short names the cap that blocked (Night cap blocked: players at 15%) and offers a one-tap add of the lineup that breaks the caps least; nothing added by itself
+PASS auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line
+PASS auto top-up: on by default; a fill left short at a 15% night cap fills every seat with the lineup that breaks the caps least, and the note lists each over-cap add ("auto top-up: <contest> N seats, breaks <player> +n night")
+PASS clear old slates: asks with the count and space, removes another slate's bank / cut / portfolios / entries / scan, keeps this slate's and the settings; a line under Clear bank
+PASS max contests per lineup: 3 by default
+PASS max contests per lineup: unique within each contest, no lineup in more than 3, said so
+PASS max contests per lineup: the builder offers only lineups under the max in the other contests
+PASS night cap: 60% by default
+PASS night cap: at 40%, no unlocked player past 40% of the night's entries
+PASS locks apply to draws only by default: a locked player capped like the rest in Fill, and the note names his share tonight
+PASS locks apply to draws and fill: the note says he's exempt from the caps, and the setting is kept with the slate
+PASS fill completes itself: short at 20% exposure, it relaxes one cap a step at a time (to 70% at most) and says so in the one-line status; the 5-entry contest fills, or what's left open gets the stranded-seat line (random pool)
+PASS fill: the Under-exposed list (players, team stacks, pairs held 15+ points under their share of the top tenth by sim value)
+PASS profiles: recognised by name (Pull Up Jumper flagship, And-One, Quarter Jukebox and Dime Time the main block (Dime Time was the lab to 2026-12-03), qualifiers / satellites max ROI on a ticket table) and a late add by size (<100 qualifier, 100-800 flagship, 800+ main)
+PASS profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)
+PASS flagships: joint top-1% coverage picks the PUJ and the High Five together (the first pick the most top-1% nights alone); the joint nights are the union of each set's (9.6% of nights, each alone 5.8% / 4.1%)
+PASS main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; a lineup in up to 3 contests; a test idea never outside Dime Time; no player past the night cap
+PASS qualifier chalk batch: 200 by default at low noise (0.15), no leverage or rules; its lineups project above the kept pool's and own more (289% vs 217%)
+PASS qualifier: winner-take-all (one ticket to 1st), simulated against the chalk field (the slate's field reweighted to its top fifth by DraftKings average: a higher own-sum median, repeated lineups); Max ROI from the chalk batch and the kept pool; its lineups' own sum against that median, P(1st), and where they came from; a chosen chalk lineup joins the bank, not the kept pool, the cut kept; the assumed-style note
+PASS bank: a test toggle on each idea row, kept with the bank
+PASS swap step: the flagship profile's contests first in the order (the rest as they were)
+PASS groups: a grouped idea's tags fold away, counted
+PASS groups: ticked tags merge into one idea in the bank table
+PASS groups: the cut keeps the group's share as one idea
+PASS groups: clicking an idea highlights its lineups and brings them to the top
+PASS groups: Ungroup splits it back
+PASS groups: Tick all ungrouped ticks only the ungrouped tags; Group with nothing ticked groups every ungrouped tag (and says so in its tooltip)
+PASS step bar: a 5th tab, Quick sim (after Swap), holds Quick lineup, Quick sim, the count and the contest; closed by default; nothing between the tabs and step 1 but the page's status
+PASS step bar: Bank / Cut / Fill show one panel each (kept with the slate), with live counts; switching leaves the bank, cut and picks alone; none open by default and a second tap closes (2026-11-23)
+PASS layout: the Bank step holds the draw controls and the bank table, Cut the cut, Fill the fill and the builders; then the reading folds; Teams and Players last
+PASS without: no lineup shown holds the player
+PASS without: a chip with the hidden count
+PASS without: Auto-fill leaves his lineups out
+PASS without: the chip brings them back
+PASS panel: players listed with their lineups in view
+PASS panel: the filtered set's summary: count, average ROI, top 10%
+PASS panel: tap once, only lineups with him
+PASS panel: again, only lineups without him
+PASS panel: again, off
+PASS panel: a combo with, only lineups holding both
+PASS panel: filters stack: a core with as well, only lineups on that core holding the combo
+PASS panel: Clear all
+PASS panel: search finds a player by "Juzenas"
+PASS panel: search finds a player by "Mantas"
+PASS panel: search finds a player by "Mantas Juzenas"
+PASS Max exposure in a small contest: 3 entries at 40% and at 60% fill 3 of 3 where 3 fit, each player in 2 at most (rounded up at 5 entries or fewer; 20 entries still floor)
+PASS max exposure, hand adds: 3 of 5 with the most-used player, then his lineups refuse
+PASS max exposure, hand adds: the refusal says why, with Add anyway
+PASS max exposure, hand adds: an add past the limit is refused
+PASS caps: the panel shows his room left (0 at his limit)
+PASS caps: Add anyway overrides
+PASS caps: Min unique blocks a near-copy of a pick
+PASS caps: Max core blocks a core past its limit
+PASS variants: the result line under the row (new, joined) and a Variants of the top row in the idea table, after the cut in Banked
+PASS variants of the top: legal, near their parent (5+ of 8), none sharing 7+ with a kept lineup, in the kept pool, tagged and grouped; the scoreboard redone
+PASS variants (Lab e): each variant stores its parent's bank index at creation (the tag's #N), carried in Save build's variant_of; the cut counts the rounds run
+PASS variants (C3): every K-of-8 keep-set is the default, 56 each at K 5 (Variants each follows K), and the run used every set once
+PASS slate scan: players only, no team or game stack rows, tables or Bank this buttons; the plain batch (Plain lineups, at least 100) is the players' baseline
+PASS slate scan: on the slate's own nights, a rerun repeats exactly (and shows the players' noise)
+PASS slate scan: a Reads strip of the leverage players only (no stack buttons), each opening its game; the team rollup in a closed All scan rows fold
+PASS game view: the team's Scan block lists its core / leverage players with no stack rows; an old saved scan's stack rows load and are ignored
+PASS player scan: a row for every player in the pool (none Out, Doubtful or deep bench), gains over the plain batch, Read core/leverage/fade/skip/even from its own noise and the median field own (fade also 15%+ owned); no Players table of its own in the scan (the Players list carries it), the team rollup first
+PASS player scan: the team rollup lists each team's core and leverage players (no best team stack)
+PASS player scan: a player's batch holds him
+PASS player scan: Cash and Read (coloured) columns with Bank this; Top 1% (noise bar), ROI and the bank share in Read's hover; sortable by the scan
+PASS Players list: MPG (season minutes a game) right after Min, last 5 in the hover, sortable; no Top 1% / ROI / Bank columns, Cash kept
+PASS player table: with a scan the scan columns show (no-scan layout off)
+PASS bank helpers (C1, on the scan floors' rule): under the floor the scan would set (core 1.1x, leverage 1.75x, lean 1.0x own) or over its cap (fade 0.6x own, skip flat); even none; the tooltip names the rule and a hand Min%
+PASS lean reads: the focus set takes strong core / leverage first, then lean by gain; lean reads in their own colour class
+PASS bank helpers (C1): the Players list marks, right after the Read word (not the row's edge), a player banked under his scan floor (green) or over his cap (red); the strip's focus button is gone (2026-11-24)
+PASS Players list: sorts by the scan's ROI gain
+PASS player scan: Bank this on a player adds at least 1 of him; on a team (2+ core/leverage players), at least 2 of them
+PASS scan floors: Set floors from scan puts Read x field own in Min% (core 1.1, leverage 1.75, lean 1.0) / Max% (fade 0.6x, skip a flat 10%), under-2% owned skipped, dashed 'set by scan' boxes, hand entries untouched, draws tagged SCANFLOOR
+PASS scan floors: floors held to 60% and caps to 1%; typing in a scan box makes it a hand entry; Clear floors (Players toolbar, shown only while scan floors are set) removes only the scan's; the multipliers fixed
+PASS stack quick buttons: each game offers 2+1 either side, 2+2, 3+2 either side; a click adds n from one team and m from the other, names the batch STACK <game> <shape>, replaces that game's earlier shape, and the draw obeys it
+PASS per-game floors: Clear this game empties and holds the game's Min% and Max% (scan and typed; other games stay); Restore puts them back, the scan mark too, leaving boxes typed in since
+PASS checks (weighted): score = sum of box percentile x weight (0.42 / 1.63 / 0 / 4.45 / 0.50), out of 7; the 5x rate blends last 5 and season half and half; a top player scores high and is green, a weak one low
+PASS checks green rule: score 5.2+ AND season mpg 20+ AND projected minutes 20+ (a top line at 15 projected minutes is not green), no light green; Questionable and sit risk never green
+PASS checks fallback: no season log, the 5x and under-2x rates are the last 5 only, and the hover says so
+PASS checks: the game view shows 'x.x of 7' on every row (hover: each box's score x weight; greyed with the reason), green rows shaded, highest score first by default; the write-up's player line carries it too
+PASS checks: Set greens adds at least N of the game's greens (N 3 for 5+, else 2; 10% spread), names the batch GREENS <game>, sits beside Draw the 9; again clears it; the bank/field ratio is remembered
+PASS checks box 6 reads the base bank: tags or ideas named base (a whole word, any case), of Draw the 9 only L0 U0; each player's share of those lineups; hover 'base bank share x% vs field y%'
+PASS checks base: frozen once found (a later base batch doesn't move it); the Boxes fold names its tags; a hand pick recomputes; Refreeze takes the match as it is; no base: the whole bank, labelled
+PASS Bank column: whole bank by default, a base toggle beside its header shows the base bank's share (hover says so) without sorting
+PASS one screen: Classic hidden, the status under the step bar, contests and night view in Details; the bank table (tag boxes, grouping) in the Bank step, not folded
+PASS one screen: a tab per contest, its fill (picked / entries), red when short or past a cap
+PASS one screen: Fill keeps the night cap (60%) and Max contests per lineup (3), unique within a contest
+PASS builder bar: own position, the field's own-sum quartiles and the picks' percentile
+PASS one screen: a locked player marked in the Players list under the lineups
+PASS fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane
+PASS fill tab: Fill settings and Contest profiles behind one button each, red until confirmed for the slate, green after; a change turns them red again (and back on undoing it)
+PASS fill tab: Auto top-up reads 'Fill short contests (break caps least)' with a one-line hint; Fill all contests, Export DK entries and Save build visible, the rest in More with a line each
+PASS player table (Fill step, 1280px): out / play / use / drop in the L / X group and clickable
+PASS Clear bank asks first (dismissed: the bank stays)
+PASS one screen: the live summary, this contest and tonight (ROI, top 10%, top 1%, cash), and the top tenth by sim value
+PASS one screen: Add from the list picks it into the contest's portfolio and its tab; Remove takes it out
+PASS guided fill: Next best pinned atop the list is the lineup adding the most under every cap, with its reason (+$ added: top 1% on nights your set misses (no <most-held player>)); one tap adds it and the next appears
+PASS guided fill: the header shows filled / total, ROI, top 1% and cash, and the core players' exposure against their caps (contest and night)
+PASS guided fill: Finish for me fills the rest (Auto-fill, then Auto top-up), and the guide says the set is full
+PASS swap one in: with Break cap off, the best (up to 5) swaps across the night, none leaving a contest over a cap it wasn't over (contest, night, Min unique, Max contests per lineup); the at-cap player comes in only by taking him out; the rule's players in bold
+PASS swap one in: Break cap lists the swaps that break one, each naming the cap ("<player> night <n>%"), with EV and ROI change
+PASS swap one in: Apply puts the lineup in (saved), Undo restores the exact portfolios
+PASS swap one in keeps clear of Late swap: one #swapBox (in the Swap step), Late swap's SWAP state intact
+PASS Cut tab Players list: Own, Bank, Cut (▲/▼ at 5+ points off Bank), Δ own (green / red), no Min; Cut high to low by default; Δ own and Min% / Max% sort; the Bank tab's list unchanged
+PASS fill against the cut moved to the Fill tab: the Cut step's idea table and Players: bank against the cut are exactly as before, with or without entries (no Entered / vs cut / Flag / Why, no scope toggle)
+PASS fill tab contest table: a row a contest with ours / entries and the fill status (full / short N / empty)
+PASS fill tab scorecard: ideas against the cut (Kept, Entered with its share, vs cut, Flag) match a hand-built set, whole night with no contest expanded
+PASS fill against the cut: the flag needs 5+ points AND 2+ entries off expected (light under, heavy over, both edges inclusive)
+PASS fill tab: expanding a contest row shows its entered lineups inline (and Open in builder), scopes the scorecard to it with its name; collapsing goes back to the whole night
+PASS fill tab scorecard: a light player held by the night cap says so (Why: night cap); players sorted by |vs cut|
+PASS fill tab scorecard: a light idea row opens Swap one in on that idea's kept lineups, the swap-out the weakest entry of the heaviest idea, every swap within the caps (or one line saying what blocks); Apply moves the scorecard and the contest table
+PASS remove part of the bank: each idea row has Remove, each tags fold Remove ticked; one confirm with the counts and the entries among them
+PASS remove part of the bank: a lineup goes only when every tag it carries is removed (one also drawn under a kept tag stays, without the removed tag); entries out of the portfolios, the rest and the kept pool remapped exactly; the cut marked stale
+PASS one screen: the Players list under the lineups shows his exposure here and tonight, his share of the cut, and Tonight minus Cut (no Cash column)
+PASS one screen: tapping a player's name in the Players list cycles with, without, off and filters the lineups
+PASS one screen: variants fold under their parent (expanding inline), not as rows of their own
+PASS one screen: Pairs and Cores as tabs above the Players list (in its place), Players back after
+PASS export: the latest-tipping players in the UTIL slots wherever positions allow (a reorder only)
+PASS one screen: Export from the top bar, DraftKings' header, no lineup twice in one contest
+PASS Classic view: back to the old layout with the same portfolios
+PASS Quick lineup: 8 players with both locks, legal slots and salary, shown in a table; Another differs and is no better; an exclude takes effect; nothing kept after
+PASS Quick lineup follows the draw panel: a never rule and a Min salary hold, and the note lists them
+PASS Quick sim: 200 drawn and cut in waves to 20 distinct lineups under the locks and excludes, best ROI first with the top in tier A, ROI over every round's nights; a tap shows that lineup's card
+PASS quick card: the latest tip and, of two same-game players, the higher salary in UTIL (DraftKings' slot order kept)
+PASS 0 games: the tag and hover on a scaled card, a punt at his scaled minutes; back restores his unadjusted numbers in one tap (in the pool again), the dimmed tag re-applies; no Q factor on top
+PASS sit risk: the tag on an in-pool, no-status player under 0.70 with the chance and why on hover; none at 0.70, on a Q or an X'd player; Show: sit risk lists only them
+PASS phone (390px): the guide, the swap box, the Auto top-up setting and the Contest profiles fit without sideways page scroll
+PASS phone: +set beside L and X in the pinned group, the scan's + hidden; a tap adds him to template 5's set and a toast gives the set's size
+PASS desktop: +set where it was (the L / X group at its full width)
+PASS phone: the player list scrolls sideways, L / X and the name stay put, the name 150px, Sal next, the page itself no wider
+PASS Swap tab (#7): one short line under Late swap, the how-to in the heading's (i); Nights / As of / Field leans chalk in a closed Advanced fold at their defaults; the slate scan shows on Bank only; the other controls kept
+PASS Swap follow-up: Late swap on the Contest / Order row, right after Order; no Save swap log button (the log still written on export)
+PASS late-swap build: the field from projected ownership by default (the standings and chalk controls hidden), the button Late swap; Contest standings brings them back
+PASS Swap: standings + entries file -> one card for the entry with its proposal (or keep), the status naming the contest, field and draws; Export off; the step label counts
+PASS Swap: the standings and the entries file are kept in this browser for the slate (a reload restores them, no 'Restored from this browser' line); the card shows the live points now
+PASS Swap: P&L expected with its 10th-90th range and chance of profit, night by night; the entries' expected payout now, the fees, the accepted swaps' gain
+PASS Swap: a swap pack carries the standings and entries file to another device; the Contest picker lists the loaded contests
+PASS Swap: when the field assumptions differ the card shows both answers, and the radio picks the one used (its keep unaccepts, back again re-accepts)
+PASS Swap follow-up: on the Swap tab the list reads Own, Actual, Δ, Mine side by side (no Bank, Mine sortable); other tabs keep Bank
+PASS Swap follow-up: Mine follows an accepted swap (the player out 100% → 0%, the player in 0% → 100%, 'in 1 of 1 of your lineups now (was 0% before swaps)'), and back when unticked
+PASS Swap: with Export on, the edited entries file is the proposal, its started players' cells exactly as read (or nothing to export when it keeps)
+PASS late-swap build: Late swap with no standings, one run per contest (no other-chalk run), the field at the contest's size drawn from projected ownership, started players kept; the Contest picker lists the entries file's contests
+PASS late-swap build: on the page, canFill (matching) gives canFillPermute's answer on every candidate set the swaps try (174 sets, 118 fillable)
+PASS late-swap build: an export waits for Uploaded ✓ (the state as it was, the note 'First swap tonight: confirm DK accepted the upload' on the first night); the tap moves the state to the export; later nights no note
+PASS late-swap build: a fresh entries file is diffed against your lineups here (and a pending export): which entries differ, a match, DK took the upload, DK did not; it becomes the state
+PASS Swap: the chalk assumption is fitted per contest from its revealed slots (chalk-heavy -> 2, as projected -> 1, too few -> 1), Auto by default
+PASS Swap: standings add up one pick at a time (a contest picked again replaced), the list names each with your entries in it
+PASS Swap: a zipped standings file (DraftKings' big contests) is read from inside the zip and added
+PASS Swap #8: started games grey their team chips and the player rows' team; a game not started stays as it was
+PASS Swap #8: Actual and Δ in the Swap list from the standings (38% → +18; nobody-drafted 2%), '–' for a game not revealed; the source named in the hover
+PASS Swap #8: the tally by hand: one card, MAE (18+6+0+2)/4 = 6.5, chalk under-projected by (18-6+0)/3 = 4.0, team totals, the 3 biggest misses, 'just tipped' on a fresh upload; the summary line
+PASS Swap #8: two contests: a 22-point swing (38% vs 60%, both 100+ entries) is noted with each contest's size in the hover and a ↕ on his Actual; a 10-point one is not; the flagship's numbers unchanged
+PASS sync: with a token the slate's marks (Proj edits, outs) and late swap files go to the sync repo; without one nothing is written; the box says so
+PASS sync: a newer copy from another device is taken when the slate opens (outs, Proj edits, idea name)
+PASS F6: CBB flagship P+D r 0.00, q 0.14, main unchanged; the NBA field keeps r 0.10 / q 0.06 flagship and r 0.10 / q 0.10 main
+PASS T3: OWN_GAMMA is flagship 1.25 only; ownTarget sums to 800, caps at 100, keeps 0 at 0, raises the ratio to ^1.25
+PASS F8: TEAM_ZS lambda 0.12, min 10 in the CBB ctx; the NBA ctx gets null
+PASS F8: teamZS null = absent, to the bit (nightPoints and simulate); on, the draws differ
+PASS F8: each team's rated summed shape deviation scales by exactly (1 - lambda)
+PASS no page errors
+389 passed, 0 failed
+rc=0
+
+===== t_dk_scorecard.py.out
+PASS every arm version's versions.csv rows exist
+PASS the arms are the six tags
+PASS each arm's versions in date order, unique tags
+PASS ownership: the lock's field on 157024, the correction from 157026
+PASS tags for a night record row
+PASS before the first version: none
+PASS live MAE on every row
+PASS previous on its rows, live minus it on the same rows
+PASS ruler on its rows
+PASS previous equal to live: not logged
+PASS ruler backfill: the live column on 157021, n/a on 156660 without a ruler column
+PASS ownership live: band by max(actual, live)
+PASS ownership previous: band by max(actual, live, raw), live minus raw on it
+PASS ownership ruler: from the record's own_ruler
+PASS settling: 2 of 7 under the new version
+PASS pair check names the slate without PREVIOUS
+PASS pair check: an arm never changed has nothing to pair
+PASS pair check: a changed arm with no PREVIOUS column says so
+PASS paired diff with SE and slate count
+PASS results read over 20+ nights only
+PASS night record columns
+PASS the night record logs gp (games played at lock); the games-played split is retired (2026-12-03)
+PASS the shadow source section: aggregates, the not-final slate, the blend trigger
+PASS fill arm: gap as % of fees on a main-only night, none (no division) on a zero-fee night
+PASS fill cell reads with the % of fees
+PASS fill by type: the qualifier tier reads PAUSED (operator, 2026-12-01); its QUAL_CHALK review is retired
+PASS fill by type: flagship +20 ahead 1, main -3 ahead 0 with the 10-slate review count; gate pending without standings
+PASS fill gate: a failed 11-27 gate says revert
+PASS fill by type: a hand build is left out (page_pick vs fill_prev scaled 19/20: 9 - 9.5 = -0.50)
+PASS fill by type: per-night main rows with the pick's caps, off-default marked
+PASS bank line: live bank minus the Draw-the-9 replay, PROVISIONAL with the 10-build review
+PASS scorecard: no late-swap arm row
+PASS over-trust gauge: ours, field and ours minus field, rolling and last night
+PASS source blend: counts loaded nights only, flags the rest, 7-slate review
+PASS own VA: header counts toward the 10-slate review
+PASS own VA: coefficients, VA vs V0 with the top-8 miss, the V0 nights listed
+PASS own VA: nothing yet -> no lines
+PASS own misses: header, one line per miss with tags, primary counts (zeros dropped), recency flag
+PASS own misses: nothing -> no lines
+PASS mixture: one aggregate line, pre-decision, rho with its tier
+PASS mixture: weighted vs live, weighted vs equal, RW coverage lines
+PASS mixture: nothing -> no lines; no sources -> status
+PASS own VA: the game total term vs PREVIOUS line
+PASS strengths: counts only the blend's slates
+PASS strengths: S1 vs blend paired
+PASS strengths: context table when earlier slates exist
+PASS strengths: nothing without strengths data
+PASS ap yield: one row per AP step, other tags left out
+PASS ap yield: drawn / banked first / dups / kept / entered
+PASS ap yield: finish pct over the graded contests and the top-1% rate
+PASS ap yield: scorecard section, per kind, review at 10 nights
+PASS ap yield v2: one row per AP2 tag, kinds v2 base / bust / shock
+PASS ap yield v2: the scorecard lists v2 base, bust, shock first
+PASS ap yield: no rows reads as none yet
+PASS wucap: the band split (capped = pool rule out, kept = in; deep, under 3 games, outside 8-20 left out)
+PASS wucap: per group players, exposure from the entered lineups, own, 25+ rate, top-1% apps over every contest's top-1% lineups
+PASS wucap: no build -> exposure blank; no contests -> top-1% rate blank
+PASS wucap: scorecard section, last slate and pooled per group, re-read at 25 slates
+PASS wucap: no rows reads as none yet
+PASS vapd: real 50% dup / redraw 100 / P+D 50; P+D closer on dup and top-10, ahead
+PASS vapd: dk_vapd.js NEW = DKSim.vaFieldPD at flagship's params (F6: r 0.00, q 0.14); OLD the redraw at the field's size
+PASS F6: dk_vapd.js PREV = DKSim.vaFieldPD at the previous flagship constants (r 0.10, q 0.06)
+PASS F6: vapd_slate grades PREVIOUS (100% dup vs real 50, live 50): live closer
+PASS F6: PREVIOUS closer when it is
+PASS F6: scorecard, due at 10, PREVIOUS closer on 7 -> REVERT
+PASS F6: PREVIOUS closer on 6 of 10 -> keep
+PASS F6: a flagship slate with real lineups and no shadow row is RED; pre-F6 rows not counted
+PASS F6: none yet
+PASS F8: PREVIOUS ahead on 7 of 10 nights -> REVERT
+PASS F8: PREVIOUS ahead on 4 of 10 -> keep
+PASS F8: rows before 2026-12-04 not counted; fewer than 10 -> not yet
+PASS F8: a build from 2026-12-04 with standings and no fill_shadow_nozs is RED; earlier builds are not
+PASS F8: no RED once the shadow is there
+PASS vapd: scorecard section, due at 5, the pre-set rule, verdict keep when ahead on most
+PASS vapd: behind on 3 of 5 -> REVERT
+PASS vapd: no rows reads as none yet
+PASS fill shadows: a graded build with a cut and entries but no shadow is a RED line naming why
+PASS fill shadows: a shadow file without the caps-off arm is a RED line; with it, none
+PASS fill shadows: only the night with all four arms counts; entered − Max ROI +20 $, entered − best first −10 $ (bf scaled ×2), entered − caps off +5 $
+PASS cut shadow: a missing shadow is a RED line naming why; the slate's within 2 / within 1 differences and the count to 10
+PASS cut shadow: nothing missing, no RED
+
+81 passed, 0 failed
+
+===== t_dk_results.py.out
+PASS results.json exists
+PASS top-level meta
+PASS top-level decisions
+PASS top-level money
+PASS top-level finishes
+PASS top-level tracker
+PASS top-level research
+PASS meta fields
+PASS money totals fields
+PASS money series: date / fees / won / net_cum
+PASS money series cumulative
+PASS money by_type GROUP labels
+PASS money by_fee GROUP labels
+PASS money by_week GROUP labels
+PASS by_week labelled by Monday
+PASS by_type labelled by class
+PASS by_type Qualifiers / satellites noted PAUSED
+PASS by_type Small field noted PAUSED
+PASS klass: a qualifier / satellite by name, any other under-100 contest a small field
+PASS split_prize: a tie splits the places it covers
+PASS dated review listed: tiers
+PASS dated review listed: f9_rerun
+PASS dated reviews on their cards: blend 12-05, field-pd 12-09, mixture 12-10
+PASS counted review listed: f6
+PASS counted review listed: f8
+PASS sections: bank, cut, fill, selection after the field
+PASS carded until due, not in the tracker: main_best
+PASS carded until due, not in the tracker: keep2000
+PASS carded until due, not in the tracker: bank
+PASS carded until due, not in the tracker: flagship_review
+PASS scorecard arm drawn as a scoreboard, not in the tracker: arm-pool
+PASS scorecard arm drawn as a scoreboard, not in the tracker: arm-fill
+PASS flagship card counts the same nights as the review
+PASS fill_main retired to the shadow of best first
+PASS layout: season, classes, nightly first
+PASS classes add up to the season: fees
+PASS nights add up to the season: fees
+PASS classes add up to the season: won
+PASS nights add up to the season: won
+PASS classes add up to the season: entries
+PASS nights add up to the season: entries
+PASS one nightly row per night
+PASS nightly running net ends at the season net
+PASS no duplicated sections (tracker shadows = research folds, listed once)
+PASS research titles unique
+PASS finishes season rates are fractions
+PASS finishes nights have teams
+PASS every ARM has id / title / status in the schema's set
+PASS review listed: green_core
+PASS review listed: fill_main
+PASS retired, not listed: pair_rerun
+PASS retired, not listed: value_own
+PASS retired, not listed: triangulation
+PASS retired, not listed: qualifier
+PASS review carded once, not in the tracker: blend
+PASS review carded once, not in the tracker: own-va
+PASS the qualifier pause stays PARKED / PAUSED
+PASS DUE items are AWAITING OPERATOR
+PASS no username
+PASS no entry id (10-digit 5xxxxxxxxx)
+PASS no email
+PASS no raw source columns
+PASS no per-player source keys
+PASS scorecard.md is rendered from results.json
+PASS md keeps the arm table
+PASS selection: a night before the rules is not checked
+PASS selection: 3 flagship entries and no qualifier pass
+PASS selection: a qualifier entered and no flagship are flagged
+PASS selection: 5 flagship entries flagged as sizing up
+PASS selection: 10 Pull Up Jumper + 4 other flagship entries pass
+PASS selection: 13 Pull Up Jumper entries flagged on their own
+PASS selection: fees by type and shares
+PASS selection: $0.26-$1 and 1,000+ shares
+PASS selection: flagship nights, realized ROI and the study's luck-removed ROI
+PASS selection: finish pct flagship vs mains
+PASS selection: the qualifier pause counts contests since 2026-12-01
+PASS selection: a small field reads 'small field entered (paused)'
+PASS selection md: heading, REVIEW count, a row per night
+PASS selection decisions: flagship REVIEW settling 3 of 30, the qualifier pause PAUSED
+PASS results.json money.selection: nights, flagship, qualifier
+PASS results.json lists the flagship REVIEW (its card until due) and the qualifier pause
+PASS scorecard.md carries the contest-selection section
+82 passed, 0 failed
+
+===== t_dk_fill_shadow.py.out
+PASS wanted: a cut with board values and entries
+PASS wanted: no entries, no board values, or only zero entries: skipped
+PASS wanted: an older build's idea_board counts
+PASS sources: per source, the day's file whose rows match the build's blend (another slate's own file never)
+PASS sources: none when the build blended nothing or no directory is given
+  fill shadow 2026-12-01_1: caps off 2 (stored arms reproduced)
+  fill shadow 2026-12-01_2: caps off FAILED, the stored arms not reproduced
+PASS caps-off backfill: arms reproduced -> the arm and its ids added, the stored arms untouched
+PASS caps-off backfill: fill_prev not reproduced -> logged failed, the file byte-identical
+  fill shadow 2026-12-01_2: caps off FAILED, the stored arms not reproduced
+PASS caps-off backfill: a file that has the arm is not rerun
+
+8 passed, 0 failed
+
+===== t_dk_cards.py.out
+PASS eras: 11-27 is Era 1, 11-28 Era 2, 12-03 Era 3
+PASS tag: ahead on most and mean > 2 SE is PROVEN
+PASS tag: 60%+ ahead with a positive mean is DIRECTIONAL
+PASS tag: flips are NOISE; under 3 nights no tag
+PASS mark: tolerance makes a tie
+PASS trend 1: DECISION DUE when the forward count reaches the decision
+PASS trend 2: the last 5 vs the earlier nights, worse
+PASS trend 3: a NOISE test
+PASS trend 4: backtest word and forward nights
+PASS trend 4: no backtest, no forward nights
+PASS trend 5: a scoreboard counts its marks, no tag
+PASS scoreboard marks: against the season median, lower better
+PASS era lines: the current era first, then one line on the prior era
+PASS minutes by tier: ours vs the better source, a mark per slate and the tier table
+PASS ppm: ours ahead of the source that slate
+PASS blend card: a counted slate's ours − blend gain
+PASS blend card: an uncounted slate is left out
+PASS team totals: implied = ou/2 − spread/2 against the box-score sum
+PASS lock status: an Out who played, a 27+ starter under 8 minutes
+PASS top-3 hit rate: 2 of the real top 3 in our top 3
+PASS top-8 concentration: |real top 8 − projected top 8|
+PASS grid: rows by predicted band
+PASS sections: seven sections (Bank from 2026-12-03; cut, fill, selection from 2026-12-04), at most 3 open tests each, every test names its decision
+PASS sections: every card has a trend sentence and only known stages
+PASS bank: v2 marks are the paired within-1 differences (v2 minus previous): ahead then behind; live lift shown as display only
+PASS bank: v2 review verdict: none before 10; 7 behind reverts; negative mean beyond 2 SE reverts; else keep
+PASS bank: coverage scoreboard marks against the season median
+PASS bank_cover_rows: top 100 all within 2 (6/8), none within 1; the random sample in between; under 200 entries skipped
+PASS bank_cover_rows: a contest under 200 entries is skipped
+PASS cut rank: marks are live minus shadow within 2, ADOPTED, review at 10, a missing shadow is RED in the card
+PASS cut rank: no missing shadow reads none
+PASS cut rank verdict: none before 10; shadow ahead on 7 reverts; negative mean beyond 2 SE reverts; else keep (shared with v2's)
+PASS cut_shadow_rows: no shadow file, no rows
+PASS cut_shadow_rows: live keep (before variants) vs the shadow on the top 100: within 2 / within 1 each side; slate d = live - shadow
+PASS cut_shadow_missing: a cash build with standings and no shadow is listed; with the shadow it is not; a board build never
+PASS keep shadow: not due on a build without keep_prev (every build before 2026-12-04), so no RED there
+PASS keep shadow: a Keep 2,000 cash build with standings and no cut_shadow_keep is listed (RED), even beside a board shadow; keep 1,000 by hand is not due
+PASS keep shadow: graded like the cut shadow (same columns), and no RED once it exists
+PASS keep shadow: the scorecard section counts slates of 10 and prints a RED line for a missing shadow
+PASS mains best first: a best-first build with standings and no fill_shadow_rand is RED
+PASS mains best first: a night with every arm counts, entered minus random +$20 ahead, verdict not yet before 10
+PASS pd field trigger: a night counts only when both seeds cross (+15 on top-5); fires at 3 of the first 5
+PASS pd field trigger: the flagship counts duplication below -10, the first 5 nights only
+PASS pd field section: both seeds per night with its game count (? without a slate file), the trigger count, TRIGGERED when it fires, RED for a P+D night with real lineups and no line (none before 12-03)
+PASS pd_field_rows: both seeds per contest, sim minus real (a one-lineup field: top-5 equal, duplication 100 - 100 = 0, top-10 MAE 0..50)
+PASS pd_field_rows (amendment 3): a contest larger than the field draws the field's size without replacement (no manufactured duplicates); the old draw kept beside
+PASS pd field section: the old draw's duplication shown beside where it differs (mains), not where it doesn't (flagship)
+PASS rules board: checked nights only, ▲ no flag, ▼ any flag
+PASS flagship card: one mark per flagship slate, ▲ when flagships finish better than mains, · with no mains
+PASS keep card: marks live minus the keep-1,000 shadow, reviewed at 10
+PASS mains best-first card: marks entered minus top-half random dollars
+
+51 passed, 0 failed
+
+===== t_results_page.out
+PASS NBA Results renders byte-identically to origin/main
+PASS NBA: no page errors
+PASS NBA data carries no layout (the CBB order is opt-in)
+PASS CBB: no page errors
+PASS CBB order: season P&L, by class, nightly first
+PASS CBB: decisions, the card sections, tracker, research after
+PASS CBB: every section titled, nav matches
+PASS CBB: money and finishes are not drawn twice
+PASS CBB nightly: one row per night (plus the header)
+PASS CBB classes: Mains, Flagship, Qualifiers / satellites, Small field
+PASS CBB: the Due section lists what's due
+11 passed, 0 failed
+
+===== guard_new.out
+{"cid":"197791872","entries":{"197791872":5},"bank":[[["44942814","44942912","44942980","44942992","44943004","44943056","44943155","44943161"],["44942980","44942992","44943004","44942814","44942912","44943155","44943056","44943161"]],[["44942814","44942840","44942860","44942964","44943018","44943020","44943161","44943173"],["44942964","44943018","44943020","44942814","44942840","44942860","44943161","44943173"]],[["44942818","44942882","44942984","44942986","44942996","44943056","44943155","44943161"],["44942984","44942986","44942996","44942818","44942882","44943155","44943056","44943161"]],[["44942968","44942996","44943018","44943056","44943155","44943158","44943161","44943173"],["44942968","44942996","44943018","44943155","44943158","44943161","44943056","44943173"]],[["44942814","44942964","44943004","44943018","44943136","44943158","44943161","44943173"],["44942964","44943004","44943018","44942814","44943158","44943161","44943136","44943173"]],[["44942820","44942828","44942886","44942982","44943008","44943155","44943158","44943173"],["44942982","44943008","44943155","44942820","44942828","44942886","44943158","44943173"]],[["44942814","44942816","44942818","44942912","44943064","44943158","44943161","44943173"],["44943064","44943158","44943161","44942814","44942816","44942818","44942912","44943173"]],[["44942814","44942984","44943000","44943042","44943056","44943155","44943158","44943173"],["44942984","44943000","44943042","44942814","44943155","44943158","44943056","44943173"]],[["44942814","44942860","44942886","44942980","44942982","44942992","44943000","44943008"],["44942980","44942982","44942992","44942814","44942860","44942886","44943000","44943008"]],[["44942814","44942964","44942996","44943004","44943042","44943155","44943173","44943179"],["44942964","44942996","44943004","44942814","44943155","44943173","44943042","44943179"]],[["44942820","44942860","44942964","44942982","44942996","44943000","44943018","44943173"],["44942964","44942982","44942996","44942820","44942860","44943173","44943000","44943018"]],[["44942814","44942816","44942886","44942964","44942982","44943064","44943140","44943161"],["44942964","44942982","44943064","44942814","44942816","44942886","44943140","44943161"]],[["44942818","44942884","44942964","44942984","44943080","44943158","44943161","44943173"],["44942964","44942984","44943080","44942818","44942884","44943158","44943161","44943173"]],[["44942814","44942854","44942974","44942978","44942984","44943042","44943074","44943161"],["44942974","44942978","44942984","44942814","44942854","44943161","44943042","44943074"]],[["44942968","44942974","44942980","44942982","44943042","44943155","44943173","44943179"],["44942968","44942974","44942980","44943155","44943173","44943179","44942982","44943042"]],[["44942816","44942824","44942980","44942982","44943012","44943042","44943144","44943158"],["44942980","44942982","44943012","44942816","44942824","44943158","44943042","44943144"]],[["44942814","44942896","44942968","44943080","44943155","44943158","44943161","44943173"],["44942968","44943080","44943155","44942814","44942896","44943158","44943161","44943173"]],[["44942814","44942912","44942974","44942982","44943004","44943012","44943158","44943173"],["44942974","44942982","44943004","44942814","44942912","44943158","44943012","44943173"]],[["44942820","44942824","44942882","44942964","44942974","44943042","44943056","44943155"],["44942964","44942974","44943042","44942820","44942824","44942882","44943056","44943155"]],[["44942814","44942848","44942982","44943136","44943155","44943158","44943161","44943173"],["44942982","44943136","44943155","44942814","44942848","44943158","44943161","44943173"]],[["44942818","44942840","44942882","44942964","44942982","44943008","44943161","44943173"],["44942964","44942982","44943008","44942818","44942840","44942882","44943161","44943173"]],[["44942820","44942882","44942982","44943004","44943155","44943158","44943161","44943173"],["44942982","44943004","44943155","44942820","44942882","44943158","44943161","44943173"]],[["44942860","44942974","44942980","44942992","44943000","44943002","44943161","44943173"],["44942974","44942980","44942992","44942860","44943161","44943173","44943000","44943002"]],[["44942814","44942816","44942884","44942964","44942980","44943140","44943144","44943161"],["44942964","44942980","44943140","44942814","44942816","44942884","44943144","44943161"]],[["44942820","44942964","44942968","44942982","44943008","44943140","44943161","44943179"],["44942964","44942968","44942982","44942820","44943161","44943179","44943008","44943140"]],[["44942820","44942882","44942964","44942994","44943000","44943022","44943042","44943158"],["44942964","44942994","44943000","44942820","44942882","44943158","44943022","44943042"]],[["44942814","44942840","44942892","44943000","44943042","44943155","44943158","44943161"],["44943000","44943042","44943155","44942814","44942840","44942892","44943158","44943161"]],[["44942850","44942854","44942964","44942980","44942982","44943144","44943158","44943161"],["44942964","44942980","44942982","44942850","44942854","44943158","44943144","44943161"]],[["44942814","44942854","44942980","44942982","44943012","44943018","44943056","44943158"],["44942980","44942982","44943012","44942814","44942854","44943158","44943018","44943056"]],[["44942814","44942964","44943000","44943004","44943012","44943064","44943161","44943173"],["44942964","44943000","44943004","44942814","44943161","44943173","44943012","44943064"]],[["44942814","44942840","44942894","44942964","44943056","44943155","44943158","44943173"],["44942964","44943056","44943155","44942814","44942840","44942894","44943158","44943173"]],[["44942814","44942884","44942964","44943018","44943064","44943155","44943161","44943173"],["44942964","44943018","44943064","44942814","44942884","44943155","44943161","44943173"]],[["44942814","44942820","44942882","44942982","44943012","44943140","44943158","44943161"],["44942982","44943012","44943140","44942814","44942820","44942882","44943158","44943161"]],[["44942820","44942854","44942894","44942964","44942982","44942994","44943012","44943161"],["44942964","44942982","44942994","44942820","44942854","44942894","44943012","44943161"]],[["44942814","44942820","44942884","44942974","44942980","44943060","44943158","44943173"],["44942974","44942980","44943060","44942814","44942820","44942884","44943158","44943173"]],[["44942820","44942858","44942886","44942968","44942982","44943000","44943010","44943158"],["44942968","44942982","44943000","44942820","44942858","44942886","44943010","44943158"]],[["44942820","44942882","44942974","44942984","44943140","44943155","44943158","44943161"],["44942974","44942984","44943140","44942820","44942882","44943155","44943158","44943161"]],[["44942814","44942860","44942968","44942982","44943012","44943140","44943158","44943173"],["44942968","44942982","44943012","44942814","44942860","44943158","44943140","44943173"]],[["44942814","44942816","44942848","44942860","44942982","44943000","44943012","44943173"],["44942982","44943000","44943012","44942814","44942816","44942848","44942860","44943173"]],[["44942864","44942964","44942968","44943018","44943158","44943161","44943164","44943179"],["44942964","44942968","44943018","44942864","44943158","44943161","44943164","44943179"]],[["44942814","44942818","44942884","44942964","44942982","44943064","44943144","44943158"],["44942964","44942982","44943064","44942814","44942818","44942884","44943144","44943158"]],[["44942824","44942968","44942980","44942990","44943012","44943140","44943161","44943173"],["44942968","44942980","44942990","44942824","44943161","44943173","44943012","44943140"]],[["44942820","44942980","44942982","44943012","44943060","44943158","44943161","44943173"],["44942980","44942982","44943012","44942820","44943158","44943161","44943060","44943173"]],[["44942816","44942850","44942964","44943018","44943022","44943080","44943158","44943161"],["44942964","44943018","44943022","44942816","44942850","44943158","44943080","44943161"]],[["44942818","44942982","44942994","44943018","44943056","44943155","44943158","44943173"],["44942982","44942994","44943018","44942818","44943155","44943158","44943056","44943173"]],[["44942814","44942820","44942964","44942968","44943002","44943042","44943140","44943179"],["44942964","44942968","44943002","44942814","44942820","44943179","44943042","44943140"]],[["44942814","44942882","44942968","44942974","44943000","44943018","44943022","44943173"],["44942968","44942974","44943000","44942814","44942882","44943173","44943018","44943022"]],[["44942814","44942858","44942964","44942982","44943012","44943056","44943161","44943173"],["44942964","44942982","44943012","44942814","44942858","44943161","44943056","44943173"]],[["44942814","44942848","44942854","44942882","44942964","44943158","44943161","44943173"],["44942964","44943158","44943161","44942814","44942848","44942854","44942882","44943173"]],[["44942814","44942820","44942848","44942894","44942982","44943064","44943155","44943158"],["44942982","44943064","44943155","44942814","44942820","44942848","44942894","44943158"]],[["44942814","44942820","44942854","44942982","44943144","44943155","44943158","44943173"],["44942982","44943144","44943155","44942814","44942820","44942854","44943158","44943173"]],[["44942814","44942882","44942964","44942980","44942984","44943161","44943173","44943179"],["44942964","44942980","44942984","44942814","44942882","44943161","44943173","44943179"]],[["44942814","44942828","44942896","44942964","44942982","44942996","44943012","44943064"],["44942964","44942982","44942996","44942814","44942828","44942896","44943012","44943064"]],[["44942814","44942816","44942912","44942964","44943056","44943136","44943158","44943161"],["44942964","44943056","44943136","44942814","44942816","44942912","44943158","44943161"]],[["44942964","44942980","44942992","44943012","44943080","44943155","44943161","44943176"],["44942964","44942980","44942992","44943155","44943161","44943176","44943012","44943080"]],[["44942816","44942820","44942834","44942996","44943000","44943042","44943158","44943173"],["44942996","44943000","44943042","44942816","44942820","44942834","44943158","44943173"]],[["44942814","44942848","44942864","44942882","44942964","44942984","44943022","44943161"],["44942964","44942984","44943022","44942814","44942848","44942864","44942882","44943161"]],[["44942820","44942840","44942882","44942964","44943012","44943158","44943161","44943173"],["44942964","44943012","44943158","44942820","44942840","44942882","44943161","44943173"]],[["44942814","44942816","44942840","44942884","44943018","44943158","44943161","44943173"],["44943018","44943158","44943161","44942814","44942816","44942840","44942884","44943173"]],[["44942818","44942828","44942996","44943140","44943155","44943158","44943161","44943173"],["44942996","44943140","44943155","44942818","44942828","44943158","44943161","44943173"]],[["44942814","44942820","44942848","44942884","44942982","44943042","44943158","44943161"],["44942982","44943042","44943158","44942814","44942820","44942848","44942884","44943161"]],[["44942818","44942828","44942850","44942964","44943018","44943022","44943161","44943173"],["44942964","44943018","44943022","44942818","44942828","44942850","44943161","44943173"]],[["44942818","44942840","44942892","44942964","44943002","44943056","44943158","44943161"],["44942964","44943002","44943056","44942818","44942840","44942892","44943158","44943161"]],[["44942818","44942854","44942882","44942964","44942982","44942994","44943000","44943056"],["44942964","44942982","44942994","44942818","44942854","44942882","44943000","44943056"]]],"tags":[["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 base"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 bust"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"],["AP2 shock"]],"cut":[21,19,4,3,29,57,30,32,58,6,60,47,31,51,20,48,7,50,16,26,42,53,44,59,40,49,11,17,38,37],"cutMsg":"Cut 64 to 30 in 8 rounds (58 → 53 → 48 → 44 → 40 → 36 → 33 → 30), 300 fresh nights a round, ranked against CBB $6K Pull Up Jumper [$2K to 1st]. Ranked by sim cash %, weighted by your entries in each contest. By merit (floor 5): kept by idea AP2 base 17, AP2 bust 8, AP2 shock 5; a lineup sharing 7+ players with a better one its idea kept was skipped.","fill":{"197791872":[58,7,30]},"fillMsg":"Largest core across the night's 3 entries: Hansberry / Moreno / Kusturica in 1 (33%). Portfolios from the final 30 on the slate's nights (#77782892), each lineup in at most 3 contests, the flagships first, then the main contests (each best first by board value), then the rest by stake: CBB $6K Pull Up Jumper [$2K to 1st] [Flagship (top-half random)]: 3 of 5, short: the final pool runs out under the caps together; raise Keep, or loosen it, largest core Hansberry / Moreno / Kusturica in 1 (33%) (expected back $76.31 on $45.00, one cashes in 61% of nights). Review any one below. Load the entries file to export them.","late":[["44942980","44943004","44943056","44942814","44943161","44942912","44943155","44942992"],["44942964","44943018","44943020","44942814","44942860","44943173","44943161","44942840"],["44942984","44942986","44942996","44943155","44943161","44942882","44942818","44943056"],["44942996","44943018","44943056","44943158","44943161","44943173","44942968","44943155"],["44942964","44943004","44943136","44942814","44943161","44943173","44943158","44943018"],["44942982","44943008","44943173","44942820","44942828","44942886","44943155","44943158"],["44943161","44943173","44943064","44942814","44942816","44942912","44942818","44943158"],["44942984","44943000","44943042","44942814","44943158","44943173","44943155","44943056"],["44942980","44943000","44943008","44942814","44942860","44942886","44942982","44942992"],["44942996","44943004","44943042","44942814","44943173","44943179","44943155","44942964"],["44942964","44942996","44943000","44942820","44942860","44943173","44942982","44943018"],["44942964","44943064","44943140","44942814","44942816","44942886","44942982","44943161"],["44942964","44942984","44943080","44943161","44943173","44942884","44942818","44943158"],["44942984","44943042","44943074","44942814","44943161","44942854","44942974","44942978"],["44942980","44942982","44943042","44943155","44943173","44943179","44942968","44942974"],["44942980","44943012","44943042","44942816","44943158","44942824","44942982","44943144"],["44943158","44943161","44943080","44942814","44943173","44942896","44942968","44943155"],["44942982","44943004","44943012","44942814","44943173","44942912","44942974","44943158"],["44942964","44943042","44943056","44942820","44942824","44942882","44942974","44943155"],["44942982","44943161","44943136","44942814","44942848","44943173","44943155","44943158"],["44942964","44943161","44943008","44942840","44943173","44942882","44942818","44942982"],["44942982","44943161","44943004","44942820","44943173","44942882","44943155","44943158"],["44942980","44943000","44943002","44943161","44942860","44943173","44942974","44942992"],["44942964","44942980","44943140","44942814","44942816","44942884","44943161","44943144"],["44942964","44943008","44943140","44942820","44943161","44943179","44942968","44942982"],["44942994","44943000","44943042","44943158","44942820","44942882","44943022","44942964"],["44943161","44943000","44943042","44942814","44942840","44942892","44943155","44943158"],["44942964","44942980","44943144","44943161","44942850","44942854","44943158","44942982"],["44942980","44943012","44943056","44942814","44943158","44942854","44942982","44943018"],["44943004","44943012","44943064","44942814","44943161","44943173","44942964","44943000"],["44942964","44943173","44943056","44942814","44942840","44942894","44943155","44943158"],["44942964","44943018","44943064","44942814","44943173","44942884","44943155","44943161"],["44943161","44943012","44943140","44942814","44942820","44942882","44943158","44942982"],["44942964","44942994","44943012","44942820","44942854","44942894","44942982","44943161"],["44942980","44943173","44943060","44942814","44942820","44942884","44942974","44943158"],["44942982","44943000","44943010","44942820","44942858","44942886","44942968","44943158"],["44943158","44942984","44943140","44942820","44943161","44942882","44942974","44943155"],["44942982","44943012","44943140","44942814","44942860","44943173","44942968","44943158"],["44943000","44943012","44943173","44942816","44942848","44942860","44942982","44942814"],["44942964","44943161","44943018","44943164","44942864","44943179","44942968","44943158"]],"assign":[["44942980","44942992","44943004","44942814","44942912","44943155","44943056","44943161"],["44942964","44943018","44943020","44942814","44942840","44942860","44943161","44943173"],["44942984","44942986","44942996","44942818","44942882","44943155","44943056","44943161"],["44942968","44942996","44943018","44943155","44943158","44943161","44943056","44943173"],["44942964","44943004","44943018","44942814","44943158","44943161","44943136","44943173"],["44942982","44943008","44943155","44942820","44942828","44942886","44943158","44943173"],["44943064","44943158","44943161","44942814","44942816","44942818","44942912","44943173"],["44942984","44943000","44943042","44942814","44943155","44943158","44943056","44943173"],["44942980","44942982","44942992","44942814","44942860","44942886","44943000","44943008"],["44942964","44942996","44943004","44942814","44943155","44943173","44943042","44943179"],["44942964","44942982","44942996","44942820","44942860","44943173","44943000","44943018"],["44942964","44942982","44943064","44942814","44942816","44942886","44943140","44943161"],["44942964","44942984","44943080","44942818","44942884","44943158","44943161","44943173"],["44942974","44942978","44942984","44942814","44942854","44943161","44943042","44943074"],["44942968","44942974","44942980","44943155","44943173","44943179","44942982","44943042"],["44942980","44942982","44943012","44942816","44942824","44943158","44943042","44943144"],["44942968","44943080","44943155","44942814","44942896","44943158","44943161","44943173"],["44942974","44942982","44943004","44942814","44942912","44943158","44943012","44943173"],["44942964","44942974","44943042","44942820","44942824","44942882","44943056","44943155"],["44942982","44943136","44943155","44942814","44942848","44943158","44943161","44943173"],["44942964","44942982","44943008","44942818","44942840","44942882","44943161","44943173"],["44942982","44943004","44943155","44942820","44942882","44943158","44943161","44943173"],["44942974","44942980","44942992","44942860","44943161","44943173","44943000","44943002"],["44942964","44942980","44943140","44942814","44942816","44942884","44943144","44943161"],["44942964","44942968","44942982","44942820","44943161","44943179","44943008","44943140"],["44942964","44942994","44943000","44942820","44942882","44943158","44943022","44943042"],["44943000","44943042","44943155","44942814","44942840","44942892","44943158","44943161"],["44942964","44942980","44942982","44942850","44942854","44943158","44943144","44943161"],["44942980","44942982","44943012","44942814","44942854","44943158","44943018","44943056"],["44942964","44943000","44943004","44942814","44943161","44943173","44943012","44943064"],["44942964","44943056","44943155","44942814","44942840","44942894","44943158","44943173"],["44942964","44943018","44943064","44942814","44942884","44943155","44943161","44943173"],["44942982","44943012","44943140","44942814","44942820","44942882","44943158","44943161"],["44942964","44942982","44942994","44942820","44942854","44942894","44943012","44943161"],["44942974","44942980","44943060","44942814","44942820","44942884","44943158","44943173"],["44942968","44942982","44943000","44942820","44942858","44942886","44943010","44943158"],["44942974","44942984","44943140","44942820","44942882","44943155","44943158","44943161"],["44942968","44942982","44943012","44942814","44942860","44943158","44943140","44943173"],["44942982","44943000","44943012","44942814","44942816","44942848","44942860","44943173"],["44942964","44942968","44943018","44942864","44943158","44943161","44943164","44943179"]],"slots":["G","G","G","F","F","F","UTIL","UTIL"],"errors":[]}
+===== guard: cmp main vs T3
+byte-identical

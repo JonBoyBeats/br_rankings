@@ -3114,6 +3114,15 @@ function audit(name, L, o) {
   check("F6: CBB flagship P+D r 0.00, q 0.14, main unchanged; the NBA field keeps r 0.10 / q 0.06 flagship and r 0.10 / q 0.10 main",
         JSON.stringify(pdk.cbb) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.00, q: 0.14, K: 5 } }) &&
         JSON.stringify(pdk.nba) === JSON.stringify({ main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.10, q: 0.06, K: 5 } }), JSON.stringify(pdk));
+  // T3 (2026-12-07): the Pull Up Jumper field's target is the field file's ownership ^ 1.25 (sums to 800, none over 100);
+  // mains keep the shown ownership (no gamma)
+  const t3 = await pg.evaluate(() => {
+    const b = { a: 90, f: 15, h: 0 }; for (let i = 0; i < 40; i++) b["p" + i] = 20; const t = ownTarget(b, 1.25), v = Object.values(t);
+    return { g: OWN_GAMMA, sum: v.reduce((x, y) => x + y, 0), max: Math.max.apply(null, v), zero: t.h, ratio: t.p0 / t.f, id: ownTarget(b, 1).p0 / ownTarget(b, 1).f, capA: t.a };
+  });
+  check("T3: OWN_GAMMA is flagship 1.25 only; ownTarget sums to 800, caps at 100, keeps 0 at 0, raises the ratio to ^1.25",
+        JSON.stringify(t3.g) === JSON.stringify({ flagship: 1.25 }) && Math.abs(t3.sum - 800) < 1e-6 && t3.max <= 100 + 1e-9 && t3.zero === 0 &&
+        t3.capA === 100 && Math.abs(t3.id - 4 / 3) < 1e-9 && Math.abs(t3.ratio - Math.pow(4 / 3, 1.25)) < 1e-9, JSON.stringify(t3));
   // F8 (2026-12-04): the sim's teammate zero-sum, CBB only; teamZS null = the sim before, to the bit
   const f8 = await pg.evaluate(() => {
     const cx = ctx(), cbbZS = cx.teamZS, z = fieldDoc.z;
