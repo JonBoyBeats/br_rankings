@@ -257,6 +257,30 @@ The best-fit gamma of the P+D field's ownership target (field file's ownership ^
 - Flagship (live gamma 1.25): last night 2026-12-05 157591 best 1.05 (top-5 +3.2, top-10 MAE 14.85); running best 1.25 over 22 nights (|top-5| 19.61, top-10 MAE 13.37; at live gamma 19.61 / 13.37)
 
 
+## Flagship best first (own payout) vs top-half random (from 2026-12-08; the owner via the hub, PROVISIONAL)
+
+The Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout (the cut's per-contest board); PREVIOUS = top-half random by the blended value, re-run nightly (fill_shadow_flagrand). Per graded Pull Up Jumper slate: the shadow's finish pct minus the entered lineups' (+ = live better). Review at 10 slates, beside T3: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. Jon's deliberate freeze exception; no direct evidence for best first in the flagship (11-27 gate / F3: sim-ranked picks lost to random under the old field). Pull Up Jumper dollars from 12-08 carry two changes (T3's field and this fill); T3's review reads the field (KS), not the fill.
+
+- Slates: 0 of 10
+- Small group (read at its 30-contest review): 0 contests graded
+
+
+## Tier A per night (display only)
+
+Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.
+
+- 2026-11-27_157547: 8 lineups from 4 ideas
+- 2026-11-28_157555: 9 lineups from 3 ideas
+- 2026-11-29_157384: 1 lineup from 1 idea
+- 2026-11-30_157386: 7 lineups from 3 ideas
+- 2026-12-02_157583: 9 lineups from 1 idea
+- 2026-12-03_157585: 7 lineups from 4 ideas
+- 2026-12-04_157825: 16 lineups from 3 ideas
+- 2026-12-05_157589: 4 lineups from 2 ideas
+- 2026-12-05_157591: 5 lineups from 2 ideas
+- 2026-12-06_157593: 9 lineups from 2 ideas
+
+
 ## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)
 
 Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0.

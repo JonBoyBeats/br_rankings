@@ -2291,6 +2291,8 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     "fill_shadow_capsoff": (sd.get("ids") or {}).get("fill_shadow_capsoff", {}).get(cid) or [],
                     # top-half random, PREVIOUS since the mains went best first (2026-12-04)
                     "fill_shadow_rand": (sd.get("ids") or {}).get("fill_shadow_rand", {}).get(cid) or [],
+                    # flagship best first by own payout (2026-12-07): PREVIOUS, top-half random by the blended value
+                    "fill_shadow_flagrand": ((sd.get("ids") or {}).get("fill_shadow_flagrand") or {}).get(cid) or [],
                     # teammate zero-sum (F8, 2026-12-04): the cut and fill replayed with TEAM_ZS and without (PREVIOUS)
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],
                     "fill_shadow_nozs": (sd.get("ids") or {}).get("fill_shadow_nozs", {}).get(cid) or []}

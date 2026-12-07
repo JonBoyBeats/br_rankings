@@ -63,6 +63,9 @@ async function routes(pg) {
     // Main fill (2026-12-04): the arms below were defined on the top-half random main fill, so they run with it; the live
     // fill's choice is the build's pick.mainFill ("best" from 2026-12-04; absent before: random)
     if ($("mainFill")) $("mainFill").value = "random";
+    // Flagship fill (2026-12-07): every arm runs with the build's own choice (pick.flagFill "best" from 2026-12-08; absent: random),
+    // so the arms differ from the live fill only where they always did; fill_shadow_flagrand below is its PREVIOUS
+    if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
     const msgs = {}, res = {};
     const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
     // best first: the random fill's keys replaced by the cut's board value (higher first), so the same caps and relax
@@ -117,6 +120,15 @@ async function routes(pg) {
     // fill_shadow_rand (2026-12-04, the operator adopted best first for the mains; PREVIOUS = top-half random): the page's
     // fill with Main fill on Top-half random, every contest kept; run last, so every arm above is unchanged
     { const ro = {}; msgs.fill_shadow_rand = await pickPortfolios(ro); res.fill_shadow_rand = ro; }
+    // fill_shadow_flagrand (2026-12-07, the owner via the hub adopted best first by own payout for the flagship profile; PREVIOUS =
+    // top-half random by the blended value): the live fill (the build's Main fill) with Flagship fill on Top-half random, kept for
+    // the flagship-profile contests (the Pull Up Jumper, the small group); only for a build filled best first
+    if (pk.flagFill === "best" && $("flagFill")) {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("flagFill").value = "random";
+      try { const fo = {}; msgs.fill_shadow_flagrand = await pickPortfolios(fo); res.fill_shadow_flagrand = {};
+        Object.keys(fo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && profileOf(c) === "flagship") res.fill_shadow_flagrand[cid] = fo[cid]; });
+      } finally { $("mainFill").value = mf0; $("flagFill").value = "best"; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -133,6 +145,7 @@ async function routes(pg) {
       $("cutKeep").value = B.cut.keep || 500; $("cutPct").value = B.cut.pct || 10; $("cutNights").value = B.cut.nights || 2000;
       $("cutMode").value = B.cut.mode === "equal" ? "equal" : "merit"; $("cutRank").value = B.cut.rank === "cash" ? "cash" : "board";
       if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
+      if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
       const zs0 = TEAM_ZS, ns0 = state.nightsSeed;
       zsPair = { bank_at: bankAt };
       try {
@@ -146,7 +159,7 @@ async function routes(pg) {
       } finally { TEAM_ZS = zs0; state.nightsSeed = ns0; }
       zsPair.secs = (Date.now() - t0) / 1000;
     }
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand,
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null,
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);

@@ -253,6 +253,12 @@ the small group apart (finish pct first, then top-10% and dollars; review at 30 
 High Five and the small group never count in the 12-04 reviews or the T3 review (dk_contest_type.review_type). With a late
 swap on a small contest, run `python3 scripts/dk_eval.py smallswap --mirror ../br-adp-mirror --sync ../dk-sync` (after a
 `git pull` in the dk-sync clone) and commit `analysis/cbb/dk/small_swap.csv`: one line, entered minus no swap.
+**Flagship best first (2026-12-07, the owner via the hub, PROVISIONAL):** the Pull Up Jumper (and the small group, on its own
+draw) fills best first by its own simulated payout. The fill shadows above also re-run the PREVIOUS fill, top-half random
+(`fill_shadow_flagrand`, same file); `fillshadow` grades it. The scorecard's "Flagship best first" section counts graded Pull Up
+Jumper slates from 12-08 toward the review at 10, beside T3 (back to random if the shadow is ahead on finish pct on 7 or more, or
+the mean is negative beyond 2 SE): give the count, say any **RED** line (a best-first build with standings and no shadow), and take
+the VERDICT to the hub when it shows. "Tier A per night" is display only: no line in the report needed.
 
 **Nightly**, give one line only: which standings were graded, and the projection gate's state
 (`analysis/cbb/dk/gate.json`). No rule-set verdicts from one night.

@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-07T18:03:56+00:00",
+  "generated": "2026-12-07T18:14:47+00:00",
   "through": "2026-12-06",
   "nights": 21,
   "note": "21 nights (30 slates), 2026-11-16 to 2026-12-06. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -1700,6 +1700,18 @@
     "source": "scorecard.md"
    },
    {
+    "id": "flag_best",
+    "title": "Flagship best first (own payout) vs top-half random",
+    "status": "FORWARD TEST",
+    "chip": "settling 0 of 10",
+    "nights": 0,
+    "of": 10,
+    "read": "graded nights toward the review",
+    "stop_rule": "back to top-half random if the shadow is ahead on finish pct on 7+ of 10, or the mean is negative beyond 2 SE (PROVISIONAL)",
+    "review_date": null,
+    "source": "scorecard.md"
+   },
+   {
     "id": "fill_main",
     "title": "Previous: mains top-half random, nightly shadow of best-first",
     "status": "SHADOW",
@@ -2231,6 +2243,14 @@
   {
    "title": "Gamma dial (tracking only; the hub 2026-12-07)",
    "note": "The best-fit gamma of the P+D field's ownership target (field file's ownership ^ gamma, T3's grid 0.60–1.80, scored as T3 scored: lowest |top-5 error| within 0.1, then top-10 MAE), per graded night and running over all graded nights (battle-royale-research scripts/dk_gamma_dial.py, gamma_dial.csv). Nothing live moves on it: at the T3 review (10 Pull Up Jumper slates) gamma is refitted once per class on top-5 and top-10 MAE together and taken to the hub. - Main (live gamma 1.00): last night 2026-12-06 157593 best 0.95 (top-5 +0.4, top-10 MAE 7.63); running best 1.00 over 24 nights (|top-5| 17.91, top-10 MAE 10.58; at live gamma 17.91 / 10.58) - Flagship (live gamma 1.25): last night 2026-12-05 157591 best 1.05 (top-5 +3.2, top-10 MAE 14.85); running best 1.25 over 22 nights (|top-5| 19.61, top-10 MAE 13.37; at live gamma 19.61 / 13.37)"
+  },
+  {
+   "title": "Flagship best first (own payout) vs top-half random (from 2026-12-08; the owner via the hub, PROVISIONAL)",
+   "note": "The Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout (the cut's per-contest board); PREVIOUS = top-half random by the blended value, re-run nightly (fill_shadow_flagrand). Per graded Pull Up Jumper slate: the shadow's finish pct minus the entered lineups' (+ = live better). Review at 10 slates, beside T3: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. Jon's deliberate freeze exception; no direct evidence for best first in the flagship (11-27 gate / F3: sim-ranked picks lost to random under the old field). Pull Up Jumper dollars from 12-08 carry two changes (T3's field and this fill); T3's review reads the field (KS), not the fill. - Slates: 0 of 10 - Small group (read at its 30-contest review): 0 contests graded"
+  },
+  {
+   "title": "Tier A per night (display only)",
+   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-11-27_157547: 8 lineups from 4 ideas - 2026-11-28_157555: 9 lineups from 3 ideas - 2026-11-29_157384: 1 lineup from 1 idea - 2026-11-30_157386: 7 lineups from 3 ideas - 2026-12-02_157583: 9 lineups from 1 idea - 2026-12-03_157585: 7 lineups from 4 ideas - 2026-12-04_157825: 16 lineups from 3 ideas - 2026-12-05_157589: 4 lineups from 2 ideas - 2026-12-05_157591: 5 lineups from 2 ideas - 2026-12-06_157593: 9 lineups from 2 ideas"
   },
   {
    "title": "Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)",
@@ -3507,6 +3527,46 @@
      ""
     ],
     "headline": "The best-fit gamma of the P+D field's ownership target (field file's ownership ^ gamma, T3's grid 0.60–1.80, scored as T3 scored: lowest |top-5 error| within 0.1, then top-10 MAE), per graded night and running over all graded nights (battle-royale-research scripts/dk_gamma_dial.py, gamma_dial.csv). Nothing live moves on it: at the T3 review (10 Pull Up Jumper slates) gamma is refitted once per class on top-5 and top-10 MAE together and taken to the hub.",
+    "research_detail": false
+   },
+   {
+    "area": "flag_best",
+    "title": "Flagship best first (own payout) vs top-half random (from 2026-12-08; the owner via the hub, PROVISIONAL)",
+    "level": 2,
+    "md": [
+     "## Flagship best first (own payout) vs top-half random (from 2026-12-08; the owner via the hub, PROVISIONAL)",
+     "",
+     "The Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout (the cut's per-contest board); PREVIOUS = top-half random by the blended value, re-run nightly (fill_shadow_flagrand). Per graded Pull Up Jumper slate: the shadow's finish pct minus the entered lineups' (+ = live better). Review at 10 slates, beside T3: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. Jon's deliberate freeze exception; no direct evidence for best first in the flagship (11-27 gate / F3: sim-ranked picks lost to random under the old field). Pull Up Jumper dollars from 12-08 carry two changes (T3's field and this fill); T3's review reads the field (KS), not the fill.",
+     "",
+     "- Slates: 0 of 10",
+     "- Small group (read at its 30-contest review): 0 contests graded",
+     ""
+    ],
+    "headline": "The Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout (the cut's per-contest board); PREVIOUS = top-half random by the blended value, re-run nightly (fill_shadow_flagrand). Per graded Pull Up Jumper slate: the shadow's finish pct minus the entered lineups' (+ = live better). Review at 10 slates, beside T3: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. Jon's deliberate freeze exception; no direct evidence for best first in the flagship (11-27 gate / F3: sim-ranked picks lost to random under the old field). Pull Up Jumper dollars from 12-08 carry two changes (T3's field and this fill); T3's review reads the field (KS), not the fill.",
+    "research_detail": false
+   },
+   {
+    "area": "tier_a",
+    "title": "Tier A per night (display only)",
+    "level": 2,
+    "md": [
+     "## Tier A per night (display only)",
+     "",
+     "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",
+     "",
+     "- 2026-11-27_157547: 8 lineups from 4 ideas",
+     "- 2026-11-28_157555: 9 lineups from 3 ideas",
+     "- 2026-11-29_157384: 1 lineup from 1 idea",
+     "- 2026-11-30_157386: 7 lineups from 3 ideas",
+     "- 2026-12-02_157583: 9 lineups from 1 idea",
+     "- 2026-12-03_157585: 7 lineups from 4 ideas",
+     "- 2026-12-04_157825: 16 lineups from 3 ideas",
+     "- 2026-12-05_157589: 4 lineups from 2 ideas",
+     "- 2026-12-05_157591: 5 lineups from 2 ideas",
+     "- 2026-12-06_157593: 9 lineups from 2 ideas",
+     ""
+    ],
+    "headline": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",
     "research_detail": false
    },
    {

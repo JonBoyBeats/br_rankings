@@ -405,5 +405,17 @@ check("gamma dial: T3's rule (lowest |top-5| within 0.1, then top-10 MAE) per ni
       SC.gamma_best({1.0: (5.0, 10.0), 1.05: (5.05, 9.0), 1.25: (0.5, 12.0)}) == 1.25 and SC.gamma_best({1.0: (1.0, 10.0), 1.05: (1.0, 9.5)}) == 1.05
       and any(x.startswith("- Main (live gamma 1.00): last night 2026-12-02 1 best 1.05") and "running best 1.05 over 2 nights" in x for x in gl)
       and any("No fit for 2026-12-03 2 flagship: no pool" in x for x in gl), gl)
+# flagship best first (2026-12-07): per PUJ slate, shadow minus live finish pct; the small group apart; RED with no shadow
+fr = []
+for k, (e, sh) in enumerate(((0.40, 0.50), (0.45, 0.40))):
+    for who, fp in (("entered", e), ("fill_shadow_flagrand", sh)):
+        fr.append({"date": "2026-12-%02d" % (8 + k), "draft_group": str(k), "contest_id": "p%d" % k, "contest": "CBB $4K Pull Up Jumper", "entries": "313",
+                   "who": who, "finish_pct": str(fp), "dollars": "10" if who == "entered" else "4"})
+fr += [{"date": "2026-12-08", "draft_group": "0", "contest_id": "s1", "contest": "CBB Big Five", "entries": "45", "who": w, "finish_pct": f, "dollars": "0"}
+       for w, f in (("entered", "0.30"), ("fill_shadow_flagrand", "0.50"))]
+fl = SC.flag_best_lines(fr, builds_dir="/nonexistent")
+check("flagship best first: slates counted from 12-08, shadow − live finish pct, the small group apart",
+      "- Slates: 2 of 10 (2026-12-08_0, 2026-12-09_1)" in fl and any(x.startswith("- Finish pct, shadow − live: +0.025") and "shadow ahead 1" in x for x in fl)
+      and any(x.startswith("- Small group (read at its 30-contest review): 1 contests graded, finish pct shadow − live +0.200") for x in fl), fl)
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

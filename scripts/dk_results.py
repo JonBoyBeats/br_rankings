@@ -78,6 +78,8 @@ COUNTED = [
      "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10"),
     ("t3", "T3: Pull Up Jumper field target ^ 1.25 vs PREVIOUS", r"## Pull Up Jumper field target.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
      "back to gamma 1 if PREVIOUS is closer on KS on 7 or more of 10 (PROVISIONAL)"),
+    ("flag_best", "Flagship best first (own payout) vs top-half random", r"## Flagship best first.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
+     "back to top-half random if the shadow is ahead on finish pct on 7+ of 10, or the mean is negative beyond 2 SE (PROVISIONAL)"),
     ("f8", "F8: teammate zero-sum in the sim vs PREVIOUS", r"F8, the operator\)\n\n.*?\n- Nights: (?P<n>\d+) of (?P<at>\d+)",
      "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE"),
 ]
@@ -570,7 +572,7 @@ def build(slates=None, arms=None, today=None):
     # sections and RED lines never reached scorecard.md or the Results tab
     parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
              ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
-             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("gamma", S.gamma_dial_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
+             ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("gamma", S.gamma_dial_lines()), ("flag_best", S.flag_best_lines()), ("tier_a", S.tier_a_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
              "the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.")

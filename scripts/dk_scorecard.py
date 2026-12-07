@@ -31,7 +31,7 @@ the first LAST slates (analysis/cbb/dk/process.md); where it is missing, the sco
 
   python3 scripts/dk_eval.py scorecard        (writes analysis/cbb/dk/scorecard.md; misses --friday prints it too)
 """
-import csv, datetime as dt, glob, json, math, os, statistics as S
+import csv, datetime as dt, glob, json, math, os, re, statistics as S
 from collections import defaultdict
 
 import dk_arms
@@ -342,6 +342,8 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + f6_shadow_lines()
     out += [""] + t3_shadow_lines()
     out += [""] + gamma_dial_lines()
+    out += [""] + flag_best_lines()
+    out += [""] + tier_a_lines()
     out += [""] + f8_shadow_lines()
     out += [""] + bank_lines()
     out += [""] + autopilot_lines()
@@ -1378,6 +1380,94 @@ def gamma_dial_lines(rows=None):
                        run[rb][0], run[rb][1], run[GAMMA_LIVE[cls]][0], run[GAMMA_LIVE[cls]][1]))
     out += ["- No fit for %s %s %s: %s" % (r["date"], r["draft_group"], r["cls"], r["note"]) for r in skip[-5:]]
     return out + [""]
+
+
+# Flagship best first by its own payout (2026-12-07, the owner via the hub, PROVISIONAL; Jon's deliberate freeze exception): the
+# Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout; PREVIOUS =
+# top-half random by the blended value (fill_shadow_flagrand, dk_fill_shadow.js). Per graded PUJ slate from FLAGBEST_FROM: the
+# shadow's finish pct minus the entered lineups' (+ = live better; lower finish pct is better). Review beside T3 at
+# FLAGBEST_REVIEW PUJ slates: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. The small
+# group's contests are read at its 30-contest review. A best-first build with graded PUJ / small standings and no shadow is RED.
+FLAGBEST_FROM, FLAGBEST_REVIEW = "2026-12-08", 10
+
+
+def flag_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    import dk_cards as C
+    import dk_contest_type as CT
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    puj = lambda nm: bool(re.search(r"pull up jumper", nm or "", re.I))
+    red = []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("day") or "") < FLAGBEST_FROM or (b.get("pick") or {}).get("flagFill") != "best":
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        graded = [c for c, v in (b.get("portfolios") or {}).items() if v and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        sf = os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")
+        try:
+            has = os.path.exists(sf) and json.load(open(sf)).get("fill_shadow_flagrand") is not None
+        except (OSError, ValueError):
+            has = False
+        if graded and not has:
+            red.append("- **RED** flagship top-half random shadow (fill_shadow_flagrand) missing for %s (standings in for %d contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
+    by, sm = defaultdict(dict), defaultdict(dict)
+    for r in rows:
+        if r["date"] < FLAGBEST_FROM or r.get("who") not in ("entered", "fill_shadow_flagrand"):
+            continue
+        if puj(r.get("contest")):
+            by["%s_%s" % (r["date"], r["draft_group"])].setdefault(r["contest_id"], {})[r["who"]] = r
+        elif CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0)), date=r["date"]) == "small":
+            sm[r["contest_id"]][r["who"]] = r
+    d, dd, nights = [], [], []
+    for k, cs in sorted(by.items()):
+        full = [c for c in cs.values() if "entered" in c and "fill_shadow_flagrand" in c]
+        if not full:
+            continue
+        nights.append(k)
+        d.append(S.mean(float(c["fill_shadow_flagrand"]["finish_pct"]) - float(c["entered"]["finish_pct"]) for c in full))
+        dd.append(sum(num(c["entered"]["dollars"]) - num(c["fill_shadow_flagrand"]["dollars"]) for c in full))
+    v = C.review_verdict(d, FLAGBEST_REVIEW)
+    out = ["## Flagship best first (own payout) vs top-half random (from 2026-12-08; the owner via the hub, PROVISIONAL)", "",
+           "The Pull Up Jumper and the small group (on its own draw) fill best first by their own contest's simulated mean payout (the "
+           "cut's per-contest board); PREVIOUS = top-half random by the blended value, re-run nightly (fill_shadow_flagrand). Per graded "
+           "Pull Up Jumper slate: the shadow's finish pct minus the entered lineups' (+ = live better). Review at %d slates, beside T3: back "
+           "to random if the shadow is ahead on 7+ of %d, or the mean is negative beyond 2 SE. Jon's deliberate freeze exception; no direct "
+           "evidence for best first in the flagship (11-27 gate / F3: sim-ranked picks lost to random under the old field). Pull Up Jumper "
+           "dollars from 12-08 carry two changes (T3's field and this fill); T3's review reads the field (KS), not the fill." % (FLAGBEST_REVIEW, FLAGBEST_REVIEW), ""]
+    out += red
+    m, se, n = agg(d)
+    out.append("- Slates: %d of %d%s" % (len(nights), FLAGBEST_REVIEW, (" (" + ", ".join(nights) + ")") if nights else ""))
+    if nights:
+        out.append("- Finish pct, shadow − live: %s, shadow ahead %d; dollars live − shadow %s" % (
+            f_ms(m, se, n, fmt="%.3f", signed=True), sum(1 for x in d if x < 0), f_ms(*agg(dd), signed=True)))
+        out.append("- Verdict (flagship fill): %s" % ({"revert": "REVERT to top-half random"}.get(v, v) or "not yet").upper())
+    sfull = [c for c in sm.values() if "entered" in c and "fill_shadow_flagrand" in c]
+    out.append("- Small group (read at its 30-contest review): %d contests graded%s" % (len(sfull), (", finish pct shadow − live %+.3f, dollars live − shadow %+.2f" % (
+        S.mean(float(c["fill_shadow_flagrand"]["finish_pct"]) - float(c["entered"]["finish_pct"]) for c in sfull),
+        sum(num(c["entered"]["dollars"]) - num(c["fill_shadow_flagrand"]["dollars"]) for c in sfull))) if sfull else ""))
+    return out + [""]
+
+
+# Tier A per night (2026-12-07, display only): each saved build's tier A from its idea board (lineups within the sim's own noise
+# of the best, and from how many ideas)
+def tier_a_lines(builds_dir=None, last=10):
+    rows = {}
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        t = (b.get("idea_board") or {}).get("tierA")
+        if t and b.get("day"):
+            rows["%s_%s" % (b["day"], b.get("draft_group"))] = t
+    if not rows:
+        return []
+    return ["## Tier A per night (display only)", "", "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.", ""] + [
+        "- %s: %d lineup%s from %d idea%s" % (k, t.get("n", 0), "" if t.get("n") == 1 else "s", t.get("ideas", 0), "" if t.get("ideas") == 1 else "s")
+        for k, t in sorted(rows.items())[-last:]] + [""]
 
 
 # Teammate zero-sum (F8, 2026-12-04; battle-royale-research f8_teammate_zs_2026-12-04.md): the sim's TEAM_ZS (lambda 0.12)
