@@ -79,7 +79,10 @@ function audit(name, L, o) {
   // the classic layout for the checks below (the one-screen builder is checked at the end)
   // DK_PAGE_SEED=<n> seeds the page's Math.random (the bank, the cut and the nights seed), so a run that failed can be replayed
   // exactly (2026-12-07: DK_PAGE_SEED=29 gives an And-One fill with a C4 relax step, the "mains best first" case below)
-  if (process.env.DK_PAGE_SEED) await pg.addInitScript(sd => { let t = sd >>> 0; Math.random = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }, +process.env.DK_PAGE_SEED);
+  // every run is seeded (2026-12-07): without DK_PAGE_SEED a fresh seed is drawn and printed first, so any failure can be replayed
+  const PAGE_SEED = process.env.DK_PAGE_SEED ? +process.env.DK_PAGE_SEED : 1 + Math.floor(Math.random() * 1e9);
+  console.log("DK_PAGE_SEED=" + PAGE_SEED + " (replay a failure with this)");
+  await pg.addInitScript(sd => { let t = sd >>> 0; Math.random = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }, PAGE_SEED);
   await pg.addInitScript(() => { try { if (!sessionStorage.getItem("nbInit")) { localStorage.setItem("dkcbb:nb", "false"); sessionStorage.setItem("nbInit", "1"); } } catch (e) {} });
   let dialogs = [];
   pg.on("dialog", d => { dialogs.push(d.message()); d.accept(); });       // Fill all contests asks before replacing
