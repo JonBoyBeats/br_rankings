@@ -8803,3 +8803,348 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-03,157585,variant of #7,no rules,198470635,CBB $50 Dime Time [Just $0.10!],4,0,4,1,1.0,0.0588,0.0,0.0,0.0,0.0,50.0,50.0,tool-2026-12-03-fillshadow
 2026-12-03,157585,variant of #8,no rules,198470635,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
 2026-12-03,157585,variant of #9,no rules,198470635,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.25,0.5,,,,,tool-2026-12-03-fillshadow
+2026-12-04,157825,AP2 base,excludes,198491896,CBB $5K Pull Up Jumper [$1K to 1st],3500,34,1401,8,0.4003,0.7273,0.034,0.10828571428571429,0.0,0.0,38.4,19.6,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 bust,excludes,198491896,CBB $5K Pull Up Jumper [$1K to 1st],1000,30,430,2,0.43,0.1818,0.03,0.113,0.0,0.0,46.5,38.9,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 shock,excludes,198491896,CBB $5K Pull Up Jumper [$1K to 1st],500,16,198,0,0.396,0.0,0.016,0.084,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #11,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],7,0,7,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #14,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],6,0,6,0,1.0,0.0,0.16666666666666666,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #15,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #156,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],15,0,15,0,1.0,0.0,0.13333333333333333,0.13333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #19,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],11,0,11,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #190,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],19,0,19,1,1.0,0.0909,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #2,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.25,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #28,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],11,0,11,0,1.0,0.0,0.0,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #3,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],6,0,6,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #416,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],17,0,17,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #44,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],16,0,16,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #533,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],18,0,18,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #6,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #64,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #65,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #68,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #7,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #71,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],11,0,11,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #9,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #92,no rules,198491896,CBB $5K Pull Up Jumper [$1K to 1st],14,0,14,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 base,excludes,198491898,CBB $1.25K And-One,3500,34,1401,16,0.4003,0.8,0.05228571428571428,0.12171428571428572,0.125,0.1875,87.8,78.1,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 bust,excludes,198491898,CBB $1.25K And-One,1000,30,430,4,0.43,0.2,0.052,0.13,0.25,0.75,90.3,99.8,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 shock,excludes,198491898,CBB $1.25K And-One,500,16,198,1,0.396,0.05,0.032,0.096,0.0,0.0,48.2,45.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #11,no rules,198491898,CBB $1.25K And-One,7,0,7,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #14,no rules,198491898,CBB $1.25K And-One,6,0,6,0,1.0,0.0,0.5,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #15,no rules,198491898,CBB $1.25K And-One,5,0,5,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #156,no rules,198491898,CBB $1.25K And-One,15,0,15,0,1.0,0.0,0.13333333333333333,0.13333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #19,no rules,198491898,CBB $1.25K And-One,11,0,11,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #190,no rules,198491898,CBB $1.25K And-One,19,0,19,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #2,no rules,198491898,CBB $1.25K And-One,4,0,4,0,1.0,0.0,0.25,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #28,no rules,198491898,CBB $1.25K And-One,11,0,11,0,1.0,0.0,0.09090909090909091,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #3,no rules,198491898,CBB $1.25K And-One,6,0,6,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #416,no rules,198491898,CBB $1.25K And-One,17,0,17,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #44,no rules,198491898,CBB $1.25K And-One,16,0,16,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #533,no rules,198491898,CBB $1.25K And-One,18,0,18,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #6,no rules,198491898,CBB $1.25K And-One,3,0,3,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #64,no rules,198491898,CBB $1.25K And-One,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #65,no rules,198491898,CBB $1.25K And-One,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #68,no rules,198491898,CBB $1.25K And-One,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #7,no rules,198491898,CBB $1.25K And-One,9,0,9,0,1.0,0.0,0.1111111111111111,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #71,no rules,198491898,CBB $1.25K And-One,11,0,11,0,1.0,0.0,0.0,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #9,no rules,198491898,CBB $1.25K And-One,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #92,no rules,198491898,CBB $1.25K And-One,14,0,14,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 base,excludes,198491899,CBB $200 Quarter Jukebox,3500,34,1401,16,0.4003,0.8,0.056,0.11314285714285714,0.125,0.1875,85.8,82.3,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 bust,excludes,198491899,CBB $200 Quarter Jukebox,1000,30,430,4,0.43,0.2,0.055,0.122,0.25,0.75,90.5,99.8,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 shock,excludes,198491899,CBB $200 Quarter Jukebox,500,16,198,1,0.396,0.05,0.036,0.09,0.0,0.0,48.2,45.8,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #11,no rules,198491899,CBB $200 Quarter Jukebox,7,0,7,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #14,no rules,198491899,CBB $200 Quarter Jukebox,6,0,6,0,1.0,0.0,0.5,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #15,no rules,198491899,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #156,no rules,198491899,CBB $200 Quarter Jukebox,15,0,15,0,1.0,0.0,0.13333333333333333,0.13333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #19,no rules,198491899,CBB $200 Quarter Jukebox,11,0,11,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #190,no rules,198491899,CBB $200 Quarter Jukebox,19,0,19,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #2,no rules,198491899,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.25,0.25,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #28,no rules,198491899,CBB $200 Quarter Jukebox,11,0,11,0,1.0,0.0,0.09090909090909091,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #3,no rules,198491899,CBB $200 Quarter Jukebox,6,0,6,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #416,no rules,198491899,CBB $200 Quarter Jukebox,17,0,17,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #44,no rules,198491899,CBB $200 Quarter Jukebox,16,0,16,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #533,no rules,198491899,CBB $200 Quarter Jukebox,18,0,18,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #6,no rules,198491899,CBB $200 Quarter Jukebox,3,0,3,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #64,no rules,198491899,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #65,no rules,198491899,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #68,no rules,198491899,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #7,no rules,198491899,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.1111111111111111,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #71,no rules,198491899,CBB $200 Quarter Jukebox,11,0,11,0,1.0,0.0,0.0,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #9,no rules,198491899,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #92,no rules,198491899,CBB $200 Quarter Jukebox,14,0,14,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 base,excludes,198492585,CBB $100 Dime Time [Just $0.10!],3500,34,1401,16,0.4003,0.8,0.056,0.12171428571428572,0.125,0.1875,86.6,78.2,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 bust,excludes,198492585,CBB $100 Dime Time [Just $0.10!],1000,30,430,4,0.43,0.2,0.055,0.13,0.25,0.75,89.3,99.5,results-2026-12-04-cards-item6
+2026-12-04,157825,AP2 shock,excludes,198492585,CBB $100 Dime Time [Just $0.10!],500,16,198,1,0.396,0.05,0.036,0.096,0.0,0.0,47.8,45.4,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #11,no rules,198492585,CBB $100 Dime Time [Just $0.10!],7,0,7,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #14,no rules,198492585,CBB $100 Dime Time [Just $0.10!],6,0,6,0,1.0,0.0,0.5,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #15,no rules,198492585,CBB $100 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #156,no rules,198492585,CBB $100 Dime Time [Just $0.10!],15,0,15,0,1.0,0.0,0.13333333333333333,0.13333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #19,no rules,198492585,CBB $100 Dime Time [Just $0.10!],11,0,11,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #190,no rules,198492585,CBB $100 Dime Time [Just $0.10!],19,0,19,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #2,no rules,198492585,CBB $100 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.25,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #28,no rules,198492585,CBB $100 Dime Time [Just $0.10!],11,0,11,0,1.0,0.0,0.09090909090909091,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #3,no rules,198492585,CBB $100 Dime Time [Just $0.10!],6,0,6,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #416,no rules,198492585,CBB $100 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #44,no rules,198492585,CBB $100 Dime Time [Just $0.10!],16,0,16,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #533,no rules,198492585,CBB $100 Dime Time [Just $0.10!],18,0,18,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #6,no rules,198492585,CBB $100 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #64,no rules,198492585,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #65,no rules,198492585,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #68,no rules,198492585,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #7,no rules,198492585,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.1111111111111111,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #71,no rules,198492585,CBB $100 Dime Time [Just $0.10!],11,0,11,0,1.0,0.0,0.0,0.09090909090909091,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #9,no rules,198492585,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-04,157825,variant of #92,no rules,198492585,CBB $100 Dime Time [Just $0.10!],14,0,14,0,1.0,0.0,0.0,0.0,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 base,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),8500,1,1726,0,0.2031,0.0,0.11058823529411765,0.1955294117647059,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 bust,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),1000,1,195,0,0.195,0.0,0.113,0.202,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 shock,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),500,0,79,0,0.158,0.0,0.092,0.184,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #1,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),30,0,30,0,1.0,0.0,0.26666666666666666,0.4,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #100,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),26,0,26,0,1.0,0.0,0.0,0.07692307692307693,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #106,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),33,0,33,0,1.0,0.0,0.09090909090909091,0.15151515151515152,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #11,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),25,0,25,0,1.0,0.0,0.0,0.04,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #117,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),28,0,28,0,1.0,0.0,0.35714285714285715,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #17,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),26,0,26,0,1.0,0.0,0.038461538461538464,0.038461538461538464,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #2,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),33,0,33,0,1.0,0.0,0.15151515151515152,0.24242424242424243,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #22,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),31,0,31,0,1.0,0.0,0.0,0.03225806451612903,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #25,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),32,0,32,0,1.0,0.0,0.4375,0.53125,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #3,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.10714285714285714,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #35,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),25,0,25,0,1.0,0.0,0.08,0.2,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #39,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),33,0,33,1,1.0,1.0,0.2727272727272727,0.3939393939393939,0.0,1.0,36.4,79.6,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #44,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),33,0,33,0,1.0,0.0,0.09090909090909091,0.15151515151515152,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #6,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),27,0,27,0,1.0,0.0,0.1111111111111111,0.25925925925925924,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #62,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),32,0,32,0,1.0,0.0,0.0625,0.21875,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #7,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),27,0,27,0,1.0,0.0,0.2222222222222222,0.5185185185185185,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #76,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #78,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),24,0,24,0,1.0,0.0,0.0,0.25,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #8,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),32,0,32,0,1.0,0.0,0.0625,0.1875,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #9,no rules,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),35,0,35,0,1.0,0.0,0.11428571428571428,0.22857142857142856,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 base,no rules,198521293,CBB $750 And-One (Early),8500,1,1726,7,0.2031,0.35,0.12329411764705882,0.2308235294117647,0.14285714285714285,0.42857142857142855,59.9,86.8,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 bust,no rules,198521293,CBB $750 And-One (Early),1000,1,195,0,0.195,0.0,0.126,0.236,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 shock,no rules,198521293,CBB $750 And-One (Early),500,0,79,1,0.158,0.05,0.112,0.216,0.0,0.0,44.3,40.2,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #1,no rules,198521293,CBB $750 And-One (Early),30,0,30,0,1.0,0.0,0.26666666666666666,0.43333333333333335,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #100,no rules,198521293,CBB $750 And-One (Early),26,0,26,0,1.0,0.0,0.0,0.07692307692307693,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #106,no rules,198521293,CBB $750 And-One (Early),33,0,33,0,1.0,0.0,0.12121212121212122,0.24242424242424243,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #11,no rules,198521293,CBB $750 And-One (Early),25,0,25,0,1.0,0.0,0.0,0.16,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #117,no rules,198521293,CBB $750 And-One (Early),28,0,28,1,1.0,0.05,0.35714285714285715,0.5714285714285714,1.0,1.0,82.5,71.0,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #17,no rules,198521293,CBB $750 And-One (Early),26,0,26,0,1.0,0.0,0.038461538461538464,0.07692307692307693,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #2,no rules,198521293,CBB $750 And-One (Early),33,0,33,2,1.0,0.1,0.15151515151515152,0.2727272727272727,1.0,1.0,99.4,96.7,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #22,no rules,198521293,CBB $750 And-One (Early),31,0,31,1,1.0,0.05,0.0,0.12903225806451613,0.0,0.0,50.0,43.6,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #25,no rules,198521293,CBB $750 And-One (Early),32,0,32,1,1.0,0.05,0.4375,0.625,0.0,1.0,28.6,67.9,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #3,no rules,198521293,CBB $750 And-One (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.10714285714285714,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #35,no rules,198521293,CBB $750 And-One (Early),25,0,25,1,1.0,0.05,0.12,0.32,0.0,1.0,43.6,83.2,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #39,no rules,198521293,CBB $750 And-One (Early),33,0,33,1,1.0,0.05,0.30303030303030304,0.48484848484848486,1.0,1.0,84.3,76.7,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #44,no rules,198521293,CBB $750 And-One (Early),33,0,33,1,1.0,0.05,0.09090909090909091,0.18181818181818182,0.0,0.0,45.9,39.7,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #6,no rules,198521293,CBB $750 And-One (Early),27,0,27,1,1.0,0.05,0.1111111111111111,0.25925925925925924,0.0,0.0,44.7,37.0,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #62,no rules,198521293,CBB $750 And-One (Early),32,0,32,0,1.0,0.0,0.0625,0.21875,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #7,no rules,198521293,CBB $750 And-One (Early),27,0,27,0,1.0,0.0,0.2962962962962963,0.5555555555555556,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #76,no rules,198521293,CBB $750 And-One (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #78,no rules,198521293,CBB $750 And-One (Early),24,0,24,2,1.0,0.1,0.041666666666666664,0.2916666666666667,0.0,0.0,45.4,24.4,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #8,no rules,198521293,CBB $750 And-One (Early),32,0,32,0,1.0,0.0,0.09375,0.25,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #9,no rules,198521293,CBB $750 And-One (Early),35,0,35,1,1.0,0.05,0.11428571428571428,0.2857142857142857,0.0,0.0,44.2,35.8,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 base,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),8500,1,1726,12,0.2031,0.6,0.14129411764705882,0.3109411764705882,0.5,0.75,100.0,99.9,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 bust,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),1000,1,195,0,0.195,0.0,0.145,0.308,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,AP2 shock,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),500,0,79,1,0.158,0.05,0.126,0.304,0.0,0.0,43.9,34.8,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #1,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),30,0,30,0,1.0,0.0,0.3,0.6,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #100,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),26,0,26,0,1.0,0.0,0.038461538461538464,0.15384615384615385,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #106,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),33,0,33,0,1.0,0.0,0.12121212121212122,0.3333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #11,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),25,0,25,0,1.0,0.0,0.0,0.2,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #117,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),28,0,28,1,1.0,0.05,0.35714285714285715,0.7857142857142857,1.0,1.0,82.5,61.1,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #17,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),26,0,26,0,1.0,0.0,0.038461538461538464,0.15384615384615385,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #2,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),33,0,33,1,1.0,0.05,0.18181818181818182,0.3939393939393939,1.0,1.0,90.4,79.6,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #22,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),31,0,31,0,1.0,0.0,0.0,0.12903225806451613,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #25,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),32,0,32,1,1.0,0.05,0.4375,0.71875,0.0,1.0,28.6,64.7,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #3,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.14285714285714285,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #35,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),25,0,25,0,1.0,0.0,0.12,0.4,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #39,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),33,0,33,1,1.0,0.05,0.30303030303030304,0.696969696969697,1.0,1.0,85.0,65.5,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #44,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),33,0,33,1,1.0,0.05,0.12121212121212122,0.3333333333333333,0.0,1.0,43.0,82.2,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #6,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),27,0,27,1,1.0,0.05,0.1111111111111111,0.4074074074074074,0.0,0.0,44.5,30.6,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #62,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),32,0,32,0,1.0,0.0,0.09375,0.34375,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #7,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),27,0,27,0,1.0,0.0,0.3333333333333333,0.7407407407407407,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #76,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),28,0,28,0,1.0,0.0,0.03571428571428571,0.10714285714285714,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #78,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),24,0,24,1,1.0,0.05,0.041666666666666664,0.375,0.0,0.0,47.9,32.1,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #8,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),32,0,32,0,1.0,0.0,0.15625,0.375,,,,,results-2026-12-04-cards-item6
+2026-12-05,157589,variant of #9,no rules,198521294,CBB $150 Quarter Jukebox [Just $0.25!]  (Early),35,0,35,0,1.0,0.0,0.14285714285714285,0.5142857142857142,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 base,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],8500,2,1721,1,0.2025,1.0,0.07317647058823529,0.15529411764705883,0.0,0.0,45.9,41.0,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 bust,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],1000,2,195,0,0.195,0.0,0.069,0.159,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 shock,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],500,2,86,0,0.172,0.0,0.06,0.14,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #1,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],13,0,13,0,1.0,0.0,0.3076923076923077,0.8461538461538461,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #10,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],23,0,23,0,1.0,0.0,0.2608695652173913,0.4782608695652174,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #13,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],21,0,21,0,1.0,0.0,0.47619047619047616,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #16,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],22,0,22,0,1.0,0.0,0.09090909090909091,0.18181818181818182,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #180,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],19,0,19,0,1.0,0.0,0.0,0.05263157894736842,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #19,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],17,0,17,0,1.0,0.0,0.11764705882352941,0.35294117647058826,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #2,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],17,0,17,0,1.0,0.0,0.0,0.058823529411764705,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #215,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],23,0,23,0,1.0,0.0,0.21739130434782608,0.43478260869565216,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #25,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],27,0,27,0,1.0,0.0,0.2222222222222222,0.37037037037037035,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #336,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],31,0,31,0,1.0,0.0,0.25806451612903225,0.3870967741935484,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #34,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],28,0,28,0,1.0,0.0,0.07142857142857142,0.10714285714285714,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #35,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],17,0,17,0,1.0,0.0,0.0,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #36,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],21,0,21,0,1.0,0.0,0.09523809523809523,0.2857142857142857,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #38,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],17,0,17,0,1.0,0.0,0.23529411764705882,0.47058823529411764,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #39,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],20,0,20,0,1.0,0.0,0.05,0.15,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #48,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],18,0,18,0,1.0,0.0,0.0,0.05555555555555555,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #7,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],20,0,20,0,1.0,0.0,0.05,0.1,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #9,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],26,0,26,0,1.0,0.0,0.038461538461538464,0.07692307692307693,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #91,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],16,0,16,0,1.0,0.0,0.0625,0.25,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #95,no rules,198521307,CBB $3K Pull Up Jumper [$1K to 1st],31,0,31,0,1.0,0.0,0.0,0.06451612903225806,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 base,no rules,198521308,CBB $750 And-One,8500,2,1721,10,0.2025,0.5,0.08258823529411764,0.19564705882352942,0.4,0.6,99.7,99.8,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 bust,no rules,198521308,CBB $750 And-One,1000,2,195,2,0.195,0.1,0.084,0.198,0.0,0.0,43.2,33.0,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 shock,no rules,198521308,CBB $750 And-One,500,2,86,0,0.172,0.0,0.068,0.2,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #1,no rules,198521308,CBB $750 And-One,13,0,13,0,1.0,0.0,0.3076923076923077,0.9230769230769231,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #10,no rules,198521308,CBB $750 And-One,23,0,23,0,1.0,0.0,0.2608695652173913,0.5217391304347826,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #13,no rules,198521308,CBB $750 And-One,21,0,21,0,1.0,0.0,0.5238095238095238,0.7142857142857143,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #16,no rules,198521308,CBB $750 And-One,22,0,22,0,1.0,0.0,0.09090909090909091,0.18181818181818182,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #180,no rules,198521308,CBB $750 And-One,19,0,19,0,1.0,0.0,0.05263157894736842,0.05263157894736842,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #19,no rules,198521308,CBB $750 And-One,17,0,17,1,1.0,0.05,0.17647058823529413,0.35294117647058826,0.0,0.0,41.1,32.4,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #2,no rules,198521308,CBB $750 And-One,17,0,17,0,1.0,0.0,0.0,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #215,no rules,198521308,CBB $750 And-One,23,0,23,1,1.0,0.05,0.30434782608695654,0.5217391304347826,0.0,0.0,34.0,23.5,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #25,no rules,198521308,CBB $750 And-One,27,0,27,0,1.0,0.0,0.25925925925925924,0.4074074074074074,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #336,no rules,198521308,CBB $750 And-One,31,0,31,1,1.0,0.05,0.25806451612903225,0.45161290322580644,0.0,0.0,37.4,28.3,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #34,no rules,198521308,CBB $750 And-One,28,0,28,0,1.0,0.0,0.07142857142857142,0.17857142857142858,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #35,no rules,198521308,CBB $750 And-One,17,0,17,0,1.0,0.0,0.058823529411764705,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #36,no rules,198521308,CBB $750 And-One,21,0,21,0,1.0,0.0,0.09523809523809523,0.42857142857142855,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #38,no rules,198521308,CBB $750 And-One,17,0,17,0,1.0,0.0,0.23529411764705882,0.5294117647058824,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #39,no rules,198521308,CBB $750 And-One,20,0,20,2,1.0,0.1,0.05,0.2,0.0,0.0,44.9,32.4,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #48,no rules,198521308,CBB $750 And-One,18,0,18,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #7,no rules,198521308,CBB $750 And-One,20,0,20,1,1.0,0.05,0.1,0.1,0.0,0.0,44.9,44.4,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #9,no rules,198521308,CBB $750 And-One,26,0,26,2,1.0,0.1,0.038461538461538464,0.11538461538461539,0.0,0.0,46.5,39.5,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #91,no rules,198521308,CBB $750 And-One,16,0,16,0,1.0,0.0,0.125,0.375,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #95,no rules,198521308,CBB $750 And-One,31,0,31,0,1.0,0.0,0.0,0.12903225806451613,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 base,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,8500,2,1721,10,0.2025,0.5,0.08670588235294117,0.1988235294117647,0.4,0.6,99.5,99.6,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 bust,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,1000,2,195,2,0.195,0.1,0.089,0.204,0.0,0.0,40.8,31.6,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 shock,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,500,2,86,0,0.172,0.0,0.078,0.204,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #1,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,13,0,13,0,1.0,0.0,0.3076923076923077,0.9230769230769231,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #10,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,23,0,23,0,1.0,0.0,0.2608695652173913,0.5217391304347826,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #13,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,21,0,21,0,1.0,0.0,0.5238095238095238,0.7619047619047619,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #16,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,22,0,22,0,1.0,0.0,0.09090909090909091,0.18181818181818182,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #180,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,19,0,19,0,1.0,0.0,0.05263157894736842,0.05263157894736842,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #19,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,17,0,17,1,1.0,0.05,0.17647058823529413,0.35294117647058826,0.0,0.0,40.9,33.8,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #2,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,17,0,17,0,1.0,0.0,0.0,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #215,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,23,0,23,1,1.0,0.05,0.30434782608695654,0.5217391304347826,0.0,0.0,34.5,23.2,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #25,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,27,0,27,0,1.0,0.0,0.2962962962962963,0.4074074074074074,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #336,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,31,0,31,1,1.0,0.05,0.25806451612903225,0.45161290322580644,0.0,0.0,35.5,28.9,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #34,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,28,0,28,0,1.0,0.0,0.07142857142857142,0.17857142857142858,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #35,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,17,0,17,0,1.0,0.0,0.058823529411764705,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #36,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,21,0,21,0,1.0,0.0,0.09523809523809523,0.42857142857142855,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #38,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,17,0,17,0,1.0,0.0,0.23529411764705882,0.5294117647058824,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #39,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,20,0,20,2,1.0,0.1,0.05,0.2,0.0,0.0,45.8,31.1,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #48,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,18,0,18,0,1.0,0.0,0.0,0.1111111111111111,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #7,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,20,0,20,1,1.0,0.05,0.1,0.1,0.0,0.0,45.1,45.4,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #9,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,26,0,26,2,1.0,0.1,0.038461538461538464,0.11538461538461539,0.0,0.0,46.0,38.6,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #91,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,16,0,16,0,1.0,0.0,0.125,0.375,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #95,no rules,198521309,CBB $150 Quarter Jukebox [Just $0.25!] ,31,0,31,0,1.0,0.0,0.0,0.12903225806451613,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 base,no rules,198534563,CBB $50 Dime Time [Just $0.10!],8500,2,1721,6,0.2025,0.3529,0.07623529411764705,0.17223529411764707,0.3333333333333333,0.5,96.5,96.9,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 bust,no rules,198534563,CBB $50 Dime Time [Just $0.10!],1000,2,195,3,0.195,0.1765,0.074,0.174,0.0,0.0,39.6,27.8,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 shock,no rules,198534563,CBB $50 Dime Time [Just $0.10!],500,2,86,0,0.172,0.0,0.062,0.17,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #1,no rules,198534563,CBB $50 Dime Time [Just $0.10!],13,0,13,0,1.0,0.0,0.3076923076923077,0.8461538461538461,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #10,no rules,198534563,CBB $50 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.2608695652173913,0.5217391304347826,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #13,no rules,198534563,CBB $50 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.47619047619047616,0.7142857142857143,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #16,no rules,198534563,CBB $50 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.09090909090909091,0.18181818181818182,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #180,no rules,198534563,CBB $50 Dime Time [Just $0.10!],19,0,19,0,1.0,0.0,0.0,0.05263157894736842,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #19,no rules,198534563,CBB $50 Dime Time [Just $0.10!],17,0,17,1,1.0,0.0588,0.17647058823529413,0.35294117647058826,0.0,0.0,42.6,31.2,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #2,no rules,198534563,CBB $50 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.0,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #215,no rules,198534563,CBB $50 Dime Time [Just $0.10!],23,0,23,1,1.0,0.0588,0.30434782608695654,0.4782608695652174,0.0,0.0,34.8,25.9,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #25,no rules,198534563,CBB $50 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.2222222222222222,0.4074074074074074,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #336,no rules,198534563,CBB $50 Dime Time [Just $0.10!],31,0,31,1,1.0,0.0588,0.25806451612903225,0.45161290322580644,0.0,0.0,36.8,27.4,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #34,no rules,198534563,CBB $50 Dime Time [Just $0.10!],28,0,28,0,1.0,0.0,0.07142857142857142,0.10714285714285714,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #35,no rules,198534563,CBB $50 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.0,0.11764705882352941,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #36,no rules,198534563,CBB $50 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.09523809523809523,0.3333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #38,no rules,198534563,CBB $50 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.23529411764705882,0.5294117647058824,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #39,no rules,198534563,CBB $50 Dime Time [Just $0.10!],20,0,20,1,1.0,0.0588,0.05,0.2,0.0,0.0,47.8,39.5,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #48,no rules,198534563,CBB $50 Dime Time [Just $0.10!],18,0,18,0,1.0,0.0,0.0,0.05555555555555555,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #7,no rules,198534563,CBB $50 Dime Time [Just $0.10!],20,0,20,1,1.0,0.0588,0.05,0.1,0.0,0.0,47.5,44.2,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #9,no rules,198534563,CBB $50 Dime Time [Just $0.10!],26,0,26,2,1.0,0.1176,0.038461538461538464,0.07692307692307693,0.0,0.0,46.0,42.3,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #91,no rules,198534563,CBB $50 Dime Time [Just $0.10!],16,0,16,0,1.0,0.0,0.125,0.3125,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #95,no rules,198534563,CBB $50 Dime Time [Just $0.10!],31,0,31,1,1.0,0.0588,0.0,0.06451612903225806,0.0,1.0,50.0,97.0,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 base,no rules,198534584,CBB $20 Dime Time [Just $0.10!],8500,2,1721,4,0.2025,0.5714,0.11435294117647059,0.2731764705882353,0.5,0.75,96.6,95.8,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 bust,no rules,198534584,CBB $20 Dime Time [Just $0.10!],1000,2,195,1,0.195,0.1429,0.12,0.275,0.0,0.0,43.6,36.9,results-2026-12-04-cards-item6
+2026-12-05,157591,AP2 shock,no rules,198534584,CBB $20 Dime Time [Just $0.10!],500,2,86,0,0.172,0.0,0.106,0.264,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #1,no rules,198534584,CBB $20 Dime Time [Just $0.10!],13,0,13,0,1.0,0.0,0.6923076923076923,0.9230769230769231,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #10,no rules,198534584,CBB $20 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.43478260869565216,0.7391304347826086,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #13,no rules,198534584,CBB $20 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.6190476190476191,0.7619047619047619,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #16,no rules,198534584,CBB $20 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.13636363636363635,0.18181818181818182,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #180,no rules,198534584,CBB $20 Dime Time [Just $0.10!],19,0,19,0,1.0,0.0,0.05263157894736842,0.2631578947368421,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #19,no rules,198534584,CBB $20 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.35294117647058826,0.35294117647058826,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #2,no rules,198534584,CBB $20 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.058823529411764705,0.17647058823529413,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #215,no rules,198534584,CBB $20 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.391304347826087,0.782608695652174,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #25,no rules,198534584,CBB $20 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.37037037037037035,0.5185185185185185,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #336,no rules,198534584,CBB $20 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.3225806451612903,0.5806451612903226,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #34,no rules,198534584,CBB $20 Dime Time [Just $0.10!],28,0,28,0,1.0,0.0,0.07142857142857142,0.17857142857142858,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #35,no rules,198534584,CBB $20 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.058823529411764705,0.17647058823529413,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #36,no rules,198534584,CBB $20 Dime Time [Just $0.10!],21,0,21,1,1.0,0.1429,0.19047619047619047,0.5238095238095238,0.0,0.0,39.4,23.8,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #38,no rules,198534584,CBB $20 Dime Time [Just $0.10!],17,0,17,0,1.0,0.0,0.35294117647058826,0.5882352941176471,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #39,no rules,198534584,CBB $20 Dime Time [Just $0.10!],20,0,20,0,1.0,0.0,0.05,0.2,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #48,no rules,198534584,CBB $20 Dime Time [Just $0.10!],18,0,18,1,1.0,0.1429,0.05555555555555555,0.1111111111111111,0.0,0.0,46.8,45.5,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #7,no rules,198534584,CBB $20 Dime Time [Just $0.10!],20,0,20,0,1.0,0.0,0.1,0.2,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #9,no rules,198534584,CBB $20 Dime Time [Just $0.10!],26,0,26,0,1.0,0.0,0.038461538461538464,0.23076923076923078,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #91,no rules,198534584,CBB $20 Dime Time [Just $0.10!],16,0,16,0,1.0,0.0,0.1875,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-05,157591,variant of #95,no rules,198534584,CBB $20 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.0,0.22580645161290322,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 base,no rules,198521323,CBB $600 And-One,8500,0,1730,5,0.2035,0.25,0.2336470588235294,0.4076470588235294,0.0,0.2,11.4,21.1,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 bust,no rules,198521323,CBB $600 And-One,1000,0,177,1,0.177,0.05,0.228,0.404,0.0,1.0,39.0,78.3,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 shock,no rules,198521323,CBB $600 And-One,500,0,93,0,0.186,0.0,0.216,0.386,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #1,no rules,198521323,CBB $600 And-One,18,0,18,1,1.0,0.05,0.05555555555555555,0.2777777777777778,0.0,0.0,46.5,36.2,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #10,no rules,198521323,CBB $600 And-One,23,0,23,1,1.0,0.05,0.2608695652173913,0.5217391304347826,0.0,0.0,37.4,23.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #100,no rules,198521323,CBB $600 And-One,18,0,18,1,1.0,0.05,0.4444444444444444,0.6666666666666666,0.0,0.0,27.9,16.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #15,no rules,198521323,CBB $600 And-One,24,0,24,0,1.0,0.0,0.3333333333333333,0.5,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #17,no rules,198521323,CBB $600 And-One,22,0,22,1,1.0,0.05,0.45454545454545453,0.6818181818181818,0.0,1.0,26.5,66.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #176,no rules,198521323,CBB $600 And-One,27,0,27,2,1.0,0.1,0.25925925925925924,0.5555555555555556,0.0,0.5,27.3,44.1,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #18,no rules,198521323,CBB $600 And-One,18,0,18,1,1.0,0.05,0.2222222222222222,0.4444444444444444,0.0,0.0,39.0,26.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #2,no rules,198521323,CBB $600 And-One,18,0,18,1,1.0,0.05,0.2222222222222222,0.7222222222222222,0.0,1.0,38.5,63.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #21,no rules,198521323,CBB $600 And-One,19,0,19,1,1.0,0.05,0.3157894736842105,0.3684210526315789,0.0,0.0,34.6,32.2,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #22,no rules,198521323,CBB $600 And-One,15,0,15,0,1.0,0.0,0.5333333333333333,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #235,no rules,198521323,CBB $600 And-One,31,0,31,0,1.0,0.0,0.12903225806451613,0.3870967741935484,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #29,no rules,198521323,CBB $600 And-One,27,0,27,0,1.0,0.0,0.25925925925925924,0.5185185185185185,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #36,no rules,198521323,CBB $600 And-One,21,0,21,1,1.0,0.05,0.14285714285714285,0.23809523809523808,0.0,0.0,42.7,38.9,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #48,no rules,198521323,CBB $600 And-One,32,0,32,2,1.0,0.1,0.03125,0.1875,0.0,0.5,47.3,80.9,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #50,no rules,198521323,CBB $600 And-One,25,0,25,0,1.0,0.0,0.28,0.6,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #53,no rules,198521323,CBB $600 And-One,24,0,24,0,1.0,0.0,0.3333333333333333,0.625,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #57,no rules,198521323,CBB $600 And-One,24,0,24,0,1.0,0.0,0.3333333333333333,0.5833333333333334,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #58,no rules,198521323,CBB $600 And-One,23,0,23,0,1.0,0.0,0.13043478260869565,0.17391304347826086,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #66,no rules,198521323,CBB $600 And-One,21,0,21,2,1.0,0.1,0.5714285714285714,0.8095238095238095,1.0,1.0,85.7,67.5,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #67,no rules,198521323,CBB $600 And-One,27,0,27,0,1.0,0.0,0.4444444444444444,0.5925925925925926,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 base,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],8500,0,1730,7,0.2035,0.5,0.20211764705882354,0.38176470588235295,0.14285714285714285,0.42857142857142855,40.1,59.8,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 bust,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],1000,0,177,0,0.177,0.0,0.199,0.365,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 shock,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],500,0,93,0,0.186,0.0,0.196,0.358,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #1,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],18,0,18,0,1.0,0.0,0.05555555555555555,0.2222222222222222,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #10,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],23,0,23,0,1.0,0.0,0.2608695652173913,0.4782608695652174,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #100,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],18,0,18,1,1.0,0.0714,0.3333333333333333,0.6666666666666666,0.0,0.0,33.2,16.7,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #15,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],24,0,24,0,1.0,0.0,0.25,0.4583333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #17,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],22,0,22,1,1.0,0.0714,0.45454545454545453,0.5909090909090909,0.0,1.0,28.6,70.6,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #176,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],27,0,27,1,1.0,0.0714,0.25925925925925924,0.5555555555555556,0.0,1.0,36.2,71.0,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #18,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],18,0,18,1,1.0,0.0714,0.2222222222222222,0.3888888888888889,0.0,0.0,38.6,30.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #2,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],18,0,18,1,1.0,0.0714,0.2222222222222222,0.6666666666666666,0.0,1.0,38.2,65.5,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #21,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],19,0,19,0,1.0,0.0,0.21052631578947367,0.3684210526315789,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #22,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],15,0,15,0,1.0,0.0,0.4666666666666667,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #235,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],31,0,31,0,1.0,0.0,0.0967741935483871,0.3225806451612903,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #29,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],27,0,27,0,1.0,0.0,0.1111111111111111,0.4074074074074074,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #36,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],21,0,21,1,1.0,0.0714,0.14285714285714285,0.19047619047619047,0.0,0.0,42.8,40.5,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #48,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],32,0,32,1,1.0,0.0714,0.03125,0.1875,0.0,1.0,48.1,90.0,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #50,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],25,0,25,0,1.0,0.0,0.28,0.6,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #53,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],24,0,24,0,1.0,0.0,0.25,0.5833333333333334,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #57,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],24,0,24,0,1.0,0.0,0.20833333333333334,0.5833333333333334,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #58,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],23,0,23,0,1.0,0.0,0.13043478260869565,0.13043478260869565,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #66,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],21,0,21,0,1.0,0.0,0.5238095238095238,0.8095238095238095,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #67,no rules,198521324,CBB $100 Quarter Jukebox [Just $0.25!],27,0,27,0,1.0,0.0,0.4444444444444444,0.5925925925925926,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 base,no rules,198538509,CBB $50 Dime Time [Just $0.10!],8500,0,1730,10,0.2035,0.5882,0.2144705882352941,0.424,0.1,0.5,19.9,66.9,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 bust,no rules,198538509,CBB $50 Dime Time [Just $0.10!],1000,0,177,0,0.177,0.0,0.207,0.423,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,AP2 shock,no rules,198538509,CBB $50 Dime Time [Just $0.10!],500,0,93,0,0.186,0.0,0.202,0.406,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #1,no rules,198538509,CBB $50 Dime Time [Just $0.10!],18,0,18,0,1.0,0.0,0.05555555555555555,0.3333333333333333,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #10,no rules,198538509,CBB $50 Dime Time [Just $0.10!],23,0,23,1,1.0,0.0588,0.2608695652173913,0.5217391304347826,0.0,0.0,37.0,23.8,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #100,no rules,198538509,CBB $50 Dime Time [Just $0.10!],18,0,18,1,1.0,0.0588,0.3333333333333333,0.7222222222222222,0.0,0.0,33.6,13.9,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #15,no rules,198538509,CBB $50 Dime Time [Just $0.10!],24,0,24,0,1.0,0.0,0.3333333333333333,0.5416666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #17,no rules,198538509,CBB $50 Dime Time [Just $0.10!],22,0,22,1,1.0,0.0588,0.45454545454545453,0.7272727272727273,0.0,0.0,27.8,12.8,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #176,no rules,198538509,CBB $50 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.25925925925925924,0.5555555555555556,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #18,no rules,198538509,CBB $50 Dime Time [Just $0.10!],18,0,18,1,1.0,0.0588,0.2222222222222222,0.4444444444444444,0.0,0.0,38.9,28.4,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #2,no rules,198538509,CBB $50 Dime Time [Just $0.10!],18,0,18,1,1.0,0.0588,0.2222222222222222,0.7222222222222222,0.0,1.0,39.5,63.5,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #21,no rules,198538509,CBB $50 Dime Time [Just $0.10!],19,0,19,0,1.0,0.0,0.2631578947368421,0.47368421052631576,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #22,no rules,198538509,CBB $50 Dime Time [Just $0.10!],15,0,15,0,1.0,0.0,0.4666666666666667,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #235,no rules,198538509,CBB $50 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.0967741935483871,0.41935483870967744,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #29,no rules,198538509,CBB $50 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.18518518518518517,0.5555555555555556,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #36,no rules,198538509,CBB $50 Dime Time [Just $0.10!],21,0,21,1,1.0,0.0588,0.14285714285714285,0.23809523809523808,0.0,0.0,42.0,37.5,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #48,no rules,198538509,CBB $50 Dime Time [Just $0.10!],32,0,32,1,1.0,0.0588,0.03125,0.21875,0.0,1.0,48.6,90.0,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #50,no rules,198538509,CBB $50 Dime Time [Just $0.10!],25,0,25,0,1.0,0.0,0.28,0.6,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #53,no rules,198538509,CBB $50 Dime Time [Just $0.10!],24,0,24,0,1.0,0.0,0.2916666666666667,0.6666666666666666,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #57,no rules,198538509,CBB $50 Dime Time [Just $0.10!],24,0,24,0,1.0,0.0,0.25,0.5833333333333334,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #58,no rules,198538509,CBB $50 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.13043478260869565,0.21739130434782608,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #66,no rules,198538509,CBB $50 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.5238095238095238,0.8571428571428571,,,,,results-2026-12-04-cards-item6
+2026-12-06,157593,variant of #67,no rules,198538509,CBB $50 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.4444444444444444,0.6296296296296297,,,,,results-2026-12-04-cards-item6

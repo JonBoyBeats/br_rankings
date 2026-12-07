@@ -684,6 +684,14 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-04,157825,Vegas,HARV,HARV,13.7,"implied 54.5, ours 109, real 123",blowout,
 2026-12-04,157825,Vegas,IL,IL,-11.45,"implied 83.5, ours 183, real 172",blowout,
 2026-12-04,157825,salary,David Mirkovic,IL,21.9,"projection -25.9 off the salary line; 0.1 projected, 22.0 real; $7200; vs last 5 -",newcomer / few games; blowout,no recent games (below)
+2026-12-04,157825,ownership,Silas Demary Jr.,UCONN,29.81,"17% projected, 47% real (CBB $5K Pull Up Jumper [$1K to 1st])",blowout; chalk concentration,
+2026-12-04,157825,ownership,Ethan Brown,IL,-28.35,"58% projected, 30% real (CBB $5K Pull Up Jumper [$1K to 1st])",newcomer / few games; blowout; salary-value spot,
+2026-12-04,157825,ownership,Stefan Vaaks,IL,-26.94,"53% projected, 26% real (CBB $5K Pull Up Jumper [$1K to 1st])",blowout; salary-value spot,
+2026-12-04,157825,ownership,Thomas Batties II,HARV,-22.68,"40% projected, 17% real (CBB $5K Pull Up Jumper [$1K to 1st])",blowout; stale DK avg,
+2026-12-04,157825,ownership,Brock Vice,KSU,20.02,"22% projected, 42% real (CBB $5K Pull Up Jumper [$1K to 1st])",teammate out; stale DK avg; chalk concentration,
+2026-12-04,157825,own team,SHU,SHU,78.1,"summed 115% projected, 193% real",late news / scratch,
+2026-12-04,157825,own team,IL,IL,-77.13,"summed 260% projected, 183% real",blowout,
+2026-12-04,157825,own team,UCONN,UCONN,58.3,"summed 79% projected, 138% real",blowout,
 2026-12-05,157589,minutes,Seth Trimble,UL,-18.6,"30 projected, 11 played",newcomer / few games,
 2026-12-05,157589,minutes,Hayden Jones,WISC,18.1,"7 projected, 25 played",newcomer / few games; blowout,
 2026-12-05,157589,minutes,Adrian Wooley,UL,-18.0,"31 projected, 13 played",newcomer / few games,
@@ -695,13 +703,21 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-05,157589,Vegas,MICH,MICH,43.55,"implied 80.0, ours 150, real 193",Q status,
 2026-12-05,157589,Vegas,MARQ,MARQ,33.5,"implied 75.0, ours 152, real 186",blowout,
 2026-12-05,157589,Vegas,WISC,WISC,-25.4,"implied 68.5, ours 137, real 112",blowout,
-2026-12-05,157589,salary,Tounde Yessoufou,STJN,-12.15,"projection +12.2 off the salary line; 37.9 projected, 25.8 real; $7300; vs last 5 -",newcomer / few games; salary-value spot,no recent games (above)
-2026-12-05,157589,salary,Ian Jackson,STJN,-8.7,"projection +8.8 off the salary line; 25.2 projected, 16.5 real; $5500; vs last 5 minutes +3.1, EvanMiya +0.0, rate -4.7",minutes role change; salary-value spot,price (DK avg) (above)
+2026-12-05,157589,salary,Tounde Yessoufou,STJN,-12.15,"projection +12.2 off the salary line; 37.9 projected, 25.8 real; $7300; vs last 5 -",newcomer / few games; salary-value spot; chalk concentration,no recent games (above)
+2026-12-05,157589,salary,Ian Jackson,STJN,-8.7,"projection +8.8 off the salary line; 25.2 projected, 16.5 real; $5500; vs last 5 minutes +3.1, EvanMiya +0.0, rate -4.7",minutes role change; salary-value spot; chalk concentration,price (DK avg) (above)
 2026-12-05,157589,salary,Damarius Owens,MARQ,-4.95,"projection +8.7 off the salary line; 14.2 projected, 9.2 real; $3400; vs last 5 -",newcomer / few games; blowout; salary-value spot,no recent games (above)
 2026-12-05,157589,salary,Caleb Holt,ARIZ,11.0,"projection -8.2 off the salary line; 31.0 projected, 42.0 real; $9900; vs last 5 minutes +1.5, EvanMiya +0.0, rate -9.0",newcomer / few games,rate (below)
 2026-12-05,157589,salary,J.P. Estrella,MICH,2.6,"projection -8.0 off the salary line; 23.9 projected, 26.5 real; $8500; vs last 5 minutes +1.1, EvanMiya +0.0, rate -3.6",unexplained,price (DK avg) (below)
 2026-12-05,157589,salary,Adrien Stevens,MARQ,15.7,"projection +7.5 off the salary line; 21.8 projected, 37.5 real; $5100; vs last 5 -",newcomer / few games; blowout; salary-value spot,no recent games (above)
 2026-12-05,157589,salary,Sananda Fru,MARQ,-2.55,"projection +7.3 off the salary line; 26.3 projected, 23.8 real; $6000; vs last 5 -",newcomer / few games; blowout; salary-value spot,no recent games (above)
+2026-12-05,157589,ownership,Nigel James Jr.,MARQ,28.05,"7% projected, 35% real (CBB $750 And-One (Early))",newcomer / few games; blowout; salary-value spot; chalk concentration,
+2026-12-05,157589,ownership,Jacob Walker,OKST,19.21,"24% projected, 43% real (CBB $750 And-One (Early))",teammate out; blowout; salary-value spot; chalk concentration,
+2026-12-05,157589,ownership,Vangelis Zougris,STMRY,16.22,"14% projected, 31% real (CBB $750 And-One (Early))",newcomer / few games; blowout; chalk concentration,
+2026-12-05,157589,ownership,Motiejus Krivas,ARIZ,15.6,"13% projected, 28% real (CBB $750 And-One (Early))",unexplained,
+2026-12-05,157589,ownership,Derrion Reid,OU,-15.37,"23% projected, 8% real (CBB $750 And-One (Early))",unexplained,
+2026-12-05,157589,own team,STMRY,STMRY,29.19,"summed 67% projected, 97% real",blowout,
+2026-12-05,157589,own team,OKST,OKST,24.54,"summed 49% projected, 74% real",late news / scratch; blowout; Q status,
+2026-12-05,157589,own team,OU,OU,-22.77,"summed 43% projected, 20% real",Q status,
 2026-12-05,157591,minutes,Tyrone Riley IV,ORE,-30.3,"30 projected, 0 played",late news / scratch; Q status,
 2026-12-05,157591,minutes,Jermaine O'Neal Jr.,SMU,-25.1,"25 projected, 0 played",late news / scratch; Q status,
 2026-12-05,157591,minutes,Lamar Washington,BSU,22.9,"0 projected, 23 played",newcomer / few games,
@@ -714,14 +730,22 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-05,157591,Vegas,DPU,DPU,-30.55,"implied 75.5, ours 160, real 129",Q status,
 2026-12-05,157591,Vegas,UCLA,UCLA,20.8,"implied 76.5, ours 165, real 186",unexplained,
 2026-12-05,157591,salary,Tylen Riley,CINCY,5.15,"projection -11.6 off the salary line; 19.1 projected, 24.2 real; $8600; vs last 5 minutes +1.2, EvanMiya +0.0, rate -1.5",unexplained,price (DK avg) (below)
-2026-12-05,157591,salary,Spencer Ahrens,BSU,-5.2,"projection +11.5 off the salary line; 27.7 projected, 22.5 real; $5600; vs last 5 -",newcomer / few games; salary-value spot,no recent games (above)
+2026-12-05,157591,salary,Spencer Ahrens,BSU,-5.2,"projection +11.5 off the salary line; 27.7 projected, 22.5 real; $5600; vs last 5 -",newcomer / few games; salary-value spot; chalk concentration,no recent games (above)
 2026-12-05,157591,salary,Adonis Ratliff,USC,-9.35,"projection +9.8 off the salary line; 25.6 projected, 16.2 real; $5500; vs last 5 -",newcomer / few games; salary-value spot,no recent games (above)
 2026-12-05,157591,salary,Tyler Betsey,BYU,0.2,"projection +9.0 off the salary line; 22.3 projected, 22.5 real; $5000; vs last 5 minutes +2.4, EvanMiya +0.0, rate +0.7",teammate out; minutes role change; blowout; salary-value spot,price (DK avg) (above)
 2026-12-05,157591,salary,Jerquarius Stanback,BSU,-1.6,"projection -8.9 off the salary line; 1.6 projected, 0.0 real; $4400; vs last 5 -",newcomer / few games,no recent games (below)
 2026-12-05,157591,salary,Xaivian Lee,GONZ,15.6,"projection -8.4 off the salary line; 18.9 projected, 34.5 real; $7900; vs last 5 minutes -1.6, EvanMiya +0.0, rate -7.9",unexplained,rate (below)
-2026-12-05,157591,salary,Mercy Miller,UH,33.8,"projection +8.1 off the salary line; 28.7 projected, 62.5 real; $6500; vs last 5 minutes -0.1, EvanMiya +0.0, rate -9.6",blowout; stale DK avg; salary-value spot,rate (above)
+2026-12-05,157591,salary,Mercy Miller,UH,33.8,"projection +8.1 off the salary line; 28.7 projected, 62.5 real; $6500; vs last 5 minutes -0.1, EvanMiya +0.0, rate -9.6",blowout; stale DK avg; salary-value spot; chalk concentration,rate (above)
 2026-12-05,157591,salary,Joson Sanon,WVU,-6.7,"projection +8.1 off the salary line; 14.7 projected, 8.0 real; $3600; vs last 5 -",newcomer / few games; salary-value spot,no recent games (above)
 2026-12-05,157591,salary,Braden Huff,GONZ,9.95,"projection -8.0 off the salary line; 21.3 projected, 31.2 real; $8300; vs last 5 minutes +2.1, EvanMiya +0.0, rate -5.9",unexplained,price (DK avg) (below)
+2026-12-05,157591,ownership,Tyrone Riley IV,ORE,-64.71,"65% projected, 0% real (CBB $3K Pull Up Jumper [$1K to 1st])",late news / scratch; salary-value spot; Q status,
+2026-12-05,157591,ownership,Jermaine O'Neal Jr.,SMU,-43.6,"44% projected, 0% real (CBB $3K Pull Up Jumper [$1K to 1st])",late news / scratch; salary-value spot; Q status,
+2026-12-05,157591,ownership,Tyler Tejada,CINCY,27.27,"19% projected, 47% real (CBB $3K Pull Up Jumper [$1K to 1st])",salary-value spot; chalk concentration,
+2026-12-05,157591,ownership,Damari Wheeler-Thomas,BSU,23.12,"33% projected, 56% real (CBB $3K Pull Up Jumper [$1K to 1st])",newcomer / few games; salary-value spot; chalk concentration,
+2026-12-05,157591,ownership,Adonis Ratliff,USC,-18.82,"21% projected, 2% real (CBB $3K Pull Up Jumper [$1K to 1st])",newcomer / few games; salary-value spot,
+2026-12-05,157591,own team,SMU,SMU,-50.56,"summed 59% projected, 9% real",late news / scratch; Q status,
+2026-12-05,157591,own team,DPU,DPU,40.53,"summed 49% projected, 90% real",Q status,
+2026-12-05,157591,own team,GONZ,GONZ,29.22,"summed 10% projected, 39% real",Q status,
 2026-12-06,157593,minutes,DJ Wagner,UMD,-32.8,"33 projected, 0 played",late news / scratch,
 2026-12-06,157593,minutes,Angelo Brizzi,UNC,19.6,"3 projected, 23 played",teammate out; minutes role change,
 2026-12-06,157593,minutes,Bishop Boswell,UMD,17.4,"18 projected, 35 played",teammate out,
@@ -737,3 +761,11 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-06,157593,salary,Ring Nyeri,WAKE,1.3,"projection -16.5 off the salary line; 0.2 projected, 1.5 real; $5700; vs last 5 minutes -2.5, EvanMiya +0.0, rate +0.1",minutes role change; blowout,price (DK avg) (below)
 2026-12-06,157593,salary,Shon Tupuola,MURR,-0.1,"projection -13.4 off the salary line; 0.1 projected, 0.0 real; $5000; vs last 5 minutes -6.1, EvanMiya +0.0, rate -0.0",minutes role change,price (DK avg) (below)
 2026-12-06,157593,salary,Treyson Anderson,BUTLE,11.25,"projection -9.0 off the salary line; 14.5 projected, 25.8 real; $7200; vs last 5 minutes -2.9, EvanMiya +0.0, rate -1.0",Q status,price (DK avg) (below)
+2026-12-06,157593,ownership,Nojus Indrusaitis,CAL,-23.58,"24% projected, 0% real (CBB $600 And-One)",Q status,
+2026-12-06,157593,ownership,Maximo Adams,UNC,19.07,"10% projected, 29% real (CBB $600 And-One)",teammate out; minutes role change; newcomer / few games,
+2026-12-06,157593,ownership,Terrence Brown,UNC,12.81,"16% projected, 29% real (CBB $600 And-One)",teammate out,
+2026-12-06,157593,ownership,Tyler Tanner,VAND,11.57,"20% projected, 31% real (CBB $600 And-One)",chalk concentration,
+2026-12-06,157593,ownership,Jalen Washington,TENN,10.72,"32% projected, 42% real (CBB $600 And-One)",minutes role change; chalk concentration,
+2026-12-06,157593,own team,UNC,UNC,35.18,"summed 38% projected, 73% real",teammate out,
+2026-12-06,157593,own team,VAND,VAND,28.05,"summed 59% projected, 87% real",Q status,
+2026-12-06,157593,own team,CAL,CAL,-25.57,"summed 62% projected, 36% real",Q status,
