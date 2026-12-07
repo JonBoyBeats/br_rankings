@@ -35,6 +35,16 @@ def wanted(B):
     return bool(ent) and bool(((cs.get("board") or {}).get("values")) or (B.get("idea_board") or {}).get("values"))
 
 
+def added_before(f, saved_at):
+    """When the file was first committed (its repo's git log, epoch seconds), if that is before saved_at; else 0."""
+    r = subprocess.run(["git", "-C", os.path.dirname(f), "log", "--diff-filter=A", "--format=%ct", "--", os.path.basename(f)],
+                       capture_output=True, text=True)
+    t = int((r.stdout.split() or ["0"])[-1])
+    if saved_at and t > dt.datetime.fromisoformat(saved_at.replace("Z", "+00:00")).timestamp():
+        return 0
+    return t
+
+
 def source_files(src_dir, B):
     """The paid source files the build blended (battle-royale-research data/dk/cbb/sources, private): for each source the
     build's blend summary lists, the day's file (this slate's own or the all-slates one, any re-upload) whose row count
@@ -47,9 +57,11 @@ def source_files(src_dir, B):
     for s in bl.get("sources") or []:
         fs = [f for f in glob.glob(os.path.join(src_dir, s["source"], day + "_*")) if os.path.basename(f).split(".")[0].split("_")[1] in (g, "all")]
         rows = lambda f: sum(1 for ln in open(f, encoding="utf-8", errors="replace") if ln.strip()) - 1
-        fs.sort(key=lambda f: (abs(rows(f) - (s.get("rows") or 0)), f))
+        # ties on rows (a re-upload of the same size, 2026-12-05_all / _all_2): the file added last before the build was saved
+        fs.sort(key=lambda f: (abs(rows(f) - (s.get("rows") or 0)), -added_before(f, B.get("saved_at")), f))
         if fs:
-            out.append({"name": os.path.basename(fs[0]), "text": open(fs[0], encoding="utf-8", errors="replace").read(), "rows_match": rows(fs[0]) == s.get("rows")})
+            # the source in the name: two sources' files can share one (2026-12-05_all.csv), and the page labels a file by its name
+            out.append({"name": s["source"] + "_" + os.path.basename(fs[0]), "text": open(fs[0], encoding="utf-8", errors="replace").read(), "rows_match": rows(fs[0]) == s.get("rows")})
     return out
 
 

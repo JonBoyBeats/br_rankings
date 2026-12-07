@@ -389,6 +389,8 @@ def at_lock(mirror, file, start, slate=None):
     """The mirror's file as it stood before the start; with slate, the latest version before it that has that draft
     group (an hourly run can leave a slate out, e.g. the shadow with no contest it could build for, on 2026-11-16)."""
     v = mirror.versions(file, start - dt.timedelta(days=2), start)
+    if not v:   # a file unchanged for 2+ days before the start (dk_cbb_own_va.json from 2026-12-06): its last version before it
+        v = mirror.versions(file, start - dt.timedelta(days=60), start)[-1:]
     for _, sha in reversed(v if slate else v[-1:]):
         d = mirror.show(sha, file)
         if not slate or str(slate) in ((d or {}).get("slates") or {}):

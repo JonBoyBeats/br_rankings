@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as td:
     B = {"day": "2026-12-01", "draft_group": 777, "blend": {"loaded": True, "sources": [{"source": "gajewski", "rows": 3}, {"source": "rotowire", "rows": 2}]}}
     got = F.source_files(td, B)
     check("sources: per source, the day's file whose rows match the build's blend (another slate's own file never)",
-          [(x["name"], x["rows_match"]) for x in got] == [("2026-12-01_all.tsv", True), ("2026-12-01_777.csv", True)], got)
+          [(x["name"], x["rows_match"]) for x in got] == [("gajewski_2026-12-01_all.tsv", True), ("rotowire_2026-12-01_777.csv", True)], got)
     check("sources: none when the build blended nothing or no directory is given",
           F.source_files(td, dict(B, blend=None)) == [] and F.source_files(None, B) == [])
 
