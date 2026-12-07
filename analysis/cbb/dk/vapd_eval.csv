@@ -1,1 +1,2 @@
-date,draft_group,contests,entries,real_dup,old_dup,new_dup,real_top10,old_top10,new_top10,real_own,old_own,new_own,gain_dup,gain_top10,gain_own,ahead
+date,draft_group,contests,entries,real_dup,old_dup,new_dup,real_top10,old_top10,new_top10,real_own,old_own,new_own,gain_dup,gain_top10,gain_own,ahead,prev_dup,prev_top10,prev_own,prev_closer_dup
+2026-12-03,157585,2,407,26.32,28.56,18.93,19.28,15.32,19.96,356.21,358.36,359.0,-5.16,3.27,-0.63,0,,,,

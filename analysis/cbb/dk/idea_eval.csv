@@ -8510,6 +8510,44 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-11-30,157386,variant of #7,no rules,198397184,CBB $200 And-One,7,0,7,0,1.0,0.0,0.14285714285714285,0.14285714285714285,,,,,proj-2026-11-30-blend-g5
 2026-11-30,157386,variant of #8,no rules,198397184,CBB $200 And-One,14,0,14,0,1.0,0.0,0.0,0.0,,,,,proj-2026-11-30-blend-g5
 2026-11-30,157386,variant of #9,no rules,198397184,CBB $200 And-One,23,0,23,1,1.0,0.1429,0.391304347826087,0.5217391304347826,1.0,1.0,81.0,73.2,proj-2026-11-30-blend-g5
+2026-12-02,157583,AP base,excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],600,0,146,0,0.2433,0.0,0.06833333333333333,0.145,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:BAMA@MIA greens,1+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,64,0,0.2133,0.0,0.12666666666666668,0.26,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:BAMA@MIA stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,65,0,0.2167,0.0,0.14,0.31,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:CAL@UTAH stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,48,0,0.16,0.0,0.07,0.12666666666666668,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,112,2,0.3733,0.2,0.06333333333333334,0.15666666666666668,0.0,0.0,44.5,36.6,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,151,2,0.5033,0.2,0.13333333333333333,0.23,0.0,0.0,37.0,30.2,own-2026-12-01-va
+2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,5,0,0.0167,0.0,0.056666666666666664,0.12333333333333334,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,87,1,0.29,0.1,0.1,0.18666666666666668,0.0,0.0,45.2,40.1,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,64,0,0.2133,0.0,0.07666666666666666,0.17666666666666667,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,17,0,0.0567,0.0,0.03333333333333333,0.10666666666666667,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,23,0,0.0767,0.0,0.06333333333333334,0.13333333333333333,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,77,0,0.2567,0.0,0.02666666666666667,0.06333333333333334,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:UK@UVA stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,78,0,0.26,0.0,0.09,0.18666666666666668,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:UW@USC greens,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,36,0,0.12,0.0,0.11666666666666667,0.26,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:UW@USC stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,92,0,0.3067,0.0,0.056666666666666664,0.14666666666666667,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,21,0,0.07,0.0,0.03,0.1,,,,,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,88,0,0.2933,0.0,0.02,0.08,,,,,own-2026-12-01-va
+2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,28,0,0.0933,0.0,0.08333333333333333,0.18,,,,,own-2026-12-01-va
+2026-12-02,157583,AP slate blues 4,4+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,16,0,0.0533,0.0,0.07333333333333333,0.13,,,,,own-2026-12-01-va
+2026-12-02,157583,AP slate blues 5,5+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,5,0,0.0167,0.0,0.056666666666666664,0.14333333333333334,,,,,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 3,3+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,89,1,0.2967,0.1,0.1,0.2,0.0,1.0,44.8,89.9,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 4,4+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,91,0,0.3033,0.0,0.13666666666666666,0.23333333333333334,,,,,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439038,CBB $8K Pull Up Jumper [$2K to 1st],300,0,97,0,0.3233,0.0,0.11666666666666667,0.23666666666666666,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #1,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],39,0,39,0,1.0,0.0,0.20512820512820512,0.46153846153846156,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #10,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],39,0,39,0,1.0,0.0,0.38461538461538464,0.46153846153846156,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #12,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],31,0,31,0,1.0,0.0,0.16129032258064516,0.45161290322580644,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #13,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],31,0,31,0,1.0,0.0,0.41935483870967744,0.8064516129032258,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #14,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],33,0,33,2,1.0,0.2,0.2727272727272727,0.5151515151515151,0.0,0.0,27.1,9.2,own-2026-12-01-va
+2026-12-02,157583,variant of #15,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],25,0,25,1,1.0,0.1,0.8,0.96,1.0,1.0,59.4,52.5,own-2026-12-01-va
+2026-12-02,157583,variant of #2,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],45,0,45,0,1.0,0.0,0.3111111111111111,0.4888888888888889,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #21,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],26,0,26,1,1.0,0.1,0.23076923076923078,0.46153846153846156,0.0,0.0,38.6,26.9,own-2026-12-01-va
+2026-12-02,157583,variant of #25,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],33,0,33,0,1.0,0.0,0.42424242424242425,0.6666666666666666,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #4,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],33,0,33,0,1.0,0.0,0.5454545454545454,0.8484848484848485,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #44,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],31,0,31,0,1.0,0.0,0.7096774193548387,0.9032258064516129,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #48,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],30,0,30,0,1.0,0.0,0.23333333333333334,0.43333333333333335,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #5,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],38,0,38,0,1.0,0.0,0.13157894736842105,0.2631578947368421,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #65,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],28,0,28,0,1.0,0.0,0.17857142857142858,0.35714285714285715,,,,,own-2026-12-01-va
+2026-12-02,157583,variant of #8,no rules,198439038,CBB $8K Pull Up Jumper [$2K to 1st],31,0,31,0,1.0,0.0,0.12903225806451613,0.2903225806451613,,,,,own-2026-12-01-va
 2026-12-02,157583,AP base,excludes + scan floors,198439039,CBB $500 Big Five,600,0,146,0,0.2433,0.0,0.04666666666666667,0.10333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA greens,1+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,64,0,0.2133,0.0,0.09,0.22,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,65,0,0.2167,0.0,0.11666666666666667,0.25666666666666665,,,,,own-2026-12-01-va
@@ -8517,7 +8555,7 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,112,0,0.3733,0.0,0.04666666666666667,0.12333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,151,0,0.5033,0.0,0.11,0.18333333333333332,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,5,0,0.0167,0.0,0.04,0.09666666666666666,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,87,1,0.29,0.3333,0.09,0.15333333333333332,0.0,0.0,45.5,43.0,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,87,1,0.29,0.3333,0.09,0.15333333333333332,0.0,0.0,45.5,43.1,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,64,0,0.2133,0.0,0.07,0.14,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,17,0,0.0567,0.0,0.023333333333333334,0.06666666666666667,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,23,0,0.0767,0.0,0.06,0.10666666666666667,,,,,own-2026-12-01-va
@@ -8526,7 +8564,7 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-02,157583,AP game:UW@USC greens,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,36,0,0.12,0.0,0.09333333333333334,0.19666666666666666,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,92,0,0.3067,0.0,0.03333333333333333,0.11,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,21,0,0.07,0.0,0.023333333333333334,0.08333333333333333,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,88,1,0.2933,0.3333,0.006666666666666667,0.04,0.0,0.0,49.8,47.1,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,88,1,0.2933,0.3333,0.006666666666666667,0.04,0.0,0.0,49.8,48.2,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,28,0,0.0933,0.0,0.06666666666666667,0.14666666666666667,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 4,4+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,16,0,0.0533,0.0,0.06,0.10333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 5,5+ from a team + excludes + scan floors,198439039,CBB $500 Big Five,300,0,5,0,0.0167,0.0,0.04666666666666667,0.12,,,,,own-2026-12-01-va
@@ -8544,83 +8582,83 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-02,157583,variant of #25,no rules,198439039,CBB $500 Big Five,33,0,33,0,1.0,0.0,0.36363636363636365,0.6060606060606061,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #4,no rules,198439039,CBB $500 Big Five,33,0,33,0,1.0,0.0,0.5151515151515151,0.7272727272727273,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #44,no rules,198439039,CBB $500 Big Five,31,0,31,0,1.0,0.0,0.6451612903225806,0.8064516129032258,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #48,no rules,198439039,CBB $500 Big Five,30,0,30,1,1.0,0.3333,0.16666666666666666,0.36666666666666664,0.0,0.0,42.4,31.9,own-2026-12-01-va
+2026-12-02,157583,variant of #48,no rules,198439039,CBB $500 Big Five,30,0,30,1,1.0,0.3333,0.16666666666666666,0.36666666666666664,0.0,0.0,41.1,31.9,own-2026-12-01-va
 2026-12-02,157583,variant of #5,no rules,198439039,CBB $500 Big Five,38,0,38,0,1.0,0.0,0.13157894736842105,0.21052631578947367,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #65,no rules,198439039,CBB $500 Big Five,28,0,28,0,1.0,0.0,0.14285714285714285,0.2857142857142857,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #8,no rules,198439039,CBB $500 Big Five,31,0,31,0,1.0,0.0,0.12903225806451613,0.1935483870967742,,,,,own-2026-12-01-va
-2026-12-02,157583,AP base,excludes + scan floors,198439040,CBB $1.25K And-One,600,0,146,1,0.2433,0.05,0.07166666666666667,0.18333333333333332,0.0,0.0,47.0,41.6,own-2026-12-01-va
+2026-12-02,157583,AP base,excludes + scan floors,198439040,CBB $1.25K And-One,600,0,146,1,0.2433,0.05,0.07166666666666667,0.18333333333333332,0.0,0.0,46.2,40.5,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA greens,1+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,64,0,0.2133,0.0,0.14,0.30666666666666664,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,65,0,0.2167,0.0,0.15,0.39,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:CAL@UTAH stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,48,0,0.16,0.0,0.07,0.15666666666666668,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,112,1,0.3733,0.05,0.07333333333333333,0.21,0.0,0.0,46.8,39.2,own-2026-12-01-va
-2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,151,2,0.5033,0.1,0.14,0.2833333333333333,0.5,1.0,87.2,95.6,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,112,1,0.3733,0.05,0.07333333333333333,0.21,0.0,0.0,45.4,39.4,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,151,2,0.5033,0.1,0.14,0.2833333333333333,0.5,1.0,84.6,96.7,own-2026-12-01-va
 2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,5,0,0.0167,0.0,0.06666666666666667,0.15,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,87,0,0.29,0.0,0.11333333333333333,0.24333333333333335,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,64,0,0.2133,0.0,0.09333333333333334,0.2,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,17,0,0.0567,0.0,0.03333333333333333,0.15666666666666668,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,23,0,0.0767,0.0,0.07666666666666666,0.19,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,77,0,0.2567,0.0,0.02666666666666667,0.08666666666666667,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:UK@UVA stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,78,1,0.26,0.05,0.09666666666666666,0.25,0.0,0.0,45.2,38.0,own-2026-12-01-va
+2026-12-02,157583,AP game:UK@UVA stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,78,1,0.26,0.05,0.09666666666666666,0.25,0.0,0.0,45.5,37.4,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC greens,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,36,0,0.12,0.0,0.12333333333333334,0.32666666666666666,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,92,0,0.3067,0.0,0.056666666666666664,0.19,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,21,0,0.07,0.0,0.03666666666666667,0.14333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,88,0,0.2933,0.0,0.02,0.1,,,,,own-2026-12-01-va
-2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,28,1,0.0933,0.05,0.09666666666666666,0.23666666666666666,0.0,1.0,44.4,87.5,own-2026-12-01-va
+2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,28,1,0.0933,0.05,0.09666666666666666,0.23666666666666666,0.0,1.0,45.5,87.2,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 4,4+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,16,0,0.0533,0.0,0.07666666666666666,0.16666666666666666,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 5,5+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,5,0,0.0167,0.0,0.056666666666666664,0.18,,,,,own-2026-12-01-va
-2026-12-02,157583,AP slate greens 3,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,89,1,0.2967,0.05,0.1,0.2633333333333333,0.0,1.0,44.6,88.2,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 3,3+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,89,1,0.2967,0.05,0.1,0.2633333333333333,0.0,1.0,44.9,85.5,own-2026-12-01-va
 2026-12-02,157583,AP slate greens 4,4+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,91,0,0.3033,0.0,0.14,0.29,,,,,own-2026-12-01-va
-2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,97,1,0.3233,0.05,0.12,0.31,0.0,0.0,44.0,34.0,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439040,CBB $1.25K And-One,300,0,97,1,0.3233,0.05,0.12,0.31,0.0,0.0,44.1,34.5,own-2026-12-01-va
 2026-12-02,157583,variant of #1,no rules,198439040,CBB $1.25K And-One,39,0,39,0,1.0,0.0,0.20512820512820512,0.5641025641025641,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #10,no rules,198439040,CBB $1.25K And-One,39,0,39,0,1.0,0.0,0.38461538461538464,0.5128205128205128,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #12,no rules,198439040,CBB $1.25K And-One,31,0,31,2,1.0,0.1,0.16129032258064516,0.5483870967741935,0.5,0.5,83.0,46.5,own-2026-12-01-va
+2026-12-02,157583,variant of #12,no rules,198439040,CBB $1.25K And-One,31,0,31,2,1.0,0.1,0.16129032258064516,0.5483870967741935,0.5,0.5,83.6,43.7,own-2026-12-01-va
 2026-12-02,157583,variant of #13,no rules,198439040,CBB $1.25K And-One,31,0,31,0,1.0,0.0,0.4838709677419355,0.8064516129032258,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #14,no rules,198439040,CBB $1.25K And-One,33,0,33,3,1.0,0.15,0.2727272727272727,0.5757575757575758,0.0,0.6666666666666666,17.4,58.9,own-2026-12-01-va
-2026-12-02,157583,variant of #15,no rules,198439040,CBB $1.25K And-One,25,0,25,1,1.0,0.05,0.88,1.0,1.0,1.0,56.7,50.0,own-2026-12-01-va
-2026-12-02,157583,variant of #2,no rules,198439040,CBB $1.25K And-One,45,0,45,1,1.0,0.05,0.3111111111111111,0.6444444444444445,0.0,0.0,34.6,17.6,own-2026-12-01-va
+2026-12-02,157583,variant of #14,no rules,198439040,CBB $1.25K And-One,33,0,33,3,1.0,0.15,0.2727272727272727,0.5757575757575758,0.0,0.6666666666666666,18.6,60.4,own-2026-12-01-va
+2026-12-02,157583,variant of #15,no rules,198439040,CBB $1.25K And-One,25,0,25,1,1.0,0.05,0.88,1.0,1.0,1.0,55.8,50.0,own-2026-12-01-va
+2026-12-02,157583,variant of #2,no rules,198439040,CBB $1.25K And-One,45,0,45,1,1.0,0.05,0.3111111111111111,0.6444444444444445,0.0,0.0,34.5,18.0,own-2026-12-01-va
 2026-12-02,157583,variant of #21,no rules,198439040,CBB $1.25K And-One,26,0,26,0,1.0,0.0,0.2692307692307692,0.46153846153846156,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #25,no rules,198439040,CBB $1.25K And-One,33,0,33,0,1.0,0.0,0.42424242424242425,0.7272727272727273,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #4,no rules,198439040,CBB $1.25K And-One,33,0,33,1,1.0,0.05,0.5757575757575758,0.9393939393939394,1.0,1.0,71.2,53.6,own-2026-12-01-va
-2026-12-02,157583,variant of #44,no rules,198439040,CBB $1.25K And-One,31,0,31,1,1.0,0.05,0.7419354838709677,0.9354838709677419,1.0,1.0,63.1,53.2,own-2026-12-01-va
-2026-12-02,157583,variant of #48,no rules,198439040,CBB $1.25K And-One,30,0,30,1,1.0,0.05,0.26666666666666666,0.5333333333333333,0.0,0.0,36.6,21.6,own-2026-12-01-va
+2026-12-02,157583,variant of #4,no rules,198439040,CBB $1.25K And-One,33,0,33,1,1.0,0.05,0.5757575757575758,0.9393939393939394,1.0,1.0,70.7,53.1,own-2026-12-01-va
+2026-12-02,157583,variant of #44,no rules,198439040,CBB $1.25K And-One,31,0,31,1,1.0,0.05,0.7419354838709677,0.9354838709677419,1.0,1.0,63.2,53.5,own-2026-12-01-va
+2026-12-02,157583,variant of #48,no rules,198439040,CBB $1.25K And-One,30,0,30,1,1.0,0.05,0.26666666666666666,0.5333333333333333,0.0,0.0,36.2,23.7,own-2026-12-01-va
 2026-12-02,157583,variant of #5,no rules,198439040,CBB $1.25K And-One,38,0,38,0,1.0,0.0,0.18421052631578946,0.3684210526315789,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #65,no rules,198439040,CBB $1.25K And-One,28,0,28,0,1.0,0.0,0.17857142857142858,0.4642857142857143,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #8,no rules,198439040,CBB $1.25K And-One,31,0,31,2,1.0,0.1,0.12903225806451613,0.3548387096774194,0.0,0.0,38.6,20.4,own-2026-12-01-va
-2026-12-02,157583,AP base,excludes + scan floors,198439041,CBB $200 Quarter Jukebox,600,0,146,1,0.2433,0.05,0.06833333333333333,0.16,0.0,0.0,46.2,42.2,own-2026-12-01-va
+2026-12-02,157583,variant of #8,no rules,198439040,CBB $1.25K And-One,31,0,31,2,1.0,0.1,0.12903225806451613,0.3548387096774194,0.0,0.0,38.1,19.9,own-2026-12-01-va
+2026-12-02,157583,AP base,excludes + scan floors,198439041,CBB $200 Quarter Jukebox,600,0,146,1,0.2433,0.05,0.06833333333333333,0.16,0.0,0.0,46.2,41.2,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA greens,1+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,64,0,0.2133,0.0,0.12666666666666668,0.2833333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,65,0,0.2167,0.0,0.14,0.35333333333333333,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:CAL@UTAH stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,48,1,0.16,0.05,0.07,0.14,0.0,1.0,46.5,93.2,own-2026-12-01-va
+2026-12-02,157583,AP game:CAL@UTAH stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,48,1,0.16,0.05,0.07,0.14,0.0,1.0,46.7,93.3,own-2026-12-01-va
 2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,112,0,0.3733,0.0,0.06333333333333334,0.19333333333333333,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,151,2,0.5033,0.1,0.13,0.25333333333333335,0.0,0.0,38.1,28.6,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,151,2,0.5033,0.1,0.13,0.25333333333333335,0.0,0.0,38.8,26.2,own-2026-12-01-va
 2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,5,0,0.0167,0.0,0.056666666666666664,0.14,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,87,1,0.29,0.05,0.1,0.21333333333333335,1.0,1.0,95.0,89.5,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,87,1,0.29,0.05,0.1,0.21333333333333335,1.0,1.0,95.6,89.3,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,64,0,0.2133,0.0,0.07333333333333333,0.19333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,17,0,0.0567,0.0,0.03333333333333333,0.13,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,23,0,0.0767,0.0,0.06333333333333334,0.16333333333333333,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,77,2,0.2567,0.1,0.02666666666666667,0.07,0.0,0.0,46.6,44.2,own-2026-12-01-va
+2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,77,2,0.2567,0.1,0.02666666666666667,0.07,0.0,0.0,46.8,43.3,own-2026-12-01-va
 2026-12-02,157583,AP game:UK@UVA stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,78,0,0.26,0.0,0.09,0.20333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC greens,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,36,0,0.12,0.0,0.11666666666666667,0.29,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,92,0,0.3067,0.0,0.056666666666666664,0.16,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,21,1,0.07,0.05,0.03,0.11666666666666667,0.0,0.0,48.3,44.1,own-2026-12-01-va
-2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,88,1,0.2933,0.05,0.02,0.09,0.0,1.0,49.0,95.2,own-2026-12-01-va
-2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,28,1,0.0933,0.05,0.07666666666666666,0.21333333333333335,0.0,0.0,46.5,39.5,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,21,1,0.07,0.05,0.03,0.11666666666666667,0.0,0.0,48.6,44.0,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,88,1,0.2933,0.05,0.02,0.09,0.0,1.0,49.0,95.3,own-2026-12-01-va
+2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,28,1,0.0933,0.05,0.07666666666666666,0.21333333333333335,0.0,0.0,45.5,38.7,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 4,4+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,16,0,0.0533,0.0,0.07333333333333333,0.14333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 5,5+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,5,0,0.0167,0.0,0.056666666666666664,0.16,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate greens 3,3+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,89,0,0.2967,0.0,0.09666666666666666,0.23666666666666666,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate greens 4,4+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,91,0,0.3033,0.0,0.13333333333333333,0.25333333333333335,,,,,own-2026-12-01-va
-2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,97,1,0.3233,0.05,0.11333333333333333,0.26,0.0,1.0,44.8,86.3,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439041,CBB $200 Quarter Jukebox,300,0,97,1,0.3233,0.05,0.11333333333333333,0.26,0.0,1.0,44.8,86.7,own-2026-12-01-va
 2026-12-02,157583,variant of #1,no rules,198439041,CBB $200 Quarter Jukebox,39,0,39,0,1.0,0.0,0.20512820512820512,0.48717948717948717,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #10,no rules,198439041,CBB $200 Quarter Jukebox,39,0,39,1,1.0,0.05,0.38461538461538464,0.46153846153846156,0.0,0.0,29.6,25.9,own-2026-12-01-va
+2026-12-02,157583,variant of #10,no rules,198439041,CBB $200 Quarter Jukebox,39,0,39,1,1.0,0.05,0.38461538461538464,0.46153846153846156,0.0,0.0,31.0,26.2,own-2026-12-01-va
 2026-12-02,157583,variant of #12,no rules,198439041,CBB $200 Quarter Jukebox,31,0,31,0,1.0,0.0,0.16129032258064516,0.4838709677419355,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #13,no rules,198439041,CBB $200 Quarter Jukebox,31,0,31,0,1.0,0.0,0.41935483870967744,0.8064516129032258,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #14,no rules,198439041,CBB $200 Quarter Jukebox,33,0,33,0,1.0,0.0,0.2727272727272727,0.5454545454545454,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #15,no rules,198439041,CBB $200 Quarter Jukebox,25,0,25,1,1.0,0.05,0.8,0.96,0.0,1.0,10.4,51.9,own-2026-12-01-va
-2026-12-02,157583,variant of #2,no rules,198439041,CBB $200 Quarter Jukebox,45,0,45,2,1.0,0.1,0.3111111111111111,0.5555555555555556,0.5,0.5,67.5,43.9,own-2026-12-01-va
+2026-12-02,157583,variant of #15,no rules,198439041,CBB $200 Quarter Jukebox,25,0,25,1,1.0,0.05,0.8,0.96,0.0,1.0,10.1,52.1,own-2026-12-01-va
+2026-12-02,157583,variant of #2,no rules,198439041,CBB $200 Quarter Jukebox,45,0,45,2,1.0,0.1,0.3111111111111111,0.5555555555555556,0.5,0.5,68.5,43.8,own-2026-12-01-va
 2026-12-02,157583,variant of #21,no rules,198439041,CBB $200 Quarter Jukebox,26,0,26,0,1.0,0.0,0.23076923076923078,0.46153846153846156,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #25,no rules,198439041,CBB $200 Quarter Jukebox,33,0,33,1,1.0,0.05,0.42424242424242425,0.696969696969697,1.0,1.0,78.8,64.8,own-2026-12-01-va
+2026-12-02,157583,variant of #25,no rules,198439041,CBB $200 Quarter Jukebox,33,0,33,1,1.0,0.05,0.42424242424242425,0.696969696969697,1.0,1.0,77.6,65.3,own-2026-12-01-va
 2026-12-02,157583,variant of #4,no rules,198439041,CBB $200 Quarter Jukebox,33,0,33,0,1.0,0.0,0.5454545454545454,0.9090909090909091,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #44,no rules,198439041,CBB $200 Quarter Jukebox,31,0,31,2,1.0,0.1,0.7096774193548387,0.9032258064516129,0.5,0.5,28.6,11.4,own-2026-12-01-va
-2026-12-02,157583,variant of #48,no rules,198439041,CBB $200 Quarter Jukebox,30,0,30,2,1.0,0.1,0.23333333333333334,0.4666666666666667,0.0,0.5,28.5,50.6,own-2026-12-01-va
+2026-12-02,157583,variant of #44,no rules,198439041,CBB $200 Quarter Jukebox,31,0,31,2,1.0,0.1,0.7096774193548387,0.9032258064516129,0.5,0.5,26.4,8.1,own-2026-12-01-va
+2026-12-02,157583,variant of #48,no rules,198439041,CBB $200 Quarter Jukebox,30,0,30,2,1.0,0.1,0.23333333333333334,0.4666666666666667,0.0,0.5,28.2,52.7,own-2026-12-01-va
 2026-12-02,157583,variant of #5,no rules,198439041,CBB $200 Quarter Jukebox,38,0,38,0,1.0,0.0,0.13157894736842105,0.3157894736842105,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #65,no rules,198439041,CBB $200 Quarter Jukebox,28,0,28,0,1.0,0.0,0.17857142857142858,0.42857142857142855,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #8,no rules,198439041,CBB $200 Quarter Jukebox,31,0,31,0,1.0,0.0,0.12903225806451613,0.3225806451612903,,,,,own-2026-12-01-va
@@ -8632,7 +8670,7 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,151,0,0.5033,0.0,0.13666666666666666,0.25,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,5,0,0.0167,0.0,0.06,0.13666666666666666,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,87,0,0.29,0.0,0.11,0.20666666666666667,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,64,1,0.2133,1.0,0.09,0.18666666666666668,1.0,1.0,95.4,90.5,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,64,1,0.2133,1.0,0.09,0.18666666666666668,1.0,1.0,95.6,91.0,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,17,0,0.0567,0.0,0.03333333333333333,0.12666666666666668,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,23,0,0.0767,0.0,0.07333333333333333,0.15,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439044,CBB $1K High Five [Single Entry],300,0,77,0,0.2567,0.0,0.02666666666666667,0.06333333333333334,,,,,own-2026-12-01-va
@@ -8662,41 +8700,106 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-02,157583,variant of #5,no rules,198439044,CBB $1K High Five [Single Entry],38,0,38,0,1.0,0.0,0.15789473684210525,0.2894736842105263,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #65,no rules,198439044,CBB $1K High Five [Single Entry],28,0,28,0,1.0,0.0,0.17857142857142858,0.35714285714285715,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #8,no rules,198439044,CBB $1K High Five [Single Entry],31,0,31,0,1.0,0.0,0.12903225806451613,0.2903225806451613,,,,,own-2026-12-01-va
-2026-12-02,157583,AP base,excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],600,0,146,5,0.2433,0.25,0.09666666666666666,0.21666666666666667,0.2,0.2,77.2,47.9,own-2026-12-01-va
+2026-12-02,157583,AP base,excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],600,0,146,5,0.2433,0.25,0.09666666666666666,0.21666666666666667,0.2,0.2,76.0,50.0,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA greens,1+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,64,0,0.2133,0.0,0.18333333333333332,0.3466666666666667,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:BAMA@MIA stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,65,0,0.2167,0.0,0.22,0.41333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:CAL@UTAH stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,48,0,0.16,0.0,0.09666666666666666,0.18666666666666668,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:GRACA@OKST greens,2+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,112,0,0.3733,0.0,0.11,0.23,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,151,1,0.5033,0.05,0.17333333333333334,0.30333333333333334,0.0,1.0,41.8,85.0,own-2026-12-01-va
+2026-12-02,157583,AP game:GRACA@OKST stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,151,1,0.5033,0.05,0.17333333333333334,0.30333333333333334,0.0,1.0,42.1,84.5,own-2026-12-01-va
 2026-12-02,157583,AP game:MINN@MSU stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,5,0,0.0167,0.0,0.09,0.16,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,87,1,0.29,0.05,0.13333333333333333,0.26666666666666666,0.0,0.0,43.1,37.3,own-2026-12-01-va
+2026-12-02,157583,AP game:OSU@NEB greens,2+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,87,1,0.29,0.05,0.13333333333333333,0.26666666666666666,0.0,0.0,43.4,37.1,own-2026-12-01-va
 2026-12-02,157583,AP game:OSU@NEB stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,64,0,0.2133,0.0,0.12,0.23,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M greens,2+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,17,0,0.0567,0.0,0.05333333333333334,0.17333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:STAN@TA&M stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,23,0,0.0767,0.0,0.09666666666666666,0.2,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,77,1,0.2567,0.05,0.043333333333333335,0.09,0.0,0.0,47.8,45.5,own-2026-12-01-va
+2026-12-02,157583,AP game:UK@UVA greens,1+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,77,1,0.2567,0.05,0.043333333333333335,0.09,0.0,0.0,48.0,45.4,own-2026-12-01-va
 2026-12-02,157583,AP game:UK@UVA stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,78,0,0.26,0.0,0.13333333333333333,0.2733333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC greens,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,36,0,0.12,0.0,0.15666666666666668,0.35333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:UW@USC stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,92,0,0.3067,0.0,0.11,0.23333333333333334,,,,,own-2026-12-01-va
 2026-12-02,157583,AP game:VAND@ND greens,2+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,21,0,0.07,0.0,0.07,0.16666666666666666,,,,,own-2026-12-01-va
-2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,88,1,0.2933,0.05,0.02666666666666667,0.11333333333333333,0.0,0.0,48.5,43.8,own-2026-12-01-va
+2026-12-02,157583,AP game:VAND@ND stack,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,88,1,0.2933,0.05,0.02666666666666667,0.11333333333333333,0.0,0.0,48.8,44.5,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 3,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,28,0,0.0933,0.0,0.14333333333333334,0.25,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 4,4+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,16,0,0.0533,0.0,0.09333333333333334,0.2,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate blues 5,5+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,5,0,0.0167,0.0,0.1,0.20666666666666667,,,,,own-2026-12-01-va
 2026-12-02,157583,AP slate greens 3,3+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,89,0,0.2967,0.0,0.14333333333333334,0.2966666666666667,,,,,own-2026-12-01-va
-2026-12-02,157583,AP slate greens 4,4+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,91,2,0.3033,0.1,0.18666666666666668,0.31333333333333335,0.0,0.0,33.6,24.8,own-2026-12-01-va
+2026-12-02,157583,AP slate greens 4,4+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,91,2,0.3033,0.1,0.18666666666666668,0.31333333333333335,0.0,0.0,33.3,25.4,own-2026-12-01-va
 2026-12-02,157583,AP slate greens 5,5+ from a team + excludes + scan floors,198439355,CBB $100 Dime Time [Just $0.10!],300,0,97,0,0.3233,0.0,0.16,0.35333333333333333,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #1,no rules,198439355,CBB $100 Dime Time [Just $0.10!],39,0,39,0,1.0,0.0,0.3076923076923077,0.5641025641025641,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #10,no rules,198439355,CBB $100 Dime Time [Just $0.10!],39,0,39,0,1.0,0.0,0.41025641025641024,0.6153846153846154,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #12,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.3225806451612903,0.6129032258064516,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #13,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,1,1.0,0.05,0.6129032258064516,0.9032258064516129,0.0,1.0,20.1,54.5,own-2026-12-01-va
+2026-12-02,157583,variant of #13,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,1,1.0,0.05,0.6129032258064516,0.9032258064516129,0.0,1.0,18.9,54.6,own-2026-12-01-va
 2026-12-02,157583,variant of #14,no rules,198439355,CBB $100 Dime Time [Just $0.10!],33,0,33,0,1.0,0.0,0.3333333333333333,0.6060606060606061,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #15,no rules,198439355,CBB $100 Dime Time [Just $0.10!],25,0,25,2,1.0,0.1,0.88,1.0,0.5,1.0,12.3,50.0,own-2026-12-01-va
-2026-12-02,157583,variant of #2,no rules,198439355,CBB $100 Dime Time [Just $0.10!],45,0,45,2,1.0,0.1,0.35555555555555557,0.6444444444444445,0.5,1.0,63.6,78.5,own-2026-12-01-va
+2026-12-02,157583,variant of #15,no rules,198439355,CBB $100 Dime Time [Just $0.10!],25,0,25,2,1.0,0.1,0.88,1.0,0.5,1.0,12.2,50.0,own-2026-12-01-va
+2026-12-02,157583,variant of #2,no rules,198439355,CBB $100 Dime Time [Just $0.10!],45,0,45,2,1.0,0.1,0.35555555555555557,0.6444444444444445,0.5,1.0,65.7,80.5,own-2026-12-01-va
 2026-12-02,157583,variant of #21,no rules,198439355,CBB $100 Dime Time [Just $0.10!],26,0,26,0,1.0,0.0,0.3076923076923077,0.5,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #25,no rules,198439355,CBB $100 Dime Time [Just $0.10!],33,0,33,1,1.0,0.05,0.6060606060606061,0.7575757575757576,0.0,1.0,20.8,62.2,own-2026-12-01-va
+2026-12-02,157583,variant of #25,no rules,198439355,CBB $100 Dime Time [Just $0.10!],33,0,33,1,1.0,0.05,0.6060606060606061,0.7575757575757576,0.0,1.0,19.6,62.8,own-2026-12-01-va
 2026-12-02,157583,variant of #4,no rules,198439355,CBB $100 Dime Time [Just $0.10!],33,0,33,0,1.0,0.0,0.6666666666666666,0.9696969696969697,,,,,own-2026-12-01-va
 2026-12-02,157583,variant of #44,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.8064516129032258,0.967741935483871,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #48,no rules,198439355,CBB $100 Dime Time [Just $0.10!],30,0,30,1,1.0,0.05,0.36666666666666664,0.6,0.0,0.0,31.8,18.7,own-2026-12-01-va
+2026-12-02,157583,variant of #48,no rules,198439355,CBB $100 Dime Time [Just $0.10!],30,0,30,1,1.0,0.05,0.36666666666666664,0.6,0.0,0.0,30.8,19.8,own-2026-12-01-va
 2026-12-02,157583,variant of #5,no rules,198439355,CBB $100 Dime Time [Just $0.10!],38,0,38,0,1.0,0.0,0.21052631578947367,0.39473684210526316,,,,,own-2026-12-01-va
-2026-12-02,157583,variant of #65,no rules,198439355,CBB $100 Dime Time [Just $0.10!],28,0,28,1,1.0,0.05,0.25,0.5,0.0,0.0,38.0,25.9,own-2026-12-01-va
-2026-12-02,157583,variant of #8,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,1,1.0,0.05,0.16129032258064516,0.4838709677419355,1.0,1.0,91.7,77.1,own-2026-12-01-va
+2026-12-02,157583,variant of #65,no rules,198439355,CBB $100 Dime Time [Just $0.10!],28,0,28,1,1.0,0.05,0.25,0.5,0.0,0.0,38.4,25.9,own-2026-12-01-va
+2026-12-02,157583,variant of #8,no rules,198439355,CBB $100 Dime Time [Just $0.10!],31,0,31,1,1.0,0.05,0.16129032258064516,0.4838709677419355,1.0,1.0,91.9,75.1,own-2026-12-01-va
+2026-12-03,157585,AP2 base,excludes,198470525,CBB $4K Pull Up Jumper [$1K to 1st],3500,108,680,6,0.1943,0.6667,0.11257142857142857,0.1982857142857143,0.0,0.16666666666666666,24.7,46.8,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 bust,excludes,198470525,CBB $4K Pull Up Jumper [$1K to 1st],1000,78,262,2,0.262,0.2222,0.111,0.201,0.0,0.0,38.8,31.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 shock,excludes,198470525,CBB $4K Pull Up Jumper [$1K to 1st],500,42,109,2,0.218,0.2222,0.098,0.16,0.0,0.0,40.8,35.5,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #1,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],6,0,6,0,1.0,0.0,0.0,0.16666666666666666,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #11,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.6,0.6,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #19,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],6,0,6,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #2,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],7,0,7,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #3,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #32,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #34,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],2,0,2,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #7,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #8,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #9,no rules,198470525,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.25,0.5,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 base,excludes,198470527,CBB $1K And-One,3500,108,680,10,0.1943,0.5,0.13457142857142856,0.2362857142857143,0.2,0.3,72.7,70.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 bust,excludes,198470527,CBB $1K And-One,1000,78,262,7,0.262,0.35,0.128,0.243,0.0,0.14285714285714285,19.2,31.4,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 shock,excludes,198470527,CBB $1K And-One,500,42,109,2,0.218,0.1,0.112,0.186,0.0,0.5,39.1,80.8,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #1,no rules,198470527,CBB $1K And-One,6,0,6,0,1.0,0.0,0.0,0.16666666666666666,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #11,no rules,198470527,CBB $1K And-One,5,0,5,1,1.0,0.05,0.6,0.6,1.0,1.0,69.7,70.3,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #19,no rules,198470527,CBB $1K And-One,6,0,6,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #2,no rules,198470527,CBB $1K And-One,7,0,7,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #3,no rules,198470527,CBB $1K And-One,1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #32,no rules,198470527,CBB $1K And-One,3,0,3,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #34,no rules,198470527,CBB $1K And-One,2,0,2,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #7,no rules,198470527,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #8,no rules,198470527,CBB $1K And-One,1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #9,no rules,198470527,CBB $1K And-One,4,0,4,1,1.0,0.05,0.25,0.5,0.0,0.0,37.0,25.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 base,excludes,198470528,CBB $200 Quarter Jukebox,3500,108,680,14,0.1943,0.7,0.12771428571428572,0.256,0.14285714285714285,0.2857142857142857,59.2,61.9,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 bust,excludes,198470528,CBB $200 Quarter Jukebox,1000,78,262,4,0.262,0.2,0.119,0.263,0.0,0.25,31.2,51.3,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 shock,excludes,198470528,CBB $200 Quarter Jukebox,500,42,109,4,0.218,0.2,0.104,0.196,0.0,0.0,32.1,20.5,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #1,no rules,198470528,CBB $200 Quarter Jukebox,6,0,6,0,1.0,0.0,0.0,0.16666666666666666,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #11,no rules,198470528,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.6,0.6,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #19,no rules,198470528,CBB $200 Quarter Jukebox,6,0,6,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #2,no rules,198470528,CBB $200 Quarter Jukebox,7,0,7,1,1.0,0.05,0.0,0.14285714285714285,0.0,0.0,50.0,42.5,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #3,no rules,198470528,CBB $200 Quarter Jukebox,1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #32,no rules,198470528,CBB $200 Quarter Jukebox,3,0,3,1,1.0,0.05,0.0,0.0,0.0,0.0,50.0,50.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #34,no rules,198470528,CBB $200 Quarter Jukebox,2,0,2,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #7,no rules,198470528,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #8,no rules,198470528,CBB $200 Quarter Jukebox,1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #9,no rules,198470528,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.25,0.5,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 base,excludes,198470530,CBB $500 High Five [Single Entry],3500,108,680,1,0.1943,1.0,0.10314285714285715,0.19371428571428573,0.0,0.0,44.6,40.8,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 bust,excludes,198470530,CBB $500 High Five [Single Entry],1000,78,262,0,0.262,0.0,0.106,0.193,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 shock,excludes,198470530,CBB $500 High Five [Single Entry],500,42,109,0,0.218,0.0,0.092,0.154,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #1,no rules,198470530,CBB $500 High Five [Single Entry],6,0,6,0,1.0,0.0,0.0,0.16666666666666666,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #11,no rules,198470530,CBB $500 High Five [Single Entry],5,0,5,0,1.0,0.0,0.6,0.6,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #19,no rules,198470530,CBB $500 High Five [Single Entry],6,0,6,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #2,no rules,198470530,CBB $500 High Five [Single Entry],7,0,7,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #3,no rules,198470530,CBB $500 High Five [Single Entry],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #32,no rules,198470530,CBB $500 High Five [Single Entry],3,0,3,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #34,no rules,198470530,CBB $500 High Five [Single Entry],2,0,2,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #7,no rules,198470530,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #8,no rules,198470530,CBB $500 High Five [Single Entry],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #9,no rules,198470530,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.25,0.5,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 base,excludes,198470635,CBB $50 Dime Time [Just $0.10!],3500,108,680,10,0.1943,0.5882,0.15542857142857142,0.2797142857142857,0.2,0.3,65.7,59.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 bust,excludes,198470635,CBB $50 Dime Time [Just $0.10!],1000,78,262,5,0.262,0.2941,0.145,0.29,0.0,0.0,22.2,8.4,tool-2026-12-03-fillshadow
+2026-12-03,157585,AP2 shock,excludes,198470635,CBB $50 Dime Time [Just $0.10!],500,42,109,1,0.218,0.0588,0.13,0.214,0.0,0.0,43.0,40.4,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #1,no rules,198470635,CBB $50 Dime Time [Just $0.10!],6,0,6,0,1.0,0.0,0.0,0.16666666666666666,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #11,no rules,198470635,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.6,0.6,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #19,no rules,198470635,CBB $50 Dime Time [Just $0.10!],6,0,6,1,1.0,0.0588,0.0,0.0,0.0,0.0,50.0,50.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #2,no rules,198470635,CBB $50 Dime Time [Just $0.10!],7,0,7,0,1.0,0.0,0.0,0.2857142857142857,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #3,no rules,198470635,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #32,no rules,198470635,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #34,no rules,198470635,CBB $50 Dime Time [Just $0.10!],2,0,2,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #7,no rules,198470635,CBB $50 Dime Time [Just $0.10!],4,0,4,1,1.0,0.0588,0.0,0.0,0.0,0.0,50.0,50.0,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #8,no rules,198470635,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,tool-2026-12-03-fillshadow
+2026-12-03,157585,variant of #9,no rules,198470635,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.25,0.5,,,,,tool-2026-12-03-fillshadow

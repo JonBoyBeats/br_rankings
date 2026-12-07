@@ -27,3 +27,13 @@ date,draft_group,group,players,exposure,exp_src,own_proj,hit25,rate25,top1_lineu
 2026-12-01,157388,kept,37,0.0146,bank,1.91,4,0.1081,56,37,0.0179,5,own-2026-12-01-va
 2026-12-02,157583,capped,27,0,entered,0.22,1,0.037,72,1,0.0005,6,own-2026-12-01-va
 2026-12-02,157583,kept,47,0.0129,entered,2.28,6,0.1277,72,50,0.0148,6,own-2026-12-01-va
+2026-12-03,157585,capped,15,0.0199,entered,0.88,1,0.0667,38,18,0.0316,5,tool-2026-12-03-fillshadow
+2026-12-03,157585,kept,6,0.0174,entered,1.17,1,0.1667,38,4,0.0175,5,tool-2026-12-03-fillshadow
+2026-12-04,157825,capped,5,0,entered,0,0,0.0,0,0,,0,results-2026-12-04-cards-item6
+2026-12-04,157825,kept,10,0.0634,entered,7.88,0,0.0,0,0,,0,results-2026-12-04-cards-item6
+2026-12-05,157589,capped,25,0,entered,0.3,2,0.08,0,0,,0,results-2026-12-04-cards-item6
+2026-12-05,157589,kept,18,0.0257,entered,3.78,3,0.1667,0,0,,0,results-2026-12-04-cards-item6
+2026-12-05,157591,capped,26,0.0089,entered,0.18,3,0.1154,0,0,,0,results-2026-12-04-cards-item6
+2026-12-05,157591,kept,34,0.0186,entered,1.03,6,0.1765,0,0,,0,results-2026-12-04-cards-item6
+2026-12-06,157593,capped,20,0.0029,entered,0.64,3,0.15,0,0,,0,results-2026-12-04-cards-item6
+2026-12-06,157593,kept,21,0.0345,entered,2.36,2,0.0952,0,0,,0,results-2026-12-04-cards-item6

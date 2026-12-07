@@ -661,3 +661,137 @@ date,draft_group,set,team,starter,bench,pos,corr,games,thin,starter_beat,bench_b
 2026-12-02,157583,em,CAL,Mantas Kocanas,Jovani Ruff,W,-0.45,7,0,-5.65,7.95,split
 2026-12-02,157583,espn,CAL,Mantas Kocanas,Dominykas Daubaris,F-C,-0.91,5,0,-5.65,8.15,split
 2026-12-02,157583,espn,CAL,Jordan Ross,Semetri Carr,G,-0.84,8,0,0.1,21.95,both over
+2026-12-03,157585,espn,IU,Samet Yigitoglu,Sam Alexis,F-C,-0.7,9,0,-2.7,8.65,split
+2026-12-03,157585,espn,SIU,Damien Mayo Jr.,Luke Susko,G,-0.31,7,0,2.85,12.85,both over
+2026-12-03,157585,espn,WIU,Hunter Vaughn,Davee Flowers,G,-0.65,7,0,-7.6,-7.15,both under
+2026-12-03,157585,espn,WIU,Matthieu Biembongo,Danny Stephens,F-C,-0.55,10,0,0.95,-6.8,split
+2026-12-03,157585,espn,WSU,Jaylen Harrell,Casey Jones,G,-0.35,9,0,-9.85,5.05,split
+2026-12-03,157585,espn,ELON,Josh Dalton,Caleb Zhu,F-C,-0.66,8,0,10.45,-8.25,split
+2026-12-03,157585,espn,ELON,Hunter Harding,Caleb Zhu,F-C,-0.63,8,0,-1.65,-8.25,both under
+2026-12-03,157585,espn,JMU,K.J. Windham,Ace Meeks,G,-0.9,8,0,24.4,-5.2,split
+2026-12-03,157585,espn,JMU,Garrett Sundra,Jacob Hogarth,F-C,-0.77,8,0,-1.4,-3.5,both under
+2026-12-04,157825,espn,UCONN,Na'jai Hines,Oskar Giltay,F-C,-0.99,7,0,19.55,3.1,both over
+2026-12-04,157825,espn,UCONN,Silas Demary Jr.,Junior County,G,-0.59,7,0,-0.1,-0.95,both under
+2026-12-04,157825,espn,IL,Tomislav Ivisic,Zavier Zens,F-C,-0.67,8,0,-1.2,-13.4,both under
+2026-12-04,157825,espn,IL,Tomislav Ivisic,Zvonimir Ivisic,F-C,-0.57,7,0,-1.2,-11.65,both under
+2026-12-04,157825,em,DUKE,John Blackwell,Sebastian Wilkins,W,-0.36,8,0,-9.85,-1.45,both under
+2026-12-04,157825,espn,DUKE,Cayden Boozer,Caleb Foster,G,-0.91,8,0,-10.85,-1.65,both under
+2026-12-04,157825,espn,DUKE,Joaquim Boumtje Boumtje,Sebastian Wilkins,F-C,-0.85,8,0,-5.5,-1.45,both under
+2026-12-04,157825,em,KSU,Isaiah Abraham,Dez Lindsay,W,-0.35,8,0,-14.0,-5.5,both under
+2026-12-04,157825,espn,KSU,Isaiah Abraham,Dez Lindsay,F-C,-0.35,8,0,-14.0,-5.5,both under
+2026-12-04,157825,espn,KSU,Jaden Schutt,Jaylen Alexander,G,-0.33,8,0,6.2,9.65,both over
+2026-12-04,157825,espn,SHU,Elijah Fisher,Del Jones,G,-0.8,8,0,8.85,-6.0,split
+2026-12-04,157825,espn,SHU,Simeon Wilcher,Rodney Brown,G,-0.76,8,0,-14.0,7.7,split
+2026-12-05,157589,espn,ARIZ,Ivan Kharchenkov,Maksim Brnovic,F-C,-0.9,8,0,6.5,-0.9,split
+2026-12-05,157589,espn,ARIZ,Motiejus Krivas,Maksim Brnovic,F-C,-0.9,9,0,3.2,-0.9,split
+2026-12-05,157589,em,CRE,Jackson McAndrew,Jasen Green,B,-0.79,8,0,29.7,-0.2,split
+2026-12-05,157589,em,CRE,Oswin Erhunmwunse,Jasen Green,B,-0.67,8,0,-9.6,-0.2,both under
+2026-12-05,157589,espn,CRE,BJ Davis,Katrelle Harmon,G,-0.82,9,0,-9.05,2.6,split
+2026-12-05,157589,espn,CRE,Jackson McAndrew,Jasen Green,F-C,-0.79,8,0,29.7,-0.2,split
+2026-12-05,157589,em,ASU,Ben Defty,Filip Malesevic,B,-0.68,7,0,3.65,-1.9,split
+2026-12-05,157589,espn,ASU,Ben Defty,Filip Malesevic,F-C,-0.68,7,0,3.65,-1.9,split
+2026-12-05,157589,espn,ASU,Joel Foxwell,Bryce Ford,G,-0.47,8,0,-1.2,-7.3,both under
+2026-12-05,157589,em,STJN,Keyshawn Hall,Lefteris Liotopoulos,W,-0.6,9,0,0.05,9.35,both over
+2026-12-05,157589,em,STJN,Ian Jackson,Lefteris Liotopoulos,W,-0.5,9,0,-8.7,9.35,split
+2026-12-05,157589,espn,STJN,Quinn Ellis,Lefteris Liotopoulos,G,-0.72,9,0,4.15,9.35,both over
+2026-12-05,157589,espn,STJN,Ian Jackson,Lefteris Liotopoulos,G,-0.5,9,0,-8.7,9.35,split
+2026-12-05,157589,espn,NEB,Boden Kapke,Damon Wilkinson,F-C,-0.68,8,0,3.1,-4.2,split
+2026-12-05,157589,espn,STMRY,Rory Hawke,Darius Bivins,G,-0.77,7,0,-5.5,5.0,split
+2026-12-05,157589,espn,UL,Alvaro Folgueiras,Obinna Ekezie Jr.,F-C,-0.66,9,0,-7.4,-1.0,both under
+2026-12-05,157589,espn,UL,Flory Bidunga,Obinna Ekezie Jr.,F-C,-0.43,9,0,4.8,-1.0,split
+2026-12-05,157589,em,MARQ,Sananda Fru,Joshua Clark,B,-0.77,9,0,-2.55,-2.75,both under
+2026-12-05,157589,em,MARQ,Nigel James Jr.,Nolan Minessale,G,-0.66,9,0,2.4,9.25,both over
+2026-12-05,157589,espn,MARQ,Sananda Fru,Joshua Clark,F-C,-0.77,9,0,-2.55,-2.75,both under
+2026-12-05,157589,espn,MARQ,Nigel James Jr.,Nolan Minessale,G,-0.66,9,0,2.4,9.25,both over
+2026-12-05,157589,em,BAY,Brett Decker Jr.,Isaac Williams IV,G,-0.65,8,0,-4.15,-16.3,both under
+2026-12-05,157589,espn,BAY,Brett Decker Jr.,Isaac Williams IV,G,-0.65,8,0,-4.15,-16.3,both under
+2026-12-05,157589,espn,BAY,Elijah Williams,Isaac Celiscar,F-C,-0.6,8,0,2.85,6.4,both over
+2026-12-05,157589,em,OKST,Anthony Felesi,Luka Bogavac,W,-0.56,9,0,-7.9,1.7,split
+2026-12-05,157589,em,OKST,Julius Halaifonua,Andrija Grbovic,B,-0.47,9,0,-8.65,-6.6,both under
+2026-12-05,157589,espn,OKST,Julius Halaifonua,Benjamin Ahmed,F-C,-0.72,9,0,-8.65,0.25,split
+2026-12-05,157589,espn,OKST,Anthony Felesi,Luka Bogavac,G,-0.56,9,0,-7.9,1.7,split
+2026-12-05,157589,em,OU,Xzayvier Brown,Dayton Forsythe,G,-0.89,5,0,-6.8,4.55,split
+2026-12-05,157589,em,OU,Pop Isaacs,Dayton Forsythe,G,-0.67,6,0,-15.05,4.55,split
+2026-12-05,157589,espn,OU,Xzayvier Brown,Dayton Forsythe,G,-0.89,5,0,-6.8,4.55,split
+2026-12-05,157589,espn,OU,Pop Isaacs,Dayton Forsythe,G,-0.67,6,0,-15.05,4.55,split
+2026-12-05,157589,espn,WISC,Owen Foxwell,Zach Kinziger,G,-0.74,8,0,-12.05,3.4,split
+2026-12-05,157589,espn,WISC,Victory Onuetu,Austin Rapp,F-C,-0.66,7,0,-10.2,-13.05,both under
+2026-12-05,157589,espn,MICH,Trey McKenney,Ricky Liburd,G,-0.76,9,0,5.45,0.65,both over
+2026-12-05,157589,espn,TCU,Micah Robinson,Trent Lincoln,G,-0.74,8,0,-4.75,-2.4,both under
+2026-12-05,157589,espn,TCU,Brock Harding,Trent Lincoln,G,-0.73,8,0,8.0,-2.4,split
+2026-12-05,157589,espn,MEM,Luke Almodovar,Julius Thedford,G,-0.53,6,0,11.65,-6.25,split
+2026-12-05,157589,espn,MEM,Jayden Reid,Brandin Cummings,G,-0.4,9,0,3.35,-0.75,split
+2026-12-05,157591,em,USC,Darius Ratliff,Jadis Jones,B,-0.79,9,0,-13.95,-6.9,both under
+2026-12-05,157591,em,USC,Jacob Cofie,Christian Collins,W,-0.76,6,0,4.25,11.95,both over
+2026-12-05,157591,espn,USC,Darius Ratliff,Christian Collins,F-C,-0.78,6,0,-13.95,11.95,split
+2026-12-05,157591,espn,USC,Jacob Cofie,Christian Collins,F-C,-0.76,6,0,4.25,11.95,both over
+2026-12-05,157591,em,VT,Miles Heide,Tyler Johnson,B,-0.66,9,0,4.4,0.95,both over
+2026-12-05,157591,em,VT,Ben Hammond,Butta Johnson,G,-0.58,9,0,-0.95,16.55,split
+2026-12-05,157591,espn,VT,Ben Hammond,Butta Johnson,G,-0.58,9,0,-0.95,16.55,split
+2026-12-05,157591,espn,VT,Isaiah Elohim,Butta Johnson,G,-0.57,9,0,-0.85,16.55,split
+2026-12-05,157591,espn,BYU,Jaxon Kohler,Khadim Mboup,F-C,-0.67,8,0,7.8,1.2,both over
+2026-12-05,157591,espn,BYU,Jaxon Kohler,Brooks Bahr,F-C,-0.5,8,0,7.8,-4.1,split
+2026-12-05,157591,em,NW,Jack Karasinski,Phoenix Gill,W,-0.53,7,0,7.1,-0.2,split
+2026-12-05,157591,espn,NW,Jack Karasinski,Colin Smith,F-C,-0.78,7,0,7.1,-2.8,split
+2026-12-05,157591,em,DPU,Ade Popoola,Kahmare Holmes,W,-0.51,8,0,-16.0,0.0,both under
+2026-12-05,157591,espn,DPU,Fabian Flores,Magoon Gwath,F-C,-0.67,8,0,-4.55,3.1,split
+2026-12-05,157591,espn,DPU,Noah Meeusen,Kahmare Holmes,G,-0.66,7,0,-5.85,0.0,both under
+2026-12-05,157591,em,UH,Delrecco Gillespie,Braden East,B,-0.94,9,0,-13.6,-3.1,both under
+2026-12-05,157591,em,UH,Joseph Tugler,Braden East,B,-0.45,9,0,15.7,-3.1,split
+2026-12-05,157591,espn,UH,Delrecco Gillespie,Braden East,F-C,-0.94,9,0,-13.6,-3.1,both under
+2026-12-05,157591,espn,UH,Delrecco Gillespie,Arafan Diane,F-C,-0.79,9,0,-13.6,8.85,split
+2026-12-05,157591,em,XAV,Filip Borovicanin,Gabriel Pozzato,W,-0.73,9,0,6.5,-4.55,split
+2026-12-05,157591,espn,XAV,Filip Borovicanin,Gabriel Pozzato,F-C,-0.73,9,0,6.5,-4.55,split
+2026-12-05,157591,espn,XAV,Tru Washington,Chance Westry,G,-0.63,9,0,3.75,13.1,both over
+2026-12-05,157591,em,WVU,Mouhamed Sylla,Amadou Seini,B,-0.45,8,0,12.35,-7.8,split
+2026-12-05,157591,espn,WVU,Seydou Traore,Joson Sanon,G,-0.65,8,0,-3.5,-6.7,both under
+2026-12-05,157591,espn,WVU,Mouhamed Sylla,Amadou Seini,F-C,-0.45,8,0,12.35,-7.8,split
+2026-12-05,157591,em,UCLA,Nikola Kusturica,Sergej Macura,W,-0.46,5,0,13.05,-1.8,split
+2026-12-05,157591,espn,UCLA,Trent Perry,Azavier Robinson,G,-0.79,9,0,12.1,-13.95,split
+2026-12-05,157591,espn,UCLA,Eric Dailey Jr.,Joe Philon III,F-C,-0.53,9,0,7.45,-8.4,split
+2026-12-05,157591,espn,ISU,Jamarion Batemon,Leon Bond III,G,-0.82,7,0,7.3,15.95,both over
+2026-12-05,157591,espn,ISU,Tre Singleton,Taj Manning,F-C,-0.63,8,0,2.3,0.0,split
+2026-12-05,157591,em,GONZ,Massamba Diop,Izan Almansa,B,-0.57,7,0,15.35,-12.15,split
+2026-12-05,157591,espn,GONZ,Massamba Diop,Chauncey Wiggins,F-C,-0.72,6,0,15.35,-18.0,split
+2026-12-05,157591,espn,GONZ,Isiah Harwell,Nathan De Sousa,G,-0.69,7,0,0.45,1.8,both over
+2026-12-05,157591,em,TXST,Kaden Gumbs,Quel'Ron House,G,-0.49,11,0,-12.45,22.55,split
+2026-12-05,157591,espn,TXST,Kaden Gumbs,Quel'Ron House,G,-0.49,11,0,-12.45,22.55,split
+2026-12-05,157591,em,CINCY,Elijah Perryman,Tylen Riley,G,-0.47,8,0,-7.55,5.15,split
+2026-12-05,157591,espn,CINCY,Tyler Tejada,David Iweze,F-C,-0.77,8,0,24.6,-3.0,split
+2026-12-05,157591,espn,CINCY,Myles Colvin,Akai Fleming,G,-0.67,7,0,-11.8,-11.1,both under
+2026-12-05,157591,espn,PUR,Jack Benter,Omer Mayer,G,-0.8,9,0,-6.55,-3.6,both under
+2026-12-05,157591,espn,PUR,C.J. Cox,Luke Ertel,G,-0.62,9,0,-3.6,9.9,split
+2026-12-05,157591,em,ORE,Malique Ewin,Pharaoh Compton,B,-0.84,8,0,22.35,-6.55,split
+2026-12-05,157591,espn,ORE,Malique Ewin,Pharaoh Compton,F-C,-0.84,8,0,22.35,-6.55,split
+2026-12-05,157591,espn,ORE,Malique Ewin,Seven Spurlock,F-C,-0.61,7,0,22.35,-8.1,split
+2026-12-05,157591,espn,SMU,Jermaine O'Neal Jr.,Johan Munch,F-C,-0.83,6,0,-17.7,-1.4,both under
+2026-12-05,157591,espn,SMU,Jaden Toombs,Johan Munch,F-C,-0.67,9,0,12.4,-1.4,split
+2026-12-06,157593,em,MURR,Talis Soulhac,Christian Jones,G,-0.98,9,0,-0.65,3.15,split
+2026-12-06,157593,espn,MURR,Talis Soulhac,Christian Jones,G,-0.98,9,0,-0.65,3.15,split
+2026-12-06,157593,espn,MURR,Talis Soulhac,Mathis Courbon,G,-0.9,7,0,-0.65,-2.4,both under
+2026-12-06,157593,espn,WAKE,Jamari McDowell,Isaac Carr,G,-0.34,9,0,18.45,-6.85,split
+2026-12-06,157593,em,NCST,Kyle Evans,Zymicah Wilkins,B,-0.35,9,0,-9.6,8.75,split
+2026-12-06,157593,espn,NCST,Kyle Evans,Zymicah Wilkins,F-C,-0.35,9,0,-9.6,8.75,split
+2026-12-06,157593,em,BUTLE,Drayton Jones,Treyson Anderson,B,-0.92,7,0,-4.85,11.25,split
+2026-12-06,157593,espn,BUTLE,Drayton Jones,Treyson Anderson,F-C,-0.92,7,0,-4.85,11.25,split
+2026-12-06,157593,espn,BUTLE,Jalen Jackson,Jordan Ellerbee,G,-0.89,9,0,11.2,-11.35,split
+2026-12-06,157593,espn,UMD,Tomislav Buljan,Baba Oladotun,F-C,-0.83,9,0,1.7,21.95,both over
+2026-12-06,157593,espn,UMD,Mike McNair Jr.,Bishop Boswell,G,-0.55,9,0,2.1,17.8,both over
+2026-12-06,157593,em,VAND,Tyler Tanner,Ant Brown Jr.,G,-0.52,9,0,1.0,-4.55,split
+2026-12-06,157593,em,VAND,Ace Glass,Ant Brown Jr.,G,-0.5,9,0,7.15,-4.55,split
+2026-12-06,157593,espn,VAND,Sebastian Williams-Adams,Bangot Dak,F-C,-0.76,9,0,8.6,0.2,both over
+2026-12-06,157593,espn,VAND,Tyler Tanner,Ant Brown Jr.,G,-0.52,9,0,1.0,-4.55,split
+2026-12-06,157593,em,UNC,Sayon Keita,Alex Samodurov,B,-0.83,8,0,16.8,-2.95,split
+2026-12-06,157593,em,UNC,Maximo Adams,Alex Samodurov,B,-0.57,8,0,-18.45,-2.95,both under
+2026-12-06,157593,espn,UNC,Terrence Brown,Jaydon Young,G,-0.86,8,0,17.2,3.85,both over
+2026-12-06,157593,espn,UNC,Sayon Keita,Alex Samodurov,F-C,-0.83,8,0,16.8,-2.95,split
+2026-12-06,157593,em,GT,Jackson Fields,Cole Kirouac,B,-0.65,7,0,-10.7,-6.45,both under
+2026-12-06,157593,em,GT,Colby Garland,Victor Valdes,G,-0.42,8,0,7.15,10.6,both over
+2026-12-06,157593,espn,GT,Nasir Whitlock,Courtland Muldrew,G,-0.76,8,0,-4.1,-5.3,both under
+2026-12-06,157593,espn,GT,Jackson Fields,Cole Kirouac,F-C,-0.65,7,0,-10.7,-6.45,both under
+2026-12-06,157593,em,TENN,Juke Harris,Braedan Lue,W,-0.37,9,0,-5.55,-5.3,both under
+2026-12-06,157593,espn,TENN,DeWayne Brown II,Braedan Lue,F-C,-0.86,9,0,12.2,-5.3,split
+2026-12-06,157593,espn,TENN,Tyler Lundblade,Dai Dai Ames,G,-0.46,9,0,1.95,-7.9,split
+2026-12-06,157593,em,CAL,Mantas Kocanas,Jovani Ruff,W,-0.58,8,0,-5.3,-3.5,both under
+2026-12-06,157593,em,CAL,Sammie Yeanay,Michael Cooper,W,-0.32,9,0,-9.3,-1.7,both under
+2026-12-06,157593,espn,CAL,Mantas Kocanas,Dominykas Daubaris,F-C,-0.9,6,0,-5.3,-3.6,both under
