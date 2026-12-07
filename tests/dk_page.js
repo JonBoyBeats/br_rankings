@@ -1680,13 +1680,18 @@ function audit(name, L, o) {
              q: profileOf(kotb), ticket: !!kotb.ticket && JSON.stringify(kotb.payouts) === JSON.stringify([[1, 1, kotb.prizes]]),
              late: [late(50), late(300), late(1000)], du: profileOf(slate.contests.find(c => c.name === "CBB $5 Double Up" && c.size === 46)),
              named: [late(118, "CBB $500 High Five [Single Entry]"), late(59, "CBB High Five"), late(45, "CBB $300 Big Five [3 Entry Max]"), late(26, "CBB $750 Full Court Press [2 Entry Max]")],
+             // under 100 is small whatever the name (2026-12-07 bug fix): a $75 And-One capped at 89 is the flagship profile and in the
+             // small group; a full-size And-One, the High Five at 118 and the Pull Up Jumper are not; a missing size keeps the name rules
+             sub: [[89, "CBB $75 And-One"], [1189, "CBB $1K And-One"], [118, "CBB $500 High Five [Single Entry]"], [80, "CBB $4K Pull Up Jumper [$1K to 1st]"], [0, "CBB $75 And-One"], [60, "CBB $100 Dime Time"]]
+               .map(([size, name]) => late(size, name) + "/" + isSmallC({ name, size })),
              fc: [fieldClass({ id: 1, name: "CBB $500 High Five [Single Entry]", size: 118 }), fieldClass(kotb), fieldClass({ id: 2, name: "CBB $300 Big Five [3 Entry Max]", size: 45 }),
                   fieldClass({ id: 3, name: "CBB Late Add", size: 40 }), fieldClass(by("197791872")), fieldClass(by("197791874"))] };
   });
-  check("profiles: recognised by name (Pull Up Jumper flagship; And-One, Quarter Jukebox, Dime Time and, from 2026-12-07, the High Five main; the small group, qualifiers / satellites on a ticket table, the Big Five, the Full Court Press and a late add under 100, the flagship's field and fill) and a late add by size (<800 flagship, 800+ main)",
+  check("profiles: recognised by name (Pull Up Jumper flagship; And-One, Quarter Jukebox, Dime Time and, from 2026-12-07, the High Five main; the small group, qualifiers / satellites on a ticket table, the Big Five, the Full Court Press and anything under 100 whatever its name (a $75 And-One capped at 89, from the 2026-12-07 fix), the flagship's field and fill) and a late add by size (<800 flagship, 800+ main)",
         pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "flagship" && pr0.ticket &&
         JSON.stringify(pr0.late) === JSON.stringify(["flagship", "flagship", "main"]) && pr0.du === "flagship" &&
-        JSON.stringify(pr0.named) === JSON.stringify(["main", "main", "flagship", "flagship"]) &&
+        JSON.stringify(pr0.named) === JSON.stringify(["main", "flagship", "flagship", "flagship"]) &&
+        JSON.stringify(pr0.sub) === JSON.stringify(["flagship/true", "main/false", "main/false", "flagship/false", "main/false", "flagship/true"]) &&
         JSON.stringify(pr0.fc) === JSON.stringify(["main", "flagship", "flagship", "flagship", "flagship", "main"]), JSON.stringify(pr0));
   const pr1 = await pg.evaluate(() => {
     renderProfiles();

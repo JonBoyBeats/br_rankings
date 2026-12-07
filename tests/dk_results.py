@@ -180,6 +180,13 @@ check("classes: before 2026-12-07 the old types; from it the High Five main, the
       and CT.contest_type("CBB Big Five", 45, date="2026-12-07") == "small" and CT.contest_type("CBB KotB Qualifier", 35, date="2026-12-07") == "small"
       and CT.contest_type("CBB Full Court Press", 26, date="2026-12-07") == "small" and CT.contest_type("CBB Late Add", 300, date="2026-12-07") == "flagship"
       and CT.contest_type("CBB Big Five", 45) == "qualifier")
+check("contest_type: under 100 is small whatever the name from 2026-12-07 (a $75 And-One at 89; the bug fix); a full-size And-One, the High Five at 118 and the Pull Up Jumper unchanged; before 2026-12-07 and with no size, the name rules",
+      [CT.contest_type(n, z, date=d) for n, z, d in (("CBB $75 And-One", 89, "2026-12-07"), ("CBB $1K And-One", 1189, "2026-12-07"), ("CBB $500 High Five", 118, "2026-12-07"),
+       ("CBB $4K Pull Up Jumper", 80, "2026-12-07"), ("CBB $75 And-One", 89, "2026-12-06"), ("CBB $75 And-One", 0, "2026-12-07"), ("CBB $100 Dime Time", 60, "2026-12-07"))]
+      == ["small", "main", "main", "flagship", "main", "main", "small"]
+      and CT.review_type("CBB $75 And-One", 89, date="2026-12-07") is None and CT.review_type("CBB $1K And-One", 1189, date="2026-12-07") == "main")
+check("P+D field: a sub-100 And-One is not graded against the mains' field (pd_class None); a full-size one is main",
+      E.pd_class({"contest": "CBB $75 And-One", "size": "89", "date": "2026-12-07"}) is None and E.pd_class({"contest": "CBB $1K And-One", "size": "1189", "date": "2026-12-07"}) == "main")
 check("review_type: the old types before 2026-12-07; from it the High Five and the small group out of every review, the old main set and the Pull Up Jumper in",
       [CT.review_type(n, z, date=d) for n, z, d in (("CBB High Five", 118, "2026-12-05"), ("CBB Big Five", 45, "2026-12-05"), ("CBB High Five", 118, "2026-12-07"),
                                                    ("CBB Big Five", 118, "2026-12-07"), ("CBB $5 Double Up", 46, "2026-12-07"), ("CBB And-One", 1189, "2026-12-07"),

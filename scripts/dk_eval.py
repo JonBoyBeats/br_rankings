@@ -2134,6 +2134,16 @@ PD_FROM = "2026-12-03"
 PD_CLASS = {"flagship": re.compile(r"pull up jumper", re.I), "main": re.compile(r"and-one|quarter jukebox|dime time", re.I)}
 
 
+def pd_class(r):
+    """A field_lineups row's P+D class by name (PD_CLASS), None for a small contest (under 100 from CLASSES_FROM, whatever
+    its name: the 2026-12-07 bug fix), so a sub-100 And-One is never graded against the mains' field."""
+    import dk_contest_type as CT
+    cls = next((k for k, rx in PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
+    if cls and CT.contest_type(r.get("contest"), num(r.get("size")) or 0, date=r.get("date")) == "small":
+        return None
+    return cls
+
+
 def pd_fstats(Ls):
     """(ownership % by player, top-5 summed ownership, share of lineups duplicated) of a list of lineups."""
     c = Counter(i for L in Ls for i in set(L) if i != "?")
@@ -2149,7 +2159,7 @@ def pd_field_rows(pd_dir, field_rows=None):
     for r in (field_rows if field_rows is not None else read(FIELD_LINEUPS)):
         if not r.get("lineup") or (r.get("date") or "") < PD_FROM:
             continue
-        cls = next((k for k, rx in PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
+        cls = pd_class(r)
         if cls:
             real[(r["date"], str(r["draft_group"]), str(r["contest_id"]), cls)].append((int(r["rank"]), r["lineup"].split()))
     out = []

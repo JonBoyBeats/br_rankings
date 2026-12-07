@@ -927,7 +927,7 @@ def pd_field_lines(rows=None, field_rows=None, games=pd_games):
     want = set()
     for r in fr:
         if (r.get("date") or "") >= E.PD_FROM and r.get("lineup"):
-            cls = next((k for k, rx in E.PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
+            cls = E.pd_class(r)
             if cls:
                 want.add((cls, "%s_%s" % (r["date"], r["draft_group"])))
     out = ["## P+D field vs the real field (from %s; fill_diag_prereg amendment 2)" % E.PD_FROM, "",

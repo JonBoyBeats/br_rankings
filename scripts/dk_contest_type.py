@@ -17,7 +17,8 @@ or before it, the rule above, unchanged, so every grade written before keeps its
       main       And-One, Quarter Jukebox, Dime Time, and the High Five (single entry, about 60-120 users); 800+ by size
       flagship   Pull Up Jumper; by size, 100-799 entries (a late add)
       small      qualifiers / satellites, the Big Five (max 3, about 45 users), the Full Court Press (2-entry max, about
-                 30), and by size any other contest under 100. The page fields and fills it as a flagship (its profile
+                 30), and by size any contest under 100 whatever its name (a sub-100 And-One too: the 2026-12-07 bug fix;
+                 the Pull Up Jumper stays flagship; a size of 0, i.e. unknown, keeps the name rules). The page fields and fills it as a flagship (its profile
                  flagship, the Pull Up Jumper's field, gamma 1.25 included): no small-field model yet.
   review_type(name, size, prizes=0, date=None)  the type the scheduled reviews filter on: the rule above (the old main set
       And-One / Quarter Jukebox / Dime Time, flagship by name or size), with the High Five and the small group left out
@@ -33,6 +34,8 @@ def profile(name, size, prizes=0, date=None):
     nm, n = name or "", int(size or 0)
     if re.search(r"pull up jumper", nm, re.I):
         return "flagship"
+    if date is not None and date >= CLASSES_FROM and 0 < n < 100:      # under 100 whatever the name (2026-12-07 bug fix)
+        return "small"
     if re.search(r"dime time", nm, re.I):
         return "lab"
     if re.search(r"and-one|quarter jukebox", nm, re.I):
