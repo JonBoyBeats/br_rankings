@@ -1300,6 +1300,23 @@ function audit(name, L, o) {
              order: Object.keys(a).indexOf("197791872") < Object.keys(a).indexOf("197791877") };
   });
   check("the High Five is a main (2026-12-07): it fills best first from the kept pool, after the flagship", hf.prof === "main" && hf.n >= 1 && hf.kept && hf.msg, JSON.stringify(hf));
+  // the small group filled on its own (2026-12-07, an isolation fix): the Pull Up Jumper's picks (and every other non-small
+  // contest's) are identical with and without small contests entered; the small contests get their own picks
+  const iso = await pg.evaluate(async () => {
+    const inp = cid => document.querySelector('#entriesBox input[data-cid="' + cid + '"]');
+    const small = (slate.contests || []).filter(c => isSmallC(c) && c.payouts && inp(c.id)).slice(0, 2).map(c => String(c.id));
+    const keep = {}; small.forEach(cid => { keep[cid] = inp(cid).value; });
+    const seed0 = state.nightsSeed; state.nightsSeed = 7;
+    small.forEach(cid => { inp(cid).value = "2"; }); const a = {}; const ma = await pickPortfolios(a);
+    small.forEach(cid => { inp(cid).value = ""; }); const b = {}; await pickPortfolios(b);
+    small.forEach(cid => { inp(cid).value = keep[cid]; }); state.nightsSeed = seed0;
+    const others = Object.keys(b);
+    return { small, profs: small.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid))), puj: JSON.stringify(a["197791872"]) === JSON.stringify(b["197791872"]) && (b["197791872"] || []).length > 0,
+             same: others.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), others: others.length, got: small.map(cid => (a[cid] || []).length),
+             msg: /The small group, filled on its own/.test(ma) };
+  });
+  check("the small group fills on its own: the Pull Up Jumper's picks and every other contest's identical with and without small contests entered; the small contests (flagship profile) get their own",
+        iso.small.length >= 1 && iso.profs.every(p => p === "flagship") && iso.puj && iso.same && iso.others >= 2 && iso.got.every(n => n >= 1) && iso.msg, JSON.stringify(iso));
   dialogs = [];
   await pg.selectOption("#pfObj", "cover");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
