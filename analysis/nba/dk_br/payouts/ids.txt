@@ -5,3 +5,4 @@
 198441884  # 2026-12-02 NBA Battle Royale $70K [$20K to 1st]
 198476295  # 2026-12-03 NBA Battle Royale $40K Shootaround [$10K to 1st]
 198476296  # 2026-12-03 NBA Battle Royale $2K And-One
+198503228  # 2026-12-04 NBA Battle Royale $40K Shootaround [10K to 1st]
