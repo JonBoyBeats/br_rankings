@@ -396,5 +396,14 @@ check("cut shadow: a missing shadow is a RED line naming why; the slate's within
       and "- Slates: 1 of 10 (2026-12-05_1 +3.0 / -1.0)" in _ct and "+3.0 over 1, ahead 1, behind 0; verdict NOT YET" in _ct, _ct)
 check("cut shadow: nothing missing, no RED", not any("RED" in x for x in SC.cut_shadow_lines([], missing=[])))
 
+# the gamma dial (2026-12-07, tracking only): T3's fit rule, per night and running
+g_rows = [{"date": d, "draft_group": "1", "cls": "main", "gamma": "%.2f" % g, "top5": str(t5), "top10": str(t10), "note": ""}
+          for d, pts in (("2026-12-01", {1.0: (5.0, 10.0), 1.05: (5.05, 9.0), 1.25: (0.5, 12.0)}), ("2026-12-02", {1.0: (1.0, 10.0), 1.05: (1.0, 9.5), 1.25: (9.0, 9.0)}))
+          for g, (t5, t10) in pts.items()] + [{"date": "2026-12-03", "draft_group": "2", "cls": "flagship", "gamma": "", "top5": "", "top10": "", "note": "no pool"}]
+gl = SC.gamma_dial_lines(g_rows)
+check("gamma dial: T3's rule (lowest |top-5| within 0.1, then top-10 MAE) per night and running; a skipped night listed",
+      SC.gamma_best({1.0: (5.0, 10.0), 1.05: (5.05, 9.0), 1.25: (0.5, 12.0)}) == 1.25 and SC.gamma_best({1.0: (1.0, 10.0), 1.05: (1.0, 9.5)}) == 1.05
+      and any(x.startswith("- Main (live gamma 1.00): last night 2026-12-02 1 best 1.05") and "running best 1.05 over 2 nights" in x for x in gl)
+      and any("No fit for 2026-12-03 2 flagship: no pool" in x for x in gl), gl)
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

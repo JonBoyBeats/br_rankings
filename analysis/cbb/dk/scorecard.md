@@ -253,7 +253,8 @@ The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (b
 
 The best-fit gamma of the P+D field's ownership target (field file's ownership ^ gamma, T3's grid 0.60–1.80, scored as T3 scored: lowest |top-5 error| within 0.1, then top-10 MAE), per graded night and running over all graded nights (battle-royale-research scripts/dk_gamma_dial.py, gamma_dial.csv). Nothing live moves on it: at the T3 review (10 Pull Up Jumper slates) gamma is refitted once per class on top-5 and top-10 MAE together and taken to the hub.
 
-- No nights yet (run dk_gamma_dial.py)
+- Main (live gamma 1.00): last night 2026-12-06 157593 best 0.95 (top-5 +0.4, top-10 MAE 7.63); running best 1.00 over 24 nights (|top-5| 17.91, top-10 MAE 10.58; at live gamma 17.91 / 10.58)
+- Flagship (live gamma 1.25): last night 2026-12-05 157591 best 1.05 (top-5 +3.2, top-10 MAE 14.85); running best 1.25 over 22 nights (|top-5| 19.61, top-10 MAE 13.37; at live gamma 19.61 / 13.37)
 
 
 ## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)

@@ -1,0 +1,238 @@
+# Gamma dial backfill 2026-12-07 (battle-royale-research scripts/dk_gamma_dial.py)
+
+gamma dial flagship 2026-11-16_156660
+gamma dial main 2026-11-17_156663
+gamma dial main 2026-11-16_156660
+gamma dial main 2026-11-18_157033
+gamma dial flagship 2026-11-18_157033
+gamma dial flagship 2026-11-19_157138
+gamma dial main 2026-11-19_157138
+gamma dial flagship 2026-11-19_157139
+gamma dial main 2026-11-19_157139
+gamma dial flagship 2026-11-20_157013
+gamma dial main 2026-11-20_157013
+gamma dial flagship 2026-11-20_157015
+gamma dial main 2026-11-20_157015
+gamma dial flagship 2026-11-21_157017
+gamma dial main 2026-11-21_157017
+gamma dial flagship 2026-11-23_157021
+gamma dial flagship 2026-11-22_157019
+gamma dial main 2026-11-22_157019
+gamma dial main 2026-11-23_157021
+gamma dial flagship 2026-11-24_157024
+gamma dial main 2026-11-24_157024
+gamma dial main 2026-11-24_157026
+gamma dial flagship 2026-11-24_157026
+gamma dial flagship 2026-11-25_157293
+gamma dial main 2026-11-25_157293
+gamma dial flagship 2026-11-25_157295
+gamma dial main 2026-11-25_157295
+gamma dial flagship 2026-11-26_157380
+gamma dial flagship 2026-11-26_157382
+gamma dial flagship 2026-11-27_157547
+gamma dial flagship 2026-11-27_157545
+gamma dial main 2026-11-29_157384
+gamma dial main 2026-11-28_157555
+gamma dial main 2026-11-30_157386
+gamma dial main 2026-12-01_157388
+gamma dial main 2026-12-02_157583
+gamma dial flagship 2026-12-02_157583
+gamma dial main 2026-12-03_157585
+gamma dial flagship 2026-12-03_157585
+gamma dial main 2026-12-04_157825
+gamma dial flagship 2026-12-04_157825
+gamma dial main 2026-12-05_157589
+gamma dial flagship 2026-12-05_157589
+gamma dial flagship 2026-12-05_157591
+gamma dial main 2026-12-05_157591
+gamma dial main 2026-12-06_157593
+gamma dial: 46 night-classes fitted, 0 skipped (none)
+
+real	28m1.413s
+user	90m42.677s
+sys	1m37.364s
+
+## Check: the running best restricted to T3's fit window (through 2026-11-30) reproduces T3's fit
+main 17 nights 1.05; flagship 17 nights 1.25 (T3: main 1.05, flagship 1.25)
+
+## Rerun: gamma dial: nothing new
+
+## tests/dk_scorecard.py
+PASS every arm version's versions.csv rows exist
+PASS the arms are the six tags
+PASS each arm's versions in date order, unique tags
+PASS ownership: the lock's field on 157024, the correction from 157026
+PASS tags for a night record row
+PASS before the first version: none
+PASS live MAE on every row
+PASS previous on its rows, live minus it on the same rows
+PASS ruler on its rows
+PASS previous equal to live: not logged
+PASS ruler backfill: the live column on 157021, n/a on 156660 without a ruler column
+PASS ownership live: band by max(actual, live)
+PASS ownership previous: band by max(actual, live, raw), live minus raw on it
+PASS ownership ruler: from the record's own_ruler
+PASS settling: 2 of 7 under the new version
+PASS pair check names the slate without PREVIOUS
+PASS pair check: an arm never changed has nothing to pair
+PASS pair check: a changed arm with no PREVIOUS column says so
+PASS paired diff with SE and slate count
+PASS results read over 20+ nights only
+PASS night record columns
+PASS the night record logs gp (games played at lock); the games-played split is retired (2026-12-03)
+PASS the shadow source section: aggregates, the not-final slate, the blend trigger
+PASS fill arm: gap as % of fees on a main-only night, none (no division) on a zero-fee night
+PASS fill cell reads with the % of fees
+PASS fill by type: the qualifier tier reads PAUSED (operator, 2026-12-01); its QUAL_CHALK review is retired
+PASS fill by type: flagship +20 ahead 1, main -3 ahead 0 with the 10-slate review count; gate pending without standings
+PASS fill gate: a failed 11-27 gate says revert
+PASS fill by type: a hand build is left out (page_pick vs fill_prev scaled 19/20: 9 - 9.5 = -0.50)
+PASS fill by type: per-night main rows with the pick's caps, off-default marked
+PASS bank line: live bank minus the Draw-the-9 replay, PROVISIONAL with the 10-build review
+PASS scorecard: no late-swap arm row
+PASS over-trust gauge: ours, field and ours minus field, rolling and last night
+PASS source blend: counts loaded nights only, flags the rest, 7-slate review
+PASS own VA: header counts toward the 10-slate review
+PASS own VA: coefficients, VA vs V0 with the top-8 miss, the V0 nights listed
+PASS own VA: nothing yet -> no lines
+PASS own misses: header, one line per miss with tags, primary counts (zeros dropped), recency flag
+PASS own misses: nothing -> no lines
+PASS mixture: one aggregate line, pre-decision, rho with its tier
+PASS mixture: weighted vs live, weighted vs equal, RW coverage lines
+PASS mixture: nothing -> no lines; no sources -> status
+PASS own VA: the game total term vs PREVIOUS line
+PASS strengths: counts only the blend's slates
+PASS strengths: S1 vs blend paired
+PASS strengths: context table when earlier slates exist
+PASS strengths: nothing without strengths data
+PASS ap yield: one row per AP step, other tags left out
+PASS ap yield: drawn / banked first / dups / kept / entered
+PASS ap yield: finish pct over the graded contests and the top-1% rate
+PASS ap yield: scorecard section, per kind, review at 10 nights
+PASS ap yield v2: one row per AP2 tag, kinds v2 base / bust / shock
+PASS ap yield v2: the scorecard lists v2 base, bust, shock first
+PASS ap yield: no rows reads as none yet
+PASS wucap: the band split (capped = pool rule out, kept = in; deep, under 3 games, outside 8-20 left out)
+PASS wucap: per group players, exposure from the entered lineups, own, 25+ rate, top-1% apps over every contest's top-1% lineups
+PASS wucap: no build -> exposure blank; no contests -> top-1% rate blank
+PASS wucap: scorecard section, last slate and pooled per group, re-read at 25 slates
+PASS wucap: no rows reads as none yet
+PASS vapd: real 50% dup / redraw 100 / P+D 50; P+D closer on dup and top-10, ahead
+PASS vapd: dk_vapd.js NEW = DKSim.vaFieldPD at flagship's params (F6: r 0.00, q 0.14); OLD the redraw at the field's size
+PASS F6: dk_vapd.js PREV = DKSim.vaFieldPD at the previous flagship constants (r 0.10, q 0.06)
+PASS F6: vapd_slate grades PREVIOUS (100% dup vs real 50, live 50): live closer
+PASS F6: PREVIOUS closer when it is
+PASS F6: scorecard, due at 10, PREVIOUS closer on 7 -> REVERT
+PASS F6: PREVIOUS closer on 6 of 10 -> keep
+PASS F6: a flagship slate with real lineups and no shadow row is RED; pre-F6 rows not counted
+PASS F6: none yet
+PASS F8: PREVIOUS ahead on 7 of 10 nights -> REVERT
+PASS F8: PREVIOUS ahead on 4 of 10 -> keep
+PASS F8: rows before 2026-12-04 not counted; fewer than 10 -> not yet
+PASS F8: a build from 2026-12-04 with standings and no fill_shadow_nozs is RED; earlier builds are not
+PASS F8: no RED once the shadow is there
+PASS vapd: scorecard section, due at 5, the pre-set rule, verdict keep when ahead on most
+PASS vapd: behind on 3 of 5 -> REVERT
+PASS vapd: no rows reads as none yet
+PASS fill shadows: a graded build with a cut and entries but no shadow is a RED line naming why
+PASS fill shadows: a shadow file without the caps-off arm is a RED line; with it, none
+PASS fill shadows: only the night with all four arms counts; entered − Max ROI +20 $, entered − best first −10 $ (bf scaled ×2), entered − caps off +5 $
+PASS cut shadow: a missing shadow is a RED line naming why; the slate's within 2 / within 1 differences and the count to 10
+PASS cut shadow: nothing missing, no RED
+PASS gamma dial: T3's rule (lowest |top-5| within 0.1, then top-10 MAE) per night and running; a skipped night listed
+
+82 passed, 0 failed
+
+## tests/dk_results.py
+PASS results.json exists
+PASS top-level meta
+PASS top-level decisions
+PASS top-level money
+PASS top-level finishes
+PASS top-level tracker
+PASS top-level research
+PASS meta fields
+PASS money totals fields
+PASS money series: date / fees / won / net_cum
+PASS money series cumulative
+PASS money by_type GROUP labels
+PASS money by_fee GROUP labels
+PASS money by_week GROUP labels
+PASS by_week labelled by Monday
+PASS by_type labelled by class
+PASS by_type Qualifiers / satellites noted PAUSED
+PASS by_type Small field noted CAPPED from 2026-12-07 (the small group; PAUSED until then)
+PASS klass: a qualifier / satellite by name, any other under-100 contest a small field
+PASS split_prize: a tie splits the places it covers
+PASS dated review listed: tiers
+PASS dated review listed: f9_rerun
+PASS dated reviews on their cards: blend 12-05, field-pd 12-09, mixture 12-10
+PASS counted review listed: f6
+PASS counted review listed: f8
+PASS sections: bank, cut, fill, selection after the field
+PASS carded until due, not in the tracker: main_best
+PASS carded until due, not in the tracker: keep2000
+PASS carded until due, not in the tracker: bank
+PASS carded until due, not in the tracker: flagship_review
+PASS scorecard arm drawn as a scoreboard, not in the tracker: arm-pool
+PASS scorecard arm drawn as a scoreboard, not in the tracker: arm-fill
+PASS flagship card counts the same nights as the review
+PASS fill_main retired to the shadow of best first
+PASS layout: season, classes, nightly first
+PASS classes add up to the season: fees
+PASS nights add up to the season: fees
+PASS classes add up to the season: won
+PASS nights add up to the season: won
+PASS classes add up to the season: entries
+PASS nights add up to the season: entries
+PASS one nightly row per night
+PASS nightly running net ends at the season net
+PASS no duplicated sections (tracker shadows = research folds, listed once)
+PASS research titles unique
+PASS finishes season rates are fractions
+PASS finishes nights have teams
+PASS every ARM has id / title / status in the schema's set
+PASS review listed: green_core
+PASS review listed: fill_main
+PASS retired, not listed: pair_rerun
+PASS retired, not listed: value_own
+PASS retired, not listed: triangulation
+PASS retired, not listed: qualifier
+PASS review carded once, not in the tracker: blend
+PASS review carded once, not in the tracker: own-va
+PASS the small group (2026-12-07) is a counted review at 30 small contests, not PAUSED; the qualifier pause gone
+PASS DUE items are AWAITING OPERATOR
+PASS no username
+PASS no entry id (10-digit 5xxxxxxxxx)
+PASS no email
+PASS no raw source columns
+PASS no per-player source keys
+PASS scorecard.md is rendered from results.json
+PASS md keeps the arm table
+PASS selection: a night before the rules is not checked
+PASS selection: 3 flagship entries and no qualifier pass
+PASS selection: a qualifier entered and no flagship are flagged
+PASS selection: 5 flagship entries flagged as sizing up
+PASS selection: 10 Pull Up Jumper + 4 other flagship entries pass
+PASS selection: 13 Pull Up Jumper entries flagged on their own
+PASS selection: fees by type and shares
+PASS selection: $0.26-$1 and 1,000+ shares
+PASS selection: flagship nights, realized ROI and the study's luck-removed ROI
+PASS selection: finish pct flagship vs mains
+PASS selection: the qualifier pause counts contests from 2026-12-01 until 2026-12-07
+PASS selection: small play within the cap is not flagged (Big Five 3, Full Court Press 2 is past its 1)
+PASS selection: the High Five from 2026-12-07 counts as a main, not a flagship
+PASS selection: the small group graded apart (finish pct primary, fees, review at 30)
+PASS the cap: 1 qualifier, 1 Full Court Press, 3 Big Five, 1 High Five, $73
+PASS selection: exactly the cap ($73, every count at its limit) is not flagged
+PASS selection: past a count, a small contest outside the list and over $73 each flagged
+PASS classes: before 2026-12-07 the old types; from it the High Five main, the small group small
+PASS review_type: the old types before 2026-12-07; from it the High Five and the small group out of every review, the old main set and the Pull Up Jumper in
+PASS field_tops (the cut, keep and bank reviews): the High Five and the small group out from 2026-12-07, earlier nights as they were
+PASS selection: a small field reads 'small field entered (paused)'
+PASS selection md: heading, REVIEW count, a row per night
+PASS selection decisions: flagship REVIEW settling 3 of 30, the small group 0 of 30 (none from 2026-12-07)
+PASS results.json money.selection: nights, flagship, qualifier
+PASS results.json lists the flagship REVIEW (its card until due) and the small group once
+PASS scorecard.md carries the contest-selection section
+91 passed, 0 failed
