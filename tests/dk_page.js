@@ -1615,7 +1615,7 @@ function audit(name, L, o) {
   await pg.evaluate(() => localStorage.removeItem("dkcbb:999001"));
   // Max contests per lineup (3 by default): unique within a contest, a lineup in at most 3; the builder offers only
   // lineups under the max elsewhere; the export refuses only a lineup twice in one contest
-  check("max contests per lineup: 3 by default", await pg.evaluate(() => { const x = document.getElementById("maxUse"); return x.defaultValue === "3"; }));
+  check("max contests per lineup: 10 by default (2026-12-07; 3 before), and the build records it", await pg.evaluate(() => { const x = document.getElementById("maxUse"), v0 = x.value; x.value = "3"; const b3 = buildDoc().pick.maxUse; x.value = v0; return x.defaultValue === "10" && b3 === 3 && buildDoc().pick.maxUse === maxUses(); }));
   await pg.fill("#maxUse", "3");
   await pg.click("#pfRun");
   await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });

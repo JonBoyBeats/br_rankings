@@ -60,6 +60,9 @@ async function routes(pg) {
     if (pk.maxExpo != null) $("maxExpo").value = pk.maxExpo;
     if (pk.minUnique != null) $("minUnique").value = pk.minUnique;
     if (pk.maxCore != null) $("maxCore").value = pk.maxCore;
+    // Max contests per lineup (2026-12-07: the default 3 -> 10): every arm, the flagship and small-group arm and the zs pair
+    // included, runs at the build's own setting (pick.maxUse, recorded from 2026-12-07); a build without it was filled at 3
+    $("maxUse").value = pk.maxUse != null ? pk.maxUse : 3;
     // Main fill (2026-12-04): the arms below were defined on the top-half random main fill, so they run with it; the live
     // fill's choice is the build's pick.mainFill ("best" from 2026-12-04; absent before: random)
     if ($("mainFill")) $("mainFill").value = "random";

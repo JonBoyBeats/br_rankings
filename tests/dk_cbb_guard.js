@@ -5,6 +5,7 @@
 // GUARD_CUT_RANK=board runs the cut on Board value (previous): byte-identical to the page before the cash % cut (2026-12-04)
 // GUARD_MAIN_FILL=random fills the mains Top-half random (previous): byte-identical to the page before best first (2026-12-04)
 // GUARD_FLAG_FILL=random fills the flagship profile Top-half random (previous): byte-identical to the page before its best first (2026-12-07)
+// GUARD_MAX_USE=3 fills with Max contests per lineup 3 (previous): byte-identical to the page before the default 10 (2026-12-07)
 // GUARD_TEAM_ZS=off runs the sim without the teammate zero-sum (previous, teamZS null): byte-identical to the page before F8 (2026-12-04)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -36,10 +37,11 @@ async function routes(pg) {
   await pg.evaluate(off => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; if (off) TEAM_ZS = null; }, process.env.GUARD_TEAM_ZS === "off");
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
-  const out = await pg.evaluate(async ([cid, rank, mf, ff]) => {
+  const out = await pg.evaluate(async ([cid, rank, mf, ff, mu]) => {
     $("cutKeep").value = 30; $("cutNights").value = 300;
     if (rank && $("cutRank")) $("cutRank").value = rank;      // GUARD_CUT_RANK=board: the previous cut (byte-identical to before 2026-12-04)
     if (mf && $("mainFill")) $("mainFill").value = mf;        // GUARD_MAIN_FILL=random: the previous main fill (byte-identical to before 2026-12-04 best first)
+    if (mu) $("maxUse").value = mu;                              // GUARD_MAX_USE=3: the previous Max contests per lineup (byte-identical to before 2026-12-07 default 10)
     if (ff && $("flagFill")) $("flagFill").value = ff;        // GUARD_FLAG_FILL=random: the previous flagship fill (byte-identical to before 2026-12-07 best first)
     const cutMsg = await runCut();
     const into = {}; const fillMsg = await pickPortfolios(into);
@@ -48,7 +50,7 @@ async function routes(pg) {
              fill: into, fillMsg: typeof fillMsg === "string" ? fillMsg : null,
              late: lines.slice(0, 40).map(ids => DKSim.lateSlots(cx, ids)), assign: lines.slice(0, 40).map(ids => DKSim.assign ? DKSim.assign(cx, ids) : null),
              slots: DKSim.SLOTS };
-  }, [c0, process.env.GUARD_CUT_RANK || "", process.env.GUARD_MAIN_FILL || "", process.env.GUARD_FLAG_FILL || ""]);
+  }, [c0, process.env.GUARD_CUT_RANK || "", process.env.GUARD_MAIN_FILL || "", process.env.GUARD_FLAG_FILL || "", process.env.GUARD_MAX_USE || ""]);
   out.errors = errors;
   process.stdout.write(JSON.stringify(out));
   await ctx.close();
