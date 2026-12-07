@@ -1734,6 +1734,10 @@ function audit(name, L, o) {
     const g = Object.entries(ideaCounts(finalIdx())).sort((a, b) => a[1] - b[1]).map(x => x[0]).find(x => !/Variants of the top/.test(x));   // the smallest idea
     const po = store(profKey()) || {}; po["197873654"] = "lab"; store(profKey(), po);      // Dime Time defaults to main since 2026-12-03: set to Lab by hand to test the lab path
     BANK.test = { [g]: true }; bankSaveState(); renderBank(); renderEntries(); QUAL_CHALK_N = 60;     // the qualifier's chalk batch: 60 here, for time
+    // candidate (i) of the 2026-12-07 one-off (D 0): keep the fill's error (message and stack) if this fill throws; the page shows
+    // only "Pick failed: <message>" in the status line
+    window.__fillErr = null; const pp0 = pickPortfolios;
+    pickPortfolios = function () { return pp0.apply(this, arguments).catch(e => { window.__fillErr = { message: String(e && e.message), stack: String(e && e.stack).slice(0, 1500) }; pickPortfolios = pp0; throw e; }).then(r => { pickPortfolios = pp0; return r; }); };
     return { keep, g, pf: JSON.stringify(PF), maxUse: $("maxUse").value, bankN: BANK.lineups.length };
   });
   await pg.fill("#maxUse", "3");
@@ -1748,8 +1752,10 @@ function audit(name, L, o) {
     return { A: A.length, Q: Q.length, D: D.length, testOut: !A.concat(Q, flag).some(testIn), maxUses: Math.max(...Object.values(uses)),
              nightMax: Math.max(...Object.keys(used).filter(id => !lk[id]).map(id => used[id])), nightLim: nightLimit(),
              own: /\$1\.25K And-One \[Main \(best first\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(best first\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main · lab\]: \d of 3/.test(st),
-             lab: (document.querySelector('#profList .prow[data-cid="197873654"] .pstat') || {}).textContent || "" };
+             lab: (document.querySelector('#profList .prow[data-cid="197873654"] .pstat') || {}).textContent || "",
+             failed: /failed/.test(st) ? { status: st.slice(0, 1500), err: window.__fillErr } : null };
   }, blk0.g);
+  if (blk.failed) console.log("FILL FAILED at the main-contests check (2026-12-07 candidate (i)): " + JSON.stringify(blk.failed));
   check("main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; a lineup in up to 3 contests; a test idea never outside Dime Time; no player past the night cap",
         blk.A >= 3 && blk.Q >= 3 && blk.D >= 1 && blk.own && blk.testOut && blk.maxUses <= 3 && blk.nightMax <= blk.nightLim && /^Test ideas: /.test(blk.lab), JSON.stringify(blk));
   const chk = await pg.evaluate(async () => {      // the chalk batch: near the top projections (above the kept pool on projection and ownership)
