@@ -97,6 +97,8 @@ function bbRanksKey() { return "cfp:ranks:" + DATA.slate_id; }
 function bbSetRanks(r) { BB.ranks = r; bbSave(bbRanksKey(), r); bbRenderPool(); bbRenderRanks(); }
 
 // ---------------------------------------------------------------- render
+/** WR and TE are one group in this contest (the W/T slots); a TE keeps a small tag. Export keeps the real position. */
+function bbPos(p) { return esc(p.grp) + (p.pos === "TE" ? " <small>TE</small>" : ""); }
 function f0(x) { return x == null ? "–" : Math.round(x); }
 
 function bbRenderTeams() {
@@ -120,7 +122,7 @@ function bbPool() {
   return DATA.players.filter(function (p) {
     if (q.length >= 2) return p.name.toLowerCase().indexOf(q) >= 0;      // a search reaches the whole slate
     if (p.exp_total == null || p.exp_total < 5) return false;
-    if (POS !== "ALL" && p.pos !== POS) return false;
+    if (POS !== "ALL" && p.grp !== (POS === "WR" ? "WR/TE" : POS)) return false;   // the WR button is WR/TE here
     if (BB.scope === "BYE" && p.seed > 4) return false;
     if (BB.scope === "R1" && p.seed <= 4) return false;
     return !BB.team || p.abbr === BB.team;
@@ -138,7 +140,7 @@ function bbRenderPool() {
   var html = "<table class=\"bb\"><tr><th></th>" + cols.map(function (c) { return "<th class=\"s" + (c[0] === BB.sort ? " on" : "") + (c[0] === "name" ? " l" : "") + "\" data-sort=\"" + c[0] + "\">" + c[1] + "</th>"; }).join("") + "</tr>";
   html += bbPool().map(function (p) {
     return "<tr" + (on[p.ud_id] ? " class=\"picked\"" : "") + "><td>" + (on[p.ud_id] ? "<span class=\"mine\">" + on[p.ud_id] + "</span>" : "<button type=\"button\" class=\"add\" data-add=\"" + p.ud_id + "\" aria-label=\"Add " + esc(p.name) + " to my ranks\">+</button>") + "</td>" +
-      "<td>" + f0(p.vorp_rank) + "</td><td class=\"nm\">" + esc(p.name) + " <span class=\"team\">" + esc(p.pos) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + "</span>" +
+      "<td>" + f0(p.vorp_rank) + "</td><td class=\"nm\">" + esc(p.name) + " <span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + "</span>" +
       (p.flag ? "<span class=\"note\">" + esc(p.flag) + "</span>" : "") + "</td>" +
       "<td>" + (p.adp == null ? "<span class=\"dim\">" + f0(p.field_rank) + "</span>" : f1(p.adp)) + "</td>" +
       "<td class=\"" + (p.value > 0 ? "up" : p.value < 0 ? "dn" : "") + "\">" + (p.value > 0 ? "+" : "") + f0(p.value) + "</td>" +
@@ -156,7 +158,7 @@ function bbRenderRanks() {
     if (!p) return "";
     if (p.seed <= 4) n.bye++;
     return "<li draggable=\"true\" data-i=\"" + i + "\"><span class=\"rk\">" + (i + 1) + "</span>" +
-      "<span class=\"who\"><span class=\"name\">" + esc(p.name) + "</span><span class=\"team\">" + esc(p.pos) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + " · ADP " + (p.adp == null ? "–" : f1(p.adp)) + "</span></span>" +
+      "<span class=\"who\"><span class=\"name\">" + esc(p.name) + "</span><span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + " · ADP " + (p.adp == null ? "–" : f1(p.adp)) + "</span></span>" +
       "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move up\"" + (i === 0 ? " disabled" : "") + ">▲</button>" +
       "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move down\"" + (i === BB.ranks.length - 1 ? " disabled" : "") + ">▼</button>" +
       "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Remove " + esc(p.name) + "\">✕</button></li>";
@@ -171,6 +173,9 @@ function bbInit() {
   DATA.players.forEach(function (p) { BB.byId[p.ud_id] = p; });
   BB.repl = bbLoad("cfp:repl", null) || JSON.parse(JSON.stringify(DATA.repl_rank));
   BB.ranks = bbLoad(bbRanksKey(), []).filter(function (id) { return BB.byId[id]; });
+  var wr = $("posSeg").querySelector("button[data-pos=\"WR\"]");
+  wr.textContent = "WR/TE";
+  $("posSeg").querySelector("button[data-pos=\"TE\"]").hidden = true;
   $("bbTools").hidden = false; $("bbRanks").hidden = false; $("bbGrid").classList.add("on");
   $("bbTeam").innerHTML = "<option value=\"\">All teams</option>" + DATA.teams.map(function (t) { return "<option value=\"" + esc(t.abbr) + "\">" + t.seed + " " + esc(t.team) + "</option>"; }).join("");
   BB_GROUPS.forEach(function (g, i) { $("bbRepl" + i).value = BB.repl[g]; });
