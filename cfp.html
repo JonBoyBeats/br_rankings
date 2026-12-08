@@ -130,6 +130,16 @@
   .bb.board td.mv { white-space: nowrap; padding-left: 0; }
   .bb.board tr.none td { text-align: left; color: var(--muted); font-family: var(--sans); font-size: 13px; padding: 16px 12px; }
   .bb.board tr.poolhd td { border-top-color: var(--line-strong); }
+  /* the column headings stay in view. Desktop: the table fits, so its box does not scroll and the header sticks to
+     the top of the page. Phone: the table scrolls sideways in its box, so the box also scrolls down (one screen
+     high, shorter while the bottom bar is open) and the header sticks to the top of the box, lined up with its columns. */
+  table.bb.board { overflow: visible; border: 0; border-radius: 0; background: none; }   /* not the NFL view's .board box: its overflow would stop the header sticking */
+  .bb.board th { position: sticky; top: 0; z-index: 3; }
+  #board.bbwrap { overflow: clip; }
+  @media (max-width: 980px) {
+    #board.bbwrap { overflow: auto; max-height: 100vh; max-height: 100dvh; overscroll-behavior: auto; }
+    body.bbbar #board.bbwrap { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); }
+  }
   .bbtool { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   /* the picked player's bar: fixed to the bottom of the screen, as the NBA board's is */
   #bbAct { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface-2); border-top: 1px solid var(--line-strong); padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }

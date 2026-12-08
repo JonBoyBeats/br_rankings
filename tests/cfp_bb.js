@@ -117,6 +117,12 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   await pg.click('button[data-pos="ALL"]');
   eq(await shape(pg), "Toney Manning | Bishop Bachmeier", "clearing the filter shows the whole board again");
 
+  // the column headings stay in view (desktop: stuck to the top of the page)
+  await pg.locator("#board tr.un >> nth=30").scrollIntoViewIfNeeded(); await pg.evaluate(() => scrollBy(0, 300));
+  ok(await pg.evaluate(() => { const h = document.querySelector("#board th[data-sort=exp_total]").getBoundingClientRect(), b = document.getElementById("board").getBoundingClientRect();
+    return b.top < -200 && Math.abs(h.top) <= 1; }), "desktop: the column header sticks to the top of the page while the board scrolls");
+  await pg.evaluate(() => scrollTo(0, 0));
+
   // filters, search, replacement boxes
   await pg.click('button[data-scope="BYE"]');
   ok((await pg.locator("#board td.nm").allInnerTexts()).every(t => /bye/.test(t)), "Bye filter");
@@ -215,6 +221,12 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   for (const n of ["Malachi Toney", "DeSean Bishop", "Bear Bachmeier", "Arch Manning"]) { await pg.locator("#board tr", { hasText: n }).locator("button[data-add]").tap(); }
   ok((await pg.locator("#bbCount").innerText()) === "4", "phone: the toolbar counts what was added");
   ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "phone: the board does not widen the page");
+  ok(await pg.evaluate(() => { const b = document.getElementById("board"); b.scrollIntoView(); b.scrollTop = 600; b.scrollLeft = 150;
+    const br = b.getBoundingClientRect(), h = document.querySelector("#board th[data-sort=field_rank]").getBoundingClientRect(), row = [...document.querySelectorAll("#board tr.un")].find(r => r.getBoundingClientRect().top > br.top + 60);
+    const c = row.children[4].getBoundingClientRect();
+    return b.scrollTop === 600 && b.scrollLeft === 150 && Math.abs(h.top - br.top) <= 2 && Math.abs(h.right - c.right) <= 1; }), "phone: the header sticks to the top of the board's box and stays lined up with its columns when scrolled sideways");
+  await shot(pg, "cfp_sticky_phone.png");
+  await pg.evaluate(() => { const b = document.getElementById("board"); b.scrollTop = 0; b.scrollLeft = 0; scrollTo(0, 0); });
   await shot(pg, "cfp_tiers_phone_pool.png");
   await pg.locator('#bbOddsSeg button[data-odds="my"]').tap();
   await pg.fill('#bbOdds input[data-game="4-5"]', "60"); await pg.locator('#bbOdds input[data-game="4-5"]').blur();
@@ -237,6 +249,7 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   eq(await shape(pg), "Bachmeier Toney | Bishop Manning", "phone: a line's arrow moves the line");
   const inView = await pg.locator("#bbAct").evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; });
   ok(inView, "phone: the action bar stays on screen");
+  ok(await pg.evaluate(() => { const b = document.getElementById("board"); b.scrollIntoView(); return b.getBoundingClientRect().bottom <= document.getElementById("bbAct").getBoundingClientRect().top + 1; }), "phone: with the bar open the board's box ends above it");
   ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "phone: the page does not scroll sideways with the bar open");
   await shot(pg, "cfp_tiers_phone_ranks.png");
   await pg.locator("#bbActDel").tap();
