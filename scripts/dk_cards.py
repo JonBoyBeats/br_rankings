@@ -358,7 +358,8 @@ def proj_team_totals(recs, today=None):
     d, dse, _ = mean_se([r["dk_mae"] for r in rows])
     sub = ("Season: bias (actual − implied) %+.1f ± %.1f points over %d nights; our team DK points vs actual, MAE %.1f ± %.1f."
            % (b, se or 0, n, d, dse or 0)) if n else None
-    return {"id": "proj-team-totals", "kind": "scoreboard", "title": "Team totals vs Vegas",
+    # hidden: off the Results tab's Projections board (the hub for Jon, 2026-12-08); still computed and stored here to explain a bad night
+    return {"id": "proj-team-totals", "kind": "scoreboard", "title": "Team totals vs Vegas", "hidden": True,
             "read": head, "era_line": comp, "sub": sub, "marks": rows,
             "mark_rule": "▲ that night's Vegas MAE below the season median (by 0.25), ▼ above: how readable the lines were.",
             "details": [["Implied total", "over/under / 2 − spread / 2, from the lines saved in the night record at lock"],

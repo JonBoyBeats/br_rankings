@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-08T19:16:35+00:00",
+  "generated": "2026-12-08T19:19:38+00:00",
   "through": "2026-12-07",
   "nights": 22,
   "note": "22 nights (31 slates), 2026-11-16 to 2026-12-07. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -4823,6 +4823,7 @@
       "id": "proj-team-totals",
       "kind": "scoreboard",
       "title": "Team totals vs Vegas",
+      "hidden": true,
       "read": "Era 3 7.5 ± 0.8 over 6 nights",
       "era_line": "Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)",
       "sub": "Season: bias (actual − implied) +0.3 ± 0.8 points over 31 nights; our team DK points vs actual, MAE 17.1 ± 0.8.",

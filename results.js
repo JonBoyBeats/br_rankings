@@ -111,7 +111,7 @@
     if (!open) c.appendChild(h("div", { class: "brr-empty", text: "No open test." }));
     (s.tests || []).forEach(function (t) { c.appendChild(itemCard(t)); });
     c.appendChild(h("h3", { text: "Scoreboards" }));
-    (s.scoreboards || []).forEach(function (t) { c.appendChild(itemCard(t)); });
+    (s.scoreboards || []).forEach(function (t) { if (!t.hidden) c.appendChild(itemCard(t)); });   // hidden: stored, not drawn (2026-12-08)
     if ((s.to_build || []).length) {
       c.appendChild(h("h3", { text: "To build (not a test)" }));
       s.to_build.forEach(function (t) { c.appendChild(h("div", { class: "brr-empty", text: t })); });

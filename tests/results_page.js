@@ -56,6 +56,10 @@ async function render(b, page, js) {
   const cls = (c.html.match(/<section class="brr-card" id="brr-classes">[\s\S]*?<\/section>/) || [""])[0];
   check("CBB classes: Mains, Flagship, Qualifiers / satellites, Small field", /Mains/.test(cls) && /Flagship/.test(cls) && /Qualifiers \/ satellites/.test(cls) && /Small field/.test(cls));
   check("CBB: the Due section lists what's due", /brr-decisions/.test(c.ids.join()) && !/Nothing waiting on you/.test((c.html.match(/id="brr-decisions">[\s\S]*?<\/section>/) || [""])[0]) === (doc.decisions.length > 0));
+  // item 4 (the hub for Jon, 2026-12-08): Team totals vs Vegas stays in results.json, flagged hidden, and is not drawn
+  const tt = doc.cards.sections.flatMap(s => s.scoreboards || []).filter(x => x.id === "proj-team-totals");
+  check("CBB: Team totals vs Vegas stored (hidden) but not drawn", tt.length === 1 && tt[0].hidden === true && (tt[0].marks || []).length > 0
+    && !/id="card-proj-team-totals"/.test(c.html) && !/Team totals vs Vegas/.test(c.html), tt.length);
   await b.close();
   console.log(ok + " passed, " + bad + " failed");
   process.exit(bad ? 1 : 0);
