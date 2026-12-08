@@ -85,6 +85,17 @@
   .bb td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: right; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bb th:first-child, .bb td:first-child, .bb .l { text-align: left; }
   .bb td.nm, .bb td.meet { text-align: left; }
+  .bb .mkt { color: var(--muted); font-size: 11px; }
+  #bbOdds { margin: 0 0 14px; }
+  #bbOdds .oddshead { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
+  #bbOdds .oddsgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  #bbOdds .oddscard { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 6px; }
+  #bbOdds label { display: grid; grid-template-columns: minmax(0, 1fr) 58px 44px; gap: 8px; align-items: center; font-size: 13px; }
+  #bbOdds label .inp { width: 58px; }
+  #bbOdds label small { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  #bbOdds label.chg .inp { border-color: var(--t2); }
+  @media (max-width: 980px) { #bbOdds .oddsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { #bbOdds .oddsgrid { grid-template-columns: 1fr; } #bbOdds label .inp { min-height: 40px; } }
   .bb td.nm { font-family: var(--sans); font-size: 13.5px; font-weight: 500; }
   .bb td.meet { font-size: 11px; color: var(--muted); white-space: normal; }
   .bb tr.sep td { background: var(--bg); color: var(--muted); font-size: 11px; text-align: left; border-top: 2px solid var(--t2); }
@@ -197,7 +208,15 @@
   </div>
 
   <div class="teams" id="teams"></div>
+  <div id="bbOdds" hidden></div>
   <div class="controls" id="bbTools" hidden>
+    <div class="field" id="bbOddsField">
+      <span class="field-label">Team odds</span>
+      <span class="seg" role="group" aria-label="Market odds or my odds" id="bbOddsSeg">
+        <button type="button" data-odds="mkt" aria-pressed="true">Market</button>
+        <button type="button" data-odds="my" aria-pressed="false">My odds</button>
+      </span>
+    </div>
     <div class="field">
       <span class="field-label">Teams</span>
       <span class="seg" role="group" aria-label="Bye or round-1 teams" id="bbScope">
@@ -255,6 +274,7 @@
   <p class="footnote" id="footBB" hidden>
     <b>Underdog's CFP Crown</b>: 4-person drafts, 10 picks, QB / RB / 2 WR-TE / FLEX. Each contest round is one playoff round; a bye team scores 0 in round 1.
     <b>Teams</b>: chances to play each round are fitted to Kalshi's reach-the-quarterfinal, semifinal, final and champion markets on the real bracket. Can meet in R3 / final: who a team could face in the semifinal and the title game.
+    <b>My odds</b> (off unless you switch it on): 12 boxes, one per possible first-round and quarterfinal game, prefilled with the market. Those games use your numbers as typed; the semifinal and final use team strengths refitted to your boxes, where a quarter keeps its market average and your change is shared inside it (mark Georgia down and its two possible opponents come up a little). The market's number shows in grey beside yours, and Total, VORP and Value follow your odds. Saved in this browser; Market is always one tap back.
     <b>Per game</b> is actual Underdog PPG blended with our weekly projections, each weighted by its weeks. <b>R1</b> is his first-round game (0 for a bye team). <b>Total</b> = points per round x the chance his team plays it.
     <b>VORP</b> is Total over the replacement at his position: the player at the rank in the boxes above (QB 7; RB and WR-TE start at half the number the ADP top 40 holds). Change a box and VORP and Value recompute. <b>Value</b> = field rank minus VORP rank (green = we rank him earlier than the field).
     <b>My ranks</b>: + adds a player to the bottom; drag or use the arrows to reorder; saved in this browser. Tiers are lines inside the list: tap a player for the big buttons (up, down, top of tier, move to a tier, put a tier line above him); drag a line or use its arrows to move it, ✎ renames it, ✕ deletes it. Tiers only organise: the export is the flat order. Export writes the Underdog rankings upload with your list first and everyone else after it in ADP order; Import reads an exported file back.

@@ -3,6 +3,10 @@
    there, the mirror's cfp_adp.json for the day's ADP and analysis/cfp_tiers.json for the hub's tiers.
    Uses cfp.html's DATA, POS, $, esc, pct, f1. VORP is computed here so the replacement ranks can be changed.
 
+   Team odds: "Market" is the file's numbers. "My odds" is 12 boxes, one per possible first-round and quarterfinal
+   game, prefilled with the market; those games use the boxes as typed, the semifinal and final use strengths
+   refitted to the boxes (bbFit), and each player's Total is recomputed from the new chances to play each round.
+
    My ranks is one list of items: a player id, or a tier line (BB_LINE + its name; no name = "Tier N" by position).
    The list starts with a line and each line starts a tier. Tiers only organise: the export is the flat order. */
 "use strict";
@@ -11,7 +15,8 @@ var BB_TIERS = "analysis/cfp_tiers.json";
 var BB_GROUPS = ["QB", "RB", "WR/TE"];
 var BB_UPLOAD_COLS = ["id", "playerId", "firstName", "lastName", "adp", "projectedPoints", "salary", "positionRank", "slotName", "teamName", "lineupStatus", "byeWeek"];
 var BB_LINE = "#";
-var BB = { sort: "vorp_rank", scope: "ALL", team: "", q: "", repl: {}, items: [], byId: {}, drag: null, sel: null, hub: null };
+var BB = { sort: "vorp_rank", scope: "ALL", team: "", q: "", repl: {}, items: [], byId: {}, drag: null, sel: null, hub: null,
+  odds: { on: false, p: {} } };   // p: game key -> my P(first team wins), only the boxes changed from the market
 
 // ---------------------------------------------------------------- pure logic
 /** field_rank (ADP, then Underdog's projection for the unpriced), VORP on Total and on R1, VORP rank, value. */
@@ -34,6 +39,74 @@ function bbCompute(players, repl) {
   players.forEach(function (p) { p.vorp_rank = null; p.value = null; });
   ranked.forEach(function (p, i) { p.vorp_rank = i + 1; p.value = p.field_rank - p.vorp_rank; });
 }
+
+/** The 12 games with a box: per quarter the first-round game, then the bye team against each possible opponent.
+    p is the market's P(a beats b), from the fitted strengths. */
+function bbGames(teams) {
+  var out = [], logi = function (a, b) { return 1 / (1 + Math.exp(b.strength - a.strength)); };
+  [1, 2, 3, 4].forEach(function (q) {
+    var t = teams.filter(function (x) { return x.quadrant === q; }).sort(function (a, b) { return a.seed - b.seed; });
+    [[t[1], t[2], "r1"], [t[0], t[1], "qf"], [t[0], t[2], "qf"]].forEach(function (g) {
+      out.push({ key: g[0].seed + "-" + g[1].seed, a: g[0], b: g[1], round: g[2], quadrant: q, p: logi(g[0], g[1]) });
+    });
+  });
+  return out;
+}
+/** Strengths (seed -> strength) refitted to my boxes: least squares on the 12 games' log-odds, pulled very lightly
+    to the market's strengths. The boxes only tie teams inside a quarter, so the pull is what places the quarters
+    against each other: a quarter keeps its market average and the change is shared inside it. */
+function bbFit(teams, my) {
+  var seeds = teams.map(function (t) { return t.seed; }), n = seeds.length, lam = 1e-3, M = [], k, i, j;
+  for (i = 0; i < n; i++) { M.push(new Array(n + 1).fill(0)); M[i][i] = lam; M[i][n] = lam * teams[i].strength; }
+  bbGames(teams).forEach(function (g) {
+    var p = Math.min(0.99, Math.max(0.01, my[g.key] == null ? g.p : my[g.key])), y = Math.log(p / (1 - p));
+    var a = seeds.indexOf(g.a.seed), b = seeds.indexOf(g.b.seed);
+    M[a][a]++; M[b][b]++; M[a][b]--; M[b][a]--; M[a][n] += y; M[b][n] -= y;
+  });
+  for (i = 0; i < n; i++) {                                   // Gauss-Jordan; the matrix is positive definite
+    for (k = i + 1, j = i; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[j][i])) j = k;
+    k = M[i]; M[i] = M[j]; M[j] = k;
+    for (k = 0; k < n; k++) if (k !== i) { var f = M[k][i] / M[i][i]; for (j = i; j <= n; j++) M[k][j] -= f * M[i][j]; }
+  }
+  var out = {};
+  seeds.forEach(function (s, x) { out[s] = M[x][n] / M[x][x]; });
+  return out;
+}
+/** Exact chances on the bracket (seed -> { p_win_r1, p_qf, p_sf, p_final, p_champ, exp_games }): a boxed game uses
+    my number (or the market's), any other game the strengths. Quarters 1+2 and 3+4 meet in the semifinals. */
+function bbReach(teams, strength, my) {
+  var box = {};
+  bbGames(teams).forEach(function (g) { box[g.key] = my[g.key] == null ? g.p : Math.min(0.99, Math.max(0.01, my[g.key])); });
+  function win(a, b) {
+    if (box[a + "-" + b] != null) return box[a + "-" + b];
+    if (box[b + "-" + a] != null) return 1 - box[b + "-" + a];
+    return 1 / (1 + Math.exp(strength[b] - strength[a]));
+  }
+  function meet(A, B) {
+    var out = {}, a, b;
+    for (a in A) out[a] = 0;
+    for (b in B) out[b] = 0;
+    for (a in A) for (b in B) { out[a] += A[a] * B[b] * win(a, b); out[b] += A[a] * B[b] * win(b, a); }
+    return out;
+  }
+  var one = function (s) { var o = {}; o[s] = 1; return o; }, res = {}, qf = [];
+  [1, 2, 3, 4].forEach(function (q) {
+    var t = teams.filter(function (x) { return x.quadrant === q; }).sort(function (a, b) { return a.seed - b.seed; });
+    var r1 = meet(one(t[1].seed), one(t[2].seed));
+    res[t[0].seed] = { p_win_r1: null, p_qf: 1 };
+    [t[1], t[2]].forEach(function (x) { res[x.seed] = { p_win_r1: r1[x.seed], p_qf: r1[x.seed] }; });
+    qf.push(meet(one(t[0].seed), r1));
+  });
+  var sf = [meet(qf[0], qf[1]), meet(qf[2], qf[3])], champ = meet(sf[0], sf[1]);
+  teams.forEach(function (t) {
+    var r = res[t.seed], s = t.seed;
+    r.p_sf = qf[t.quadrant - 1][s]; r.p_final = sf[t.half - 1][s]; r.p_champ = champ[s];
+    r.exp_games = (t.bye ? 0 : 1) + r.p_qf + r.p_sf + r.p_final;
+  });
+  return res;
+}
+/** A player's Total (null when the market file gives him none, exp_mkt) under team chances r: his first-round game, then per-game points x the chance of each later round. */
+function bbTotal(p, r) { return p.exp_mkt == null ? null : (p.exp_r1 || 0) + (p.per_game || 0) * (r.p_qf + r.p_sf + r.p_final); }
 
 function bbIsLine(x) { return typeof x === "string" && x.charAt(0) === BB_LINE; }
 /** The players of a list, in order (tier lines dropped). */
@@ -171,20 +244,59 @@ function bbSet(items) { BB.items = bbTidy(items); bbSave(bbRanksKey(), BB.items)
 function bbPos(p) { return esc(p.grp) + (p.pos === "TE" ? " <small>TE</small>" : ""); }
 function f0(x) { return x == null ? "–" : Math.round(x); }
 
+/** The chances in use, by seed: the market's (the file's team rows), or mine once a box differs from the market. */
+function bbOdds() {
+  var out = {};
+  if (bbMine()) return bbReach(DATA.teams, bbFit(DATA.teams, BB.odds.p), BB.odds.p);
+  DATA.teams.forEach(function (t) { out[t.seed] = t; });
+  return out;
+}
+function bbMine() { return BB.odds.on && Object.keys(BB.odds.p).length > 0; }
 function bbRenderTeams() {
+  var my = bbMine(), odds = bbOdds();
   var head = "<tr><th>Team</th><th class=\"l\">Round 1</th><th>QF</th><th>SF</th><th>Final</th><th>Champ</th><th>Games</th><th class=\"l\">Can meet in R3</th><th class=\"l\">Can meet in final</th></tr>";
+  function cell(t, c, fmt) {   // my number, with the market's beside it when they differ
+    var v = fmt(odds[t.seed][c]), m = fmt(t[c]);
+    return "<td>" + v + (my && v !== m ? " <span class=\"mkt\">" + m + "</span>" : "") + "</td>";
+  }
+  var g2 = function (x) { return (+x).toFixed(2); };
   function rows(bye) {
     return DATA.teams.filter(function (t) { return t.bye === bye; }).sort(function (a, b) { return a.half - b.half || a.quadrant - b.quadrant || a.seed - b.seed; }).map(function (t) {
+      var w = odds[t.seed].p_win_r1;
       return "<tr><td class=\"nm\">" + t.seed + " " + esc(t.team) + " <span class=\"dim\">· half " + t.half + "</span></td>" +
-        "<td class=\"l\">" + (bye ? "bye" : (t.r1_fav ? "<b>fav</b> " : "") + "v " + esc(t.r1_opp) + " " + pct(t.p_win_r1)) + "</td>" +
-        "<td>" + pct(t.p_qf) + "</td><td>" + pct(t.p_sf) + "</td><td>" + pct(t.p_final) + "</td><td>" + pct(t.p_champ) + "</td><td>" + (+t.exp_games).toFixed(2) + "</td>" +
+        "<td class=\"l\">" + (bye ? "bye" : (w > 0.5 ? "<b>fav</b> " : "") + "v " + esc(t.r1_opp) + " " + pct(w)) + "</td>" +
+        cell(t, "p_qf", pct) + cell(t, "p_sf", pct) + cell(t, "p_final", pct) + cell(t, "p_champ", pct) + cell(t, "exp_games", g2) +
         "<td class=\"meet\">" + esc(t.sf_opps) + "</td><td class=\"meet\">" + esc(t.final_opps) + "</td></tr>";
     }).join("");
   }
   $("teams").className = "";
   $("teams").innerHTML = "<div class=\"bbwrap\"><table class=\"bb\">" + head +
-    "<tr class=\"sep\"><td colspan=\"9\">Bye teams: 0 points in round 1, 3 rounds max</td></tr>" + rows(true) +
+    "<tr class=\"sep\"><td colspan=\"9\">Bye teams: 0 points in round 1, 3 rounds max" + (my ? " · <b>my odds</b>, market in grey where it differs" : "") + "</td></tr>" + rows(true) +
     "<tr class=\"sep\"><td colspan=\"9\">Round-1 teams: can play all 4 rounds</td></tr>" + rows(false) + "</table></div>";
+}
+/** The 12 boxes, a quarter to a card. A box holds my % when I changed it, else the market's. */
+function bbRenderOdds() {
+  var el = $("bbOdds"), games = bbGames(DATA.teams), n = Object.keys(BB.odds.p).length;
+  el.hidden = !BB.odds.on;
+  Array.prototype.forEach.call($("bbOddsSeg").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String((x.dataset.odds === "my") === BB.odds.on)); });
+  if (!BB.odds.on) return;
+  el.innerHTML = "<p class=\"oddshead\"><b>My odds</b> <span class=\"dim\">chance the first team wins, %. " + (n ? n + " changed from the market." : "All at the market: change a box.") +
+    " Total, VORP and Value below follow these.</span> <button type=\"button\" class=\"btn\" id=\"bbOddsReset\"" + (n ? "" : " disabled") + ">Reset to market</button></p><div class=\"oddsgrid\">" +
+    [1, 2, 3, 4].map(function (q) {
+      return "<div class=\"oddscard\">" + games.filter(function (g) { return g.quadrant === q; }).map(function (g) {
+        var mine = BB.odds.p[g.key], m = Math.round(g.p * 100);
+        return "<label" + (mine == null ? "" : " class=\"chg\"") + "><span>" + (g.round === "r1" ? "R1" : "QF") + " · " + g.a.seed + " " + esc(g.a.abbr) + " beats " + g.b.seed + " " + esc(g.b.abbr) + "</span>" +
+          "<input type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"99\" class=\"inp\" data-game=\"" + g.key + "\" data-mkt=\"" + m + "\" value=\"" + (mine == null ? m : Math.round(mine * 100)) + "\">" +
+          "<small>" + (mine == null ? "" : "mkt " + m) + "</small></label>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+}
+/** Team odds changed (or switched): players' Totals, then everything drawn from them. */
+function bbApplyOdds() {
+  var odds = bbOdds();
+  DATA.players.forEach(function (p) { p.exp_total = bbMine() ? bbTotal(p, odds[p.seed]) : p.exp_mkt; });
+  bbSave("cfp:odds:" + DATA.slate_id, BB.odds);
+  bbRenderTeams(); bbRecompute();
 }
 
 function bbPool() {
@@ -268,7 +380,10 @@ function bbTab(which) {
 
 // ---------------------------------------------------------------- wiring
 function bbInit() {
-  DATA.players.forEach(function (p) { BB.byId[p.ud_id] = p; });
+  DATA.players.forEach(function (p) { BB.byId[p.ud_id] = p; p.exp_mkt = p.exp_total; });
+  var saved = bbLoad("cfp:odds:" + DATA.slate_id, null);
+  if (saved && saved.p && DATA.teams[0].strength != null) BB.odds = { on: !!saved.on, p: saved.p };
+  $("bbOddsField").hidden = DATA.teams[0].strength == null;
   BB.repl = bbLoad("cfp:repl", null) || JSON.parse(JSON.stringify(DATA.repl_rank));
   BB.items = bbTidy(bbLoad(bbRanksKey(), []).filter(function (x) { return bbIsLine(x) || BB.byId[x]; }));
   var wr = $("posSeg").querySelector("button[data-pos=\"WR\"]");
@@ -278,7 +393,26 @@ function bbInit() {
   bbTab("pool");
   $("bbTeam").innerHTML = "<option value=\"\">All teams</option>" + DATA.teams.map(function (t) { return "<option value=\"" + esc(t.abbr) + "\">" + t.seed + " " + esc(t.team) + "</option>"; }).join("");
   BB_GROUPS.forEach(function (g, i) { $("bbRepl" + i).value = BB.repl[g]; });
-  bbRenderTeams(); bbRecompute();
+  bbRenderOdds(); bbApplyOdds();
+
+  $("bbOddsSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-odds]");
+    if (!b) return;
+    BB.odds.on = b.dataset.odds === "my";
+    bbRenderOdds(); bbApplyOdds();
+  });
+  $("bbOdds").addEventListener("change", function (e) {       // on leaving a box, so the box keeps focus while typing
+    var inp = e.target.closest("input[data-game]");
+    if (!inp) return;
+    var v = Math.round(+inp.value);
+    if (v >= 1 && v <= 99 && v !== +inp.dataset.mkt) BB.odds.p[inp.dataset.game] = v / 100; else delete BB.odds.p[inp.dataset.game];
+    bbRenderOdds(); bbApplyOdds();
+  });
+  $("bbOdds").addEventListener("click", function (e) {
+    if (!e.target.closest("#bbOddsReset")) return;
+    BB.odds.p = {};
+    bbRenderOdds(); bbApplyOdds();
+  });
 
   $("bbTabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) bbTab(b.dataset.tab); });
   $("board").addEventListener("click", function (e) {
@@ -392,5 +526,5 @@ function bbInit() {
   }).catch(function () { /* no mirror file yet: the build's ADP stands */ });
 }
 
-if (typeof module !== "undefined") module.exports = { BB_LINE: BB_LINE, BB_UPLOAD_COLS: BB_UPLOAD_COLS, bbCompute: bbCompute, bbIds: bbIds, bbTidy: bbTidy, bbIsLine: bbIsLine, bbTierAt: bbTierAt, bbTierCount: bbTierCount, bbTierNames: bbTierNames, bbRename: bbRename,
+if (typeof module !== "undefined") module.exports = { BB_LINE: BB_LINE, BB_UPLOAD_COLS: BB_UPLOAD_COLS, bbCompute: bbCompute, bbIds: bbIds, bbTidy: bbTidy, bbGames: bbGames, bbFit: bbFit, bbReach: bbReach, bbTotal: bbTotal, bbIsLine: bbIsLine, bbTierAt: bbTierAt, bbTierCount: bbTierCount, bbTierNames: bbTierNames, bbRename: bbRename,
   bbMove: bbMove, bbToTop: bbToTop, bbToTier: bbToTier, bbLineAbove: bbLineAbove, bbExportCsv: bbExportCsv, bbParseImport: bbParseImport, bbFromTiers: bbFromTiers };

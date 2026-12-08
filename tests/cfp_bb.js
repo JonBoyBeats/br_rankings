@@ -33,6 +33,20 @@ eq(m.bbParseImport(csv0, P).items, [L + "Tier 1A", "c", L, "a"], "import restore
 eq(m.bbParseImport("id\nB1\nA1\n", P).items, [L, "b", "a"], "an id-only file imports whole, untiered");
 eq(m.bbFromTiers({ tiers: [{ name: "1", members: ["c C", "zz"] }, { name: "2", members: ["a A (X)"] }] }, P), { items: [L + "1", "c", L + "2", "a"], missing: ["zz"] }, "hub tiers file to a list");
 
+// ---- my odds: the bracket model on the real file
+{
+  const T = require("../analysis/cfp.json").teams, sum = (r, c) => T.reduce((a, t) => a + r[t.seed][c], 0);
+  eq(m.bbGames(T).map(g => g.key).join(" "), "8-9 1-8 1-9 5-12 4-5 4-12 7-10 2-7 2-10 6-11 3-6 3-11", "12 boxes: each quarter's first-round game and its two possible quarterfinals");
+  const r0 = m.bbReach(T, m.bbFit(T, {}), {});
+  ok(T.every(t => ["p_qf", "p_sf", "p_final", "p_champ", "exp_games"].every(c => Math.abs(r0[t.seed][c] - t[c]) < 0.002)), "untouched boxes give the market's numbers back");
+  const my = { "1-8": 0.5, "1-9": 0.5, "8-9": 0.7 }, r1 = m.bbReach(T, m.bbFit(T, my), my);
+  eq(["p_qf", "p_sf", "p_final", "p_champ"].map(c => +sum(r1, c).toFixed(6)), [8, 4, 2, 1], "my odds: each round still sums to its slots");
+  ok(Math.abs(r1[1].p_sf - 0.5) < 1e-9 && Math.abs(r1[8].p_qf - 0.7) < 1e-9, "boxed games use my numbers as typed");
+  ok(r1[1].p_final < T.find(t => t.seed === 1).p_final - 0.2 && Math.abs(r1[3].p_sf - T.find(t => t.seed === 3).p_sf) < 0.002, "Georgia marked down falls in later rounds; the other half's quarterfinals do not move");
+  eq(m.bbTotal({ exp_mkt: 9, exp_r1: 10, per_game: 20 }, { p_qf: 0.5, p_sf: 0.25, p_final: 0.1 }), 27, "player Total = round-1 game + per game x later-round chances");
+  eq(m.bbTotal({ exp_mkt: null, exp_r1: null, per_game: null }, r1[1]), null, "a player with no numbers stays blank");
+}
+
 // ---- the page
 const HUB = { updated: "test", tiers: [{ name: "Tier 1A", members: ["Malachi Toney", "Arch Manning"] }, { name: "Tier 1B", members: ["DeSean Bishop", "Nobody Atall"] }] };
 async function open(browser, opts, hub) {
@@ -113,6 +127,29 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   await pg.click("#bbReplReset");
   ok(+(await vorp()) === v0, "Reset restores the default replacement ranks");
 
+  // my odds
+  const total = n => pg.locator("#board tr", { hasText: n }).locator("td").nth(7).innerText().then(Number);
+  const uga = () => pg.locator("#teams tr", { hasText: "Georgia" }).locator("td").nth(3).innerText();
+  const [tGa, tMia, sf0] = [await total("Gunner Stockton"), await total("Malachi Toney"), await uga()];
+  ok(await pg.locator("#bbOdds").isHidden() && await pg.locator('#bbOddsSeg button[data-odds="mkt"]').getAttribute("aria-pressed") === "true", "Market is the default; no boxes show");
+  await pg.click('#bbOddsSeg button[data-odds="my"]');
+  ok(await pg.locator("#bbOdds input[data-game]").count() === 12, "My odds shows 12 boxes");
+  ok(await pg.inputValue('#bbOdds input[data-game="1-8"]') === await pg.getAttribute('#bbOdds input[data-game="1-8"]', "data-mkt") && await pg.locator("#teams .mkt").count() === 0, "boxes start at the market; nothing differs yet");
+  ok(await total("Gunner Stockton") === tGa, "untouched my odds leave a Total where it was");
+  for (const g of ["1-8", "1-9"]) { await pg.fill(`#bbOdds input[data-game="${g}"]`, "50"); await pg.locator(`#bbOdds input[data-game="${g}"]`).blur(); }
+  ok(/^50%\s*82%$/.test((await uga()).trim()), "teams table: my number with the market's beside it, got " + await uga());
+  ok(await total("Gunner Stockton") < tGa - 3 && Math.abs(await total("Malachi Toney") - tMia) <= 0.2, "a Georgia player's Total falls; a Miami player's does not move");
+  ok(/2 changed/.test(await pg.locator("#bbOdds .oddshead").innerText()) && await pg.locator("#bbOdds label.chg").count() === 2, "changed boxes are counted and marked");
+  await shot(pg, "cfp_odds_desktop.png");
+  await pg.reload(); await pg.waitForSelector("button[data-add]");
+  ok(await pg.inputValue('#bbOdds input[data-game="1-8"]') === "50" && await total("Gunner Stockton") < tGa - 3, "my odds survive a reload");
+  await pg.click('#bbOddsSeg button[data-odds="mkt"]');
+  ok(await total("Gunner Stockton") === tGa && (await uga()) === sf0 && await pg.locator("#bbOdds").isHidden(), "Market puts every number back");
+  await pg.click('#bbOddsSeg button[data-odds="my"]');
+  await pg.click("#bbOddsReset");
+  ok(await pg.inputValue('#bbOdds input[data-game="1-8"]') !== "50" && await pg.locator("#teams .mkt").count() === 0, "Reset to market clears my boxes");
+  await pg.click('#bbOddsSeg button[data-odds="mkt"]');
+
   // export / import with tiers, saved in the browser
   const [dl] = await Promise.all([pg.waitForEvent("download"), pg.click("#bbExport")]);
   const file = path.join(tmp, "export.csv"); await dl.saveAs(file);
@@ -168,6 +205,11 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   await shot(pg, "cfp_tiers_phone_pool.png");
   await pg.locator('#bbTabs button[data-tab="ranks"]').tap();
   ok(await pg.locator("#bbRanks").isVisible() && await pg.locator("#board").isHidden(), "phone: the My ranks tab shows the list alone");
+  await pg.locator('#bbOddsSeg button[data-odds="my"]').tap();
+  await pg.fill('#bbOdds input[data-game="4-5"]', "60"); await pg.locator('#bbOdds input[data-game="4-5"]').blur();
+  ok(await pg.locator("#bbOdds label.chg").count() === 1 && await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "phone: my odds boxes work and do not widen the page");
+  await pg.locator("#bbOdds").scrollIntoViewIfNeeded(); await shot(pg, "cfp_odds_phone.png");
+  await pg.locator('#bbOddsSeg button[data-odds="mkt"]').tap();
   await pg.locator("#bbList li.pl >> nth=2 >> .who").tap();                    // Bachmeier
   const box = async sel => pg.locator(sel).boundingBox();
   for (const sel of ["#bbActUp", "#bbActDown", "#bbActTop", "#bbActLine", "#bbActDel"]) { const b = await box(sel); ok(b && b.height >= 44 && b.width >= 80, "phone: " + sel + " is a big button (" + (b && Math.round(b.width) + "x" + Math.round(b.height)) + ")"); }
