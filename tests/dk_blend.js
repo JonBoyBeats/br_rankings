@@ -15,6 +15,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
 // the rule itself, no page
 check("rule: three projections -> median", B.blendOne({ min: 25, fp: 20 }, [{ min: 30, fp: 30 }, { min: 28, fp: 24 }]).fp === 24);
 check("rule: two -> mean", B.blendOne({ min: 25, fp: 20 }, [{ min: 30, fp: 26 }]).fp === 23);
+check("rule: rounding, (22.5 + 22.49) / 2 -> 22.49 (Math.round on the float; the 2026-12-06_157593 cross-check case, the grading now matches)",
+  B.blendOne({ min: 27, fp: 22.5 }, [{ min: 24, fp: 22.49 }]).fp === 22.49, JSON.stringify(B.blendOne({ min: 27, fp: 22.5 }, [{ min: 24, fp: 22.49 }])));
 check("rule: ours alone -> ours", B.blendOne({ min: 25, fp: 20 }, []).fp === 20);
 const sp = B.blendOne({ min: 25, fp: 20 }, [{ min: 0, fp: 0 }, { min: 30, fp: 26 }]);
 check("rule: in/out split, sources split among themselves -> 0.5 x median of those that play, flagged", sp.fp === 13 && sp.split === true, JSON.stringify(sp));
