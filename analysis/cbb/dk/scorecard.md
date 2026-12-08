@@ -401,6 +401,6 @@ The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (q
 | 2026-12-04 | 27.00 | 165.00 | 0.00 | 0.00 | 11 (11) | 14% | 12% | 14% | 10% | ok |
 | 2026-12-05 | 52.40 | 30.00 | 0.00 | 0.00 | 2 (2) | 64% | 0% | 61% | 48% | ok |
 | 2026-12-06 | 25.20 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 0% | 79% | 79% | no flagship (don't quit) |
-| 2026-12-07 | 33.40 | 135.00 | 0.00 | 71.00 | 9 (9) | 14% | 8% | 10% | 10% | small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00) |
+| 2026-12-07 | 33.40 | 135.00 | 20.00 | 51.00 | 9 (9) | 14% | 8% | 10% | 10% | small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00) |
 
 Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.

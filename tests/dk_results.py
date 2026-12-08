@@ -35,12 +35,23 @@ for g in ("by_type", "by_fee", "by_week"):
     check("money %s GROUP labels" % g, all("label" in x and "net" in x for x in doc["money"][g]))
 check("by_week labelled by Monday", all(__import__("datetime").date.fromisoformat(x["label"]).weekday() == 0 for x in doc["money"]["by_week"]))
 check("by_type labelled by class", {x["label"] for x in doc["money"]["by_type"]} <= {"Mains", "Flagship", "Qualifiers / satellites", "Small field"})
-check("by_type Qualifiers / satellites noted PAUSED", all("PAUSED" in (x.get("note") or "") for x in doc["money"]["by_type"] if x["label"] == "Qualifiers / satellites"))
+check("by_type Qualifiers / satellites noted CAPPED from 2026-12-07 (PAUSED until then)",
+      all((x.get("note") or "").startswith("CAPPED from 2026-12-07") for x in doc["money"]["by_type"] if x["label"] == "Qualifiers / satellites"))
 check("by_type Small field noted CAPPED from 2026-12-07 (the small group; PAUSED until then)",
       all((x.get("note") or "").startswith("CAPPED from 2026-12-07") for x in doc["money"]["by_type"] if x["label"] == "Small field"))
 check("klass: a qualifier / satellite by name, any other under-100 contest a small field",
       R.klass({"type": "qualifier", "contest": "CBB $30 King of the Bracket Qualifier Satellite"}) == "qualifier"
       and R.klass({"type": "qualifier", "contest": "CBB $200 Big Five"}) == "small" and R.klass({"type": "main", "contest": "CBB $1K And-One"}) == "main")
+# a satellite in the 12-07+ small group (dk_contest_type "small") keeps its Qualifier label and stays in the $73 cap (hub, 2026-12-08)
+_sat = {"type": "small", "contest": "CBB $20 Pull Up Jumper Satellite", "lineups": 1, "fees": 20.0}
+_b5 = {"type": "small", "contest": "CBB $15 Big Five", "lineups": 3, "fees": 45.0}
+check("klass: a 12-07+ satellite is labelled Qualifier, not Small field", R.klass(_sat) == "qualifier" and R.klass(_b5) == "small")
+check("cap: the satellite counts in the cap's qualifier entries and fee total",
+      R.cap_kind(_sat) == "qualifier" and R.cap_flags([_sat, _b5, dict(_sat, fees=9.0)]) ==
+      ["qualifier past the cap (2 entries of 1)", "small group and High Five over the cap ($74.00 of $73.00)"], R.cap_flags([_sat, _b5, dict(_sat, fees=9.0)]))
+_sc = open(os.path.join(os.path.dirname(path), "scorecard.md")).read()
+check("scorecard 12-07: satellite $20 under Qualifier $, inside the $76.00 cap total",
+      "| 2026-12-07 | 33.40 | 135.00 | 20.00 | 51.00 |" in _sc and "over the cap ($76.00 of $73.00)" in _sc)
 # ties split as DraftKings pays (2026-12-04): two entries tied for 1st share 1st + 2nd
 check("split_prize: a tie splits the places it covers", E.split_prize(100, [100, 100, 90], {1: 10, 2: 6, 3: 2}) == 8 and E.split_prize(90, [100, 100, 90], {1: 10, 2: 6, 3: 2}) == 2)
 # the operator's review schedule (2026-12-04): dated reviews carry their date; the counted ones are listed with their count

@@ -50,9 +50,10 @@ KLASSES = ["main", "flagship", "qualifier", "small"]
 
 def klass(r):
     """The Results tab's contest class (operator, 2026-12-04): dk_contest_type's three types, with its "qualifier" split
-    into true qualifiers / satellites (by name) and small fields (any other contest under 100 entries)."""
-    if r["type"] == "qualifier" and not re.search(r"qualifier|satellite", r.get("contest") or "", re.I):
-        return "small"
+    into true qualifiers / satellites (by name) and small fields (any other contest under 100 entries). From 2026-12-07
+    dk_contest_type calls the whole small group "small"; a qualifier / satellite in it is still labelled "qualifier"."""
+    if r["type"] in ("qualifier", "small"):
+        return "qualifier" if re.search(r"qualifier|satellite", r.get("contest") or "", re.I) else "small"
     return r["type"]
 # The operator's contest-selection rules (2026-12-02; the study at br_rankings 5d1d430, contest_selection_2026-12-02.md)
 RULES_FROM = "2026-12-02"
@@ -158,7 +159,7 @@ def money(mine, hand):
         ks = order or sorted(g)
         return [dict(roll(g[k]), key=k, **(extra(k) if extra else {})) for k in ks if k in g]
     by_type = group(klass, KLASSES,
-                    lambda k: {"paused": k == "qualifier", "paused_from": PAUSED_TYPES.get(k)} if k != "small" else
+                    lambda k: {"paused": False, "paused_from": PAUSED_TYPES.get(k)} if k not in ("small", "qualifier") else
                     {"capped": True, "capped_from": SMALL_FROM, "paused_from": PAUSED_TYPES[k]})
     by_fee = group(lambda r: fee_band(r["fee"]), ["$0.25 or less", "$0.26-$1", "$1.01-$5", "$5.01-$20", "over $20"])
     by_entries = group(lambda r: entries_band(r["lineups"]), ["1 entry", "2-19 entries", "20+ entries"])
@@ -304,7 +305,7 @@ def cap_kind(r):
     nm = (r.get("contest") or "").lower()
     if CT.HIGH_FIVE.search(nm):
         return "high five"
-    if klass(r) != "small":
+    if klass(r) not in ("small", "qualifier"):
         return None
     for k in ("full court press", "big five"):
         if k in nm:
@@ -333,7 +334,7 @@ def cap_flags(rs):
 def small_group(mine, pcts):
     """The small group from SMALL_FROM (the capped bet), graded apart: finish percentile (primary; lower = better, the
     field's 0.50), the top-10% rate against the field's, and dollars; the review count toward SMALL_REVIEW_AT contests."""
-    rs = [r for r in mine if klass(r) == "small" and r["date"] >= SMALL_FROM]
+    rs = [r for r in mine if klass(r) in ("small", "qualifier") and r["date"] >= SMALL_FROM]
     files, top10, exp10, n_e = standings_files(), 0, 0.0, 0
     for r in rs:
         p = files.get(str(r["contest_id"]))
@@ -634,8 +635,8 @@ def group(g, label=None):
 CLASS_LABEL = {"main": "Mains", "flagship": "Flagship", "qualifier": "Qualifiers / satellites", "small": "Small field"}
 CLASS_WHAT = {"main": "And-One, Quarter Jukebox, Dime Time; the High Five from %s" % SMALL_FROM,
               "flagship": "Pull Up Jumper (to %s also the Big Five and High Five of 100+)" % SMALL_FROM,
-              "qualifier": "contests named qualifier or satellite, to %s (paused from %s); from %s in the small group" % (SMALL_FROM, PAUSED_TYPES["qualifier"], SMALL_FROM),
-              "small": "the small group from %s: qualifiers / satellites, the Big Five, the Full Court Press, anything under 100; a capped "
+              "qualifier": "contests named qualifier or satellite, paused from %s; from %s in the small group and its cap, labelled apart" % (PAUSED_TYPES["qualifier"], SMALL_FROM),
+              "small": "the rest of the small group from %s (qualifiers / satellites are labelled apart, inside the same cap): the Big Five, the Full Court Press, anything under 100; a capped "
                        "data-gathering bet, graded apart (finish pct, top-10%%, dollars; review at %d contests). Before: any other contest "
                        "under 100, paused from %s" % (SMALL_FROM, SMALL_REVIEW_AT, PAUSED_TYPES["small"])}
 # The Results tab's order (operator, 2026-12-04): season P&L, then by contest class, then nightly, then the rest
