@@ -100,6 +100,10 @@ function audit(name, L, o) {
   await pg.route(/cbb_news/, r => r.fulfill({ path: path.join(FIX, "cbb_news.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_teams/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_teams.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_writeups/, r => r.fulfill({ status: 404, body: "" }));      // the write-up test injects its own
+  // the lobby run's own file (CBB's contest recheck and Check now read it, 2026-12-08): the fixture's contests; the test sets its time
+  let latestDoc = { generated_at: "2026-11-16T21:23:40Z", slates: morning.slates.map(s => ({ draft_group_id: s.draft_group_id, start: s.start, contests: s.contests, contests_at: s.contests_at })) };
+  const latestUrls = [];
+  await pg.route(/dk_cbb_latest/, r => { latestUrls.push(r.request().url()); r.fulfill({ body: JSON.stringify(latestDoc), contentType: "application/json" }); });
   let gate = null;
   await pg.route(/gate\.json/, r => gate ? r.fulfill({ body: JSON.stringify(gate), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" }));
   await pg.route(/own_watch\.json/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify({ patterns: [
@@ -1138,6 +1142,45 @@ function audit(name, L, o) {
   });
   check("entries file: contests not on the slate's list named in the entries box (with entries and id), rechecked from the mirror; Check now takes the new list, the bank untouched",
         /Some Other Contest \(1 entry, id 111\)/.test(ul.note0) && ul.timer0 && /And-One \(5 entries, id 197791874\)/.test(ul.note1) && ul.back && !/197791874/.test(ul.note2) && ul.bank && ul.ent === 5, JSON.stringify(ul));
+  // Check now (2026-12-08, a fix): reads the lobby run's file (dk_cbb_latest.json, not the projection run's morning file),
+  // cache-busted every time (a new ?t= and no-store), takes a contest that file newly lists, and the note says when the
+  // lobby was last read (generated_at, local time) and when the next read is due; no "hourly" claim
+  const gen2 = "2026-11-16T22:24:05Z";
+  const lastLocal = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const cn = await pg.evaluate(async want => {
+    const seen = [], f0 = window.fetch;
+    window.fetch = function (u, o) { if (/dk_cbb_latest|dk_cbb_morning/.test(u)) seen.push({ u: String(u), cache: o && o.cache }); return f0.apply(this, arguments); };
+    LOBBY_AT = null; unlistedRefresh();
+    const note0 = document.getElementById("unlisted").textContent;
+    document.getElementById("contestCheck").click();
+    for (let k = 0; k < 50 && !document.getElementById("unlisted").textContent.includes(want); k++) await new Promise(r => setTimeout(r, 100));
+    window.fetch = f0;
+    return { seen, note0, note1: document.getElementById("unlisted").textContent, morning: seen.some(x => /dk_cbb_morning/.test(x.u)) };
+  }, "last read " + lastLocal(latestDoc.generated_at) + ";");
+  // the lobby run reads a late contest: the next Check now takes it, and the note goes
+  latestDoc = JSON.parse(JSON.stringify(latestDoc)); latestDoc.generated_at = gen2;
+  latestDoc.slates[0].contests.push({ id: 111, name: "Some Other Contest", entry_fee: 3, size: 20, entries: 4, prizes: 54, max_per_user: 1, payouts: [[1, 3, 18]] });
+  const n0 = latestUrls.length;
+  const cn2 = await pg.evaluate(async gen => {
+    const seen = [], f0 = window.fetch;
+    window.fetch = function (u, o) { if (/dk_cbb_latest/.test(u)) seen.push({ u: String(u), cache: o && o.cache }); return f0.apply(this, arguments); };
+    document.getElementById("contestCheck").click();
+    for (let k = 0; k < 50 && !slate.contests.some(c => String(c.id) === "111"); k++) await new Promise(r => setTimeout(r, 100));
+    window.fetch = f0;
+    return { seen, gen: LOBBY_AT, listed: slate.contests.some(c => String(c.id) === "111"), note: !!document.getElementById("unlisted"), timer: !!contestTimer,
+             row: !!document.querySelector('#entriesBox input[data-cid="111"]'), ent: entriesN()["111"] };
+  }, gen2);
+  const ts = cn.seen.concat(cn2.seen).map(x => new URL(x.u).searchParams.get("t"));
+  check("Check now (CBB): reads dk_cbb_latest.json, a fresh ?t= and no-store on every click; the note shows the lobby's last read in local time and the next read, not 'hourly'",
+        cn.seen.length === 1 && cn2.seen.length === 1 && !cn.morning && cn.seen.concat(cn2.seen).every(x => x.cache === "no-store") && ts.every(Boolean) && new Set(ts).size === ts.length &&
+        latestUrls.length > n0 && /last read checking…/.test(cn.note0) && cn.note1.includes("Contest list last read " + lastLocal("2026-11-16T21:23:40Z") + ";") && /next read due /.test(cn.note1) &&
+        /some minutes late/.test(cn.note1) && !/hourly until lock/.test(cn.note1) && /not hourly/.test(cn.note1), JSON.stringify({ cn, ts }));
+  check("Check now (CBB): a contest the lobby run newly lists is taken at once, the unlisted note goes and the poll stops; its entries row fills from the file",
+        cn2.listed && cn2.gen === gen2 && !cn2.note && !cn2.timer && cn2.row && cn2.ent === 1, JSON.stringify(cn2));
+  // back to the fixture's list (the rest of the run fills the fixture's contests only)
+  latestDoc = JSON.parse(JSON.stringify(latestDoc)); latestDoc.slates[0].contests = latestDoc.slates[0].contests.filter(c => String(c.id) !== "111");
+  await pg.evaluate(() => { slate.contests = slate.contests.filter(c => String(c.id) !== "111"); renderEntries(); });
+  await pg.waitForFunction(() => !!document.getElementById("unlisted") && !!contestTimer);
 
   await pg.fill("#cutKeep", "100"); await pg.fill("#cutPct", "25"); await pg.fill("#cutNights", "300");
   check("cut: by merit (floor 5) is the default, equal share an option", await pg.evaluate(() => $("cutMode").value === "merit" && [...$("cutMode").options].some(o => o.value === "equal")));
@@ -3257,6 +3300,44 @@ function audit(name, L, o) {
         f8.same && f8.simSame && f8.differs && f8.simDiffers, JSON.stringify(f8));
   check("F8: each team's rated summed shape deviation scales by exactly (1 - lambda)", f8.ok > 0 && f8.bad === 0, JSON.stringify(f8));
   check("no page errors", !errors.length, errors.join("; "));
+  // the lobby note's times in the viewer's zone (2026-12-08): generated_at and the schedule in local time, the next read
+  // the first listed UTC hour still to come (the current hour while its read hasn't landed), across midnight; the
+  // schedule comes from LOBBY_HOURS_UTC alone, so the item-1 change (every run's hour) changes only that constant
+  for (const [tz, sched, last, next] of [["America/Los_Angeles", "on the runs at 3 AM, 6 AM, 8 AM, 2 PM and 3 PM your time", "Dec 8, 11:25 AM", "2 PM"],
+                                          ["Asia/Kolkata", "on the runs at 3:30 AM, 4:30 AM, 4:30 PM, 7:30 PM and 9:30 PM your time", "Dec 9, 12:55 AM", "3:30 AM"]]) {
+    const tc = await b.newContext({ timezoneId: tz }), tp = await tc.newPage();
+    await tp.route(/raw\.githubusercontent|api\.github\.com/, r => r.fulfill({ status: 404, body: "" }));     // first: a later route wins
+    await tp.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+    await tp.route(/dk_cbb_morning/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_morning.json"), contentType: "application/json" }));
+    await tp.goto("file://" + path.join(ROOT, "dk.html"));
+    await tp.waitForSelector(".row");
+    const lt = await tp.evaluate(() => {
+      const T = s => Date.parse(s), H = [11, 14, 16, 22, 23];
+      LOBBY_AT = "2026-12-08T19:25:53Z";
+      const text = lobbyText(T("2026-12-08T21:40:00Z"));
+      LOBBY_AT = "2026-12-08T21:23:10Z";
+      const dueNow = lobbyText(T("2026-12-08T22:10:00Z"));
+      const iso = t => t == null ? null : new Date(t).toISOString().slice(0, 16);
+      const nx = [lobbyNext(T("2026-12-08T21:40:00Z"), T("2026-12-08T19:25:53Z")),     // after now
+                  lobbyNext(T("2026-12-08T22:10:00Z"), T("2026-12-08T21:23:10Z")),     // the 22 UTC run not in yet: due now
+                  lobbyNext(T("2026-12-08T22:30:00Z"), T("2026-12-08T22:24:40Z")),     // the 22 UTC read in: 23
+                  lobbyNext(T("2026-12-08T23:40:00Z"), T("2026-12-08T23:28:00Z")),     // the day's last read in: 11 UTC tomorrow
+                  lobbyNext(T("2026-12-09T05:00:00Z"), null),                          // nothing read yet: the next listed hour
+                  lobbyNext(T("2026-12-09T11:05:00Z"), null)].map(iso);                // unknown last read: not the current hour
+      const same = JSON.stringify(LOBBY_HOURS_UTC) === JSON.stringify(H);
+      LOBBY_HOURS_UTC = [0, 1, 2, 3, 7, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];    // item 1: every run's hour
+      const hourly = iso(lobbyNext(T("2026-12-08T12:30:00Z"), T("2026-12-08T11:24:00Z"))), hourlyText = lobbyText(T("2026-12-08T12:30:00Z"));
+      LOBBY_HOURS_UTC = H;
+      return { text, dueNow, nx, same, hourly, hourlyText };
+    });
+    check(`lobby note (${tz}): the schedule, the last read (generated_at) and the next read in local time`,
+          lt.same && lt.text.includes("read 5 times a day, " + sched + ", not hourly.") && lt.text.includes("Contest list last read " + last + "; next read due " + next + " (") &&
+          /runs can start some minutes late/.test(lt.text) && /next read due now \(the /.test(lt.dueNow), JSON.stringify(lt));
+    check(`lobby note (${tz}): the next read is the next listed UTC hour (the current one while its read is still to come)`,
+          JSON.stringify(lt.nx) === JSON.stringify(["2026-12-08T22:00", "2026-12-08T22:00", "2026-12-08T23:00", "2026-12-09T11:00", "2026-12-09T11:00", "2026-12-09T14:00"]) &&
+          lt.hourly === "2026-12-08T14:00" && /read 16 times a day/.test(lt.hourlyText), JSON.stringify(lt));
+    await tc.close();
+  }
   await b.close();
   passes.forEach(p => console.log("PASS " + p));
   fails.forEach(f => console.log("FAIL " + f));
