@@ -1,4 +1,5 @@
-/* CFP best ball view of cfp.html: teams, the player pool, and a rankings builder ("My ranks") with tiers.
+/* CFP best ball view of cfp.html: teams, then one board: my tiers (my ranked players, in my order, under their
+   tier headers) and below them everyone not ranked yet. Looks and moves like the NBA Underdog board (index.html).
    Data: analysis/cfp.json (format "bestball", battle-royale-research scripts/cfp_bestball.py); when they are
    there, the mirror's cfp_adp.json for the day's ADP and analysis/cfp_tiers.json for the hub's tiers.
    Uses cfp.html's DATA, POS, $, esc, pct, f1. VORP is computed here so the replacement ranks can be changed.
@@ -15,6 +16,7 @@ var BB_TIERS = "analysis/cfp_tiers.json";
 var BB_GROUPS = ["QB", "RB", "WR/TE"];
 var BB_UPLOAD_COLS = ["id", "playerId", "firstName", "lastName", "adp", "projectedPoints", "salary", "positionRank", "slotName", "teamName", "lineupStatus", "byeWeek"];
 var BB_LINE = "#";
+var BB_TIER_COLORS = ["#1e3a8a", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"];   // the NBA board's blues, one more
 var BB = { sort: "vorp_rank", scope: "ALL", team: "", q: "", repl: {}, items: [], byId: {}, drag: null, sel: null, hub: null,
   odds: { on: false, p: {} } };   // p: game key -> my P(first team wins), only the boxes changed from the market
 
@@ -237,7 +239,7 @@ function bbFromTiers(file, players) {
 function bbLoad(key, dflt) { try { var v = localStorage.getItem(key); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; } }
 function bbSave(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* private mode: nothing saved */ } }
 function bbRanksKey() { return "cfp:ranks:" + DATA.slate_id; }
-function bbSet(items) { BB.items = bbTidy(items); bbSave(bbRanksKey(), BB.items); bbRenderPool(); bbRenderRanks(); }
+function bbSet(items) { BB.items = bbTidy(items); bbSave(bbRanksKey(), BB.items); bbRenderBoard(); }
 
 // ---------------------------------------------------------------- render
 /** WR and TE are one group in this contest (the W/T slots); a TE keeps a small tag. Export keeps the real position. */
@@ -299,15 +301,22 @@ function bbApplyOdds() {
   bbRenderTeams(); bbRecompute();
 }
 
+function bbFiltered() { return BB.q.trim().length >= 2 || POS !== "ALL" || BB.scope !== "ALL" || !!BB.team; }
+/** Does the toolbar show this player? A search reaches the whole slate and overrides the other filters. */
+function bbShown(p) {
+  var q = BB.q.trim().toLowerCase();
+  if (q.length >= 2) return p.name.toLowerCase().indexOf(q) >= 0;
+  if (POS !== "ALL" && p.grp !== (POS === "WR" ? "WR/TE" : POS)) return false;   // the WR button is WR/TE here
+  if (BB.scope === "BYE" && p.seed > 4) return false;
+  if (BB.scope === "R1" && p.seed <= 4) return false;
+  return !BB.team || p.abbr === BB.team;
+}
+/** Everyone not on my board that the toolbar shows, in the table's sort. Without a search: players with a Total of 5+. */
 function bbPool() {
-  var q = BB.q.trim().toLowerCase(), asc = BB.sort === "vorp_rank" || BB.sort === "field_rank" || BB.sort === "name";
+  var asc = BB.sort === "vorp_rank" || BB.sort === "field_rank" || BB.sort === "name", on = {}, q = BB.q.trim().length >= 2;
+  bbIds(BB.items).forEach(function (id) { on[id] = 1; });
   return DATA.players.filter(function (p) {
-    if (q.length >= 2) return p.name.toLowerCase().indexOf(q) >= 0;      // a search reaches the whole slate
-    if (p.exp_total == null || p.exp_total < 5) return false;
-    if (POS !== "ALL" && p.grp !== (POS === "WR" ? "WR/TE" : POS)) return false;   // the WR button is WR/TE here
-    if (BB.scope === "BYE" && p.seed > 4) return false;
-    if (BB.scope === "R1" && p.seed <= 4) return false;
-    return !BB.team || p.abbr === BB.team;
+    return !on[p.ud_id] && bbShown(p) && (q || (p.exp_total != null && p.exp_total >= 5));
   }).sort(function (a, b) {
     var x = a[BB.sort], y = b[BB.sort];
     if (x == null || y == null) return (x == null) - (y == null);
@@ -315,68 +324,74 @@ function bbPool() {
   });
 }
 
-function bbRenderPool() {
-  var cols = [["vorp_rank", "#"], ["name", "Player"], ["field_rank", "ADP"], ["value", "Value"], ["per_game", "Per game"], ["exp_r1", "R1"], ["exp_total", "Total"], ["vorp", "VORP"], ["vorp_r1", "VORP R1"]];
-  var on = {};
-  bbIds(BB.items).forEach(function (id, i) { on[id] = i + 1; });
-  var html = "<table class=\"bb\"><tr><th></th>" + cols.map(function (c) { return "<th class=\"s" + (c[0] === BB.sort ? " on" : "") + (c[0] === "name" ? " l" : "") + "\" data-sort=\"" + c[0] + "\">" + c[1] + "</th>"; }).join("") + "</tr>";
-  html += bbPool().map(function (p) {
-    return "<tr" + (on[p.ud_id] ? " class=\"picked\"" : "") + "><td>" + (on[p.ud_id] ? "<span class=\"mine\">" + on[p.ud_id] + "</span>" : "<button type=\"button\" class=\"add\" data-add=\"" + p.ud_id + "\" aria-label=\"Add " + esc(p.name) + " to my ranks\">+</button>") + "</td>" +
-      "<td>" + f0(p.vorp_rank) + "</td><td class=\"nm\">" + esc(p.name) + " <span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + "</span>" +
-      (p.flag ? "<span class=\"note\">" + esc(p.flag) + "</span>" : "") + "</td>" +
-      "<td>" + (p.adp == null ? "<span class=\"dim\">" + f0(p.field_rank) + "</span>" : f1(p.adp)) + "</td>" +
-      "<td class=\"" + (p.value > 0 ? "up" : p.value < 0 ? "dn" : "") + "\">" + (p.value > 0 ? "+" : "") + f0(p.value) + "</td>" +
-      "<td>" + f1(p.per_game) + "</td><td>" + f1(p.exp_r1) + "</td><td>" + f1(p.exp_total) + "</td><td>" + f1(p.vorp) + "</td><td>" + f1(p.vorp_r1) + "</td></tr>";
-  }).join("");
-  $("board").className = "bbwrap";
-  $("board").innerHTML = html + "</table>";
+var BB_COLS = [["vorp_rank", "VORP #"], ["name", "Player"], ["field_rank", "ADP"], ["value", "Value"], ["per_game", "Per game"], ["exp_r1", "R1"], ["exp_total", "Total"], ["vorp", "VORP"], ["vorp_r1", "VORP R1"]];
+/** A player's cells from VORP # to VORP R1, the same on my board and below it. */
+function bbCells(p) {
+  return "<td>" + f0(p.vorp_rank) + "</td><td class=\"nm\"><span class=\"name\">" + esc(p.name) + "</span> <span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + "</span>" +
+    (p.flag ? "<span class=\"note\">" + esc(p.flag) + "</span>" : "") + "</td>" +
+    "<td>" + (p.adp == null ? "<span class=\"dim\">" + f0(p.field_rank) + "</span>" : f1(p.adp)) + "</td>" +
+    "<td class=\"" + (p.value > 0 ? "up" : p.value < 0 ? "dn" : "") + "\">" + (p.value > 0 ? "+" : "") + f0(p.value) + "</td>" +
+    "<td>" + f1(p.per_game) + "</td><td>" + f1(p.exp_r1) + "</td><td>" + f1(p.exp_total) + "</td><td>" + f1(p.vorp) + "</td><td>" + f1(p.vorp_r1) + "</td>";
 }
-
-function bbRenderRanks() {
-  var items = BB.items, n = bbIds(items).length, rank = 0, tier = 0, last = items.length - 1, names = bbTierNames(items);
+/** The board: my tiers (a header row, then its players in my order), then "Not ranked" with a + on each row.
+    With a filter or a search on, my tiers show only the matching players and the order is locked (moving one
+    place among hidden rows would be a guess); move to a tier, top of tier and remove still work. */
+function bbRenderBoard() {
+  var items = BB.items, n = bbIds(items).length, names = bbTierNames(items), last = items.length - 1, lock = bbFiltered();
+  var span = BB_COLS.length + 3, rank = 0, tier = 0, counts = names.map(function () { return 0; }), t = -1;
+  items.forEach(function (x) { if (bbIsLine(x)) t++; else counts[t]++; });
   $("bbCount").textContent = n;
-  $("bbTabCount").textContent = n;
-  var html = items.length ? "" : "<li class=\"none\">Press + on a player to start your list.</li>";
+  $("bbExport").disabled = !n;
+  var html = "<table class=\"bb board\"><tr><th></th><th>Rank</th>" + BB_COLS.map(function (c) { return "<th class=\"s" + (c[0] === BB.sort ? " on" : "") + (c[0] === "name" ? " l" : "") + "\" data-sort=\"" + c[0] + "\">" + c[1] + "</th>"; }).join("") + "<th class=\"mv\"></th></tr>";
+  if (!items.length) html += "<tr class=\"none\"><td colspan=\"" + span + "\">No tiers yet: press + on a player below to start your board" + (BB.hub ? ", or Load hub tiers" : "") + ".</td></tr>";
   items.forEach(function (x, i) {
+    var col = BB_TIER_COLORS[Math.min(Math.max(tier, 1), BB_TIER_COLORS.length) - 1];
     if (bbIsLine(x)) {
-      var nm = esc(names[tier++]), ren = "<button type=\"button\" data-ren=\"" + i + "\" aria-label=\"Rename " + nm + "\">✎</button>";
-      html += i === 0 ? "<li class=\"tier fixed\" data-i=\"0\"><b>" + nm + "</b><span></span><span></span>" + ren + "<span></span></li>" :
-        "<li class=\"tier\" draggable=\"true\" data-i=\"" + i + "\"><b>" + nm + "</b>" +
-        "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move the " + nm + " line up\">▲</button>" +
-        "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move the " + nm + " line down\"" + (i === last ? " disabled" : "") + ">▼</button>" + ren +
-        "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Delete the " + nm + " line\">✕</button></li>";
+      tier++;
+      col = BB_TIER_COLORS[Math.min(tier, BB_TIER_COLORS.length) - 1];
+      var nm = esc(names[tier - 1]);
+      html += "<tr class=\"tierhd" + (i === 0 ? " fixed" : "") + "\"" + (i === 0 || lock ? "" : " draggable=\"true\"") + " data-i=\"" + i + "\" style=\"--tc:" + col + "\"><td colspan=\"" + span + "\">" +
+        "<span class=\"tiertag" + (tier >= 5 ? " lt" : "") + "\">" + nm + "</span> <span class=\"dim\">" + counts[tier - 1] + "</span><span class=\"tbtns\">" +
+        (i === 0 ? "" : "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move the " + nm + " line up\"" + (lock ? " disabled" : "") + ">▲</button>" +
+          "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move the " + nm + " line down\"" + (lock || i === last ? " disabled" : "") + ">▼</button>") +
+        "<button type=\"button\" data-ren=\"" + i + "\" aria-label=\"Rename " + nm + "\">✎</button>" +
+        (i === 0 ? "" : "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Delete the " + nm + " line\">✕</button>") + "</span></td></tr>";
       return;
     }
     var p = BB.byId[x];
     rank++;
-    html += "<li class=\"pl" + (BB.sel === x ? " sel" : "") + "\" draggable=\"true\" data-i=\"" + i + "\" data-id=\"" + x + "\"><span class=\"rk\">" + rank + "</span>" +
-      "<span class=\"who\"><span class=\"name\">" + esc(p.name) + "</span><span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + " · ADP " + (p.adp == null ? "–" : f1(p.adp)) + "</span></span>" +
-      "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move up\"" + (i <= 1 ? " disabled" : "") + ">▲</button>" +
-      "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move down\"" + (i === last ? " disabled" : "") + ">▼</button>" +
-      "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Remove " + esc(p.name) + "\">✕</button></li>";
+    if (!bbShown(p)) return;
+    html += "<tr class=\"pl" + (BB.sel === x ? " sel" : "") + "\"" + (lock ? "" : " draggable=\"true\"") + " data-i=\"" + i + "\" data-id=\"" + x + "\" style=\"--tc:" + col + "\">" +
+      "<td class=\"hd\"><span class=\"handle\">∷</span></td><td class=\"rk\">" + rank + "</td>" + bbCells(p) +
+      "<td class=\"mv\"><button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move up\"" + (lock || i <= 1 ? " disabled" : "") + ">▲</button>" +
+      "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move down\"" + (lock || i === last ? " disabled" : "") + ">▼</button>" +
+      "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Remove " + esc(p.name) + "\">✕</button></td></tr>";
   });
-  $("bbList").innerHTML = html;
-  $("bbExport").disabled = !n;
+  var pool = bbPool();
+  html += "<tr class=\"sep poolhd\"><td colspan=\"" + span + "\">Not ranked · " + pool.length + (lock ? " shown" : "") + " · + adds a player to the bottom of your board" +
+    (lock && n ? " · a filter is on: clear it to reorder your tiers" : "") + "</td></tr>";
+  html += pool.map(function (p) {
+    return "<tr class=\"un\"><td class=\"hd\"><button type=\"button\" class=\"add\" data-add=\"" + p.ud_id + "\" aria-label=\"Add " + esc(p.name) + " to my board\">+</button></td><td class=\"rk\"></td>" + bbCells(p) + "<td class=\"mv\"></td></tr>";
+  }).join("");
+  $("board").className = "bbwrap";
+  $("board").innerHTML = html + "</table>";
 
-  // the selected player's action bar (the big buttons a phone needs)
+  // the selected player's bar, fixed to the bottom of the screen like the NBA board's
   var si = BB.sel == null ? -1 : items.indexOf(BB.sel), bar = $("bbAct");
+  document.body.classList.toggle("bbbar", si >= 0);
   if (si < 0) { BB.sel = null; bar.hidden = true; return; }
   var cur = bbTierAt(items, si), opts = "";
-  for (var t = 1; t <= names.length + 1; t++) opts += "<option value=\"" + t + "\"" + (t === cur ? " selected" : "") + ">" + (t > names.length ? "New tier" : esc(names[t - 1])) + "</option>";
+  for (var k = 1; k <= names.length + 1; k++) opts += "<option value=\"" + k + "\"" + (k === cur ? " selected" : "") + ">" + (k > names.length ? "New tier" : esc(names[k - 1])) + "</option>";
   bar.hidden = false;
   $("bbActName").textContent = BB.byId[BB.sel].name;
   $("bbActTier").innerHTML = opts;
-  $("bbActUp").disabled = si <= 1;
-  $("bbActDown").disabled = si === last;
+  $("bbActUp").disabled = lock || si <= 1;
+  $("bbActDown").disabled = lock || si === last;
   $("bbActTop").disabled = bbIsLine(items[si - 1]);
-  $("bbActLine").disabled = bbIsLine(items[si - 1]);
+  $("bbActLine").disabled = lock || bbIsLine(items[si - 1]);
 }
 
-function bbRecompute() { bbCompute(DATA.players, BB.repl); bbRenderPool(); bbRenderRanks(); }
-function bbTab(which) {
-  $("bbGrid").dataset.tab = which;
-  Array.prototype.forEach.call($("bbTabs").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.tab === which)); });
-}
+function bbRecompute() { bbCompute(DATA.players, BB.repl); bbRenderBoard(); }
 
 // ---------------------------------------------------------------- wiring
 function bbInit() {
@@ -389,8 +404,7 @@ function bbInit() {
   var wr = $("posSeg").querySelector("button[data-pos=\"WR\"]");
   wr.textContent = "WR/TE";
   $("posSeg").querySelector("button[data-pos=\"TE\"]").hidden = true;
-  $("bbTools").hidden = false; $("bbRanks").hidden = false; $("bbTabs").hidden = false; $("bbGrid").classList.add("on");
-  bbTab("pool");
+  $("bbTools").hidden = false;
   $("bbTeam").innerHTML = "<option value=\"\">All teams</option>" + DATA.teams.map(function (t) { return "<option value=\"" + esc(t.abbr) + "\">" + t.seed + " " + esc(t.team) + "</option>"; }).join("");
   BB_GROUPS.forEach(function (g, i) { $("bbRepl" + i).value = BB.repl[g]; });
   bbRenderOdds(); bbApplyOdds();
@@ -414,21 +428,38 @@ function bbInit() {
     bbRenderOdds(); bbApplyOdds();
   });
 
-  $("bbTabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) bbTab(b.dataset.tab); });
-  $("board").addEventListener("click", function (e) {
-    var th = e.target.closest("th[data-sort]"), add = e.target.closest("button[data-add]");
-    if (th) { BB.sort = th.dataset.sort; bbRenderPool(); }
-    if (add) bbSet(BB.items.concat([add.dataset.add]));
+  var board = $("board");
+  board.addEventListener("click", function (e) {
+    var th = e.target.closest("th[data-sort]"), b = e.target.closest("button"), row = e.target.closest("tr.pl");
+    if (th) { BB.sort = th.dataset.sort; bbRenderBoard(); }
+    else if (b) {
+      if (b.dataset.add != null) bbSet(BB.items.concat([b.dataset.add]));
+      else if (b.dataset.ren != null) {
+        var cur = bbTierNames(BB.items)[bbTierAt(BB.items, +b.dataset.ren) - 1], nm = prompt("Tier name (leave empty for the number)", BB.items[+b.dataset.ren].slice(1) || cur);
+        if (nm != null) bbSet(bbRename(BB.items, +b.dataset.ren, /^tier \d+$/i.test(nm.trim()) ? "" : nm));
+      }
+      else if (b.dataset.up != null) bbSet(bbMove(BB.items, +b.dataset.up, +b.dataset.up - 1));
+      else if (b.dataset.down != null) bbSet(bbMove(BB.items, +b.dataset.down, +b.dataset.down + 1));
+      else if (b.dataset.del != null) bbSet(BB.items.filter(function (_, k) { return k !== +b.dataset.del; }));
+    } else if (row) { BB.sel = BB.sel === row.dataset.id ? null : row.dataset.id; bbRenderBoard(); }   // a tap picks him for the bar
   });
+  board.addEventListener("dragstart", function (e) { var r = e.target.closest("tr[draggable]"); if (r) { BB.drag = +r.dataset.i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", r.dataset.i); } });
+  board.addEventListener("dragover", function (e) { if (BB.drag != null && e.target.closest("tr[data-i]")) e.preventDefault(); });
+  board.addEventListener("drop", function (e) {
+    var r = e.target.closest("tr[data-i]");
+    if (r && BB.drag != null) { e.preventDefault(); bbSet(bbMove(BB.items, BB.drag, Math.max(1, +r.dataset.i))); }   // onto the top line = the top of the board
+    BB.drag = null;
+  });
+  board.addEventListener("dragend", function () { BB.drag = null; });
   $("bbScope").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-scope]");
     if (!b) return;
     BB.scope = b.dataset.scope;
     Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    bbRenderPool();
+    bbRenderBoard();
   });
-  $("bbTeam").addEventListener("change", function () { BB.team = this.value; bbRenderPool(); });
-  $("bbSearch").addEventListener("input", function () { BB.q = this.value; bbRenderPool(); });
+  $("bbTeam").addEventListener("change", function () { BB.team = this.value; bbRenderBoard(); });
+  $("bbSearch").addEventListener("input", function () { BB.q = this.value; bbRenderBoard(); });
   BB_GROUPS.forEach(function (g, i) {
     $("bbRepl" + i).addEventListener("input", function () {
       var v = parseInt(this.value, 10);
@@ -443,28 +474,6 @@ function bbInit() {
     bbRecompute();
   });
 
-  var list = $("bbList");
-  list.addEventListener("click", function (e) {
-    var b = e.target.closest("button"), li = e.target.closest("li.pl");
-    if (b) {
-      if (b.dataset.ren != null) {
-        var cur = bbTierNames(BB.items)[bbTierAt(BB.items, +b.dataset.ren) - 1], nm = prompt("Tier name (leave empty for the number)", BB.items[+b.dataset.ren].slice(1) || cur);
-        if (nm != null) bbSet(bbRename(BB.items, +b.dataset.ren, /^tier \d+$/i.test(nm.trim()) ? "" : nm));
-      }
-      else if (b.dataset.up != null) bbSet(bbMove(BB.items, +b.dataset.up, +b.dataset.up - 1));
-      else if (b.dataset.down != null) bbSet(bbMove(BB.items, +b.dataset.down, +b.dataset.down + 1));
-      else if (b.dataset.del != null) bbSet(BB.items.filter(function (_, i) { return i !== +b.dataset.del; }));
-    } else if (li) { BB.sel = BB.sel === li.dataset.id ? null : li.dataset.id; bbRenderRanks(); }
-  });
-  list.addEventListener("dragstart", function (e) { var li = e.target.closest("li[draggable]"); if (li) { BB.drag = +li.dataset.i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", li.dataset.i); } });
-  list.addEventListener("dragover", function (e) { if (BB.drag != null && e.target.closest("li[data-i]")) e.preventDefault(); });
-  list.addEventListener("drop", function (e) {
-    var li = e.target.closest("li[data-i]");
-    if (li && BB.drag != null) { e.preventDefault(); bbSet(bbMove(BB.items, BB.drag, Math.max(1, +li.dataset.i))); }   // onto the top line = the top of the list
-    BB.drag = null;
-  });
-  list.addEventListener("dragend", function () { BB.drag = null; });
-
   var at = function () { return BB.items.indexOf(BB.sel); };
   $("bbActUp").addEventListener("click", function () { bbSet(bbMove(BB.items, at(), at() - 1)); });
   $("bbActDown").addEventListener("click", function () { bbSet(bbMove(BB.items, at(), at() + 1)); });
@@ -472,7 +481,7 @@ function bbInit() {
   $("bbActTier").addEventListener("change", function () { bbSet(bbToTier(BB.items, at(), +this.value)); });
   $("bbActLine").addEventListener("click", function () { bbSet(bbLineAbove(BB.items, at())); });
   $("bbActDel").addEventListener("click", function () { var i = at(); BB.sel = null; bbSet(BB.items.filter(function (_, k) { return k !== i; })); });
-  $("bbActDone").addEventListener("click", function () { BB.sel = null; bbRenderRanks(); });
+  $("bbActDone").addEventListener("click", function () { BB.sel = null; bbRenderBoard(); });
 
   $("bbExport").addEventListener("click", function () {
     var a = document.createElement("a"), n = bbIds(BB.items).length;
