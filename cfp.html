@@ -109,7 +109,7 @@
   #bbTabs { display: none; margin-bottom: 10px; }
   #bbTabs button { flex: 1; justify-content: center; }
   #bbTabCount { margin-left: 6px; opacity: .7; }
-  #bbList li.tier { grid-template-columns: minmax(0, 1fr) 26px 26px 26px; background: var(--bg); border-top: 2px solid var(--t2); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  #bbList li.tier { grid-template-columns: minmax(0, 1fr) 26px 26px 26px 26px; background: var(--bg); border-top: 2px solid var(--t2); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   #bbList li.tier.fixed { cursor: default; }
   #bbList li.sel { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--up); }
   #bbAct { border-top: 1px solid var(--line-strong); padding: 8px; display: flex; flex-direction: column; gap: 6px; background: var(--surface-2); border-radius: 0 0 10px 10px; }
@@ -136,7 +136,7 @@
     #bbRanks { position: static; max-height: none; }
     #bbList { overflow: visible; }
     #bbList li { grid-template-columns: 26px minmax(0, 1fr) 40px 40px 40px; padding: 6px 8px; }
-    #bbList li.tier { grid-template-columns: minmax(0, 1fr) 40px 40px 40px; }
+    #bbList li.tier { grid-template-columns: minmax(0, 1fr) 40px 40px 40px 40px; }
     #bbList button { height: 40px; line-height: 40px; font-size: 15px; }
     #bbAct { position: sticky; bottom: 0; }
     .bb .add { width: 36px; height: 36px; line-height: 34px; font-size: 20px; }
@@ -257,7 +257,7 @@
     <b>Teams</b>: chances to play each round are fitted to Kalshi's reach-the-quarterfinal, semifinal, final and champion markets on the real bracket. Can meet in R3 / final: who a team could face in the semifinal and the title game.
     <b>Per game</b> is actual Underdog PPG blended with our weekly projections, each weighted by its weeks. <b>R1</b> is his first-round game (0 for a bye team). <b>Total</b> = points per round x the chance his team plays it.
     <b>VORP</b> is Total over the replacement at his position: the player at the rank in the boxes above (QB 7; RB and WR-TE start at half the number the ADP top 40 holds). Change a box and VORP and Value recompute. <b>Value</b> = field rank minus VORP rank (green = we rank him earlier than the field).
-    <b>My ranks</b>: + adds a player to the bottom; drag or use the arrows to reorder; saved in this browser. Tiers are lines inside the list: tap a player for the big buttons (up, down, top of tier, move to a tier, put a tier line above him); drag a line or use its arrows to move it, ✕ on a line deletes it. Tiers only organise: the export is the flat order. Export writes the Underdog rankings upload with your list first and everyone else after it in ADP order; Import reads an exported file back.
+    <b>My ranks</b>: + adds a player to the bottom; drag or use the arrows to reorder; saved in this browser. Tiers are lines inside the list: tap a player for the big buttons (up, down, top of tier, move to a tier, put a tier line above him); drag a line or use its arrows to move it, ✎ renames it, ✕ deletes it. Tiers only organise: the export is the flat order. Export writes the Underdog rankings upload with your list first and everyone else after it in ADP order; Import reads an exported file back.
     The ADP column is Underdog's ADP, or in grey the field rank by Underdog's own projection for players with no ADP yet. Players out for the season and backup QBs are left off.
     These projections have no playoff track record: a model, not a measured edge.
   </p>

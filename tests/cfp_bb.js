@@ -14,29 +14,32 @@ const ok = (c, t) => { c ? passes++ : (fails++, console.log("FAIL " + t)); };
 const eq = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + " got " + JSON.stringify(a));
 
 // ---- tier logic
-eq(m.bbTidy([L, "a", L, L, "b", L]), ["a", L, "b", L], "tidy drops a top line and doubled lines, keeps a last one");
-eq(m.bbTierAt(["a", L, "b", "c", L, "d"], 3), 2, "tier of an item");
-eq(m.bbToTop(["a", L, "b", "c", "d"], 4), ["a", L, "d", "b", "c"], "top of tier");
-eq(m.bbToTier(["a", L, "b", "c", L, "d"], 5, 1), ["a", "d", L, "b", "c", L], "to the bottom of tier 1");
-eq(m.bbToTier(["a", "b"], 1, 2), ["a", L, "b"], "to a new tier");
+eq(m.bbTidy(["a", L, L + "B", "b", L]), [L, "a", L + "B", "b", L], "tidy starts with a line, merges doubled lines (a name wins), keeps a last one");
+eq(m.bbTidy([L + "A"]), [], "a list with no players is empty");
+eq(m.bbTierAt([L, "a", L, "b", "c", L, "d"], 4), 2, "tier of an item");
+eq(m.bbToTop([L, "a", L, "b", "c", "d"], 5), [L, "a", L, "d", "b", "c"], "top of tier");
+eq(m.bbToTier([L, "a", L + "B", "b", "c", L, "d"], 6, 1), [L, "a", "d", L + "B", "b", "c", L], "to the bottom of tier 1");
+eq(m.bbToTier([L, "a", "b"], 2, 2), [L, "a", L, "b"], "to a new tier");
+eq(m.bbTierNames([L + "Tier 1A", "a", L, "b"]), ["Tier 1A", "Tier 2"], "tier names: its own, else the number");
+eq(m.bbRename([L, "a"], 0, " My, top "), [L + "My  top", "a"], "rename keeps the name CSV-safe");
 eq(m.bbLineAbove(["a", "b", "c"], 2), ["a", "b", L, "c"], "line above");
 const P = [["a", "A1", 1], ["b", "B1", 2], ["c", "C1", 3], ["d", "D1", null]].map(([id, app, adp]) => ({ ud_id: id, app_id: app, first: id, last: id.toUpperCase(),
   name: id + " " + id.toUpperCase(), abbr: "X", adp, ud_points: 1, pos: "WR", grp: "WR/TE", team_name: "T", exp_total: 1, exp_r1: 1 }));
 m.bbCompute(P, { QB: 1, RB: 1, "WR/TE": 1 });
-const csv0 = m.bbExportCsv(P, ["c", L, "a"]);
+const csv0 = m.bbExportCsv(P, [L + "Tier 1A", "c", L, "a"]);
 eq(csv0.trim().split("\n").slice(1).map(l => l.split(",")).map(r => [r[0], r[6], r[11]]), [["C1", "1", "1"], ["A1", "2", "2"], ["B1", "", ""], ["D1", "", ""]],
   "export: flat order, rank in salary, tier in byeWeek, the rest by ADP");
-eq(m.bbParseImport(csv0, P).items, ["c", L, "a"], "import restores the list and its tier line");
-eq(m.bbParseImport("id\nB1\nA1\n", P).items, ["b", "a"], "an id-only file imports whole, untiered");
-eq(m.bbFromTiers({ tiers: [{ name: "1", members: ["c C", "zz"] }, { name: "2", members: ["a A (X)"] }] }, P), { items: ["c", L, "a"], missing: ["zz"] }, "hub tiers file to a list");
+eq(m.bbParseImport(csv0, P).items, [L + "Tier 1A", "c", L, "a"], "import restores the list, its tier lines and their names");
+eq(m.bbParseImport("id\nB1\nA1\n", P).items, [L, "b", "a"], "an id-only file imports whole, untiered");
+eq(m.bbFromTiers({ tiers: [{ name: "1", members: ["c C", "zz"] }, { name: "2", members: ["a A (X)"] }] }, P), { items: [L + "1", "c", L + "2", "a"], missing: ["zz"] }, "hub tiers file to a list");
 
 // ---- the page
-const HUB = { updated: "test", tiers: [{ name: "Tier 1", members: ["Malachi Toney", "Arch Manning"] }, { name: "Tier 2", members: ["DeSean Bishop", "Nobody Atall"] }] };
+const HUB = { updated: "test", tiers: [{ name: "Tier 1A", members: ["Malachi Toney", "Arch Manning"] }, { name: "Tier 1B", members: ["DeSean Bishop", "Nobody Atall"] }] };
 async function open(browser, opts, hub) {
   const ctx = await browser.newContext(Object.assign({ acceptDownloads: true }, opts));
   const pg = await ctx.newPage(), errs = [];
   pg.on("pageerror", e => errs.push(e.message));
-  pg.on("dialog", d => d.accept());
+  pg.on("dialog", d => d.type() === "prompt" ? d.accept("Studs") : d.accept());
   await ctx.route("**/*", r => {
     const u = new URL(r.request().url());
     if (u.hostname !== "site.test") return r.abort();
@@ -134,6 +137,14 @@ const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.j
   await pg.click("#bbHub");                                                    // confirm is accepted by the dialog handler
   eq(await shape(pg), "Toney Manning | Bishop", "hub tiers replace the list after a confirm");
   ok(/not found: Nobody Atall/.test(await pg.locator("#bbMsg").innerText()), "a hub name that is not on the slate is reported");
+  const labels = async () => (await pg.locator("#bbList li.tier b").allTextContents()).join();
+  eq(await labels(), "Tier 1A,Tier 1B", "hub tier names show on the lines");
+  await pg.click("#bbList li.tier.fixed button[data-ren]");
+  eq(await labels(), "Studs,Tier 1B", "rename a tier line");
+  await pg.click("#bbList li.pl >> nth=0 >> .who");
+  eq((await pg.locator("#bbActTier option").allTextContents()).join(), "Studs,Tier 1B,New tier", "names in the move-to-tier picker");
+  await pg.reload(); await pg.waitForSelector("#bbList li.pl");
+  eq(await labels(), "Studs,Tier 1B", "names survive a reload");
   await shot(pg, "cfp_tiers_desktop.png");
   ok(errs.length === 0, "desktop: no page errors " + JSON.stringify(errs));
   await ctx.close();
