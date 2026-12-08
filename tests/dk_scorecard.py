@@ -174,6 +174,12 @@ check("source blend: counts loaded nights only, flags the rest, 7-slate review",
       any("1 counted slate" in x for x in _bdl) and any("+0.50 (1); blend ahead on 1 of 1" in x for x in _bdl) and any("G1 +0.10 (1)" in x for x in _bdl)
       and any("2026-11-29_2 sources not loaded" in x for x in _bdl) and any("2026-11-30_3 no saved build (sources not loaded)" in x for x in _bdl)
       and any("review at 7 counted slates (now 1)" in x for x in _bdl), _bdl)
+_bd7 = {"slates": [{"slate": "2026-12-%02d_%d" % (i, i), "status": "graded", "all": {"n": 30, "mae_us": 8.0, "mae_blend": 7.5 if i % 4 else 8.5,
+                    "bias_us": 0.0, "bias_blend": 0.0}} for i in range(1, 9)]}
+_bdl7 = SC.blend_lines(_bd7, {x["slate"]: True for x in _bd7["slates"]})
+check("source blend: ADOPTED 2026-12-08 (Jon override of the freeze); monitoring on the last 7 counted slates",
+      "ADOPTED 2026-12-08, Jon override of the 12-07 freeze" in _bdl7[0] and "PROVISIONAL" not in _bdl7[0]
+      and any("monitoring, last 7 counted slates: blend ahead on 5 of 7" in x for x in _bdl7) and not any("DUE NOW" in x for x in _bdl7), _bdl7)
 _ov = SC.own_va_lines({"n": 2, "review_at": 10, "status": "settling (2 of 10)", "va_vs_v0": {"gain": 1.2, "se": 0.5, "better": 2, "n": 2},
                        "conc": {"V0": 50.0, "VA": 40.0}, "fallback_nights": [{"slate": "157999", "why": "no Gajewski file", "page": "V0"}]},
                       {"fitted_at": "2026-12-01T06:00:00Z", "slates": ["a", "b"], "c0": -34.1, "b": {"chalk_team": -0.85, "val_gj": 8.74}}, None)

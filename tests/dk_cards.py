@@ -57,6 +57,15 @@ check("ppm: ours ahead of the source that slate", p["marks"][0]["m"] == "+", p["
 b = C.blend_card(doc, loaded={"2026-11-29_157384": True}, today="2026-12-03")
 check("blend card: a counted slate's ours − blend gain", b["marks"][0]["g"] == 0.5 and b["marks"][0]["phase"] == "forward")
 check("blend card: an uncounted slate is left out", C.blend_card(doc, loaded={}, today="2026-12-03")["marks"] == [])
+check("blend card: ADOPTED, monitoring, the review's numbers", b["stage"] == "ADOPTED" and b["backtest"]["tag"] == "PROVEN"
+      and "Jon override of the 12-07 freeze" in b["decision"]["action"] and "+0.214 ± 0.098" in b["backtest"]["result"], b)
+_lk = {"blend": {"slates": [{"slate": "2026-12-07_1", "status": "graded", "lock": {"US": {"starters": 20, "missed": 1, "outs": 10, "played": 1},
+                  "GJ": {"starters": 25, "missed": 1, "outs": 40, "played": 2}, "RW": {"starters": 10, "missed": 1, "outs": 2, "played": 0}}}]}}
+_lt = C.lock_by_source(_lk)
+check("lock by source: per-source counts and rates, ★ the lowest rate per measure, a season row",
+      _lt["rows"][0] == ["2026-12-07_1", "1/20 (5%)", "1/25 (4%) ★", "1/10 (10%)", "1/10 (10%)", "2/40 (5%)", "0/2 (0%) ★"]
+      and _lt["rows"][-1][0] == "all 1" and _lt["stars"]["GJ"] == [1, 0] and _lt["stars"]["RW"] == [0, 1], _lt)
+
 
 rec = {"2026-12-03_1": [{"team": "A", "pts": "40", "actual_dk": "60", "fp_dk": "50", "spread": "-5", "ou": "150", "status": "", "min": "30", "min_proj": "30"},
                         {"team": "A", "pts": "35", "actual_dk": "40", "fp_dk": "45", "spread": "-5", "ou": "150", "status": "Out", "min": "5", "min_proj": "0"},
@@ -64,6 +73,8 @@ rec = {"2026-12-03_1": [{"team": "A", "pts": "40", "actual_dk": "60", "fp_dk": "
 tt = C.proj_team_totals(rec, today="2026-12-03")
 check("team totals: implied = ou/2 − spread/2 against the box-score sum", abs(tt["marks"][0]["v"] - (abs(77.5 - 75) + abs(72.5 - 70)) / 2) < 1e-9, tt["marks"])
 ls = C.proj_lock_status(rec, today="2026-12-03")
+_lc = C.proj_lock_status(rec, today="2026-12-03", doc=_lk)
+check("lock status: the by-source table and line", _lc["table"]["rows"][0][0] == "2026-12-07_1" and "By source" in _lc["sub"], _lc.get("sub"))
 check("lock status: an Out who played, a 27+ starter under 8 minutes", ls["marks"][0]["false_out"] == 1 and ls["marks"][0]["missed"] == 1
       and ls["marks"][0]["starters"] == 2, ls["marks"])
 

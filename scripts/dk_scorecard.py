@@ -548,7 +548,9 @@ def strengths_lines(t):
     if not sl:
         return []
     cnt = [x for x in sl if x["slate"] >= STR_COUNTED_FROM]
-    out = ["### Strengths recipe (shadow): %d graded slate%s, %d counted toward the blend's 7-slate review" % (len(sl), "" if len(sl) == 1 else "s", len(cnt)), "",
+    out = ["### Strengths recipe (shadow): %d graded slate%s, %d counted toward the blend's 7-slate review; DECIDED 2026-12-08: "
+           "none clears rule 5 against the live blend (MEAN_PPM DIRECTIONAL), the live blend stays, candidates retired" % (
+               len(sl), "" if len(sl) == 1 else "s", len(cnt)), "",
            "S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; "
            "S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live "
            "G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of "
@@ -595,7 +597,8 @@ def blend_lines(t, loaded=None):
             rows.append(x)
     gain = [x["all"]["mae_us"] - x["all"]["mae_blend"] for x in rows if x.get("all")]
     ahead = sum(1 for d in gain if d > 0)
-    out = ["### Source blend (projection arm, PROVISIONAL from 2026-11-28): %d counted slate%s" % (len(rows), "" if len(rows) == 1 else "s"), "",
+    out = ["### Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): %d counted slate%s" % (
+        len(rows), "" if len(rows) == 1 else "s"), "",
            "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: "
            "the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the "
            "players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.", ""]
@@ -610,8 +613,14 @@ def blend_lines(t, loaded=None):
         if cells:
             out.append("- by triangulation group (MAE ours − blend): " + "; ".join(cells))
     out += g5_lines(t, rows)
-    out.append("- review at %d counted slates (now %d)%s; reverted if the blend is behind on most" % (
-        BLEND_REVIEW, len(rows), " — DUE NOW" + (" (behind on most: REVERT)" if ahead * 2 < len(gain) else "") if len(rows) >= BLEND_REVIEW else ""))
+    if len(rows) >= BLEND_REVIEW:   # reviewed 2026-12-07 at 10 (cbdb1f8: PROVEN, 8 of 10), ADOPTED 2026-12-08: monitored on the last 7
+        last = gain[-BLEND_REVIEW:]
+        k = sum(1 for d in last if d > 0)
+        out.append("- ADOPTED (reviewed 2026-12-07 at 10 counted slates: blend ahead on 8 of 10, +0.214 ± 0.098, PROVEN); "
+                   "monitoring, last %d counted slates: blend ahead on %d of %d%s" % (
+                       len(last), k, len(last), " — REVIEW: behind on most" if k * 2 < len(last) else ""))
+    else:
+        out.append("- review at %d counted slates (now %d); reverted if the blend is behind on most" % (BLEND_REVIEW, len(rows)))
     if notes:
         out.append("- not counted: " + "; ".join(notes))
     return out + [""]

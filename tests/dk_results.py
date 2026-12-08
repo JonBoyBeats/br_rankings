@@ -59,8 +59,8 @@ allarms = doc["tracker"]["arms"] + doc["decisions"]
 for k in ("tiers", "f9_rerun"):
     check("dated review listed: " + k, any(a["id"] == k and a.get("review_date") == "2026-12-16" for a in allarms))
 cardd = {c["id"]: (c.get("decision") or {}).get("date") for s_ in doc["cards"]["sections"] for c in s_["tests"]}
-check("dated reviews on their cards: blend 12-05, field-pd 12-09, mixture 12-10",
-      (cardd.get("blend"), cardd.get("field-pd"), cardd.get("field-mixture")) == ("2026-12-05", "2026-12-09", "2026-12-10"), cardd)
+check("dated reviews on their cards: field-pd 12-09, mixture 12-10; the blend's decided (ADOPTED 2026-12-08), no date",
+      (cardd.get("blend"), cardd.get("field-pd"), cardd.get("field-mixture")) == (None, "2026-12-09", "2026-12-10"), cardd)
 for k in ("f6", "f8"):
     check("counted review listed: " + k, any(a["id"] == k and a.get("of") == 10 for a in allarms), [a["id"] for a in allarms])
 # item 6 (2026-12-04): bank / cut / fill / selection as cards; the tracker drops them until they are due

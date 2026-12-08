@@ -269,7 +269,34 @@ def proj_ppm(doc, today=None):
                         ["Source", "battle-royale-research dk_blend.tier_grades"]]}
 
 
-def proj_lock_status(recs, today=None):
+def lock_by_source(doc, last=None):
+    """Starters and outs at lock, side by side per source (the hub for Jon, 2026-12-08; tracking only): from the graded
+    source slates' lock aggregates (battle-royale-research dk_blend.lock_status; counts only). (i) projected 27+ minutes,
+    played under 8; (ii) Out or 0 minutes, played 10+. ★ = the lowest rate that night (ties share it; 2+ sources measured)."""
+    gs = [x for x in graded_blend(doc) if x.get("lock")]
+    gs = gs[-last:] if last else gs
+
+    def cells(L, a, b):
+        rates = {k: L[k][b] / L[k][a] for k, _ in SOURCES if k in L and L[k][a]}
+        best = min(rates.values()) if len(rates) >= 2 else None
+        return ["%d/%d (%.0f%%)%s" % (L[k][b], L[k][a], 100 * rates[k], " ★" if best is not None and rates[k] <= best + 1e-12 else "")
+                if k in rates else "–" for k, _ in SOURCES]
+    rows = [[x["slate"]] + cells(x["lock"], "starters", "missed") + cells(x["lock"], "outs", "played") for x in gs]
+    tot = {k: {f: sum(x["lock"].get(k, {}).get(f, 0) for x in gs) for f in ("starters", "missed", "outs", "played")} for k, _ in SOURCES}
+    if gs:
+        rows.append(["all %d" % len(gs)] + cells(tot, "starters", "missed") + cells(tot, "outs", "played"))
+    stars = {k: [0, 0] for k, _ in SOURCES}
+    for r in rows[:-1]:
+        for j, (k, _) in enumerate(SOURCES):
+            stars[k][0] += "★" in r[1 + j]
+            stars[k][1] += "★" in r[1 + len(SOURCES) + j]
+    cols = ["Night"] + ["%s: 27+ under 8" % lab for _, lab in SOURCES] + ["%s: Out/0 played 10+" % lab for _, lab in SOURCES]
+    return {"columns": cols, "rows": rows, "totals": tot, "stars": stars,
+            "note": ("missed / projected (rate); ★ lowest rate that night. Each source on the players it lists, ours on every "
+                     "lock player; games final in the box cache. %d graded source slates." % len(gs)) if gs else None}
+
+
+def proj_lock_status(recs, today=None, doc=None):
     rows = []
     for k, rs in sorted(recs.items()):
         outs = [r for r in rs if r.get("status") == "Out"]
@@ -285,12 +312,25 @@ def proj_lock_status(recs, today=None):
     sub = "Outs at lock that played: %d of %d; starters under 8 minutes: %d of %d (%s)." % (
         sum(r["false_out"] for r in cur), sum(r["outs"] for r in cur), sum(r["missed"] for r in cur), sum(r["starters"] for r in cur),
         "this era" if era_of(cur[-1]["date"]) == current_era(today) else "last 5 slates") if cur else None
-    return {"id": "proj-lock", "kind": "scoreboard", "title": "Starters and outs at lock",
-            "read": head, "era_line": comp, "sub": sub, "marks": rows,
+    tb = lock_by_source(doc)
+    if tb["note"]:
+        T, st = tb["totals"], tb["stars"]
+
+        def rate(k, a, b):
+            return ("%d/%d (%.1f%%)" % (T[k][b], T[k][a], 100 * T[k][b] / T[k][a])) if T[k][a] else "–"
+        sub = (sub + " " if sub else "") + "By source, %s: 27+ under 8 — %s; Out/0 played 10+ — %s." % (
+            tb["rows"][-1][0] + " source slates",
+            ", ".join("%s %s, best %d" % (lab, rate(k, "starters", "missed"), st[k][0]) for k, lab in SOURCES),
+            ", ".join("%s %s, best %d" % (lab, rate(k, "outs", "played"), st[k][1]) for k, lab in SOURCES))
+    return {"id": "proj-lock", "kind": "scoreboard", "title": "Starters and outs at lock, by source",
+            "read": head, "era_line": comp, "sub": sub, "marks": rows, "table": {k: tb[k] for k in ("columns", "rows", "note")} if tb["note"] else None,
             "mark_rule": "▲ the starters-missed rate below the season median (by 0.5 points), ▼ above.",
             "details": [["Starters", "our lock projection 27+ minutes, not Out; missed = under 8 actual minutes"],
                         ["Outs", "listed Out at lock; played = any actual minutes"],
-                        ["Source", "the night records (analysis/cbb/dk/<date>_<group>.csv)"]]}
+                        ["By source", "ours, Gajewski, RotoWire side by side (the hub for Jon, 2026-12-08; tracking only): 27+ projected "
+                                      "minutes who played under 8, and Out / 0 minutes who played 10+; counts per night, ★ the best rate"],
+                        ["Source", "the night records (analysis/cbb/dk/<date>_<group>.csv); by source: battle-royale-research "
+                                   "dk_blend.lock_status (aggregates in the mirror's dk_cbb_source_grades.json)"]]}
 
 
 def proj_team_totals(recs, today=None):
@@ -361,12 +401,18 @@ def blend_card(doc, loaded=None, today=None):
             continue
         g = a["mae_us"] - a["mae_blend"]
         rows.append({"date": slate_date(x["slate"]), "slate": x["slate"], "g": g, "m": mark(g), "phase": "forward", "v": g})
-    return {"id": "blend", "kind": "test", "stage": "FORWARD TEST", "title": "Source blend: the 7-slate review",
-            "since": "2026-11-28", "marks": rows, "backtest": None,
-            "decision": {"at": 7, "action": "Keep the blend if ahead on most counted slates; revert to ours if behind on most. "
-                                            "The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired."},
+    return {"id": "blend", "kind": "test", "stage": "ADOPTED", "title": "Source blend: median of ours / Gajewski / RotoWire",
+            "since": "2026-11-28", "marks": rows,
+            "backtest": {"n": 10, "tag": "PROVEN", "ref": "versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8)",
+                         "result": "7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 "
+                                   "(PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), "
+                                   "MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears "
+                                   "rule 5, the live blend stays and the candidates are retired."},
+            "decision": {"at": 7, "action": "Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the "
+                                            "blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator."},
             "mark_rule": "▲ ours − blend DK points MAE > 0 on the covered players (a counted slate: files loaded on the page).",
-            "details": [["Version", "proj-2026-11-28-blend, PROVISIONAL"], ["Counted", "slates whose saved build had the files loaded, from %s" % S.STR_COUNTED_FROM],
+            "details": [["Version", "proj-2026-11-28-blend, ADOPTED 2026-12-08 (proj-2026-12-08-blend-adopted; Jon override of the 12-07 freeze)"],
+                        ["Counted", "slates whose saved build had the files loaded, from %s" % S.STR_COUNTED_FROM],
                         ["Source", "battle-royale-research dk_blend.run (the mirror's dk_cbb_source_grades.json)"]]}
 
 
@@ -919,7 +965,7 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
     evals = E.read(E.EVAL) if evals is None else evals
     orows = own_rows()
     proj = {"id": "projections", "title": "Projections",
-            "scoreboards": [proj_minutes_tier(doc, today), proj_ppm(doc, today), proj_lock_status(recs, today), proj_team_totals(recs, today)],
+            "scoreboards": [proj_minutes_tier(doc, today), proj_ppm(doc, today), proj_lock_status(recs, today, doc), proj_team_totals(recs, today)],
             "tests": [f1f2_card(recs, today), blend_card(doc, today=today)]}
     own = {"id": "ownership", "title": "Ownership",
            "scoreboards": own_scoreboards(orows, (doc or {}).get("own_misses"), today),

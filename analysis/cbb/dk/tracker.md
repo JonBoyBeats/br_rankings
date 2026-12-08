@@ -16,12 +16,12 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Forward: gain +0.031 ± 0.030 over 6 nights (DIRECTIONAL).
   - Backtest: n 6: T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS. (battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md))
   - Forward: 6 of 7; decision: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
-- **Source blend: the 7-slate review** · FORWARD TEST · since 2026-11-28
+- **Source blend: median of ours / Gajewski / RotoWire** · ADOPTED · since 2026-11-28
   - DECISION DUE: 11 of 7 in, ahead 8.
   - Nights: ▲▲▲▲▲▼▲▲▲▼▼
   - Forward: gain +0.192 ± 0.091 over 11 nights (PROVEN).
-  - Backtest: none (forward test only)
-  - Forward: 11 of 7; decision: Keep the blend if ahead on most counted slates; revert to ours if behind on most. The strengths candidates (S1 / MEAN_PPM / MEDIAN_PPM) are decided here, then retired.
+  - Backtest: n 10: 7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired. (versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8))
+  - Forward: 11 of 7; decision: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
 ### Scoreboards
 
 - **Minutes by tier, per source**
@@ -32,11 +32,11 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - ▲ on 3 of 13 nights, 2 of the last 5.
   - Nights: ▼▼▲▼··▼▼·▼▲▲·
   - Era 3 0.234 ± 0.012 over 6 nights; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
-- **Starters and outs at lock**
+- **Starters and outs at lock, by source**
   - ▲ on 0 of 31 nights, 0 of the last 5.
   - Nights: ········▼··▼·▼▼▼···▼·▼······▼▼▼
   - Era 3 1.6% ± 0.8% over 6 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8)
-  - Outs at lock that played: 2 of 34; starters under 8 minutes: 3 of 197 (this era).
+  - Outs at lock that played: 2 of 34; starters under 8 minutes: 3 of 197 (this era). By source, all 13 source slates: 27+ under 8 — ours 8/396 (2.0%), best 9, Gajewski 18/433 (4.2%), best 7, RotoWire 13/358 (3.6%), best 6; Out/0 played 10+ — ours 5/227 (2.2%), best 9, Gajewski 24/668 (3.6%), best 5, RotoWire 11/64 (17.2%), best 5.
 - **Team totals vs Vegas**
   - ▲ on 12 of 31 nights, 2 of the last 5.
   - Nights: ▲▲▼▼▲▲▼▼▼▼▼▲·▼▼▼▲▼··▼▲▲▲·▲▼▼▼▲▲

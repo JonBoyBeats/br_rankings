@@ -101,7 +101,7 @@ Mixture valuation (shadow, prereg 4d48bb61), 4 source slates, latest 2026-12-02_
 - Weighted (ours 0.30 / GJ 0.50 / RW 0.20, prereg 2d133964) − live: pre-decision (4 of 10 source slates) quintile ρ +0.300 ± 0.274 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.552 ± 0.448 (3 up, 1 down); over-trust gap +13.03 ± 3.81 (4 up, 0 down); fill real net $ +47.2 ± 27.8 (3 up, 1 down); finish pct +0.114 ± 0.053 (4 up, 0 down).
 - Weighted − equal (read, not gated): quintile ρ +0.100 ± 0.100 (1 up, 0 down) [NOISE]; Q5 − Q1 realised ROI -0.006 ± 0.196 (3 up, 1 down); over-trust gap +3.05 ± 3.21 (3 up, 1 down); fill real net $ -80.4 ± 107.7 (3 up, 1 down); finish pct +0.045 ± 0.035 (3 up, 1 down).
 - RotoWire coverage of the kept pool's player slots (uncovered players use ours in RW worlds): mean 58%, lowest 27%, over 4 slates (2026-11-28_157555 83%, 2026-11-29_157384 27%, 2026-11-30_157386 35%, 2026-12-02_157583 86%).
-### Strengths recipe (shadow): 13 graded slates, 11 counted toward the blend's 7-slate review
+### Strengths recipe (shadow): 13 graded slates, 11 counted toward the blend's 7-slate review; DECIDED 2026-12-08: none clears rule 5 against the live blend (MEAN_PPM DIRECTIONAL), the live blend stays, candidates retired
 
 S1: minutes = mean of the sources (team-rescaled to 200), ppm = RotoWire's where he is listed else the sources' mean; S2: the same with the median; MEAN_PPM / MEDIAN_PPM: mean minutes (rescaled) x the sources' mean / median ppm; G5 = the live G5 rule, G1 = ours in S1 / S2. Paired on the same rows as the live blend and ours. Decision at the blend's 7-slate review: of blend / S1 / MEAN_PPM / MEDIAN_PPM (S2 = S1, dropped; amendment 2026-12-01 b), the one ahead on paired points MAE by rule 5.
 
@@ -149,7 +149,7 @@ Context, every graded source slate, RotoWire-covered rows (13 slates, 1005 playe
 | MEAN_PPM | 7.34 | 5.36 | 0.231 | +0.88 | +0.01 ± 0.04 (8 of 13) | +0.20 ± 0.12 (9 of 13) |
 | MEDIAN_PPM | 7.31 | 5.36 | 0.232 | +0.80 | +0.04 ± 0.06 (7 of 13) | +0.23 ± 0.12 (8 of 13) |
 
-### Source blend (projection arm, PROVISIONAL from 2026-11-28): 11 counted slates
+### Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 11 counted slates
 
 Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.
 
@@ -158,7 +158,7 @@ Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out
 - by triangulation group (MAE ours − blend): G1 -0.17 ± 0.10 (11); G2 +0.21 ± 0.13 (11); G3 -0.04 ± 0.10 (11); G4 +0.20 ± 0.24 (11); G5 +0.86 ± 0.89 (11); off board +0.30 ± 0.10 (11)
 - in/out splits (G5), counted: 128 players on 11 slates (81 played); MAE rule 5.25 vs ours (old keep-ours) 5.87; per slate ours − rule +0.87 ± 0.89 (11), rule ahead on 6 of 11
 - in/out splits (G5), context, every graded source slate: 158 players on 13 slates (96 played); MAE rule 5.87 vs ours (old keep-ours) 6.83; per slate ours − rule +1.14 ± 0.82 (13), rule ahead on 8 of 13
-- review at 7 counted slates (now 11) — DUE NOW; reverted if the blend is behind on most
+- ADOPTED (reviewed 2026-12-07 at 10 counted slates: blend ahead on 8 of 10, +0.214 ± 0.098, PROVEN); monitoring, last 7 counted slates: blend ahead on 4 of 7
 - not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded
 
 

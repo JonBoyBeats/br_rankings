@@ -87,8 +87,8 @@ COUNTED = [
 CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "bank": "bank-draw", "keep2000": "cut-keep",
                     "main_best": "fill-main-best", "flagship_review": "sel-flagship"}
 CARDED_ARMS = {"pool": "cut-pool", "fill": "fill-vs-random"}      # scorecard arms drawn as scoreboard cards (item 6, 2026-12-04)
-DATED = [("blend_review", "2026-12-05", "Source blend: the 7-slate review", "blend"),
-         ("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)", "field-pd"),
+# the blend's dated review (2026-12-05) is decided: ADOPTED 2026-12-08, Jon override of the 12-07 freeze (versions.csv)
+DATED = [("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)", "field-pd"),
          ("mixture", "2026-12-10", "Mixture valuation: equal vs weighted", "field-mixture"),
          ("tiers", "2026-12-16", "Tiers re-check (20 nights)", None),
          ("f9_rerun", "2026-12-16", "F9 rerun: salary-tier term in VA ownership (10 more nights a class)", None)]
