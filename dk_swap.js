@@ -202,8 +202,15 @@
   function elapsed(p) {             // game minutes gone at a play: two 20-minute halves, then 5-minute overtimes
     var per = (p.period && p.period.number) || 1, c = ((p.clock && p.clock.displayValue) || "0:00").split(":");
     var left = (+c[0] || 0) + (+(c[1] || 0) / 60);
+    if (NBA) { if (c.length === 1) left = (+c[0] || 0) / 60;     // NBA: the last minute's clock reads in seconds ("45.3"); four 12-minute quarters
+      return per <= 4 ? (per - 1) * 12 + (12 - left) : 48 + (per - 5) * 5 + (5 - left); }
     return per <= 2 ? (per - 1) * 20 + (20 - left) : 40 + (per - 3) * 5 + (5 - left);
   }
+  /* NBA (2026-12-08, NBA late swap A): ESPN's NBA play-by-play has no Steal or Block Shot plays. A steal is the second
+     participant on a turnover play, a block the second on a missed shot; Traveling (and the other dribble violations)
+     is a turnover. Checked against 7 box scores of 2026-12-06 (154 player-games): points, threes, assists and blocks
+     exact; rebounds 2, steals 1, turnovers 1 off. */
+  var NBA_TOV = /^(Traveling|Double Dribble|Discontinued Dribble|Palming)$/;
   /* {pts: {dk id: DraftKings points from the plays before untilMs}, left: the game's share of regulation left, done}.
      Points 1, a made three +0.5, rebound 1.25, assist 1.5, steal 2, block 2, turnover -0.5, a double-double +1.5 once
      reached (DraftKings' college scoring, as the study). espn2dk: {ESPN athlete id: DK id}. */
@@ -216,6 +223,15 @@
       var t = (p.type && p.type.text) || "";
       if (t === "End Game") done = true;
       var who = (p.participants || []).map(function (x) { return String((x.athlete || {}).id); });
+      if (NBA) {
+        if (!who.length) return;
+        if (p.scoringPlay) { add(who[0], "pts", p.scoreValue || 0); if (p.scoreValue === 3) add(who[0], "tpm", 1);
+          if (who.length > 1 && t.indexOf("Free Throw") < 0) add(who[1], "ast", 1); }
+        else if (t.indexOf("Rebound") >= 0) add(who[0], "reb", 1);
+        else if (t.indexOf("Turnover") >= 0 || NBA_TOV.test(t)) { add(who[0], "tov", 1); if (who.length > 1) add(who[1], "stl", 1); }
+        else if (p.shootingPlay && who.length > 1) add(who[1], "blk", 1);
+        return;
+      }
       if (p.scoringPlay && who.length) {
         add(who[0], "pts", p.scoreValue || 0);
         if (p.scoreValue === 3) add(who[0], "tpm", 1);
@@ -228,10 +244,12 @@
     var pts = {};
     Object.keys(st).forEach(function (a) {
       if (!(a in espn2dk)) return;
-      var x = st[a], dd = ["pts", "reb", "ast", "stl", "blk"].filter(function (k) { return x[k] >= 10; }).length >= 2;
-      pts[espn2dk[a]] = x.pts + 0.5 * x.tpm + 1.25 * x.reb + 1.5 * x.ast + 2 * x.stl + 2 * x.blk - 0.5 * x.tov + (dd ? 1.5 : 0);
+      var x = st[a], tens = ["pts", "reb", "ast", "stl", "blk"].filter(function (k) { return x[k] >= 10; }).length, dd = tens >= 2;
+      pts[espn2dk[a]] = x.pts + 0.5 * x.tpm + 1.25 * x.reb + 1.5 * x.ast + 2 * x.stl + 2 * x.blk - 0.5 * x.tov + (dd ? 1.5 : 0) +
+        (NBA && tens >= 3 ? 3 : 0);     // NBA: DraftKings' triple-double +3, on top of the double-double's +1.5
     });
-    var left = done ? 0 : last === null ? 1 : elapsed(last) < 40 ? Math.max(0, (40 - elapsed(last)) / 40) : 0.03;
+    var reg = NBA ? 48 : 40;
+    var left = done ? 0 : last === null ? 1 : elapsed(last) < reg ? Math.max(0, (reg - elapsed(last)) / reg) : 0.03;
     return { pts: pts, left: left, done: done };
   }
   /* ESPN's box score athletes for a game, from its summary: [{id, name, jersey, team}] (the name fallback's list). */
