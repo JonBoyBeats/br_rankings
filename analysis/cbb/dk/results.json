@@ -370,7 +370,7 @@
     "cash": 0.0,
     "exp_top1": 0.0208,
     "exp_top10": 0.1066,
-    "exp_cash": 0.0,
+    "exp_cash": 0.1153,
     "note": "CAPPED from 2026-12-07 (PAUSED from 2026-12-01 until then)"
    }
   ],
@@ -680,7 +680,7 @@
     "top1": 0.0,
     "top10": 0.0652,
     "cash": 0.2283,
-    "exp_cash": 0.2168,
+    "exp_cash": 0.2343,
     "check": "small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00)"
    }
   ],
@@ -1335,7 +1335,7 @@
    "cash": 0.2857,
    "exp_top1": 0.0118,
    "exp_top10": 0.1011,
-   "exp_cash": 0.2347,
+   "exp_cash": 0.2358,
    "vs_random": {
     "mean": -5.033,
     "se": 15.264,
@@ -1688,7 +1688,7 @@
     "cash": 0.2283,
     "exp_top1": 0.012,
     "exp_top10": 0.1018,
-    "exp_cash": 0.2168,
+    "exp_cash": 0.2343,
     "vs_random_dollars": -106.46
    }
   ]

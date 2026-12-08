@@ -281,6 +281,153 @@
     ]
    ],
    "source": "owner's DraftKings screenshot, relayed by the coordinator 2026-12-04 22:13Z (sums to $50)"
+  },
+  "198521340": {
+   "id": 198521340,
+   "date": "2026-12-07",
+   "draft_group": 157595,
+   "name": "CBB $750 Full Court Press [2 Entry Max]",
+   "entry_fee": 33,
+   "entries": 26,
+   "size": 26,
+   "max_per_user": 2,
+   "prizes": 750,
+   "payouts": [
+    [
+     1,
+     1,
+     225
+    ],
+    [
+     2,
+     2,
+     150
+    ],
+    [
+     3,
+     3,
+     125
+    ],
+    [
+     4,
+     4,
+     100
+    ],
+    [
+     5,
+     6,
+     75
+    ]
+   ],
+   "source": "DraftKings' public contest details page (detailspop, the page scripts/dk_cbb.py payouts() reads), fetched 2026-12-08 after the contest ended; the lobby files had no table because dk_cbb.py fetched tables only at 100+ entries before battle-royale-research bcf3a7b"
+  },
+  "198521344": {
+   "id": 198521344,
+   "date": "2026-12-07",
+   "draft_group": 157595,
+   "name": "CBB $200 Big Five",
+   "entry_fee": 5,
+   "entries": 47,
+   "size": 47,
+   "max_per_user": 3,
+   "prizes": 200,
+   "payouts": [
+    [
+     1,
+     1,
+     43
+    ],
+    [
+     2,
+     2,
+     33
+    ],
+    [
+     3,
+     3,
+     28
+    ],
+    [
+     4,
+     4,
+     23
+    ],
+    [
+     5,
+     5,
+     20
+    ],
+    [
+     6,
+     6,
+     17
+    ],
+    [
+     7,
+     7,
+     14
+    ],
+    [
+     8,
+     8,
+     12
+    ],
+    [
+     9,
+     9,
+     10
+    ]
+   ],
+   "source": "DraftKings' public contest details page (detailspop, the page scripts/dk_cbb.py payouts() reads), fetched 2026-12-08 after the contest ended; the lobby files had no table because dk_cbb.py fetched tables only at 100+ entries before battle-royale-research bcf3a7b"
+  },
+  "198622418": {
+   "id": 198622418,
+   "date": "2026-12-07",
+   "draft_group": 157595,
+   "name": "CBB $75 And-One",
+   "entry_fee": 1,
+   "entries": 89,
+   "size": 89,
+   "max_per_user": 3,
+   "prizes": 75,
+   "payouts": [
+    [
+     1,
+     1,
+     7.5
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     5,
+     7,
+     4
+    ],
+    [
+     8,
+     10,
+     3
+    ],
+    [
+     11,
+     15,
+     2.5
+    ],
+    [
+     16,
+     24,
+     2
+    ]
+   ],
+   "source": "DraftKings' public contest details page (detailspop, the page scripts/dk_cbb.py payouts() reads), fetched 2026-12-08 after the contest ended; the lobby files had no table because dk_cbb.py fetched tables only at 100+ entries before battle-royale-research bcf3a7b"
   }
  }
 }
