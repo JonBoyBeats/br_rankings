@@ -769,3 +769,27 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-06,157593,own team,UNC,UNC,35.18,"summed 38% projected, 73% real",teammate out,
 2026-12-06,157593,own team,VAND,VAND,28.05,"summed 59% projected, 87% real",Q status,
 2026-12-06,157593,own team,CAL,CAL,-25.57,"summed 62% projected, 36% real",Q status,
+2026-12-07,157595,minutes,Xzayvier Brown,OU,-33.2,"33 projected, 0 played",late news / scratch; blowout,
+2026-12-07,157595,minutes,Tre Blassingame,W&M,-19.2,"23 projected, 4 played",blowout,
+2026-12-07,157595,minutes,Roman Siulepa,MISS,-17.0,"17 projected, 0 played",late news / scratch; blowout,
+2026-12-07,157595,minutes,Tyler Hendricks,OU,16.0,"0 projected, 16 played",teammate out; minutes role change; blowout; Q status,
+2026-12-07,157595,minutes,Kendyl Sanders,MSST,15.4,"5 projected, 20 played",blowout,
+2026-12-07,157595,shape,AAMU,AAMU,-19.2,top-2 share ours 32% vs real 51%,late news / scratch; blowout,
+2026-12-07,157595,shape,W&M,W&M,-15.99,top-2 share ours 26% vs real 42%,blowout,
+2026-12-07,157595,shape,MISS,MISS,-5.47,top-2 share ours 34% vs real 40%,late news / scratch; blowout,
+2026-12-07,157595,Vegas,IU,IU,31.05,"implied 69.5, ours 138, real 169",blowout,
+2026-12-07,157595,Vegas,AAMU,AAMU,-28.15,"implied 60.0, ours 125, real 97",late news / scratch; blowout,
+2026-12-07,157595,Vegas,ALST,ALST,-21.0,"implied 58.0, ours 118, real 98",blowout,
+2026-12-07,157595,salary,Santiago Trouet,MISS,-15.05,"projection +10.5 off the salary line; 24.8 projected, 9.8 real; $5200; vs last 5 minutes -0.8, EvanMiya +0.0, rate +4.3",teammate out; blowout; salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-07,157595,salary,Sami Pissis,AAMU,-18.95,"projection -10.3 off the salary line; 19.7 projected, 0.8 real; $8500; vs last 5 minutes -6.0, EvanMiya +0.0, rate -4.1",teammate out; blowout,minutes (below)
+2026-12-07,157595,salary,James Graham III,AAMU,-1.45,"projection -10.2 off the salary line; 20.7 projected, 19.2 real; $8700; vs last 5 minutes -6.4, EvanMiya +0.0, rate -6.4",teammate out; minutes role change; blowout,rate (below)
+2026-12-07,157595,salary,Pop Isaacs,OU,0.4,"projection +9.7 off the salary line; 23.1 projected, 23.5 real; $5000; vs last 5 minutes +0.2, EvanMiya +0.0, rate +3.7",teammate out; blowout; salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-07,157595,salary,Mike James,ALST,-5.0,"projection -9.3 off the salary line; 15.5 projected, 10.5 real; $7400; vs last 5 minutes -1.5, EvanMiya +0.0, rate -5.1",blowout,rate (below)
+2026-12-07,157595,ownership,B.J. Edwards,OU,29.72,"28% projected, 58% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; blowout; chalk concentration,
+2026-12-07,157595,ownership,Derrion Reid,OU,21.74,"46% projected, 68% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; blowout; stale DK avg; salary-value spot; chalk concentration,
+2026-12-07,157595,ownership,Trevin Jirak,IOWA,-20.77,"34% projected, 13% real (CBB $4K Pull Up Jumper [$1K to 1st])",blowout; Q status,
+2026-12-07,157595,ownership,Xzayvier Brown,OU,-20.6,"27% projected, 6% real (CBB $4K Pull Up Jumper [$1K to 1st])",late news / scratch; blowout,
+2026-12-07,157595,ownership,James Graham III,AAMU,-18.26,"31% projected, 12% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; minutes role change; blowout,
+2026-12-07,157595,own team,OU,OU,55.65,"summed 148% projected, 204% real",late news / scratch; blowout; Q status,
+2026-12-07,157595,own team,AAMU,AAMU,-45.89,"summed 86% projected, 41% real",late news / scratch; blowout,
+2026-12-07,157595,own team,MISS,MISS,29.35,"summed 203% projected, 232% real",late news / scratch; blowout,

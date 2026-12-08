@@ -9148,3 +9148,164 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-06,157593,variant of #58,no rules,198538509,CBB $50 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.13043478260869565,0.21739130434782608,,,,,results-2026-12-04-cards-item6
 2026-12-06,157593,variant of #66,no rules,198538509,CBB $50 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.5238095238095238,0.8571428571428571,,,,,results-2026-12-04-cards-item6
 2026-12-06,157593,variant of #67,no rules,198538509,CBB $50 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.4444444444444444,0.6296296296296297,,,,,results-2026-12-04-cards-item6
+2026-12-07,157595,AP2 base,excludes,198521342,CBB $4K Pull Up Jumper [$1K to 1st],8500,105,1654,8,0.1946,0.8889,0.106,0.15811764705882353,0.0,0.0,20.6,11.9,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198521342,CBB $4K Pull Up Jumper [$1K to 1st],1000,75,275,1,0.275,0.1111,0.11,0.167,0.0,0.0,44.6,42.2,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198521342,CBB $4K Pull Up Jumper [$1K to 1st],500,41,134,0,0.268,0.0,0.12,0.174,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.25,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],9,0,9,0,1.0,0.0,0.2222222222222222,0.2222222222222222,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],7,0,7,0,1.0,0.0,0.0,0.14285714285714285,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.4,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],10,0,10,0,1.0,0.0,0.0,0.1,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198521342,CBB $4K Pull Up Jumper [$1K to 1st],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198521345,CBB $1K And-One,8500,105,1654,16,0.1946,0.8,0.07670588235294118,0.2208235294117647,0.0,0.1875,13.2,38.7,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198521345,CBB $1K And-One,1000,75,275,2,0.275,0.1,0.078,0.231,0.0,0.0,43.0,29.1,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198521345,CBB $1K And-One,500,41,134,0,0.268,0.0,0.07,0.232,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198521345,CBB $1K And-One,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198521345,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198521345,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198521345,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198521345,CBB $1K And-One,5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198521345,CBB $1K And-One,3,0,3,0,1.0,0.0,0.0,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198521345,CBB $1K And-One,9,0,9,0,1.0,0.0,0.2222222222222222,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198521345,CBB $1K And-One,7,0,7,1,1.0,0.05,0.0,0.42857142857142855,0.0,1.0,50.0,78.3,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198521345,CBB $1K And-One,3,0,3,0,1.0,0.0,0.0,0.3333333333333333,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198521345,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198521345,CBB $1K And-One,5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198521345,CBB $1K And-One,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198521345,CBB $1K And-One,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198521345,CBB $1K And-One,6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198521345,CBB $1K And-One,10,0,10,1,1.0,0.05,0.0,0.2,0.0,1.0,50.0,89.8,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198521345,CBB $1K And-One,5,0,5,0,1.0,0.0,0.0,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198521345,CBB $1K And-One,5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198521345,CBB $1K And-One,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198521345,CBB $1K And-One,1,0,1,0,1.0,0.0,0.0,1.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198521345,CBB $1K And-One,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198521346,CBB $200 Quarter Jukebox,8500,105,1654,16,0.1946,0.8,0.07564705882352941,0.2208235294117647,0.0,0.1875,14.3,39.8,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198521346,CBB $200 Quarter Jukebox,1000,75,275,2,0.275,0.1,0.078,0.231,0.0,0.0,41.7,29.3,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198521346,CBB $200 Quarter Jukebox,500,41,134,0,0.268,0.0,0.068,0.232,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198521346,CBB $200 Quarter Jukebox,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198521346,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198521346,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198521346,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198521346,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198521346,CBB $200 Quarter Jukebox,3,0,3,0,1.0,0.0,0.0,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198521346,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.2222222222222222,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198521346,CBB $200 Quarter Jukebox,7,0,7,1,1.0,0.05,0.0,0.42857142857142855,0.0,1.0,50.0,78.3,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198521346,CBB $200 Quarter Jukebox,3,0,3,0,1.0,0.0,0.0,0.3333333333333333,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198521346,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198521346,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198521346,CBB $200 Quarter Jukebox,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198521346,CBB $200 Quarter Jukebox,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198521346,CBB $200 Quarter Jukebox,6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198521346,CBB $200 Quarter Jukebox,10,0,10,1,1.0,0.05,0.0,0.2,0.0,1.0,50.0,90.0,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198521346,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.0,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198521346,CBB $200 Quarter Jukebox,5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198521346,CBB $200 Quarter Jukebox,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198521346,CBB $200 Quarter Jukebox,1,0,1,0,1.0,0.0,0.0,1.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198521346,CBB $200 Quarter Jukebox,4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198521348,CBB $500 High Five [Single Entry],8500,105,1654,1,0.1946,1.0,0.10058823529411764,0.23929411764705882,0.0,0.0,44.5,38.9,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198521348,CBB $500 High Five [Single Entry],1000,75,275,0,0.275,0.0,0.105,0.242,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198521348,CBB $500 High Five [Single Entry],500,41,134,0,0.268,0.0,0.11,0.254,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198521348,CBB $500 High Five [Single Entry],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198521348,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198521348,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.25,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198521348,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198521348,CBB $500 High Five [Single Entry],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198521348,CBB $500 High Five [Single Entry],3,0,3,0,1.0,0.0,0.0,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198521348,CBB $500 High Five [Single Entry],9,0,9,0,1.0,0.0,0.2222222222222222,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198521348,CBB $500 High Five [Single Entry],7,0,7,0,1.0,0.0,0.0,0.42857142857142855,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198521348,CBB $500 High Five [Single Entry],3,0,3,0,1.0,0.0,0.0,0.3333333333333333,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198521348,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198521348,CBB $500 High Five [Single Entry],5,0,5,0,1.0,0.0,0.4,0.6,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198521348,CBB $500 High Five [Single Entry],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198521348,CBB $500 High Five [Single Entry],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198521348,CBB $500 High Five [Single Entry],6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198521348,CBB $500 High Five [Single Entry],10,0,10,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198521348,CBB $500 High Five [Single Entry],5,0,5,0,1.0,0.0,0.0,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198521348,CBB $500 High Five [Single Entry],5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198521348,CBB $500 High Five [Single Entry],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198521348,CBB $500 High Five [Single Entry],1,0,1,0,1.0,0.0,0.0,1.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198521348,CBB $500 High Five [Single Entry],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198579697,CBB $50 Dime Time [Just $0.10!],8500,105,1654,14,0.1946,0.8235,0.11858823529411765,0.22952941176470587,0.07142857142857142,0.2857142857142857,33.9,73.2,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198579697,CBB $50 Dime Time [Just $0.10!],1000,75,275,2,0.275,0.1176,0.126,0.235,0.0,0.0,38.5,30.7,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198579697,CBB $50 Dime Time [Just $0.10!],500,41,134,0,0.268,0.0,0.136,0.24,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198579697,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198579697,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198579697,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.25,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198579697,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198579697,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198579697,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198579697,CBB $50 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.2222222222222222,0.6666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198579697,CBB $50 Dime Time [Just $0.10!],7,0,7,0,1.0,0.0,0.14285714285714285,0.42857142857142855,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198579697,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.3333333333333333,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198579697,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198579697,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.4,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198579697,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198579697,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198579697,CBB $50 Dime Time [Just $0.10!],6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198579697,CBB $50 Dime Time [Just $0.10!],10,0,10,1,1.0,0.0588,0.1,0.2,1.0,1.0,94.9,89.8,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198579697,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198579697,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198579697,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198579697,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,1.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198579697,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,8500,105,1654,1,0.1946,1.0,0.03964705882352941,0.004705882352941176,0.0,0.0,48.0,49.7,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1000,75,275,0,0.275,0.0,0.042,0.002,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,500,41,134,0,0.268,0.0,0.038,0.004,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,9,0,9,0,1.0,0.0,0.1111111111111111,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,7,0,7,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,5,0,5,0,1.0,0.0,0.2,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,6,0,6,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,10,0,10,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 base,excludes,198611196,CBB $50 Dime Time [Just $0.10!],8500,105,1654,14,0.1946,0.8235,0.059294117647058824,0.11658823529411765,0.07142857142857142,0.07142857142857142,61.5,33.4,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 bust,excludes,198611196,CBB $50 Dime Time [Just $0.10!],1000,75,275,2,0.275,0.1176,0.062,0.125,0.0,0.0,45.3,37.6,fix-2026-12-07-small-by-size
+2026-12-07,157595,AP2 shock,excludes,198611196,CBB $50 Dime Time [Just $0.10!],500,41,134,0,0.268,0.0,0.056,0.132,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #1,no rules,198611196,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #108,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #111,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #122,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #13,no rules,198611196,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #175,no rules,198611196,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #19,no rules,198611196,CBB $50 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.2222222222222222,0.2222222222222222,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #199,no rules,198611196,CBB $50 Dime Time [Just $0.10!],7,0,7,0,1.0,0.0,0.0,0.14285714285714285,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #2,no rules,198611196,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #22,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #25,no rules,198611196,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.2,0.4,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #26,no rules,198611196,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #32,no rules,198611196,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #36,no rules,198611196,CBB $50 Dime Time [Just $0.10!],6,0,6,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #411,no rules,198611196,CBB $50 Dime Time [Just $0.10!],10,0,10,1,1.0,0.0588,0.0,0.1,0.0,1.0,50.0,94.4,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #5,no rules,198611196,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #6,no rules,198611196,CBB $50 Dime Time [Just $0.10!],5,0,5,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #62,no rules,198611196,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #7,no rules,198611196,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-07,157595,variant of #76,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
