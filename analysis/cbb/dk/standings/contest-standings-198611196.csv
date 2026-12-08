@@ -1,0 +1,595 @@
+﻿Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS
+1,5370996132,Johnny_Great (14/17),0,256.75,F Brian Carter Jr. F Derrion Reid F Kevin Paul G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Santiago Trouet,F,60.77%,9.75
+2,5370996121,Johnny_Great (3/17),0,256.25,F Derrion Reid F Kimani Hamilton F Kai Rogers G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Derrion Reid,F,55.22%,19.5
+3,5370996126,Johnny_Great (8/17),0,253,F Derrion Reid F Kimani Hamilton F Josh Baldwin G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Adam Clark,G,54.55%,35
+4,5370996122,Johnny_Great (4/17),0,247.75,F Derrion Reid F Kimani Hamilton F Thomas Bassong G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,King Grace,G,36.03%,7.25
+5,5370996124,Johnny_Great (6/17),0,247.5,F Derrion Reid F Trevin Jirak F Kai Rogers G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,B.J. Edwards,UTIL,34.34%,17.5
+6,5370996127,Johnny_Great (9/17),0,244.25,F Derrion Reid F Trevin Jirak F Josh Baldwin G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Pop Isaacs,UTIL,31.99%,23.5
+7,5370977579,Johnny_Great (1/17),0,241.25,F Derrion Reid F Santiago Trouet F Kai Rogers G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Ben Henshall,G,30.30%,39
+8,5370996125,Johnny_Great (7/17),0,239,F Derrion Reid F Trevin Jirak F Thomas Bassong G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Tate Sage,G,25.59%,17.5
+9,5370996123,Johnny_Great (5/17),0,238,F Derrion Reid F Santiago Trouet F Josh Baldwin G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Trevin Jirak,F,25.25%,16
+10,5370996120,Johnny_Great (2/17),0,232.75,F Derrion Reid F Santiago Trouet F Thomas Bassong G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Cooper Koch,F,24.75%,14.25
+11,5370996135,Johnny_Great (17/17),0,228.75,F Derrion Reid F Santiago Trouet F Khani Rooths G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Pop Isaacs,G,21.89%,23.5
+12,5370996128,Johnny_Great (10/17),0,225.25,F Tristan Reed F Derrion Reid F ND Okafor G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Aiden Sherrell,F,21.38%,24.75
+13,5370728685,moleweed (1/17),0,224.5,F Brian Carter Jr. F Santiago Trouet F Josh Baldwin G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Adam Clark,UTIL,21.04%,35
+14,5370728700,moleweed (16/17),0,224.25,F Aiden Sherrell F Brian Carter Jr. F Santiago Trouet G Josh Hubbard G Corey Stephenson G Ethan Connery UTIL Ben Henshall UTIL Pop Isaacs,,Corey Stephenson,G,20.37%,41.5
+15,5370728692,moleweed (8/17),0,218.75,F Brian Carter Jr. F Tristan Reed F Josh Baldwin G Corey Stephenson G Ben Henshall G Ethan Connery UTIL Adam Clark UTIL B.J. Edwards,,Tristan Reed,F,19.70%,15.75
+15,5370728696,moleweed (12/17),0,218.75,F Tristan Reed F Derrion Reid F Josh Baldwin G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Isaia Howard,G,19.53%,22
+17,5370360041,JonBoyJackson (17/17),0,217.75,F Cooper Koch F Derrion Reid F Kimani Hamilton G Josh Hubbard G Ben Henshall G Patton Pinkins UTIL Adam Clark UTIL Pop Isaacs,,B.J. Edwards,G,17.85%,17.5
+18,5370996133,Johnny_Great (15/17),0,217.25,F Derrion Reid F Santiago Trouet F Kai Rogers G Adam Clark G Josh Hubbard G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Josh Hubbard,G,16.84%,42.75
+19,5370996131,Johnny_Great (13/17),0,217,F Tristan Reed F Derrion Reid F Roman Siulepa G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Kimani Hamilton,F,14.65%,24.75
+20,5370728690,moleweed (6/17),0,215,F Brian Carter Jr. F Stephaun Walker F Josh Baldwin G Adam Clark G Josh Hubbard G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Stephaun Walker,F,13.80%,-1
+21,5370728694,moleweed (10/17),0,212.25,F Brian Carter Jr. F Stephaun Walker F Josh Baldwin G Corey Stephenson G Ben Henshall G Isaia Howard UTIL Adam Clark UTIL B.J. Edwards,,Thomas Bassong,F,11.11%,21.75
+22,5370728688,moleweed (4/17),0,211,F Brian Carter Jr. F Tristan Reed F Josh Baldwin G Adam Clark G Ben Henshall G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,Ben Henshall,UTIL,9.76%,39
+23,5370996130,Johnny_Great (12/17),0,210.5,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Corey Stephenson,UTIL,9.43%,41.5
+24,5370996129,Johnny_Great (11/17),0,210,F Derrion Reid F Santiago Trouet F Stephaun Walker G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,King Grace,UTIL,9.26%,7.25
+25,5370489057,Greg_Sileo777,0,209.75,F James Graham III F Joseph Scott F Sam Alexis G Corey Stephenson G Ben Henshall G Isaia Howard UTIL Josh Hubbard UTIL Derrion Reid,,Derrion Reid,UTIL,9.26%,19.5
+25,5370728691,moleweed (7/17),0,209.75,F Aiden Sherrell F Brian Carter Jr. F Josh Baldwin G Adam Clark G Ben Henshall G Ethan Connery UTIL B.J. Edwards UTIL Pop Isaacs,,Brian Carter Jr.,F,8.42%,31.25
+27,5370943564,packerbackerdale (1/2),0,209.25,F Aiden Sherrell F Santiago Trouet F Sam Alexis G Adam Clark G Josh Hubbard G Paul McMillan IV UTIL Ben Henshall UTIL Thomas Bassong,,Kai Rogers,UTIL,7.58%,30.25
+27,5370953324,packerbackerdale (2/2),0,209.25,F Aiden Sherrell F Santiago Trouet F Sam Alexis G Adam Clark G Josh Hubbard G Paul McMillan IV UTIL Ben Henshall UTIL Thomas Bassong,,James Graham III,F,6.90%,19.25
+29,5370996134,Johnny_Great (16/17),0,208.75,F Derrion Reid F Santiago Trouet F Thomas Bassong G Adam Clark G Josh Hubbard G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Kai Rogers,F,6.57%,30.25
+30,5370431486,realdeal20,0,207.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G B.J. Edwards UTIL Ben Henshall UTIL Patton Pinkins,,Ilias Kamardine,G,6.57%,14.5
+31,5370357051,atfrost (1/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Nate Johnson,G,6.06%,6.5
+31,5370357052,atfrost (2/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Samet Yigitoglu,F,5.72%,18.25
+31,5370357053,atfrost (3/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Paul McMillan IV,G,5.39%,16
+31,5370357054,atfrost (4/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Ty'Reek Coleman,G,5.22%,4.5
+31,5370357055,atfrost (5/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Josh Baldwin,UTIL,5.05%,27
+31,5370357056,atfrost (6/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Xzayvier Brown,G,4.55%,0
+31,5370357057,atfrost (7/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Josh Baldwin,F,4.38%,27
+31,5370357058,atfrost (8/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Ilias Kamardine,UTIL,4.04%,14.5
+31,5370357059,atfrost (9/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Xzayvier Brown,UTIL,3.87%,0
+31,5370357060,atfrost (10/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Roman Siulepa,F,3.87%,0
+31,5370357061,atfrost (11/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Tate Sage,UTIL,3.87%,17.5
+31,5370357062,atfrost (12/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Josh Hubbard,UTIL,3.70%,42.75
+31,5370357063,atfrost (13/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Kevin Paul,F,3.20%,24.25
+31,5370357064,atfrost (14/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Aiden Sherrell,UTIL,3.20%,24.75
+31,5370357065,atfrost (15/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,James Graham III,G,3.03%,19.25
+31,5370357066,atfrost (16/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,RJ Johnson,G,3.03%,23
+31,5370357067,atfrost (17/17),0,206.25,F Cooper Koch F Derrion Reid F Trevin Jirak G Adam Clark G Corey Stephenson G Ben Henshall UTIL Tate Sage UTIL Pop Isaacs,,Diovion Famakinde,G,2.86%,0
+48,5370728686,moleweed (2/17),0,205.5,F Brian Carter Jr. F Santiago Trouet F Josh Baldwin G Corey Stephenson G Ben Henshall G Ty'Reek Coleman UTIL Adam Clark UTIL B.J. Edwards,,Markus Burton,G,2.86%,13.5
+48,5370978866,chahn34 (1/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Santiago Trouet,UTIL,2.69%,9.75
+48,5370978867,chahn34 (2/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Paul McMillan IV,UTIL,2.53%,16
+48,5370978868,chahn34 (3/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Mike James,UTIL,2.53%,10.5
+48,5370978869,chahn34 (4/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Terrence Hampton,F,2.53%,9
+48,5370978870,chahn34 (5/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Isaia Howard,UTIL,2.53%,22
+48,5370978871,chahn34 (6/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Stas Sivka,F,2.53%,10.25
+48,5370978872,chahn34 (7/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Bryce Lindsay,G,2.19%,25.75
+48,5370978873,chahn34 (8/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Thomas Bassong,UTIL,2.19%,21.75
+48,5370978874,chahn34 (9/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Sami Pissis,UTIL,2.19%,0.75
+48,5370978875,chahn34 (10/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Darren Harris,G,2.02%,30
+48,5370978876,chahn34 (11/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Cooper Koch,UTIL,1.85%,14.25
+48,5370978877,chahn34 (12/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,James Graham III,UTIL,1.85%,19.25
+48,5370978878,chahn34 (13/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Tristan Reed,UTIL,1.85%,15.75
+48,5370978879,chahn34 (14/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Ty'Reek Coleman,UTIL,1.85%,4.5
+48,5370978880,chahn34 (15/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Devin Brown,F,1.68%,11.75
+48,5370978881,chahn34 (16/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Tajuan Simpkins,G,1.68%,17.5
+48,5370978882,chahn34 (17/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Markus Burton,UTIL,1.52%,13.5
+48,5370988001,ian.mccarthy11 (1/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Patton Pinkins,G,1.52%,19
+48,5370988002,ian.mccarthy11 (2/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Sam Alexis,F,1.52%,20.25
+48,5370988003,ian.mccarthy11 (3/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Brian Carter Jr.,UTIL,1.35%,31.25
+48,5370988004,ian.mccarthy11 (4/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,RJ Johnson,UTIL,1.35%,23
+48,5370988005,ian.mccarthy11 (5/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Bryce Lindsay,UTIL,1.35%,25.75
+48,5370988006,ian.mccarthy11 (6/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Sami Pissis,G,1.18%,0.75
+48,5370988007,ian.mccarthy11 (7/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Kael Combs,G,1.18%,20
+48,5370988008,ian.mccarthy11 (8/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Jaeden Mustaf,G,1.18%,26.75
+48,5370988009,ian.mccarthy11 (9/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Patton Pinkins,UTIL,1.18%,19
+48,5370988010,ian.mccarthy11 (10/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Darren Harris,UTIL,1.18%,30
+48,5370988011,ian.mccarthy11 (11/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Samet Yigitoglu,UTIL,1.18%,18.25
+48,5370988012,ian.mccarthy11 (12/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Kimani Hamilton,UTIL,1.18%,24.75
+48,5370988013,ian.mccarthy11 (13/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Terrence Hampton,UTIL,1.01%,9
+48,5370988014,ian.mccarthy11 (14/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,ND Okafor,F,1.01%,8.25
+48,5370988015,ian.mccarthy11 (15/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Roman Siulepa,UTIL,0.84%,0
+48,5370988016,ian.mccarthy11 (16/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Stas Sivka,UTIL,0.84%,10.25
+48,5370988017,ian.mccarthy11 (17/17),0,205.5,F Aiden Sherrell F Derrion Reid F Trevin Jirak G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,Stephaun Walker,UTIL,0.84%,-1
+83,5370597731,Ctracefan (8/9),0,203.5,F Derrion Reid F Kai Rogers F Khani Rooths G Corey Stephenson G Ilias Kamardine G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Nate Johnson,UTIL,0.84%,6.5
+84,5370856832,whitty785,0,203.25,F Kimani Hamilton F Santiago Trouet F Thomas Bassong G Josh Hubbard G Corey Stephenson G Pop Isaacs UTIL Aiden Sherrell UTIL Ilias Kamardine,,Khani Rooths,F,0.84%,17.75
+85,5370465039,armybrad2000,0,202.75,F Aiden Sherrell F Derrion Reid F Kimani Hamilton G Josh Hubbard G King Grace G Ben Henshall UTIL RJ Johnson UTIL Thomas Bassong,,Damarion Bonds,G,0.84%,14
+86,5370471318,sboynton10 (1/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Josh Baldwin,G,0.84%,27
+86,5370471319,sboynton10 (2/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Tajuan Simpkins,UTIL,0.84%,17.5
+86,5370471320,sboynton10 (3/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Dayton Forsythe,UTIL,0.67%,10.5
+86,5370471321,sboynton10 (4/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Mike James,G,0.67%,10.5
+86,5370471322,sboynton10 (5/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,John Roland Jr.,F,0.67%,5.25
+86,5370471323,sboynton10 (6/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Jaeden Mustaf,UTIL,0.67%,26.75
+86,5370471324,sboynton10 (7/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Joseph Scott,F,0.67%,5.5
+86,5370471325,sboynton10 (8/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Ethan Connery,G,0.67%,11.75
+86,5370471326,sboynton10 (9/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,ZZ Clark,G,0.51%,4.75
+86,5370471327,sboynton10 (10/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Marquintez Dixon,F,0.51%,10.5
+86,5370471328,sboynton10 (11/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Diovion Famakinde,UTIL,0.51%,0
+86,5370471329,sboynton10 (12/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Damarion Bonds,UTIL,0.51%,14
+86,5370471330,sboynton10 (13/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Trey Miller,G,0.51%,12.25
+86,5370471331,sboynton10 (14/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Khani Rooths,UTIL,0.51%,17.75
+86,5370471332,sboynton10 (15/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Jesse McIntosh,G,0.34%,17
+86,5370471333,sboynton10 (16/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Trey Miller,UTIL,0.34%,12.25
+86,5370471334,sboynton10 (17/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,Trey Thompson,F,0.34%,4
+86,5370780119,nick1234321 (1/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Trevin Jirak,UTIL,0.34%,16
+86,5370780120,nick1234321 (2/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Bilal Abdur-Rahman,G,0.17%,25.75
+86,5370780121,nick1234321 (3/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Cam Manyawu,F,0.17%,11
+86,5370780122,nick1234321 (4/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Devontes Cobbs,G,0.17%,0
+86,5370780123,nick1234321 (5/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Kendyl Sanders,F,0.17%,15
+86,5370780124,nick1234321 (6/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Tee Bartlett,F,0.17%,-0.5
+86,5370780125,nick1234321 (7/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Trey Thompson,UTIL,0.17%,4
+86,5370780126,nick1234321 (8/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Tre Powell,UTIL,0.17%,2.25
+86,5370780127,nick1234321 (9/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,JaSteven Walker,UTIL,0.17%,8.75
+86,5370780128,nick1234321 (10/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Tre Blassingame,G,0.17%,2
+86,5370780129,nick1234321 (11/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Quincy Wadley,UTIL,0.17%,13.5
+86,5370780130,nick1234321 (12/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Will Feagles,G,0.17%,3.5
+86,5370780131,nick1234321 (13/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Mike Banks,UTIL,0.17%,0
+86,5370780132,nick1234321 (14/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,Ethan Connery,UTIL,0.17%,11.75
+86,5370780133,nick1234321 (15/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,ZZ Clark,UTIL,0.17%,4.75
+86,5370780134,nick1234321 (16/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,,
+86,5370780135,nick1234321 (17/17),0,201.75,F Derrion Reid F Trevin Jirak F Santiago Trouet G B.J. Edwards G Corey Stephenson G Ben Henshall UTIL Adam Clark UTIL Pop Isaacs,,,
+120,5370728689,moleweed (5/17),0,201.5,F Derrion Reid F Santiago Trouet F Josh Baldwin G Adam Clark G Ben Henshall G Pop Isaacs UTIL B.J. Edwards UTIL Kai Rogers,,,
+120,5370761101,xXxPLOSIVE,0,201.5,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G King Grace UTIL Ben Henshall UTIL Pop Isaacs,,,
+122,5370525358,taheel,0,200.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Ben Henshall G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Josh Hubbard,,,
+123,5370296649,JCMart2 (4/5),0,198.5,F Derrion Reid F Santiago Trouet F Thomas Bassong G Adam Clark G Josh Hubbard G King Grace UTIL Ben Henshall UTIL Pop Isaacs,,,
+123,5370802478,delbertmcfly (2/2),0,198.5,F Derrion Reid F Kimani Hamilton F Thomas Bassong G B.J. Edwards G Corey Stephenson G King Grace UTIL Josh Hubbard UTIL Pop Isaacs,,,
+125,5370582838,Thickology (1/8),0,198,F James Graham III F Kimani Hamilton F Kai Rogers G Corey Stephenson G Tate Sage G Trey Miller UTIL Adam Clark UTIL B.J. Edwards,,,
+125,5370582873,Thickology (2/8),0,198,F James Graham III F Kimani Hamilton F Kai Rogers G Corey Stephenson G Tate Sage G Trey Miller UTIL Adam Clark UTIL B.J. Edwards,,,
+127,5370517118,FrankieNoLeaks (2/2),0,197,F Brian Carter Jr. F Stas Sivka F Derrion Reid G Ben Henshall G Isaia Howard G Paul McMillan IV UTIL B.J. Edwards UTIL Corey Stephenson,,,
+127,5370532000,chello62,0,197,F Aiden Sherrell F Tristan Reed F Kai Rogers G Adam Clark G Tate Sage G Nate Johnson UTIL Corey Stephenson UTIL Bryce Lindsay,,,
+127,5370597729,Ctracefan (6/9),0,197,F Derrion Reid F Santiago Trouet F Kai Rogers G Corey Stephenson G Ben Henshall G Ty'Reek Coleman UTIL Adam Clark UTIL B.J. Edwards,,,
+127,5370728695,moleweed (11/17),0,197,F Aiden Sherrell F Brian Carter Jr. F Stephaun Walker G Adam Clark G Ben Henshall G Josh Baldwin UTIL B.J. Edwards UTIL Pop Isaacs,,,
+131,5370360026,JonBoyJackson (2/17),0,196.25,F Tristan Reed F Kai Rogers F Stephaun Walker G Josh Hubbard G Ilias Kamardine G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+132,5370728693,moleweed (9/17),0,196,F Brian Carter Jr. F Tristan Reed F Josh Baldwin G Adam Clark G Corey Stephenson G Ty'Reek Coleman UTIL B.J. Edwards UTIL Pop Isaacs,,,
+133,5370525330,Bohica009,0,195.5,F Derrion Reid F Santiago Trouet F Thomas Bassong G Adam Clark G Josh Hubbard G B.J. Edwards UTIL Bilal Abdur-Rahman UTIL Pop Isaacs,,,
+134,5370500323,andyh6020 (1/3),0,195.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Corey Stephenson G Jaeden Mustaf G Ben Henshall UTIL Ilias Kamardine UTIL Darren Harris,,,
+135,5371024531,clarkb17 (1/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024532,clarkb17 (2/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024533,clarkb17 (3/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024534,clarkb17 (4/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024535,clarkb17 (5/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024536,clarkb17 (6/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024537,clarkb17 (7/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024538,clarkb17 (8/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024539,clarkb17 (9/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024540,clarkb17 (10/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024541,clarkb17 (11/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024542,clarkb17 (12/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024543,clarkb17 (13/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024544,clarkb17 (14/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024545,clarkb17 (15/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024546,clarkb17 (16/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+135,5371024547,clarkb17 (17/17),0,195,F Derrion Reid F Santiago Trouet F Kevin Paul G Adam Clark G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Ben Henshall,,,
+152,5370386469,toddmess1,0,194.75,F Kimani Hamilton F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Pop Isaacs UTIL B.J. Edwards UTIL Corey Stephenson,,,
+152,5371015864,Milo_frontel (1/2),0,194.75,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+154,5370389421,dietelizzy (1/2),0,194.5,F Tristan Reed F Derrion Reid F Kimani Hamilton G Adam Clark G B.J. Edwards G Tate Sage UTIL Josh Hubbard UTIL Thomas Bassong,,,
+154,5370400390,dietelizzy (2/2),0,194.5,F Tristan Reed F Derrion Reid F Kimani Hamilton G Adam Clark G B.J. Edwards G Tate Sage UTIL Josh Hubbard UTIL Thomas Bassong,,,
+156,5370530538,jpmorgan7173,0,193.75,F James Graham III F Derrion Reid F Kimani Hamilton G Adam Clark G Ben Henshall G Pop Isaacs UTIL RJ Johnson UTIL Santiago Trouet,,,
+157,5370500911,andyh6020 (3/3),0,193.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G Jaeden Mustaf G Darren Harris UTIL B.J. Edwards UTIL Ben Henshall,,,
+158,5370777347,beng4800 (14/17),0,192,F Tristan Reed F Santiago Trouet F Josh Baldwin G Adam Clark G Corey Stephenson G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+159,5370854180,bantabounce,0,191.5,F Brian Carter Jr. F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G Paul McMillan IV UTIL Ben Henshall UTIL Pop Isaacs,,,
+160,5370806041,Lufda47 (5/17),0,191,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Tate Sage G Pop Isaacs UTIL Samet Yigitoglu UTIL Josh Hubbard,,,
+161,5370792882,delbertmcfly (1/2),0,190.75,F Derrion Reid F Kimani Hamilton F Thomas Bassong G Adam Clark G B.J. Edwards G King Grace UTIL Corey Stephenson UTIL Pop Isaacs,,,
+162,5370777344,beng4800 (11/17),0,189.75,F Tristan Reed F Kimani Hamilton F Santiago Trouet G Adam Clark G Corey Stephenson G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+163,5370701269,Debbielaplate,0,189.5,F Tristan Reed F Santiago Trouet F Thomas Bassong G Adam Clark G Ben Henshall G Pop Isaacs UTIL Markus Burton UTIL Brian Carter Jr.,,,
+164,5370630748,nicoh22 (9/9),0,188.75,F Kimani Hamilton F Trevin Jirak F Santiago Trouet G Adam Clark G B.J. Edwards G Pop Isaacs UTIL Josh Hubbard UTIL Derrion Reid,,,
+164,5370723251,Bpscommish2,0,188.75,F Derrion Reid F Kimani Hamilton F Santiago Trouet G B.J. Edwards G Paul McMillan IV G Pop Isaacs UTIL Adam Clark UTIL Josh Hubbard,,,
+166,5370728698,moleweed (14/17),0,188.25,F Aiden Sherrell F Stephaun Walker F Josh Baldwin G Corey Stephenson G Ben Henshall G Ty'Reek Coleman UTIL Adam Clark UTIL B.J. Edwards,,,
+166,5370992105,ChesterMarcol,0,188.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Ben Henshall G Isaia Howard G Pop Isaacs UTIL Josh Hubbard UTIL B.J. Edwards,,,
+168,5370408765,bulldog0202 (13/17),0,187.75,F Tristan Reed F Derrion Reid F Trevin Jirak G Corey Stephenson G Ilias Kamardine G Isaia Howard UTIL Adam Clark UTIL Pop Isaacs,,,
+169,5370360040,JonBoyJackson (16/17),0,187.25,F Cooper Koch F Santiago Trouet F Stephaun Walker G Josh Hubbard G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,,
+169,5370597728,Ctracefan (5/9),0,187.25,F Cooper Koch F Derrion Reid F Kai Rogers G King Grace G Isaia Howard G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+169,5370621772,lub91,0,187.25,F Terrence Hampton F Tristan Reed F Thomas Bassong G Adam Clark G Corey Stephenson G Ilias Kamardine UTIL Derrion Reid UTIL Kai Rogers,,,
+172,5370997109,Nwylie313,0,186.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Ben Henshall G Isaia Howard G Darren Harris UTIL James Graham III UTIL Brian Carter Jr.,,,
+173,5370510457,FrankieNoLeaks (1/2),0,186.25,F Derrion Reid F Santiago Trouet F Thomas Bassong G James Graham III G Paul McMillan IV G Pop Isaacs UTIL Adam Clark UTIL Corey Stephenson,,,
+174,5370500852,andyh6020 (2/3),0,185.25,F Cooper Koch F Tristan Reed F Khani Rooths G Corey Stephenson G King Grace G Jaeden Mustaf UTIL Ben Henshall UTIL RJ Johnson,,,
+174,5370939241,blackandteal84,0,185.25,F Cooper Koch F Kimani Hamilton F Kai Rogers G Adam Clark G Corey Stephenson G RJ Johnson UTIL B.J. Edwards UTIL Stephaun Walker,,,
+176,5370652028,playermike1986 (1/3),0,185,F Tristan Reed F Thomas Bassong F Kai Rogers G Adam Clark G B.J. Edwards G King Grace UTIL Corey Stephenson UTIL Paul McMillan IV,,,
+176,5370652038,playermike1986 (2/3),0,185,F Tristan Reed F Thomas Bassong F Kai Rogers G Adam Clark G B.J. Edwards G King Grace UTIL Corey Stephenson UTIL Paul McMillan IV,,,
+176,5370661825,playermike1986 (3/3),0,185,F Tristan Reed F Thomas Bassong F Kai Rogers G Adam Clark G B.J. Edwards G King Grace UTIL Corey Stephenson UTIL Paul McMillan IV,,,
+179,5370963825,parks1,0,184.75,F Aiden Sherrell F Cooper Koch F Tristan Reed G RJ Johnson G Paul McMillan IV G Darren Harris UTIL Ben Henshall UTIL Isaia Howard,,,
+180,5370353341,rabex023,0,184.5,F Cooper Koch F Derrion Reid F Santiago Trouet G Josh Hubbard G Ben Henshall G Pop Isaacs UTIL Terrence Hampton UTIL Jaeden Mustaf,,,
+181,5370630744,nicoh22 (5/9),0,183.5,F Brian Carter Jr. F Kimani Hamilton F Santiago Trouet G Josh Hubbard G Ilias Kamardine G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+182,5370458085,jdholler11,0,183.25,F Samet Yigitoglu F Derrion Reid F Santiago Trouet G Josh Hubbard G Ben Henshall G Pop Isaacs UTIL Ilias Kamardine UTIL Paul McMillan IV,,,
+182,5370616944,okiecowpoke (3/3),0,183.25,F Samet Yigitoglu F Kimani Hamilton F Trevin Jirak G Adam Clark G King Grace G Pop Isaacs UTIL Ben Henshall UTIL Derrion Reid,,,
+184,5370597724,Ctracefan (1/9),0,183,F Derrion Reid F Santiago Trouet F Kai Rogers G Ilias Kamardine G Ben Henshall G Tate Sage UTIL Adam Clark UTIL B.J. Edwards,,,
+185,5370728699,moleweed (15/17),0,182.75,F Brian Carter Jr. F Tristan Reed F Santiago Trouet G Corey Stephenson G Ben Henshall G Ty'Reek Coleman UTIL B.J. Edwards UTIL Pop Isaacs,,,
+185,5370992346,garyspike1,0,182.75,F Tristan Reed F Derrion Reid F Thomas Bassong G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL Santiago Trouet,,,
+187,5370928013,LLPOD,0,182.5,F Tristan Reed F Stas Sivka F Santiago Trouet G B.J. Edwards G Corey Stephenson G Bryce Lindsay UTIL Ben Henshall UTIL RJ Johnson,,,
+188,5370579723,moegags (4/4),0,182,F Aiden Sherrell F Derrion Reid F Kimani Hamilton G Markus Burton G Isaia Howard G Patton Pinkins UTIL Adam Clark UTIL Pop Isaacs,,,
+188,5370687818,ideagirl13 (1/4),0,182,F Cooper Koch F Brian Carter Jr. F Thomas Bassong G Markus Burton G Bryce Lindsay G Josh Baldwin UTIL Samet Yigitoglu UTIL Kai Rogers,,,
+190,5370728687,moleweed (3/17),0,181.75,F Brian Carter Jr. F Santiago Trouet F Josh Baldwin G Adam Clark G Ben Henshall G Ethan Connery UTIL Mike James UTIL B.J. Edwards,,,
+191,5370808930,Lufda47 (11/17),0,181.5,F Aiden Sherrell F Derrion Reid F Kimani Hamilton G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL Ilias Kamardine,,,
+191,5370979952,foregolfing,0,181.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G Corey Stephenson G Patton Pinkins UTIL B.J. Edwards UTIL Pop Isaacs,,,
+193,5370408763,bulldog0202 (11/17),0,181,F Tristan Reed F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+193,5370408767,bulldog0202 (15/17),0,181,F Tristan Reed F Trevin Jirak F Santiago Trouet G Adam Clark G Corey Stephenson G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+193,5370858266,sparky162,0,181,F Aiden Sherrell F Samet Yigitoglu F Derrion Reid G Adam Clark G B.J. Edwards G Kael Combs UTIL Patton Pinkins UTIL Josh Baldwin,,,
+196,5370777340,beng4800 (7/17),0,180.5,F Tristan Reed F Santiago Trouet F Kai Rogers G Adam Clark G Corey Stephenson G King Grace UTIL B.J. Edwards UTIL Pop Isaacs,,,
+197,5370872942,SamReimer323,0,180,F Terrence Hampton F Derrion Reid F Kimani Hamilton G Ben Henshall G Pop Isaacs G Ty'Reek Coleman UTIL Adam Clark UTIL Aiden Sherrell,,,
+198,5370714894,Bard165,0,179.75,F Brian Carter Jr. F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G Paul McMillan IV UTIL Adam Clark UTIL Isaia Howard,,,
+198,5370944193,autumntd,0,179.75,F James Graham III F Thomas Bassong F Stephaun Walker G Adam Clark G Tate Sage G Pop Isaacs UTIL Aiden Sherrell UTIL Ben Henshall,,,
+200,5370310018,cookp25fred,0,179.25,F Thomas Bassong F Stephaun Walker F Josh Baldwin G Adam Clark G B.J. Edwards G Bilal Abdur-Rahman UTIL Josh Hubbard UTIL Mike James,,,
+201,5370480216,NC__11,0,179,F Tristan Reed F Kimani Hamilton F Santiago Trouet G B.J. Edwards G King Grace G Ben Henshall UTIL Adam Clark UTIL Darren Harris,,,
+202,5370360031,JonBoyJackson (7/17),0,178.25,F Cooper Koch F Kimani Hamilton F Stephaun Walker G King Grace G Ben Henshall G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+202,5370360038,JonBoyJackson (14/17),0,178.25,F Tristan Reed F Kimani Hamilton F Santiago Trouet G Josh Hubbard G King Grace G Patton Pinkins UTIL B.J. Edwards UTIL Corey Stephenson,,,
+202,5370694011,ideagirl13 (4/4),0,178.25,F Cooper Koch F Brian Carter Jr. F Thomas Bassong G Markus Burton G Bryce Lindsay G Nate Johnson UTIL Adam Clark UTIL Kai Rogers,,,
+202,5370777339,beng4800 (6/17),0,178.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G Josh Baldwin UTIL Pop Isaacs UTIL Kai Rogers,,,
+206,5370579462,moegags (2/4),0,177.75,F Kimani Hamilton F Santiago Trouet F Kai Rogers G Corey Stephenson G King Grace G Ty'Reek Coleman UTIL Adam Clark UTIL Aiden Sherrell,,,
+207,5370630745,nicoh22 (6/9),0,177.5,F Brian Carter Jr. F Santiago Trouet F Thomas Bassong G Adam Clark G Josh Hubbard G B.J. Edwards UTIL Derrion Reid UTIL Roman Siulepa,,,
+207,5370742369,brandonbeene12,0,177.5,F James Graham III F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G Nate Johnson UTIL Paul McMillan IV UTIL Pop Isaacs,,,
+209,5370777335,beng4800 (2/17),0,177.25,F Tristan Reed F Santiago Trouet F Josh Baldwin G Adam Clark G Corey Stephenson G King Grace UTIL B.J. Edwards UTIL Pop Isaacs,,,
+210,5370360039,JonBoyJackson (15/17),0,177,F Brian Carter Jr. F Tristan Reed F Santiago Trouet G King Grace G Tate Sage G Patton Pinkins UTIL Adam Clark UTIL Corey Stephenson,,,
+211,5370363867,jakirb,0,176.5,F Aiden Sherrell F Thomas Bassong F Stephaun Walker G Adam Clark G Tate Sage G Ty'Reek Coleman UTIL Josh Hubbard UTIL Brian Carter Jr.,,,
+212,5370806989,Lufda47 (6/17),0,176.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G Tate Sage G Pop Isaacs UTIL King Grace UTIL Ben Henshall,,,
+213,5370356085,Aphex,0,175.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G Kael Combs UTIL Xzayvier Brown UTIL Pop Isaacs,,,
+213,5370409298,IslandBoys8,0,175.25,F Kimani Hamilton F Santiago Trouet F Thomas Bassong G James Graham III G Josh Hubbard G Tate Sage UTIL Adam Clark UTIL Ty'Reek Coleman,,,
+213,5370544208,troyvibb,0,175.25,F James Graham III F Aiden Sherrell F Samet Yigitoglu G Isaia Howard G Tate Sage G Kael Combs UTIL Darren Harris UTIL Pop Isaacs,,,
+216,5370408759,bulldog0202 (7/17),0,175,F Tristan Reed F Trevin Jirak F Santiago Trouet G Corey Stephenson G Isaia Howard G Tate Sage UTIL Adam Clark UTIL B.J. Edwards,,,
+217,5370728697,moleweed (13/17),0,174.75,F Brian Carter Jr. F Stephaun Walker F Josh Baldwin G Adam Clark G Isaia Howard G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+218,5370979782,Thickology (7/8),0,174.5,F Tristan Reed F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Corey Stephenson,,,
+218,5370981469,Thickology (8/8),0,174.5,F Tristan Reed F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Corey Stephenson,,,
+220,5370337766,Sidewinders3,0,174.25,F Derrion Reid F Santiago Trouet F Kai Rogers G James Graham III G Adam Clark G Josh Hubbard UTIL King Grace UTIL Dayton Forsythe,,,
+220,5370408755,bulldog0202 (3/17),0,174.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Corey Stephenson G King Grace G Isaia Howard UTIL Adam Clark UTIL Pop Isaacs,,,
+220,5370408768,bulldog0202 (16/17),0,174.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Corey Stephenson G King Grace G Isaia Howard UTIL Adam Clark UTIL Pop Isaacs,,,
+220,5370808202,Lufda47 (9/17),0,174.25,F Aiden Sherrell F Derrion Reid F Kimani Hamilton G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+224,5370597502,Zmanbamafan,0,174,F Tristan Reed F Derrion Reid F Thomas Bassong G Xzayvier Brown G Corey Stephenson G Ben Henshall UTIL B.J. Edwards UTIL Patton Pinkins,,,
+225,5370386275,mpsejc,0,173.75,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Ilias Kamardine G King Grace G Ben Henshall UTIL B.J. Edwards UTIL Corey Stephenson,,,
+225,5370886365,BigRa334,0,173.75,F Derrion Reid F Santiago Trouet F Kai Rogers G King Grace G RJ Johnson G Isaia Howard UTIL James Graham III UTIL Josh Hubbard,,,
+227,5370360033,JonBoyJackson (9/17),0,173.25,F Tristan Reed F Derrion Reid F Kimani Hamilton G King Grace G Ben Henshall G Tate Sage UTIL Adam Clark UTIL Ilias Kamardine,,,
+228,5370324248,buenyes00,0,172.75,F Brian Carter Jr. F Derrion Reid F Santiago Trouet G Ben Henshall G Paul McMillan IV G Pop Isaacs UTIL James Graham III UTIL Ilias Kamardine,,,
+228,5370777345,beng4800 (12/17),0,172.75,F Tristan Reed F Kimani Hamilton F Santiago Trouet G Adam Clark G B.J. Edwards G Josh Baldwin UTIL Derrion Reid UTIL Pop Isaacs,,,
+228,5370793006,RedbirdCraig,0,172.75,F Tristan Reed F Derrion Reid F Santiago Trouet G B.J. Edwards G Ilias Kamardine G RJ Johnson UTIL Josh Hubbard UTIL Darren Harris,,,
+231,5370288559,JCMart2 (1/5),0,172.5,F James Graham III F Tristan Reed F Derrion Reid G B.J. Edwards G Ben Henshall G Isaia Howard UTIL Paul McMillan IV UTIL Pop Isaacs,,,
+231,5370694010,ideagirl13 (3/4),0,172.5,F Cooper Koch F Brian Carter Jr. F Thomas Bassong G Markus Burton G Bryce Lindsay G Tajuan Simpkins UTIL Samet Yigitoglu UTIL Kai Rogers,,,
+231,5370777342,beng4800 (9/17),0,172.5,F Tristan Reed F Kimani Hamilton F Santiago Trouet G Adam Clark G King Grace G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,,
+234,5370333126,soulsimple,0,172.25,F Cooper Koch F Tristan Reed F Trevin Jirak G Ben Henshall G Isaia Howard G Pop Isaacs UTIL Mike James UTIL Brian Carter Jr.,,,
+234,5370360025,JonBoyJackson (1/17),0,172.25,F Derrion Reid F Santiago Trouet F Stephaun Walker G Josh Hubbard G King Grace G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+234,5370408756,bulldog0202 (4/17),0,172.25,F Tristan Reed F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G Isaia Howard UTIL B.J. Edwards UTIL Corey Stephenson,,,
+234,5370805411,Preak (1/2),0,172.25,F James Graham III F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G Pop Isaacs UTIL Adam Clark UTIL Patton Pinkins,,,
+238,5370662112,Mattyb242,0,171.75,F Derrion Reid F Santiago Trouet F Thomas Bassong G Ben Henshall G RJ Johnson G Ty'Reek Coleman UTIL James Graham III UTIL Adam Clark,,,
+239,5370597726,Ctracefan (3/9),0,171.5,F Cooper Koch F Derrion Reid F Santiago Trouet G Ben Henshall G Isaia Howard G Tate Sage UTIL Adam Clark UTIL Ilias Kamardine,,,
+240,5370975893,joemannix101 (1/3),0,171.25,F James Graham III F Aiden Sherrell F Josh Baldwin G Xzayvier Brown G Corey Stephenson G Pop Isaacs UTIL Khani Rooths UTIL Tajuan Simpkins,,,
+240,5370985716,joemannix101 (2/3),0,171.25,F James Graham III F Aiden Sherrell F Josh Baldwin G Xzayvier Brown G Corey Stephenson G Pop Isaacs UTIL Khani Rooths UTIL Tajuan Simpkins,,,
+240,5370993816,joemannix101 (3/3),0,171.25,F James Graham III F Aiden Sherrell F Josh Baldwin G Xzayvier Brown G Corey Stephenson G Pop Isaacs UTIL Khani Rooths UTIL Tajuan Simpkins,,,
+243,5370880758,timmy3558 (1/3),0,171,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Josh Hubbard G B.J. Edwards G Paul McMillan IV UTIL Aiden Sherrell UTIL Trevin Jirak,,,
+243,5370880760,timmy3558 (3/3),0,171,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Josh Hubbard G B.J. Edwards G Paul McMillan IV UTIL Aiden Sherrell UTIL Trevin Jirak,,,
+245,5370804203,bluenovember (2/2),0,170.75,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G B.J. Edwards G Paul McMillan IV UTIL Aiden Sherrell UTIL Pop Isaacs,,,
+245,5370932255,SirLoins,0,170.75,F Brian Carter Jr. F Tristan Reed F Kimani Hamilton G Josh Hubbard G B.J. Edwards G King Grace UTIL Santiago Trouet UTIL Thomas Bassong,,,
+247,5370604146,Rah72-Hastings,0,170.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Corey Stephenson G Ilias Kamardine G Ben Henshall UTIL Cooper Koch UTIL Paul McMillan IV,,,
+247,5370970807,cthuggin0788,0,170.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL Ben Henshall UTIL Pop Isaacs,,,
+249,5370346623,txraynard,0,170,F Stas Sivka F Derrion Reid F Santiago Trouet G Josh Hubbard G King Grace G Pop Isaacs UTIL Adam Clark UTIL Isaia Howard,,,
+249,5370485600,robzuckerman76,0,170,F Tristan Reed F Derrion Reid F Santiago Trouet G James Graham III G Adam Clark G Paul McMillan IV UTIL Kimani Hamilton UTIL Darren Harris,,,
+249,5370549424,mrnorrad,0,170,F Samet Yigitoglu F Brian Carter Jr. F Tristan Reed G RJ Johnson G Kael Combs G Tajuan Simpkins UTIL B.J. Edwards UTIL Jaeden Mustaf,,,
+252,5370777346,beng4800 (13/17),0,169.75,F Derrion Reid F Santiago Trouet F Josh Baldwin G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Kai Rogers,,,
+253,5370360036,JonBoyJackson (12/17),0,169.5,F Brian Carter Jr. F Santiago Trouet F Stephaun Walker G Josh Hubbard G Ilias Kamardine G King Grace UTIL Corey Stephenson UTIL Pop Isaacs,,,
+253,5370806040,Lufda47 (4/17),0,169.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL B.J. Edwards,,,
+255,5370394881,todmod,0,169.25,F James Graham III F Kimani Hamilton F Santiago Trouet G Adam Clark G Tate Sage G Nate Johnson UTIL B.J. Edwards UTIL Ben Henshall,,,
+256,5370408760,bulldog0202 (8/17),0,168.75,F Tristan Reed F Trevin Jirak F Santiago Trouet G King Grace G Ben Henshall G Isaia Howard UTIL B.J. Edwards UTIL Corey Stephenson,,,
+256,5370819234,RobertD24 (1/2),0,168.75,F James Graham III F Trevin Jirak F Santiago Trouet G Adam Clark G Josh Hubbard G Nate Johnson UTIL Paul McMillan IV UTIL Pop Isaacs,,,
+258,5370355841,mattscubs,0,168.5,F Brian Carter Jr. F Derrion Reid F Santiago Trouet G Ben Henshall G Isaia Howard G Paul McMillan IV UTIL Markus Burton UTIL B.J. Edwards,,,
+258,5370408769,bulldog0202 (17/17),0,168.5,F Brian Carter Jr. F Derrion Reid F Trevin Jirak G Ilias Kamardine G King Grace G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,,
+260,5370346715,zachj7 (1/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346716,zachj7 (2/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346717,zachj7 (3/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346718,zachj7 (4/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346719,zachj7 (5/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346720,zachj7 (6/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346721,zachj7 (7/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346722,zachj7 (8/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346723,zachj7 (9/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346724,zachj7 (10/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346725,zachj7 (11/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346726,zachj7 (12/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346727,zachj7 (13/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346728,zachj7 (14/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346729,zachj7 (15/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346730,zachj7 (16/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370346731,zachj7 (17/17),0,168.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Corey Stephenson UTIL Pop Isaacs,,,
+260,5370408753,bulldog0202 (1/17),0,168.25,F Tristan Reed F Derrion Reid F Santiago Trouet G King Grace G Isaia Howard G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+260,5370482071,univkyfan1963,0,168.25,F James Graham III F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G RJ Johnson UTIL Bryce Lindsay UTIL Kimani Hamilton,,,
+260,5370620289,Supertrucker53 (2/2),0,168.25,F James Graham III F Aiden Sherrell F Brian Carter Jr. G Isaia Howard G Paul McMillan IV G Pop Isaacs UTIL Santiago Trouet UTIL Thomas Bassong,,,
+280,5370398381,LLCHILE,0,168,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G King Grace G Ben Henshall UTIL Josh Hubbard UTIL Tristan Reed,,,
+281,5370360028,JonBoyJackson (4/17),0,167.75,F Brian Carter Jr. F Thomas Bassong F Stephaun Walker G Ilias Kamardine G King Grace G Tate Sage UTIL Adam Clark UTIL Corey Stephenson,,,
+281,5370474184,mrichter22,0,167.75,F Cooper Koch F Brian Carter Jr. F Stephaun Walker G Adam Clark G B.J. Edwards G Darren Harris UTIL Paul McMillan IV UTIL Kimani Hamilton,,,
+283,5370777350,beng4800 (17/17),0,167.5,F Tristan Reed F Derrion Reid F Josh Baldwin G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+283,5370799851,nathanpento (1/9),0,167.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Josh Hubbard G King Grace G Isaia Howard UTIL Ilias Kamardine UTIL Josh Baldwin,,,
+283,5370816006,nathanpento (4/9),0,167.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Josh Hubbard G King Grace G Isaia Howard UTIL Ilias Kamardine UTIL Josh Baldwin,,,
+283,5370825883,nathanpento (7/9),0,167.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Josh Hubbard G King Grace G Isaia Howard UTIL Ilias Kamardine UTIL Josh Baldwin,,,
+287,5370295918,mmw_0132,0,166.75,F Kimani Hamilton F Trevin Jirak F Santiago Trouet G Adam Clark G Josh Hubbard G Nate Johnson UTIL B.J. Edwards UTIL Ilias Kamardine,,,
+287,5370408754,bulldog0202 (2/17),0,166.75,F Tristan Reed F Trevin Jirak F Santiago Trouet G Corey Stephenson G King Grace G Isaia Howard UTIL Adam Clark UTIL Derrion Reid,,,
+287,5370630740,nicoh22 (1/9),0,166.75,F Kimani Hamilton F Santiago Trouet F Stephaun Walker G Adam Clark G Ilias Kamardine G Pop Isaacs UTIL Josh Hubbard UTIL B.J. Edwards,,,
+287,5370946359,pyrimis1204,0,166.75,F Kimani Hamilton F Trevin Jirak F Santiago Trouet G Adam Clark G Josh Hubbard G Nate Johnson UTIL B.J. Edwards UTIL Ilias Kamardine,,,
+291,5370408762,bulldog0202 (10/17),0,166,F Derrion Reid F Trevin Jirak F Santiago Trouet G King Grace G Ben Henshall G Isaia Howard UTIL Adam Clark UTIL B.J. Edwards,,,
+292,5370734759,moleweed (17/17),0,165.75,F Brian Carter Jr. F Tristan Reed F Santiago Trouet G Corey Stephenson G Isaia Howard G Ty'Reek Coleman UTIL B.J. Edwards UTIL Pop Isaacs,,,
+293,5370288683,JCMart2 (2/5),0,165.5,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G King Grace G Ben Henshall UTIL Xzayvier Brown UTIL Kai Rogers,,,
+293,5370597730,Ctracefan (7/9),0,165.5,F Cooper Koch F Kimani Hamilton F Trevin Jirak G Ben Henshall G Isaia Howard G Tate Sage UTIL B.J. Edwards UTIL Ilias Kamardine,,,
+295,5370614632,sturtle,0,165.25,F Tristan Reed F Santiago Trouet F Stephaun Walker G James Graham III G Corey Stephenson G Pop Isaacs UTIL B.J. Edwards UTIL Ben Henshall,,,
+295,5370971995,7isaunit (1/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370971996,7isaunit (2/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370971997,7isaunit (3/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370971998,7isaunit (4/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370971999,7isaunit (5/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972000,7isaunit (6/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972001,7isaunit (7/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972002,7isaunit (8/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972003,7isaunit (9/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972004,7isaunit (10/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972005,7isaunit (11/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972006,7isaunit (12/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972007,7isaunit (13/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972008,7isaunit (14/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972009,7isaunit (15/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972010,7isaunit (16/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+295,5370972011,7isaunit (17/17),0,165.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Adam Clark G King Grace G Tate Sage UTIL Pop Isaacs UTIL Josh Baldwin,,,
+313,5370630741,nicoh22 (2/9),0,165,F Brian Carter Jr. F Kimani Hamilton F Trevin Jirak G Adam Clark G King Grace G Pop Isaacs UTIL B.J. Edwards UTIL Santiago Trouet,,,
+313,5370725062,badgers777,0,165,F Cooper Koch F Brian Carter Jr. F Derrion Reid G King Grace G Ben Henshall G Isaia Howard UTIL Tristan Reed UTIL Paul McMillan IV,,,
+315,5370345383,PaulBalls,0,164.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Xzayvier Brown G Corey Stephenson G Paul McMillan IV UTIL Ben Henshall UTIL RJ Johnson,,,
+315,5370600725,Knowledge1976,0,164.5,F James Graham III F Tristan Reed F Kimani Hamilton G Josh Hubbard G Paul McMillan IV G Ty'Reek Coleman UTIL Isaia Howard UTIL Derrion Reid,,,
+317,5370690962,philurbina,0,164.25,F Tristan Reed F Trevin Jirak F Santiago Trouet G James Graham III G Josh Hubbard G Pop Isaacs UTIL King Grace UTIL Darren Harris,,,
+317,5370886985,flittle53090 (1/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886986,flittle53090 (2/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886987,flittle53090 (3/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886988,flittle53090 (4/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886989,flittle53090 (5/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886990,flittle53090 (6/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886991,flittle53090 (7/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886992,flittle53090 (8/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+317,5370886993,flittle53090 (9/9),0,164.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Pop Isaacs UTIL Josh Baldwin,,,
+327,5370408761,bulldog0202 (9/17),0,163.75,F Tristan Reed F Trevin Jirak F Santiago Trouet G Adam Clark G King Grace G Ben Henshall UTIL B.J. Edwards UTIL Pop Isaacs,,,
+328,5370597725,Ctracefan (2/9),0,163.5,F Tristan Reed F Derrion Reid F Kai Rogers G Adam Clark G Tate Sage G Ty'Reek Coleman UTIL B.J. Edwards UTIL Pop Isaacs,,,
+328,5370801140,stoptheshow,0,163.5,F Cooper Koch F Derrion Reid F Santiago Trouet G Josh Hubbard G B.J. Edwards G Nate Johnson UTIL Brian Carter Jr. UTIL Isaia Howard,,,
+330,5370566802,doopdog,0,163.25,F Cooper Koch F Kimani Hamilton F Santiago Trouet G James Graham III G Josh Hubbard G Markus Burton UTIL Kai Rogers UTIL JaSteven Walker,,,
+330,5370907177,mhayden317 (1/2),0,163.25,F Aiden Sherrell F Cooper Koch F Stephaun Walker G Tate Sage G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Josh Hubbard,,,
+330,5370907285,mhayden317 (2/2),0,163.25,F Aiden Sherrell F Cooper Koch F Stephaun Walker G Tate Sage G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Josh Hubbard,,,
+333,5370553581,IconoclasticDraft,0,163,F Cooper Koch F Derrion Reid F Kimani Hamilton G Ilias Kamardine G Tate Sage G Kael Combs UTIL Adam Clark UTIL B.J. Edwards,,,
+333,5371015865,Milo_frontel (2/2),0,163,F Samet Yigitoglu F Derrion Reid F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL B.J. Edwards UTIL Pop Isaacs,,,
+335,5370368407,DNEWQ,0,162.25,F Tristan Reed F Derrion Reid F Thomas Bassong G King Grace G Ben Henshall G Nate Johnson UTIL Adam Clark UTIL B.J. Edwards,,,
+336,5370288801,Demarcus2410,0,162,F Tristan Reed F Derrion Reid F Kai Rogers G B.J. Edwards G King Grace G Paul McMillan IV UTIL Cooper Koch UTIL Corey Stephenson,,,
+336,5370463700,Hound777,0,162,F Tristan Reed F Derrion Reid F Kimani Hamilton G Adam Clark G King Grace G Pop Isaacs UTIL Cooper Koch UTIL Isaia Howard,,,
+338,5370777348,beng4800 (15/17),0,161.75,F Tristan Reed F Santiago Trouet F Josh Baldwin G B.J. Edwards G Corey Stephenson G King Grace UTIL Derrion Reid UTIL Pop Isaacs,,,
+338,5370932849,DFeerrar (1/2),0,161.75,F James Graham III F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Damarion Bonds UTIL B.J. Edwards UTIL Pop Isaacs,,,
+338,5370999648,jer4940,0,161.75,F James Graham III F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Damarion Bonds UTIL B.J. Edwards UTIL Pop Isaacs,,,
+341,5370626135,millar783,0,161.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G Tate Sage G Pop Isaacs UTIL B.J. Edwards UTIL RJ Johnson,,,
+341,5370687819,ideagirl13 (2/4),0,161.5,F Cooper Koch F Brian Carter Jr. F Thomas Bassong G Markus Burton G Bryce Lindsay G Nate Johnson UTIL Samet Yigitoglu UTIL Kai Rogers,,,
+343,5370377966,underdogz2K15,0,161.25,F Aiden Sherrell F Brian Carter Jr. F Derrion Reid G Adam Clark G B.J. Edwards G Pop Isaacs UTIL Santiago Trouet UTIL Diovion Famakinde,,,
+343,5370913212,uhatemenow (1/3),0,161.25,F Aiden Sherrell F Cooper Koch F Trevin Jirak G Isaia Howard G Nate Johnson G Diovion Famakinde UTIL Adam Clark UTIL Josh Hubbard,,,
+345,5370355080,Clarandy,0,161,F Brian Carter Jr. F Marquintez Dixon F Thomas Bassong G Sami Pissis G Markus Burton G Ben Henshall UTIL Jaeden Mustaf UTIL Tate Sage,,,
+345,5370533689,MichaelAH,0,161,F Cooper Koch F Brian Carter Jr. F Kimani Hamilton G Adam Clark G Paul McMillan IV G Damarion Bonds UTIL James Graham III UTIL Nate Johnson,,,
+345,5370777343,beng4800 (10/17),0,161,F Tristan Reed F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+348,5370360027,JonBoyJackson (3/17),0,160.75,F Kimani Hamilton F Santiago Trouet F Stephaun Walker G Josh Hubbard G Ilias Kamardine G Tate Sage UTIL Adam Clark UTIL B.J. Edwards,,,
+348,5370932009,mbailey3412 (1/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932010,mbailey3412 (2/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932011,mbailey3412 (3/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932012,mbailey3412 (4/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932013,mbailey3412 (5/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932014,mbailey3412 (6/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932015,mbailey3412 (7/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932016,mbailey3412 (8/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932017,mbailey3412 (9/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932018,mbailey3412 (10/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932019,mbailey3412 (11/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932020,mbailey3412 (12/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932021,mbailey3412 (13/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932022,mbailey3412 (14/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932023,mbailey3412 (15/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932024,mbailey3412 (16/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+348,5370932025,mbailey3412 (17/17),0,160.75,F Cooper Koch F Trevin Jirak F Santiago Trouet G Adam Clark G Isaia Howard G Tate Sage UTIL King Grace UTIL Ben Henshall,,,
+366,5370807405,Lufda47 (7/17),0,160.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G King Grace G Isaia Howard G Tate Sage UTIL Adam Clark UTIL Kimani Hamilton,,,
+367,5370408757,bulldog0202 (5/17),0,160.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G Corey Stephenson G King Grace UTIL B.J. Edwards UTIL Damarion Bonds,,,
+368,5370516269,kevotto,0,159.75,F James Graham III F Tristan Reed F Derrion Reid G King Grace G Ben Henshall G Pop Isaacs UTIL Bryce Lindsay UTIL Santiago Trouet,,,
+369,5370411751,goodpiss (2/3),0,159.25,F James Graham III F Santiago Trouet F Stephaun Walker G Adam Clark G Corey Stephenson G Jaeden Mustaf UTIL Pop Isaacs UTIL Ty'Reek Coleman,,,
+369,5370777349,beng4800 (16/17),0,159.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+369,5370806039,Lufda47 (3/17),0,159.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+369,5370879979,Lufda47 (15/17),0,159.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+373,5370922369,uhatemenow (3/3),0,159,F Trevin Jirak F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Pop Isaacs UTIL B.J. Edwards UTIL Ilias Kamardine,,,
+374,5370353971,manu_frog,0,158.5,F James Graham III F Derrion Reid F Santiago Trouet G Mike James G Isaia Howard G Darren Harris UTIL Bryce Lindsay UTIL Thomas Bassong,,,
+374,5370462701,pmhawk,0,158.5,F Stas Sivka F Derrion Reid F Kimani Hamilton G Corey Stephenson G King Grace G Pop Isaacs UTIL Cooper Koch UTIL B.J. Edwards,,,
+376,5370360030,JonBoyJackson (6/17),0,158.25,F Tristan Reed F Santiago Trouet F Kevin Paul G Corey Stephenson G Ilias Kamardine G Tate Sage UTIL Xzayvier Brown UTIL Adam Clark,,,
+377,5370530179,aggie320 (1/2),0,158,F Derrion Reid F Kimani Hamilton F Santiago Trouet G B.J. Edwards G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+377,5371004111,aggie320 (2/2),0,158,F Derrion Reid F Kimani Hamilton F Santiago Trouet G B.J. Edwards G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+379,5370408766,bulldog0202 (14/17),0,157.75,F Derrion Reid F Trevin Jirak F Stephaun Walker G Corey Stephenson G King Grace G Isaia Howard UTIL Adam Clark UTIL B.J. Edwards,,,
+379,5370777337,beng4800 (4/17),0,157.75,F Tristan Reed F Santiago Trouet F Josh Baldwin G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+379,5370807670,Lufda47 (8/17),0,157.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G Isaia Howard G Pop Isaacs UTIL King Grace UTIL Paul McMillan IV,,,
+379,5370879977,Lufda47 (13/17),0,157.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G Isaia Howard G Pop Isaacs UTIL King Grace UTIL Paul McMillan IV,,,
+383,5370408758,bulldog0202 (6/17),0,157.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G Ilias Kamardine G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+384,5370317830,goodpiss (1/3),0,157,F Cooper Koch F Derrion Reid F Kimani Hamilton G Josh Hubbard G King Grace G Tate Sage UTIL Terrence Hampton UTIL Isaia Howard,,,
+384,5370597732,Ctracefan (9/9),0,157,F Cooper Koch F Trevin Jirak F Santiago Trouet G Ilias Kamardine G Ben Henshall G Ty'Reek Coleman UTIL B.J. Edwards UTIL Corey Stephenson,,,
+386,5370446958,theseekercw3,0,156.5,F James Graham III F Santiago Trouet F ND Okafor G Josh Hubbard G Tate Sage G Nate Johnson UTIL Adam Clark UTIL B.J. Edwards,,,
+387,5370630742,nicoh22 (3/9),0,156.25,F Brian Carter Jr. F Kimani Hamilton F Roman Siulepa G Adam Clark G Josh Hubbard G Pop Isaacs UTIL Xzayvier Brown UTIL Stephaun Walker,,,
+387,5370822512,Preak (2/2),0,156.25,F James Graham III F Derrion Reid F Thomas Bassong G Pop Isaacs G Patton Pinkins G Tajuan Simpkins UTIL Sami Pissis UTIL Adam Clark,,,
+389,5370405272,JRaab,0,155.75,F James Graham III F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Tate Sage UTIL B.J. Edwards UTIL Damarion Bonds,,,
+389,5370658403,faraji52 (1/2),0,155.75,F Aiden Sherrell F Terrence Hampton F Thomas Bassong G Adam Clark G Ilias Kamardine G Isaia Howard UTIL Santiago Trouet UTIL Patton Pinkins,,,
+391,5370777336,beng4800 (3/17),0,155.5,F Tristan Reed F Kimani Hamilton F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+391,5370799897,Lufda47 (1/17),0,155.5,F Aiden Sherrell F Tristan Reed F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+391,5370879978,Lufda47 (14/17),0,155.5,F Aiden Sherrell F Tristan Reed F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+394,5370630743,nicoh22 (4/9),0,155.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G Josh Hubbard G Pop Isaacs UTIL Xzayvier Brown UTIL Roman Siulepa,,,
+395,5370319030,kjb914,0,154.75,F Kimani Hamilton F Santiago Trouet F John Roland Jr. G Mike James G Ilias Kamardine G Paul McMillan IV UTIL Josh Hubbard UTIL Brian Carter Jr.,,,
+395,5370383969,Hackstack99 (1/3),0,154.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tajuan Simpkins UTIL B.J. Edwards UTIL Pop Isaacs,,,
+395,5370383970,Hackstack99 (2/3),0,154.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tajuan Simpkins UTIL B.J. Edwards UTIL Pop Isaacs,,,
+395,5370392646,Hackstack99 (3/3),0,154.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Tajuan Simpkins UTIL B.J. Edwards UTIL Pop Isaacs,,,
+395,5370799853,nathanpento (3/9),0,154.75,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Isaia Howard G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Derrion Reid,,,
+395,5370816008,nathanpento (6/9),0,154.75,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Isaia Howard G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Derrion Reid,,,
+395,5370825885,nathanpento (9/9),0,154.75,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Isaia Howard G Pop Isaacs G Nate Johnson UTIL Adam Clark UTIL Derrion Reid,,,
+395,5370891657,Guel84,0,154.75,F Tristan Reed F Derrion Reid F Kimani Hamilton G Adam Clark G Ilias Kamardine G King Grace UTIL Isaia Howard UTIL Paul McMillan IV,,,
+403,5370800155,Lufda47 (2/17),0,153.75,F James Graham III F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL Adam Clark UTIL King Grace,,,
+403,5370808484,Capgap,0,153.75,F Aiden Sherrell F Cooper Koch F Derrion Reid G King Grace G Ben Henshall G Pop Isaacs UTIL Tristan Reed UTIL Santiago Trouet,,,
+403,5370831995,geos1990,0,153.75,F Stas Sivka F Derrion Reid F Santiago Trouet G Ben Henshall G Paul McMillan IV G Pop Isaacs UTIL Sami Pissis UTIL Adam Clark,,,
+403,5370914196,debbiey5,0,153.75,F Cooper Koch F Brian Carter Jr. F Santiago Trouet G Adam Clark G Tate Sage G Nate Johnson UTIL B.J. Edwards UTIL Isaia Howard,,,
+407,5370605901,okiecowpoke (1/3),0,153,F Aiden Sherrell F Tristan Reed F Santiago Trouet G Adam Clark G King Grace G Tate Sage UTIL Derrion Reid UTIL Pop Isaacs,,,
+407,5370669771,spudsfarro,0,153,F Devin Brown F Santiago Trouet F Joseph Scott G Xzayvier Brown G Isaia Howard G Darren Harris UTIL Josh Hubbard UTIL Brian Carter Jr.,,,
+409,5370289952,Krystalj3,0,152.75,F Devin Brown F Kimani Hamilton F Santiago Trouet G Adam Clark G Darren Harris G Tate Sage UTIL Markus Burton UTIL Mike James,,,
+409,5370671678,Steelers1993bang (1/4),0,152.75,F Samet Yigitoglu F Devin Brown F Stephaun Walker G Adam Clark G Bryce Lindsay G Ty'Reek Coleman UTIL Ben Henshall UTIL Derrion Reid,,,
+409,5370672082,Steelers1993bang (2/4),0,152.75,F Samet Yigitoglu F Devin Brown F Stephaun Walker G Adam Clark G Bryce Lindsay G Ty'Reek Coleman UTIL Ben Henshall UTIL Derrion Reid,,,
+409,5370679085,Steelers1993bang (3/4),0,152.75,F Samet Yigitoglu F Devin Brown F Stephaun Walker G Adam Clark G Bryce Lindsay G Ty'Reek Coleman UTIL Ben Henshall UTIL Derrion Reid,,,
+409,5370682142,Steelers1993bang (4/4),0,152.75,F Samet Yigitoglu F Devin Brown F Stephaun Walker G Adam Clark G Bryce Lindsay G Ty'Reek Coleman UTIL Ben Henshall UTIL Derrion Reid,,,
+409,5370685755,bsampson07,0,152.75,F Cooper Koch F Tristan Reed F Derrion Reid G Adam Clark G B.J. Edwards G Tate Sage UTIL Santiago Trouet UTIL Pop Isaacs,,,
+409,5370819994,TheJunkie17 (1/5),0,152.75,F Derrion Reid F Kimani Hamilton F Stephaun Walker G B.J. Edwards G RJ Johnson G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+409,5370820034,TheJunkie17 (2/5),0,152.75,F Derrion Reid F Kimani Hamilton F Stephaun Walker G B.J. Edwards G RJ Johnson G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+409,5370820053,TheJunkie17 (3/5),0,152.75,F Derrion Reid F Kimani Hamilton F Stephaun Walker G B.J. Edwards G RJ Johnson G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+409,5370831334,TheJunkie17 (4/5),0,152.75,F Derrion Reid F Kimani Hamilton F Stephaun Walker G B.J. Edwards G RJ Johnson G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+409,5370831396,TheJunkie17 (5/5),0,152.75,F Derrion Reid F Kimani Hamilton F Stephaun Walker G B.J. Edwards G RJ Johnson G Pop Isaacs UTIL Adam Clark UTIL Mike James,,,
+420,5370585733,Thickology (3/8),0,152.5,F Cooper Koch F Santiago Trouet F Kai Rogers G B.J. Edwards G Corey Stephenson G Tate Sage UTIL Ilias Kamardine UTIL King Grace,,,
+420,5370596052,Thickology (4/8),0,152.5,F Cooper Koch F Santiago Trouet F Kai Rogers G B.J. Edwards G Corey Stephenson G Tate Sage UTIL Ilias Kamardine UTIL King Grace,,,
+420,5370786643,Thickology (5/8),0,152.5,F Cooper Koch F Santiago Trouet F Kai Rogers G B.J. Edwards G Corey Stephenson G Tate Sage UTIL Ilias Kamardine UTIL King Grace,,,
+420,5370859628,Thickology (6/8),0,152.5,F Cooper Koch F Santiago Trouet F Kai Rogers G B.J. Edwards G Corey Stephenson G Tate Sage UTIL Ilias Kamardine UTIL King Grace,,,
+424,5370993507,braelyn123 (3/3),0,152,F Cooper Koch F Stas Sivka F Thomas Bassong G Jaeden Mustaf G Isaia Howard G Damarion Bonds UTIL Aiden Sherrell UTIL Samet Yigitoglu,,,
+425,5370765571,smokehawk2215 (1/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007124,smokehawk2215 (2/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007136,smokehawk2215 (3/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007166,smokehawk2215 (4/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007201,smokehawk2215 (5/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007277,smokehawk2215 (6/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371007302,smokehawk2215 (7/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371015925,smokehawk2215 (8/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371015938,smokehawk2215 (9/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371015963,smokehawk2215 (10/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+425,5371024556,smokehawk2215 (11/11),0,151.5,F Derrion Reid F Santiago Trouet F Stephaun Walker G Adam Clark G B.J. Edwards G Isaia Howard UTIL Corey Stephenson UTIL King Grace,,,
+436,5370932850,DFeerrar (2/2),0,151.25,F James Graham III F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Nate Johnson UTIL Ilias Kamardine UTIL Pop Isaacs,,,
+436,5370961215,littlegiant,0,151.25,F James Graham III F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Nate Johnson UTIL Ilias Kamardine UTIL Pop Isaacs,,,
+438,5370621808,frysd85,0,151,F Terrence Hampton F Tristan Reed F Santiago Trouet G Adam Clark G B.J. Edwards G Ben Henshall UTIL Ilias Kamardine UTIL Dayton Forsythe,,,
+439,5370835748,coaks (1/2),0,150.5,F Cooper Koch F Kimani Hamilton F Thomas Bassong G Adam Clark G Ben Henshall G Paul McMillan IV UTIL Sami Pissis UTIL Stephaun Walker,,,
+440,5370296656,JCMart2 (5/5),0,150.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+440,5370457428,kroller06,0,150.25,F Tristan Reed F Derrion Reid F Santiago Trouet G King Grace G Isaia Howard G Pop Isaacs UTIL Adam Clark UTIL B.J. Edwards,,,
+440,5370777334,beng4800 (1/17),0,150.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL B.J. Edwards UTIL Pop Isaacs,,,
+443,5370777338,beng4800 (5/17),0,150,F Cooper Koch F Tristan Reed F Santiago Trouet G Adam Clark G King Grace G Josh Baldwin UTIL B.J. Edwards UTIL Pop Isaacs,,,
+444,5370713863,goodpiss (3/3),0,149.75,F Aiden Sherrell F Thomas Bassong F ND Okafor G Markus Burton G B.J. Edwards G Kael Combs UTIL Samet Yigitoglu UTIL Bryce Lindsay,,,
+444,5370976588,mikey300 (1/2),0,149.75,F Thomas Bassong F Kai Rogers F Stephaun Walker G B.J. Edwards G King Grace G Ben Henshall UTIL Xzayvier Brown UTIL Adam Clark,,,
+444,5370994601,mikey300 (2/2),0,149.75,F Thomas Bassong F Kai Rogers F Stephaun Walker G B.J. Edwards G King Grace G Ben Henshall UTIL Xzayvier Brown UTIL Adam Clark,,,
+447,5370805481,islandersjets88,0,149.5,F Aiden Sherrell F Devin Brown F Roman Siulepa G James Graham III G Pop Isaacs G Trey Miller UTIL Adam Clark UTIL RJ Johnson,,,
+448,5370386509,greggeno,0,149.25,F Terrence Hampton F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G Paul McMillan IV UTIL B.J. Edwards UTIL Brian Carter Jr.,,,
+449,5370745171,barmaster34,0,148.5,F Brian Carter Jr. F Kai Rogers F Stephaun Walker G King Grace G Isaia Howard G Ty'Reek Coleman UTIL James Graham III UTIL Adam Clark,,,
+449,5370987428,themitten,0,148.5,F Terrence Hampton F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G RJ Johnson UTIL B.J. Edwards UTIL Pop Isaacs,,,
+451,5370584322,bobbobcat,0,147.75,F Terrence Hampton F Tristan Reed F Derrion Reid G B.J. Edwards G Ilias Kamardine G RJ Johnson UTIL Adam Clark UTIL Quincy Wadley,,,
+451,5370638898,kmiddleton2001,0,147.75,F Aiden Sherrell F Samet Yigitoglu F Derrion Reid G Adam Clark G King Grace G Nate Johnson UTIL Tate Sage UTIL Patton Pinkins,,,
+453,5370739907,extralongfart,0,147.5,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Xzayvier Brown G Adam Clark G Tate Sage UTIL B.J. Edwards UTIL Pop Isaacs,,,
+453,5370822505,Lufda47 (12/17),0,147.5,F Aiden Sherrell F Kimani Hamilton F Trevin Jirak G King Grace G Isaia Howard G Pop Isaacs UTIL Markus Burton UTIL Tristan Reed,,,
+453,5370879981,Lufda47 (17/17),0,147.5,F Aiden Sherrell F Kimani Hamilton F Trevin Jirak G King Grace G Isaia Howard G Pop Isaacs UTIL Markus Burton UTIL Tristan Reed,,,
+456,5370388969,gseibel,0,147.25,F Terrence Hampton F Stas Sivka F Derrion Reid G Ilias Kamardine G King Grace G Isaia Howard UTIL Bryce Lindsay UTIL Ben Henshall,,,
+456,5370408764,bulldog0202 (12/17),0,147.25,F Tristan Reed F Derrion Reid F Santiago Trouet G Ilias Kamardine G King Grace G Isaia Howard UTIL Adam Clark UTIL Pop Isaacs,,,
+456,5370541944,CaseyJLemke,0,147.25,F Tristan Reed F Derrion Reid F Thomas Bassong G B.J. Edwards G Corey Stephenson G King Grace UTIL Cooper Koch UTIL Santiago Trouet,,,
+459,5370830415,RobertD24 (2/2),0,146.75,F James Graham III F Santiago Trouet F Stephaun Walker G Adam Clark G Josh Hubbard G Diovion Famakinde UTIL B.J. Edwards UTIL Pop Isaacs,,,
+460,5370308106,IAMFARKD,0,146.5,F Derrion Reid F Santiago Trouet F Thomas Bassong G Adam Clark G Josh Hubbard G King Grace UTIL Xzayvier Brown UTIL Dayton Forsythe,,,
+461,5370360035,JonBoyJackson (11/17),0,146,F Derrion Reid F Santiago Trouet F Stephaun Walker G Josh Hubbard G Ilias Kamardine G Patton Pinkins UTIL Xzayvier Brown UTIL Corey Stephenson,,,
+462,5370365302,cjjc84,0,145.5,F Tristan Reed F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Pop Isaacs UTIL Terrence Hampton UTIL Bryce Lindsay,,,
+462,5370505124,charleso83,0,145.5,F Trevin Jirak F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Mike James UTIL B.J. Edwards UTIL Damarion Bonds,,,
+464,5370570813,moegags (1/4),0,144.75,F Aiden Sherrell F Kimani Hamilton F Kai Rogers G Xzayvier Brown G Tajuan Simpkins G Tre Blassingame UTIL Adam Clark UTIL Mike James,,,
+465,5370661550,faraji52 (2/2),0,144,F Samet Yigitoglu F Tristan Reed F Kai Rogers G James Graham III G B.J. Edwards G Diovion Famakinde UTIL Derrion Reid UTIL Pop Isaacs,,,
+466,5370365820,Playonplayah,0,143.75,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Adam Clark G King Grace G Pop Isaacs UTIL B.J. Edwards UTIL Nate Johnson,,,
+466,5370800734,wcmart,0,143.75,F Cooper Koch F Derrion Reid F Santiago Trouet G Paul McMillan IV G Pop Isaacs G Nate Johnson UTIL James Graham III UTIL Adam Clark,,,
+468,5370777214,Heathiscool,0,143.5,F Brian Carter Jr. F Derrion Reid F Stephaun Walker G James Graham III G King Grace G Paul McMillan IV UTIL Corey Stephenson UTIL Santiago Trouet,,,
+468,5370799852,nathanpento (2/9),0,143.5,F Tristan Reed F Santiago Trouet F Sam Alexis G Ilias Kamardine G King Grace G Pop Isaacs UTIL Adam Clark UTIL B.J. Edwards,,,
+468,5370808555,Lufda47 (10/17),0,143.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL James Graham III UTIL King Grace,,,
+468,5370816007,nathanpento (5/9),0,143.5,F Tristan Reed F Santiago Trouet F Sam Alexis G Ilias Kamardine G King Grace G Pop Isaacs UTIL Adam Clark UTIL B.J. Edwards,,,
+468,5370825884,nathanpento (8/9),0,143.5,F Tristan Reed F Santiago Trouet F Sam Alexis G Ilias Kamardine G King Grace G Pop Isaacs UTIL Adam Clark UTIL B.J. Edwards,,,
+468,5370879980,Lufda47 (16/17),0,143.5,F Aiden Sherrell F Derrion Reid F Santiago Trouet G Isaia Howard G Tate Sage G Pop Isaacs UTIL James Graham III UTIL King Grace,,,
+474,5370388981,mattyboh3297,0,143,F Cooper Koch F Derrion Reid F Santiago Trouet G Isaia Howard G Pop Isaacs G Patton Pinkins UTIL Xzayvier Brown UTIL Adam Clark,,,
+474,5370800506,oneworld60 (2/7),0,143,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Isaia Howard G Darren Harris G Ty'Reek Coleman UTIL Aiden Sherrell UTIL Derrion Reid,,,
+474,5370808136,oneworld60 (3/7),0,143,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Isaia Howard G Darren Harris G Ty'Reek Coleman UTIL Aiden Sherrell UTIL Derrion Reid,,,
+474,5370808697,oneworld60 (5/7),0,143,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Isaia Howard G Darren Harris G Ty'Reek Coleman UTIL Aiden Sherrell UTIL Derrion Reid,,,
+474,5370809366,oneworld60 (7/7),0,143,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Isaia Howard G Darren Harris G Ty'Reek Coleman UTIL Aiden Sherrell UTIL Derrion Reid,,,
+479,5370360029,JonBoyJackson (5/17),0,142.5,F Tristan Reed F Santiago Trouet F Roman Siulepa G Josh Hubbard G King Grace G Tate Sage UTIL Adam Clark UTIL Ilias Kamardine,,,
+479,5370780861,montellr28,0,142.5,F Aiden Sherrell F Tristan Reed F Thomas Bassong G Adam Clark G Markus Burton G Ty'Reek Coleman UTIL Santiago Trouet UTIL Tate Sage,,,
+481,5370845341,cedarpip,0,141.75,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL Xzayvier Brown UTIL Pop Isaacs,,,
+481,5370972438,rmur,0,141.75,F Terrence Hampton F Derrion Reid F Kimani Hamilton G Ilias Kamardine G Ben Henshall G RJ Johnson UTIL ZZ Clark UTIL King Grace,,,
+483,5370358128,jcristian12 (2/2),0,140.75,F James Graham III F Kimani Hamilton F Kai Rogers G B.J. Edwards G Ilias Kamardine G King Grace UTIL Santiago Trouet UTIL Tate Sage,,,
+483,5370586833,danaille816,0,140.75,F Devin Brown F Derrion Reid F Kimani Hamilton G Sami Pissis G Ben Henshall G Isaia Howard UTIL King Grace UTIL Tristan Reed,,,
+485,5370579477,moegags (3/4),0,139.5,F Cooper Koch F Stephaun Walker F Khani Rooths G Xzayvier Brown G Tate Sage G Pop Isaacs UTIL Aiden Sherrell UTIL Josh Hubbard,,,
+486,5370577339,bluenovember (1/2),0,138.25,F Tristan Reed F Derrion Reid F Santiago Trouet G King Grace G Ben Henshall G Paul McMillan IV UTIL Markus Burton UTIL B.J. Edwards,,,
+487,5370793567,blaquekw (1/2),0,137.75,F Tristan Reed F Stas Sivka F Santiago Trouet G Adam Clark G B.J. Edwards G King Grace UTIL Kimani Hamilton UTIL Tate Sage,,,
+488,5370815329,Harp13,0,137.25,F Terrence Hampton F Stas Sivka F Santiago Trouet G Xzayvier Brown G Adam Clark G Pop Isaacs UTIL Derrion Reid UTIL Kai Rogers,,,
+488,5370897886,AceYeti180,0,137.25,F James Graham III F Brian Carter Jr. F Santiago Trouet G Adam Clark G Paul McMillan IV G Diovion Famakinde UTIL Derrion Reid UTIL Nate Johnson,,,
+488,5370996075,pmbloomer,0,137.25,F Aiden Sherrell F Derrion Reid F Santiago Trouet G James Graham III G King Grace G Pop Isaacs UTIL Tristan Reed UTIL Tajuan Simpkins,,,
+491,5370898130,nuthouse312 (1/3),0,136.75,F Derrion Reid F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Tajuan Simpkins UTIL Xzayvier Brown UTIL B.J. Edwards,,,
+491,5370948133,nuthouse312 (2/3),0,136.75,F Derrion Reid F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Tajuan Simpkins UTIL Xzayvier Brown UTIL B.J. Edwards,,,
+491,5370948153,nuthouse312 (3/3),0,136.75,F Derrion Reid F Santiago Trouet F Kai Rogers G Adam Clark G King Grace G Tajuan Simpkins UTIL Xzayvier Brown UTIL B.J. Edwards,,,
+494,5370296601,JCMart2 (3/5),0,136.5,F Aiden Sherrell F Cooper Koch F Santiago Trouet G Adam Clark G King Grace G Isaia Howard UTIL Pop Isaacs UTIL Roman Siulepa,,,
+495,5370638049,yohon125,0,135,F Derrion Reid F Santiago Trouet F Thomas Bassong G James Graham III G B.J. Edwards G Pop Isaacs UTIL Markus Burton UTIL Stas Sivka,,,
+495,5370772459,rjkghost,0,135,F Aiden Sherrell F Samet Yigitoglu F Cooper Koch G Markus Burton G Darren Harris G Ty'Reek Coleman UTIL Tate Sage UTIL Trey Miller,,,
+497,5370426106,slow_moe (1/2),0,134.75,F James Graham III F Samet Yigitoglu F ND Okafor G Adam Clark G Josh Hubbard G King Grace UTIL Diovion Famakinde UTIL Trey Thompson,,,
+498,5370897051,HarryHood555 (1/4),0,134,F Aiden Sherrell F Cooper Koch F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+498,5370897063,HarryHood555 (2/4),0,134,F Aiden Sherrell F Cooper Koch F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+498,5370906308,HarryHood555 (3/4),0,134,F Aiden Sherrell F Cooper Koch F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+498,5370906325,HarryHood555 (4/4),0,134,F Aiden Sherrell F Cooper Koch F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL B.J. Edwards UTIL Derrion Reid,,,
+498,5371022492,nwspring52 (2/6),0,134,F Cooper Koch F Derrion Reid F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL Aiden Sherrell UTIL B.J. Edwards,,,
+498,5371022501,nwspring52 (5/6),0,134,F Cooper Koch F Derrion Reid F Santiago Trouet G King Grace G Tate Sage G Pop Isaacs UTIL Aiden Sherrell UTIL B.J. Edwards,,,
+504,5370606911,okiecowpoke (2/3),0,133.5,F Samet Yigitoglu F Tristan Reed F Santiago Trouet G Adam Clark G King Grace G Ty'Reek Coleman UTIL Derrion Reid UTIL Pop Isaacs,,,
+505,5370655892,Raidermic,0,133,F Stas Sivka F Derrion Reid F Stephaun Walker G Adam Clark G King Grace G Bryce Lindsay UTIL Cooper Koch UTIL Isaia Howard,,,
+505,5370677070,David.Lee,0,133,F Stas Sivka F Santiago Trouet F Marquintez Dixon G Xzayvier Brown G Corey Stephenson G Jesse McIntosh UTIL James Graham III UTIL Kimani Hamilton,,,
+507,5370439426,sweat777,0,132.75,F Tristan Reed F Thomas Bassong F Kai Rogers G Markus Burton G Ilias Kamardine G Ty'Reek Coleman UTIL Samet Yigitoglu UTIL Cooper Koch,,,
+508,5370880759,timmy3558 (2/3),0,131.75,F James Graham III F Trevin Jirak F Santiago Trouet G Adam Clark G King Grace G Nate Johnson UTIL Ilias Kamardine UTIL Pop Isaacs,,,
+509,5370303842,Cogsfargh,0,131.25,F Terrence Hampton F Santiago Trouet F Thomas Bassong G King Grace G Isaia Howard G Paul McMillan IV UTIL Adam Clark UTIL Mike James,,,
+509,5370477790,3240,0,131.25,F Tristan Reed F Thomas Bassong F Sam Alexis G Xzayvier Brown G B.J. Edwards G RJ Johnson UTIL King Grace UTIL Bryce Lindsay,,,
+509,5370548004,cthru,0,131.25,F Cooper Koch F Derrion Reid F Santiago Trouet G Adam Clark G Pop Isaacs G Ty'Reek Coleman UTIL B.J. Edwards UTIL King Grace,,,
+509,5370847908,coaks (2/2),0,131.25,F James Graham III F Aiden Sherrell F Cooper Koch G Paul McMillan IV G Tate Sage G Damarion Bonds UTIL Tristan Reed UTIL Santiago Trouet,,,
+513,5370922327,uhatemenow (2/3),0,131,F Cooper Koch F Brian Carter Jr. F Roman Siulepa G King Grace G Paul McMillan IV G Pop Isaacs UTIL James Graham III UTIL Derrion Reid,,,
+514,5370447852,hallfreddy,0,130.75,F James Graham III F Santiago Trouet F Roman Siulepa G Josh Hubbard G Nate Johnson G Diovion Famakinde UTIL Adam Clark UTIL B.J. Edwards,,,
+515,5370914786,mclee5239,0,130,F Santiago Trouet F Marquintez Dixon F Sam Alexis G Xzayvier Brown G Markus Burton G RJ Johnson UTIL Josh Hubbard UTIL Stas Sivka,,,
+516,5370715281,mrcod1,0,129.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Xzayvier Brown G Ben Henshall G Ty'Reek Coleman UTIL Cooper Koch UTIL B.J. Edwards,,,
+517,5370363900,adamsm7189,0,129,F James Graham III F Kendyl Sanders F Tee Bartlett G Adam Clark G Josh Hubbard G Diovion Famakinde UTIL Xzayvier Brown UTIL B.J. Edwards,,,
+518,5370437625,slow_moe (2/2),0,128.5,F Tristan Reed F Devin Brown F ND Okafor G James Graham III G Sami Pissis G Josh Hubbard UTIL Darren Harris UTIL Diovion Famakinde,,,
+518,5370750060,therooks1,0,128.5,F Aiden Sherrell F Kimani Hamilton F Trey Thompson G James Graham III G Kael Combs G Diovion Famakinde UTIL Sami Pissis UTIL Adam Clark,,,
+520,5370554176,kingsping,0,128,F Tristan Reed F Derrion Reid F Santiago Trouet G B.J. Edwards G King Grace G Ben Henshall UTIL Terrence Hampton UTIL Stas Sivka,,,
+521,5370551349,mrrodgershood12 (1/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551350,mrrodgershood12 (2/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551351,mrrodgershood12 (3/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551352,mrrodgershood12 (4/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551353,mrrodgershood12 (5/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551354,mrrodgershood12 (6/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551355,mrrodgershood12 (7/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551356,mrrodgershood12 (8/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551357,mrrodgershood12 (9/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551358,mrrodgershood12 (10/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551359,mrrodgershood12 (11/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551360,mrrodgershood12 (12/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551361,mrrodgershood12 (13/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551362,mrrodgershood12 (14/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551363,mrrodgershood12 (15/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551364,mrrodgershood12 (16/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370551365,mrrodgershood12 (17/17),0,127.25,F Santiago Trouet F Thomas Bassong F Stephaun Walker G Adam Clark G King Grace G Tate Sage UTIL B.J. Edwards UTIL Derrion Reid,,,
+521,5370959652,braelyn123 (1/3),0,127.25,F Derrion Reid F Santiago Trouet F Stephaun Walker G Xzayvier Brown G B.J. Edwards G Pop Isaacs UTIL Adam Clark UTIL RJ Johnson,,,
+539,5370871752,spcfoster,0,127,F Cooper Koch F Terrence Hampton F Santiago Trouet G Ilias Kamardine G Ben Henshall G Tate Sage UTIL King Grace UTIL Tristan Reed,,,
+540,5370360034,JonBoyJackson (10/17),0,126.75,F Cooper Koch F Tristan Reed F Stephaun Walker G Ilias Kamardine G King Grace G Tate Sage UTIL Adam Clark UTIL Pop Isaacs,,,
+540,5370360037,JonBoyJackson (13/17),0,126.75,F Thomas Bassong F Stephaun Walker F Roman Siulepa G Josh Hubbard G Ilias Kamardine G King Grace UTIL Xzayvier Brown UTIL Corey Stephenson,,,
+540,5370547872,BoomerTesch,0,126.75,F Cooper Koch F Khani Rooths F Roman Siulepa G Adam Clark G Jaeden Mustaf G Isaia Howard UTIL Sami Pissis UTIL Stas Sivka,,,
+540,5370555156,42Ballerz (1/2),0,126.75,F Brian Carter Jr. F Stas Sivka F Santiago Trouet G Adam Clark G Tate Sage G Nate Johnson UTIL Sami Pissis UTIL Tristan Reed,,,
+540,5370555164,42Ballerz (2/2),0,126.75,F Brian Carter Jr. F Stas Sivka F Santiago Trouet G Adam Clark G Tate Sage G Nate Johnson UTIL Sami Pissis UTIL Tristan Reed,,,
+545,5370597727,Ctracefan (4/9),0,126.25,F Derrion Reid F Santiago Trouet F John Roland Jr. G Ilias Kamardine G King Grace G Tate Sage UTIL Adam Clark UTIL B.J. Edwards,,,
+546,5370777341,beng4800 (8/17),0,125.75,F Tristan Reed F Derrion Reid F Santiago Trouet G B.J. Edwards G King Grace G Isaia Howard UTIL Pop Isaacs UTIL Dayton Forsythe,,,
+547,5370913452,fringe.dweller,0,124.5,F Derrion Reid F Santiago Trouet F Roman Siulepa G Adam Clark G Josh Hubbard G Diovion Famakinde UTIL Xzayvier Brown UTIL B.J. Edwards,,,
+548,5370800505,oneworld60 (1/7),0,123.5,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Adam Clark G Markus Burton G Nate Johnson UTIL Ty'Reek Coleman UTIL Thomas Bassong,,,
+548,5370808696,oneworld60 (4/7),0,123.5,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Adam Clark G Markus Burton G Nate Johnson UTIL Ty'Reek Coleman UTIL Thomas Bassong,,,
+548,5370809365,oneworld60 (6/7),0,123.5,F Samet Yigitoglu F Cooper Koch F Santiago Trouet G Adam Clark G Markus Burton G Nate Johnson UTIL Ty'Reek Coleman UTIL Thomas Bassong,,,
+551,5370360032,JonBoyJackson (8/17),0,123.25,F Tristan Reed F Santiago Trouet F Stephaun Walker G King Grace G Ben Henshall G Tate Sage UTIL Xzayvier Brown UTIL Adam Clark,,,
+551,5370937721,ahilan22,0,123.25,F Derrion Reid F Kimani Hamilton F Santiago Trouet G Sami Pissis G Adam Clark G King Grace UTIL Ilias Kamardine UTIL Ethan Connery,,,
+553,5371022493,nwspring52 (3/6),0,123,F Samet Yigitoglu F Derrion Reid F Santiago Trouet G King Grace G Pop Isaacs G Nate Johnson UTIL Aiden Sherrell UTIL Markus Burton,,,
+553,5371022502,nwspring52 (6/6),0,123,F Samet Yigitoglu F Derrion Reid F Santiago Trouet G King Grace G Pop Isaacs G Nate Johnson UTIL Aiden Sherrell UTIL Markus Burton,,,
+555,5370842323,bigbrick,0,122.75,F Aiden Sherrell F Santiago Trouet F John Roland Jr. G James Graham III G Paul McMillan IV G Will Feagles UTIL Jaeden Mustaf UTIL Tajuan Simpkins,,,
+555,5370966158,GOOTIMES20,0,122.75,F Brian Carter Jr. F John Roland Jr. F Joseph Scott G King Grace G Jaeden Mustaf G Isaia Howard UTIL Mike James UTIL Cooper Koch,,,
+557,5370446370,Atalanta2019,0,122.25,F Cooper Koch F Derrion Reid F Stephaun Walker G James Graham III G B.J. Edwards G Ben Henshall UTIL King Grace UTIL Nate Johnson,,,
+558,5371022491,nwspring52 (1/6),0,121,F Cooper Koch F Derrion Reid F Santiago Trouet G B.J. Edwards G King Grace G Pop Isaacs UTIL Aiden Sherrell UTIL Ty'Reek Coleman,,,
+558,5371022500,nwspring52 (4/6),0,121,F Cooper Koch F Derrion Reid F Santiago Trouet G B.J. Edwards G King Grace G Pop Isaacs UTIL Aiden Sherrell UTIL Ty'Reek Coleman,,,
+560,5370725155,hckeytown,0,119.75,F Derrion Reid F Santiago Trouet F Stephaun Walker G Markus Burton G King Grace G Ben Henshall UTIL Cooper Koch UTIL B.J. Edwards,,,
+561,5370604646,donpope1,0,119,F Cooper Koch F Derrion Reid F Trey Thompson G Xzayvier Brown G B.J. Edwards G Patton Pinkins UTIL Adam Clark UTIL Santiago Trouet,,,
+561,5370610668,Supertrucker53 (1/2),0,119,F Derrion Reid F Santiago Trouet F Stephaun Walker G James Graham III G Sami Pissis G Josh Hubbard UTIL Pop Isaacs UTIL Ty'Reek Coleman,,,
+563,5370862849,jklodawizard,0,117.75,F Aiden Sherrell F Brian Carter Jr. F Santiago Trouet G Xzayvier Brown G Adam Clark G B.J. Edwards UTIL Mike Banks UTIL Tee Bartlett,,,
+564,5370825225,blaquekw (2/2),0,115.75,F Aiden Sherrell F Samet Yigitoglu F Stephaun Walker G Ben Henshall G RJ Johnson G Ty'Reek Coleman UTIL Sami Pissis UTIL Nate Johnson,,,
+565,5370630747,nicoh22 (8/9),0,115,F Trevin Jirak F Thomas Bassong F Stephaun Walker G Xzayvier Brown G Ilias Kamardine G Ben Henshall UTIL B.J. Edwards UTIL King Grace,,,
+566,5370919444,Stormlee,0,114.75,F Derrion Reid F Thomas Bassong F Roman Siulepa G Adam Clark G Ilias Kamardine G King Grace UTIL Sami Pissis UTIL Paul McMillan IV,,,
+567,5370860474,notyoucoach,0,114.5,F Devin Brown F Stas Sivka F Derrion Reid G ZZ Clark G King Grace G Bryce Lindsay UTIL Mike James UTIL Kimani Hamilton,,,
+568,5370458755,glenola,0,113.75,F Aiden Sherrell F Cooper Koch F Santiago Trouet G James Graham III G Nate Johnson G Diovion Famakinde UTIL B.J. Edwards UTIL Thomas Bassong,,,
+569,5370326187,ingermort,0,113.5,F Derrion Reid F Santiago Trouet F Cam Manyawu G B.J. Edwards G King Grace G Ty'Reek Coleman UTIL Adam Clark UTIL Terrence Hampton,,,
+570,5370318782,Cantwin2savelife,0,113.25,F James Graham III F Santiago Trouet F Roman Siulepa G Josh Hubbard G Nate Johnson G Diovion Famakinde UTIL Xzayvier Brown UTIL Adam Clark,,,
+570,5370380253,hacker33,0,113.25,F James Graham III F Santiago Trouet F Roman Siulepa G Josh Hubbard G Nate Johnson G Diovion Famakinde UTIL Xzayvier Brown UTIL Adam Clark,,,
+570,5370576081,Chuckoo,0,113.25,F James Graham III F Santiago Trouet F Roman Siulepa G Josh Hubbard G Nate Johnson G Diovion Famakinde UTIL Xzayvier Brown UTIL Adam Clark,,,
+573,5370945512,mudman83,0,112,F Kimani Hamilton F Santiago Trouet F ND Okafor G Adam Clark G Paul McMillan IV G Tate Sage UTIL Sami Pissis UTIL Xzayvier Brown,,,
+573,5370971843,braelyn123 (2/3),0,112,F Tristan Reed F Santiago Trouet F Roman Siulepa G Xzayvier Brown G Josh Hubbard G King Grace UTIL B.J. Edwards UTIL Patton Pinkins,,,
+575,5370487245,basaunders1 (1/2),0,109.5,F Tristan Reed F Derrion Reid F Stephaun Walker G Adam Clark G B.J. Edwards G Tate Sage UTIL Sami Pissis UTIL Ty'Reek Coleman,,,
+575,5370497258,basaunders1 (2/2),0,109.5,F Tristan Reed F Derrion Reid F Stephaun Walker G Adam Clark G B.J. Edwards G Tate Sage UTIL Sami Pissis UTIL Ty'Reek Coleman,,,
+577,5370348386,jcristian12 (1/2),0,108.75,F Tristan Reed F Derrion Reid F Santiago Trouet G Xzayvier Brown G Ty'Reek Coleman G Jesse McIntosh UTIL Adam Clark UTIL King Grace,,,
+578,5370692358,chazstrack,0,108.25,F Terrence Hampton F Stas Sivka F Santiago Trouet G Bryce Lindsay G Isaia Howard G Pop Isaacs UTIL Sami Pissis UTIL King Grace,,,
+579,5370978699,dawizanator (1/5),0,107.25,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Xzayvier Brown G Tate Sage G Diovion Famakinde UTIL Isaia Howard UTIL Derrion Reid,,,
+579,5370987970,dawizanator (2/5),0,107.25,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Xzayvier Brown G Tate Sage G Diovion Famakinde UTIL Isaia Howard UTIL Derrion Reid,,,
+579,5370987997,dawizanator (3/5),0,107.25,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Xzayvier Brown G Tate Sage G Diovion Famakinde UTIL Isaia Howard UTIL Derrion Reid,,,
+579,5370988020,dawizanator (4/5),0,107.25,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Xzayvier Brown G Tate Sage G Diovion Famakinde UTIL Isaia Howard UTIL Derrion Reid,,,
+579,5370996408,dawizanator (5/5),0,107.25,F Samet Yigitoglu F Cooper Koch F Tristan Reed G Xzayvier Brown G Tate Sage G Diovion Famakinde UTIL Isaia Howard UTIL Derrion Reid,,,
+584,5370557516,MeatAuction,0,106.5,F Aiden Sherrell F Trevin Jirak F Joseph Scott G B.J. Edwards G ZZ Clark G King Grace UTIL Terrence Hampton UTIL Thomas Bassong,,,
+585,5370973680,Bruwster42966,0,104.25,F James Graham III F Thomas Bassong F Roman Siulepa G Sami Pissis G Tate Sage G Pop Isaacs UTIL Cooper Koch UTIL King Grace,,,
+586,5370630746,nicoh22 (7/9),0,102,F Brian Carter Jr. F Santiago Trouet F Thomas Bassong G B.J. Edwards G Ilias Kamardine G King Grace UTIL Xzayvier Brown UTIL Roman Siulepa,,,
+587,5370350401,tlively13,0,101.25,F Aiden Sherrell F Cooper Koch F Tristan Reed G Markus Burton G ZZ Clark G Devontes Cobbs UTIL Paul McMillan IV UTIL Trey Miller,,,
+588,5370929283,litle,0,95.25,F James Graham III F Sam Alexis F Stephaun Walker G Xzayvier Brown G Mike James G King Grace UTIL Ben Henshall UTIL Roman Siulepa,,,
+589,5370317145,Shmendal,0,92.75,F Cooper Koch F Terrence Hampton F Santiago Trouet G B.J. Edwards G King Grace G Bryce Lindsay UTIL Stas Sivka UTIL Stephaun Walker,,,
+590,5370518904,Remi01,0,91,F Kimani Hamilton F Santiago Trouet F Stephaun Walker G Sami Pissis G Xzayvier Brown G Adam Clark UTIL Derrion Reid UTIL Tre Powell,,,
+591,5370667082,DaytonElite,0,84.25,F Samet Yigitoglu F Cooper Koch F Terrence Hampton G Ilias Kamardine G King Grace G Tate Sage UTIL Ty'Reek Coleman UTIL Stephaun Walker,,,
+592,5370343862,little_jerry,0,0,,,,
+592,5370430435,indierocker7,0,0,,,,
+592,5370589648,johnw1221,0,0,,,,
