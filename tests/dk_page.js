@@ -1727,6 +1727,21 @@ function audit(name, L, o) {
   // the main contests: And-One, Quarter Jukebox and Dime Time each filled by its own Max ROI (no shared block); a lineup
   // in up to 3 contests (the flagships' included) under the night cap; a test idea only in Dime Time. A qualifier
   // (winner-take-all) against the chalk field, its lineups' own sum shown against that field's median.
+  // a fill that throws partway (2026-12-08 bug fix): the portfolios go back to the set before the fill (in memory and as saved),
+  // Export DK entries is off, and a red line names the error and says nothing changed; the next fill completes as usual
+  const ff0 = await pg.evaluate(() => {
+    const sim0 = DKSim.simulate; let k = 0;
+    DKSim.simulate = function () { if (++k === 3) { DKSim.simulate = sim0; throw new Error("forced partway"); } return sim0.apply(this, arguments); };
+    $("pfExport").disabled = false;
+    return { pf: JSON.stringify(PF), saved: JSON.stringify(store("dkcbb-pf:" + slate.draft_group_id)), n: Object.values(PF).reduce((t, v) => t + v.length, 0) };
+  });
+  await pg.click("#pfRun");
+  await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
+  const ff1 = await pg.evaluate(() => ({ pf: JSON.stringify(PF), saved: JSON.stringify(store("dkcbb-pf:" + slate.draft_group_id)), exp: $("pfExport").disabled,
+    st: $("cutStatus").textContent, red: !!document.querySelector("#cutStatus .bad"), undo: JSON.stringify(store(undoKey())) }));
+  check("a fill that throws partway: the portfolios as before it (in memory and saved; " + ff0.n + " entries), Export DK entries off, a red line naming the error and saying nothing changed",
+        ff0.n > 0 && ff1.pf === ff0.pf && ff1.saved === ff0.saved && ff1.undo === ff0.pf && ff1.exp === true && ff1.red &&
+        /^Fill failed: forced partway\. Nothing changed: your portfolios are as they were before this fill\. Export DK entries is off until a fill completes\.$/.test(ff1.st), JSON.stringify([ff0.n, ff1.exp, ff1.red, ff1.st, ff1.pf === ff0.pf, ff1.saved === ff0.saved]));
   const blk0 = await pg.evaluate(() => {
     const keep = {}; document.querySelectorAll("#entriesBox input[data-cid]").forEach(i => { keep[i.dataset.cid] = i.value; });
     const set = (cid, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); i.value = String(v); };
