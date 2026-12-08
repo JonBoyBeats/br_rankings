@@ -5492,6 +5492,7 @@
       "id": "own-chalk",
       "kind": "scoreboard",
       "title": "Chalk miss",
+      "hidden": true,
       "read": "Era 3 10.71 ± 1.31 over 6 nights",
       "era_line": "Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)",
       "marks": [

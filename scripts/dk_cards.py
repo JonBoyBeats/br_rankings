@@ -548,7 +548,9 @@ def own_scoreboards(rows, misses=None, today=None):
         return scoreboard_marks([{"date": slate_date(k), "slate": k, "v": scale * St.mean(per[k][key]) if per[k][key] else None} for k in slates], better, tol)
     chalk = series("chalk", "low", 0.25)
     h, c = era_lines(chalk, "%.2f", "chalk-band MAE", today)
-    cards = [{"id": "own-chalk", "kind": "scoreboard", "title": "Chalk miss", "read": h, "era_line": c, "marks": chalk,
+    # hidden: off the Results tab (the hub for Jon, 2026-12-08), display only; the chalk-band MAE is still computed and stored (the
+    # VA + T ownership test is scored on it)
+    cards = [{"id": "own-chalk", "kind": "scoreboard", "title": "Chalk miss", "hidden": True, "read": h, "era_line": c, "marks": chalk,
               "mark_rule": "▲ that night's chalk-band MAE below the season median (by 0.25), ▼ above.",
               "details": [["Band", "max(projected, actual) %d%%+, contests of 100+ entries, mean over the night's contests" % E.CHALK_OWN],
                           ["Source", "own_eval.csv (live projected ownership vs the standings)"]]}]

@@ -88,6 +88,9 @@ check("lock status: an Out who played, a 27+ starter under 8 minutes", ls["marks
 own = [{"date": "2026-12-01", "draft_group": "1", "contest_id": "c", "dk_id": str(i), "p": p_, "a": a_, "n": 500, "type": "main"}
        for i, (p_, a_) in enumerate([(40, 30), (30, 45), (20, 10), (10, 25), (3, 1), (2, 4), (1, 0), (1, 1), (1, 0)])]
 sb = {c["id"]: c for c in C.own_scoreboards(own, today="2026-12-03")}
+check("chalk miss: hidden (display only), chalk-band MAE still computed; by-type table not hidden",
+      sb["own-chalk"].get("hidden") is True and sb["own-chalk"]["marks"][0]["v"] is not None
+      and not any(c.get("hidden") for c in C.own_scoreboards(own, today="2026-12-03") if c["id"] != "own-chalk"), sb["own-chalk"]["marks"])
 check("top-3 hit rate: 2 of the real top 3 in our top 3", abs(sb["own-top3"]["marks"][0]["v"] - 200 / 3) < 1e-9, sb["own-top3"]["marks"])
 _t8 = sum(sorted([30, 45, 10, 25, 1, 4, 0, 1, 0], reverse=True)[:8]) - 107
 check("top-8 concentration: a main's sim input is the projected ownership (gamma 1), |real top 8 − projected top 8|",
