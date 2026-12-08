@@ -1,12 +1,17 @@
-/* CFP best ball view of cfp.html: teams, the player pool, and a rankings builder ("My ranks").
-   Data: analysis/cfp.json (format "bestball", battle-royale-research scripts/cfp_bestball.py) and, when it is
-   there, the mirror's cfp_adp.json for the day's ADP. Uses cfp.html's DATA, POS, $, esc, pct, f1.
-   VORP is computed here so the replacement ranks can be changed on the page. */
+/* CFP best ball view of cfp.html: teams, the player pool, and a rankings builder ("My ranks") with tiers.
+   Data: analysis/cfp.json (format "bestball", battle-royale-research scripts/cfp_bestball.py); when they are
+   there, the mirror's cfp_adp.json for the day's ADP and analysis/cfp_tiers.json for the hub's tiers.
+   Uses cfp.html's DATA, POS, $, esc, pct, f1. VORP is computed here so the replacement ranks can be changed.
+
+   My ranks is one list of items: a player id, or BB_LINE, a tier line. Tier 1 starts at the top; each line
+   starts the next tier. Tiers only organise: the export is the flat order. */
 "use strict";
 var BB_MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/cfp_adp.json";
+var BB_TIERS = "analysis/cfp_tiers.json";
 var BB_GROUPS = ["QB", "RB", "WR/TE"];
 var BB_UPLOAD_COLS = ["id", "playerId", "firstName", "lastName", "adp", "projectedPoints", "salary", "positionRank", "slotName", "teamName", "lineupStatus", "byeWeek"];
-var BB = { sort: "vorp_rank", scope: "ALL", team: "", q: "", repl: {}, ranks: [], byId: {}, drag: null };
+var BB_LINE = "#";
+var BB = { sort: "vorp_rank", scope: "ALL", team: "", q: "", repl: {}, items: [], byId: {}, drag: null, sel: null, hub: null };
 
 // ---------------------------------------------------------------- pure logic
 /** field_rank (ADP, then Underdog's projection for the unpriced), VORP on Total and on R1, VORP rank, value. */
@@ -30,21 +35,58 @@ function bbCompute(players, repl) {
   ranked.forEach(function (p, i) { p.vorp_rank = i + 1; p.value = p.field_rank - p.vorp_rank; });
 }
 
+/** The players of a list, in order (tier lines dropped). */
+function bbIds(items) { return items.filter(function (x) { return x !== BB_LINE; }); }
+/** A list with no line at the very top and no two lines together (an empty tier is not a tier). A last line stays:
+    it is the new tier the next added player lands in. */
+function bbTidy(items) {
+  return items.filter(function (x, i) { return x !== BB_LINE || (i > 0 && items[i - 1] !== BB_LINE); });
+}
+/** The tier (1-based) of the item at index i. A line belongs to the tier it starts. */
+function bbTierAt(items, i) {
+  var t = 1;
+  for (var k = 0; k <= i && k < items.length; k++) if (items[k] === BB_LINE) t++;
+  return t;
+}
+function bbTierCount(items) { return items.length ? bbTierAt(items, items.length - 1) : 0; }
+function bbMove(list, from, to) {
+  if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return list;
+  var out = list.slice(), x = out.splice(from, 1)[0];
+  out.splice(to, 0, x);
+  return out;
+}
+/** The player at index i to the top of his own tier. */
+function bbToTop(items, i) {
+  var k = i;
+  while (k > 0 && items[k - 1] !== BB_LINE) k--;
+  return bbMove(items, i, k);
+}
+/** The player at index i to the bottom of tier `tier`; one past the last tier makes a new tier for him. */
+function bbToTier(items, i, tier) {
+  var out = items.slice(), x = out.splice(i, 1)[0], t = 1, k = 0;
+  while (k < out.length && !(out[k] === BB_LINE && t === tier)) { if (out[k] === BB_LINE) t++; k++; }
+  if (k === out.length && t < tier) out.push(BB_LINE, x); else out.splice(k, 0, x);
+  return out;
+}
+/** A tier line above the item at index i. */
+function bbLineAbove(items, i) { var out = items.slice(); out.splice(i, 0, BB_LINE); return out; }
+
 function bbCsvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v; }
 
 /** The Underdog rankings upload: my ranks in order, then everyone else in field (ADP) order.
-    `salary` carries the rank of a player on my list and is blank below it: that is how an import finds the list. */
-function bbExportCsv(players, ranks) {
-  var by = {}, n = {};
+    On a player of my list `salary` carries his rank and `byeWeek` his tier; both are blank below the list.
+    That is how an import finds the list and its tier lines. slotName is the real position, as Underdog has it. */
+function bbExportCsv(players, items) {
+  var by = {}, n = {}, on = {}, tier = {}, list = bbTidy(items), ids = bbIds(list);
   players.forEach(function (p) { by[p.ud_id] = p; });
-  var on = {};
-  ranks.forEach(function (id) { on[id] = 1; });
+  list.forEach(function (x, i) { if (x !== BB_LINE) { on[x] = 1; tier[x] = bbTierAt(list, i); } });
   var rest = players.filter(function (p) { return !on[p.ud_id]; }).sort(function (a, b) { return a.field_rank - b.field_rank; });
-  var order = ranks.map(function (id) { return by[id]; }).filter(Boolean).concat(rest);
+  var mine = ids.map(function (id) { return by[id]; }).filter(Boolean);
   var lines = [BB_UPLOAD_COLS.join(",")];
-  order.forEach(function (p, i) {
+  mine.concat(rest).forEach(function (p, i) {
     n[p.pos] = (n[p.pos] || 0) + 1;
-    lines.push([p.app_id, p.ud_id, p.first, p.last, p.adp, p.ud_points, i < ranks.length ? i + 1 : "", p.pos + n[p.pos], p.pos, p.team_name, "", ""].map(bbCsvCell).join(","));
+    var m = i < mine.length;
+    lines.push([p.app_id, p.ud_id, p.first, p.last, p.adp, p.ud_points, m ? i + 1 : "", p.pos + n[p.pos], p.pos, p.team_name, "", m ? tier[p.ud_id] : ""].map(bbCsvCell).join(","));
   });
   return lines.join("\n") + "\n";
 }
@@ -62,39 +104,54 @@ function bbCsvRows(text) {
   return rows;
 }
 
-/** An exported file back to a list of player ids. Rows with a `salary` are the list; a file with none
-    (an id-only upload, an Underdog export) is taken whole, in its order. */
+/** An exported file back to a list (players and tier lines). Rows with a `salary` are the list, `byeWeek` their
+    tier; a file with no salary anywhere (an id-only upload, an Underdog export) is taken whole, untiered. */
 function bbParseImport(text, players) {
   var byApp = {};
   players.forEach(function (p) { byApp[p.app_id] = p.ud_id; });
   var rows = bbCsvRows(text).filter(function (r) { return r.length && r[0].trim(); });
-  if (!rows.length) return { ranks: [], unknown: 0 };
+  if (!rows.length) return { items: [], unknown: 0 };
   var head = rows[0].map(function (c) { return c.trim().toLowerCase(); });
-  var hasHead = head[0] === "id", sal = hasHead ? head.indexOf("salary") : -1;
+  var hasHead = head[0] === "id", sal = hasHead ? head.indexOf("salary") : -1, bye = hasHead ? head.indexOf("byeweek") : -1;
   var body = hasHead ? rows.slice(1) : rows;
   var marked = sal >= 0 && body.some(function (r) { return (r[sal] || "").trim() !== ""; });
-  var seen = {}, ranks = [], unknown = 0;
+  var seen = {}, items = [], unknown = 0, last = null;
   body.forEach(function (r) {
     if (marked && (r[sal] || "").trim() === "") return;
     var id = byApp[r[0].trim()];
     if (!id) { unknown++; return; }
-    if (!seen[id]) { seen[id] = 1; ranks.push(id); }
+    if (seen[id]) return;
+    var t = marked && bye >= 0 ? parseInt(r[bye], 10) : NaN;
+    if (last != null && t > last) items.push(BB_LINE);
+    if (!isNaN(t)) last = t;
+    seen[id] = 1; items.push(id);
   });
-  return { ranks: ranks, unknown: unknown };
+  return { items: items, unknown: unknown };
 }
 
-function bbMove(list, from, to) {
-  if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return list;
-  var out = list.slice(), x = out.splice(from, 1)[0];
-  out.splice(to, 0, x);
-  return out;
+/** The hub's tier file ({tiers: [{name, members: [player names]}]}) as a list. Names it cannot place are returned. */
+function bbFromTiers(file, players) {
+  var byName = {}, items = [], missing = [], seen = {};
+  var key = function (s) { return String(s).toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(); };
+  players.forEach(function (p) { (byName[key(p.name)] = byName[key(p.name)] || []).push(p); });
+  (file.tiers || []).forEach(function (t, ti) {
+    var got = [];
+    (t.members || []).forEach(function (m) {
+      var abbr = (/\(([A-Z]+)\)\s*$/.exec(m) || [])[1], c = byName[key(m.replace(/\([A-Z]+\)\s*$/, ""))] || [];
+      if (abbr) c = c.filter(function (p) { return p.abbr === abbr; });
+      if (c.length !== 1 || seen[c[0].ud_id]) { missing.push(m); return; }
+      seen[c[0].ud_id] = 1; got.push(c[0].ud_id);
+    });
+    if (got.length) { if (items.length) items.push(BB_LINE); items = items.concat(got); }
+  });
+  return { items: items, missing: missing };
 }
 
 // ---------------------------------------------------------------- storage
 function bbLoad(key, dflt) { try { var v = localStorage.getItem(key); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; } }
 function bbSave(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* private mode: nothing saved */ } }
 function bbRanksKey() { return "cfp:ranks:" + DATA.slate_id; }
-function bbSetRanks(r) { BB.ranks = r; bbSave(bbRanksKey(), r); bbRenderPool(); bbRenderRanks(); }
+function bbSet(items) { BB.items = bbTidy(items); bbSave(bbRanksKey(), BB.items); bbRenderPool(); bbRenderRanks(); }
 
 // ---------------------------------------------------------------- render
 /** WR and TE are one group in this contest (the W/T slots); a TE keeps a small tag. Export keeps the real position. */
@@ -136,7 +193,7 @@ function bbPool() {
 function bbRenderPool() {
   var cols = [["vorp_rank", "#"], ["name", "Player"], ["field_rank", "ADP"], ["value", "Value"], ["per_game", "Per game"], ["exp_r1", "R1"], ["exp_total", "Total"], ["vorp", "VORP"], ["vorp_r1", "VORP R1"]];
   var on = {};
-  BB.ranks.forEach(function (id, i) { on[id] = i + 1; });
+  bbIds(BB.items).forEach(function (id, i) { on[id] = i + 1; });
   var html = "<table class=\"bb\"><tr><th></th>" + cols.map(function (c) { return "<th class=\"s" + (c[0] === BB.sort ? " on" : "") + (c[0] === "name" ? " l" : "") + "\" data-sort=\"" + c[0] + "\">" + c[1] + "</th>"; }).join("") + "</tr>";
   html += bbPool().map(function (p) {
     return "<tr" + (on[p.ud_id] ? " class=\"picked\"" : "") + "><td>" + (on[p.ud_id] ? "<span class=\"mine\">" + on[p.ud_id] + "</span>" : "<button type=\"button\" class=\"add\" data-add=\"" + p.ud_id + "\" aria-label=\"Add " + esc(p.name) + " to my ranks\">+</button>") + "</td>" +
@@ -151,40 +208,69 @@ function bbRenderPool() {
 }
 
 function bbRenderRanks() {
-  var n = { bye: 0 };
-  $("bbCount").textContent = BB.ranks.length;
-  $("bbList").innerHTML = BB.ranks.length ? BB.ranks.map(function (id, i) {
-    var p = BB.byId[id];
-    if (!p) return "";
-    if (p.seed <= 4) n.bye++;
-    return "<li draggable=\"true\" data-i=\"" + i + "\"><span class=\"rk\">" + (i + 1) + "</span>" +
+  var items = BB.items, n = bbIds(items).length, rank = 0, tier = 1, last = items.length - 1;
+  $("bbCount").textContent = n;
+  $("bbTabCount").textContent = n;
+  var html = items.length ? "<li class=\"tier fixed\" data-i=\"-1\"><b>Tier 1</b></li>" : "<li class=\"none\">Press + on a player to start your list.</li>";
+  items.forEach(function (x, i) {
+    if (x === BB_LINE) {
+      tier++;
+      html += "<li class=\"tier\" draggable=\"true\" data-i=\"" + i + "\"><b>Tier " + tier + "</b>" +
+        "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move the Tier " + tier + " line up\">▲</button>" +
+        "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move the Tier " + tier + " line down\"" + (i === last ? " disabled" : "") + ">▼</button>" +
+        "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Delete the Tier " + tier + " line\">✕</button></li>";
+      return;
+    }
+    var p = BB.byId[x];
+    rank++;
+    html += "<li class=\"pl" + (BB.sel === x ? " sel" : "") + "\" draggable=\"true\" data-i=\"" + i + "\" data-id=\"" + x + "\"><span class=\"rk\">" + rank + "</span>" +
       "<span class=\"who\"><span class=\"name\">" + esc(p.name) + "</span><span class=\"team\">" + bbPos(p) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + " · ADP " + (p.adp == null ? "–" : f1(p.adp)) + "</span></span>" +
       "<button type=\"button\" data-up=\"" + i + "\" aria-label=\"Move up\"" + (i === 0 ? " disabled" : "") + ">▲</button>" +
-      "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move down\"" + (i === BB.ranks.length - 1 ? " disabled" : "") + ">▼</button>" +
+      "<button type=\"button\" data-down=\"" + i + "\" aria-label=\"Move down\"" + (i === last ? " disabled" : "") + ">▼</button>" +
       "<button type=\"button\" data-del=\"" + i + "\" aria-label=\"Remove " + esc(p.name) + "\">✕</button></li>";
-  }).join("") : "<li class=\"none\">Press + on a player to start your list.</li>";
-  $("bbExport").disabled = !BB.ranks.length;
+  });
+  $("bbList").innerHTML = html;
+  $("bbExport").disabled = !n;
+
+  // the selected player's action bar (the big buttons a phone needs)
+  var si = BB.sel == null ? -1 : items.indexOf(BB.sel), bar = $("bbAct");
+  if (si < 0) { BB.sel = null; bar.hidden = true; return; }
+  var cur = bbTierAt(items, si), count = bbTierCount(items), opts = "";
+  for (var t = 1; t <= count + 1; t++) opts += "<option value=\"" + t + "\"" + (t === cur ? " selected" : "") + ">" + (t > count ? "New tier " + t : "Tier " + t) + "</option>";
+  bar.hidden = false;
+  $("bbActName").textContent = BB.byId[BB.sel].name;
+  $("bbActTier").innerHTML = opts;
+  $("bbActUp").disabled = si === 0;
+  $("bbActDown").disabled = si === last;
+  $("bbActTop").disabled = si === 0 || items[si - 1] === BB_LINE;
+  $("bbActLine").disabled = si === 0 || items[si - 1] === BB_LINE;
 }
 
 function bbRecompute() { bbCompute(DATA.players, BB.repl); bbRenderPool(); bbRenderRanks(); }
+function bbTab(which) {
+  $("bbGrid").dataset.tab = which;
+  Array.prototype.forEach.call($("bbTabs").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.tab === which)); });
+}
 
 // ---------------------------------------------------------------- wiring
 function bbInit() {
   DATA.players.forEach(function (p) { BB.byId[p.ud_id] = p; });
   BB.repl = bbLoad("cfp:repl", null) || JSON.parse(JSON.stringify(DATA.repl_rank));
-  BB.ranks = bbLoad(bbRanksKey(), []).filter(function (id) { return BB.byId[id]; });
+  BB.items = bbTidy(bbLoad(bbRanksKey(), []).filter(function (x) { return x === BB_LINE || BB.byId[x]; }));
   var wr = $("posSeg").querySelector("button[data-pos=\"WR\"]");
   wr.textContent = "WR/TE";
   $("posSeg").querySelector("button[data-pos=\"TE\"]").hidden = true;
-  $("bbTools").hidden = false; $("bbRanks").hidden = false; $("bbGrid").classList.add("on");
+  $("bbTools").hidden = false; $("bbRanks").hidden = false; $("bbTabs").hidden = false; $("bbGrid").classList.add("on");
+  bbTab("pool");
   $("bbTeam").innerHTML = "<option value=\"\">All teams</option>" + DATA.teams.map(function (t) { return "<option value=\"" + esc(t.abbr) + "\">" + t.seed + " " + esc(t.team) + "</option>"; }).join("");
   BB_GROUPS.forEach(function (g, i) { $("bbRepl" + i).value = BB.repl[g]; });
   bbRenderTeams(); bbRecompute();
 
+  $("bbTabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) bbTab(b.dataset.tab); });
   $("board").addEventListener("click", function (e) {
     var th = e.target.closest("th[data-sort]"), add = e.target.closest("button[data-add]");
     if (th) { BB.sort = th.dataset.sort; bbRenderPool(); }
-    if (add) bbSetRanks(BB.ranks.concat([add.dataset.add]));
+    if (add) bbSet(BB.items.concat([add.dataset.add]));
   });
   $("bbScope").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-scope]");
@@ -211,27 +297,37 @@ function bbInit() {
 
   var list = $("bbList");
   list.addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.up != null) bbSetRanks(bbMove(BB.ranks, +b.dataset.up, +b.dataset.up - 1));
-    else if (b.dataset.down != null) bbSetRanks(bbMove(BB.ranks, +b.dataset.down, +b.dataset.down + 1));
-    else if (b.dataset.del != null) bbSetRanks(BB.ranks.filter(function (_, i) { return i !== +b.dataset.del; }));
+    var b = e.target.closest("button"), li = e.target.closest("li.pl");
+    if (b) {
+      if (b.dataset.up != null) bbSet(bbMove(BB.items, +b.dataset.up, +b.dataset.up - 1));
+      else if (b.dataset.down != null) bbSet(bbMove(BB.items, +b.dataset.down, +b.dataset.down + 1));
+      else if (b.dataset.del != null) bbSet(BB.items.filter(function (_, i) { return i !== +b.dataset.del; }));
+    } else if (li) { BB.sel = BB.sel === li.dataset.id ? null : li.dataset.id; bbRenderRanks(); }
   });
-  list.addEventListener("dragstart", function (e) { var li = e.target.closest("li[data-i]"); if (li) { BB.drag = +li.dataset.i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", li.dataset.i); } });
+  list.addEventListener("dragstart", function (e) { var li = e.target.closest("li[draggable]"); if (li) { BB.drag = +li.dataset.i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", li.dataset.i); } });
   list.addEventListener("dragover", function (e) { if (BB.drag != null && e.target.closest("li[data-i]")) e.preventDefault(); });
   list.addEventListener("drop", function (e) {
     var li = e.target.closest("li[data-i]");
-    if (li && BB.drag != null) { e.preventDefault(); bbSetRanks(bbMove(BB.ranks, BB.drag, +li.dataset.i)); }
+    if (li && BB.drag != null) { e.preventDefault(); bbSet(bbMove(BB.items, BB.drag, Math.max(0, +li.dataset.i))); }   // the fixed Tier 1 header = the top
     BB.drag = null;
   });
   list.addEventListener("dragend", function () { BB.drag = null; });
 
+  var at = function () { return BB.items.indexOf(BB.sel); };
+  $("bbActUp").addEventListener("click", function () { bbSet(bbMove(BB.items, at(), at() - 1)); });
+  $("bbActDown").addEventListener("click", function () { bbSet(bbMove(BB.items, at(), at() + 1)); });
+  $("bbActTop").addEventListener("click", function () { bbSet(bbToTop(BB.items, at())); });
+  $("bbActTier").addEventListener("change", function () { bbSet(bbToTier(BB.items, at(), +this.value)); });
+  $("bbActLine").addEventListener("click", function () { bbSet(bbLineAbove(BB.items, at())); });
+  $("bbActDel").addEventListener("click", function () { var i = at(); BB.sel = null; bbSet(BB.items.filter(function (_, k) { return k !== i; })); });
+  $("bbActDone").addEventListener("click", function () { BB.sel = null; bbRenderRanks(); });
+
   $("bbExport").addEventListener("click", function () {
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([bbExportCsv(DATA.players, BB.ranks)], { type: "text/csv" }));
+    var a = document.createElement("a"), n = bbIds(BB.items).length;
+    a.href = URL.createObjectURL(new Blob([bbExportCsv(DATA.players, BB.items)], { type: "text/csv" }));
     a.download = "cfp_ranks_" + new Date().toISOString().slice(0, 10) + ".csv";
     document.body.appendChild(a); a.click(); a.remove();
-    $("bbMsg").textContent = "Exported " + BB.ranks.length + " ranked, " + (DATA.players.length - BB.ranks.length) + " after them in ADP order.";
+    $("bbMsg").textContent = "Exported " + n + " ranked, " + (DATA.players.length - n) + " after them in ADP order.";
   });
   $("bbImportBtn").addEventListener("click", function () { $("bbImport").click(); });
   $("bbImport").addEventListener("change", function () {
@@ -239,18 +335,34 @@ function bbInit() {
     if (!f) return;
     var rd = new FileReader();
     rd.onload = function () {
-      var res = bbParseImport(rd.result, DATA.players);
+      var res = bbParseImport(rd.result, DATA.players), n = bbIds(res.items).length, have = bbIds(BB.items).length;
       self.value = "";
-      if (!res.ranks.length) { $("bbMsg").textContent = "No players from this slate in that file."; return; }
-      if (BB.ranks.length && !confirm("Replace your " + BB.ranks.length + " ranked players with the " + res.ranks.length + " in this file?")) return;
-      bbSetRanks(res.ranks);
-      $("bbMsg").textContent = "Imported " + res.ranks.length + " players" + (res.unknown ? " (" + res.unknown + " rows not on this slate skipped)" : "") + ".";
+      if (!n) { $("bbMsg").textContent = "No players from this slate in that file."; return; }
+      if (have && !confirm("Replace your " + have + " ranked players with the " + n + " in this file?")) return;
+      BB.sel = null; bbSet(res.items);
+      $("bbMsg").textContent = "Imported " + n + " players in " + bbTierCount(BB.items) + " tier(s)" + (res.unknown ? " (" + res.unknown + " rows not on this slate skipped)" : "") + ".";
     };
     rd.readAsText(f);
   });
   $("bbClear").addEventListener("click", function () {
-    if (BB.ranks.length && confirm("Remove all " + BB.ranks.length + " players from your ranks?")) { bbSetRanks([]); $("bbMsg").textContent = ""; }
+    var have = bbIds(BB.items).length;
+    if (have && confirm("Remove all " + have + " players from your ranks?")) { BB.sel = null; bbSet([]); $("bbMsg").textContent = ""; }
   });
+  $("bbHub").addEventListener("click", function () {
+    var res = bbFromTiers(BB.hub, DATA.players), n = bbIds(res.items).length, have = bbIds(BB.items).length;
+    if (!n) { $("bbMsg").textContent = "The hub tiers file has no players from this slate."; return; }
+    if (have && !confirm("Replace your " + have + " ranked players with the hub's " + n + " in " + bbTierCount(res.items) + " tier(s)?")) return;
+    BB.sel = null; bbSet(res.items);
+    $("bbMsg").textContent = "Loaded " + n + " players in " + bbTierCount(BB.items) + " tier(s) from the hub" + (res.missing.length ? "; not found: " + res.missing.join(", ") : "") + ".";
+  });
+
+  // the hub's tiers, when the file is there: the button only shows then
+  fetch(BB_TIERS + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+    if (!t || !(t.tiers || []).length) return;
+    BB.hub = t;
+    $("bbHub").hidden = false;
+    $("bbHub").title = "Hub tiers" + (t.updated ? ", updated " + t.updated : "");
+  }).catch(function () { /* no hub tiers yet */ });
 
   // the day's ADP from the mirror, when it is newer than the build's
   fetch(BB_MIRROR + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
@@ -262,4 +374,5 @@ function bbInit() {
   }).catch(function () { /* no mirror file yet: the build's ADP stands */ });
 }
 
-if (typeof module !== "undefined") module.exports = { bbCompute: bbCompute, bbExportCsv: bbExportCsv, bbParseImport: bbParseImport, bbMove: bbMove, BB_UPLOAD_COLS: BB_UPLOAD_COLS };
+if (typeof module !== "undefined") module.exports = { BB_LINE: BB_LINE, BB_UPLOAD_COLS: BB_UPLOAD_COLS, bbCompute: bbCompute, bbIds: bbIds, bbTidy: bbTidy, bbTierAt: bbTierAt, bbTierCount: bbTierCount,
+  bbMove: bbMove, bbToTop: bbToTop, bbToTier: bbToTier, bbLineAbove: bbLineAbove, bbExportCsv: bbExportCsv, bbParseImport: bbParseImport, bbFromTiers: bbFromTiers };

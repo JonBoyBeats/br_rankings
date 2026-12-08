@@ -1,0 +1,198 @@
+// The CFP best-ball page's rankings builder (cfp.html + cfp_bb.js): the tier logic as plain functions, then the page
+// in a headless browser at desktop and at a phone: add, reorder, tiers (lines, drag, move to tier, top of tier),
+// filters, the VORP replacement boxes, export / import round trip with tiers, "Load hub tiers", saved in the
+// browser, and the NFL playoff view left alone. Files are served from the checkout; nothing is fetched.
+//
+//   node tests/cfp_bb.js [screenshot dir]
+const { chromium, devices } = require("playwright");
+const fs = require("fs"), os = require("os"), path = require("path");
+const m = require("../cfp_bb.js");
+
+const ROOT = path.join(__dirname, ".."), SHOTS = process.argv[2] || null, L = m.BB_LINE;
+let fails = 0, passes = 0;
+const ok = (c, t) => { c ? passes++ : (fails++, console.log("FAIL " + t)); };
+const eq = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + " got " + JSON.stringify(a));
+
+// ---- tier logic
+eq(m.bbTidy([L, "a", L, L, "b", L]), ["a", L, "b", L], "tidy drops a top line and doubled lines, keeps a last one");
+eq(m.bbTierAt(["a", L, "b", "c", L, "d"], 3), 2, "tier of an item");
+eq(m.bbToTop(["a", L, "b", "c", "d"], 4), ["a", L, "d", "b", "c"], "top of tier");
+eq(m.bbToTier(["a", L, "b", "c", L, "d"], 5, 1), ["a", "d", L, "b", "c", L], "to the bottom of tier 1");
+eq(m.bbToTier(["a", "b"], 1, 2), ["a", L, "b"], "to a new tier");
+eq(m.bbLineAbove(["a", "b", "c"], 2), ["a", "b", L, "c"], "line above");
+const P = [["a", "A1", 1], ["b", "B1", 2], ["c", "C1", 3], ["d", "D1", null]].map(([id, app, adp]) => ({ ud_id: id, app_id: app, first: id, last: id.toUpperCase(),
+  name: id + " " + id.toUpperCase(), abbr: "X", adp, ud_points: 1, pos: "WR", grp: "WR/TE", team_name: "T", exp_total: 1, exp_r1: 1 }));
+m.bbCompute(P, { QB: 1, RB: 1, "WR/TE": 1 });
+const csv0 = m.bbExportCsv(P, ["c", L, "a"]);
+eq(csv0.trim().split("\n").slice(1).map(l => l.split(",")).map(r => [r[0], r[6], r[11]]), [["C1", "1", "1"], ["A1", "2", "2"], ["B1", "", ""], ["D1", "", ""]],
+  "export: flat order, rank in salary, tier in byeWeek, the rest by ADP");
+eq(m.bbParseImport(csv0, P).items, ["c", L, "a"], "import restores the list and its tier line");
+eq(m.bbParseImport("id\nB1\nA1\n", P).items, ["b", "a"], "an id-only file imports whole, untiered");
+eq(m.bbFromTiers({ tiers: [{ name: "1", members: ["c C", "zz"] }, { name: "2", members: ["a A (X)"] }] }, P), { items: ["c", L, "a"], missing: ["zz"] }, "hub tiers file to a list");
+
+// ---- the page
+const HUB = { updated: "test", tiers: [{ name: "Tier 1", members: ["Malachi Toney", "Arch Manning"] }, { name: "Tier 2", members: ["DeSean Bishop", "Nobody Atall"] }] };
+async function open(browser, opts, hub) {
+  const ctx = await browser.newContext(Object.assign({ acceptDownloads: true }, opts));
+  const pg = await ctx.newPage(), errs = [];
+  pg.on("pageerror", e => errs.push(e.message));
+  pg.on("dialog", d => d.accept());
+  await ctx.route("**/*", r => {
+    const u = new URL(r.request().url());
+    if (u.hostname !== "site.test") return r.abort();
+    if (u.pathname === "/analysis/cfp_tiers.json") return hub ? r.fulfill({ json: HUB }) : r.fulfill({ status: 404, body: "" });
+    const f = path.join(ROOT, u.pathname);
+    return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" });
+  });
+  await pg.goto("http://site.test/cfp.html");
+  await pg.waitForSelector("button[data-add]");
+  return { ctx, pg, errs };
+}
+const names = pg => pg.locator("#bbList li.pl .name").allInnerTexts();
+/** the list as text: player surnames and "|" for a tier line */
+const shape = async pg => (await pg.locator("#bbList li").evaluateAll(els => els.filter(e => !e.classList.contains("fixed") && !e.classList.contains("none"))
+  .map(e => e.classList.contains("tier") ? "|" : e.querySelector(".name").textContent.split(" ").pop()))).join(" ");
+const add = (pg, n) => pg.locator("#board tr", { hasText: n }).locator("button[data-add]").click();
+const shot = async (pg, name) => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, name) }); };
+
+(async () => {
+  const browser = await chromium.launch();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cfpbb-"));
+
+  // ---------------- desktop
+  let { ctx, pg, errs } = await open(browser, { viewport: { width: 1400, height: 1300 } }, true);
+  ok(await pg.locator("#bbTabs").isHidden(), "desktop: no Pool / My ranks tabs, both panels show");
+  for (const n of ["Malachi Toney", "DeSean Bishop", "Bear Bachmeier", "Arch Manning", "Ryan Wingo"]) await add(pg, n);
+  eq(await shape(pg), "Toney Bishop Bachmeier Manning Wingo", "desktop: + adds to the bottom, in order");
+  await pg.click("#bbList li.pl >> nth=2");                                   // select Bachmeier
+  ok(await pg.locator("#bbAct").isVisible() && (await pg.locator("#bbActName").innerText()) === "Bear Bachmeier", "selecting a player opens his action bar");
+  await pg.click("#bbActLine");
+  eq(await shape(pg), "Toney Bishop | Bachmeier Manning Wingo", "tier line above the selected player");
+  ok((await pg.locator("#bbList li.tier b").allInnerTexts()).join() === "TIER 1,TIER 2" || (await pg.locator("#bbList li.tier b").allInnerTexts()).join() === "Tier 1,Tier 2", "tier labels");
+  await pg.click("#bbList li.pl >> nth=4");                                   // Wingo
+  await pg.selectOption("#bbActTier", "1");
+  eq(await shape(pg), "Toney Bishop Wingo | Bachmeier Manning", "move to tier 1 puts him at the bottom of it");
+  await pg.click("#bbActTop");
+  eq(await shape(pg), "Wingo Toney Bishop | Bachmeier Manning", "top of tier");
+  await pg.selectOption("#bbActTier", "3");
+  eq(await shape(pg), "Toney Bishop | Bachmeier Manning | Wingo", "move to a new tier");
+  await pg.locator("#bbList li.pl", { hasText: "Arch Manning" }).dragTo(pg.locator("#bbList li.pl", { hasText: "DeSean Bishop" }));
+  eq(await shape(pg), "Toney Manning Bishop | Bachmeier | Wingo", "drag a player across a tier line");
+  await pg.locator("#bbList li.tier:not(.fixed) >> nth=0").dragTo(pg.locator("#bbList li.pl", { hasText: "Arch Manning" }));
+  eq(await shape(pg), "Toney | Manning Bishop Bachmeier | Wingo", "drag a tier line");
+  await pg.click("#bbList li.tier:not(.fixed) >> nth=1 >> button[data-del]");
+  eq(await shape(pg), "Toney | Manning Bishop Bachmeier Wingo", "delete a tier line");
+  await pg.click("#bbList li.pl >> nth=1 >> button[data-up]");
+  eq(await shape(pg), "Toney Manning | Bishop Bachmeier Wingo", "the arrow carries a player over a line into the tier above");
+  await pg.click("#bbList li.pl >> nth=4 >> button[data-del]");
+  eq(await shape(pg), "Toney Manning | Bishop Bachmeier", "remove a player");
+  ok(await pg.locator("#board tr.picked").count() === 4, "ranked players are marked in the pool");
+
+  // filters, search, replacement boxes
+  await pg.click('button[data-scope="BYE"]');
+  ok((await pg.locator("#board td.nm").allInnerTexts()).every(t => /bye/.test(t)), "Bye filter");
+  await pg.click('button[data-scope="ALL"]');
+  ok(await pg.locator('button[data-pos="TE"]').isHidden() && (await pg.locator('button[data-pos="WR"]').innerText()) === "WR/TE", "one WR/TE button");
+  await pg.click('button[data-pos="WR"]');
+  const wt = await pg.locator("#board td.nm .team").allInnerTexts();
+  ok(wt.length > 20 && wt.every(t => /^WR\/TE/.test(t)), "WR/TE filter shows the group together");
+  await pg.click('button[data-pos="ALL"]');
+  await pg.selectOption("#bbTeam", "TENN");
+  ok((await pg.locator("#board td.nm").allInnerTexts()).every(t => /TENN/.test(t)), "team filter");
+  await pg.selectOption("#bbTeam", "");
+  await pg.fill("#bbSearch", "faizon");
+  ok(await pg.locator("#board tr", { hasText: "Faizon Brandon" }).count() === 1, "search reaches a player left out of the pool");
+  await pg.fill("#bbSearch", "");
+  const vorp = () => pg.locator("#board tr", { hasText: "Darian Mensah" }).locator("td").nth(8).innerText();
+  const v0 = +(await vorp());
+  await pg.fill("#bbRepl0", "11");
+  ok(+(await vorp()) > v0, "a deeper QB replacement rank raises a QB's VORP");
+  await pg.click("#bbReplReset");
+  ok(+(await vorp()) === v0, "Reset restores the default replacement ranks");
+
+  // export / import with tiers, saved in the browser
+  const [dl] = await Promise.all([pg.waitForEvent("download"), pg.click("#bbExport")]);
+  const file = path.join(tmp, "export.csv"); await dl.saveAs(file);
+  const rows = fs.readFileSync(file, "utf8").trim().split("\n").map(l => l.split(","));
+  const slate = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cfp.json"), "utf8")).players.length;
+  eq(rows[0], m.BB_UPLOAD_COLS, "export header is the cfb/uploads header");
+  ok(rows.length - 1 === slate && new Set(rows.slice(1).map(r => r[0])).size === slate, "export has every player on the slate once");
+  eq(rows.slice(1, 5).map(r => [r[3], r[6], r[11]]), [["Toney", "1", "1"], ["Manning", "2", "1"], ["Bishop", "3", "2"], ["Bachmeier", "4", "2"]], "my list first, flat, with rank and tier");
+  const adps = rows.slice(5).map(r => r[4]).filter(x => x !== "").map(Number);
+  ok(adps.every((x, i) => i === 0 || x >= adps[i - 1]) && rows.slice(5).every(r => r[6] === "" && r[11] === ""), "the rest follow in ADP order, unmarked");
+  ok(rows.slice(1).some(r => r[8] === "TE"), "export keeps the real position (TE)");
+  await pg.click("#bbClear");
+  eq(await shape(pg), "", "clear");
+  await pg.setInputFiles("#bbImport", file);
+  await pg.waitForSelector("#bbList li.pl");
+  eq(await shape(pg), "Toney Manning | Bishop Bachmeier", "import restores my list and its tiers, not all " + slate);
+  await pg.reload(); await pg.waitForSelector("#bbList li.pl");
+  eq(await shape(pg), "Toney Manning | Bishop Bachmeier", "list and tiers survive a reload");
+
+  // hub tiers
+  ok(await pg.locator("#bbHub").isVisible(), "Load hub tiers shows when the tiers file is there");
+  await pg.click("#bbHub");                                                    // confirm is accepted by the dialog handler
+  eq(await shape(pg), "Toney Manning | Bishop", "hub tiers replace the list after a confirm");
+  ok(/not found: Nobody Atall/.test(await pg.locator("#bbMsg").innerText()), "a hub name that is not on the slate is reported");
+  await shot(pg, "cfp_tiers_desktop.png");
+  ok(errs.length === 0, "desktop: no page errors " + JSON.stringify(errs));
+  await ctx.close();
+
+  // a dismissed confirm leaves the list alone; no tiers file = no button
+  ({ ctx, pg, errs } = await open(browser, { viewport: { width: 1400, height: 900 } }, true));
+  await add(pg, "Bear Bachmeier");
+  pg.removeAllListeners("dialog"); pg.on("dialog", d => d.dismiss());
+  await pg.click("#bbHub");
+  eq(await shape(pg), "Bachmeier", "declining the confirm keeps my ranks");
+  await ctx.close();
+  ({ ctx, pg } = await open(browser, { viewport: { width: 1400, height: 900 } }, false));
+  ok(await pg.locator("#bbHub").isHidden(), "no hub tiers file: no button");
+  await ctx.close();
+
+  // ---------------- phone
+  ({ ctx, pg, errs } = await open(browser, devices["iPhone 13"], false));
+  ok(await pg.locator("#bbTabs").isVisible() && await pg.locator("#board").isVisible() && await pg.locator("#bbRanks").isHidden(), "phone: tabs, the pool first");
+  for (const n of ["Malachi Toney", "DeSean Bishop", "Bear Bachmeier", "Arch Manning"]) { await pg.locator("#board tr", { hasText: n }).locator("button[data-add]").tap(); }
+  ok((await pg.locator("#bbTabCount").innerText()) === "4", "phone: the My ranks tab counts what was added");
+  await shot(pg, "cfp_tiers_phone_pool.png");
+  await pg.locator('#bbTabs button[data-tab="ranks"]').tap();
+  ok(await pg.locator("#bbRanks").isVisible() && await pg.locator("#board").isHidden(), "phone: the My ranks tab shows the list alone");
+  await pg.locator("#bbList li.pl >> nth=2 >> .who").tap();                    // Bachmeier
+  const box = async sel => pg.locator(sel).boundingBox();
+  for (const sel of ["#bbActUp", "#bbActDown", "#bbActTop", "#bbActLine", "#bbActDel"]) { const b = await box(sel); ok(b && b.height >= 44 && b.width >= 80, "phone: " + sel + " is a big button (" + (b && Math.round(b.width) + "x" + Math.round(b.height)) + ")"); }
+  await pg.locator("#bbActLine").tap();
+  await pg.locator("#bbActUp").tap();
+  eq(await shape(pg), "Toney Bishop Bachmeier | Manning", "phone: line above, then Up carries him over it");
+  await pg.locator("#bbActUp").tap();
+  await pg.locator("#bbActDown").tap(); await pg.locator("#bbActDown").tap();
+  eq(await shape(pg), "Toney Bishop | Bachmeier Manning", "phone: Down carries him back under the line");
+  await pg.selectOption("#bbActTier", "1");
+  await pg.locator("#bbActTop").tap();
+  eq(await shape(pg), "Bachmeier Toney Bishop | Manning", "phone: move to tier 1, then top of tier");
+  await pg.locator("#bbList li.tier:not(.fixed) >> button[data-up]").tap();
+  eq(await shape(pg), "Bachmeier Toney | Bishop Manning", "phone: a line's arrow moves the line");
+  const inView = await pg.locator("#bbAct").evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; });
+  ok(inView, "phone: the action bar stays on screen");
+  ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "phone: the My ranks tab does not scroll sideways");
+  await shot(pg, "cfp_tiers_phone_ranks.png");
+  await pg.locator("#bbActDel").tap();
+  eq(await shape(pg), "Toney | Bishop Manning", "phone: remove");
+  ok(await pg.locator("#bbAct").isHidden(), "phone: the bar closes when its player is gone");
+  ok(errs.length === 0, "phone: no page errors " + JSON.stringify(errs));
+  await ctx.close();
+
+  // ---------------- the NFL playoff view is as it was
+  ({ ctx, pg, errs } = await open(browser, { viewport: { width: 1100, height: 900 } }, false).catch(() => ({})));
+  if (pg) await ctx.close();
+  ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  pg = await ctx.newPage(); errs = [];
+  pg.on("pageerror", e => errs.push(e.message));
+  await ctx.route("**/*", r => { const u = new URL(r.request().url()), f = path.join(ROOT, u.pathname); return u.hostname === "site.test" && fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort(); });
+  await pg.goto("http://site.test/cfp.html?league=nfl"); await pg.waitForSelector("#board .row");
+  ok(await pg.locator("#bbTools").isHidden() && await pg.locator("#bbRanks").isHidden() && await pg.locator("#bbTabs").isHidden(), "NFL view: no builder");
+  ok(await pg.locator('button[data-pos="TE"]').isVisible() && (await pg.locator('button[data-pos="WR"]').innerText()) === "WR", "NFL view: separate WR and TE");
+  ok(errs.length === 0, "NFL view: no page errors " + JSON.stringify(errs));
+  await browser.close();
+  console.log(`${passes} passed, ${fails} failed`);
+  process.exit(fails ? 1 : 0);
+})();

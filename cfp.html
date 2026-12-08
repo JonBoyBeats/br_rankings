@@ -106,6 +106,20 @@
   .rhead { padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .rbtns { display: inline-flex; gap: 6px; margin-left: auto; }
   #bbList { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+  #bbTabs { display: none; margin-bottom: 10px; }
+  #bbTabs button { flex: 1; justify-content: center; }
+  #bbTabCount { margin-left: 6px; opacity: .7; }
+  #bbList li.tier { grid-template-columns: minmax(0, 1fr) 26px 26px 26px; background: var(--bg); border-top: 2px solid var(--t2); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  #bbList li.tier.fixed { cursor: default; }
+  #bbList li.sel { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--up); }
+  #bbAct { border-top: 1px solid var(--line-strong); padding: 8px; display: flex; flex-direction: column; gap: 6px; background: var(--surface-2); border-radius: 0 0 10px 10px; }
+  .actname { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; }
+  .actrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .big { all: unset; cursor: pointer; text-align: center; min-height: 44px; line-height: 1.15; display: flex; align-items: center; justify-content: center; padding: 0 4px; font-size: 13px; font-weight: 600; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .big:disabled { color: var(--muted); opacity: .45; cursor: default; }
+  .big.dn { color: var(--down); }
+  .acttier { display: flex; flex-direction: column; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acttier select { height: 30px; font-size: 13px; }
   #bbList li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 26px 26px 26px; align-items: center; gap: 4px; padding: 5px 8px; border-bottom: 1px solid var(--line); cursor: grab; }
   #bbList li.none { display: block; color: var(--muted); font-size: 13px; padding: 16px 12px; cursor: default; }
   #bbList .rk { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
@@ -115,7 +129,18 @@
   #bbList button:disabled { opacity: .25; cursor: default; }
   .rmsg { padding: 8px 12px; font-size: 12px; color: var(--muted); }
   .rmsg:empty { display: none; }
-  @media (max-width: 980px) { #bbGrid.on { grid-template-columns: 1fr; } #bbRanks { position: static; max-height: 60vh; } }
+  @media (max-width: 980px) {
+    #bbGrid.on { grid-template-columns: 1fr; }
+    #bbTabs:not([hidden]) { display: flex; width: 100%; }
+    #bbGrid[data-tab="pool"] #bbRanks, #bbGrid[data-tab="ranks"] #board { display: none; }
+    #bbRanks { position: static; max-height: none; }
+    #bbList { overflow: visible; }
+    #bbList li { grid-template-columns: 26px minmax(0, 1fr) 40px 40px 40px; padding: 6px 8px; }
+    #bbList li.tier { grid-template-columns: minmax(0, 1fr) 40px 40px 40px; }
+    #bbList button { height: 40px; line-height: 40px; font-size: 15px; }
+    #bbAct { position: sticky; bottom: 0; }
+    .bb .add { width: 36px; height: 36px; line-height: 34px; font-size: 20px; }
+  }
 
   .empty { padding: 28px 14px; text-align: center; color: var(--muted); font-size: 14px; }
   .footnote { color: var(--muted); font-size: 12.5px; margin-top: 12px; line-height: 1.6; }
@@ -193,6 +218,10 @@
       </span>
     </div>
   </div>
+  <div class="seg" id="bbTabs" role="group" aria-label="Pool or my ranks" hidden>
+    <button type="button" data-tab="pool" aria-pressed="true">Pool</button>
+    <button type="button" data-tab="ranks" aria-pressed="false">My ranks <span id="bbTabCount">0</span></button>
+  </div>
   <div id="bbGrid">
     <div class="board" id="board"><div class="empty">Loading…</div></div>
     <aside id="bbRanks" hidden>
@@ -201,10 +230,24 @@
           <button type="button" class="btn" id="bbExport" disabled>Export CSV</button>
           <button type="button" class="btn" id="bbImportBtn">Import</button>
           <button type="button" class="btn" id="bbClear">Clear</button>
+          <button type="button" class="btn" id="bbHub" hidden>Load hub tiers</button>
           <input type="file" id="bbImport" accept=".csv,text/csv" hidden>
         </span>
       </div>
       <ol id="bbList"></ol>
+      <div id="bbAct" hidden>
+        <div class="actname"><b id="bbActName"></b><button type="button" class="btn" id="bbActDone">Done</button></div>
+        <div class="actrow">
+          <button type="button" class="big" id="bbActUp">▲ Up</button>
+          <button type="button" class="big" id="bbActDown">▼ Down</button>
+          <button type="button" class="big" id="bbActTop">⤒ Top of tier</button>
+        </div>
+        <div class="actrow">
+          <label class="acttier">Move to <select id="bbActTier" class="inp" aria-label="Move to tier"></select></label>
+          <button type="button" class="big" id="bbActLine">Tier line above</button>
+          <button type="button" class="big dn" id="bbActDel">✕ Remove</button>
+        </div>
+      </div>
       <div class="rmsg" id="bbMsg" role="status"></div>
     </aside>
   </div>
@@ -214,7 +257,7 @@
     <b>Teams</b>: chances to play each round are fitted to Kalshi's reach-the-quarterfinal, semifinal, final and champion markets on the real bracket. Can meet in R3 / final: who a team could face in the semifinal and the title game.
     <b>Per game</b> is actual Underdog PPG blended with our weekly projections, each weighted by its weeks. <b>R1</b> is his first-round game (0 for a bye team). <b>Total</b> = points per round x the chance his team plays it.
     <b>VORP</b> is Total over the replacement at his position: the player at the rank in the boxes above (QB 7; RB and WR-TE start at half the number the ADP top 40 holds). Change a box and VORP and Value recompute. <b>Value</b> = field rank minus VORP rank (green = we rank him earlier than the field).
-    <b>My ranks</b>: + adds a player to the bottom; drag or use the arrows to reorder; saved in this browser. Export writes the Underdog rankings upload with your list first and everyone else after it in ADP order; Import reads an exported file back.
+    <b>My ranks</b>: + adds a player to the bottom; drag or use the arrows to reorder; saved in this browser. Tiers are lines inside the list: tap a player for the big buttons (up, down, top of tier, move to a tier, put a tier line above him); drag a line or use its arrows to move it, ✕ on a line deletes it. Tiers only organise: the export is the flat order. Export writes the Underdog rankings upload with your list first and everyone else after it in ADP order; Import reads an exported file back.
     The ADP column is Underdog's ADP, or in grey the field rank by Underdog's own projection for players with no ADP yet. Players out for the season and backup QBs are left off.
     These projections have no playoff track record: a model, not a measured edge.
   </p>
