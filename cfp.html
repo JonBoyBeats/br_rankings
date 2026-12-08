@@ -77,6 +77,20 @@
   .num small { color: var(--muted); font-size: 11px; }
   .dim { color: var(--muted); }
 
+  /* ---------- CFP best ball (analysis/cfp.json with format "bestball") ---------- */
+  .bbwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; margin-bottom: 14px; }
+  table.bb { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .bb th { background: var(--surface-2); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 8px; text-align: right; white-space: nowrap; }
+  .bb th.s { cursor: pointer; } .bb th.on { color: var(--ink); }
+  .bb td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: right; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bb th:first-child, .bb td:first-child, .bb .l { text-align: left; }
+  .bb td.nm, .bb td.meet { text-align: left; }
+  .bb td.nm { font-family: var(--sans); font-size: 13.5px; font-weight: 500; }
+  .bb td.meet { font-size: 11px; color: var(--muted); white-space: normal; }
+  .bb tr.sep td { background: var(--bg); color: var(--muted); font-size: 11px; text-align: left; border-top: 2px solid var(--t2); }
+  .bb .up { color: var(--up); } .bb .dn { color: var(--down); }
+  .bb .note { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--down); white-space: normal; }
+
   .empty { padding: 28px 14px; text-align: center; color: var(--muted); font-size: 14px; }
   .footnote { color: var(--muted); font-size: 12.5px; margin-top: 12px; line-height: 1.6; }
   .footnote b { color: var(--ink); font-weight: 500; }
@@ -125,6 +139,7 @@
           <button type="button" data-pos="RB" aria-pressed="false">RB</button>
           <button type="button" data-pos="WR" aria-pressed="false">WR</button>
           <button type="button" data-pos="TE" aria-pressed="false">TE</button>
+          <button type="button" data-pos="ALL" aria-pressed="false" id="posAll" hidden>All</button>
         </span>
       </div>
     </div>
@@ -133,6 +148,14 @@
   <div class="teams" id="teams"></div>
   <div class="board" id="board"><div class="empty">Loading…</div></div>
 
+  <p class="footnote" id="footBB" hidden>
+    <b>Underdog's CFP Crown</b>: 4-person drafts, 10 picks, QB / RB / 2 WR-TE / FLEX. Each contest round is one playoff round; a bye team scores 0 in round 1.
+    <b>Teams</b>: chances to play each round are fitted to Kalshi's reach-the-quarterfinal, semifinal, final and champion markets on the real bracket. Can meet in R3 / final: who a team could face in the semifinal and the title game.
+    <b>Per game</b> is actual Underdog PPG blended with our weekly projections, each weighted by its weeks. <b>R1</b> is his first-round game (0 for a bye team). <b>Total</b> = points per round x the chance his team plays it.
+    <b>VORP</b> is Total over the replacement at his position: the next one after the number of QB, RB and WR-TE in the ADP top 40. <b>Value</b> = field rank minus VORP rank (green = we rank him earlier than the field).
+    The ADP column is Underdog's ADP, or in grey the field rank by Underdog's own projection for players with no ADP yet. Players out for the season and backup QBs are left off.
+    These projections have no playoff track record: a model, not a measured edge.
+  </p>
   <p class="footnote" id="footCfb">
     <b>Tiers</b> come from Kalshi. Tier 2 is the four teams most likely to hold a top-4 seed: a bye, so at most 3 of the 4 rounds.
     Tier 1 is every other team at least 50% to make the playoff: they can play all 4. Tier 3 is the rest.
@@ -201,12 +224,55 @@ function renderBoard() {
   $("board").innerHTML = html;
 }
 
+/* ---------- CFP best ball ---------- */
+var BBSORT = "vorp_rank";
+function f0(x) { return x == null ? "–" : Math.round(x); }
+function renderBBTeams() {
+  var head = "<tr><th>Team</th><th class=\"l\">Round 1</th><th>QF</th><th>SF</th><th>Final</th><th>Champ</th><th>Games</th><th class=\"l\">Can meet in R3</th><th class=\"l\">Can meet in final</th></tr>";
+  function rows(bye) {
+    return DATA.teams.filter(function (t) { return t.bye === bye; }).sort(function (a, b) { return a.half - b.half || a.quadrant - b.quadrant || a.seed - b.seed; }).map(function (t) {
+      return "<tr><td class=\"nm\">" + t.seed + " " + esc(t.team) + " <span class=\"dim\">· half " + t.half + "</span></td>" +
+        "<td class=\"l\">" + (bye ? "bye" : (t.r1_fav ? "<b>fav</b> " : "") + "v " + esc(t.r1_opp) + " " + pct(t.p_win_r1)) + "</td>" +
+        "<td>" + pct(t.p_qf) + "</td><td>" + pct(t.p_sf) + "</td><td>" + pct(t.p_final) + "</td><td>" + pct(t.p_champ) + "</td><td>" + (+t.exp_games).toFixed(2) + "</td>" +
+        "<td class=\"meet\">" + esc(t.sf_opps) + "</td><td class=\"meet\">" + esc(t.final_opps) + "</td></tr>";
+    }).join("");
+  }
+  $("teams").className = "";
+  $("teams").innerHTML = "<div class=\"bbwrap\"><table class=\"bb\">" + head +
+    "<tr class=\"sep\"><td colspan=\"9\">Bye teams: 0 points in round 1, 3 rounds max</td></tr>" + rows(true) +
+    "<tr class=\"sep\"><td colspan=\"9\">Round-1 teams: can play all 4 rounds</td></tr>" + rows(false) + "</table></div>";
+}
+function renderBBPlayers() {
+  var cols = [["vorp_rank", "#"], ["name", "Player"], ["field_rank", "ADP"], ["value", "Value"], ["per_game", "Per game"], ["exp_r1", "R1"], ["exp_total", "Total"], ["vorp", "VORP"], ["vorp_r1", "VORP R1"]];
+  var asc = BBSORT === "vorp_rank" || BBSORT === "field_rank" || BBSORT === "name";
+  var ps = DATA.players.filter(function (p) { return POS === "ALL" || p.pos === POS; }).sort(function (a, b) {
+    var x = a[BBSORT], y = b[BBSORT];
+    return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1);
+  });
+  var html = "<table class=\"bb\"><tr>" + cols.map(function (c) { return "<th class=\"s" + (c[0] === BBSORT ? " on" : "") + (c[0] === "name" ? " l" : "") + "\" data-sort=\"" + c[0] + "\">" + c[1] + "</th>"; }).join("") + "</tr>";
+  html += ps.map(function (p) {
+    return "<tr><td>" + f0(p.vorp_rank) + "</td><td class=\"nm\">" + esc(p.name) + " <span class=\"team\">" + esc(p.pos) + " · " + esc(p.abbr) + (p.seed <= 4 ? " · bye" : "") + "</span>" +
+      (p.flag ? "<span class=\"note\">" + esc(p.flag) + "</span>" : "") + "</td>" +
+      "<td>" + (p.adp == null ? "<span class=\"dim\">" + f0(p.field_rank) + "</span>" : f0(p.adp)) + "</td>" +
+      "<td class=\"" + (p.value > 0 ? "up" : p.value < 0 ? "dn" : "") + "\">" + (p.value > 0 ? "+" : "") + f0(p.value) + "</td>" +
+      "<td>" + f1(p.per_game) + "</td><td>" + f1(p.exp_r1) + "</td><td>" + f1(p.exp_total) + "</td><td>" + f1(p.vorp) + "</td><td>" + f1(p.vorp_r1) + "</td></tr>";
+  }).join("");
+  $("board").className = "bbwrap";
+  $("board").innerHTML = html + "</table>";
+}
+$("board").addEventListener("click", function (e) {
+  var th = e.target.closest("th[data-sort]");
+  if (!th || !DATA || DATA.format !== "bestball") return;
+  BBSORT = th.dataset.sort;
+  renderBBPlayers();
+});
+
 $("posSeg").addEventListener("click", function (e) {
   var b = e.target.closest("button[data-pos]");
   if (!b) return;
   POS = b.dataset.pos;
   Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-  if (DATA) renderBoard();
+  if (DATA) (DATA.format === "bestball" ? renderBBPlayers : renderBoard)();
 });
 
 $("confSeg").addEventListener("click", function (e) {
@@ -223,6 +289,15 @@ fetch(SRC + "?t=" + Date.now(), { cache: "no-store" })
   .then(function (d) {
     DATA = d;
     $("meta").innerHTML = "Kalshi as of <b>" + esc(d.generated.replace("T", " ")) + "</b> UTC" + (d.through ? " · " + esc(d.through) : "");
+    if (d.format === "bestball") {
+      POS = "ALL";
+      $("posAll").hidden = false;
+      Array.prototype.forEach.call($("posSeg").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.pos === "ALL")); });
+      $("footCfb").hidden = true; $("footBB").hidden = false;
+      $("meta").innerHTML += " · ADP " + esc(d.adp_snapshot);
+      renderBBTeams(); renderBBPlayers();
+      return;
+    }
     renderTeams(); renderBoard();
   })
   .catch(function (e) { $("board").innerHTML = "<div class=\"empty\">Couldn't load " + SRC + " (" + esc(e.message) + ")</div>"; });
