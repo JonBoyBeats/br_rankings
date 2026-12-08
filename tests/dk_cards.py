@@ -65,6 +65,13 @@ _lt = C.lock_by_source(_lk)
 check("lock by source: per-source counts and rates, ★ the lowest rate per measure, a season row",
       _lt["rows"][0] == ["2026-12-07_1", "1/20 (5%)", "1/25 (4%) ★", "1/10 (10%)", "1/10 (10%)", "2/40 (5%)", "0/2 (0%) ★"]
       and _lt["rows"][-1][0] == "all 1" and _lt["stars"]["GJ"] == [1, 0] and _lt["stars"]["RW"] == [0, 1], _lt)
+_cp = C.proj_component({"component": {"forward_from": "2026-12-08", "reread_at": 10, "slates": [
+    {"slate": "2026-12-07_1", "n": 50, "forward": False, "mae_blend": 7.0, "mae_comp": 7.1},
+    {"slate": "2026-12-08_1", "n": 50, "forward": True, "mae_blend": 7.0, "mae_comp": 6.9}]}})
+check("component card: ▲ when the component blend misses less, forward read apart from the backfill",
+      [m["m"] for m in _cp["marks"]] == ["-", "+"] and _cp["read"].startswith("Forward: median − component points MAE +0.100")
+      and "ahead on 0 of 1" in _cp["era_line"], _cp)
+check("component card: no data yet reads cleanly", C.proj_component({})["read"].startswith("Forward from 2026-12-08: no graded slates yet"))
 
 
 rec = {"2026-12-03_1": [{"team": "A", "pts": "40", "actual_dk": "60", "fp_dk": "50", "spread": "-5", "ou": "150", "status": "", "min": "30", "min_proj": "30"},

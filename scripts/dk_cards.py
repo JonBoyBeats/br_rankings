@@ -269,6 +269,49 @@ def proj_ppm(doc, today=None):
                         ["Source", "battle-royale-research dk_blend.tier_grades"]]}
 
 
+def proj_component(doc, today=None):
+    """Median blend vs component blend (the hub for Jon, 2026-12-08; shadow only, nothing live): the live median blend (a)
+    against the mechanical component blend (f) of battle-royale-research dk_component (prereg
+    analysis/cbb/dk/component_blend_prereg_2026-12-08.md there): DK points MAE on T1-T3 per graded source slate.
+    Re-read at 10 forward slates from 2026-12-08; if (f) is ever PROVEN ahead forward, it goes to the hub for Jon."""
+    C = (doc or {}).get("component") or {}
+    xs = [x for x in C.get("slates", []) if x.get("mae_blend") is not None and x.get("mae_comp") is not None]
+    rows = []
+    for x in xs:
+        g = x["mae_blend"] - x["mae_comp"]
+        rows.append({"date": slate_date(x["slate"]), "slate": x["slate"], "v": x["mae_comp"], "g": g, "m": mark(g, 0.02),
+                     "forward": bool(x.get("forward"))})
+    fw = [r["g"] for r in rows if r["forward"]]
+    back = [r["g"] for r in rows if not r["forward"]]
+    at = C.get("reread_at") or 10
+
+    def line(g, what):
+        m, se, n = mean_se(g)
+        if not n:
+            return None
+        return "%s: median − component points MAE %+.3f%s (▲ component better), ahead on %d of %d" % (
+            what, m, (" ± %.3f" % se) if se is not None else "", sum(1 for v in g if v > 0), n)
+    head = (line(fw, "Forward") + (" (%s); re-read at %d" % (tag(fw) or "too few", at))) if fw else \
+        "Forward from %s: no graded slates yet; re-read at %d" % (C.get("forward_from") or "2026-12-08", at)
+    W = C.get("weights") or {}
+    table = None
+    if W:
+        table = {"columns": ["Tier", "minutes weights (ours / Gajewski / RotoWire)", "PPM weights (ours / Gajewski / RotoWire)"],
+                 "rows": [[TIER_LABEL[t]] + [" / ".join("%.2f" % W[t][x].get(k, 0) for k, _ in SOURCES) for x in ("min", "ppm")]
+                          for t in TIERS if t in W],
+                 "note": "(f)'s current weights: 1 / MAE over the graded source slates so far, normalised."}
+    return {"id": "proj-component", "kind": "scoreboard", "title": "Median blend vs component blend",
+            "read": head, "era_line": line(back, "Backfill 2026-11-27 to 2026-12-07 (prereg replay, context only)"),
+            "marks": rows, "table": table,
+            "mark_rule": "▲ the component blend's T1–T3 DK points MAE below the median blend's that night (by 0.02+), ▼ above it.",
+            "details": [["Median blend", "the live projection: median of ours / Gajewski / RotoWire DK points"],
+                        ["Component blend", "per tier, each source's minutes and points per minute weighted by 1 / its MAE over "
+                                            "earlier graded slates (equal until 3 slates), team minutes rescaled to 200, "
+                                            "points = minutes × PPM; in/out splits keep the live value"],
+                        ["Status", "shadow only, tracking; nothing live changes from this card"],
+                        ["Source", "battle-royale-research dk_component (aggregates in the mirror's dk_cbb_source_grades.json component)"]]}
+
+
 def lock_by_source(doc, last=None):
     """Starters and outs at lock, side by side per source (the hub for Jon, 2026-12-08; tracking only): from the graded
     source slates' lock aggregates (battle-royale-research dk_blend.lock_status; counts only). (i) projected 27+ minutes,
@@ -966,7 +1009,7 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
     evals = E.read(E.EVAL) if evals is None else evals
     orows = own_rows()
     proj = {"id": "projections", "title": "Projections",
-            "scoreboards": [proj_minutes_tier(doc, today), proj_ppm(doc, today), proj_lock_status(recs, today, doc), proj_team_totals(recs, today)],
+            "scoreboards": [proj_minutes_tier(doc, today), proj_ppm(doc, today), proj_component(doc, today), proj_lock_status(recs, today, doc), proj_team_totals(recs, today)],
             "tests": [f1f2_card(recs, today), blend_card(doc, today=today)]}
     own = {"id": "ownership", "title": "Ownership",
            "scoreboards": own_scoreboards(orows, (doc or {}).get("own_misses"), today),
