@@ -89,7 +89,27 @@ own = [{"date": "2026-12-01", "draft_group": "1", "contest_id": "c", "dk_id": st
        for i, (p_, a_) in enumerate([(40, 30), (30, 45), (20, 10), (10, 25), (3, 1), (2, 4), (1, 0), (1, 1), (1, 0)])]
 sb = {c["id"]: c for c in C.own_scoreboards(own, today="2026-12-03")}
 check("top-3 hit rate: 2 of the real top 3 in our top 3", abs(sb["own-top3"]["marks"][0]["v"] - 200 / 3) < 1e-9, sb["own-top3"]["marks"])
-check("top-8 concentration: |real top 8 − projected top 8|", sb["own-top8"]["marks"][0]["v"] == abs(sum(sorted([30, 45, 10, 25, 1, 4, 0, 1, 0], reverse=True)[:8]) - 107))
+_t8 = sum(sorted([30, 45, 10, 25, 1, 4, 0, 1, 0], reverse=True)[:8]) - 107
+check("top-8 concentration: a main's sim input is the projected ownership (gamma 1), |real top 8 − projected top 8|",
+      sb["own-top8"]["marks"][0]["v"] == abs(_t8) and sb["own-top8"]["table"]["rows"][0][:3] == ["Mains", "1", "%+.1f" % _t8], sb["own-top8"]["table"])
+check("top-8 concentration: signed is real − sim input, positive = under-projected concentration",
+      _t8 > 0 and sb["own-top8"]["table"]["rows"][0][4] == "1 of 1" and "under-project concentration on 1 of 1" in sb["own-top8"]["read"]
+      and "Old measure" in dict(sb["own-top8"]["details"]), sb["own-top8"]["read"])
+_dn = [dict(r, a=r["p"] / 2) for r in own]
+check("top-8 concentration: a chalkier sim input than the field reads negative, not under-projected",
+      {c["id"]: c for c in C.own_scoreboards(_dn, today="2026-12-03")}["own-top8"]["table"]["rows"][0][2:5] == ["%+.1f" % (-107 / 2), "%.1f" % (107 / 2), "0 of 1"])
+_tg = C.own_target(dict({"a": 95.0}, **{"p%d" % i: 50.0 for i in range(14)}), 1.25)
+check("own_target mirrors dk.html ownTarget: ^1.25, scaled to 800, over 100 capped and the rest rescaled",
+      _tg["a"] == 100 and abs(sum(_tg.values()) - 800) < 1e-9 and abs(_tg["p0"] - 700 / 14) < 1e-9, _tg)
+_fl = [dict(r, type="flagship", contest="CBB $3K Pull Up Jumper", a=r["p"]) for r in own]
+_ft = C.own_target({r["dk_id"]: r["p"] for r in _fl}, 1.25)
+_fs = sum(r["p"] for r in sorted(_fl, key=lambda r: -r["p"])[:8]) - sum(sorted(_ft.values(), reverse=True)[:8])
+_fc = {c["id"]: c for c in C.own_scoreboards(_fl, today="2026-12-03")}["own-top8"]
+check("top-8 concentration: the flagship is graded against the gamma 1.25 target, not the shown ownership (a perfect gamma-1 night misses)",
+      _fs < 0 and _fc["table"]["rows"][1][:3] == ["Flagship", "1", "%+.1f" % _fs] and _fc["table"]["rows"][0][1] == "0", _fc["table"])
+_sm = [dict(r, type="qualifier", a=r["p"]) for r in own]
+check("top-8 concentration: the small group (a pre-12-07 qualifier) gets the flagship's 1.25 target",
+      {c["id"]: c for c in C.own_scoreboards(_sm, today="2026-12-03")}["own-top8"]["table"]["rows"][2][2] == "%+.1f" % _fs)
 check("grid: rows by predicted band", sb["own-grid"]["table"]["rows"][2][0] == "projected 20+" and sb["own-grid"]["table"]["rows"][2][-1] == "3", sb["own-grid"]["table"])
 
 try:

@@ -5776,15 +5776,15 @@
       "id": "own-top8",
       "kind": "scoreboard",
       "title": "Top-8 concentration",
-      "read": "Era 3 28.3 ± 10.3 over 6 nights",
-      "era_line": "Prior era: Era 2 29.1 ± 10.3 over 5 nights (|real top-8 − projected top-8| ownership sum)",
+      "read": "Mains: signed +13.8, |miss| 25.2; we under-project concentration on 17 of 25 nights.",
       "marks": [
        {
         "date": "2026-11-16",
         "slate": "2026-11-16_156660",
-        "v": 12.255000000000024,
+        "v": 0.8300000000000219,
+        "signed": 0.8300000000000219,
         "m": "+",
-        "g": 11.76499999999998,
+        "g": 19.666000000000004,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -5792,62 +5792,69 @@
         "date": "2026-11-17",
         "slate": "2026-11-17_156663",
         "v": 1.055000000000021,
+        "signed": -1.055000000000021,
         "m": "+",
-        "g": 22.964999999999982,
+        "g": 19.441000000000006,
         "era": "Era 1",
         "mark": "▲"
        },
        {
         "date": "2026-11-18",
         "slate": "2026-11-18_157033",
-        "v": 15.440000000000026,
-        "m": "+",
-        "g": 8.579999999999977,
+        "v": 26.640000000000025,
+        "signed": -26.640000000000025,
+        "m": "-",
+        "g": -6.143999999999998,
         "era": "Era 1",
-        "mark": "▲"
+        "mark": "▼"
        },
        {
         "date": "2026-11-19",
         "slate": "2026-11-19_157138",
-        "v": 9.754999999999995,
+        "v": 6.4066666666666565,
+        "signed": 6.4066666666666565,
         "m": "+",
-        "g": 14.265000000000008,
+        "g": 14.089333333333371,
         "era": "Era 1",
         "mark": "▲"
        },
        {
         "date": "2026-11-19",
         "slate": "2026-11-19_157139",
-        "v": 29.032000000000018,
+        "v": 25.44250000000001,
+        "signed": 25.44250000000001,
         "m": "-",
-        "g": -5.012000000000015,
+        "g": -4.946499999999983,
         "era": "Era 1",
         "mark": "▼"
        },
        {
         "date": "2026-11-20",
         "slate": "2026-11-20_157013",
-        "v": 24.020000000000003,
-        "m": "0",
-        "g": 0.0,
+        "v": 19.152500000000003,
+        "signed": 19.152500000000003,
+        "m": "+",
+        "g": 1.3435000000000237,
         "era": "Era 1",
-        "mark": "·"
+        "mark": "▲"
        },
        {
         "date": "2026-11-20",
         "slate": "2026-11-20_157015",
-        "v": 46.99599999999997,
+        "v": 43.74999999999997,
+        "signed": 43.74999999999997,
         "m": "-",
-        "g": -22.975999999999964,
+        "g": -23.253999999999944,
         "era": "Era 1",
         "mark": "▼"
        },
        {
         "date": "2026-11-21",
         "slate": "2026-11-21_157017",
-        "v": 54.14500000000004,
+        "v": 40.54333333333337,
+        "signed": 40.54333333333337,
         "m": "-",
-        "g": -30.125000000000036,
+        "g": -20.047333333333345,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -5855,98 +5862,69 @@
         "date": "2026-11-22",
         "slate": "2026-11-22_157019",
         "v": 2.593333333333343,
+        "signed": -2.593333333333343,
         "m": "+",
-        "g": 21.42666666666666,
+        "g": 17.902666666666683,
         "era": "Era 1",
         "mark": "▲"
        },
        {
         "date": "2026-11-23",
         "slate": "2026-11-23_157021",
-        "v": 17.64285714285716,
+        "v": 19.363333333333344,
+        "signed": -19.363333333333344,
         "m": "+",
-        "g": 6.377142857142843,
+        "g": 1.1326666666666831,
         "era": "Era 1",
         "mark": "▲"
        },
        {
         "date": "2026-11-24",
         "slate": "2026-11-24_157024",
-        "v": 23.18500000000004,
-        "m": "0",
-        "g": 0.8349999999999618,
+        "v": 22.258000000000038,
+        "signed": 22.258000000000038,
+        "m": "-",
+        "g": -1.7620000000000111,
         "era": "Era 1",
-        "mark": "·"
+        "mark": "▼"
        },
        {
         "date": "2026-11-24",
         "slate": "2026-11-24_157026",
-        "v": 65.25499999999998,
+        "v": 52.91249999999998,
+        "signed": 52.91249999999998,
         "m": "-",
-        "g": -41.23499999999998,
+        "g": -32.41649999999996,
         "era": "Era 1",
         "mark": "▼"
        },
        {
         "date": "2026-11-25",
         "slate": "2026-11-25_157293",
-        "v": 57.881999999999984,
+        "v": 53.96249999999999,
+        "signed": 53.96249999999999,
         "m": "-",
-        "g": -33.86199999999998,
+        "g": -33.46649999999997,
         "era": "Era 1",
         "mark": "▼"
        },
        {
         "date": "2026-11-25",
         "slate": "2026-11-25_157295",
-        "v": 22.927999999999976,
+        "v": 16.53249999999997,
+        "signed": 16.53249999999997,
         "m": "+",
-        "g": 1.0920000000000272,
+        "g": 3.9635000000000566,
         "era": "Era 1",
         "mark": "▲"
-       },
-       {
-        "date": "2026-11-26",
-        "slate": "2026-11-26_157380",
-        "v": 64.03999999999999,
-        "m": "-",
-        "g": -40.01999999999999,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-26",
-        "slate": "2026-11-26_157382",
-        "v": 79.47999999999996,
-        "m": "-",
-        "g": -55.45999999999996,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-27",
-        "slate": "2026-11-27_157545",
-        "v": 96.28,
-        "m": "-",
-        "g": -72.25999999999999,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-27",
-        "slate": "2026-11-27_157547",
-        "v": 51.73000000000002,
-        "m": "-",
-        "g": -27.710000000000015,
-        "era": "Era 1",
-        "mark": "▼"
        },
        {
         "date": "2026-11-28",
         "slate": "2026-11-28_157555",
         "v": 10.18999999999996,
+        "signed": 10.18999999999996,
         "m": "+",
-        "g": 13.830000000000043,
+        "g": 10.306000000000067,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -5954,8 +5932,9 @@
         "date": "2026-11-29",
         "slate": "2026-11-29_157384",
         "v": 37.163333333333334,
+        "signed": 37.163333333333334,
         "m": "-",
-        "g": -13.14333333333333,
+        "g": -16.667333333333307,
         "era": "Era 2",
         "mark": "▼"
        },
@@ -5963,62 +5942,69 @@
         "date": "2026-11-30",
         "slate": "2026-11-30_157386",
         "v": 20.496000000000027,
-        "m": "+",
-        "g": 3.523999999999976,
+        "signed": -20.496000000000027,
+        "m": "0",
+        "g": 0.0,
         "era": "Era 2",
-        "mark": "▲"
+        "mark": "·"
        },
        {
         "date": "2026-12-01",
         "slate": "2026-12-01_157388",
         "v": 12.047999999999984,
+        "signed": 12.047999999999984,
         "m": "+",
-        "g": 11.972000000000019,
+        "g": 8.448000000000043,
         "era": "Era 2",
         "mark": "▲"
        },
        {
         "date": "2026-12-02",
         "slate": "2026-12-02_157583",
-        "v": 65.77166666666666,
+        "v": 46.33999999999999,
+        "signed": 46.33999999999999,
         "m": "-",
-        "g": -41.75166666666666,
+        "g": -25.843999999999962,
         "era": "Era 2",
         "mark": "▼"
        },
        {
         "date": "2026-12-03",
         "slate": "2026-12-03_157585",
-        "v": 12.160000000000014,
-        "m": "+",
-        "g": 11.859999999999989,
+        "v": 19.897500000000008,
+        "signed": -19.897500000000008,
+        "m": "0",
+        "g": 0.5985000000000191,
         "era": "Era 3",
-        "mark": "▲"
+        "mark": "·"
        },
        {
         "date": "2026-12-04",
         "slate": "2026-12-04_157825",
-        "v": 29.91250000000001,
+        "v": 38.30666666666667,
+        "signed": -38.30666666666667,
         "m": "-",
-        "g": -5.892500000000005,
+        "g": -17.810666666666645,
         "era": "Era 3",
         "mark": "▼"
        },
        {
         "date": "2026-12-05",
         "slate": "2026-12-05_157589",
-        "v": 38.32999999999999,
+        "v": 23.969999999999985,
+        "signed": 23.969999999999985,
         "m": "-",
-        "g": -14.309999999999988,
+        "g": -3.4739999999999576,
         "era": "Era 3",
         "mark": "▼"
        },
        {
         "date": "2026-12-05",
         "slate": "2026-12-05_157591",
-        "v": 8.19599999999997,
+        "v": 14.887499999999974,
+        "signed": -14.887499999999974,
         "m": "+",
-        "g": 15.824000000000034,
+        "g": 5.608500000000053,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -6026,35 +6012,94 @@
         "date": "2026-12-06",
         "slate": "2026-12-06_157593",
         "v": 8.22333333333332,
+        "signed": 8.22333333333332,
         "m": "+",
-        "g": 15.796666666666683,
+        "g": 12.272666666666707,
         "era": "Era 3",
         "mark": "▲"
        },
        {
         "date": "2026-12-07",
         "slate": "2026-12-07_157595",
-        "v": 72.83833333333335,
+        "v": 67.50200000000002,
+        "signed": 67.50200000000002,
         "m": "-",
-        "g": -48.81833333333335,
+        "g": -47.006,
         "era": "Era 3",
         "mark": "▼"
        }
       ],
-      "sub": "Signed (real − projected): +11.5, mean over 6 nights; positive = the field more concentrated than projected.",
-      "mark_rule": "▲ the night's |top-8 miss| below the season median (by 1 point), ▼ above.",
+      "sub": "Flagship: signed -9.2, |miss| 31.4; we under-project concentration on 9 of 22 nights. Small group: signed +66.1, |miss| 66.1; we under-project concentration on 2 of 2 nights. Positive = the real field chalkier than we fed the sim.",
+      "mark_rule": "▲ the night's |top-8 miss| below its class's season median (by 1 point), ▼ above; the strip is the mains, the table has every class's.",
+      "table": {
+       "columns": [
+        "Class",
+        "nights",
+        "mean signed",
+        "mean |miss|",
+        "under-projected",
+        "marks"
+       ],
+       "rows": [
+        [
+         "Mains",
+         "25",
+         "+13.8",
+         "25.2",
+         "17 of 25",
+         "▲▲▼▲▼▲▼▼▲▲▼▼▼▲▲▼·▲▼·▼▼▲▲▼"
+        ],
+        [
+         "Flagship",
+         "22",
+         "-9.2",
+         "31.4",
+         "9 of 22",
+         "▲▼▼▼▲▲·▼·▲▲▲▲▲▼▲▼▼▼▲▼▼"
+        ],
+        [
+         "Small group",
+         "2",
+         "+66.1",
+         "66.1",
+         "2 of 2",
+         "▲▼"
+        ]
+       ],
+       "note": "A night = the mean over that night's contests of the class; signed and |miss| are means over nights. Under-projected = nights with mean signed > 0."
+      },
       "details": [
        [
         "Measure",
-        "the field's 8 most-owned players' ownership sum − our 8 most-projected players' sum, per contest"
+        "per contest, signed = the field's 8 most-owned players' real ownership sum − the 8 highest values of the ownership target the sim's field draws toward (the contest's field class); positive = the real field more concentrated than the sim's input"
+       ],
+       [
+        "Classes",
+        "today's rules (scripts/dk_contest_type.py, the 2026-12-07 classes) on every night: mains = And-One, Quarter Jukebox, Dime Time, the High Five, 800+ by size; flagship = the Pull Up Jumper, 100-799 by size; small = qualifiers / satellites, the Big Five, the Full Court Press, under 100 (contests of 100+ entries graded)"
+       ],
+       [
+        "Target, mains",
+        "gamma 1: the projected ownership as logged (own_eval.csv own_proj)"
+       ],
+       [
+        "Target, flagship",
+        "gamma 1.25 (T3, dk.html OWN_GAMMA / ownTarget): x = own ^ 1.25, scaled so the players sum to 800; any player over 100 set to 100 and the rest rescaled to 800 − 100 x capped, repeated until none is over. own = the contest's logged projected ownership (the page applies it to the field file's own). T3 went live 2026-12-08: earlier nights ran gamma 1 and are graded against the 1.25 target as it would have been"
+       ],
+       [
+        "Target, small group",
+        "the flagship's (gamma 1.25): dk.html profileAuto gives the small group the flagship profile and fieldClass serves it the flagship field, except a contest named And-One / Quarter Jukebox / Dime Time / High Five, which gets the main field"
+       ],
+       [
+        "Old measure",
+        "|real top-8 − projected top-8| (gamma 1, every contest, night mean): 34.1 over 29 nights; signed +26.7 (continuity with the card before 2026-12-08)"
        ],
        [
         "Source",
-        "own_eval.csv"
+        "own_eval.csv, eval.csv (contest names)"
        ]
       ],
       "tag": null,
-      "trend": "▲ on 13 of 29 nights, 2 of the last 5.",
+      "trend": "▲ on 11 of 25 nights, 2 of the last 5.",
       "era": "Era 3"
      },
      {

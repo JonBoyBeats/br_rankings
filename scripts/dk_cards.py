@@ -469,8 +469,49 @@ def own_rows():
         if r["n"] < 100:
             continue
         nm, size = names.get(r["contest_id"], (None, None))
-        out.append(dict(r, type=CT.contest_type(nm, size or r["n"], date=r.get("date"))))
+        # cls: the contest's class under today's rules (CT.CLASSES_FROM on every night), for the sim-input target
+        cls = CT.contest_type(nm, size or r["n"], date=max(r.get("date") or "", CT.CLASSES_FROM))
+        out.append(dict(r, type=CT.contest_type(nm, size or r["n"], date=r.get("date")), cls=cls, contest=nm))
     return out
+
+
+# The sim's field-ownership target by field class (dk.html OWN_GAMMA, T3 live 2026-12-08): the flagship field (the Pull Up
+# Jumper, and the small group, fielded as a flagship) draws toward ownTarget(own, 1.25); the mains toward the shown own.
+OWN_GAMMA = {"flagship": 1.25}
+MAIN_NAMES = ("and-one", "quarter jukebox", "dime time", "high five")
+
+
+def own_target(base, g):
+    """Mirrors dk.html ownTarget(base, g) exactly (read-only there): base ^ g scaled to 800; a player over 100 is set to
+    100 and the rest rescaled, until none is over (100 passes at most)."""
+    x = {k: (float(v) ** g if (v or 0) > 0 else 0.0) for k, v in (base or {}).items()}
+    cap, out = set(), {}
+    for _ in range(100):
+        free = sum(v for k, v in x.items() if k not in cap)
+        nc = len(cap)
+        s = (800 - 100 * nc) / free if free > 0 else 0
+        out = {k: (100 if k in cap else v * s) for k, v in x.items()}
+        over = [k for k, v in out.items() if v > 100 + 1e-9]
+        cap |= set(over)
+        if not over:
+            break
+    return out
+
+
+def field_class(r):
+    """The contest's field class as dk.html fieldClass reads it: main by name (And-One, Quarter Jukebox, Dime Time, the
+    High Five), the Pull Up Jumper flagship; otherwise its class, the small group fielded as a flagship."""
+    nm = (r.get("contest") or "").lower()
+    if "pull up jumper" in nm:
+        return "flagship"
+    if any(x in nm for x in MAIN_NAMES):
+        return "main"
+    return "main" if top8_class(r) == "main" else "flagship"
+
+
+def top8_class(r):
+    c = r.get("cls") or r.get("type")
+    return "small" if c == "qualifier" else c
 
 
 def own_by_contest(rows):
@@ -488,6 +529,7 @@ def chalk_mae(rs):
 def own_scoreboards(rows, misses=None, today=None):
     by = own_by_contest(rows)
     per = defaultdict(lambda: {"chalk": [], "top8": [], "top3": []})
+    top8_sim = defaultdict(lambda: defaultdict(list))      # {class: {slate: [signed per contest]}}
     for (d, g, c), rs in by.items():
         k = "%s_%s" % (d, g)
         cm = chalk_mae(rs)
@@ -496,6 +538,9 @@ def own_scoreboards(rows, misses=None, today=None):
         sa = sorted(rs, key=lambda r: -r["a"])
         sp = sorted(rs, key=lambda r: -r["p"])
         per[k]["top8"].append(sum(r["a"] for r in sa[:8]) - sum(r["p"] for r in sp[:8]))
+        g_ = OWN_GAMMA.get(field_class(rs[0]))
+        tgt = own_target({r["dk_id"]: r["p"] for r in rs}, g_) if g_ else {r["dk_id"]: r["p"] for r in rs}
+        top8_sim[top8_class(rs[0])][k].append(sum(r["a"] for r in sa[:8]) - sum(sorted(tgt.values(), reverse=True)[:8]))
         per[k]["top3"].append(len({r["dk_id"] for r in sa[:3]} & {r["dk_id"] for r in sp[:3]}) / 3)
     slates = sorted(per)
 
@@ -507,15 +552,7 @@ def own_scoreboards(rows, misses=None, today=None):
               "mark_rule": "▲ that night's chalk-band MAE below the season median (by 0.25), ▼ above.",
               "details": [["Band", "max(projected, actual) %d%%+, contests of 100+ entries, mean over the night's contests" % E.CHALK_OWN],
                           ["Source", "own_eval.csv (live projected ownership vs the standings)"]]}]
-    top8 = scoreboard_marks([{"date": slate_date(k), "slate": k, "v": abs(St.mean(per[k]["top8"]))} for k in slates], "low", 1.0)
-    s8 = by_era([dict(m, v=St.mean(per[m["slate"]]["top8"])) for m in top8])
-    h, c = era_lines(top8, "%.1f", "|real top-8 − projected top-8| ownership sum", today)
-    cur = s8.get(current_era(today)) or s8.get("Era 2") or []
-    cards.append({"id": "own-top8", "kind": "scoreboard", "title": "Top-8 concentration", "read": h, "era_line": c, "marks": top8,
-                  "sub": ("Signed (real − projected): %+.1f, mean over %d nights; positive = the field more concentrated than projected." % (St.mean(cur), len(cur))) if cur else None,
-                  "mark_rule": "▲ the night's |top-8 miss| below the season median (by 1 point), ▼ above.",
-                  "details": [["Measure", "the field's 8 most-owned players' ownership sum − our 8 most-projected players' sum, per contest"],
-                              ["Source", "own_eval.csv"]]})
+    cards.append(top8_card(per, top8_sim, slates, today))
     top3 = series("top3", "high", 0.02, 100.0)
     h, c = era_lines(top3, "%.0f%%", "of the real top 3 we had in our top 3", today)
     cards.append({"id": "own-top3", "kind": "scoreboard", "title": "Top-3 chalk hit rate", "read": h, "era_line": c, "marks": top3,
@@ -527,6 +564,58 @@ def own_scoreboards(rows, misses=None, today=None):
     if misses:
         cards.append(own_miss_log(misses))
     return cards
+
+
+TOP8_CLASSES = (("main", "Mains"), ("flagship", "Flagship"), ("small", "Small group"))
+
+
+def top8_card(per, sim, slates, today=None):
+    """Top-8 concentration graded on the sim's input (2026-12-08, the owner via the hub; display / tracking only): per
+    contest, signed = the real top-8 ownership sum − the top-8 sum of the ownership target the field sim draws toward
+    (the contest's field class), by class; a night is the mean over its contests of that class."""
+    lines, rows, ms = {}, [], {}
+    for c, lab in TOP8_CLASSES:
+        ks = sorted(sim.get(c, {}))
+        sg = {k: St.mean(sim[c][k]) for k in ks}
+        ms[c] = scoreboard_marks([{"date": slate_date(k), "slate": k, "v": abs(sg[k]), "signed": sg[k]} for k in ks], "low", 1.0)
+        if not ks:
+            lines[c] = "%s: no graded nights" % lab
+            rows.append([lab, "0", "–", "–", "–", ""])
+            continue
+        ms_, ma, up = St.mean(sg.values()), St.mean(abs(v) for v in sg.values()), sum(1 for v in sg.values() if v > 0)
+        lines[c] = "%s: signed %+.1f, |miss| %.1f; we under-project concentration on %d of %d nights" % (lab, ms_, ma, up, len(ks))
+        rows.append([lab, str(len(ks)), "%+.1f" % ms_, "%.1f" % ma, "%d of %d" % (up, len(ks)), "".join(MARK[m["m"]] for m in ms[c])])
+    old = [abs(St.mean(per[k]["top8"])) for k in slates if per[k]["top8"]]
+    olds = [St.mean(per[k]["top8"]) for k in slates if per[k]["top8"]]
+    return {"id": "own-top8", "kind": "scoreboard", "title": "Top-8 concentration",
+            "read": lines["main"] + ".", "marks": ms["main"],
+            "sub": lines["flagship"] + ". " + lines["small"] + ". Positive = the real field chalkier than we fed the sim.",
+            "mark_rule": "▲ the night's |top-8 miss| below its class's season median (by 1 point), ▼ above; the strip is the mains, "
+                         "the table has every class's.",
+            "table": {"columns": ["Class", "nights", "mean signed", "mean |miss|", "under-projected", "marks"], "rows": rows,
+                      "note": "A night = the mean over that night's contests of the class; signed and |miss| are means over nights. "
+                              "Under-projected = nights with mean signed > 0."},
+            "details": [["Measure", "per contest, signed = the field's 8 most-owned players' real ownership sum − the 8 highest "
+                                    "values of the ownership target the sim's field draws toward (the contest's field class); "
+                                    "positive = the real field more concentrated than the sim's input"],
+                        ["Classes", "today's rules (scripts/dk_contest_type.py, the 2026-12-07 classes) on every night: mains = "
+                                    "And-One, Quarter Jukebox, Dime Time, the High Five, 800+ by size; flagship = the Pull Up "
+                                    "Jumper, 100-799 by size; small = qualifiers / satellites, the Big Five, the Full Court Press, "
+                                    "under 100 (contests of 100+ entries graded)"],
+                        ["Target, mains", "gamma 1: the projected ownership as logged (own_eval.csv own_proj)"],
+                        ["Target, flagship", "gamma 1.25 (T3, dk.html OWN_GAMMA / ownTarget): x = own ^ 1.25, scaled so the "
+                                             "players sum to 800; any player over 100 set to 100 and the rest rescaled to "
+                                             "800 − 100 x capped, repeated until none is over. own = the contest's logged "
+                                             "projected ownership (the page applies it to the field file's own). T3 went live "
+                                             "2026-12-08: earlier nights ran gamma 1 and are graded against the 1.25 target as it "
+                                             "would have been"],
+                        ["Target, small group", "the flagship's (gamma 1.25): dk.html profileAuto gives the small group the "
+                                                "flagship profile and fieldClass serves it the flagship field, except a contest "
+                                                "named And-One / Quarter Jukebox / Dime Time / High Five, which gets the main field"],
+                        ["Old measure", "|real top-8 − projected top-8| (gamma 1, every contest, night mean): %s over %d nights; "
+                                        "signed %+.1f (continuity with the card before 2026-12-08)"
+                                        % (("%.1f" % St.mean(old)) if old else "–", len(old), St.mean(olds) if olds else 0.0)],
+                        ["Source", "own_eval.csv, eval.csv (contest names)"]]}
 
 
 def band(v):

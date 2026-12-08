@@ -60,10 +60,10 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼▲▼·▼▲·
   - Era 3 10.71 ± 1.31 over 6 nights; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
 - **Top-8 concentration**
-  - ▲ on 13 of 29 nights, 2 of the last 5.
-  - Nights: ▲▲▲▲▼·▼▼▲▲·▼▼▲▼▼▼▼▲▼▲▲▼▲▼▼▲▲▼
-  - Era 3 28.3 ± 10.3 over 6 nights; Prior era: Era 2 29.1 ± 10.3 over 5 nights (|real top-8 − projected top-8| ownership sum)
-  - Signed (real − projected): +11.5, mean over 6 nights; positive = the field more concentrated than projected.
+  - ▲ on 11 of 25 nights, 2 of the last 5.
+  - Nights: ▲▲▼▲▼▲▼▼▲▲▼▼▼▲▲▼·▲▼·▼▼▲▲▼
+  - Mains: signed +13.8, |miss| 25.2; we under-project concentration on 17 of 25 nights.
+  - Flagship: signed -9.2, |miss| 31.4; we under-project concentration on 9 of 22 nights. Small group: signed +66.1, |miss| 66.1; we under-project concentration on 2 of 2 nights. Positive = the real field chalkier than we fed the sim.
 - **Top-3 chalk hit rate**
   - ▲ on 14 of 29 nights, 2 of the last 5.
   - Nights: ▼▲▼▲▼▲▲▲·▲▼▼▲▲▲▲▼▲▲▼▼▼▼▼▼▼▼▲▲
