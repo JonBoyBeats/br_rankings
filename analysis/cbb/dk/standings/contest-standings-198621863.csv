@@ -1,0 +1,952 @@
+﻿Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS
+1,5371375481,SplashOgod,0,245,F Christian Collins F Boden Kapke F Dame Sarr G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Nolan Winter UTIL Qayden Samuels,,Boden Kapke,F,41.96%,26.75
+2,5371271758,JohnTex7 (1/8),0,244.75,F Josh Reed F Christian Collins F Dame Sarr G Andrej Stojakovic G Aden Holloway G Chendall Weaver UTIL Dedan Thomas Jr. UTIL Luke Ertel,,Mercy Miller,G,41.54%,16.75
+3,5371342377,WaveyJones18 (2/20),0,243.75,F Boden Kapke F Dame Sarr F Cade Tyson G Alijah Arenas G Dedan Thomas Jr. G Taj DeGourville UTIL Kanon Catchings UTIL Christian Collins,,Quentin Coleman,G,30.39%,22.75
+4,5371385661,mnskenandore,0,242,F Nolan Winter F Joaquim Boumtje Boumtje F Christian Collins G Alijah Arenas G Braeden Carrington G Dame Sarr UTIL Marqui Worthy Jr. UTIL KJ Lewis,,Dedan Thomas Jr.,G,23.76%,38.25
+5,5371202601,okiecowpoke (1/4),0,241,F David Mirkovic F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL Christian Collins,,David Mirkovic,F,22.19%,22.5
+6,5371347760,kcdilla,0,236,F David Mirkovic F Boden Kapke F Dame Sarr G Andrej Stojakovic G Stefan Vaaks G John Blackwell UTIL Joseph Tugler UTIL Roberts Blums,,Andrej Stojakovic,G,17.98%,39
+7,5371202603,okiecowpoke (3/4),0,234,F Joseph Tugler F Joaquim Boumtje Boumtje F Damon Wilkinson G Dedan Thomas Jr. G Cayden Boozer G Cade Tyson UTIL Christian Collins UTIL Stefan Vaaks,,John Blackwell,G,15.77%,25.75
+8,5371501168,MastaBlasta77,0,233.75,F Joaquim Boumtje Boumtje F Christian Collins F Cade Tyson G Mercy Miller G Marcus Millender G Antione West Jr. UTIL Stefan Vaaks UTIL Aden Holloway,,Antione West Jr.,G,15.04%,18.25
+9,5371040194,dbaggot3 (17/18),0,233.5,F Joseph Tugler F Kanon Catchings F Boden Kapke G Andrej Stojakovic G Cale Jacobsen G Cade Tyson UTIL Christian Collins UTIL John Blackwell,,Damon Wilkinson,F,14.93%,9.5
+10,5371228966,JonBoyJackson (17/20),0,232.5,F David Mirkovic F Nolan Winter F Boden Kapke G Dedan Thomas Jr. G Aden Holloway G Chendall Weaver UTIL Andrej Stojakovic UTIL Braeden Carrington,,Chase McCarty,F,14.62%,5.25
+11,5371040185,dbaggot3 (8/18),0,232,F Joseph Tugler F Daniel Jacobsen F Christian Collins G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL John Blackwell UTIL Dame Sarr,,Christian Collins,F,14.51%,36.75
+12,5371356801,sjclark724 (4/8),0,231.25,F Joseph Tugler F Jacob Cofie F Boden Kapke G Stefan Vaaks G C.J. Cox G Caleb Foster UTIL Andrej Stojakovic UTIL Dedan Thomas Jr.,,Cade Tyson,F,14.41%,27.75
+13,5371336088,bryan34k (18/20),0,230.75,F Joseph Tugler F David Mirkovic F Christian Collins G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL John Blackwell UTIL Dame Sarr,,John Blackwell,UTIL,14.20%,25.75
+14,5371253891,dbishop999 (1/20),0,230.5,F David Mirkovic F Nolan Winter F Damon Wilkinson G Andrej Stojakovic G Dedan Thomas Jr. G Cade Tyson UTIL KJ Lewis UTIL Luke Ertel,,Dame Sarr,F,14.09%,28
+15,5371316958,wrndb411 (2/2),0,230,F David Mirkovic F Nolan Winter F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Caden Pierce UTIL Roberts Blums,,Cale Jacobsen,G,13.88%,20.75
+16,5371257816,Andycapper,0,229,F David Mirkovic F Roko Prkacin F Christian Collins G Andrej Stojakovic G KJ Lewis G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL Marcus Millender,,Christian Collins,UTIL,13.88%,36.75
+17,5371508426,IconoclasticDraft,0,228.5,F David Mirkovic F Nolan Winter F Joaquim Boumtje Boumtje G Ethan Brown G Stefan Vaaks G Braeden Carrington UTIL Jacob Cofie UTIL KJ Lewis,,Patrick Ngongba II,F,13.14%,20.5
+18,5371238956,Brody2001 (4/20),0,228,F Drew Fielder F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL Christian Collins,,Stefan Vaaks,G,13.04%,36
+18,5371238961,Brody2001 (8/20),0,228,F Drew Fielder F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL Christian Collins,,Dame Sarr,G,12.62%,28
+18,5371244893,Brody2001 (12/20),0,228,F Drew Fielder F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL Christian Collins,,Joseph Tugler,F,12.41%,31
+18,5371244897,Brody2001 (16/20),0,228,F Drew Fielder F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL Christian Collins,,Joaquim Boumtje Boumtje,F,11.88%,38.25
+18,5371244901,Brody2001 (20/20),0,228,F Drew Fielder F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL Christian Collins,,Delrecco Gillespie,F,11.67%,13
+18,5371302662,moleweed (16/20),0,228,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Dedan Thomas Jr. G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL Marqui Worthy Jr.,,Kanon Catchings,F,10.20%,25.75
+24,5371313597,tampayardie,0,227.75,F Joseph Tugler F Nolan Winter F Joaquim Boumtje Boumtje G Stefan Vaaks G Marcus Millender G Braeden Carrington UTIL Aden Holloway UTIL Brant Byers,,Drew Fielder,F,9.78%,22
+25,5371191036,joewiz711 (2/2),0,227.5,F Jaylen Crocker-Johnson F David Mirkovic F Cade Tyson G Andrej Stojakovic G Aden Holloway G Chendall Weaver UTIL Boden Kapke UTIL Stefan Vaaks,,Cade Tyson,G,9.36%,27.75
+26,5371527747,zachj7 (4/18),0,226.75,F Joseph Tugler F Kanon Catchings F Boden Kapke G Dedan Thomas Jr. G Luke Ertel G Cade Tyson UTIL KJ Lewis UTIL Antione West Jr.,,Pryce Sandfort,F,9.25%,24
+27,5371365096,jonb1983 (11/20),0,226.5,F Joseph Tugler F Kanon Catchings F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Braeden Carrington UTIL Sam Orme UTIL Lincoln Williams,,Braeden Carrington,G,8.62%,21.5
+27,5371458690,NarlyFarley (2/2),0,226.5,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Andrej Stojakovic G Brant Byers UTIL Nolan Winter UTIL Joaquim Boumtje Boumtje,,Antione West Jr.,UTIL,8.52%,18.25
+29,5371242432,dreese123 (1/2),0,226,F David Mirkovic F Jacob Cofie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Luke Ertel UTIL Qayden Samuels,,Dame Sarr,UTIL,8.20%,28
+29,5371289942,rjkghost,0,226,F Nolan Winter F Joaquim Boumtje Boumtje F Cade Tyson G Blue Cain G Braeden Carrington G John Blackwell UTIL Kanon Catchings UTIL Aden Holloway,,Boden Kapke,UTIL,7.89%,26.75
+31,5371372531,4jcrew (12/15),0,225.25,F Joseph Tugler F David Mirkovic F Boden Kapke G Stefan Vaaks G KJ Lewis G Antione West Jr. UTIL Kanon Catchings UTIL Christian Collins,,Nolan Winter,F,7.68%,34.5
+31,5371411977,goliorickey,0,225.25,F Pryce Sandfort F David Mirkovic F Nolan Winter G Andrej Stojakovic G Stefan Vaaks G Roberts Blums UTIL Boden Kapke UTIL Bryson Howard,,Patrick Ngongba II,UTIL,7.68%,20.5
+33,5371236200,Moss_Boss.1 (3/3),0,224.75,F Kanon Catchings F Christian Collins F James Scott G Marcus Millender G KJ Lewis G Taj DeGourville UTIL Joseph Tugler UTIL Dedan Thomas Jr.,,Brant Byers,F,7.47%,6.5
+33,5371424936,Bellyball422 (3/20),0,224.75,F Kanon Catchings F Nolan Winter F Dame Sarr G Cayden Boozer G Luke Ertel G Lincoln Williams UTIL Christian Collins UTIL Alijah Arenas,,Lincoln Williams,G,6.83%,15.5
+35,5371424953,Bellyball422 (20/20),0,223.75,F David Mirkovic F Drew Fielder F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,Brant Byers,G,6.73%,6.5
+36,5371345736,Milo_frontel (2/2),0,223.25,F Daniel Jacobsen F Boden Kapke F Cade Tyson G Dedan Thomas Jr. G Braeden Carrington G John Blackwell UTIL Christian Collins UTIL Quentin Coleman,,Daniel Jacobsen,F,6.62%,23.75
+36,5371378898,Bruce7755,0,223.25,F Roko Prkacin F Nolan Winter F Joaquim Boumtje Boumtje G Marcus Millender G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Stefan Vaaks,,Aden Holloway,G,6.20%,31.5
+36,5371424939,Bellyball422 (6/20),0,223.25,F Daniel Jacobsen F Boden Kapke F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Braeden Carrington UTIL Christian Collins UTIL John Blackwell,,Chendall Weaver,G,6.20%,18.5
+39,5371373207,deez516 (20/20),0,223,F Joaquim Boumtje Boumtje F Boden Kapke F Dame Sarr G Quentin Coleman G Andrej Stojakovic G Dedan Thomas Jr. UTIL Brandon Garrison UTIL Caleb Foster,,Corey Hadnot II,G,5.78%,20.75
+40,5371254292,rjeestep (1/2),0,222.5,F David Mirkovic F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL Christian Collins UTIL Dame Sarr,,Brandon Garrison,F,5.57%,11.75
+40,5371373906,Short32,0,222.5,F Joaquim Boumtje Boumtje F Jacob Cofie F Zavier Zens G Andrej Stojakovic G KJ Lewis G Dame Sarr UTIL Ivan Juric UTIL Christian Collins,,Roko Prkacin,F,5.36%,8
+42,5371383487,blomsak (4/20),0,222.25,F Pryce Sandfort F Boden Kapke F Caden Pierce G Andrej Stojakovic G Roberts Blums G Trevan Leonhardt UTIL Jacob Cofie UTIL Alijah Arenas,,Arafan Diane,F,5.36%,19.5
+42,5371527754,zachj7 (11/18),0,222.25,F Nolan Winter F Boden Kapke F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G John Blackwell UTIL KJ Lewis UTIL Antione West Jr.,,Alijah Arenas,G,5.36%,37
+44,5371527750,zachj7 (7/18),0,222,F Nolan Winter F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Antione West Jr. UTIL John Blackwell,,Adonis Ratliff,F,5.26%,7.5
+45,5371222855,MZWON,0,221.5,F Kanon Catchings F Christian Collins F Boden Kapke G Dedan Thomas Jr. G John Blackwell G Dame Sarr UTIL Mercy Miller UTIL Taj DeGourville,,KJ Lewis,UTIL,5.26%,28.25
+46,5371436343,nick1234321 (13/20),0,221,F Drew Fielder F Boden Kapke F Dame Sarr G Andrej Stojakovic G Dedan Thomas Jr. G Chendall Weaver UTIL Quentin Coleman UTIL John Blackwell,,Damon Wilkinson,UTIL,5.26%,9.5
+47,5371302661,moleweed (15/20),0,220.75,F Patrick Ngongba II F Joaquim Boumtje Boumtje F Boden Kapke G Dedan Thomas Jr. G Luke Ertel G Corey Hadnot II UTIL Owen Foxwell UTIL John Blackwell,,Ethan Brown,G,5.15%,20.5
+48,5371532420,nathanpento (2/3),0,220.5,F David Mirkovic F Nolan Winter F Damon Wilkinson G Dedan Thomas Jr. G KJ Lewis G Cade Tyson UTIL Daniel Jacobsen UTIL Stefan Vaaks,,Ivan Juric,F,4.94%,15.5
+49,5371040182,dbaggot3 (5/18),0,220.25,F Joseph Tugler F David Mirkovic F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Christian Collins UTIL Cayden Boozer,,Austin Rapp,F,4.84%,3.25
+49,5371527761,zachj7 (18/18),0,220.25,F Joaquim Boumtje Boumtje F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL KJ Lewis UTIL Antione West Jr.,,Daniel Jacobsen,UTIL,4.73%,23.75
+51,5371415881,Jsinn23 (1/4),0,220,F Nolan Winter F Joaquim Boumtje Boumtje F Adonis Ratliff G Quentin Coleman G Braeden Carrington G Dame Sarr UTIL Stefan Vaaks UTIL Aden Holloway,,Lincoln Williams,UTIL,4.63%,15.5
+51,5371509142,featherhat (2/4),0,220,F Braden Frager F Joaquim Boumtje Boumtje F Jevon Hill G Andrej Stojakovic G Stefan Vaaks G John Blackwell UTIL Blue Cain UTIL Freddie Dilione V,,Taj DeGourville,G,4.63%,23.5
+51,5371513540,dhrasky (1/3),0,220,F David Mirkovic F Cade Tyson F Brant Byers G Dedan Thomas Jr. G Aden Holloway G John Blackwell UTIL Joseph Tugler UTIL Christian Collins,,Quentin Coleman,UTIL,4.42%,22.75
+54,5371419927,mconnolly88 (11/20),0,219.25,F Kanon Catchings F Christian Collins F Austin Rapp G Dedan Thomas Jr. G Antione West Jr. G Cade Tyson UTIL Joseph Tugler UTIL Joaquim Boumtje Boumtje,,KJ Lewis,G,4.31%,28.25
+54,5371424952,Bellyball422 (19/20),0,219.25,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Alijah Arenas G Marcus Millender G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,Braeden Carrington,UTIL,4.21%,21.5
+56,5371546397,cthuggin0788 (2/4),0,219,F David Mirkovic F Arafan Diane F Cade Tyson G Dedan Thomas Jr. G John Blackwell G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Cayden Boozer,G,4.21%,16.5
+57,5371302075,JohnTex7 (7/8),0,218.75,F Nolan Winter F Damon Wilkinson F Terry McMorris G Amari Allen G Kyan Evans G KJ Lewis UTIL Stefan Vaaks UTIL John Blackwell,,Amari Allen,G,4.10%,38.5
+58,5371202604,okiecowpoke (4/4),0,218.5,F Patrick Ngongba II F Boden Kapke F Damon Wilkinson G Andrej Stojakovic G Chendall Weaver G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL Dedan Thomas Jr.,,Stefan Vaaks,UTIL,3.89%,36
+58,5371342384,WaveyJones18 (9/20),0,218.5,F Christian Collins F Boden Kapke F Dame Sarr G Dedan Thomas Jr. G John Blackwell G Cole Cloer UTIL Pryce Sandfort UTIL Kanon Catchings,,Jaylen Crocker-Johnson,F,3.89%,25.5
+60,5371253898,dbishop999 (8/20),0,217.75,F Tomislav Ivisic F David Mirkovic F Damon Wilkinson G Dedan Thomas Jr. G Marcus Millender G Cade Tyson UTIL Nolan Winter UTIL KJ Lewis,,Luke Ertel,UTIL,3.89%,30.75
+60,5371373206,deez516 (19/20),0,217.75,F Kanon Catchings F Joaquim Boumtje Boumtje F Boden Kapke G Andrej Stojakovic G KJ Lewis G C.J. Cox UTIL Dedan Thomas Jr. UTIL Brant Byers,,Luke Ertel,G,3.79%,30.75
+62,5371040189,dbaggot3 (12/18),0,217.5,F Pryce Sandfort F David Mirkovic F Cade Tyson G Antione West Jr. G John Blackwell G Dame Sarr UTIL Nolan Winter UTIL Christian Collins,,Cale Jacobsen,UTIL,3.79%,20.75
+62,5371356799,sjclark724 (2/8),0,217.5,F Josh Reed F David Mirkovic F Christian Collins G John Blackwell G Taj DeGourville G Cade Tyson UTIL Dedan Thomas Jr. UTIL Blue Cain,,Adonis Ratliff,UTIL,3.68%,7.5
+64,5371412477,oneeyedjacks,0,217.25,F David Mirkovic F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Luke Ertel UTIL Christian Collins UTIL Marqui Worthy Jr.,,Kanon Catchings,UTIL,3.58%,25.75
+65,5371292685,JohnTex7 (5/8),0,216.5,F Nolan Winter F Joaquim Boumtje Boumtje F Christian Collins G Blue Cain G Stefan Vaaks G Dame Sarr UTIL Delrecco Gillespie UTIL Dasonte Bowen,,Mercy Miller,UTIL,3.58%,16.75
+66,5371311968,dreese123 (2/2),0,216.25,F Joaquim Boumtje Boumtje F Christian Collins F Dame Sarr G Mercy Miller G Blue Cain G Stefan Vaaks UTIL Antione West Jr. UTIL Qayden Samuels,,Marcus Millender,G,3.47%,28.5
+66,5371529734,Jimbo1978 (2/2),0,216.25,F Darius Ratliff F Joaquim Boumtje Boumtje F Brant Byers G Dedan Thomas Jr. G Stefan Vaaks G Cale Jacobsen UTIL Joseph Tugler UTIL Christian Collins,,Corey Hadnot II,UTIL,3.47%,20.75
+68,5371228964,JonBoyJackson (15/20),0,216,F Joseph Tugler F Adonis Ratliff F Drew Fielder G Dedan Thomas Jr. G Aden Holloway G Chendall Weaver UTIL Andrej Stojakovic UTIL KJ Lewis,,Cayden Boozer,UTIL,3.36%,16.5
+68,5371365086,jonb1983 (1/20),0,216,F Daniel Jacobsen F Boden Kapke F Sam Orme G Quentin Coleman G Amari Allen G Aden Holloway UTIL Antione West Jr. UTIL John Blackwell,,Darius Ratliff,F,3.05%,8.75
+70,5371336075,bryan34k (5/20),0,215.75,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL KJ Lewis UTIL Dame Sarr,,Jacob Cofie,F,2.94%,27
+71,5371395753,GoRiggo44 (1/2),0,215.5,F Nolan Winter F Darius Ratliff F Jacob Cofie G Andrej Stojakovic G Stefan Vaaks G KJ Lewis UTIL Caden Pierce UTIL Ethan Brown,,Austin Rapp,UTIL,2.84%,3.25
+72,5371419932,mconnolly88 (16/20),0,215.25,F Joseph Tugler F Joaquim Boumtje Boumtje F Cade Tyson G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Christian Collins UTIL John Blackwell,,Caden Pierce,UTIL,2.73%,21.5
+73,5371419936,mconnolly88 (20/20),0,215,F Kanon Catchings F Joaquim Boumtje Boumtje F Boden Kapke G Dedan Thomas Jr. G John Blackwell G Taj DeGourville UTIL Christian Collins UTIL Rodney Rice,,Blue Cain,UTIL,2.63%,21
+74,5371224650,JERKER19,0,214.5,F Kanon Catchings F Dame Sarr F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Christian Collins UTIL John Blackwell,,Brant Byers,UTIL,2.63%,6.5
+74,5371378505,howardshores,0,214.5,F Jaylen Crocker-Johnson F Nolan Winter F Brant Byers G Isaac Asuma G Stefan Vaaks G Cade Tyson UTIL Christian Collins UTIL Roberts Blums,,Zavier Zens,F,2.63%,9.75
+76,5371327346,skullzy2015,0,214,F Roko Prkacin F Nolan Winter F Joaquim Boumtje Boumtje G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Daniel Jacobsen,,Dedan Thomas Jr.,UTIL,2.52%,38.25
+77,5371300165,nwspring52 (2/3),0,213.75,F Tomislav Ivisic F David Mirkovic F Damon Wilkinson G Andrej Stojakovic G Dedan Thomas Jr. G Cade Tyson UTIL Boden Kapke UTIL Braeden Carrington,,Nolan Winter,UTIL,2.52%,34.5
+78,5371527755,zachj7 (12/18),0,213.5,F Joseph Tugler F Nolan Winter F Boden Kapke G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Christian Collins UTIL Marqui Worthy Jr.,,Jacob Cofie,UTIL,2.52%,27
+79,5371228951,JonBoyJackson (2/20),0,213.25,F Joseph Tugler F Nolan Winter F Drew Fielder G Aden Holloway G Chendall Weaver G Corey Hadnot II UTIL Mercy Miller UTIL Dedan Thomas Jr.,,Joaquim Boumtje Boumtje,UTIL,2.52%,38.25
+79,5371253908,dbishop999 (18/20),0,213.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Dedan Thomas Jr. G Blue Cain G Aden Holloway UTIL Nolan Winter UTIL KJ Lewis,,Marqui Worthy Jr.,UTIL,2.52%,17.75
+81,5371040195,dbaggot3 (18/18),0,212.75,F Pryce Sandfort F Daniel Jacobsen F Boden Kapke G Dedan Thomas Jr. G Dame Sarr G Cade Tyson UTIL Christian Collins UTIL Adonis Ratliff,,Hayden Jones,UTIL,2.52%,10.25
+81,5371546398,cthuggin0788 (3/4),0,212.75,F Delrecco Gillespie F Christian Collins F Cade Tyson G Dedan Thomas Jr. G Blue Cain G Corey Hadnot II UTIL Kyan Evans UTIL Cale Jacobsen,,Andrej Stojakovic,UTIL,2.42%,39
+83,5371040180,dbaggot3 (3/18),0,212.5,F David Mirkovic F Boden Kapke F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Cale Jacobsen UTIL John Blackwell UTIL Dame Sarr,,Caden Pierce,F,2.31%,21.5
+83,5371253892,dbishop999 (2/20),0,212.5,F David Mirkovic F Damon Wilkinson F Cade Tyson G Andrej Stojakovic G Dedan Thomas Jr. G Braeden Carrington UTIL KJ Lewis UTIL John Blackwell,,Aden Holloway,UTIL,2.31%,31.5
+83,5371334383,Ctracefan (11/12),0,212.5,F Patrick Ngongba II F Joseph Tugler F Dame Sarr G Braeden Carrington G John Blackwell G Corey Hadnot II UTIL Christian Collins UTIL KJ Lewis,,Chendall Weaver,UTIL,2.21%,18.5
+83,5371345735,Milo_frontel (1/2),0,212.5,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Christian Collins UTIL Quentin Coleman,,Marcus Millender,UTIL,2.10%,28.5
+87,5371253893,dbishop999 (3/20),0,212.25,F David Mirkovic F Joaquim Boumtje Boumtje F Damon Wilkinson G Andrej Stojakovic G Dedan Thomas Jr. G Cade Tyson UTIL Darius Ratliff UTIL KJ Lewis,,Rodney Rice,G,2.10%,0
+87,5371336089,bryan34k (19/20),0,212.25,F David Mirkovic F Christian Collins F Dame Sarr G Blue Cain G Cayden Boozer G Cale Jacobsen UTIL Joaquim Boumtje Boumtje UTIL Marcus Millender,,Roberts Blums,G,2.10%,27
+87,5371409526,CMA68 (2/2),0,212.25,F Nolan Winter F Boden Kapke F Dame Sarr G Quentin Coleman G Isaac Asuma G KJ Lewis UTIL Cale Jacobsen UTIL Luke Ertel,,Kyan Evans,G,2.00%,34.5
+90,5371365100,jonb1983 (15/20),0,212,F Jaylen Crocker-Johnson F Nolan Winter F Boden Kapke G Andrej Stojakovic G Braeden Carrington G Antione West Jr. UTIL Cale Jacobsen UTIL John Blackwell,,Ethan Brown,UTIL,2.00%,20.5
+91,5371368919,sboynton10 (1/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Joseph Tugler,UTIL,2.00%,31
+91,5371368922,sboynton10 (4/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Cole Cloer,G,1.89%,13.25
+91,5371368925,sboynton10 (7/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Qayden Samuels,G,1.79%,21.25
+91,5371368928,sboynton10 (10/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Alijah Arenas,UTIL,1.79%,37
+91,5371368931,sboynton10 (13/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Ivan Juric,UTIL,1.79%,15.5
+91,5371368934,sboynton10 (16/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Isaac Asuma,G,1.68%,20.5
+91,5371368937,sboynton10 (19/20),0,211.75,F Delrecco Gillespie F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,Tomislav Ivisic,F,1.68%,28.5
+91,5371527748,zachj7 (5/18),0,211.75,F Joseph Tugler F David Mirkovic F Boden Kapke G Quentin Coleman G John Blackwell G Dame Sarr UTIL Christian Collins UTIL Antione West Jr.,,Rodney Rice,UTIL,1.68%,0
+99,5371253899,dbishop999 (9/20),0,211.5,F David Mirkovic F Damon Wilkinson F Dame Sarr G Andrej Stojakovic G Dedan Thomas Jr. G Cade Tyson UTIL KJ Lewis UTIL Antione West Jr.,,James Scott,F,1.58%,12.75
+99,5371362627,rlw709989 (2/2),0,211.5,F Braden Frager F Boden Kapke F Cade Tyson G Quentin Coleman G Luke Ertel G Brant Byers UTIL Stefan Vaaks UTIL Marcus Millender,,Brandon Garrison,UTIL,1.58%,11.75
+101,5371253896,dbishop999 (6/20),0,211.25,F Tomislav Ivisic F David Mirkovic F Arafan Diane G Alijah Arenas G Dedan Thomas Jr. G Cade Tyson UTIL Damon Wilkinson UTIL KJ Lewis,,C.J. Cox,G,1.58%,15
+101,5371253905,dbishop999 (15/20),0,211.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Dedan Thomas Jr. G Blue Cain G Stefan Vaaks UTIL KJ Lewis UTIL Dame Sarr,,Trevan Leonhardt,G,1.58%,20
+103,5371342394,WaveyJones18 (19/20),0,211,F Boden Kapke F Dame Sarr F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Taj DeGourville UTIL Kanon Catchings UTIL Antione West Jr.,,Caleb Foster,G,1.58%,18.25
+104,5371228957,JonBoyJackson (8/20),0,210.75,F Joseph Tugler F David Mirkovic F Boden Kapke G Mercy Miller G Aden Holloway G Corey Hadnot II UTIL Nolan Winter UTIL Jacob Cofie,,Kareem Stagg,F,1.58%,18
+104,5371264574,4PACKERS6,0,210.75,F Kanon Catchings F Nolan Winter F Austin Rapp G Cayden Boozer G Stefan Vaaks G Marcus Millender UTIL Joaquim Boumtje Boumtje UTIL Dame Sarr,,C.J. Cox,UTIL,1.47%,15
+104,5371419917,mconnolly88 (1/20),0,210.75,F Patrick Ngongba II F Kanon Catchings F Arafan Diane G Dedan Thomas Jr. G Cale Jacobsen G Taj DeGourville UTIL Christian Collins UTIL John Blackwell,,Roberts Blums,UTIL,1.47%,27
+104,5371449266,7isaunit (1/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Marqui Worthy Jr.,G,1.47%,17.75
+104,5371449267,7isaunit (2/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Taj DeGourville,UTIL,1.47%,23.5
+104,5371449268,7isaunit (3/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Pryce Sandfort,UTIL,1.47%,24
+104,5371449269,7isaunit (4/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Braden Frager,F,1.37%,32.5
+104,5371449270,7isaunit (5/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Cade Tyson,UTIL,1.26%,27.75
+104,5371449271,7isaunit (6/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Gicarri Harris,G,1.26%,4
+104,5371449272,7isaunit (7/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Cameron Williams,F,1.26%,4.5
+104,5371449273,7isaunit (8/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Hayden Jones,G,1.26%,10.25
+104,5371449274,7isaunit (9/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Freddie Dilione V,UTIL,1.26%,8.5
+104,5371449275,7isaunit (10/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Jack Benter,UTIL,1.26%,15
+104,5371449276,7isaunit (11/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,David Mirkovic,UTIL,1.16%,22.5
+104,5371449277,7isaunit (12/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Owen Foxwell,G,1.16%,19.75
+104,5371449278,7isaunit (13/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Cameron Williams,UTIL,1.16%,4.5
+104,5371449279,7isaunit (14/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Tomislav Ivisic,UTIL,1.16%,28.5
+104,5371449280,7isaunit (15/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Chase McCarty,UTIL,1.16%,5.25
+104,5371449281,7isaunit (16/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Roko Prkacin,UTIL,1.16%,8
+104,5371449282,7isaunit (17/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Bobby Durkin,F,1.16%,12.75
+104,5371449283,7isaunit (18/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Darius Ratliff,UTIL,1.05%,8.75
+104,5371449284,7isaunit (19/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Will Garlock,UTIL,1.05%,12.25
+104,5371449285,7isaunit (20/20),0,210.75,F David Mirkovic F Delrecco Gillespie F Cade Tyson G Amari Allen G Dedan Thomas Jr. G John Blackwell UTIL Boden Kapke UTIL Antione West Jr.,,Sam Orme,F,1.05%,28.75
+127,5371228969,JonBoyJackson (20/20),0,210.5,F Drew Fielder F Chase McCarty F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Corey Hadnot II UTIL Pryce Sandfort UTIL Nolan Winter,,Freddie Dilione V,G,1.05%,8.5
+127,5371253904,dbishop999 (14/20),0,210.5,F Pryce Sandfort F David Mirkovic F Drew Fielder G Dedan Thomas Jr. G KJ Lewis G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL Damon Wilkinson,,Terry McMorris,F,1.05%,11.75
+127,5371253907,dbishop999 (17/20),0,210.5,F David Mirkovic F Damon Wilkinson F Arafan Diane G Andrej Stojakovic G Dedan Thomas Jr. G Cade Tyson UTIL Kanon Catchings UTIL KJ Lewis,,Anderson Diaz,UTIL,1.05%,3
+127,5371419832,azcornholio,0,210.5,F Kanon Catchings F Jacob Cofie F Boden Kapke G Alijah Arenas G Quentin Coleman G Trevan Leonhardt UTIL Stefan Vaaks UTIL Kai Shinholster,,Qayden Samuels,UTIL,0.95%,21.25
+131,5371253897,dbishop999 (7/20),0,210,F Tomislav Ivisic F David Mirkovic F Damon Wilkinson G Dedan Thomas Jr. G Aden Holloway G Cade Tyson UTIL Daniel Jacobsen UTIL KJ Lewis,,Malick Kordel,F,0.95%,5.25
+131,5371419919,mconnolly88 (3/20),0,210,F Kanon Catchings F Joaquim Boumtje Boumtje F Cade Tyson G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Christian Collins UTIL John Blackwell,,Terry McMorris,UTIL,0.84%,11.75
+133,5371312673,Jdtracker,0,209.75,F Jaylen Crocker-Johnson F Nolan Winter F Joaquim Boumtje Boumtje G Ethan Brown G Roberts Blums G Brant Byers UTIL Stefan Vaaks UTIL Braeden Carrington,,Drew Fielder,UTIL,0.84%,22
+133,5371436350,nick1234321 (20/20),0,209.75,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL KJ Lewis UTIL Antione West Jr.,,Jack Benter,G,0.84%,15
+135,5371302666,moleweed (20/20),0,209.5,F Joseph Tugler F Drew Fielder F Boden Kapke G Aden Holloway G Luke Ertel G Qayden Samuels UTIL Patrick Ngongba II UTIL Kanon Catchings,,Grayson Grove,F,0.84%,12.75
+136,5371255347,Smibz (4/5),0,209.25,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Braeden Carrington UTIL Corey Hadnot II,,James Scott,UTIL,0.74%,12.75
+137,5371383484,blomsak (1/20),0,209,F Pryce Sandfort F David Mirkovic F Boden Kapke G Andrej Stojakovic G Stefan Vaaks G Lincoln Williams UTIL Daniel Jacobsen UTIL Caden Pierce,,Gicarri Harris,UTIL,0.74%,4
+138,5371253901,dbishop999 (11/20),0,208.75,F Daniel Jacobsen F David Mirkovic F Damon Wilkinson G Dedan Thomas Jr. G Ethan Brown G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL KJ Lewis,,Caleb Foster,UTIL,0.74%,18.25
+139,5371228959,JonBoyJackson (10/20),0,208.5,F Joseph Tugler F Drew Fielder F Boden Kapke G Mercy Miller G Aden Holloway G Corey Hadnot II UTIL Andrej Stojakovic UTIL Cale Jacobsen,,Terry McMorris,G,0.63%,11.75
+140,5371297528,Chubbs150,0,208.25,F Christian Collins F Boden Kapke F Brant Byers G Alijah Arenas G Quentin Coleman G Andrej Stojakovic UTIL Qayden Samuels UTIL Caleb Foster,,Sebastian Wilkins,G,0.63%,1.25
+140,5371334382,Ctracefan (10/12),0,208.25,F Patrick Ngongba II F Joaquim Boumtje Boumtje F Christian Collins G Quentin Coleman G Cale Jacobsen G Hayden Jones UTIL KJ Lewis UTIL Luke Ertel,,Eian Elmer,G,0.63%,9.5
+140,5371419928,mconnolly88 (12/20),0,208.25,F Kanon Catchings F Joaquim Boumtje Boumtje F Austin Rapp G Mercy Miller G Dedan Thomas Jr. G Taj DeGourville UTIL Christian Collins UTIL John Blackwell,,Zavier Zens,UTIL,0.63%,9.75
+143,5371227571,nicoh22 (5/20),0,208,F Pryce Sandfort F Delrecco Gillespie F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Corey Hadnot II UTIL Christian Collins UTIL Damon Wilkinson,,Trevan Leonhardt,UTIL,0.63%,20
+144,5371040178,dbaggot3 (1/18),0,207.75,F Joseph Tugler F Boden Kapke F Dame Sarr G Quentin Coleman G Antione West Jr. G Cade Tyson UTIL Christian Collins UTIL Cayden Boozer,,Kyan Evans,UTIL,0.63%,34.5
+144,5371040188,dbaggot3 (11/18),0,207.75,F Kanon Catchings F Daniel Jacobsen F Boden Kapke G Quentin Coleman G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,Sam Orme,UTIL,0.63%,28.75
+144,5371383491,blomsak (8/20),0,207.75,F Delrecco Gillespie F Joaquim Boumtje Boumtje F Jacob Cofie G Quentin Coleman G Andrej Stojakovic G Jadis Jones UTIL Alijah Arenas UTIL Isaac Bruns,,Kai Shinholster,UTIL,0.63%,15.25
+147,5371527760,zachj7 (17/18),0,207.5,F Joseph Tugler F Nolan Winter F Boden Kapke G Quentin Coleman G John Blackwell G Luke Ertel UTIL Marqui Worthy Jr. UTIL Antione West Jr.,,Kareem Stagg,UTIL,0.63%,18
+148,5371334374,Ctracefan (2/12),0,207.25,F Kanon Catchings F Joaquim Boumtje Boumtje F Boden Kapke G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Christian Collins UTIL Cayden Boozer,,London Jemison,F,0.53%,7.25
+149,5371342378,WaveyJones18 (3/20),0,207,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Andrej Stojakovic G Cole Cloer UTIL Kanon Catchings UTIL Cale Jacobsen,,Arafan Diane,UTIL,0.53%,19.5
+150,5371040181,dbaggot3 (4/18),0,206.75,F Patrick Ngongba II F David Mirkovic F Boden Kapke G Cale Jacobsen G Dame Sarr G Cade Tyson UTIL Daniel Jacobsen UTIL Christian Collins,,Eian Elmer,UTIL,0.53%,9.5
+150,5371368903,lafinest1,0,206.75,F Joaquim Boumtje Boumtje F Drew Fielder F Boden Kapke G Quentin Coleman G Andrej Stojakovic G John Blackwell UTIL Mercy Miller UTIL Lincoln Williams,,Cole Cloer,UTIL,0.42%,13.25
+150,5371383503,blomsak (20/20),0,206.75,F David Mirkovic F Boden Kapke F Zavier Zens G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Nolan Winter UTIL Lincoln Williams,,Sekou Konneh,F,0.42%,15.5
+150,5371410395,brycelund,0,206.75,F Pryce Sandfort F Jacob Cofie F Brandon Garrison G Andrej Stojakovic G Dedan Thomas Jr. G Freddie Dilione V UTIL Joaquim Boumtje Boumtje UTIL Trevan Leonhardt,,Josh Reed,F,0.42%,22
+150,5371424949,Bellyball422 (16/20),0,206.75,F Kanon Catchings F Christian Collins F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Antione West Jr. UTIL John Blackwell,,Dasonte Bowen,G,0.42%,9
+150,5371424950,Bellyball422 (17/20),0,206.75,F Kanon Catchings F Christian Collins F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Antione West Jr. UTIL John Blackwell,,Braden East,F,0.42%,0.75
+156,5371423710,jsamtoy (20/20),0,206.5,F Patrick Ngongba II F Boden Kapke F Kareem Stagg G Kyan Evans G KJ Lewis G Dame Sarr UTIL Will Garlock UTIL Dedan Thomas Jr.,,Delrecco Gillespie,UTIL,0.42%,13
+156,5371436334,nick1234321 (4/20),0,206.5,F Kanon Catchings F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Chendall Weaver UTIL Cale Jacobsen UTIL John Blackwell,,Davion Hill,UTIL,0.42%,26.75
+156,5371495449,logrmist,0,206.5,F David Mirkovic F Jacob Cofie F Boden Kapke G Mercy Miller G Andrej Stojakovic G Braeden Carrington UTIL Caden Pierce UTIL Aden Holloway,,Dusty Stromer,G,0.32%,19
+159,5371395780,GoRiggo44 (2/2),0,206.25,F Darius Ratliff F Jacob Cofie F Dame Sarr G Andrej Stojakovic G Stefan Vaaks G Marcus Millender UTIL Adonis Ratliff UTIL Aden Holloway,,Bobby Durkin,UTIL,0.32%,12.75
+159,5371472733,bigskip1976,0,206.25,F Tomislav Ivisic F Darius Ratliff F Jacob Cofie G Andrej Stojakovic G John Blackwell G Dame Sarr UTIL Marqui Worthy Jr. UTIL Aden Holloway,,Jaylen Crocker-Johnson,UTIL,0.32%,25.5
+161,5371336078,bryan34k (8/20),0,206,F Christian Collins F Arafan Diane F Cade Tyson G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Joaquim Boumtje Boumtje,,Will Garlock,F,0.32%,12.25
+161,5371373190,deez516 (3/20),0,206,F Chase McCarty F Boden Kapke F Caden Pierce G Quentin Coleman G Andrej Stojakovic G John Blackwell UTIL Dedan Thomas Jr. UTIL Davion Hill,,Kai Shinholster,G,0.32%,15.25
+163,5371210675,itch24,0,205.75,F Roko Prkacin F Nolan Winter F Dame Sarr G Marqui Worthy Jr. G Aden Holloway G Braeden Carrington UTIL Stefan Vaaks UTIL Marcus Millender,,Dasonte Bowen,UTIL,0.32%,9
+163,5371236199,Moss_Boss.1 (2/3),0,205.75,F Jaylen Crocker-Johnson F Sam Orme F Arafan Diane G Quentin Coleman G Stefan Vaaks G Taj DeGourville UTIL James Scott UTIL Alijah Arenas,,Jadis Jones,G,0.32%,30.75
+163,5371253903,dbishop999 (13/20),0,205.75,F Pryce Sandfort F David Mirkovic F Arafan Diane G Dedan Thomas Jr. G Stefan Vaaks G Cade Tyson UTIL Damon Wilkinson UTIL KJ Lewis,,Chace Holley,G,0.32%,17.5
+163,5371284016,JohnTex7 (4/8),0,205.75,F Christian Collins F Brant Byers F Terry McMorris G Dedan Thomas Jr. G Cayden Boozer G Aden Holloway UTIL Stefan Vaaks UTIL Marcus Millender,,Sebastian Wilkins,F,0.32%,1.25
+163,5371342392,WaveyJones18 (17/20),0,205.75,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Stefan Vaaks G Cole Cloer UTIL Patrick Ngongba II UTIL Christian Collins,,Jose Roberto Tanchyn,F,0.21%,7.25
+163,5371527745,zachj7 (2/18),0,205.75,F Joseph Tugler F David Mirkovic F Boden Kapke G Quentin Coleman G John Blackwell G Dame Sarr UTIL Antione West Jr. UTIL Luke Ertel,,Josh Reed,UTIL,0.21%,22
+169,5371202602,okiecowpoke (2/4),0,205.5,F Chase McCarty F Boden Kapke F Cade Tyson G Mercy Miller G Amari Allen G Dedan Thomas Jr. UTIL Aden Holloway UTIL Corey Hadnot II,,Thomas Allard,UTIL,0.21%,20.75
+169,5371234960,Dakrusher67,0,205.5,F David Mirkovic F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Trevan Leonhardt UTIL Nolan Winter UTIL Jacob Cofie,,Amari Allen,UTIL,0.21%,38.5
+169,5371253895,dbishop999 (5/20),0,205.5,F David Mirkovic F Drew Fielder F Damon Wilkinson G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Nolan Winter UTIL KJ Lewis,,Bryson Howard,UTIL,0.21%,15.5
+169,5371356106,terryf20,0,205.5,F David Mirkovic F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Trevan Leonhardt UTIL Nolan Winter UTIL Jacob Cofie,,Malick Kordel,UTIL,0.21%,5.25
+173,5371280285,Kevdav (14/20),0,205.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Joaquim Boumtje Boumtje UTIL Jacob Cofie,,Brady Dunlap,F,0.21%,12.75
+173,5371307598,jamj53,0,205.25,F Tomislav Ivisic F Nolan Winter F Caden Pierce G Andrej Stojakovic G Kyan Evans G Cayden Boozer UTIL Eian Elmer UTIL Qayden Samuels,,Isaac Asuma,UTIL,0.21%,20.5
+173,5371342385,WaveyJones18 (10/20),0,205.25,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Cole Cloer G Brant Byers UTIL Andrej Stojakovic UTIL Dedan Thomas Jr.,,Isaac Bruns,UTIL,0.21%,0
+176,5371194993,OzoneDave,0,205,F Braden Frager F Joseph Tugler F Brant Byers G Stefan Vaaks G Marcus Millender G KJ Lewis UTIL Braeden Carrington UTIL Corey Hadnot II,,Andrew Osasuyi,UTIL,0.21%,5.25
+176,5371300166,nwspring52 (3/3),0,205,F David Mirkovic F Joaquim Boumtje Boumtje F Damon Wilkinson G Dedan Thomas Jr. G Braeden Carrington G Cade Tyson UTIL Patrick Ngongba II UTIL Boden Kapke,,Jevon Hill,F,0.21%,19
+176,5371424940,Bellyball422 (7/20),0,205,F Daniel Jacobsen F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Christian Collins UTIL Cayden Boozer,,Sebastian Wilkins,UTIL,0.21%,1.25
+176,5371424941,Bellyball422 (8/20),0,205,F Daniel Jacobsen F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Christian Collins UTIL Cayden Boozer,,Braden Frager,UTIL,0.21%,32.5
+180,5371298167,richardbdrk1 (2/2),0,204.75,F Joaquim Boumtje Boumtje F Adonis Ratliff F Dame Sarr G Quentin Coleman G Andrej Stojakovic G Roberts Blums UTIL Braeden Carrington UTIL Cale Jacobsen,,Francois Wibaut,UTIL,0.21%,13
+180,5371368920,sboynton10 (2/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Braden East,UTIL,0.21%,0.75
+180,5371368923,sboynton10 (5/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Collins Onyejiaka,UTIL,0.11%,2.75
+180,5371368926,sboynton10 (8/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Jacob Webber,G,0.11%,1.25
+180,5371368929,sboynton10 (11/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Omer Mayer,G,0.11%,0
+180,5371368932,sboynton10 (14/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,London Jemison,UTIL,0.11%,7.25
+180,5371368935,sboynton10 (17/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Tarris Bouie,UTIL,0.11%,0
+180,5371368938,sboynton10 (20/20),0,204.75,F Kanon Catchings F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Taj DeGourville G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,Victory Onuetu,F,0.11%,1.25
+180,5371419929,mconnolly88 (13/20),0,204.75,F Patrick Ngongba II F Damon Wilkinson F Dame Sarr G Dedan Thomas Jr. G Antione West Jr. G Cade Tyson UTIL Christian Collins UTIL John Blackwell,,Jaxon Richardson,F,0.11%,4.75
+180,5371535664,dintguy,0,204.75,F Joseph Tugler F Nolan Winter F Darius Ratliff G Aden Holloway G Dame Sarr G Brant Byers UTIL Stefan Vaaks UTIL Marcus Millender,,Nolan Groves,G,0.11%,0
+190,5371228962,JonBoyJackson (13/20),0,204.5,F Joseph Tugler F Drew Fielder F Chase McCarty G Quentin Coleman G Dedan Thomas Jr. G Aden Holloway UTIL Jacob Cofie UTIL Boden Kapke,,Davion Hill,G,0.11%,26.75
+190,5371236198,Moss_Boss.1 (1/3),0,204.5,F Christian Collins F Caden Pierce F Dame Sarr G Mercy Miller G KJ Lewis G Qayden Samuels UTIL Joseph Tugler UTIL Blue Cain,,Connor Essegian,G,0.11%,6.75
+190,5371365406,jerryj3158,0,204.5,F Darius Ratliff F Joaquim Boumtje Boumtje F Dame Sarr G Stefan Vaaks G Marqui Worthy Jr. G Aden Holloway UTIL Daniel Jacobsen UTIL Ethan Brown,,Chace Holley,UTIL,0.11%,17.5
+190,5371398684,bigjoe61 (1/4),0,204.5,F David Mirkovic F Christian Collins F Caden Pierce G Blue Cain G Hayden Jones G Dame Sarr UTIL Jaylen Crocker-Johnson UTIL Andrej Stojakovic,,Andrew Osasuyi,F,0.11%,5.25
+194,5371289910,nwspring52 (1/3),0,204.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Cale Jacobsen UTIL Boden Kapke UTIL Stefan Vaaks,,Maxime Meyer,UTIL,0.11%,0
+194,5371373203,deez516 (16/20),0,204.25,F Jaylen Crocker-Johnson F Kanon Catchings F Nolan Winter G Andrej Stojakovic G KJ Lewis G C.J. Cox UTIL Boden Kapke UTIL Damon Wilkinson,,Jalen Cox,G,0.11%,-1
+194,5371418900,UKJEFF (2/2),0,204.25,F Braden Frager F Christian Collins F Cameron Williams G Andrej Stojakovic G Marcus Millender G KJ Lewis UTIL Cayden Boozer UTIL Antione West Jr.,,Kordel Jefferson,G,0.11%,0
+194,5371527749,zachj7 (6/18),0,204.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G John Blackwell UTIL Antione West Jr. UTIL Dame Sarr,,Raleigh Burgess,F,0.11%,4
+198,5371302663,moleweed (17/20),0,204,F Patrick Ngongba II F Joseph Tugler F Dame Sarr G Dedan Thomas Jr. G Aden Holloway G Lincoln Williams UTIL Luke Ertel UTIL Freddie Dilione V,,Brannon Martinsen,UTIL,0.11%,2.25
+198,5371342380,WaveyJones18 (5/20),0,204,F Boden Kapke F Arafan Diane F Dame Sarr G Mercy Miller G Andrej Stojakovic G Cole Cloer UTIL Pryce Sandfort UTIL Christian Collins,,,
+200,5371247949,mck1960,0,203.75,F Daniel Jacobsen F Boden Kapke F Damon Wilkinson G Kyan Evans G Ethan Brown G Stefan Vaaks UTIL Kanon Catchings UTIL Roberts Blums,,,
+201,5371040193,dbaggot3 (16/18),0,203.5,F Patrick Ngongba II F Daniel Jacobsen F Boden Kapke G Andrej Stojakovic G John Blackwell G Cade Tyson UTIL Christian Collins UTIL Austin Rapp,,,
+201,5371334380,Ctracefan (8/12),0,203.5,F Joseph Tugler F Joaquim Boumtje Boumtje F Dame Sarr G Mercy Miller G Braeden Carrington G Corey Hadnot II UTIL Cayden Boozer UTIL Luke Ertel,,,
+203,5371471140,bluenovember,0,203.25,F Nolan Winter F Joaquim Boumtje Boumtje F Boden Kapke G Cayden Boozer G Cale Jacobsen G Brant Byers UTIL Andrej Stojakovic UTIL Blue Cain,,,
+204,5370998077,Mikeyi5000,0,203,F Pryce Sandfort F David Mirkovic F Nolan Winter G Andrej Stojakovic G Stefan Vaaks G Lincoln Williams UTIL Jacob Cofie UTIL Cameron Williams,,,
+204,5371312837,JeanMorgan,0,203,F Kanon Catchings F Dame Sarr F Cade Tyson G Aden Holloway G Braeden Carrington G Cale Jacobsen UTIL Blue Cain UTIL Davion Hill,,,
+204,5371373205,deez516 (18/20),0,203,F Jaylen Crocker-Johnson F Chase McCarty F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Antione West Jr. UTIL Caden Pierce UTIL Marcus Millender,,,
+204,5371464908,jefwane,0,203,F Patrick Ngongba II F Jacob Cofie F Cade Tyson G Stefan Vaaks G Braeden Carrington G Cole Cloer UTIL David Mirkovic UTIL Nolan Winter,,,
+204,5371465800,YoYoMas,0,203,F Pryce Sandfort F David Mirkovic F Nolan Winter G Andrej Stojakovic G Stefan Vaaks G Lincoln Williams UTIL Jacob Cofie UTIL Cameron Williams,,,
+204,5371527746,zachj7 (3/18),0,203,F Christian Collins F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G John Blackwell UTIL KJ Lewis UTIL Antione West Jr.,,,
+210,5371280286,Kevdav (15/20),0,202.75,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Boden Kapke UTIL Stefan Vaaks,,,
+210,5371366864,4jcrew (6/15),0,202.75,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL Boden Kapke UTIL Dedan Thomas Jr.,,,
+210,5371527758,zachj7 (15/18),0,202.75,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Quentin Coleman G John Blackwell UTIL Christian Collins UTIL Antione West Jr.,,,
+210,5371527759,zachj7 (16/18),0,202.75,F Joseph Tugler F David Mirkovic F Boden Kapke G Quentin Coleman G John Blackwell G Cade Tyson UTIL Antione West Jr. UTIL Dame Sarr,,,
+214,5371219350,bryan_mckane (19/20),0,202.25,F Joseph Tugler F Christian Collins F Cade Tyson G Isaac Asuma G Cayden Boozer G Cale Jacobsen UTIL Antione West Jr. UTIL Luke Ertel,,,
+214,5371383495,blomsak (12/20),0,202.25,F David Mirkovic F Nolan Winter F Boden Kapke G Alijah Arenas G Andrej Stojakovic G Lincoln Williams UTIL Daniel Jacobsen UTIL Austin Rapp,,,
+214,5371392907,Wolf3D,0,202.25,F David Mirkovic F Chase McCarty F Boden Kapke G Ethan Brown G Stefan Vaaks G Chendall Weaver UTIL Kyan Evans UTIL Dedan Thomas Jr.,,,
+217,5371346216,oaktownchamps (1/4),0,201.75,F David Mirkovic F Damon Wilkinson F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Stefan Vaaks UTIL Arafan Diane UTIL Aden Holloway,,,
+217,5371419921,mconnolly88 (5/20),0,201.75,F Patrick Ngongba II F Arafan Diane F Cade Tyson G Dedan Thomas Jr. G Cale Jacobsen G Taj DeGourville UTIL Kanon Catchings UTIL John Blackwell,,,
+217,5371423700,jsamtoy (10/20),0,201.75,F Daniel Jacobsen F James Scott F Boden Kapke G Quentin Coleman G Aden Holloway G Jack Benter UTIL Joseph Tugler UTIL Dedan Thomas Jr.,,,
+220,5371191986,jkoshuta (1/5),0,201.25,F Pryce Sandfort F David Mirkovic F Boden Kapke G Andrej Stojakovic G Ethan Brown G Trevan Leonhardt UTIL Jacob Cofie UTIL Caden Pierce,,,
+220,5371253909,dbishop999 (19/20),0,201.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Braeden Carrington UTIL KJ Lewis UTIL Luke Ertel,,,
+220,5371280284,Kevdav (13/20),0,201.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Nolan Winter UTIL Boden Kapke,,,
+220,5371337226,zona1011 (1/2),0,201.25,F Pryce Sandfort F David Mirkovic F Boden Kapke G Andrej Stojakovic G Ethan Brown G Trevan Leonhardt UTIL Jacob Cofie UTIL Caden Pierce,,,
+224,5371423691,jsamtoy (1/20),0,201,F Daniel Jacobsen F James Scott F Boden Kapke G KJ Lewis G John Blackwell G Dame Sarr UTIL Mercy Miller UTIL Andrej Stojakovic,,,
+225,5371336081,bryan34k (11/20),0,200.75,F David Mirkovic F Christian Collins F Boden Kapke G Dedan Thomas Jr. G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+226,5371457757,kwik44,0,200.5,F David Mirkovic F Nolan Winter F Cade Tyson G Braeden Carrington G Cale Jacobsen G Brant Byers UTIL Joseph Tugler UTIL Stefan Vaaks,,,
+226,5371488432,Awest2014 (2/2),0,200.5,F Tomislav Ivisic F David Mirkovic F Cade Tyson G Quentin Coleman G John Blackwell G Lincoln Williams UTIL Christian Collins UTIL Blue Cain,,,
+228,5371247848,Smibz (1/5),0,200.25,F Kanon Catchings F Nolan Winter F Brant Byers G Blue Cain G Stefan Vaaks G Braeden Carrington UTIL Roberts Blums UTIL Dame Sarr,,,
+228,5371367050,4jcrew (7/15),0,200.25,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G Stefan Vaaks G KJ Lewis UTIL Boden Kapke UTIL Antione West Jr.,,,
+228,5371374303,4jcrew (15/15),0,200.25,F Joseph Tugler F Christian Collins F Boden Kapke G KJ Lewis G Antione West Jr. G Brant Byers UTIL Mercy Miller UTIL Stefan Vaaks,,,
+231,5371228963,JonBoyJackson (14/20),0,200,F Joseph Tugler F David Mirkovic F Drew Fielder G Dedan Thomas Jr. G Ethan Brown G Aden Holloway UTIL Adonis Ratliff UTIL Boden Kapke,,,
+231,5371334384,Ctracefan (12/12),0,200,F Joseph Tugler F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Ethan Brown G Qayden Samuels UTIL Christian Collins UTIL Dame Sarr,,,
+231,5371423698,jsamtoy (8/20),0,200,F Kanon Catchings F Daniel Jacobsen F Boden Kapke G Alijah Arenas G Caleb Foster G Dame Sarr UTIL Joseph Tugler UTIL Damon Wilkinson,,,
+234,5371228953,JonBoyJackson (4/20),0,199.75,F Joseph Tugler F Brandon Garrison F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Andrej Stojakovic UTIL Lincoln Williams,,,
+234,5371419931,mconnolly88 (15/20),0,199.75,F Kanon Catchings F Dame Sarr F Cade Tyson G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Christian Collins UTIL John Blackwell,,,
+234,5371529383,asquillace (2/2),0,199.75,F Joaquim Boumtje Boumtje F Jacob Cofie F London Jemison G Braeden Carrington G John Blackwell G Qayden Samuels UTIL Patrick Ngongba II UTIL Dedan Thomas Jr.,,,
+234,5371541211,BenByers,0,199.75,F David Mirkovic F Damon Wilkinson F Arafan Diane G Dedan Thomas Jr. G John Blackwell G Cade Tyson UTIL Patrick Ngongba II UTIL Stefan Vaaks,,,
+238,5371334376,Ctracefan (4/12),0,199.5,F Patrick Ngongba II F Christian Collins F Dame Sarr G Quentin Coleman G Taj DeGourville G Corey Hadnot II UTIL Cayden Boozer UTIL Luke Ertel,,,
+238,5371436348,nick1234321 (18/20),0,199.5,F Daniel Jacobsen F Drew Fielder F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL Antione West Jr. UTIL Dame Sarr,,,
+238,5371439026,lifelongbuc,0,199.5,F Joseph Tugler F Christian Collins F Chase McCarty G Dedan Thomas Jr. G Caleb Foster G Terry McMorris UTIL Daniel Jacobsen UTIL Kyan Evans,,,
+241,5371228967,JonBoyJackson (18/20),0,199.25,F Joseph Tugler F David Mirkovic F Drew Fielder G Mercy Miller G Dedan Thomas Jr. G Jack Benter UTIL Jacob Cofie UTIL Boden Kapke,,,
+241,5371418889,UKJEFF (1/2),0,199.25,F Pryce Sandfort F Christian Collins F Damon Wilkinson G Mercy Miller G Roberts Blums G Corey Hadnot II UTIL Stefan Vaaks UTIL Marcus Millender,,,
+243,5371301489,jerkb8,0,199,F Joseph Tugler F Sekou Konneh F Cade Tyson G Dedan Thomas Jr. G Aden Holloway G Antione West Jr. UTIL Darius Ratliff UTIL Dame Sarr,,,
+244,5371227586,nicoh22 (20/20),0,198.75,F David Mirkovic F Austin Rapp F Boden Kapke G Mercy Miller G Andrej Stojakovic G Dedan Thomas Jr. UTIL Christian Collins UTIL Lincoln Williams,,,
+244,5371280271,Kevdav (1/20),0,198.75,F Joaquim Boumtje Boumtje F Boden Kapke F Damon Wilkinson G Dedan Thomas Jr. G Chendall Weaver G Dame Sarr UTIL Mercy Miller UTIL Quentin Coleman,,,
+244,5371357755,sjclark724 (6/8),0,198.75,F Joseph Tugler F Josh Reed F Damon Wilkinson G John Blackwell G Taj DeGourville G Lincoln Williams UTIL Alijah Arenas UTIL Kyan Evans,,,
+244,5371401784,beng4800 (14/20),0,198.75,F Kanon Catchings F Boden Kapke F Cade Tyson G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Dame Sarr,,,
+248,5371286873,chrisprice625,0,198.5,F Joseph Tugler F Dame Sarr F Brant Byers G Alijah Arenas G Stefan Vaaks G Taj DeGourville UTIL Blue Cain UTIL Lincoln Williams,,,
+248,5371433461,allergymeds,0,198.5,F Braden Frager F Nolan Winter F Bobby Durkin G Cayden Boozer G KJ Lewis G Brant Byers UTIL Stefan Vaaks UTIL Aden Holloway,,,
+248,5371494438,Dr_Two_Inch (4/20),0,198.5,F Nolan Winter F Delrecco Gillespie F Drew Fielder G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Boden Kapke UTIL Trevan Leonhardt,,,
+251,5371040187,dbaggot3 (10/18),0,198.25,F David Mirkovic F Boden Kapke F Cade Tyson G Rodney Rice G Dedan Thomas Jr. G Antione West Jr. UTIL Christian Collins UTIL Dame Sarr,,,
+251,5371316582,RapbSlim,0,198.25,F Tomislav Ivisic F Christian Collins F Boden Kapke G Mercy Miller G Isaac Asuma G Stefan Vaaks UTIL Qayden Samuels UTIL Terry McMorris,,,
+253,5371205782,Homertom1,0,198,F David Mirkovic F Nolan Winter F Brant Byers G Quentin Coleman G Braeden Carrington G Dame Sarr UTIL Aden Holloway UTIL Luke Ertel,,,
+253,5371306033,Thibeaux87,0,198,F Christian Collins F Dame Sarr F Brant Byers G Quentin Coleman G Dedan Thomas Jr. G Taj DeGourville UTIL Cayden Boozer UTIL John Blackwell,,,
+255,5371228956,JonBoyJackson (7/20),0,197.75,F Joseph Tugler F David Mirkovic F Arafan Diane G Mercy Miller G Andrej Stojakovic G Corey Hadnot II UTIL Boden Kapke UTIL Braeden Carrington,,,
+255,5371419925,mconnolly88 (9/20),0,197.75,F Patrick Ngongba II F Christian Collins F Damon Wilkinson G Dedan Thomas Jr. G Antione West Jr. G Cale Jacobsen UTIL John Blackwell UTIL Dame Sarr,,,
+255,5371419934,mconnolly88 (18/20),0,197.75,F Patrick Ngongba II F Boden Kapke F Dame Sarr G Mercy Miller G Taj DeGourville G Cade Tyson UTIL Christian Collins UTIL Marqui Worthy Jr.,,,
+258,5371502766,butlerjh55,0,197.5,F Ivan Juric F Joaquim Boumtje Boumtje F Adonis Ratliff G Braeden Carrington G Cale Jacobsen G Dame Sarr UTIL Nolan Winter UTIL Aden Holloway,,,
+259,5371553886,scrub69 (3/4),0,197.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Stefan Vaaks UTIL Qayden Samuels,,,
+260,5370963653,liltuna54,0,197,F David Mirkovic F Arafan Diane F Brant Byers G Kyan Evans G Cale Jacobsen G John Blackwell UTIL Andrej Stojakovic UTIL Marcus Millender,,,
+260,5371208132,oksam (1/2),0,197,F Joseph Tugler F Christian Collins F Cade Tyson G Dedan Thomas Jr. G Cayden Boozer G Brant Byers UTIL Marcus Millender UTIL Terry McMorris,,,
+260,5371253346,DPEART6475 (3/3),0,197,F Jacob Cofie F Zavier Zens F Tarris Bouie G Ethan Brown G Stefan Vaaks G KJ Lewis UTIL Alijah Arenas UTIL Amari Allen,,,
+260,5371283555,JohnTex7 (3/8),0,197,F Patrick Ngongba II F Christian Collins F Boden Kapke G Kyan Evans G Corey Hadnot II G Brant Byers UTIL James Scott UTIL Amari Allen,,,
+264,5371040186,dbaggot3 (9/18),0,196.75,F Kanon Catchings F David Mirkovic F Dame Sarr G Quentin Coleman G John Blackwell G Cade Tyson UTIL Christian Collins UTIL Adonis Ratliff,,,
+264,5371248681,mhayden317,0,196.75,F Kanon Catchings F Boden Kapke F Dame Sarr G Marcus Millender G Qayden Samuels G Brant Byers UTIL Andrej Stojakovic UTIL Blue Cain,,,
+264,5371494450,Dr_Two_Inch (16/20),0,196.75,F Daniel Jacobsen F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Braeden Carrington UTIL Nolan Winter UTIL Lincoln Williams,,,
+267,5371334377,Ctracefan (5/12),0,196.5,F Patrick Ngongba II F Joaquim Boumtje Boumtje F Boden Kapke G Mercy Miller G Luke Ertel G Hayden Jones UTIL Christian Collins UTIL Cayden Boozer,,,
+267,5371372853,4jcrew (13/15),0,196.5,F Christian Collins F Boden Kapke F Cameron Williams G Mercy Miller G Stefan Vaaks G Brant Byers UTIL Joseph Tugler UTIL Dedan Thomas Jr.,,,
+267,5371504536,csvt2354,0,196.5,F Delrecco Gillespie F Boden Kapke F Caden Pierce G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL Christian Collins UTIL Trevan Leonhardt,,,
+270,5371212775,jkoshuta (2/5),0,196.25,F Ivan Juric F Pryce Sandfort F Boden Kapke G Andrej Stojakovic G Roberts Blums G Lincoln Williams UTIL Jacob Cofie UTIL Caden Pierce,,,
+270,5371370537,jet0360,0,196.25,F Kanon Catchings F Christian Collins F Caden Pierce G Mercy Miller G Marqui Worthy Jr. G Roberts Blums UTIL David Mirkovic UTIL KJ Lewis,,,
+270,5371383499,blomsak (16/20),0,196.25,F Ivan Juric F Pryce Sandfort F Boden Kapke G Andrej Stojakovic G Roberts Blums G Lincoln Williams UTIL Jacob Cofie UTIL Caden Pierce,,,
+270,5371436340,nick1234321 (10/20),0,196.25,F Kanon Catchings F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Stefan Vaaks UTIL Taj DeGourville UTIL Sebastian Wilkins,,,
+270,5371501923,bulldog0202 (10/20),0,196.25,F Joseph Tugler F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Dedan Thomas Jr. G Cale Jacobsen UTIL Kareem Stagg UTIL John Blackwell,,,
+275,5371228958,JonBoyJackson (9/20),0,196,F Joseph Tugler F David Mirkovic F Boden Kapke G Dedan Thomas Jr. G Chendall Weaver G Corey Hadnot II UTIL Mercy Miller UTIL Braeden Carrington,,,
+275,5371481673,veetheroy,0,196,F Tomislav Ivisic F Dame Sarr F Brant Byers G Alijah Arenas G Aden Holloway G Antione West Jr. UTIL Nolan Winter UTIL Brandon Garrison,,,
+277,5371040190,dbaggot3 (13/18),0,195.75,F Daniel Jacobsen F Austin Rapp F Boden Kapke G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Christian Collins UTIL Cayden Boozer,,,
+277,5371186911,bfaloon,0,195.75,F David Mirkovic F Nolan Winter F Boden Kapke G Stefan Vaaks G Dame Sarr G Brant Byers UTIL Blue Cain UTIL Ethan Brown,,,
+277,5371336077,bryan34k (7/20),0,195.75,F Christian Collins F Arafan Diane F Cade Tyson G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Dame Sarr,,,
+277,5371553887,scrub69 (4/4),0,195.75,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Dame Sarr UTIL Cade Tyson,,,
+281,5371040179,dbaggot3 (2/18),0,195.5,F Daniel Jacobsen F David Mirkovic F Boden Kapke G Quentin Coleman G Cayden Boozer G Cale Jacobsen UTIL Christian Collins UTIL John Blackwell,,,
+281,5371219335,bryan_mckane (4/20),0,195.5,F David Mirkovic F Boden Kapke F Dame Sarr G Mercy Miller G Kyan Evans G Stefan Vaaks UTIL Cale Jacobsen UTIL Hayden Jones,,,
+281,5371423693,jsamtoy (3/20),0,195.5,F Patrick Ngongba II F Boden Kapke F Damon Wilkinson G Amari Allen G Andrej Stojakovic G Qayden Samuels UTIL Braeden Carrington UTIL Chendall Weaver,,,
+284,5371423708,jsamtoy (18/20),0,195.25,F Patrick Ngongba II F Joseph Tugler F Kareem Stagg G Antione West Jr. G John Blackwell G Dame Sarr UTIL Dedan Thomas Jr. UTIL Lincoln Williams,,,
+284,5371460417,Thickology (1/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371460443,Thickology (3/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371460466,Thickology (5/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371460515,Thickology (7/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468146,Thickology (9/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468192,Thickology (11/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468203,Thickology (13/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468223,Thickology (15/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468243,Thickology (17/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+284,5371468409,Thickology (19/20),0,195.25,F Joaquim Boumtje Boumtje F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Corey Hadnot II,,,
+295,5371188215,backyardbomber (1/2),0,195,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Andrej Stojakovic G Brant Byers UTIL Ethan Brown UTIL Thomas Allard,,,
+295,5371280288,Kevdav (17/20),0,195,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Boden Kapke UTIL KJ Lewis,,,
+295,5371336071,bryan34k (1/20),0,195,F David Mirkovic F Delrecco Gillespie F Christian Collins G Cale Jacobsen G John Blackwell G Cade Tyson UTIL Patrick Ngongba II UTIL Dame Sarr,,,
+298,5371227574,nicoh22 (8/20),0,194.75,F Jacob Cofie F Christian Collins F Austin Rapp G Mercy Miller G Andrej Stojakovic G Dedan Thomas Jr. UTIL Antione West Jr. UTIL Lincoln Williams,,,
+298,5371253900,dbishop999 (10/20),0,194.75,F David Mirkovic F Damon Wilkinson F Cade Tyson G Andrej Stojakovic G Dedan Thomas Jr. G Cale Jacobsen UTIL Darius Ratliff UTIL KJ Lewis,,,
+298,5371302652,moleweed (6/20),0,194.75,F Joaquim Boumtje Boumtje F Drew Fielder F Chase McCarty G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL Luke Ertel,,,
+298,5371336079,bryan34k (9/20),0,194.75,F David Mirkovic F Christian Collins F Cade Tyson G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Cayden Boozer UTIL Dame Sarr,,,
+298,5371342388,WaveyJones18 (13/20),0,194.75,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Taj DeGourville G Cole Cloer UTIL Pryce Sandfort UTIL Kanon Catchings,,,
+298,5371383489,blomsak (6/20),0,194.75,F David Mirkovic F Delrecco Gillespie F Boden Kapke G Andrej Stojakovic G C.J. Cox G Trevan Leonhardt UTIL Pryce Sandfort UTIL Nolan Winter,,,
+298,5371436335,nick1234321 (5/20),0,194.75,F Pryce Sandfort F Chase McCarty F Boden Kapke G Mercy Miller G Aden Holloway G John Blackwell UTIL Christian Collins UTIL Dame Sarr,,,
+298,5371494436,Dr_Two_Inch (2/20),0,194.75,F Jaylen Crocker-Johnson F Delrecco Gillespie F Drew Fielder G Quentin Coleman G John Blackwell G Trevan Leonhardt UTIL Boden Kapke UTIL Andrej Stojakovic,,,
+306,5371137706,mehocken (1/2),0,194.5,F Ivan Juric F David Mirkovic F Boden Kapke G Andrej Stojakovic G Aden Holloway G Cade Tyson UTIL Jacob Cofie UTIL Cameron Williams,,,
+306,5371276965,tejano23 (3/5),0,194.5,F Jaylen Crocker-Johnson F Christian Collins F Brady Dunlap G Mercy Miller G Caleb Foster G Kai Shinholster UTIL Joseph Tugler UTIL Dedan Thomas Jr.,,,
+306,5371302650,moleweed (4/20),0,194.5,F Joaquim Boumtje Boumtje F Chase McCarty F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL John Blackwell,,,
+306,5371342379,WaveyJones18 (4/20),0,194.5,F Boden Kapke F Arafan Diane F Dame Sarr G Mercy Miller G Andrej Stojakovic G Cole Cloer UTIL Patrick Ngongba II UTIL Luke Ertel,,,
+306,5371365099,jonb1983 (14/20),0,194.5,F Daniel Jacobsen F Nolan Winter F Joaquim Boumtje Boumtje G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Caden Pierce UTIL Lincoln Williams,,,
+311,5371436347,nick1234321 (17/20),0,194.25,F Boden Kapke F Dame Sarr F Sebastian Wilkins G Mercy Miller G Andrej Stojakovic G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Taj DeGourville,,,
+311,5371501922,bulldog0202 (9/20),0,194.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G John Blackwell UTIL Braeden Carrington UTIL Antione West Jr.,,,
+313,5371238953,Brody2001 (1/20),0,194,F Pryce Sandfort F Boden Kapke F Cade Tyson G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL John Blackwell UTIL Lincoln Williams,,,
+313,5371238958,Brody2001 (5/20),0,194,F Pryce Sandfort F Boden Kapke F Cade Tyson G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL John Blackwell UTIL Lincoln Williams,,,
+313,5371244890,Brody2001 (9/20),0,194,F Pryce Sandfort F Boden Kapke F Cade Tyson G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL John Blackwell UTIL Lincoln Williams,,,
+313,5371244894,Brody2001 (13/20),0,194,F Pryce Sandfort F Boden Kapke F Cade Tyson G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL John Blackwell UTIL Lincoln Williams,,,
+313,5371244898,Brody2001 (17/20),0,194,F Pryce Sandfort F Boden Kapke F Cade Tyson G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL John Blackwell UTIL Lincoln Williams,,,
+313,5371253906,dbishop999 (16/20),0,194,F David Mirkovic F Roko Prkacin F Damon Wilkinson G Dedan Thomas Jr. G Stefan Vaaks G Cade Tyson UTIL Daniel Jacobsen UTIL KJ Lewis,,,
+313,5371527757,zachj7 (14/18),0,194,F David Mirkovic F Austin Rapp F Boden Kapke G Quentin Coleman G Dedan Thomas Jr. G Cade Tyson UTIL Nolan Winter UTIL Antione West Jr.,,,
+320,5371383847,keystrade,0,193.75,F Roko Prkacin F Nolan Winter F Dame Sarr G Cayden Boozer G Aden Holloway G Braeden Carrington UTIL Stefan Vaaks UTIL Marqui Worthy Jr.,,,
+321,5371191035,joewiz711 (1/2),0,193.5,F Joseph Tugler F David Mirkovic F Damon Wilkinson G Mercy Miller G Aden Holloway G Chendall Weaver UTIL Stefan Vaaks UTIL Cade Tyson,,,
+321,5371302664,moleweed (18/20),0,193.5,F Patrick Ngongba II F Joseph Tugler F Adonis Ratliff G Ethan Brown G Luke Ertel G Corey Hadnot II UTIL Christian Collins UTIL John Blackwell,,,
+321,5371362314,sjclark724 (8/8),0,193.5,F Joseph Tugler F Darius Ratliff F Sam Orme G Dedan Thomas Jr. G Cale Jacobsen G John Blackwell UTIL Josh Reed UTIL Antione West Jr.,,,
+321,5371419930,mconnolly88 (14/20),0,193.5,F Patrick Ngongba II F Austin Rapp F Dame Sarr G Dedan Thomas Jr. G Cale Jacobsen G Cade Tyson UTIL Christian Collins UTIL Antione West Jr.,,,
+321,5371487277,Law_Dogs (1/2),0,193.5,F David Mirkovic F Joaquim Boumtje Boumtje F Brant Byers G Quentin Coleman G Andrej Stojakovic G John Blackwell UTIL Roberts Blums UTIL Terry McMorris,,,
+326,5371342390,WaveyJones18 (15/20),0,193.25,F Drew Fielder F Boden Kapke F Dame Sarr G Mercy Miller G Taj DeGourville G Cole Cloer UTIL Pryce Sandfort UTIL Andrej Stojakovic,,,
+326,5371342393,WaveyJones18 (18/20),0,193.25,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Quentin Coleman G Taj DeGourville UTIL Kanon Catchings UTIL Drew Fielder,,,
+326,5371458972,dirk2436,0,193.25,F David Mirkovic F Delrecco Gillespie F Boden Kapke G Mercy Miller G Andrej Stojakovic G Dedan Thomas Jr. UTIL Caden Pierce UTIL Lincoln Williams,,,
+329,5371228965,JonBoyJackson (16/20),0,193,F David Mirkovic F Drew Fielder F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Chendall Weaver UTIL Austin Rapp UTIL Quentin Coleman,,,
+329,5371419924,mconnolly88 (8/20),0,193,F Patrick Ngongba II F Boden Kapke F Arafan Diane G Dedan Thomas Jr. G Taj DeGourville G Cade Tyson UTIL Christian Collins UTIL Rodney Rice,,,
+329,5371424938,Bellyball422 (5/20),0,193,F Delrecco Gillespie F London Jemison F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Braeden Carrington UTIL Christian Collins UTIL John Blackwell,,,
+329,5371501916,bulldog0202 (3/20),0,193,F Delrecco Gillespie F Joaquim Boumtje Boumtje F Drew Fielder G Mercy Miller G Dedan Thomas Jr. G Cale Jacobsen UTIL Antione West Jr. UTIL John Blackwell,,,
+333,5371306445,bigbeans321 (17/20),0,192.75,F Ivan Juric F Boden Kapke F Zavier Zens G Kyan Evans G Stefan Vaaks G Braeden Carrington UTIL Cale Jacobsen UTIL Dame Sarr,,,
+333,5371373195,deez516 (8/20),0,192.75,F Kanon Catchings F Boden Kapke F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G John Blackwell UTIL Brandon Garrison UTIL Aden Holloway,,,
+333,5371373201,deez516 (14/20),0,192.75,F Pryce Sandfort F Joaquim Boumtje Boumtje F Bobby Durkin G Andrej Stojakovic G Marcus Millender G Antione West Jr. UTIL Chase McCarty UTIL Boden Kapke,,,
+333,5371423707,jsamtoy (17/20),0,192.75,F Braden Frager F Daniel Jacobsen F Kareem Stagg G Blue Cain G Braeden Carrington G Antione West Jr. UTIL Joseph Tugler UTIL Boden Kapke,,,
+337,5371368921,sboynton10 (3/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371368924,sboynton10 (6/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371368927,sboynton10 (9/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371368930,sboynton10 (12/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371368933,sboynton10 (15/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371368936,sboynton10 (18/20),0,192.5,F Delrecco Gillespie F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Cale Jacobsen UTIL Dame Sarr,,,
+337,5371441277,Jvman61,0,192.5,F Joseph Tugler F David Mirkovic F Joaquim Boumtje Boumtje G Andrej Stojakovic G C.J. Cox G Brant Byers UTIL Brandon Garrison UTIL Marcus Millender,,,
+337,5371460418,Thickology (2/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371460444,Thickology (4/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371460467,Thickology (6/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371460516,Thickology (8/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468147,Thickology (10/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468193,Thickology (12/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468204,Thickology (14/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468224,Thickology (16/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468244,Thickology (18/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+337,5371468410,Thickology (20/20),0,192.5,F David Mirkovic F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Anderson Diaz UTIL Dame Sarr,,,
+354,5371254293,rjeestep (2/2),0,192.25,F David Mirkovic F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Brant Byers UTIL John Blackwell UTIL Dame Sarr,,,
+354,5371436336,nick1234321 (6/20),0,192.25,F Chase McCarty F Dame Sarr F Cade Tyson G Quentin Coleman G Dedan Thomas Jr. G Taj DeGourville UTIL Blue Cain UTIL John Blackwell,,,
+356,5371355539,jpandchristy (1/2),0,192,F Joseph Tugler F Joaquim Boumtje Boumtje F Brant Byers G Stefan Vaaks G Aden Holloway G Dame Sarr UTIL Rodney Rice UTIL Thomas Allard,,,
+356,5371360698,4jcrew (1/15),0,192,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL Stefan Vaaks UTIL Antione West Jr.,,,
+356,5371365091,jonb1983 (6/20),0,192,F Joaquim Boumtje Boumtje F Sam Orme F Damon Wilkinson G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL Braeden Carrington UTIL Lincoln Williams,,,
+356,5371365104,jonb1983 (19/20),0,192,F Kanon Catchings F Daniel Jacobsen F Sam Orme G Mercy Miller G Andrej Stojakovic G Braeden Carrington UTIL Caden Pierce UTIL Jack Benter,,,
+356,5371383498,blomsak (15/20),0,192,F Pryce Sandfort F David Mirkovic F Zavier Zens G Andrej Stojakovic G Stefan Vaaks G Lincoln Williams UTIL Daniel Jacobsen UTIL Caden Pierce,,,
+356,5371436887,Yardyfincko4500,0,192,F Kanon Catchings F Joaquim Boumtje Boumtje F Damon Wilkinson G Alijah Arenas G Antione West Jr. G Cale Jacobsen UTIL Stefan Vaaks UTIL Brant Byers,,,
+356,5371458319,FlameThrower4,0,192,F Pryce Sandfort F Brandon Garrison F Damon Wilkinson G Amari Allen G Chendall Weaver G Cade Tyson UTIL Daniel Jacobsen UTIL Joaquim Boumtje Boumtje,,,
+363,5371501925,bulldog0202 (12/20),0,191.75,F Delrecco Gillespie F Joaquim Boumtje Boumtje F Kareem Stagg G Mercy Miller G Quentin Coleman G Dame Sarr UTIL Christian Collins UTIL Antione West Jr.,,,
+364,5371040184,dbaggot3 (7/18),0,191.5,F Joseph Tugler F David Mirkovic F Boden Kapke G Rodney Rice G Cale Jacobsen G John Blackwell UTIL Christian Collins UTIL Dame Sarr,,,
+364,5371280273,Kevdav (3/20),0,191.5,F Joaquim Boumtje Boumtje F Boden Kapke F Damon Wilkinson G Quentin Coleman G Cale Jacobsen G Chendall Weaver UTIL Mercy Miller UTIL Dedan Thomas Jr.,,,
+364,5371345045,19murphy82,0,191.5,F David Mirkovic F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Jacob Cofie UTIL Cameron Williams,,,
+364,5371383485,blomsak (2/20),0,191.5,F David Mirkovic F Delrecco Gillespie F Zavier Zens G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Jacob Cofie UTIL Caden Pierce,,,
+364,5371383500,blomsak (17/20),0,191.5,F Tomislav Ivisic F David Mirkovic F Austin Rapp G Quentin Coleman G Andrej Stojakovic G Roberts Blums UTIL Jacob Cofie UTIL Caden Pierce,,,
+364,5371527753,zachj7 (10/18),0,191.5,F Kanon Catchings F David Mirkovic F Boden Kapke G Mercy Miller G John Blackwell G Cade Tyson UTIL Antione West Jr. UTIL Dame Sarr,,,
+364,5371546399,cthuggin0788 (4/4),0,191.5,F David Mirkovic F Christian Collins F Cade Tyson G Mercy Miller G Chendall Weaver G Corey Hadnot II UTIL Patrick Ngongba II UTIL Dame Sarr,,,
+371,5371253910,dbishop999 (20/20),0,191.25,F Daniel Jacobsen F David Mirkovic F Damon Wilkinson G Dedan Thomas Jr. G Ethan Brown G Cade Tyson UTIL KJ Lewis UTIL Cale Jacobsen,,,
+371,5371473135,jdhough78,0,191.25,F Pryce Sandfort F Christian Collins F Caden Pierce G Mercy Miller G Stefan Vaaks G Brant Byers UTIL Aden Holloway UTIL Caleb Foster,,,
+373,5371219341,bryan_mckane (10/20),0,191,F Brandon Garrison F Boden Kapke F Dame Sarr G Mercy Miller G Amari Allen G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Hayden Jones,,,
+373,5371374043,4jcrew (14/15),0,191,F Joseph Tugler F Boden Kapke F Caden Pierce G Mercy Miller G Chendall Weaver G Lincoln Williams UTIL Quentin Coleman UTIL Dedan Thomas Jr.,,,
+373,5371422158,myarwood19,0,191,F Joseph Tugler F Cade Tyson F Terry McMorris G Mercy Miller G Antione West Jr. G John Blackwell UTIL Joaquim Boumtje Boumtje UTIL Braeden Carrington,,,
+373,5371505115,NikeGriffin32,0,191,F David Mirkovic F Damon Wilkinson F Arafan Diane G Alijah Arenas G Dedan Thomas Jr. G Cade Tyson UTIL Roko Prkacin UTIL Marcus Millender,,,
+377,5371428210,srfoxx,0,190.75,F Kanon Catchings F Zavier Zens F Cade Tyson G Mercy Miller G Kyan Evans G Dame Sarr UTIL Boden Kapke UTIL Braeden Carrington,,,
+378,5371040192,dbaggot3 (15/18),0,190.5,F David Mirkovic F Boden Kapke F Cade Tyson G Cayden Boozer G Braeden Carrington G Antione West Jr. UTIL Patrick Ngongba II UTIL Christian Collins,,,
+378,5371228952,JonBoyJackson (3/20),0,190.5,F David Mirkovic F Drew Fielder F Arafan Diane G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Pryce Sandfort UTIL Boden Kapke,,,
+378,5371336083,bryan34k (13/20),0,190.5,F David Mirkovic F Christian Collins F Arafan Diane G Dedan Thomas Jr. G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Brant Byers,,,
+378,5371355983,jballard59,0,190.5,F Kanon Catchings F David Mirkovic F Dame Sarr G Andrej Stojakovic G Stefan Vaaks G John Blackwell UTIL Darius Ratliff UTIL Jaxon Richardson,,,
+378,5371404423,bigjoe61 (2/4),0,190.5,F Joseph Tugler F Kanon Catchings F Brandon Garrison G Dasonte Bowen G Stefan Vaaks G Antione West Jr. UTIL Christian Collins UTIL Drew Fielder,,,
+383,5371179819,garyg2c,0,190.25,F David Mirkovic F Christian Collins F Brant Byers G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Caden Pierce UTIL Corey Hadnot II,,,
+383,5371181666,DONSbaseball,0,190.25,F Roko Prkacin F Joaquim Boumtje Boumtje F Jacob Cofie G Cayden Boozer G Marcus Millender G Braeden Carrington UTIL Dusty Stromer UTIL Aden Holloway,,,
+383,5371219346,bryan_mckane (15/20),0,190.25,F Brandon Garrison F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Cayden Boozer UTIL Braeden Carrington UTIL Luke Ertel,,,
+383,5371245061,couchcoachwvu (1/3),0,190.25,F Roko Prkacin F Nolan Winter F Dame Sarr G Ethan Brown G Stefan Vaaks G Marcus Millender UTIL KJ Lewis UTIL Brant Byers,,,
+383,5371254462,couchcoachwvu (3/3),0,190.25,F Roko Prkacin F Nolan Winter F Dame Sarr G Ethan Brown G Stefan Vaaks G Marcus Millender UTIL KJ Lewis UTIL Brant Byers,,,
+383,5371280276,Kevdav (6/20),0,190.25,F Joaquim Boumtje Boumtje F Damon Wilkinson F Dame Sarr G Quentin Coleman G Dedan Thomas Jr. G Caleb Foster UTIL Mercy Miller UTIL Chendall Weaver,,,
+383,5371302651,moleweed (5/20),0,190.25,F Drew Fielder F Chase McCarty F Cade Tyson G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Boden Kapke UTIL Luke Ertel,,,
+383,5371348678,youdontsay,0,190.25,F Jaylen Crocker-Johnson F Boden Kapke F Caden Pierce G Andrej Stojakovic G Stefan Vaaks G Brant Byers UTIL Will Garlock UTIL Quentin Coleman,,,
+391,5371342386,WaveyJones18 (11/20),0,190,F Drew Fielder F Boden Kapke F Dame Sarr G Alijah Arenas G Mercy Miller G Taj DeGourville UTIL Quentin Coleman UTIL Cole Cloer,,,
+391,5371462527,alcatraz (2/2),0,190,F Jaylen Crocker-Johnson F David Mirkovic F Arafan Diane G Quentin Coleman G Kyan Evans G Qayden Samuels UTIL Marcus Millender UTIL Lincoln Williams,,,
+391,5371494449,Dr_Two_Inch (15/20),0,190,F Delrecco Gillespie F Brandon Garrison F Drew Fielder G Quentin Coleman G Amari Allen G Aden Holloway UTIL Daniel Jacobsen UTIL Boden Kapke,,,
+391,5371551164,rollom0,0,190,F Ivan Juric F David Mirkovic F Darius Ratliff G Andrej Stojakovic G Stefan Vaaks G Trevan Leonhardt UTIL Boden Kapke UTIL Caden Pierce,,,
+395,5371334381,Ctracefan (9/12),0,189.75,F Joseph Tugler F Delrecco Gillespie F Boden Kapke G Mercy Miller G Owen Foxwell G Taj DeGourville UTIL KJ Lewis UTIL Luke Ertel,,,
+396,5371253894,dbishop999 (4/20),0,189.5,F Pryce Sandfort F David Mirkovic F Damon Wilkinson G Dedan Thomas Jr. G Lincoln Williams G Cade Tyson UTIL Daniel Jacobsen UTIL KJ Lewis,,,
+396,5371513541,dhrasky (2/3),0,189.5,F Joaquim Boumtje Boumtje F Christian Collins F Brant Byers G Mercy Miller G Braeden Carrington G John Blackwell UTIL Kanon Catchings UTIL Antione West Jr.,,,
+398,5371302649,moleweed (3/20),0,189.25,F Chase McCarty F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL Luke Ertel,,,
+398,5371332428,TECON3,0,189.25,F Joseph Tugler F David Mirkovic F Cade Tyson G Blue Cain G John Blackwell G Dame Sarr UTIL Daniel Jacobsen UTIL Damon Wilkinson,,,
+398,5371336076,bryan34k (6/20),0,189.25,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Boden Kapke,,,
+398,5371401783,beng4800 (13/20),0,189.25,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Dedan Thomas Jr. G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Luke Ertel,,,
+398,5371553884,scrub69 (1/4),0,189.25,F David Mirkovic F Boden Kapke F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Christian Collins,,,
+403,5371228968,JonBoyJackson (19/20),0,189,F Joseph Tugler F David Mirkovic F Drew Fielder G Mercy Miller G Corey Hadnot II G Lincoln Williams UTIL Andrej Stojakovic UTIL Braeden Carrington,,,
+403,5371336090,bryan34k (20/20),0,189,F David Mirkovic F Christian Collins F Dame Sarr G Mercy Miller G John Blackwell G Cade Tyson UTIL Brandon Garrison UTIL Owen Foxwell,,,
+403,5371436345,nick1234321 (15/20),0,189,F Chase McCarty F Austin Rapp F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Dedan Thomas Jr. UTIL John Blackwell UTIL Dame Sarr,,,
+403,5371494443,Dr_Two_Inch (9/20),0,189,F Pryce Sandfort F Nolan Winter F Drew Fielder G Quentin Coleman G Braeden Carrington G John Blackwell UTIL Brandon Garrison UTIL Boden Kapke,,,
+407,5371423694,jsamtoy (4/20),0,188.75,F Braden Frager F Kanon Catchings F Boden Kapke G Aden Holloway G Braeden Carrington G Corey Hadnot II UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+407,5371494439,Dr_Two_Inch (5/20),0,188.75,F Nolan Winter F Brandon Garrison F Drew Fielder G Quentin Coleman G Aden Holloway G Trevan Leonhardt UTIL Patrick Ngongba II UTIL John Blackwell,,,
+407,5371520704,djmysterio,0,188.75,F Ivan Juric F Austin Rapp F Boden Kapke G Ethan Brown G Stefan Vaaks G Braeden Carrington UTIL Joaquim Boumtje Boumtje UTIL Jacob Cofie,,,
+410,5371383490,blomsak (7/20),0,188.5,F David Mirkovic F Drew Fielder F Cameron Williams G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Jacob Cofie UTIL Andrej Stojakovic,,,
+411,5371040183,dbaggot3 (6/18),0,188.25,F Joseph Tugler F David Mirkovic F Dame Sarr G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Christian Collins UTIL Austin Rapp,,,
+411,5371227568,nicoh22 (2/20),0,188.25,F Pryce Sandfort F Christian Collins F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Damon Wilkinson UTIL Cale Jacobsen,,,
+411,5371256467,TheCaptMorgan (2/3),0,188.25,F Patrick Ngongba II F Drew Fielder F Chase McCarty G Mercy Miller G Luke Ertel G Dame Sarr UTIL Christian Collins UTIL KJ Lewis,,,
+411,5371280287,Kevdav (16/20),0,188.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Boden Kapke UTIL Braeden Carrington,,,
+411,5371383494,blomsak (11/20),0,188.25,F Pryce Sandfort F Chase McCarty F Boden Kapke G Andrej Stojakovic G Trevan Leonhardt G Jadis Jones UTIL Ivan Juric UTIL Jacob Cofie,,,
+416,5371353444,cj1029walls,0,188,F Pryce Sandfort F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G Aden Holloway G Corey Hadnot II UTIL Braeden Carrington UTIL John Blackwell,,,
+416,5371419923,mconnolly88 (7/20),0,188,F Patrick Ngongba II F Boden Kapke F Cade Tyson G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Christian Collins UTIL Marqui Worthy Jr.,,,
+418,5371246965,RonRon81,0,187.75,F Daniel Jacobsen F Nolan Winter F Cade Tyson G Blue Cain G Stefan Vaaks G Cale Jacobsen UTIL Adonis Ratliff UTIL Cayden Boozer,,,
+418,5371423706,jsamtoy (16/20),0,187.75,F Jaylen Crocker-Johnson F Austin Rapp F Boden Kapke G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Nolan Winter UTIL Mercy Miller,,,
+420,5371280272,Kevdav (2/20),0,187.5,F Jacob Cofie F Boden Kapke F Damon Wilkinson G Quentin Coleman G Chendall Weaver G Dame Sarr UTIL Mercy Miller UTIL Dedan Thomas Jr.,,,
+421,5371252715,bigbrick,0,187.25,F Pryce Sandfort F Boden Kapke F Damon Wilkinson G Alijah Arenas G Qayden Samuels G Gicarri Harris UTIL Andrej Stojakovic UTIL John Blackwell,,,
+421,5371291970,maddencurse828,0,187.25,F Pryce Sandfort F Joaquim Boumtje Boumtje F Jacob Cofie G Quentin Coleman G Cale Jacobsen G C.J. Cox UTIL Cade Tyson UTIL Terry McMorris,,,
+421,5371423709,jsamtoy (19/20),0,187.25,F Kanon Catchings F Damon Wilkinson F Dame Sarr G Owen Foxwell G Stefan Vaaks G Luke Ertel UTIL Mercy Miller UTIL Corey Hadnot II,,,
+424,5371040191,dbaggot3 (14/18),0,186.75,F Joseph Tugler F Dame Sarr F Cade Tyson G Quentin Coleman G Cayden Boozer G Cale Jacobsen UTIL Christian Collins UTIL Austin Rapp,,,
+424,5371370734,4jcrew (11/15),0,186.75,F Joseph Tugler F Christian Collins F Boden Kapke G KJ Lewis G Antione West Jr. G Brant Byers UTIL David Mirkovic UTIL Mercy Miller,,,
+424,5371401772,beng4800 (2/20),0,186.75,F Kanon Catchings F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Luke Ertel,,,
+424,5371423704,jsamtoy (14/20),0,186.75,F Daniel Jacobsen F Boden Kapke F Zavier Zens G Amari Allen G Luke Ertel G Eian Elmer UTIL Joseph Tugler UTIL Mercy Miller,,,
+428,5371342389,WaveyJones18 (14/20),0,186.5,F Christian Collins F Boden Kapke F Dame Sarr G Mercy Miller G Taj DeGourville G Cole Cloer UTIL Patrick Ngongba II UTIL Blue Cain,,,
+428,5371342391,WaveyJones18 (16/20),0,186.5,F Nolan Winter F Boden Kapke F Dame Sarr G Mercy Miller G Taj DeGourville G Cole Cloer UTIL Quentin Coleman UTIL Blue Cain,,,
+428,5371357713,sjclark724 (5/8),0,186.5,F Joseph Tugler F Roko Prkacin F Christian Collins G Antione West Jr. G Brant Byers G Terry McMorris UTIL Dedan Thomas Jr. UTIL Stefan Vaaks,,,
+428,5371383496,blomsak (13/20),0,186.5,F Pryce Sandfort F Nolan Winter F Zavier Zens G Mercy Miller G Andrej Stojakovic G Lincoln Williams UTIL Jacob Cofie UTIL Trevan Leonhardt,,,
+428,5371398136,histfan,0,186.5,F Patrick Ngongba II F Joaquim Boumtje Boumtje F Dame Sarr G Cayden Boozer G John Blackwell G Caleb Foster UTIL Marqui Worthy Jr. UTIL Braeden Carrington,,,
+428,5371446632,dietelizzy (1/2),0,186.5,F Christian Collins F Boden Kapke F Brant Byers G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Aden Holloway,,,
+428,5371446634,dietelizzy (2/2),0,186.5,F Christian Collins F Boden Kapke F Brant Byers G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Aden Holloway,,,
+428,5371532419,nathanpento (1/3),0,186.5,F David Mirkovic F Roko Prkacin F Damon Wilkinson G Dedan Thomas Jr. G Aden Holloway G Cade Tyson UTIL Blue Cain UTIL Dame Sarr,,,
+436,5371253202,Smibz (2/5),0,186.25,F Joseph Tugler F Kanon Catchings F Boden Kapke G Mercy Miller G Stefan Vaaks G Brant Byers UTIL Lincoln Williams UTIL Dame Sarr,,,
+436,5371500226,jaredtompkinss (1/2),0,186.25,F Joseph Tugler F Roko Prkacin F Joaquim Boumtje Boumtje G John Blackwell G Freddie Dilione V G Jadis Jones UTIL Ivan Juric UTIL Tomislav Ivisic,,,
+436,5371527751,zachj7 (8/18),0,186.25,F Joaquim Boumtje Boumtje F Austin Rapp F Boden Kapke G Mercy Miller G Quentin Coleman G John Blackwell UTIL Nolan Winter UTIL Antione West Jr.,,,
+439,5371425555,BehrhsFDD,0,186,F Roko Prkacin F Damon Wilkinson F Dame Sarr G Stefan Vaaks G Braeden Carrington G Roberts Blums UTIL Alijah Arenas UTIL Dusty Stromer,,,
+439,5371501931,bulldog0202 (18/20),0,186,F Patrick Ngongba II F Drew Fielder F Kareem Stagg G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Christian Collins UTIL Antione West Jr.,,,
+439,5371553885,scrub69 (2/4),0,186,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Antione West Jr. UTIL Cade Tyson,,,
+442,5371219342,bryan_mckane (11/20),0,185.75,F David Mirkovic F Brandon Garrison F Drew Fielder G Mercy Miller G Amari Allen G Stefan Vaaks UTIL Hayden Jones UTIL Dame Sarr,,,
+442,5371365093,jonb1983 (8/20),0,185.75,F Daniel Jacobsen F Roko Prkacin F Sam Orme G Mercy Miller G Dedan Thomas Jr. G Cale Jacobsen UTIL Caden Pierce UTIL Dame Sarr,,,
+444,5371219351,bryan_mckane (20/20),0,185.5,F Joseph Tugler F Daniel Jacobsen F Delrecco Gillespie G Owen Foxwell G Stefan Vaaks G Dame Sarr UTIL Austin Rapp UTIL Luke Ertel,,,
+444,5371228955,JonBoyJackson (6/20),0,185.5,F Joseph Tugler F David Mirkovic F Drew Fielder G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Adonis Ratliff UTIL Boden Kapke,,,
+444,5371424942,Bellyball422 (9/20),0,185.5,F Patrick Ngongba II F Drew Fielder F Boden Kapke G Ethan Brown G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Dame Sarr,,,
+444,5371424951,Bellyball422 (18/20),0,185.5,F Patrick Ngongba II F Drew Fielder F Boden Kapke G Ethan Brown G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Dame Sarr,,,
+448,5371228954,JonBoyJackson (5/20),0,185.25,F David Mirkovic F Adonis Ratliff F Drew Fielder G Dedan Thomas Jr. G Chendall Weaver G Corey Hadnot II UTIL Mercy Miller UTIL Andrej Stojakovic,,,
+448,5371305940,chicksports (1/4),0,185.25,F Daniel Jacobsen F David Mirkovic F Darius Ratliff G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Cale Jacobsen,,,
+448,5371316660,chicksports (2/4),0,185.25,F Daniel Jacobsen F David Mirkovic F Darius Ratliff G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Cale Jacobsen,,,
+448,5371316665,chicksports (3/4),0,185.25,F Daniel Jacobsen F David Mirkovic F Darius Ratliff G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Cale Jacobsen,,,
+448,5371316671,chicksports (4/4),0,185.25,F Daniel Jacobsen F David Mirkovic F Darius Ratliff G Aden Holloway G Braeden Carrington G Dame Sarr UTIL Tomislav Ivisic UTIL Cale Jacobsen,,,
+453,5371231994,SacredGopher (2/2),0,185,F Jacob Cofie F Austin Rapp F Boden Kapke G Alijah Arenas G Braeden Carrington G Dame Sarr UTIL Blue Cain UTIL Ethan Brown,,,
+454,5371192790,bdeboom,0,184.75,F David Mirkovic F Damon Wilkinson F Arafan Diane G Dedan Thomas Jr. G Marcus Millender G Cade Tyson UTIL Patrick Ngongba II UTIL Antione West Jr.,,,
+454,5371279908,SimonSayys,0,184.75,F Jaylen Crocker-Johnson F Kanon Catchings F Zavier Zens G Alijah Arenas G Antione West Jr. G Lincoln Williams UTIL Aden Holloway UTIL Braeden Carrington,,,
+454,5371501927,bulldog0202 (14/20),0,184.75,F Joseph Tugler F Delrecco Gillespie F Drew Fielder G Quentin Coleman G Dedan Thomas Jr. G Antione West Jr. UTIL James Scott UTIL Boden Kapke,,,
+457,5370675069,jstanley1005,0,184.5,F Joseph Tugler F Boden Kapke F Brant Byers G Ethan Brown G Cale Jacobsen G Luke Ertel UTIL Kanon Catchings UTIL David Mirkovic,,,
+457,5371302648,moleweed (2/20),0,184.5,F Drew Fielder F Chase McCarty F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL Luke Ertel,,,
+457,5371336087,bryan34k (17/20),0,184.5,F David Mirkovic F Christian Collins F Cade Tyson G Blue Cain G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+457,5371436332,nick1234321 (2/20),0,184.5,F Drew Fielder F Chase McCarty F Boden Kapke G Mercy Miller G Marcus Millender G Dame Sarr UTIL Patrick Ngongba II UTIL Christian Collins,,,
+457,5371501920,bulldog0202 (7/20),0,184.5,F Delrecco Gillespie F Joaquim Boumtje Boumtje F James Scott G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL Braeden Carrington UTIL Antione West Jr.,,,
+462,5371219343,bryan_mckane (12/20),0,184.25,F Pryce Sandfort F Joseph Tugler F Brandon Garrison G Dedan Thomas Jr. G Braeden Carrington G Cale Jacobsen UTIL Boden Kapke UTIL Hayden Jones,,,
+462,5371302647,moleweed (1/20),0,184.25,F Chase McCarty F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL John Blackwell,,,
+462,5371346245,oaktownchamps (2/4),0,184.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Stefan Vaaks UTIL Roberts Blums UTIL Brant Byers,,,
+462,5371410080,bernard14,0,184.25,F Kanon Catchings F Joaquim Boumtje Boumtje F Brant Byers G Quentin Coleman G Dusty Stromer G Dame Sarr UTIL John Blackwell UTIL Caleb Foster,,,
+466,5371196277,hoohalfbob,0,184,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Dame Sarr G Cade Tyson UTIL KJ Lewis UTIL Brant Byers,,,
+466,5371227573,nicoh22 (7/20),0,184,F David Mirkovic F Drew Fielder F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Chase McCarty UTIL Alijah Arenas,,,
+468,5371494442,Dr_Two_Inch (8/20),0,183.75,F Kanon Catchings F Delrecco Gillespie F Boden Kapke G Dedan Thomas Jr. G John Blackwell G Eian Elmer UTIL Drew Fielder UTIL Quentin Coleman,,,
+469,5371306433,bigbeans321 (5/20),0,183.5,F Ivan Juric F Joseph Tugler F Joaquim Boumtje Boumtje G Mercy Miller G Caleb Foster G Corey Hadnot II UTIL Jack Benter UTIL Dame Sarr,,,
+469,5371494441,Dr_Two_Inch (7/20),0,183.5,F Nolan Winter F Drew Fielder F Austin Rapp G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Braeden Carrington UTIL Trevan Leonhardt,,,
+471,5371159910,mehoner24 (1/2),0,183.25,F Tomislav Ivisic F Joaquim Boumtje Boumtje F Brant Byers G Alijah Arenas G Dedan Thomas Jr. G Chendall Weaver UTIL Darius Ratliff UTIL Adonis Ratliff,,,
+471,5371370282,twodogs1965,0,183.25,F Daniel Jacobsen F Roko Prkacin F Nolan Winter G Marcus Millender G Aden Holloway G Braeden Carrington UTIL Darius Ratliff UTIL Davion Hill,,,
+471,5371488294,braelyn123 (2/2),0,183.25,F Roko Prkacin F Nolan Winter F Dame Sarr G Stefan Vaaks G John Blackwell G Brant Byers UTIL Adonis Ratliff UTIL Alijah Arenas,,,
+471,5371494453,Dr_Two_Inch (19/20),0,183.25,F Daniel Jacobsen F Nolan Winter F Austin Rapp G Quentin Coleman G Andrej Stojakovic G Braeden Carrington UTIL Brandon Garrison UTIL Boden Kapke,,,
+471,5371519057,nuthouse312 (1/4),0,183.25,F Jaylen Crocker-Johnson F David Mirkovic F Boden Kapke G Mercy Miller G Lincoln Williams G Cade Tyson UTIL Damon Wilkinson UTIL Andrej Stojakovic,,,
+471,5371526920,nuthouse312 (4/4),0,183.25,F Jaylen Crocker-Johnson F David Mirkovic F Boden Kapke G Mercy Miller G Lincoln Williams G Cade Tyson UTIL Damon Wilkinson UTIL Andrej Stojakovic,,,
+477,5371227581,nicoh22 (15/20),0,183,F Pryce Sandfort F Joseph Tugler F Tomislav Ivisic G Dedan Thomas Jr. G Taj DeGourville G Corey Hadnot II UTIL Adonis Ratliff UTIL Damon Wilkinson,,,
+477,5371423705,jsamtoy (15/20),0,183,F Pryce Sandfort F Joaquim Boumtje Boumtje F Boden Kapke G Owen Foxwell G Antione West Jr. G Corey Hadnot II UTIL Mercy Miller UTIL Chendall Weaver,,,
+477,5371494445,Dr_Two_Inch (11/20),0,183,F Nolan Winter F Jacob Cofie F Drew Fielder G Quentin Coleman G Andrej Stojakovic G Braeden Carrington UTIL Delrecco Gillespie UTIL Austin Rapp,,,
+480,5371227584,nicoh22 (18/20),0,182.75,F Pryce Sandfort F Joseph Tugler F Chase McCarty G Andrej Stojakovic G Stefan Vaaks G Taj DeGourville UTIL Austin Rapp UTIL Corey Hadnot II,,,
+480,5371373196,deez516 (9/20),0,182.75,F Ivan Juric F Joaquim Boumtje Boumtje F Bobby Durkin G Andrej Stojakovic G Antione West Jr. G John Blackwell UTIL Boden Kapke UTIL Brant Byers,,,
+480,5371379196,chantrasum,0,182.75,F Boden Kapke F Caden Pierce F Cameron Williams G Andrej Stojakovic G Stefan Vaaks G Lincoln Williams UTIL Ivan Juric UTIL Pryce Sandfort,,,
+480,5371494444,Dr_Two_Inch (10/20),0,182.75,F Daniel Jacobsen F Delrecco Gillespie F Drew Fielder G Quentin Coleman G Amari Allen G Ethan Brown UTIL Boden Kapke UTIL Lincoln Williams,,,
+484,5371306430,bigbeans321 (2/20),0,182.5,F Kanon Catchings F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Chendall Weaver UTIL Jack Benter,,,
+484,5371306446,bigbeans321 (18/20),0,182.5,F Kanon Catchings F Daniel Jacobsen F Damon Wilkinson G Mercy Miller G Kyan Evans G Stefan Vaaks UTIL Corey Hadnot II UTIL Lincoln Williams,,,
+484,5371360103,DAX_DA_PLUMBER,0,182.5,F Roko Prkacin F Joaquim Boumtje Boumtje F Adonis Ratliff G Andrej Stojakovic G Stefan Vaaks G Antione West Jr. UTIL Ethan Brown UTIL C.J. Cox,,,
+484,5371532421,nathanpento (3/3),0,182.5,F Patrick Ngongba II F Grayson Grove F Cade Tyson G Amari Allen G Braeden Carrington G Antione West Jr. UTIL Christian Collins UTIL Brant Byers,,,
+488,5371357070,cheezdawg,0,182.25,F Kanon Catchings F Roko Prkacin F Cade Tyson G Marcus Millender G KJ Lewis G Brant Byers UTIL Stefan Vaaks UTIL Braeden Carrington,,,
+488,5371546855,famcjr (1/2),0,182.25,F Kanon Catchings F Damon Wilkinson F Kareem Stagg G Alijah Arenas G Quentin Coleman G Andrej Stojakovic UTIL Kai Shinholster UTIL Jack Benter,,,
+488,5371546992,famcjr (2/2),0,182.25,F Kanon Catchings F Damon Wilkinson F Kareem Stagg G Alijah Arenas G Quentin Coleman G Andrej Stojakovic UTIL Kai Shinholster UTIL Jack Benter,,,
+491,5371256886,Nwylie313,0,182,F Joaquim Boumtje Boumtje F Drew Fielder F Damon Wilkinson G Mercy Miller G Stefan Vaaks G Marcus Millender UTIL Ivan Juric UTIL Bryson Howard,,,
+491,5371347025,rlw709989 (1/2),0,182,F Damon Wilkinson F Cade Tyson F Brant Byers G Mercy Miller G Andrej Stojakovic G Cale Jacobsen UTIL Stefan Vaaks UTIL John Blackwell,,,
+491,5371373191,deez516 (4/20),0,182,F Pryce Sandfort F Joaquim Boumtje Boumtje F Boden Kapke G Andrej Stojakovic G Blue Cain G Antione West Jr. UTIL Chase McCarty UTIL Damon Wilkinson,,,
+494,5371333647,geditzc,0,181.75,F Chase McCarty F Boden Kapke F Cade Tyson G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Joaquim Boumtje Boumtje,,,
+494,5371365092,jonb1983 (7/20),0,181.75,F Kanon Catchings F Caden Pierce F Cade Tyson G Mercy Miller G Quentin Coleman G Cale Jacobsen UTIL John Blackwell UTIL Corey Hadnot II,,,
+494,5371419920,mconnolly88 (4/20),0,181.75,F Kanon Catchings F Austin Rapp F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Cale Jacobsen UTIL John Blackwell UTIL Taj DeGourville,,,
+494,5371465526,Gj001 (2/2),0,181.75,F Kanon Catchings F Boden Kapke F Brant Byers G Quentin Coleman G Stefan Vaaks G Dame Sarr UTIL Ethan Brown UTIL Lincoln Williams,,,
+494,5371494447,Dr_Two_Inch (13/20),0,181.75,F Nolan Winter F Delrecco Gillespie F Drew Fielder G Mercy Miller G Quentin Coleman G Aden Holloway UTIL John Blackwell UTIL Lincoln Williams,,,
+494,5371501930,bulldog0202 (17/20),0,181.75,F Joaquim Boumtje Boumtje F Drew Fielder F James Scott G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Hayden Jones,,,
+500,5370703197,skidmarks16,0,181.5,F Nolan Winter F James Scott F Brant Byers G Owen Foxwell G Braeden Carrington G John Blackwell UTIL David Mirkovic UTIL Dedan Thomas Jr.,,,
+500,5371356902,jpandchristy (2/2),0,181.5,F Tomislav Ivisic F David Mirkovic F Nolan Winter G Braeden Carrington G Cale Jacobsen G Caleb Foster UTIL Dusty Stromer UTIL Cayden Boozer,,,
+500,5371365098,jonb1983 (13/20),0,181.5,F Jaylen Crocker-Johnson F Sam Orme F Brant Byers G Quentin Coleman G Dedan Thomas Jr. G Antione West Jr. UTIL Cale Jacobsen UTIL Corey Hadnot II,,,
+500,5371436344,nick1234321 (14/20),0,181.5,F Pryce Sandfort F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G John Blackwell UTIL Christian Collins UTIL Dame Sarr,,,
+500,5371457029,braelyn123 (1/2),0,181.5,F Daniel Jacobsen F Roko Prkacin F Nolan Winter G Aden Holloway G Antione West Jr. G Brant Byers UTIL Joseph Tugler UTIL Dame Sarr,,,
+500,5371501933,bulldog0202 (20/20),0,181.5,F Joseph Tugler F Drew Fielder F Kareem Stagg G Dedan Thomas Jr. G Antione West Jr. G Cale Jacobsen UTIL Patrick Ngongba II UTIL James Scott,,,
+506,5370860179,SacredGopher (1/2),0,181.25,F Kanon Catchings F Roko Prkacin F Damon Wilkinson G Marcus Millender G KJ Lewis G John Blackwell UTIL Nolan Winter UTIL Blue Cain,,,
+506,5371334378,Ctracefan (6/12),0,181.25,F Patrick Ngongba II F Christian Collins F Caden Pierce G Mercy Miller G Luke Ertel G Hayden Jones UTIL Cayden Boozer UTIL KJ Lewis,,,
+506,5371336062,Vrod305,0,181.25,F Drew Fielder F Dame Sarr F Brant Byers G Blue Cain G KJ Lewis G Cale Jacobsen UTIL Alijah Arenas UTIL Marqui Worthy Jr.,,,
+506,5371365090,jonb1983 (5/20),0,181.25,F Ivan Juric F Kanon Catchings F Boden Kapke G Quentin Coleman G Antione West Jr. G Lincoln Williams UTIL Sam Orme UTIL Dame Sarr,,,
+506,5371370120,4jcrew (10/15),0,181.25,F David Mirkovic F Boden Kapke F Caden Pierce G Mercy Miller G Chendall Weaver G Lincoln Williams UTIL Alijah Arenas UTIL Quentin Coleman,,,
+511,5371137707,mehocken (2/2),0,181,F Jaylen Crocker-Johnson F Chase McCarty F Zavier Zens G Alijah Arenas G Amari Allen G John Blackwell UTIL Caden Pierce UTIL Marqui Worthy Jr.,,,
+511,5371365087,jonb1983 (2/20),0,181,F Kanon Catchings F Daniel Jacobsen F Joaquim Boumtje Boumtje G Mercy Miller G Quentin Coleman G Lincoln Williams UTIL Sam Orme UTIL Damon Wilkinson,,,
+511,5371373189,deez516 (2/20),0,181,F Chase McCarty F Austin Rapp F Boden Kapke G Alijah Arenas G Andrej Stojakovic G Antione West Jr. UTIL Kanon Catchings UTIL John Blackwell,,,
+511,5371424937,Bellyball422 (4/20),0,181,F Patrick Ngongba II F David Mirkovic F Joaquim Boumtje Boumtje G Braeden Carrington G Antione West Jr. G Lincoln Williams UTIL Cayden Boozer UTIL Dame Sarr,,,
+515,5371253344,DPEART6475 (1/3),0,180.75,F Joaquim Boumtje Boumtje F Boden Kapke F Braden East G Andrej Stojakovic G Dame Sarr G Sebastian Wilkins UTIL Pryce Sandfort UTIL Quentin Coleman,,,
+515,5371365097,jonb1983 (12/20),0,180.75,F Pryce Sandfort F Kanon Catchings F Drew Fielder G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Boden Kapke UTIL Lincoln Williams,,,
+515,5371365101,jonb1983 (16/20),0,180.75,F Patrick Ngongba II F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Sam Orme UTIL Dame Sarr,,,
+518,5371227580,nicoh22 (14/20),0,180.5,F Pryce Sandfort F Joseph Tugler F David Mirkovic G Mercy Miller G Cole Cloer G Lincoln Williams UTIL Christian Collins UTIL Corey Hadnot II,,,
+518,5371379283,NUCI2017,0,180.5,F Joseph Tugler F Boden Kapke F Terry McMorris G Mercy Miller G Dedan Thomas Jr. G Cade Tyson UTIL Adonis Ratliff UTIL Cale Jacobsen,,,
+520,5371228961,JonBoyJackson (12/20),0,180.25,F David Mirkovic F Austin Rapp F Boden Kapke G Dedan Thomas Jr. G Aden Holloway G Corey Hadnot II UTIL Mercy Miller UTIL Ethan Brown,,,
+520,5371500463,jaredtompkinss (2/2),0,180.25,F Darius Ratliff F Grayson Grove F Dame Sarr G Alijah Arenas G Amari Allen G Ethan Brown UTIL Drew Fielder UTIL James Scott,,,
+520,5371540145,IYAOYAS77 (1/2),0,180.25,F David Mirkovic F Zavier Zens F Dame Sarr G Ethan Brown G Stefan Vaaks G Chendall Weaver UTIL Roko Prkacin UTIL Alijah Arenas,,,
+523,5371528609,quarterback1596 (2/2),0,180,F Jaylen Crocker-Johnson F Drew Fielder F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Corey Hadnot II,,,
+524,5371336072,bryan34k (2/20),0,179.75,F Nolan Winter F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Chase McCarty,,,
+524,5371360741,4jcrew (2/15),0,179.75,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL Daniel Jacobsen UTIL Antione West Jr.,,,
+524,5371424935,Bellyball422 (2/20),0,179.75,F Austin Rapp F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Taj DeGourville,,,
+524,5371510527,CrosbyDream,0,179.75,F David Mirkovic F Roko Prkacin F Arafan Diane G Andrej Stojakovic G Stefan Vaaks G Cade Tyson UTIL Mercy Miller UTIL Hayden Jones,,,
+528,5371219336,bryan_mckane (5/20),0,179.5,F Joseph Tugler F Brandon Garrison F Drew Fielder G Mercy Miller G Dedan Thomas Jr. G Braeden Carrington UTIL Hayden Jones UTIL Dame Sarr,,,
+528,5371219338,bryan_mckane (7/20),0,179.5,F Pryce Sandfort F Boden Kapke F Dame Sarr G Mercy Miller G Aden Holloway G Cale Jacobsen UTIL Braeden Carrington UTIL Hayden Jones,,,
+528,5371332971,ArdiezT (8/8),0,179.5,F Joaquim Boumtje Boumtje F Dame Sarr F Terry McMorris G Ethan Brown G John Blackwell G Caleb Foster UTIL Patrick Ngongba II UTIL Cayden Boozer,,,
+531,5371336082,bryan34k (12/20),0,179.25,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G John Blackwell G Dame Sarr UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+531,5371342376,WaveyJones18 (1/20),0,179.25,F Christian Collins F Arafan Diane F Dame Sarr G Rodney Rice G Dedan Thomas Jr. G Cale Jacobsen UTIL Quentin Coleman UTIL Cole Cloer,,,
+533,5371250172,RedDevil7,0,179,F Darius Ratliff F Joaquim Boumtje Boumtje F Brant Byers G Alijah Arenas G Mercy Miller G Lincoln Williams UTIL KJ Lewis UTIL Dame Sarr,,,
+533,5371316843,abrooks12,0,179,F Joseph Tugler F Damon Wilkinson F Brant Byers G Marcus Millender G KJ Lewis G Antione West Jr. UTIL Blue Cain UTIL Stefan Vaaks,,,
+533,5371443887,russchapp,0,179,F Joseph Tugler F Boden Kapke F Terry McMorris G Stefan Vaaks G Chendall Weaver G Brant Byers UTIL Kanon Catchings UTIL Quentin Coleman,,,
+533,5371504094,tejano23 (5/5),0,179,F Patrick Ngongba II F Sekou Konneh F Cade Tyson G Alijah Arenas G Marcus Millender G Aden Holloway UTIL Francois Wibaut UTIL Andrew Osasuyi,,,
+537,5371300640,diamonddocs,0,178.5,F Pryce Sandfort F David Mirkovic F Darius Ratliff G Andrej Stojakovic G Ethan Brown G Lincoln Williams UTIL Boden Kapke UTIL Caden Pierce,,,
+537,5371336813,floyboy359,0,178.5,F Joaquim Boumtje Boumtje F Adonis Ratliff F Cade Tyson G Quentin Coleman G Kyan Evans G Cale Jacobsen UTIL Darius Ratliff UTIL Antione West Jr.,,,
+537,5371365870,4jcrew (4/15),0,178.5,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL David Mirkovic UTIL Antione West Jr.,,,
+537,5371401788,beng4800 (18/20),0,178.5,F Kanon Catchings F Delrecco Gillespie F Chase McCarty G Andrej Stojakovic G Antione West Jr. G Cade Tyson UTIL Daniel Jacobsen UTIL John Blackwell,,,
+537,5371501915,bulldog0202 (2/20),0,178.5,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Hayden Jones UTIL Owen Foxwell UTIL John Blackwell,,,
+542,5371281291,JohnTex7 (2/8),0,178.25,F Joseph Tugler F Roko Prkacin F Kareem Stagg G Braeden Carrington G KJ Lewis G Cale Jacobsen UTIL Quentin Coleman UTIL Dame Sarr,,,
+542,5371353878,oaktownchamps (3/4),0,178.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Stefan Vaaks UTIL Roko Prkacin UTIL Arafan Diane,,,
+542,5371501929,bulldog0202 (16/20),0,178.25,F Drew Fielder F Boden Kapke F Kareem Stagg G Mercy Miller G Quentin Coleman G Dame Sarr UTIL Kanon Catchings UTIL Antione West Jr.,,,
+542,5371527744,zachj7 (1/18),0,178.25,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Quentin Coleman G John Blackwell G Luke Ertel UTIL KJ Lewis UTIL Antione West Jr.,,,
+546,5371253216,Smibz (3/5),0,178,F Patrick Ngongba II F Pryce Sandfort F Boden Kapke G Alijah Arenas G Freddie Dilione V G Corey Hadnot II UTIL Zavier Zens UTIL Luke Ertel,,,
+546,5371280289,Kevdav (18/20),0,178,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Damon Wilkinson UTIL Marcus Millender,,,
+546,5371336073,bryan34k (3/20),0,178,F David Mirkovic F Christian Collins F Arafan Diane G Quentin Coleman G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+546,5371405869,chahn34 (1/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405870,chahn34 (2/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405871,chahn34 (3/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405872,chahn34 (4/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405873,chahn34 (5/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405874,chahn34 (6/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405875,chahn34 (7/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405876,chahn34 (8/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405877,chahn34 (9/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405878,chahn34 (10/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405879,chahn34 (11/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405880,chahn34 (12/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405881,chahn34 (13/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405882,chahn34 (14/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405883,chahn34 (15/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405884,chahn34 (16/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405885,chahn34 (17/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405886,chahn34 (18/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405887,chahn34 (19/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371405888,chahn34 (20/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417932,ian.mccarthy11 (1/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417933,ian.mccarthy11 (2/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417934,ian.mccarthy11 (3/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417935,ian.mccarthy11 (4/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417936,ian.mccarthy11 (5/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417937,ian.mccarthy11 (6/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417938,ian.mccarthy11 (7/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417939,ian.mccarthy11 (8/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417940,ian.mccarthy11 (9/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417941,ian.mccarthy11 (10/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417942,ian.mccarthy11 (11/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417943,ian.mccarthy11 (12/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417944,ian.mccarthy11 (13/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417945,ian.mccarthy11 (14/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417946,ian.mccarthy11 (15/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417947,ian.mccarthy11 (16/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417948,ian.mccarthy11 (17/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417949,ian.mccarthy11 (18/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417950,ian.mccarthy11 (19/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+546,5371417951,ian.mccarthy11 (20/20),0,178,F Patrick Ngongba II F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G Dame Sarr UTIL Christian Collins UTIL John Blackwell,,,
+589,5371513560,dhrasky (3/3),0,177.75,F Kanon Catchings F David Mirkovic F Drew Fielder G Mercy Miller G Antione West Jr. G Cade Tyson UTIL Joaquim Boumtje Boumtje UTIL Brant Byers,,,
+590,5371192827,ArdiezT (1/8),0,177.25,F Joaquim Boumtje Boumtje F Drew Fielder F Boden Kapke G Quentin Coleman G C.J. Cox G Lincoln Williams UTIL Alijah Arenas UTIL Rodney Rice,,,
+590,5371213819,beaubeaudog,0,177.25,F Roko Prkacin F Jacob Cofie F Christian Collins G Dasonte Bowen G Marqui Worthy Jr. G Braeden Carrington UTIL Kanon Catchings UTIL Aden Holloway,,,
+590,5371219334,bryan_mckane (3/20),0,177.25,F Joseph Tugler F Brandon Garrison F Boden Kapke G Mercy Miller G Amari Allen G Cale Jacobsen UTIL Braeden Carrington UTIL Hayden Jones,,,
+590,5371334379,Ctracefan (7/12),0,177.25,F Daniel Jacobsen F Boden Kapke F Dame Sarr G Mercy Miller G Quentin Coleman G Cale Jacobsen UTIL KJ Lewis UTIL Hayden Jones,,,
+590,5371506225,ahouston1975,0,177.25,F Roko Prkacin F Nolan Winter F Darius Ratliff G Marcus Millender G Aden Holloway G Braeden Carrington UTIL Cayden Boozer UTIL Dame Sarr,,,
+595,5371207818,Jimbo1978 (1/2),0,177,F Roko Prkacin F Darius Ratliff F Joaquim Boumtje Boumtje G Alijah Arenas G Cale Jacobsen G Brant Byers UTIL Joseph Tugler UTIL Boden Kapke,,,
+595,5371507407,JohnTex7 (8/8),0,177,F Patrick Ngongba II F Joseph Tugler F Damon Wilkinson G Amari Allen G Ethan Brown G Caleb Foster UTIL Kareem Stagg UTIL Corey Hadnot II,,,
+595,5371521215,faraji52,0,177,F Damon Wilkinson F Dame Sarr F Brant Byers G Andrej Stojakovic G Stefan Vaaks G Braeden Carrington UTIL Tomislav Ivisic UTIL Roko Prkacin,,,
+598,5371179121,briannedanielle,0,176.75,F Pryce Sandfort F David Mirkovic F Cameron Williams G Quentin Coleman G Andrej Stojakovic G Lincoln Williams UTIL Jacob Cofie UTIL Caden Pierce,,,
+598,5371311777,basaunders1,0,176.75,F Joseph Tugler F Christian Collins F Boden Kapke G Mercy Miller G Quentin Coleman G Brant Byers UTIL Freddie Dilione V UTIL Cade Tyson,,,
+598,5371501932,bulldog0202 (19/20),0,176.75,F Drew Fielder F Kareem Stagg F Dame Sarr G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Hayden Jones,,,
+601,5371424943,Bellyball422 (10/20),0,176.5,F Christian Collins F London Jemison F Adonis Ratliff G Alijah Arenas G Antione West Jr. G John Blackwell UTIL Patrick Ngongba II UTIL Taj DeGourville,,,
+602,5371248601,Richoux,0,176.25,F Joaquim Boumtje Boumtje F Drew Fielder F Damon Wilkinson G Mercy Miller G Quentin Coleman G Marqui Worthy Jr. UTIL David Mirkovic UTIL Boden Kapke,,,
+602,5371280291,Kevdav (20/20),0,176.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Marqui Worthy Jr. UTIL Chendall Weaver,,,
+604,5371227429,Turfhead10000,0,176,F Braden Frager F Adonis Ratliff F Brant Byers G Quentin Coleman G Stefan Vaaks G Corey Hadnot II UTIL Marcus Millender UTIL Braeden Carrington,,,
+604,5371423696,jsamtoy (6/20),0,176,F Joseph Tugler F Drew Fielder F Arafan Diane G Antione West Jr. G Cale Jacobsen G Dame Sarr UTIL Mercy Miller UTIL Owen Foxwell,,,
+604,5371540146,IYAOYAS77 (2/2),0,176,F Joseph Tugler F David Mirkovic F Brandon Garrison G Andrej Stojakovic G Braeden Carrington G Gicarri Harris UTIL Roko Prkacin UTIL Joaquim Boumtje Boumtje,,,
+607,5371419933,mconnolly88 (17/20),0,175.75,F Patrick Ngongba II F Boden Kapke F Dame Sarr G Mercy Miller G Cale Jacobsen G Freddie Dilione V UTIL Christian Collins UTIL Marqui Worthy Jr.,,,
+608,5371311411,AJBGoBlue,0,175.5,F Christian Collins F Boden Kapke F Brant Byers G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL Brandon Garrison UTIL Stefan Vaaks,,,
+609,5371342382,WaveyJones18 (7/20),0,175.25,F Chase McCarty F Boden Kapke F Dame Sarr G Rodney Rice G Dedan Thomas Jr. G Taj DeGourville UTIL Quentin Coleman UTIL Luke Ertel,,,
+609,5371436331,nick1234321 (1/20),0,175.25,F Chase McCarty F Dame Sarr F Cade Tyson G Mercy Miller G Quentin Coleman G Luke Ertel UTIL Antione West Jr. UTIL John Blackwell,,,
+609,5371436341,nick1234321 (11/20),0,175.25,F Adonis Ratliff F Chase McCarty F Boden Kapke G Quentin Coleman G Dedan Thomas Jr. G John Blackwell UTIL Blue Cain UTIL Dame Sarr,,,
+609,5371456913,JRaab,0,175.25,F Pryce Sandfort F David Mirkovic F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Lincoln Williams UTIL Austin Rapp UTIL Caden Pierce,,,
+613,5371086118,derekdvcv,0,175,F Daniel Jacobsen F Roko Prkacin F Dame Sarr G Ethan Brown G Stefan Vaaks G Aden Holloway UTIL Cale Jacobsen UTIL Brant Byers,,,
+613,5371223263,Jfed789,0,175,F Jacob Cofie F Boden Kapke F Damon Wilkinson G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL Marqui Worthy Jr. UTIL Lincoln Williams,,,
+613,5371238954,Brody2001 (2/20),0,175,F Brandon Garrison F Chase McCarty F Cade Tyson G Quentin Coleman G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL KJ Lewis,,,
+613,5371238959,Brody2001 (6/20),0,175,F Brandon Garrison F Chase McCarty F Cade Tyson G Quentin Coleman G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL KJ Lewis,,,
+613,5371244891,Brody2001 (10/20),0,175,F Brandon Garrison F Chase McCarty F Cade Tyson G Quentin Coleman G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL KJ Lewis,,,
+613,5371244895,Brody2001 (14/20),0,175,F Brandon Garrison F Chase McCarty F Cade Tyson G Quentin Coleman G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL KJ Lewis,,,
+613,5371244899,Brody2001 (18/20),0,175,F Brandon Garrison F Chase McCarty F Cade Tyson G Quentin Coleman G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL KJ Lewis,,,
+613,5371342387,WaveyJones18 (12/20),0,175,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Rodney Rice G Cole Cloer UTIL Andrej Stojakovic UTIL Taj DeGourville,,,
+621,5371219345,bryan_mckane (14/20),0,174.75,F David Mirkovic F Brandon Garrison F Boden Kapke G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Hayden Jones UTIL Dame Sarr,,,
+621,5371280282,Kevdav (11/20),0,174.75,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Roko Prkacin UTIL Boden Kapke,,,
+621,5371374281,Gj001 (1/2),0,174.75,F David Mirkovic F Boden Kapke F Brant Byers G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Lincoln Williams UTIL Dame Sarr,,,
+621,5371424944,Bellyball422 (11/20),0,174.75,F Patrick Ngongba II F Christian Collins F Adonis Ratliff G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Luke Ertel UTIL Taj DeGourville,,,
+625,5371227576,nicoh22 (10/20),0,174.5,F Joseph Tugler F Delrecco Gillespie F Chase McCarty G Quentin Coleman G Andrej Stojakovic G Taj DeGourville UTIL Christian Collins UTIL Austin Rapp,,,
+625,5371383493,blomsak (10/20),0,174.5,F Pryce Sandfort F Boden Kapke F Caden Pierce G Mercy Miller G Andrej Stojakovic G Caleb Foster UTIL Daniel Jacobsen UTIL Cameron Williams,,,
+625,5371542135,twaunpolofresh77 (1/2),0,174.5,F Joseph Tugler F Joaquim Boumtje Boumtje F Brant Byers G Mercy Miller G KJ Lewis G Antione West Jr. UTIL Adonis Ratliff UTIL Dame Sarr,,,
+628,5371333763,Mack157 (2/2),0,174.25,F Christian Collins F Adonis Ratliff F Drew Fielder G Alijah Arenas G Mercy Miller G Stefan Vaaks UTIL Brandon Garrison UTIL Brant Byers,,,
+628,5371355483,denhttdy,0,174.25,F Jaylen Crocker-Johnson F Roko Prkacin F Drew Fielder G Mercy Miller G Luke Ertel G Dame Sarr UTIL Christian Collins UTIL Brant Byers,,,
+628,5371423692,jsamtoy (2/20),0,174.25,F Daniel Jacobsen F Boden Kapke F Caden Pierce G Quentin Coleman G Owen Foxwell G Luke Ertel UTIL Will Garlock UTIL Mercy Miller,,,
+628,5371494452,Dr_Two_Inch (18/20),0,174.25,F Nolan Winter F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Owen Foxwell G Braeden Carrington UTIL Ethan Brown UTIL Lincoln Williams,,,
+632,5371227569,nicoh22 (3/20),0,174,F Joseph Tugler F David Mirkovic F Delrecco Gillespie G Mercy Miller G Andrej Stojakovic G Lincoln Williams UTIL Boden Kapke UTIL Damon Wilkinson,,,
+632,5371336085,bryan34k (15/20),0,174,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G Cade Tyson UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+632,5371383488,blomsak (5/20),0,174,F Tomislav Ivisic F David Mirkovic F Delrecco Gillespie G Quentin Coleman G Andrej Stojakovic G Caleb Foster UTIL Austin Rapp UTIL Boden Kapke,,,
+635,5371228960,JonBoyJackson (11/20),0,173.75,F Joseph Tugler F Brandon Garrison F Chase McCarty G Mercy Miller G Andrej Stojakovic G Corey Hadnot II UTIL David Mirkovic UTIL Boden Kapke,,,
+635,5371373198,deez516 (11/20),0,173.75,F Chase McCarty F Austin Rapp F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Luke Ertel UTIL Pryce Sandfort UTIL Brant Byers,,,
+635,5371416404,SunnyD1371,0,173.75,F Joseph Tugler F Drew Fielder F Boden Kapke G Isaac Asuma G Ethan Brown G Stefan Vaaks UTIL Adonis Ratliff UTIL Damon Wilkinson,,,
+638,5371383486,blomsak (3/20),0,173.5,F Ivan Juric F David Mirkovic F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Lincoln Williams UTIL Cameron Williams UTIL Roberts Blums,,,
+638,5371501924,bulldog0202 (11/20),0,173.5,F Delrecco Gillespie F James Scott F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Cale Jacobsen UTIL Antione West Jr. UTIL John Blackwell,,,
+640,5371423697,jsamtoy (7/20),0,173.25,F Patrick Ngongba II F Boden Kapke F Damon Wilkinson G Dedan Thomas Jr. G Antione West Jr. G John Blackwell UTIL Joseph Tugler UTIL Austin Rapp,,,
+641,5371423703,jsamtoy (13/20),0,173,F Braden Frager F Drew Fielder F Damon Wilkinson G Quentin Coleman G Cale Jacobsen G Dame Sarr UTIL Mercy Miller UTIL Corey Hadnot II,,,
+641,5371498369,sodaddy,0,173,F Adonis Ratliff F Chase McCarty F Brant Byers G Quentin Coleman G Amari Allen G John Blackwell UTIL Joaquim Boumtje Boumtje UTIL Marcus Millender,,,
+641,5371512859,featherhat (4/4),0,173,F Patrick Ngongba II F Braden Frager F Jacob Cofie G Andrej Stojakovic G Stefan Vaaks G C.J. Cox UTIL Braden East UTIL Brannon Martinsen,,,
+644,5371378507,nohit124,0,172.75,F Jaylen Crocker-Johnson F Bobby Durkin F Grayson Grove G Isaac Asuma G Kyan Evans G Cade Tyson UTIL Daniel Jacobsen UTIL Kai Shinholster,,,
+644,5371404658,bigjoe61 (3/4),0,172.75,F Nolan Winter F Sam Orme F Brant Byers G Aden Holloway G Luke Ertel G Freddie Dilione V UTIL Ivan Juric UTIL Mercy Miller,,,
+644,5371501918,bulldog0202 (5/20),0,172.75,F Daniel Jacobsen F Delrecco Gillespie F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G John Blackwell UTIL Antione West Jr. UTIL Hayden Jones,,,
+647,5371171641,MiamiMatt52,0,172.5,F Nolan Winter F Darius Ratliff F Dame Sarr G Andrej Stojakovic G Ethan Brown G Cale Jacobsen UTIL Tarris Bouie UTIL Blue Cain,,,
+647,5371206855,jeffreyride (1/2),0,172.5,F Christian Collins F Damon Wilkinson F Malick Kordel G Mercy Miller G Quentin Coleman G Kyan Evans UTIL Marcus Millender UTIL Chendall Weaver,,,
+647,5371283407,ecreston,0,172.5,F Ivan Juric F Darius Ratliff F Christian Collins G Alijah Arenas G Marqui Worthy Jr. G Antione West Jr. UTIL Sam Orme UTIL Zavier Zens,,,
+647,5371365095,jonb1983 (10/20),0,172.5,F Daniel Jacobsen F Damon Wilkinson F Arafan Diane G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL John Blackwell UTIL Lincoln Williams,,,
+647,5371366068,4jcrew (5/15),0,172.5,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL Cayden Boozer UTIL Antione West Jr.,,,
+647,5371538870,texasfrog90,0,172.5,F David Mirkovic F Drew Fielder F Chase McCarty G Mercy Miller G Luke Ertel G Dame Sarr UTIL Patrick Ngongba II UTIL Boden Kapke,,,
+653,5371353881,oaktownchamps (4/4),0,172.25,F David Mirkovic F Damon Wilkinson F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Stefan Vaaks UTIL C.J. Cox UTIL Brant Byers,,,
+653,5371431563,logger72,0,172.25,F Kanon Catchings F Boden Kapke F Brant Byers G Andrej Stojakovic G Corey Hadnot II G Hayden Jones UTIL Quentin Coleman UTIL Ethan Brown,,,
+653,5371436339,nick1234321 (9/20),0,172.25,F Patrick Ngongba II F Adonis Ratliff F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Cole Cloer UTIL John Blackwell UTIL Taj DeGourville,,,
+656,5371280275,Kevdav (5/20),0,172,F Pryce Sandfort F Joaquim Boumtje Boumtje F Boden Kapke G Mercy Miller G Chendall Weaver G Lincoln Williams UTIL Damon Wilkinson UTIL Quentin Coleman,,,
+656,5371383501,blomsak (18/20),0,172,F Pryce Sandfort F David Mirkovic F Caden Pierce G Quentin Coleman G Andrej Stojakovic G Trevan Leonhardt UTIL Gicarri Harris UTIL Caleb Foster,,,
+656,5371495199,kenmo,0,172,F Kanon Catchings F Dame Sarr F Brant Byers G Dusty Stromer G Luke Ertel G Chace Holley UTIL Adonis Ratliff UTIL Alijah Arenas,,,
+659,5371219349,bryan_mckane (18/20),0,171.75,F Delrecco Gillespie F London Jemison F Brandon Garrison G Amari Allen G Isaac Asuma G Aden Holloway UTIL Braeden Carrington UTIL Cade Tyson,,,
+659,5371265013,botternotcry,0,171.75,F Ivan Juric F Pryce Sandfort F Dame Sarr G Stefan Vaaks G Qayden Samuels G Chendall Weaver UTIL Antione West Jr. UTIL Hayden Jones,,,
+659,5371334373,Ctracefan (1/12),0,171.75,F Patrick Ngongba II F Will Garlock F Dame Sarr G Mercy Miller G Luke Ertel G Hayden Jones UTIL Christian Collins UTIL Cayden Boozer,,,
+662,5371219347,bryan_mckane (16/20),0,171.5,F David Mirkovic F Drew Fielder F Boden Kapke G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Will Garlock UTIL Hayden Jones,,,
+663,5371253280,w1234,0,171.25,F David Mirkovic F Chase McCarty F Boden Kapke G Mercy Miller G Andrej Stojakovic G Brant Byers UTIL Stefan Vaaks UTIL Chendall Weaver,,,
+663,5371280277,Kevdav (7/20),0,171.25,F Joaquim Boumtje Boumtje F Boden Kapke F Damon Wilkinson G Mercy Miller G Blue Cain G Chendall Weaver UTIL Quentin Coleman UTIL Marqui Worthy Jr.,,,
+663,5371302665,moleweed (19/20),0,171.25,F Patrick Ngongba II F Joseph Tugler F Cade Tyson G Ethan Brown G Luke Ertel G Lincoln Williams UTIL Adonis Ratliff UTIL Marqui Worthy Jr.,,,
+663,5371321996,ArdiezT (4/8),0,171.25,F Joaquim Boumtje Boumtje F Drew Fielder F Boden Kapke G Mercy Miller G C.J. Cox G Lincoln Williams UTIL Alijah Arenas UTIL Rodney Rice,,,
+663,5371383497,blomsak (14/20),0,171.25,F Pryce Sandfort F Boden Kapke F Cameron Williams G Andrej Stojakovic G Ethan Brown G Lincoln Williams UTIL Quentin Coleman UTIL Caleb Foster,,,
+668,5371401785,beng4800 (15/20),0,171,F Patrick Ngongba II F Boden Kapke F Damon Wilkinson G Antione West Jr. G Cale Jacobsen G John Blackwell UTIL Kanon Catchings UTIL Daniel Jacobsen,,,
+668,5371436333,nick1234321 (3/20),0,171,F Boden Kapke F Cade Tyson F Sebastian Wilkins G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Eian Elmer UTIL Dame Sarr,,,
+670,5371256441,TheCaptMorgan (1/3),0,170.75,F Christian Collins F Chase McCarty F Dame Sarr G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Adonis Ratliff UTIL Lincoln Williams,,,
+670,5371280274,Kevdav (4/20),0,170.75,F Joaquim Boumtje Boumtje F Boden Kapke F Damon Wilkinson G Mercy Miller G Quentin Coleman G Ethan Brown UTIL Marqui Worthy Jr. UTIL Chendall Weaver,,,
+670,5371401781,beng4800 (11/20),0,170.75,F Kanon Catchings F Delrecco Gillespie F Chase McCarty G Dedan Thomas Jr. G Antione West Jr. G Cale Jacobsen UTIL Daniel Jacobsen UTIL John Blackwell,,,
+670,5371490516,DoubleBeeTwins,0,170.75,F Adonis Ratliff F Damon Wilkinson F Brant Byers G Stefan Vaaks G Braeden Carrington G Dame Sarr UTIL Quentin Coleman UTIL Andrej Stojakovic,,,
+674,5371248453,mackcaddy1222 (1/3),0,170.25,F Boden Kapke F Zavier Zens F Cade Tyson G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Blue Cain,,,
+674,5371258256,mackcaddy1222 (2/3),0,170.25,F Boden Kapke F Zavier Zens F Cade Tyson G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Blue Cain,,,
+674,5371258257,mackcaddy1222 (3/3),0,170.25,F Boden Kapke F Zavier Zens F Cade Tyson G Mercy Miller G Quentin Coleman G Stefan Vaaks UTIL Damon Wilkinson UTIL Blue Cain,,,
+674,5371302657,moleweed (11/20),0,170.25,F Chase McCarty F James Scott F Dame Sarr G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL John Blackwell,,,
+674,5371361077,4jcrew (3/15),0,170.25,F Joseph Tugler F Christian Collins F Brant Byers G Mercy Miller G KJ Lewis G Chendall Weaver UTIL Zavier Zens UTIL Quentin Coleman,,,
+674,5371365088,jonb1983 (3/20),0,170.25,F Ivan Juric F Sam Orme F Damon Wilkinson G Mercy Miller G Dedan Thomas Jr. G Antione West Jr. UTIL Lincoln Williams UTIL Cade Tyson,,,
+674,5371365105,jonb1983 (20/20),0,170.25,F Daniel Jacobsen F Roko Prkacin F Nolan Winter G Quentin Coleman G Andrej Stojakovic G Antione West Jr. UTIL Freddie Dilione V UTIL Lincoln Williams,,,
+674,5371396516,Warlord67,0,170.25,F David Mirkovic F Boden Kapke F Grayson Grove G Quentin Coleman G Ethan Brown G Braeden Carrington UTIL Adonis Ratliff UTIL Stefan Vaaks,,,
+682,5371227575,nicoh22 (9/20),0,170,F Jacob Cofie F Chase McCarty F Damon Wilkinson G Alijah Arenas G Mercy Miller G Dedan Thomas Jr. UTIL Cale Jacobsen UTIL Lincoln Williams,,,
+682,5371284229,ElevenRingCircus,0,170,F Boden Kapke F Damon Wilkinson F Brant Byers G Quentin Coleman G Braeden Carrington G Dame Sarr UTIL Kyan Evans UTIL Ethan Brown,,,
+682,5371382837,eastaplet,0,170,F Kanon Catchings F Roko Prkacin F Cade Tyson G Stefan Vaaks G Braeden Carrington G Brant Byers UTIL Cayden Boozer UTIL Dame Sarr,,,
+682,5371401774,beng4800 (4/20),0,170,F Daniel Jacobsen F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL John Blackwell UTIL Luke Ertel,,,
+682,5371401775,beng4800 (5/20),0,170,F Kanon Catchings F Chase McCarty F Cade Tyson G Quentin Coleman G Antione West Jr. G Cale Jacobsen UTIL Daniel Jacobsen UTIL John Blackwell,,,
+687,5371296641,ericbastian,0,169.75,F Daniel Jacobsen F Roko Prkacin F Dame Sarr G Stefan Vaaks G Marcus Millender G Braeden Carrington UTIL Adonis Ratliff UTIL Cayden Boozer,,,
+688,5371227567,nicoh22 (1/20),0,169.5,F Joseph Tugler F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G Cale Jacobsen UTIL Christian Collins UTIL Damon Wilkinson,,,
+688,5371247323,Cine8bit (2/2),0,169.5,F Pryce Sandfort F Drew Fielder F Boden Kapke G Mercy Miller G Andrej Stojakovic G Chendall Weaver UTIL Adonis Ratliff UTIL C.J. Cox,,,
+688,5371373199,deez516 (12/20),0,169.5,F Pryce Sandfort F Chase McCarty F Boden Kapke G Alijah Arenas G Andrej Stojakovic G Brant Byers UTIL Caden Pierce UTIL Eian Elmer,,,
+691,5371219339,bryan_mckane (8/20),0,169.25,F Joseph Tugler F Boden Kapke F Dame Sarr G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Will Garlock UTIL Hayden Jones,,,
+691,5371365094,jonb1983 (9/20),0,169.25,F Pryce Sandfort F Kanon Catchings F Roko Prkacin G Quentin Coleman G John Blackwell G Corey Hadnot II UTIL Boden Kapke UTIL Lincoln Williams,,,
+691,5371373193,deez516 (6/20),0,169.25,F Kanon Catchings F Chase McCarty F Boden Kapke G Quentin Coleman G Dedan Thomas Jr. G John Blackwell UTIL Antione West Jr. UTIL Brant Byers,,,
+694,5371227579,nicoh22 (13/20),0,169,F Joseph Tugler F Delrecco Gillespie F Drew Fielder G Quentin Coleman G Ethan Brown G Cale Jacobsen UTIL Antione West Jr. UTIL Corey Hadnot II,,,
+694,5371278782,TANKCOLEMAN (2/2),0,169,F Daniel Jacobsen F Adonis Ratliff F Dame Sarr G Stefan Vaaks G Marqui Worthy Jr. G Braeden Carrington UTIL Brandon Garrison UTIL Quentin Coleman,,,
+694,5371306434,bigbeans321 (6/20),0,169,F Pryce Sandfort F Damon Wilkinson F Zavier Zens G Alijah Arenas G Kyan Evans G Antione West Jr. UTIL Cale Jacobsen UTIL Kai Shinholster,,,
+694,5371322148,1dominators (1/3),0,169,F Brandon Garrison F Damon Wilkinson F Brant Byers G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Cayden Boozer UTIL Roberts Blums,,,
+694,5371322191,1dominators (2/3),0,169,F Brandon Garrison F Damon Wilkinson F Brant Byers G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Cayden Boozer UTIL Roberts Blums,,,
+694,5371322203,1dominators (3/3),0,169,F Brandon Garrison F Damon Wilkinson F Brant Byers G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Cayden Boozer UTIL Roberts Blums,,,
+694,5371353492,nbreisch,0,169,F Christian Collins F Chase McCarty F Boden Kapke G Quentin Coleman G Antione West Jr. G Brant Byers UTIL Mercy Miller UTIL Stefan Vaaks,,,
+701,5371369274,4jcrew (8/15),0,168.75,F Joseph Tugler F Christian Collins F Cameron Williams G Mercy Miller G Dedan Thomas Jr. G Cayden Boozer UTIL Chendall Weaver UTIL Brant Byers,,,
+701,5371405189,bigjoe61 (4/4),0,168.75,F Kanon Catchings F Christian Collins F Brant Byers G Quentin Coleman G Qayden Samuels G Terry McMorris UTIL Roko Prkacin UTIL Stefan Vaaks,,,
+701,5371542127,mrichter22 (1/2),0,168.75,F Nolan Winter F Boden Kapke F Brant Byers G Isaac Asuma G Aden Holloway G Antione West Jr. UTIL Rodney Rice UTIL Luke Ertel,,,
+701,5371546424,mrichter22 (2/2),0,168.75,F Nolan Winter F Boden Kapke F Brant Byers G Isaac Asuma G Aden Holloway G Antione West Jr. UTIL Rodney Rice UTIL Luke Ertel,,,
+705,5371402543,mpigg12,0,168.5,F Joseph Tugler F London Jemison F Adonis Ratliff G Mercy Miller G Marcus Millender G Corey Hadnot II UTIL Dedan Thomas Jr. UTIL Chendall Weaver,,,
+706,5371094640,ChautinMinor,0,168.25,F Roko Prkacin F Darius Ratliff F Chase McCarty G Mercy Miller G Marcus Millender G KJ Lewis UTIL Nolan Winter UTIL Joaquim Boumtje Boumtje,,,
+706,5371192830,ArdiezT (3/8),0,168.25,F Pryce Sandfort F Darius Ratliff F Dame Sarr G Quentin Coleman G John Blackwell G Cole Cloer UTIL Joaquim Boumtje Boumtje UTIL Adonis Ratliff,,,
+706,5371365102,jonb1983 (17/20),0,168.25,F Kanon Catchings F Daniel Jacobsen F Nolan Winter G Mercy Miller G Antione West Jr. G John Blackwell UTIL C.J. Cox UTIL Freddie Dilione V,,,
+706,5371373202,deez516 (15/20),0,168.25,F Kanon Catchings F Boden Kapke F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Brant Byers UTIL Marcus Millender UTIL Eian Elmer,,,
+706,5371488431,Awest2014 (1/2),0,168.25,F Christian Collins F Boden Kapke F Damon Wilkinson G Mercy Miller G Quentin Coleman G Brant Byers UTIL Tomislav Ivisic UTIL Cale Jacobsen,,,
+711,5371227585,nicoh22 (19/20),0,168,F Joseph Tugler F Delrecco Gillespie F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Cale Jacobsen UTIL Chase McCarty UTIL Damon Wilkinson,,,
+711,5371283624,RomeOnTheSong,0,168,F Roko Prkacin F Damon Wilkinson F Dame Sarr G Quentin Coleman G Stefan Vaaks G Brant Byers UTIL Christian Collins UTIL Ethan Brown,,,
+711,5371494437,Dr_Two_Inch (3/20),0,168,F Jaylen Crocker-Johnson F Delrecco Gillespie F Brandon Garrison G Quentin Coleman G Ethan Brown G John Blackwell UTIL Drew Fielder UTIL Boden Kapke,,,
+714,5371212776,jkoshuta (3/5),0,167.75,F Pryce Sandfort F David Mirkovic F Boden Kapke G Mercy Miller G Andrej Stojakovic G Lincoln Williams UTIL Austin Rapp UTIL Trevan Leonhardt,,,
+714,5371212778,jkoshuta (5/5),0,167.75,F Ivan Juric F Pryce Sandfort F David Mirkovic G Andrej Stojakovic G Trevan Leonhardt G Lincoln Williams UTIL Boden Kapke UTIL Cameron Williams,,,
+714,5371228950,JonBoyJackson (1/20),0,167.75,F Joseph Tugler F Drew Fielder F Chase McCarty G Mercy Miller G Quentin Coleman G Corey Hadnot II UTIL David Mirkovic UTIL Boden Kapke,,,
+714,5371336084,bryan34k (14/20),0,167.75,F Christian Collins F Cade Tyson F Brant Byers G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Pryce Sandfort UTIL Damon Wilkinson,,,
+714,5371401778,beng4800 (8/20),0,167.75,F Delrecco Gillespie F Chase McCarty F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Antione West Jr. UTIL Daniel Jacobsen UTIL John Blackwell,,,
+714,5371419926,mconnolly88 (10/20),0,167.75,F Delrecco Gillespie F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G John Blackwell G Cade Tyson UTIL Christian Collins UTIL Rodney Rice,,,
+714,5371519059,nuthouse312 (2/4),0,167.75,F Jaylen Crocker-Johnson F David Mirkovic F Boden Kapke G Mercy Miller G Lincoln Williams G Cade Tyson UTIL Quentin Coleman UTIL Hayden Jones,,,
+714,5371526905,nuthouse312 (3/4),0,167.75,F Jaylen Crocker-Johnson F David Mirkovic F Boden Kapke G Mercy Miller G Lincoln Williams G Cade Tyson UTIL Quentin Coleman UTIL Hayden Jones,,,
+722,5371501914,bulldog0202 (1/20),0,167.5,F Delrecco Gillespie F Boden Kapke F Kareem Stagg G Mercy Miller G Quentin Coleman G Cale Jacobsen UTIL Daniel Jacobsen UTIL John Blackwell,,,
+722,5371526507,quarterback1596 (1/2),0,167.5,F Kanon Catchings F Damon Wilkinson F Brant Byers G Mercy Miller G Blue Cain G Stefan Vaaks UTIL Luke Ertel UTIL Qayden Samuels,,,
+724,5371280290,Kevdav (19/20),0,167.25,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Damon Wilkinson UTIL Marqui Worthy Jr.,,,
+724,5371404599,haresnape3,0,167.25,F Christian Collins F Brant Byers F Terry McMorris G Quentin Coleman G Stefan Vaaks G Antione West Jr. UTIL Mercy Miller UTIL Chendall Weaver,,,
+726,5371280278,Kevdav (8/20),0,167,F Joaquim Boumtje Boumtje F Damon Wilkinson F Malick Kordel G Mercy Miller G Dedan Thomas Jr. G Chendall Weaver UTIL Quentin Coleman UTIL Marqui Worthy Jr.,,,
+726,5371302659,moleweed (13/20),0,167,F Drew Fielder F Chase McCarty F Cade Tyson G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL John Blackwell UTIL Freddie Dilione V,,,
+726,5371336074,bryan34k (4/20),0,167,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Ivan Juric UTIL Damon Wilkinson,,,
+726,5371362538,bud0001,0,167,F Joaquim Boumtje Boumtje F Damon Wilkinson F Malick Kordel G Quentin Coleman G Dedan Thomas Jr. G Marqui Worthy Jr. UTIL Mercy Miller UTIL Chendall Weaver,,,
+726,5371401773,beng4800 (3/20),0,167,F Kanon Catchings F Daniel Jacobsen F Chase McCarty G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL John Blackwell UTIL Luke Ertel,,,
+726,5371501919,bulldog0202 (6/20),0,167,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Quentin Coleman G John Blackwell UTIL Daniel Jacobsen UTIL Hayden Jones,,,
+732,5371334375,Ctracefan (3/12),0,166.75,F Kanon Catchings F Delrecco Gillespie F Dame Sarr G Mercy Miller G Luke Ertel G Hayden Jones UTIL Cayden Boozer UTIL John Blackwell,,,
+733,5371208841,oksam (2/2),0,166.5,F Tomislav Ivisic F David Mirkovic F Brandon Garrison G Mercy Miller G Amari Allen G Qayden Samuels UTIL Drew Fielder UTIL Chase McCarty,,,
+733,5371332358,ArdiezT (7/8),0,166.5,F Daniel Jacobsen F Brandon Garrison F Brant Byers G Stefan Vaaks G Marcus Millender G Aden Holloway UTIL Roko Prkacin UTIL Ethan Brown,,,
+733,5371336080,bryan34k (10/20),0,166.5,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Patrick Ngongba II UTIL Gicarri Harris,,,
+733,5371373188,deez516 (1/20),0,166.5,F Chase McCarty F Austin Rapp F Boden Kapke G Andrej Stojakovic G Dedan Thomas Jr. G Antione West Jr. UTIL Pryce Sandfort UTIL Brandon Garrison,,,
+733,5371401782,beng4800 (12/20),0,166.5,F Kanon Catchings F Delrecco Gillespie F Damon Wilkinson G Quentin Coleman G Antione West Jr. G Cade Tyson UTIL Daniel Jacobsen UTIL John Blackwell,,,
+733,5371436342,nick1234321 (12/20),0,166.5,F Drew Fielder F Chase McCarty F Dame Sarr G Mercy Miller G Quentin Coleman G Cade Tyson UTIL Antione West Jr. UTIL John Blackwell,,,
+733,5371436349,nick1234321 (19/20),0,166.5,F Delrecco Gillespie F Chase McCarty F Dame Sarr G Mercy Miller G Quentin Coleman G Aden Holloway UTIL John Blackwell UTIL Taj DeGourville,,,
+740,5371227582,nicoh22 (16/20),0,166.25,F Delrecco Gillespie F Jacob Cofie F Austin Rapp G Quentin Coleman G Dedan Thomas Jr. G Ethan Brown UTIL Cale Jacobsen UTIL Corey Hadnot II,,,
+741,5371365103,jonb1983 (18/20),0,166,F Jaylen Crocker-Johnson F Kanon Catchings F Brandon Garrison G Quentin Coleman G Antione West Jr. G Cale Jacobsen UTIL John Blackwell UTIL Lincoln Williams,,,
+742,5371442941,rfd641,0,165.5,F Ivan Juric F David Mirkovic F Brant Byers G Quentin Coleman G Roberts Blums G Dame Sarr UTIL Lincoln Williams UTIL Cade Tyson,,,
+743,5371253902,dbishop999 (12/20),0,165.25,F Ivan Juric F David Mirkovic F Roko Prkacin G Dedan Thomas Jr. G Lincoln Williams G Cade Tyson UTIL Damon Wilkinson UTIL KJ Lewis,,,
+744,5371274047,classclown10107 (1/2),0,165,F Jaylen Crocker-Johnson F Roko Prkacin F Bobby Durkin G Cale Jacobsen G Luke Ertel G Freddie Dilione V UTIL Patrick Ngongba II UTIL Joaquim Boumtje Boumtje,,,
+744,5371302654,moleweed (8/20),0,165,F Drew Fielder F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Adonis Ratliff UTIL John Blackwell,,,
+744,5371323739,ArdiezT (6/8),0,165,F Austin Rapp F James Scott F Boden Kapke G Stefan Vaaks G Marcus Millender G Cale Jacobsen UTIL Alijah Arenas UTIL Rodney Rice,,,
+744,5371369506,4jcrew (9/15),0,165,F Joseph Tugler F Christian Collins F Cameron Williams G Mercy Miller G Quentin Coleman G Chendall Weaver UTIL KJ Lewis UTIL Brant Byers,,,
+744,5371373204,deez516 (17/20),0,165,F Pryce Sandfort F Nolan Winter F Bobby Durkin G Alijah Arenas G Antione West Jr. G Brant Byers UTIL Chase McCarty UTIL Boden Kapke,,,
+744,5371379086,Jadrian7,0,165,F Ivan Juric F Joseph Tugler F Boden Kapke G Mercy Miller G KJ Lewis G Brant Byers UTIL Arafan Diane UTIL Corey Hadnot II,,,
+744,5371467526,classclown10107 (2/2),0,165,F Jaylen Crocker-Johnson F Roko Prkacin F Bobby Durkin G Cale Jacobsen G Luke Ertel G Freddie Dilione V UTIL Patrick Ngongba II UTIL Joaquim Boumtje Boumtje,,,
+744,5371527930,marrbuddy,0,165,F Kanon Catchings F Jacob Cofie F Dame Sarr G Isaac Asuma G Braeden Carrington G Brant Byers UTIL Boden Kapke UTIL Dasonte Bowen,,,
+752,5371423699,jsamtoy (9/20),0,164.5,F Patrick Ngongba II F Caden Pierce F Kareem Stagg G Blue Cain G Corey Hadnot II G Jack Benter UTIL Joseph Tugler UTIL Mercy Miller,,,
+752,5371546396,cthuggin0788 (1/4),0,164.5,F Patrick Ngongba II F Delrecco Gillespie F Boden Kapke G Mercy Miller G Corey Hadnot II G Cade Tyson UTIL Antione West Jr. UTIL Cale Jacobsen,,,
+754,5370941595,motorcitymiracle,0,164.25,F David Mirkovic F Boden Kapke F Caden Pierce G Mercy Miller G Quentin Coleman G Blue Cain UTIL Qayden Samuels UTIL Terry McMorris,,,
+754,5371219340,bryan_mckane (9/20),0,164.25,F Pryce Sandfort F Joseph Tugler F Brandon Garrison G Mercy Miller G Aden Holloway G Hayden Jones UTIL Boden Kapke UTIL Will Garlock,,,
+754,5371436338,nick1234321 (8/20),0,164.25,F Kanon Catchings F Austin Rapp F Dame Sarr G Mercy Miller G Quentin Coleman G Chendall Weaver UTIL John Blackwell UTIL Taj DeGourville,,,
+757,5371212777,jkoshuta (4/5),0,164,F Ivan Juric F David Mirkovic F Boden Kapke G Alijah Arenas G Andrej Stojakovic G Lincoln Williams UTIL Austin Rapp UTIL Cameron Williams,,,
+757,5371257220,chadderandom,0,164,F Patrick Ngongba II F Delrecco Gillespie F Brandon Garrison G Alijah Arenas G KJ Lewis G Cade Tyson UTIL Adonis Ratliff UTIL Caleb Foster,,,
+759,5371227578,nicoh22 (12/20),0,163.75,F Joseph Tugler F Chase McCarty F Austin Rapp G Quentin Coleman G Andrej Stojakovic G Cale Jacobsen UTIL Antione West Jr. UTIL Taj DeGourville,,,
+759,5371399913,Pokerman177,0,163.75,F Adonis Ratliff F Damon Wilkinson F Dame Sarr G Quentin Coleman G Andrej Stojakovic G Braeden Carrington UTIL Daniel Jacobsen UTIL Brandon Garrison,,,
+759,5371527756,zachj7 (13/18),0,163.75,F David Mirkovic F Boden Kapke F Cade Tyson G Mercy Miller G Quentin Coleman G John Blackwell UTIL Austin Rapp UTIL Antione West Jr.,,,
+762,5371401780,beng4800 (10/20),0,163.5,F Kanon Catchings F Delrecco Gillespie F Damon Wilkinson G Mercy Miller G Antione West Jr. G John Blackwell UTIL Daniel Jacobsen UTIL Luke Ertel,,,
+763,5370829994,tjrams123,0,163.25,F Kanon Catchings F Adonis Ratliff F Brant Byers G Mercy Miller G Qayden Samuels G Dame Sarr UTIL Stefan Vaaks UTIL Braeden Carrington,,,
+763,5371276036,freakazoid0,0,163.25,F Joaquim Boumtje Boumtje F Damon Wilkinson F Malick Kordel G Mercy Miller G Kyan Evans G Marqui Worthy Jr. UTIL Quentin Coleman UTIL Chendall Weaver,,,
+763,5371280280,Kevdav (10/20),0,163.25,F Joaquim Boumtje Boumtje F Damon Wilkinson F Malick Kordel G Mercy Miller G Quentin Coleman G Marqui Worthy Jr. UTIL Kyan Evans UTIL Chendall Weaver,,,
+763,5371316844,wrndb411 (1/2),0,163.25,F Joaquim Boumtje Boumtje F Damon Wilkinson F Malick Kordel G Kyan Evans G Marqui Worthy Jr. G Chendall Weaver UTIL Mercy Miller UTIL Quentin Coleman,,,
+767,5371087710,Rustycle (3/3),0,163,F Josh Reed F Jose Roberto Tanchyn F James Scott G Cayden Boozer G KJ Lewis G Luke Ertel UTIL Kanon Catchings UTIL Owen Foxwell,,,
+767,5371227577,nicoh22 (11/20),0,163,F Delrecco Gillespie F Drew Fielder F Chase McCarty G Quentin Coleman G Andrej Stojakovic G Corey Hadnot II UTIL Austin Rapp UTIL Alijah Arenas,,,
+767,5371462462,alcatraz (1/2),0,163,F Ivan Juric F Christian Collins F Terry McMorris G Andrej Stojakovic G Blue Cain G Brant Byers UTIL Chace Holley UTIL Jack Benter,,,
+767,5371512428,mrnorrad (3/3),0,163,F Patrick Ngongba II F Damon Wilkinson F Zavier Zens G Braeden Carrington G John Blackwell G Luke Ertel UTIL Mercy Miller UTIL Marcus Millender,,,
+771,5371378527,ntzdp82,0,162.75,F Brandon Garrison F Damon Wilkinson F Dame Sarr G Stefan Vaaks G Marcus Millender G Brant Byers UTIL Kanon Catchings UTIL Mercy Miller,,,
+772,5371386630,kingfishsjp (2/2),0,162.5,F Jaylen Crocker-Johnson F Kanon Catchings F Grayson Grove G Andrej Stojakovic G Ethan Brown G Kai Shinholster UTIL Daniel Jacobsen UTIL Nolan Groves,,,
+772,5371494446,Dr_Two_Inch (12/20),0,162.5,F Daniel Jacobsen F Brandon Garrison F Boden Kapke G Mercy Miller G Quentin Coleman G John Blackwell UTIL Delrecco Gillespie UTIL Drew Fielder,,,
+772,5371501921,bulldog0202 (8/20),0,162.5,F Delrecco Gillespie F Drew Fielder F James Scott G Mercy Miller G Quentin Coleman G John Blackwell UTIL Braeden Carrington UTIL Dame Sarr,,,
+775,5371347759,budawuda,0,162.25,F Jaylen Crocker-Johnson F Arafan Diane F Brant Byers G Mercy Miller G Stefan Vaaks G Corey Hadnot II UTIL Dasonte Bowen UTIL KJ Lewis,,,
+775,5371527752,zachj7 (9/18),0,162.25,F Joseph Tugler F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G John Blackwell UTIL Austin Rapp UTIL Luke Ertel,,,
+777,5371373197,deez516 (10/20),0,162,F Kanon Catchings F Austin Rapp F Brant Byers G Andrej Stojakovic G John Blackwell G Corey Hadnot II UTIL Quentin Coleman UTIL Antione West Jr.,,,
+777,5371510571,featherhat (3/4),0,162,F Patrick Ngongba II F Braden Frager F Raleigh Burgess G Isaac Asuma G Dedan Thomas Jr. G Caleb Foster UTIL Francois Wibaut UTIL C.J. Cox,,,
+777,5371550235,FantanaXJ,0,162,F Joaquim Boumtje Boumtje F Boden Kapke F Cameron Williams G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL Adonis Ratliff UTIL Brant Byers,,,
+780,5371306447,bigbeans321 (19/20),0,161.25,F Pryce Sandfort F Daniel Jacobsen F Joaquim Boumtje Boumtje G Mercy Miller G Antione West Jr. G Cale Jacobsen UTIL Gicarri Harris UTIL Lincoln Williams,,,
+780,5371401776,beng4800 (6/20),0,161.25,F Delrecco Gillespie F Chase McCarty F Boden Kapke G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Kanon Catchings UTIL Daniel Jacobsen,,,
+782,5371219332,bryan_mckane (1/20),0,161,F David Mirkovic F Drew Fielder F Boden Kapke G Mercy Miller G Braeden Carrington G Cale Jacobsen UTIL Patrick Ngongba II UTIL Hayden Jones,,,
+782,5371302660,moleweed (14/20),0,161,F Drew Fielder F Chase McCarty F Dame Sarr G Mercy Miller G Quentin Coleman G Corey Hadnot II UTIL Owen Foxwell UTIL John Blackwell,,,
+784,5371494454,Dr_Two_Inch (20/20),0,160.75,F Nolan Winter F Brandon Garrison F Boden Kapke G Quentin Coleman G Owen Foxwell G Ethan Brown UTIL Austin Rapp UTIL Braeden Carrington,,,
+784,5371501926,bulldog0202 (13/20),0,160.75,F Delrecco Gillespie F Brandon Garrison F Boden Kapke G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL James Scott UTIL Kareem Stagg,,,
+786,5371206330,UMgoblue01,0,160.5,F Pryce Sandfort F Damon Wilkinson F Arafan Diane G Mercy Miller G Blue Cain G Lincoln Williams UTIL Stefan Vaaks UTIL Antione West Jr.,,,
+787,5370789550,gandi14 (1/2),0,160.25,F David Mirkovic F Boden Kapke F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Adonis Ratliff UTIL Terry McMorris,,,
+787,5370790063,gandi14 (2/2),0,160.25,F David Mirkovic F Boden Kapke F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Adonis Ratliff UTIL Terry McMorris,,,
+787,5371080223,Rustycle (1/3),0,160.25,F Patrick Ngongba II F Delrecco Gillespie F Damon Wilkinson G Alijah Arenas G Antione West Jr. G Roberts Blums UTIL London Jemison UTIL Cade Tyson,,,
+787,5371302656,moleweed (10/20),0,160.25,F Drew Fielder F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G Lincoln Williams UTIL Patrick Ngongba II UTIL Luke Ertel,,,
+787,5371419922,mconnolly88 (6/20),0,160.25,F Delrecco Gillespie F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G Antione West Jr. G Cade Tyson UTIL Christian Collins UTIL Rodney Rice,,,
+792,5371306444,bigbeans321 (16/20),0,160,F Patrick Ngongba II F Jaylen Crocker-Johnson F Joseph Tugler G Ethan Brown G Chendall Weaver G Corey Hadnot II UTIL Chase McCarty UTIL Kareem Stagg,,,
+792,5371436337,nick1234321 (7/20),0,160,F Chase McCarty F Boden Kapke F Cade Tyson G Mercy Miller G Dedan Thomas Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Sebastian Wilkins,,,
+792,5371551095,RobertD24,0,160,F Pryce Sandfort F Delrecco Gillespie F Caden Pierce G Andrej Stojakovic G Trevan Leonhardt G Lincoln Williams UTIL Jacob Cofie UTIL Rodney Rice,,,
+795,5371219333,bryan_mckane (2/20),0,159.5,F Joseph Tugler F David Mirkovic F Brandon Garrison G Mercy Miller G Owen Foxwell G Cale Jacobsen UTIL Boden Kapke UTIL Hayden Jones,,,
+795,5371436346,nick1234321 (16/20),0,159.5,F Jaylen Crocker-Johnson F Chase McCarty F Boden Kapke G Mercy Miller G Taj DeGourville G Cole Cloer UTIL Patrick Ngongba II UTIL Dame Sarr,,,
+797,5371337227,zona1011 (2/2),0,159.25,F Boden Kapke F Caden Pierce F Cameron Williams G Mercy Miller G Quentin Coleman G Lincoln Williams UTIL Ivan Juric UTIL Stefan Vaaks,,,
+798,5371278101,CrosseyedandPainless,0,159,F Ivan Juric F Joaquim Boumtje Boumtje F Damon Wilkinson G Quentin Coleman G Chendall Weaver G Kai Shinholster UTIL Blue Cain UTIL Antione West Jr.,,,
+798,5371320005,duetz316,0,159,F Kanon Catchings F Adonis Ratliff F Dame Sarr G Gicarri Harris G Cade Tyson G Brant Byers UTIL Andrej Stojakovic UTIL Isaac Asuma,,,
+800,5371201799,henmarsh21 (2/2),0,158.5,F Ivan Juric F Kanon Catchings F Damon Wilkinson G Quentin Coleman G Stefan Vaaks G Roberts Blums UTIL Will Garlock UTIL Zavier Zens,,,
+800,5371256468,TheCaptMorgan (3/3),0,158.5,F Adonis Ratliff F Boden Kapke F Dame Sarr G Mercy Miller G Quentin Coleman G Lincoln Williams UTIL Owen Foxwell UTIL Braeden Carrington,,,
+800,5371284834,Jjustin329,0,158.5,F Braden Frager F Adonis Ratliff F Jose Roberto Tanchyn G Amari Allen G Dasonte Bowen G Dame Sarr UTIL Darius Ratliff UTIL Roberts Blums,,,
+800,5371383492,blomsak (9/20),0,158.5,F Ivan Juric F David Mirkovic F Boden Kapke G Andrej Stojakovic G Ethan Brown G Eian Elmer UTIL Austin Rapp UTIL Caden Pierce,,,
+804,5371247988,couchcoachwvu (2/3),0,158.25,F Roko Prkacin F Nolan Winter F Darius Ratliff G Quentin Coleman G Braeden Carrington G Brant Byers UTIL KJ Lewis UTIL Dame Sarr,,,
+804,5371266238,tejano23 (1/5),0,158.25,F Zavier Zens F Cade Tyson F Brant Byers G Alijah Arenas G Marqui Worthy Jr. G Lincoln Williams UTIL Ivan Juric UTIL Tomislav Ivisic,,,
+804,5371306431,bigbeans321 (3/20),0,158.25,F Patrick Ngongba II F Damon Wilkinson F Zavier Zens G Quentin Coleman G Andrej Stojakovic G Ethan Brown UTIL Corey Hadnot II UTIL Lincoln Williams,,,
+807,5371424934,Bellyball422 (1/20),0,158,F Drew Fielder F Austin Rapp F Boden Kapke G Mercy Miller G Quentin Coleman G Dedan Thomas Jr. UTIL Adonis Ratliff UTIL Cale Jacobsen,,,
+808,5371046296,andyh6020,0,157.75,F Nolan Winter F Darius Ratliff F Austin Rapp G Mercy Miller G Cayden Boozer G Aden Holloway UTIL KJ Lewis UTIL Antione West Jr.,,,
+808,5371306448,bigbeans321 (20/20),0,157.75,F Pryce Sandfort F Kanon Catchings F Austin Rapp G Alijah Arenas G Stefan Vaaks G Lincoln Williams UTIL Zavier Zens UTIL Brant Byers,,,
+810,5371280283,Kevdav (12/20),0,157.5,F Patrick Ngongba II F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G John Blackwell UTIL Roko Prkacin UTIL Damon Wilkinson,,,
+810,5371281510,Mason3520,0,157.5,F Pryce Sandfort F Joseph Tugler F Cameron Williams G Mercy Miller G Andrej Stojakovic G Caleb Foster UTIL Freddie Dilione V UTIL Lincoln Williams,,,
+812,5371219337,bryan_mckane (6/20),0,157.25,F Joseph Tugler F Brandon Garrison F Boden Kapke G Mercy Miller G Hayden Jones G Dame Sarr UTIL Patrick Ngongba II UTIL Will Garlock,,,
+812,5371401790,beng4800 (20/20),0,157.25,F Daniel Jacobsen F Delrecco Gillespie F Boden Kapke G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL John Blackwell UTIL Hayden Jones,,,
+812,5371501928,bulldog0202 (15/20),0,157.25,F Delrecco Gillespie F Drew Fielder F Boden Kapke G Quentin Coleman G Antione West Jr. G Hayden Jones UTIL Patrick Ngongba II UTIL Daniel Jacobsen,,,
+815,5371219348,bryan_mckane (17/20),0,157,F Kanon Catchings F Chase McCarty F Boden Kapke G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Hayden Jones UTIL Dame Sarr,,,
+816,5371425111,jcristian12,0,156.75,F Ivan Juric F David Mirkovic F Cade Tyson G Mercy Miller G KJ Lewis G Cale Jacobsen UTIL Cameron Williams UTIL Corey Hadnot II,,,
+817,5371219344,bryan_mckane (13/20),0,156.5,F Daniel Jacobsen F David Mirkovic F Boden Kapke G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Will Garlock UTIL Hayden Jones,,,
+817,5371227572,nicoh22 (6/20),0,156.5,F Pryce Sandfort F David Mirkovic F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Lincoln Williams UTIL Austin Rapp UTIL Damon Wilkinson,,,
+819,5371191934,henmarsh21 (1/2),0,156.25,F Patrick Ngongba II F Daniel Jacobsen F Dame Sarr G Alijah Arenas G Roberts Blums G Gicarri Harris UTIL Damon Wilkinson UTIL Brant Byers,,,
+819,5371302658,moleweed (12/20),0,156.25,F Chase McCarty F Boden Kapke F Dame Sarr G Mercy Miller G Corey Hadnot II G Lincoln Williams UTIL Patrick Ngongba II UTIL Quentin Coleman,,,
+819,5371373194,deez516 (7/20),0,156.25,F Chase McCarty F Austin Rapp F Boden Kapke G Alijah Arenas G Andrej Stojakovic G Antione West Jr. UTIL Quentin Coleman UTIL Gicarri Harris,,,
+822,5371327273,1Vtruechamp,0,156,F Jacob Cofie F Jaxon Richardson F Dame Sarr G Mercy Miller G Andrej Stojakovic G Lincoln Williams UTIL Ivan Juric UTIL Damon Wilkinson,,,
+822,5371424945,Bellyball422 (12/20),0,156,F Pryce Sandfort F Austin Rapp F Damon Wilkinson G Andrej Stojakovic G Cale Jacobsen G Lincoln Williams UTIL Patrick Ngongba II UTIL Taj DeGourville,,,
+822,5371424946,Bellyball422 (13/20),0,156,F Pryce Sandfort F Austin Rapp F Damon Wilkinson G Andrej Stojakovic G Cale Jacobsen G Lincoln Williams UTIL Patrick Ngongba II UTIL Taj DeGourville,,,
+825,5371302655,moleweed (9/20),0,155.75,F Adonis Ratliff F Chase McCarty F Boden Kapke G Mercy Miller G Dedan Thomas Jr. G Corey Hadnot II UTIL Quentin Coleman UTIL Marqui Worthy Jr.,,,
+826,5371261151,mrscwalker76,0,155.25,F Pryce Sandfort F Kanon Catchings F Zavier Zens G Ethan Brown G Chendall Weaver G Corey Hadnot II UTIL Patrick Ngongba II UTIL Lincoln Williams,,,
+826,5371401771,beng4800 (1/20),0,155.25,F Delrecco Gillespie F Chase McCarty F Boden Kapke G Mercy Miller G Antione West Jr. G John Blackwell UTIL Kanon Catchings UTIL Daniel Jacobsen,,,
+826,5371401789,beng4800 (19/20),0,155.25,F Patrick Ngongba II F Delrecco Gillespie F Chase McCarty G Antione West Jr. G Cale Jacobsen G Dame Sarr UTIL Daniel Jacobsen UTIL John Blackwell,,,
+829,5371185620,territa,0,155,F Darius Ratliff F Joaquim Boumtje Boumtje F Adonis Ratliff G Mercy Miller G Dedan Thomas Jr. G Brant Byers UTIL Antione West Jr. UTIL Cale Jacobsen,,,
+829,5371383502,blomsak (19/20),0,155,F Ivan Juric F David Mirkovic F Zavier Zens G Quentin Coleman G Andrej Stojakovic G Trevan Leonhardt UTIL Caden Pierce UTIL Gicarri Harris,,,
+831,5371238955,Brody2001 (3/20),0,154.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Adonis Ratliff,,,
+831,5371238960,Brody2001 (7/20),0,154.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Adonis Ratliff,,,
+831,5371244892,Brody2001 (11/20),0,154.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Adonis Ratliff,,,
+831,5371244896,Brody2001 (15/20),0,154.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Adonis Ratliff,,,
+831,5371244900,Brody2001 (19/20),0,154.25,F Delrecco Gillespie F Boden Kapke F Dame Sarr G Mercy Miller G Antione West Jr. G Taj DeGourville UTIL Patrick Ngongba II UTIL Adonis Ratliff,,,
+831,5371280279,Kevdav (9/20),0,154.25,F Jaylen Crocker-Johnson F Joaquim Boumtje Boumtje F Damon Wilkinson G Mercy Miller G Quentin Coleman G Chendall Weaver UTIL Malick Kordel UTIL Marqui Worthy Jr.,,,
+831,5371306440,bigbeans321 (12/20),0,154.25,F Daniel Jacobsen F Austin Rapp F Damon Wilkinson G Mercy Miller G Quentin Coleman G Andrej Stojakovic UTIL Chendall Weaver UTIL Corey Hadnot II,,,
+831,5371385686,kingfishsjp (1/2),0,154.25,F Jaylen Crocker-Johnson F Bobby Durkin F Drew Fielder G Quentin Coleman G Isaac Asuma G Stefan Vaaks UTIL Andrew Osasuyi UTIL Eian Elmer,,,
+839,5371342383,WaveyJones18 (8/20),0,153.75,F Chase McCarty F Boden Kapke F Dame Sarr G Mercy Miller G Rodney Rice G Taj DeGourville UTIL Kanon Catchings UTIL Cade Tyson,,,
+839,5371342395,WaveyJones18 (20/20),0,153.75,F Boden Kapke F Dame Sarr F Cade Tyson G Mercy Miller G Rodney Rice G Taj DeGourville UTIL Kanon Catchings UTIL Chase McCarty,,,
+841,5371257091,DEEeffGEE,0,153.5,F Pryce Sandfort F Roko Prkacin F Delrecco Gillespie G Blue Cain G Cayden Boozer G Stefan Vaaks UTIL Arafan Diane UTIL Lincoln Williams,,,
+841,5371306442,bigbeans321 (14/20),0,153.5,F Ivan Juric F Daniel Jacobsen F Joaquim Boumtje Boumtje G Mercy Miller G Chendall Weaver G Dame Sarr UTIL Austin Rapp UTIL Damon Wilkinson,,,
+843,5371306432,bigbeans321 (4/20),0,153.25,F Ivan Juric F Austin Rapp F Boden Kapke G Quentin Coleman G Andrej Stojakovic G Braeden Carrington UTIL Damon Wilkinson UTIL Jack Benter,,,
+843,5371373192,deez516 (5/20),0,153.25,F Pryce Sandfort F Kanon Catchings F Austin Rapp G Andrej Stojakovic G Antione West Jr. G C.J. Cox UTIL Caden Pierce UTIL Brant Byers,,,
+843,5371423701,jsamtoy (11/20),0,153.25,F Patrick Ngongba II F Drew Fielder F Boden Kapke G Mercy Miller G Caleb Foster G Jack Benter UTIL Ivan Juric UTIL Chendall Weaver,,,
+846,5371302653,moleweed (7/20),0,153,F Chase McCarty F Boden Kapke F Damon Wilkinson G Mercy Miller G Quentin Coleman G Corey Hadnot II UTIL Patrick Ngongba II UTIL Luke Ertel,,,
+846,5371501226,mrnorrad (1/3),0,153,F Austin Rapp F James Scott F Sam Orme G Rodney Rice G KJ Lewis G Luke Ertel UTIL Braden Frager UTIL Mercy Miller,,,
+848,5371041574,TSpringS3,0,152.75,F Ivan Juric F Damon Wilkinson F Caden Pierce G Alijah Arenas G Owen Foxwell G Omer Mayer UTIL Braeden Carrington UTIL Dame Sarr,,,
+848,5371120523,ElleMK,0,152.75,F Pryce Sandfort F Kanon Catchings F David Mirkovic G Cayden Boozer G Aden Holloway G Eian Elmer UTIL Adonis Ratliff UTIL Lincoln Williams,,,
+848,5371279165,sloyd1885,0,152.75,F Ivan Juric F Kanon Catchings F Damon Wilkinson G Quentin Coleman G Braeden Carrington G Roberts Blums UTIL Boden Kapke UTIL Gicarri Harris,,,
+848,5371336086,bryan34k (16/20),0,152.75,F David Mirkovic F Christian Collins F Arafan Diane G Mercy Miller G Cale Jacobsen G Brant Byers UTIL Patrick Ngongba II UTIL Damon Wilkinson,,,
+848,5371401787,beng4800 (17/20),0,152.75,F Daniel Jacobsen F Chase McCarty F Damon Wilkinson G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL John Blackwell UTIL Luke Ertel,,,
+853,5371342381,WaveyJones18 (6/20),0,152.5,F Boden Kapke F Arafan Diane F Dame Sarr G Mercy Miller G Rodney Rice G Cole Cloer UTIL Kanon Catchings UTIL David Mirkovic,,,
+853,5371401779,beng4800 (9/20),0,152.5,F Chase McCarty F Boden Kapke F Damon Wilkinson G Quentin Coleman G Antione West Jr. G John Blackwell UTIL Patrick Ngongba II UTIL Daniel Jacobsen,,,
+855,5371149828,onlyshy,0,152.25,F Adonis Ratliff F Brandon Garrison F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Stefan Vaaks UTIL Chase McCarty UTIL Ethan Brown,,,
+855,5371410192,cushicle,0,152.25,F Pryce Sandfort F Roko Prkacin F Terry McMorris G Blue Cain G Marcus Millender G Brant Byers UTIL Boden Kapke UTIL John Blackwell,,,
+857,5371407498,CMA68 (1/2),0,152,F Pryce Sandfort F Kanon Catchings F Will Garlock G Alijah Arenas G Mercy Miller G Lincoln Williams UTIL Corey Hadnot II UTIL Isaac Bruns,,,
+858,5371227570,nicoh22 (4/20),0,151.5,F Ivan Juric F David Mirkovic F Delrecco Gillespie G Quentin Coleman G Cale Jacobsen G Corey Hadnot II UTIL Boden Kapke UTIL Damon Wilkinson,,,
+858,5371416823,Jsinn23 (3/4),0,151.5,F Ivan Juric F Drew Fielder F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Gicarri Harris UTIL Brandon Garrison UTIL Roberts Blums,,,
+858,5371504400,CaneMan25,0,151.5,F Daniel Jacobsen F Roko Prkacin F Joaquim Boumtje Boumtje G Quentin Coleman G Blue Cain G Cale Jacobsen UTIL Adonis Ratliff UTIL Damon Wilkinson,,,
+861,5371465222,dhub79 (2/2),0,150.75,F Pryce Sandfort F Boden Kapke F Dame Sarr G Mercy Miller G Brant Byers G Sebastian Wilkins UTIL Braden Frager UTIL Jack Benter,,,
+861,5371494435,Dr_Two_Inch (1/20),0,150.75,F Delrecco Gillespie F Brandon Garrison F Drew Fielder G Quentin Coleman G John Blackwell G Eian Elmer UTIL Jaylen Crocker-Johnson UTIL Ethan Brown,,,
+863,5371552776,BoPolkCountyFLA,0,150.5,F Adonis Ratliff F Brandon Garrison F Brant Byers G Quentin Coleman G Kyan Evans G Antione West Jr. UTIL Marqui Worthy Jr. UTIL Aden Holloway,,,
+864,5371188219,backyardbomber (2/2),0,150.25,F Patrick Ngongba II F Brandon Garrison F Brant Byers G Cayden Boozer G Stefan Vaaks G Dame Sarr UTIL Bobby Durkin UTIL Antione West Jr.,,,
+864,5371494451,Dr_Two_Inch (17/20),0,150.25,F Delrecco Gillespie F Brandon Garrison F Boden Kapke G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Nolan Winter UTIL Austin Rapp,,,
+866,5371494440,Dr_Two_Inch (6/20),0,149.75,F Daniel Jacobsen F Delrecco Gillespie F Boden Kapke G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Drew Fielder UTIL Austin Rapp,,,
+867,5371401777,beng4800 (7/20),0,149.5,F Patrick Ngongba II F Chase McCarty F Damon Wilkinson G Antione West Jr. G Cale Jacobsen G John Blackwell UTIL Kanon Catchings UTIL Daniel Jacobsen,,,
+867,5371529400,BigDons17,0,149.5,F Ivan Juric F Adonis Ratliff F Cade Tyson G Quentin Coleman G Chendall Weaver G Lincoln Williams UTIL Ethan Brown UTIL Braeden Carrington,,,
+869,5371201604,Jlbigman,0,149.25,F Joaquim Boumtje Boumtje F Austin Rapp F Damon Wilkinson G Mercy Miller G Quentin Coleman G Lincoln Williams UTIL Jaylen Crocker-Johnson UTIL Marqui Worthy Jr.,,,
+870,5371257844,Smibz (5/5),0,149,F Ivan Juric F Patrick Ngongba II F Will Garlock G Isaac Asuma G Chendall Weaver G Corey Hadnot II UTIL Arafan Diane UTIL Braeden Carrington,,,
+871,5371501236,mrnorrad (2/3),0,148.75,F Pryce Sandfort F Joseph Tugler F Dame Sarr G Marqui Worthy Jr. G Corey Hadnot II G Jack Benter UTIL Will Garlock UTIL Rodney Rice,,,
+872,5371306429,bigbeans321 (1/20),0,148.25,F Daniel Jacobsen F Adonis Ratliff F Damon Wilkinson G Mercy Miller G Quentin Coleman G Kyan Evans UTIL Chendall Weaver UTIL Jack Benter,,,
+872,5371362281,sjclark724 (7/8),0,148.25,F Christian Collins F Damon Wilkinson F Terry McMorris G Mercy Miller G Quentin Coleman G Brant Byers UTIL Cayden Boozer UTIL Cade Tyson,,,
+874,5371524898,bapcity,0,148,F Braden Frager F Roko Prkacin F Damon Wilkinson G Cale Jacobsen G Jack Benter G Lincoln Williams UTIL Pryce Sandfort UTIL Quentin Coleman,,,
+875,5371501917,bulldog0202 (4/20),0,147.75,F Delrecco Gillespie F James Scott F Boden Kapke G Mercy Miller G Quentin Coleman G Hayden Jones UTIL Owen Foxwell UTIL John Blackwell,,,
+876,5371142962,lollis1982,0,147.25,F Ivan Juric F Pryce Sandfort F Damon Wilkinson G Quentin Coleman G Cale Jacobsen G Chendall Weaver UTIL Corey Hadnot II UTIL Lincoln Williams,,,
+877,5371346055,jeffreyride (2/2),0,147,F Jacob Cofie F Damon Wilkinson F Malick Kordel G Quentin Coleman G Andrej Stojakovic G Terry McMorris UTIL Mercy Miller UTIL C.J. Cox,,,
+878,5371257508,ozzyssteelgunners,0,146.75,F Joaquim Boumtje Boumtje F Drew Fielder F Boden Kapke G Mercy Miller G Rodney Rice G Quentin Coleman UTIL Malick Kordel UTIL C.J. Cox,,,
+879,5371293912,JohnTex7 (6/8),0,146.5,F Roko Prkacin F Adonis Ratliff F Damon Wilkinson G Mercy Miller G Aden Holloway G KJ Lewis UTIL Cayden Boozer UTIL Marcus Millender,,,
+879,5371401786,beng4800 (16/20),0,146.5,F Daniel Jacobsen F Chase McCarty F Austin Rapp G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL John Blackwell UTIL Luke Ertel,,,
+881,5371207681,joe_mac10,0,146.25,F Christian Collins F Damon Wilkinson F Brant Byers G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL John Blackwell UTIL Terry McMorris,,,
+881,5371439445,cubbybear_17,0,146.25,F Ivan Juric F Daniel Jacobsen F Damon Wilkinson G Quentin Coleman G Stefan Vaaks G Chendall Weaver UTIL Adonis Ratliff UTIL James Scott,,,
+883,5371448016,kobe824ever,0,145.75,F Patrick Ngongba II F Boden Kapke F Damon Wilkinson G Mercy Miller G Cayden Boozer G Qayden Samuels UTIL Dame Sarr UTIL Brant Byers,,,
+884,5371356994,franchiseplayers2024,0,145.5,F Patrick Ngongba II F Daniel Jacobsen F Roko Prkacin G Quentin Coleman G Marcus Millender G Nolan Groves UTIL Boden Kapke UTIL Kai Shinholster,,,
+884,5371494448,Dr_Two_Inch (14/20),0,145.5,F Nolan Winter F Drew Fielder F Austin Rapp G Mercy Miller G Quentin Coleman G Braeden Carrington UTIL Delrecco Gillespie UTIL Brandon Garrison,,,
+886,5371047035,dcanadianman77,0,145.25,F Joseph Tugler F Boden Kapke F Brant Byers G Mercy Miller G Quentin Coleman G Cayden Boozer UTIL Damon Wilkinson UTIL Lincoln Williams,,,
+887,5371424947,Bellyball422 (14/20),0,144.75,F David Mirkovic F Chase McCarty F Damon Wilkinson G Mercy Miller G Dedan Thomas Jr. G Qayden Samuels UTIL Quentin Coleman UTIL Freddie Dilione V,,,
+887,5371424948,Bellyball422 (15/20),0,144.75,F David Mirkovic F Chase McCarty F Damon Wilkinson G Mercy Miller G Dedan Thomas Jr. G Qayden Samuels UTIL Quentin Coleman UTIL Freddie Dilione V,,,
+889,5371488517,Law_Dogs (2/2),0,144.25,F Patrick Ngongba II F Joseph Tugler F Cameron Williams G Cayden Boozer G Aden Holloway G Sebastian Wilkins UTIL Ethan Brown UTIL Chendall Weaver,,,
+889,5371515999,Stormlee,0,144.25,F Roko Prkacin F Grayson Grove F Kareem Stagg G Antione West Jr. G Cale Jacobsen G Roberts Blums UTIL Ivan Juric UTIL Pryce Sandfort,,,
+891,5371463656,dhub79 (1/2),0,144,F Patrick Ngongba II F Nolan Winter F Andrew Osasuyi G Quentin Coleman G Cale Jacobsen G Sebastian Wilkins UTIL Maxime Meyer UTIL Andrej Stojakovic,,,
+891,5371522127,mmunnco,0,144,F Pryce Sandfort F Boden Kapke F Damon Wilkinson G Mercy Miller G Chendall Weaver G Brant Byers UTIL Ethan Brown UTIL Braeden Carrington,,,
+893,5371419918,mconnolly88 (2/20),0,142.75,F Patrick Ngongba II F Christian Collins F Austin Rapp G Mercy Miller G Freddie Dilione V G Cade Tyson UTIL Damon Wilkinson UTIL Owen Foxwell,,,
+894,5371423702,jsamtoy (12/20),0,142.5,F Joseph Tugler F Damon Wilkinson F Malick Kordel G Quentin Coleman G Cale Jacobsen G C.J. Cox UTIL Mercy Miller UTIL Braeden Carrington,,,
+895,5371196141,glenola,0,142.25,F Brandon Garrison F Dame Sarr F Cade Tyson G Mercy Miller G Cale Jacobsen G Brant Byers UTIL Rodney Rice UTIL Luke Ertel,,,
+896,5371306435,bigbeans321 (7/20),0,142,F Ivan Juric F Chase McCarty F Boden Kapke G Mercy Miller G Ethan Brown G Braeden Carrington UTIL C.J. Cox UTIL Corey Hadnot II,,,
+897,5371287735,richardbdrk1 (1/2),0,141.75,F Ivan Juric F Adonis Ratliff F Damon Wilkinson G Quentin Coleman G Roberts Blums G Brant Byers UTIL Aden Holloway UTIL Braeden Carrington,,,
+897,5371416239,Jsinn23 (2/4),0,141.75,F Ivan Juric F Adonis Ratliff F Damon Wilkinson G Quentin Coleman G Roberts Blums G Brant Byers UTIL Aden Holloway UTIL Braeden Carrington,,,
+899,5371356798,sjclark724 (1/8),0,141.5,F Joseph Tugler F Roko Prkacin F Joaquim Boumtje Boumtje G KJ Lewis G Gicarri Harris G Brant Byers UTIL Darius Ratliff UTIL Mercy Miller,,,
+899,5371386849,zombie14,0,141.5,F David Mirkovic F Adonis Ratliff F Zavier Zens G Mercy Miller G Quentin Coleman G Roberts Blums UTIL Kanon Catchings UTIL Damon Wilkinson,,,
+901,5371521037,asquillace (1/2),0,141.25,F Pryce Sandfort F Bobby Durkin F Boden Kapke G Mercy Miller G Freddie Dilione V G Brant Byers UTIL Joseph Tugler UTIL C.J. Cox,,,
+902,5371365089,jonb1983 (4/20),0,141,F Roko Prkacin F Sekou Konneh F Chase McCarty G Mercy Miller G Quentin Coleman G Antione West Jr. UTIL Sam Orme UTIL John Blackwell,,,
+903,5371535302,innercityyouth (1/3),0,139.25,F Jaylen Crocker-Johnson F Drew Fielder F Austin Rapp G Alijah Arenas G Rodney Rice G Dame Sarr UTIL C.J. Cox UTIL Freddie Dilione V,,,
+903,5371545261,innercityyouth (2/3),0,139.25,F Jaylen Crocker-Johnson F Drew Fielder F Austin Rapp G Alijah Arenas G Rodney Rice G Dame Sarr UTIL C.J. Cox UTIL Freddie Dilione V,,,
+903,5371545263,innercityyouth (3/3),0,139.25,F Jaylen Crocker-Johnson F Drew Fielder F Austin Rapp G Alijah Arenas G Rodney Rice G Dame Sarr UTIL C.J. Cox UTIL Freddie Dilione V,,,
+906,5371306441,bigbeans321 (13/20),0,138.5,F Kanon Catchings F Adonis Ratliff F Damon Wilkinson G Mercy Miller G Quentin Coleman G Ethan Brown UTIL Corey Hadnot II UTIL Jack Benter,,,
+907,5371159950,mehoner24 (2/2),0,137.5,F Brandon Garrison F Damon Wilkinson F Cade Tyson G Alijah Arenas G Mercy Miller G Gicarri Harris UTIL Josh Reed UTIL Darius Ratliff,,,
+908,5371331754,chiefs1969,0,136.25,F Joaquim Boumtje Boumtje F Adonis Ratliff F Brandon Garrison G Rodney Rice G Dame Sarr G Brant Byers UTIL Daniel Jacobsen UTIL Ethan Brown,,,
+909,5371306439,bigbeans321 (11/20),0,135.25,F Patrick Ngongba II F Roko Prkacin F Adonis Ratliff G Isaac Asuma G Dedan Thomas Jr. G Gicarri Harris UTIL Kareem Stagg UTIL Chendall Weaver,,,
+910,5371553359,twaunpolofresh77 (2/2),0,135,F Roko Prkacin F Adonis Ratliff F Brant Byers G Rodney Rice G Andrej Stojakovic G Cale Jacobsen UTIL Joaquim Boumtje Boumtje UTIL C.J. Cox,,,
+911,5371373688,mejiachr,0,134.5,F Tomislav Ivisic F Darius Ratliff F Chase McCarty G Owen Foxwell G Aden Holloway G Cale Jacobsen UTIL Ivan Juric UTIL Cameron Williams,,,
+912,5371322287,ArdiezT (5/8),0,134.25,F Brandon Garrison F Drew Fielder F Chase McCarty G Alijah Arenas G Dame Sarr G Brant Byers UTIL Daniel Jacobsen UTIL Rodney Rice,,,
+912,5371332219,plewis247,0,134.25,F Ivan Juric F Brandon Garrison F Damon Wilkinson G Quentin Coleman G Andrej Stojakovic G Lincoln Williams UTIL Bobby Durkin UTIL Adonis Ratliff,,,
+914,5371087179,Rustycle (2/3),0,133.75,F Ivan Juric F Boden Kapke F Malick Kordel G Isaac Asuma G C.J. Cox G Sebastian Wilkins UTIL Tomislav Ivisic UTIL Blue Cain,,,
+915,5371203939,KirschCardiff,0,133,F Pryce Sandfort F Adonis Ratliff F Brandon Garrison G Mercy Miller G Dame Sarr G Brant Byers UTIL Bobby Durkin UTIL John Blackwell,,,
+915,5371325757,Mack157 (1/2),0,133,F Darius Ratliff F Brandon Garrison F Chase McCarty G Ethan Brown G Stefan Vaaks G Roberts Blums UTIL Daniel Jacobsen UTIL Rodney Rice,,,
+915,5371419935,mconnolly88 (19/20),0,133,F Patrick Ngongba II F Delrecco Gillespie F Damon Wilkinson G Mercy Miller G Cale Jacobsen G Freddie Dilione V UTIL Antione West Jr. UTIL John Blackwell,,,
+915,5371428330,Moe66Moe,0,133,F Chase McCarty F Austin Rapp F Jevon Hill G Chace Holley G C.J. Cox G Terry McMorris UTIL Nolan Winter UTIL Davion Hill,,,
+915,5371478664,ajgtexas14,0,133,F Kanon Catchings F Darius Ratliff F Adonis Ratliff G Alijah Arenas G Andrej Stojakovic G Jalen Cox UTIL Damon Wilkinson UTIL Brant Byers,,,
+920,5371306437,bigbeans321 (9/20),0,132.75,F Patrick Ngongba II F Jaylen Crocker-Johnson F Adonis Ratliff G Quentin Coleman G Marqui Worthy Jr. G Lincoln Williams UTIL Chase McCarty UTIL Kareem Stagg,,,
+921,5370993622,ICE4577,0,132.5,F Sekou Konneh F Jacob Cofie F Damon Wilkinson G Rodney Rice G Quentin Coleman G Dusty Stromer UTIL Brandon Garrison UTIL Roberts Blums,,,
+922,5371227583,nicoh22 (17/20),0,132.25,F Pryce Sandfort F Delrecco Gillespie F Chase McCarty G Quentin Coleman G Cale Jacobsen G Corey Hadnot II UTIL David Mirkovic UTIL Austin Rapp,,,
+923,5371192829,ArdiezT (2/8),0,132,F Brandon Garrison F Drew Fielder F Chase McCarty G Alijah Arenas G John Blackwell G Brant Byers UTIL Daniel Jacobsen UTIL Rodney Rice,,,
+924,5371407461,Trashgirl88,0,131.75,F Pryce Sandfort F Zavier Zens F Brant Byers G Quentin Coleman G C.J. Cox G Jack Benter UTIL Isaac Asuma UTIL Antione West Jr.,,,
+925,5371255541,Tincup1967,0,131.25,F Joseph Tugler F Adonis Ratliff F Chase McCarty G Ethan Brown G Stefan Vaaks G Brant Byers UTIL Roko Prkacin UTIL Cayden Boozer,,,
+926,5371306438,bigbeans321 (10/20),0,130.5,F Patrick Ngongba II F Daniel Jacobsen F Zavier Zens G Rodney Rice G Andrej Stojakovic G Gicarri Harris UTIL Chendall Weaver UTIL Jack Benter,,,
+927,5371423695,jsamtoy (5/20),0,129.75,F Joseph Tugler F Damon Wilkinson F Kareem Stagg G Rodney Rice G Jack Benter G Sebastian Wilkins UTIL Mercy Miller UTIL Dedan Thomas Jr.,,,
+927,5371498390,infinite42,0,129.75,F Roko Prkacin F Adonis Ratliff F Boden Kapke G Cayden Boozer G Cale Jacobsen G Brant Byers UTIL Quentin Coleman UTIL Blue Cain,,,
+929,5371247271,Cine8bit (1/2),0,128.5,F Ivan Juric F Brandon Garrison F Damon Wilkinson G Quentin Coleman G Stefan Vaaks G Braeden Carrington UTIL Adonis Ratliff UTIL Gicarri Harris,,,
+929,5371386627,ontarget,0,128.5,F Darius Ratliff F Zavier Zens F Brady Dunlap G Dasonte Bowen G Braeden Carrington G Cole Cloer UTIL John Blackwell UTIL Cade Tyson,,,
+931,5371313642,dblock10,0,128.25,F Patrick Ngongba II F Adonis Ratliff F Brant Byers G Mercy Miller G Andrej Stojakovic G C.J. Cox UTIL Zavier Zens UTIL Cole Cloer,,,
+932,5371360707,Jimmyjet1,0,127.5,F Bobby Durkin F Damon Wilkinson F Brant Byers G Davion Hill G Antione West Jr. G Chendall Weaver UTIL Ivan Juric UTIL Owen Foxwell,,,
+933,5371428208,chicos33,0,126.25,F Bobby Durkin F Adonis Ratliff F Brandon Garrison G Dedan Thomas Jr. G Chace Holley G Brant Byers UTIL Ivan Juric UTIL Cayden Boozer,,,
+934,5371423111,Jsinn23 (4/4),0,125.5,F Ivan Juric F Pryce Sandfort F Braden East G Quentin Coleman G Andrej Stojakovic G Connor Essegian UTIL Victory Onuetu UTIL Lincoln Williams,,,
+934,5371495039,tejano23 (4/5),0,125.5,F Grayson Grove F Braden East F Sebastian Wilkins G Alijah Arenas G Mercy Miller G Cale Jacobsen UTIL Owen Foxwell UTIL Cayden Boozer,,,
+936,5370855473,dagpcservice,0,125.25,F Ivan Juric F Joseph Tugler F Drew Fielder G Mercy Miller G Blue Cain G Jacob Webber UTIL Collins Onyejiaka UTIL C.J. Cox,,,
+936,5371373200,deez516 (13/20),0,125.25,F Ivan Juric F Pryce Sandfort F Chase McCarty G Antione West Jr. G John Blackwell G Brant Byers UTIL Austin Rapp UTIL Boden Kapke,,,
+938,5371356800,sjclark724 (3/8),0,124.75,F Adonis Ratliff F Damon Wilkinson F Brant Byers G Quentin Coleman G Cale Jacobsen G Chendall Weaver UTIL Ivan Juric UTIL Daniel Jacobsen,,,
+939,5370688722,els5077,0,122.75,F Ivan Juric F Pryce Sandfort F Damon Wilkinson G Qayden Samuels G Brant Byers G Terry McMorris UTIL Blue Cain UTIL Cole Cloer,,,
+940,5371278777,TANKCOLEMAN (1/2),0,121.75,F Darius Ratliff F Brandon Garrison F Damon Wilkinson G Mercy Miller G Andrej Stojakovic G Brant Byers UTIL Roko Prkacin UTIL Braeden Carrington,,,
+941,5371367029,NarlyFarley (1/2),0,120.75,F Jaylen Crocker-Johnson F Roko Prkacin F Adonis Ratliff G Quentin Coleman G John Blackwell G Brant Byers UTIL Austin Rapp UTIL Braeden Carrington,,,
+942,5371271580,dfriel6654,0,118.5,F Pryce Sandfort F Grayson Grove F Brant Byers G Mercy Miller G Marcus Millender G Gicarri Harris UTIL Damon Wilkinson UTIL Cayden Boozer,,,
+943,5371306436,bigbeans321 (8/20),0,118.25,F Ivan Juric F Roko Prkacin F Adonis Ratliff G Isaac Asuma G Dedan Thomas Jr. G Gicarri Harris UTIL Damon Wilkinson UTIL Jack Benter,,,
+944,5371545382,wecrater,0,115.5,F Patrick Ngongba II F Brandon Garrison F James Scott G Rodney Rice G Cayden Boozer G Dame Sarr UTIL Cameron Williams UTIL Braeden Carrington,,,
+945,5371253345,DPEART6475 (2/3),0,115,F Austin Rapp F James Scott F Damon Wilkinson G Mercy Miller G Qayden Samuels G Lincoln Williams UTIL Ivan Juric UTIL Patrick Ngongba II,,,
+946,5371507974,featherhat (1/4),0,113.75,F Patrick Ngongba II F Pryce Sandfort F Adonis Ratliff G Cayden Boozer G Cale Jacobsen G Kordel Jefferson UTIL Daniel Jacobsen UTIL Braden East,,,
+947,5371276685,tejano23 (2/5),0,112.75,F Adonis Ratliff F Victory Onuetu F Braden East G Alijah Arenas G Rodney Rice G Eian Elmer UTIL Joseph Tugler UTIL Kanon Catchings,,,
+948,5371306443,bigbeans321 (15/20),0,97.75,F Ivan Juric F Adonis Ratliff F Damon Wilkinson G Mercy Miller G Quentin Coleman G Gicarri Harris UTIL Austin Rapp UTIL Chendall Weaver,,,
+949,5371251069,Weasel16,0,0,,,,
+949,5371251994,GURU2U,0,0,,,,
+949,5371266253,Beastly26,0,0,,,,
