@@ -120,6 +120,20 @@
     .name { font-size: 13px; }
     .fp { font-size: 14px; }
   }
+/* The Games bar (2026-12-09): DraftKings college slates only, as on the DK page's live sheet */
+#gamesBar { margin: 8px 0; border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; font-family: var(--mono); font-size: 11.5px; }
+#gamesBar > summary { cursor: pointer; color: var(--ink); font-weight: 600; padding: 2px 0; }
+#gamesBar > summary .mut { font-weight: 400; color: var(--muted); }
+#gamesBar .gb-g { border-top: 1px solid var(--line); padding: 4px 0; }
+#gamesBar .gb-gl { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+#gamesBar .gb-gl .in { color: var(--live); }
+#gamesBar .gb-t { display: grid; grid-template-columns: minmax(0, 1fr) 62px 34px 40px 62px 36px; gap: 4px; align-items: baseline; }
+#gamesBar .gb-t > span { text-align: right; white-space: nowrap; }
+#gamesBar .gb-t > span:first-child { text-align: left; overflow: hidden; text-overflow: ellipsis; }
+#gamesBar .gb-h { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+#gamesBar .gb-up { color: var(--live); } #gamesBar .gb-dn { color: var(--bad); }
+#gamesBar .hot { color: #f0a64a; } #gamesBar .cold { color: #7fb2e5; }
+#gamesBar .gb-f { border-top: 1px solid var(--line); padding-top: 4px; color: var(--muted); }
 .uncal { display: inline-block; margin: 6px 2px 0; padding: 1px 8px; border: 1px solid #e0a43a; border-radius: 999px; color: #e0a43a; font-weight: 600; font-size: 12px; }
 </style>
 </head>
@@ -177,6 +191,7 @@
     </div>
     <div class="status"><button type="button" id="fold" class="fold" aria-expanded="true" title="Hide or show the controls and the colour key">Hide</button><span id="status">Loading&hellip;</span><span id="legend" class="legend"></span></div>
   </div>
+  <details id="gamesBar" hidden><summary>Games <span class="mut" id="gamesSum"></span></summary><div id="gamesBody"></div></details>
   <div class="list" id="list"></div>
 </div>
 <script>
@@ -820,25 +835,25 @@ function dkExpo(sl) {
   if (sy && sy.lineups && sy.lineups.length && (!my || (sy.at || 0) > (my.at || 0))) my = sy;      // the synced copy when newer
   if (my && my.lineups && my.lineups.length) {
     var cm = {}; my.lineups.forEach(function (ids) { ids.forEach(function (id) { cm[id] = (cm[id] || 0) + 1; }); });
-    return { n: my.lineups.length, counts: cm, src: "your entries as entered, late swaps included" };
+    return { n: my.lineups.length, counts: cm, src: "your entries as entered, late swaps included", L: my.lineups };
   }
   // since 2026-11-20 the DK page keeps its bank in IndexedDB and writes your entered lineups' player ids here
   var lu = load("dkcbb-pflu:" + sl.dg, null);
   if (lu && Object.keys(lu).length) {
-    var c0 = {}, n0 = 0;
-    Object.keys(lu).forEach(function (cid) { (lu[cid] || []).forEach(function (ids) { n0++; ids.forEach(function (id) { c0[id] = (c0[id] || 0) + 1; }); }); });
-    if (n0) return { n: n0, counts: c0, src: src };
+    var c0 = {}, n0 = 0, L0 = [];
+    Object.keys(lu).forEach(function (cid) { (lu[cid] || []).forEach(function (ids) { n0++; L0.push(ids); ids.forEach(function (id) { c0[id] = (c0[id] || 0) + 1; }); }); });
+    if (n0) return { n: n0, counts: c0, src: src, L: L0 };
   }
   if (!(bank && pf && Object.keys(pf).length)) {
     var f = state.dkBuilds[sl.dg];
     if (!f || !f.portfolios || !Object.keys(f.portfolios).length) return null;
     pf = f.portfolios; src = "the saved build"; lineups = function (k) { return f.pool[k]; };
   }
-  var counts = {}, n = 0;
+  var counts = {}, n = 0, L1 = [];
   Object.keys(pf).forEach(function (cid) {
-    pf[cid].forEach(function (k) { var ids = lineups(k); if (!ids) return; n++; ids.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
+    pf[cid].forEach(function (k) { var ids = lineups(k); if (!ids) return; n++; L1.push(ids); ids.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
   });
-  return n ? { n: n, counts: counts, src: src } : null;
+  return n ? { n: n, counts: counts, src: src, L: L1 } : null;
 }
 /** The field's real ownership on a DraftKings slate (2026-11-23, the owner): a contest's standings as loaded on this
     device's DK page for late swap (IndexedDB dkswap), its %Drafted by player name; the contest whose name has "Pull Up
@@ -1375,9 +1390,94 @@ function renderLineups(fld, rowsByApp) {
   r.mine.forEach(function (m) { row(m, null); });
 }
 
+/* ---- The Games bar (2026-12-09, the owner via the hub): the DK page's live-sheet Games summary (dk.html, 7e464c9) on this
+   page's DraftKings college slate. Display only: nothing else moves, and it shows on no other slate. Closed by default; open
+   or closed is kept in this browser (brr:live:gamesOpen). One block per game: tipped games first by their DraftKings points
+   so far (highest first), then the rest by tip time. Per team: Me (the share of your lineups with 1+ of its players, and
+   your average players a lineup from it; your lineups as the Exp column reads them, dkExpo), Field (its players' ownership
+   summed /100: the field's average players a lineup from it; the real %Drafted from a contest's standings loaded for late
+   swap, as the Field column, since this page has no projected ownership; "–" without one), Me − Field (green or red past
+   ±0.05), its DraftKings points so far against its projection (every player of the team, Outs at 0), and Pace = points /
+   (projection x share of the game played: regulation 40 minutes, OT and Final 1), hot over GAMES_HOT, cold under
+   GAMES_COLD. Live points and clocks are this page's own ESPN pull: no fetch of its own; it redraws with every refresh. */
+var GAMES_HOT = 1.1, GAMES_COLD = 0.9;
+/** The numbers, pure. o.rows: {id, game, tip, team, proj, own (% or null), fp (points so far or null), g (ESPN game or
+    null)}; o.L: your lineups (ids); o.now. */
+function gamesSummary(o) {
+  var gm = {}, by = {}, L = o.L || [], hasOwn = o.rows.some(function (r) { return r.own != null; });
+  o.rows.forEach(function (r) {
+    by[r.id] = r; if (!r.game) return;
+    var g = gm[r.game] = gm[r.game] || { tip: null, g: null, teams: {} };
+    if (r.tip && (!g.tip || r.tip < g.tip)) g.tip = r.tip;
+    if (r.g && !g.g) g.g = r.g;
+    (g.teams[r.team] = g.teams[r.team] || []).push(r);
+  });
+  var games = Object.keys(gm).map(function (k) {
+    var G = gm[k], eg = G.g, tipped = eg ? eg.state !== "pre" : !!(G.tip && Date.parse(G.tip) < o.now);
+    var share = !tipped ? 0 : eg ? played(eg) : null;
+    var order = String(k).split("@").filter(function (t) { return G.teams[t]; });
+    Object.keys(G.teams).forEach(function (t) { if (order.indexOf(t) < 0) order.push(t); });
+    var teams = order.map(function (t) {
+      var P = G.teams[t], ids = {}; P.forEach(function (r) { ids[r.id] = 1; });
+      var hit = 0, cnt = 0; L.forEach(function (l) { var c = l.filter(function (id) { return ids[id]; }).length; cnt += c; if (c) hit++; });
+      var meAvg = L.length ? cnt / L.length : null, field = hasOwn ? P.reduce(function (a, r) { return a + (r.own || 0) / 100; }, 0) : null;
+      var pj = P.reduce(function (a, r) { return a + (r.proj || 0); }, 0);
+      var act = tipped && eg ? P.reduce(function (a, r) { return a + (r.fp || 0); }, 0) : null;
+      return { team: t, me: L.length ? hit / L.length : null, meAvg: meAvg, field: field, diff: meAvg != null && field != null ? meAvg - field : null,
+               proj: pj, act: act, pace: act != null && share > 0 && pj > 0 ? act / (pj * share) : null };
+    });
+    return { game: k, tip: G.tip, tipped: tipped, status: !tipped ? null : eg ? eg.label : "Tipped", live: !!(eg && eg.state === "in"),
+             act: tipped && eg ? teams.reduce(function (a, x) { return a + x.act; }, 0) : null, proj: teams.reduce(function (a, x) { return a + x.proj; }, 0), teams: teams };
+  });
+  games.sort(function (a, b) {
+    if (a.tipped !== b.tipped) return a.tipped ? -1 : 1;
+    if (a.tipped) return (b.act == null ? -1 : b.act) - (a.act == null ? -1 : a.act) || String(a.tip).localeCompare(String(b.tip)) || a.game.localeCompare(b.game);
+    return String(a.tip || "~").localeCompare(String(b.tip || "~")) || a.game.localeCompare(b.game);
+  });
+  var open = {}; games.forEach(function (g) { if (!g.tipped) open[g.game] = 1; });
+  var N = 0, tot = 0, inG = {};
+  L.forEach(function (l) { l.forEach(function (id) { tot++; var r = by[id]; if (r && open[r.game]) { N++; inG[r.game] = 1; } }); });
+  var next = games.filter(function (g) { return !g.tipped && g.tip; }).map(function (g) { return g.tip; }).sort()[0] || null;
+  return { games: games, foot: { N: N, tot: tot, pct: tot ? N / tot : 0, M: Object.keys(inG).length, next: next }, lineups: L.length };
+}
+function renderGamesBar(sl, rows, dx) {
+  var bar = $("gamesBar"), act = dkActual(sl);
+  var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var R = rows.map(function (r) {
+    var c = state.dkRows[r.p.player_id] || {}, own = act ? act.own[DKSwap.norm(r.p.first_name + " " + r.p.last_name)] : null;
+    return { id: r.p.player_id, game: c.game, tip: c.game_start, team: c.team || r.p.team, proj: c.status === "Out" ? 0 : c.fp_dk || 0,
+             own: act ? own || 0 : null, fp: r.fp, g: r.g };
+  });
+  var S = gamesSummary({ rows: R, L: dx && dx.L, now: Date.now() });
+  bar.hidden = !S.games.length;
+  if (bar.hidden) return;
+  var hm = function (iso) { return pt(new Date(iso), { hour: "numeric", minute: "2-digit" }); };
+  var f2 = function (v) { return v == null ? "–" : v.toFixed(2); }, n0 = function (v) { return v == null ? "–" : String(Math.round(v)); };
+  var sg = function (v) { return v == null ? "" : v >= 0.05 ? "gb-up" : v <= -0.05 ? "gb-dn" : ""; };
+  var nLive = S.games.filter(function (g) { return g.tipped && g.status !== "Final"; }).length, nFin = S.games.filter(function (g) { return g.status === "Final"; }).length;
+  $("gamesSum").textContent = "· " + S.games.length + " games" + (nLive ? ", " + nLive + " live" : "") + (nFin ? ", " + nFin + " final" : "") +
+    ", " + S.games.filter(function (g) { return !g.tipped; }).length + " to tip";
+  var hd = '<div class="gb-t gb-h"><span>Team</span><span title="Me: the share of your lineups with 1+ of its players, and your average players a lineup from it">Me</span>' +
+    '<span title="Field: its players\' ownership summed /100, the field\'s average players a lineup from it (the real %Drafted from a contest\'s standings loaded for late swap)">Fld</span>' +
+    '<span title="Me − Field, players a lineup">±</span><span title="DraftKings points so far / projected (every player of the team)">Pts</span><span title="Points / (projected × share of the game played)">Pace</span></div>';
+  var body = S.games.map(function (g) {
+    return '<div class="gb-g" data-game="' + esc(g.game) + '"><div class="gb-gl"><span' + (g.live ? ' class="in"' : "") + ">" + esc(g.tipped ? g.status : hm(g.tip) + " PT") + "</span><span>" +
+      n0(g.act) + " / " + n0(g.proj) + " pts</span></div>" +
+      g.teams.map(function (x) {
+        return '<div class="gb-t"><span>' + esc(x.team) + "</span><span>" + (x.me == null ? "–" : Math.round(100 * x.me) + "% " + f2(x.meAvg)) + "</span><span>" + f2(x.field) +
+          '</span><span class="' + sg(x.diff) + '">' + (x.diff == null ? "–" : (x.diff >= 0 ? "+" : "−") + Math.abs(x.diff).toFixed(2)) + "</span><span>" + n0(x.act) + "/" + n0(x.proj) +
+          '</span><span class="' + (x.pace == null ? "" : x.pace > GAMES_HOT ? "hot" : x.pace < GAMES_COLD ? "cold" : "") + '">' + (x.pace == null ? "–" : x.pace.toFixed(2)) + "</span></div>";
+      }).join("") + "</div>";
+  }).join("");
+  var F = S.foot;
+  $("gamesBody").innerHTML = hd + body + '<div class="gb-f" id="gamesFoot">' + (!S.lineups ? "No lineups found for Me: pick them on the DK page, or Save build there." :
+    "Still to tip: " + F.N + " of your player slots (" + Math.round(100 * F.pct) + "%) across " + F.M + " game" + (F.M === 1 ? "" : "s") + (F.next ? " · next tip " + hm(F.next) + " PT" : "")) +
+    "<br>Me: " + S.lineups + " lineups (" + esc(dx ? dx.src : "none") + ") · Field: " + (act ? esc(act.title) + " %Drafted" : "no contest standings loaded for late swap") + "</div>";
+}
 function render() {
   var sl = state.slate, host = $("list");
   host.innerHTML = "";
+  $("gamesBar").hidden = true;
   if (!sl) { host.innerHTML = '<div class="empty">No NBA or college slate tonight in the mirror.</div>'; setStatus(""); return; }
   /* Exposure: a CSV uploaded on this device, or the app's numbers posted to
      analysis/nba/expo.json for this slate, whichever is newer; with neither, your lineups in the biggest
@@ -1457,6 +1557,7 @@ function render() {
     return { p: p, b: b, g: g, fp: fp, f: share ? share(p) : 0, proj: pj,
              val: sl.dk && fp != null && p.salary ? fp / (p.salary / 1000) : sl.dkbr && fp != null && pj > 0 ? fp / pj : null };
   });
+  if (sl.dk && sportOf(sl) === "cbb") renderGamesBar(sl, rows, dx);
   // the field's picks: only players it drafted, before grading, so each round is judged against who was taken
   var fld = state.field[sl.slate_id] || null, rowsByApp = {};
   rows.forEach(function (r) { if (r.p.appearance_id) rowsByApp[r.p.appearance_id] = r; });
@@ -1663,6 +1764,8 @@ $("vPlayers").addEventListener("click", function () { state.view = "players"; sa
 $("vLineups").addEventListener("click", function () { state.view = "lineups"; save("brr:live:view", state.view); render(); });
 $("drafted").addEventListener("click", function () { state.draftedOnly = !state.draftedOnly; save("brr:live:drafted", state.draftedOnly); render(); });
 $("refresh").addEventListener("click", pull);
+$("gamesBar").open = !!load("brr:live:gamesOpen", false);      // the Games bar: closed unless this browser left it open
+$("gamesBar").addEventListener("toggle", function () { save("brr:live:gamesOpen", $("gamesBar").open); });
 $("fold").addEventListener("click", function () { setFolded(!document.documentElement.classList.contains("folded")); });
 setFolded(!!load("brr:live:folded", false));
 $("upload").addEventListener("click", function () { $("file").click(); });
