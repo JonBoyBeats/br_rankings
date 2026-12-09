@@ -60,12 +60,17 @@
 .brr-item .x > div { margin-top: 3px; }
 .brr-eras { margin-top: 12px; }
 .brr-prior { color: var(--muted); }
-/* plain-English cards (2026-12-09): What / Status / Do in the summary, the shorthand behind the tap */
-.brr-item .brr-what { margin-top: 5px; }
+/* plain-English cards (2026-12-09): What / Status / Do in the summary, the shorthand behind the tap. Amber (--decide) marks a
+   decision waiting on the owner (border, tag, Do line); red is kept for a measure getting worse and for bad nights' marks. */
+.brr { --decide: var(--warn); }
+.brr-arm.decide { border-color: var(--decide); }
+.brr-chip.decide { border-color: var(--decide); color: var(--decide); background: rgba(224, 164, 58, .14); }
+.brr-bar a.decide { border-color: var(--decide); color: #fff; }
+.brr-item .brr-what, .brr-arm .brr-what { margin-top: 5px; }
 .brr-status { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 4px; }
-.brr-status.due { color: var(--neg); } .brr-status.worse { color: var(--warn); }
+.brr-status.worse { color: var(--neg); }
 .brr-do { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
-.brr-do.due { color: var(--neg); font-weight: 600; }
+.brr-do.decide { color: var(--decide); font-weight: 600; }
 .brr-status b, .brr-do b, .brr-what b { color: var(--muted); font-weight: 600; }
 .brr-more { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
-.brr-item[open] .brr-more { display: none; }
+.brr-arm[open] .brr-more { display: none; }

@@ -599,6 +599,7 @@ def build(slates=None, arms=None, today=None):
     doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals, slates=slates, sel=sel)
     reviews_dated(doc, today)
     dk_cards.add_plain(doc["cards"], today)          # the plain-English lines, after the dated reviews (display only)
+    dk_cards.add_arm_plain(doc)                      # and on the Decisions due / Tracker rows
     return doc
 
 

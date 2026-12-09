@@ -35,7 +35,12 @@ async function render(b, page, js) {
       return [sec.id, k.textContent];
     })),
     eraFolded: !!document.querySelector("#results details.brr-eras") || !document.querySelector("#results .brr-eras"),
-    marks: [...document.querySelectorAll("#results .brr-item")].map(d => ({ id: d.id, cls: [...d.querySelectorAll(".brr-strip .m")].map(m => m.className) })) }));
+    marks: [...document.querySelectorAll("#results .brr-item")].map(d => ({ id: d.id, cls: [...d.querySelectorAll(".brr-strip .m")].map(m => m.className) })),
+    tones: [...document.querySelectorAll("#results details.brr-arm")].filter(d => d.querySelector(":scope > summary .brr-status")).map(d => {
+      const st = d.querySelector(":scope > summary .brr-status"), dd = d.querySelector(":scope > summary .brr-do"), cs = getComputedStyle(d);
+      return { id: d.id || d.querySelector(".t").textContent, cls: d.className, tone: /decide/.test(d.className) ? "due" : st.classList.contains("worse") ? "worse" : "",
+        border: cs.borderTopColor, tag: !!d.querySelector(":scope > summary .brr-chip.decide"), statusColor: getComputedStyle(st).color, doColor: dd && getComputedStyle(dd).color };
+    }) }));
   out.errors = errors;
   await pg.close();
   return out;
@@ -68,22 +73,30 @@ async function render(b, page, js) {
   const tt = doc.cards.sections.flatMap(s => s.scoreboards || []).filter(x => x.id === "proj-team-totals");
   check("CBB: Team totals vs Vegas stored (hidden) but not drawn", tt.length === 1 && tt[0].hidden === true && (tt[0].marks || []).length > 0
     && !/id="card-proj-team-totals"/.test(c.html) && !/Team totals vs Vegas/.test(c.html), tt.length);
-  // plain English (2026-12-09, the owner via the hub): the converted sections show no code before a tap; each plain card shows
-  // What / Status / Do; the period key is folded; a mark's colour class follows the night's good / bad reading in the data
-  const PLAIN = (process.env.PLAIN_SECTIONS || "projections").split(",");
+  // plain English (2026-12-09, the owner via the hub): every card section, Decisions due and the Tracker show no code before a
+  // tap; each card and row shows What / Status / Do; the period key is folded; a mark's colour class follows the night's good /
+  // bad reading in the data; a decision due is amber (border, tag, Do line), never red unless its measure is getting worse
   const CODES = /\bF\d|\bT\d|MAE|\bEra\b|±/;
-  const secs = doc.cards.sections.filter(s => PLAIN.includes("all") || PLAIN.includes(s.id));
-  secs.forEach(s => {
-    const v = c.visible["brr-" + s.id] || "";
-    check("plain: " + s.id + " shows no code before a tap", v.length > 50 && !CODES.test(v), (v.match(new RegExp(".{0,60}(" + CODES.source + ").{0,60}")) || [])[0]);
-    const vis = (s.tests || []).concat(s.scoreboards || []).filter(x => !x.hidden);
-    check("plain: " + s.id + " cards each show What / Status / Do", vis.every(x => x.what && v.includes("What: " + x.what) && v.includes("Status: " + x.status) && v.includes("Do: " + x.do)), vis.map(x => x.id));
-  });
+  const rowsOf = s => (s.tests || []).concat(s.scoreboards || []).filter(x => !x.hidden);
+  doc.cards.sections.map(s => [s.id, rowsOf(s), x => x.status])
+    .concat([["decisions", doc.decisions, x => x.plain_status], ["tracker", doc.tracker.arms.filter(a => a.status !== "CLOSED"), x => x.plain_status]])
+    .forEach(([id, vis, st]) => {
+      const v = c.visible["brr-" + id] || "";
+      check("plain: " + id + " shows no code before a tap", v.length > 50 && !CODES.test(v), (v.match(new RegExp(".{0,60}(" + CODES.source + ").{0,60}")) || [])[0]);
+      check("plain: " + id + " cards / rows each show What / Status / Do", vis.length && vis.every(x => x.what && v.includes("What: " + x.what) && v.includes("Status: " + st(x)) && v.includes("Do: " + x.do)),
+        vis.filter(x => !(x.what && v.includes("Do: " + x.do))).map(x => x.id));
+    });
   check("plain: the period key (eras) is behind a tap", c.eraFolded);
   const byId = Object.fromEntries(doc.cards.sections.flatMap(s => (s.tests || []).concat(s.scoreboards || [])).map(x => ["card-" + x.id, x]));
   const want = { "+": "m up", "-": "m dn", "0": "m eq" };
   const off = c.marks.filter(r => byId[r.id] && r.cls.join() !== (byId[r.id].marks || []).map(m => want[m.m]).join());
   check("marks: every strip mark's colour class (up green, dn red) matches its night's good / bad reading", c.marks.length > 10 && !off.length, off.map(r => r.id));
+  const dueCards = c.tones.filter(t => t.tone === "due"), red = "rgb(230, 103, 103)", amber = "rgb(224, 164, 58)";
+  check("plain: decision-due cards and rows are amber (border, 'Decision due' tag, Do line), not red", dueCards.length >= 2 &&
+    dueCards.every(t => t.border === amber && t.tag && t.doColor === amber && t.statusColor !== red && !/\bdue\b/.test(t.cls)), dueCards);
+  const dataDue = doc.cards.sections.flatMap(rowsOf).concat(doc.decisions, doc.tracker.arms).filter(x => x.tone === "due").length;
+  check("plain: every item the data calls due is drawn amber (none missed, none extra)", dueCards.length === dataDue, [dueCards.length, dataDue]);
+  check("plain: red (the worse class) only where the measure is getting worse", c.tones.every(t => (t.statusColor === red) === (t.tone === "worse")), c.tones.filter(t => (t.statusColor === red) !== (t.tone === "worse")));
   await b.close();
   console.log(ok + " passed, " + bad + " failed");
   process.exit(bad ? 1 : 0);

@@ -287,11 +287,25 @@ check("plain: every visible card in %s has What, Status and Do" % (C.PLAIN_SECTI
 _bad = [(c["id"], k, c[k]) for c in _vis for k in ("label", "what", "status", "do") if CODES.search(c.get(k) or "")]
 check("plain: no code (F1, T1, MAE, Era, ±) in any visible line", not _bad, _bad)
 check("plain: hidden cards stay hidden and get no lines", all(not c.get("what") for _, c in _cards if c.get("hidden")))
-_due = [c for c in _vis if str(c.get("trend", "")).startswith("DECISION DUE")]
-check("plain: a decision-due card says so, recommends and leaves the call to the owner, in red",
-      all(c["do"].startswith("Decision due: we recommend") and "Your call" in c["do"] and c["tone"] == "due" for c in _due), [c["id"] for c in _due])
+_due = [c for c in _vis if C.is_due(c)]
+check("plain: a decision-due card says so, recommends and leaves the call to the owner, amber (not red unless getting worse)",
+      _due and all(c["do"].startswith("Decision due: we recommend") and "Your call" in c["do"] and c["tone"] in ("due", "worse") for c in _due)
+      and all(c["tone"] != "worse" or C.reverse_proven(C.forward_gains(c)) or str(c.get("trend", "")).startswith("Trending worse") for c in _due),
+      [c["id"] for c in _due])
+_bl = next(c for c in _vis if c["id"] == "blend")
+check("plain: a test already decided in versions.csv (the blend, adopted 12-08) is not due: keep it, monitored, not red unless it trips",
+      C.decided(_bl) and not C.is_due(_bl) and _bl["do"].startswith("Keep it (adopted Dec 8)") and _bl["tone"] == "", _bl["do"])
+_arms = _doc["decisions"] + _doc["tracker"]["arms"]
+_ab = [(a["id"], k, a.get(k)) for a in _arms for k in ("label", "what", "plain_status", "do") if not a.get(k) or CODES.search(a.get(k) or "")]
+check("plain: every Decisions due and Tracker row has code-free What / Status / Do", not _ab, _ab)
+check("plain: a due row's Do is a recommendation or a dated re-read, and the call is the owner's",
+      all(a["do"].startswith(("Decision due", "Keep it", "Nothing to decide")) or "Nothing to decide" in a["do"] for a in _doc["decisions"]),
+      [a["do"] for a in _doc["decisions"]])
 check("plain: the patched lines are what plain() writes now (no hand edits)",
       all({k: c.get(k) for k in ("label", "what", "status", "do", "tone")} == C.plain(c, _doc["meta"]["generated"][:10]) for c in _vis))
+_cbi = {c["id"]: c for _, c in _cards}
+check("plain: the patched row lines are what arm_plain() writes now", all({k: a.get(k) for k in ("label", "what", "plain_status", "do", "tone")} == C.arm_plain(a, _cbi) for a in _arms)
+      and all(a["status"] in ("AWAITING OPERATOR", "ADOPTED-monitoring", "FORWARD TEST", "SHADOW", "PARKED", "CLOSED") for a in _arms))
 _t = C.finish({"id": "f1f2", "kind": "test", "marks": nights("++-++"), "decision": {"at": 10, "action": "x"}, "backtest": None})
 _p = C.plain(_t, "2026-12-09")
 check("plain: a test's status counts better nights, the mean gain in points, the tag in words; not due: keep watching",

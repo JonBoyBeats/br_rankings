@@ -1093,13 +1093,32 @@ def rules_board(sel, today=None):
 
 
 # ---- plain English (2026-12-09, the owner via the hub; display only) --------------------------------------------------
-# Every card's visible part is three lines, written here from the card's own stored numbers (its marks, forward count, tag
-# and decision), never typed: WHAT it tracks, its STATUS in real units naming which way is better, and what to DO now.
-# Codes (tiers, eras, rule-5 tags, ±) stay in the card's details. plain() reads only the finished card, so the same lines
-# come out of a full build (dk_results.build) and of a patch of a stored results.json.
+# Every card's visible part is three lines, written here from the card's own stored numbers (its marks, forward count, tag,
+# decision, table and its generated read / sub lines), never typed: WHAT it tracks, its STATUS in real units naming which way
+# is better, and what to DO now. Codes (tiers, eras, rule-5 tags, ±) stay in the card's details. plain() reads only the
+# finished card, so the same lines come out of a full build (dk_results.build) and of a patch of a stored results.json.
+# Tones: "due" (amber: a decision is waiting on the owner), "worse" (red: the measure is getting worse), "" (neither).
+import csv as _csv
+import re as _re
+
 TAG_WORDS = {"PROVEN": "proven", "DIRECTIONAL": "likely real but not proven", "NOISE": "no clear difference yet"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 SWINGS = 2.0          # an era-to-era change inside 2 x its combined SE reads "within normal night-to-night swings"
+# A test already decided in versions.csv is not "decision due" whatever its forward count says: card id -> (the versions.csv
+# row that decided it, the monitoring rule that would reopen it). The date is read from versions.csv, not typed.
+DECIDED = {"blend": ("proj-2026-12-08-blend-adopted", "adopted"),
+           "field-pd": ("diag-2026-12-09-flagship-pd-regate-read", "read")}
+
+
+def version_date(tag):
+    try:
+        with open(os.path.join(E.DK, "versions.csv"), newline="") as f:
+            for r in _csv.DictReader(f):
+                if r.get("version") == tag:
+                    return r["date"]
+    except OSError:
+        pass
+    return None
 
 
 def day(d):
@@ -1123,13 +1142,19 @@ def nights_word(n):
     return "%d night%s" % (n, "" if n == 1 else "s")
 
 
+def decided(card):
+    d = DECIDED.get(card.get("id"))
+    return (version_date(d[0]), d[1]) if d and version_date(d[0]) else None
+
+
 def is_due(card):
-    return str(card.get("trend") or "").startswith("DECISION DUE")
+    return str(card.get("trend") or "").startswith("DECISION DUE") and not decided(card)
 
 
-def era_compare(card, fmt, unit, lower_better=True, key="v", today=None):
-    """(current mean, prior mean, the comparison in words, worse beyond swings?) from the card's marks by era, the same
-    means as its era line."""
+def era_compare(card, fmt, unit="", better="low", key="v", today=None):
+    """(the current period's value against the prior period's, in words; worse beyond normal swings?) from the card's marks by
+    era: the same means as its era line. fmt: a % format or a function of the value; better: low / high / zero (closer to 0)."""
+    show = fmt if callable(fmt) else (lambda v: fmt % v)
     cur = current_era(today)
     names = [e[0] for e in ERAS]
     prior = names[names.index(cur) - 1] if names.index(cur) else None
@@ -1137,23 +1162,38 @@ def era_compare(card, fmt, unit, lower_better=True, key="v", today=None):
     m1, s1, n1 = mean_se(be.get(cur, []))
     m0, s0, n0 = mean_se(be.get(prior, [])) if prior else (None, None, 0)
     if not n1:
-        return None, None, "no graded nights %s yet" % era_span(cur), False
-    now = (fmt % m1) + unit
+        return "no graded nights %s yet" % era_span(cur), False
+    now = show(m1) + unit
     if not n0:
-        return m1, None, "%s %s" % (now, era_span(cur)), False
-    a, b = fmt % m1, fmt % m0
+        return "%s %s" % (now, era_span(cur)), False
+    a, b = show(m1), show(m0)
+    pspan = era_span(prior).replace("since", "from")
     if a == b:
-        return m1, m0, "%s %s (the same %s)" % (now, era_span(cur), era_span(prior)), False
-    up = m1 > m0
-    worse = up if lower_better else not up
+        return "%s %s (the same %s)" % (now, era_span(cur), pspan), False
+    lo = {"low": m1 < m0, "high": m1 > m0, "zero": abs(m1) < abs(m0)}[better]
     noise = s1 is not None and s0 is not None and abs(m1 - m0) <= SWINGS * math.sqrt(s1 ** 2 + s0 ** 2)
-    words = "%s %s (was %s, %s): %s%s" % (now, era_span(cur), b + ("%" if unit == "%" else ""), era_span(prior).replace("since", "from"),
-                                          "worse" if worse else "better", ", but within normal night-to-night swings" if noise else "")
-    return m1, m0, words, worse and not noise
+    words = "%s %s (was %s, %s): %s%s" % (now, era_span(cur), b + ("%" if unit == "%" else ""), pspan,
+                                          "better" if lo else "worse", ", but within normal night-to-night swings" if noise else "")
+    return words, (not lo) and not noise
+
+
+def signed(fmt, pos, neg, zero=None):
+    """A value as size and side: signed("%.1f points", "above", "below")(-2.0) -> '2.0 points below'."""
+    def f(v):
+        if zero and fmt % abs(v) == fmt % 0:
+            return zero
+        return "%s %s" % (fmt % abs(v), pos if v >= 0 else neg)
+    return f
 
 
 def forward_gains(card):
     return [m.get("g") for m in card.get("marks") or [] if m.get("phase") == "forward" and m.get("g") is not None]
+
+
+def reverse_proven(g):
+    """Rule 5's PROVEN turned round: behind on most nights and the mean below -2 x SE (reliably worse)."""
+    m, se, n = mean_se(g)
+    return n >= 3 and se is not None and sum(1 for x in g if x < 0) > n / 2 and m < -2 * se
 
 
 def test_status(card, better, unit_pos, unit_neg, fmt):
@@ -1161,17 +1201,16 @@ def test_status(card, better, unit_pos, unit_neg, fmt):
     fw = card.get("forward") or {}
     g = forward_gains(card)
     k, a = fw.get("k", 0), fw.get("ahead", 0)
-    if not k:
+    if not k or not g:
         return "No graded nights yet."
     m = mean_se(g)[0]
-    if m is None:
-        return "%s on %d of %d nights." % (better, a, k)
-    x = fmt % abs(m)
-    gain = (unit_pos if m >= 0 else unit_neg) % x
-    return "%s on %d of %d nights; on average %s; %s." % (better, a, k, gain, tag_words(card.get("tag")))
+    of = ("%d of %d nights" % (a, k)) if len(g) == k else ("%d of %d nights with a comparison" % (a, len(g)))
+    gain = (unit_pos if m >= 0 else unit_neg) % (fmt % abs(m))
+    words = "worse, beyond normal night-to-night swings" if reverse_proven(g) else tag_words(card.get("tag"))
+    return "%s on %s; on average %s; %s." % (better, of, gain, words)
 
 
-def test_do(card, rec=None, today=None):
+def test_do(card, rec=None):
     """The DO line of a test. Due: the recommendation (rec) and the owner decides. Otherwise: keep watching, re-read at
     the decision's date or night."""
     dec, fw = card.get("decision") or {}, card.get("forward") or {}
@@ -1195,6 +1234,16 @@ def verdict_rec(card):
     return {"keep": "keeping it", "revert": "reverting it"}.get(v)
 
 
+def ups(card):
+    ms = card.get("marks") or []
+    return sum(1 for m in ms if m["m"] == "+"), len(ms)
+
+
+def watch(**k):
+    return dict({"do": "Nothing, keep watching."}, **k)
+
+
+# ---- PROJECTIONS
 def p_f1f2(c, today=None):
     return {"label": "Bench minutes projected first",
             "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
@@ -1207,31 +1256,38 @@ def p_blend(c, today=None):
     at = (c.get("decision") or {}).get("at") or 7
     last = [m["m"] for m in (c.get("marks") or [])[-at:]]
     behind = sum(1 for m in last if m == "-")
-    rec = ("flagging it for review (behind on %d of the last %d)" % (behind, len(last)) if behind > len(last) / 2
-           else "keeping it (behind on only %d of the last %d)" % (behind, len(last)))
+    d = decided(c)
+    trips = behind > len(last) / 2
+    if trips:
+        do = "Flag it for review: behind ours on %d of the last %d nights. Your call." % (behind, len(last))
+    elif d:
+        do = "Keep it (adopted %s). Nothing to decide unless it falls behind ours on most of the last %d nights (behind on %d now)." % (
+            day(d[0]), at, behind)
+    else:
+        do = test_do(c, "keeping it (behind on only %d of the last %d)" % (behind, len(last)))
     return {"label": "Blending our projection with Gajewski and RotoWire",
             "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
             "status": test_status(c, "Better than ours alone", "the blend misses by %s DraftKings points a player less",
                                   "the blend misses by %s DraftKings points a player more", "%.2f"),
-            "do": test_do(c, rec)}
+            "do": do, "worse": trips}
 
 
 def p_minutes(c, today=None):
-    _, _, words, worse = era_compare(c, "%.1f", " minutes a player", True, today=today)
-    up, n = sum(1 for m in c.get("marks") or [] if m["m"] == "+"), len(c.get("marks") or [])
-    return {"label": "Minutes accuracy, ours against the sources",
-            "what": "How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
-            "status": "Our minutes are off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
-            "do": "Nothing, keep watching.", "worse": worse}
+    words, worse = era_compare(c, "%.1f", " minutes a player", "low", today=today)
+    up, n = ups(c)
+    return watch(label="Minutes accuracy, ours against the sources",
+                 what="How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
+                 status="Our minutes are off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
+                 worse=worse)
 
 
 def p_ppm(c, today=None):
-    _, _, words, worse = era_compare(c, "%.3f", " points a minute", True, today=today)
-    up, n = sum(1 for m in c.get("marks") or [] if m["m"] == "+"), len(c.get("marks") or [])
-    return {"label": "Scoring-rate accuracy, ours against the sources",
-            "what": "How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
-            "status": "Our scoring rate is off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
-            "do": "Nothing, keep watching.", "worse": worse}
+    words, worse = era_compare(c, "%.3f", " points a minute", "low", today=today)
+    up, n = ups(c)
+    return watch(label="Scoring-rate accuracy, ours against the sources",
+                 what="How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
+                 status="Our scoring rate is off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
+                 worse=worse)
 
 
 def p_component(c, today=None):
@@ -1242,7 +1298,8 @@ def p_component(c, today=None):
     if fw:
         m = mean_se(fw)[0]
         s = "Since %s the weighted version misses by %.2f DraftKings points a player %s than the live blend, better on %d of %s; %s." % (
-            day(c.get("forward_from") or "2026-12-08"), abs(m), "less" if m >= 0 else "more", sum(1 for v in fw if v > 0), nights_word(len(fw)), tag_words(tag(fw)))
+            day(c.get("forward_from") or "2026-12-08"), abs(m), "less" if m >= 0 else "more", sum(1 for v in fw if v > 0), nights_word(len(fw)),
+            tag_words(tag(fw)))
     else:
         s = "No graded nights since %s yet." % day(c.get("forward_from") or "2026-12-08")
     if back:
@@ -1255,18 +1312,247 @@ def p_component(c, today=None):
 
 
 def p_lock(c, today=None):
-    _, _, words, worse = era_compare(c, "%.1f", "%", True, today=today)
+    words, worse = era_compare(c, "%.1f", "%", "low", today=today)
     cur = [m for m in c.get("marks") or [] if era_of(m["date"]) == current_era(today)]
     outs = (" %d of %d players we listed Out played anyway." % (sum(m.get("false_out", 0) for m in cur), sum(m.get("outs", 0) for m in cur))) if cur else ""
-    return {"label": "Starters and outs at lock",
-            "what": "How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
-            "status": "Projected starters who played under 8 minutes: %s. Lower is better.%s" % (words, outs),
-            "do": "Nothing, keep watching.", "worse": worse}
+    return watch(label="Starters and outs at lock",
+                 what="How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
+                 status="Projected starters who played under 8 minutes: %s. Lower is better.%s" % (words, outs), worse=worse)
+
+
+# ---- OWNERSHIP
+def p_own_va(c, today=None):
+    return {"label": "Ownership model: Gajewski's values plus game totals",
+            "what": "Whether projecting ownership from Gajewski's player values and the game's betting total beats our old ownership model.",
+            "status": test_status(c, "Better than the old model", "it misses popular players' ownership by %s percentage points less",
+                                  "it misses popular players' ownership by %s percentage points more", "%.1f"),
+            "do": test_do(c, majority_rec(c))}
+
+
+def p_top8(c, today=None):
+    rows = {r[0]: r for r in ((c.get("table") or {}).get("rows") or [])}
+    parts = []
+    for lab, name in (("Mains", "main contests"), ("Flagship", "flagships"), ("Small group", "the small group")):
+        r = rows.get(lab)
+        if r and r[1] != "0":
+            parts.append("%s off by %s (too low on %s)" % (name, r[3], r[4]))
+    up, n = ups(c)
+    return watch(label="How concentrated the field's top 8 players are",
+                 what="How far the simulated field's ownership of the 8 most-owned players is from the real field's, by contest type.",
+                 status="Combined ownership of the top 8, in percentage points a night: %s. Lower is better. Main contests better than usual on %d of %d nights." % (
+                     "; ".join(parts) or "no graded nights", up, n))
+
+
+def p_top3(c, today=None):
+    words, worse = era_compare(c, "%.0f", "%", "high", today=today)
+    return watch(label="Finding the 3 most popular players",
+                 what="How many of each contest's 3 most-owned players were also in our own top 3.",
+                 status="We had %s. Higher is better." % words, worse=worse)
+
+
+def p_grid(c, today=None):
+    rows = (c.get("table") or {}).get("rows") or []
+    cnt = lambda s: int(s.split(" ")[0]) if s and s[0].isdigit() else 0
+    tot = sum(int(r[4]) for r in rows if r[4].isdigit())
+    hit = sum(cnt(r[1 + i]) for i, r in enumerate(rows))
+    era = dict(c.get("details") or []).get("Era", "").split(" (")[0]
+    top = rows[-1] if rows else None
+    s = ("%.0f%% of players landed in the ownership band we predicted (under 5%%, 5 to 20%%, over 20%%), over %s player-contests %s." % (
+        100 * hit / tot, "{:,}".format(tot), era_span(era))) if tot else "No graded contests yet."
+    if top and top[4].isdigit() and int(top[4]):
+        s += " Of the players we put over 20%%, %s were." % top[3].split("(")[-1].rstrip(")")
+    return watch(label="Ownership bands: predicted against real",
+                 what="Whether players land in the ownership band we predicted: under 5%, 5 to 20%, or over 20%.", status=s + " Higher is better.")
+
+
+def p_type(c, today=None):
+    rows = (c.get("table") or {}).get("rows") or []
+    names = {"main": "main contests", "flagship": "flagships", "qualifier": "qualifiers"}
+    cur = current_era(today)
+    names_e = [e[0] for e in ERAS]
+    prior = names_e[names_e.index(cur) - 1] if names_e.index(cur) else None
+    parts = []
+    for t in ("main", "flagship", "qualifier"):
+        v = {r[1]: r[2] for r in rows if r[0] == t}
+        if v.get(cur):
+            parts.append("%s %s%s" % (names[t], v[cur], (" (was %s)" % v[prior]) if prior and v.get(prior) else ""))
+    return watch(label="Ownership miss by contest type",
+                 what="How far our ownership projections miss for the popular players, contest by contest, by contest type.",
+                 status="Average miss in percentage points %s (before: %s): %s. Lower is better." % (
+                     era_span(cur), era_span(prior).replace("since", "from") if prior else "–", "; ".join(parts) or "no graded contests"))
+
+
+def p_misses(c, today=None):
+    rows = (c.get("table") or {}).get("rows") or []
+    m = _re.match(r"(\d{4}-\d\d-\d\d)", c.get("read") or "")
+    big = ", ".join("%s %s points %s owned than we projected" % (r[0], r[2].lstrip("+-"), "more" if r[2].startswith("+") else "less")
+                    for r in rows[:2])
+    sub = _re.search(r"Causes over (\d+) slates: (.*?)\.$", c.get("sub") or "")
+    causes = (" Most common causes over %s nights: %s." % (sub.group(1), ", ".join(sub.group(2).split(", ")[:3]))) if sub else ""
+    return watch(label="Biggest ownership misses, last graded night",
+                 what="The five players whose real ownership was furthest from our projection on the last graded night, and why.",
+                 status=("Biggest on %s: %s.%s" % (day(m.group(1)), big, causes)) if m and rows else "No graded night yet.")
+
+
+# ---- FIELD SIMULATION
+def p_pd(c, today=None):
+    fw = c.get("forward") or {}
+    d = decided(c)
+    s = "The new field was closer to the real flagship field than the previous one on %d of %d nights; %s." % (
+        fw.get("ahead", 0), fw.get("k", 0), tag_words(c.get("tag")))
+    if d:
+        do = ("Keep it. Its flagship check was read on %s and recorded only (its rule said go back to the previous flagship field; "
+              "the newer flagship ownership target replaced that step). Nothing to decide." % day(d[0]))
+    else:
+        do = test_do(c, majority_rec(c))
+    return {"label": "Simulated field: drawn from the player pool, with a popular core and copied lineups",
+            "what": "Whether the way we simulate the other entrants' lineups looks more like the real field than the previous way.",
+            "status": s, "do": do}
+
+
+def p_mixture(c, today=None):
+    w = [m["w"] for m in c.get("marks") or [] if m.get("w") is not None]
+    s = test_status(c, "The equal mix ranked real results better than the live valuation", "%s better on a ranking score from -1 to 1",
+                    "%s worse on a ranking score from -1 to 1", "%.2f")
+    if w:
+        s += " The weighted mix: better on %d of %d, %.2f %s on average." % (sum(1 for x in w if x > 0), len(w), abs(mean_se(w)[0]),
+                                                                            "better" if mean_se(w)[0] >= 0 else "worse")
+    return {"label": "Lineup values: mixing the sources' projections",
+            "what": "Whether valuing lineups on a mix of ours, Gajewski's and RotoWire's projections (equal or weighted) orders real results better than the live valuation.",
+            "status": s, "do": test_do(c, majority_rec(c))}
+
+
+def p_overtrust(c, today=None):
+    words, worse = era_compare(c, signed("%.1f points", "above", "below", "level"), "", "high", today=today)
+    return watch(label="Does the sim trust our lineups too much?",
+                 what="How our lineups scored against their projections, compared with how the field's lineups scored against theirs.",
+                 status="Our lineups' score against their projections, compared with the field's: %s. Higher is better; below means the sim trusted ours too much." % words,
+                 worse=worse)
+
+
+def p_calib(c, today=None):
+    cur = current_era(today)
+    ms = c.get("marks") or []
+    now = [m for m in ms if era_of(m["date"]) == cur]
+    up_ = sum(1 for m in ms if m["m"] == "+")
+    s = ("Our lineup values ranked real results in the right order on %d of %d nights %s." % (sum(1 for m in now if m["m"] == "+"), len(now), era_span(cur))
+         if now else "No graded nights %s yet; before that, in the right order on %d of %d nights." % (era_span(cur), up_, len(ms)))
+    p = _re.search(r"over (\d+) graded builds?: top 1% ([\d.]+)% vs ([\d.]+)%; cash ([\d.]+)% vs ([\d.]+)%", c.get("sub") or "")
+    if p:
+        hi = float(p.group(2)) > float(p.group(3)) and float(p.group(4)) > float(p.group(5))
+        s += " Over %s builds our entries were predicted to finish top 1%% %s%% of the time and did %s%%; to cash %s%%, and did %s%%%s." % (
+            p.group(1), p.group(2), p.group(3), p.group(4), p.group(5), ": the sim is too optimistic" if hi else "")
+    return watch(label="Do the sim's lineup values match real results?",
+                 what="Whether the lineups the sim values most really do better, and whether its predicted top-1% and cash rates come true.", status=s)
+
+
+def p_bar(which):
+    def f(c, today=None):
+        words, worse = era_compare(c, signed("%.1f points", "above", "below"), "", "zero", today=today)
+        near = sum(1 for m in c.get("marks") or [] if m["m"] == "+")
+        return watch(label="Simulated %s against the real one" % which,
+                     what="How close the score the sim says it takes to reach the %s is to the real contests' score." % which,
+                     status="The simulated %s compared with the real one: %s. Closer is better: within 1.5 points on %d of %d nights." % (
+                         which, words, near, len(c.get("marks") or [])), worse=worse)
+    return f
+
+
+def p_construction(c, today=None):
+    words, worse = era_compare(c, signed("%.1f points", "more", "less"), "", "zero", today=today)
+    near, n = ups(c)
+    return watch(label="Simulated field's ownership against the real field",
+                 what="How much total ownership the simulated field's lineups carry compared with the real field's lineups.",
+                 status="Total ownership of the simulated lineups compared with the real ones: %s. Closer is better: within 10 points on %d of %d nights." % (
+                     words, near, n), worse=worse)
+
+
+# ---- BANK, CUT, FILL, SELECTION
+def p_ap2(c, today=None):
+    return {"label": "Autopilot, second version",
+            "what": "Whether the newer Autopilot bank (a base draw plus popular-player busts and minutes surprises) holds more of each contest's real top 100 than the previous Autopilot.",
+            "status": test_status(c, "Better than the previous Autopilot", "%s percentage points more of the real top 100 within one player",
+                                  "%s percentage points less of the real top 100 within one player", "%.1f"),
+            "do": test_do(c, verdict_rec(c))}
+
+
+def p_draw(c, today=None):
+    return {"label": "How the bank draws lineups",
+            "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes.",
+            "status": test_status(c, "Better than the old draw", "our lineups finish %s percentile points higher",
+                                  "our lineups finish %s percentile points lower", "%.1f"),
+            "do": test_do(c, majority_rec(c))}
+
+
+def p_cover(c, today=None):
+    words, worse = era_compare(c, signed("%.1f points", "more", "less"), "", "high", today=today)
+    return watch(label="Does the bank hold the lineups that win?",
+                 what="How much of each big contest's real top 100 our bank holds or comes within 2 players of, against a random sample of the field.",
+                 status="Share of each real top 100 our bank came close to, compared with a random sample of the field: %s. Higher is better." % words, worse=worse)
+
+
+def p_cut(c, today=None):
+    return {"label": "Cutting by how often a lineup cashes",
+            "what": "Whether ranking the bank by how often each lineup cashes in the sim keeps better lineups than ranking by its value.",
+            "status": test_status(c, "Better than ranking by value", "the kept lineups come close to %s percentage points more of the real top 100",
+                                  "the kept lineups come close to %s percentage points less of the real top 100", "%.1f"),
+            "do": test_do(c, verdict_rec(c))}
+
+
+def p_keep(c, today=None):
+    return {"label": "Keeping 2,000 lineups after the cut",
+            "what": "Whether keeping 2,000 lineups after the cut, instead of 1,000, keeps more of the lineups that finish near the top.",
+            "status": test_status(c, "Better than keeping 1,000", "the kept lineups come close to %s percentage points more of the real top 100",
+                                  "the kept lineups come close to %s percentage points less of the real top 100", "%.1f"),
+            "do": test_do(c, verdict_rec(c))}
+
+
+def p_pool(c, today=None):
+    words, worse = era_compare(c, signed("%.1f percentile points", "better", "worse"), "", "high", today=today)
+    return watch(label="Kept lineups against the whole bank",
+                 what="Whether the lineups we keep after the cut finish better than the whole bank they came from.",
+                 status="Finish of the kept lineups compared with the whole bank: %s. Higher is better." % words, worse=worse)
+
+
+def p_mains(c, today=None):
+    return {"label": "Main contests: entering the best lineups first",
+            "what": "Whether filling main contests with the best lineups by value first earns more than a random pick from the top half.",
+            "status": test_status(c, "Better than a random top-half fill", "it wins $%s a night more", "it wins $%s a night less", "%.2f"),
+            "do": test_do(c, verdict_rec(c))}
+
+
+def p_fill(c, today=None):
+    words, worse = era_compare(c, signed("$%.2f", "more", "less"), "", "high", today=today)
+    return watch(label="Entered lineups against random picks",
+                 what="Whether the lineups we enter win more than random lineups picked from the same kept pool.",
+                 status="Winnings of our entered lineups compared with random picks, a night: %s. Higher is better." % words, worse=worse)
+
+
+def p_flagship(c, today=None):
+    return {"label": "Flagship contests kept small",
+            "what": "Whether our few flagship entries a night finish as well as our main-contest entries.",
+            "status": test_status(c, "Flagships finished better than our main entries", "%s percentile points better",
+                                  "%s percentile points worse", "%.1f"),
+            "do": test_do(c, majority_rec(c))}
+
+
+def p_rules(c, today=None):
+    ms = c.get("marks") or []
+    ok = sum(1 for m in ms if m["m"] == "+")
+    last = ms[-1] if ms else None
+    tail = (" The last checked night, %s, %s." % (day(last["date"]), "kept to the rules" if last["m"] == "+" else "was flagged: " + last.get("note", "")) if last else "")
+    return watch(label="Contest mix against the rules",
+                 what="Whether each night's contests and entries kept to the contest-selection rules and caps.",
+                 status="%d of %d checked nights kept to the rules.%s" % (ok, len(ms), tail))
 
 
 PLAIN = {"f1f2": p_f1f2, "blend": p_blend, "proj-minutes-tier": p_minutes, "proj-ppm": p_ppm, "proj-component": p_component,
-         "proj-lock": p_lock}
-PLAIN_SECTIONS = ("projections",)
+         "proj-lock": p_lock,
+         "own-va": p_own_va, "own-top8": p_top8, "own-top3": p_top3, "own-grid": p_grid, "own-type": p_type, "own-misses": p_misses,
+         "field-pd": p_pd, "field-mixture": p_mixture, "field-overtrust": p_overtrust, "field-calib": p_calib,
+         "field-bar-cash": p_bar("cash line"), "field-bar-top10": p_bar("top-10% line"), "field-construction": p_construction,
+         "bank-ap2": p_ap2, "bank-draw": p_draw, "bank-cover": p_cover, "bank-cut-rank": p_cut, "cut-keep": p_keep, "cut-pool": p_pool,
+         "fill-main-best": p_mains, "fill-vs-random": p_fill, "sel-flagship": p_flagship, "sel-rules": p_rules}
+PLAIN_SECTIONS = None          # every card section (phase 2, 2026-12-09)
 
 
 def plain(card, today=None):
@@ -1275,8 +1561,9 @@ def plain(card, today=None):
     if not f or card.get("hidden"):
         return None
     p = f(card, today)
-    worse = p.pop("worse", False) or str(card.get("trend") or "").startswith("Trending worse")
-    p["tone"] = "due" if is_due(card) else "worse" if worse else ""
+    worse = p.pop("worse", False) or str(card.get("trend") or "").startswith("Trending worse") or reverse_proven(
+        forward_gains(card) if card.get("kind") == "test" else [])
+    p["tone"] = "worse" if worse else "due" if is_due(card) else ""
     return p
 
 
@@ -1291,6 +1578,120 @@ def add_plain(cards_doc, today=None, only=PLAIN_SECTIONS):
             if p:
                 c.update(p)
                 done.append(c["id"])
+    return done
+
+
+# ---- the tracker rows (Decisions due and Tracker): the same three lines ------------------------------------------------
+# id -> (plain name, what it tracks, the unit of its count). The counts, reads and dates are the row's own (dk_results).
+ARM_PLAIN = {
+    "bank": ("How the bank draws lineups", "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw.", "builds"),
+    "green_core": ("Popular-core shadow on main contests", "Whether building main-contest lineups around the five most popular cores beats the page's own pick, on dollars and finish.", "main nights"),
+    "flagship_pd_regate": ("Flagship check of the simulated field", "Whether the new simulated field matched the real flagship field better than the previous one over its first nights.", "flagship nights"),
+    "mixture": ("Lineup values: mixing the sources' projections", "Whether valuing lineups on a mix of the sources' projections orders real results better than the live valuation.", "nights"),
+    "autopilot": ("Autopilot step sizes", "How each step of the Autopilot bank (base, popular-player busts, minutes surprises) does against the base on finish and top-1% rate.", "builds"),
+    "f8": ("Teammates sharing points in the sim", "Whether making teammates share a fixed pool of points in the sim beats the previous sim.", "nights"),
+    "f6": ("Flagship field settings refit", "Whether the refitted flagship field settings match the real field's duplicate lineups better than the previous settings.", "nights"),
+    "small_group": ("Small contests: a capped bet to gather data", "How our entries do in qualifiers, satellites, the Big Five, the Full Court Press and contests under 100 entries, under a nightly cap.", "small contests"),
+    "t3": ("Flagship field leaning harder on popular players", "Whether the flagship (Pull Up Jumper) field drawn toward a steeper ownership target matches the real field better than before.", "nights"),
+    "flag_best": ("Flagship contests: entering the best lineups first", "Whether filling flagships with the best lineups by their own payout beats a random pick from the top half.", "nights"),
+    "fill_main": ("Random fill kept beside the best-first fill", "A random top-half fill re-run every night as the yardstick for entering the best lineups first in main contests.", None),
+    "main_best": ("Main contests: entering the best lineups first", "Whether filling main contests with the best lineups first earns more than a random top-half pick.", "nights"),
+    "keep2000": ("Keeping 2,000 lineups after the cut", "Whether keeping 2,000 lineups after the cut beats keeping 1,000.", "nights"),
+    "cut_rank": ("Cutting by how often a lineup cashes", "Whether ranking by cash rate keeps better lineups than ranking by value.", "nights"),
+    "ap2_paired": ("Autopilot, second version", "Whether the newer Autopilot bank beats the previous one, night by night.", "nights"),
+    "flagship_review": ("Flagship contests kept small", "Whether our few flagship entries a night finish as well as our main entries.", "flagship nights"),
+    "tiers": ("Projection groups re-check", "A scheduled re-check, after 20 nights, of the projected-minutes groups the cards grade by.", None),
+    "f9_rerun": ("Salary in the ownership model, re-run", "Whether adding a salary term to the ownership model helps, re-run with 10 more nights per contest type.", None),
+    "arm-minutes": ("Minutes accuracy, rotation players", "How far our minutes projections miss for rotation players (10 to 25 projected points).", None),
+    "arm-per-minute": ("Points accuracy, stars", "How far our points projections miss for stars (25 or more projected points).", None),
+    "arm-ownership": ("Ownership accuracy, popular players", "How far our ownership projections miss for the popular players.", None),
+    "arm-field": ("Simulated score lines against real", "How far the sim's cash line and top-10% line sit from the real contests'.", None),
+    "arm-results": ("Results: money", "Our net winnings a night over the last week of nights.", None),
+}
+ARM_CARD = {"bank": "bank-draw", "mixture": "field-mixture", "flagship_pd_regate": "field-pd", "main_best": "fill-main-best",
+            "keep2000": "cut-keep", "cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "flagship_review": "sel-flagship"}
+_CELL = r"([+-]?[\d.]+) ± ([\d.]+) \((\d+)\)"
+
+
+def _vs(m, se, lower_better, what):
+    """'0.03 better than <what>' / 'worse' / 'about the same as <what> (within noise)' from a paired mean and its SE."""
+    if abs(m) <= 2 * se:
+        return "about the same as %s (within noise)" % what
+    good = (m < 0) == lower_better
+    return "%.2f %s than %s" % (abs(m), "better" if good else "worse", what)
+
+
+def arm_status(a, cards):
+    aid, rd = a.get("id"), a.get("read") or ""
+    c = cards.get(ARM_CARD.get(aid))
+    if c and c.get("status"):
+        return c["status"], c
+    m = _re.match(r"last (\d+): " + _CELL + "(?: \\(([\\d.]+)%\\))?; LIVE − PREV " + _CELL + "; LIVE − RULER " + _CELL, rd.replace("LIVE ", "", 1)) \
+        if aid in ("arm-minutes", "arm-per-minute", "arm-ownership") else None
+    if m:
+        unit = {"arm-minutes": "minutes a player", "arm-per-minute": "DraftKings points a player", "arm-ownership": "percentage points"}[aid]
+        return ("Off by %s %s over the last %s nights; %s and %s. Lower is better." % (
+            m.group(2), unit, m.group(1), _vs(float(m.group(6)), float(m.group(7)), True, "the previous version"),
+            _vs(float(m.group(9)), float(m.group(10)), True, "the fixed benchmark"))), None
+    m = _re.match(r"last (\d+): " + _CELL + r" \(" + _CELL + r"\)", rd) if aid == "arm-field" else None
+    if m:
+        f = signed("%.1f points", "above", "below")
+        return ("Over the last %s nights the sim's cash line sat %s the real one and its top-10%% line %s. Closer is better." % (
+            m.group(1), f(float(m.group(2))), f(float(m.group(5))))), None
+    m = _re.match(r"last (\d+): " + _CELL + r" \(([+-]?[\d.]+)%\)", rd) if aid == "arm-results" else None
+    if m:
+        v = float(m.group(2))
+        return "%s $%.2f a night over the last %s nights (return %s%%). Higher is better." % ("Won" if v >= 0 else "Lost", abs(v), m.group(1), m.group(5)), None
+    m = _re.search(r"ahead on both \$ and finish pct on (\d+) so far \(need (\d+) of (\d+)\)", rd)
+    if m:
+        return "Ahead on both dollars and finish on %s of %s main nights; it needs %s of %s to pass." % (
+            m.group(1), a.get("nights"), m.group(2), m.group(3)), None
+    if a.get("nights") is not None and a.get("of"):
+        return "%d of %d %s in so far; the review comes at %d." % (a["nights"], a["of"], ARM_PLAIN[aid][2] or "nights", a["of"]), None
+    if a.get("review_date"):
+        return "A scheduled review on %s." % day(a["review_date"]), None
+    if a.get("status") == "SHADOW":
+        return "Re-run on every build as the comparison for the best-first fill.", None
+    return "Tracked; no count yet.", None
+
+
+def arm_plain(a, cards):
+    """{label, what, status, do, tone} for a tracker / decisions row, or None (it renders as before)."""
+    aid = a.get("id")
+    if aid not in ARM_PLAIN:
+        return None
+    label, what, _ = ARM_PLAIN[aid]
+    status, c = arm_status(a, cards)
+    due = a.get("status") == "AWAITING OPERATOR"
+    if c is not None and c.get("do"):
+        do = c["do"]
+        if due and not decided(c) and not do.startswith("Decision due"):
+            do = "Decision due on %s: re-read its card then and decide. Your call." % (day(a["review_date"]) if a.get("review_date") else "its count")
+        tone = c.get("tone") or ("due" if due and not decided(c) else "")
+    elif due:
+        m = _re.search(r"on (\d+) so far \(need (\d+) of (\d+)\)", a.get("read") or "")
+        rec = ("closing the test (ahead on both on only %s of %s; it needed %s)" % (m.group(1), m.group(3), m.group(2))
+               if m and int(m.group(1)) < int(m.group(2)) else "keeping it" if m else None)
+        do, tone = "Decision due: we recommend %s. Your call." % (rec or "reviewing it"), "due"
+    elif a.get("review_date"):
+        do, tone = "Nothing, keep watching; re-read on %s." % day(a["review_date"]), ""
+    elif a.get("nights") is not None and a.get("of"):
+        do, tone = "Nothing, keep watching; re-read at %d %s (%d of %d so far)." % (a["of"], ARM_PLAIN[aid][2] or "nights", a["nights"], a["of"]), ""
+    else:
+        do, tone = "Nothing, keep watching.", ""
+    # a row's own "status" is its lifecycle (AWAITING OPERATOR, FORWARD TEST, ...), so the plain line is "plain_status"
+    return {"label": label, "what": what, "plain_status": status, "do": do, "tone": tone}
+
+
+def add_arm_plain(doc):
+    """Writes the plain lines into every Decisions due and Tracker row it knows. Returns the ids written."""
+    cards = {c["id"]: c for s in (doc.get("cards") or {}).get("sections", []) for c in s.get("tests", []) + s.get("scoreboards", [])}
+    done = []
+    for a in list(doc.get("decisions") or []) + list((doc.get("tracker") or {}).get("arms") or []):
+        p = arm_plain(a, cards)
+        if p:
+            a.update(p)
+            done.append(a["id"])
     return done
 
 

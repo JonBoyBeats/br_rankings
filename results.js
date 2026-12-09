@@ -53,6 +53,20 @@
     return a.range_kind === "SE" ? " (± " + ((a.hi - a.lo) / 2).toPrecision(2) + ")" : " (" + (a.range_kind || "range") + ": " + a.lo + " to " + a.hi + ")";
   }
 
+  // plain English (2026-12-09): a card's or row's summary is its plain name, the night strip and What / Status / Do. Colours:
+  // amber (decide) = a decision waiting on the owner, with a visible tag; red = getting worse; the status text stays plain.
+  function plainHead(c) {
+    return h("summary", {}, [h("div", { class: "t", text: c.label || c.title }),
+      c.tone === "due" ? h("div", { class: "brr-chips" }, [h("span", { class: "brr-chip decide", text: "Decision due" })]) : null,
+      strip(c.marks),
+      c.what ? h("div", { class: "r brr-what" }, [h("b", { text: "What: " }), c.what]) : null,
+      (c.plain_status || c.status) ? h("div", { class: "brr-status" + (c.tone === "worse" ? " worse" : "") }, [h("b", { text: "Status: " }), c.plain_status || c.status]) : null,
+      c.do ? h("div", { class: "brr-do" + (c.tone === "due" ? " decide" : "") }, [h("b", { text: "Do: " }), c.do]) : null,
+      h("div", { class: "brr-more", text: "Details ▸" })]);
+  }
+  function plainCls(c) { return c.tone === "due" ? " decide" : c.tone === "worse" ? " worse" : ""; }
+  function isPlain(c) { return !!(c && (c.what || c.do)); }       // a tracker row's own "status" is its lifecycle, not a plain line
+
   function arm(a) {
     var due = isDue(a), n = daysTo(a.review_date);
     var chips = h("div", { class: "brr-chips" }, [h("span", { class: "brr-chip " + (CHIP[a.status] || ""), text: a.chip || a.status })]);
@@ -64,6 +78,11 @@
     [["Rule", a.stop_rule || a.rule], ["Since", a.since], ["Source", a.source]].forEach(function (p) {
       if (p[1]) x.appendChild(h("div", {}, [h("b", { text: p[0] + ": " }), String(p[1])]));
     });
+    if (isPlain(a)) {          // the row's chips, code name and read move behind the tap
+      [kv("Name", a.label && a.label !== a.title ? a.title : null), kv("Read", a.read ? a.read + range(a) : null)].forEach(function (e) { if (e) x.insertBefore(e, x.firstChild); });
+      x.insertBefore(chips, x.firstChild);
+      return h("details", { class: "brr-arm" + plainCls(a) }, [plainHead(a), x]);
+    }
     return h("details", { class: "brr-arm" + (due ? " due" : "") }, [
       h("summary", {}, [h("div", { class: "t", text: a.title }), chips, a.read ? h("div", { class: "r", text: a.read + range(a) }) : null]), x]);
   }
@@ -88,15 +107,11 @@
     if (c.tag) chips.appendChild(h("span", { class: "brr-chip", text: c.tag }));
     if (c.forward && c.forward.of) chips.appendChild(h("span", { class: "brr-chip" + (c.forward.k >= c.forward.of ? " due" : ""), text: "forward " + c.forward.k + " of " + c.forward.of }));
     var trendCls = "brr-trend" + (/^DECISION DUE/.test(c.trend || "") ? " due" : /worse/.test(c.trend || "") ? " worse" : "");
-    var plain = c.what || c.status || c.do, head, x = h("div", { class: "x" });
+    var plain = isPlain(c), head, x = h("div", { class: "x" });
     if (plain) {
       // plain English (2026-12-09): the summary is the plain name, the night strip and three lines; the shorthand (chips,
       // trend, read, prior-period line, the code name) moves behind the tap with the rest of the details
-      head = h("summary", {}, [h("div", { class: "t", text: c.label || c.title }), strip(c.marks),
-        c.what ? h("div", { class: "r brr-what" }, [h("b", { text: "What: " }), c.what]) : null,
-        c.status ? h("div", { class: "brr-status" + (c.tone ? " " + c.tone : "") }, [h("b", { text: "Status: " }), c.status]) : null,
-        c.do ? h("div", { class: "brr-do" + (c.tone === "due" ? " due" : "") }, [h("b", { text: "Do: " }), c.do]) : null,
-        h("div", { class: "brr-more", text: "Details ▸" })]);
+      head = plainHead(c);
       if (chips.childNodes.length) x.appendChild(chips);
       [c.label && c.label !== c.title ? kv("Name", c.title) : null, kv("Trend", c.trend), kv("Read", c.read),
        c.era_line ? kv("Before", c.era_line) : null].forEach(function (e) { if (e) x.appendChild(e); });
@@ -116,7 +131,7 @@
       if (c.table.note) x.appendChild(h("div", { class: "brr-note", text: c.table.note }));
     }
     (c.details || []).forEach(function (d) { var e = kv(d[0], d[1]); if (e) x.appendChild(e); });
-    return h("details", { class: "brr-arm brr-item" + (/^DECISION DUE/.test(c.trend || "") ? " due" : ""), id: "card-" + c.id }, [head, x]);
+    return h("details", { class: "brr-arm brr-item" + (plain ? plainCls(c) : /^DECISION DUE/.test(c.trend || "") ? " due" : ""), id: "card-" + c.id }, [head, x]);
   }
   function sectionCard(s, eras) {
     var c = card(s.id, s.title);
@@ -180,7 +195,7 @@
     // 0 decisions due
     var c0 = card("decisions", "Decisions due", due.length ? null : "Nothing waiting on you.");
     due.forEach(function (a) { c0.appendChild(arm(a)); });
-    sections.push(["decisions", "Due" + (due.length ? " (" + due.length + ")" : ""), c0, due.length > 0]);
+    sections.push(["decisions", "Due" + (due.length ? " (" + due.length + ")" : ""), c0, due.length > 0 && (due.every(isPlain) ? "decide" : "due")]);
     // 1 money
     var M = D.money;
     if (M && M.totals) {
@@ -223,7 +238,7 @@
         var eraNote = h("p", { class: "brr-note brr-eras", text: "Eras: " + CS.eras.map(function (e) {
           return e.name + " " + (e.from || "").slice(5) + (e.to ? "–" + e.to.slice(5) : " on") + " (" + e.what + ")"; }).join(" · ") +
           ". Cards grade within " + CS.current_era + "; ▲ ahead / better, ▼ behind / worse, · tie, one mark per night." });
-        var anyPlain = CS.sections.some(function (s) { return (s.tests || []).concat(s.scoreboards || []).some(function (c) { return c.what || c.status || c.do; }); });
+        var anyPlain = CS.sections.some(function (s) { return (s.tests || []).concat(s.scoreboards || []).some(isPlain); });
         // with plain cards (2026-12-09) the period key goes behind a tap; the summary key is plain
         root.appendChild(anyPlain ? h("details", { class: "brr-fold brr-eras" }, [h("summary", { text: "How to read the cards: one mark per night, green a good night, red a bad one, grey no change. Tap a card for its details." }), eraNote]) : eraNote);
       }
@@ -261,7 +276,7 @@
     }
     if ((D.layout || []).length) sections = laidOut(D, sections);       // optional (CBB): the page's own section order
     sections.forEach(function (s) {
-      bar.appendChild(h("a", { href: "#brr-" + s[0], class: s[3] ? "due" : "", text: s[1] }));
+      bar.appendChild(h("a", { href: "#brr-" + s[0], class: s[3] ? (s[3] === "decide" ? "decide" : "due") : "", text: s[1] }));
       root.appendChild(s[2]);
     });
   }

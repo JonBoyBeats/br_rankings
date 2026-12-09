@@ -27,7 +27,12 @@
    "read": "graded builds",
    "stop_rule": "fallback all plain (k 0)",
    "review_date": null,
-   "source": "scorecard.md"
+   "source": "scorecard.md",
+   "label": "How the bank draws lineups",
+   "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw.",
+   "plain_status": "Better than the old draw on 10 of 12 nights; on average our lineups finish 6.1 percentile points higher; proven.",
+   "do": "Decision due: we recommend keeping it (better on 10 of 12). Your call.",
+   "tone": "due"
   },
   {
    "id": "green_core",
@@ -39,7 +44,12 @@
    "read": "counted main slates; ahead on both $ and finish pct on 4 so far (need 7 of 10)",
    "stop_rule": "PROVEN needs ahead on both on 7 of 10",
    "review_date": null,
-   "source": "scorecard.md"
+   "source": "scorecard.md",
+   "label": "Popular-core shadow on main contests",
+   "what": "Whether building main-contest lineups around the five most popular cores beats the page's own pick, on dollars and finish.",
+   "plain_status": "Ahead on both dollars and finish on 4 of 10 main nights; it needs 7 of 10 to pass.",
+   "do": "Decision due: we recommend closing the test (ahead on both on only 4 of 10; it needed 7). Your call.",
+   "tone": "due"
   },
   {
    "id": "flagship_pd_regate",
@@ -48,7 +58,12 @@
    "chip": "DUE 2026-12-09",
    "read": "see its card: P+D field: pool draw + chalk core + same-user copies",
    "review_date": "2026-12-09",
-   "source": "the operator's review schedule (2026-12-04)"
+   "source": "the operator's review schedule (2026-12-04)",
+   "label": "Flagship check of the simulated field",
+   "what": "Whether the new simulated field matched the real flagship field better than the previous one over its first nights.",
+   "plain_status": "The new field was closer to the real flagship field than the previous one on 2 of 6 nights; no clear difference yet.",
+   "do": "Keep it. Its flagship check was read on Dec 9 and recorded only (its rule said go back to the previous flagship field; the newer flagship ownership target replaced that step). Nothing to decide.",
+   "tone": ""
   },
   {
    "id": "mixture",
@@ -57,7 +72,12 @@
    "chip": "DUE 2026-12-10",
    "read": "see its card: Mixture valuation: equal vs weighted",
    "review_date": "2026-12-10",
-   "source": "the operator's review schedule (2026-12-04)"
+   "source": "the operator's review schedule (2026-12-04)",
+   "label": "Lineup values: mixing the sources' projections",
+   "what": "Whether valuing lineups on a mix of the sources' projections orders real results better than the live valuation.",
+   "plain_status": "The equal mix ranked real results better than the live valuation on 2 of 4 nights; on average 0.20 better on a ranking score from -1 to 1; no clear difference yet. The weighted mix: better on 2 of 4, 0.30 better on average.",
+   "do": "Decision due on Dec 10: re-read its card then and decide. Your call.",
+   "tone": "due"
   }
  ],
  "money": {
@@ -1775,7 +1795,12 @@
     "read": "graded autopilot builds",
     "stop_rule": "each step's size reviewed against base on finish pct and top-1%",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Autopilot step sizes",
+    "what": "How each step of the Autopilot bank (base, popular-player busts, minutes surprises) does against the base on finish and top-1% rate.",
+    "plain_status": "8 of 10 builds in so far; the review comes at 10.",
+    "do": "Nothing, keep watching; re-read at 10 builds (8 of 10 so far).",
+    "tone": ""
    },
    {
     "id": "f8",
@@ -1787,7 +1812,12 @@
     "read": "graded nights toward the review",
     "stop_rule": "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Teammates sharing points in the sim",
+    "what": "Whether making teammates share a fixed pool of points in the sim beats the previous sim.",
+    "plain_status": "6 of 10 nights in so far; the review comes at 10.",
+    "do": "Nothing, keep watching; re-read at 10 nights (6 of 10 so far).",
+    "tone": ""
    },
    {
     "id": "f6",
@@ -1799,7 +1829,12 @@
     "read": "graded nights toward the review",
     "stop_rule": "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Flagship field settings refit",
+    "what": "Whether the refitted flagship field settings match the real field's duplicate lineups better than the previous settings.",
+    "plain_status": "5 of 10 nights in so far; the review comes at 10.",
+    "do": "Nothing, keep watching; re-read at 10 nights (5 of 10 so far).",
+    "tone": ""
    },
    {
     "id": "small_group",
@@ -1811,7 +1846,12 @@
     "read": "small contests since 2026-12-07",
     "stop_rule": "REVIEW at 30 small contests on finish pct (primary), top-10% and dollars; a small-field gamma fitted then; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over)",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Small contests: a capped bet to gather data",
+    "what": "How our entries do in qualifiers, satellites, the Big Five, the Full Court Press and contests under 100 entries, under a nightly cap.",
+    "plain_status": "8 of 30 small contests in so far; the review comes at 30.",
+    "do": "Nothing, keep watching; re-read at 30 small contests (8 of 30 so far).",
+    "tone": ""
    },
    {
     "id": "t3",
@@ -1823,7 +1863,12 @@
     "read": "graded nights toward the review",
     "stop_rule": "back to gamma 1 if PREVIOUS is closer on KS on 7 or more of 10 (PROVISIONAL)",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Flagship field leaning harder on popular players",
+    "what": "Whether the flagship (Pull Up Jumper) field drawn toward a steeper ownership target matches the real field better than before.",
+    "plain_status": "1 of 10 nights in so far; the review comes at 10.",
+    "do": "Nothing, keep watching; re-read at 10 nights (1 of 10 so far).",
+    "tone": ""
    },
    {
     "id": "flag_best",
@@ -1835,7 +1880,12 @@
     "read": "graded nights toward the review",
     "stop_rule": "back to top-half random if the shadow is ahead on finish pct on 7+ of 10, or the mean is negative beyond 2 SE (PROVISIONAL)",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Flagship contests: entering the best lineups first",
+    "what": "Whether filling flagships with the best lineups by their own payout beats a random pick from the top half.",
+    "plain_status": "1 of 10 nights in so far; the review comes at 10.",
+    "do": "Nothing, keep watching; re-read at 10 nights (1 of 10 so far).",
+    "tone": ""
    },
    {
     "id": "fill_main",
@@ -1847,7 +1897,12 @@
     "read": "re-run on every build (fill_shadow_rand) and graded in 'Mains best first vs top-half random'",
     "stop_rule": "graded against best first: back to top-half random if it is ahead on dollars on 7+ of 10 nights",
     "review_date": null,
-    "source": "scorecard.md"
+    "source": "scorecard.md",
+    "label": "Random fill kept beside the best-first fill",
+    "what": "A random top-half fill re-run every night as the yardstick for entering the best lineups first in main contests.",
+    "plain_status": "Re-run on every build as the comparison for the best-first fill.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "arm-minutes",
@@ -1858,7 +1913,12 @@
     "tag": "proj-2026-12-03-f1f2",
     "read": "last 7: LIVE 6.44 ± 0.34 (7); LIVE − PREV -0.03 ± 0.06 (7); LIVE − RULER -0.03 ± 0.15 (7)",
     "rule": "7 of 7 PREV logged",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+    "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
+    "label": "Minutes accuracy, rotation players",
+    "what": "How far our minutes projections miss for rotation players (10 to 25 projected points).",
+    "plain_status": "Off by 6.44 minutes a player over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "arm-per-minute",
@@ -1869,7 +1929,12 @@
     "tag": "proj-2026-12-03-f1f2",
     "read": "last 7: LIVE 8.76 ± 1.42 (7); LIVE − PREV -0.33 ± 0.12 (7); LIVE − RULER -0.08 ± 0.19 (7)",
     "rule": "7 of 7 PREV logged",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+    "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
+    "label": "Points accuracy, stars",
+    "what": "How far our points projections miss for stars (25 or more projected points).",
+    "plain_status": "Off by 8.76 DraftKings points a player over the last 7 nights; 0.33 better than the previous version and about the same as the fixed benchmark (within noise). Lower is better.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "arm-ownership",
@@ -1880,7 +1945,12 @@
     "tag": "own-2026-12-03-va-total",
     "read": "last 7: LIVE 11.82 ± 1.22 (7) (49%); LIVE − PREV -0.08 ± 0.28 (7); LIVE − RULER -0.37 ± 0.61 (6)",
     "rule": "7 of 7 PREV logged",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+    "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
+    "label": "Ownership accuracy, popular players",
+    "what": "How far our ownership projections miss for the popular players.",
+    "plain_status": "Off by 11.82 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "arm-field",
@@ -1891,7 +1961,12 @@
     "tag": "field-2026-12-03-classes",
     "read": "last 7: +3.2 ± 3.7 (7) (+5.9 ± 3.9 (7))",
     "rule": "no PREVIOUS column",
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+    "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
+    "label": "Simulated score lines against real",
+    "what": "How far the sim's cash line and top-10% line sit from the real contests'.",
+    "plain_status": "Over the last 7 nights the sim's cash line sat 3.2 points above the real one and its top-10% line 5.9 points above. Closer is better.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "arm-results",
@@ -1902,7 +1977,12 @@
     "tag": null,
     "read": "last 7: -91.16 ± 43.77 (7) (-6%)",
     "rule": null,
-    "source": "scorecard.md (LIVE / PREVIOUS / RULER)"
+    "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
+    "label": "Results: money",
+    "what": "Our net winnings a night over the last week of nights.",
+    "plain_status": "Lost $91.16 a night over the last 7 nights (return -6%). Higher is better.",
+    "do": "Nothing, keep watching.",
+    "tone": ""
    },
    {
     "id": "tiers",
@@ -1911,7 +1991,12 @@
     "chip": "review 2026-12-16",
     "read": "scheduled review",
     "review_date": "2026-12-16",
-    "source": "the operator's review schedule (2026-12-04)"
+    "source": "the operator's review schedule (2026-12-04)",
+    "label": "Projection groups re-check",
+    "what": "A scheduled re-check, after 20 nights, of the projected-minutes groups the cards grade by.",
+    "plain_status": "A scheduled review on Dec 16.",
+    "do": "Nothing, keep watching; re-read on Dec 16.",
+    "tone": ""
    },
    {
     "id": "f9_rerun",
@@ -1920,7 +2005,12 @@
     "chip": "review 2026-12-16",
     "read": "scheduled review",
     "review_date": "2026-12-16",
-    "source": "the operator's review schedule (2026-12-04)"
+    "source": "the operator's review schedule (2026-12-04)",
+    "label": "Salary in the ownership model, re-run",
+    "what": "Whether adding a salary term to the ownership model helps, re-run with 10 more nights per contest type.",
+    "plain_status": "A scheduled review on Dec 16.",
+    "do": "Nothing, keep watching; re-read on Dec 16.",
+    "tone": ""
    }
   ],
   "shadows": []
@@ -5863,8 +5953,8 @@
       "label": "Blending our projection with Gajewski and RotoWire",
       "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
       "status": "Better than ours alone on 9 of 12 nights; on average the blend misses by 0.19 DraftKings points a player less; proven.",
-      "do": "Decision due: we recommend keeping it (behind on only 3 of the last 7). Your call.",
-      "tone": "due"
+      "do": "Keep it (adopted Dec 8). Nothing to decide unless it falls behind ours on most of the last 7 nights (behind on 3 now).",
+      "tone": ""
      }
     ]
    },
@@ -6504,7 +6594,12 @@
       ],
       "tag": null,
       "trend": "▲ on 12 of 26 nights, 2 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "How concentrated the field's top 8 players are",
+      "what": "How far the simulated field's ownership of the 8 most-owned players is from the real field's, by contest type.",
+      "status": "Combined ownership of the top 8, in percentage points a night: main contests off by 25.3 (too low on 18 of 26); flagships off by 31.3 (too low on 10 of 23); the small group off by 61.0 (too low on 3 of 3). Lower is better. Main contests better than usual on 12 of 26 nights.",
+      "tone": ""
      },
      {
       "id": "own-top3",
@@ -6797,7 +6892,12 @@
       ],
       "tag": null,
       "trend": "▲ on 15 of 30 nights, 3 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Finding the 3 most popular players",
+      "what": "How many of each contest's 3 most-owned players were also in our own top 3.",
+      "status": "We had 52% since Dec 3 (was 46%, Nov 28 to Dec 2): better, but within normal night-to-night swings. Higher is better.",
+      "tone": ""
      },
      {
       "id": "own-grid",
@@ -6850,7 +6950,12 @@
       ],
       "tag": null,
       "trend": "A standing table, no nightly mark.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Ownership bands: predicted against real",
+      "what": "Whether players land in the ownership band we predicted: under 5%, 5 to 20%, or over 20%.",
+      "status": "85% of players landed in the ownership band we predicted (under 5%, 5 to 20%, over 20%), over 5,318 player-contests since Dec 3. Of the players we put over 20%, 65% were. Higher is better.",
+      "tone": ""
      },
      {
       "id": "own-type",
@@ -6916,7 +7021,12 @@
       ],
       "tag": null,
       "trend": "A standing table, no nightly mark.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Ownership miss by contest type",
+      "what": "How far our ownership projections miss for the popular players, contest by contest, by contest type.",
+      "status": "Average miss in percentage points since Dec 3 (before: Nov 28 to Dec 2): main contests 11.03 (was 10.52); flagships 13.04 (was 12.81). Lower is better.",
+      "tone": ""
      },
      {
       "id": "own-misses",
@@ -6973,7 +7083,12 @@
       ],
       "tag": null,
       "trend": "A standing table, no nightly mark.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Biggest ownership misses, last graded night",
+      "what": "The five players whose real ownership was furthest from our projection on the last graded night, and why.",
+      "status": "Biggest on Dec 7: B.J. Edwards 23.9 points more owned than we projected, Trevin Jirak 21.1 points less owned than we projected. Most common causes over 29 nights: chalk team 46, other 33, Vegas total 29.",
+      "tone": ""
      }
     ],
     "tests": [
@@ -7098,7 +7213,12 @@
       "tag": "PROVEN",
       "read": "Forward: gain +1.475 ± 0.563 over 8 nights (PROVEN).",
       "trend": "Backtested strong on 6 nights; ahead on 7 of the first 8 forward nights.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Ownership model: Gajewski's values plus game totals",
+      "what": "Whether projecting ownership from Gajewski's player values and the game's betting total beats our old ownership model.",
+      "status": "Better than the old model on 7 of 8 nights; on average it misses popular players' ownership by 1.5 percentage points less; proven.",
+      "do": "Nothing, keep watching; re-read at night 10 (8 of 10 so far).",
+      "tone": ""
      }
     ]
    },
@@ -7361,7 +7481,12 @@
       ],
       "tag": null,
       "trend": "Trending better over the last 5 nights.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Does the sim trust our lineups too much?",
+      "what": "How our lineups scored against their projections, compared with how the field's lineups scored against theirs.",
+      "status": "Our lineups' score against their projections, compared with the field's: level since Dec 3 (was 1.5 points above, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Higher is better; below means the sim trusted ours too much.",
+      "tone": ""
      },
      {
       "id": "field-calib",
@@ -7429,7 +7554,12 @@
       ],
       "tag": null,
       "trend": "▲ on 3 of 4 nights, 3 of the last 4.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Do the sim's lineup values match real results?",
+      "what": "Whether the lineups the sim values most really do better, and whether its predicted top-1% and cash rates come true.",
+      "status": "No graded nights since Dec 3 yet; before that, in the right order on 3 of 4 nights. Over 7 builds our entries were predicted to finish top 1% 3.94% of the time and did 1.20%; to cash 39.9%, and did 27.0%: the sim is too optimistic.",
+      "tone": ""
      },
      {
       "id": "field-bar-cash",
@@ -7672,7 +7802,12 @@
       ],
       "tag": null,
       "trend": "▲ on 0 of 24 nights, 0 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Simulated cash line against the real one",
+      "what": "How close the score the sim says it takes to reach the cash line is to the real contests' score.",
+      "status": "The simulated cash line compared with the real one: 3.2 points above since Dec 3 (was 3.5 points above, Nov 28 to Dec 2): better, but within normal night-to-night swings. Closer is better: within 1.5 points on 0 of 24 nights.",
+      "tone": ""
      },
      {
       "id": "field-bar-top10",
@@ -7915,7 +8050,12 @@
       ],
       "tag": null,
       "trend": "▲ on 2 of 24 nights, 0 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Simulated top-10% line against the real one",
+      "what": "How close the score the sim says it takes to reach the top-10% line is to the real contests' score.",
+      "status": "The simulated top-10% line compared with the real one: 5.9 points above since Dec 3 (was 3.6 points above, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Closer is better: within 1.5 points on 2 of 24 nights.",
+      "tone": ""
      },
      {
       "id": "field-construction",
@@ -8308,7 +8448,12 @@
       ],
       "tag": null,
       "trend": "▲ on 3 of 30 nights, 0 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Simulated field's ownership against the real field",
+      "what": "How much total ownership the simulated field's lineups carry compared with the real field's lineups.",
+      "status": "Total ownership of the simulated lineups compared with the real ones: 27.6 points less since Dec 3 (was 19.4 points less, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Closer is better: within 10 points on 3 of 30 nights.",
+      "tone": ""
      }
     ],
     "tests": [
@@ -8414,7 +8559,12 @@
       "tag": "NOISE",
       "read": "Forward: gain -0.333 ± 0.422 over 6 nights (NOISE).",
       "trend": "DECISION DUE: 6 of 5 in, ahead 2.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Simulated field: drawn from the player pool, with a popular core and copied lineups",
+      "what": "Whether the way we simulate the other entrants' lineups looks more like the real field than the previous way.",
+      "status": "The new field was closer to the real flagship field than the previous one on 2 of 6 nights; no clear difference yet.",
+      "do": "Keep it. Its flagship check was read on Dec 9 and recorded only (its rule said go back to the previous flagship field; the newer flagship ownership target replaced that step). Nothing to decide.",
+      "tone": ""
      },
      {
       "id": "field-mixture",
@@ -8498,7 +8648,12 @@
       "tag": "NOISE",
       "read": "Forward: gain +0.200 ± 0.178 over 4 nights (NOISE).",
       "trend": "Noisy on all 4 nights, no signal.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Lineup values: mixing the sources' projections",
+      "what": "Whether valuing lineups on a mix of ours, Gajewski's and RotoWire's projections (equal or weighted) orders real results better than the live valuation.",
+      "status": "The equal mix ranked real results better than the live valuation on 2 of 4 nights; on average 0.20 better on a ranking score from -1 to 1; no clear difference yet. The weighted mix: better on 2 of 4, 0.30 better on average.",
+      "do": "Nothing, keep watching; re-read on Dec 10.",
+      "tone": ""
      }
     ],
     "to_build": [
@@ -8777,7 +8932,12 @@
       ],
       "tag": null,
       "trend": "▲ on 13 of 27 nights, 2 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Does the bank hold the lineups that win?",
+      "what": "How much of each big contest's real top 100 our bank holds or comes within 2 players of, against a random sample of the field.",
+      "status": "Share of each real top 100 our bank came close to, compared with a random sample of the field: 7.3 points more since Dec 3 (was 13.5 points more, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Higher is better.",
+      "tone": ""
      }
     ],
     "tests": [
@@ -8829,7 +8989,12 @@
       "tag": null,
       "read": "Forward: no graded nights yet.",
       "trend": "Backtested strong on 19 nights; no forward nights yet.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Autopilot, second version",
+      "what": "Whether the newer Autopilot bank (a base draw plus popular-player busts and minutes surprises) holds more of each contest's real top 100 than the previous Autopilot.",
+      "status": "No graded nights yet.",
+      "do": "Nothing, keep watching; re-read at night 10 (0 of 10 so far).",
+      "tone": ""
      },
      {
       "id": "bank-draw",
@@ -8991,7 +9156,12 @@
       "tag": "PROVEN",
       "read": "Forward: gain +6.089 ± 2.836 over 12 nights (PROVEN).",
       "trend": "DECISION DUE: 12 of 10 in, ahead 10.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "How the bank draws lineups",
+      "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes.",
+      "status": "Better than the old draw on 10 of 12 nights; on average our lineups finish 6.1 percentile points higher; proven.",
+      "do": "Decision due: we recommend keeping it (better on 10 of 12). Your call.",
+      "tone": "due"
      }
     ]
    },
@@ -9254,7 +9424,12 @@
       ],
       "tag": null,
       "trend": "▲ on 13 of 26 nights, 4 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Kept lineups against the whole bank",
+      "what": "Whether the lineups we keep after the cut finish better than the whole bank they came from.",
+      "status": "Finish of the kept lineups compared with the whole bank: 5.8 percentile points better since Dec 3 (was 6.7 percentile points better, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Higher is better.",
+      "tone": ""
      }
     ],
     "tests": [
@@ -9367,7 +9542,12 @@
       "tag": "PROVEN",
       "read": "Forward: gain +2.133 ± 0.929 over 6 nights (PROVEN).",
       "trend": "Backtested strong on 19 nights; ahead on 5 of the first 6 forward nights.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Cutting by how often a lineup cashes",
+      "what": "Whether ranking the bank by how often each lineup cashes in the sim keeps better lineups than ranking by its value.",
+      "status": "Better than ranking by value on 5 of 6 nights; on average the kept lineups come close to 2.1 percentage points more of the real top 100; proven.",
+      "do": "Nothing, keep watching; re-read at night 10 (6 of 10 so far).",
+      "tone": ""
      },
      {
       "id": "cut-keep",
@@ -9469,7 +9649,12 @@
       "tag": "PROVEN",
       "read": "Forward: gain +4.300 ± 1.494 over 6 nights (PROVEN).",
       "trend": "No backtest; ahead on 5 of the first 6 forward nights.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Keeping 2,000 lineups after the cut",
+      "what": "Whether keeping 2,000 lineups after the cut, instead of 1,000, keeps more of the lineups that finish near the top.",
+      "status": "Better than keeping 1,000 on 5 of 6 nights; on average the kept lineups come close to 4.3 percentage points more of the real top 100; proven.",
+      "do": "Nothing, keep watching; re-read at night 10 (6 of 10 so far).",
+      "tone": ""
      }
     ]
    },
@@ -9732,7 +9917,12 @@
       ],
       "tag": null,
       "trend": "▲ on 13 of 26 nights, 3 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Entered lineups against random picks",
+      "what": "Whether the lineups we enter win more than random lineups picked from the same kept pool.",
+      "status": "Winnings of our entered lineups compared with random picks, a night: $57.96 less since Dec 3 (was $16.71 less, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Higher is better.",
+      "tone": ""
      }
     ],
     "tests": [
@@ -9836,7 +10026,12 @@
       "tag": "NOISE",
       "read": "Forward: gain -1.210 ± 10.266 over 6 nights (NOISE).",
       "trend": "Noisy on all 6 nights, no signal.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Main contests: entering the best lineups first",
+      "what": "Whether filling main contests with the best lineups by value first earns more than a random pick from the top half.",
+      "status": "Better than a random top-half fill on 3 of 6 nights; on average it wins $1.21 a night less; no clear difference yet.",
+      "do": "Nothing, keep watching; re-read at night 10 (6 of 10 so far).",
+      "tone": ""
      }
     ]
    },
@@ -9943,7 +10138,12 @@
       ],
       "tag": null,
       "trend": "▲ on 3 of 7 nights, 2 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "do": "Nothing, keep watching.",
+      "label": "Contest mix against the rules",
+      "what": "Whether each night's contests and entries kept to the contest-selection rules and caps.",
+      "status": "3 of 7 checked nights kept to the rules. The last checked night, Dec 8, was flagged: small contest outside the cap list (2 entries).",
+      "tone": ""
      }
     ],
     "tests": [
@@ -10227,7 +10427,12 @@
       "tag": "NOISE",
       "read": "Forward: gain -7.145 ± 3.180 over 20 nights (NOISE).",
       "trend": "Noisy on all 24 nights, no signal.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Flagship contests kept small",
+      "what": "Whether our few flagship entries a night finish as well as our main-contest entries.",
+      "status": "Flagships finished better than our main entries on 5 of 20 nights with a comparison; on average 7.1 percentile points worse; worse, beyond normal night-to-night swings.",
+      "do": "Nothing, keep watching; re-read at night 30 (24 of 30 so far).",
+      "tone": "worse"
      }
     ]
    }
