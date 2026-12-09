@@ -598,6 +598,7 @@ def build(slates=None, arms=None, today=None):
     doc = conform(sc, dec, mon, fin, slates, last)
     doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals, slates=slates, sel=sel)
     reviews_dated(doc, today)
+    dk_cards.add_plain(doc["cards"], today)          # the plain-English lines, after the dated reviews (display only)
     return doc
 
 

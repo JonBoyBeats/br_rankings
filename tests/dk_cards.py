@@ -1,6 +1,7 @@
 """The Results page's cards (scripts/dk_cards.py): rule 5 tags, marks, the trend sentence's rules, eras, and the sections'
 discipline (at most 3 open tests, each naming its decision).   python3 tests/dk_cards.py"""
 import os, sys
+import statistics as St
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import dk_cards as C  # noqa: E402
@@ -271,6 +272,62 @@ check("keep card: marks live minus the keep-1,000 shadow, reviewed at 10", _kc["
       and dict(_kc["details"])["Missing shadows"] == "none")
 _mb = C.finish(C.main_best_card(data=(["2026-12-05_1"], {"fill_shadow_rand": {"dollars": [2.5], "top100": [0.0]}}, [])), today="2026-12-05")
 check("mains best-first card: marks entered minus top-half random dollars", _mb["marks"][0]["m"] == "+" and _mb["marks"][0]["slate"] == "2026-12-05_1")
+
+
+# plain English (2026-12-09, the owner via the hub): every visible card in the converted sections has What / Status / Do,
+# none of the three (nor the plain name) carries a code, the tags are translated, and a due card's Do is a recommendation
+import json as _json, re as _re  # noqa: E402
+CODES = _re.compile(r"\bF\d|\bT\d|MAE|\bEra\b|±")
+_doc = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis", "cbb", "dk", "results.json")))
+_cards = [(s["id"], c) for s in _doc["cards"]["sections"] for c in s["tests"] + s["scoreboards"]]
+_conv = [(sid, c) for sid, c in _cards if C.PLAIN_SECTIONS is None or sid in C.PLAIN_SECTIONS]
+_vis = [c for sid, c in _conv if not c.get("hidden")]
+check("plain: every visible card in %s has What, Status and Do" % (C.PLAIN_SECTIONS or "every section"),
+      _vis and all(c.get("what") and c.get("status") and c.get("do") for c in _vis), [c["id"] for c in _vis if not c.get("do")])
+_bad = [(c["id"], k, c[k]) for c in _vis for k in ("label", "what", "status", "do") if CODES.search(c.get(k) or "")]
+check("plain: no code (F1, T1, MAE, Era, ±) in any visible line", not _bad, _bad)
+check("plain: hidden cards stay hidden and get no lines", all(not c.get("what") for _, c in _cards if c.get("hidden")))
+_due = [c for c in _vis if str(c.get("trend", "")).startswith("DECISION DUE")]
+check("plain: a decision-due card says so, recommends and leaves the call to the owner, in red",
+      all(c["do"].startswith("Decision due: we recommend") and "Your call" in c["do"] and c["tone"] == "due" for c in _due), [c["id"] for c in _due])
+check("plain: the patched lines are what plain() writes now (no hand edits)",
+      all({k: c.get(k) for k in ("label", "what", "status", "do", "tone")} == C.plain(c, _doc["meta"]["generated"][:10]) for c in _vis))
+_t = C.finish({"id": "f1f2", "kind": "test", "marks": nights("++-++"), "decision": {"at": 10, "action": "x"}, "backtest": None})
+_p = C.plain(_t, "2026-12-09")
+check("plain: a test's status counts better nights, the mean gain in points, the tag in words; not due: keep watching",
+      _p["status"] == "Better than the old way on 4 of 5 nights; on average it misses by 0.60 DraftKings points a player less; likely real but not proven."
+      and _p["do"] == "Nothing, keep watching; re-read at night 10 (5 of 10 so far)." and _p["tone"] == "", _p)
+check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
+      ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
+_s = C.finish({"id": "proj-lock", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v, "outs": 2, "false_out": 1} for d, m, v in
+              (("2026-11-29", "+", 1.0), ("2026-11-30", "+", 1.0), ("2026-12-01", "+", 1.0), ("2026-12-04", "-", 9.0), ("2026-12-05", "-", 9.0), ("2026-12-06", "-", 9.0))]})
+_p = C.plain(_s, "2026-12-06")
+check("plain: a scoreboard names the period in dates, the unit, the direction and worse in colour",
+      _p["status"].startswith("Projected starters who played under 8 minutes: 9.0% since Dec 3 (was 1.0%, Nov 28 to Dec 2): worse. Lower is better.")
+      and _p["tone"] == "worse", _p)
+
+# the mark colours (the owner via the hub, 2026-12-09): green (▲, "+") = a good night for what we want, red (▼, "-") = a bad
+# one, whichever way the number moves. GOOD: each scoreboard's good direction in words, checked against its values.
+GOOD = {"field-bar-cash": ("near", 1.5), "field-bar-top10": ("near", 1.5), "field-construction": ("near", 10.0), "proj-lock": "low", "proj-team-totals": "low", "own-chalk": "low", "own-top3": "high", "bank-cover": "high", "cut-pool": "high",
+        "fill-vs-random": "high", "own-top8": "low"}
+_wrong = []
+for _sid, _c in _cards:
+    for _m in _c.get("marks") or []:
+        _g = _m.get("g")
+        if isinstance(GOOD.get(_c["id"]), tuple):
+            if (_m["m"] == "+") != (abs(_m["v"]) < GOOD[_c["id"]][1]):
+                _wrong.append((_c["id"], _m["date"], _m["m"], _m["v"]))
+            continue
+        if _m["m"] == "+" and _g is not None and not _g > 0 or _m["m"] == "-" and _g is not None and not _g < 0:
+            _wrong.append((_c["id"], _m["date"], _m["m"], _g))
+    if GOOD.get(_c["id"]) in ("low", "high"):
+        _vs = sorted(m["v"] for m in _c["marks"] if m.get("v") is not None)
+        _med = St.median(_vs)
+        for _m in _c["marks"]:
+            good = _m["v"] < _med if GOOD[_c["id"]] == "low" else _m["v"] > _med
+            if _m["m"] == "+" and not good or _m["m"] == "-" and good:
+                _wrong.append((_c["id"], _m["date"], _m["m"], _m["v"], _med))
+check("marks: every card's green / red follows its good direction (a lower error is green)", not _wrong, _wrong[:5])
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

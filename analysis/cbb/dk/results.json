@@ -4146,7 +4146,12 @@
       ],
       "tag": null,
       "trend": "▲ on 3 of 14 nights, 2 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Minutes accuracy, ours against the sources",
+      "what": "How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
+      "status": "Our minutes are off by 5.6 minutes a player since Dec 3 (was 5.1, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
+      "do": "Nothing, keep watching.",
+      "tone": ""
      },
      {
       "id": "proj-ppm",
@@ -4339,7 +4344,12 @@
       ],
       "tag": null,
       "trend": "▲ on 3 of 14 nights, 2 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Scoring-rate accuracy, ours against the sources",
+      "what": "How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
+      "status": "Our scoring rate is off by 0.236 points a minute since Dec 3 (was 0.246, Nov 28 to Dec 2): better, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
+      "do": "Nothing, keep watching.",
+      "tone": ""
      },
      {
       "id": "proj-component",
@@ -4540,7 +4550,14 @@
       ],
       "tag": null,
       "trend": "▲ on 8 of 14 nights, 4 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "reread_at": 10,
+      "forward_from": "2026-12-08",
+      "label": "Blend method: the middle value against weighted parts",
+      "what": "Whether building the blend from each source's minutes and scoring rate, weighted by its past accuracy, would beat the live blend. Shadow only; nothing live changes.",
+      "status": "Since Dec 8 the weighted version misses by 0.11 DraftKings points a player less than the live blend, better on 1 of 1 night; too few nights to tell. In a replay of Nov 27 to Dec 7 it was better on 9 of 13 nights, by about 0.03 points a player.",
+      "do": "Nothing, keep watching; re-read at night 10 (1 of 10 so far).",
+      "tone": ""
      },
      {
       "id": "proj-lock",
@@ -5137,7 +5154,12 @@
       ],
       "tag": null,
       "trend": "▲ on 0 of 32 nights, 0 of the last 5.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Starters and outs at lock",
+      "what": "How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
+      "status": "Projected starters who played under 8 minutes: 1.8% since Dec 3 (was 1.3%, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. 2 of 42 players we listed Out played anyway.",
+      "do": "Nothing, keep watching.",
+      "tone": ""
      },
      {
       "id": "proj-team-totals",
@@ -5669,7 +5691,12 @@
       "tag": "DIRECTIONAL",
       "read": "Forward: gain +0.039 ± 0.026 over 7 nights (DIRECTIONAL).",
       "trend": "DECISION DUE: 7 of 7 in, ahead 6.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Bench minutes projected first",
+      "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
+      "status": "Better than the old way on 6 of 7 nights; on average it misses by 0.04 DraftKings points a player less; likely real but not proven.",
+      "do": "Decision due: we recommend keeping it (better on 6 of 7). Your call.",
+      "tone": "due"
      },
      {
       "id": "blend",
@@ -5832,7 +5859,12 @@
       "tag": "PROVEN",
       "read": "Forward: gain +0.191 ± 0.083 over 12 nights (PROVEN).",
       "trend": "DECISION DUE: 12 of 7 in, ahead 9.",
-      "era": "Era 3"
+      "era": "Era 3",
+      "label": "Blending our projection with Gajewski and RotoWire",
+      "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
+      "status": "Better than ours alone on 9 of 12 nights; on average the blend misses by 0.19 DraftKings points a player less; proven.",
+      "do": "Decision due: we recommend keeping it (behind on only 3 of the last 7). Your call.",
+      "tone": "due"
      }
     ]
    },

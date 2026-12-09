@@ -27,7 +27,15 @@ async function render(b, page, js) {
     text: (document.querySelectorAll("#results details").forEach(d => d.open = true), document.getElementById("results").innerText),
     ids: [...document.querySelectorAll("#results > section.brr-card")].map(s => s.id),
     titles: [...document.querySelectorAll("#results > section.brr-card > h2")].map(x => x.textContent),
-    nav: [...document.querySelectorAll("#results .brr-bar a")].map(a => a.textContent) }));
+    nav: [...document.querySelectorAll("#results .brr-bar a")].map(a => a.textContent),
+    // what shows before any tap: each section with every <details> cut down to its <summary> (2026-12-09, plain cards)
+    visible: Object.fromEntries([...document.querySelectorAll("#results > section.brr-card")].map(sec => {
+      const k = sec.cloneNode(true);
+      k.querySelectorAll("details").forEach(d => [...d.children].forEach(ch => { if (ch.tagName !== "SUMMARY") ch.remove(); }));
+      return [sec.id, k.textContent];
+    })),
+    eraFolded: !!document.querySelector("#results details.brr-eras") || !document.querySelector("#results .brr-eras"),
+    marks: [...document.querySelectorAll("#results .brr-item")].map(d => ({ id: d.id, cls: [...d.querySelectorAll(".brr-strip .m")].map(m => m.className) })) }));
   out.errors = errors;
   await pg.close();
   return out;
@@ -60,6 +68,22 @@ async function render(b, page, js) {
   const tt = doc.cards.sections.flatMap(s => s.scoreboards || []).filter(x => x.id === "proj-team-totals");
   check("CBB: Team totals vs Vegas stored (hidden) but not drawn", tt.length === 1 && tt[0].hidden === true && (tt[0].marks || []).length > 0
     && !/id="card-proj-team-totals"/.test(c.html) && !/Team totals vs Vegas/.test(c.html), tt.length);
+  // plain English (2026-12-09, the owner via the hub): the converted sections show no code before a tap; each plain card shows
+  // What / Status / Do; the period key is folded; a mark's colour class follows the night's good / bad reading in the data
+  const PLAIN = (process.env.PLAIN_SECTIONS || "projections").split(",");
+  const CODES = /\bF\d|\bT\d|MAE|\bEra\b|±/;
+  const secs = doc.cards.sections.filter(s => PLAIN.includes("all") || PLAIN.includes(s.id));
+  secs.forEach(s => {
+    const v = c.visible["brr-" + s.id] || "";
+    check("plain: " + s.id + " shows no code before a tap", v.length > 50 && !CODES.test(v), (v.match(new RegExp(".{0,60}(" + CODES.source + ").{0,60}")) || [])[0]);
+    const vis = (s.tests || []).concat(s.scoreboards || []).filter(x => !x.hidden);
+    check("plain: " + s.id + " cards each show What / Status / Do", vis.every(x => x.what && v.includes("What: " + x.what) && v.includes("Status: " + x.status) && v.includes("Do: " + x.do)), vis.map(x => x.id));
+  });
+  check("plain: the period key (eras) is behind a tap", c.eraFolded);
+  const byId = Object.fromEntries(doc.cards.sections.flatMap(s => (s.tests || []).concat(s.scoreboards || [])).map(x => ["card-" + x.id, x]));
+  const want = { "+": "m up", "-": "m dn", "0": "m eq" };
+  const off = c.marks.filter(r => byId[r.id] && r.cls.join() !== (byId[r.id].marks || []).map(m => want[m.m]).join());
+  check("marks: every strip mark's colour class (up green, dn red) matches its night's good / bad reading", c.marks.length > 10 && !off.length, off.map(r => r.id));
   await b.close();
   console.log(ok + " passed, " + bad + " failed");
   process.exit(bad ? 1 : 0);

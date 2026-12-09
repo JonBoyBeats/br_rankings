@@ -302,7 +302,7 @@ def proj_component(doc, today=None):
                  "note": "(f)'s current weights: 1 / MAE over the graded source slates so far, normalised."}
     return {"id": "proj-component", "kind": "scoreboard", "title": "Median blend vs component blend",
             "read": head, "era_line": line(back, "Backfill 2026-11-27 to 2026-12-07 (prereg replay, context only)"),
-            "marks": rows, "table": table,
+            "marks": rows, "table": table, "reread_at": at, "forward_from": C.get("forward_from") or "2026-12-08",
             "mark_rule": "▲ the component blend's T1–T3 DK points MAE below the median blend's that night (by 0.02+), ▼ above it.",
             "details": [["Median blend", "the live projection: median of ours / Gajewski / RotoWire DK points"],
                         ["Component blend", "per tier, each source's minutes and points per minute weighted by 1 / its MAE over "
@@ -1090,6 +1090,208 @@ def rules_board(sel, today=None):
                             sm.get("since", "–"), sm.get("contests", 0), sm.get("review_at", 30), R_cap_text(sm.get("cap")))],
                         ["Nightly table", "Research: Contest selection vs the rules (fees by class, shares, flags)"],
                         ["Rules", "br_rankings 5d1d430 and the operator, 2026-12-02/03"]]}
+
+
+# ---- plain English (2026-12-09, the owner via the hub; display only) --------------------------------------------------
+# Every card's visible part is three lines, written here from the card's own stored numbers (its marks, forward count, tag
+# and decision), never typed: WHAT it tracks, its STATUS in real units naming which way is better, and what to DO now.
+# Codes (tiers, eras, rule-5 tags, ±) stay in the card's details. plain() reads only the finished card, so the same lines
+# come out of a full build (dk_results.build) and of a patch of a stored results.json.
+TAG_WORDS = {"PROVEN": "proven", "DIRECTIONAL": "likely real but not proven", "NOISE": "no clear difference yet"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+SWINGS = 2.0          # an era-to-era change inside 2 x its combined SE reads "within normal night-to-night swings"
+
+
+def day(d):
+    y, m, dd = d[:10].split("-")
+    return "%s %d" % (MONTHS[int(m) - 1], int(dd))
+
+
+def era_span(name):
+    """An era as dates: 'since Dec 3' (open) or 'Nov 28 to Dec 2'."""
+    for n, lo, hi, _ in ERAS:
+        if n == name:
+            return ("since " + day(lo)) if hi is None else "%s to %s" % (day(lo), day(hi))
+    return name
+
+
+def tag_words(t):
+    return TAG_WORDS.get(t, "too few nights to tell")
+
+
+def nights_word(n):
+    return "%d night%s" % (n, "" if n == 1 else "s")
+
+
+def is_due(card):
+    return str(card.get("trend") or "").startswith("DECISION DUE")
+
+
+def era_compare(card, fmt, unit, lower_better=True, key="v", today=None):
+    """(current mean, prior mean, the comparison in words, worse beyond swings?) from the card's marks by era, the same
+    means as its era line."""
+    cur = current_era(today)
+    names = [e[0] for e in ERAS]
+    prior = names[names.index(cur) - 1] if names.index(cur) else None
+    be = by_era(card.get("marks") or [], key)
+    m1, s1, n1 = mean_se(be.get(cur, []))
+    m0, s0, n0 = mean_se(be.get(prior, [])) if prior else (None, None, 0)
+    if not n1:
+        return None, None, "no graded nights %s yet" % era_span(cur), False
+    now = (fmt % m1) + unit
+    if not n0:
+        return m1, None, "%s %s" % (now, era_span(cur)), False
+    a, b = fmt % m1, fmt % m0
+    if a == b:
+        return m1, m0, "%s %s (the same %s)" % (now, era_span(cur), era_span(prior)), False
+    up = m1 > m0
+    worse = up if lower_better else not up
+    noise = s1 is not None and s0 is not None and abs(m1 - m0) <= SWINGS * math.sqrt(s1 ** 2 + s0 ** 2)
+    words = "%s %s (was %s, %s): %s%s" % (now, era_span(cur), b + ("%" if unit == "%" else ""), era_span(prior).replace("since", "from"),
+                                          "worse" if worse else "better", ", but within normal night-to-night swings" if noise else "")
+    return m1, m0, words, worse and not noise
+
+
+def forward_gains(card):
+    return [m.get("g") for m in card.get("marks") or [] if m.get("phase") == "forward" and m.get("g") is not None]
+
+
+def test_status(card, better, unit_pos, unit_neg, fmt):
+    """'Better than X on a of k nights; on average <gain>; <tag in words>.' from the forward marks (the read line's numbers)."""
+    fw = card.get("forward") or {}
+    g = forward_gains(card)
+    k, a = fw.get("k", 0), fw.get("ahead", 0)
+    if not k:
+        return "No graded nights yet."
+    m = mean_se(g)[0]
+    if m is None:
+        return "%s on %d of %d nights." % (better, a, k)
+    x = fmt % abs(m)
+    gain = (unit_pos if m >= 0 else unit_neg) % x
+    return "%s on %d of %d nights; on average %s; %s." % (better, a, k, gain, tag_words(card.get("tag")))
+
+
+def test_do(card, rec=None, today=None):
+    """The DO line of a test. Due: the recommendation (rec) and the owner decides. Otherwise: keep watching, re-read at
+    the decision's date or night."""
+    dec, fw = card.get("decision") or {}, card.get("forward") or {}
+    if is_due(card):
+        return "Decision due: we recommend %s. Your call." % (rec or "you review it")
+    when = ("re-read on %s" % day(dec["date"])) if dec.get("date") else ("re-read at night %d (%d of %d so far)" % (
+        dec["at"], fw.get("k", 0), dec["at"])) if dec.get("at") else "keep watching"
+    return "Nothing, keep watching; %s." % when
+
+
+def majority_rec(card):
+    """Keep if ahead on most forward nights, revert if behind on most (the pre-registered 'most' rule)."""
+    fw = card.get("forward") or {}
+    k, a = fw.get("k", 0), fw.get("ahead", 0)
+    return "keeping it (better on %d of %d)" % (a, k) if a > k / 2 else "reverting it (better on only %d of %d)" % (a, k)
+
+
+def verdict_rec(card):
+    """The paired review rule (review_verdict) on the forward gains, oldest first, at the decision count."""
+    v = review_verdict(forward_gains(card), (card.get("decision") or {}).get("at") or 10)
+    return {"keep": "keeping it", "revert": "reverting it"}.get(v)
+
+
+def p_f1f2(c, today=None):
+    return {"label": "Bench minutes projected first",
+            "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
+            "status": test_status(c, "Better than the old way", "it misses by %s DraftKings points a player less",
+                                  "it misses by %s DraftKings points a player more", "%.2f"),
+            "do": test_do(c, majority_rec(c))}
+
+
+def p_blend(c, today=None):
+    at = (c.get("decision") or {}).get("at") or 7
+    last = [m["m"] for m in (c.get("marks") or [])[-at:]]
+    behind = sum(1 for m in last if m == "-")
+    rec = ("flagging it for review (behind on %d of the last %d)" % (behind, len(last)) if behind > len(last) / 2
+           else "keeping it (behind on only %d of the last %d)" % (behind, len(last)))
+    return {"label": "Blending our projection with Gajewski and RotoWire",
+            "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
+            "status": test_status(c, "Better than ours alone", "the blend misses by %s DraftKings points a player less",
+                                  "the blend misses by %s DraftKings points a player more", "%.2f"),
+            "do": test_do(c, rec)}
+
+
+def p_minutes(c, today=None):
+    _, _, words, worse = era_compare(c, "%.1f", " minutes a player", True, today=today)
+    up, n = sum(1 for m in c.get("marks") or [] if m["m"] == "+"), len(c.get("marks") or [])
+    return {"label": "Minutes accuracy, ours against the sources",
+            "what": "How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
+            "status": "Our minutes are off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
+            "do": "Nothing, keep watching.", "worse": worse}
+
+
+def p_ppm(c, today=None):
+    _, _, words, worse = era_compare(c, "%.3f", " points a minute", True, today=today)
+    up, n = sum(1 for m in c.get("marks") or [] if m["m"] == "+"), len(c.get("marks") or [])
+    return {"label": "Scoring-rate accuracy, ours against the sources",
+            "what": "How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
+            "status": "Our scoring rate is off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
+            "do": "Nothing, keep watching.", "worse": worse}
+
+
+def p_component(c, today=None):
+    ms = c.get("marks") or []
+    fw = [m["g"] for m in ms if m.get("forward") and m.get("g") is not None]
+    back = [m for m in ms if not m.get("forward") and m.get("g") is not None]
+    at = c.get("reread_at") or 10
+    if fw:
+        m = mean_se(fw)[0]
+        s = "Since %s the weighted version misses by %.2f DraftKings points a player %s than the live blend, better on %d of %s; %s." % (
+            day(c.get("forward_from") or "2026-12-08"), abs(m), "less" if m >= 0 else "more", sum(1 for v in fw if v > 0), nights_word(len(fw)), tag_words(tag(fw)))
+    else:
+        s = "No graded nights since %s yet." % day(c.get("forward_from") or "2026-12-08")
+    if back:
+        bm = mean_se([m["g"] for m in back])[0]
+        s += " In a replay of %s to %s it was better on %d of %d nights, by about %.2f points a player%s." % (
+            day(back[0]["date"]), day(back[-1]["date"]), sum(1 for m in back if m["g"] > 0), len(back), abs(bm), "" if bm >= 0 else " worse")
+    return {"label": "Blend method: the middle value against weighted parts",
+            "what": "Whether building the blend from each source's minutes and scoring rate, weighted by its past accuracy, would beat the live blend. Shadow only; nothing live changes.",
+            "status": s, "do": "Nothing, keep watching; re-read at night %d (%d of %d so far)." % (at, len(fw), at)}
+
+
+def p_lock(c, today=None):
+    _, _, words, worse = era_compare(c, "%.1f", "%", True, today=today)
+    cur = [m for m in c.get("marks") or [] if era_of(m["date"]) == current_era(today)]
+    outs = (" %d of %d players we listed Out played anyway." % (sum(m.get("false_out", 0) for m in cur), sum(m.get("outs", 0) for m in cur))) if cur else ""
+    return {"label": "Starters and outs at lock",
+            "what": "How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
+            "status": "Projected starters who played under 8 minutes: %s. Lower is better.%s" % (words, outs),
+            "do": "Nothing, keep watching.", "worse": worse}
+
+
+PLAIN = {"f1f2": p_f1f2, "blend": p_blend, "proj-minutes-tier": p_minutes, "proj-ppm": p_ppm, "proj-component": p_component,
+         "proj-lock": p_lock}
+PLAIN_SECTIONS = ("projections",)
+
+
+def plain(card, today=None):
+    """{label, what, status, do, tone} for a card, or None when it has no plain lines (it renders as before)."""
+    f = PLAIN.get(card.get("id"))
+    if not f or card.get("hidden"):
+        return None
+    p = f(card, today)
+    worse = p.pop("worse", False) or str(card.get("trend") or "").startswith("Trending worse")
+    p["tone"] = "due" if is_due(card) else "worse" if worse else ""
+    return p
+
+
+def add_plain(cards_doc, today=None, only=PLAIN_SECTIONS):
+    """Writes each card's plain lines into it (sections in `only`; None = all). Returns the ids written."""
+    done = []
+    for s in (cards_doc or {}).get("sections", []):
+        if only is not None and s["id"] not in only:
+            continue
+        for c in s.get("tests", []) + s.get("scoreboards", []):
+            p = plain(c, today)
+            if p:
+                c.update(p)
+                done.append(c["id"])
+    return done
 
 
 # ---- the sections ------------------------------------------------------------------------------------------------

@@ -87,11 +87,25 @@
     if (c.stage) chips.appendChild(h("span", { class: "brr-chip " + (STAGE[c.stage] || ""), text: c.stage === "ADOPTED" ? "ADOPTED · monitoring" : c.stage }));
     if (c.tag) chips.appendChild(h("span", { class: "brr-chip", text: c.tag }));
     if (c.forward && c.forward.of) chips.appendChild(h("span", { class: "brr-chip" + (c.forward.k >= c.forward.of ? " due" : ""), text: "forward " + c.forward.k + " of " + c.forward.of }));
-    var head = h("summary", {}, [h("div", { class: "t", text: c.title }), chips.childNodes.length ? chips : null,
-      h("div", { class: "brr-trend" + (/^DECISION DUE/.test(c.trend || "") ? " due" : /worse/.test(c.trend || "") ? " worse" : ""), text: c.trend }),
-      strip(c.marks), c.read ? h("div", { class: "r", text: c.read }) : null,
-      c.era_line ? h("div", { class: "r brr-prior", text: c.era_line }) : null]);
-    var x = h("div", { class: "x" });
+    var trendCls = "brr-trend" + (/^DECISION DUE/.test(c.trend || "") ? " due" : /worse/.test(c.trend || "") ? " worse" : "");
+    var plain = c.what || c.status || c.do, head, x = h("div", { class: "x" });
+    if (plain) {
+      // plain English (2026-12-09): the summary is the plain name, the night strip and three lines; the shorthand (chips,
+      // trend, read, prior-period line, the code name) moves behind the tap with the rest of the details
+      head = h("summary", {}, [h("div", { class: "t", text: c.label || c.title }), strip(c.marks),
+        c.what ? h("div", { class: "r brr-what" }, [h("b", { text: "What: " }), c.what]) : null,
+        c.status ? h("div", { class: "brr-status" + (c.tone ? " " + c.tone : "") }, [h("b", { text: "Status: " }), c.status]) : null,
+        c.do ? h("div", { class: "brr-do" + (c.tone === "due" ? " due" : "") }, [h("b", { text: "Do: " }), c.do]) : null,
+        h("div", { class: "brr-more", text: "Details ▸" })]);
+      if (chips.childNodes.length) x.appendChild(chips);
+      [c.label && c.label !== c.title ? kv("Name", c.title) : null, kv("Trend", c.trend), kv("Read", c.read),
+       c.era_line ? kv("Before", c.era_line) : null].forEach(function (e) { if (e) x.appendChild(e); });
+    } else {
+      head = h("summary", {}, [h("div", { class: "t", text: c.title }), chips.childNodes.length ? chips : null,
+        h("div", { class: trendCls, text: c.trend }),
+        strip(c.marks), c.read ? h("div", { class: "r", text: c.read }) : null,
+        c.era_line ? h("div", { class: "r brr-prior", text: c.era_line }) : null]);
+    }
     [["Also", c.sub],
      ["Backtest", c.kind === "test" ? (c.backtest ? "n " + c.backtest.n + ": " + c.backtest.result + " (" + c.backtest.ref + ")" : "none: forward test only") : null],
      ["Forward", c.forward ? c.forward.k + " of " + (c.forward.of || "–") + " nights, ahead " + c.forward.ahead : null],
@@ -206,9 +220,12 @@
     var CS = D.cards;
     if (CS && (CS.sections || []).length) {
       if (CS.eras && CS.eras.length) {
-        root.appendChild(h("p", { class: "brr-note brr-eras", text: "Eras: " + CS.eras.map(function (e) {
+        var eraNote = h("p", { class: "brr-note brr-eras", text: "Eras: " + CS.eras.map(function (e) {
           return e.name + " " + (e.from || "").slice(5) + (e.to ? "–" + e.to.slice(5) : " on") + " (" + e.what + ")"; }).join(" · ") +
-          ". Cards grade within " + CS.current_era + "; ▲ ahead / better, ▼ behind / worse, · tie, one mark per night." }));
+          ". Cards grade within " + CS.current_era + "; ▲ ahead / better, ▼ behind / worse, · tie, one mark per night." });
+        var anyPlain = CS.sections.some(function (s) { return (s.tests || []).concat(s.scoreboards || []).some(function (c) { return c.what || c.status || c.do; }); });
+        // with plain cards (2026-12-09) the period key goes behind a tap; the summary key is plain
+        root.appendChild(anyPlain ? h("details", { class: "brr-fold brr-eras" }, [h("summary", { text: "How to read the cards: one mark per night, green a good night, red a bad one, grey no change. Tap a card for its details." }), eraNote]) : eraNote);
       }
       CS.sections.forEach(function (s) { sections.push([s.id, s.title, sectionCard(s, CS.eras)]); });
     }
