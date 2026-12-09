@@ -2311,8 +2311,10 @@ function srcProj(lab) {
     return x && x.fp != null ? x.fp : p;
   };
 }
+// with no source value loaded every world is ours: the plain sim, the same valuation to the bit (no re-weighted quality)
+function mixSources() { var per = BLEND && BLEND.per; return !!per && Object.keys(per).some(function (id) { var x = per[id]; return (x.gajewski && x.gajewski.fp != null) || (x.rotowire && x.rotowire.fp != null); }); }
 function valSim(cx, pool, field, z, c, n, S) {
-  return mixLive() ? DKSim.mixSimulate(cx, [projOurs, srcProj("gajewski"), srcProj("rotowire")], pool, field, z, c, n, S) : DKSim.simulate(cx, pool, field, z, c, n, S);
+  return mixLive() && mixSources() ? DKSim.mixSimulate(cx, [projOurs, srcProj("gajewski"), srcProj("rotowire")], pool, field, z, c, n, S) : DKSim.simulate(cx, pool, field, z, c, n, S);
 }
 function valLine() {
   var el = $("valLine"); if (!el) return;
