@@ -1012,12 +1012,20 @@ def mixture_card(doc, today=None):
     sub = ("Weighted (GJ .50 / ours .30 / RW .20) − live quintile ρ: %+.3f ± %.3f, ahead on %d of %d; marks show the equal arm." % (
         mean_se(wl)[0], mean_se(wl)[1] or 0, sum(1 for x in wl if x > 0), len(wl))) if wl else None
     rc = mx.get("rw_cover") or {}
+    # the switch (2026-12-09, Jon's override): the equal mix is the live lineup value; the old one is graded as old_live
+    sw = mx.get("since_switch") or {}
+    ss = (sw.get("summary") or {}).get("d_net") or {}
+    swl = ("Since the switch (the equal mix live from 12-09): new live (equal mix) − old live on real net $ %s over %d slate%s, ahead on %d; "
+           "reopen if it trails on most of its first 10 live nights: %s." % (
+               ("%+.0f" % ss["mean"]) if ss.get("n") else "–", sw.get("n", 0), "" if sw.get("n", 0) == 1 else "s", ss.get("pos", 0),
+               sw.get("reopen") or "–")) if sw else "The equal mix goes live from the 12-09 slate; from then it is graded against the old live valuation (old live)."
     return {"id": "field-mixture", "kind": "test", "stage": "FORWARD TEST", "title": "Mixture valuation: equal vs weighted",
             "since": "2026-11-28 (backfilled)", "marks": rows, "sub": sub, "backtest": None,
             "decision": {"at": 10, "action": "At 10 source slates: adopt the arm ahead of live on quintile ρ by rule 5 (weighted vs equal reported, not gated); "
                                              "retire both if neither is ahead on most."},
             "mark_rule": "▲ mixed − live quintile ρ > 0 that source slate (equal arm).",
             "details": [["Pre-registered", "equal 4d48bb61; weighted 2d133964"],
+                        ["New live vs old live", swl],
                         ["RotoWire coverage", ("mean %.0f%%, lowest %.0f%% over %d slates" % (100 * rc["mean"], 100 * rc["min"], rc["slates"])) if rc.get("slates") else "–"],
                         ["Source", "battle-royale-research dk_mixture (the mirror's dk_cbb_source_grades.json mixture)"]]}
 

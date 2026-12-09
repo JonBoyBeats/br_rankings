@@ -3605,6 +3605,65 @@ function audit(name, L, o) {
   check("F8: teamZS null = absent, to the bit (nightPoints and simulate); on, the draws differ",
         f8.same && f8.simSame && f8.differs && f8.simDiffers, JSON.stringify(f8));
   check("F8: each team's rated summed shape deviation scales by exactly (1 - lambda)", f8.ok > 0 && f8.bad === 0, JSON.stringify(f8));
+  // the equal mix is the live lineup value (2026-12-09, Jon's override of the freeze; college only): the default, the previous
+  // (Our sim) selectable, named on the page, and its values the grader's to the bit: the page's board sim (valSim) against
+  // battle-royale-research scripts/dk_mixture.js's valuer + mixSim, copied below verbatim but for gatedProj read as the page's
+  // projOurs (the grader has no typed Proj or Mark-out minutes), on made-up Gajewski / RotoWire values (no paid data)
+  {
+    const vm = await pg.evaluate(() => {
+      const sel = $("valuation"), opts = Array.from(sel.options).map(o => [o.value, o.textContent]);
+      const out = { def: sel.value, live: mixLive(), opts, hidden: $("valField").hidden };
+      valLine(); out.lineMix = $("valLine").textContent;
+      sel.value = "sim"; sel.dispatchEvent(new Event("change")); out.livePrev = mixLive(); out.linePrev = $("valLine").textContent;
+      sel.value = "mix"; sel.dispatchEvent(new Event("change"));
+      const c = slate.contests.find(x => x.payouts), pool = BANK.lineups.slice(0, 40), per = {};
+      rows.forEach((r, i) => { if (i % 3 === 2 || r.fp_dk == null) return; per[r.id] = { gajewski: { min: 20, fp: Math.round(100 * r.fp_dk * (1 + 0.3 * Math.sin(i))) / 100 } };
+        if (i % 2 === 0) per[r.id].rotowire = { min: 20, fp: Math.round(100 * r.fp_dk * (1 + 0.3 * Math.cos(i))) / 100 }; });
+      const B0 = BLEND, P0 = state.proj;
+      BLEND = { sources: [{ source: "gajewski" }, { source: "rotowire" }], per, blend: {}, split: {}, agree: {}, group: {} }; state.proj = {};
+      const S = 2000, n = 1, seed = (nightsSeed() ^ Math.imul(+c.id || 0, 2654435761)) >>> 0, base = nightsCtx(c);
+      const st = DKSim.aloneStats(valSim(nightsCtx(c), pool, fieldFor(c), fieldDoc.z, c, n, S), c);
+      const sp = DKSim.aloneStats(DKSim.simulate(nightsCtx(c), pool, fieldFor(c), fieldDoc.z, c, n, S), c);
+      const ours = {}; rows.forEach(r => { ours[r.id] = projOurs(r); });
+      Object.assign(out, { seed, S, n, c, pool: pool.map(L => ({ ids: L.ids })), ours, per, field: fieldFor(c), z: fieldDoc.z, teamZS: base.teamZS || null,
+        rows: rows.map(r => ({ id: r.id, status: r.status, team: r.team, game: r.game, miss_dk: r.miss_dk, salary: r.salary })),
+        page: Array.from(st.odd, (x, k) => (x + st.even[k]) / 2), prev: Array.from(sp.odd, (x, k) => (x + sp.even[k]) / 2) });
+      BLEND = B0; state.proj = P0; valLine();
+      return out;
+    });
+    check("equal mix: the default lineup value, live in college, the previous (Our sim) selectable",
+          vm.def === "mix" && vm.live === true && vm.livePrev === false && !vm.hidden && vm.opts.some(o => o[0] === "sim" && /\(previous\)/.test(o[1])), JSON.stringify([vm.def, vm.live, vm.livePrev, vm.opts]));
+    check("equal mix: the page says which lineup value is live, in plain words",
+          /^Lineup value: equal mix of ours, Gajewski and RotoWire/.test(vm.lineMix) && /^Lineup value: our sim \(previous\)/.test(vm.linePrev), vm.lineMix + " | " + vm.linePrev);
+    // --- verbatim from battle-royale-research scripts/dk_mixture.js (valuer, ctxOf, mixSim; S.gatedProj(x, gate) -> OURS[x.id]) ---
+    const S = require("../dk_sim.js"), SIMS = vm.S, PARTS = { mix: [667, 667, 666] }, rows = vm.rows, OURS = vm.ours, N = { field: { own: {}, field: vm.field }, z: vm.z };
+    const SRC = { GJ: {}, RW: {} };
+    Object.entries(vm.per).forEach(([id, x]) => { if (x.gajewski) SRC.GJ[id] = x.gajewski.fp; if (x.rotowire) SRC.RW[id] = x.rotowire.fp; });
+    const valuer = src => x => {
+      const p = OURS[x.id];
+      if (!src || p == null || p <= 0 || x.status === "Out" || SRC[src][x.id] == null) return p;
+      return SRC[src][x.id];
+    };
+    const ctxOf = (r, cap, src) => ({ rows, proj: valuer(src), own: x => N.field.own[x.id] || 0, state: { lock: {}, excl: {}, cap: cap || {}, floor: {} }, random: r, teamZS: vm.teamZS });
+    function mixSim(arm, r, cap, P, c, n) {
+      const W = PARTS[arm], parts = [null, "GJ", "RW"].map((src, i) => S.simulate(ctxOf(r, cap, src), P, N.field.field, N.z, c, n, W[i]));
+      const K = P.length, cs = new Float32Array(K * SIMS), fa = new Float32Array(K * SIMS), quality = new Float32Array(K);
+      let off = 0; const cut = { win: 0, top10: 0, cash: 0 }; let rate = 0;
+      parts.forEach((m, i) => {
+        const w = W[i] / SIMS;
+        for (let k = 0; k < K; k++) for (let s = 0; s < m.S; s++) { cs[k * SIMS + off + s] = m.cs[k * m.S + s]; fa[k * SIMS + off + s] = m.fa[k * m.S + s]; }
+        for (let k = 0; k < K; k++) quality[k] += w * m.quality[k];
+        Object.keys(cut).forEach(t => { cut[t] += w * m.cut[t]; }); rate += w * m.rate; off += m.S;
+      });
+      return Object.assign({}, parts[0], { cs, fa, S: SIMS, cut, quality, rate });
+    }
+    // --- end verbatim ---
+    const ref = S.aloneStats(mixSim("mix", S.seeded(vm.seed), {}, vm.pool, vm.c, vm.n), vm.c), refV = Array.from(ref.odd, (x, k) => (x + ref.even[k]) / 2);
+    const same = vm.page.length === refV.length && vm.page.length >= 10 && vm.page.every((x, k) => x === refV[k]);
+    check("equal mix: the page's board values equal the grader's mix (dk_mixture.js mixSim) to the bit on the fixture, " + vm.page.length + " lineups, 2,000 nights",
+          same, JSON.stringify([vm.page.slice(0, 4), refV.slice(0, 4)]));
+    check("equal mix: with sources it differs from the previous valuation (the mix is not a no-op)", vm.page.some((x, k) => x !== vm.prev[k]), JSON.stringify(vm.page.slice(0, 4)));
+  }
   check("no page errors", !errors.length, errors.join("; "));
   // the lobby note's times in the viewer's zone (2026-12-08): generated_at and the schedule in local time, the next read
   // the first listed UTC hour still to come (the current hour while its read hasn't landed), across midnight; the

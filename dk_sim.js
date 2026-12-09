@@ -589,6 +589,27 @@
              tieSplit: ctx.tieSplit != null ? !!ctx.tieSplit : TIE_SPLIT };
   }
 
+  /* The equal mix (2026-12-09, Jon's override of the freeze; prereg battle-royale-research mixture_prereg_2026-12-03.md, 4d48bb61):
+     each sim world takes its player means from ONE source, ours / Gajewski / RotoWire, the S nights split in blocks in that
+     order (2,000 -> 667 / 667 / 666; the remainder to the first blocks), all on ctx's one seeded stream, game noise as
+     usual, the field rescored in every world on that world's means. projs: one proj function a block (a source's value
+     where it has the player, ours otherwise). The stitching is battle-royale-research scripts/dk_mixture.js mixSim's,
+     line for line (its tests check the two agree). */
+  function mixParts(S, k) { var b = Math.floor(S / k), r = S - b * k, out = []; for (var i = 0; i < k; i++) out.push(b + (i < r ? 1 : 0)); return out; }
+  function mixSimulate(ctx, projs, cand, field, z, contest, N, S, W) {
+    W = W || mixParts(S, projs.length);
+    var parts = projs.map(function (p, i) { return simulate(Object.assign({}, ctx, { proj: p }), cand, field, z, contest, N, W[i]); });
+    var K = cand.length, cs = new Float32Array(K * S), fa = new Float32Array(K * S), quality = new Float32Array(K);
+    var off = 0, cut = { win: 0, top10: 0, cash: 0 }, rate = 0;
+    parts.forEach(function (m, i) {
+      var w = W[i] / S;
+      for (var k = 0; k < K; k++) for (var s = 0; s < m.S; s++) { cs[k * S + off + s] = m.cs[k * m.S + s]; fa[k * S + off + s] = m.fa[k * m.S + s]; }
+      for (var k2 = 0; k2 < K; k2++) quality[k2] += w * m.quality[k2];
+      Object.keys(cut).forEach(function (t) { cut[t] += w * m.cut[t]; }); rate += w * m.rate; off += m.S;
+    });
+    return Object.assign({}, parts[0], { cs: cs, fa: fa, S: S, cut: cut, quality: quality, rate: rate });
+  }
+
   // The DK page's VA field, P+D (2026-12-03, pre-registered battle-royale-research 8e22ddb6): n entries from the field
   // file's pool as users. A chalk core (round(q n) entries on K pool lineups drawn by exp(sum log own), Zipf-shared),
   // distinct users drawn WITHOUT replacement by vaReweight's fit toward the ownership the core leaves over, and round(r n)
@@ -1231,7 +1252,7 @@
 
   return { CAP: CAP, v2Night: v2Night, SLOTS: SLOTS, setRoster: setRoster, slotFits: slotFits, canSeat: canSeat, nbaPos: nbaPos, hall: function () { return HALL; }, MIN_PROJ: MIN_PROJ, BASE: BASE, RULESETS: RULESETS, isG: isG, isF: isF, seeded: seeded, vaFieldPD: vaFieldPD,
            gatedProj: gatedProj, seeded: seeded, fitMinutes: fitMinutes, fitShare: fitShare, steepen: steepen, refitTeam: refitTeam, STEEP_REBUILD: STEEP_REBUILD, usable: usable, aloneStats: aloneStats, tiers: tiers, fieldOwnPctile: fieldOwnPctile, assign: assign, solve: solve, payTable: payTable,
-           simulate: simulate, builder: builder, pick: pick, expoLimit: expoLimit, lateSlots: lateSlots, variants: variants, fits: fits, value: value, topAlone: topAlone, diversity: diversity,
+           simulate: simulate, mixSimulate: mixSimulate, mixParts: mixParts, builder: builder, pick: pick, expoLimit: expoLimit, lateSlots: lateSlots, variants: variants, fits: fits, value: value, topAlone: topAlone, diversity: diversity,
            pool: pool, poolDraw: poolDraw, simPick: simPick, pickJoint: pickJoint, rulesFor: rulesFor, passes: passes, underRules: underRules,
            CORR: CORR, TIE_SPLIT: TIE_SPLIT, nightPoints: nightPoints, placePay: placePay, pairs: pairs, cores: cores, topCore: topCore, coreLimit: coreLimit, isShare: isShare, meets: meets, shareStatus: shareStatus, shareFits: shareFits, cutPool: cutPool,
            CAND_UNIQUE: CAND_UNIQUE, CAND_RAND: CAND_RAND };
