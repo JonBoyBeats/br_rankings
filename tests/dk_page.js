@@ -1476,6 +1476,69 @@ function audit(name, L, o) {
   check("PUJ split: the page shows it before Export (the contest row and the fill table: 6 from And-One (random) + 4 flagship), each lineup marked by its source",
         /^6 from And-One \(random\) \+ 4 flagship · from \$1\.25K And-One$/.test(pj.page) && pj.ft.row === pj.page && pj.ft.ao === 6 && pj.ft.fl === 4, JSON.stringify([pj.page, pj.ft]));
   check("PUJ split: NBA unaffected (no split, nothing in the build)", pj.nba.split === 0 && pj.nba.doc, JSON.stringify(pj.nba));
+  /* The Full Court Press (2026-12-09, the owner's second override): 1 entry drawn at random from the And-One portfolio, never the
+     satellite's lineup, its other entries the small group's pick; the satellite and the other small contests unchanged. The fixture's
+     Full Court Press and Big Five list no payouts: made-up tables here. */
+  const fcp = await pg.evaluate(async () => {
+    const AO = "197791874", F = "197791871", BF = "197791873", inp = cid => document.querySelector('#entriesBox input[data-cid="' + cid + '"]');
+    const C = id => slate.contests.find(c => String(c.id) === id), pay0 = { [F]: C(F).payouts, [BF]: C(BF).payouts };
+    const keepV = {}, seed0 = state.nightsSeed, pf0 = PF, src0 = PUJ_SRC, out = {};
+    const ids = ["mc", "maxCore", "maxNight", "minUnique", "maxUse", "smallFill"], v0 = {}; ids.slice(1).forEach(k => { v0[k] = $(k).value; });
+    try {
+      C(F).payouts = [[1, 1, 500], [2, 2, 50]]; C(BF).payouts = [[1, 1, 150], [2, 3, 30]]; renderEntries();
+      const sat = slate.contests.find(c => /satellite/i.test(c.name) && c.payouts && inp(c.id) && isSmallC(c)), S = sat ? String(sat.id) : null;
+      out.sat = sat ? sat.name : null;
+      [AO, F, BF, S].forEach(cid => { if (cid) keepV[cid] = inp(cid).value; });
+      inp(AO).value = 20; inp(F).value = 2; inp(BF).value = 2; if (S) inp(S).value = 1;
+      $("maxCore").value = ""; $("maxNight").value = ""; $("minUnique").value = 1; $("maxUse").value = 10;
+      const run = async (seed, sf) => { state.nightsSeed = seed; $("smallFill").value = sf; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[F] || null)) }; };
+      const a = await run(7, "andone"), a2 = await run(7, "andone"), b = await run(7, "pick");
+      out.def = v0.smallFill;
+      out.draw = a.rec && [a.rec.got_andone, a.rec.got_flagship, a.rec.drawn.length, a.rec.rest, (a.a[F] || []).length];
+      out.inAO = !!a.rec && a.rec.drawn.every(bi => a.a[AO].includes(bi) && a.a[F].includes(bi));
+      out.keepFirst = !!a.rec && a.a[F][0] === b.a[F][0] && JSON.stringify(b.a[F]) === JSON.stringify(a.rec.flagship_fill);
+      out.noSat = !S || (a.a[F] || []).every(bi => !(a.a[S] || []).includes(bi));
+      out.repro = JSON.stringify(a.a) === JSON.stringify(a2.a);
+      out.others = Object.keys(b.a).filter(cid => cid !== F).every(cid => JSON.stringify(a.a[cid]) === JSON.stringify(b.a[cid]));
+      out.prevNone = b.rec === null || !(F in LAST_PUJ);
+      out.msg = /Full Court Press .*split: 1 from And-One \(random\) \+ 1 small-group pick/.test(a.m);
+      // the satellite's lineup is never drawn: the FCP's seeded shuffle forced (DKSim.seeded wrapped for its seed only) to put the
+      // satellite's lineup first in the And-One portfolio, when the satellite holds one of its lineups; the draw must take another
+      out.forced = "not exercised (the satellite holds no And-One lineup)";
+      const satIn = S ? (a.a[S] || []).find(bi => a.a[AO].includes(bi)) : undefined;
+      if (satIn !== undefined) {
+        const k = a.a[AO].indexOf(satIn), len = a.a[AO].length, seedF = (7 ^ Math.imul(+F, 2654435761) ^ 0x0a0d1e09) >>> 0, sd0 = DKSim.seeded;
+        DKSim.seeded = sd => { if (sd >>> 0 !== seedF) return sd0(sd); let s = len - 1; return () => { const v = s === k ? 0 : (s + 0.5) / (s + 1); s--; return v; }; };
+        try { const f = await run(7, "andone"); out.forced = { satIn, drawn: f.rec.drawn, sat: f.a[S], ok: !f.rec.drawn.includes(satIn) && f.rec.drawn.length === 1 && !f.a[F].some(bi => (f.a[S] || []).includes(bi) && f.rec.drawn.includes(bi)) }; }
+        finally { DKSim.seeded = sd0; }
+      }
+      // the build and the page
+      state.nightsSeed = 7; $("smallFill").value = "andone"; PF = {}; await pickPortfolios(null); renderEntries();
+      const d = pujPick();
+      out.doc = { fill: d.smallFill, tags: d.puj_src && d.puj_src[F] && d.puj_src[F].tags, rest: d.puj_src && d.puj_src[F] && d.puj_src[F].rest,
+                  puj: d.puj_src && !!d.puj_src["197791872"] };
+      out.page = ($("entriesBox").querySelector('.pujSplit[data-puj="' + F + '"]') || {}).textContent || "";
+      // no And-One tonight: the small group's pick, said in red
+      inp(AO).value = ""; const f0 = await run(7, "andone");
+      out.fallback = !!f0.rec && f0.rec.fallback === true && /keeps the small group's pick/.test(f0.rec.note) && JSON.stringify(f0.a[F]) === JSON.stringify(f0.rec.flagship_fill);
+    } finally {
+      ids.slice(1).forEach(k => { $(k).value = v0[k]; }); state.nightsSeed = seed0;
+      Object.keys(keepV).forEach(cid => { inp(cid).value = keepV[cid]; });
+      C(F).payouts = pay0[F]; C(BF).payouts = pay0[BF];
+      PF = pf0; PUJ_SRC = src0; pfSave(); pujSave(); renderEntries();
+    }
+    return out;
+  });
+  check("FCP: Small fill defaults to the And-One draw; 1 of its 2 entries drawn from the And-One portfolio (seeded, reproducible), the other the small group's first pick",
+        fcp.def === "andone" && JSON.stringify(fcp.draw) === '[1,1,1,"small",2]' && fcp.inAO && fcp.keepFirst && fcp.repro && fcp.msg, JSON.stringify(fcp));
+  check("FCP: no lineup shared with the satellite (" + fcp.sat + "); a draw forced onto the satellite's lineup draws again (" + (fcp.forced.ok != null ? "exercised" : fcp.forced) + ")",
+        fcp.sat && fcp.noSat && (fcp.forced.ok == null || fcp.forced.ok), JSON.stringify(fcp));
+  check("FCP: the satellite, the Big Five and every other contest unchanged against Small-group pick (previous), which gives the small group's pick",
+        fcp.others && fcp.keepFirst, JSON.stringify(fcp));
+  check("FCP: the build records pick.smallFill andone and the entry's tags (andone, small), beside the PUJ's; the page shows 1 from And-One (random)",
+        fcp.doc.fill === "andone" && JSON.stringify(fcp.doc.tags) === '["small","andone"]' && fcp.doc.rest === "small" && fcp.doc.puj &&
+        /^1 from And-One \(random\) \+ 1 small-group pick · from \$1\.25K And-One$/.test(fcp.page), JSON.stringify([fcp.doc, fcp.page]));
+  check("FCP: no And-One tonight: the small group's pick, with a red note", fcp.fallback, JSON.stringify(fcp));
   // Early pairing: an Early PUJ takes the Early And-One when both kinds are entered; otherwise the largest And-One
   const ep = await pg.evaluate(() => {
     const c = (id, name, size) => ({ id, name: "CBB " + name, size, payouts: [[1, 1, 1]] });
@@ -1727,7 +1790,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(await pg.textContent("#fillSetSum")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -2624,7 +2687,7 @@ function audit(name, L, o) {
     heads: [...document.querySelectorAll("#fillPlayersSlot #players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "stepBank" &&
-        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw$/.test(fb.sum) &&
+        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(fb.sum) &&
         ["Here", "Tonight", "\u0394 cut", "Cut"].every(h => fb.heads.includes(h)) && !fb.heads.includes("Bank") && !fb.heads.includes("Room"), JSON.stringify(fb));
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {

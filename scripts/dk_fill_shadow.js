@@ -68,7 +68,11 @@ async function routes(pg) {
     if ($("mainFill")) $("mainFill").value = "random";
     // Flagship fill (2026-12-07): every arm runs with the build's own choice (pick.flagFill "best" from 2026-12-08; absent: random),
     // so the arms differ from the live fill only where they always did; fill_shadow_flagrand below is its PREVIOUS
-    if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
+    // (2026-12-09) the And-One splits: the PUJ's (pick.pujFill "andone") and the Full Court Press's (pick.smallFill "andone") as the
+    // build ran them; a build before them: Best first, own payout / Small-group pick, the fill it had
+    const FF = pk.pujFill === "andone" ? "andone" : pk.flagFill === "best" ? "best" : "random", SF = pk.smallFill === "andone" ? "andone" : "pick";
+    if ($("flagFill")) $("flagFill").value = FF;
+    if ($("smallFill")) $("smallFill").value = SF;
     const msgs = {}, res = {};
     const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
     // best first: the random fill's keys replaced by the cut's board value (higher first), so the same caps and relax
@@ -130,7 +134,7 @@ async function routes(pg) {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("flagFill").value = "random";
       try { const fo = {}; msgs.fill_shadow_flagrand = await pickPortfolios(fo); res.fill_shadow_flagrand = {};
         Object.keys(fo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && profileOf(c) === "flagship") res.fill_shadow_flagrand[cid] = fo[cid]; });
-      } finally { $("mainFill").value = mf0; $("flagFill").value = "best"; }
+      } finally { $("mainFill").value = mf0; $("flagFill").value = FF; }
     }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
@@ -148,7 +152,8 @@ async function routes(pg) {
       $("cutKeep").value = B.cut.keep || 500; $("cutPct").value = B.cut.pct || 10; $("cutNights").value = B.cut.nights || 2000;
       $("cutMode").value = B.cut.mode === "equal" ? "equal" : "merit"; $("cutRank").value = B.cut.rank === "cash" ? "cash" : "board";
       if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
-      if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
+      if ($("flagFill")) $("flagFill").value = FF;
+      if ($("smallFill")) $("smallFill").value = SF;
       const zs0 = TEAM_ZS, ns0 = state.nightsSeed;
       zsPair = { bank_at: bankAt };
       try {
