@@ -8,3 +8,5 @@ date,contest_id,label,stage,lineups,users,max_per_user,mine,source
 2026-12-03,198476295,40K-Shootaround,final,1760,424,70,20,2026-12-03_198476295_40K-Shootaround_final.csv
 2026-12-03,198476296,2K-And-One,final,2376,1177,20,10,2026-12-03_198476296_2K-And-One_final.csv
 2026-12-04,198503228,40K-Shootaround,final,1902,498,70,5,2026-12-04_198503228_40K-Shootaround_final.csv
+2026-12-07,198601917,8K-Zone,final,1900,774,57,5,2026-12-07_198601917_8K-Zone_final.csv
+2026-12-07,198604889,10K-Shootaround,final,2064,545,70,20,2026-12-07_198604889_10K-Shootaround_final.csv
