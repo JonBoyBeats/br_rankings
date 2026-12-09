@@ -613,7 +613,11 @@ def reviews_dated(doc, today):
         if cid and cid in cards:
             cards[cid].setdefault("decision", {})["date"] = date
             days = (dt.date.fromisoformat(date) - dt.date.fromisoformat(today)).days
-            if days <= 2:
+            read = dk_cards.decided(cards[cid])
+            if read:            # already read and recorded in versions.csv (2026-12-09, the hub): a tracker row, not a decision
+                doc["tracker"]["arms"].append(dict(a, status="ADOPTED-monitoring", chip="read " + read[0], review_date=None,
+                                                   read="see its card: " + cards[cid]["title"]))
+            elif days <= 2:
                 doc["decisions"].append(dict(a, status="AWAITING OPERATOR", chip="DUE " + date, read="see its card: " + cards[cid]["title"]))
         else:
             doc["tracker"]["arms"].append(a)
@@ -691,6 +695,20 @@ def arm_read(a):
     return "%s: %s" % (w["window"], cells[0])
 
 
+# Research fold headings that carry a code get a plain name first, the code in brackets (2026-12-09, the hub; display only):
+# (the heading's start, the plain name, the code). The full heading follows in the fold's note.
+RESEARCH_PLAIN = (("Flagship P+D refit vs its previous constants", "Flagship field fit", "F6"),
+                  ("Pull Up Jumper field target", "Pull Up Jumper field leaning harder on popular players", "T3"),
+                  ("Teammate zero-sum in the sim", "Teammates sharing points in the sim", "F8"))
+
+
+def research_title(title):
+    for start, name, code in RESEARCH_PLAIN:
+        if title.startswith(start) and code in title:
+            return "%s (%s)" % (name, code)
+    return title
+
+
 def conform(sc, dec, mon, fin, slates, last):
     days = defaultdict(lambda: {"fees": 0.0, "won": 0.0})
     for r in mon.get("series", []):
@@ -744,6 +762,7 @@ def conform(sc, dec, mon, fin, slates, last):
         title = sec["title"] or (sec["headline"] or "")[:80]
         if not title:
             continue
+        full, title = title, research_title(title)
         if sec["level"] == 2:
             parent = (sec["area"], title)
         elif sec["level"] == 3 and parent and parent[0] == sec["area"]:
@@ -751,6 +770,8 @@ def conform(sc, dec, mon, fin, slates, last):
         # the shadows list repeated these same sections as one-liners; the Research folds carry them once (2026-12-04 tidy-up)
         cols, rows = md_table(sec["md"])
         note = " ".join(x.strip() for x in sec["md"][1 if sec["title"] else 0:] if x.strip() and not x.startswith("|"))
+        if research_title(full) != full:
+            note = "Full heading: %s. %s" % (full, note)
         research.append({"title": title, "note": note[:4000] or None, **({"columns": cols, "rows": rows} if cols else {})})
     return {"meta": {"sport": "cbb", "title": "CBB DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                      "through": slates[-1]["date"], "nights": len({s["date"] for s in slates}),

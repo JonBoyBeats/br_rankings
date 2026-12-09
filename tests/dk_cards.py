@@ -343,5 +343,14 @@ for _sid, _c in _cards:
                 _wrong.append((_c["id"], _m["date"], _m["m"], _m["v"], _med))
 check("marks: every card's green / red follows its good direction (a lower error is green)", not _wrong, _wrong[:5])
 
+check("a review already read in versions.csv (the flagship P+D re-gate, 12-09) is a Tracker row, not a decision due",
+      not any(a["id"] == "flagship_pd_regate" for a in _doc["decisions"])
+      and any(a["id"] == "flagship_pd_regate" and a["status"] != "AWAITING OPERATOR" and not a.get("review_date") for a in _doc["tracker"]["arms"]))
+import dk_results as _R  # noqa: E402
+check("research headings with a code get a plain name, the code in brackets (and the full heading in the note)",
+      _R.research_title("Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)") == "Teammates sharing points in the sim (F8)"
+      and not any(_re.search(r"\(.*\b(F6|T3|F8)\b.*,", r["title"]) for r in _doc["research"])
+      and all(r["note"].startswith("Full heading: ") for r in _doc["research"] if _re.search(r"\((F6|T3|F8)\)$", r["title"])))
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

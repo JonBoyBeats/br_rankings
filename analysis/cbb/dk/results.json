@@ -52,20 +52,6 @@
    "tone": "due"
   },
   {
-   "id": "flagship_pd_regate",
-   "title": "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)",
-   "status": "AWAITING OPERATOR",
-   "chip": "DUE 2026-12-09",
-   "read": "see its card: P+D field: pool draw + chalk core + same-user copies",
-   "review_date": "2026-12-09",
-   "source": "the operator's review schedule (2026-12-04)",
-   "label": "Flagship check of the simulated field",
-   "what": "Whether the new simulated field matched the real flagship field better than the previous one over its first nights.",
-   "plain_status": "The new field was closer to the real flagship field than the previous one on 2 of 6 nights; no clear difference yet.",
-   "do": "Keep it. Its flagship check was read on Dec 9 and recorded only (its rule said go back to the previous flagship field; the newer flagship ownership target replaced that step). Nothing to decide.",
-   "tone": ""
-  },
-  {
    "id": "mixture",
    "title": "Mixture valuation: equal vs weighted",
    "status": "AWAITING OPERATOR",
@@ -1985,6 +1971,20 @@
     "tone": ""
    },
    {
+    "id": "flagship_pd_regate",
+    "title": "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)",
+    "status": "ADOPTED-monitoring",
+    "chip": "read 2026-12-09",
+    "read": "see its card: P+D field: pool draw + chalk core + same-user copies",
+    "review_date": null,
+    "source": "the operator's review schedule (2026-12-04)",
+    "label": "Flagship check of the simulated field",
+    "what": "Whether the new simulated field matched the real flagship field better than the previous one over its first nights.",
+    "plain_status": "The new field was closer to the real flagship field than the previous one on 2 of 6 nights; no clear difference yet.",
+    "do": "Keep it. Its flagship check was read on Dec 9 and recorded only (its rule said go back to the previous flagship field; the newer flagship ownership target replaced that step). Nothing to decide.",
+    "tone": ""
+   },
+   {
     "id": "tiers",
     "title": "Tiers re-check (20 nights)",
     "status": "FORWARD TEST",
@@ -2449,12 +2449,12 @@
    "note": "Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q 0.06 before), operator-adopted over a failed n = 2 gate (top-10 -1.3, own-sum -2.1). Each graded flagship slate with the field pool at lock: P+D against the redraw (PREVIOUS) on the real flagship lineups' duplicated share, top-10 share and ownership sum (dk_eval.py vapd, vapd_eval.csv); P+D is ahead on a slate when it is closer on 2+ of the 3. Read at 5 slates (now 6) — DUE NOW. Pre-set rule: if P+D is behind on most of them, flagship reverts to the redraw. - 2026-12-03 157585 (2 contests): dup real 26.32 / redraw 28.56 / P+D 18.93 · top-10 19.28 / 15.32 / 19.96 · own-sum 356.21 / 358.36 / 359.0 — P+D behind - 2026-12-04 157825 (1 contests): dup real 9.54 / redraw 36.62 / P+D 15.38 · top-10 7.69 / 9.54 / 16.0 · own-sum 230.06 / 258.75 / 260.95 — P+D behind - 2026-12-05 157589 (1 contests): dup real 8.55 / redraw 24.36 / P+D 17.95 · top-10 9.4 / 9.83 / 20.09 · own-sum 118.19 / 121.84 / 122.5 — P+D behind - 2026-12-05 157591 (1 contests): dup real 15.76 / redraw 19.7 / P+D 14.78 · top-10 16.26 / 10.84 / 17.24 · own-sum 157.41 / 206.3 / 211.07 — P+D ahead - 2026-12-07 157595 (1 contests): dup real 18.21 / redraw 30.13 / P+D 12.25 · top-10 11.59 / 6.95 / 13.58 · own-sum 259.82 / 238.99 / 240.47 — P+D ahead - 2026-12-08 157597 (1 contests): dup real 8.75 / redraw 46.03 / P+D 14.91 · top-10 7.78 / 5.51 / 15.72 · own-sum 112.74 / 139.32 / 143.58 — P+D behind - P+D ahead on 2 of 6 slates; mean gain dup +10.42, top-10 -2.01, own-sum -1.84; VERDICT: REVERT flagship to the redraw"
   },
   {
-   "title": "Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)",
-   "note": "Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 5): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more. - 2026-12-04 157825: dup real 9.54 / live 15.38 / PREVIOUS 15.08 — PREVIOUS closer - 2026-12-05 157589: dup real 8.55 / live 17.95 / PREVIOUS 11.97 — PREVIOUS closer - 2026-12-05 157591: dup real 15.76 / live 14.78 / PREVIOUS 10.34 — live closer - 2026-12-07 157595: dup real 18.21 / live 12.25 / PREVIOUS 10.93 — live closer - 2026-12-08 157597: dup real 8.75 / live 14.91 / PREVIOUS 17.99 — live closer - PREVIOUS closer on dup on 2 of 5"
+   "title": "Flagship field fit (F6)",
+   "note": "Full heading: Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator). Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each graded flagship slate's real duplicated share (dk_eval.py vapd, prev_* in vapd_eval.csv). Review at 10 slates (now 5): revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more. - 2026-12-04 157825: dup real 9.54 / live 15.38 / PREVIOUS 15.08 — PREVIOUS closer - 2026-12-05 157589: dup real 8.55 / live 17.95 / PREVIOUS 11.97 — PREVIOUS closer - 2026-12-05 157591: dup real 15.76 / live 14.78 / PREVIOUS 10.34 — live closer - 2026-12-07 157595: dup real 18.21 / live 12.25 / PREVIOUS 10.93 — live closer - 2026-12-08 157597: dup real 8.75 / live 14.91 / PREVIOUS 17.99 — live closer - PREVIOUS closer on dup on 2 of 5"
   },
   {
-   "title": "Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL)",
-   "note": "The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, t3_shadow_eval.csv). Review at 10 slates (now 1): revert to gamma 1 if PREVIOUS is closer on KS on 7 or more. - 2026-12-08 157597: KS live 0.653 / PREVIOUS 0.595 — PREVIOUS closer; top-5 (sim − real) -12.3 / -30.0; top-10 MAE 22.8 / 21.1 - Slates: 1 of 10; PREVIOUS closer on KS on 1"
+   "title": "Pull Up Jumper field leaning harder on popular players (T3)",
+   "note": "Full heading: Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL). The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, t3_shadow_eval.csv). Review at 10 slates (now 1): revert to gamma 1 if PREVIOUS is closer on KS on 7 or more. - 2026-12-08 157597: KS live 0.653 / PREVIOUS 0.595 — PREVIOUS closer; top-5 (sim − real) -12.3 / -30.0; top-10 MAE 22.8 / 21.1 - Slates: 1 of 10; PREVIOUS closer on KS on 1"
   },
   {
    "title": "Gamma dial (tracking only; the hub 2026-12-07)",
@@ -2469,8 +2469,8 @@
    "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-11-29_157384: 1 lineup from 1 idea - 2026-11-30_157386: 7 lineups from 3 ideas - 2026-12-02_157583: 9 lineups from 1 idea - 2026-12-03_157585: 7 lineups from 4 ideas - 2026-12-04_157825: 16 lineups from 3 ideas - 2026-12-05_157589: 4 lineups from 2 ideas - 2026-12-05_157591: 5 lineups from 2 ideas - 2026-12-06_157593: 9 lineups from 2 ideas - 2026-12-07_157595: 3 lineups from 2 ideas - 2026-12-08_157597: 9 lineups from 3 ideas"
   },
   {
-   "title": "Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)",
-   "note": "Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Nights: 6 of 10 (2026-12-04_157825, 2026-12-05_157589, 2026-12-05_157591, 2026-12-06_157593, 2026-12-07_157595, 2026-12-08_157597) - live − PREVIOUS: $ +3.57 ± 12.69 (6), PREVIOUS ahead 4 - Verdict (teammate zero-sum): NOT YET"
+   "title": "Teammates sharing points in the sim (F8)",
+   "note": "Full heading: Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator). Each build's cut and fill replayed on the bank as cut with the same seeds, the sim's teammate zero-sum on (live, lambda 0.12) and off (PREVIOUS); live minus PREVIOUS in dollars per night over its graded contests. Review at 10 nights: back to teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - Nights: 6 of 10 (2026-12-04_157825, 2026-12-05_157589, 2026-12-05_157591, 2026-12-06_157593, 2026-12-07_157595, 2026-12-08_157597) - live − PREVIOUS: $ +3.57 ± 12.69 (6), PREVIOUS ahead 4 - Verdict (teammate zero-sum): NOT YET"
   },
   {
    "title": "P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)",
