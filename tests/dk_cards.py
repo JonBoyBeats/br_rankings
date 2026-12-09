@@ -334,6 +334,29 @@ check("closed tests sit in the scoreboards, ADOPTED, not amber: the blend and be
       {"blend", "f1f2"} <= set(_sb["projections"][1]) and not {"blend", "f1f2"} & set(_sb["projections"][0])
       and "bank-draw" in _sb["bank"][1] and "bank-draw" not in _sb["bank"][0] and "own-va" in _sb["ownership"][0]
       and all(_cbi[k]["closed"]["how"] in ("kept", "adopted") and _cbi[k]["tone"] == "" for k in ("blend", "f1f2", "bank-draw")), _sb)
+# per-tier reads on the tier cards (the owner via the hub, 2026-12-09): size from the relative gap, consistency from the nights
+check("tier size: under 2% level, 2-5% slightly, 5-10% clearly, 10%+ much",
+      [C.tier_size(1.0, x) for x in (1.019, 1.02, 1.049, 1.05, 1.099, 1.10, 2.0)] == ["level", "slightly", "slightly", "clearly", "clearly", "much", "much"])
+_n = lambda us, gj, rw: {"US": us, "GJ": gj, "RW": rw}
+_r = C.tier_read([_n(5.0, 4.85, 5.4)] * 10)
+check("tier read: the order with sizes, consistent when it holds every night",
+      _r["words"] == "Gajewski slightly better than us, both clearly better than RotoWire" and _r["consistency"] == "consistent" and _r["held"] == 10, _r)
+_r = C.tier_read([_n(5.0, 5.1, 6.0)] * 7 + [_n(5.0, 4.0, 6.0)] * 6)
+check("tier read: holds on 6 of 13 (under 60%) but 6 of the last 6 -> emerging over the last 6 nights",
+      _r["words"] == "Gajewski clearly better than us, both much better than RotoWire" and (_r["held"], _r["last_held"]) == (6, 6)
+      and _r["consistency"] == "emerging over the last 6 nights", _r)
+_r = C.tier_read([_n(5.0, 4.0, 6.0)] * 6 + [_n(5.0, 5.1, 6.0)] * 7)
+check("tier read: holds early only (6 of 13, 0 of the last 6) -> mixed", _r["consistency"] == "mixed", _r)
+_r = C.tier_read([_n(4.0, 5.0, 6.0)] * 9 + [_n(5.2, 5.0, 6.0)] * 4)
+check("tier read: ours first; 9 of 13 overall but 2 of the last 6 -> not consistent (needs half the last 6)",
+      _r["words"].startswith("ours ") and (_r["held"], _r["last_held"]) == (9, 2) and _r["consistency"] == "mixed", _r)
+_r = C.tier_read([_n(4.0, 5.0, 5.02)] * 5)
+check("tier read: a level pair at the bottom", _r["words"] == "ours much better than Gajewski and RotoWire, who are level" and _r["pairs"] == [("US", "GJ"), ("US", "RW")], _r)
+check("tier read: all three level, no order and no consistency word",
+      C.tier_read([_n(5.0, 5.05, 4.98)] * 5)["words"] == "all three level" and "consistency" not in C.tier_read([_n(5.0, 5.05, 4.98)] * 5))
+_st = C.tier_status([dict(C.tier_read([_n(5.0, 4.85, 5.4)] * 10), tier="T1")], "%.2f")[0]
+check("tier status: plain tier names, no code", _st == "Lower miss is better. Tier 1: Gajewski slightly better than us, both clearly better than RotoWire; consistent."
+      and not CODES.search(_st), _st)
 check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
       ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
 _s = C.finish({"id": "proj-lock", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v, "outs": 2, "false_out": 1} for d, m, v in

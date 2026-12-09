@@ -4497,6 +4497,116 @@
        ],
        "note": "MAE, mean over 14 graded source slates."
       },
+      "tier_reads": [
+       {
+        "words": "Gajewski slightly better than us, both clearly better than RotoWire",
+        "pairs": [
+         [
+          "GJ",
+          "US"
+         ],
+         [
+          "GJ",
+          "RW"
+         ],
+         [
+          "US",
+          "RW"
+         ]
+        ],
+        "n": 13,
+        "held": 9,
+        "last_n": 6,
+        "last_held": 5,
+        "means": {
+         "US": 5.057505186337743,
+         "GJ": 4.915134047747386,
+         "RW": 5.372803184403973
+        },
+        "consistency": "consistent",
+        "tier": "T1"
+       },
+       {
+        "words": "RotoWire and Gajewski level, both clearly better than us",
+        "pairs": [
+         [
+          "RW",
+          "US"
+         ],
+         [
+          "GJ",
+          "US"
+         ]
+        ],
+        "n": 13,
+        "held": 5,
+        "last_n": 6,
+        "last_held": 2,
+        "means": {
+         "US": 5.847362676811207,
+         "GJ": 5.513104787369493,
+         "RW": 5.472484028191951
+        },
+        "consistency": "mixed",
+        "tier": "T2"
+       },
+       {
+        "words": "Gajewski slightly better than us, both clearly better than RotoWire",
+        "pairs": [
+         [
+          "GJ",
+          "US"
+         ],
+         [
+          "GJ",
+          "RW"
+         ],
+         [
+          "US",
+          "RW"
+         ]
+        ],
+        "n": 13,
+        "held": 6,
+        "last_n": 6,
+        "last_held": 2,
+        "means": {
+         "US": 5.826821276945972,
+         "GJ": 5.575823718497574,
+         "RW": 6.403865347005995
+        },
+        "consistency": "mixed",
+        "tier": "T3"
+       },
+       {
+        "words": "Gajewski much better than us, both much better than RotoWire",
+        "pairs": [
+         [
+          "GJ",
+          "US"
+         ],
+         [
+          "GJ",
+          "RW"
+         ],
+         [
+          "US",
+          "RW"
+         ]
+        ],
+        "n": 13,
+        "held": 12,
+        "last_n": 6,
+        "last_held": 5,
+        "means": {
+         "US": 2.8475072743327425,
+         "GJ": 1.8280965863832552,
+         "RW": 6.326633558748943
+        },
+        "consistency": "consistent",
+        "tier": "T4"
+       }
+      ],
       "mark_rule": "▲ ours' T1–T3 minutes MAE below the better source's that night (by 0.05+), ▼ above it.",
       "details": [
        [
@@ -4508,6 +4618,18 @@
         "each source on the players it lists; ours on the same slate's covered players, Out excluded"
        ],
        [
+        "Status words",
+        "size from the relative gap between neighbours' average miss, (worse − better) / better: under 2% level, 2–5% slightly, 5–10% clearly, 10%+ much; on the nights all three were graded in the tier"
+       ],
+       [
+        "Consistency",
+        "a night holds when every non-level pair of the order holds that night; consistent: holds on 60%+ of the nights and at least half of the last 6; emerging: holds on 4+ of the last 6; else mixed"
+       ],
+       [
+        "Tier reads",
+        "Tier 1: consistent, holds on 9 of 13 nights, 5 of the last 6 (ours 5.06, Gajewski 4.92, RotoWire 5.37); Tier 2: mixed, holds on 5 of 13 nights, 2 of the last 6 (ours 5.85, Gajewski 5.51, RotoWire 5.47); Tier 3: mixed, holds on 6 of 13 nights, 2 of the last 6 (ours 5.83, Gajewski 5.58, RotoWire 6.40); Tier 4: consistent, holds on 12 of 13 nights, 5 of the last 6 (ours 2.85, Gajewski 1.83, RotoWire 6.33)"
+       ],
+       [
         "Source",
         "battle-royale-research dk_blend.tier_grades (aggregates in the mirror's dk_cbb_source_grades.json)"
        ]
@@ -4517,8 +4639,8 @@
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Minutes accuracy, ours against the sources",
-      "what": "How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
-      "status": "Our minutes are off by 5.6 minutes a player since Dec 3 (was 5.1, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
+      "what": "How far each source's minutes projections miss, tier by tier: ours, Gajewski and RotoWire. Tiers by projected minutes: Tier 1 27 or more, Tier 2 21 to 26, Tier 3 8 to 20, Tier 4 under 8.",
+      "status": "Lower miss is better. Tier 1: Gajewski slightly better than us, both clearly better than RotoWire; consistent. Tier 2: RotoWire and Gajewski level, both clearly better than us; mixed. Tier 3: Gajewski slightly better than us, both clearly better than RotoWire; mixed. Tier 4: Gajewski much better than us, both much better than RotoWire; consistent.",
       "tone": ""
      },
      {
@@ -4695,6 +4817,108 @@
        ],
        "note": "MAE, mean over 5 graded source slates (the last 5)."
       },
+      "tier_reads": [
+       {
+        "words": "RotoWire slightly better than us, both clearly better than Gajewski",
+        "pairs": [
+         [
+          "RW",
+          "US"
+         ],
+         [
+          "RW",
+          "GJ"
+         ],
+         [
+          "US",
+          "GJ"
+         ]
+        ],
+        "n": 13,
+        "held": 7,
+        "last_n": 6,
+        "last_held": 2,
+        "means": {
+         "US": 0.2164855401402934,
+         "GJ": 0.2322309265388477,
+         "RW": 0.20798955628285515
+        },
+        "consistency": "mixed",
+        "tier": "T1"
+       },
+       {
+        "words": "ours slightly better than RotoWire and Gajewski, who are level",
+        "pairs": [
+         [
+          "US",
+          "RW"
+         ],
+         [
+          "US",
+          "GJ"
+         ]
+        ],
+        "n": 13,
+        "held": 5,
+        "last_n": 6,
+        "last_held": 2,
+        "means": {
+         "US": 0.24604900130064764,
+         "GJ": 0.25810634634922025,
+         "RW": 0.2560081887546761
+        },
+        "consistency": "mixed",
+        "tier": "T2"
+       },
+       {
+        "words": "RotoWire and us level, both clearly better than Gajewski",
+        "pairs": [
+         [
+          "RW",
+          "GJ"
+         ],
+         [
+          "US",
+          "GJ"
+         ]
+        ],
+        "n": 13,
+        "held": 7,
+        "last_n": 6,
+        "last_held": 4,
+        "means": {
+         "US": 0.26047126481357097,
+         "GJ": 0.28386460218674503,
+         "RW": 0.25572600072530244
+        },
+        "consistency": "emerging over the last 6 nights",
+        "tier": "T3"
+       },
+       {
+        "words": "ours and RotoWire level, both clearly better than Gajewski",
+        "pairs": [
+         [
+          "US",
+          "GJ"
+         ],
+         [
+          "RW",
+          "GJ"
+         ]
+        ],
+        "n": 11,
+        "held": 5,
+        "last_n": 6,
+        "last_held": 3,
+        "means": {
+         "US": 0.2590966393686309,
+         "GJ": 0.2826986130069066,
+         "RW": 0.2627035133916655
+        },
+        "consistency": "mixed",
+        "tier": "T4"
+       }
+      ],
       "mark_rule": "▲ ours' T1–T3 ppm MAE below the better source's that night (by 0.005+), ▼ above it.",
       "details": [
        [
@@ -4703,7 +4927,19 @@
        ],
        [
         "Rolling",
-        "the table is the last 5 graded source slates"
+        "the table is the last 5 graded source slates; the status's per-tier read is every graded night"
+       ],
+       [
+        "Status words",
+        "size from the relative gap between neighbours' average miss, (worse − better) / better: under 2% level, 2–5% slightly, 5–10% clearly, 10%+ much; on the nights all three were graded in the tier"
+       ],
+       [
+        "Consistency",
+        "a night holds when every non-level pair of the order holds that night; consistent: holds on 60%+ of the nights and at least half of the last 6; emerging: holds on 4+ of the last 6; else mixed"
+       ],
+       [
+        "Tier reads",
+        "Tier 1: mixed, holds on 7 of 13 nights, 2 of the last 6 (ours 0.216, Gajewski 0.232, RotoWire 0.208); Tier 2: mixed, holds on 5 of 13 nights, 2 of the last 6 (ours 0.246, Gajewski 0.258, RotoWire 0.256); Tier 3: emerging over the last 6 nights, holds on 7 of 13 nights, 4 of the last 6 (ours 0.260, Gajewski 0.284, RotoWire 0.256); Tier 4: mixed, holds on 5 of 11 nights, 3 of the last 6 (ours 0.259, Gajewski 0.283, RotoWire 0.263)"
        ],
        [
         "Source",
@@ -4715,8 +4951,8 @@
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Scoring-rate accuracy, ours against the sources",
-      "what": "How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
-      "status": "Our scoring rate is off by 0.236 points a minute since Dec 3 (was 0.246, Nov 28 to Dec 2): better, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
+      "what": "How far each source's DraftKings points-per-minute projections miss for players who played 10 or more minutes, tier by tier: ours, Gajewski and RotoWire. Tiers by projected minutes: Tier 1 27 or more, Tier 2 21 to 26, Tier 3 8 to 20, Tier 4 under 8.",
+      "status": "Lower miss is better. Tier 1: RotoWire slightly better than us, both clearly better than Gajewski; mixed. Tier 2: ours slightly better than RotoWire and Gajewski, who are level; mixed. Tier 3: RotoWire and us level, both clearly better than Gajewski; emerging over the last 6 nights. Tier 4: ours and RotoWire level, both clearly better than Gajewski; mixed.",
       "tone": ""
      },
      {

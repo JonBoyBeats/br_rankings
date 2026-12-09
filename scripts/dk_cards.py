@@ -227,12 +227,92 @@ def proj_minutes_tier(doc, today=None):
         rows.append({"date": slate_date(x["slate"]), "slate": x["slate"], "v": ours, "g": g, "m": mark(g, 0.05)})
     table = tier_table(gs, "min", "%.2f")
     head, comp = era_lines(rows, "%.2f", "ours, T1–T3 minutes MAE", today)
+    reads = tier_reads(gs, "min")
     return {"id": "proj-minutes-tier", "kind": "scoreboard", "title": "Minutes by tier, per source",
-            "read": head, "era_line": comp, "marks": rows, "table": table,
+            "read": head, "era_line": comp, "marks": rows, "table": table, "tier_reads": reads,
             "mark_rule": "▲ ours' T1–T3 minutes MAE below the better source's that night (by 0.05+), ▼ above it.",
             "details": [["Tiers", "consensus projected minutes (median of ours and the sources): T1 27+, T2 21–26, T3 8–20, T4 <8"],
                         ["Rows", "each source on the players it lists; ours on the same slate's covered players, Out excluded"],
+                        ["Status words", TIER_WORDS], ["Consistency", TIER_CONSIST], ["Tier reads", tier_status(reads, "%.2f")[1]],
                         ["Source", "battle-royale-research dk_blend.tier_grades (aggregates in the mirror's dk_cbb_source_grades.json)"]]}
+
+
+# Per-tier reads (the owner via the hub, Results-tab review 2026-12-09): each tier's three sources (ours, Gajewski,
+# RotoWire) ordered by their average miss over the graded nights on which all three were graded in that tier.
+# Size, from the relative gap between neighbours in that order, (worse - better) / better: under 2% "level", under 5%
+# "slightly", under 10% "clearly", 10% or more "much". Consistency, from the order's non-level pairs (e.g. "Gajewski
+# better than us", "us better than RotoWire"): a night holds when every one of them holds that night. "consistent": it
+# holds on 60%+ of the nights and on at least half of the last 6; else "emerging" when it holds on 4+ of the last 6;
+# else "mixed". All three level: no order, no consistency word.
+TIER_SIZE = ((0.02, "level"), (0.05, "slightly"), (0.10, "clearly"), (float("inf"), "much"))
+TIER_CONSISTENT, TIER_LAST, TIER_LAST_HALF, TIER_EMERGING = 0.6, 6, 0.5, 4
+TIER_WORDS = ("size from the relative gap between neighbours' average miss, (worse − better) / better: under 2% level, "
+              "2–5% slightly, 5–10% clearly, 10%+ much; on the nights all three were graded in the tier")
+TIER_CONSIST = ("a night holds when every non-level pair of the order holds that night; consistent: holds on 60%+ of the "
+                "nights and at least half of the last 6; emerging: holds on 4+ of the last 6; else mixed")
+SUBJ = {"US": "ours", "GJ": "Gajewski", "RW": "RotoWire"}
+OBJ = {"US": "us", "GJ": "Gajewski", "RW": "RotoWire"}
+
+
+def tier_size(better, worse):
+    g = (worse - better) / better if better > 0 else (0.0 if worse == better else float("inf"))
+    return next(w for lim, w in TIER_SIZE if g < lim)
+
+
+def tier_read(nights):
+    """nights: [{source: mae}] (all three present), oldest first -> {words, pairs, held, n, last_held, last_n, means}."""
+    ks = [k for k, _ in SOURCES]
+    means = {k: St.mean(n[k] for n in nights) for k in ks}
+    a, b, c = sorted(ks, key=lambda k: means[k])
+    w1, w2, w13 = tier_size(means[a], means[b]), tier_size(means[b], means[c]), tier_size(means[a], means[c])
+    if w1 == "level" and w2 == "level":
+        if w13 == "level":
+            words, pairs = "all three level", []
+        else:
+            words, pairs = "all three close; %s %s better than %s" % (SUBJ[a], w13, OBJ[c]), [(a, c)]
+    elif w1 == "level":
+        words, pairs = "%s and %s level, both %s better than %s" % (SUBJ[a], OBJ[b], w2, OBJ[c]), [(a, c), (b, c)]
+    elif w2 == "level":
+        words, pairs = "%s %s better than %s and %s, who are level" % (SUBJ[a], w1, OBJ[b], OBJ[c]), [(a, b), (a, c)]
+    else:
+        words, pairs = "%s %s better than %s, both %s better than %s" % (SUBJ[a], w1, OBJ[b], w2, OBJ[c]), [(a, b), (a, c), (b, c)]
+    hold = [all(n[x] < n[y] for x, y in pairs) for n in nights] if pairs else []
+    last = hold[-TIER_LAST:]
+    out = {"words": words, "pairs": pairs, "n": len(nights), "held": sum(hold), "last_n": len(last), "last_held": sum(last),
+           "means": means}
+    if pairs:
+        share = sum(hold) / len(hold)
+        if share >= TIER_CONSISTENT and sum(last) >= TIER_LAST_HALF * len(last):
+            out["consistency"] = "consistent"
+        elif sum(last) >= TIER_EMERGING:
+            out["consistency"] = "emerging over the last %d nights" % TIER_LAST
+        else:
+            out["consistency"] = "mixed"
+    return out
+
+
+def tier_reads(gs, key):
+    """[{tier, ...tier_read}] for each tier with 3+ nights graded for all three sources."""
+    out = []
+    for t in TIERS:
+        ns = [{k: x["tiers"][t][key][k]["mae"] for k, _ in SOURCES} for x in gs
+              if t in x["tiers"] and all(x["tiers"][t][key].get(k) for k, _ in SOURCES)]
+        if len(ns) >= 3:
+            out.append(dict(tier_read(ns), tier=t))
+    return out
+
+
+def tier_status(reads, fmt):
+    """The plain Status line from the per-tier reads, and the Details line with the counts behind it."""
+    if not reads:
+        return "Too few nights with all three sources graded yet.", None
+    name = lambda t: "Tier %s" % t[1:]
+    st = " ".join("%s: %s%s." % (name(r["tier"]), r["words"], ("; " + r["consistency"]) if r.get("consistency") else "") for r in reads)
+    det = "; ".join("%s: %s, holds on %d of %d nights, %d of the last %d (ours %s, Gajewski %s, RotoWire %s)" % (
+        name(r["tier"]), r.get("consistency") or "no order", r["held"], r["n"], r["last_held"], r["last_n"],
+        *(fmt % r["means"][k] for k, _ in SOURCES)) if r["pairs"] else "%s: all three level over %d nights (ours %s, Gajewski %s, RotoWire %s)" % (
+        name(r["tier"]), r["n"], *(fmt % r["means"][k] for k, _ in SOURCES)) for r in reads)
+    return "Lower miss is better. " + st, det
 
 
 def tier_table(gs, key, fmt, last=None):
@@ -265,11 +345,13 @@ def proj_ppm(doc, today=None):
         g = (min(best) - ours) if best and ours is not None else None
         rows.append({"date": slate_date(x["slate"]), "slate": x["slate"], "v": ours, "g": g, "m": mark(g, 0.005)})
     head, comp = era_lines(rows, "%.3f", "ours, T1–T3 DK points-per-minute MAE", today)
+    reads = tier_reads(gs, "ppm")
     return {"id": "proj-ppm", "kind": "scoreboard", "title": "Points per minute, rolling, per source",
-            "read": head, "era_line": comp, "marks": rows, "table": tier_table(gs, "ppm", "%.3f", last=5),
+            "read": head, "era_line": comp, "marks": rows, "table": tier_table(gs, "ppm", "%.3f", last=5), "tier_reads": reads,
             "mark_rule": "▲ ours' T1–T3 ppm MAE below the better source's that night (by 0.005+), ▼ above it.",
             "details": [["Rows", "players with 10+ actual minutes and that projection above 0 minutes"],
-                        ["Rolling", "the table is the last 5 graded source slates"],
+                        ["Rolling", "the table is the last 5 graded source slates; the status's per-tier read is every graded night"],
+                        ["Status words", TIER_WORDS], ["Consistency", TIER_CONSIST], ["Tier reads", tier_status(reads, "%.3f")[1]],
                         ["Source", "battle-royale-research dk_blend.tier_grades"]]}
 
 
@@ -1342,22 +1424,21 @@ def p_blend(c, today=None):
                                "keeping it (behind on only %d of the last %d)" % (behind, len(last))))
 
 
+TIER_WHAT = " Tiers by projected minutes: Tier 1 27 or more, Tier 2 21 to 26, Tier 3 8 to 20, Tier 4 under 8."
+
+
 def p_minutes(c, today=None):
     words, worse = era_compare(c, "%.1f", " minutes a player", "low", today=today)
-    up, n = ups(c)
     return watch(label="Minutes accuracy, ours against the sources",
-                 what="How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
-                 status="Our minutes are off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
-                 worse=worse)
+                 what="How far each source's minutes projections miss, tier by tier: ours, Gajewski and RotoWire." + TIER_WHAT,
+                 status=tier_status(c.get("tier_reads") or [], "%.2f")[0], worse=worse)
 
 
 def p_ppm(c, today=None):
     words, worse = era_compare(c, "%.3f", " points a minute", "low", today=today)
-    up, n = ups(c)
     return watch(label="Scoring-rate accuracy, ours against the sources",
-                 what="How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
-                 status="Our scoring rate is off by %s. Lower is better. We beat the better outside source on %d of %d nights." % (words, up, n),
-                 worse=worse)
+                 what="How far each source's DraftKings points-per-minute projections miss for players who played 10 or more minutes, tier by tier: ours, Gajewski and RotoWire." + TIER_WHAT,
+                 status=tier_status(c.get("tier_reads") or [], "%.3f")[0], worse=worse)
 
 
 def p_component(c, today=None):
