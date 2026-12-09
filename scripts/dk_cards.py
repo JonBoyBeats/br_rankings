@@ -398,34 +398,78 @@ def proj_component(doc, today=None):
                         ["Source", "battle-royale-research dk_component (aggregates in the mirror's dk_cbb_source_grades.json component)"]]}
 
 
+# The lock card's three measures (by source, from battle-royale-research dk_blend.lock_status): (key, denominator,
+# numerator, plain name, short name). The third (2026-12-09, the owner via the hub): projected under 8, not Out / 0, played 15+.
+LOCK_MEASURES = (("st", "starters", "missed", "Starters (27+ min) who played under 8", "starters"),
+                 ("out", "outs", "played", "Outs/0-minute players who played 10+", "outs"),
+                 ("low", "low", "low_played", "Players projected under 8 minutes who played 15+", "under 8"))
+LOCK_TIE = ("each measure that night (ours and at least one source with 10+ players in it; a source with fewer is left out "
+            "of that measure) is a win when ours is strictly the "
+            "lowest rate, a loss when any source's rate is below ours, and neither when ours ties for the lowest; ▲ more wins "
+            "than losses, ▼ more losses than wins, · equal (or nothing measured)")
+
+
+LOCK_MIN_N = 10      # a nightly mark reads a source's rate on a measure only with 10+ players in it (one player is 0% or 33%)
+
+
+def lock_rates(L, min_n=1):
+    """{measure: {source: rate % or None}} from one slate's (or the summed) lock counts; None under min_n players."""
+    return {m: {k: (100.0 * L[k][b] / L[k][a]) if k in L and (L[k].get(a) or 0) >= min_n else None for k, _ in SOURCES}
+            for m, a, b, _, _ in LOCK_MEASURES}
+
+
+def lock_mark(R):
+    """The night's mark against the sources (LOCK_TIE) and its (wins, losses)."""
+    win = loss = 0
+    for m in R:
+        us, oth = R[m]["US"], [v for k, v in R[m].items() if k != "US" and v is not None]
+        if us is None or not oth:
+            continue
+        loss += any(v < us - 1e-9 for v in oth)
+        win += all(us < v - 1e-9 for v in oth)
+    return ("+" if win > loss else "-" if loss > win else "0"), win, loss
+
+
 def lock_by_source(doc, last=None):
     """Starters and outs at lock, side by side per source (the hub for Jon, 2026-12-08; tracking only): from the graded
     source slates' lock aggregates (battle-royale-research dk_blend.lock_status; counts only). (i) projected 27+ minutes,
-    played under 8; (ii) Out or 0 minutes, played 10+. ★ = the lowest rate that night (ties share it; 2+ sources measured)."""
+    played under 8; (ii) Out or 0 minutes, played 10+; (iii) under 8, not Out / 0, played 15+. ★ = the lowest rate that
+    night (ties share it; 2+ sources measured)."""
     gs = [x for x in graded_blend(doc) if x.get("lock")]
     gs = gs[-last:] if last else gs
 
     def cells(L, a, b):
-        rates = {k: L[k][b] / L[k][a] for k, _ in SOURCES if k in L and L[k][a]}
+        rates = {k: L[k][b] / L[k][a] for k, _ in SOURCES if k in L and L[k].get(a)}
         best = min(rates.values()) if len(rates) >= 2 else None
         return ["%d/%d (%.0f%%)%s" % (L[k][b], L[k][a], 100 * rates[k], " ★" if best is not None and rates[k] <= best + 1e-12 else "")
                 if k in rates else "–" for k, _ in SOURCES]
-    rows = [[x["slate"]] + cells(x["lock"], "starters", "missed") + cells(x["lock"], "outs", "played") for x in gs]
-    tot = {k: {f: sum(x["lock"].get(k, {}).get(f, 0) for x in gs) for f in ("starters", "missed", "outs", "played")} for k, _ in SOURCES}
+    rows = [[x["slate"]] + [c for _, a, b, _, _ in LOCK_MEASURES for c in cells(x["lock"], a, b)] for x in gs]
+    fields = [f for _, a, b, _, _ in LOCK_MEASURES for f in (a, b)]
+    tot = {k: {f: sum(x["lock"].get(k, {}).get(f, 0) for x in gs) for f in fields} for k, _ in SOURCES}
     if gs:
-        rows.append(["all %d" % len(gs)] + cells(tot, "starters", "missed") + cells(tot, "outs", "played"))
-    stars = {k: [0, 0] for k, _ in SOURCES}
-    for r in rows[:-1]:
-        for j, (k, _) in enumerate(SOURCES):
-            stars[k][0] += "★" in r[1 + j]
-            stars[k][1] += "★" in r[1 + len(SOURCES) + j]
-    cols = ["Night"] + ["%s: 27+ under 8" % lab for _, lab in SOURCES] + ["%s: Out/0 played 10+" % lab for _, lab in SOURCES]
-    return {"columns": cols, "rows": rows, "totals": tot, "stars": stars,
-            "note": ("missed / projected (rate); ★ lowest rate that night. Each source on the players it lists, ours on every "
-                     "lock player; games final in the box cache. %d graded source slates." % len(gs)) if gs else None}
+        rows.append(["all %d" % len(gs)] + [c for _, a, b, _, _ in LOCK_MEASURES for c in cells(tot, a, b)])
+    same = {}
+    for x in gs:
+        L = x.get("lock_same") or {}
+        for f in ("n", "played"):
+            same[f] = same.get(f, 0) + L.get(f, 0)
+        for k, _ in SOURCES:
+            for f, v in (L.get(k) or {}).items():
+                same.setdefault(k, {}).setdefault(f, 0)
+                same[k][f] += v
+    cols = ["Night"] + ["%s: %s" % (lab, h) for _, _, _, _, h in LOCK_MEASURES for _, lab in SOURCES]
+    return {"columns": cols, "rows": rows, "totals": tot, "same": same if same.get("n") else None,
+            "same_slates": sum(1 for x in gs if x.get("lock_same")),
+            "marks": [dict(zip(("m", "wins", "losses"), lock_mark(lock_rates(x["lock"], LOCK_MIN_N))), date=slate_date(x["slate"]),
+                           slate=x["slate"], rates=lock_rates(x["lock"], LOCK_MIN_N), g=None) for x in gs],
+            "note": ("count/players (rate) per source and measure; ★ lowest rate that night. Each source on the players it lists, "
+                     "ours on every lock player; games final in the box cache. %d graded source slates." % len(gs)) if gs else None}
 
 
 def proj_lock_status(recs, today=None, doc=None):
+    """Starters and outs at lock, graded against Gajewski and RotoWire (the owner via the hub, Results-tab review 2026-12-09):
+    one mark a graded source slate (LOCK_TIE); the status from the summed counts. The night records' own reading (our
+    starters under 8 and our Outs who played, every night since 11-16) stays behind the tap as before."""
     rows = []
     for k, rs in sorted(recs.items()):
         outs = [r for r in rs if r.get("status") == "Out"]
@@ -435,31 +479,31 @@ def proj_lock_status(recs, today=None, doc=None):
         rate = miss / len(st) if st else None
         rows.append({"date": slate_date(k), "slate": k, "v": (100 * rate) if rate is not None else None,
                      "outs": len(outs), "false_out": false_out, "starters": len(st), "missed": miss})
-    rows = scoreboard_marks(rows, "low", 0.5)
-    head, comp = era_lines(rows, "%.1f%%", "projected starters (27+ min) who played under 8", today)
-    cur = [r for r in rows if era_of(r["date"]) == current_era(today)] or rows[-5:]
-    sub = "Outs at lock that played: %d of %d; starters under 8 minutes: %d of %d (%s)." % (
-        sum(r["false_out"] for r in cur), sum(r["outs"] for r in cur), sum(r["missed"] for r in cur), sum(r["starters"] for r in cur),
-        "this era" if era_of(cur[-1]["date"]) == current_era(today) else "last 5 slates") if cur else None
+    head, comp = era_lines(rows, "%.1f%%", "projected starters (27+ min) who played under 8, night records", today)
+    sub = "Night records, every graded night: outs at lock that played %d of %d; starters under 8 minutes %d of %d." % (
+        sum(r["false_out"] for r in rows), sum(r["outs"] for r in rows), sum(r["missed"] for r in rows), sum(r["starters"] for r in rows)) if rows else None
     tb = lock_by_source(doc)
-    if tb["note"]:
-        T, st = tb["totals"], tb["stars"]
-
-        def rate(k, a, b):
-            return ("%d/%d (%.1f%%)" % (T[k][b], T[k][a], 100 * T[k][b] / T[k][a])) if T[k][a] else "–"
-        sub = (sub + " " if sub else "") + "By source, %s: 27+ under 8 — %s; Out/0 played 10+ — %s." % (
-            tb["rows"][-1][0] + " source slates",
-            ", ".join("%s %s, best %d" % (lab, rate(k, "starters", "missed"), st[k][0]) for k, lab in SOURCES),
-            ", ".join("%s %s, best %d" % (lab, rate(k, "outs", "played"), st[k][1]) for k, lab in SOURCES))
     return {"id": "proj-lock", "kind": "scoreboard", "title": "Starters and outs at lock, by source",
-            "read": head, "era_line": comp, "sub": sub, "marks": rows, "table": {k: tb[k] for k in ("columns", "rows", "note")} if tb["note"] else None,
-            "mark_rule": "▲ the starters-missed rate below the season median (by 0.5 points), ▼ above.",
-            "details": [["Starters", "our lock projection 27+ minutes, not Out; missed = under 8 actual minutes"],
-                        ["Outs", "listed Out at lock; played = any actual minutes"],
-                        ["By source", "ours, Gajewski, RotoWire side by side (the hub for Jon, 2026-12-08; tracking only): 27+ projected "
-                                      "minutes who played under 8, and Out / 0 minutes who played 10+; counts per night, ★ the best rate"],
-                        ["Source", "the night records (analysis/cbb/dk/<date>_<group>.csv); by source: battle-royale-research "
-                                   "dk_blend.lock_status (aggregates in the mirror's dk_cbb_source_grades.json)"]]}
+            "read": head, "era_line": comp, "sub": sub, "marks": tb["marks"], "lock_totals": tb["totals"], "lock_same": tb["same"],
+            "lock_same_slates": tb["same_slates"],
+            "table": {k: tb[k] for k in ("columns", "rows", "note")} if tb["note"] else None,
+            "mark_rule": LOCK_TIE,
+            "details": [["Starters", "projected 27+ minutes (ours: and not Out); missed = under 8 actual minutes"],
+                        ["Outs", "ours: Out in the lock file or 0 projected minutes; Gajewski / RotoWire: 0 minutes in their file; "
+                                 "played = 10+ actual minutes. A player missing from a source's file is not counted for it"],
+                        ["Under 8", "projected under 8 minutes and not Out / 0; played = 15+ actual minutes"],
+                        ["Same players", "every player any source had Out or at 0 minutes, each source scored on all of them; "
+                                         "a source that doesn't list him is 'not listed', not 0"],
+                        ["Ours' Out", "the lock file (battle-royale-research data/dk/cbb/<slate>_proj.json, written by scripts/cbb_nightly.py "
+                                      "before the first tip): Out when DraftKings tags him OUT or Doubtful, Underdog tags him out, or the "
+                                      "outs file lists him Out / Doubtful. The DK page's X (not in my pool, manual or by default) and its "
+                                      "Mark out change only the page and never reach that file, so no X is counted as Out"],
+                        ["Gajewski", "the page's own Out rule on review slates (Out if all three have 0 or Gajewski has 0) leans on "
+                                     "Gajewski, so it is not an independent call; the graded ours here is the lock file's, built without "
+                                     "the source files, so it does not lean on Gajewski"],
+                        ["Marks", LOCK_TIE],
+                        ["Source", "battle-royale-research dk_blend.lock_status and lock_same (aggregates in the mirror's "
+                                   "dk_cbb_source_grades.json); the night records for the night-record line"]]}
 
 
 def proj_team_totals(recs, today=None):
@@ -1462,13 +1506,43 @@ def p_component(c, today=None):
             "status": s, "do": "Nothing, keep watching; re-read at night %d (%d of %d so far)." % (at, len(fw), at)}
 
 
+def lock_who(ks):
+    names = [OBJ[k] for k in ks]
+    return names[0] if len(names) == 1 else " and ".join(names) + " (tied)"
+
+
 def p_lock(c, today=None):
-    words, worse = era_compare(c, "%.1f", "%", "low", today=today)
-    cur = [m for m in c.get("marks") or [] if era_of(m["date"]) == current_era(today)]
-    outs = (" %d of %d players we listed Out played anyway." % (sum(m.get("false_out", 0) for m in cur), sum(m.get("outs", 0) for m in cur))) if cur else ""
+    T, S = c.get("lock_totals") or {}, c.get("lock_same")
+    if not T:
+        return watch(label="Starters and outs at lock",
+                     what="How often players each source projects to start end up barely playing, and how often players it has out play.",
+                     status="No graded source nights yet.")
+    R = lock_rates(T)
+    parts, low_all, lows = [], True, []
+    for m, a, b, name, short in LOCK_MEASURES:
+        r = R[m]
+        if r["US"] is None:
+            continue
+        parts.append("%s: ours %.1f%% (%d of %d), %s." % (name, r["US"], T["US"][b], T["US"][a], ", ".join(
+            "%s %.1f%%" % (lab, r[k]) for k, lab in SOURCES[1:] if r[k] is not None)))
+        best = min(v for v in r.values() if v is not None)
+        who = [k for k, _ in SOURCES if r[k] is not None and r[k] <= best + 1e-9]
+        lows.append((short, who))
+        low_all &= "US" in who
+    if low_all:
+        tail = "We're lowest on all %d." % len(lows) if len(lows) > 2 else "We're lowest on both."
+    else:
+        tail = "Lowest: " + "; ".join("%s %s" % (short, lock_who(w)) for short, w in lows) + "."
+    s = " ".join(parts) + " " + tail
+    if S:
+        s += (" Same players (the %d any source had Out or at 0 minutes; %d played 10+): ours had %d of those %d Out or at 0, %s; "
+              "not listed: %s." % (S["n"], S["played"], S["US"]["out_played"], S["played"],
+                                   ", ".join("%s %d" % (lab, S[k]["out_played"]) for k, lab in SOURCES[1:]),
+                                   ", ".join("%s %d" % (lab, S[k]["nl_played"]) for k, lab in SOURCES)))
     return watch(label="Starters and outs at lock",
-                 what="How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
-                 status="Projected starters who played under 8 minutes: %s. Lower is better.%s" % (words, outs), worse=worse)
+                 what="How often players each source projects to start end up barely playing, how often players it has out or at 0 minutes "
+                      "play, and how often players it projects under 8 minutes play a lot: ours against Gajewski and RotoWire.",
+                 status=s)
 
 
 # ---- OWNERSHIP

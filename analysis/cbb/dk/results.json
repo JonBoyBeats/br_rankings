@@ -5168,435 +5168,455 @@
       "kind": "scoreboard",
       "title": "Starters and outs at lock, by source",
       "read": "Era 3 1.8% ± 0.7% over 7 nights",
-      "era_line": "Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8)",
-      "sub": "Outs at lock that played: 2 of 42; starters under 8 minutes: 4 of 230 (this era). By source, all 14 source slates: 27+ under 8 — ours 9/429 (2.1%), best 9, Gajewski 19/471 (4.0%), best 8, RotoWire 14/388 (3.6%), best 6; Out/0 played 10+ — ours 5/264 (1.9%), best 10, Gajewski 26/725 (3.6%), best 5, RotoWire 11/70 (15.7%), best 6.",
+      "era_line": "Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)",
+      "sub": "Night records, every graded night: outs at lock that played 8 of 189; starters under 8 minutes 14 of 815.",
       "marks": [
        {
-        "date": "2026-11-16",
-        "slate": "2026-11-16_156660",
-        "v": 0.0,
-        "outs": 4,
-        "false_out": 0,
-        "starters": 8,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-17",
-        "slate": "2026-11-17_156662",
-        "v": 0.0,
-        "outs": 1,
-        "false_out": 0,
-        "starters": 4,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-17",
-        "slate": "2026-11-17_156663",
-        "v": 0.0,
-        "outs": 6,
-        "false_out": 0,
-        "starters": 16,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-18",
-        "slate": "2026-11-18_157032",
-        "v": 0.0,
-        "outs": 1,
-        "false_out": 0,
-        "starters": 4,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-18",
-        "slate": "2026-11-18_157033",
-        "v": 0.0,
-        "outs": 6,
-        "false_out": 0,
-        "starters": 10,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-19",
-        "slate": "2026-11-19_157138",
-        "v": 0.0,
-        "outs": 1,
-        "false_out": 0,
-        "starters": 12,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-19",
-        "slate": "2026-11-19_157139",
-        "v": 0.0,
-        "outs": 7,
-        "false_out": 2,
-        "starters": 19,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-20",
-        "slate": "2026-11-20_157013",
-        "v": 0.0,
-        "outs": 6,
-        "false_out": 1,
-        "starters": 15,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-20",
-        "slate": "2026-11-20_157015",
-        "v": 2.7027027027027026,
-        "outs": 4,
-        "false_out": 0,
-        "starters": 37,
-        "missed": 1,
-        "m": "-",
-        "g": -2.7027027027027026,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-21",
-        "slate": "2026-11-21_157017",
-        "v": 0.0,
-        "outs": 3,
-        "false_out": 0,
-        "starters": 15,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-22",
-        "slate": "2026-11-22_157019",
-        "v": 0.0,
-        "outs": 3,
-        "false_out": 0,
-        "starters": 21,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-23",
-        "slate": "2026-11-23_157021",
-        "v": 4.0,
-        "outs": 3,
-        "false_out": 0,
-        "starters": 25,
-        "missed": 1,
-        "m": "-",
-        "g": -4.0,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-24",
-        "slate": "2026-11-24_157024",
-        "v": 0.0,
-        "outs": 10,
-        "false_out": 0,
-        "starters": 37,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-24",
-        "slate": "2026-11-24_157026",
-        "v": 2.7777777777777777,
-        "outs": 10,
-        "false_out": 0,
-        "starters": 36,
-        "missed": 1,
-        "m": "-",
-        "g": -2.7777777777777777,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-25",
-        "slate": "2026-11-25_157293",
-        "v": 2.941176470588235,
-        "outs": 6,
-        "false_out": 0,
-        "starters": 34,
-        "missed": 1,
-        "m": "-",
-        "g": -2.941176470588235,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-25",
-        "slate": "2026-11-25_157295",
-        "v": 4.0,
-        "outs": 4,
-        "false_out": 1,
-        "starters": 25,
-        "missed": 1,
-        "m": "-",
-        "g": -4.0,
-        "era": "Era 1",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-11-26",
-        "slate": "2026-11-26_157380",
-        "v": 0.0,
-        "outs": 10,
-        "false_out": 0,
-        "starters": 43,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
-        "date": "2026-11-26",
-        "slate": "2026-11-26_157382",
-        "v": 0.0,
-        "outs": 8,
-        "false_out": 0,
-        "starters": 25,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
-        "era": "Era 1",
-        "mark": "·"
-       },
-       {
+        "m": "+",
+        "wins": 1,
+        "losses": 0,
         "date": "2026-11-27",
         "slate": "2026-11-27_157545",
-        "v": 0.0,
-        "outs": 13,
-        "false_out": 0,
-        "starters": 46,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": null,
+          "RW": 0.0
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": null,
+          "RW": 14.285714285714286
+         },
+         "low": {
+          "US": 3.4188034188034186,
+          "GJ": null,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 1",
-        "mark": "·"
+        "mark": "▲"
        },
        {
+        "m": "0",
+        "wins": 1,
+        "losses": 1,
         "date": "2026-11-27",
         "slate": "2026-11-27_157547",
-        "v": 12.903225806451612,
-        "outs": 13,
-        "false_out": 0,
-        "starters": 31,
-        "missed": 4,
-        "m": "-",
-        "g": -12.903225806451612,
+        "rates": {
+         "st": {
+          "US": 12.903225806451612,
+          "GJ": 15.384615384615385,
+          "RW": 18.181818181818183
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": null
+         },
+         "low": {
+          "US": 5.128205128205129,
+          "GJ": 0.0,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 1",
-        "mark": "▼"
+        "mark": "·"
        },
        {
+        "m": "0",
+        "wins": 0,
+        "losses": 0,
         "date": "2026-11-28",
         "slate": "2026-11-28_157555",
-        "v": 0.0,
-        "outs": 2,
-        "false_out": 0,
-        "starters": 12,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": 0.0
+         },
+         "out": {
+          "US": null,
+          "GJ": 4.166666666666667,
+          "RW": null
+         },
+         "low": {
+          "US": 3.8461538461538463,
+          "GJ": null,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 2",
         "mark": "·"
        },
        {
+        "m": "-",
+        "wins": 0,
+        "losses": 1,
         "date": "2026-11-29",
         "slate": "2026-11-29_157384",
-        "v": 6.666666666666667,
-        "outs": 2,
-        "false_out": 1,
-        "starters": 15,
-        "missed": 1,
-        "m": "-",
-        "g": -6.666666666666667,
+        "rates": {
+         "st": {
+          "US": 6.666666666666667,
+          "GJ": 4.3478260869565215,
+          "RW": null
+         },
+         "out": {
+          "US": null,
+          "GJ": 6.451612903225806,
+          "RW": null
+         },
+         "low": {
+          "US": 0.0,
+          "GJ": null,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 2",
         "mark": "▼"
        },
        {
+        "m": "+",
+        "wins": 1,
+        "losses": 0,
         "date": "2026-11-30",
         "slate": "2026-11-30_157386",
-        "v": 0.0,
-        "outs": 2,
-        "false_out": 0,
-        "starters": 13,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": null
+         },
+         "out": {
+          "US": null,
+          "GJ": 4.545454545454546,
+          "RW": null
+         },
+         "low": {
+          "US": 7.894736842105263,
+          "GJ": 10.0,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 2",
-        "mark": "·"
+        "mark": "▲"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 1,
         "date": "2026-12-01",
         "slate": "2026-12-01_157388",
-        "v": 0.0,
-        "outs": 10,
-        "false_out": 1,
-        "starters": 43,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 2.985074626865672,
+          "RW": 3.5714285714285716
+         },
+         "out": {
+          "US": 10.0,
+          "GJ": 3.9603960396039604,
+          "RW": null
+         },
+         "low": {
+          "US": 5.454545454545454,
+          "GJ": 19.047619047619047,
+          "RW": 9.090909090909092
+         }
+        },
+        "g": null,
         "era": "Era 2",
-        "mark": "·"
+        "mark": "▲"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 1,
         "date": "2026-12-02",
         "slate": "2026-12-02_157583",
-        "v": 0.0,
-        "outs": 12,
-        "false_out": 0,
-        "starters": 39,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 3.7037037037037037,
+          "RW": 2.272727272727273
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 3.0303030303030303,
+          "RW": null
+         },
+         "low": {
+          "US": 1.9230769230769231,
+          "GJ": 0.0,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 2",
-        "mark": "·"
+        "mark": "▲"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 0,
         "date": "2026-12-03",
         "slate": "2026-12-03_157585",
-        "v": 0.0,
-        "outs": 0,
-        "false_out": 0,
-        "starters": 17,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": null
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 4.3478260869565215,
+          "RW": null
+         },
+         "low": {
+          "US": 9.090909090909092,
+          "GJ": 15.384615384615385,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
-        "mark": "·"
+        "mark": "▲"
        },
        {
+        "m": "0",
+        "wins": 1,
+        "losses": 1,
         "date": "2026-12-04",
         "slate": "2026-12-04_157825",
-        "v": 0.0,
-        "outs": 3,
-        "false_out": 0,
-        "starters": 18,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 12.5,
+          "RW": 7.6923076923076925
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": null
+         },
+         "low": {
+          "US": 9.67741935483871,
+          "GJ": 0.0,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
         "mark": "·"
        },
        {
+        "m": "-",
+        "wins": 0,
+        "losses": 2,
         "date": "2026-12-05",
         "slate": "2026-12-05_157589",
-        "v": 0.0,
-        "outs": 12,
-        "false_out": 1,
-        "starters": 53,
-        "missed": 0,
-        "m": "0",
-        "g": 0.0,
+        "rates": {
+         "st": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": 0.0
+         },
+         "out": {
+          "US": 2.1739130434782608,
+          "GJ": 1.4285714285714286,
+          "RW": null
+         },
+         "low": {
+          "US": 5.084745762711864,
+          "GJ": 3.5714285714285716,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
-        "mark": "·"
+        "mark": "▼"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 1,
         "date": "2026-12-05",
         "slate": "2026-12-05_157591",
-        "v": 1.8518518518518516,
-        "outs": 14,
-        "false_out": 1,
-        "starters": 54,
-        "missed": 1,
-        "m": "-",
-        "g": -1.8518518518518516,
+        "rates": {
+         "st": {
+          "US": 1.8518518518518519,
+          "GJ": 1.9230769230769231,
+          "RW": 0.0
+         },
+         "out": {
+          "US": 2.127659574468085,
+          "GJ": 4.2105263157894735,
+          "RW": 18.181818181818183
+         },
+         "low": {
+          "US": 2.985074626865672,
+          "GJ": 6.666666666666667,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
-        "mark": "▼"
+        "mark": "▲"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 1,
         "date": "2026-12-06",
         "slate": "2026-12-06_157593",
-        "v": 2.857142857142857,
-        "outs": 2,
-        "false_out": 0,
-        "starters": 35,
-        "missed": 1,
-        "m": "-",
-        "g": -2.857142857142857,
+        "rates": {
+         "st": {
+          "US": 2.857142857142857,
+          "GJ": 2.7027027027027026,
+          "RW": 3.5714285714285716
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 6.25,
+          "RW": null
+         },
+         "low": {
+          "US": 5.555555555555555,
+          "GJ": 5.882352941176471,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
-        "mark": "▼"
+        "mark": "▲"
        },
        {
+        "m": "-",
+        "wins": 1,
+        "losses": 2,
         "date": "2026-12-07",
         "slate": "2026-12-07_157595",
-        "v": 5.0,
-        "outs": 3,
-        "false_out": 0,
-        "starters": 20,
-        "missed": 1,
-        "m": "-",
-        "g": -5.0,
+        "rates": {
+         "st": {
+          "US": 5.0,
+          "GJ": 4.0,
+          "RW": 6.25
+         },
+         "out": {
+          "US": 8.333333333333334,
+          "GJ": 8.108108108108109,
+          "RW": null
+         },
+         "low": {
+          "US": 8.108108108108109,
+          "GJ": 23.076923076923077,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
         "mark": "▼"
        },
        {
+        "m": "+",
+        "wins": 2,
+        "losses": 1,
         "date": "2026-12-08",
         "slate": "2026-12-08_157597",
-        "v": 3.0303030303030303,
-        "outs": 8,
-        "false_out": 0,
-        "starters": 33,
-        "missed": 1,
-        "m": "-",
-        "g": -3.0303030303030303,
+        "rates": {
+         "st": {
+          "US": 3.0303030303030303,
+          "GJ": 2.6315789473684212,
+          "RW": 3.3333333333333335
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 3.508771929824561,
+          "RW": null
+         },
+         "low": {
+          "US": 2.9411764705882355,
+          "GJ": 5.882352941176471,
+          "RW": null
+         }
+        },
+        "g": null,
         "era": "Era 3",
-        "mark": "▼"
+        "mark": "▲"
        }
       ],
+      "lock_totals": {
+       "US": {
+        "starters": 429,
+        "missed": 9,
+        "outs": 264,
+        "played": 5,
+        "low": 793,
+        "low_played": 36
+       },
+       "GJ": {
+        "starters": 471,
+        "missed": 19,
+        "outs": 725,
+        "played": 26,
+        "low": 198,
+        "low_played": 15
+       },
+       "RW": {
+        "starters": 388,
+        "missed": 14,
+        "outs": 70,
+        "played": 11,
+        "low": 67,
+        "low_played": 4
+       }
+      },
+      "lock_same": {
+       "n": 762,
+       "played": 38,
+       "US": {
+        "listed": 758,
+        "out": 264,
+        "out_played": 5,
+        "in_dnp": 385,
+        "not_listed": 4,
+        "nl_played": 0
+       },
+       "GJ": {
+        "listed": 743,
+        "out": 725,
+        "out_played": 26,
+        "in_dnp": 3,
+        "not_listed": 19,
+        "nl_played": 2
+       },
+       "RW": {
+        "listed": 168,
+        "out": 70,
+        "out_played": 11,
+        "in_dnp": 61,
+        "not_listed": 594,
+        "nl_played": 7
+       }
+      },
+      "lock_same_slates": 14,
       "table": {
        "columns": [
         "Night",
-        "ours: 27+ under 8",
-        "Gajewski: 27+ under 8",
-        "RotoWire: 27+ under 8",
-        "ours: Out/0 played 10+",
-        "Gajewski: Out/0 played 10+",
-        "RotoWire: Out/0 played 10+"
+        "ours: starters",
+        "Gajewski: starters",
+        "RotoWire: starters",
+        "ours: outs",
+        "Gajewski: outs",
+        "RotoWire: outs",
+        "ours: under 8",
+        "Gajewski: under 8",
+        "RotoWire: under 8"
        ],
        "rows": [
         [
@@ -5606,7 +5626,10 @@
          "0/57 (0%) ★",
          "0/13 (0%) ★",
          "–",
-         "2/14 (14%)"
+         "2/14 (14%)",
+         "4/117 (3%)",
+         "–",
+         "0/8 (0%) ★"
         ],
         [
          "2026-11-27_157547",
@@ -5615,7 +5638,10 @@
          "6/33 (18%)",
          "0/13 (0%) ★",
          "0/75 (0%) ★",
-         "2/7 (29%)"
+         "2/7 (29%)",
+         "4/78 (5%)",
+         "0/15 (0%) ★",
+         "1/5 (20%)"
         ],
         [
          "2026-11-28_157555",
@@ -5624,7 +5650,10 @@
          "0/13 (0%) ★",
          "0/2 (0%) ★",
          "1/24 (4%)",
-         "1/1 (100%)"
+         "1/1 (100%)",
+         "1/26 (4%)",
+         "0/3 (0%) ★",
+         "0/2 (0%) ★"
         ],
         [
          "2026-11-29_157384",
@@ -5633,7 +5662,10 @@
          "1/9 (11%)",
          "1/2 (50%)",
          "2/31 (6%) ★",
-         "–"
+         "–",
+         "0/34 (0%) ★",
+         "0/7 (0%) ★",
+         "0/2 (0%) ★"
         ],
         [
          "2026-11-30_157386",
@@ -5642,7 +5674,10 @@
          "0/7 (0%) ★",
          "0/2 (0%) ★",
          "1/22 (5%)",
-         "0/1 (0%) ★"
+         "0/1 (0%) ★",
+         "3/38 (8%)",
+         "2/20 (10%)",
+         "0/2 (0%) ★"
         ],
         [
          "2026-12-01_157388",
@@ -5651,7 +5686,10 @@
          "2/56 (4%)",
          "1/10 (10%)",
          "4/101 (4%) ★",
-         "1/9 (11%)"
+         "1/9 (11%)",
+         "6/110 (5%) ★",
+         "4/21 (19%)",
+         "1/11 (9%)"
         ],
         [
          "2026-12-02_157583",
@@ -5660,7 +5698,10 @@
          "1/44 (2%)",
          "0/12 (0%) ★",
          "3/99 (3%)",
-         "0/6 (0%) ★"
+         "0/6 (0%) ★",
+         "2/104 (2%)",
+         "0/17 (0%) ★",
+         "1/7 (14%)"
         ],
         [
          "2026-12-03_157585",
@@ -5669,7 +5710,10 @@
          "0/4 (0%) ★",
          "0/11 (0%) ★",
          "1/23 (4%)",
-         "–"
+         "–",
+         "2/22 (9%)",
+         "2/13 (15%)",
+         "0/1 (0%) ★"
         ],
         [
          "2026-12-04_157825",
@@ -5678,7 +5722,10 @@
          "1/13 (8%)",
          "0/13 (0%) ★",
          "0/27 (0%) ★",
-         "0/2 (0%) ★"
+         "0/2 (0%) ★",
+         "3/31 (10%)",
+         "0/12 (0%) ★",
+         "0/4 (0%) ★"
         ],
         [
          "2026-12-05_157589",
@@ -5687,7 +5734,10 @@
          "0/44 (0%) ★",
          "1/46 (2%)",
          "1/70 (1%) ★",
-         "3/9 (33%)"
+         "3/9 (33%)",
+         "3/59 (5%)",
+         "1/28 (4%)",
+         "0/7 (0%) ★"
         ],
         [
          "2026-12-05_157591",
@@ -5696,7 +5746,10 @@
          "0/34 (0%) ★",
          "1/47 (2%) ★",
          "4/95 (4%)",
-         "2/11 (18%)"
+         "2/11 (18%)",
+         "2/67 (3%)",
+         "1/15 (7%)",
+         "0/5 (0%) ★"
         ],
         [
          "2026-12-06_157593",
@@ -5705,7 +5758,10 @@
          "1/28 (4%)",
          "0/44 (0%) ★",
          "4/64 (6%)",
-         "0/2 (0%) ★"
+         "0/2 (0%) ★",
+         "2/36 (6%) ★",
+         "1/17 (6%)",
+         "1/6 (17%)"
         ],
         [
          "2026-12-07_157595",
@@ -5714,6 +5770,9 @@
          "1/16 (6%)",
          "1/12 (8%)",
          "3/37 (8%)",
+         "0/2 (0%) ★",
+         "3/37 (8%)",
+         "3/13 (23%)",
          "0/2 (0%) ★"
         ],
         [
@@ -5723,7 +5782,10 @@
          "1/30 (3%)",
          "0/37 (0%) ★",
          "2/57 (4%)",
-         "0/6 (0%) ★"
+         "0/6 (0%) ★",
+         "1/34 (3%)",
+         "1/17 (6%)",
+         "0/5 (0%) ★"
         ],
         [
          "all 14",
@@ -5732,37 +5794,56 @@
          "14/388 (4%)",
          "5/264 (2%) ★",
          "26/725 (4%)",
-         "11/70 (16%)"
+         "11/70 (16%)",
+         "36/793 (5%) ★",
+         "15/198 (8%)",
+         "4/67 (6%)"
         ]
        ],
-       "note": "missed / projected (rate); ★ lowest rate that night. Each source on the players it lists, ours on every lock player; games final in the box cache. 14 graded source slates."
+       "note": "count/players (rate) per source and measure; ★ lowest rate that night. Each source on the players it lists, ours on every lock player; games final in the box cache. 14 graded source slates."
       },
-      "mark_rule": "▲ the starters-missed rate below the season median (by 0.5 points), ▼ above.",
+      "mark_rule": "each measure that night (ours and at least one source with 10+ players in it; a source with fewer is left out of that measure) is a win when ours is strictly the lowest rate, a loss when any source's rate is below ours, and neither when ours ties for the lowest; ▲ more wins than losses, ▼ more losses than wins, · equal (or nothing measured)",
       "details": [
        [
         "Starters",
-        "our lock projection 27+ minutes, not Out; missed = under 8 actual minutes"
+        "projected 27+ minutes (ours: and not Out); missed = under 8 actual minutes"
        ],
        [
         "Outs",
-        "listed Out at lock; played = any actual minutes"
+        "ours: Out in the lock file or 0 projected minutes; Gajewski / RotoWire: 0 minutes in their file; played = 10+ actual minutes. A player missing from a source's file is not counted for it"
        ],
        [
-        "By source",
-        "ours, Gajewski, RotoWire side by side (the hub for Jon, 2026-12-08; tracking only): 27+ projected minutes who played under 8, and Out / 0 minutes who played 10+; counts per night, ★ the best rate"
+        "Under 8",
+        "projected under 8 minutes and not Out / 0; played = 15+ actual minutes"
+       ],
+       [
+        "Same players",
+        "every player any source had Out or at 0 minutes, each source scored on all of them; a source that doesn't list him is 'not listed', not 0"
+       ],
+       [
+        "Ours' Out",
+        "the lock file (battle-royale-research data/dk/cbb/<slate>_proj.json, written by scripts/cbb_nightly.py before the first tip): Out when DraftKings tags him OUT or Doubtful, Underdog tags him out, or the outs file lists him Out / Doubtful. The DK page's X (not in my pool, manual or by default) and its Mark out change only the page and never reach that file, so no X is counted as Out"
+       ],
+       [
+        "Gajewski",
+        "the page's own Out rule on review slates (Out if all three have 0 or Gajewski has 0) leans on Gajewski, so it is not an independent call; the graded ours here is the lock file's, built without the source files, so it does not lean on Gajewski"
+       ],
+       [
+        "Marks",
+        "each measure that night (ours and at least one source with 10+ players in it; a source with fewer is left out of that measure) is a win when ours is strictly the lowest rate, a loss when any source's rate is below ours, and neither when ours ties for the lowest; ▲ more wins than losses, ▼ more losses than wins, · equal (or nothing measured)"
        ],
        [
         "Source",
-        "the night records (analysis/cbb/dk/<date>_<group>.csv); by source: battle-royale-research dk_blend.lock_status (aggregates in the mirror's dk_cbb_source_grades.json)"
+        "battle-royale-research dk_blend.lock_status and lock_same (aggregates in the mirror's dk_cbb_source_grades.json); the night records for the night-record line"
        ]
       ],
       "tag": null,
-      "trend": "▲ on 0 of 32 nights, 0 of the last 5.",
+      "trend": "▲ on 8 of 14 nights, 3 of the last 5.",
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Starters and outs at lock",
-      "what": "How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
-      "status": "Projected starters who played under 8 minutes: 1.8% since Dec 3 (was 1.3%, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. 2 of 42 players we listed Out played anyway.",
+      "what": "How often players each source projects to start end up barely playing, how often players it has out or at 0 minutes play, and how often players it projects under 8 minutes play a lot: ours against Gajewski and RotoWire.",
+      "status": "Starters (27+ min) who played under 8: ours 2.1% (9 of 429), Gajewski 4.0%, RotoWire 3.6%. Outs/0-minute players who played 10+: ours 1.9% (5 of 264), Gajewski 3.6%, RotoWire 15.7%. Players projected under 8 minutes who played 15+: ours 4.5% (36 of 793), Gajewski 7.6%, RotoWire 6.0%. We're lowest on all 3. Same players (the 762 any source had Out or at 0 minutes; 38 played 10+): ours had 5 of those 38 Out or at 0, Gajewski 26, RotoWire 11; not listed: ours 0, Gajewski 2, RotoWire 7.",
       "tone": ""
      },
      {

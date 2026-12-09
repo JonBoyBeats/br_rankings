@@ -63,9 +63,35 @@ check("blend card: ADOPTED, monitoring, the review's numbers", b["stage"] == "AD
 _lk = {"blend": {"slates": [{"slate": "2026-12-07_1", "status": "graded", "lock": {"US": {"starters": 20, "missed": 1, "outs": 10, "played": 1},
                   "GJ": {"starters": 25, "missed": 1, "outs": 40, "played": 2}, "RW": {"starters": 10, "missed": 1, "outs": 2, "played": 0}}}]}}
 _lt = C.lock_by_source(_lk)
-check("lock by source: per-source counts and rates, ★ the lowest rate per measure, a season row",
-      _lt["rows"][0] == ["2026-12-07_1", "1/20 (5%)", "1/25 (4%) ★", "1/10 (10%)", "1/10 (10%)", "2/40 (5%)", "0/2 (0%) ★"]
-      and _lt["rows"][-1][0] == "all 1" and _lt["stars"]["GJ"] == [1, 0] and _lt["stars"]["RW"] == [0, 1], _lt)
+check("lock by source: per-source counts and rates, ★ the lowest rate per measure, a season row; a slate without the under-8 counts shows –",
+      _lt["rows"][0] == ["2026-12-07_1", "1/20 (5%)", "1/25 (4%) ★", "1/10 (10%)", "1/10 (10%)", "2/40 (5%)", "0/2 (0%) ★", "–", "–", "–"]
+      and _lt["rows"][-1][0] == "all 1", _lt)
+# the lock card's marks against the sources (the owner via the hub, 2026-12-09): wins and losses per measure, ties neither
+_R = lambda st, out, low=(None, None, None): {"st": dict(zip(("US", "GJ", "RW"), st)), "out": dict(zip(("US", "GJ", "RW"), out)),
+                                              "low": dict(zip(("US", "GJ", "RW"), low))}
+check("lock mark: strictly lowest on both -> ▲; a source below ours on both -> ▼; a win and a loss -> ·; tied lowest is neither",
+      [C.lock_mark(_R((1.0, 2.0, 3.0), (0.0, 1.0, 2.0)))[0], C.lock_mark(_R((3.0, 2.0, 3.0), (2.0, 1.0, 2.0)))[0],
+       C.lock_mark(_R((1.0, 2.0, 3.0), (2.0, 1.0, 2.0)))[0], C.lock_mark(_R((0.0, 0.0, 1.0), (0.0, 0.0, 0.0)))[0],
+       C.lock_mark(_R((0.0, 0.0, 1.0), (0.0, 1.0, None)))[0], C.lock_mark(_R((None, 1.0, 1.0), (None, 1.0, 1.0)))[0]]
+      == ["+", "-", "0", "0", "+", "0"])
+_lk2 = {"blend": {"slates": [{"slate": "2026-12-08_1", "status": "graded",
+        "lock": {"US": {"starters": 20, "missed": 0, "outs": 12, "played": 0, "low": 12, "low_played": 1},
+                 "GJ": {"starters": 20, "missed": 1, "outs": 40, "played": 2, "low": 3, "low_played": 0},
+                 "RW": {"starters": 12, "missed": 1, "outs": 5, "played": 1, "low": 2, "low_played": 0}},
+        "lock_same": {"n": 45, "played": 3, "US": {"listed": 45, "out": 12, "out_played": 0, "in_dnp": 4, "not_listed": 0, "nl_played": 0},
+                      "GJ": {"listed": 44, "out": 40, "out_played": 2, "in_dnp": 0, "not_listed": 1, "nl_played": 1},
+                      "RW": {"listed": 6, "out": 5, "out_played": 1, "in_dnp": 0, "not_listed": 39, "nl_played": 2}}}]}}
+_lc = C.finish(C.proj_lock_status({}, "2026-12-09", _lk2), "2026-12-09")
+_p = C.plain(_lc, "2026-12-09")
+check("lock card: one mark a source night, a source under 10 players left out of a measure (RotoWire outs, both under 8)",
+      [m["m"] for m in _lc["marks"]] == ["+"] and _lc["marks"][0]["rates"]["out"]["RW"] is None and _lc["marks"][0]["rates"]["low"]["GJ"] is None, _lc["marks"])
+check("lock card status: every rate from the summed counts, the lowest named, the same-players line with not listed apart",
+      _p["status"] == "Starters (27+ min) who played under 8: ours 0.0% (0 of 20), Gajewski 5.0%, RotoWire 8.3%. "
+      "Outs/0-minute players who played 10+: ours 0.0% (0 of 12), Gajewski 5.0%, RotoWire 20.0%. "
+      "Players projected under 8 minutes who played 15+: ours 8.3% (1 of 12), Gajewski 0.0%, RotoWire 0.0%. "
+      "Lowest: starters us; outs us; under 8 Gajewski and RotoWire (tied). "
+      "Same players (the 45 any source had Out or at 0 minutes; 3 played 10+): ours had 0 of those 3 Out or at 0, Gajewski 2, RotoWire 1; "
+      "not listed: ours 0, Gajewski 1, RotoWire 2." and "T1" not in _p["status"], _p["status"])
 _cp = C.proj_component({"component": {"forward_from": "2026-12-08", "reread_at": 10, "slates": [
     {"slate": "2026-12-07_1", "n": 50, "forward": False, "mae_blend": 7.0, "mae_comp": 7.1},
     {"slate": "2026-12-08_1", "n": 50, "forward": True, "mae_blend": 7.0, "mae_comp": 6.9}]}})
@@ -82,9 +108,10 @@ tt = C.proj_team_totals(rec, today="2026-12-03")
 check("team totals: implied = ou/2 − spread/2 against the box-score sum", abs(tt["marks"][0]["v"] - (abs(77.5 - 75) + abs(72.5 - 70)) / 2) < 1e-9, tt["marks"])
 ls = C.proj_lock_status(rec, today="2026-12-03")
 _lc = C.proj_lock_status(rec, today="2026-12-03", doc=_lk)
-check("lock status: the by-source table and line", _lc["table"]["rows"][0][0] == "2026-12-07_1" and "By source" in _lc["sub"], _lc.get("sub"))
-check("lock status: an Out who played, a 27+ starter under 8 minutes", ls["marks"][0]["false_out"] == 1 and ls["marks"][0]["missed"] == 1
-      and ls["marks"][0]["starters"] == 2, ls["marks"])
+check("lock status: the by-source table, marks from the source nights", _lc["table"]["rows"][0][0] == "2026-12-07_1"
+      and [m["slate"] for m in _lc["marks"]] == ["2026-12-07_1"] and not ls["marks"], _lc["marks"])
+check("lock status: the night records' line (an Out who played, a 27+ starter under 8 minutes) behind the tap",
+      ls["sub"] == "Night records, every graded night: outs at lock that played 1 of 1; starters under 8 minutes 1 of 2.", ls["sub"])
 
 own = [{"date": "2026-12-01", "draft_group": "1", "contest_id": "c", "dk_id": str(i), "p": p_, "a": a_, "n": 500, "type": "main"}
        for i, (p_, a_) in enumerate([(40, 30), (30, 45), (20, 10), (10, 25), (3, 1), (2, 4), (1, 0), (1, 1), (1, 0)])]
@@ -359,16 +386,15 @@ check("tier status: plain tier names, no code", _st == "Lower miss is better. Ti
       and not CODES.search(_st), _st)
 check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
       ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
-_s = C.finish({"id": "proj-lock", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v, "outs": 2, "false_out": 1} for d, m, v in
-              (("2026-11-29", "+", 1.0), ("2026-11-30", "+", 1.0), ("2026-12-01", "+", 1.0), ("2026-12-04", "-", 9.0), ("2026-12-05", "-", 9.0), ("2026-12-06", "-", 9.0))]})
+_s = C.finish({"id": "own-top3", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v} for d, m, v in
+              (("2026-11-29", "+", 60.0), ("2026-11-30", "+", 60.0), ("2026-12-01", "+", 60.0), ("2026-12-04", "-", 40.0), ("2026-12-05", "-", 40.0), ("2026-12-06", "-", 40.0))]})
 _p = C.plain(_s, "2026-12-06")
 check("plain: a scoreboard names the period in dates, the unit, the direction and worse in colour",
-      _p["status"].startswith("Projected starters who played under 8 minutes: 9.0% since Dec 3 (was 1.0%, Nov 28 to Dec 2): worse. Lower is better.")
-      and _p["tone"] == "worse", _p)
+      _p["status"].startswith("We had 40% since Dec 3 (was 60%, Nov 28 to Dec 2): worse") and _p["tone"] == "worse", _p)
 
 # the mark colours (the owner via the hub, 2026-12-09): green (▲, "+") = a good night for what we want, red (▼, "-") = a bad
 # one, whichever way the number moves. GOOD: each scoreboard's good direction in words, checked against its values.
-GOOD = {"field-bar-cash": ("near", 1.5), "field-bar-top10": ("near", 1.5), "field-construction": ("near", 10.0), "proj-lock": "low", "proj-team-totals": "low", "own-chalk": "low", "own-top3": "high", "bank-cover": "high", "cut-pool": "high",
+GOOD = {"field-bar-cash": ("near", 1.5), "field-bar-top10": ("near", 1.5), "field-construction": ("near", 10.0), "proj-team-totals": "low", "own-chalk": "low", "own-top3": "high", "bank-cover": "high", "cut-pool": "high",
         "fill-vs-random": "high", "own-top8": "low"}
 _wrong = []
 for _sid, _c in _cards:
@@ -387,7 +413,12 @@ for _sid, _c in _cards:
             good = _m["v"] < _med if GOOD[_c["id"]] == "low" else _m["v"] > _med
             if _m["m"] == "+" and not good or _m["m"] == "-" and good:
                 _wrong.append((_c["id"], _m["date"], _m["m"], _m["v"], _med))
-check("marks: every card's green / red follows its good direction (a lower error is green)", not _wrong, _wrong[:5])
+# the lock card grades us against the sources (2026-12-09): ▲ more measures won than lost, ▼ more lost, from the stored rates
+for _m in next(c for _, c in _cards if c["id"] == "proj-lock")["marks"]:
+    _w, _l = C.lock_mark(_m["rates"])[1:]
+    if _m["m"] != ("+" if _w > _l else "-" if _l > _w else "0") or (_w, _l) != (_m["wins"], _m["losses"]):
+        _wrong.append(("proj-lock", _m["date"], _m["m"], _w, _l))
+check("marks: every card's green / red follows its good direction (a lower error is green; the lock card: ours lowest is green)", not _wrong, _wrong[:5])
 
 check("a review already read in versions.csv (the flagship P+D re-gate, 12-09) is a Tracker row, not a decision due",
       not any(a["id"] == "flagship_pd_regate" for a in _doc["decisions"])
