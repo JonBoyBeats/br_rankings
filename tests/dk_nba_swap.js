@@ -56,6 +56,9 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
         exact >= Math.ceil(0.9 * ids.length) && worst <= 2.5, JSON.stringify(diff.filter(d => Math.abs(d[1]) > 1e-9)));
   check("after the finals no share left; mid-game (01:00Z) a share of 48 minutes left", ids.every(id => res.left[id] === 0) && res.midLeft > 0 && res.midLeft < 1,
         JSON.stringify([res.midLeft]));
+  // the Games bar (2026-12-09) is CBB only: NBA mode's Swap step has none showing, its content empty
+  const gb = await pg.evaluate(() => { showStep("swap"); renderGamesBar(); const b = document.getElementById("gamesBar"); return { hidden: !!b && b.hidden, body: document.getElementById("gamesBody").innerHTML }; });
+  check("NBA mode: the Games bar (CBB only) stays hidden and empty on the Swap step", gb.hidden && gb.body === "", JSON.stringify(gb));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
