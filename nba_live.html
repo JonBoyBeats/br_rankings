@@ -515,6 +515,7 @@ function refreshDkbr(selectCid) {
   state.sim = null;
   var want = selectCid ? "dkbr_" + selectCid : keepLabel, pick = state.slates.filter(function (s) { return s.label === want; })[0] ||
     (state.slate && state.slate.dkbr ? state.slates.filter(function (s) { return s.dkbr; })[0] : state.slate);
+  if (!selectCid && state.slate && state.slate.dkbr) pick = slateForSport("nbadk") || pick;      // a newer contest from sync wins
   var sel = $("slate"); sel.innerHTML = "";
   state.slates.forEach(function (s, i) {
     var o = document.createElement("option"); o.value = String(i);
@@ -544,9 +545,16 @@ async function dkbrIngest(fileList) {
         } catch (e) { msgs.push(g.name + ": " + e.message); }
       } else if (/EntryId/.test(head) && /Lineup/.test(head)) {
         if (!idm) { msgs.push(g.name + ": no contest id in the file name"); return; }
-        var cid2 = idm[1], idx = load(DKBR_IDX, []).filter(function (m) { return String(m.cid) !== cid2; });
-        try { localStorage.setItem("dklive:c:" + cid2, JSON.stringify(text)); }
-        catch (e) { msgs.push(g.name + ": too big for this browser's storage"); return; }
+        var cid2 = idm[1], idx = load(DKBR_IDX, []).filter(function (m) { return String(m.cid) !== cid2; }), stored = false, freed = 0;
+        // full storage (2026-12-09, a bug fix): old contests piled up until a new one no longer fit and the tab stayed on
+        // the old one; drop this browser's copy of the oldest, one at a time, until the new contest fits
+        idx.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+        while (!stored) {
+          try { localStorage.setItem("dklive:c:" + cid2, JSON.stringify(text)); stored = true; }
+          catch (e) { if (!idx.length) break; var old = idx.shift(); localStorage.removeItem("dklive:c:" + old.cid); freed++; }
+        }
+        if (!stored) { msgs.push(g.name + ": too big for this browser's storage"); save(DKBR_IDX, idx); return; }
+        if (freed) msgs.push(freed + " older contest" + (freed > 1 ? "s" : "") + " removed from this browser to make room");
         idx.push({ cid: cid2, file: g.name, label: "DK " + cid2, at: Date.now() });
         save(DKBR_IDX, idx); newest = cid2; dkbrPayout(cid2);
         msgs.push("contest " + cid2);
@@ -665,6 +673,7 @@ async function dkSyncPull(force) {
     for (var i = 0; i < (doc.idx || []).length; i++) {
       var m = doc.idx[i], cf = files[dkSyncC(m.cid)];
       if (have[m.cid] === m.at && load("dklive:c:" + m.cid, null)) continue;
+      if (Date.now() - (m.at || 0) > 3 * 864e5) continue;      // 2026-12-09: contests over 3 days old aren't pulled to a new device
       if (!cf) continue;
       try { localStorage.setItem("dklive:c:" + m.cid, JSON.stringify(await dkUnpack(await dkGistText(cf)))); }
       catch (e) { setStatus("NBA-DK sync: contest " + m.cid + " is too big for this browser's storage.", true); }
@@ -822,9 +831,15 @@ function sportButtons() {
     return '<button type="button" data-sport="' + sp + '" aria-pressed="' + (sportKey(state.slate) === sp) + '">' + (sp === "nba" ? "NBA-UD" : sp === "nbadk" ? "NBA-DK" : sp.toUpperCase()) + "</button>";
   }).join("");
 }
+/* NBA-DK (2026-12-09, the hub, a bug fix: the tab stayed on last night's contest): the newest uploaded contest wins,
+   unless the one kept was picked after the newest arrived (an older contest chosen on purpose). */
+function dkbrNewest() {
+  return state.slates.filter(function (s) { return s.dkbr && s.cid; }).sort(function (a, b) { return Date.parse(b.cutoff) - Date.parse(a.cutoff); })[0] || null;
+}
 function slateForSport(sp) {
   var list = state.slates.filter(function (s) { return sportKey(s) === sp; }), keep = load("brr:live:slate:" + sp, null), now = Date.now();
   var kept = list.filter(function (s) { return s.label === keep; })[0];
+  if (sp === "nbadk") { var nd = dkbrNewest(); if (nd && (!kept || load("brr:live:slate_at:nbadk", 0) < Date.parse(nd.cutoff))) return nd; }
   if (kept) return kept;
   var played = list.filter(function (s) { return new Date(s.cutoff).getTime() <= now; });
   var mine = function (s) { var e = load(expoKey(s.label), null); return !!((e && e.drafts) || state.posted[s.slate_id] || (s.dk && dkExpo(s))); };
@@ -1523,6 +1538,7 @@ $("sportBtns").addEventListener("click", function (e) {
 });
 $("slate").addEventListener("change", function () {
   setSlate(state.slates[Number(this.value)]);
+  if (state.slate && state.slate.dkbr) save("brr:live:slate_at:nbadk", Date.now());      // a contest chosen by hand
   sportButtons();
   save("brr:live:slate", state.slate.label);
   state.games = {}; state.box = {}; state.finals = {};
