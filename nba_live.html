@@ -190,6 +190,7 @@
       <button type="button" id="vLineups" aria-pressed="false" title="Your lineups in the biggest contest: their chance to finish top 1%, gold when live for the top 10">My lineups</button>
     </div>
     <div class="status"><button type="button" id="fold" class="fold" aria-expanded="true" title="Hide or show the controls and the colour key">Hide</button><span id="status">Loading&hellip;</span><span id="legend" class="legend"></span></div>
+    <div class="status bad" id="dkPayNote" hidden>Payout fetch not started: the saved token needs Actions read and write on br_rankings</div>
   </div>
   <details id="gamesBar" hidden><summary>Games <span class="mut" id="gamesSum"></span></summary><div id="gamesBody"></div></details>
   <div class="list" id="list"></div>
@@ -566,6 +567,26 @@ async function dkbrPayout(cid) {
     } catch (e) { /* not allowed or not there: the next */ }
   }
 }
+/* Payouts at lock (2026-12-09, the owner's OK): when a contest's standings are uploaded and the repo has no payout table
+   for it, this device asks GitHub to run dk_payouts.yml for that id now (a workflow_dispatch with the board's token, as
+   the Sync uses: seconds on the public repo's runner, no cron). Once per contest id per device, marked before the call,
+   so never again whatever the answer (dklive:dispatched). A 403 or 404 (the token can't run Actions on br_rankings)
+   shows one red line; either way the 5-minute retry of the repo copy (dkbrPayout) picks the table up when it lands. */
+var PAY_REPO = "JonBoyBeats/br_rankings", PAY_WF = "dk_payouts.yml";
+async function dkbrDispatch(cid) {
+  var done = load("dklive:dispatched", {});
+  if (!cid || !dkTok() || done[cid] || (load("dklive:pay:" + cid, null) || {}).start) return;
+  done[cid] = { at: Date.now() }; save("dklive:dispatched", done);
+  var st;
+  try {
+    var r = await fetch("https://api.github.com/repos/" + PAY_REPO + "/actions/workflows/" + PAY_WF + "/dispatches", { method: "POST", cache: "no-store",
+      headers: { Authorization: "Bearer " + dkTok(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { ids: String(cid) } }) });
+    st = r.status;
+  } catch (e) { st = 0; }
+  done = load("dklive:dispatched", {}); done[cid] = { at: (done[cid] || {}).at || Date.now(), status: st }; save("dklive:dispatched", done);
+  render();
+}
 /** Rebuild the DraftKings slates after an upload, keeping the rest. */
 function refreshDkbr(selectCid) {
   var keepLabel = state.slate && state.slate.label;
@@ -607,7 +628,8 @@ async function dkbrIngest(fileList) {
         if (freed < 0) { msgs.push(g.name + ": too big for this browser's storage"); save(DKBR_IDX, idx); return; }
         if (freed) msgs.push(freed + " older contest" + (freed > 1 ? "s" : "") + " removed from this browser to make room");
         idx.push({ cid: cid2, file: g.name, label: "DK " + cid2, at: Date.now() });
-        save(DKBR_IDX, idx); newest = cid2; dkbrPayout(cid2);
+        save(DKBR_IDX, idx); newest = cid2;
+        (function (c) { dkbrPayout(c).then(function () { dkbrDispatch(c); }); })(cid2);      // the repo copy if it's there, else ask for it
         msgs.push("contest " + cid2);
       } else if (/DK Proj/.test(head)) {
         save("dkbr:etr", { name: g.name, text: text, at: new Date().toISOString(), mod: f.lastModified || null }); msgs.push("ETR " + g.name);
@@ -1477,7 +1499,7 @@ function renderGamesBar(sl, rows, dx) {
 function render() {
   var sl = state.slate, host = $("list");
   host.innerHTML = "";
-  $("gamesBar").hidden = true;
+  $("gamesBar").hidden = true; $("dkPayNote").hidden = true;
   if (!sl) { host.innerHTML = '<div class="empty">No NBA or college slate tonight in the mirror.</div>'; setStatus(""); return; }
   /* Exposure: a CSV uploaded on this device, or the app's numbers posted to
      analysis/nba/expo.json for this slate, whichever is newer; with neither, your lineups in the biggest
@@ -1709,6 +1731,8 @@ function render() {
       var noEtr = fld.apps.filter(function (a) { var r = rowsByApp[a]; return r && fld.pct[a] >= FIELD_MIN && !(r.p.key in state.projBy.nbadk); })
         .map(function (a) { return rowsByApp[a].p.last_name; });
     }
+    var dsp = (load("dklive:dispatched", {})[sl.cid] || {}).status;
+    $("dkPayNote").hidden = !(sl.cid && (dsp === 403 || dsp === 404) && !(fld && fld.payout));
     if (etrOld) msg += " · ETR's file (" + state.dkbrEtr.name + ", loaded " + pt(new Date(state.dkbrEtr.at), { month: "numeric", day: "numeric" }) + ") isn't this contest's night: not used";
     msg += etrNow ? " · proj: ETR (" + etrNow.name + ")" + (noEtr && noEtr.length ? "; " + noEtr.length + " drafted not in it, counted out: " + noEtr.slice(0, 6).join(", ") + (noEtr.length > 6 ? "…" : "") : "")
       : state.dkbrBoard ? " · proj: the board's (" + state.dkbrBoard.src + ") x each player's DK/UD ratio; upload ETR's file to use it"
