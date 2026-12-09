@@ -18,23 +18,6 @@
  ],
  "decisions": [
   {
-   "id": "bank",
-   "title": "Bank: plain + projection noise vs Draw-the-9",
-   "status": "AWAITING OPERATOR",
-   "chip": "DUE",
-   "nights": 12,
-   "of": 10,
-   "read": "graded builds",
-   "stop_rule": "fallback all plain (k 0)",
-   "review_date": null,
-   "source": "scorecard.md",
-   "label": "How the bank draws lineups",
-   "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw.",
-   "plain_status": "Better than the old draw on 10 of 12 nights; on average our lineups finish 6.1 percentile points higher; proven.",
-   "do": "Decision due: we recommend keeping it (better on 10 of 12). Your call.",
-   "tone": "due"
-  },
-  {
    "id": "green_core",
    "title": "Green-core shadow (mains): top-5 green cores vs the page's pick",
    "status": "AWAITING OPERATOR",
@@ -4045,6 +4028,302 @@
     "title": "Projections",
     "scoreboards": [
      {
+      "id": "f1f2",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "F1+F2: bench refit before the team fit",
+      "since": "2026-12-03",
+      "marks": [
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03_157585",
+        "g": 0.1555555555555559,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.1555555555555559,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-04",
+        "slate": "2026-12-04_157825",
+        "g": 0.04693877551020442,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.04693877551020442,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157589",
+        "g": 0.010687022900763843,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.010687022900763843,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157591",
+        "g": 0.02287581699346397,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.02287581699346397,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-06",
+        "slate": "2026-12-06_157593",
+        "g": -0.06990291262135884,
+        "m": "-",
+        "phase": "forward",
+        "v": -0.06990291262135884,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-07",
+        "slate": "2026-12-07_157595",
+        "g": 0.020289855072463503,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.020289855072463503,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-08",
+        "slate": "2026-12-08_157597",
+        "g": 0.08750000000000036,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.08750000000000036,
+        "era": "Era 3",
+        "mark": "▲"
+       }
+      ],
+      "backtest": {
+       "n": 6,
+       "tag": "DIRECTIONAL",
+       "ref": "battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md)",
+       "result": "T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS."
+      },
+      "decision": {
+       "at": 7,
+       "action": "Closed: kept 2026-12-09 (versions.csv proj-2026-12-09-f1f2-kept); flag for review if behind on most of the last 7 nights. The test's rule was: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most."
+      },
+      "mark_rule": "▲ PREVIOUS (old_fp) − LIVE (fp_dk) DK points MAE > 0 on T1–T3 (our 8+ minutes, not Out).",
+      "details": [
+       [
+        "Version",
+        "proj-2026-12-03-f1f2 (versions.csv)"
+       ],
+       [
+        "PREVIOUS",
+        "old_fp / min_old in the night record"
+       ],
+       [
+        "Source",
+        "the night records"
+       ]
+      ],
+      "forward": {
+       "k": 7,
+       "ahead": 6,
+       "of": 7
+      },
+      "tag": "DIRECTIONAL",
+      "read": "Forward: gain +0.039 ± 0.026 over 7 nights (DIRECTIONAL).",
+      "trend": "Kept 2026-12-09; ▲ on 6 of 7 nights, 4 of the last 5.",
+      "era": "Era 3",
+      "closed": {
+       "date": "2026-12-09",
+       "how": "kept",
+       "version": "proj-2026-12-09-f1f2-kept"
+      },
+      "label": "Bench minutes projected first",
+      "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
+      "status": "Kept on Dec 9. Better than the old way on 6 of 7 nights; on average it misses by 0.04 DraftKings points a player less; likely real but not proven.",
+      "do": "Keep it (kept Dec 9). Nothing to decide unless it falls behind the old way on most of the last 7 nights (behind on 1 now).",
+      "tone": ""
+     },
+     {
+      "id": "blend",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "Source blend: median of ours / Gajewski / RotoWire",
+      "since": "2026-11-28",
+      "marks": [
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "g": 0.20677966101694878,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.20677966101694878,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "g": 0.67046511627907,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.67046511627907,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "g": 0.38672566371681416,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.38672566371681416,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-01",
+        "slate": "2026-12-01_157388",
+        "g": 0.1943971631205672,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.1943971631205672,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "g": 0.3441825095057034,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.3441825095057034,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03_157585",
+        "g": -0.1454022988505752,
+        "m": "-",
+        "phase": "forward",
+        "v": -0.1454022988505752,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-04",
+        "slate": "2026-12-04_157825",
+        "g": 0.6485555555555562,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.6485555555555562,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157589",
+        "g": 0.0006696428571428825,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.0006696428571428825,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157591",
+        "g": 0.08866141732283506,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.08866141732283506,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-06",
+        "slate": "2026-12-06_157593",
+        "g": -0.2562087912087909,
+        "m": "-",
+        "phase": "forward",
+        "v": -0.2562087912087909,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-07",
+        "slate": "2026-12-07_157595",
+        "g": -0.02181034482758637,
+        "m": "-",
+        "phase": "forward",
+        "v": -0.02181034482758637,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-08",
+        "slate": "2026-12-08_157597",
+        "g": 0.1767664670658684,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.1767664670658684,
+        "era": "Era 3",
+        "mark": "▲"
+       }
+      ],
+      "backtest": {
+       "n": 10,
+       "tag": "PROVEN",
+       "ref": "versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8)",
+       "result": "7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired."
+      },
+      "decision": {
+       "at": 7,
+       "action": "Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator."
+      },
+      "mark_rule": "▲ ours − blend DK points MAE > 0 on the covered players (a counted slate: files loaded on the page).",
+      "details": [
+       [
+        "Version",
+        "proj-2026-11-28-blend, ADOPTED 2026-12-08 (proj-2026-12-08-blend-adopted; Jon override of the 12-07 freeze)"
+       ],
+       [
+        "Counted",
+        "slates whose saved build had the files loaded, from 2026-11-28_157555"
+       ],
+       [
+        "Source",
+        "battle-royale-research dk_blend.run (the mirror's dk_cbb_source_grades.json)"
+       ]
+      ],
+      "forward": {
+       "k": 12,
+       "ahead": 9,
+       "of": 7
+      },
+      "tag": "PROVEN",
+      "read": "Forward: gain +0.191 ± 0.083 over 12 nights (PROVEN).",
+      "trend": "Adopted 2026-12-08; ▲ on 9 of 12 nights, 3 of the last 5.",
+      "era": "Era 3",
+      "closed": {
+       "date": "2026-12-08",
+       "how": "adopted",
+       "version": "proj-2026-12-08-blend-adopted"
+      },
+      "label": "Blending our projection with Gajewski and RotoWire",
+      "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
+      "status": "Adopted on Dec 8. Better than ours alone on 9 of 12 nights; on average the blend misses by 0.19 DraftKings points a player less; proven.",
+      "do": "Keep it (adopted Dec 8). Nothing to decide unless it falls behind ours on most of the last 7 nights (behind on 3 now).",
+      "tone": ""
+     },
+     {
       "id": "proj-minutes-tier",
       "kind": "scoreboard",
       "title": "Minutes by tier, per source",
@@ -5668,294 +5947,7 @@
       "era": "Era 3"
      }
     ],
-    "tests": [
-     {
-      "id": "f1f2",
-      "kind": "test",
-      "stage": "ADOPTED",
-      "title": "F1+F2: bench refit before the team fit",
-      "since": "2026-12-03",
-      "marks": [
-       {
-        "date": "2026-12-03",
-        "slate": "2026-12-03_157585",
-        "g": 0.1555555555555559,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.1555555555555559,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-04",
-        "slate": "2026-12-04_157825",
-        "g": 0.04693877551020442,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.04693877551020442,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157589",
-        "g": 0.010687022900763843,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.010687022900763843,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157591",
-        "g": 0.02287581699346397,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.02287581699346397,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-06",
-        "slate": "2026-12-06_157593",
-        "g": -0.06990291262135884,
-        "m": "-",
-        "phase": "forward",
-        "v": -0.06990291262135884,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-07",
-        "slate": "2026-12-07_157595",
-        "g": 0.020289855072463503,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.020289855072463503,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-08",
-        "slate": "2026-12-08_157597",
-        "g": 0.08750000000000036,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.08750000000000036,
-        "era": "Era 3",
-        "mark": "▲"
-       }
-      ],
-      "backtest": {
-       "n": 6,
-       "tag": "DIRECTIONAL",
-       "ref": "battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md)",
-       "result": "T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS."
-      },
-      "decision": {
-       "at": 7,
-       "action": "Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most."
-      },
-      "mark_rule": "▲ PREVIOUS (old_fp) − LIVE (fp_dk) DK points MAE > 0 on T1–T3 (our 8+ minutes, not Out).",
-      "details": [
-       [
-        "Version",
-        "proj-2026-12-03-f1f2 (versions.csv)"
-       ],
-       [
-        "PREVIOUS",
-        "old_fp / min_old in the night record"
-       ],
-       [
-        "Source",
-        "the night records"
-       ]
-      ],
-      "forward": {
-       "k": 7,
-       "ahead": 6,
-       "of": 7
-      },
-      "tag": "DIRECTIONAL",
-      "read": "Forward: gain +0.039 ± 0.026 over 7 nights (DIRECTIONAL).",
-      "trend": "DECISION DUE: 7 of 7 in, ahead 6.",
-      "era": "Era 3",
-      "label": "Bench minutes projected first",
-      "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
-      "status": "Better than the old way on 6 of 7 nights; on average it misses by 0.04 DraftKings points a player less; likely real but not proven.",
-      "do": "Decision due: we recommend keeping it (better on 6 of 7). Your call.",
-      "tone": "due"
-     },
-     {
-      "id": "blend",
-      "kind": "test",
-      "stage": "ADOPTED",
-      "title": "Source blend: median of ours / Gajewski / RotoWire",
-      "since": "2026-11-28",
-      "marks": [
-       {
-        "date": "2026-11-28",
-        "slate": "2026-11-28_157555",
-        "g": 0.20677966101694878,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.20677966101694878,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-11-29",
-        "slate": "2026-11-29_157384",
-        "g": 0.67046511627907,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.67046511627907,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-11-30",
-        "slate": "2026-11-30_157386",
-        "g": 0.38672566371681416,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.38672566371681416,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-01",
-        "slate": "2026-12-01_157388",
-        "g": 0.1943971631205672,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.1943971631205672,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-02",
-        "slate": "2026-12-02_157583",
-        "g": 0.3441825095057034,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.3441825095057034,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-03",
-        "slate": "2026-12-03_157585",
-        "g": -0.1454022988505752,
-        "m": "-",
-        "phase": "forward",
-        "v": -0.1454022988505752,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-04",
-        "slate": "2026-12-04_157825",
-        "g": 0.6485555555555562,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.6485555555555562,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157589",
-        "g": 0.0006696428571428825,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.0006696428571428825,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157591",
-        "g": 0.08866141732283506,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.08866141732283506,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-06",
-        "slate": "2026-12-06_157593",
-        "g": -0.2562087912087909,
-        "m": "-",
-        "phase": "forward",
-        "v": -0.2562087912087909,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-07",
-        "slate": "2026-12-07_157595",
-        "g": -0.02181034482758637,
-        "m": "-",
-        "phase": "forward",
-        "v": -0.02181034482758637,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-08",
-        "slate": "2026-12-08_157597",
-        "g": 0.1767664670658684,
-        "m": "+",
-        "phase": "forward",
-        "v": 0.1767664670658684,
-        "era": "Era 3",
-        "mark": "▲"
-       }
-      ],
-      "backtest": {
-       "n": 10,
-       "tag": "PROVEN",
-       "ref": "versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8)",
-       "result": "7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired."
-      },
-      "decision": {
-       "at": 7,
-       "action": "Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator."
-      },
-      "mark_rule": "▲ ours − blend DK points MAE > 0 on the covered players (a counted slate: files loaded on the page).",
-      "details": [
-       [
-        "Version",
-        "proj-2026-11-28-blend, ADOPTED 2026-12-08 (proj-2026-12-08-blend-adopted; Jon override of the 12-07 freeze)"
-       ],
-       [
-        "Counted",
-        "slates whose saved build had the files loaded, from 2026-11-28_157555"
-       ],
-       [
-        "Source",
-        "battle-royale-research dk_blend.run (the mirror's dk_cbb_source_grades.json)"
-       ]
-      ],
-      "forward": {
-       "k": 12,
-       "ahead": 9,
-       "of": 7
-      },
-      "tag": "PROVEN",
-      "read": "Forward: gain +0.191 ± 0.083 over 12 nights (PROVEN).",
-      "trend": "DECISION DUE: 12 of 7 in, ahead 9.",
-      "era": "Era 3",
-      "label": "Blending our projection with Gajewski and RotoWire",
-      "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
-      "status": "Better than ours alone on 9 of 12 nights; on average the blend misses by 0.19 DraftKings points a player less; proven.",
-      "do": "Keep it (adopted Dec 8). Nothing to decide unless it falls behind ours on most of the last 7 nights (behind on 3 now).",
-      "tone": ""
-     }
-    ]
+    "tests": []
    },
    {
     "id": "ownership",
@@ -8664,6 +8656,178 @@
     "title": "Bank",
     "scoreboards": [
      {
+      "id": "bank-draw",
+      "kind": "test",
+      "stage": "ADOPTED",
+      "title": "Bank draw: plain + projection noise vs Draw-the-9",
+      "since": "2026-11-28",
+      "marks": [
+       {
+        "date": "2026-11-28",
+        "slate": "2026-11-28_157555",
+        "g": 4.115811055653246,
+        "m": "+",
+        "phase": "forward",
+        "v": 4.115811055653246,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-29",
+        "slate": "2026-11-29_157384",
+        "g": 23.796880324938844,
+        "m": "+",
+        "phase": "forward",
+        "v": 23.796880324938844,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-11-30",
+        "slate": "2026-11-30_157386",
+        "g": 1.0157959805050922,
+        "m": "+",
+        "phase": "forward",
+        "v": 1.0157959805050922,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-01",
+        "slate": "2026-12-01_157388",
+        "g": 13.768619031763878,
+        "m": "+",
+        "phase": "forward",
+        "v": 13.768619031763878,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-02",
+        "slate": "2026-12-02_157583",
+        "g": 14.057073747227625,
+        "m": "+",
+        "phase": "forward",
+        "v": 14.057073747227625,
+        "era": "Era 2",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-03",
+        "slate": "2026-12-03_157585",
+        "g": -0.44283847264860443,
+        "m": "-",
+        "phase": "forward",
+        "v": -0.44283847264860443,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-04",
+        "slate": "2026-12-04_157825",
+        "g": 1.782891352576108,
+        "m": "+",
+        "phase": "forward",
+        "v": 1.782891352576108,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157589",
+        "g": 2.4315518434464565,
+        "m": "+",
+        "phase": "forward",
+        "v": 2.4315518434464565,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-05",
+        "slate": "2026-12-05_157591",
+        "g": 13.828988392687892,
+        "m": "+",
+        "phase": "forward",
+        "v": 13.828988392687892,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-06",
+        "slate": "2026-12-06_157593",
+        "g": 6.882633629587413,
+        "m": "+",
+        "phase": "forward",
+        "v": 6.882633629587413,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-07",
+        "slate": "2026-12-07_157595",
+        "g": -15.357978146574702,
+        "m": "-",
+        "phase": "forward",
+        "v": -15.357978146574702,
+        "era": "Era 3",
+        "mark": "▼"
+       },
+       {
+        "date": "2026-12-08",
+        "slate": "2026-12-08_157597",
+        "g": 7.193064729995837,
+        "m": "+",
+        "phase": "forward",
+        "v": 7.193064729995837,
+        "era": "Era 3",
+        "mark": "▲"
+       }
+      ],
+      "backtest": null,
+      "decision": {
+       "at": 10,
+       "action": "Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 12, batch item 2): the fallback is all plain (k 0)."
+      },
+      "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the slate's graded 100+ contests, ▼ behind.",
+      "details": [
+       [
+        "Version",
+        "plain with Projection noise k 0.5 (Draw the 1)"
+       ],
+       [
+        "PREVIOUS",
+        "the night's Draw-the-9 replay at lock (bank_prev/)"
+       ],
+       [
+        "No replay yet",
+        "none"
+       ],
+       [
+        "Source",
+        "dk_eval.py bankprev (nightly) and the scorecard's Bank section"
+       ]
+      ],
+      "forward": {
+       "k": 12,
+       "ahead": 10,
+       "of": 10
+      },
+      "tag": "PROVEN",
+      "read": "Forward: gain +6.089 ± 2.836 over 12 nights (PROVEN).",
+      "trend": "Kept 2026-12-09; ▲ on 10 of 12 nights, 4 of the last 5.",
+      "era": "Era 3",
+      "closed": {
+       "date": "2026-12-09",
+       "how": "kept",
+       "version": "bank-2026-12-09-draw-kept"
+      },
+      "label": "How the bank draws lineups",
+      "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes.",
+      "status": "Kept on Dec 9. Better than the old draw on 10 of 12 nights; on average our lineups finish 6.1 percentile points higher; proven.",
+      "do": "Keep it (kept Dec 9). Nothing to decide unless it falls behind the old draw on most of the last 10 nights (behind on 2 now).",
+      "tone": ""
+     },
+     {
       "id": "bank-cover",
       "kind": "scoreboard",
       "title": "Top-100 coverage lift: bank vs the field",
@@ -8994,173 +9158,6 @@
       "status": "No graded nights yet.",
       "do": "Nothing, keep watching; re-read at night 10 (0 of 10 so far).",
       "tone": ""
-     },
-     {
-      "id": "bank-draw",
-      "kind": "test",
-      "stage": "FORWARD TEST",
-      "title": "Bank draw: plain + projection noise vs Draw-the-9",
-      "since": "2026-11-28",
-      "marks": [
-       {
-        "date": "2026-11-28",
-        "slate": "2026-11-28_157555",
-        "g": 4.115811055653246,
-        "m": "+",
-        "phase": "forward",
-        "v": 4.115811055653246,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-11-29",
-        "slate": "2026-11-29_157384",
-        "g": 23.796880324938844,
-        "m": "+",
-        "phase": "forward",
-        "v": 23.796880324938844,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-11-30",
-        "slate": "2026-11-30_157386",
-        "g": 1.0157959805050922,
-        "m": "+",
-        "phase": "forward",
-        "v": 1.0157959805050922,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-01",
-        "slate": "2026-12-01_157388",
-        "g": 13.768619031763878,
-        "m": "+",
-        "phase": "forward",
-        "v": 13.768619031763878,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-02",
-        "slate": "2026-12-02_157583",
-        "g": 14.057073747227625,
-        "m": "+",
-        "phase": "forward",
-        "v": 14.057073747227625,
-        "era": "Era 2",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-03",
-        "slate": "2026-12-03_157585",
-        "g": -0.44283847264860443,
-        "m": "-",
-        "phase": "forward",
-        "v": -0.44283847264860443,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-04",
-        "slate": "2026-12-04_157825",
-        "g": 1.782891352576108,
-        "m": "+",
-        "phase": "forward",
-        "v": 1.782891352576108,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157589",
-        "g": 2.4315518434464565,
-        "m": "+",
-        "phase": "forward",
-        "v": 2.4315518434464565,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-05",
-        "slate": "2026-12-05_157591",
-        "g": 13.828988392687892,
-        "m": "+",
-        "phase": "forward",
-        "v": 13.828988392687892,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-06",
-        "slate": "2026-12-06_157593",
-        "g": 6.882633629587413,
-        "m": "+",
-        "phase": "forward",
-        "v": 6.882633629587413,
-        "era": "Era 3",
-        "mark": "▲"
-       },
-       {
-        "date": "2026-12-07",
-        "slate": "2026-12-07_157595",
-        "g": -15.357978146574702,
-        "m": "-",
-        "phase": "forward",
-        "v": -15.357978146574702,
-        "era": "Era 3",
-        "mark": "▼"
-       },
-       {
-        "date": "2026-12-08",
-        "slate": "2026-12-08_157597",
-        "g": 7.193064729995837,
-        "m": "+",
-        "phase": "forward",
-        "v": 7.193064729995837,
-        "era": "Era 3",
-        "mark": "▲"
-       }
-      ],
-      "backtest": null,
-      "decision": {
-       "at": 10,
-       "action": "PROVISIONAL; review at 10 builds (now 12, batch item 2): the fallback is all plain (k 0)."
-      },
-      "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the slate's graded 100+ contests, ▼ behind.",
-      "details": [
-       [
-        "Version",
-        "plain with Projection noise k 0.5 (Draw the 1)"
-       ],
-       [
-        "PREVIOUS",
-        "the night's Draw-the-9 replay at lock (bank_prev/)"
-       ],
-       [
-        "No replay yet",
-        "none"
-       ],
-       [
-        "Source",
-        "dk_eval.py bankprev (nightly) and the scorecard's Bank section"
-       ]
-      ],
-      "forward": {
-       "k": 12,
-       "ahead": 10,
-       "of": 10
-      },
-      "tag": "PROVEN",
-      "read": "Forward: gain +6.089 ± 2.836 over 12 nights (PROVEN).",
-      "trend": "DECISION DUE: 12 of 10 in, ahead 10.",
-      "era": "Era 3",
-      "label": "How the bank draws lineups",
-      "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes.",
-      "status": "Better than the old draw on 10 of 12 nights; on average our lineups finish 6.1 percentile points higher; proven.",
-      "do": "Decision due: we recommend keeping it (better on 10 of 12). Your call.",
-      "tone": "due"
      }
     ]
    },

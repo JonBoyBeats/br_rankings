@@ -105,7 +105,7 @@
     var chips = h("div", { class: "brr-chips" });
     if (c.stage) chips.appendChild(h("span", { class: "brr-chip " + (STAGE[c.stage] || ""), text: c.stage === "ADOPTED" ? "ADOPTED · monitoring" : c.stage }));
     if (c.tag) chips.appendChild(h("span", { class: "brr-chip", text: c.tag }));
-    if (c.forward && c.forward.of) chips.appendChild(h("span", { class: "brr-chip" + (c.forward.k >= c.forward.of ? " due" : ""), text: "forward " + c.forward.k + " of " + c.forward.of }));
+    if (c.forward && c.forward.of) chips.appendChild(h("span", { class: "brr-chip" + (c.forward.k >= c.forward.of && !c.closed ? " due" : ""), text: "forward " + c.forward.k + " of " + c.forward.of }));
     var trendCls = "brr-trend" + (/^DECISION DUE/.test(c.trend || "") ? " due" : /worse/.test(c.trend || "") ? " worse" : "");
     var plain = isPlain(c), head, x = h("div", { class: "x" });
     if (plain) {

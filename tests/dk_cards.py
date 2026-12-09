@@ -288,6 +288,12 @@ _bad = [(c["id"], k, c[k]) for c in _vis for k in ("label", "what", "status", "d
 check("plain: no code (F1, T1, MAE, Era, ±) in any visible line", not _bad, _bad)
 check("plain: hidden cards stay hidden and get no lines", all(not c.get("what") for _, c in _cards if c.get("hidden")))
 _due = [c for c in _vis if C.is_due(c)]
+# none may be due in the committed file (2026-12-09: the bench-minutes and bank-draw tests closed); the ownership model at
+# 10 of 10 (its rule: a decision due, never moved to the scoreboards by the count alone) stands in for the check
+_ov = C.finish({"id": "own-va", "kind": "test", "marks": nights("++++++++-+"), "decision": {"at": 10, "action": "x"}, "backtest": None})
+_ov.update(C.plain(_ov, "2026-12-11"))
+check("the ownership model at 10 of 10: a decision due, still an open test (not decided)", C.is_due(_ov) and not C.decided(_ov) and _ov["tone"] == "due")
+_due = _due or [_ov]
 check("plain: a decision-due card says so, recommends and leaves the call to the owner, amber (not red unless getting worse)",
       _due and all(c["do"].startswith("Decision due: we recommend") and "Your call" in c["do"] and c["tone"] in ("due", "worse") for c in _due)
       and all(c["tone"] != "worse" or C.reverse_proven(C.forward_gains(c)) or str(c.get("trend", "")).startswith("Trending worse") for c in _due),
@@ -306,11 +312,28 @@ check("plain: the patched lines are what plain() writes now (no hand edits)",
 _cbi = {c["id"]: c for _, c in _cards}
 check("plain: the patched row lines are what arm_plain() writes now", all({k: a.get(k) for k in ("label", "what", "plain_status", "do", "tone")} == C.arm_plain(a, _cbi) for a in _arms)
       and all(a["status"] in ("AWAITING OPERATOR", "ADOPTED-monitoring", "FORWARD TEST", "SHADOW", "PARKED", "CLOSED") for a in _arms))
+_kept = C.DECIDED.pop("f1f2")          # the open-test lines, as before its decision
 _t = C.finish({"id": "f1f2", "kind": "test", "marks": nights("++-++"), "decision": {"at": 10, "action": "x"}, "backtest": None})
 _p = C.plain(_t, "2026-12-09")
+C.DECIDED["f1f2"] = _kept
 check("plain: a test's status counts better nights, the mean gain in points, the tag in words; not due: keep watching",
       _p["status"] == "Better than the old way on 4 of 5 nights; on average it misses by 0.60 DraftKings points a player less; likely real but not proven."
       and _p["do"] == "Nothing, keep watching; re-read at night 10 (5 of 10 so far)." and _p["tone"] == "", _p)
+# a closed test (decided in versions.csv, 2026-12-09): the decision and its date lead, keep it, red only if it trips
+_t = C.finish({"id": "f1f2", "kind": "test", "marks": nights("++-++++"), "decision": {"at": 7, "action": "x"}, "backtest": None})
+_p = C.plain(_t, "2026-12-09")
+check("closed: the status leads with the decision, Do keeps it and names what reopens it, the trend is not due",
+      _p["status"].startswith("Kept on Dec 9. Better than the old way on 6 of 7 nights") and _p["tone"] == ""
+      and _p["do"] == "Keep it (kept Dec 9). Nothing to decide unless it falls behind the old way on most of the last 7 nights (behind on 1 now)."
+      and _t["trend"].startswith("Kept 2026-12-09;"), (_p, _t["trend"]))
+_t = C.finish({"id": "bank-draw", "kind": "test", "marks": nights("++++------"), "decision": {"at": 10, "action": "x"}, "backtest": None})
+_p = C.plain(_t, "2026-12-09")
+check("closed: behind on most of the last N flags it for review, red", _p["do"].startswith("Flag it for review: behind the old draw on 6 of the last 10") and _p["tone"] == "worse", _p)
+_sb = {s["id"]: ([c["id"] for c in s["tests"]], [c["id"] for c in s["scoreboards"]]) for s in _doc["cards"]["sections"]}
+check("closed tests sit in the scoreboards, ADOPTED, not amber: the blend and bench minutes (projections), the bank draw (bank)",
+      {"blend", "f1f2"} <= set(_sb["projections"][1]) and not {"blend", "f1f2"} & set(_sb["projections"][0])
+      and "bank-draw" in _sb["bank"][1] and "bank-draw" not in _sb["bank"][0] and "own-va" in _sb["ownership"][0]
+      and all(_cbi[k]["closed"]["how"] in ("kept", "adopted") and _cbi[k]["tone"] == "" for k in ("blend", "f1f2", "bank-draw")), _sb)
 check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
       ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
 _s = C.finish({"id": "proj-lock", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v, "outs": 2, "false_out": 1} for d, m, v in

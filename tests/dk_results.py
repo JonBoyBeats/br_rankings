@@ -104,8 +104,25 @@ for k in ("pair_rerun", "value_own", "triangulation", "qualifier"):
     check("retired, not listed: " + k, k not in ids, ids)
 # the reviews drawn as cards (dk_cards.py, 2026-12-03) are listed once, as cards, not in the tracker
 cids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["tests"]]
+sids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["scoreboards"]]
 for k in ("blend", "own-va"):
-    check("review carded once, not in the tracker: " + k, cids.count(k) == 1 and k.replace("-", "_") not in ids, (cids, ids))
+    check("review carded once, not in the tracker: " + k, (cids + sids).count(k) == 1 and k.replace("-", "_") not in ids, (cids, ids))
+# decided tests close to the scoreboards (the owner via the hub, Results-tab review 2026-12-09): the source blend (adopted 12-08),
+# bench minutes first and the bank draw (kept 12-09); not open tests, not Decisions due; the ownership model stays a test
+for k in ("blend", "f1f2", "bank-draw"):
+    check("closed to the scoreboards: " + k, k in sids and k not in cids)
+check("the bank draw's row is not a decision due once decided", "bank" not in [a["id"] for a in doc["decisions"]])
+check("the ownership model is an open test until its read is recorded", "own-va" in cids)
+_fake = {"cards": {"sections": [{"id": "x", "tests": [{"id": "own-va"}], "scoreboards": [{"id": "bank-draw"}]}]},
+         "decisions": [{"id": "own_va"}, {"id": "bank"}, {"id": "green_core"}]}
+check("drop_decided: a decided card's row leaves Decisions due; the ownership model's due row stays (not moved by the count)",
+      R.drop_decided(_fake) == ["bank"] and [a["id"] for a in _fake["decisions"]] == ["own_va", "green_core"])
+_dv = {d["key"]: d for d in R.decisions("", {"own_va": {"n": 10, "review_at": 10}})}
+_cv = R.conform({"arms": [], "sections": []}, [_dv["own_va"]], {}, {}, [{"date": "2026-12-09", "slate": "2026-12-09_1"}], [])
+check("the ownership model at 10 of 10 is listed under Decisions due", [a["id"] for a in _cv["decisions"]] == ["own_va"]
+      and _cv["decisions"][0]["status"] == "AWAITING OPERATOR", _cv["decisions"])
+_cv = R.conform({"arms": [], "sections": []}, [R.decisions("", {"own_va": {"n": 8, "review_at": 10}})[0]], {}, {}, [{"date": "2026-12-09", "slate": "2026-12-09_1"}], [])
+check("the ownership model at 8 of 10 is not due", not _cv["decisions"])
 q = [a for a in doc["tracker"]["arms"] + doc["decisions"] if a["id"] == "small_group"]
 check("the small group (2026-12-07) is a counted review at 30 small contests, not PAUSED; the qualifier pause gone",
       len(q) == 1 and q[0]["of"] == 30 and "PAUSED" not in (q[0].get("chip") or "") and "qualifier_pause" not in ids, q)

@@ -32,7 +32,9 @@ import dk_scorecard as S
 
 RESULTS = os.path.join(E.DK, "results.json")
 TRACKER = os.path.join(E.DK, "tracker.md")
-CARDED = {"blend", "own_va"}     # decisions now drawn as cards (dk_cards.py); the tracker no longer repeats them
+CARDED = {"blend"}     # decisions now drawn as cards (dk_cards.py); the tracker no longer repeats them
+# own_va (2026-12-09, the owner via the hub): carded until due like the rows below; at its review count (10 Gajewski nights)
+# it is listed under Decisions due; once its read is in versions.csv (dk_cards.DECIDED) it leaves for the scoreboards
 PAUSED_TYPES = {"qualifier": "2026-12-01", "small": "2026-12-01"}      # the operator's hard pause on small-field contests
 # The small group (the owner via the hub, 2026-12-07): qualifiers / satellites, the Big Five, the Full Court Press and
 # anything under 100, back from PAUSED as a CAPPED data-gathering bet from SMALL_FROM (dk_contest_type.CLASSES_FROM; the
@@ -86,7 +88,7 @@ COUNTED = [
      "teamZS off if PREVIOUS is ahead on 7+ of 10, or the mean is negative beyond 2 SE"),
 ]
 CARDED_UNTIL_DUE = {"cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "bank": "bank-draw", "keep2000": "cut-keep",
-                    "main_best": "fill-main-best", "flagship_review": "sel-flagship"}
+                    "main_best": "fill-main-best", "flagship_review": "sel-flagship", "own_va": "own-va"}
 CARDED_ARMS = {"pool": "cut-pool", "fill": "fill-vs-random"}      # scorecard arms drawn as scoreboard cards (item 6, 2026-12-04)
 # the blend's dated review (2026-12-05) is decided: ADOPTED 2026-12-08, Jon override of the 12-07 freeze (versions.csv)
 DATED = [("flagship_pd_regate", "2026-12-09", "Flagship P+D re-gate (the first 5 P+D nights; read only: its revert to the redraw is superseded by T3, the hub 12-07)", "field-pd"),
@@ -599,9 +601,19 @@ def build(slates=None, arms=None, today=None):
     doc = conform(sc, dec, mon, fin, slates, last)
     doc["cards"] = dk_cards.sections(today=today, doc=srcdoc, evals=evals, slates=slates, sel=sel)
     reviews_dated(doc, today)
+    drop_decided(doc)
     dk_cards.add_plain(doc["cards"], today)          # the plain-English lines, after the dated reviews (display only)
     dk_cards.add_arm_plain(doc)                      # and on the Decisions due / Tracker rows
     return doc
+
+
+def drop_decided(doc):
+    """A Decisions due row whose card is already decided in versions.csv (dk_cards.DECIDED: the bank draw and bench minutes
+    first, kept 2026-12-09) leaves the list: the card itself sits in its section's scoreboards. Returns the ids dropped."""
+    cards = {c["id"]: c for s in (doc.get("cards") or {}).get("sections", []) for c in s.get("tests", []) + s.get("scoreboards", [])}
+    gone = [a["id"] for a in doc.get("decisions") or [] if CARDED_UNTIL_DUE.get(a["id"]) in cards and dk_cards.decided(cards[CARDED_UNTIL_DUE[a["id"]]])]
+    doc["decisions"] = [a for a in doc.get("decisions") or [] if a["id"] not in gone]
+    return gone
 
 
 def reviews_dated(doc, today):

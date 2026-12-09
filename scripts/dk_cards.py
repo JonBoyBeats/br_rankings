@@ -90,6 +90,10 @@ def trend(card):
     """The card's one-line sentence (rules in the module docstring)."""
     ms = [m["m"] for m in card.get("marks", [])]
     fw, dec = card.get("forward"), card.get("decision") or {}
+    d = decided(card) if card.get("id") in TO_SCOREBOARD else None
+    if d:               # a closed test, now a scoreboard: its decision, then its marks as a scoreboard counts them
+        return "%s %s; ▲ on %d of %d nights, %d of the last %d." % (d[1].capitalize(), d[0], sum(1 for x in ms if x == "+"), len(ms),
+                                                                    sum(1 for x in ms[-5:] if x == "+"), min(5, len(ms)))
     if card.get("kind") == "test" and fw and dec.get("at") and fw["k"] >= dec["at"]:
         return "DECISION DUE: %d of %d in, ahead %d." % (fw["k"], dec["at"], fw.get("ahead", 0))
     if len(ms) >= 8:
@@ -1156,7 +1160,13 @@ SWINGS = 2.0          # an era-to-era change inside 2 x its combined SE reads "w
 # A test already decided in versions.csv is not "decision due" whatever its forward count says: card id -> (the versions.csv
 # row that decided it, the monitoring rule that would reopen it). The date is read from versions.csv, not typed.
 DECIDED = {"blend": ("proj-2026-12-08-blend-adopted", "adopted"),
-           "field-pd": ("diag-2026-12-09-flagship-pd-regate-read", "read")}
+           "field-pd": ("diag-2026-12-09-flagship-pd-regate-read", "read"),
+           "f1f2": ("proj-2026-12-09-f1f2-kept", "kept"),
+           "bank-draw": ("bank-2026-12-09-draw-kept", "kept")}
+# A closed test leaves its section's open tests for the scoreboards once its decision is in versions.csv (the owner via the
+# hub, Results-tab review 2026-12-09). The ownership model (own-va) joins them only once its night-10 read is recorded here
+# (a DECIDED row); at 10 of 10 it is a decision due (dk_results CARDED_UNTIL_DUE), never moved by the count alone.
+TO_SCOREBOARD = ("blend", "f1f2", "bank-draw", "own-va")
 
 
 def version_date(tag):
@@ -1292,33 +1302,44 @@ def watch(**k):
     return dict({"do": "Nothing, keep watching."}, **k)
 
 
+def closed_lines(c, status, behind_what, rec=None):
+    """A test's Status and Do once decided in versions.csv (DECIDED): the decision and its date lead the status; the Do
+    keeps it and says what would reopen it: behind <behind_what> on most of the last <decision.at> nights flags it for
+    review (red). Not decided: the status as is and the test's own Do (test_do with rec)."""
+    at = (c.get("decision") or {}).get("at") or 7
+    last = [m["m"] for m in (c.get("marks") or [])[-at:]]
+    behind = sum(1 for m in last if m == "-")
+    d = decided(c)
+    trips = bool(last) and behind > len(last) / 2
+    if trips:
+        do = "Flag it for review: behind %s on %d of the last %d nights. Your call." % (behind_what, behind, len(last))
+    elif d:
+        do = "Keep it (%s %s). Nothing to decide unless it falls behind %s on most of the last %d nights (behind on %d now)." % (
+            d[1], day(d[0]), behind_what, at, behind)
+    else:
+        do = test_do(c, rec)
+    if d:
+        status = "%s on %s. %s" % (d[1].capitalize(), day(d[0]), status)
+    return {"status": status, "do": do, "worse": trips}
+
+
 # ---- PROJECTIONS
 def p_f1f2(c, today=None):
-    return {"label": "Bench minutes projected first",
-            "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate.",
-            "status": test_status(c, "Better than the old way", "it misses by %s DraftKings points a player less",
-                                  "it misses by %s DraftKings points a player more", "%.2f"),
-            "do": test_do(c, majority_rec(c))}
+    return dict({"label": "Bench minutes projected first",
+                 "what": "Whether projecting bench players' minutes first, before fitting the team's total, makes our points projections more accurate."},
+                **closed_lines(c, test_status(c, "Better than the old way", "it misses by %s DraftKings points a player less",
+                                              "it misses by %s DraftKings points a player more", "%.2f"), "the old way", majority_rec(c)))
 
 
 def p_blend(c, today=None):
     at = (c.get("decision") or {}).get("at") or 7
     last = [m["m"] for m in (c.get("marks") or [])[-at:]]
     behind = sum(1 for m in last if m == "-")
-    d = decided(c)
-    trips = behind > len(last) / 2
-    if trips:
-        do = "Flag it for review: behind ours on %d of the last %d nights. Your call." % (behind, len(last))
-    elif d:
-        do = "Keep it (adopted %s). Nothing to decide unless it falls behind ours on most of the last %d nights (behind on %d now)." % (
-            day(d[0]), at, behind)
-    else:
-        do = test_do(c, "keeping it (behind on only %d of the last %d)" % (behind, len(last)))
-    return {"label": "Blending our projection with Gajewski and RotoWire",
-            "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
-            "status": test_status(c, "Better than ours alone", "the blend misses by %s DraftKings points a player less",
-                                  "the blend misses by %s DraftKings points a player more", "%.2f"),
-            "do": do, "worse": trips}
+    return dict({"label": "Blending our projection with Gajewski and RotoWire",
+                 "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own."},
+                **closed_lines(c, test_status(c, "Better than ours alone", "the blend misses by %s DraftKings points a player less",
+                                              "the blend misses by %s DraftKings points a player more", "%.2f"), "ours",
+                               "keeping it (behind on only %d of the last %d)" % (behind, len(last))))
 
 
 def p_minutes(c, today=None):
@@ -1525,11 +1546,10 @@ def p_ap2(c, today=None):
 
 
 def p_draw(c, today=None):
-    return {"label": "How the bank draws lineups",
-            "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes.",
-            "status": test_status(c, "Better than the old draw", "our lineups finish %s percentile points higher",
-                                  "our lineups finish %s percentile points lower", "%.1f"),
-            "do": test_do(c, majority_rec(c))}
+    return dict({"label": "How the bank draws lineups",
+                 "what": "Whether drawing the bank plainly, with a little noise on the projections, beats the old nine-way draw on real finishes."},
+                **closed_lines(c, test_status(c, "Better than the old draw", "our lineups finish %s percentile points higher",
+                                              "our lineups finish %s percentile points lower", "%.1f"), "the old draw", majority_rec(c)))
 
 
 def p_cover(c, today=None):
@@ -1660,6 +1680,7 @@ ARM_PLAIN = {
     "keep2000": ("Keeping 2,000 lineups after the cut", "Whether keeping 2,000 lineups after the cut beats keeping 1,000.", "nights"),
     "cut_rank": ("Cutting by how often a lineup cashes", "Whether ranking by cash rate keeps better lineups than ranking by value.", "nights"),
     "ap2_paired": ("Autopilot, second version", "Whether the newer Autopilot bank beats the previous one, night by night.", "nights"),
+    "own_va": ("Ownership model: Gajewski's values plus game totals", "Whether projecting ownership from Gajewski's player values and the game's betting total beats our old ownership model.", "Gajewski nights"),
     "flagship_review": ("Flagship contests kept small", "Whether our few flagship entries a night finish as well as our main entries.", "flagship nights"),
     "tiers": ("Projection groups re-check", "A scheduled re-check, after 20 nights, of the projected-minutes groups the cards grade by.", None),
     "f9_rerun": ("Salary in the ownership model, re-run", "Whether adding a salary term to the ownership model helps, re-run with 10 more nights per contest type.", None),
@@ -1670,7 +1691,8 @@ ARM_PLAIN = {
     "arm-results": ("Results: money", "Our net winnings a night over the last week of nights.", None),
 }
 ARM_CARD = {"bank": "bank-draw", "mixture": "field-mixture", "flagship_pd_regate": "field-pd", "main_best": "fill-main-best",
-            "keep2000": "cut-keep", "cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "flagship_review": "sel-flagship"}
+            "keep2000": "cut-keep", "cut_rank": "bank-cut-rank", "ap2_paired": "bank-ap2", "flagship_review": "sel-flagship",
+            "own_va": "own-va"}
 _CELL = r"([+-]?[\d.]+) ± ([\d.]+) \((\d+)\)"
 
 
@@ -1757,6 +1779,19 @@ def add_arm_plain(doc):
 
 
 # ---- the sections ------------------------------------------------------------------------------------------------
+def close(c):
+    """A decided test (TO_SCOREBOARD, DECIDED) as a scoreboard: ADOPTED, its decision recorded with the versions.csv row, its
+    marks still graded nightly as before."""
+    d, tag_ = decided(c), DECIDED[c["id"]][0]
+    c["stage"] = "ADOPTED"
+    c["closed"] = {"date": d[0], "how": d[1], "version": tag_}
+    dec = c.get("decision") or {}
+    if not str(dec.get("action") or "").startswith("Closed"):
+        c["decision"] = dict(dec, action="Closed: %s %s (versions.csv %s); flag for review if behind on most of the last %s nights. "
+                                         "The test's rule was: %s" % (d[1], d[0], tag_, dec.get("at") or 7, dec.get("action")))
+    return c
+
+
 def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None):
     doc = S.source_grades() if doc is None else doc
     slates = S.collect() if slates is None else slates
@@ -1792,6 +1827,9 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
     for s in (proj, own, fld, bank, cut, fill, selc):
         s["scoreboards"] = [finish(c, today) for c in s["scoreboards"]]
         s["tests"] = [finish(c, today) for c in s["tests"]]
+        closed = [close(c) for c in s["tests"] if c["id"] in TO_SCOREBOARD and decided(c)]
+        s["tests"] = [c for c in s["tests"] if c not in closed]
+        s["scoreboards"] = closed + s["scoreboards"]
         assert len(s["tests"]) <= 3, "process.md: at most 3 open tests per section (%s)" % s["id"]
         for c in s["tests"]:
             assert (c.get("decision") or {}).get("action"), "process.md: every test names the decision it drives (%s)" % c["id"]
