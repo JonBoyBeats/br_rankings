@@ -620,31 +620,97 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-08",
+   "contest_id": "198627926",
+   "label": "40K-Shootaround",
+   "lineups": 1740,
+   "lock_file": false,
+   "not_in_box": [],
+   "groups": {
+    "d": {
+     "all 7 played": {
+      "n": 1657,
+      "finish": 0.4915598452623838
+     },
+     "dead, all known out at lock": {
+      "n": 0,
+      "finish": null
+     },
+     "dead, a surprise": {
+      "n": 83,
+      "finish": 0.6264298135613183
+     }
+    },
+    "a": {
+     "7 live": {
+      "n": 1657,
+      "finish": 0.4915598452623838
+     },
+     "6 live": {
+      "n": 83,
+      "finish": 0.6264298135613183
+     },
+     "5 or fewer": {
+      "n": 0,
+      "finish": null
+     }
+    },
+    "b": {
+     "4-3/3-4": {
+      "n": 1352,
+      "finish": 0.5194421571262815
+     },
+     "5-2/2-5": {
+      "n": 388,
+      "finish": 0.42325397342945054
+     },
+     "6-1 or worse": {
+      "n": 0,
+      "finish": null
+     }
+    },
+    "c": {
+     "no Q": {
+      "n": 1103,
+      "finish": 0.5272238346253122
+     },
+     "Q played": {
+      "n": 582,
+      "finish": 0.4273430043335725
+     },
+     "Q sat": {
+      "n": 55,
+      "finish": 0.6593967274818339
+     }
+    }
+   }
   }
  ],
  "pooled": {
   "d": {
    "all 7 played": {
-    "n": 16992,
-    "finish": 0.46293200172101673
+    "n": 18649,
+    "finish": 0.46547564142009146
    },
    "dead, all known out at lock": {
     "n": 1299,
     "finish": 0.6413990334406053
    },
    "dead, a surprise": {
-    "n": 2889,
-    "finish": 0.6440982973376804
+    "n": 2972,
+    "finish": 0.6436048639078561
    }
   },
   "a": {
    "7 live": {
-    "n": 16992,
-    "finish": 0.46293200172101673
+    "n": 18649,
+    "finish": 0.46547564142009146
    },
    "6 live": {
-    "n": 3397,
-    "finish": 0.5906840085659579
+    "n": 3480,
+    "finish": 0.5915365665586634
    },
    "5 or fewer": {
     "n": 791,
@@ -653,12 +719,12 @@
   },
   "b": {
    "4-3/3-4": {
-    "n": 15678,
-    "finish": 0.4938447621502286
+    "n": 17030,
+    "finish": 0.49587692175138093
    },
    "5-2/2-5": {
-    "n": 5502,
-    "finish": 0.5121082729371386
+    "n": 5890,
+    "finish": 0.5062550525281432
    },
    "6-1 or worse": {
     "n": 0,
@@ -667,16 +733,16 @@
   },
   "c": {
    "no Q": {
-    "n": 14858,
-    "finish": 0.4958612948471151
+    "n": 15961,
+    "finish": 0.49802863281938203
    },
    "Q played": {
-    "n": 3876,
-    "finish": 0.40691551900012357
+    "n": 4458,
+    "finish": 0.40958236432629386
    },
    "Q sat": {
-    "n": 2446,
-    "finish": 0.6604277302569523
+    "n": 2501,
+    "finish": 0.6604050572650965
    }
   }
  },
@@ -686,12 +752,13 @@
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08"
  ],
  "signs": {
   "a: 7 live vs 6 live": {
-   "better_slates": 6,
-   "slates": 6,
+   "better_slates": 7,
+   "slates": 7,
    "meets_bar": false
   },
   "a: 6 live vs 5 or fewer": {
@@ -701,17 +768,17 @@
   },
   "b: 4-3/3-4 vs 5-2/2-5": {
    "better_slates": 5,
-   "slates": 6,
+   "slates": 7,
    "meets_bar": false
   },
   "c: Q played vs Q sat": {
-   "better_slates": 4,
-   "slates": 4,
+   "better_slates": 5,
+   "slates": 5,
    "meets_bar": false
   },
   "c: Q sat vs no Q": {
    "better_slates": 0,
-   "slates": 5,
+   "slates": 6,
    "meets_bar": false
   }
  }
