@@ -9309,3 +9309,233 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-07,157595,variant of #62,no rules,198611196,CBB $50 Dime Time [Just $0.10!],3,0,3,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
 2026-12-07,157595,variant of #7,no rules,198611196,CBB $50 Dime Time [Just $0.10!],1,0,1,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
 2026-12-07,157595,variant of #76,no rules,198611196,CBB $50 Dime Time [Just $0.10!],4,0,4,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-07-small-by-size
+2026-12-08,157597,AP2 base,excludes,198621860,CBB $8K Pull Up Jumper [$2K to 1st],8500,2,1709,4,0.2011,0.4,0.049176470588235294,0.09647058823529411,0.0,0.0,40.5,33.6,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621860,CBB $8K Pull Up Jumper [$2K to 1st],1000,1,189,0,0.189,0.0,0.045,0.096,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621860,CBB $8K Pull Up Jumper [$2K to 1st],500,1,104,1,0.208,0.1,0.028,0.082,0.0,0.0,48.4,45.4,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],20,0,20,0,1.0,0.0,0.05,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],21,0,21,0,1.0,0.0,0.047619047619047616,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],24,0,24,0,1.0,0.0,0.0,0.16666666666666666,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],28,0,28,0,1.0,0.0,0.0,0.10714285714285714,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],22,0,22,0,1.0,0.0,0.09090909090909091,0.22727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],22,0,22,0,1.0,0.0,0.22727272727272727,0.36363636363636365,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],25,0,25,0,1.0,0.0,0.2,0.24,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],23,0,23,1,1.0,0.1,0.13043478260869565,0.30434782608695654,0.0,0.0,43.9,35.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],31,0,31,0,1.0,0.0,0.06451612903225806,0.06451612903225806,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],19,0,19,1,1.0,0.1,0.10526315789473684,0.15789473684210525,0.0,0.0,45.2,42.1,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],22,0,22,1,1.0,0.1,0.13636363636363635,0.2727272727272727,0.0,1.0,43.0,86.8,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],27,0,27,0,1.0,0.0,0.0,0.037037037037037035,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],30,0,30,1,1.0,0.1,0.1,0.2,0.0,0.0,45.0,39.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],30,0,30,0,1.0,0.0,0.26666666666666666,0.4,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],20,0,20,0,1.0,0.0,0.1,0.15,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],20,0,20,1,1.0,0.1,0.0,0.1,0.0,0.0,50.0,45.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621860,CBB $8K Pull Up Jumper [$2K to 1st],29,0,29,0,1.0,0.0,0.034482758620689655,0.034482758620689655,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621861,CBB $500 Big Five,8500,2,1709,0,0.2011,0.0,0.024,0.11964705882352941,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621861,CBB $500 Big Five,1000,1,189,0,0.189,0.0,0.023,0.113,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621861,CBB $500 Big Five,500,1,104,0,0.208,0.0,0.016,0.104,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621861,CBB $500 Big Five,20,0,20,0,1.0,0.0,0.05,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621861,CBB $500 Big Five,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621861,CBB $500 Big Five,21,0,21,0,1.0,0.0,0.0,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621861,CBB $500 Big Five,24,0,24,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621861,CBB $500 Big Five,28,0,28,0,1.0,0.0,0.0,0.21428571428571427,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621861,CBB $500 Big Five,22,0,22,0,1.0,0.0,0.0,0.2727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621861,CBB $500 Big Five,22,0,22,1,1.0,1.0,0.13636363636363635,0.4090909090909091,0.0,0.0,42.4,28.4,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621861,CBB $500 Big Five,25,0,25,0,1.0,0.0,0.16,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621861,CBB $500 Big Five,23,0,23,0,1.0,0.0,0.08695652173913043,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621861,CBB $500 Big Five,31,0,31,0,1.0,0.0,0.03225806451612903,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621861,CBB $500 Big Five,19,0,19,0,1.0,0.0,0.05263157894736842,0.2631578947368421,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621861,CBB $500 Big Five,22,0,22,0,1.0,0.0,0.045454545454545456,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621861,CBB $500 Big Five,27,0,27,0,1.0,0.0,0.0,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621861,CBB $500 Big Five,23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621861,CBB $500 Big Five,30,0,30,0,1.0,0.0,0.03333333333333333,0.3,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621861,CBB $500 Big Five,30,0,30,0,1.0,0.0,0.16666666666666666,0.5,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621861,CBB $500 Big Five,20,0,20,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621861,CBB $500 Big Five,20,0,20,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621861,CBB $500 Big Five,28,0,28,0,1.0,0.0,0.0,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621861,CBB $500 Big Five,29,0,29,0,1.0,0.0,0.034482758620689655,0.034482758620689655,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621862,CBB $1.25K And-One,8500,2,1709,8,0.2011,0.4,0.05764705882352941,0.13811764705882354,0.125,0.5,76.5,98.9,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621862,CBB $1.25K And-One,1000,1,189,2,0.189,0.1,0.053,0.135,0.5,0.5,94.5,84.9,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621862,CBB $1.25K And-One,500,1,104,1,0.208,0.05,0.036,0.128,0.0,0.0,48.5,43.6,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621862,CBB $1.25K And-One,20,0,20,2,1.0,0.1,0.1,0.15,0.5,0.5,89.6,86.3,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621862,CBB $1.25K And-One,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621862,CBB $1.25K And-One,21,0,21,1,1.0,0.05,0.047619047619047616,0.09523809523809523,1.0,1.0,97.2,96.2,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621862,CBB $1.25K And-One,24,0,24,1,1.0,0.05,0.08333333333333333,0.25,0.0,0.0,45.8,37.1,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621862,CBB $1.25K And-One,28,0,28,0,1.0,0.0,0.03571428571428571,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621862,CBB $1.25K And-One,22,0,22,0,1.0,0.0,0.09090909090909091,0.3181818181818182,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621862,CBB $1.25K And-One,22,0,22,0,1.0,0.0,0.22727272727272727,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621862,CBB $1.25K And-One,25,0,25,0,1.0,0.0,0.2,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621862,CBB $1.25K And-One,23,0,23,0,1.0,0.0,0.17391304347826086,0.391304347826087,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621862,CBB $1.25K And-One,31,0,31,0,1.0,0.0,0.06451612903225806,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621862,CBB $1.25K And-One,19,0,19,1,1.0,0.05,0.10526315789473684,0.2631578947368421,0.0,0.0,44.0,37.5,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621862,CBB $1.25K And-One,22,0,22,1,1.0,0.05,0.13636363636363635,0.4090909090909091,0.0,1.0,43.2,79.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621862,CBB $1.25K And-One,27,0,27,0,1.0,0.0,0.0,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621862,CBB $1.25K And-One,23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621862,CBB $1.25K And-One,30,0,30,2,1.0,0.1,0.1,0.3,0.0,0.0,40.2,24.4,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621862,CBB $1.25K And-One,30,0,30,1,1.0,0.05,0.3,0.5,0.0,0.0,34.6,25.1,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621862,CBB $1.25K And-One,20,0,20,0,1.0,0.0,0.15,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621862,CBB $1.25K And-One,20,0,20,0,1.0,0.0,0.0,0.3,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621862,CBB $1.25K And-One,28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621862,CBB $1.25K And-One,29,0,29,0,1.0,0.0,0.034482758620689655,0.06896551724137931,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621863,CBB $200 Quarter Jukebox,8500,2,1709,8,0.2011,0.4,0.060588235294117644,0.1332941176470588,0.125,0.5,76.1,99.2,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621863,CBB $200 Quarter Jukebox,1000,1,189,2,0.189,0.1,0.056,0.133,0.5,0.5,95.0,86.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621863,CBB $200 Quarter Jukebox,500,1,104,1,0.208,0.05,0.042,0.124,0.0,0.0,48.0,44.2,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621863,CBB $200 Quarter Jukebox,20,0,20,2,1.0,0.1,0.1,0.15,0.5,0.5,89.2,84.5,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621863,CBB $200 Quarter Jukebox,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621863,CBB $200 Quarter Jukebox,21,0,21,1,1.0,0.05,0.047619047619047616,0.09523809523809523,1.0,1.0,97.5,95.3,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621863,CBB $200 Quarter Jukebox,24,0,24,1,1.0,0.05,0.125,0.25,0.0,0.0,43.4,38.4,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621863,CBB $200 Quarter Jukebox,28,0,28,0,1.0,0.0,0.03571428571428571,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621863,CBB $200 Quarter Jukebox,22,0,22,0,1.0,0.0,0.09090909090909091,0.3181818181818182,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621863,CBB $200 Quarter Jukebox,22,0,22,0,1.0,0.0,0.22727272727272727,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621863,CBB $200 Quarter Jukebox,25,0,25,0,1.0,0.0,0.2,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621863,CBB $200 Quarter Jukebox,23,0,23,0,1.0,0.0,0.17391304347826086,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621863,CBB $200 Quarter Jukebox,31,0,31,0,1.0,0.0,0.06451612903225806,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621863,CBB $200 Quarter Jukebox,19,0,19,1,1.0,0.05,0.10526315789473684,0.2631578947368421,0.0,0.0,44.2,37.2,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621863,CBB $200 Quarter Jukebox,22,0,22,1,1.0,0.05,0.18181818181818182,0.4090909090909091,1.0,1.0,90.2,79.5,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621863,CBB $200 Quarter Jukebox,27,0,27,0,1.0,0.0,0.037037037037037035,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621863,CBB $200 Quarter Jukebox,23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621863,CBB $200 Quarter Jukebox,30,0,30,2,1.0,0.1,0.1,0.3,0.0,0.0,40.4,24.8,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621863,CBB $200 Quarter Jukebox,30,0,30,1,1.0,0.05,0.3333333333333333,0.5,0.0,0.0,33.9,25.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621863,CBB $200 Quarter Jukebox,20,0,20,0,1.0,0.0,0.15,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621863,CBB $200 Quarter Jukebox,20,0,20,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621863,CBB $200 Quarter Jukebox,28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621863,CBB $200 Quarter Jukebox,29,0,29,0,1.0,0.0,0.034482758620689655,0.06896551724137931,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621864,CBB $1.5K Full Court Press [3 Entry Max],8500,2,1709,1,0.2011,1.0,0.06588235294117648,0.09647058823529411,0.0,0.0,46.8,45.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621864,CBB $1.5K Full Court Press [3 Entry Max],1000,1,189,0,0.189,0.0,0.063,0.096,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621864,CBB $1.5K Full Court Press [3 Entry Max],500,1,104,0,0.208,0.0,0.046,0.082,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],20,0,20,0,1.0,0.0,0.1,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],21,0,21,0,1.0,0.0,0.09523809523809523,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],24,0,24,0,1.0,0.0,0.125,0.16666666666666666,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],28,0,28,0,1.0,0.0,0.03571428571428571,0.10714285714285714,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],22,0,22,0,1.0,0.0,0.13636363636363635,0.22727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],22,0,22,0,1.0,0.0,0.2727272727272727,0.36363636363636365,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],25,0,25,0,1.0,0.0,0.24,0.24,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],23,0,23,0,1.0,0.0,0.21739130434782608,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],31,0,31,0,1.0,0.0,0.06451612903225806,0.06451612903225806,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],19,0,19,0,1.0,0.0,0.10526315789473684,0.15789473684210525,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],22,0,22,0,1.0,0.0,0.18181818181818182,0.2727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],27,0,27,0,1.0,0.0,0.037037037037037035,0.037037037037037035,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],30,0,30,0,1.0,0.0,0.1,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],30,0,30,0,1.0,0.0,0.3333333333333333,0.4,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],20,0,20,0,1.0,0.0,0.15,0.15,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],20,0,20,0,1.0,0.0,0.0,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621864,CBB $1.5K Full Court Press [3 Entry Max],29,0,29,0,1.0,0.0,0.034482758620689655,0.034482758620689655,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621866,CBB $1K High Five [Single Entry],8500,2,1709,1,0.2011,1.0,0.041058823529411766,0.11964705882352941,0.0,0.0,48.0,43.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621866,CBB $1K High Five [Single Entry],1000,1,189,0,0.189,0.0,0.04,0.113,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621866,CBB $1K High Five [Single Entry],500,1,104,0,0.208,0.0,0.028,0.104,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621866,CBB $1K High Five [Single Entry],20,0,20,0,1.0,0.0,0.05,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621866,CBB $1K High Five [Single Entry],22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621866,CBB $1K High Five [Single Entry],21,0,21,0,1.0,0.0,0.0,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621866,CBB $1K High Five [Single Entry],24,0,24,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621866,CBB $1K High Five [Single Entry],28,0,28,0,1.0,0.0,0.0,0.21428571428571427,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621866,CBB $1K High Five [Single Entry],22,0,22,0,1.0,0.0,0.045454545454545456,0.2727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621866,CBB $1K High Five [Single Entry],22,0,22,0,1.0,0.0,0.18181818181818182,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621866,CBB $1K High Five [Single Entry],25,0,25,0,1.0,0.0,0.16,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621866,CBB $1K High Five [Single Entry],23,0,23,0,1.0,0.0,0.13043478260869565,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621866,CBB $1K High Five [Single Entry],31,0,31,0,1.0,0.0,0.03225806451612903,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621866,CBB $1K High Five [Single Entry],19,0,19,0,1.0,0.0,0.05263157894736842,0.2631578947368421,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621866,CBB $1K High Five [Single Entry],22,0,22,0,1.0,0.0,0.09090909090909091,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621866,CBB $1K High Five [Single Entry],27,0,27,0,1.0,0.0,0.0,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621866,CBB $1K High Five [Single Entry],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621866,CBB $1K High Five [Single Entry],30,0,30,0,1.0,0.0,0.1,0.3,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621866,CBB $1K High Five [Single Entry],30,0,30,0,1.0,0.0,0.26666666666666666,0.5,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621866,CBB $1K High Five [Single Entry],20,0,20,0,1.0,0.0,0.1,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621866,CBB $1K High Five [Single Entry],20,0,20,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621866,CBB $1K High Five [Single Entry],28,0,28,0,1.0,0.0,0.0,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621866,CBB $1K High Five [Single Entry],29,0,29,0,1.0,0.0,0.034482758620689655,0.034482758620689655,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621943,CBB $100 Dime Time [Just $0.10!],8500,2,1709,12,0.2011,0.6,0.05764705882352941,0.1332941176470588,0.0,0.16666666666666666,23.6,66.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621943,CBB $100 Dime Time [Just $0.10!],1000,1,189,4,0.189,0.2,0.053,0.133,0.25,0.25,88.9,73.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621943,CBB $100 Dime Time [Just $0.10!],500,1,104,1,0.208,0.05,0.036,0.124,0.0,0.0,48.8,43.6,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621943,CBB $100 Dime Time [Just $0.10!],20,0,20,0,1.0,0.0,0.1,0.15,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621943,CBB $100 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621943,CBB $100 Dime Time [Just $0.10!],21,0,21,0,1.0,0.0,0.047619047619047616,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621943,CBB $100 Dime Time [Just $0.10!],24,0,24,0,1.0,0.0,0.08333333333333333,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621943,CBB $100 Dime Time [Just $0.10!],28,0,28,0,1.0,0.0,0.03571428571428571,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621943,CBB $100 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.09090909090909091,0.3181818181818182,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621943,CBB $100 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.22727272727272727,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621943,CBB $100 Dime Time [Just $0.10!],25,0,25,0,1.0,0.0,0.2,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621943,CBB $100 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.17391304347826086,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621943,CBB $100 Dime Time [Just $0.10!],31,0,31,0,1.0,0.0,0.06451612903225806,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621943,CBB $100 Dime Time [Just $0.10!],19,0,19,1,1.0,0.05,0.10526315789473684,0.2631578947368421,0.0,0.0,44.9,37.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621943,CBB $100 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.13636363636363635,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621943,CBB $100 Dime Time [Just $0.10!],27,0,27,0,1.0,0.0,0.0,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621943,CBB $100 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621943,CBB $100 Dime Time [Just $0.10!],30,0,30,1,1.0,0.05,0.1,0.3,0.0,0.0,45.9,34.8,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621943,CBB $100 Dime Time [Just $0.10!],30,0,30,1,1.0,0.05,0.3,0.5,0.0,0.0,34.6,24.6,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621943,CBB $100 Dime Time [Just $0.10!],20,0,20,0,1.0,0.0,0.15,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621943,CBB $100 Dime Time [Just $0.10!],20,0,20,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621943,CBB $100 Dime Time [Just $0.10!],28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621943,CBB $100 Dime Time [Just $0.10!],29,0,29,0,1.0,0.0,0.034482758620689655,0.06896551724137931,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,8500,2,1709,1,0.2011,1.0,0.020705882352941178,0.004941176470588235,0.0,0.0,49.0,49.8,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1000,1,189,0,0.189,0.0,0.02,0.005,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,500,1,104,0,0.208,0.0,0.014,0.004,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,20,0,20,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,21,0,21,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,24,0,24,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,28,0,28,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,22,0,22,0,1.0,0.0,0.13636363636363635,0.045454545454545456,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,25,0,25,0,1.0,0.0,0.12,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,23,0,23,0,1.0,0.0,0.08695652173913043,0.043478260869565216,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,31,0,31,0,1.0,0.0,0.03225806451612903,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,19,0,19,0,1.0,0.0,0.05263157894736842,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,27,0,27,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,23,0,23,0,1.0,0.0,0.043478260869565216,0.043478260869565216,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,30,0,30,0,1.0,0.0,0.03333333333333333,0.03333333333333333,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,30,0,30,0,1.0,0.0,0.16666666666666666,0.06666666666666667,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,20,0,20,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,20,0,20,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,28,0,28,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,29,0,29,0,1.0,0.0,0.034482758620689655,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198643050,CBB $300 And-One,8500,2,1709,4,0.2011,0.4,0.060588235294117644,0.12541176470588236,0.0,0.25,38.6,74.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198643050,CBB $300 And-One,1000,1,189,1,0.189,0.1,0.056,0.119,1.0,1.0,97.7,92.8,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198643050,CBB $300 And-One,500,1,104,1,0.208,0.1,0.042,0.104,0.0,0.0,47.9,45.5,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198643050,CBB $300 And-One,20,0,20,0,1.0,0.0,0.1,0.1,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198643050,CBB $300 And-One,22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198643050,CBB $300 And-One,21,0,21,0,1.0,0.0,0.047619047619047616,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198643050,CBB $300 And-One,24,0,24,0,1.0,0.0,0.125,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198643050,CBB $300 And-One,28,0,28,0,1.0,0.0,0.03571428571428571,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198643050,CBB $300 And-One,22,0,22,0,1.0,0.0,0.09090909090909091,0.2727272727272727,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198643050,CBB $300 And-One,22,0,22,0,1.0,0.0,0.22727272727272727,0.4090909090909091,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198643050,CBB $300 And-One,25,0,25,0,1.0,0.0,0.2,0.32,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198643050,CBB $300 And-One,23,0,23,0,1.0,0.0,0.17391304347826086,0.30434782608695654,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198643050,CBB $300 And-One,31,0,31,0,1.0,0.0,0.06451612903225806,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198643050,CBB $300 And-One,19,0,19,1,1.0,0.1,0.10526315789473684,0.2631578947368421,0.0,0.0,44.2,37.0,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198643050,CBB $300 And-One,22,0,22,1,1.0,0.1,0.18181818181818182,0.4090909090909091,1.0,1.0,91.2,78.7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198643050,CBB $300 And-One,27,0,27,0,1.0,0.0,0.037037037037037035,0.07407407407407407,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198643050,CBB $300 And-One,23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198643050,CBB $300 And-One,30,0,30,1,1.0,0.1,0.1,0.3,0.0,0.0,45.0,33.5,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198643050,CBB $300 And-One,30,0,30,1,1.0,0.1,0.3333333333333333,0.5,0.0,0.0,33.0,26.3,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198643050,CBB $300 And-One,20,0,20,0,1.0,0.0,0.15,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198643050,CBB $300 And-One,20,0,20,0,1.0,0.0,0.0,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198643050,CBB $300 And-One,28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198643050,CBB $300 And-One,29,0,29,0,1.0,0.0,0.034482758620689655,0.034482758620689655,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 base,excludes,198650459,CBB $20 Quarter Jukebox [Just $0.25!],8500,2,1709,1,0.2011,0.5,0.05105882352941177,0.17023529411764707,0.0,0.0,47.4,42.1,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 bust,excludes,198650459,CBB $20 Quarter Jukebox [Just $0.25!],1000,1,189,1,0.189,0.5,0.048,0.166,0.0,0.0,47.9,41.9,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,AP2 shock,excludes,198650459,CBB $20 Quarter Jukebox [Just $0.25!],500,1,104,0,0.208,0.0,0.028,0.156,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #1,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],20,0,20,0,1.0,0.0,0.05,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #142,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],22,0,22,0,1.0,0.0,0.0,0.0,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #143,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],21,0,21,0,1.0,0.0,0.047619047619047616,0.09523809523809523,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #155,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],24,0,24,0,1.0,0.0,0.0,0.25,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #169,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],28,0,28,0,1.0,0.0,0.03571428571428571,0.39285714285714285,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #19,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],22,0,22,0,1.0,0.0,0.09090909090909091,0.36363636363636365,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #2,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],22,0,22,0,1.0,0.0,0.22727272727272727,0.45454545454545453,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #242,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],25,0,25,0,1.0,0.0,0.2,0.36,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #25,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],23,0,23,0,1.0,0.0,0.13043478260869565,0.391304347826087,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #3,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],31,0,31,0,1.0,0.0,0.06451612903225806,0.12903225806451613,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #31,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],19,0,19,0,1.0,0.0,0.10526315789473684,0.3684210526315789,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #4,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],22,0,22,0,1.0,0.0,0.13636363636363635,0.45454545454545453,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #57,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],27,0,27,0,1.0,0.0,0.0,0.14814814814814814,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #58,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],23,0,23,0,1.0,0.0,0.043478260869565216,0.17391304347826086,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #60,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],30,0,30,0,1.0,0.0,0.1,0.36666666666666664,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #7,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],30,0,30,0,1.0,0.0,0.26666666666666666,0.5,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #70,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],20,0,20,0,1.0,0.0,0.1,0.2,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #71,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],20,0,20,0,1.0,0.0,0.0,0.35,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #87,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,variant of #91,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],29,0,29,0,1.0,0.0,0.034482758620689655,0.13793103448275862,,,,,fix-2026-12-08-small-payouts-regrade

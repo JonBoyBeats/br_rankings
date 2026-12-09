@@ -793,3 +793,26 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-07,157595,own team,OU,OU,55.65,"summed 148% projected, 204% real",late news / scratch; blowout; Q status,
 2026-12-07,157595,own team,AAMU,AAMU,-45.89,"summed 86% projected, 41% real",late news / scratch; blowout,
 2026-12-07,157595,own team,MISS,MISS,29.35,"summed 203% projected, 232% real",late news / scratch; blowout,
+2026-12-08,157597,minutes,Rodney Rice,USC,-35.0,"35 projected, 0 played",late news / scratch; stale DK avg,
+2026-12-08,157597,minutes,Jadis Jones,USC,21.0,"10 projected, 31 played",teammate out,
+2026-12-08,157597,minutes,Kai Shinholster,MINN,18.9,"15 projected, 34 played",unexplained,
+2026-12-08,157597,minutes,Hayden Jones,WISC,18.5,"12 projected, 31 played",unexplained,
+2026-12-08,157597,minutes,Keitenn Bristow,BAMA,-16.5,"16 projected, 0 played",late news / scratch; Q status,
+2026-12-08,157597,shape,BAMA,BAMA,-15.49,top-2 share ours 29% vs real 45%,late news / scratch; Q status,
+2026-12-08,157597,shape,WISC,WISC,-10.23,top-2 share ours 34% vs real 45%,unexplained,
+2026-12-08,157597,shape,NEB,NEB,7.43,top-2 share ours 38% vs real 31%,blowout,
+2026-12-08,157597,Vegas,NEB,NEB,36.15,"implied 81.0, ours 161, real 197",blowout,
+2026-12-08,157597,Vegas,BAMA,BAMA,21.9,"implied 73.5, ours 134, real 156",late news / scratch; Q status,
+2026-12-08,157597,Vegas,PSU,PSU,-18.1,"implied 72.5, ours 150, real 132",blowout,
+2026-12-08,157597,salary,Amari Allen,BAMA,15.8,"projection -7.4 off the salary line; 22.7 projected, 38.5 real; $8500; vs last 5 minutes -0.4, EvanMiya +0.0, rate -4.4",teammate out; stale DK avg,rate (below)
+2026-12-08,157597,salary,Josh Reed,PSU,4.9,"projection -7.4 off the salary line; 17.1 projected, 22.0 real; $7300; vs last 5 minutes -2.7, EvanMiya +0.0, rate +0.6",blowout,price (DK avg) (below)
+2026-12-08,157597,salary,Lincoln Williams,IL,2.0,"projection +6.8 off the salary line; 13.5 projected, 15.5 real; $3500; vs last 5 minutes -0.3, EvanMiya +0.0, rate -1.0",newcomer / few games; salary-value spot,price (DK avg) (above)
+2026-12-08,157597,salary,Boden Kapke,NEB,9.15,"projection +6.7 off the salary line; 17.6 projected, 26.8 real; $4400; vs last 5 minutes +3.0, EvanMiya +0.0, rate -3.3",blowout; salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-08,157597,ownership,Christian Collins,USC,40.33,"1% projected, 41% real (CBB $8K Pull Up Jumper [$2K to 1st])",teammate out; newcomer / few games; chalk concentration,
+2026-12-08,157597,ownership,Boden Kapke,NEB,39.16,"18% projected, 57% real (CBB $8K Pull Up Jumper [$2K to 1st])",blowout; salary-value spot; chalk concentration,
+2026-12-08,157597,ownership,Cade Tyson,MINN,36.67,"0% projected, 37% real (CBB $8K Pull Up Jumper [$2K to 1st])",chalk concentration,
+2026-12-08,157597,ownership,John Blackwell,DUKE,29.1,"4% projected, 33% real (CBB $8K Pull Up Jumper [$2K to 1st])",chalk concentration,
+2026-12-08,157597,ownership,Damon Wilkinson,NEB,-29.0,"43% projected, 14% real (CBB $8K Pull Up Jumper [$2K to 1st])",blowout; salary-value spot,
+2026-12-08,157597,own team,DUKE,DUKE,53.71,"summed 59% projected, 113% real",unexplained,
+2026-12-08,157597,own team,UH,UH,47.62,"summed 92% projected, 140% real",Q status,
+2026-12-08,157597,own team,IL,IL,-46.75,"summed 150% projected, 103% real",unexplained,

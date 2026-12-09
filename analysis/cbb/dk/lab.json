@@ -1194,7 +1194,7 @@
       "results": {
         "arms": {
           "vs parents": {
-            "nights": 17,
+            "nights": 18,
             "counted_for_verdict": 10,
             "planned": 10,
             "diff": -5.29,
@@ -1509,6 +1509,24 @@
                 "top_tenth_variants": 12,
                 "top_tenth_share": 0.0574,
                 "parent_link": "from the tag"
+              },
+              {
+                "date": "2026-12-08",
+                "draft_group": "157597",
+                "counted": true,
+                "contests": 7,
+                "t_n": 486,
+                "c_n": 486,
+                "diff": -7.0,
+                "top10_diff": 0.0497,
+                "t_pct": 50.94,
+                "c_pct": 57.94,
+                "rounds": 1,
+                "variants_kept": 486,
+                "top_tenth": 249,
+                "top_tenth_variants": 131,
+                "top_tenth_share": 0.5261,
+                "parent_link": "stored"
               }
             ],
             "lookback": [
@@ -1605,7 +1623,7 @@
             ]
           },
           "vs rest of top tenth": {
-            "nights": 17,
+            "nights": 18,
             "counted_for_verdict": 10,
             "planned": 10,
             "diff": -3.46,
@@ -1920,6 +1938,24 @@
                 "top_tenth_variants": 12,
                 "top_tenth_share": 0.0574,
                 "parent_link": "from the tag"
+              },
+              {
+                "date": "2026-12-08",
+                "draft_group": "157597",
+                "counted": true,
+                "contests": 7,
+                "t_n": 486,
+                "c_n": 118,
+                "diff": -7.9,
+                "top10_diff": 0.0087,
+                "t_pct": 50.94,
+                "c_pct": 58.84,
+                "rounds": 1,
+                "variants_kept": 486,
+                "top_tenth": 249,
+                "top_tenth_variants": 131,
+                "top_tenth_share": 0.5261,
+                "parent_link": "stored"
               }
             ],
             "lookback": [
@@ -1983,5 +2019,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-08T18:21:25Z"
+  "updated_at": "2026-12-09T16:03:24Z"
 }

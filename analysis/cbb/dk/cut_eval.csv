@@ -19391,3 +19391,423 @@ date,draft_group,tag,group,lineups,mean,best,contest_id,contest,top10,cash,wins,
 2026-12-07,157595,variant of #76,kept,4,163.81,190.0,198579697,CBB $50 Dime Time [Just $0.10!],0.0,0.25,0,,counted
 2026-12-07,157595,variant of #76,kept,4,163.81,190.0,198579702,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
 2026-12-07,157595,variant of #76,kept,4,163.81,190.0,198611196,CBB $50 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0455,0.0883,0,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621861,CBB $500 Big Five,0.0216,0.1087,3,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621862,CBB $1.25K And-One,0.0528,0.1282,6,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621863,CBB $200 Quarter Jukebox,0.0546,0.1238,6,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0598,0.0883,146,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621866,CBB $1K High Five [Single Entry],0.0376,0.1087,2,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0528,0.1238,6,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0183,0.0046,37,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198643050,CBB $300 And-One,0.0546,0.1147,23,,counted
+2026-12-08,157597,all,cut,7998,173.28,251.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0469,0.1578,31,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0611,0.1315,0,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621861,CBB $500 Big Five,0.033,0.1669,1,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621862,CBB $1.25K And-One,0.0744,0.1842,2,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621863,CBB $200 Quarter Jukebox,0.0825,0.179,2,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0897,0.1315,74,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621866,CBB $1K High Five [Single Entry],0.0535,0.1669,1,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0744,0.179,2,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0298,0.0068,17,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198643050,CBB $300 And-One,0.0825,0.1702,9,,counted
+2026-12-08,157597,all,kept,2486,181.77,258.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0648,0.2245,13,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0541,0.2162,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621861,CBB $500 Big Five,0.027,0.2432,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621862,CBB $1.25K And-One,0.1081,0.2703,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621863,CBB $200 Quarter Jukebox,0.1351,0.2703,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1622,0.2162,1,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621866,CBB $1K High Five [Single Entry],0.027,0.2432,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621943,CBB $100 Dime Time [Just $0.10!],0.1081,0.2703,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.027,0.0,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198643050,CBB $300 And-One,0.1351,0.2432,0,,counted
+2026-12-08,157597,all,entered,37,189.61,232.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0541,0.4054,0,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0468,0.0886,0,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621861,CBB $500 Big Five,0.0221,0.1096,3,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621862,CBB $1.25K And-One,0.0543,0.1286,6,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621863,CBB $200 Quarter Jukebox,0.056,0.1237,6,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.061,0.0886,126,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621866,CBB $1K High Five [Single Entry],0.0381,0.1096,2,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0543,0.1237,6,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0186,0.0047,32,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198643050,CBB $300 And-One,0.056,0.1159,19,,counted
+2026-12-08,157597,AP2 base,cut,6791,173.35,251.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.048,0.1587,27,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0585,0.1276,0,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621861,CBB $500 Big Five,0.0316,0.1597,1,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621862,CBB $1.25K And-One,0.0708,0.1761,1,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621863,CBB $200 Quarter Jukebox,0.079,0.1714,1,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0854,0.1276,50,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621866,CBB $1K High Five [Single Entry],0.0527,0.1597,1,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0708,0.1714,1,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0293,0.0059,10,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198643050,CBB $300 And-One,0.079,0.1633,6,,counted
+2026-12-08,157597,AP2 base,kept,1709,181.1,258.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0632,0.2159,8,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0556,0.2222,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621861,CBB $500 Big Five,0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621862,CBB $1.25K And-One,0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621863,CBB $200 Quarter Jukebox,0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1111,0.2222,1,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621866,CBB $1K High Five [Single Entry],0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0556,0.0,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198643050,CBB $300 And-One,0.0556,0.2778,0,,counted
+2026-12-08,157597,AP2 base,entered,18,186.72,232.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0556,0.3889,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0419,0.09,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621861,CBB $500 Big Five,0.0197,0.1073,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621862,CBB $1.25K And-One,0.0481,0.1282,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621863,CBB $200 Quarter Jukebox,0.0518,0.127,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0592,0.09,14,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621866,CBB $1K High Five [Single Entry],0.037,0.1073,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0481,0.127,0,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0173,0.0049,4,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198643050,CBB $300 And-One,0.0518,0.1134,4,,counted
+2026-12-08,157597,AP2 bust,cut,811,173.4,240.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0456,0.1541,4,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0582,0.1217,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621861,CBB $500 Big Five,0.037,0.1376,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621862,CBB $1.25K And-One,0.0741,0.164,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621863,CBB $200 Quarter Jukebox,0.0741,0.1587,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0794,0.1217,6,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621866,CBB $1K High Five [Single Entry],0.0529,0.1376,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0741,0.1587,0,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0317,0.0053,1,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198643050,CBB $300 And-One,0.0741,0.1429,1,,counted
+2026-12-08,157597,AP2 bust,kept,189,182.04,238.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0582,0.2169,1,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621861,CBB $500 Big Five,0.0,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621862,CBB $1.25K And-One,0.2,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621863,CBB $200 Quarter Jukebox,0.2,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.2,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621866,CBB $1K High Five [Single Entry],0.0,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621943,CBB $100 Dime Time [Just $0.10!],0.2,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198643050,CBB $300 And-One,0.2,0.2,0,,counted
+2026-12-08,157597,AP2 bust,entered,5,186.1,213.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.2,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0303,0.0783,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621861,CBB $500 Big Five,0.0177,0.096,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621862,CBB $1.25K And-One,0.0354,0.1212,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621863,CBB $200 Quarter Jukebox,0.0379,0.1187,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0404,0.0783,6,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621866,CBB $1K High Five [Single Entry],0.0303,0.096,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0354,0.1187,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0152,0.0025,1,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198643050,CBB $300 And-One,0.0379,0.096,0,,counted
+2026-12-08,157597,AP2 shock,cut,396,171.92,235.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0303,0.149,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0192,0.0962,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621861,CBB $500 Big Five,0.0096,0.1346,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621862,CBB $1.25K And-One,0.0385,0.1538,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621863,CBB $200 Quarter Jukebox,0.0577,0.1442,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0673,0.0962,1,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621866,CBB $1K High Five [Single Entry],0.0192,0.1346,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0385,0.1442,0,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0096,0.0096,1,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198643050,CBB $300 And-One,0.0577,0.1346,1,,counted
+2026-12-08,157597,AP2 shock,kept,104,178.39,239.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0192,0.1827,1,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,AP2 shock,entered,2,184.0,195.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.05,0.1,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621861,CBB $500 Big Five,0.05,0.1,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621862,CBB $1.25K And-One,0.1,0.15,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621863,CBB $200 Quarter Jukebox,0.1,0.15,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1,0.1,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621866,CBB $1K High Five [Single Entry],0.05,0.1,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621943,CBB $100 Dime Time [Just $0.10!],0.1,0.15,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198643050,CBB $300 And-One,0.1,0.1,0,,counted
+2026-12-08,157597,variant of #1,kept,20,183.78,221.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.05,0.2,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621861,CBB $500 Big Five,0.0,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621862,CBB $1.25K And-One,0.5,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621863,CBB $200 Quarter Jukebox,0.5,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.5,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621866,CBB $1K High Five [Single Entry],0.0,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621943,CBB $100 Dime Time [Just $0.10!],0.5,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198643050,CBB $300 And-One,0.5,0.5,0,,counted
+2026-12-08,157597,variant of #1,entered,2,206.0,212.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #142,kept,22,161.91,195.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621861,CBB $500 Big Five,0.0,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621862,CBB $1.25K And-One,0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621863,CBB $200 Quarter Jukebox,0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0952,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621866,CBB $1K High Five [Single Entry],0.0,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198643050,CBB $300 And-One,0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,kept,21,178.89,214.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0476,0.0952,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621861,CBB $500 Big Five,0.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621862,CBB $1.25K And-One,1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621863,CBB $200 Quarter Jukebox,1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621866,CBB $1K High Five [Single Entry],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621943,CBB $100 Dime Time [Just $0.10!],1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198643050,CBB $300 And-One,1.0,1.0,0,,counted
+2026-12-08,157597,variant of #143,entered,1,214.75,214.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],1.0,1.0,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.1667,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621861,CBB $500 Big Five,0.0,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621862,CBB $1.25K And-One,0.0833,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621863,CBB $200 Quarter Jukebox,0.125,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.125,0.1667,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621866,CBB $1K High Five [Single Entry],0.0,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0833,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198643050,CBB $300 And-One,0.125,0.25,0,,counted
+2026-12-08,157597,variant of #155,kept,24,180.95,212.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.25,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #155,entered,1,180.25,180.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.1071,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621861,CBB $500 Big Five,0.0,0.2143,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621862,CBB $1.25K And-One,0.0357,0.25,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621863,CBB $200 Quarter Jukebox,0.0357,0.25,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0357,0.1071,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621866,CBB $1K High Five [Single Entry],0.0,0.2143,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0357,0.25,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198643050,CBB $300 And-One,0.0357,0.25,0,,counted
+2026-12-08,157597,variant of #169,kept,28,190.54,213.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0357,0.3929,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0909,0.2273,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621861,CBB $500 Big Five,0.0,0.2727,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621862,CBB $1.25K And-One,0.0909,0.3182,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621863,CBB $200 Quarter Jukebox,0.0909,0.3182,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1364,0.2273,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621866,CBB $1K High Five [Single Entry],0.0455,0.2727,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0909,0.3182,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198643050,CBB $300 And-One,0.0909,0.2727,0,,counted
+2026-12-08,157597,variant of #19,kept,22,191.07,217.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0909,0.3636,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.2273,0.3636,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621861,CBB $500 Big Five,0.1364,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621862,CBB $1.25K And-One,0.2273,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621863,CBB $200 Quarter Jukebox,0.2273,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.2727,0.3636,3,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621866,CBB $1K High Five [Single Entry],0.1818,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621943,CBB $100 Dime Time [Just $0.10!],0.2273,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1364,0.0455,1,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198643050,CBB $300 And-One,0.2273,0.4091,0,,counted
+2026-12-08,157597,variant of #2,kept,22,196.02,234.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.2273,0.4545,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #2,entered,1,188.5,188.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.2,0.24,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621861,CBB $500 Big Five,0.16,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621862,CBB $1.25K And-One,0.2,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621863,CBB $200 Quarter Jukebox,0.2,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.24,0.24,3,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621866,CBB $1K High Five [Single Entry],0.16,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621943,CBB $100 Dime Time [Just $0.10!],0.2,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.12,0.0,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198643050,CBB $300 And-One,0.2,0.32,0,,counted
+2026-12-08,157597,variant of #242,kept,25,189.5,227.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.2,0.36,0,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.1304,0.3043,0,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621861,CBB $500 Big Five,0.087,0.3043,0,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621862,CBB $1.25K And-One,0.1739,0.3913,1,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621863,CBB $200 Quarter Jukebox,0.1739,0.3043,1,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.2174,0.3043,2,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621866,CBB $1K High Five [Single Entry],0.1304,0.3043,0,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621943,CBB $100 Dime Time [Just $0.10!],0.1739,0.3043,1,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.087,0.0435,1,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198643050,CBB $300 And-One,0.1739,0.3043,1,,counted
+2026-12-08,157597,variant of #25,kept,23,192.95,248.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.1304,0.3913,1,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #25,entered,1,174.0,174.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0645,0.0645,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621861,CBB $500 Big Five,0.0323,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621862,CBB $1.25K And-One,0.0645,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621863,CBB $200 Quarter Jukebox,0.0645,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0645,0.0645,1,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621866,CBB $1K High Five [Single Entry],0.0323,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0645,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0323,0.0,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198643050,CBB $300 And-One,0.0645,0.129,0,,counted
+2026-12-08,157597,variant of #3,kept,31,176.44,228.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0645,0.129,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.1053,0.1579,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621861,CBB $500 Big Five,0.0526,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621862,CBB $1.25K And-One,0.1053,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621863,CBB $200 Quarter Jukebox,0.1053,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1053,0.1579,1,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621866,CBB $1K High Five [Single Entry],0.0526,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621943,CBB $100 Dime Time [Just $0.10!],0.1053,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0526,0.0,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198643050,CBB $300 And-One,0.1053,0.2632,0,,counted
+2026-12-08,157597,variant of #31,kept,19,192.07,229.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.1053,0.3684,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #31,entered,1,190.5,190.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.1364,0.2727,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621861,CBB $500 Big Five,0.0455,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621862,CBB $1.25K And-One,0.1364,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621863,CBB $200 Quarter Jukebox,0.1818,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1818,0.2727,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621866,CBB $1K High Five [Single Entry],0.0909,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621943,CBB $100 Dime Time [Just $0.10!],0.1364,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198643050,CBB $300 And-One,0.1818,0.4091,0,,counted
+2026-12-08,157597,variant of #4,kept,22,193.27,222.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.1364,0.4545,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621861,CBB $500 Big Five,0.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621862,CBB $1.25K And-One,0.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621863,CBB $200 Quarter Jukebox,1.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],1.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621866,CBB $1K High Five [Single Entry],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198643050,CBB $300 And-One,1.0,1.0,0,,counted
+2026-12-08,157597,variant of #4,entered,1,211.75,211.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.037,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621861,CBB $500 Big Five,0.0,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621862,CBB $1.25K And-One,0.0,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621863,CBB $200 Quarter Jukebox,0.037,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.037,0.037,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621866,CBB $1K High Five [Single Entry],0.0,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198643050,CBB $300 And-One,0.037,0.0741,0,,counted
+2026-12-08,157597,variant of #57,kept,27,183.81,212.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.1481,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621861,CBB $500 Big Five,0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621862,CBB $1.25K And-One,0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621863,CBB $200 Quarter Jukebox,0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0435,0.1304,1,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621866,CBB $1K High Five [Single Entry],0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621943,CBB $100 Dime Time [Just $0.10!],0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0435,0.0435,1,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198643050,CBB $300 And-One,0.0435,0.1304,0,,counted
+2026-12-08,157597,variant of #58,kept,23,182.68,235.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0435,0.1739,1,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.1,0.2,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621861,CBB $500 Big Five,0.0333,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621862,CBB $1.25K And-One,0.1,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621863,CBB $200 Quarter Jukebox,0.1,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.1,0.2,1,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621866,CBB $1K High Five [Single Entry],0.1,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621943,CBB $100 Dime Time [Just $0.10!],0.1,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0333,0.0333,1,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198643050,CBB $300 And-One,0.1,0.3,0,,counted
+2026-12-08,157597,variant of #60,kept,30,191.82,234.5,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.1,0.3667,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #60,entered,2,198.88,200.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.2667,0.4,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621861,CBB $500 Big Five,0.1667,0.5,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621862,CBB $1.25K And-One,0.3,0.5,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621863,CBB $200 Quarter Jukebox,0.3333,0.5,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.3333,0.4,5,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621866,CBB $1K High Five [Single Entry],0.2667,0.5,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621943,CBB $100 Dime Time [Just $0.10!],0.3,0.5,0,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.1667,0.0667,2,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198643050,CBB $300 And-One,0.3333,0.5,1,,counted
+2026-12-08,157597,variant of #7,kept,30,202.13,243.75,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.2667,0.5,2,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621862,CBB $1.25K And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621863,CBB $200 Quarter Jukebox,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #7,entered,1,185.25,185.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.1,0.15,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621861,CBB $500 Big Five,0.0,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621862,CBB $1.25K And-One,0.15,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621863,CBB $200 Quarter Jukebox,0.15,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.15,0.15,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621866,CBB $1K High Five [Single Entry],0.1,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621943,CBB $100 Dime Time [Just $0.10!],0.15,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198643050,CBB $300 And-One,0.15,0.2,0,,counted
+2026-12-08,157597,variant of #70,kept,20,187.75,217.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.1,0.2,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.1,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621861,CBB $500 Big Five,0.0,0.2,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621862,CBB $1.25K And-One,0.0,0.3,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621863,CBB $200 Quarter Jukebox,0.0,0.25,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.1,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621866,CBB $1K High Five [Single Entry],0.0,0.2,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0,0.25,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198643050,CBB $300 And-One,0.0,0.2,0,,counted
+2026-12-08,157597,variant of #71,kept,20,183.65,208.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,0.35,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621861,CBB $500 Big Five,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621862,CBB $1.25K And-One,0.0,1.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621863,CBB $200 Quarter Jukebox,0.0,1.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621866,CBB $1K High Five [Single Entry],0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621943,CBB $100 Dime Time [Just $0.10!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198643050,CBB $300 And-One,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #71,entered,1,201.25,201.25,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0,1.0,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621861,CBB $500 Big Five,0.0,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621862,CBB $1.25K And-One,0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621863,CBB $200 Quarter Jukebox,0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621866,CBB $1K High Five [Single Entry],0.0,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0,0.0,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198643050,CBB $300 And-One,0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #87,kept,28,165.93,215.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0357,0.0357,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621860,CBB $8K Pull Up Jumper [$2K to 1st],0.0345,0.0345,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621861,CBB $500 Big Five,0.0345,0.0345,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621862,CBB $1.25K And-One,0.0345,0.069,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621863,CBB $200 Quarter Jukebox,0.0345,0.069,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621864,CBB $1.5K Full Court Press [3 Entry Max],0.0345,0.0345,1,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621866,CBB $1K High Five [Single Entry],0.0345,0.0345,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621943,CBB $100 Dime Time [Just $0.10!],0.0345,0.069,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198621954,CBB Satellite to CBB 12-12 $222 Slam Jam Special,0.0345,0.0,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198643050,CBB $300 And-One,0.0345,0.0345,0,,counted
+2026-12-08,157597,variant of #91,kept,29,174.95,224.0,198650459,CBB $20 Quarter Jukebox [Just $0.25!],0.0345,0.1379,0,,counted

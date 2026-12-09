@@ -39,3 +39,5 @@ date,draft_group,group,players,exposure,exp_src,own_proj,hit25,rate25,top1_lineu
 2026-12-06,157593,kept,21,0.0345,entered,2.36,2,0.0952,19,6,0.015,3,results-2026-12-04-cards-item6
 2026-12-07,157595,capped,17,0,entered,0.68,1,0.0588,42,0,0.0,6,fix-2026-12-07-small-by-size
 2026-12-07,157595,kept,8,0.0426,entered,9.75,0,0.0,42,28,0.0833,6,fix-2026-12-07-small-by-size
+2026-12-08,157597,capped,14,0.0083,entered,0.92,0,0.0,53,3,0.004,7,fix-2026-12-08-small-payouts-regrade
+2026-12-08,157597,kept,26,0.0738,entered,5.39,2,0.0769,53,54,0.0392,7,fix-2026-12-08-small-payouts-regrade
