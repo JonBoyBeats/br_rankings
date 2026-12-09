@@ -436,10 +436,16 @@ function dkbrBoardOurs() {
 }
 function dkbrProj() { return state.dkbrEtr ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
-function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json)
+function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json), else estimated
   if (!s || !s.dkbr) return FEE;
   var v = load("dklive:fee:" + s.cid, null);
-  return v != null ? v : (state.dkFees && state.dkFees[s.cid]) || 0;
+  return v != null ? v : (state.dkFees && state.dkFees[s.cid]) || feeEst(s) || 0;
+}
+/** The fee estimated from DK's payout json (dkbrPayRec), when neither the Entry $ box nor fees.json has one: shown "est.". */
+function feeEst(s) {
+  if (!s || !s.dkbr || load("dklive:fee:" + s.cid, null) != null || (state.dkFees && state.dkFees[s.cid])) return 0;
+  var p = load("dklive:pay:" + s.cid, null);
+  return (p && p.feeEst) || 0;
 }
 function csvObjects(text) {
   var rows = parseCsv(text), head = (rows[0] || []).map(function (h) { return String(h).replace(/^\ufeff/, "").trim(); });
@@ -482,12 +488,30 @@ function dkbrSlates() {
     state.field[sid] = { contest: m.cid, title: (pay && pay.name) || m.label || ("DK " + m.cid), entries: c.lineups.length, pods: Math.round(c.lineups.length / 6),
                          at: new Date(m.at || Date.now()).toISOString(), pct: pct, apps: apps, teams: teams, users: users, per: 7, isG: isG,
                          payout: pay ? payoutByPlace(pay.table) : null };
-    out.push({ sport: "nba", dkbr: true, cid: m.cid, slate_id: sid, label: "dkbr_" + m.cid, title: state.field[sid].title,
+    out.push({ sport: "nba", dkbr: true, cid: m.cid, slate_id: sid, label: "dkbr_" + m.cid, title: state.field[sid].title, espnDay: dkbrDay(m, pay),
                cutoff: new Date(m.at || Date.now()).toISOString(), players: Object.keys(names).map(player), contests: [] });
   });
   if (!out.length) out.push({ sport: "nba", dkbr: true, cid: null, slate_id: "dkbr:none", label: "dkbr_none", title: "DraftKings: upload a contest",
                               cutoff: new Date(Date.now() - 1000).toISOString(), players: basePlayers.map(player), contests: [] });
   return out;
+}
+/** What the page keeps from DK's contest json (2026-12-09): the payout table, the name, the start time (the night's ESPN
+    day) and an estimated entry fee, since DK's API says 0: prizes / max entries / 0.85 (DK kept 15% on all 8 BR contests
+    saved to 12-08: $20 -> 17.01 a seat, $5 -> 4.21, $1 -> 0.84), to the nearest lobby fee. */
+var DK_FEES = [0.25, 0.5, 1, 2, 3, 4, 5, 8, 10, 12, 15, 20, 25, 33, 50, 100, 150, 250, 500, 1000];
+function dkbrPayRec(j, src) {
+  var t = DKC.parsePayout(j), d = j.contestDetail || j, n = +d.maximumEntries;
+  var rec = { table: t, name: d.name || null, src: src, start: d.contestStartTime ? String(d.contestStartTime).replace(/\.\d+Z$/, "Z") : null };
+  var prize = t.reduce(function (a, x) { return a + x.pay * (x.max - x.min + 1); }, 0), raw = n > 0 ? prize / n / 0.85 : 0;
+  if (raw > 0) rec.feeEst = DK_FEES.reduce(function (b, f) { return Math.abs(Math.log(f / raw)) < Math.abs(Math.log(b / raw)) ? f : b; });
+  return rec;
+}
+/** The ESPN day a contest's games are on (2026-12-09, a bug fix: it was the upload time's ET day, so an upload after
+    9 PM PT read the next day's empty scoreboard): DK's start time when its payout json is here, else the upload time
+    less 12 hours (an export exists only after lock, and a night's last games end before noon ET the next day). */
+function dkbrDay(m, pay) {
+  var st = pay && pay.start && Date.parse(pay.start);
+  return st ? espnDate(st) : espnDate((m.at || Date.now()) - 12 * 3600e3);
 }
 /** DK's tiers ({min, max, pay}) as a prize per place, the shape the sim reads. */
 function payoutByPlace(table) {
@@ -496,15 +520,20 @@ function payoutByPlace(table) {
   for (var i = 0; i < out.length; i++) if (out[i] == null) out[i] = 0;
   return out;
 }
-/** A contest's payout table: DK's contest API from this browser if DK allows it, else a copy saved in the repo. */
+/** A contest's payout table: DK's contest API from this browser if DK allows it, else a copy saved in the repo. Tried
+    at boot, at upload, and every PAY_EVERY while a contest without one is showing (2026-12-09: the repo copy lands
+    whenever dk_payouts.yml runs, often after the page opened). A table kept from before start times were saved is
+    fetched again for its start. */
+var PAY_EVERY = 5 * 60e3;
 async function dkbrPayout(cid) {
-  if (!cid || load("dklive:pay:" + cid, null)) return;
-  var srcs = ["https://api.draftkings.com/contests/v1/contests/" + cid + "?format=json", "analysis/nba/dk_br/payouts/" + cid + ".json"];
+  var have = load("dklive:pay:" + cid, null);
+  if (!cid || (have && have.start)) return;
+  var srcs = ["https://api.draftkings.com/contests/v1/contests/" + cid + "?format=json", "analysis/nba/dk_br/payouts/" + cid + ".json?t=" + Date.now()];
   for (var i = 0; i < srcs.length; i++) {
     try {
       var r = await fetch(srcs[i], { cache: "no-store" }); if (!r.ok) continue;
-      var j = await r.json(), t = DKC.parsePayout(j), d = j.contestDetail || j;
-      if (t.length) { save("dklive:pay:" + cid, { table: t, name: d.name || null, src: i ? "saved copy" : "DK" }); refreshDkbr(); return; }
+      var j = await r.json(), rec = dkbrPayRec(j, i ? "saved copy" : "DK");
+      if (rec.table.length) { save("dklive:pay:" + cid, rec); refreshDkbr(); return; }
     } catch (e) { /* not allowed or not there: the next */ }
   }
 }
@@ -539,9 +568,9 @@ async function dkbrIngest(fileList) {
       var text = g.text, head = text.replace(/^\ufeff/, "").split(/\r?\n/)[0] || "", idm = /(\d{6,})/.exec(g.name + " " + f.name);
       if (/^\s*\{/.test(text)) {
         try {
-          var j = JSON.parse(text), t = DKC.parsePayout(j), d = j.contestDetail || j, cid = String(d.contestKey || d.contestId || (idm && idm[1]) || "");
-          if (!t.length || !cid) throw new Error("no payout table");
-          save("dklive:pay:" + cid, { table: t, name: d.name || null, src: "loaded file" }); msgs.push(g.name + ": payouts for " + cid);
+          var j = JSON.parse(text), rec = dkbrPayRec(j, "loaded file"), d = j.contestDetail || j, cid = String(d.contestKey || d.contestId || (idm && idm[1]) || "");
+          if (!rec.table.length || !cid) throw new Error("no payout table");
+          save("dklive:pay:" + cid, rec); msgs.push(g.name + ": payouts for " + cid);
         } catch (e) { msgs.push(g.name + ": " + e.message); }
       } else if (/EntryId/.test(head) && /Lineup/.test(head)) {
         if (!idm) { msgs.push(g.name + ": no contest id in the file name"); return; }
@@ -923,7 +952,7 @@ async function pull() {
   }
   state.busy = true;
   try {
-    var day = espnDate(state.slate.cutoff), sport = sportOf(state.slate);
+    var day = state.slate.espnDay || espnDate(state.slate.cutoff), sport = sportOf(state.slate);     // NBA-DK: its games' day
     // college: every D1 game (ESPN lists only featured ones otherwise), box scores only for the slate's games
     var board = await espn("/scoreboard?dates=" + day + (sport === "cbb" ? "&groups=50&limit=500" : "&limit=50"));
     var games = {}, byId = {}, todo = [], mine = sport === "cbb" ? slateEvents() : null;
@@ -1243,9 +1272,9 @@ function renderLineups(fld, rowsByApp) {
   if (fld.payout && !(state.slate.dkbr && !FEE)) {
     var cost = r.mine.length * FEE, sign = function (x) { return (x >= 0 ? "+$" : "\u2212$") + Math.abs(Math.round(x)).toLocaleString(); };
     host.insertAdjacentHTML("beforeend", '<div class="pnl" title="Average winnings over ' + SIMS + ' runs of the rest of the night, each lineup paid by its place (the leaderboard\'s payout table), minus ' +
-      r.mine.length + " entries at $" + FEE + '. The range is the middle 80% of those runs">Proj P/L <b class="' + (r.won.mean >= cost ? "up" : "dn") + '">' + sign(r.won.mean - cost) +
+      r.mine.length + " entries at $" + FEE + (feeEst(state.slate) ? " (estimated from DK's prizes and max entries: set Entry $ if it's wrong)" : "") + '. The range is the middle 80% of those runs">Proj P/L <b class="' + (r.won.mean >= cost ? "up" : "dn") + '">' + sign(r.won.mean - cost) +
       "</b> <span>(" + sign(r.won.lo - cost) + " to " + sign(r.won.hi - cost) + ") · winnings $" + Math.round(r.won.mean).toLocaleString() +
-      " on " + r.mine.length + " \u00d7 $" + FEE + "</span></div>");
+      " on " + r.mine.length + " \u00d7 $" + FEE + (feeEst(state.slate) ? " est." : "") + "</span></div>");
   }
   if (H !== 1) host.insertAdjacentHTML("afterbegin", '<div class="uncal" title="Before the tip on the morning numbers the sim\'s top-1% chances have run about twice the real rate (31 nights, ratio 0.51), so they\'re shown halved. Upload today\'s ETR file on the board for calibrated chances.">Uncalibrated: load ETR. Pre-tip top-1% chances shown halved.</div>');
   var lead = r.top[0], mineBest = r.mine.reduce(function (a, x) { return Math.max(a, x.proj); }, 0);
@@ -1513,7 +1542,8 @@ function render() {
   if (sl.dk) msg += ex ? " · exposure: " + of : " · no DraftKings portfolios found: pick them on the DK page, or Save build there and send it in";
   if (sl.dkbr) {
     if (fld) msg += " · " + fld.title + ": " + fld.entries.toLocaleString() + " lineups (export loaded " + pt(new Date(fld.at), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + ")" +
-      (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") + (feeFor(sl) ? "" : " · Entry $ for P/L");
+      (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") +
+      (feeEst(sl) ? " · fee $" + feeEst(sl) + " est. (Entry $ to set)" : feeFor(sl) ? "" : " · Entry $ for P/L");
     msg += state.dkbrEtr ? " · proj: ETR (" + state.dkbrEtr.name + ")" : state.dkbrBoard ? " · proj: the board's (" + state.dkbrBoard.src + ") x each player's DK/UD ratio; upload ETR's file to use it"
       : " · proj: ours (approx., DK-rescored: open the NBA board on this device for its Proj, or upload ETR's file)";
     fld = null;      // the field line below is Underdog's
@@ -1588,6 +1618,10 @@ document.addEventListener("visibilitychange", function () {
   if (!document.hidden) dkSyncPull(true);
 });
 setInterval(function () { if (!document.hidden) dkSyncPull(); }, DKSYNC_EVERY);
+setInterval(function () {      // NBA-DK: the shown contest's payout table, until it's here (dkbrPayout)
+  var s = state.slate;
+  if (!document.hidden && s && s.dkbr && s.cid && !(load("dklive:pay:" + s.cid, null) || {}).start) dkbrPayout(s.cid);
+}, PAY_EVERY);
 
 /* A player's usual is ETR's median for tonight when today's ETR file was uploaded on the board
    (this browser), not its 75/25 ceiling blend, which is for ranking upside; otherwise his
