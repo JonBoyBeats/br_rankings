@@ -574,15 +574,8 @@ async function dkbrIngest(fileList) {
         } catch (e) { msgs.push(g.name + ": " + e.message); }
       } else if (/EntryId/.test(head) && /Lineup/.test(head)) {
         if (!idm) { msgs.push(g.name + ": no contest id in the file name"); return; }
-        var cid2 = idm[1], idx = load(DKBR_IDX, []).filter(function (m) { return String(m.cid) !== cid2; }), stored = false, freed = 0;
-        // full storage (2026-12-09, a bug fix): old contests piled up until a new one no longer fit and the tab stayed on
-        // the old one; drop this browser's copy of the oldest, one at a time, until the new contest fits
-        idx.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
-        while (!stored) {
-          try { localStorage.setItem("dklive:c:" + cid2, JSON.stringify(text)); stored = true; }
-          catch (e) { if (!idx.length) break; var old = idx.shift(); localStorage.removeItem("dklive:c:" + old.cid); freed++; }
-        }
-        if (!stored) { msgs.push(g.name + ": too big for this browser's storage"); save(DKBR_IDX, idx); return; }
+        var cid2 = idm[1], idx = load(DKBR_IDX, []).filter(function (m) { return String(m.cid) !== cid2; }), freed = dkStore(cid2, text, Date.now(), idx);
+        if (freed < 0) { msgs.push(g.name + ": too big for this browser's storage"); save(DKBR_IDX, idx); return; }
         if (freed) msgs.push(freed + " older contest" + (freed > 1 ? "s" : "") + " removed from this browser to make room");
         idx.push({ cid: cid2, file: g.name, label: "DK " + cid2, at: Date.now() });
         save(DKBR_IDX, idx); newest = cid2; dkbrPayout(cid2);
@@ -637,22 +630,52 @@ async function dkUnpack(s) {
   return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 }
 async function dkGistText(f) { return f.truncated ? (await fetch(f.raw_url, { cache: "no-store" })).text() : f.content; }
-/** Write this device's NBA-DK uploads to the gist (contests whose standings it hasn't sent yet, and the index). */
+/** Keep a contest's standings in this browser (2026-12-09, a bug fix: full storage left the tab on an old contest, and
+    only an upload made room, so a device that only pulls filled up): its older contests in idx are dropped, oldest first,
+    until it fits; idx loses them. The number dropped, or -1 when it doesn't fit even so. */
+function dkStore(cid, text, at, idx) {
+  for (var freed = 0; ; freed++) {
+    try { localStorage.setItem("dklive:c:" + cid, JSON.stringify(text)); return freed; }
+    catch (e) {
+      var old = idx.filter(function (m) { return String(m.cid) !== String(cid) && (m.at || 0) < at; })
+        .sort(function (a, b) { return (a.at || 0) - (b.at || 0); })[0];
+      if (!old) return -1;
+      idx.splice(idx.indexOf(old), 1); localStorage.removeItem("dklive:c:" + old.cid);
+    }
+  }
+}
+var DKSYNC_KEEP = 3 * 864e5;      // contests sent to and kept in the gist: the last 3 days'
+/** Write this device's NBA-DK uploads to the gist (contests whose standings it hasn't sent yet, and the index). It reads
+    the gist first (2026-12-09, a bug fix: a push wrote this device's index over the gist's, so another device's upload not
+    yet pulled here dropped out), sends the last 3 days' contests and deletes the gist's older contest files. */
 async function dkSyncPush() {
-  if (!dkTok() || dkSyncBusy) return;
+  if (!dkTok()) return;
+  while (dkSyncBusy) await new Promise(function (ok) { setTimeout(ok, 250); });
+  var read = await dkSyncPull(true);
+  if (!read.ok) { setStatus("NBA-DK sync: couldn't read the gist" + (read.why ? " (" + read.why + ")" : "") + ", so nothing was sent. The upload is still on this device.", true); return; }
   dkSyncBusy = true;
   try {
     var id = await dkGistId(); if (!id) { setStatus("NBA-DK sync: no board gist found for this token. Connect Sync on the board first.", true); return; }
-    var idx = load(DKBR_IDX, []), at = Date.now(), pushed = load("dklive:pushed", {}), files = {}, sent = [];
-    var doc = { at: at, me: DKBR_ME, idx: idx, etr: load("dkbr:etr", null), dk: load("dkbr:dk", null), pay: {}, fee: {}, expo: localExpos() };
+    var at = Date.now(), idx = load(DKBR_IDX, []).filter(function (m) { return at - (m.at || 0) <= DKSYNC_KEEP; });
+    var pushed = load("dklive:pushed", {}), files = {}, sent = [], keep = {};
+    var doc = { at: at, me: DKBR_ME, idx: idx.slice(), etr: load("dkbr:etr", null), dk: load("dkbr:dk", null), pay: {}, fee: {}, expo: localExpos() };
+    var rdoc = read.doc || {}, here = {};
+    idx.forEach(function (m) { here[m.cid] = 1; });
+    (rdoc.idx || []).forEach(function (m) {      // the gist's recent contests this device doesn't hold (no room, or not pulled): kept as they are
+      if (here[m.cid] || at - (m.at || 0) > DKSYNC_KEEP || (read.files || []).indexOf(dkSyncC(m.cid)) < 0) return;
+      doc.idx.push(m); keep[dkSyncC(m.cid)] = 1;
+      doc.pay[m.cid] = load("dklive:pay:" + m.cid, null) || (rdoc.pay || {})[m.cid] || null; doc.fee[m.cid] = (rdoc.fee || {})[m.cid] != null ? rdoc.fee[m.cid] : null;
+    });
     for (var i = 0; i < idx.length; i++) {
       var m = idx[i];
+      keep[dkSyncC(m.cid)] = 1;
       doc.pay[m.cid] = load("dklive:pay:" + m.cid, null); doc.fee[m.cid] = load("dklive:fee:" + m.cid, null);
       if (pushed[m.cid] !== m.at) {
         var t = load("dklive:c:" + m.cid, null);
         if (t) { files[dkSyncC(m.cid)] = { content: await dkPack(t) }; sent.push(m.cid); }
       }
     }
+    (read.files || []).forEach(function (fn) { if (/^br_dklive_c_\d+\.txt$/.test(fn) && !keep[fn]) files[fn] = null; });
     files[DKSYNC] = { content: JSON.stringify(doc) };
     await dkGh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: files }) });
     idx.forEach(function (m) { if (sent.indexOf(m.cid) >= 0) pushed[m.cid] = m.at; });
@@ -681,44 +704,63 @@ async function boardProjPull(files) {
   save("brr:proj:nba", remote);
   return true;
 }
-/** Read the gist's NBA-DK uploads when they're newer than this device's. */
+/** Read the gist's NBA-DK uploads when they're newer than this device's, merged with this device's (2026-12-09, a bug
+    fix: the gist's index replaced this one, so a contest uploaded here whose push had failed vanished): each contest, ETR
+    file and DK pre-draft file is the newer of the two copies, contests only here stay, and the gist's are taken newest
+    first, older ones here dropped to make room (dkStore). Returns { ok, files: the gist's file names, push: this device
+    holds something newer than the gist }. */
 async function dkSyncPull(force) {
-  if (!dkTok() || dkSyncBusy || (!force && Date.now() - dkSyncLast < DKSYNC_EVERY)) return;
+  if (!dkTok() || dkSyncBusy || (!force && Date.now() - dkSyncLast < DKSYNC_EVERY)) return { ok: false, why: dkSyncBusy ? "busy" : "" };
   dkSyncLast = Date.now(); dkSyncBusy = true;
+  var out = { ok: false, files: [], push: false };
   try {
-    var id = await dkGistId(); if (!id) return;
+    var id = await dkGistId(); if (!id) return out;
     var g = await dkGh("/gists/" + id), files = g.files || {}, f = files[DKSYNC];
+    out.files = Object.keys(files);
     if (await boardProjPull(files).catch(function () { return false; })) { etrUsual(); render(); }
-    if (!f) return;
-    var doc = JSON.parse(await dkGistText(f));
+    var doc = f ? JSON.parse(await dkGistText(f)) : {};
+    out.ok = true; out.doc = doc;
     var ex = doc.expo || {}, exMoved = false;       // UD exposures: each slate's newest upload wins
     Object.keys(ex).forEach(function (lab) {
       var mine = load("brr:expo:" + lab, null);
       if (!mine || (Date.parse(ex[lab].at) || 0) > (Date.parse(mine.at) || 0)) { save("brr:expo:" + lab, ex[lab]); exMoved = true; }
     });
     if (exMoved) render();
-    if (!(doc.at > load("dklive:sync_at", 0))) return;
-    var have = {}; load(DKBR_IDX, []).forEach(function (m) { have[m.cid] = m.at; });
-    for (var i = 0; i < (doc.idx || []).length; i++) {
-      var m = doc.idx[i], cf = files[dkSyncC(m.cid)];
-      if (have[m.cid] === m.at && load("dklive:c:" + m.cid, null)) continue;
-      if (Date.now() - (m.at || 0) > 3 * 864e5) continue;      // 2026-12-09: contests over 3 days old aren't pulled to a new device
-      if (!cf) continue;
-      try { localStorage.setItem("dklive:c:" + m.cid, JSON.stringify(await dkUnpack(await dkGistText(cf)))); }
-      catch (e) { setStatus("NBA-DK sync: contest " + m.cid + " is too big for this browser's storage.", true); }
+    var idx = load(DKBR_IDX, []), pushed = load("dklive:pushed", {}), newer = function (a, b) { return (Date.parse(a && a.at) || 0) > (Date.parse(b && b.at) || 0); };
+    var held = function () {      // this device holds something the gist doesn't: a recent contest not sent, a newer ETR or DK file
+      var p = load("dklive:pushed", {});
+      return load(DKBR_IDX, []).some(function (m) { return Date.now() - (m.at || 0) <= DKSYNC_KEEP && p[m.cid] !== m.at && localStorage.getItem("dklive:c:" + m.cid) != null; }) ||
+        newer(load("dkbr:etr", null), doc.etr) || newer(load("dkbr:dk", null), doc.dk);
+    };
+    if (!(doc.at > load("dklive:sync_at", 0))) { out.push = held(); return out; }
+    var byCid = {}, got = 0, theirs = (doc.idx || []).slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    idx.forEach(function (m) { byCid[m.cid] = m; });
+    for (var i = 0; i < theirs.length; i++) {
+      var m = theirs[i], cf = files[dkSyncC(m.cid)], have = byCid[m.cid];
+      if (have && (have.at || 0) >= (m.at || 0) && load("dklive:c:" + m.cid, null)) { if (have.at === m.at) pushed[m.cid] = m.at; continue; }
+      if (Date.now() - (m.at || 0) > DKSYNC_KEEP || !cf) continue;      // contests over 3 days old aren't pulled to a new device
+      if (have && idx.indexOf(have) < 0) continue;            // dropped just now to make room for a newer one
+      var text = await dkUnpack(await dkGistText(cf));
+      if (have) idx.splice(idx.indexOf(have), 1);
+      if (dkStore(m.cid, text, m.at || 0, idx) < 0) {          // no room: only the newest is worth saying so (older ones yield to newer)
+        if (!i) setStatus("NBA-DK sync: contest " + m.cid + " is too big for this browser's storage.", true);
+        continue;
+      }
+      idx.push(m); byCid[m.cid] = m; pushed[m.cid] = m.at; got++;
     }
-    save(DKBR_IDX, (doc.idx || []).filter(function (m) { return load("dklive:c:" + m.cid, null); }));
-    if (doc.etr) save("dkbr:etr", doc.etr);
-    if (doc.dk) save("dkbr:dk", doc.dk);
-    Object.keys(doc.pay || {}).forEach(function (c) { if (doc.pay[c]) save("dklive:pay:" + c, doc.pay[c]); });
+    save(DKBR_IDX, idx.filter(function (m) { return load("dklive:c:" + m.cid, null); }));
+    if (newer(doc.etr, load("dkbr:etr", null))) save("dkbr:etr", doc.etr);
+    if (newer(doc.dk, load("dkbr:dk", null))) save("dkbr:dk", doc.dk);
+    Object.keys(doc.pay || {}).forEach(function (c) { if (doc.pay[c] && !(load("dklive:pay:" + c, null) || {}).start) save("dklive:pay:" + c, doc.pay[c]); });
     Object.keys(doc.fee || {}).forEach(function (c) { if (doc.fee[c] != null) save("dklive:fee:" + c, doc.fee[c]); });
     if (doc.me) { DKBR_ME = doc.me; save("dklive:me", doc.me); }
-    var pushed = {}; (doc.idx || []).forEach(function (x) { pushed[x.cid] = x.at; });
     save("dklive:pushed", pushed); save("dklive:sync_at", doc.at);
+    out.push = held();
     refreshDkbr();
-    setStatus("NBA-DK synced from your other device (uploaded " + new Date(doc.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ").");
-  } catch (e) { /* offline or no access: try again next time */ }
+    setStatus("NBA-DK synced from your other device (uploaded " + new Date(doc.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (got ? ", " + got + " contest" + (got > 1 ? "s" : "") : "") + ").");
+  } catch (e) { out.ok = false; out.why = e.message; /* offline or no access: try again next time */ }
   finally { dkSyncBusy = false; }
+  return out;
 }
 
 /** Our projection row for a college player: the DK page's for a DraftKings slate, else the Underdog one's. */
@@ -1615,9 +1657,9 @@ setInterval(function () {
 }, EVERY * 1000);
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden && state.pulledAt && Date.now() - state.pulledAt > EVERY * 500) pull();
-  if (!document.hidden) dkSyncPull(true);
+  if (!document.hidden) dkSyncPull(true).then(function (r) { if (r.push) dkSyncPush(); });
 });
-setInterval(function () { if (!document.hidden) dkSyncPull(); }, DKSYNC_EVERY);
+setInterval(function () { if (!document.hidden) dkSyncPull().then(function (r) { if (r.push) dkSyncPush(); }); }, DKSYNC_EVERY);
 setInterval(function () {      // NBA-DK: the shown contest's payout table, until it's here (dkbrPayout)
   var s = state.slate;
   if (!document.hidden && s && s.dkbr && s.cid && !(load("dklive:pay:" + s.cid, null) || {}).start) dkbrPayout(s.cid);
@@ -1680,8 +1722,8 @@ function etrUsual() {
   render();
   pull();
   // NBA-DK: take your other device's uploads; a device holding uploads it never sent sends them once
-  dkSyncPull(true).then(function () {
-    if (dkTok() && ((load(DKBR_IDX, []).length && !load("dklive:sync_at", 0)) || newestExpo() > load("dklive:expo_at", 0))) dkSyncPush();
+  dkSyncPull(true).then(function (r) {
+    if (dkTok() && (r.push || newestExpo() > load("dklive:expo_at", 0))) dkSyncPush();
   });
 })();
 </script>
