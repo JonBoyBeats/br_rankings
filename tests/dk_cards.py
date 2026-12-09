@@ -384,6 +384,11 @@ check("tier read: all three level, no order and no consistency word",
 _st = C.tier_status([dict(C.tier_read([_n(5.0, 4.85, 5.4)] * 10), tier="T1")], "%.2f")[0]
 check("tier status: plain tier names, no code", _st == "Lower miss is better. Tier 1: Gajewski slightly better than us, both clearly better than RotoWire; consistent."
       and not CODES.search(_st), _st)
+# item 8 (2026-12-09): a night graded here before the mirror's misses catch up says so, instead of silently showing the night before
+_ml = C.finish(C.own_miss_log({"date": "2026-12-07", "slate": "1", "misses": [{"name": "A", "team": "X", "miss": 5.0, "primary": "other"}]}, "2026-12-08"))
+check("misses card: a lag behind the graded ownership is named, with when it updates",
+      _ml["lag"] == "2026-12-08" and "Dec 8 is graded; its misses arrive with the next mirror grade run" in C.plain(_ml)["status"]
+      and C.own_miss_log({"date": "2026-12-08", "slate": "1", "misses": []}, "2026-12-08")["lag"] is None)
 check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
       ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
 _s = C.finish({"id": "own-top3", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v} for d, m, v in

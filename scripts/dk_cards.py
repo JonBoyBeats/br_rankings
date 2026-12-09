@@ -694,7 +694,7 @@ def own_scoreboards(rows, misses=None, today=None):
     cards.append(own_grid(rows, today))
     cards.append(own_by_type(rows, today))
     if misses:
-        cards.append(own_miss_log(misses))
+        cards.append(own_miss_log(misses, max((r.get("date") or "" for r in rows), default=None)))
     return cards
 
 
@@ -790,7 +790,10 @@ def own_by_type(rows, today=None):
             "details": [["Types", "scripts/dk_contest_type.py (Dime Time counted as main)"], ["Source", "own_eval.csv, eval.csv"]]}
 
 
-def own_miss_log(m):
+def own_miss_log(m, graded=None):
+    """graded: the latest night with graded ownership here (own_eval.csv). The misses come from battle-royale-research
+    dk_own_misslog, run in that repo's heavy runs (11, 14, 16, 22, 23 UTC) on this repo's own_eval.csv, so a night graded
+    here shows in the card only after the next heavy run and the next build of results.json (item 8, 2026-12-09)."""
     rows = [[x.get("name") or "–", x.get("team") or "–", "%+.1f" % x["miss"] if num(x.get("miss")) is not None else "–", x.get("primary") or "–"]
             for x in (m.get("misses") or [])[:5]]
     pc = m.get("primary_counts") or {}
@@ -798,6 +801,7 @@ def own_miss_log(m):
             "read": "%s (slate %s): the five biggest misses, real − projected ownership." % (m.get("date"), m.get("slate")),
             "sub": ("Causes over %d slates: %s." % (m.get("slates", 0), ", ".join("%s %d" % (k, v) for k, v in sorted(pc.items(), key=lambda kv: -kv[1]) if v))) if pc else None,
             "marks": [], "table": {"columns": ["Player", "Team", "Miss", "Primary cause"], "rows": rows},
+            "lag": graded if graded and m.get("date") and graded > m["date"] else None,
             "details": [["Source", "battle-royale-research dk_own_misslog (pre-registered b9a8c78f): names and tags only"]]}
 
 
@@ -1614,9 +1618,10 @@ def p_misses(c, today=None):
                     for r in rows[:2])
     sub = _re.search(r"Causes over (\d+) slates: (.*?)\.$", c.get("sub") or "")
     causes = (" Most common causes over %s nights: %s." % (sub.group(1), ", ".join(sub.group(2).split(", ")[:3]))) if sub else ""
+    lag = (" %s is graded; its misses arrive with the next mirror grade run (11, 14, 16, 22 or 23 UTC) and the next results build." % day(c["lag"])) if c.get("lag") else ""
     return watch(label="Biggest ownership misses, last graded night",
                  what="The five players whose real ownership was furthest from our projection on the last graded night, and why.",
-                 status=("Biggest on %s: %s.%s" % (day(m.group(1)), big, causes)) if m and rows else "No graded night yet.")
+                 status=(("Biggest on %s: %s.%s" % (day(m.group(1)), big, causes)) if m and rows else "No graded night yet.") + lag)
 
 
 # ---- FIELD SIMULATION

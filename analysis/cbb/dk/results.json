@@ -7340,8 +7340,8 @@
       "id": "own-misses",
       "kind": "scoreboard",
       "title": "Nightly top-5 ownership misses",
-      "read": "2026-12-07 (slate 157595): the five biggest misses, real − projected ownership.",
-      "sub": "Causes over 29 slates: chalk team 46, other 33, Vegas total 29, late out / replacement 24, value concentration 10, price point 3.",
+      "read": "2026-12-08 (slate 157597): the five biggest misses, real − projected ownership.",
+      "sub": "Causes over 30 slates: chalk team 48, other 34, Vegas total 29, late out / replacement 25, value concentration 11, price point 3.",
       "marks": [],
       "table": {
        "columns": [
@@ -7352,37 +7352,38 @@
        ],
        "rows": [
         [
-         "B.J. Edwards",
-         "OU",
-         "+23.9",
+         "Boden Kapke",
+         "NEB",
+         "+32.2",
+         "value concentration"
+        ],
+        [
+         "Christian Collins",
+         "USC",
+         "+28.5",
          "late out / replacement"
         ],
         [
-         "Trevin Jirak",
-         "IOWA",
-         "-21.1",
+         "Cade Tyson",
+         "MINN",
+         "+27.5",
          "chalk team"
         ],
         [
-         "Tate Sage",
-         "IOWA",
-         "+19.6",
+         "Damon Wilkinson",
+         "NEB",
+         "-24.5",
+         "chalk team"
+        ],
+        [
+         "John Blackwell",
+         "DUKE",
+         "+23.0",
          "other"
-        ],
-        [
-         "Xzayvier Brown",
-         "OU",
-         "-18.7",
-         "late out / replacement"
-        ],
-        [
-         "Derrion Reid",
-         "OU",
-         "+18.3",
-         "late out / replacement"
         ]
        ]
       },
+      "lag": null,
       "details": [
        [
         "Source",
@@ -7395,7 +7396,7 @@
       "do": "Nothing, keep watching.",
       "label": "Biggest ownership misses, last graded night",
       "what": "The five players whose real ownership was furthest from our projection on the last graded night, and why.",
-      "status": "Biggest on Dec 7: B.J. Edwards 23.9 points more owned than we projected, Trevin Jirak 21.1 points less owned than we projected. Most common causes over 29 nights: chalk team 46, other 33, Vegas total 29.",
+      "status": "Biggest on Dec 8: Boden Kapke 32.2 points more owned than we projected, Christian Collins 28.5 points more owned than we projected. Most common causes over 30 nights: chalk team 48, other 34, Vegas total 29.",
       "tone": ""
      }
     ],
