@@ -603,6 +603,7 @@ function refreshDkbr(selectCid) {
     sel.appendChild(o);
   });
   if (pick) { sel.value = String(state.slates.indexOf(pick)); setSlate(pick); }
+  if (pick && pick.dkbr) save("brr:live:slate", pick.label);     // a contest chosen by upload or sync is the page's slate, as a pick by hand is (2026-12-09)
   if (state.slate && state.slate.dkbr) state.proj = dkbrProj();
   sportButtons(); render();
 }
@@ -935,6 +936,7 @@ function fillSlates() {
   var choose = played.filter(mine).pop() || played.filter(function (s) { return /_main$/.test(s.label); }).pop() || played.pop();
   if (choose) pick = state.slates.indexOf(choose);
   state.slates.forEach(function (s, i) { if (s.label === keep) pick = i; });
+  if (state.slates[pick] && state.slates[pick].dkbr) { var nd = slateForSport("nbadk"); if (nd) pick = state.slates.indexOf(nd); }   // NBA-DK: its own rule (the newest)
   var askSport = new URLSearchParams(location.search).get("sport");   // ?sport=cbb|nba from the DK page's row
   if (askSport) { var asked = slateForSport(askSport); if (asked) pick = state.slates.indexOf(asked); }
   sel.value = String(pick);
