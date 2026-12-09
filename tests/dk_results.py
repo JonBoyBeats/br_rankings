@@ -176,7 +176,7 @@ check("selection: small play within the cap is not flagged (Big Five 3, Full Cou
 check("selection: the High Five from 2026-12-07 counts as a main, not a flagship", s0["nights"][0]["flagship_entries"] == 10 and s0["nights"][0]["fees_by_type"]["main"] == 5.0)
 check("selection: the small group graded apart (finish pct primary, fees, review at 30)",
       s0["small"]["contests"] == 2 and s0["small"]["fees"] == 21.0 and s0["small"]["finish_pct"] == 0.32 and s0["small"]["review_at"] == 30 and s0["small"]["since"] == "2026-12-07", s0["small"])
-check("the cap: 1 qualifier, 1 Full Court Press, 3 Big Five, 1 High Five, $73", R.SMALL_CAP == {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1}})
+check("the cap: 1 qualifier, 1 Full Court Press, 3 Big Five, 1 High Five, 2 small Quarter Jukebox, $73", R.SMALL_CAP == {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1, "quarter jukebox": 2}})
 ok_n = [dict(row("2026-12-08", "small", 20, 45, 3, "31"), contest="CBB $200 Big Five"), dict(row("2026-12-08", "small", 5, 26, 1, "32"), contest="CBB Full Court Press"),
         dict(row("2026-12-08", "small", 3, 35, 1, "33"), contest="CBB KotB Qualifier"), dict(row("2026-12-08", "main", 5, 118, 1, "34"), contest="CBB $500 High Five")]
 check("selection: exactly the cap ($73, every count at its limit) is not flagged", R.selection(ok_n, {}, cs)["nights"][0]["flags"] == ["no flagship (don't quit)"])
@@ -185,6 +185,10 @@ check("selection: past a count, a small contest outside the list and over $73 ea
       R.selection(over, {}, cs)["nights"][0]["flags"] == ["high five past the cap (2 entries of 1)", "small contest outside the cap list (1 entries)",
                                                          "small group and High Five over the cap ($79.00 of $73.00)", "no flagship (don't quit)"],
       R.selection(over, {}, cs)["nights"][0]["flags"])
+qj = [dict(row("2026-12-08", "small", 2, 95, 2, "41"), contest="CBB $20 Quarter Jukebox [Just $0.25!]"), dict(row("2026-12-08", "main", 200, 5000, 1, "42"), contest="CBB $200 Quarter Jukebox")]
+check("selection: a small (under-100) Quarter Jukebox counts against the cap list (2 entries is within it), a full-size one is a main",
+      R.cap_kind(qj[0]) == "quarter jukebox" and R.cap_kind(qj[1]) is None and "small contest outside the cap list" not in " ".join(R.selection(qj, {}, cs)["nights"][0]["flags"])
+      and R.selection([dict(qj[0], lineups=3)], {}, cs)["nights"][0]["flags"][0] == "quarter jukebox past the cap (3 entries of 2)", R.selection(qj, {}, cs)["nights"][0]["flags"])
 import dk_contest_type as CT  # noqa: E402
 check("classes: before 2026-12-07 the old types; from it the High Five main, the small group small",
       CT.contest_type("CBB High Five", 118, date="2026-12-06") == "flagship" and CT.contest_type("CBB High Five", 118, date="2026-12-07") == "main"

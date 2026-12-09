@@ -37,13 +37,14 @@ PAUSED_TYPES = {"qualifier": "2026-12-01", "small": "2026-12-01"}      # the ope
 # The small group (the owner via the hub, 2026-12-07): qualifiers / satellites, the Big Five, the Full Court Press and
 # anything under 100, back from PAUSED as a CAPPED data-gathering bet from SMALL_FROM (dk_contest_type.CLASSES_FROM; the
 # pause ends the day before). SMALL_CAP: the owner's nightly cap (the hub, 2026-12-07 17:47Z), the one setting: each night
-# at most 1 qualifier / satellite entry, 1 Full Court Press, 3 Big Five and 1 High Five entries, $73 of fees across the
+# at most 1 qualifier / satellite entry, 1 Full Court Press, 3 Big Five and 1 High Five entries (and, from 2026-12-09, 2 entries
+# in a small, under-100 Quarter Jukebox: Jon via the hub), $73 of fees across the
 # four (the High Five is graded with the mains but counted here). Any other small contest has no allowance, so it is over.
 # The selection check flags a night over the fees or past any count; small play itself is not flagged. Graded apart from
 # the mains and the Pull Up Jumper: finish percentile (primary), top-10% and dollars; reviewed at SMALL_REVIEW_AT small
 # contests (qualifiers, Full Court Press, Big Five; by contest), when a small-field gamma can be fitted too.
 SMALL_FROM = CT.CLASSES_FROM
-SMALL_CAP = {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1}}
+SMALL_CAP = {"fees": 73.0, "entries": {"qualifier": 1, "full court press": 1, "big five": 3, "high five": 1, "quarter jukebox": 2}}
 SMALL_REVIEW_AT = 30
 KLASSES = ["main", "flagship", "qualifier", "small"]
 
@@ -307,7 +308,7 @@ def cap_kind(r):
         return "high five"
     if klass(r) not in ("small", "qualifier"):
         return None
-    for k in ("full court press", "big five"):
+    for k in ("full court press", "big five", "quarter jukebox"):
         if k in nm:
             return k
     return "qualifier" if re.search(r"qualifier|satellite", nm) else "other"
@@ -404,7 +405,7 @@ def selection_lines(sel):
            "(operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field "
            "versions (its top-1%% share of the pool steepens with size; our mains top-1%% rate is about 2.3x the field's, DIRECTIONAL; "
            "operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from %s are checked; a flag is a qualifier "
-           "or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five entries, any other small contest, or over $73 across them), other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
+           "or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over %d, Pull Up Jumper entries over %d, or no flagship. Fees $ by type; shares are of "
            "the night's fees; flagship entries include Pull Up Jumper's (in brackets)." % (
                FLAGSHIP_TARGET, PUJ_TARGET, sel["rules_from"], FLAGSHIP_MAX, PUJ_MAX), "",
            "| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",

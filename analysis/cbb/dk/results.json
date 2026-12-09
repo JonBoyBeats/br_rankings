@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-09T16:08:43+00:00",
+  "generated": "2026-12-09T18:01:52+00:00",
   "through": "2026-12-08",
   "nights": 23,
   "note": "23 nights (32 slates), 2026-11-16 to 2026-12-08. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -719,7 +719,7 @@
     "top10": 0.1279,
     "cash": 0.2674,
     "exp_cash": 0.2326,
-    "check": "small contest outside the cap list (2 entries)"
+    "check": "ok"
    }
   ],
   "by_entries": [
@@ -1178,9 +1178,7 @@
      "share_20": 0.108,
      "share_low_fee": 0.12,
      "checked": true,
-     "flags": [
-      "small contest outside the cap list (2 entries)"
-     ]
+     "flags": []
     }
    ],
    "flagship": {
@@ -1379,7 +1377,8 @@
       "qualifier": 1,
       "full court press": 1,
       "big five": 3,
-      "high five": 1
+      "high five": 1,
+      "quarter jukebox": 2
      }
     },
     "review_at": 30,
@@ -1830,7 +1829,7 @@
     "nights": 8,
     "of": 30,
     "read": "small contests since 2026-12-07",
-    "stop_rule": "REVIEW at 30 small contests on finish pct (primary), top-10% and dollars; a small-field gamma fitted then; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over)",
+    "stop_rule": "REVIEW at 30 small contests on finish pct (primary), top-10% and dollars; a small-field gamma fitted then; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over)",
     "review_date": null,
     "source": "scorecard.md",
     "label": "Small contests: a capped bet to gather data",
@@ -2566,7 +2565,7 @@
   },
   {
    "title": "Contest selection vs the rules (operator, 2026-12-02)",
-   "note": "- Flagships: 24 nights; REVIEW at 30 flagship nights (now 24). Realized ROI -78% on $1510 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (110 entries) vs mains 0.43 (1424). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 8 contests of 30 for the review (when a small-field gamma can be fitted too), 2 nights, $129.50 fees, $0.00 won (net -129.50); finish pct 0.49 (primary; 13 graded entries, field 0.50); top-10% 0% vs the field's 11%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 4 contests logged (4 with standings loaded, 2 swap steps accepted), 4 graded: entered minus no swap, finish pct -0.024, $+0.00. The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+   "note": "- Flagships: 24 nights; REVIEW at 30 flagship nights (now 24). Realized ROI -78% on $1510 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (110 entries) vs mains 0.43 (1424). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 8 contests of 30 for the review (when a small-field gamma can be fitted too), 2 nights, $129.50 fees, $0.00 won (net -129.50); finish pct 0.49 (primary; 13 graded entries, field 0.50); top-10% 0% vs the field's 11%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 4 contests logged (4 with standings loaded, 2 swap steps accepted), 4 graded: entered minus no swap, finish pct -0.024, $+0.00. The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
    "columns": [
     "Night",
     "Main $",
@@ -2878,7 +2877,7 @@
      "9%",
      "11%",
      "12%",
-     "small contest outside the cap list (2 entries)"
+     "ok"
     ]
    ]
   }
@@ -3980,11 +3979,11 @@
      "## Contest selection vs the rules (operator, 2026-12-02)",
      "",
      "- Flagships: 24 nights; REVIEW at 30 flagship nights (now 24). Realized ROI -78% on $1510 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (110 entries) vs mains 0.43 (1424).",
-     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 8 contests of 30 for the review (when a small-field gamma can be fitted too), 2 nights, $129.50 fees, $0.00 won (net -129.50); finish pct 0.49 (primary; 13 graded entries, field 0.50); top-10% 0% vs the field's 11%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
+     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 8 contests of 30 for the review (when a small-field gamma can be fitted too), 2 nights, $129.50 fees, $0.00 won (net -129.50); finish pct 0.49 (primary; 13 graded entries, field 0.50); top-10% 0% vs the field's 11%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
      "",
      "- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 4 contests logged (4 with standings loaded, 2 swap steps accepted), 4 graded: entered minus no swap, finish pct -0.024, $+0.00.",
      "",
-     "The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+     "The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
      "",
      "| Night | Main $ | Flagship $ | Qualifier $ | Small field $ | Flagship entries | Mains | 1,000+ | 20+ entries | $0.26-$1 | Check |",
      "|---|---|---|---|---|---|---|---|---|---|---|",
@@ -4010,7 +4009,7 @@
      "| 2026-12-05 | 52.40 | 30.00 | 0.00 | 0.00 | 2 (2) | 64% | 0% | 61% | 48% | ok |",
      "| 2026-12-06 | 25.20 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 0% | 79% | 79% | no flagship (don't quit) |",
      "| 2026-12-07 | 33.40 | 135.00 | 20.00 | 51.00 | 9 (9) | 14% | 8% | 10% | 10% | small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00) |",
-     "| 2026-12-08 | 42.00 | 150.00 | 20.00 | 38.50 | 10 (10) | 17% | 9% | 11% | 12% | small contest outside the cap list (2 entries) |"
+     "| 2026-12-08 | 42.00 | 150.00 | 20.00 | 38.50 | 10 (10) | 17% | 9% | 11% | 12% | ok |"
     ],
     "headline": "- Flagships: 24 nights; REVIEW at 30 flagship nights (now 24). Realized ROI -78% on $1510 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.54 (110 entries) vs mains 0.43 (1424).",
     "research_detail": false
@@ -4237,10 +4236,10 @@
       "tag": null,
       "trend": "▲ on 3 of 14 nights, 2 of the last 5.",
       "era": "Era 3",
+      "do": "Nothing, keep watching.",
       "label": "Minutes accuracy, ours against the sources",
       "what": "How far our minutes projections miss for players we project 8 or more minutes, against Gajewski and RotoWire.",
       "status": "Our minutes are off by 5.6 minutes a player since Dec 3 (was 5.1, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
-      "do": "Nothing, keep watching.",
       "tone": ""
      },
      {
@@ -4435,10 +4434,10 @@
       "tag": null,
       "trend": "▲ on 3 of 14 nights, 2 of the last 5.",
       "era": "Era 3",
+      "do": "Nothing, keep watching.",
       "label": "Scoring-rate accuracy, ours against the sources",
       "what": "How far our DraftKings points-per-minute projections miss for players who played 10 or more minutes, against Gajewski and RotoWire.",
       "status": "Our scoring rate is off by 0.236 points a minute since Dec 3 (was 0.246, Nov 28 to Dec 2): better, but within normal night-to-night swings. Lower is better. We beat the better outside source on 3 of 14 nights.",
-      "do": "Nothing, keep watching.",
       "tone": ""
      },
      {
@@ -4619,6 +4618,8 @@
        ],
        "note": "(f)'s current weights: 1 / MAE over the graded source slates so far, normalised."
       },
+      "reread_at": 10,
+      "forward_from": "2026-12-08",
       "mark_rule": "▲ the component blend's T1–T3 DK points MAE below the median blend's that night (by 0.02+), ▼ above it.",
       "details": [
        [
@@ -4641,8 +4642,6 @@
       "tag": null,
       "trend": "▲ on 8 of 14 nights, 4 of the last 5.",
       "era": "Era 3",
-      "reread_at": 10,
-      "forward_from": "2026-12-08",
       "label": "Blend method: the middle value against weighted parts",
       "what": "Whether building the blend from each source's minutes and scoring rate, weighted by its past accuracy, would beat the live blend. Shadow only; nothing live changes.",
       "status": "Since Dec 8 the weighted version misses by 0.11 DraftKings points a player less than the live blend, better on 1 of 1 night; too few nights to tell. In a replay of Nov 27 to Dec 7 it was better on 9 of 13 nights, by about 0.03 points a player.",
@@ -5245,10 +5244,10 @@
       "tag": null,
       "trend": "▲ on 0 of 32 nights, 0 of the last 5.",
       "era": "Era 3",
+      "do": "Nothing, keep watching.",
       "label": "Starters and outs at lock",
       "what": "How often players we project to start (27 or more minutes) end up playing under 8 minutes, and how often players we list as Out play.",
       "status": "Projected starters who played under 8 minutes: 1.8% since Dec 3 (was 1.3%, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Lower is better. 2 of 42 players we listed Out played anyway.",
-      "do": "Nothing, keep watching.",
       "tone": ""
      },
      {
@@ -10107,15 +10106,15 @@
        {
         "date": "2026-12-08",
         "slate": "2026-12-08",
-        "v": 1,
-        "m": "-",
+        "v": 0,
+        "m": "+",
         "g": null,
-        "note": "small contest outside the cap list (2 entries)",
+        "note": "ok",
         "era": "Era 3",
-        "mark": "▼"
+        "mark": "▲"
        }
       ],
-      "read": "3 of 7 checked nights with no flag",
+      "read": "4 of 7 checked nights with no flag",
       "era_line": null,
       "mark_rule": "▲ a night with no flag, ▼ a night with any (a qualifier or small-field contest entered in the 12-02 to 12-06 pause, the nightly cap broken from 12-07, flagships or Pull Up Jumper sized up, or no flagship).",
       "details": [
@@ -10125,7 +10124,7 @@
        ],
        [
         "Small group",
-        "a capped data-gathering bet from 2026-12-07 (the owner via the hub): 8 contests of 30 for the review; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five; $73 of fees across them"
+        "a capped data-gathering bet from 2026-12-07 (the owner via the hub): 8 contests of 30 for the review; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them"
        ],
        [
         "Nightly table",
@@ -10137,12 +10136,12 @@
        ]
       ],
       "tag": null,
-      "trend": "▲ on 3 of 7 nights, 2 of the last 5.",
+      "trend": "▲ on 4 of 7 nights, 3 of the last 5.",
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Contest mix against the rules",
       "what": "Whether each night's contests and entries kept to the contest-selection rules and caps.",
-      "status": "3 of 7 checked nights kept to the rules. The last checked night, Dec 8, was flagged: small contest outside the cap list (2 entries).",
+      "status": "4 of 7 checked nights kept to the rules. The last checked night, Dec 8, kept to the rules.",
       "tone": ""
      }
     ],

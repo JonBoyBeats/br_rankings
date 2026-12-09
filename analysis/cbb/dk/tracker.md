@@ -203,7 +203,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 ### Scoreboards
 
 - **Contest mix vs the rules**
-  - ▲ on 3 of 7 nights, 2 of the last 5.
-  - Nights: ▲▼▲▲▼▼▼
-  - 3 of 7 checked nights with no flag
+  - ▲ on 4 of 7 nights, 3 of the last 5.
+  - Nights: ▲▼▲▲▼▼▲
+  - 4 of 7 checked nights with no flag
 
