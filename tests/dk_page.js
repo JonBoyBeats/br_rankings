@@ -1372,20 +1372,119 @@ function audit(name, L, o) {
     const rank = v => v.map((x, k) => k).sort((a, b) => v[b] - v[a] || a - b);
     const rp = per ? rank(per) : [], rb = rank(B.values), differ = JSON.stringify(rp.slice(0, 20)) !== JSON.stringify(rb.slice(0, 20));
     const seed0 = state.nightsSeed; state.nightsSeed = 7;
+    const def = $("flagFill").value; $("flagFill").value = "best";       // the 12-07 fill (previous since 2026-12-09's PUJ split)
     const a = {}; await pickPortfolios(a);
     const save = B.per_contest[P]; B.per_contest[P] = B.values.slice(); const b = {}; await pickPortfolios(b);
     // a payout table that ranks the other way from the blended values: the PUJ's picks must differ from the blended ranking's
     B.per_contest[P] = B.values.map(x => -x); const d = {}; await pickPortfolios(d); B.per_contest[P] = save;
-    $("flagFill").value = "random"; const c = {}; await pickPortfolios(c); $("flagFill").value = "best";
+    $("flagFill").value = "random"; const c = {}; await pickPortfolios(c); $("flagFill").value = def;
     state.nightsSeed = seed0;
     const first = (a[P] || [])[0], k0 = CUT.keep.indexOf(first);
-    return { def: $("flagFill").value, has: !!per && per.length === CUT.keep.length, differ, nA: (a[P] || []).length,
+    return { def, has: !!per && per.length === CUT.keep.length, differ, nA: (a[P] || []).length,
              top: per ? per[k0] === Math.max.apply(null, per) : false, vsBlended: JSON.stringify(d[P]) !== JSON.stringify(b[P]), natSame: JSON.stringify(a[P]) === JSON.stringify(b[P]), vsRandom: JSON.stringify(a[P]) !== JSON.stringify(c[P]),
              mainsSame: Object.keys(a).filter(cid => profileOf(slate.contests.find(x => String(x.id) === cid)) === "main").every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])),
              doc: buildDoc().pick.flagFill, tierA: (renderCut(), ($("tierAn") || {}).textContent || "") };
   });
-  check("flagship best first by its own payout: Flagship fill defaults to Best first; the board keeps each contest's own simulated payout; the PUJ's first pick is its own best, and its picks differ from the blended ranking's (the payout tables differ) and from top-half random; the build records pick.flagFill best",
-        fbo.def === "best" && fbo.has && fbo.differ && fbo.nA >= 1 && fbo.top && fbo.vsBlended && fbo.vsRandom && fbo.doc === "best", JSON.stringify(fbo));
+  check("flagship best first by its own payout (previous since 2026-12-09): Flagship fill defaults to the PUJ split; the board keeps each contest's own simulated payout; the PUJ's first pick is its own best, and its picks differ from the blended ranking's (the payout tables differ) and from top-half random; the build records pick.flagFill best",
+        fbo.def === "andone" && fbo.has && fbo.differ && fbo.nA >= 1 && fbo.top && fbo.vsBlended && fbo.vsRandom && fbo.doc === "best", JSON.stringify(fbo));
+  /* The PUJ split (2026-12-09, the owner's override of the fill freeze): each Pull Up Jumper of n entries takes round(0.6 x n) lineups
+     drawn at random (seeded: the nights seed and its contest id) from tonight's largest And-One portfolio and the first n - that of its
+     own best-first fill, under every cap; Best first, own payout (previous) restores the 12-07 fill; NBA has no split. */
+  const pj = await pg.evaluate(async () => {
+    const P = "197791872", AO = "197791874", HF = "197791877", inp = cid => document.querySelector('#entriesBox input[data-cid="' + cid + '"]');
+    const keep = { [P]: inp(P).value, [AO]: inp(AO).value }, seed0 = state.nightsSeed, mc0 = $("maxCore").value, mn0 = $("maxNight").value, mu0 = $("maxUse").value, mx0 = $("maxExpo").value, mq0 = $("minUnique").value, def = $("flagFill").value;
+    const pf0 = PF, src0 = PUJ_SRC, out = { def, maxUse0: mu0 };
+    $("maxUse").value = 10;       // the default (this run set it lower above): an And-One lineup can go in the PUJ too
+    const run = async (seed, nP, nA) => { state.nightsSeed = seed; inp(P).value = nP; inp(AO).value = nA; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[P] || null)) }; };
+    try {
+      // 6 + 4 with the caps loosened (Max core and the night cap off, Max exposure 100%, Min unique 1: the fixture's night is small and
+      // its kept pool close-knit, so on the real caps the draw can come up short), then the caps checked on the page's settings
+      const loose = () => { $("maxCore").value = ""; $("maxNight").value = ""; $("maxExpo").value = 100; $("minUnique").value = 1; };
+      const strict = () => { $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; };
+      loose();
+      const r1 = await run(7, 10, 20), r1b = await run(7, 10, 20), r2 = await run(8, 10, 20);
+      const vals = {}; CUT.keep.forEach((bi, k) => { vals[bi] = CUT.board.values[k] || 0; });
+      const top6 = r1.a[AO].slice().sort((x, y) => vals[y] - vals[x] || x - y).slice(0, 6);
+      const tagsOk = r1.a[P].every(bi => r1.rec.src[bi] === "andone" ? r1.a[AO].includes(bi) : r1.rec.src[bi] === "flagship" && r1.rec.flagship_fill.includes(bi));
+      out.split = [r1.rec.got_andone, r1.rec.got_flagship, r1.a[P].length, r1.rec.n_andone, r1.rec.n_flagship];
+      out.subset = r1.rec.drawn.length === 6 && r1.rec.drawn.every(bi => r1.a[AO].includes(bi)) && tagsOk;
+      out.first4 = JSON.stringify(r1.a[P].slice(0, 4)) === JSON.stringify(r1.rec.flagship_fill.slice(0, 4));
+      out.notTop6 = JSON.stringify(r1.rec.drawn.slice().sort((x, y) => x - y)) !== JSON.stringify(top6.slice().sort((x, y) => x - y));
+      out.repro = JSON.stringify(r1.a) === JSON.stringify(r1b.a) && JSON.stringify(r1.rec) === JSON.stringify(r1b.rec) && r1.rec.seed === r1b.rec.seed;
+      out.otherSeed = r2.rec.seed !== r1.rec.seed && JSON.stringify(r2.rec.drawn) !== JSON.stringify(r1.rec.drawn);
+      out.msg = /Pull Up Jumper \[\$2K to 1st\] split: 6 from And-One \(random\) \+ 4 flagship/.test(r1.m);
+      // PREVIOUS: Best first, own payout gives the 12-07 fill: the PUJ is its flagship fill, every other contest identical
+      $("flagFill").value = "best"; const rp = await run(7, 10, 20); $("flagFill").value = def;
+      out.prev = JSON.stringify(rp.a[P]) === JSON.stringify(r1.rec.flagship_fill) && rp.rec === null &&
+                 Object.keys(r1.a).filter(cid => cid !== P).every(cid => JSON.stringify(rp.a[cid]) === JSON.stringify(r1.a[cid]));
+      // the caps, on the default settings (Max core 15%): Max contests per lineup, the night cap, the PUJ's Max exposure, Min unique, Max core
+      strict();
+      const rc = await run(7, 10, 20), L = rc.a[P]; out.capsNote = rc.rec.note; const n = 10, cnt = {}, night = {}, uses = {}, cx = ctx(), caps = capsAll(), lk = fillLock();
+      L.forEach(bi => BANK.lineups[bi].ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
+      Object.keys(rc.a).forEach(cid => rc.a[cid].forEach(bi => { uses[bi] = (uses[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { night[id] = (night[id] || 0) + 1; }); }));
+      const nl = nightLimit(), po = pickRules(n), cores = DKSim.cores(cx, L.map(bi => BANK.lineups[bi])), coreN = {};
+      cores.forEach(k => { coreN[k] = (coreN[k] || 0) + 1; });
+      let uniq = true; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const sh = BANK.lineups[L[i]].ids.filter(id => BANK.lineups[L[j]].ids.includes(id)).length; if (sh > 8 - po.minUnique) uniq = false; }
+      const drawnCaps = Object.keys(cnt).filter(id => !lk[id]).every(id => cnt[id] <= DKSim.expoLimit(Math.min(po.maxExpo, caps[id] != null && caps[id] !== "" ? +caps[id] / 100 : 1), n));
+      out.caps = { expo: drawnCaps, uniq, distinct: new Set(L).size === L.length, use: Object.values(uses).every(u => u <= maxUses()),
+                   night: nl === Infinity || Object.keys(night).filter(id => !lk[id]).every(id => night[id] <= nl),
+                   core: Object.values(coreN).every(x => x <= DKSim.coreLimit(po, n)) || /relax steps used/.test(rc.rec.note),
+                   sum: rc.rec.got_andone + rc.rec.got_flagship === L.length, short: rc.rec.got_andone < 6 ? rc.rec.note : "" };
+      // scaling: round(0.6 x n)
+      out.scale = [];
+      for (const nP of [5, 3, 1]) { const r = await run(7, nP, 20); out.scale.push([nP, r.rec.n_andone, r.rec.n_flagship]); }
+      // no And-One tonight: the flagship fill entirely, with a red note
+      const rf = await run(7, 10, 0);
+      out.fallback = rf.rec.fallback === true && JSON.stringify(rf.a[P]) === JSON.stringify(rf.rec.flagship_fill) && /No And-One portfolio tonight/.test(rf.rec.note) && /no And-One tonight/.test(rf.m);
+      // the build and the page (into PF): tags saved aligned with the portfolio, the split shown before Export, each lineup marked
+      state.nightsSeed = 7; inp(P).value = 10; inp(AO).value = 20; loose();
+      PF = {}; await pickPortfolios(null); renderEntries();
+      const d = buildDoc().pick;
+      out.doc = { fill: d.pujFill, flag: d.flagFill, tags: d.puj_src && d.puj_src[P] && d.puj_src[P].tags, seed: d.puj_src && d.puj_src[P] && d.puj_src[P].seed === LAST_PUJ[P].seed,
+                  drawn: d.puj_src && JSON.stringify(d.puj_src[P].drawn) === JSON.stringify(LAST_PUJ[P].drawn), port: JSON.stringify(d.puj_src && d.puj_src[P].tags.map((t, k) => t === "andone" ? LAST_PUJ[P].drawn.includes(PF[P][k]) : true)) };
+      out.page = ($("entriesBox").querySelector('.pujSplit[data-puj="' + P + '"]') || {}).textContent || "";
+      strict();
+      view.ftOpen = P; renderFillTable();
+      out.ft = { row: ($("fillTable").querySelector('.pujSplit[data-puj="' + P + '"]') || {}).textContent || "", ao: $("fillTable").querySelectorAll('.ftl[data-src="andone"]').length, fl: $("fillTable").querySelectorAll('.ftl[data-src="flagship"]').length };
+      view.ftOpen = null;
+      // a hand edit keeps the rest tagged; the edited seat reads "hand"
+      const t0 = pujTags(P, PF[P].slice(0, 9).concat([-1]));
+      out.hand = t0[9] === "hand" && t0.slice(0, 9).every(t => t === "andone" || t === "flagship");
+      // a reload of the build brings the tags back
+      const doc = buildDoc(); PUJ_SRC = {}; const back = Object.assign({}, doc.pick.puj_src[P]);
+      PF = doc.portfolios; PUJ_SRC = {}; Object.keys(doc.pick.puj_src).forEach(cid => { const r = Object.assign({}, doc.pick.puj_src[cid]), src = {}; PF[cid].forEach((bi, k) => { if (r.tags[k] !== "hand") src[bi] = r.tags[k]; }); r.src = src; PUJ_SRC[cid] = r; });
+      out.reload = JSON.stringify(pujTags(P, PF[P])) === JSON.stringify(back.tags);
+      // NBA: no split, nothing in the build
+      CBB_ONLY = false; const nb = {}; await pickPortfolios(nb); out.nba = { split: Object.keys(LAST_PUJ).length, doc: pujPick().pujFill === undefined }; CBB_ONLY = true;
+    } finally {
+      $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; $("maxUse").value = mu0; $("flagFill").value = def; state.nightsSeed = seed0; inp(P).value = keep[P]; inp(AO).value = keep[AO];
+      PF = pf0; PUJ_SRC = src0; pfSave(); pujSave(); renderEntries();
+    }
+    return out;
+  });
+  check("PUJ split: Flagship fill defaults to the split; a 10-entry PUJ takes 6 from the And-One portfolio and 4 from its flagship fill (its first 4), said in the fill line",
+        pj.def === "andone" && JSON.stringify(pj.split) === "[6,4,10,6,4]" && pj.first4 && pj.msg, JSON.stringify(pj));
+  check("PUJ split: the drawn lineups are a subset of the And-One portfolio, each entry tagged by its source", pj.subset, JSON.stringify(pj));
+  check("PUJ split: a seeded random draw, not the And-One's top 6 by board value; the same seed repeats it exactly, another seed draws differently", pj.notTop6 && pj.repro && pj.otherSeed, JSON.stringify(pj));
+  check("PUJ split: caps respected (Max contests per lineup, the night cap, the PUJ's Max exposure and Max%, Min unique, Max core; distinct entries)",
+        Object.entries(pj.caps).every(([k, v]) => k === "short" || v === true), JSON.stringify(pj.caps));
+  check("PUJ split: below 10 entries it scales as round(0.6 x n) And-One, the rest flagship (5: 3 + 2, 3: 2 + 1, 1: 1 + 0)", JSON.stringify(pj.scale) === "[[5,3,2],[3,2,1],[1,1,0]]", JSON.stringify(pj.scale));
+  check("PUJ split: no And-One portfolio tonight: the flagship fill entirely and a red note", pj.fallback, JSON.stringify(pj));
+  check("PUJ split: Best first, own payout (previous) restores the 12-07 fill (the PUJ its flagship fill, every other contest identical)", pj.prev, JSON.stringify(pj));
+  check("PUJ split: the build records pick.pujFill andone and puj_src (tags aligned with the portfolio, the seed, the drawn lineups), pick.flagFill still best; a hand edit reads hand; a reload keeps the tags",
+        pj.doc.fill === "andone" && pj.doc.flag === "best" && Array.isArray(pj.doc.tags) && pj.doc.tags.length === 10 && pj.doc.tags.filter(t => t === "andone").length === 6 && pj.doc.seed && pj.doc.drawn && !/false/.test(pj.doc.port) && pj.hand && pj.reload, JSON.stringify(pj.doc));
+  check("PUJ split: the page shows it before Export (the contest row and the fill table: 6 from And-One (random) + 4 flagship), each lineup marked by its source",
+        /^6 from And-One \(random\) \+ 4 flagship · from \$1\.25K And-One$/.test(pj.page) && pj.ft.row === pj.page && pj.ft.ao === 6 && pj.ft.fl === 4, JSON.stringify([pj.page, pj.ft]));
+  check("PUJ split: NBA unaffected (no split, nothing in the build)", pj.nba.split === 0 && pj.nba.doc, JSON.stringify(pj.nba));
+  // Early pairing: an Early PUJ takes the Early And-One when both kinds are entered; otherwise the largest And-One
+  const ep = await pg.evaluate(() => {
+    const c = (id, name, size) => ({ id, name: "CBB " + name, size, payouts: [[1, 1, 1]] });
+    const ao = c(1, "$1.25K And-One", 1486), aoS = c(2, "$100 And-One", 400), eao = c(3, "$500 Early And-One", 600), p = c(9, "$6K Pull Up Jumper", 470), ep = c(8, "$3K Early Pull Up Jumper", 300);
+    const id = x => x ? x.id : null;
+    return [id(pujAndOne(ep, [ao, eao, aoS])), id(pujAndOne(p, [ao, eao, aoS])), id(pujAndOne(ep, [ao, aoS])), id(pujAndOne(p, [eao])), id(pujAndOne(p, [aoS, ao])), id(pujAndOne(p, []))];
+  });
+  check("PUJ split: Early pairs with Early (the Early And-One for an Early PUJ, the largest other one for the rest when both kinds are entered; else the largest there is)",
+        JSON.stringify(ep) === "[3,1,1,3,1,null]", JSON.stringify(ep));
   check("tier A shown each night (display only): lineups within the sim's own noise of the best, and from how many ideas",
         /^Tier A tonight \(within the sim's own noise of the best, display only\): \d+ lineups? from \d+ ideas?$/.test(fbo.tierA), fbo.tierA);
   // the small group filled on its own (2026-12-07, an isolation fix): the Pull Up Jumper's picks (and every other non-small
@@ -1628,7 +1727,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\)$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw$/.test(await pg.textContent("#fillSetSum")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -1749,7 +1848,7 @@ function audit(name, L, o) {
     return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
   });
   check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout; the PUJ with an And-One draw\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
         pr1.joint === "" &&
         pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the
@@ -2525,7 +2624,7 @@ function audit(name, L, o) {
     heads: [...document.querySelectorAll("#fillPlayersSlot #players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "stepBank" &&
-        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\)$/.test(fb.sum) &&
+        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw$/.test(fb.sum) &&
         ["Here", "Tonight", "\u0394 cut", "Cut"].every(h => fb.heads.includes(h)) && !fb.heads.includes("Bank") && !fb.heads.includes("Room"), JSON.stringify(fb));
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {

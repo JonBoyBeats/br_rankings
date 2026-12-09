@@ -6,6 +6,9 @@
 // GUARD_MAIN_FILL=random fills the mains Top-half random (previous): byte-identical to the page before best first (2026-12-04)
 // GUARD_FLAG_FILL=random fills the flagship profile Top-half random (previous): byte-identical to the page before its best first (2026-12-07)
 // GUARD_MAX_USE=3 fills with Max contests per lineup 3 (previous): byte-identical to the page before the default 10 (2026-12-07)
+// GUARD_FLAG_FILL=best fills the flagship profile Best first, own payout (previous, no PUJ And-One split): byte-identical to the page before 2026-12-09
+// GUARD_NIGHT=full enters a whole night (the PUJ 10, the And-One 20, the High Five 1, the Quarter Jukebox 5) instead of the PUJ alone: run it on
+//   main and on a change, and the diff names what moved (2026-12-09: only the PUJ's portfolio and its fill line)
 // GUARD_TEAM_ZS=off runs the sim without the teammate zero-sum (previous, teamZS null): byte-identical to the page before F8 (2026-12-04)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -28,11 +31,16 @@ async function routes(pg) {
   await routes(pg);
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
-  const c0 = await pg.evaluate(() => {
+  const c0 = await pg.evaluate(full => {
+    const set = (id, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + id + '"]'); i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); };
     const c = slate.contests.find(c => c.payouts && document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'));
-    const i = document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'); i.value = 5; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true }));
+    if (full) {       // GUARD_NIGHT=full: a whole night (made-up entry counts on the fixture's contests)
+      for (const [nm, v] of [[/Pull Up Jumper/, 10], [/And-One/, 20], [/High Five/, 1], [/Quarter Jukebox/, 5]]) { const x = slate.contests.find(c => nm.test(c.name) && document.querySelector('#entriesBox input[data-cid="' + c.id + '"]')); if (x) set(x.id, v); }
+      return String(c.id);
+    }
+    set(c.id, 5);
     return String(c.id);
-  });
+  }, process.env.GUARD_NIGHT === "full");
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(() => { $("apBox").open = true; });
   await pg.evaluate(off => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; if (off) TEAM_ZS = null; }, process.env.GUARD_TEAM_ZS === "off");
   await pg.click("#apRun");
