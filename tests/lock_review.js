@@ -146,6 +146,21 @@ const state = pg => pg.evaluate(() => ({
   ({ ctx, pg, errors } = await open(b, fakeRepo(), { queue: { since: "2026-12-10", pending: [], slates: [] } }));
   s = await state(pg);
   check("an empty queue says so plainly", s.count === "0 open" && /Nothing to review yet: the queue starts with the 12-10 slate/.test(s.text), s.text);
+  await ctx.close();
+  {   // the queue file not published yet (404): the same plain empty state, no error
+    const c2 = await b.newContext(), p2 = await c2.newPage(), e2 = [];
+    p2.on("pageerror", e => e2.push(e.message));
+    await p2.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+    await p2.route(/sitenav\.js/, r => r.fulfill({ body: "", contentType: "text/javascript" }));
+    await p2.route(/^http:\/\/results\.test\//, r => { const f = path.join(ROOT, new URL(r.request().url()).pathname); fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
+    await p2.route(/dk_cbb_lock_queue\.json/, r => r.fulfill({ status: 404, body: "" }));
+    await p2.route(/api\.github\.com/, r => r.fulfill({ status: 404, body: "{}" }));
+    await p2.goto("http://results.test/cbb_results.html");
+    await p2.waitForFunction(() => /Status: \d+ open/.test((document.getElementById("brr-lockrev") || {}).textContent || ""));
+    const t = await p2.evaluate(() => document.getElementById("lockReview").innerText);
+    check("queue not published yet (404): nothing to review, no error", /Nothing to review yet/.test(t) && !/Couldn/.test(t) && !e2.length, t);
+    await c2.close();
+  }
   await b.close();
   console.log("\n" + ok + " passed, " + bad + " failed");
   process.exit(bad ? 1 : 0);

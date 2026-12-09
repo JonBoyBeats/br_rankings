@@ -152,7 +152,9 @@
     S.root = root; root.classList.add("brr"); paint();
     var src = url || MIRROR + "dk_cbb_lock_queue.json";
     var q = fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (r) {                // 404: the nightly hasn't published the queue yet (before its first heavy run)
+        if (r.status === 404) return { since: "2026-12-10", pending: [], slates: [] };
+        if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .catch(function (e) { S.err = "Couldn’t load the queue (" + e.message + ")."; return null; });
     var rv = readFile();
     S.doc = await q;
