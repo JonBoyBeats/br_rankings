@@ -389,6 +389,17 @@ _ml = C.finish(C.own_miss_log({"date": "2026-12-07", "slate": "1", "misses": [{"
 check("misses card: a lag behind the graded ownership is named, with when it updates",
       _ml["lag"] == "2026-12-08" and "Dec 8 is graded; its misses arrive with the next mirror grade run" in C.plain(_ml)["status"]
       and C.own_miss_log({"date": "2026-12-08", "slate": "1", "misses": []}, "2026-12-08")["lag"] is None)
+# the field construction card (2026-12-09): the simulated field alone, the bank and the kept lineups apart
+_fc_ = next(c for _, c in _cards if c["id"] == "field-construction")
+check("construction: sim field only in the marks; bank and kept lineups in Details, not pooled",
+      set(_fc_.get("sides") or {}) >= {"sim", "bank", "cut"} and any(d[0].startswith("Bank") for d in _fc_["details"])
+      and "Our bank and kept lineups are in the details" in _fc_["status"], _fc_.get("sides"))
+_bd = next(c for _, c in _cards if c["id"] == "bank-draw")
+check("bank draw: each mark names the draw that built that night's bank; per-draw means in Details",
+      all(m.get("draw") in ("Draw the 1", "Autopilot v1", "Autopilot v2") for m in _bd["marks"])
+      and [m["draw"] for m in _bd["marks"] if m["date"] <= "2026-12-01"] == ["Draw the 1"] * sum(1 for m in _bd["marks"] if m["date"] <= "2026-12-01")
+      and "Autopilot v2" in dict(_bd["details"])["By draw"], [m.get("draw") for m in _bd["marks"]])
+check("field section's to-build note in plain words", _doc["cards"]["sections"][2]["to_build"][0].startswith("Still to build (not a test): simulate one shared field"))
 check("plain: rule-5 tags in words", (C.tag_words("PROVEN"), C.tag_words("DIRECTIONAL"), C.tag_words("NOISE"), C.tag_words(None)) ==
       ("proven", "likely real but not proven", "no clear difference yet", "too few nights to tell"))
 _s = C.finish({"id": "own-top3", "kind": "scoreboard", "marks": [{"date": d, "m": m, "g": None, "v": v} for d, m, v in

@@ -96,7 +96,7 @@
     marks.forEach(function (m) {
       if (era && m.era !== era) s.appendChild(h("span", { class: "sep", title: m.era + " from " + m.date }));
       era = m.era;
-      s.appendChild(h("span", { class: "m " + (m.m === "+" ? "up" : m.m === "-" ? "dn" : "eq"), title: m.date + (m.era ? " · " + m.era : ""), text: m.mark || "·" }));
+      s.appendChild(h("span", { class: "m " + (m.m === "+" ? "up" : m.m === "-" ? "dn" : "eq"), title: m.date + (m.era ? " · " + m.era : "") + (m.draw ? " · " + m.draw : ""), text: m.mark || "·" }));
     });
     return s;
   }

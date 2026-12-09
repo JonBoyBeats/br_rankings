@@ -918,6 +918,9 @@ def score_bars(evals, today=None):
     return out
 
 
+CONSTRUCTION_SIDES = {"sim": "Sim field", "bank": "Bank", "cut": "Kept (after the cut)"}
+
+
 def construction(today=None):
     rs = E.read(os.path.join(E.DK, "field_eval.csv"))
     by = defaultdict(lambda: defaultdict(list))
@@ -926,12 +929,17 @@ def construction(today=None):
             continue
         by["%s_%s" % (r["date"], r["draft_group"])][r["side"]].append(r)
     cols = (("dup_other", "duplicates %", 100.0), ("own_sum", "own-sum", 1.0), ("sal_mean", "salary", 1.0), ("top_own", "top owned %", 1.0))
-    marks, table = [], []
+    marks, table, other = [], [], defaultdict(list)
     acc = defaultdict(lambda: defaultdict(list))
     for k in sorted(by):
         sides = by[k]
         real = sides.get("real") or []
-        sim = [r for s, v in sides.items() if s != "real" for r in v]
+        sim = sides.get("sim") or []         # the simulated field only (2026-12-09): the bank, cut, entered and users sides apart
+        for side in CONSTRUCTION_SIDES:
+            a = [num(r.get("own_sum")) for r in real if num(r.get("own_sum")) is not None]
+            b = [num(r.get("own_sum")) for r in sides.get(side) or [] if num(r.get("own_sum")) is not None]
+            if a and b:
+                other[side].append((slate_date(k), St.mean(b) - St.mean(a)))
         if not real or not sim:
             continue
         for c, _, sc in cols:
@@ -952,11 +960,23 @@ def construction(today=None):
             if p:
                 table.append([e, lab, "%.1f" % St.mean(x[0] for x in p), "%.1f" % St.mean(x[1] for x in p), str(len(p))])
     h, c = era_lines(marks, "%+.1f", "sim − real own-sum", today)
+    cur = current_era(today)
+    sides = {}
+    for side, xs in other.items():
+        vs = [v for d, v in xs if era_of(d) == cur]
+        if vs:
+            sides[side] = {"mean": St.mean(vs), "n": len(vs), "near": sum(1 for v in vs if abs(v) <= 10)}
     return {"id": "field-construction", "kind": "scoreboard", "title": "Field construction, sim vs real", "read": h, "era_line": c,
+            "sides": sides,
             "marks": marks, "table": {"columns": ["Era", "Measure", "Sim", "Real", "nights"], "rows": table,
                                       "note": "The P+D field is live from 2026-12-03; earlier nights are the server field."},
             "mark_rule": "▲ the sim's own-sum within 10 points of the real field's that night, ▼ further off.",
-            "details": [["Rows", "field_eval.csv, contests of 100+ entries; sim = every non-real side logged that night"],
+            "details": [["Rows", "field_eval.csv, contests of 100+ entries; sim = the simulated field (side sim) only; until "
+                                 "2026-12-09 the bank, cut, entered and user sides were pooled into it"]]
+                       + [["%s − real own-sum" % CONSTRUCTION_SIDES[k], "%+.1f points since %s, within 10 on %d of %d nights" % (
+                           v["mean"], day([e[1] for e in ERAS if e[0] == cur][0]), v["near"], v["n"])] for k, v in sides.items() if k != "sim"]
+                       + [
+                        ["Rows (sides)", "each side's mean own-sum minus the real field's, per night (contests of 100+ entries)"],
                         ["Top-10 share", "not in field_eval.csv yet; the P+D card carries the gate's top-10 / top-25 share"],
                         ["Source", "field_eval.csv"]]}
 
@@ -1162,10 +1182,30 @@ def main_best_card(today=None, data=None):
                         ["Source", "fill_shadow_eval.csv (dk_eval.py fillshadow, nightly); Max ROI and caps off beside it in Research"]]}
 
 
-def bank_draw_card(today=None, data=None, evals=None):
-    """The bank's draw (batch item 2, 2026-11-28): plain + projection noise k 0.5 minus the night's Draw-the-9 replay."""
+def draw_of(slate):
+    """The draw that built a night's bank, from its saved build (builds/dk_bank_<slate>.json): no Autopilot record -> Draw the 1
+    (plain + projection noise), an Autopilot record with ver v2 -> Autopilot v2, else Autopilot v1; no build -> None."""
+    try:
+        b = json.load(open(os.path.join(E.BUILDS, "dk_bank_%s.json" % slate)))
+    except (OSError, ValueError):
+        return None
+    a = b.get("autopilot")
+    if not isinstance(a, dict):
+        return "Draw the 1"
+    return "Autopilot v2" if (a.get("sizes") or {}).get("ver") == "v2" else "Autopilot v1"
+
+
+def bank_draw_card(today=None, data=None, evals=None, draws=None):
+    """The bank's draw (batch item 2, 2026-11-28): plain + projection noise k 0.5 minus the night's Draw-the-9 replay. Each
+    mark carries the draw that built that night's bank (draw_of; 2026-12-09, the owner via the hub)."""
     sl, miss, builds = S.bank_slates(evals) if data is None else data
-    rows = [{"date": day, "slate": k, "g": x, "m": mark(x), "phase": "forward", "v": x} for k, day, x in sl]
+    draws = draws or draw_of
+    rows = [{"date": day, "slate": k, "g": x, "m": mark(x), "phase": "forward", "v": x, "draw": draws(k)} for k, day, x in sl]
+    per = defaultdict(list)
+    for r in rows:
+        per[r["draw"] or "no build"].append(r["g"])
+    by_draw = "; ".join("%s %+.1f over %s (ahead on %d)" % (d, St.mean(v), nights_word(len(v)), sum(1 for x in v if x > 0))
+                        for d, v in per.items()) or "none"
     return {"id": "bank-draw", "kind": "test", "stage": "FORWARD TEST", "title": "Bank draw: plain + projection noise vs Draw-the-9",
             "since": S.BANK_FROM, "marks": rows, "backtest": None,
             "decision": {"at": S.BANK_REVIEW, "action": "PROVISIONAL; review at %d builds (now %d, batch item 2): the fallback is all plain (k 0)."
@@ -1173,6 +1213,10 @@ def bank_draw_card(today=None, data=None, evals=None):
             "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the "
                          "slate's graded 100+ contests, ▼ behind.",
             "details": [["Version", "plain with Projection noise k 0.5 (Draw the 1)"],
+                        ["Which bank", "since 2026-12-02 the nightly bank is an Autopilot bank (v1 on 12-02, v2 from 12-03), so this "
+                                       "card grades Autopilot banks against the Draw-the-9 replay; keeping plain + noise only matters "
+                                       "when Draw the 1 is pressed by hand. Each night's mark names its draw"],
+                        ["By draw", "mean live − Draw-the-9 finish percentile: " + by_draw],
                         ["PREVIOUS", "the night's Draw-the-9 replay at lock (bank_prev/)"],
                         ["No replay yet", ", ".join(miss) if miss else "none"],
                         ["Source", "dk_eval.py bankprev (nightly) and the scorecard's Bank section"]]}
@@ -1692,8 +1736,13 @@ def p_construction(c, today=None):
     near, n = ups(c)
     return watch(label="Simulated field's ownership against the real field",
                  what="How much total ownership the simulated field's lineups carry compared with the real field's lineups.",
-                 status="Total ownership of the simulated lineups compared with the real ones: %s. Closer is better: within 10 points on %d of %d nights." % (
-                     words, near, n), worse=worse)
+                 status="Total ownership of the simulated field's lineups compared with the real ones: %s. Closer is better: within 10 points on %d of %d nights%s. Our bank and kept lineups are in the details." % (
+                     words, near, n, era_near(c, today)), worse=worse)
+
+
+def era_near(c, today=None):
+    cur = [m for m in c.get("marks") or [] if era_of(m["date"]) == current_era(today)]
+    return (" (%d of %d %s)" % (sum(1 for m in cur if m["m"] == "+"), len(cur), era_span(current_era(today)))) if cur else ""
 
 
 # ---- BANK, CUT, FILL, SELECTION
@@ -1967,8 +2016,11 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
     fld = {"id": "field", "title": "Field simulation",
            "scoreboards": field_scoreboards(evals, doc, today),
            "tests": [pd_card(today), mixture_card(doc, today)],
-           "to_build": ["One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; "
-                        "Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md)."]}
+           "to_build": ["Still to build (not a test): simulate one shared field for the three cheap contests (And-One, Quarter "
+                        "Jukebox, Dime Time), since their fields look alike, but score each with its own prize table, because "
+                        "And-One pays much more to its top 1%. The Pull Up Jumper keeps its own field. The page already does this "
+                        "(one main field for those contests, each contest scored on its own payout table), so only the graders "
+                        "remain to be built."]}
     sl = bank_cover()
     bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), bank_draw_card(today, evals=evals)]}
     # cut, fill and selection as cards (the operator, 2026-12-04, item 6); the tracker no longer repeats them
