@@ -434,7 +434,15 @@ function dkbrBoardOurs() {
     state.projBy.nbadkOurs[k] = state.dkbrBoard.values[k] * (rp[k] ? rp[k][0] : lg);
   });
 }
-function dkbrProj() { return state.dkbrEtr ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
+/** ETR's file when it is this contest's night's (2026-12-09, parity with Underdog, which takes only today's ETR): uploaded
+    within ETR_SPAN of the contest's start (DK's, else the export's upload time). An older one is set aside, not used. */
+var ETR_SPAN = 16 * 3600e3;
+function dkbrEtrFor(s) {
+  var e = state.dkbrEtr; if (!e || !s || !s.cid) return e || null;
+  var ref = s.start || Date.parse(s.cutoff), at = Date.parse(e.at);
+  return !isFinite(at) || Math.abs(at - ref) <= ETR_SPAN ? e : null;
+}
+function dkbrProj(s) { return dkbrEtrFor(s || state.slate) ? state.projBy.nbadk : state.projBy.nbadkOurs || {}; }
 function meFor(s) { return (s && s.dkbr ? DKBR_ME : ME).toLowerCase(); }
 function feeFor(s) {     // yours from the Entry $ box, else the lobby's (analysis/nba/dk_br/payouts/fees.json), else estimated
   if (!s || !s.dkbr) return FEE;
@@ -488,7 +496,7 @@ function dkbrSlates() {
     state.field[sid] = { contest: m.cid, title: (pay && pay.name) || m.label || ("DK " + m.cid), entries: c.lineups.length, pods: Math.round(c.lineups.length / 6),
                          at: new Date(m.at || Date.now()).toISOString(), pct: pct, apps: apps, teams: teams, users: users, per: 7, isG: isG,
                          payout: pay ? payoutByPlace(pay.table) : null };
-    out.push({ sport: "nba", dkbr: true, cid: m.cid, slate_id: sid, label: "dkbr_" + m.cid, title: state.field[sid].title, espnDay: dkbrDay(m, pay),
+    out.push({ sport: "nba", dkbr: true, cid: m.cid, slate_id: sid, label: "dkbr_" + m.cid, title: state.field[sid].title, espnDay: dkbrDay(m, pay), start: (pay && pay.start && Date.parse(pay.start)) || null,
                cutoff: new Date(m.at || Date.now()).toISOString(), players: Object.keys(names).map(player), contests: [] });
   });
   if (!out.length) out.push({ sport: "nba", dkbr: true, cid: null, slate_id: "dkbr:none", label: "dkbr_none", title: "DraftKings: upload a contest",
@@ -512,6 +520,12 @@ function dkbrPayRec(j, src) {
 function dkbrDay(m, pay) {
   var st = pay && pay.start && Date.parse(pay.start);
   return st ? espnDate(st) : espnDate((m.at || Date.now()) - 12 * 3600e3);
+}
+/** An NBA-DK contest in the Slate list (2026-12-09: at boot it read like an Underdog slate, "NBA · … · locked", with no
+    date): its night (ESPN's day), its name and its lineups. */
+function dkbrOption(s) {
+  var d = s.espnDay ? +s.espnDay.slice(4, 6) + "/" + +s.espnDay.slice(6) + " · " : "";
+  return "NBA-DK · " + d + s.title + (s.cid ? " · " + state.field[s.slate_id].entries.toLocaleString() + " lineups" : "");
 }
 /** DK's tiers ({min, max, pay}) as a prize per place, the shape the sim reads. */
 function payoutByPlace(table) {
@@ -548,7 +562,7 @@ function refreshDkbr(selectCid) {
   var sel = $("slate"); sel.innerHTML = "";
   state.slates.forEach(function (s, i) {
     var o = document.createElement("option"); o.value = String(i);
-    o.textContent = s.dkbr ? "NBA-DK · " + s.title + (s.cid ? " · " + state.field[s.slate_id].entries.toLocaleString() + " lineups" : "")
+    o.textContent = s.dkbr ? dkbrOption(s)
       : sportOf(s).toUpperCase() + " · " + (s.title || s.label).replace(/ Slate$/, "") + " · " + (new Date(s.cutoff).getTime() <= Date.now() ? "locked " : "locks ") + pt(new Date(s.cutoff), { hour: "numeric", minute: "2-digit" }) + " PT";
     sel.appendChild(o);
   });
@@ -874,7 +888,7 @@ function fillSlates() {
     var o = document.createElement("option");
     var locked = new Date(s.cutoff).getTime() <= now;
     o.value = String(i);
-    o.textContent = sportOf(s).toUpperCase() + " · " + (s.title || s.label).replace(/ Slate$/, "") + " · " + (locked ? "locked " : "locks ") + pt(new Date(s.cutoff), { hour: "numeric", minute: "2-digit" }) + " PT";
+    o.textContent = s.dkbr ? dkbrOption(s) : sportOf(s).toUpperCase() + " · " + (s.title || s.label).replace(/ Slate$/, "") + " · " + (locked ? "locked " : "locks ") + pt(new Date(s.cutoff), { hour: "numeric", minute: "2-digit" }) + " PT";
     sel.appendChild(o);
   });
   /* Of the slates being played (locked), the one with your exposures (uploaded here or posted to
@@ -921,7 +935,7 @@ function slateForSport(sp) {
 function setSlate(s) {
   state.slate = s;
   if (s) save("brr:live:slate:" + sportKey(s), s.label);
-  state.proj = s && s.dkbr ? dkbrProj() : state.projBy[s && s.dk ? "dk" : sportKey(s)] || {};
+  state.proj = s && s.dkbr ? dkbrProj(s) : state.projBy[s && s.dk ? "dk" : sportKey(s)] || {};
   var f = $("file");                       // NBA-DK's upload takes several files of any of its kinds; Underdog's one CSV
   if (f) { f.multiple = !!(s && s.dkbr); f.accept = s && s.dkbr ? ".csv,.zip,.json,text/csv,application/zip,application/json" : ".csv,text/csv"; }
 }
@@ -1318,6 +1332,8 @@ function renderLineups(fld, rowsByApp) {
       "</b> <span>(" + sign(r.won.lo - cost) + " to " + sign(r.won.hi - cost) + ") · winnings $" + Math.round(r.won.mean).toLocaleString() +
       " on " + r.mine.length + " \u00d7 $" + FEE + (feeEst(state.slate) ? " est." : "") + "</span></div>");
   }
+  if (state.slate.dkbr && !Object.keys(rowsByApp).some(function (a) { return played(rowsByApp[a].g) > 0; }))
+    host.insertAdjacentHTML("afterbegin", '<div class="uncal" title="DraftKings Battle Royale chances use Underdog\'s spread. Replayed at the tip on the banked DK finals, lineups given 5%+ finished top 1% less often than predicted (analysis/nba/dk_br/calibration.md), and no DK correction is measured yet. Read them from the first quarter on.">Uncalibrated before the tip: DK chances run high.</div>');
   if (H !== 1) host.insertAdjacentHTML("afterbegin", '<div class="uncal" title="Before the tip on the morning numbers the sim\'s top-1% chances have run about twice the real rate (31 nights, ratio 0.51), so they\'re shown halved. Upload today\'s ETR file on the board for calibrated chances.">Uncalibrated: load ETR. Pre-tip top-1% chances shown halved.</div>');
   var lead = r.top[0], mineBest = r.mine.reduce(function (a, x) { return Math.max(a, x.proj); }, 0);
   if (lead) host.querySelector(".lsum").insertAdjacentHTML("beforeend", " Your best projected final is <b>" + (lead.proj - mineBest).toFixed(1) + "</b> behind the field's best.");
@@ -1576,7 +1592,8 @@ function render() {
   var legend = state.pulledAt && sl.dk ? (live ? " · refreshes every " + EVERY + "s while open" : "") : state.pulledAt ? (live ? " · refreshes every " + EVERY + "s while open" : "") +
     (sportOf(state.slate) === "nba" && fld && fld.users
       ? " · green: how often he is in the projected top-1% lineups (" + SIMS + " runs of the rest of the night over the field's lineups" +
-        (state.projFrom ? ", ETR's median from today's file for what's left" : "") + "), deeper the more often, full at " +
+        (sl.dkbr ? (dkbrEtrFor(sl) ? ", ETR's projection from this contest's night for what's left" : ", our projection for what's left (no ETR for this night)")
+          : state.projFrom ? ", ETR's median from today's file for what's left" : "") + "), deeper the more often, full at " +
         Math.round(100 * TOP_SHARE_FULL) + "%, bold at " + Math.round(100 * TOP_SHARE_BOLD) + "%+; none under " + Math.round(100 * TOP_SHARE_MIN) + "%"
       : " · dark green: his round's leader so far (players yet to start count at their usual" +
         (state.projFrom ? ", ETR's median from today's file" : "") + "); light green: ahead of his round's usual and close behind, within " + CLOSE + " points at the final horn (5 at the half)") : "";
@@ -1586,7 +1603,14 @@ function render() {
     if (fld) msg += " · " + fld.title + ": " + fld.entries.toLocaleString() + " lineups (export loaded " + pt(new Date(fld.at), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + ")" +
       (fld.payout ? "" : " · no payout table yet (DK's, or upload the contest .json)") +
       (feeEst(sl) ? " · fee $" + feeEst(sl) + " est. (Entry $ to set)" : feeFor(sl) ? "" : " · Entry $ for P/L");
-    msg += state.dkbrEtr ? " · proj: ETR (" + state.dkbrEtr.name + ")" : state.dkbrBoard ? " · proj: the board's (" + state.dkbrBoard.src + ") x each player's DK/UD ratio; upload ETR's file to use it"
+    var etrNow = dkbrEtrFor(sl), etrOld = state.dkbrEtr && !etrNow;
+    if (etrNow && fld) {
+      var noEtr = fld.apps.filter(function (a) { var r = rowsByApp[a]; return r && fld.pct[a] >= FIELD_MIN && !(r.p.key in state.projBy.nbadk); })
+        .map(function (a) { return rowsByApp[a].p.last_name; });
+    }
+    if (etrOld) msg += " · ETR's file (" + state.dkbrEtr.name + ", loaded " + pt(new Date(state.dkbrEtr.at), { month: "numeric", day: "numeric" }) + ") isn't this contest's night: not used";
+    msg += etrNow ? " · proj: ETR (" + etrNow.name + ")" + (noEtr && noEtr.length ? "; " + noEtr.length + " drafted not in it, counted out: " + noEtr.slice(0, 6).join(", ") + (noEtr.length > 6 ? "…" : "") : "")
+      : state.dkbrBoard ? " · proj: the board's (" + state.dkbrBoard.src + ") x each player's DK/UD ratio; upload ETR's file to use it"
       : " · proj: ours (approx., DK-rescored: open the NBA board on this device for its Proj, or upload ETR's file)";
     fld = null;      // the field line below is Underdog's
   }

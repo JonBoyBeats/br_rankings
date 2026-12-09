@@ -21,6 +21,7 @@ async function run(payFirst) {
     if (u.startsWith(ORIGIN)) {
       const f = R + "/" + u.slice(ORIGIN.length).split("?")[0];
       if (/payouts\/\d+\.json/.test(f) && !payOn) return r.fulfill({ status: 404, body: "" });
+      if (/fees\.json$/.test(f)) return r.fulfill({ body: "{}", contentType: "application/json" });   // no lobby fee on file: the estimate's case
       if (fs.existsSync(f)) return r.fulfill({ path: f });
       return r.fulfill({ status: 404, body: "" });
     }
