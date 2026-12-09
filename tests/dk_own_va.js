@@ -43,6 +43,30 @@ const vt = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, ct, { a: 44 }), vn = B.ownV
 // a: 56 + 2 x 5 = 66; b: 20 - 30 - 2 + 8 x 5 + 2 x 5 = 38; d under FROM 5; e under FROM 0 -> total 109
 check("ownVA with ou_c: the term on players over FROM, then the scale", Math.abs(vt.a - 66 * 800 / 109) < 0.01 && Math.abs(vt.b - 38 * 800 / 109) < 0.01, JSON.stringify(vt));
 check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a) < 1e-9);
+// layer 1, the implied team total (2026-12-10, own-2026-12-10-va-total-imp); the same hand cases as battle-royale-research
+// tests/dk_own_va.py. The spec's example: O/U 150, -6 -> 78, +6 -> 72
+{ const ex = B.teamImp({ f: { team: "F", ou: 150, spread: -6 }, u: { team: "U", ou: "150", spread: "6" } });
+  check("teamImp: O/U 150, -6 -> 78, +6 -> 72 (mean 75, +3 / -3); TEAM_IMP_COEF 1.0", B.TEAM_IMP_COEF === 1 && ex.c.F === 3 && ex.c.U === -3 && ex.mean === 75 && ex.noLine === 0, JSON.stringify(ex));
+  // VA leaves raw alone (FROM 100). A -6 / B +6 in G1 (150): 78 / 72; D +10 / E -10 in G2 (140): 65 / 75; C no line.
+  // mean 72.5: A +5.5, B -0.5, D -7.5, E +2.5. A (a3 Out: left out, untouched): 40 -> x 1.1375; B: 50 -> x 0.99; C as is;
+  // D: 4, 1 - 7.5 / 4 < 0 -> 0; E: team_own 0 -> none. Pre-scale 114 (113 without layer 1)
+  const line = { A: ["G1", 150, -6], B: ["G1", 150, 6], C: ["H", null, null], D: ["G2", 140, 10], E: ["G2", 140, -10] };
+  const hp = { a1: "A", a2: "A", a3: "A", b1: "B", b2: "B", c1: "C", d1: "D", d2: "D", e1: "E" }, hpl = {};
+  Object.keys(hp).forEach(k => { const t = hp[k]; hpl[k] = { team: t, status: k === "a3" ? "Out" : null, salary: 5000, fp_dk: 20, game: line[t][0], ou: line[t][1], spread: line[t][2] }; });
+  const hraw = { a1: 30, a2: 10, a3: 4, b1: 20, b2: 30, c1: 15, d1: 3, d2: 1, e1: 0 }, hcoef = Object.assign({}, coef.current, { from: 100 });
+  const ti = B.teamImp(hpl);
+  check("teamImp: mean 72.5, imp_c +5.5 / -0.5 / -7.5 / +2.5, one team without a line", ti.mean === 72.5 && ti.c.A === 5.5 && ti.c.B === -0.5 && ti.c.D === -7.5 && ti.c.E === 2.5 && !("C" in ti.c) && ti.noLine === 1, JSON.stringify(ti));
+  const want = { a1: 34.125, a2: 11.375, a3: 4, b1: 19.8, b2: 29.7, c1: 15, d1: 0, d2: 0, e1: 0 }, hv = B.ownVA(hpl, hraw, hcoef, {});
+  check("layer 1 hand case: favourite up, underdog down, no line / team_own 0 alone, the clipped team at 0, Out untouched, then 800",
+        Object.keys(want).every(k => Math.abs(hv[k] - Math.round(want[k] * 800 / 114 * 100) / 100) < 1e-9), JSON.stringify(hv));
+  check("layer 1 hand case sums to 800", Math.abs(Object.values(hv).reduce((t, x) => t + x, 0) - 800) < 0.05);
+  const h0 = B.ownVA(hpl, hraw, hcoef, {}, { imp: false });
+  check("ownVA {imp: false} (PREVIOUS): no shift", Object.keys(hraw).every(k => Math.abs(h0[k] - Math.round(hraw[k] * 800 / 113 * 100) / 100) < 1e-9), JSON.stringify(h0));
+  // the order: VA terms, clip, layer 1, scale. e: 12 - 30 - 2 = -20 -> 0 before the shift (X's team_own 84): a 58, b 29, d 2; 89
+  const po = { a: Object.assign({}, pl.a), b: Object.assign({}, pl.b), d: Object.assign({}, pl.d), e: { team: "X", salary: 3000, fp_dk: 0 } };
+  Object.keys(po).forEach(k => Object.assign(po[k], { game: "G", ou: 150, spread: po[k].team === "X" ? -6 : 6 }));
+  const ov = B.ownVA(po, { a: 40, b: 20, d: 5, e: 12 }, coef.current, { a: 44 });
+  check("layer 1 order: VA terms, clip at 0, the shift, then the scale", ov.a === Math.round(58 * 800 / 89 * 100) / 100 && ov.b === Math.round(29 * 800 / 89 * 100) / 100 && ov.e === 0 && ov.d === Math.round(2 * 800 / 89 * 100) / 100, JSON.stringify(ov)); }
 
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
@@ -70,6 +94,31 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   check("VA ownership = DKBlend.ownVA on the raw field ownership", va.same);
   check("VA ownership sums to 800", Math.abs(va.sum - 800) < 0.1, va.sum);
   check("VA differs from ours somewhere; ours kept as own_v0", va.differs && va.v0kept);
+  // layer 1 (2026-12-10): the fixture slate (2026-11-16) is before OWN_IMP.from, so VA (previous) with no shift and no
+  // Ownership select; moved to the slate's day it is on, = DKBlend.ownVA with the spreads, the favourites' teams up, the sum
+  // 800; Ownership: VA (previous) brings the shift-free ownership back
+  const l1 = await pg.evaluate(() => {
+    const F0 = fieldDoc.slates[String(slate.draft_group_id)], players = {};
+    rows.forEach(r => { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
+    const gj = {}; Object.keys(BLEND.per).forEach(id => { if (BLEND.per[id].gajewski) gj[id] = BLEND.per[id].gajewski.fp; });
+    const prev = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj, { imp: false })), on = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj));
+    const same = (a, b) => Object.keys(b).every(k => Math.abs((a[k] || 0) - b[k]) < 1e-9);
+    const team = (o, sgn) => { let t = 0; rows.forEach(r => { if (Math.sign(r.spread) === sgn) t += o[r.id] || 0; }); return t; };
+    const before = { imp: VAINFO.imp, same: same(fieldOf().own, prev), box: $("ownModelBox").hidden, day: slate.day };
+    const from0 = OWN_IMP.from; OWN_IMP.from = slate.day; adjustField();
+    const live = { imp: VAINFO.imp, version: VAINFO.version, mean: VAINFO.imp_mean, nol: VAINFO.imp_no_line, same: same(fieldOf().own, on), box: $("ownModelBox").hidden,
+                   line: $("ownLine").textContent, sum: Object.values(fieldOf().own).reduce((t, x) => t + x, 0),
+                   favUp: team(on, -1) > team(prev, -1), dogDown: team(on, 1) < team(prev, 1) };
+    $("ownModel").value = "va"; $("ownModel").dispatchEvent(new Event("change"));
+    const back = { imp: VAINFO.imp, version: VAINFO.version, same: same(fieldOf().own, prev), line: $("ownLine").textContent };
+    $("ownModel").value = "imp"; $("ownModel").dispatchEvent(new Event("change")); OWN_IMP.from = from0; adjustField();
+    return { before, live, back, restored: VAINFO.imp === false };
+  });
+  check("layer 1: a slate before 2026-12-10 keeps VA (previous), no shift, no Ownership select", l1.before.imp === false && l1.before.same && l1.before.box, JSON.stringify(l1.before));
+  check("layer 1 live: = DKBlend.ownVA with the spreads, favourites' teams up and underdogs' down, sums to 800, tagged, the select shown",
+        l1.live.imp && l1.live.same && l1.live.favUp && l1.live.dogDown && Math.abs(l1.live.sum - 800) < 0.1 && l1.live.version === "own-2026-12-10-va-total-imp" && l1.live.nol === 0 && !l1.live.box && /implied total/.test(l1.live.line), JSON.stringify(l1.live));
+  check("Ownership: VA (previous) brings back the shift-free VA, tagged with the coefficients' version", !l1.back.imp && l1.back.same && l1.back.version === "own-2026-12-01-va" && /VA \(previous\)/.test(l1.back.line), JSON.stringify(l1.back));
+  check("layer 1: back to the slate's own day after the test", l1.restored);
   check("the field re-weighted at its size", va.n === va.n0, va.n + " vs " + va.n0);
   const md = await pg.evaluate(() => { var b = null; try { b = Object.assign({}, VAINFO); } catch (e) {} return b; });
   check("the build's own_model reads VA", md && md.model === "VA" && md.version === "own-2026-12-01-va", JSON.stringify(md));

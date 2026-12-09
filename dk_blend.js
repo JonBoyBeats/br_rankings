@@ -279,7 +279,35 @@
     Object.keys(players).forEach(function (k) { var g = players[k].game; out[k] = g in games ? games[g] - m : 0; });
     return { c: out, noLine: nol };
   }
-  function ownVA(players, raw, coef, gjFp) {
+  // Layer 1, the implied team total (the owner, 2026-12-09, over the ownership freeze; own-2026-12-10-va-total-imp;
+  // battle-royale-research dk_own_va.team_imp / team_imp_shift, the same rule). imp = (game O/U - the team's own spread) / 2,
+  // the spread negative for a favourite (O/U 150, -6 -> 78; the opponent at +6 -> 72); imp_c = imp - the mean of imp over
+  // the slate's teams with a line (a team with no line: none, imp_c 0). After the VA terms and their clip, before the scale
+  // to 800: adj = TEAM_IMP_COEF x imp_c ownership points for the team, spread over its live players (not Out, with a raw
+  // ownership) in proportion to their ownership, own_i *= 1 + adj / team_own, each clipped at 0; a team with no line or
+  // team_own 0 is left as it is. The coefficient is defined here only.
+  var TEAM_IMP_COEF = 1.0;
+  function teamImp(players) {
+    var imp = {}, seen = {}, c = {}, n = 0, m = 0, nol = 0;
+    Object.keys(players).forEach(function (k) { var r = players[k], t = r.team;
+      if (t == null) return; seen[t] = 1;
+      var ou = r.ou == null || r.ou === "" ? NaN : Number(r.ou), sp = r.spread == null || r.spread === "" ? NaN : Number(r.spread);
+      if (isFinite(ou) && isFinite(sp)) imp[t] = (ou - sp) / 2; });
+    Object.keys(imp).forEach(function (t) { m += imp[t]; n++; });
+    m = n ? m / n : 0;
+    Object.keys(imp).forEach(function (t) { c[t] = imp[t] - m; });
+    Object.keys(seen).forEach(function (t) { if (!(t in imp)) nol++; });
+    return { c: c, mean: m, noLine: nol };
+  }
+  function teamImpShift(players, own, live, coef) {
+    var ic = teamImp(players).c, teamOwn = {}, b = coef == null ? TEAM_IMP_COEF : coef;
+    Object.keys(live).forEach(function (k) { var t = players[k].team; teamOwn[t] = (teamOwn[t] || 0) + own[k]; });
+    Object.keys(live).forEach(function (k) { var t = players[k].team;
+      if (t in ic && teamOwn[t] > 0) own[k] = Math.max(0, own[k] * (1 + b * ic[t] / teamOwn[t])); });
+    return own;
+  }
+  // opts.imp === false: PREVIOUS (own-2026-12-03-va-total, no layer 1); otherwise layer 1 is on (the live rule)
+  function ownVA(players, raw, coef, gjFp, opts) {
     var live = {}, teamN = {}, out = {}, tot = 0, ouc = coef.b && "ou_c" in coef.b ? ouCentred(players).c : {};
     Object.keys(raw).forEach(function (k) { var r = players[k]; if (r && r.status !== "Out" && raw[k] != null) live[k] = 1; });
     Object.keys(live).forEach(function (k) { if (raw[k] >= coef.chalk) { var t = players[k].team; teamN[t] = (teamN[t] || 0) + 1; } });
@@ -291,8 +319,10 @@
         var x = { chalk_team: teamN[r.team] || 0, big: big ? 1 : 0, q: r.status === "Questionable" ? 1 : 0, val_gj: sal ? fp / (sal / 1000) : 0, ou_c: ouc[k] || 0 };
         v = coef.c0; Object.keys(coef.b).forEach(function (t) { v += coef.b[t] * (x[t] || 0); }); v = Math.max(0, raw[k] + v);
       }
-      out[k] = v; tot += v;
+      out[k] = v;
     });
+    if (!opts || opts.imp !== false) teamImpShift(players, out, live);
+    Object.keys(out).forEach(function (k) { tot += out[k]; });
     var s = tot || 1; Object.keys(out).forEach(function (k) { out[k] = Math.round(out[k] * 800 / s * 100) / 100; });
     return out;
   }
@@ -319,7 +349,7 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);

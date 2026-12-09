@@ -153,6 +153,14 @@
      "2026-12-03 | OWN VA + game total (PROVISIONAL) | VA gains one term: ou_c, the player's ga"
     ],
     "note": "VA + the game total term (ou_c) when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS VA (own-2026-12-01-va); review at 7 slates"
+   },
+   {
+    "tag": "own-2026-12-10-va-total-imp",
+    "from": "2026-12-10",
+    "rows": [
+     "2026-12-10 | OWN VA + game total + implied team total (layer 1) | Layer 1, the implied team total, on top "
+    ],
+    "note": "VA + the game total + layer 1 (the implied team total, coefficient 1.0) when a Gajewski file is loaded (V0 otherwise, flagged); the owner's override of the freeze (12-09); PREVIOUS own-2026-12-03-va-total, selectable on the page (Ownership: VA (previous)); no shadow arm"
    }
   ],
   "field": [
