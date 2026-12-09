@@ -1811,11 +1811,47 @@ function audit(name, L, o) {
              nightMax: Math.max(...Object.keys(used).filter(id => !lk[id]).map(id => used[id])), nightLim: nightLimit(),
              own: /\$1\.25K And-One \[Main \(best first\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(best first\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main · lab\]: \d of 3/.test(st),
              lab: (document.querySelector('#profList .prow[data-cid="197873654"] .pstat') || {}).textContent || "",
+             ...passes(), shut: dimeShut(),
              failed: /failed/.test(st) ? { status: st.slice(0, 1500), err: window.__fillErr } : null };
+    /* the caps can bind on this fixture (2026-12-09; DK_PAGE_SEED=957303055, 116449243, 53): its night is small, and the small
+       group is filled on its own (2026-12-07), so the main pass's night cap is 60% of its 13 entries = 7 (not the night's 9)
+       and a lineup's Max contests counts each pass apart. Best first puts the same few players in the mains, so a later
+       main can come up short, Dime Time (the smallest stake, filled last) even empty. That is the caps working, not a fill
+       bug, where the page names the cap that stopped it; a short count is accepted only then. */
+    function passes() {
+      const small = k => isSmallC(slate.contests.find(c => String(c.id) === k) || {}), keys = Object.keys(PF);
+      const big = keys.filter(k => !small(k)), sm = keys.filter(small), lk = fillLock();
+      const f0 = FILL_SCOPE; FILL_SCOPE = c => !isSmallC(c); const lim1 = nightLimit(); FILL_SCOPE = f0;
+      const tally = ks => { const u = {}, c = {}; ks.forEach(k => PF[k].forEach(bi => { u[bi] = (u[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { if (!lk[id]) c[id] = (c[id] || 0) + 1; }); })); return [u, c]; };
+      const [u1, c1] = tally(big), [u2] = tally(sm), mx = o => Math.max(0, ...Object.values(o));
+      const seg = re => { const m = st.match(re); return m ? { n: +m[1], said: !!m[2] } : null; };
+      return { lim1, night1: mx(c1), uses1: mx(u1), uses2: mx(u2),
+               segA: seg(/\$1\.25K And-One \[Main \(best first\)\]: (\d) of 4(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/),
+               segQ: seg(/Quarter Jukebox \[Main \(best first\)\]: (\d) of 4(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/),
+               segD: seg(/Dime Time \[Just \$0\.10!\] \[Main · lab\]: (\d) of 3(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/) };
+    }
+    // Dime Time empty: recomputed from the portfolios, not read off the page's fill. Every kept lineup still under Max contests
+    // after the main pass's other contests holds a player already at that pass's night cap (his room 0), and the page says
+    // the night cap stops it
+    function dimeShut() {
+      const lk = fillLock(), f0 = FILL_SCOPE; FILL_SCOPE = c => !isSmallC(c); const lim1 = nightLimit(); FILL_SCOPE = f0;
+      const before = Object.keys(PF).filter(k => k !== "197873654" && !isSmallC(slate.contests.find(c => String(c.id) === k) || {}));
+      const cnt = {}, u = {};
+      before.forEach(k => PF[k].forEach(bi => { u[bi] = (u[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }); }));
+      const free = finalIdx().filter(bi => (u[bi] || 0) < maxUses() && !BANK.lineups[bi].ids.some(id => !lk[id] && (cnt[id] || 0) >= lim1)).length;
+      return { free, night: /Dime Time \[Just \$0\.10!\] \[Main · lab\]: 0 of 3, short: [^;]*\bnight\b/.test(st) };
+    }
   }, blk0.g);
   if (blk.failed) console.log("FILL FAILED at the main-contests check (2026-12-07 candidate (i)): " + JSON.stringify(blk.failed));
-  check("main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; a lineup in up to 3 contests; a test idea never outside Dime Time; no player past the night cap",
-        blk.A >= 3 && blk.Q >= 3 && blk.D >= 1 && blk.own && blk.testOut && blk.maxUses <= 3 && blk.nightMax <= blk.nightLim && /^Test ideas: /.test(blk.lab), JSON.stringify(blk));
+  // each main full, or short with the page naming the cap that stopped it (And-One and Quarter Jukebox at least 1); Dime Time
+  // empty only where the night cap provably leaves it no lineup
+  const dimeOut = blk.D === 0 && blk.shut.free === 0 && blk.shut.night;
+  const fullOr = (s, k, n) => !!s && s.n === k && (k === n || s.said);
+  check("main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; each full or short only where the page names the cap that stops it (Dime Time empty only where the main pass's night cap leaves it no kept lineup, 2026-12-09); a lineup in up to 3 contests in each pass (the small group apart since 2026-12-07); a test idea never outside Dime Time; no player past the night cap (the main pass's own, and the night's)",
+        fullOr(blk.segA, blk.A, 4) && blk.A >= 1 && fullOr(blk.segQ, blk.Q, 4) && blk.Q >= 1 && fullOr(blk.segD, blk.D, 3) && (blk.D >= 1 || dimeOut) &&
+        blk.own && blk.testOut && blk.uses1 <= 3 && blk.uses2 <= 3 && blk.night1 <= blk.lim1 && blk.nightMax <= blk.nightLim && /^Test ideas: /.test(blk.lab), JSON.stringify(blk));
+  if (PAGE_SEED === 957303055) check("main contests, pinned DK_PAGE_SEED=957303055: Dime Time 0 of 3, every kept lineup under Max contests holding a player at the main pass's night cap (7 of 13), the status naming the night cap",
+                                     dimeOut && blk.lim1 === 7, JSON.stringify(blk));
   const chk = await pg.evaluate(async () => {      // the chalk batch: near the top projections (above the kept pool on projection and ownership)
     const n0 = QUAL_CHALK_N, noise = QUAL_NOISE; QUAL_CHALK_N = 60;
     const L = await qualChalk(), med = a => { const v = a.slice().sort((x, y) => x - y); return v[Math.floor(v.length / 2)]; };
