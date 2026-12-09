@@ -1069,6 +1069,55 @@ def flagship_card(sel, today=None):
                         ["Source", "eval.csv and the standings; luck-removed from contest_selection_2026-12-02/cs.json"]]}
 
 
+def andone_puj_card(sel=None, today=None, rows=None):
+    """The And-One split in the Pull Up Jumper (2026-12-09, the owner's override of the fill freeze; the free nightly shadow
+    andone_in_puj, dk_eval.py andone_arms): per graded PUJ night, every lineup of the night's And-One portfolio scored alone into
+    the real PUJ standings with its payout table, against the PUJ's flagship-filled entries (entered_flagship; before the split,
+    every PUJ entry: entered). Read at the flagship review (30 flagship nights)."""
+    if rows is None:
+        rows = E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []
+    f = (sel or {}).get("flagship") or {}
+    by = defaultdict(dict)
+    for r in rows:
+        if "pull up jumper" in (r.get("contest") or "").lower() and r.get("who") in ("andone_in_puj", "entered_flagship", "entered_andone", "entered"):
+            by[(r["date"], r["draft_group"])].setdefault(r["contest_id"], {})[r["who"]] = r
+    marks, ao_d, ao_f, fl_d, fl_f, nA, nF = [], 0.0, 0.0, 0.0, 0.0, 0, 0
+    for (d, g), cs in sorted(by.items()):
+        pairs = [(c["andone_in_puj"], c.get("entered_flagship") or c.get("entered")) for c in cs.values() if "andone_in_puj" in c and (c.get("entered_flagship") or c.get("entered"))]
+        if not pairs:
+            continue
+        gain = 100 * St.mean(float(b["finish_pct"]) - float(a["finish_pct"]) for a, b in pairs)       # + = the And-One lineups finished better
+        marks.append({"date": d, "slate": "%s_%s" % (d, g), "g": gain, "m": mark(gain), "phase": "forward", "v": gain})
+        for a, b in pairs:
+            ao_d += float(a["dollars"]); ao_f += float(a["fees"]); nA += int(a["lineups"])
+            fl_d += float(b["dollars"]); fl_f += float(b["fees"]); nF += int(b["lineups"])
+    roi = lambda d, fe: "–" if not fe else "%+.0f%%" % (100 * (d - fe) / fe)
+    # the Full Court Press (2026-12-09, the owner's second override): the same And-One portfolio in its standings, beside our entries
+    fc = defaultdict(dict)
+    for r in rows:
+        if "full court press" in (r.get("contest") or "").lower() and r.get("who") in ("andone_in_fcp", "entered"):
+            fc[r["contest_id"]][r["who"]] = r
+    fcs = [c for c in fc.values() if "andone_in_fcp" in c and "entered" in c]
+    fx = lambda w, k: sum(float(c[w][k]) for c in fcs)
+    fcp_line = ("%d contest%s: the And-One lineups would finish at %.2f on average and win $%.2f on $%.2f; our entries finished at %.2f and won $%.2f on $%.2f "
+                "(finish 0 = first, 1 = last)" % (len(fcs), "" if len(fcs) == 1 else "s", St.mean(float(c["andone_in_fcp"]["finish_pct"]) for c in fcs),
+                                                  fx("andone_in_fcp", "dollars"), fx("andone_in_fcp", "fees"), St.mean(float(c["entered"]["finish_pct"]) for c in fcs),
+                                                  fx("entered", "dollars"), fx("entered", "fees"))) if fcs else "none graded yet"
+    return {"id": "sel-andone-puj", "kind": "test", "stage": "FORWARD TEST", "title": "Pull Up Jumper: And-One lineups against the flagship's own picks",
+            "since": marks[0]["date"] if marks else "2026-12-09", "marks": marks, "backtest": None,
+            "flag_nights": f.get("nights"), "flag_review": f.get("review_at"),
+            "money": {"andone": [round(ao_d, 2), round(ao_f, 2), nA], "flagship": [round(fl_d, 2), round(fl_f, 2), nF]},
+            "decision": {"at": f.get("review_at") or 30, "action": "Read at the flagship review (%s flagship nights, now %s): keep half the Pull Up Jumper from the "
+                                                               "And-One portfolio, go back to the flagship's own fill, or go all And-One." % (f.get("review_at") or 30, f.get("nights", "–"))},
+            "mark_rule": "▲ the night's And-One portfolio, each lineup scored alone in the real Pull Up Jumper, finished better on average than our "
+                         "flagship-filled Pull Up Jumper entries (percentile points; before 12-09 all our entries), ▼ worse.",
+            "details": [["And-One lineups in the PUJ", "$%.2f back on $%.2f of PUJ fees if entered (%s ROI), %d lineups" % (ao_d, ao_f, roi(ao_d, ao_f), nA)],
+                        ["Flagship picks in the PUJ", "$%.2f back on $%.2f (%s ROI), %d entries" % (fl_d, fl_f, roi(fl_d, fl_f), nF)],
+                        ["Full Court Press", fcp_line],
+                        ["PREVIOUS", "Fill settings → Flagship fill → Best first, own payout (the 12-07 fill); Small fill → Small-group pick"],
+                        ["Source", "fill_shadow_eval.csv: andone_in_puj, andone_in_fcp, entered_andone, entered_flagship (dk_eval.py fillshadow)"]]}
+
+
 def R_cap_text(c):
     return ("%s; $%.0f of fees across them" % (", ".join("%d %s" % (v, k) for k, v in c["entries"].items()), c["fees"])) if c else "not set"
 
@@ -1535,6 +1584,17 @@ def p_flagship(c, today=None):
             "do": test_do(c, majority_rec(c))}
 
 
+def p_andone_puj(c, today=None):
+    m = c.get("money") or {}
+    a, f = m.get("andone") or [0, 0, 0], m.get("flagship") or [0, 0, 0]
+    money = (" Money so far: the And-One lineups would have won $%.2f on $%.2f of fees; our flagship picks won $%.2f on $%.2f." % (a[0], a[1], f[0], f[1])) if a[2] and f[2] else ""
+    return {"label": "Pull Up Jumper: lineups from the And-One",
+            "what": "Whether lineups taken at random from the night's And-One entries finish as well in the Pull Up Jumper as the flagship's own picks.",
+            "status": test_status(c, "The And-One lineups finished better", "%s percentile points better", "%s percentile points worse", "%.1f") + money,
+            "do": "Nothing, keep watching; read it at the flagship review at %s flagship nights (%s so far)." % (c.get("flag_review") or 30, c.get("flag_nights", "–"))
+                  if not is_due(c) else test_do(c, majority_rec(c))}
+
+
 def p_rules(c, today=None):
     ms = c.get("marks") or []
     ok = sum(1 for m in ms if m["m"] == "+")
@@ -1551,7 +1611,8 @@ PLAIN = {"f1f2": p_f1f2, "blend": p_blend, "proj-minutes-tier": p_minutes, "proj
          "field-pd": p_pd, "field-mixture": p_mixture, "field-overtrust": p_overtrust, "field-calib": p_calib,
          "field-bar-cash": p_bar("cash line"), "field-bar-top10": p_bar("top-10% line"), "field-construction": p_construction,
          "bank-ap2": p_ap2, "bank-draw": p_draw, "bank-cover": p_cover, "bank-cut-rank": p_cut, "cut-keep": p_keep, "cut-pool": p_pool,
-         "fill-main-best": p_mains, "fill-vs-random": p_fill, "sel-flagship": p_flagship, "sel-rules": p_rules}
+         "fill-main-best": p_mains, "fill-vs-random": p_fill, "sel-flagship": p_flagship, "sel-rules": p_rules,
+         "sel-andone-puj": p_andone_puj}
 PLAIN_SECTIONS = None          # every card section (phase 2, 2026-12-09)
 
 
@@ -1726,7 +1787,7 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
                                       "our entered lineups' dollars minus random fills from the same kept pool, per slate",
                                       "the scorecard's fill arm (dk_scorecard.py)", today)],
             "tests": [main_best_card(today)]}
-    selc = {"id": "selection", "title": "Contest selection", "scoreboards": [rules_board(sel, today)], "tests": [flagship_card(sel, today)]}
+    selc = {"id": "selection", "title": "Contest selection", "scoreboards": [rules_board(sel, today)], "tests": [flagship_card(sel, today), andone_puj_card(sel, today)]}
     out = []
     for s in (proj, own, fld, bank, cut, fill, selc):
         s["scoreboards"] = [finish(c, today) for c in s["scoreboards"]]

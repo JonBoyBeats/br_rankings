@@ -343,6 +343,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + t3_shadow_lines()
     out += [""] + gamma_dial_lines()
     out += [""] + flag_best_lines()
+    out += [""] + andone_split_lines()
     out += [""] + tier_a_lines()
     out += [""] + f8_shadow_lines()
     out += [""] + bank_lines()
@@ -1398,6 +1399,29 @@ def gamma_dial_lines(rows=None):
 # FLAGBEST_REVIEW PUJ slates: back to random if the shadow is ahead on 7+ of 10, or the mean is negative beyond 2 SE. The small
 # group's contests are read at its 30-contest review. A best-first build with graded PUJ / small standings and no shadow is RED.
 FLAGBEST_FROM, FLAGBEST_REVIEW = "2026-12-08", 10
+
+
+def andone_split_lines(rows=None):
+    """The And-One split (2026-12-09, Jon's override of the fill freeze): per graded Pull Up Jumper / Full Court Press, the night's
+    whole And-One portfolio scored alone into its real standings (andone_in_puj / andone_in_fcp, dk_eval.py andone_arms) beside our
+    entries, and the PUJ entries split by source tag (entered_andone / entered_flagship). Read at the flagship review (30 nights)."""
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    keep = ("andone_in_puj", "andone_in_fcp", "entered", "entered_andone", "entered_flagship", "entered_small")
+    by = defaultdict(dict)
+    for r in rows:
+        if r.get("who") in keep and re.search(r"pull up jumper|full court press", r.get("contest") or "", re.I):
+            by[(r["date"], r["contest_id"], r.get("contest"))][r["who"]] = r
+    out = ["## And-One lineups in the Pull Up Jumper / Full Court Press (2026-12-09, Jon's override; shadow, read at the flagship review)", "",
+           "Each graded night: the night's whole And-One portfolio, each lineup scored alone into the real standings with the contest's own "
+           "payout table (finish pct: 0 first, 1 last; dollars and fees as if entered), beside our real entries and, from 12-09, our entries "
+           "split by source (And-One draw / flagship or small-group pick).", ""]
+    got = [(k, v) for k, v in sorted(by.items()) if any(w.startswith("andone_in") for w in v)]
+    if not got:
+        return out + ["- No graded night yet (the first is 2026-12-09, once its standings are in).", ""]
+    for (d, cid, nm), v in got:
+        cell = lambda w: "%s %d: pct %.3f, $%.2f on $%.2f" % (w, int(v[w]["lineups"]), float(v[w]["finish_pct"]), float(v[w]["dollars"]), float(v[w]["fees"]))
+        out.append("- %s %s: " % (d, nm) + "; ".join(cell(w) for w in keep if w in v))
+    return out + [""]
 
 
 def flag_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=None):

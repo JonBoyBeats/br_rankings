@@ -2265,6 +2265,45 @@ FILL_SHADOW_COLS = ["date", "draft_group", "contest_id", "contest", "type", "ent
                     "finish_pct", "top100"]
 
 
+ANDONE_SPLIT = re.compile(r"pull up jumper|full court press", re.I)
+
+
+def andone_for(cid, contests, b=None):
+    """The And-One a PUJ / Full Court Press draws from (dk.html pujAndOne, 2026-12-09): the one the build recorded
+    (pick.puj_src[cid].andone_contest), else the largest-field And-One entered (size 100+), an Early contest pairing with
+    an Early And-One when both kinds are entered. None if no And-One was entered."""
+    rec = (((b or {}).get("pick") or {}).get("puj_src") or {}).get(str(cid)) or {}
+    if rec.get("andone_contest") and str(rec["andone_contest"]) in contests:
+        return str(rec["andone_contest"])
+    early = lambda m: bool(re.search(r"early", m.get("name") or "", re.I))
+    ao = [(k, m) for k, m in contests.items() if re.search(r"and-one", m.get("name") or "", re.I) and int(m.get("size") or 0) >= 100]
+    if any(early(m) for _, m in ao) and any(not early(m) for _, m in ao):
+        ao = [(k, m) for k, m in ao if early(m) == early(contests.get(str(cid)) or {})]
+    ao.sort(key=lambda km: (-int(km[1].get("size") or 0), km[0]))
+    return ao[0][0] if ao else None
+
+
+def andone_arms(cid, meta, contests, b):
+    """The And-One split's arms in a PUJ / Full Court Press (2026-12-09, the owner's override of the fill freeze; a free
+    nightly shadow): andone_in_puj / andone_in_fcp, EVERY lineup of the night's And-One portfolio (hand builds out) scored
+    alone into this contest's real standings with its real payout table; and the real entries split by the build's source
+    tag (pick.puj_src[cid].tags): entered_andone, entered_flagship (PUJ) / entered_small (FCP). {who: [lineup ids]}."""
+    if not ANDONE_SPLIT.search(meta.get("name") or ""):
+        return {}
+    pool, pf = b.get("pool") or [], b.get("portfolios") or {}
+    hand = lambda c: set(((b.get("hand_entries") or {}).get(c) or {}).get("idx") or [])
+    out = {}
+    aid = andone_for(cid, contests, b)
+    if aid and pf.get(aid):
+        out["andone_in_puj" if re.search(r"pull up jumper", meta.get("name") or "", re.I) else "andone_in_fcp"] = [pool[i] for i in pf[aid] if i not in hand(aid)]
+    rec = ((b.get("pick") or {}).get("puj_src") or {}).get(str(cid)) or {}
+    tags, mine = rec.get("tags") or [], pf.get(str(cid)) or []
+    if tags and len(tags) == len(mine):
+        for t in sorted(set(tags) - {"hand"}):
+            out["entered_" + t] = [pool[i] for i, tg in zip(mine, tags) if tg == t and i not in hand(str(cid))]
+    return {k: v for k, v in out.items() if v}
+
+
 def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
     """The fill shadows graded (2026-12-03, cutfill_prereg amendment 2): for every contest with standings and a shadow
     file (scripts/dk_fill_shadow.py), four arms on the real standings: entered (the page's pick: the build's portfolio
@@ -2306,6 +2345,7 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # teammate zero-sum (F8, 2026-12-04): the cut and fill replayed with TEAM_ZS and without (PREVIOUS)
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],
                     "fill_shadow_nozs": (sd.get("ids") or {}).get("fill_shadow_nozs", {}).get(cid) or []}
+            arms.update(andone_arms(cid, meta, sd.get("contests") or {}, b))      # the PUJ / FCP And-One split (2026-12-09)
             for who, Ls in arms.items():
                 if not Ls:
                     continue
