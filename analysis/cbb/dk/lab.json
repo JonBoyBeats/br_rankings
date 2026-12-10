@@ -1555,10 +1555,10 @@
                 "contests": 5,
                 "t_n": 97,
                 "c_n": 97,
-                "diff": 7.91,
+                "diff": 0.23,
                 "top10_diff": 0.0124,
-                "t_pct": 28.88,
-                "c_pct": 20.97,
+                "t_pct": 53.73,
+                "c_pct": 53.5,
                 "rounds": null,
                 "variants_kept": 97,
                 "top_tenth": 0,
@@ -2019,5 +2019,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-09T16:03:24Z"
+  "updated_at": "2026-12-10T01:46:44Z"
 }

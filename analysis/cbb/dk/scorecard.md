@@ -5,17 +5,17 @@
 | Arm | Headline | Version (last changed) | Status | Window | LIVE | PREVIOUS | RULER | LIVE − PREV | LIVE − RULER |
 |---|---|---|---|---|---|---|---|---|---|
 | minutes | ROTATION minutes MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | last 7 | 6.44 ± 0.34 (7) | 6.46 ± 0.29 (7) | 6.47 ± 0.25 (7) | -0.03 ± 0.06 (7) | -0.03 ± 0.15 (7) |
-| minutes | ROTATION minutes MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 32 | 6.82 ± 0.22 (32) | 6.66 ± 0.34 (18) | 6.69 ± 0.32 (20)* | +0.08 ± 0.08 (18) | +0.08 ± 0.08 (20) |
+| minutes | ROTATION minutes MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 32 | 6.76 ± 0.21 (32) | 6.55 ± 0.30 (18) | 6.59 ± 0.29 (20)* | +0.08 ± 0.08 (18) | +0.08 ± 0.08 (20) |
 | per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | last 7 | 8.76 ± 1.42 (7) | 9.09 ± 1.37 (7) | 8.84 ± 1.37 (7) | -0.33 ± 0.12 (7) | -0.08 ± 0.19 (7) |
-| per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 32 | 9.45 ± 0.42 (32) | 9.45 ± 0.64 (18) | 9.49 ± 0.57 (20)* | -0.09 ± 0.12 (18) | -0.04 ± 0.12 (20) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-03-va-total (2026-12-03) | settled | last 7 | 11.82 ± 1.22 (7) (49%) | 11.58 ± 1.29 (7) (47%) | 10.70 ± 0.86 (6) (44%) | -0.08 ± 0.28 (7) | -0.37 ± 0.61 (6) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-03-va-total (2026-12-03) | settled | season 32 | 12.10 ± 0.51 (30) (50%) | 12.04 ± 0.67 (19) (48%) | 11.98 ± 0.62 (19) (49%)* | -0.01 ± 0.15 (19) | -0.33 ± 0.33 (19) |
+| per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 32 | 9.38 ± 0.40 (32) | 9.35 ± 0.61 (18) | 9.38 ± 0.54 (20)* | -0.10 ± 0.12 (18) | -0.04 ± 0.12 (20) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | last 7 | 11.82 ± 1.22 (7) (49%) | 11.58 ± 1.29 (7) (47%) | 10.70 ± 0.86 (6) (44%) | -0.08 ± 0.28 (7) | -0.37 ± 0.61 (6) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | season 32 | 12.10 ± 0.51 (30) (50%) | 12.04 ± 0.67 (19) (48%) | 11.98 ± 0.62 (19) (49%)* | -0.01 ± 0.15 (19) | -0.33 ± 0.33 (19) |
 | field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settled | last 7 | +3.2 ± 3.7 (7) (+5.9 ± 3.9 (7)) | n/a | n/a | n/a | n/a |
 | field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settled | season 32 | +5.3 ± 3.5 (24) (+7.0 ± 3.4 (24)) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | last 7 | +5.8 ± 1.1 (7) | n/a | n/a | n/a | n/a |
-| pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | season 32 | +5.6 ± 1.1 (26) | n/a | n/a | n/a | n/a |
+| pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | season 32 | +5.7 ± 1.0 (26) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | last 7 | -57.96 ± 35.27 (7) (46 pct); -17 ± 29 (7) % of fees | n/a | n/a | n/a | n/a |
-| fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | season 32 | -5.83 ± 14.69 (26) (57 pct); +14 ± 19 (26) % of fees | n/a | n/a | n/a | n/a |
+| fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | season 32 | -6.34 ± 14.71 (26) (57 pct); +14 ± 19 (26) % of fees | n/a | n/a | n/a | n/a |
 | results | net $ (ROI); 20+ nights only | - | - | last 7 | -91.16 ± 43.77 (7) (-6%) | n/a | n/a | n/a | n/a |
 | results | net $ (ROI); 20+ nights only | - | - | season 32 | -24.59 ± 20.10 (30) (+1%) | n/a | n/a | n/a | n/a |
 
@@ -23,7 +23,7 @@ Same-night-pair check (process.md: after a change, PREVIOUS logged on each of th
 
 - minutes: proj-2026-12-03-f1f2: PREVIOUS logged on 7 of 7 slates
 - per-minute: proj-2026-12-03-f1f2: PREVIOUS logged on 7 of 7 slates
-- ownership: own-2026-12-03-va-total: PREVIOUS logged on 7 of 7 slates
+- ownership: own-2026-12-10-va-stack since 2026-12-10: no graded slate yet; PREVIOUS must be logged on its first 7
 - field: field-2026-12-03-classes: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - pool: cut-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
 - fill: fill-2026-11-28: no PREVIOUS column is logged for this arm (a change here can't be paired on the same nights)
@@ -86,17 +86,17 @@ DK points per minute, players with 10+ actual minutes (MAE; bias = actual − pr
 
 RotoWire (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 14) — DUE NOW.
 
-Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 8 of 10 for the review): settling (8 of 10).
-- Coefficients in force (fitted 2026-12-08 on 12 slates): c0 -34.42; chalk_team +0.475, big +0.000, val_gj +7.600, ou_c +0.046.
-- Chalk MAE, VA vs V0: +1.48 ± 0.56 (8), better on 7 of 8; top-8 miss (real - predicted) V0 +22.7, VA -3.6.
-- Game total term (from 2026-12-03) vs PREVIOUS (VA without it), chalk MAE: -0.01 ± 0.07 (6), better on 3 of 6; review at 7.
-Ownership misses, 2026-12-07 (157595; real - ours, primary tag first):
-- B.J. Edwards (OU) +23.9: late out / replacement
-- Trevin Jirak (IOWA) -21.1: chalk team, Vegas total, value concentration
-- Tate Sage (IOWA) +19.6: other
-- Xzayvier Brown (OU) -18.7: late out / replacement, chalk team, Vegas total
-- Derrion Reid (OU) +18.3: late out / replacement
-- Primary tags over 29 graded slates: late out / replacement 24, chalk team 46, Vegas total 29, value concentration 10, price point 3, other 33 (recency off: no mirror history).
+Ownership VA (PROVISIONAL from 2026-12-01; Gajewski slates with real ownership: 9 of 10 for the review): settling (9 of 10).
+- Coefficients in force (fitted 2026-12-09 on 13 slates): c0 -34.82; chalk_team +0.063, big +0.000, val_gj +7.884, ou_c +0.041.
+- Chalk MAE, VA vs V0: +1.23 ± 0.55 (9), better on 7 of 9; top-8 miss (real - predicted) V0 +27.3, VA -0.1.
+- Game total term (from 2026-12-03) vs PREVIOUS (VA without it), chalk MAE: -0.01 ± 0.06 (7), better on 3 of 7; review at 7.
+Ownership misses, 2026-12-08 (157597; real - ours, primary tag first):
+- Boden Kapke (NEB) +32.2: value concentration
+- Christian Collins (USC) +28.5: late out / replacement
+- Cade Tyson (MINN) +27.5: chalk team, Vegas total
+- Damon Wilkinson (NEB) -24.5: chalk team
+- John Blackwell (DUKE) +23.0: other
+- Primary tags over 30 graded slates: late out / replacement 25, chalk team 48, Vegas total 29, value concentration 11, price point 3, other 34 (recency off: no mirror history).
 Mixture valuation (shadow, prereg 4d48bb61), 4 source slates, latest 2026-12-02_157583: pre-decision (4 of 10 source slates). Mix − live, paired by slate: quintile ρ +0.200 ± 0.178 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.558 ± 0.557 (3 up, 1 down); over-trust gap +9.99 ± 5.56 (3 up, 1 down); fill real net $ +127.6 ± 129.0 (3 up, 1 down); finish pct +0.069 ± 0.062 (2 up, 2 down).
 - Weighted (ours 0.30 / GJ 0.50 / RW 0.20, prereg 2d133964) − live: pre-decision (4 of 10 source slates) quintile ρ +0.300 ± 0.274 (2 up, 1 down) [NOISE]; Q5 − Q1 realised ROI +0.552 ± 0.448 (3 up, 1 down); over-trust gap +13.03 ± 3.81 (4 up, 0 down); fill real net $ +47.2 ± 27.8 (3 up, 1 down); finish pct +0.114 ± 0.053 (4 up, 0 down).
 - Weighted − equal (read, not gated): quintile ρ +0.100 ± 0.100 (1 up, 0 down) [NOISE]; Q5 − Q1 realised ROI -0.006 ± 0.196 (3 up, 1 down); over-trust gap +3.05 ± 3.21 (3 up, 1 down); fill real net $ -80.4 ± 107.7 (3 up, 1 down); finish pct +0.045 ± 0.035 (3 up, 1 down).
@@ -166,8 +166,8 @@ Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out
 
 Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).
 
-- last 7: ours -2.2 ± 6.9 (7), field -2.2 ± 4.3 (7), ours − field +0.0 ± 4.2 (7)
-- season 26: ours -7.2 ± 3.8 (26), field +1.6 ± 3.1 (26), ours − field -8.7 ± 2.9 (26)
+- last 7: ours -2.2 ± 6.9 (7), field -2.3 ± 4.3 (7), ours − field +0.1 ± 4.2 (7)
+- season 26: ours -6.5 ± 3.5 (26), field +2.0 ± 3.0 (26), ours − field -8.5 ± 2.9 (26)
 - last night (2026-12-08_157597, 86 entries): ours +14.1, field +9.8
 
 
@@ -228,10 +228,10 @@ Flagship's page field is P+D (r 0.00, q 0.14, K 5 from 2026-12-04, F6; r 0.10, q
 - 2026-12-03 157585 (2 contests): dup real 26.32 / redraw 28.56 / P+D 18.93 · top-10 19.28 / 15.32 / 19.96 · own-sum 356.21 / 358.36 / 359.0 — P+D behind
 - 2026-12-04 157825 (1 contests): dup real 9.54 / redraw 36.62 / P+D 15.38 · top-10 7.69 / 9.54 / 16.0 · own-sum 230.06 / 258.75 / 260.95 — P+D behind
 - 2026-12-05 157589 (1 contests): dup real 8.55 / redraw 24.36 / P+D 17.95 · top-10 9.4 / 9.83 / 20.09 · own-sum 118.19 / 121.84 / 122.5 — P+D behind
-- 2026-12-05 157591 (1 contests): dup real 15.76 / redraw 19.7 / P+D 14.78 · top-10 16.26 / 10.84 / 17.24 · own-sum 157.41 / 206.3 / 211.07 — P+D ahead
+- 2026-12-05 157591 (1 contests): dup real 15.61 / redraw 19.51 / P+D 14.63 · top-10 16.1 / 10.73 / 17.07 · own-sum 157.11 / 206.87 / 211.77 — P+D ahead
 - 2026-12-07 157595 (1 contests): dup real 18.21 / redraw 30.13 / P+D 12.25 · top-10 11.59 / 6.95 / 13.58 · own-sum 259.82 / 238.99 / 240.47 — P+D ahead
 - 2026-12-08 157597 (1 contests): dup real 8.75 / redraw 46.03 / P+D 14.91 · top-10 7.78 / 5.51 / 15.72 · own-sum 112.74 / 139.32 / 143.58 — P+D behind
-- P+D ahead on 2 of 6 slates; mean gain dup +10.42, top-10 -2.01, own-sum -1.84; VERDICT: REVERT flagship to the redraw
+- P+D ahead on 2 of 6 slates; mean gain dup +10.42, top-10 -2.01, own-sum -1.86; VERDICT: REVERT flagship to the redraw
 
 
 ## Flagship P+D refit vs its previous constants (from 2026-12-04; F6, the operator)
@@ -240,18 +240,21 @@ Live flagship P+D (r 0.00, q 0.14) against PREVIOUS (r 0.10, q 0.06) on each gra
 
 - 2026-12-04 157825: dup real 9.54 / live 15.38 / PREVIOUS 15.08 — PREVIOUS closer
 - 2026-12-05 157589: dup real 8.55 / live 17.95 / PREVIOUS 11.97 — PREVIOUS closer
-- 2026-12-05 157591: dup real 15.76 / live 14.78 / PREVIOUS 10.34 — live closer
+- 2026-12-05 157591: dup real 15.61 / live 14.63 / PREVIOUS 10.24 — live closer
 - 2026-12-07 157595: dup real 18.21 / live 12.25 / PREVIOUS 10.93 — live closer
 - 2026-12-08 157597: dup real 8.75 / live 14.91 / PREVIOUS 17.99 — live closer
 - PREVIOUS closer on dup on 2 of 5
 
 
-## Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL)
+## Pull Up Jumper field target ^ 1.05 vs PREVIOUS (from 2026-12-10; T3 redefined, the hub, PROVISIONAL)
 
-The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, t3_shadow_eval.csv). Review at 10 slates (now 1): revert to gamma 1 if PREVIOUS is closer on KS on 7 or more.
+From 2026-12-10 the Pull Up Jumper's P+D field draws toward the shown ownership (the 12-10 stack, capped at 80) ^ 1.05 (the owner via the hub, 12-09, over the freeze; battle-royale-research reports/2026/cbb/own_study/2026-12-09_puj_gamma.md); from 2026-12-08 to 12-09 it drew toward the field file's ownership ^ 1.25 (T3, prereg 8bdf765, amendment 1 512b1f7e). PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, t3_shadow_eval.csv). The two definitions are counted apart, never pooled: the review is on the new definition's slates only. Review at 10 slates (now 0): revert to gamma 1 if PREVIOUS is closer on KS on 7 or more.
 
+- Slates: 0 of 10 (shown ownership ^ 1.05); PREVIOUS closer on KS on 0
+
+The old definition (the field file's ownership ^ 1.25, 2026-12-08 to 12-09), kept apart and not in the review:
 - 2026-12-08 157597: KS live 0.653 / PREVIOUS 0.595 — PREVIOUS closer; top-5 (sim − real) -12.3 / -30.0; top-10 MAE 22.8 / 21.1
-- Slates: 1 of 10; PREVIOUS closer on KS on 1
+- Old definition: 1 slate; PREVIOUS closer on KS on 1
 
 
 ## Gamma dial (tracking only; the hub 2026-12-07)
@@ -270,6 +273,27 @@ The Pull Up Jumper and the small group (on its own draw) fill best first by thei
 - Finish pct, shadow − live: +0.144 (1), shadow ahead 0; dollars live − shadow -25.00 (1)
 - Verdict (flagship fill): NOT YET
 - Small group (read at its 30-contest review): 4 contests graded, finish pct shadow − live +0.119, dollars live − shadow -0.40
+
+
+## And-One lineups in the Pull Up Jumper / Full Court Press (2026-12-09, Jon's override; shadow, read at the flagship review)
+
+Each graded night: the night's whole And-One portfolio, each lineup scored alone into the real standings with the contest's own payout table (finish pct: 0 first, 1 last; dollars and fees as if entered), beside our real entries and, from 12-09, our entries split by source (And-One draw / flagship or small-group pick).
+
+- 2026-11-20 CBB $3K Pull Up Jumper [$1K to 1st] (Early): andone_in_puj 20: pct 0.560, $85.00 on $300.00; entered 2: pct 0.370, $20.00 on $30.00
+- 2026-11-20 CBB $6K Pull Up Jumper [$2K to 1st]: andone_in_puj 20: pct 0.237, $895.00 on $300.00; entered 3: pct 0.417, $25.00 on $45.00
+- 2026-11-23 CBB $4K Pull Up Jumper [$1K to 1st]: andone_in_puj 20: pct 0.661, $0.00 on $300.00; entered 4: pct 0.875, $0.00 on $60.00
+- 2026-11-24 CBB $6K Pull Up Jumper [$2K to 1st] (Early): andone_in_puj 20: pct 0.152, $850.00 on $300.00; entered 3: pct 0.169, $60.00 on $45.00
+- 2026-11-24 CBB $7K Pull Up Jumper [$2K to 1st]: andone_in_puj 20: pct 0.421, $100.00 on $300.00; entered 3: pct 0.678, $0.00 on $45.00
+- 2026-11-25 CBB $6K Pull Up Jumper [$2K to 1st] (Early): andone_in_puj 20: pct 0.692, $25.00 on $300.00; entered 4: pct 0.661, $0.00 on $60.00
+- 2026-11-25 CBB $6K Pull Up Jumper [$2K to 1st]: andone_in_puj 20: pct 0.442, $285.00 on $300.00; entered 2: pct 0.575, $25.00 on $30.00
+- 2026-12-02 CBB $8K Pull Up Jumper [$2K to 1st]: andone_in_puj 20: pct 0.351, $1780.00 on $300.00; entered 10: pct 0.473, $65.00 on $150.00
+- 2026-12-03 CBB $4K Pull Up Jumper [$1K to 1st]: andone_in_puj 20: pct 0.478, $235.00 on $300.00; entered 9: pct 0.534, $25.00 on $135.00
+- 2026-12-04 CBB $5K Pull Up Jumper [$1K to 1st]: andone_in_puj 20: pct 0.708, $110.00 on $300.00; entered 11: pct 0.709, $0.00 on $165.00
+- 2026-12-05 CBB $3K Pull Up Jumper [$1K to 1st] (Early): andone_in_puj 20: pct 0.306, $200.00 on $300.00; entered 1: pct 0.111, $20.00 on $15.00
+- 2026-12-05 CBB $3K Pull Up Jumper [$1K to 1st]: andone_in_puj 20: pct 0.413, $340.00 on $300.00; entered 1: pct 0.581, $0.00 on $15.00
+- 2026-12-07 CBB $4K Pull Up Jumper [$1K to 1st]: andone_in_puj 20: pct 0.506, $50.00 on $300.00; entered 9: pct 0.575, $0.00 on $135.00
+- 2026-12-08 CBB $8K Pull Up Jumper [$2K to 1st]: andone_in_puj 20: pct 0.358, $200.00 on $300.00; entered 10: pct 0.441, $25.00 on $150.00
+- 2026-12-08 CBB $1.5K Full Court Press [3 Entry Max]: andone_in_fcp 20: pct 0.372, $1025.00 on $660.00; entered 1: pct 0.308, $0.00 on $33.00
 
 
 ## Tier A per night (display only)

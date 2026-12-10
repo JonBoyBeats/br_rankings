@@ -87,7 +87,9 @@ date,draft_group,set,team,starter,bench,pos,corr,games,thin,starter_beat,bench_b
 2026-11-19,157139,espn,RU,Tariq Francis,RaSheed Jones,G,-0.91,5,0,8.05,2.45,both over
 2026-11-19,157139,espn,RU,Darin Smith Jr.,RaSheed Jones,G,-0.78,5,0,21.55,2.45,both over
 2026-11-19,157139,espn,ORST,Daniel Freitag,Chris Johnson,G,-0.91,5,0,-4.3,3.75,split
+2026-11-19,157139,em,ORE,Malique Ewin,Pharaoh Compton,B,-1.0,3,1,8.0,-9.35,split
 2026-11-19,157139,em,ORE,Taylor Bowen,Tajh Ariza,W,-0.77,3,1,-13.95,4.4,split
+2026-11-19,157139,espn,ORE,Malique Ewin,Pharaoh Compton,F-C,-1.0,3,1,8.0,-9.35,split
 2026-11-19,157139,espn,ORE,Andrew Meadow,Sean Stewart,F-C,-1.0,3,1,0.0,-16.6,both under
 2026-11-19,157139,espn,WISC,Owen Foxwell,Zach Kinziger,G,-0.77,4,1,-0.3,-0.2,both under
 2026-11-19,157139,espn,WISC,Victory Onuetu,Austin Rapp,F-C,-0.77,4,1,-1.75,16.2,split
@@ -470,7 +472,7 @@ date,draft_group,set,team,starter,bench,pos,corr,games,thin,starter_beat,bench_b
 2026-11-27,157547,espn,UK,Zoom Diallo,Mason Williams,G,-0.76,6,0,-16.9,12.1,split
 2026-11-27,157547,espn,CRE,BJ Davis,Katrelle Harmon,G,-0.95,7,0,37.65,-3.9,split
 2026-11-27,157547,espn,CRE,Jackson McAndrew,Jasen Green,F-C,-0.86,6,0,-4.25,-5.55,both under
-2026-11-27,157547,espn,PSU,Ivan Juric,Francois Wibaut,F-C,-0.73,7,0,-33.3,-10.1,both under
+2026-11-27,157547,espn,PSU,Ivan Juric,Francois Wibaut,F-C,-0.73,7,0,9.95,-6.35,split
 2026-11-27,157547,em,MIA,Malik Reneau,Brent Bland,W,-0.88,6,0,14.8,-0.05,split
 2026-11-27,157547,em,MIA,Malik Reneau,Nick Dorn,W,-0.5,6,0,14.8,-5.2,split
 2026-11-27,157547,espn,MIA,Acaden Lewis,Brent Bland,G,-0.81,8,0,-7.1,-0.05,both under
@@ -500,8 +502,8 @@ date,draft_group,set,team,starter,bench,pos,corr,games,thin,starter_beat,bench_b
 2026-11-27,157547,espn,BAMA,Aden Holloway,Qayden Samuels,G,-0.68,5,0,12.85,0.55,both over
 2026-11-27,157547,espn,UNC,Terrence Brown,Jaydon Young,G,-0.97,6,0,-22.15,11.15,split
 2026-11-27,157547,espn,UNC,Matt Able,Jaydon Young,G,-0.88,6,0,5.55,11.15,both over
-2026-11-27,157547,em,MSST,RJ Johnson,Tajuan Simpkins,G,-0.66,7,0,-20.1,-12.7,both under
-2026-11-27,157547,espn,MSST,RJ Johnson,Tajuan Simpkins,G,-0.66,7,0,-20.1,-12.7,both under
+2026-11-27,157547,em,MSST,RJ Johnson,Tajuan Simpkins,G,-0.66,7,0,-1.35,6.05,split
+2026-11-27,157547,espn,MSST,RJ Johnson,Tajuan Simpkins,G,-0.66,7,0,-1.35,6.05,split
 2026-11-27,157547,espn,SDSU,Bear Cherry,Luca Vincini,F-C,-0.67,7,0,6.5,-7.65,split
 2026-11-27,157547,espn,SDSU,Bear Cherry,Luka Skoric,F-C,-0.51,7,0,6.5,-7.5,split
 2026-11-28,157555,espn,MINN,Grayson Grove,Malick Kordel,F-C,-0.82,7,0,-13.15,0.7,split

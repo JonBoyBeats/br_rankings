@@ -14,10 +14,10 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],RU@UNLV 3+,game,3,13,42,weak,-0.00095,0.091,,73,0.1096,0.0137,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],WISC 3+,team,3,14,42,weak,-0.00138,0.001,LEVERAGE,1,0.0,0.0,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],RU@UNLV 5+,game,5,15,42,weak,-0.00146,0.001,,4,0.0,0.0,,
-2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],ORE@ORST 3+,game,3,16,42,weak,-0.00147,0.09,,6,0.0,0.0,,
+2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],ORE@ORST 3+,game,3,16,42,weak,-0.00147,0.09,,18,0.0556,0.0,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],UH 3+,team,3,17,42,weak,-0.00152,0.001,FOCUS,1,0.0,0.0,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],VCU@STC 5+,game,5,18,42,weak,-0.00168,0.007,,3,0.0,0.0,,
-2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],ORE 3+,team,3,19,42,weak,-0.00169,0.012,CHALK,1,0.0,0.0,,
+2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],ORE 3+,team,3,19,42,weak,-0.00169,0.012,CHALK,5,0.0,0.0,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],STC 4+,team,4,20,42,weak,-0.00173,0.005,FADE,7,0.0,0.0,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],ORST 3+,team,3,21,42,weak,-0.00196,0.011,CHALK,0,,,,
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],WISC 4+,team,4,22,42,weak,-0.00199,0,LEVERAGE,0,,,,
@@ -57,7 +57,7 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Sebastian Mack,player,,14,79,even,-0.00014,0.12,,75,0.1067,0.0133,23.25,29.0
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Elijah Mahi,player,,15,79,even,-0.00016,0.345,,117,0.0513,0.0085,25.5,25.0
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Jake Ensminger,player,,16,79,even,-0.00018,0.164,,48,0.125,0.0,22.2,18.0
-2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Malique Ewin,player,,17,79,even,-0.00021,0.204,,0,,,30,
+2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Malique Ewin,player,,17,79,even,-0.00021,0.204,,129,0.1705,0.0233,30,44.5
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Mercy Miller,player,,18,79,even,-0.00022,0.083,,8,0.375,0.0,21.65,44.5
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Christian Gurdak,player,,19,79,even,-0.00022,0.398,,181,0.0718,0.011,28.65,29.25
 2026-11-19,157139,197974030,CBB $6K Pull Up Jumper [$2K to 1st],Xavier Edmonds,player,,20,79,even,-0.00025,0.334,,157,0.0955,0.0,34.8,33.0
@@ -1150,17 +1150,17 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Dior Johnson,player,,11,116,lean core,0.00094,0.233,,51,0.0784,0.0,37.5,34.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Jarin Stevenson,player,,12,116,lean core,0.00076,0.093,,26,0.0385,0.0,18.2,12.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Finley Bizjack,player,,13,116,lean core,0.00064,0.038,,4,0.0,0.0,22.6,23.0
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Josh Hubbard,player,,14,116,lean core,0.0001,0.1,,30,0.1667,0.0,31.8,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Josh Hubbard,player,,14,116,lean core,0.0001,0.1,,30,0.1667,0.0,31.8,23.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Miles Sadler,player,,15,116,even,-0.0001,0.127,,19,0.1053,0.0,32.6,33.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Alex Wilkins,player,,16,116,even,-0.00019,0.008,,2,0.0,0.0,25.16,17.5
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Thomas Bassong,player,,17,116,even,-0.00026,0.128,,22,0.0909,0.0,19.2,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Thomas Bassong,player,,17,116,even,-0.00026,0.128,,22,0.0909,0.0,19.2,14.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],DeWayne Brown II,player,,18,116,even,-0.00065,0.114,,15,0.0667,0.0,23,24.75
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],RJ Johnson,player,,19,116,even,-0.00071,0.031,,11,0.0,0.0,20.1,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],RJ Johnson,player,,19,116,even,-0.00071,0.031,,11,0.0,0.0,20.1,18.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Wes Enis,player,,20,116,even,-0.0009,0.136,,28,0.1429,0.0357,26.5,34.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Terrence Hill Jr.,player,,21,116,even,-0.00113,0.057,,13,0.0,0.0,21.6,24.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Blue Cain,player,,22,116,even,-0.00124,0.06,,21,0.2857,0.0476,27.6,31.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Chauncey Wiggins,player,,23,116,skip,-0.00154,0.047,,41,0.2439,0.0488,15.1,30.0
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Roko Prkacin,player,,24,116,fade,-0.00166,0.185,,21,0.0952,0.0,22.2,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Roko Prkacin,player,,24,116,fade,-0.00166,0.185,,21,0.0952,0.0,22.2,19.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Austin Swartz,player,,25,116,skip,-0.00169,0.032,,4,0.0,0.0,19.4,29.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Terrence Brown,player,,26,116,fade,-0.00178,0.407,,142,0.0775,0.007,26.9,4.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Acaden Lewis,player,,27,116,skip,-0.00184,0.09,,26,0.0385,0.0,28.1,21.0
@@ -1170,7 +1170,7 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],James Scott,player,,31,116,skip,-0.00223,0.055,,12,0.0833,0.0,17.9,7.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Cameron Fens,player,,32,116,fade,-0.00249,0.312,,35,0.0,0.0,14.3,1.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Ousmane N'Diaye,player,,33,116,skip,-0.00249,0.002,,8,0.0,0.0,18.05,7.75
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Kimani Hamilton,player,,34,116,skip,-0.0025,0.019,,6,0.0,0.0,19,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Kimani Hamilton,player,,34,116,skip,-0.0025,0.019,,6,0.0,0.0,19,28.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Sayon Keita,player,,35,116,skip,-0.0025,0.091,,12,0.0,0.0,15.8,13.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],BJ Davis,player,,36,116,skip,-0.00255,0.06,,6,0.5,0.0,31.1,68.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Izan Almansa,player,,37,116,skip,-0.00268,0.085,,21,0.1429,0.0,17.5,22.0
@@ -1190,11 +1190,11 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Flory Bidunga,player,,51,116,skip,-0.00467,0.045,,5,0.0,0.0,28.9,29.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Brenen Lorient,player,,52,116,skip,-0.00469,0.014,,3,0.3333,0.0,18,16.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Hudson Greer,player,,53,116,skip,-0.00469,0.048,,2,0.0,0.0,17.7,6.75
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Ivan Juric,player,,54,116,skip,-0.00476,0.118,,18,0.0556,0.0,33.3,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Ivan Juric,player,,54,116,skip,-0.00476,0.118,,18,0.0556,0.0,33.3,43.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Bear Cherry,player,,55,116,skip,-0.00503,0.067,,7,0.2857,0.1429,22,28.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Latrell Davis,player,,56,116,skip,-0.00505,0.14,,18,0.0,0.0,23.3,12.0
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Brant Byers,player,,57,116,skip,-0.0051,0.018,,2,0.0,0.0,17.7,0.0
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Thomas Allard,player,,58,116,skip,-0.0052,0.003,,1,0.0,0.0,13.9,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Brant Byers,player,,57,116,skip,-0.0051,0.018,,2,0.0,0.0,17.7,25.75
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Thomas Allard,player,,58,116,skip,-0.0052,0.003,,1,0.0,0.0,13.9,16.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Braden Huff,player,,59,116,skip,-0.00521,0.026,,4,0.0,0.0,28.5,19.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Dra Gibbs-Lawhorn,player,,60,116,skip,-0.00575,0.015,,4,0.0,0.0,21.7,20.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Jasen Green,player,,61,116,skip,-0.00583,0.011,,4,0.0,0.0,13.8,8.25
@@ -1215,7 +1215,7 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Damarion Dennis,player,,76,116,skip,-0.00747,0.05,,8,0.0,0.0,14.7,4.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Darrion Williams,player,,77,116,skip,-0.00748,0.028,,12,0.0,0.0,17.3,40.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Amari Allen,player,,78,116,skip,-0.00765,0.135,,62,0.0161,0.0,28.8,18.75
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Josh Reed,player,,79,116,skip,-0.00768,0.019,,1,0.0,0.0,23.4,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Josh Reed,player,,79,116,skip,-0.00768,0.019,,1,0.0,0.0,23.4,7.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Bassala Bagayoko,player,,80,116,skip,-0.00815,0.005,,0,,,7.9,0.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Xaivian Lee,player,,81,116,skip,-0.0082,0.008,,4,0.0,0.0,22.2,13.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Qayden Samuels,player,,82,116,skip,-0.00822,0.014,,8,0.0,0.0,11.7,12.25
@@ -1232,7 +1232,7 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Jalen Haralson,player,,93,116,skip,-0.00894,0.012,,5,0.0,0.0,13.1,11.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Davis Fogle,player,,94,116,skip,-0.00916,0.011,,3,0.0,0.0,28,44.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Aden Holloway,player,,95,116,skip,-0.00921,0.013,,12,0.1667,0.0,19.4,32.25
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Tristan Reed,player,,96,116,skip,-0.00948,0.003,,2,0.5,0.0,16.6,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Tristan Reed,player,,96,116,skip,-0.00948,0.003,,2,0.5,0.0,16.6,23.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Malik Reneau,player,,97,116,skip,-0.00949,0.0,,23,0.1739,0.0435,18.7,33.5
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Luka Skoric,player,,98,116,skip,-0.00954,0.001,,1,0.0,0.0,7.5,0.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Tarris Bouie,player,,99,116,skip,-0.00967,0.074,,1,0.0,0.0,7.7,0.0
@@ -1243,7 +1243,7 @@ date,draft_group,contest_id,contest,stack,kind,n,rank,of,read,scan_g_t1,scan_fie
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Carmelo Pacheco,player,,104,116,skip,-0.01183,0.0,,0,,,7.4,14.0
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Alex Samodurov,player,,105,116,skip,-0.01266,0.0,,0,,,7.9,3.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Anderson Diaz,player,,106,116,skip,-0.01344,0.0,,1,0.0,0.0,6.8,5.25
-2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Dasonte Bowen,player,,107,116,skip,-0.01549,0.0,,1,0.0,0.0,17.3,0.0
+2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Dasonte Bowen,player,,107,116,skip,-0.01549,0.0,,1,0.0,0.0,17.3,24.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Fredrick King,player,,108,116,skip,-0.02379,0.0,,0,,,5.5,29.75
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],Mading Kuany,player,,109,116,skip,-0.02379,0.0,,0,,,5.2,11.25
 2026-11-27,157547,198269753,CBB $3K Pull Up Jumper [$1K to 1st],DaKari Spear,player,,110,116,skip,-0.02379,0.0,,0,,,5,13.75

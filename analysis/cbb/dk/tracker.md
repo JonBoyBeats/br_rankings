@@ -10,20 +10,20 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 
 ### Open tests
 
+### Scoreboards
+
 - **F1+F2: bench refit before the team fit** · ADOPTED · since 2026-12-03
-  - DECISION DUE: 7 of 7 in, ahead 6.
+  - Kept 2026-12-09; ▲ on 6 of 7 nights, 4 of the last 5.
   - Nights: ▲▲▲▲▼▲▲
   - Forward: gain +0.039 ± 0.026 over 7 nights (DIRECTIONAL).
   - Backtest: n 6: T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS. (battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md))
-  - Forward: 7 of 7; decision: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
+  - Forward: 7 of 7; decision: Closed: kept 2026-12-09 (versions.csv proj-2026-12-09-f1f2-kept); flag for review if behind on most of the last 7 nights. The test's rule was: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
 - **Source blend: median of ours / Gajewski / RotoWire** · ADOPTED · since 2026-11-28
-  - DECISION DUE: 12 of 7 in, ahead 9.
+  - Adopted 2026-12-08; ▲ on 9 of 12 nights, 3 of the last 5.
   - Nights: ▲▲▲▲▲▼▲▲▲▼▼▲
   - Forward: gain +0.191 ± 0.083 over 12 nights (PROVEN).
   - Backtest: n 10: 7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired. (versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8))
-  - Forward: 12 of 7; decision: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
-### Scoreboards
-
+  - Forward: 12 of 7; decision: Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
 - **Minutes by tier, per source**
   - ▲ on 3 of 14 nights, 2 of the last 5.
   - Nights: ▲▼·▼▼▼▼▼▼▼▼▲▼▲
@@ -37,26 +37,26 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Nights: ·▼▲·▼▲▼▲▲▲▲▲▼▲
   - Forward: median − component points MAE +0.108 (▲ component better), ahead on 1 of 1 (too few); re-read at 10; Backfill 2026-11-27 to 2026-12-07 (prereg replay, context only): median − component points MAE +0.026 ± 0.021 (▲ component better), ahead on 9 of 13
 - **Starters and outs at lock, by source**
-  - ▲ on 0 of 32 nights, 0 of the last 5.
-  - Nights: ········▼··▼·▼▼▼···▼·▼······▼▼▼▼
-  - Era 3 1.8% ± 0.7% over 7 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8)
-  - Outs at lock that played: 2 of 42; starters under 8 minutes: 4 of 230 (this era). By source, all 14 source slates: 27+ under 8 — ours 9/429 (2.1%), best 9, Gajewski 19/471 (4.0%), best 8, RotoWire 14/388 (3.6%), best 6; Out/0 played 10+ — ours 5/264 (1.9%), best 10, Gajewski 26/725 (3.6%), best 5, RotoWire 11/70 (15.7%), best 6.
+  - Trending worse over the last 5 nights.
+  - Nights: ▲▲·▼··▲▲▲▼··▼·
+  - Era 3 1.8% ± 0.7% over 7 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
+  - Night records, every graded night: outs at lock that played 8 of 190; starters under 8 minutes 12 of 816.
 - **Team totals vs Vegas**
-  - ▲ on 13 of 32 nights, 3 of the last 5.
-  - Nights: ▲▲▼▼▲▲▼▼▼▼▼▲·▼▼▼▲▼··▼▲▲▲·▲▼▼▼▲▲▲
-  - Era 3 7.4 ± 0.7 over 7 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
-  - Season: bias (actual − implied) +0.2 ± 0.8 points over 32 nights; our team DK points vs actual, MAE 17.0 ± 0.8.
+  - ▲ on 14 of 32 nights, 3 of the last 5.
+  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼··▼▲▲▲▲▲▼▼▼▲▲▲
+  - Era 3 7.3 ± 0.7 over 7 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
+  - Season: bias (actual − implied) +0.3 ± 0.8 points over 32 nights; our team DK points vs actual, MAE 17.1 ± 0.8.
 
 ## Ownership
 
 ### Open tests
 
 - **Ownership: Gajewski value + game total (VA + T)** · ADOPTED · since 2026-12-01 (VA); 2026-12-03 (game-total term)
-  - Backtested strong on 6 nights; ahead on 7 of the first 8 forward nights.
-  - Nights: ▲▲▲▼▲▲▲▲
-  - Forward: gain +1.475 ± 0.563 over 8 nights (PROVEN).
+  - Backtested strong on 6 nights; ahead on 7 of the first 9 forward nights.
+  - Nights: ▲▲▲▼▲▲▲▲▼
+  - Forward: gain +1.227 ± 0.555 over 9 nights (PROVEN).
   - Backtest: n 6: VA vs V0 chalk MAE +1.09 ± 0.13 (6 of 6); the game-total term on VA +0.173 ± 0.068 (5 of 6, PROVEN), off-10+ +0.031 ± 0.010 (6 of 6), top-8 not worse. (versions.csv own-2026-12-03-va-total; battle-royale-research own_ship 43d97cb0)
-  - Forward: 8 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
+  - Forward: 9 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
 ### Scoreboards
 
 - **Chalk miss**
@@ -80,8 +80,8 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Chalk-band MAE per contest, by type and era.
 - **Nightly top-5 ownership misses**
   - A standing table, no nightly mark.
-  - 2026-12-07 (slate 157595): the five biggest misses, real − projected ownership.
-  - Causes over 29 slates: chalk team 46, other 33, Vegas total 29, late out / replacement 24, value concentration 10, price point 3.
+  - 2026-12-08 (slate 157597): the five biggest misses, real − projected ownership.
+  - Causes over 30 slates: chalk team 48, other 34, Vegas total 29, late out / replacement 25, value concentration 11, price point 3.
 
 ## Field simulation
 
@@ -105,7 +105,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Over-trust gauge**
   - Trending better over the last 5 nights.
   - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲·▼·▲▲▼▲
-  - Era 3 +0.0 ± 4.2 over 7 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
+  - Era 3 +0.1 ± 4.2 over 7 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
 - **Calibration**
   - ▲ on 3 of 4 nights, 3 of the last 4.
   - Nights: ▲▼▲▲
@@ -121,12 +121,12 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Era 3 +5.9 ± 3.9 over 7 nights; Prior era: Era 2 +3.6 ± 5.1 over 4 nights (sim − real points)
 - **Field construction, sim vs real**
   - ▲ on 3 of 30 nights, 0 of the last 5.
-  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▲▼▼▼▼▼▼▼▼▼
-  - Era 3 -27.6 ± 3.5 over 7 nights; Prior era: Era 2 -19.4 ± 5.0 over 5 nights (sim − real own-sum)
+  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▲▼▼▼▼▼▼
+  - Era 3 -31.8 ± 7.5 over 7 nights; Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)
 
 ### To build (not a test)
 
-- One shared field for And-One / Quarter Jukebox / Dime Time, with per-contest payout curves; Pull Up Jumper separate (battle-royale-research contest_classes_2026-12-03.md).
+- Still to build (not a test): simulate one shared field for the three cheap contests (And-One, Quarter Jukebox, Dime Time), since their fields look alike, but score each with its own prize table, because And-One pays much more to its top 1%. The Pull Up Jumper keeps its own field. The page already does this (one main field for those contests, each contest scored on its own payout table), so only the graders remain to be built.
 
 ## Bank
 
@@ -137,18 +137,18 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Forward: no graded nights yet.
   - Backtest: n 19: 19 slates × 3 seeds, paired: 10k vs the previous noise, lift within 1 +0.131 ± 0.050 (15/3) and top-100 coverage within 1 +2.48 pts (17/2), PROVEN; 5k vs plain base +0.080 ± 0.055 (15/3), DIRECTIONAL. (battle-royale-research 987ec435 (autopilot_v2_2026-12-03.md))
   - Forward: 0 of 10; decision: Review at 10 v2 slates (paired; the operator, 2026-12-03): keep v2 unless Autopilot (previous) is ahead on within 1 on 7+ of 10, or the mean paired within-1 difference is negative with its 2-SE range excluding 0; either reverts to Autopilot (previous), still selectable.
-- **Bank draw: plain + projection noise vs Draw-the-9** · FORWARD TEST · since 2026-11-28
-  - DECISION DUE: 12 of 10 in, ahead 10.
+### Scoreboards
+
+- **Bank draw: plain + projection noise vs Draw-the-9** · ADOPTED · since 2026-11-28
+  - Kept 2026-12-09; ▲ on 10 of 12 nights, 4 of the last 5.
   - Nights: ▲▲▲▲▲▼▲▲▲▲▼▲
   - Forward: gain +6.089 ± 2.836 over 12 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 12 of 10; decision: PROVISIONAL; review at 10 builds (now 12, batch item 2): the fallback is all plain (k 0).
-### Scoreboards
-
+  - Forward: 12 of 10; decision: Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 12, batch item 2): the fallback is all plain (k 0).
 - **Top-100 coverage lift: bank vs the field**
   - ▲ on 13 of 27 nights, 2 of the last 5.
   - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▲▲▲▼▲▲▼▲▼▲▲▲▼·▼
-  - Era 3 +7.3 ± 3.2 over 7 nights; Prior era: Era 2 +13.5 ± 4.7 over 5 nights (higher is better)
+  - Era 3 +7.3 ± 3.2 over 7 nights; Prior era: Era 2 +13.3 ± 4.7 over 5 nights (higher is better)
 
 ## Cut and keep
 
@@ -200,6 +200,12 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Forward: gain -7.145 ± 3.180 over 20 nights (NOISE).
   - Backtest: none (forward test only)
   - Forward: 24 of 30; decision: Review at 30 flagship nights (contest-selection rules, 5d1d430): size up, hold or quit on luck-removed ROI and finish pct against mains.
+- **Pull Up Jumper: And-One lineups against the flagship's own picks** · FORWARD TEST · since 2026-11-20
+  - No backtest; ahead on 11 of the first 14 forward nights.
+  - Nights: ▼▲▲▲▲▼▲▲▲▲▼▲▲▲
+  - Forward: gain +6.302 ± 3.623 over 14 nights (DIRECTIONAL).
+  - Backtest: none (forward test only)
+  - Forward: 14 of 30; decision: Read at the flagship review (30 flagship nights, now 24): keep half the Pull Up Jumper from the And-One portfolio, go back to the flagship's own fill, or go all And-One.
 ### Scoreboards
 
 - **Contest mix vs the rules**

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:05Z",
+ "updated": "2026-12-10T01:48Z",
  "rule": "confirmed: 30+ player-nights on 5+ nights, the same direction on 75%+ of nights, real/projected 25%+ off 1; dead: 5+ nights and the direction under 60% or within 10%",
  "patterns": [
   {
@@ -14,8 +14,8 @@
     "11-16 Kashie Natt 5/2%",
     "11-17 Andrej Stojakovic 4/9%",
     "11-17 Patrick Ngongba II 42/22%",
-    "11-18 Tyrin Jones 28/29%",
-    "11-18 Tahaad Pettiford 24/9%"
+    "11-18 Tahaad Pettiford 24/9%",
+    "11-18 Tyrin Jones 28/29%"
    ]
   },
   {
@@ -26,12 +26,12 @@
    "ratio": 1.08,
    "same_direction": "15 of 23",
    "examples": [
-    "11-16 Milan Momcilovic 1/0%",
-    "11-16 Azavier Robinson 7/13%",
-    "11-17 Christian Reeves 3/3%",
-    "11-17 Caleb Foster 2/2%",
-    "11-18 Dennis Parker Jr. 4/2%",
-    "11-18 Will Thengvall 0/0%"
+    "11-16 Nikola Kusturica 43/45%",
+    "11-16 Mason Williams 2/0%",
+    "11-17 Joaquim Boumtje Boumtje 8/2%",
+    "11-17 Carlos Medlock Jr. 1/0%",
+    "11-18 Christian Reeves 2/3%",
+    "11-18 Egor Amosov 0/0%"
    ]
   },
   {
@@ -44,10 +44,10 @@
    "examples": [
     "11-18 Dillon Battie 50/40%",
     "11-18 Caleb Holt 14/20%",
-    "11-19 Brady Koehler 40/56%",
-    "11-19 George Kimble III 44/13%",
-    "11-19 Xavier Edmonds 36/31%",
-    "11-19 Ilay Dolinski 0/0%"
+    "11-19 Roman Domon 65/52%",
+    "11-19 Denzel Aberdeen 32/4%",
+    "11-19 Ilay Dolinski 0/0%",
+    "11-19 Jasper Johnson 15/1%"
    ]
   },
   {
@@ -62,8 +62,8 @@
     "11-16 Eric Dailey Jr. 9/22%",
     "11-17 Tyran Stokes 20/8%",
     "11-17 Tre White 15/13%",
-    "11-18 Thomas Dowd 5/7%",
-    "11-18 Tahaad Pettiford 24/9%"
+    "11-18 Tahaad Pettiford 24/9%",
+    "11-18 Thomas Dowd 5/7%"
    ]
   },
   {
@@ -74,60 +74,60 @@
    "ratio": 0.87,
    "same_direction": "20 of 30",
    "examples": [
+    "11-16 Amani Hansberry 31/29%",
     "11-16 Milan Momcilovic 1/0%",
-    "11-16 Derin Saran 3/5%",
+    "11-17 Andrej Stojakovic 4/9%",
     "11-17 Baye Ndongo 9/12%",
-    "11-17 Luigi Suigo 4/20%",
-    "11-18 Ivan Kharchenkov 24/49%",
-    "11-18 Motiejus Krivas 5/15%"
+    "11-18 Motiejus Krivas 5/15%",
+    "11-18 Ivan Kharchenkov 24/49%"
    ]
   },
   {
    "pattern": "round-number salaries",
    "status": "dead",
-   "player_nights": 1545,
+   "player_nights": 1552,
    "nights": 30,
-   "ratio": 0.97,
+   "ratio": 0.98,
    "same_direction": "17 of 30",
    "examples": [
-    "11-16 Grigorije Avramovic 0/0%",
-    "11-16 Hassan Washington 0/0%",
-    "11-17 Clemens Sokolov 0/0%",
-    "11-17 Drake Cardwell 0/0%",
-    "11-18 Jelani McKoy 0/0%",
-    "11-18 Jayden Dawson 0/0%"
+    "11-16 Kaleb Smith 0/0%",
+    "11-16 Jordan Houegban 0/0%",
+    "11-17 Ilia Frolov 0/0%",
+    "11-17 Timofei Rudovskii 0/1%",
+    "11-18 Christian Reeves 2/3%",
+    "11-18 Jelani McKoy 0/0%"
    ]
   },
   {
    "pattern": "ranked teams (AP, else coaches)",
    "status": "dead",
-   "player_nights": 1423,
+   "player_nights": 1425,
    "nights": 29,
    "ratio": 1.08,
-   "same_direction": "22 of 29",
+   "same_direction": "23 of 29",
    "examples": [
-    "11-16 Jordan Houegban 0/0%",
-    "11-16 Jaylen Petty 5/18%",
-    "11-17 Jordan Scott 2/22%",
-    "11-17 Abdou Toure 0/0%",
-    "11-18 Dennis Parker Jr. 4/2%",
-    "11-18 Will Thengvall 0/0%"
+    "11-16 Nikola Kusturica 43/45%",
+    "11-16 Eric Dailey Jr. 9/22%",
+    "11-17 Ilia Frolov 0/0%",
+    "11-17 Jalen Haralson 4/6%",
+    "11-18 Christian Reeves 2/3%",
+    "11-18 Egor Amosov 0/0%"
    ]
   },
   {
    "pattern": "the national TV games",
    "status": "dead",
-   "player_nights": 2764,
+   "player_nights": 2767,
    "nights": 27,
-   "ratio": 1.02,
+   "ratio": 1.03,
    "same_direction": "17 of 27",
    "examples": [
-    "11-17 Trevor Manhertz 0/1%",
-    "11-17 Jordan Scott 2/22%",
-    "11-18 Dennis Parker Jr. 4/2%",
-    "11-18 Will Thengvall 0/0%",
-    "11-19 Blake Muschalek 0/0%",
-    "11-19 Jonathan Sanderson 1/3%"
+    "11-17 Ilia Frolov 0/0%",
+    "11-17 Jalen Haralson 4/6%",
+    "11-18 Christian Reeves 2/3%",
+    "11-18 Tyran Stokes 0/0%",
+    "11-19 Isaiah Brown 0/0%",
+    "11-19 Martin Somerville 12/34%"
    ]
   },
   {
@@ -139,11 +139,11 @@
    "same_direction": "19 of 28",
    "examples": [
     "11-18 Thomas Dowd 5/7%",
-    "11-18 Javan Buchanan 0/0%",
-    "11-19 Amadou Seini 3/9%",
-    "11-19 Jonathan Sanderson 1/3%",
-    "11-19 Christian Reeves 0/0%",
-    "11-19 Braden East 0/0%"
+    "11-18 Kolby King 5/9%",
+    "11-19 Seydou Traore 4/4%",
+    "11-19 Owen Freeman 21/6%",
+    "11-19 Braden East 0/0%",
+    "11-19 Jackson Kiss 3/4%"
    ]
   }
  ]
