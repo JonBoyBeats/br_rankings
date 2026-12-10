@@ -1,6 +1,6 @@
 // The Live page's Games bar (2026-12-09) on the DraftKings college slate: the DK page's fixture slate (tests/dk_fixture),
 // its saved build for your lineups and one made-up live ESPN game (as tests/live_dk.js), at phone width.
-//   node tests/live_games_bar.js [screenshot.png]
+//   node tests/live_games_bar.js [screenshot.png]      LIVE_GB_SHOTS=<dir>: the bar in each Fld mode, live_<mode>.png
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const R = path.join(__dirname, ".."), FIX = R + "/tests/dk_fixture";
 const morning = JSON.parse(fs.readFileSync(FIX + "/dk_cbb_morning.json")), sl = morning.slates[0];
@@ -46,25 +46,30 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
     const blocks = [...document.querySelectorAll("#gamesBar .gb-g")];
     return { n: blocks.length, first: blocks[0].dataset.game, line: blocks[0].querySelector(".gb-gl").innerText.replace(/\s+/g, " "),
              teams: [...blocks[0].querySelectorAll(".gb-t")].map(t => [...t.children].map(c => c.textContent)),
-             foot: document.getElementById("gamesFoot").innerText.replace(/\s+/g, " "), sum: document.getElementById("gamesSum").textContent,
+             head: [...document.querySelectorAll("#gamesBar .gb-h > span")].map(x => x.textContent), modes: blocks.map(b => (b.querySelector(".gb-md") || {}).textContent || ""),
+             foot: document.getElementById("gamesFoot").innerText.replace(/\s+/g, " "), footTitle: document.getElementById("gamesFoot").title, sum: document.getElementById("gamesSum").textContent,
              wide: document.documentElement.scrollWidth };
   });
   const row = g.teams.find(t => t[0] === P.team) || [];
   ok(g.n === new Set(Object.values(sl.players).map(p => p.game)).size, "one block per game (" + g.n + ")");
   ok(g.first === P.game, "the live game with points first (" + g.first + ")");
-  ok(/^H2 10:00 45 \/ \d+ pts$/.test(g.line), "game line: clock, points so far / projected (" + g.line + ")");
-  ok(row[4] === "45/" + Math.round(proj), "team points: 45 so far / " + Math.round(proj) + " projected, every player (" + row[4] + ")");
-  ok(row[5] === (44.75 / (proj * 0.75)).toFixed(2), "pace = points / (projection x 30/40 played) (" + row[5] + " vs " + (44.75 / (proj * 0.75)).toFixed(2) + ")");
-  ok(row[1] === Math.round(100 * meHit) + "% " + meAvg.toFixed(2), "Me: share of your lineups with one, and players a lineup (" + row[1] + ")");
-  ok(row[2] === "–" && row[3] === "–", "Field and ± blank with no standings loaded");
+  ok(/^H2 10:00 45 \/ \d+ DK pts$/.test(g.line), "game line: clock, points so far / projected, labelled DK pts; no Fld label with no Fld (" + g.line + ")");
+  // no standings and no projected ownership published: Fld and ± blank for every team, so both columns are hidden
+  ok(JSON.stringify(g.head) === JSON.stringify(["Team", "% lineups", "per lu", "DK pts", "Pace"]) && g.teams.every(t => t.length === 5) && g.modes.every(m => m === ""),
+     "blank columns hidden: no standings, no projected ownership -> Fld and ± gone, header Team, % lineups, per lu, DK pts, Pace (" + g.head.join(" | ") + ")");
+  ok(row[3] === "45/" + Math.round(proj), "team points: 45 so far / " + Math.round(proj) + " projected, every player (" + row[3] + ")");
+  ok(row[4] === (44.75 / (proj * 0.75)).toFixed(2), "pace = points / (projection x 30/40 played) (" + row[4] + " vs " + (44.75 / (proj * 0.75)).toFixed(2) + ")");
+  ok(row[1] === Math.round(100 * meHit) + "%" && row[2] === meAvg.toFixed(2), "Me split: % lineups (share of your lineups with one) and per lu (players a lineup) (" + row[1] + ", " + row[2] + ")");
   // still to tip: your slots in games whose tip is after the clock (none of those has an ESPN line here)
   const now = new Date(sl.start).getTime() + 2 * 3600e3, tip = {};
   Object.values(sl.players).forEach(p => { if (!tip[p.game] || p.game_start < tip[p.game]) tip[p.game] = p.game_start; });
   const late = new Set(Object.keys(tip).filter(k => Date.parse(tip[k]) >= now && k !== P.game)), slots = L.flat();     // his game is live on ESPN
   const N = slots.filter(id => sl.players[id] && late.has(sl.players[id].game)).length;
   const M = new Set(slots.filter(id => sl.players[id] && late.has(sl.players[id].game)).map(id => sl.players[id].game)).size;
-  ok(g.foot.startsWith("Still to tip: " + N + " of your player slots (" + Math.round(100 * N / slots.length) + "%) across " + M + " game" + (M === 1 ? "" : "s")) &&
-     /Me: 46 lineups \(the saved build\)/.test(g.foot), "footer (" + g.foot + ")");
+  const nextTip = Object.keys(tip).filter(k => late.has(k)).map(k => tip[k]).sort()[0];
+  const wantF = N + " slots (" + Math.round(100 * N / slots.length) + "%) to tip" + (nextTip ? " · next " + new Date(nextTip).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" }) + " PT" : "");
+  ok(g.foot === wantF && M >= 1, "footer, one line: '" + wantF + "' (" + g.foot + ")");
+  ok(/^As of .+ PT · Me: 46 lineups \(the saved build\) · Fld: no contest standings loaded/.test(g.footTitle), "footer hover: the as-of time and the sources (" + g.footTitle + ")");
   ok(g.wide <= 375, "no sideways scroll at 375px (" + g.wide + ")");
   // the field's %Drafted from a contest's standings loaded for late swap (as the Field column)
   const g2 = await pg.evaluate(async ([dg, name, team]) => {
@@ -73,12 +78,52 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
       q.onsuccess = () => { const tx = q.result.transaction("files", "readwrite"); tx.objectStore("files").put({ slate: String(dg), stand: [{ name: "c.csv", text: stand, contest: "CBB $5 Pull Up Jumper" }], saved: Date.now() }); tx.oncomplete = ok; }; });
     state.dkActual = {}; render(); await new Promise(r => setTimeout(r, 400));
     const t = [...document.querySelectorAll("#gamesBar .gb-t")].find(x => x.children[0].textContent === team);
-    return { row: [...t.children].map(c => c.textContent), cls: t.children[3].className, foot: document.getElementById("gamesFoot").innerText };
+    const blocks = [...document.querySelectorAll("#gamesBar .gb-g")];
+    return { row: [...t.children].map(c => c.textContent), cls: t.children[4].className, foot: document.getElementById("gamesFoot").title,
+             head: [...document.querySelectorAll("#gamesBar .gb-h > span")].map(x => x.textContent),
+             modes: Object.fromEntries(blocks.map(b => [b.dataset.game, (b.querySelector(".gb-md") || {}).textContent || ""])),
+             line: blocks.find(b => b.querySelector(".gb-t") && [...b.querySelectorAll(".gb-t")].some(x => x.children[0].textContent === team)).querySelector(".gb-gl").innerText.replace(/\s+/g, " ") };
   }, [String(sl.draft_group_id), P.name, P.team]);
   const d = meAvg - 0.375;
-  ok(g2.row[2] === "0.38" && g2.row[3] === (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2), "Field 0.38 from the standings' 37.5%, ± = Me − Field (" + g2.row.join(" ") + ")");
+  ok(g2.row[3] === "0.38" && g2.row[4] === (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2), "Fld real 0.38 from the standings' 37.5%, ± = per lu − Fld (" + g2.row.join(" ") + ")");
   ok(g2.cls === (d >= 0.05 ? "gb-up" : d <= -0.05 ? "gb-dn" : ""), "± coloured past 0.05 (" + g2.cls + ")");
-  ok(/Field: CBB \$5 Pull Up Jumper %Drafted/.test(g2.foot), "footer names the standings");
+  ok(JSON.stringify(g2.head) === JSON.stringify(["Team", "% lineups", "per lu", "Fld", "±", "DK pts", "Pace"]), "with Fld somewhere, Fld and ± come back (" + g2.head.join(" | ") + ")");
+  ok(g2.modes[P.game] === "fld real" && / fld real 45 \/ \d+ DK pts$/.test(g2.line) && Object.keys(g2.modes).filter(k => k !== P.game).every(k => g2.modes[k] === ""),
+     "Fld real labelled on the revealed game's line; games the standings don't reveal stay blank (no projected ownership tonight) (" + g2.line + ")");
+  ok(/Fld: CBB \$5 Pull Up Jumper %Drafted/.test(g2.foot), "footer hover names the standings");
+  // the proj hook: a projected ownership map in state.dkProjOwn[dg] (none is published yet) gives every unrevealed game
+  // "fld proj", Fld = its players' projected ownership summed /100; the revealed game stays real
+  const g3 = await pg.evaluate(async ([dg, team]) => {
+    const own = {}; Object.keys(state.dkRows).forEach((id, i) => { own[id] = (i % 9) * 1.5; });
+    state.dkProjOwn = { [dg]: own }; render(); await new Promise(r => setTimeout(r, 100));
+    const blocks = [...document.querySelectorAll("#gamesBar .gb-g")], out = { modes: {}, bad: [] };
+    blocks.forEach(b => {
+      out.modes[b.dataset.game] = (b.querySelector(".gb-md") || {}).textContent || "";
+      if (out.modes[b.dataset.game] !== "fld proj") return;
+      [...b.querySelectorAll(".gb-t")].forEach(t => { const tm = t.children[0].textContent;
+        const want = Object.keys(state.dkRows).filter(id => state.dkRows[id].game === b.dataset.game && state.dkRows[id].team === tm).reduce((a, id) => a + own[id] / 100, 0);
+        if (t.children[3].textContent !== want.toFixed(2)) out.bad.push([b.dataset.game, tm, t.children[3].textContent, want.toFixed(2)]); });
+    });
+    return out;
+  }, [String(sl.draft_group_id), P.team]);
+  ok(g3.modes[P.game] === "fld real" && Object.keys(g3.modes).filter(k => k !== P.game).every(k => g3.modes[k] === "fld proj") && !g3.bad.length,
+     "Fld proj hook: with a projected ownership map, unrevealed games read 'fld proj' = projected ownership summed /100; the revealed game stays real (" + JSON.stringify(g3.bad.slice(0, 2)) + ")");
+  // 375px, each Fld state: no sideways scroll, every cell inside the screen, no value clipped; screenshots
+  const phone = async (mode, set) => {
+    await pg.evaluate(([dg, s]) => { if (s !== "proj") delete state.dkProjOwn; else state.dkProjOwn = { [dg]: Object.fromEntries(Object.keys(state.dkRows).map((id, i) => [id, (i % 9) * 1.5])) };
+      if (s === "none") { state.dkActual = { [dg]: null }; } else if (s === "keep") {} render(); document.getElementById("gamesBar").open = true; }, [String(sl.draft_group_id), set]);
+    await pg.waitForTimeout(150);
+    const x = await pg.evaluate(() => { const bar = document.getElementById("gamesBar");
+      const worst = Math.max(...[...bar.querySelectorAll(".gb-t span, .gb-gl span, .gb-f")].map(e => e.getBoundingClientRect().right));
+      const over = [...bar.querySelectorAll(".gb-t > span, .gb-gl > span")].filter(e => !e.matches(".gb-t > span:first-child") && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent);
+      return { page: document.documentElement.scrollWidth, w: innerWidth, worst, over }; });
+    ok(x.page <= 375 && x.worst <= x.w && !x.over.length, "375px, " + mode + ": no sideways scroll, every cell inside the screen, no value clipped (" + JSON.stringify(x) + ")");
+    if (process.env.LIVE_GB_SHOTS) await pg.locator("#gamesBar").screenshot({ path: path.join(process.env.LIVE_GB_SHOTS, "live_" + mode + ".png") });
+  };
+  await phone("proj_hook", "proj");
+  await phone("real", null);
+  await phone("nostand", "none");
+  await pg.evaluate(() => { state.dkActual = {}; render(); });
   // open stays open after a reload
   await pg.reload();
   await pg.waitForFunction(() => /Updated/.test(document.getElementById("status").textContent), null, { timeout: 30000 });

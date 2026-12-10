@@ -127,10 +127,12 @@
 #gamesBar .gb-g { border-top: 1px solid var(--line); padding: 4px 0; }
 #gamesBar .gb-gl { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
 #gamesBar .gb-gl .in { color: var(--live); }
-#gamesBar .gb-t { display: grid; grid-template-columns: minmax(0, 1fr) 62px 34px 40px 62px 36px; gap: 4px; align-items: baseline; }
+#gamesBar .gb-t { display: grid; grid-template-columns: var(--gb-cols, minmax(0, 1fr) 48px 34px 34px 40px 56px 34px); gap: 4px; align-items: baseline; }
 #gamesBar .gb-t > span { text-align: right; white-space: nowrap; }
 #gamesBar .gb-t > span:first-child { text-align: left; overflow: hidden; text-overflow: ellipsis; }
-#gamesBar .gb-h { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+#gamesBar .gb-h { color: var(--muted); font-size: 10px; letter-spacing: .02em; align-items: end; }
+#gamesBar .gb-h > span { white-space: normal; line-height: 1.15; }
+#gamesBar .gb-md { color: var(--muted); font-size: 10px; }
 #gamesBar .gb-up { color: var(--live); } #gamesBar .gb-dn { color: var(--bad); }
 #gamesBar .hot { color: #f0a64a; } #gamesBar .cold { color: #7fb2e5; }
 #gamesBar .gb-f { border-top: 1px solid var(--line); padding-top: 4px; color: var(--muted); }
@@ -1423,12 +1425,19 @@ function renderLineups(fld, rowsByApp) {
    swap, as the Field column, since this page has no projected ownership; "–" without one), Me − Field (green or red past
    ±0.05), its DraftKings points so far against its projection (every player of the team, Outs at 0), and Pace = points /
    (projection x share of the game played: regulation 40 minutes, OT and Final 1), hot over GAMES_HOT, cold under
-   GAMES_COLD. Live points and clocks are this page's own ESPN pull: no fetch of its own; it redraws with every refresh. */
+   GAMES_COLD. Live points and clocks are this page's own ESPN pull: no fetch of its own; it redraws with every refresh.
+   2026-12-10 (the owner via the hub; display only), as on the DK page's bar: Me splits into "% lineups" and "per lu"; Fld is
+   labelled per game line, "real" in a game the loaded standings reveal, "proj" from a projected ownership map when one is
+   published (dkProjOwn; none tonight), else blank; ± = per lu − Fld; a column blank for every team is hidden; the points
+   read "DK pts"; the footer is "N slots (P%) to tip · next H:MM PM PT", the as-of time and sources in its hover. */
 var GAMES_HOT = 1.1, GAMES_COLD = 0.9;
-/** The numbers, pure. o.rows: {id, game, tip, team, proj, own (% or null), fp (points so far or null), g (ESPN game or
-    null)}; o.L: your lineups (ids); o.now. */
+/** The numbers, pure. o.rows: {id, game, tip, team, proj, own (real %Drafted, % or null: null = not in the loaded
+    standings), pown (projected ownership %, or null: none published), fp (points so far or null), g (ESPN game or null)};
+    o.L: your lineups (ids); o.now. Fld (2026-12-10): "real" in a game the loaded standings reveal (any of its players
+    listed; its unlisted players 0), else "proj" when a projected ownership map is loaded (pown on any of its players),
+    else none (blank). ± = per lu − Fld. */
 function gamesSummary(o) {
-  var gm = {}, by = {}, L = o.L || [], hasOwn = o.rows.some(function (r) { return r.own != null; });
+  var gm = {}, by = {}, L = o.L || [];
   o.rows.forEach(function (r) {
     by[r.id] = r; if (!r.game) return;
     var g = gm[r.game] = gm[r.game] || { tip: null, g: null, teams: {} };
@@ -1439,18 +1448,19 @@ function gamesSummary(o) {
   var games = Object.keys(gm).map(function (k) {
     var G = gm[k], eg = G.g, tipped = eg ? eg.state !== "pre" : !!(G.tip && Date.parse(G.tip) < o.now);
     var share = !tipped ? 0 : eg ? played(eg) : null;
-    var order = String(k).split("@").filter(function (t) { return G.teams[t]; });
-    Object.keys(G.teams).forEach(function (t) { if (order.indexOf(t) < 0) order.push(t); });
+    var order = String(k).split("@").filter(function (t) { return G.teams[t]; }), all = [];
+    Object.keys(G.teams).forEach(function (t) { if (order.indexOf(t) < 0) order.push(t); all = all.concat(G.teams[t]); });
+    var fld = all.some(function (r) { return r.own != null; }) ? "real" : all.some(function (r) { return r.pown != null; }) ? "proj" : null;
     var teams = order.map(function (t) {
       var P = G.teams[t], ids = {}; P.forEach(function (r) { ids[r.id] = 1; });
       var hit = 0, cnt = 0; L.forEach(function (l) { var c = l.filter(function (id) { return ids[id]; }).length; cnt += c; if (c) hit++; });
-      var meAvg = L.length ? cnt / L.length : null, field = hasOwn ? P.reduce(function (a, r) { return a + (r.own || 0) / 100; }, 0) : null;
+      var meAvg = L.length ? cnt / L.length : null, field = !fld ? null : P.reduce(function (a, r) { return a + ((fld === "real" ? r.own : r.pown) || 0) / 100; }, 0);
       var pj = P.reduce(function (a, r) { return a + (r.proj || 0); }, 0);
       var act = tipped && eg ? P.reduce(function (a, r) { return a + (r.fp || 0); }, 0) : null;
       return { team: t, me: L.length ? hit / L.length : null, meAvg: meAvg, field: field, diff: meAvg != null && field != null ? meAvg - field : null,
                proj: pj, act: act, pace: act != null && share > 0 && pj > 0 ? act / (pj * share) : null };
     });
-    return { game: k, tip: G.tip, tipped: tipped, status: !tipped ? null : eg ? eg.label : "Tipped", live: !!(eg && eg.state === "in"),
+    return { game: k, tip: G.tip, tipped: tipped, fld: fld, status: !tipped ? null : eg ? eg.label : "Tipped", live: !!(eg && eg.state === "in"),
              act: tipped && eg ? teams.reduce(function (a, x) { return a + x.act; }, 0) : null, proj: teams.reduce(function (a, x) { return a + x.proj; }, 0), teams: teams };
   });
   games.sort(function (a, b) {
@@ -1464,13 +1474,18 @@ function gamesSummary(o) {
   var next = games.filter(function (g) { return !g.tipped && g.tip; }).map(function (g) { return g.tip; }).sort()[0] || null;
   return { games: games, foot: { N: N, tot: tot, pct: tot ? N / tot : 0, M: Object.keys(inG).length, next: next }, lineups: L.length };
 }
+/* FLD proj's hook (2026-12-10): a per-player projected ownership map for the slate, {DK id: %}, in state.dkProjOwn[dg].
+   Nothing on the public mirror carries the DK page's shown ownership yet (the field file's own is the field file's, not
+   the shown VA stack; the own queue lists post-lock misses only), so nothing fills it tonight and FLD is real-only. A later
+   mirror publish sets state.dkProjOwn[sl.dg] and the bar's proj mode follows with no other change. */
+function dkProjOwn(sl) { var m = state.dkProjOwn && state.dkProjOwn[sl.dg]; return m && typeof m === "object" ? m : null; }
 function renderGamesBar(sl, rows, dx) {
-  var bar = $("gamesBar"), act = dkActual(sl);
+  var bar = $("gamesBar"), act = dkActual(sl), po = dkProjOwn(sl);
   var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var R = rows.map(function (r) {
     var c = state.dkRows[r.p.player_id] || {}, own = act ? act.own[DKSwap.norm(r.p.first_name + " " + r.p.last_name)] : null;
     return { id: r.p.player_id, game: c.game, tip: c.game_start, team: c.team || r.p.team, proj: c.status === "Out" ? 0 : c.fp_dk || 0,
-             own: act ? own || 0 : null, fp: r.fp, g: r.g };
+             own: own != null ? own : null, pown: po && po[r.p.player_id] != null ? +po[r.p.player_id] : null, fp: r.fp, g: r.g };
   });
   var S = gamesSummary({ rows: R, L: dx && dx.L, now: Date.now() });
   bar.hidden = !S.games.length;
@@ -1478,25 +1493,36 @@ function renderGamesBar(sl, rows, dx) {
   var hm = function (iso) { return pt(new Date(iso), { hour: "numeric", minute: "2-digit" }); };
   var f2 = function (v) { return v == null ? "–" : v.toFixed(2); }, n0 = function (v) { return v == null ? "–" : String(Math.round(v)); };
   var sg = function (v) { return v == null ? "" : v >= 0.05 ? "gb-up" : v <= -0.05 ? "gb-dn" : ""; };
+  var pc = function (v) { return v == null ? "" : v > GAMES_HOT ? "hot" : v < GAMES_COLD ? "cold" : ""; };
   var nLive = S.games.filter(function (g) { return g.tipped && g.status !== "Final"; }).length, nFin = S.games.filter(function (g) { return g.status === "Final"; }).length;
   $("gamesSum").textContent = "· " + S.games.length + " games" + (nLive ? ", " + nLive + " live" : "") + (nFin ? ", " + nFin + " final" : "") +
     ", " + S.games.filter(function (g) { return !g.tipped; }).length + " to tip";
-  var hd = '<div class="gb-t gb-h"><span>Team</span><span title="Me: the share of your lineups with 1+ of its players, and your average players a lineup from it">Me</span>' +
-    '<span title="Field: its players\' ownership summed /100, the field\'s average players a lineup from it (the real %Drafted from a contest\'s standings loaded for late swap)">Fld</span>' +
-    '<span title="Me − Field, players a lineup">±</span><span title="DraftKings points so far / projected (every player of the team)">Pts</span><span title="Points / (projected × share of the game played)">Pace</span></div>';
+  /* The columns (2026-12-10, as the DK page's Swap step bar): % lineups and per lu (Me split in two), Fld, ±, DK pts, Pace;
+     a column blank (–) for every team is left out and the grid narrowed to match. v(x): the team's value, null = blank. */
+  var C = [
+    { k: "lu", w: "48px", h: "% lineups", tip: "The share of your lineups with 1+ of its players", v: function (x) { return x.me; }, s: function (x) { return Math.round(100 * x.me) + "%"; } },
+    { k: "per", w: "34px", h: "per lu", tip: "Your players a lineup from it (average)", v: function (x) { return x.meAvg; }, s: function (x) { return f2(x.meAvg); } },
+    { k: "fld", w: "34px", h: "Fld", tip: "Field, players a lineup: real, the loaded standings' %Drafted summed /100 (a game they reveal); proj, the projected ownership summed /100 (when published)", v: function (x) { return x.field; }, s: function (x) { return f2(x.field); } },
+    { k: "pm", w: "40px", h: "±", tip: "per lu − Fld, players a lineup", v: function (x) { return x.diff; }, s: function (x) { return (x.diff >= 0 ? "+" : "−") + Math.abs(x.diff).toFixed(2); }, c: function (x) { return sg(x.diff); } },
+    { k: "pts", w: "56px", h: "DK pts", tip: "DraftKings points so far / projected (every player of the team; not the score)", v: function (x) { return x.act == null && x.proj == null ? null : 1; }, s: function (x) { return n0(x.act) + "/" + n0(x.proj); } },
+    { k: "pace", w: "34px", h: "Pace", tip: "DK points / (projected × share of the game played)", v: function (x) { return x.pace; }, s: function (x) { return x.pace.toFixed(2); }, c: function (x) { return pc(x.pace); } }
+  ].filter(function (c) { return S.games.some(function (g) { return g.teams.some(function (x) { return c.v(x) != null; }); }); });
+  $("gamesBody").style.setProperty("--gb-cols", ["minmax(0, 1fr)"].concat(C.map(function (c) { return c.w; })).join(" "));
+  var hd = '<div class="gb-t gb-h"><span>Team</span>' + C.map(function (c) { return '<span data-col="' + c.k + '" title="' + esc(c.tip) + '">' + esc(c.h) + "</span>"; }).join("") + "</div>";
   var body = S.games.map(function (g) {
-    return '<div class="gb-g" data-game="' + esc(g.game) + '"><div class="gb-gl"><span' + (g.live ? ' class="in"' : "") + ">" + esc(g.tipped ? g.status : hm(g.tip) + " PT") + "</span><span>" +
-      n0(g.act) + " / " + n0(g.proj) + " pts</span></div>" +
+    return '<div class="gb-g" data-game="' + esc(g.game) + '"><div class="gb-gl"><span><span' + (g.live ? ' class="in"' : "") + ">" + esc(g.tipped ? g.status : hm(g.tip) + " PT") + "</span>" +
+      (g.fld ? ' <span class="gb-md" data-fld="' + g.fld + '" title="Fld: ' + (g.fld === "real" ? "the loaded standings' %Drafted" : "the projected ownership") + '">fld ' + g.fld + "</span>" : "") +
+      "</span><span>" + n0(g.act) + " / " + n0(g.proj) + " DK pts</span></div>" +
       g.teams.map(function (x) {
-        return '<div class="gb-t"><span>' + esc(x.team) + "</span><span>" + (x.me == null ? "–" : Math.round(100 * x.me) + "% " + f2(x.meAvg)) + "</span><span>" + f2(x.field) +
-          '</span><span class="' + sg(x.diff) + '">' + (x.diff == null ? "–" : (x.diff >= 0 ? "+" : "−") + Math.abs(x.diff).toFixed(2)) + "</span><span>" + n0(x.act) + "/" + n0(x.proj) +
-          '</span><span class="' + (x.pace == null ? "" : x.pace > GAMES_HOT ? "hot" : x.pace < GAMES_COLD ? "cold" : "") + '">' + (x.pace == null ? "–" : x.pace.toFixed(2)) + "</span></div>";
+        return '<div class="gb-t"><span>' + esc(x.team) + "</span>" + C.map(function (c) { var v = c.v(x);
+          return '<span data-col="' + c.k + '"' + (v != null && c.c && c.c(x) ? ' class="' + c.c(x) + '"' : "") + ">" + (v == null ? "–" : c.s(x)) + "</span>"; }).join("") + "</div>";
       }).join("") + "</div>";
   }).join("");
   var F = S.foot;
-  $("gamesBody").innerHTML = hd + body + '<div class="gb-f" id="gamesFoot">' + (!S.lineups ? "No lineups found for Me: pick them on the DK page, or Save build there." :
-    "Still to tip: " + F.N + " of your player slots (" + Math.round(100 * F.pct) + "%) across " + F.M + " game" + (F.M === 1 ? "" : "s") + (F.next ? " · next tip " + hm(F.next) + " PT" : "")) +
-    "<br>Me: " + S.lineups + " lineups (" + esc(dx ? dx.src : "none") + ") · Field: " + (act ? esc(act.title) + " %Drafted" : "no contest standings loaded for late swap") + "</div>";
+  var why = "As of " + hm(new Date().toISOString()) + " PT · Me: " + S.lineups + " lineups (" + (dx ? dx.src : "none") + ") · Fld: " +
+    (act ? act.title + " %Drafted where revealed" : "no contest standings loaded for late swap") + (po ? "; projected ownership elsewhere" : "");
+  $("gamesBody").innerHTML = hd + body + '<div class="gb-f" id="gamesFoot" title="' + esc(why) + '">' + (!S.lineups ? "No lineups found for Me: pick them on the DK page, or Save build there." :
+    F.N + " slots (" + Math.round(100 * F.pct) + "%) to tip" + (F.next ? " · next " + hm(F.next) + " PT" : "")) + "</div>";
 }
 function render() {
   var sl = state.slate, host = $("list");
