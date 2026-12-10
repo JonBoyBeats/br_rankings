@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:39Z",
+ "updated": "2026-12-10T14:09Z",
  "rule": "confirmed: 30+ player-nights on 5+ nights, the same direction on 75%+ of nights, real/projected 25%+ off 1; dead: 5+ nights and the direction under 60% or within 10%",
  "patterns": [
   {
@@ -10,12 +10,12 @@
    "ratio": 1.08,
    "same_direction": "20 of 31",
    "examples": [
-    "11-16 Kashie Natt 5/2%",
     "11-16 Anthony Felesi 2/3%",
+    "11-16 Kashie Natt 5/2%",
     "11-17 Patrick Ngongba II 42/22%",
     "11-17 Andrej Stojakovic 4/9%",
-    "11-18 Tahaad Pettiford 24/9%",
-    "11-18 Tyrin Jones 28/29%"
+    "11-18 Tyrin Jones 28/29%",
+    "11-18 Tahaad Pettiford 24/9%"
    ]
   },
   {
@@ -26,12 +26,12 @@
    "ratio": 1.07,
    "same_direction": "15 of 24",
    "examples": [
-    "11-16 Alex Wilkins 1/0%",
-    "11-16 Eric Dailey Jr. 9/22%",
-    "11-17 Jacob Theodosiou 0/0%",
-    "11-17 Kur Teng 0/0%",
-    "11-18 Maksim Brnovic 0/0%",
-    "11-18 Jaye Nash 0/0%"
+    "11-16 Mason Williams 2/0%",
+    "11-16 Eric Freeny 0/5%",
+    "11-17 Dame Sarr 3/2%",
+    "11-17 Paul Mbiya 0/0%",
+    "11-18 Atticus Richmond 0/0%",
+    "11-18 Silas Demary Jr. 13/21%"
    ]
   },
   {
@@ -42,12 +42,12 @@
    "ratio": 1.21,
    "same_direction": "22 of 29",
    "examples": [
-    "11-18 Dillon Battie 50/40%",
     "11-18 Leroy Blyden Jr. 46/24%",
+    "11-18 Dillon Battie 50/40%",
+    "11-19 Denzel Aberdeen 32/4%",
     "11-19 George Kimble III 44/13%",
-    "11-19 Braeden Smith 16/37%",
-    "11-19 Ilay Dolinski 0/0%",
-    "11-19 Tariq Francis 32/12%"
+    "11-19 Owen Foxwell 5/6%",
+    "11-19 Lino Mark 64/36%"
    ]
   },
   {
@@ -60,10 +60,10 @@
    "examples": [
     "11-16 Nikola Kusturica 43/45%",
     "11-16 Eric Dailey Jr. 9/22%",
-    "11-17 Tre White 15/13%",
     "11-17 Tyran Stokes 20/8%",
-    "11-18 Thomas Dowd 5/7%",
-    "11-18 Tahaad Pettiford 24/9%"
+    "11-17 Tre White 15/13%",
+    "11-18 Tahaad Pettiford 24/9%",
+    "11-18 Thomas Dowd 5/7%"
    ]
   },
   {
@@ -74,11 +74,11 @@
    "ratio": 0.88,
    "same_direction": "20 of 31",
    "examples": [
-    "11-16 Ben Hammond 52/42%",
-    "11-16 Milan Momcilovic 1/0%",
-    "11-17 Luigi Suigo 4/20%",
-    "11-17 Billy Richmond III 2/1%",
-    "11-18 Tahaad Pettiford 24/9%",
+    "11-16 Derin Saran 3/5%",
+    "11-16 Trent Perry 5/16%",
+    "11-17 Baye Ndongo 9/12%",
+    "11-17 Jeremy Fears Jr. 20/17%",
+    "11-18 Silas Demary Jr. 13/21%",
     "11-18 Caleb Holt 14/20%"
    ]
   },
@@ -90,12 +90,12 @@
    "ratio": 0.98,
    "same_direction": "18 of 31",
    "examples": [
-    "11-16 Koren Johnson 0/0%",
-    "11-16 Trent MacLean 0/0%",
-    "11-17 Thomas Dowd 1/2%",
-    "11-17 Tajuan Simpkins 1/2%",
-    "11-18 Jaye Nash 0/0%",
-    "11-18 Luke Barnett 0/0%"
+    "11-16 Chancellor Perkins 0/0%",
+    "11-16 Colt Ness 0/0%",
+    "11-17 Brady Muller 0/0%",
+    "11-17 Colin Hawkins 0/0%",
+    "11-18 Atticus Richmond 0/0%",
+    "11-18 Kevin Overton 1/0%"
    ]
   },
   {
@@ -106,12 +106,12 @@
    "ratio": 1.08,
    "same_direction": "23 of 30",
    "examples": [
-    "11-16 Eric Dailey Jr. 9/22%",
-    "11-16 Eric Freeny 0/5%",
-    "11-17 Davion Thompson 46/30%",
-    "11-17 Jordan Smith Jr. 2/1%",
-    "11-18 Maksim Brnovic 0/0%",
-    "11-18 Jaye Nash 0/0%"
+    "11-16 Markell Alston 0/0%",
+    "11-16 Sergej Macura 3/12%",
+    "11-17 Jordan Scott 2/22%",
+    "11-17 Landon Davis 0/0%",
+    "11-18 Atticus Richmond 0/0%",
+    "11-18 Silas Demary Jr. 13/21%"
    ]
   },
   {
@@ -122,12 +122,12 @@
    "ratio": 1.02,
    "same_direction": "17 of 28",
    "examples": [
-    "11-17 Davion Thompson 46/30%",
+    "11-17 Jordan Scott 2/22%",
     "11-17 Cam Miles 6/14%",
-    "11-18 Drake Cardwell 0/0%",
-    "11-18 Jalen Cunningham 0/0%",
-    "11-19 Devin Brown 0/0%",
-    "11-19 Logan Duncomb 12/9%"
+    "11-18 Atticus Richmond 0/0%",
+    "11-18 Terrance Ford Jr. 0/0%",
+    "11-19 Finley Bizjack 7/10%",
+    "11-19 Adam Olsen 6/5%"
    ]
   },
   {
@@ -139,11 +139,11 @@
    "same_direction": "20 of 29",
    "examples": [
     "11-18 Martin Somerville 0/6%",
-    "11-18 Kolby King 5/9%",
-    "11-19 Javan Buchanan 2/6%",
+    "11-18 Kevin Overton 1/0%",
     "11-19 Thomas Dowd 5/11%",
-    "11-19 Sebastian Mack 17/12%",
-    "11-19 Corey Hadnot II 0/0%"
+    "11-19 Caleb Williams 2/4%",
+    "11-19 Braden East 0/0%",
+    "11-19 Sebastian Mack 17/12%"
    ]
   }
  ]

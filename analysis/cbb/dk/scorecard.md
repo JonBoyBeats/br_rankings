@@ -8,16 +8,16 @@
 | minutes | ROTATION minutes MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 33 | 6.74 ± 0.20 (33) | 6.53 ± 0.29 (19) | 6.57 ± 0.27 (21)* | +0.07 ± 0.07 (19) | +0.07 ± 0.07 (21) |
 | per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | last 7 | 9.76 ± 1.38 (7) | 9.92 ± 1.34 (7) | 9.78 ± 1.37 (7) | -0.16 ± 0.11 (7) | -0.02 ± 0.17 (7) |
 | per-minute | STARS points MAE | proj-2026-12-03-f1f2 (2026-12-03 from 157585) | settled | season 33 | 9.47 ± 0.40 (33) | 9.49 ± 0.59 (19) | 9.53 ± 0.53 (21)* | -0.08 ± 0.12 (19) | -0.04 ± 0.11 (21) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | last 7 | 12.24 ± 1.14 (7) (52%) | 11.90 ± 1.22 (7) (50%) | 10.90 ± 0.87 (6) (47%) | -0.05 ± 0.28 (7) | -0.12 ± 0.51 (6) |
-| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | season 33 | 12.10 ± 0.49 (31) (50%) | 12.01 ± 0.64 (20) (48%) | 11.97 ± 0.59 (20) (49%)* | -0.00 ± 0.15 (20) | -0.35 ± 0.31 (20) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | last 7 | 12.22 ± 1.14 (7) (52%) | 11.89 ± 1.22 (7) (50%) | 10.87 ± 0.87 (6) (47%) | -0.04 ± 0.28 (7) | -0.12 ± 0.51 (6) |
+| ownership | chalk-band MAE (off 10+) | own-2026-12-10-va-stack (2026-12-10) | settling 0 of 7 | season 33 | 12.10 ± 0.49 (31) (50%) | 12.00 ± 0.64 (20) (48%) | 11.96 ± 0.59 (20) (49%)* | +0.00 ± 0.15 (20) | -0.35 ± 0.31 (20) |
 | field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settled | last 7 | +2.8 ± 3.9 (7) (+5.0 ± 4.3 (7)) | n/a | n/a | n/a | n/a |
 | field | sim - real: cash line (top 10%) | field-2026-12-03-classes (2026-12-03 from 157585) | settled | season 33 | +4.8 ± 3.4 (25) (+6.4 ± 3.3 (25)) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | last 7 | +6.6 ± 1.2 (7) | n/a | n/a | n/a | n/a |
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | season 33 | +5.9 ± 1.0 (27) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | last 7 | +34.29 ± 63.96 (7) (58 pct); +27 ± 31 (7) % of fees | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | season 33 | +8.84 ± 20.76 (27) (58 pct); +19 ± 20 (27) % of fees | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | last 7 | +4.94 ± 98.70 (7) (+36%) | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | season 33 | -6.45 ± 26.59 (31) (+8%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | last 7 | +11.65 ± 104.78 (7) (+37%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | season 33 | -4.94 ± 27.64 (31) (+8%) | n/a | n/a | n/a | n/a |
 
 Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first 7 slates):
 
@@ -166,9 +166,9 @@ Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out
 
 Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).
 
-- last 7: ours +2.1 ± 8.4 (7), field -0.6 ± 4.9 (7), ours − field +2.7 ± 4.9 (7)
+- last 7: ours +2.1 ± 8.4 (7), field -0.5 ± 4.9 (7), ours − field +2.6 ± 4.9 (7)
 - season 27: ours -5.1 ± 3.7 (27), field +2.4 ± 3.0 (27), ours − field -7.5 ± 3.0 (27)
-- last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.4
+- last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.7
 
 
 ## Fill by contest type (proposal 1, from 2026-11-28)
@@ -347,7 +347,7 @@ The page's live P+D field per class, recomputed from each saved build (scripts/d
   - 2026-12-06_157593 (6 games): top-5 +29.9 / +28.6; top-10 MAE 9.8 / 9.7; duplicated -3.5 / -4.8
   - 2026-12-07_157595 (4 games): top-5 -7.9 / -9.8; top-10 MAE 7.0 / 7.1; duplicated -8.5 / -8.0 (old draw, before amendment 3: +4.1 / +4.4)
   - 2026-12-08_157597 (6 games): top-5 +5.2 / +6.6; top-10 MAE 17.8 / 18.1; duplicated +7.4 / +7.9 (old draw, before amendment 3: +32.7 / +33.6)
-  - 2026-12-09_157973 (5 games): top-5 +58.7 / +59.3; top-10 MAE 12.5 / 12.5; duplicated -4.8 / -4.3 (old draw, before amendment 3: +23.7 / +23.7)
+  - 2026-12-09_157973 (5 games): top-5 +58.6 / +58.5; top-10 MAE 12.1 / 12.3; duplicated -5.0 / -4.1 (old draw, before amendment 3: +17.8 / +18.3)
   - Trigger (top-5 summed ownership above +15): 3 of the first 5 (5 P+D nights so far)
   - **TRIGGERED**: bring the coordinator a refit of the main class's r / q
 
@@ -441,6 +441,6 @@ The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (q
 | 2026-12-06 | 25.20 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 0% | 79% | 79% | no flagship (don't quit) |
 | 2026-12-07 | 33.40 | 135.00 | 20.00 | 51.00 | 9 (9) | 14% | 8% | 10% | 10% | small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00) |
 | 2026-12-08 | 42.00 | 150.00 | 20.00 | 38.50 | 10 (10) | 17% | 9% | 11% | 12% | ok |
-| 2026-12-09 | 33.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 14% | 9% | 11% | 9% | small contest outside the cap list (3 entries) |
+| 2026-12-09 | 50.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 19% | 8% | 10% | 15% | small contest outside the cap list (3 entries) |
 
 Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.

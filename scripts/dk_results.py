@@ -571,10 +571,12 @@ def build(slates=None, arms=None, today=None):
     srcdoc = S.source_grades()
     evals = E.read(E.EVAL)
     mine = my_rows(evals)
-    sel = selection(mine, finish_pcts(mine))
+    # hand copies (contests_supplement.json hand_copy, e.g. 2026-12-09 198662106): in the money and fees, out of the
+    # finish-pct reviews (flagships vs mains), which judge the page's fills
+    sel = selection(mine, finish_pcts(E.without_hand_copies(mine)))
     # fill_shadow / main_best / cut / keep / wucap (2026-12-04 tidy-up): written by dk_scorecard but missing here, so their
     # sections and RED lines never reached scorecard.md or the Results tab
-    parts = [("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
+    parts = [("standings", S.unlisted_standings_lines()), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
              ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
              ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("gamma", S.gamma_dial_lines()), ("flag_best", S.flag_best_lines()), ("andone_split", S.andone_split_lines()), ("tier_a", S.tier_a_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]

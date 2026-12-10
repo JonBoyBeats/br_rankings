@@ -428,6 +428,103 @@
     ]
    ],
    "source": "DraftKings' public contest details page (detailspop, the page scripts/dk_cbb.py payouts() reads), fetched 2026-12-08 after the contest ended; the lobby files had no table because dk_cbb.py fetched tables only at 100+ entries before battle-royale-research bcf3a7b"
+  },
+  "198662106": {
+   "id": 198662106,
+   "date": "2026-12-09",
+   "draft_group": 157973,
+   "name": "CBB $500 And-One",
+   "entry_fee": 1,
+   "entries": 594,
+   "size": 594,
+   "max_per_user": 17,
+   "prizes": 500,
+   "payouts": [
+    [
+     1,
+     1,
+     50
+    ],
+    [
+     2,
+     2,
+     40
+    ],
+    [
+     3,
+     3,
+     30
+    ],
+    [
+     4,
+     4,
+     22
+    ],
+    [
+     5,
+     5,
+     16
+    ],
+    [
+     6,
+     7,
+     12
+    ],
+    [
+     8,
+     10,
+     9
+    ],
+    [
+     11,
+     15,
+     6.5
+    ],
+    [
+     16,
+     25,
+     4.5
+    ],
+    [
+     26,
+     45,
+     3
+    ],
+    [
+     46,
+     79,
+     2
+    ],
+    [
+     80,
+     136,
+     1.5
+    ]
+   ],
+   "source": "DraftKings' public contest details page (detailspop, the page scripts/dk_cbb.py payouts() reads), fetched 2026-12-10 after the contest ended (594 of 594 entries, max 17 a user, $1, $500 in prizes; the table sums to $500). No lobby file lists it: it was posted after the 16:23 UTC lobby pull and filled before the 22:12 UTC pull, and DraftKings drops a full contest from the lobby",
+   "hand_copy": {
+    "of": "198651972",
+    "slots": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "note": "hand-entered 12-09: not in the lobby pull (posted and filled between the 16:23 and 22:12 UTC pulls), so the page never filled it; the owner entered the first 17 lineups of the $1.5K And-One (198651972) portfolio, slots 0-16, by hand (matched by player set, none late-swapped). Graded for money only; kept out of every fill, bank and cut verdict."
+   }
   }
  }
 }

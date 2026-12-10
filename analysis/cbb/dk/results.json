@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-10T12:43:04+00:00",
+  "generated": "2026-12-10T14:23:13+00:00",
   "through": "2026-12-09",
   "nights": 24,
   "note": "24 nights (33 slates), 2026-11-16 to 2026-12-09. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -51,11 +51,11 @@
  ],
  "money": {
   "totals": {
-   "entries": 1654,
-   "fees": 2873.4,
-   "won": 2673.33,
-   "net": -200.07,
-   "roi": -0.0696
+   "entries": 1671,
+   "fees": 2890.4,
+   "won": 2737.33,
+   "net": -153.07,
+   "roi": -0.053
   },
   "series": [
    {
@@ -198,19 +198,19 @@
    },
    {
     "date": "2026-12-09",
-    "fees": 244.75,
-    "won": 782.26,
-    "net_cum": -200.07
+    "fees": 261.75,
+    "won": 846.26,
+    "net_cum": -153.07
    }
   ],
   "by_type": [
    {
     "label": "Mains",
-    "entries": 1492,
-    "fees": 694.9,
-    "won": 1230.0,
-    "net": 535.1,
-    "roi": 0.77
+    "entries": 1509,
+    "fees": 711.9,
+    "won": 1294.0,
+    "net": 582.1,
+    "roi": 0.8177
    },
    {
     "label": "Flagship",
@@ -250,11 +250,11 @@
    },
    {
     "label": "$0.26-$1",
-    "entries": 516,
-    "fees": 516.0,
-    "won": 1011.82,
-    "net": 495.82,
-    "roi": 0.9609
+    "entries": 533,
+    "fees": 533.0,
+    "won": 1075.82,
+    "net": 542.82,
+    "roi": 1.0184
    },
    {
     "label": "$1.01-$5",
@@ -311,11 +311,11 @@
    },
    {
     "label": "2026-12-07",
-    "entries": 262,
-    "fees": 734.65,
-    "won": 869.64,
-    "net": 134.99,
-    "roi": 0.1837,
+    "entries": 279,
+    "fees": 751.65,
+    "won": 933.64,
+    "net": 181.99,
+    "roi": 0.2421,
     "n_nights": 3
    }
   ],
@@ -323,15 +323,15 @@
    {
     "label": "Mains",
     "what": "And-One, Quarter Jukebox, Dime Time; the High Five from 2026-12-07",
-    "contests": 99,
-    "entries": 1492,
-    "fees": 694.9,
-    "won": 1230.0,
-    "net": 535.1,
-    "roi": 0.77,
-    "top1": 0.0282,
-    "top10": 0.1488,
-    "cash": 0.3177,
+    "contests": 100,
+    "entries": 1509,
+    "fees": 711.9,
+    "won": 1294.0,
+    "net": 582.1,
+    "roi": 0.8177,
+    "top1": 0.0285,
+    "top10": 0.1498,
+    "cash": 0.3194,
     "exp_top1": 0.0105,
     "exp_top10": 0.1007,
     "exp_cash": 0.24
@@ -712,16 +712,16 @@
    },
    {
     "date": "2026-12-09",
-    "contests": 10,
-    "entries": 84,
-    "fees": 244.75,
-    "won": 782.26,
-    "net": 537.51,
-    "net_cum": -200.07,
-    "top1": 0.131,
-    "top10": 0.4286,
-    "cash": 0.619,
-    "exp_cash": 0.2349,
+    "contests": 11,
+    "entries": 101,
+    "fees": 261.75,
+    "won": 846.26,
+    "net": 584.51,
+    "net_cum": -153.07,
+    "top1": 0.1188,
+    "top10": 0.396,
+    "cash": 0.5941,
+    "exp_cash": 0.2348,
     "check": "small contest outside the cap list (3 entries)"
    }
   ],
@@ -736,11 +736,11 @@
    },
    {
     "label": "2-19 entries",
-    "entries": 483,
-    "fees": 1694.7,
-    "won": 1087.2,
-    "net": -607.5,
-    "roi": -0.3585
+    "entries": 500,
+    "fees": 1711.7,
+    "won": 1151.2,
+    "net": -560.5,
+    "roi": -0.3275
    },
    {
     "label": "20+ entries",
@@ -1185,19 +1185,19 @@
     },
     {
      "date": "2026-12-09",
-     "fees": 244.75,
+     "fees": 261.75,
      "fees_by_type": {
-      "main": 33.75,
+      "main": 50.75,
       "flagship": 150.0,
       "qualifier": 20.0,
       "small": 41.0
      },
      "flagship_entries": 10,
      "puj_entries": 10,
-     "share_main": 0.138,
-     "share_1000": 0.09,
-     "share_20": 0.11,
-     "share_low_fee": 0.094,
+     "share_main": 0.194,
+     "share_1000": 0.084,
+     "share_20": 0.103,
+     "share_low_fee": 0.153,
      "checked": true,
      "flags": [
       "small contest outside the cap list (3 entries)"
@@ -1421,10 +1421,10 @@
  },
  "finishes": {
   "season": {
-   "teams": 1654,
-   "top1": 0.0272,
-   "top10": 0.1415,
-   "cash": 0.3017,
+   "teams": 1671,
+   "top1": 0.0275,
+   "top10": 0.1424,
+   "cash": 0.3034,
    "exp_top1": 0.0118,
    "exp_top10": 0.1011,
    "exp_cash": 0.2356,
@@ -1798,13 +1798,13 @@
    {
     "date": "2026-12-09",
     "slate": "2026-12-09_157973",
-    "teams": 84,
-    "top1": 0.131,
-    "top10": 0.4286,
-    "cash": 0.619,
-    "exp_top1": 0.0115,
-    "exp_top10": 0.1014,
-    "exp_cash": 0.2349,
+    "teams": 101,
+    "top1": 0.1188,
+    "top10": 0.396,
+    "cash": 0.5941,
+    "exp_top1": 0.0113,
+    "exp_top10": 0.1013,
+    "exp_cash": 0.2348,
     "vs_random_dollars": 403.59
    }
   ]
@@ -1969,12 +1969,12 @@
     "chip": "settling 0 of 7",
     "since": "2026-12-10",
     "tag": "own-2026-12-10-va-stack",
-    "read": "last 7: LIVE 12.24 ± 1.14 (7) (52%); LIVE − PREV -0.05 ± 0.28 (7); LIVE − RULER -0.12 ± 0.51 (6)",
+    "read": "last 7: LIVE 12.22 ± 1.14 (7) (52%); LIVE − PREV -0.04 ± 0.28 (7); LIVE − RULER -0.12 ± 0.51 (6)",
     "rule": "PREVIOUS due",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Ownership accuracy, popular players",
     "what": "How far our ownership projections miss for the popular players.",
-    "plain_status": "Off by 12.24 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 12.22 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2001,12 +2001,12 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: +4.94 ± 98.70 (7) (+36%)",
+    "read": "last 7: +11.65 ± 104.78 (7) (+37%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Results: money",
     "what": "Our net winnings a night over the last week of nights.",
-    "plain_status": "Won $4.94 a night over the last 7 nights (return +36%). Higher is better.",
+    "plain_status": "Won $11.65 a night over the last 7 nights (return +37%). Higher is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2462,7 +2462,7 @@
   },
   {
    "title": "Over-trust gauge (batch item 5, 2026-11-28)",
-   "note": "Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights). - last 7: ours +2.1 ± 8.4 (7), field -0.6 ± 4.9 (7), ours − field +2.7 ± 4.9 (7) - season 27: ours -5.1 ± 3.7 (27), field +2.4 ± 3.0 (27), ours − field -7.5 ± 3.0 (27) - last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.4"
+   "note": "Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights). - last 7: ours +2.1 ± 8.4 (7), field -0.5 ± 4.9 (7), ours − field +2.6 ± 4.9 (7) - season 27: ours -5.1 ± 3.7 (27), field +2.4 ± 3.0 (27), ours − field -7.5 ± 3.0 (27) - last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.7"
   },
   {
    "title": "Fill by contest type (proposal 1, from 2026-11-28)",
@@ -2518,7 +2518,7 @@
   },
   {
    "title": "P+D field vs the real field (from 2026-12-03; fill_diag_prereg amendment 2)",
-   "note": "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Drawn at most the field's size, without replacement (amendment 3); where the old draw (contest size, with replacement) read differently its duplication is shown beside. Triggers, both seeds needed: mains top-5 above +15, flagship duplication below -10, on 3 of the first 5 P+D nights: bring the coordinator a refit of that class's r / q. - Flagship: - 2026-12-03_157585 (3 games): top-5 -14.4 / -12.4; top-10 MAE 8.4 / 6.9; duplicated -14.8 / -13.4 - 2026-12-04_157825 (3 games): top-5 +12.3 / +8.0; top-10 MAE 16.0 / 15.3; duplicated +7.4 / +8.0 - 2026-12-05_157589 (8 games): top-5 -28.6 / -29.1; top-10 MAE 13.1 / 13.8; duplicated +4.3 / +3.4 - 2026-12-05_157591 (9 games): top-5 -13.7 / +0.5; top-10 MAE 11.8 / 11.9; duplicated -14.6 / -11.2 - 2026-12-07_157595 (4 games): top-5 -29.0 / -20.8; top-10 MAE 7.1 / 6.7; duplicated -4.6 / -5.3 - 2026-12-08_157597 (6 games): top-5 -14.6 / -10.1; top-10 MAE 22.6 / 23.0; duplicated +4.7 / +6.7 - 2026-12-09_157973 (5 games): top-5 +74.2 / +73.3; top-10 MAE 16.6 / 16.3; duplicated +4.5 / +3.4 - Trigger (share duplicated below -10): 2 of the first 5 (5 P+D nights so far) - Main: - 2026-12-03_157585 (3 games): top-5 +35.5 / +35.7; top-10 MAE 11.5 / 11.7; duplicated -0.4 / -1.2 (old draw, before amendment 3: +13.4 / +12.4) - 2026-12-04_157825 (3 games): top-5 +51.3 / +52.2; top-10 MAE 14.2 / 14.3; duplicated +9.6 / +10.0 (old draw, before amendment 3: +39.8 / +40.5) - 2026-12-05_157589 (8 games): top-5 +4.5 / +5.4; top-10 MAE 11.9 / 11.9; duplicated +6.0 / +6.5 - 2026-12-05_157591 (9 games): top-5 +4.1 / +4.5; top-10 MAE 10.1 / 9.8; duplicated -20.9 / -19.9 (old draw, before amendment 3: -6.5 / -5.3) - 2026-12-06_157593 (6 games): top-5 +29.9 / +28.6; top-10 MAE 9.8 / 9.7; duplicated -3.5 / -4.8 - 2026-12-07_157595 (4 games): top-5 -7.9 / -9.8; top-10 MAE 7.0 / 7.1; duplicated -8.5 / -8.0 (old draw, before amendment 3: +4.1 / +4.4) - 2026-12-08_157597 (6 games): top-5 +5.2 / +6.6; top-10 MAE 17.8 / 18.1; duplicated +7.4 / +7.9 (old draw, before amendment 3: +32.7 / +33.6) - 2026-12-09_157973 (5 games): top-5 +58.7 / +59.3; top-10 MAE 12.5 / 12.5; duplicated -4.8 / -4.3 (old draw, before amendment 3: +23.7 / +23.7) - Trigger (top-5 summed ownership above +15): 3 of the first 5 (5 P+D nights so far) - **TRIGGERED**: bring the coordinator a refit of the main class's r / q"
+   "note": "The page's live P+D field per class, recomputed from each saved build (scripts/dk_pd_field.py, kept in battle-royale-research), drawn at contest size, sim minus real per night (seed 11 / 12): top-5 summed ownership, MAE on the real top-10 owned, share of lineups duplicated (pts); game count from the slate file (reporting only). Drawn at most the field's size, without replacement (amendment 3); where the old draw (contest size, with replacement) read differently its duplication is shown beside. Triggers, both seeds needed: mains top-5 above +15, flagship duplication below -10, on 3 of the first 5 P+D nights: bring the coordinator a refit of that class's r / q. - Flagship: - 2026-12-03_157585 (3 games): top-5 -14.4 / -12.4; top-10 MAE 8.4 / 6.9; duplicated -14.8 / -13.4 - 2026-12-04_157825 (3 games): top-5 +12.3 / +8.0; top-10 MAE 16.0 / 15.3; duplicated +7.4 / +8.0 - 2026-12-05_157589 (8 games): top-5 -28.6 / -29.1; top-10 MAE 13.1 / 13.8; duplicated +4.3 / +3.4 - 2026-12-05_157591 (9 games): top-5 -13.7 / +0.5; top-10 MAE 11.8 / 11.9; duplicated -14.6 / -11.2 - 2026-12-07_157595 (4 games): top-5 -29.0 / -20.8; top-10 MAE 7.1 / 6.7; duplicated -4.6 / -5.3 - 2026-12-08_157597 (6 games): top-5 -14.6 / -10.1; top-10 MAE 22.6 / 23.0; duplicated +4.7 / +6.7 - 2026-12-09_157973 (5 games): top-5 +74.2 / +73.3; top-10 MAE 16.6 / 16.3; duplicated +4.5 / +3.4 - Trigger (share duplicated below -10): 2 of the first 5 (5 P+D nights so far) - Main: - 2026-12-03_157585 (3 games): top-5 +35.5 / +35.7; top-10 MAE 11.5 / 11.7; duplicated -0.4 / -1.2 (old draw, before amendment 3: +13.4 / +12.4) - 2026-12-04_157825 (3 games): top-5 +51.3 / +52.2; top-10 MAE 14.2 / 14.3; duplicated +9.6 / +10.0 (old draw, before amendment 3: +39.8 / +40.5) - 2026-12-05_157589 (8 games): top-5 +4.5 / +5.4; top-10 MAE 11.9 / 11.9; duplicated +6.0 / +6.5 - 2026-12-05_157591 (9 games): top-5 +4.1 / +4.5; top-10 MAE 10.1 / 9.8; duplicated -20.9 / -19.9 (old draw, before amendment 3: -6.5 / -5.3) - 2026-12-06_157593 (6 games): top-5 +29.9 / +28.6; top-10 MAE 9.8 / 9.7; duplicated -3.5 / -4.8 - 2026-12-07_157595 (4 games): top-5 -7.9 / -9.8; top-10 MAE 7.0 / 7.1; duplicated -8.5 / -8.0 (old draw, before amendment 3: +4.1 / +4.4) - 2026-12-08_157597 (6 games): top-5 +5.2 / +6.6; top-10 MAE 17.8 / 18.1; duplicated +7.4 / +7.9 (old draw, before amendment 3: +32.7 / +33.6) - 2026-12-09_157973 (5 games): top-5 +58.6 / +58.5; top-10 MAE 12.1 / 12.3; duplicated -5.0 / -4.1 (old draw, before amendment 3: +17.8 / +18.3) - Trigger (top-5 summed ownership above +15): 3 of the first 5 (5 P+D nights so far) - **TRIGGERED**: bring the coordinator a refit of the main class's r / q"
   },
   {
    "title": "Bank (batch item 2, from 2026-11-28)",
@@ -2926,15 +2926,15 @@
     ],
     [
      "2026-12-09",
-     "33.75",
+     "50.75",
      "150.00",
      "20.00",
      "41.00",
      "10 (10)",
-     "14%",
-     "9%",
-     "11%",
-     "9%",
+     "19%",
+     "8%",
+     "10%",
+     "15%",
      "small contest outside the cap list (3 entries)"
     ]
    ]
@@ -3138,36 +3138,36 @@
      {
       "window": "last 7",
       "cells": [
-       "12.24 ± 1.14 (7) (52%)",
-       "11.90 ± 1.22 (7) (50%)",
-       "10.90 ± 0.87 (6) (47%)",
-       "-0.05 ± 0.28 (7)",
+       "12.22 ± 1.14 (7) (52%)",
+       "11.89 ± 1.22 (7) (50%)",
+       "10.87 ± 0.87 (6) (47%)",
+       "-0.04 ± 0.28 (7)",
        "-0.12 ± 0.51 (6)"
       ],
       "fields": {
        "live": {
-        "mean": 12.236,
+        "mean": 12.222,
         "se": 1.14,
         "n": 7
        },
        "prev": {
-        "mean": 11.904,
-        "se": 1.221,
+        "mean": 11.889,
+        "se": 1.223,
         "n": 7
        },
        "ruler": {
-        "mean": 10.897,
-        "se": 0.874,
+        "mean": 10.874,
+        "se": 0.87,
         "n": 6
        },
        "d_prev": {
-        "mean": -0.048,
-        "se": 0.281,
+        "mean": -0.044,
+        "se": 0.282,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.124,
-        "se": 0.51,
+        "mean": -0.12,
+        "se": 0.509,
         "n": 6
        },
        "live_off": {
@@ -3176,13 +3176,13 @@
         "n": 7
        },
        "prev_off": {
-        "mean": 0.503,
+        "mean": 0.504,
         "se": 0.056,
         "n": 7
        },
        "ruler_off": {
-        "mean": 0.467,
-        "se": 0.04,
+        "mean": 0.466,
+        "se": 0.039,
         "n": 6
        },
        "ruler_backfilled": false
@@ -3192,44 +3192,44 @@
       "window": "season 33",
       "cells": [
        "12.10 ± 0.49 (31) (50%)",
-       "12.01 ± 0.64 (20) (48%)",
-       "11.97 ± 0.59 (20) (49%)*",
-       "-0.00 ± 0.15 (20)",
+       "12.00 ± 0.64 (20) (48%)",
+       "11.96 ± 0.59 (20) (49%)*",
+       "+0.00 ± 0.15 (20)",
        "-0.35 ± 0.31 (20)"
       ],
       "fields": {
        "live": {
-        "mean": 12.103,
+        "mean": 12.099,
         "se": 0.495,
         "n": 31
        },
        "prev": {
-        "mean": 12.008,
-        "se": 0.639,
+        "mean": 12.003,
+        "se": 0.64,
         "n": 20
        },
        "ruler": {
-        "mean": 11.969,
+        "mean": 11.962,
         "se": 0.592,
         "n": 20
        },
        "d_prev": {
-        "mean": -0.001,
+        "mean": 0.001,
         "se": 0.147,
         "n": 20
        },
        "d_ruler": {
-        "mean": -0.35,
+        "mean": -0.349,
         "se": 0.312,
         "n": 20
        },
        "live_off": {
-        "mean": 0.5,
+        "mean": 0.501,
         "se": 0.024,
         "n": 31
        },
        "prev_off": {
-        "mean": 0.479,
+        "mean": 0.48,
         "se": 0.03,
         "n": 20
        },
@@ -3428,7 +3428,7 @@
      {
       "window": "last 7",
       "cells": [
-       "+4.94 ± 98.70 (7) (+36%)",
+       "+11.65 ± 104.78 (7) (+37%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3436,13 +3436,13 @@
       ],
       "fields": {
        "net": {
-        "mean": 4.94,
-        "se": 98.696,
+        "mean": 11.654,
+        "se": 104.776,
         "n": 7
        },
        "roi": {
-        "mean": 0.364,
-        "se": 0.555,
+        "mean": 0.369,
+        "se": 0.558,
         "n": 7
        }
       }
@@ -3450,7 +3450,7 @@
      {
       "window": "season 33",
       "cells": [
-       "-6.45 ± 26.59 (31) (+8%)",
+       "-4.94 ± 27.64 (31) (+8%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3458,13 +3458,13 @@
       ],
       "fields": {
        "net": {
-        "mean": -6.454,
-        "se": 26.586,
+        "mean": -4.938,
+        "se": 27.643,
         "n": 31
        },
        "roi": {
-        "mean": 0.08,
-        "se": 0.277,
+        "mean": 0.081,
+        "se": 0.278,
         "n": 31
        }
       }
@@ -3662,9 +3662,9 @@
      "",
      "Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).",
      "",
-     "- last 7: ours +2.1 ± 8.4 (7), field -0.6 ± 4.9 (7), ours − field +2.7 ± 4.9 (7)",
+     "- last 7: ours +2.1 ± 8.4 (7), field -0.5 ± 4.9 (7), ours − field +2.6 ± 4.9 (7)",
      "- season 27: ours -5.1 ± 3.7 (27), field +2.4 ± 3.0 (27), ours − field -7.5 ± 3.0 (27)",
-     "- last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.4",
+     "- last night (2026-12-09_157973, 84 entries): ours +30.8, field +13.7",
      ""
     ],
     "headline": "Our entered lineups' real points minus their projected points (the sim's mean at lock), against the field's real lineups on the same slate (field_lineups.csv). Negative = under what the sim expected. Cells: mean over nights ± SE (nights).",
@@ -3955,7 +3955,7 @@
      "  - 2026-12-06_157593 (6 games): top-5 +29.9 / +28.6; top-10 MAE 9.8 / 9.7; duplicated -3.5 / -4.8",
      "  - 2026-12-07_157595 (4 games): top-5 -7.9 / -9.8; top-10 MAE 7.0 / 7.1; duplicated -8.5 / -8.0 (old draw, before amendment 3: +4.1 / +4.4)",
      "  - 2026-12-08_157597 (6 games): top-5 +5.2 / +6.6; top-10 MAE 17.8 / 18.1; duplicated +7.4 / +7.9 (old draw, before amendment 3: +32.7 / +33.6)",
-     "  - 2026-12-09_157973 (5 games): top-5 +58.7 / +59.3; top-10 MAE 12.5 / 12.5; duplicated -4.8 / -4.3 (old draw, before amendment 3: +23.7 / +23.7)",
+     "  - 2026-12-09_157973 (5 games): top-5 +58.6 / +58.5; top-10 MAE 12.1 / 12.3; duplicated -5.0 / -4.1 (old draw, before amendment 3: +17.8 / +18.3)",
      "  - Trigger (top-5 summed ownership above +15): 3 of the first 5 (5 P+D nights so far)",
      "  - **TRIGGERED**: bring the coordinator a refit of the main class's r / q"
     ],
@@ -4107,7 +4107,7 @@
      "| 2026-12-06 | 25.20 | 0.00 | 0.00 | 0.00 | 0 (0) | 100% | 0% | 79% | 79% | no flagship (don't quit) |",
      "| 2026-12-07 | 33.40 | 135.00 | 20.00 | 51.00 | 9 (9) | 14% | 8% | 10% | 10% | small contest outside the cap list (3 entries); small group and High Five over the cap ($76.00 of $73.00) |",
      "| 2026-12-08 | 42.00 | 150.00 | 20.00 | 38.50 | 10 (10) | 17% | 9% | 11% | 12% | ok |",
-     "| 2026-12-09 | 33.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 14% | 9% | 11% | 9% | small contest outside the cap list (3 entries) |"
+     "| 2026-12-09 | 50.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 19% | 8% | 10% | 15% | small contest outside the cap list (3 entries) |"
     ],
     "headline": "- Flagships: 25 nights; REVIEW at 30 flagship nights (now 25). Realized ROI -45% on $1660 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.53 (120 entries) vs mains 0.42 (1492).",
     "research_detail": false
@@ -6493,7 +6493,7 @@
       "kind": "scoreboard",
       "title": "Chalk miss",
       "hidden": true,
-      "read": "Era 3 11.21 ± 1.05 over 8 nights",
+      "read": "Era 3 11.20 ± 1.05 over 8 nights",
       "era_line": "Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)",
       "marks": [
        {
@@ -6769,9 +6769,9 @@
        {
         "date": "2026-12-09",
         "slate": "2026-12-09_157973",
-        "v": 11.291073608930752,
+        "v": 11.24674297924298,
         "m": "-",
-        "g": -0.6011710115281552,
+        "g": -0.5568403818403826,
         "era": "Era 3",
         "mark": "▼"
        }
@@ -6803,7 +6803,7 @@
         "v": 0.8300000000000219,
         "signed": 0.8300000000000219,
         "m": "+",
-        "g": 21.428000000000015,
+        "g": 21.416666666666664,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6813,7 +6813,7 @@
         "v": 1.055000000000021,
         "signed": -1.055000000000021,
         "m": "+",
-        "g": 21.203000000000017,
+        "g": 21.191666666666666,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6823,7 +6823,7 @@
         "v": 26.640000000000025,
         "signed": -26.640000000000025,
         "m": "-",
-        "g": -4.381999999999987,
+        "g": -4.393333333333338,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6833,7 +6833,7 @@
         "v": 6.4066666666666565,
         "signed": 6.4066666666666565,
         "m": "+",
-        "g": 15.851333333333383,
+        "g": 15.840000000000032,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6843,7 +6843,7 @@
         "v": 25.44250000000001,
         "signed": 25.44250000000001,
         "m": "-",
-        "g": -3.1844999999999715,
+        "g": -3.195833333333322,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6853,7 +6853,7 @@
         "v": 19.152500000000003,
         "signed": 19.152500000000003,
         "m": "+",
-        "g": 3.105500000000035,
+        "g": 3.094166666666684,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6863,7 +6863,7 @@
         "v": 43.74999999999997,
         "signed": 43.74999999999997,
         "m": "-",
-        "g": -21.491999999999933,
+        "g": -21.503333333333284,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6873,7 +6873,7 @@
         "v": 40.54333333333337,
         "signed": 40.54333333333337,
         "m": "-",
-        "g": -18.285333333333334,
+        "g": -18.296666666666685,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6883,7 +6883,7 @@
         "v": 2.593333333333343,
         "signed": -2.593333333333343,
         "m": "+",
-        "g": 19.664666666666694,
+        "g": 19.653333333333343,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6893,7 +6893,7 @@
         "v": 19.363333333333344,
         "signed": -19.363333333333344,
         "m": "+",
-        "g": 2.8946666666666943,
+        "g": 2.8833333333333435,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6903,7 +6903,7 @@
         "v": 22.258000000000038,
         "signed": 22.258000000000038,
         "m": "0",
-        "g": 0.0,
+        "g": -0.011333333333350737,
         "era": "Era 1",
         "mark": "·"
        },
@@ -6913,7 +6913,7 @@
         "v": 52.91249999999998,
         "signed": 52.91249999999998,
         "m": "-",
-        "g": -30.654499999999942,
+        "g": -30.665833333333293,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6923,7 +6923,7 @@
         "v": 53.96249999999999,
         "signed": 53.96249999999999,
         "m": "-",
-        "g": -31.704499999999953,
+        "g": -31.715833333333304,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -6933,7 +6933,7 @@
         "v": 16.53249999999997,
         "signed": 16.53249999999997,
         "m": "+",
-        "g": 5.725500000000068,
+        "g": 5.714166666666717,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -6943,7 +6943,7 @@
         "v": 10.18999999999996,
         "signed": 10.18999999999996,
         "m": "+",
-        "g": 12.068000000000078,
+        "g": 12.056666666666727,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -6953,7 +6953,7 @@
         "v": 37.163333333333334,
         "signed": 37.163333333333334,
         "m": "-",
-        "g": -14.905333333333296,
+        "g": -14.916666666666647,
         "era": "Era 2",
         "mark": "▼"
        },
@@ -6963,7 +6963,7 @@
         "v": 20.496000000000027,
         "signed": -20.496000000000027,
         "m": "+",
-        "g": 1.7620000000000111,
+        "g": 1.7506666666666604,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -6973,7 +6973,7 @@
         "v": 12.047999999999984,
         "signed": 12.047999999999984,
         "m": "+",
-        "g": 10.210000000000054,
+        "g": 10.198666666666703,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -6983,7 +6983,7 @@
         "v": 46.33999999999999,
         "signed": 46.33999999999999,
         "m": "-",
-        "g": -24.08199999999995,
+        "g": -24.0933333333333,
         "era": "Era 2",
         "mark": "▼"
        },
@@ -6993,7 +6993,7 @@
         "v": 19.897500000000008,
         "signed": -19.897500000000008,
         "m": "+",
-        "g": 2.3605000000000302,
+        "g": 2.3491666666666795,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -7003,7 +7003,7 @@
         "v": 38.30666666666667,
         "signed": -38.30666666666667,
         "m": "-",
-        "g": -16.048666666666634,
+        "g": -16.059999999999985,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -7013,7 +7013,7 @@
         "v": 23.969999999999985,
         "signed": 23.969999999999985,
         "m": "-",
-        "g": -1.7119999999999465,
+        "g": -1.7233333333332972,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -7023,7 +7023,7 @@
         "v": 14.887499999999974,
         "signed": -14.887499999999974,
         "m": "+",
-        "g": 7.370500000000064,
+        "g": 7.359166666666713,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -7033,7 +7033,7 @@
         "v": 8.22333333333332,
         "signed": 8.22333333333332,
         "m": "+",
-        "g": 14.034666666666718,
+        "g": 14.023333333333367,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -7043,7 +7043,7 @@
         "v": 67.50200000000002,
         "signed": 67.50200000000002,
         "m": "-",
-        "g": -45.243999999999986,
+        "g": -45.25533333333334,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -7053,17 +7053,17 @@
         "v": 28.258,
         "signed": 28.258,
         "m": "-",
-        "g": -5.999999999999961,
+        "g": -6.011333333333312,
         "era": "Era 3",
         "mark": "▼"
        },
        {
         "date": "2026-12-09",
         "slate": "2026-12-09_157973",
-        "v": 22.49000000000002,
-        "signed": -22.49000000000002,
+        "v": 22.246666666666687,
+        "signed": -22.246666666666687,
         "m": "0",
-        "g": -0.23199999999998155,
+        "g": 0.0,
         "era": "Era 3",
         "mark": "·"
        }
@@ -7150,7 +7150,7 @@
       "id": "own-top3",
       "kind": "scoreboard",
       "title": "Top-3 chalk hit rate",
-      "read": "Era 3 53% ± 8% over 8 nights",
+      "read": "Era 3 54% ± 8% over 8 nights",
       "era_line": "Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)",
       "marks": [
        {
@@ -7426,9 +7426,9 @@
        {
         "date": "2026-12-09",
         "slate": "2026-12-09_157973",
-        "v": 61.904761904761905,
+        "v": 66.66666666666666,
         "m": "+",
-        "g": 4.761904761904766,
+        "g": 9.523809523809518,
         "era": "Era 3",
         "mark": "▲"
        }
@@ -7450,14 +7450,14 @@
       "do": "Nothing, keep watching.",
       "label": "Finding the 3 most popular players",
       "what": "How many of each contest's 3 most-owned players were also in our own top 3.",
-      "status": "We had 53% since Dec 3 (was 46%, Nov 28 to Dec 2): better, but within normal night-to-night swings. Higher is better.",
+      "status": "We had 54% since Dec 3 (was 46%, Nov 28 to Dec 2): better, but within normal night-to-night swings. Higher is better.",
       "tone": ""
      },
      {
       "id": "own-grid",
       "kind": "scoreboard",
       "title": "Ownership grid by PREDICTED band",
-      "read": "Era 3: 85% of player-contests land in their predicted band (6354 player-contests).",
+      "read": "Era 3: 85% of player-contests land in their predicted band (6502 player-contests).",
       "marks": [],
       "table": {
        "columns": [
@@ -7470,24 +7470,24 @@
        "rows": [
         [
          "projected <5",
-         "4434 (95%)",
-         "211 (5%)",
+         "4531 (95%)",
+         "215 (4%)",
          "35 (1%)",
-         "4680"
+         "4781"
         ],
         [
          "projected 5–20",
-         "372 (31%)",
-         "634 (53%)",
-         "182 (15%)",
-         "1188"
+         "380 (31%)",
+         "654 (53%)",
+         "190 (16%)",
+         "1224"
         ],
         [
          "projected 20+",
-         "26 (5%)",
-         "140 (29%)",
-         "320 (66%)",
-         "486"
+         "27 (5%)",
+         "143 (29%)",
+         "327 (66%)",
+         "497"
         ]
        ],
        "note": "Row share = of the players we projected in that band; contests of 100+ entries."
@@ -7508,7 +7508,7 @@
       "do": "Nothing, keep watching.",
       "label": "Ownership bands: predicted against real",
       "what": "Whether players land in the ownership band we predicted: under 5%, 5 to 20%, or over 20%.",
-      "status": "85% of players landed in the ownership band we predicted (under 5%, 5 to 20%, over 20%), over 6,354 player-contests since Dec 3. Of the players we put over 20%, 66% were. Higher is better.",
+      "status": "85% of players landed in the ownership band we predicted (under 5%, 5 to 20%, over 20%), over 6,502 player-contests since Dec 3. Of the players we put over 20%, 66% were. Higher is better.",
       "tone": ""
      },
      {
@@ -7529,7 +7529,7 @@
          "main",
          "Era 3",
          "11.00",
-         "30"
+         "31"
         ],
         [
          "main",
@@ -7795,7 +7795,7 @@
       "id": "field-overtrust",
       "kind": "scoreboard",
       "title": "Over-trust gauge",
-      "read": "Era 3 +2.2 ± 4.3 over 8 nights",
+      "read": "Era 3 +2.2 ± 4.2 over 8 nights",
       "era_line": "Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)",
       "marks": [
        {
@@ -8035,8 +8035,8 @@
        {
         "date": "2026-12-09",
         "slate": "2026-12-09_157973",
-        "v": 17.36872900565311,
-        "g": 17.36872900565311,
+        "v": 17.061032811885084,
+        "g": 17.061032811885084,
         "m": "+",
         "era": "Era 3",
         "mark": "▲"
@@ -8716,21 +8716,21 @@
       "id": "field-construction",
       "kind": "scoreboard",
       "title": "Field construction, sim vs real",
-      "read": "Era 3 -30.5 ± 6.6 over 8 nights",
+      "read": "Era 3 -30.4 ± 6.7 over 8 nights",
       "era_line": "Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)",
       "sides": {
        "sim": {
-        "mean": -30.488988095238092,
+        "mean": -30.41873647186147,
         "n": 8,
         "near": 1
        },
        "bank": {
-        "mean": -38.503571428571426,
+        "mean": -38.42991071428571,
         "n": 8,
         "near": 0
        },
        "cut": {
-        "mean": -9.12440476190476,
+        "mean": -9.050744047619045,
         "n": 8,
         "near": 4
        }
@@ -9009,8 +9009,8 @@
        {
         "date": "2026-12-09",
         "slate": "2026-12-09_157973",
-        "v": -21.41428571428571,
-        "g": -21.41428571428571,
+        "v": -20.85227272727272,
+        "g": -20.85227272727272,
         "m": "-",
         "era": "Era 3",
         "mark": "▼"
@@ -9028,15 +9028,15 @@
         [
          "Era 3",
          "duplicates %",
-         "322.7",
-         "891.4",
+         "323.1",
+         "892.8",
          "8"
         ],
         [
          "Era 3",
          "own-sum",
          "194.2",
-         "224.7",
+         "224.6",
          "8"
         ],
         [
@@ -9120,7 +9120,7 @@
        ],
        [
         "Bank − real own-sum",
-        "-38.5 points since Dec 3, within 10 on 0 of 8 nights"
+        "-38.4 points since Dec 3, within 10 on 0 of 8 nights"
        ],
        [
         "Kept (after the cut) − real own-sum",
@@ -9145,7 +9145,7 @@
       "do": "Nothing, keep watching.",
       "label": "Simulated field's ownership against the real field",
       "what": "How much total ownership the simulated field's lineups carry compared with the real field's lineups.",
-      "status": "Total ownership of the simulated field's lineups compared with the real ones: 30.5 points less since Dec 3 (was 26.7 points less, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Closer is better: within 10 points on 3 of 31 nights (1 of 8 since Dec 3). Our bank and kept lineups are in the details.",
+      "status": "Total ownership of the simulated field's lineups compared with the real ones: 30.4 points less since Dec 3 (was 26.7 points less, Nov 28 to Dec 2): worse, but within normal night-to-night swings. Closer is better: within 10 points on 3 of 31 nights (1 of 8 since Dec 3). Our bank and kept lineups are in the details.",
       "tone": ""
      }
     ],

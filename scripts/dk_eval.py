@@ -441,6 +441,49 @@ def slate_for(mirror, cid):
             s = next((x for x in doc.get("slates", []) if str(x["draft_group_id"]) == g), None)
             if s and any(str(c["id"]) == cid for c in s.get("contests", [])):
                 return rows, s, iso(s["start"])
+    return supplement_slate(mirror, cid)
+
+
+def supplement():
+    """contests_supplement.json's contests, {contest id: record}."""
+    return (json.load(open(SUPPLEMENT)).get("contests") or {}) if os.path.exists(SUPPLEMENT) else {}
+
+
+def hand_copy(cid):
+    """A contest's hand-copy marker (contests_supplement.json "hand_copy": {"of", "slots", "note"}), or None. A hand copy
+    is a contest the page never filled (2026-12-09 198662106: not in the lobby pull, the owner entered a copy of another
+    contest's portfolio by hand): graded for money (eval.csv who=mine, own_eval, team_eval, results) and kept out of every
+    verdict on the page's fill, bank and cut."""
+    return (supplement().get(str(cid)) or {}).get("hand_copy")
+
+
+def hand_copy_ids():
+    return {k for k, v in supplement().items() if v.get("hand_copy")}
+
+
+def without_hand_copies(rows):
+    """Rows (eval.csv or any with contest_id) less the hand copies: for every verdict on the page's fill, bank or cut."""
+    hand = hand_copy_ids()
+    return [r for r in rows if str(r.get("contest_id")) not in hand]
+
+
+def supplement_slate(mirror, cid):
+    """slate_for's fallback (2026-12-10, the hub): a contest no lobby lists, from its contests_supplement.json entry when
+    that carries draft_group and date: the night record for that day and draft group, and the mirror's slate for it (its
+    newest version around the night) with the supplement entry added to its contests. (None, None, None) otherwise."""
+    c = supplement().get(str(cid)) or {}
+    g, d = str(c.get("draft_group") or ""), c.get("date")
+    f = os.path.join(DK, "%s_%s.csv" % (d, g))
+    if not g or not d or not os.path.exists(f):
+        return None, None, None
+    rows = read(f)
+    if not rows:
+        return None, None, None
+    for t, sha in reversed(mirror.versions("dk_cbb_morning.json", iso(d + "T00:00:00Z") - dt.timedelta(days=1),
+                                           iso(d + "T00:00:00Z") + dt.timedelta(days=2))):
+        s = next((x for x in mirror.show(sha, "dk_cbb_morning.json").get("slates", []) if str(x["draft_group_id"]) == g), None)
+        if s:
+            return rows, dict(s, contests=list(s.get("contests") or []) + [c]), iso(s["start"])
     return None, None, None
 
 
@@ -482,6 +525,9 @@ def nightly(a):
         pts = night_points(rec, players)
         shadow = at_lock(mirror, "dk_cbb_shadow.json", start, slate["draft_group_id"]) or {}
         sh = (shadow.get("slates") or {}).get(str(slate["draft_group_id"]))
+        hc = hand_copy(cid)          # a hand copy (contests_supplement.json): our entries for money only, no shadow / build arms
+        if hc:
+            sh = None
         base = {"date": rec[0]["date"], "draft_group": slate["draft_group_id"], "contest_id": cid, "contest": contest["name"],
                 "entries": n, "fee": fee, "field_win": cut["win"], "field_top10": cut["top10"], "field_cash": cut["cash"],
                 "field_avg": round(S.mean(field), 2), "phase": phase(rec[0]["date"]), "version": (shadow or {}).get("version", "")}
@@ -510,7 +556,7 @@ def nightly(a):
             out.append(row)
 
         saved = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(BUILDS, "*.json")))]
-        saved = [b for b in saved if str(b.get("draft_group")) == str(slate["draft_group_id"])]
+        saved = [b for b in saved if str(b.get("draft_group")) == str(slate["draft_group_id"]) and not hc]
         builds = [b for b in saved if b.get("pool")]                  # Save build: a pool, hand-built and auto-pick
         banks = [b for b in builds if b.get("tags")]                  # the page's bank (Bank, cut and portfolios)
         none_pool = ((sh or {}).get("rulesets", {}).get("none") or {}).get("pool")
@@ -547,7 +593,10 @@ def nightly(a):
             if pp:
                 grade("page_pick", [lineup(b["pool"][i]) for i in pp], b["pool"], "the bank's")
         mine = [e for e in entries if e["name"].lower().startswith(USER)]
-        if mine:
+        if mine and hc:              # graded on the real field only: no pool, so no pct_* against the bank
+            grade("mine", [(e["rank"] <= top10, e["rank"] <= paid, split_prize(e["points"], field, pay), e["points"]) for e in mine],
+                  None, "hand copy of %s" % hc.get("of"), {"rules": "hand_copy"})
+        elif mine:
             grade("mine", [(e["rank"] <= top10, e["rank"] <= paid, split_prize(e["points"], field, pay), e["points"]) for e in mine],
                   mine_pool, "the bank's" if banks else "the build's" if builds else "none's",
                   {"rules": (" ".join(used) if saved else "not saved") + protected})
@@ -1339,7 +1388,7 @@ def real_field(path, byname):
 def fieldcheck(a):
     """The nightly field check (see the docstring): rows in field_eval.csv for every graded contest, rebuilt whole."""
     mirror, ev, out, copies, pos = Mirror(a.mirror), read(EVAL), [], [], []
-    graded = {}
+    graded, hand = {}, hand_copy_ids()
     for r in ev:
         graded.setdefault((r["date"], str(r["draft_group"])), {})[r["contest_id"]] = r["contest"]
     for (date, g), contests in sorted(graded.items()):
@@ -1389,6 +1438,8 @@ def fieldcheck(a):
             for x, u in zip(L, U):
                 who[x].add(u)
             sides = [("bank", bank, USER), ("cut", cut, USER), ("entered", [x for x, u in zip(L, U) if u == USER], USER)]
+            if cid in hand:          # a hand copy: the bank, cut and entered sides would judge a fill the page never made
+                sides = []
             sides += [("user:" + u, [x for x, v in zip(L, U) if v == u], u) for u in SHARP]
             for side, xs, me in sides:
                 if xs:
@@ -1904,7 +1955,7 @@ def ap_yield_rows(builds=None, evals=None):
         if not rec or not any(num(r["actual_dk"]) is not None for r in rec):
             continue
         fields = []
-        for cid in sorted({r["contest_id"] for r in evals if str(r["draft_group"]) == g}):
+        for cid in sorted({r["contest_id"] for r in evals if str(r["draft_group"]) == g} - hand_copy_ids()):     # hand copies out
             path = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
             if not os.path.exists(path):
                 continue
@@ -1960,7 +2011,10 @@ def field_tops(field_rows=None):
         field_rows = read(FIELD_LINEUPS) if os.path.exists(FIELD_LINEUPS) else []
     by = defaultdict(lambda: defaultdict(list))
     import dk_contest_type as CT
+    hand = hand_copy_ids()           # hand copies (contests_supplement.json): out of the bank, cut and keep reviews
     for r in field_rows:
+        if r.get("contest_id") in hand:
+            continue
         L = (r.get("lineup") or "").split()
         # the reviews' contests only (2026-12-07): the High Five and the small group stay out of the cut, keep and bank reviews
         if r.get("date") and CT.review_type(r.get("contest"), num(r.get("size")) or 0, date=r["date"]) is None:
@@ -2504,7 +2558,7 @@ def wucap(a):
         if not pool:
             continue
         fields = []
-        for cid in sorted({r["contest_id"] for r in ev if str(r["draft_group"]) == g}):
+        for cid in sorted({r["contest_id"] for r in ev if str(r["draft_group"]) == g} - hand_copy_ids()):       # hand copies out
             path = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
             if not os.path.exists(path):
                 continue
@@ -4401,9 +4455,10 @@ def lab(a=None):
         g = str(b.get("draft_group"))
         if b.get("pool") and b.get("tags") and (g not in banks or (b.get("saved_at") or "") >= (banks[g].get("saved_at") or "")):
             banks[g] = b
-    contests = defaultdict(dict)
+    contests, hand = defaultdict(dict), hand_copy_ids()
     for r in read(EVAL):
-        contests[str(r["draft_group"])][r["contest_id"]] = r["contest"]
+        if r["contest_id"] not in hand:          # hand copies out of the experiments
+            contests[str(r["draft_group"])][r["contest_id"]] = r["contest"]
     rows, nights = [], defaultdict(list)          # (experiment, arm) -> [{date, draft_group, counted, diff, top10_diff, ...}]
     for g, b in sorted(banks.items(), key=lambda kv: (kv[1].get("day") or "", kv[0])):
         rec = read(os.path.join(DK, "%s_%s.csv" % (b["day"], g)))

@@ -893,7 +893,7 @@ def p_calibration():
         return None
     try:
         import dk_results as R
-        fin = {n["date"]: n for n in R.finishes(R.my_rows(E.read(E.EVAL))).get("nights", [])}
+        fin = {n["date"]: n for n in R.finishes(R.my_rows(E.without_hand_copies(E.read(E.EVAL)))).get("nights", [])}   # the build's fill only
     except Exception:
         fin = {}
     got = [(d, t1, c, n, fin[d]) for d, t1, c, n in pred if d in fin]
@@ -2041,7 +2041,7 @@ def sections(today=None, doc=None, recs=None, evals=None, slates=None, sel=None)
                         "(one main field for those contests, each contest scored on its own payout table), so only the graders "
                         "remain to be built."]}
     sl = bank_cover()
-    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), bank_draw_card(today, evals=evals)]}
+    bank = {"id": "bank", "title": "Bank", "scoreboards": [bank_cover_board(sl, today)], "tests": [ap2_card(sl, today), bank_draw_card(today, evals=E.without_hand_copies(evals))]}
     # cut, fill and selection as cards (the operator, 2026-12-04, item 6); the tracker no longer repeats them
     cut = {"id": "cut", "title": "Cut and keep",
            "scoreboards": [arm_board(slates, "pool", "diff", "cut-pool", "Kept minus bank, finish pct", "%+.1f",

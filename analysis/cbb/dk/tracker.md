@@ -62,7 +62,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Chalk miss**
   - ▲ on 12 of 31 nights, 1 of the last 5.
   - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼▲▼·▼▲·▼▼
-  - Era 3 11.21 ± 1.05 over 8 nights; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
+  - Era 3 11.20 ± 1.05 over 8 nights; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
 - **Top-8 concentration**
   - ▲ on 13 of 27 nights, 2 of the last 5.
   - Nights: ▲▲▼▲▼▲▼▼▲▲·▼▼▲▲▼▲▲▼▲▼▼▲▲▼▼·
@@ -71,10 +71,10 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Top-3 chalk hit rate**
   - ▲ on 15 of 31 nights, 3 of the last 5.
   - Nights: ▼▲▼▲▼▲▲▲▼▲▼▼▲▲▲▲▼▲▲▼▼▼▼▼▼▼▼▲▲·▲
-  - Era 3 53% ± 8% over 8 nights; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
+  - Era 3 54% ± 8% over 8 nights; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
 - **Ownership grid by PREDICTED band**
   - A standing table, no nightly mark.
-  - Era 3: 85% of player-contests land in their predicted band (6354 player-contests).
+  - Era 3: 85% of player-contests land in their predicted band (6502 player-contests).
 - **Chalk miss by contest type**
   - A standing table, no nightly mark.
   - Chalk-band MAE per contest, by type and era.
@@ -105,7 +105,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Over-trust gauge**
   - Trending better over the last 5 nights.
   - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲·▼·▲▲▼▲▲
-  - Era 3 +2.2 ± 4.3 over 8 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
+  - Era 3 +2.2 ± 4.2 over 8 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
 - **Calibration**
   - Trending worse over the last 5 nights.
   - Nights: ▲▼▲▲▲▲▲··▲▼
@@ -122,7 +122,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Field construction, sim vs real**
   - ▲ on 3 of 31 nights, 0 of the last 5.
   - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▲▼▼▼▼▼▼▼
-  - Era 3 -30.5 ± 6.6 over 8 nights; Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)
+  - Era 3 -30.4 ± 6.7 over 8 nights; Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)
 
 ### To build (not a test)
 

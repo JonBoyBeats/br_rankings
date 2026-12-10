@@ -203,7 +203,7 @@ def collect():
     """[{slate, date, group, arms: {arm: per-slate dict or None}}] for every graded slate, oldest first."""
     evals = E.read(E.EVAL)
     own_rows = E.own_grade_rows()
-    fld, pool, fill, res = field_arm(evals), pool_arm(evals), fill_arm(), results_arm(evals)
+    fld, pool, fill, res = field_arm(evals), pool_arm(E.without_hand_copies(evals)), fill_arm(), results_arm(evals)   # hand copies: money only
     out = []
     for name, rows in PG.slates():
         d, g = name.split("_")
@@ -659,7 +659,7 @@ CORE_DECIDE = (7, 10)
 
 def core_shadow_lines(rows=None, evals=None):
     rows = E.read(CORE_SHADOW) if rows is None else rows
-    evals = E.read(os.path.join(E.DK, "eval.csv")) if evals is None else evals
+    evals = E.without_hand_copies(E.read(os.path.join(E.DK, "eval.csv")) if evals is None else evals)
     if not rows:
         return []
     import dk_contest_type as CT
@@ -749,6 +749,50 @@ def core_shadow_lines(rows=None, evals=None):
 # when 11-27's standings land, fr_fill.py then fr_p1_recut.py; if the flagship tier no longer clears 2 x SE on 7 slates,
 # it reverts. The verdict goes in P1_GATE ({"status": "passes" | "fails", "note": ...}) by hand after that run.
 P1_FROM = "2026-11-28"
+
+
+# Standings no lobby lists (2026-12-10, the hub; 2026-12-09 198662106, a $500 And-One posted and filled between two lobby
+# pulls): a CBB standings file graded nowhere, because neither a lobby file (the mirror's slates) nor contests_supplement.json
+# lists its contest, is a RED line. CBB = its players are on one CBB night record (UNLISTED_MATCH of them), so NBA standings
+# filed in the same folder before 2026-12-10 are not flagged.
+UNLISTED_MATCH = 0.9
+
+
+def unlisted_standings(standings_dir=None, evals=None, sup=None, records=None):
+    """[(contest id, night record key, entries, ours)] for CBB standings files no lobby or supplement entry lists."""
+    evals = E.read(E.EVAL) if evals is None else evals
+    sup = E.supplement() if sup is None else sup
+    graded = {r["contest_id"] for r in evals}
+    if records is None:
+        records = {}
+        for f in sorted(glob.glob(os.path.join(E.DK, "????-??-??_*.csv"))):
+            records[os.path.basename(f)[:-4]] = {r["name"] for r in E.read(f)}
+    out = []
+    for p in sorted(glob.glob(os.path.join(standings_dir or E.STANDINGS, "*.csv"))):
+        m = re.search(r"(\d{6,})", os.path.basename(p))
+        if not m or m.group(1) in graded or m.group(1) in sup:
+            continue
+        entries, players = E.standings(p)
+        names = {nm for e in entries for nm in E.lineup_names(e.get("lineup") or "")} or set(players)
+        if not names:
+            continue
+        best = max(records.items(), key=lambda kv: len(names & kv[1]), default=None)
+        if not best or len(names & best[1]) < UNLISTED_MATCH * len(names):
+            continue
+        out.append((m.group(1), best[0], len(entries), sum(1 for e in entries if (e["name"] or "").lower().startswith(E.USER))))
+    return out
+
+
+def unlisted_standings_lines(rows=None):
+    rows = unlisted_standings() if rows is None else rows
+    if not rows:
+        return []
+    out = ["## Standings no lobby lists (2026-12-10)", "",
+           "A CBB standings file whose contest no lobby file and no contests_supplement.json entry lists is graded nowhere (not in "
+           "eval.csv, results or the reconcile). Add the contest to contests_supplement.json (draft_group, date, payout table; "
+           "hand_copy when the page never filled it), then rerun the nightly.", ""]
+    out += ["- **RED** contest %s (players on the %s record; %d entries, ours %d): no lobby or supplement entry lists it, not graded" % r for r in rows]
+    return out + [""]
 MAIN_REVIEW = 10
 # The operator hard-paused small-field contests (satellites, qualifiers, small) on 2026-12-01: "Seems like I'm just shoving
 # money away there." The qualifier tier reads PAUSED, not pending (its QUAL_CHALK review retired 2026-12-03); contest types stay
@@ -777,7 +821,7 @@ def night_caps(builds_dir=None):
 
 def fill_type_lines(evals=None, gate=None, standings_in=None, caps=None):
     import dk_contest_type as CT
-    evals = E.read(E.EVAL) if evals is None else evals
+    evals = E.without_hand_copies(E.read(E.EVAL) if evals is None else evals)      # hand copies were never a page fill
     by = defaultdict(lambda: defaultdict(dict))            # type -> slate -> who -> [dollars, fees]
     for r in evals:
         if r.get("who") not in ("mine", "fill_prev", "page_pick") or r["date"] < P1_FROM or num(r.get("fees")) is None:
@@ -1135,7 +1179,7 @@ def bank_slate_diff(b, prev_lineups, contests):
 
 def bank_slates(evals=None):
     """([(slate, day, live minus PREVIOUS)], slates with no Draw-the-9 replay, builds) for the bank's review."""
-    evals = E.read(E.EVAL) if evals is None else evals
+    evals = E.without_hand_copies(E.read(E.EVAL) if evals is None else evals)      # hand copies out of the bank review
     contests = defaultdict(set)
     for r in evals:
         contests[str(r["draft_group"])].add(r["contest_id"])
