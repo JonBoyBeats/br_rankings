@@ -423,5 +423,41 @@ fl = SC.flag_best_lines(fr, builds_dir="/nonexistent")
 check("flagship best first: slates counted from 12-08, shadow − live finish pct, the small group apart",
       "- Slates: 2 of 10 (2026-12-08_0, 2026-12-09_1)" in fl and any(x.startswith("- Finish pct, shadow − live: +0.025") and "shadow ahead 1" in x for x in fl)
       and any(x.startswith("- Small group (read at its 30-contest review): 1 contests graded, finish pct shadow − live +0.200") for x in fl), fl)
+# T3 redefined (2026-12-10, the hub's option A): the shown ownership ^ 1.15 from 12-10; the review counts the new definition's
+# slates only and lists the old ones apart, never pooled; a row's definition is its defn column, else its date
+def _t3(day, g, ks_live, ks_prev, defn=None):
+    out = []
+    for arm, ks in (("t3", ks_live), ("prev", ks_prev)):
+        for sd in (11, 12):
+            r = {"date": day, "draft_group": g, "contest_id": "c" + g, "entries": "300", "seed": str(sd), "arm": arm, "ks": str(ks), "top5": "0", "top10_mae": "1"}
+            if defn:
+                r["defn"] = defn
+            out.append(r)
+    return out
+_r3 = _t3("2026-12-08", "1", 0.6, 0.5) + _t3("2026-12-09", "2", 0.6, 0.5, "old") + _t3("2026-12-10", "3", 0.4, 0.5, "new") + _t3("2026-12-11", "4", 0.6, 0.5)
+_l3 = SC.t3_shadow_lines(_r3, missing=[])
+_sl = [x for x in _l3 if x.startswith("- Slates:")]
+check("T3 split: the review counts only nights under the new definition (2 of 10: 12-10 by defn, 12-11 by date), PREVIOUS closer on 1",
+      _sl == ["- Slates: 2 of 10 (shown ownership ^ 1.15); PREVIOUS closer on KS on 1"], _l3)
+check("T3 split: the old definition's nights (12-08 by date, 12-09 by defn) are listed apart with their own count, after the review line",
+      "- Old definition: 2 slates; PREVIOUS closer on KS on 2" in _l3 and _l3.index("- Old definition: 2 slates; PREVIOUS closer on KS on 2") > _l3.index(_sl[0])
+      and sum(1 for x in _l3 if x.startswith("- 2026-12-0")) == 2 and sum(1 for x in _l3 if x.startswith("- 2026-12-1")) == 2, _l3)
+_l3b = SC.t3_shadow_lines(_t3("2026-12-09", "2", 0.6, 0.5, "new"), missing=[])
+check("T3 split: a row's own defn wins over its date (a 12-09 replay drawn under the new definition counts as new)",
+      "- Slates: 1 of 10 (shown ownership ^ 1.15); PREVIOUS closer on KS on 1" in _l3b and not any(x.startswith("- Old definition") for x in _l3b), _l3b)
+_l3d = SC.t3_shadow_lines(sum((_t3("2026-12-%02d" % (10 + i), str(i), 0.6, 0.5) for i in range(10)), []) + _t3("2026-12-08", "x", 0.4, 0.5), missing=[])
+check("T3 split: due at 10 new-definition nights, verdict on those only (the old night ahead for live is not counted)",
+      "- Slates: 10 of 10 (shown ownership ^ 1.15); PREVIOUS closer on KS on 10; VERDICT: REVERT the Pull Up Jumper target to gamma 1" in _l3d
+      and "- Old definition: 1 slate; PREVIOUS closer on KS on 0" in _l3d, _l3d)
+import re as _re3  # noqa: E402
+import dk_results as _R3  # noqa: E402
+_pat = [x for x in _R3.COUNTED if x[0] == "t3"][0][2]
+if _pat:
+    _m3 = _re3.search(_pat, "\n".join(_l3), _re3.S)
+    check("T3 split: the Results review regex reads the new definition's count", _m3 and (_m3.group("n"), _m3.group("at")) == ("2", "10"), _l3)
+check("t3_defn: the saved field's puj base wins (stack / shown new, field old), else the date",
+      E.t3_defn({"puj": {"base": "stack"}}, "2026-12-01") == "new" and E.t3_defn({"puj": {"base": "shown"}}, "2026-12-01") == "new"
+      and E.t3_defn({"puj": {"base": "field"}}, "2026-12-12") == "old" and E.t3_defn({}, "2026-12-10") == "new" and E.t3_defn({"puj": None}, "2026-12-09") == "old"
+      and "defn" in E.T3_SHADOW_COLS)
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

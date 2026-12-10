@@ -3574,10 +3574,10 @@ function audit(name, L, o) {
   // mains keep the shown ownership (no gamma)
   const t3 = await pg.evaluate(() => {
     const b = { a: 90, f: 15, h: 0 }; for (let i = 0; i < 40; i++) b["p" + i] = 20; const t = ownTarget(b, 1.25), v = Object.values(t);
-    return { g: OWN_GAMMA, sum: v.reduce((x, y) => x + y, 0), max: Math.max.apply(null, v), zero: t.h, ratio: t.p0 / t.f, id: ownTarget(b, 1).p0 / ownTarget(b, 1).f, capA: t.a };
+    return { g: OWN_GAMMA, gp: OWN_GAMMA_PREV, sum: v.reduce((x, y) => x + y, 0), max: Math.max.apply(null, v), zero: t.h, ratio: t.p0 / t.f, id: ownTarget(b, 1).p0 / ownTarget(b, 1).f, capA: t.a };
   });
-  check("T3: OWN_GAMMA is flagship 1.25 only; ownTarget sums to 800, caps at 100, keeps 0 at 0, raises the ratio to ^1.25",
-        JSON.stringify(t3.g) === JSON.stringify({ flagship: 1.25 }) && Math.abs(t3.sum - 800) < 1e-6 && t3.max <= 100 + 1e-9 && t3.zero === 0 &&
+  check("T3: OWN_GAMMA is flagship 1.15 only (from 12-10), OWN_GAMMA_PREV flagship 1.25; ownTarget sums to 800, caps at 100, keeps 0 at 0, raises the ratio to ^1.25",
+        JSON.stringify(t3.g) === JSON.stringify({ flagship: 1.15 }) && JSON.stringify(t3.gp) === JSON.stringify({ flagship: 1.25 }) && Math.abs(t3.sum - 800) < 1e-6 && t3.max <= 100 + 1e-9 && t3.zero === 0 &&
         t3.capA === 100 && Math.abs(t3.id - 4 / 3) < 1e-9 && Math.abs(t3.ratio - Math.pow(4 / 3, 1.25)) < 1e-9, JSON.stringify(t3));
   // F8 (2026-12-04): the sim's teammate zero-sum, CBB only; teamZS null = the sim before, to the bit
   const f8 = await pg.evaluate(() => {

@@ -1309,43 +1309,55 @@ def f6_shadow_lines(rows=None, missing=None):
     return out + [""]
 
 def t3_shadow_lines(rows=None, missing=None):
-    """T3 (2026-12-07, PROVISIONAL): the Pull Up Jumper P+D field toward the field file's ownership ^ 1.25 against PREVIOUS (the
-    shown ownership, gamma 1), per graded Pull Up Jumper slate from E.T3_FROM: KS distance (mean over contests and seeds 11 / 12)
-    decides; top-5 and top-10 MAE reported. Review at E.T3_REVIEW: revert if PREVIOUS is closer on KS on 7 or more. A Pull Up
-    Jumper slate with real lineups and no PREVIOUS row is RED."""
+    """T3 (2026-12-07, PROVISIONAL): the Pull Up Jumper P+D field toward its gamma'd target against PREVIOUS (the shown
+    ownership, gamma 1), per graded Pull Up Jumper slate from E.T3_FROM: KS distance (mean over contests and seeds 11 / 12)
+    decides; top-5 and top-10 MAE reported. The live arm changed definition on E.T3_NEW_FROM (the owner via the hub, 12-09,
+    option A): before, the field file's ownership ^ 1.25; from then, the shown ownership (the 12-10 stack, cap 80) ^ 1.15. The
+    two are counted apart and never pooled: the review (E.T3_REVIEW slates, revert if PREVIOUS is closer on KS on 7 or more)
+    runs on the new definition's slates only; the old definition's slates are listed under their own count. A row's
+    definition is its defn column (dk_eval t3_defn), else its date. A Pull Up Jumper slate with real lineups and no PREVIOUS
+    row is RED."""
     rows = (E.read(E.T3_SHADOW_EVAL) if os.path.exists(E.T3_SHADOW_EVAL) else []) if rows is None else rows
     missing = E.t3_missing() if missing is None else missing
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:
-        by[(r["date"], r["draft_group"])][r["arm"]].append(r)
-    sl = []
+        dn = r.get("defn") or ("new" if r["date"] >= E.T3_NEW_FROM else "old")
+        by[(dn, r["date"], r["draft_group"])][r["arm"]].append(r)
+    sl = {"new": [], "old": []}
     for k in sorted(by):
         a = by[k]
         if not a.get("t3") or not a.get("prev"):
             continue
         m = {arm: {x: S.mean(float(r[x]) for r in a[arm]) for x in ("ks", "top5", "top10_mae")} for arm in ("t3", "prev")}
-        sl.append((k, m))
-    sl = sl[:E.T3_REVIEW]
-    n, pc = len(sl), sum(1 for _, m in sl if m["prev"]["ks"] < m["t3"]["ks"])
+        sl[k[0]].append((k[1:], m))
+    new, old = sl["new"][:E.T3_REVIEW], sl["old"]
+    n, pc = len(new), sum(1 for _, m in new if m["prev"]["ks"] < m["t3"]["ks"])
+    po = sum(1 for _, m in old if m["prev"]["ks"] < m["t3"]["ks"])
     due = n >= E.T3_REVIEW
-    out = ["## Pull Up Jumper field target ^ 1.25 vs PREVIOUS (from 2026-12-08; T3, the hub, PROVISIONAL)", "",
-           "The Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25 (battle-royale-research T3, prereg 8bdf765, "
-           "amendment 1 512b1f7e); PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance "
-           "between the sim's and the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, "
-           "t3_shadow_eval.csv). Review at %d slates (now %d)%s: revert to gamma 1 if PREVIOUS is closer on KS on 7 or more." % (
+    out = ["## Pull Up Jumper field target ^ 1.15 vs PREVIOUS (from 2026-12-10; T3 redefined, the hub, PROVISIONAL)", "",
+           "From 2026-12-10 the Pull Up Jumper's P+D field draws toward the shown ownership (the 12-10 stack, capped at 80) ^ 1.15 "
+           "(the owner via the hub, 12-09, over the freeze; battle-royale-research reports/2026/cbb/own_study/2026-12-09_puj_gamma.md); "
+           "from 2026-12-08 to 12-09 it drew toward the field file's ownership ^ 1.25 (T3, prereg 8bdf765, amendment 1 512b1f7e). "
+           "PREVIOUS draws toward the shown ownership (gamma 1). Per graded Pull Up Jumper slate, the KS distance between the sim's and "
+           "the real lineups' summed ownership decides; top-5 and top-10 MAE are reported only (dk_eval.py pdfield, "
+           "t3_shadow_eval.csv). The two definitions are counted apart, never pooled: the review is on the new definition's slates "
+           "only. Review at %d slates (now %d)%s: revert to gamma 1 if PREVIOUS is closer on KS on 7 or more." % (
                E.T3_REVIEW, n, " — DUE NOW" if due else ""), ""]
     out += ["- **RED** T3 shadow missing for %s %s (real Pull Up Jumper lineups in; run scripts/dk_pd_field.py, then dk_eval.py pdfield --pd-dir)" % k
             for k in missing]
-    for (d, g), m in sl:
-        out.append("- %s %s: KS live %.3f / PREVIOUS %.3f — %s closer; top-5 (sim − real) %+.1f / %+.1f; top-10 MAE %.1f / %.1f" % (
-            d, g, m["t3"]["ks"], m["prev"]["ks"], "PREVIOUS" if m["prev"]["ks"] < m["t3"]["ks"] else "live",
-            m["t3"]["top5"], m["prev"]["top5"], m["t3"]["top10_mae"], m["prev"]["top10_mae"]))
-    if not sl and not missing:
-        return out + ["- Slates: 0 of %d (no graded Pull Up Jumper slate from 2026-12-08 yet)" % E.T3_REVIEW, ""]
-    out.append("- Slates: %d of %d; PREVIOUS closer on KS on %d%s" % (n, E.T3_REVIEW, pc, ("; VERDICT: %s" % (
-        "REVERT the Pull Up Jumper target to gamma 1" if pc >= 7 else "keep gamma 1.25")) if due else ""))
-    return out + [""]
 
+    def line(d, g, m):
+        return "- %s %s: KS live %.3f / PREVIOUS %.3f — %s closer; top-5 (sim − real) %+.1f / %+.1f; top-10 MAE %.1f / %.1f" % (
+            d, g, m["t3"]["ks"], m["prev"]["ks"], "PREVIOUS" if m["prev"]["ks"] < m["t3"]["ks"] else "live",
+            m["t3"]["top5"], m["prev"]["top5"], m["t3"]["top10_mae"], m["prev"]["top10_mae"])
+    out += [line(d, g, m) for (d, g), m in new]
+    out.append("- Slates: %d of %d (shown ownership ^ 1.15); PREVIOUS closer on KS on %d%s" % (n, E.T3_REVIEW, pc, ("; VERDICT: %s" % (
+        "REVERT the Pull Up Jumper target to gamma 1" if pc >= 7 else "keep the shown ownership ^ 1.15")) if due else ""))
+    if old:
+        out += ["", "The old definition (the field file's ownership ^ 1.25, 2026-12-08 to 12-09), kept apart and not in the review:"]
+        out += [line(d, g, m) for (d, g), m in old]
+        out.append("- Old definition: %d slate%s; PREVIOUS closer on KS on %d" % (len(old), "" if len(old) == 1 else "s", po))
+    return out + [""]
 
 # The gamma dial (the hub, 2026-12-07 item 2; tracking only): battle-royale-research scripts/dk_gamma_dial.py writes, per graded
 # night and class, the signed top-5 error and top-10 MAE of the P+D field toward the field file's ownership ^ gamma on T3's grid.

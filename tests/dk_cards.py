@@ -445,5 +445,17 @@ check("research headings with a code get a plain name, the code in brackets (and
       and not any(_re.search(r"\(.*\b(F6|T3|F8)\b.*,", r["title"]) for r in _doc["research"])
       and all(r["note"].startswith("Full heading: ") for r in _doc["research"] if _re.search(r"\((F6|T3|F8)\)$", r["title"])))
 
+# T3 redefined (2026-12-10): the flagship target's gamma is 1.15 from 12-10, 1.25 before; mains have none
+check("own_gamma: flagship 1.25 before 2026-12-10, 1.15 from it; mains none",
+      C.own_gamma("flagship", "2026-12-09") == 1.25 and C.own_gamma("flagship", "2026-12-10") == 1.15 and C.own_gamma("main", "2026-12-10") is None)
+_fl10 = [{"date": "2026-12-10", "draft_group": "1", "contest_id": "c", "dk_id": str(i), "p": 40.0 - i, "a": 40.0 - i, "n": 500, "type": "flagship",
+          "contest": "CBB $3K Pull Up Jumper"} for i in range(40)]
+_ft10 = C.own_target({r["dk_id"]: r["p"] for r in _fl10}, 1.15)
+_fs10 = sum(r["p"] for r in sorted(_fl10, key=lambda r: -r["p"])[:8]) - sum(sorted(_ft10.values(), reverse=True)[:8])
+_ft25 = C.own_target({r["dk_id"]: r["p"] for r in _fl10}, 1.25)
+_fs25 = sum(r["p"] for r in sorted(_fl10, key=lambda r: -r["p"])[:8]) - sum(sorted(_ft25.values(), reverse=True)[:8])
+_fc10 = {c["id"]: c for c in C.own_scoreboards(_fl10, today="2026-12-10")}["own-top8"]
+check("top-8 concentration: a flagship night from 2026-12-10 is graded against the 1.15 target",
+      _fc10["table"]["rows"][1][:3] == ["Flagship", "1", "%+.1f" % _fs10] and abs(_fs10 - _fs25) > 0.05, _fc10["table"])
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

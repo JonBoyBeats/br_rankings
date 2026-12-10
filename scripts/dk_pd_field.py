@@ -46,7 +46,7 @@ def run(mirror, sources, out, only=None, force=False, builds=None):
         if not o.get("types"):
             print("  pd field %s: no P+D fields on the page (%s)" % (key, o.get("errors") or o.get("err")))
             continue
-        json.dump({"date": B.get("day"), "draft_group": str(B.get("draft_group")), "types": o["types"], "classes": o.get("classes") or {}, "types_prev": o.get("types_prev") or {},
+        json.dump({"date": B.get("day"), "draft_group": str(B.get("draft_group")), "types": o["types"], "classes": o.get("classes") or {}, "types_prev": o.get("types_prev") or {}, "puj": o.get("puj"),
                    "errors": o.get("errors") or []}, open(of, "w"))
         print("  pd field %s: %s" % (key, ", ".join("%s %d" % (k, len(v)) for k, v in sorted(o["types"].items()))))
         done.append(key)

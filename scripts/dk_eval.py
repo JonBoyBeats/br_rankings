@@ -2189,13 +2189,29 @@ def pd_field_rows(pd_dir, field_rows=None):
 
 
 # T3 (2026-12-07, battle-royale-research field_owntarget_T3 prereg 8bdf765, amendment 1 512b1f7e; the hub, PROVISIONAL): the
-# Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25. Per Pull Up Jumper contest from T3_FROM, the live
+# Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25. From 2026-12-10 (T3_NEW_FROM; the owner via the
+# hub, 12-09, option A) the live arm is redefined: the shown ownership (the 12-10 stack, cap 80) ^ 1.15 (dk.html OWN_GAMMA,
+# pujNewLive). Each row carries its definition (defn: "new" or "old", from the saved field's puj base, else by date) and the
+# review counts the two apart (dk_scorecard t3_shadow_lines). Per Pull Up Jumper contest from T3_FROM, the live
 # field (types.flagship) and PREVIOUS (types_prev.flagship, the shown ownership, gamma 1), each drawn at contest size at seeds
 # 11 and 12 as pd_field_rows draws: KS distance between the sim's and the real lineups' summed ownership (each scored on the
 # contest's real ownership; decides the review), top-5 summed ownership and top-10 MAE (reported only). Aggregates only.
 T3_SHADOW_EVAL = os.path.join(DK, "t3_shadow_eval.csv")
-T3_SHADOW_COLS = ["date", "draft_group", "contest_id", "entries", "seed", "arm", "ks", "top5", "top10_mae"]
+T3_SHADOW_COLS = ["date", "draft_group", "contest_id", "entries", "seed", "arm", "ks", "top5", "top10_mae", "defn"]
 T3_FROM = "2026-12-08"
+T3_NEW_FROM = "2026-12-10"
+
+
+def t3_defn(d, day):
+    """The T3 live arm's definition on a saved P+D field: "new" (the shown ownership ^ 1.15, from T3_NEW_FROM) or "old" (the
+    field file's ownership ^ 1.25). The page's own record (puj.base: stack / shown = new, field = old) wins; a field saved
+    without it goes by its date."""
+    b = ((d or {}).get("puj") or {}).get("base")
+    if b in ("stack", "shown"):
+        return "new"
+    if b == "field":
+        return "old"
+    return "new" if (day or "") >= T3_NEW_FROM else "old"
 T3_REVIEW = 10
 
 
@@ -2213,6 +2229,7 @@ def t3_shadow_rows(pd_dir, field_rows=None):
             continue
         d = json.load(open(pf))
         arms = {"t3": (d.get("types") or {}).get("flagship"), "prev": (d.get("types_prev") or {}).get("flagship")}
+        defn = t3_defn(d, day)
         Ls = [L for _, L in sorted(R, key=lambda t: t[0])]
         n = len(Ls)
         own_r, t5_r, _ = pd_fstats(Ls)
@@ -2228,7 +2245,7 @@ def t3_shadow_rows(pd_dir, field_rows=None):
                 out.append({"date": day, "draft_group": g, "contest_id": cid, "entries": n, "seed": sd, "arm": arm,
                             "ks": round(float(ks_2samp([sum(own_r.get(i, 0.0) for i in L) for L in X], sr).statistic), 4),
                             "top5": round(t5_s - t5_r, 2),
-                            "top10_mae": round(sum(abs(own_s.get(k, 0) - own_r[k]) for k in top10) / len(top10), 2)})
+                            "top10_mae": round(sum(abs(own_s.get(k, 0) - own_r[k]) for k in top10) / len(top10), 2), "defn": defn})
     return out
 
 

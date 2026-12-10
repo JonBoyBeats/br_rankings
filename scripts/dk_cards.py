@@ -606,8 +606,17 @@ def own_rows():
 
 
 # The sim's field-ownership target by field class (dk.html OWN_GAMMA, T3 live 2026-12-08): the flagship field (the Pull Up
-# Jumper, and the small group, fielded as a flagship) draws toward ownTarget(own, 1.25); the mains toward the shown own.
-OWN_GAMMA = {"flagship": 1.25}
+# Jumper, and the small group, fielded as a flagship) draws toward ownTarget(own, gamma); the mains toward the shown own.
+# gamma 1.25 on nights before OWN_GAMMA_FROM (T3 as of 12-07: the field file's own), 1.15 from it (T3 redefined, 2026-12-10:
+# the shown own, i.e. the 12-10 stack capped at 80; dk.html OWN_GAMMA / OWN_GAMMA_PREV, pujNewLive).
+OWN_GAMMA = {"flagship": 1.15}
+OWN_GAMMA_PREV = {"flagship": 1.25}
+OWN_GAMMA_FROM = "2026-12-10"
+
+
+def own_gamma(cls, date):
+    """The flagship-class gamma the page drew toward on that night (None for a class with no gamma)."""
+    return (OWN_GAMMA if (date or "") >= OWN_GAMMA_FROM else OWN_GAMMA_PREV).get(cls)
 MAIN_NAMES = ("and-one", "quarter jukebox", "dime time", "high five")
 
 
@@ -668,7 +677,7 @@ def own_scoreboards(rows, misses=None, today=None):
         sa = sorted(rs, key=lambda r: -r["a"])
         sp = sorted(rs, key=lambda r: -r["p"])
         per[k]["top8"].append(sum(r["a"] for r in sa[:8]) - sum(r["p"] for r in sp[:8]))
-        g_ = OWN_GAMMA.get(field_class(rs[0]))
+        g_ = own_gamma(field_class(rs[0]), d)
         tgt = own_target({r["dk_id"]: r["p"] for r in rs}, g_) if g_ else {r["dk_id"]: r["p"] for r in rs}
         top8_sim[top8_class(rs[0])][k].append(sum(r["a"] for r in sa[:8]) - sum(sorted(tgt.values(), reverse=True)[:8]))
         per[k]["top3"].append(len({r["dk_id"] for r in sa[:3]} & {r["dk_id"] for r in sp[:3]}) / 3)
@@ -735,13 +744,15 @@ def top8_card(per, sim, slates, today=None):
                                     "Jumper, 100-799 by size; small = qualifiers / satellites, the Big Five, the Full Court Press, "
                                     "under 100 (contests of 100+ entries graded)"],
                         ["Target, mains", "gamma 1: the projected ownership as logged (own_eval.csv own_proj)"],
-                        ["Target, flagship", "gamma 1.25 (T3, dk.html OWN_GAMMA / ownTarget): x = own ^ 1.25, scaled so the "
+                        ["Target, flagship", "T3 (dk.html OWN_GAMMA / ownTarget): x = own ^ gamma, scaled so the "
                                              "players sum to 800; any player over 100 set to 100 and the rest rescaled to "
                                              "800 − 100 x capped, repeated until none is over. own = the contest's logged "
-                                             "projected ownership (the page applies it to the field file's own). T3 went live "
-                                             "2026-12-08: earlier nights ran gamma 1 and are graded against the 1.25 target as it "
-                                             "would have been"],
-                        ["Target, small group", "the flagship's (gamma 1.25): dk.html profileAuto gives the small group the "
+                                             "projected ownership. gamma 1.15 from 2026-12-10 (the page applies it to the shown "
+                                             "ownership, the 12-10 stack capped at 80, so the logged own is its input); 1.25 "
+                                             "before (the page applied it to the field file's own). T3 went live 2026-12-08: "
+                                             "earlier nights ran gamma 1 and are graded against the 1.25 target as it would "
+                                             "have been"],
+                        ["Target, small group", "the flagship's (its gamma): dk.html profileAuto gives the small group the "
                                                 "flagship profile and fieldClass serves it the flagship field, except a contest "
                                                 "named And-One / Quarter Jukebox / Dime Time / High Five, which gets the main field"],
                         ["Old measure", "|real top-8 − projected top-8| (gamma 1, every contest, night mean): %s over %d nights; "

@@ -86,6 +86,7 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   const c80 = B.capOwn({ a: 90, b: 70, c: 40 }, B.STACK.cap);
   check("capOwn at 80: the excess spread by share", c80.a === 80 && c80.b === 76.36 && c80.c === 43.64, JSON.stringify(c80)); }
 
+const J0 = x => JSON.stringify(x);
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = []; pg.on("pageerror", e => errors.push(e.message));
@@ -157,13 +158,64 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
     const main = { id: 1, name: "CBB $5 And-One", size: 5000 }, flag = { id: 2, name: "CBB $3 Pull Up Jumper", size: 400 };
     const out = { field: VAINFO.field, dup: VAINFO.field_dup, n: r.field.length, n0: F0.field.length,
                   main: JSON.stringify(r.types.main) === JSON.stringify(DKSim.vaFieldPD(pool, r.own, VA_PD.main, F0.field.length, 11)),
-                  isMain: r.field === r.types.main, flagPD: JSON.stringify(r.types.flagship) === JSON.stringify(DKSim.vaFieldPD(pool, ownTarget(F0.own, OWN_GAMMA.flagship), VA_PD.flagship, F0.field.length, 11)),
+                  isMain: r.field === r.types.main, flagPD: JSON.stringify(r.types.flagship) === JSON.stringify(DKSim.vaFieldPD(pool, ownTarget(F0.own, OWN_GAMMA_PREV.flagship), VA_PD.flagship, F0.field.length, 11)),
                   forMain: fieldFor(main) === r.types.main, forFlag: fieldFor(flag) === r.types.flagship };
     fieldAdj = saved; adjustField();
     return out;
   });
-  check("with field_pool: main's and flagship's fields are DKSim.vaFieldPD on the pool (main's the field; flagship's toward own ^ 1.25, T3), fieldFor by type",
+  check("with field_pool: main's and flagship's fields are DKSim.vaFieldPD on the pool (main's the field; flagship's toward the field file's own ^ 1.25 before 12-10, T3), fieldFor by type",
         pv.field === "pd" && pv.main && pv.isMain && pv.flagPD && pv.forMain && pv.forFlag && pv.n === pv.n0 && pv.dup && pv.dup.main, JSON.stringify(pv));
+  // T3 redefined (2026-12-10, the hub's option A): from PUJ_GAMMA.from the flagship's P+D draws toward the shown ownership (the
+  // stack, cap 80) ^ 1.15; Pull Up Jumper field (previous) gives the old flagship field exactly; mains untouched by the switch;
+  // NBA keeps the old definition; the build records puj_gamma / puj_base
+  const pj = await pg.evaluate(() => {
+    const F0 = fieldDoc.slates[String(slate.draft_group_id)], pool = F0.field.concat(F0.field.map(L => L.slice().reverse())), J = x => JSON.stringify(x);
+    const Fp = Object.assign({}, F0, { field_pool: pool });
+    const old = vaField(Fp), oldRec = { g: VAINFO.puj_gamma, b: VAINFO.puj_base };
+    const f0 = OWN_IMP.from, p0 = PUJ_GAMMA.from; OWN_IMP.from = slate.day; PUJ_GAMMA.from = slate.day;
+    const nw = vaField(Fp), nwRec = { g: VAINFO.puj_gamma, b: VAINFO.puj_base };
+    $("pujModel").value = "field";
+    const pv = vaField(Fp), pvRec = { g: VAINFO.puj_gamma, b: VAINFO.puj_base };
+    $("pujModel").value = "stack";
+    CBB_ONLY = false; const nba = pujNewLive(); CBB_ONLY = true;
+    const o = { g: J(OWN_GAMMA), gp: J(OWN_GAMMA_PREV), oldRec, nwRec, pvRec, nba,
+                newFlag: J(nw.types.flagship) === J(DKSim.vaFieldPD(pool, ownTarget(nw.own, 1.15), VA_PD.flagship, F0.field.length, 11)),
+                newMoved: J(nw.types.flagship) !== J(old.types.flagship),
+                prevExact: J(pv.types.flagship) === J(old.types.flagship),
+                mainSame: J(nw.types.main) === J(pv.types.main) && J(nw.types.main) === J(DKSim.vaFieldPD(pool, nw.own, VA_PD.main, F0.field.length, 11)),
+                ownSame: J(nw.own) === J(pv.own), box: !$("ownModelBox").hidden };
+    OWN_IMP.from = f0; PUJ_GAMMA.from = p0; adjustField();
+    return o;
+  });
+  check("PUJ gamma: OWN_GAMMA flagship 1.15, OWN_GAMMA_PREV flagship 1.25", pj.g === J0({ flagship: 1.15 }) && pj.gp === J0({ flagship: 1.25 }), JSON.stringify(pj));
+  check("PUJ gamma from 12-10: the flagship field draws toward the shown (stacked, capped) ownership ^ 1.15, and it moved", pj.newFlag && pj.newMoved, JSON.stringify(pj));
+  check("Pull Up Jumper field (previous) gives the old flagship field exactly (the field file's own ^ 1.25)", pj.prevExact, JSON.stringify(pj));
+  check("the switch leaves the main field and the shown ownership untouched", pj.mainSame && pj.ownSame, JSON.stringify(pj));
+  check("NBA keeps the old definition (pujNewLive false outside college)", pj.nba === false);
+  check("the build records puj_gamma and puj_base: 1.15 stack from 12-10, 1.25 field before and under previous",
+        pj.nwRec.g === 1.15 && pj.nwRec.b === "stack" && pj.pvRec.g === 1.25 && pj.pvRec.b === "field" && pj.oldRec.g === 1.25 && pj.oldRec.b === "field", JSON.stringify(pj));
+  // display only (2026-12-10): the ownership line counts layer 3's GJ-0 cuts and names those we had at 5%+ before the cut
+  const l3 = await pg.evaluate(() => {
+    const f0 = OWN_IMP.from; OWN_IMP.from = slate.day;
+    const F0 = fieldDoc.slates[String(slate.draft_group_id)], saved = {};
+    rows.forEach(r => { saved[r.id] = BLEND.per[r.id] ? JSON.stringify(BLEND.per[r.id]) : null; });
+    // fixture 1: GJ lists every player at his own fp_dk (or 1), so layer 3 cuts no one for GJ 0
+    rows.forEach(r => { BLEND.per[r.id] = Object.assign({}, BLEND.per[r.id] || {}, { gajewski: { fp: r.fp_dk || 1 } }); });
+    adjustField();
+    const none = { line: $("ownLine").textContent, n: OWN_L3.n };
+    // fixture 2: then the player with the most raw field ownership is GJ 0 (well over 5% before the cut), and a 0%-raw one too
+    const live = rows.filter(r => r.status !== "Out" && F0.own_raw[r.id] != null).sort((a, b) => F0.own_raw[b.id] - F0.own_raw[a.id]);
+    const top = live[0], low = live[live.length - 1];
+    BLEND.per[top.id].gajewski.fp = 0; BLEND.per[low.id].gajewski.fp = 0; adjustField();
+    const cut = { line: $("ownLine").textContent, n: OWN_L3.n, big: OWN_L3.big.slice(), name: top.name, team: top.team, low: low.name };
+    rows.forEach(r => { if (saved[r.id] == null) delete BLEND.per[r.id]; else BLEND.per[r.id] = JSON.parse(saved[r.id]); });
+    OWN_IMP.from = f0; adjustField();
+    return { none, cut };
+  });
+  check("layer 3 line: with no GJ-0 player at 5%+, it reads 'none'", /Layer 3: 0 cut \(GJ 0\); 5%\+: none\./.test(l3.none.line), JSON.stringify(l3.none));
+  check("layer 3 line: a 5%+ player GJ lists at 0 is named with his team and our ownership before the cut; the 0% one is counted, not named",
+        l3.cut.n === 2 && l3.cut.big.length === 1 && l3.cut.line.indexOf("Layer 3: 2 cut (GJ 0); 5%+: " + l3.cut.name + " (" + l3.cut.team + ") ") >= 0
+        && /\(\w+\) \d+\.\d%\./.test(l3.cut.line) && l3.cut.line.indexOf(l3.cut.low) < 0, JSON.stringify(l3.cut));
   // the contest classes (2026-12-03): And-One, Quarter Jukebox, Dime Time share main's field, Pull Up Jumper flagship's,
   // by family whatever profile a contest is set to; the cut values each contest on its own payout table. The High Five
   // is a main from 2026-12-07 (versions.csv classes-2026-12-07-high-five-main-small-group; before, a flagship by size)
@@ -191,6 +243,8 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   await pg.click("#srcClear");
   const cl = await pg.evaluate(() => ({ model: VAINFO.model, line: $("ownLine").textContent, adj: !!fieldAdj }));
   check("Clear sources: back to ours, flagged", cl.model === "V0" && /using ours/.test(cl.line) && !cl.adj, JSON.stringify(cl));
+  const ng = await pg.evaluate(() => { const f0 = OWN_IMP.from; OWN_IMP.from = slate.day; adjustField(); const o = { line: $("ownLine").textContent, l3: OWN_L3 }; OWN_IMP.from = f0; adjustField(); return o; });
+  check("no GJ file loaded (on a 12-10 day): no layer-3 GJ-0 part on the ownership line", !/Layer 3/.test(ng.line) && ng.l3 === null, JSON.stringify(ng));
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();
   passes.forEach(p => console.log("ok   " + p));

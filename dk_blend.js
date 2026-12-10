@@ -324,10 +324,13 @@
     if (info) info.l2 = n;
     return own;
   }
-  function nearlyOut(players, own, live, gjFp, info) {
-    var loaded = Object.keys(gjFp).length > 0, cut = {}, teams = {}, nq = 0, ng = 0;
+  // gjCut (display only, 2026-12-10): if given, each player cut as not listed by GJ -> his ownership just before the cut, as a
+  // share of that moment's slate scaled to 800 (the page names those at 5%+); changes no number
+  function nearlyOut(players, own, live, gjFp, info, gjCut) {
+    var loaded = Object.keys(gjFp).length > 0, cut = {}, teams = {}, nq = 0, ng = 0, s0 = 0;
+    if (gjCut) Object.keys(own).forEach(function (k) { s0 += own[k]; });
     Object.keys(live).forEach(function (k) { var r = players[k];
-      if (r.status === "Questionable" || (loaded && !gjListed(gjFp, k))) { cut[k] = 1; if (r.status === "Questionable") nq++; if (loaded && !gjListed(gjFp, k)) ng++; }
+      if (r.status === "Questionable" || (loaded && !gjListed(gjFp, k))) { cut[k] = 1; if (r.status === "Questionable") nq++; if (loaded && !gjListed(gjFp, k)) { ng++; if (gjCut) gjCut[k] = s0 > 0 ? own[k] * 800 / s0 : 0; } }
       (teams[r.team] = teams[r.team] || []).push(k); });
     Object.keys(teams).forEach(function (t) {
       var ix = teams[t], gone = 0, so = 0, oth = ix.filter(function (k) { return !cut[k]; });
@@ -348,7 +351,8 @@
   }
   function scale800(own) { var s = 0; Object.keys(own).forEach(function (k) { s += own[k]; }); s = s || 1; Object.keys(own).forEach(function (k) { own[k] *= 800 / s; }); return own; }
   // opts.imp === false: PREVIOUS (own-2026-12-03-va-total: no layer 1, no stack); otherwise the 12-10 stack (the live rule);
-  // opts.layers === false: layer 1 only (analysis). opts.info, if given, gets each step's player count.
+  // opts.layers === false: layer 1 only (analysis). opts.info, if given, gets each step's player count; opts.gjCut (display
+  // only) gets layer 3's not-listed cuts with their ownership before it (nearlyOut).
   function ownVA(players, raw, coef, gjFp, opts) {
     var live = {}, teamN = {}, out = {}, tot = 0, ouc = coef.b && "ou_c" in coef.b ? ouCentred(players).c : {};
     Object.keys(raw).forEach(function (k) { var r = players[k]; if (r && r.status !== "Out" && raw[k] != null) live[k] = 1; });
@@ -370,7 +374,7 @@
       if (!opts || opts.layers !== false) {
         var loaded = Object.keys(gjFp).length > 0;
         if (loaded) gapLayer(players, out, gjFp, info);
-        nearlyOut(players, out, live, gjFp, info);
+        nearlyOut(players, out, live, gjFp, info, opts && opts.gjCut);
         if (loaded) { scale800(out); valueFloor(players, out, live, gjFp, info); }
       }
     }
