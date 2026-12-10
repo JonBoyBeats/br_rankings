@@ -166,7 +166,7 @@ const J0 = x => JSON.stringify(x);
   check("with field_pool: main's and flagship's fields are DKSim.vaFieldPD on the pool (main's the field; flagship's toward the field file's own ^ 1.25 before 12-10, T3), fieldFor by type",
         pv.field === "pd" && pv.main && pv.isMain && pv.flagPD && pv.forMain && pv.forFlag && pv.n === pv.n0 && pv.dup && pv.dup.main, JSON.stringify(pv));
   // T3 redefined (2026-12-10, the hub's option A): from PUJ_GAMMA.from the flagship's P+D draws toward the shown ownership (the
-  // stack, cap 80) ^ 1.15; Pull Up Jumper field (previous) gives the old flagship field exactly; mains untouched by the switch;
+  // stack, cap 80) ^ 1.05; Pull Up Jumper field (previous) gives the old flagship field exactly; mains untouched by the switch;
   // NBA keeps the old definition; the build records puj_gamma / puj_base
   const pj = await pg.evaluate(() => {
     const F0 = fieldDoc.slates[String(slate.draft_group_id)], pool = F0.field.concat(F0.field.map(L => L.slice().reverse())), J = x => JSON.stringify(x);
@@ -179,7 +179,7 @@ const J0 = x => JSON.stringify(x);
     $("pujModel").value = "stack";
     CBB_ONLY = false; const nba = pujNewLive(); CBB_ONLY = true;
     const o = { g: J(OWN_GAMMA), gp: J(OWN_GAMMA_PREV), oldRec, nwRec, pvRec, nba,
-                newFlag: J(nw.types.flagship) === J(DKSim.vaFieldPD(pool, ownTarget(nw.own, 1.15), VA_PD.flagship, F0.field.length, 11)),
+                newFlag: J(nw.types.flagship) === J(DKSim.vaFieldPD(pool, ownTarget(nw.own, 1.05), VA_PD.flagship, F0.field.length, 11)),
                 newMoved: J(nw.types.flagship) !== J(old.types.flagship),
                 prevExact: J(pv.types.flagship) === J(old.types.flagship),
                 mainSame: J(nw.types.main) === J(pv.types.main) && J(nw.types.main) === J(DKSim.vaFieldPD(pool, nw.own, VA_PD.main, F0.field.length, 11)),
@@ -187,13 +187,13 @@ const J0 = x => JSON.stringify(x);
     OWN_IMP.from = f0; PUJ_GAMMA.from = p0; adjustField();
     return o;
   });
-  check("PUJ gamma: OWN_GAMMA flagship 1.15, OWN_GAMMA_PREV flagship 1.25", pj.g === J0({ flagship: 1.15 }) && pj.gp === J0({ flagship: 1.25 }), JSON.stringify(pj));
-  check("PUJ gamma from 12-10: the flagship field draws toward the shown (stacked, capped) ownership ^ 1.15, and it moved", pj.newFlag && pj.newMoved, JSON.stringify(pj));
+  check("PUJ gamma: OWN_GAMMA flagship 1.05, OWN_GAMMA_PREV flagship 1.25", pj.g === J0({ flagship: 1.05 }) && pj.gp === J0({ flagship: 1.25 }), JSON.stringify(pj));
+  check("PUJ gamma from 12-10: the flagship field draws toward the shown (stacked, capped) ownership ^ 1.05, and it moved", pj.newFlag && pj.newMoved, JSON.stringify(pj));
   check("Pull Up Jumper field (previous) gives the old flagship field exactly (the field file's own ^ 1.25)", pj.prevExact, JSON.stringify(pj));
   check("the switch leaves the main field and the shown ownership untouched", pj.mainSame && pj.ownSame, JSON.stringify(pj));
   check("NBA keeps the old definition (pujNewLive false outside college)", pj.nba === false);
-  check("the build records puj_gamma and puj_base: 1.15 stack from 12-10, 1.25 field before and under previous",
-        pj.nwRec.g === 1.15 && pj.nwRec.b === "stack" && pj.pvRec.g === 1.25 && pj.pvRec.b === "field" && pj.oldRec.g === 1.25 && pj.oldRec.b === "field", JSON.stringify(pj));
+  check("the build records puj_gamma and puj_base: 1.05 stack from 12-10, 1.25 field before and under previous",
+        pj.nwRec.g === 1.05 && pj.nwRec.b === "stack" && pj.pvRec.g === 1.25 && pj.pvRec.b === "field" && pj.oldRec.g === 1.25 && pj.oldRec.b === "field", JSON.stringify(pj));
   // display only (2026-12-10): the ownership line counts layer 3's GJ-0 cuts and names those we had at 5%+ before the cut
   const l3 = await pg.evaluate(() => {
     const f0 = OWN_IMP.from; OWN_IMP.from = slate.day;

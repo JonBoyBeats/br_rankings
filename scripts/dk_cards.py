@@ -607,9 +607,9 @@ def own_rows():
 
 # The sim's field-ownership target by field class (dk.html OWN_GAMMA, T3 live 2026-12-08): the flagship field (the Pull Up
 # Jumper, and the small group, fielded as a flagship) draws toward ownTarget(own, gamma); the mains toward the shown own.
-# gamma 1.25 on nights before OWN_GAMMA_FROM (T3 as of 12-07: the field file's own), 1.15 from it (T3 redefined, 2026-12-10:
+# gamma 1.25 on nights before OWN_GAMMA_FROM (T3 as of 12-07: the field file's own), 1.05 from it (T3 redefined, 2026-12-10:
 # the shown own, i.e. the 12-10 stack capped at 80; dk.html OWN_GAMMA / OWN_GAMMA_PREV, pujNewLive).
-OWN_GAMMA = {"flagship": 1.15}
+OWN_GAMMA = {"flagship": 1.05}
 OWN_GAMMA_PREV = {"flagship": 1.25}
 OWN_GAMMA_FROM = "2026-12-10"
 
@@ -747,7 +747,7 @@ def top8_card(per, sim, slates, today=None):
                         ["Target, flagship", "T3 (dk.html OWN_GAMMA / ownTarget): x = own ^ gamma, scaled so the "
                                              "players sum to 800; any player over 100 set to 100 and the rest rescaled to "
                                              "800 − 100 x capped, repeated until none is over. own = the contest's logged "
-                                             "projected ownership. gamma 1.15 from 2026-12-10 (the page applies it to the shown "
+                                             "projected ownership. gamma 1.05 from 2026-12-10 (the page applies it to the shown "
                                              "ownership, the 12-10 stack capped at 80, so the logged own is its input); 1.25 "
                                              "before (the page applied it to the field file's own). T3 went live 2026-12-08: "
                                              "earlier nights ran gamma 1 and are graded against the 1.25 target as it would "

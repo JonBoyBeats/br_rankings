@@ -53,7 +53,7 @@ async function routes(pg) {
     (slate.contests || []).forEach(c => { classes[String(c.id)] = fieldClass(c); });
     // T3 (2026-12-07): PREVIOUS, each gamma'd class's P+D field toward the shown ownership (gamma 1), as the page drew it before
     // (the page rebuilt with OWN_GAMMA empty, outs and all, after the live fields are read; then put back). From 2026-12-10 the
-    // live arm is the shown ownership (the 12-10 stack, cap 80) ^ OWN_GAMMA (1.15), before it the field file's ownership ^
+    // live arm is the shown ownership (the 12-10 stack, cap 80) ^ OWN_GAMMA (1.05), before it the field file's ownership ^
     // OWN_GAMMA_PREV (1.25); emptying OWN_GAMMA gives gamma 1 toward the shown ownership under either. puj: the live arm's
     // definition as this replay drew it (VAINFO.puj_gamma / puj_base), so the grading keeps the two definitions apart.
     const puj = typeof VAINFO !== "undefined" && VAINFO && VAINFO.puj_base ? { gamma: VAINFO.puj_gamma, base: VAINFO.puj_base } : null;

@@ -80,7 +80,7 @@ COUNTED = [
      "back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative beyond 2 SE"),
     ("f6", "F6: flagship P+D refit vs its previous constants", r"F6, the operator\)\n\n.*?Review at (?P<at>\d+) slates \(now (?P<n>\d+)\)",
      "revert to r 0.10, q 0.06 if PREVIOUS is closer on dup on 7 or more of 10"),
-    ("t3", "T3: Pull Up Jumper field target (shown own ^ 1.15 from 12-10) vs PREVIOUS", r"## Pull Up Jumper field target.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
+    ("t3", "T3: Pull Up Jumper field target (shown own ^ 1.05 from 12-10) vs PREVIOUS", r"## Pull Up Jumper field target.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
      "back to gamma 1 if PREVIOUS is closer on KS on 7 or more of 10, counting only nights from 12-10 (the new definition; PROVISIONAL)"),
     ("flag_best", "Flagship best first (own payout) vs top-half random", r"## Flagship best first.*?\n- Slates: (?P<n>\d+) of (?P<at>\d+)",
      "back to top-half random if the shadow is ahead on finish pct on 7+ of 10, or the mean is negative beyond 2 SE (PROVISIONAL)"),

@@ -2190,7 +2190,7 @@ def pd_field_rows(pd_dir, field_rows=None):
 
 # T3 (2026-12-07, battle-royale-research field_owntarget_T3 prereg 8bdf765, amendment 1 512b1f7e; the hub, PROVISIONAL): the
 # Pull Up Jumper's P+D field draws toward the field file's ownership ^ 1.25. From 2026-12-10 (T3_NEW_FROM; the owner via the
-# hub, 12-09, option A) the live arm is redefined: the shown ownership (the 12-10 stack, cap 80) ^ 1.15 (dk.html OWN_GAMMA,
+# hub, 12-09, option A) the live arm is redefined: the shown ownership (the 12-10 stack, cap 80) ^ 1.05 (dk.html OWN_GAMMA,
 # pujNewLive). Each row carries its definition (defn: "new" or "old", from the saved field's puj base, else by date) and the
 # review counts the two apart (dk_scorecard t3_shadow_lines). Per Pull Up Jumper contest from T3_FROM, the live
 # field (types.flagship) and PREVIOUS (types_prev.flagship, the shown ownership, gamma 1), each drawn at contest size at seeds
@@ -2203,7 +2203,7 @@ T3_NEW_FROM = "2026-12-10"
 
 
 def t3_defn(d, day):
-    """The T3 live arm's definition on a saved P+D field: "new" (the shown ownership ^ 1.15, from T3_NEW_FROM) or "old" (the
+    """The T3 live arm's definition on a saved P+D field: "new" (the shown ownership ^ 1.05, from T3_NEW_FROM) or "old" (the
     field file's ownership ^ 1.25). The page's own record (puj.base: stack / shown = new, field = old) wins; a field saved
     without it goes by its date."""
     b = ((d or {}).get("puj") or {}).get("base")
