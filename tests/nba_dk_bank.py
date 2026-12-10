@@ -3,9 +3,10 @@ python3 tests/nba_dk_bank.py
 
 Made-up files in a temp dir (no real build, no network): a sync clone with NBA, CBB and unknown builds; lobbies for NBA
 and CBB groups. Checks: only NBA draft groups are picked (an NBA lobby and no CBB lobby of the same group); a clean
-NBA build is copied unchanged only with --write; a build with the nba block, the board's per-idea ownership, an entry
-ID, an e-mail or the account name is held, not copied; nba_dk_classic reads the NBA and CBB standings folders, an NBA
-contest in both once (NBA's), and a CBB contest never."""
+NBA build is copied unchanged only with --write; the nba block and the board rows' own are stripped on copy (a
+"stripped" marker, every other byte the same, numbers keeping their text); a build with an entry ID, an e-mail or the
+account name is still held after stripping, and one whose text can't be kept byte for byte is held; nba_dk_classic reads the NBA and CBB standings folders, an NBA
+contest in both once (NBA's), and a CBB contest never; the field's shares come from the private field file."""
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -23,6 +24,8 @@ def check(name, cond, info=""):
 
 
 def put(path, text):
+    if path.endswith(".json") and text.startswith("{") and text != "{}":
+        text = json.dumps(json.loads(text), separators=(",", ":"))       # as the page writes (JSON.stringify: compact)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
 
@@ -49,17 +52,37 @@ picked = sorted(g for _, _, g in B.nba_builds(sync, brr))
 check("only NBA draft groups picked (NBA lobby, no CBB lobby): not CBB, not one in both, not one with no lobby",
       picked == ["900001", "900002", "900003", "900004", "900005", "900006"], picked)
 done, held = B.run(sync, brr, write=False, out=out)
-check("without --write nothing is copied", done == ["dk_bank_2026-12-10_900001.json"] and not os.path.exists(out), (done, held))
+check("without --write nothing is copied", sorted(done) == ["dk_bank_2026-12-10_900001.json", "dk_bank_2026-12-10_900002.json", "dk_bank_2026-12-10_900003.json"]
+      and not os.path.exists(out), (done, held))
 hw = dict(held)
-check("held: the nba block (ETR-derived field_own)", "nba block" in " ".join(hw.get("dk_bank_2026-12-10_900002.json", [])), hw)
-check("held: the cut board's per-idea ownership", "per-idea ownership" in " ".join(hw.get("dk_bank_2026-12-10_900003.json", [])), hw)
-check("held: an entry ID, an e-mail, the account name",
+check("held after stripping: an entry ID, an e-mail, the account name",
       "entry IDs" in " ".join(hw.get("dk_bank_2026-12-10_900004.json", [])) and "e-mail" in " ".join(hw.get("dk_bank_2026-12-10_900005.json", []))
-      and "account" in " ".join(hw.get("dk_bank_2026-12-10_900006.json", [])), hw)
+      and "account" in " ".join(hw.get("dk_bank_2026-12-10_900006.json", [])) and len(held) == 3, hw)
+check("the privacy check still flags an nba block or board own if one were left", any("nba block" in w for w in B.privacy(json.dumps({"nba": {"x": 1}})))
+      and any("ownership" in w for w in B.privacy(json.dumps({"idea_board": {"rows": [{"own": 1}]}}))))
+
+# the strip itself, on a JS-shaped build (compact, numbers as JS writes them: 2.1e-7, 1e21, -0.000021999979857354954)
+raw = ('{"kind":"build","draft_group":900007,"day":"2026-12-10","pool":[["1","2"]],"x":2.1e-7,"y":1e21,"z":-0.000021999979857354954,'
+       '"s":"Jos\u00e9 \\"Q\\" \\n","t":"José","cut_state":{"keep":[0],"board":{"rows":[{"idea":"a","kept":3,"roi":1.25,"own":249.3279329608938,"cores":5},'
+       '{"idea":"b","own":0}],"values":[0.5]}},"idea_board":{"rows":[{"idea":"a","own":12.5,"top1":0.01}],"p_top1":[0.1]},'
+       '"nba":{"etr_at":"2026-12-10T00:00:00Z","field_own":{"1":30.0}},"own_model":{"model":"ETR+PD"}}')
+txt, gone = B.strip(raw)
+exp = raw.replace(',"own":249.3279329608938', "").replace(',"own":0', "").replace(',"own":12.5', "").replace(
+    ',"nba":{"etr_at":"2026-12-10T00:00:00Z","field_own":{"1":30.0}}', "")[:-1] + ',"stripped":["nba","board.own"]}'
+check("stripped copy: no nba block, no board own, the marker, every other byte the same", gone == ["nba", "board.own"] and txt == exp, txt)
+check("a build with nothing to strip comes back byte for byte, no marker", B.strip(json.dumps(clean, separators=(",", ":"))) ==
+      (json.dumps(clean, separators=(",", ":")), []))
+check("text that can't be kept byte for byte (pretty-printed) is refused", B.strip(json.dumps(clean, indent=1))[0] is None)
 done, held = B.run(sync, brr, write=True, out=out)
-src = open(os.path.join(sync, "builds", "dk_bank_2026-12-10_900001.json")).read()
-check("--write copies the clean NBA build unchanged, and only it", sorted(os.listdir(out)) == ["dk_bank_2026-12-10_900001.json"]
-      and open(os.path.join(out, "dk_bank_2026-12-10_900001.json")).read() == src, os.listdir(out))
+src = open(os.path.join(sync, "builds", "dk_bank_2026-12-10_900002.json")).read()
+got = open(os.path.join(out, "dk_bank_2026-12-10_900002.json")).read()
+d2 = json.loads(got)
+check("--write copies the three clean-after-strip NBA builds", sorted(os.listdir(out)) == ["dk_bank_2026-12-10_900001.json", "dk_bank_2026-12-10_900002.json",
+      "dk_bank_2026-12-10_900003.json"], os.listdir(out))
+check("the copied 900002: no nba block, marker, the rest as in the sync repo", "nba" not in d2 and d2["stripped"] == ["nba"] and
+      {k: v for k, v in d2.items() if k != "stripped"} == {k: v for k, v in json.loads(src).items() if k != "nba"}, got)
+check("the clean build is copied unchanged", open(os.path.join(out, "dk_bank_2026-12-10_900001.json")).read() ==
+      open(os.path.join(sync, "builds", "dk_bank_2026-12-10_900001.json")).read())
 done, _ = B.run(sync, brr, write=True, out=out)
 check("a second run copies nothing (already there, unchanged)", done == [], done)
 
@@ -81,6 +104,14 @@ check("nights: an NBA contest from each folder; the one in both read from NBA's;
       got == [("900001", "9000010", nba_s), ("900002", "9000020", cbb_s)], got)
 check("--standings still reads that one folder only", [os.path.basename(f) for f in C.standings_files(cbb_s)] ==
       ["contest-standings-8000010.csv", "contest-standings-9000010.csv", "contest-standings-9000020.csv"])
+
+# nba_dk_classic.field_own: the private field file first (the latest numbered one), else None (the build's, older nights)
+fd = os.path.join(brr, "data", "dk", "nba", "field")
+put(os.path.join(fd, "2026-12-10_900001.json"), json.dumps({"field_own": {"1": 10.0}}))
+put(os.path.join(fd, "2026-12-10_900001_2.json"), json.dumps({"field_own": {"1": 20.0}}))
+put(os.path.join(fd, "2026-12-10_9000012.json"), json.dumps({"field_own": {"1": 99.0}}))     # another group's prefix: not read
+check("field_own: from the private field file, the latest numbered one", C.field_own(brr, "2026-12-10", "900001") == {"1": 20.0})
+check("field_own: no field file gives None (the grader then reads the older build's nba.field_own)", C.field_own(brr, "2026-12-10", "900002") is None)
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

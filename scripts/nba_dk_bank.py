@@ -8,10 +8,14 @@ A draft group is NBA only when battle-royale-research holds its NBA lobby (data/
 by scripts/dk_cbb.py nba) and no CBB lobby of the same group; anything else is left alone, so a CBB build never lands in
 the NBA folder and an NBA build never in CBB's.
 
-br_rankings is public. A build is copied unchanged only when it passes the privacy check (privacy()): no DraftKings entry
-ID, e-mail address or account name, and nothing derived from ETR's paid file (the build's nba block, whose field_own is
-the field's shares drawn on ETR's Own, and the cut board's per-idea ownership). A build that fails is held and listed
-with the reason; it is never trimmed or rewritten here.
+br_rankings is public, so each build is stripped of what derives from ETR's paid file (the hub's option 3, 2026-12-10):
+the nba block (its field_own: the field's shares drawn on ETR's Own) and "own" in each cut board row (cut_state.board.rows
+and idea_board.rows: the idea's mean ownership, ETR's Own in NBA). Everything else stays byte for byte (numbers keep
+their text, keys their order: strip()); a top-level "stripped" lists what was taken out. The ETR-side numbers are in
+the private field file (battle-royale-research data/dk/nba/field/<day>_<group>.json, from 2026-12-10), or the sync
+repo's own copy for older builds. The privacy check (privacy()) runs AFTER stripping and holds a build that still has
+anything flagged: a DraftKings entry ID, an e-mail address, the account name, an nba block or board ownership. A build
+whose text can't be reproduced byte for byte is held too.
 
   python3 scripts/nba_dk_bank.py [--sync ../dk-sync] [--brr ../battle-royale-research] [--write]
 Without --write it only lists what it would copy and what it holds.
@@ -21,7 +25,6 @@ import glob
 import json
 import os
 import re
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,6 +56,68 @@ def nba_builds(sync, brr):
     return out
 
 
+class Num(str):
+    """A JSON number kept as its text, so a stripped build keeps every other byte."""
+
+
+def _enc(x, out):
+    if isinstance(x, Num):
+        out.append(str(x))
+    elif isinstance(x, str):
+        out.append(json.dumps(x, ensure_ascii=False))
+    elif x is None:
+        out.append("null")
+    elif x is True or x is False:
+        out.append("true" if x else "false")
+    elif isinstance(x, list):
+        out.append("[")
+        for i, v in enumerate(x):
+            if i:
+                out.append(",")
+            _enc(v, out)
+        out.append("]")
+    else:
+        out.append("{")
+        for i, (k, v) in enumerate(x.items()):
+            if i:
+                out.append(",")
+            out.append(json.dumps(k, ensure_ascii=False) + ":")
+            _enc(v, out)
+        out.append("}")
+
+
+def dumps(x):
+    out = []
+    _enc(x, out)
+    return "".join(out)
+
+
+def loads(text):
+    return json.loads(text, parse_float=Num, parse_int=Num)
+
+
+def strip(text):
+    """(stripped text, [what was stripped]) or (None, reason) when the text can't be kept byte for byte."""
+    d = loads(text)
+    if dumps(d) != text:
+        return None, "the build's text can't be reproduced byte for byte"
+    gone = []
+    if "nba" in d:
+        del d["nba"]
+        gone.append("nba")
+    hit = False
+    for holder in ((d.get("cut_state") or {}).get("board"), d.get("idea_board")):
+        for r in (holder or {}).get("rows") or []:
+            if isinstance(r, dict) and "own" in r:
+                del r["own"]
+                hit = True
+    if hit:
+        gone.append("board.own")
+    if gone:
+        d["stripped"] = gone
+    return dumps(d), gone
+
+
 def privacy(text):
     """[reasons] the build can't go in the public repo unchanged; [] when it can."""
     why = []
@@ -78,20 +143,22 @@ def run(sync, brr, write=False, out=None):
     out = out or OUT
     done, held = [], []
     for f, day, g in nba_builds(sync, brr):
-        text = open(f, encoding="utf-8").read()
-        why = privacy(text)
-        dst = os.path.join(out, os.path.basename(f))
+        name = os.path.basename(f)
+        text, gone = strip(open(f, encoding="utf-8").read())
+        why = [gone] if text is None else privacy(text)
+        dst = os.path.join(out, name)
         if why:
-            held.append((os.path.basename(f), why))
-            print("  held %s: %s" % (os.path.basename(f), "; ".join(why)))
+            held.append((name, why))
+            print("  held %s: %s" % (name, "; ".join(why)))
             continue
         if os.path.exists(dst) and open(dst, encoding="utf-8").read() == text:
             continue
         if write:
             os.makedirs(out, exist_ok=True)
-            shutil.copyfile(f, dst)
-        done.append(os.path.basename(f))
-        print("  %s %s" % ("copied" if write else "would copy", os.path.basename(f)))
+            with open(dst, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+        done.append(name)
+        print("  %s %s%s" % ("copied" if write else "would copy", name, " (stripped: %s)" % ", ".join(gone) if gone else ""))
     print("  nba_dk_bank: %d %s, %d held" % (len(done), "copied" if write else "to copy", len(held)))
     return done, held
 
