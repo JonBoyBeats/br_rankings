@@ -1431,7 +1431,10 @@ function audit(name, L, o) {
       const nl = nightLimit(), po = pickRules(n), cores = DKSim.cores(cx, L.map(bi => BANK.lineups[bi])), coreN = {};
       cores.forEach(k => { coreN[k] = (coreN[k] || 0) + 1; });
       let uniq = true; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const sh = BANK.lineups[L[i]].ids.filter(id => BANK.lineups[L[j]].ids.includes(id)).length; if (sh > 8 - po.minUnique) uniq = false; }
-      const drawnCaps = Object.keys(cnt).filter(id => !lk[id]).every(id => cnt[id] <= DKSim.expoLimit(Math.min(po.maxExpo, caps[id] != null && caps[id] !== "" ? +caps[id] / 100 : 1), n));
+      // Max exposure as the split was held to it (2026-12-10): its short top-up walks the flagship's relax steps, the last of
+      // which lifts Max exposure to 70% (dk.html, "relax steps used" in the split note), as the core check below allows
+      const ex = /relax steps used/.test(rc.rec.note) ? Math.max(po.maxExpo, 0.7) : po.maxExpo;
+      const drawnCaps = Object.keys(cnt).filter(id => !lk[id]).every(id => cnt[id] <= DKSim.expoLimit(Math.min(ex, caps[id] != null && caps[id] !== "" ? +caps[id] / 100 : 1), n));
       out.caps = { expo: drawnCaps, uniq, distinct: new Set(L).size === L.length, use: Object.values(uses).every(u => u <= maxUses()),
                    night: nl === Infinity || Object.keys(night).filter(id => !lk[id]).every(id => night[id] <= nl),
                    core: Object.values(coreN).every(x => x <= DKSim.coreLimit(po, n)) || /relax steps used/.test(rc.rec.note),
