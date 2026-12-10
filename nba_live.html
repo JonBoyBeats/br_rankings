@@ -111,6 +111,7 @@
   /* DraftKings: a value column after the points (points per $1,000 of salary so far, green deeper as it climbs) */
   .list.dkv .head, .list.dkv .row { grid-template-columns: 44px 44px minmax(0, 1fr) 74px 56px 50px; }
   .list.dkv .fld { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+  .list.dkv .fld.proj { font-style: italic; }   /* projected ownership, not yet the standings' (dkFieldCell) */
   .val { font-family: var(--mono); font-size: 13px; text-align: right; border-radius: 4px; padding: 1px 4px; }
   .val.none { color: var(--muted); }
   @media (max-width: 520px) {
@@ -1495,6 +1496,24 @@ function dkShownFill(doc, dgs) {
   });
 }
 function dkProjOwn(sl) { var m = state.dkProjOwn && state.dkProjOwn[sl.dg]; return m && typeof m === "object" ? m : null; }
+/* The Field column's projected fallback (2026-12-10, the owner via the hub; display only). A game is revealed when the
+   loaded standings list any of its players (as the Games bar's "fld real"); there a player shows his real %Drafted (0 if
+   unlisted), in normal type. Elsewhere, with a projected ownership map published (dkProjOwn), he shows ours in italics
+   ("italic = projected"); with neither, the column reads as before. */
+function dkRevealed(act) {
+  var s = {};
+  if (!act || typeof DKSwap === "undefined") return s;
+  Object.keys(state.dkRows).forEach(function (id) { var c = state.dkRows[id]; if (c && c.game && c.name && act.own[DKSwap.norm(c.name)] != null) s[c.game] = 1; });
+  return s;
+}
+function dkFieldCell(p, act, po, rev) {
+  var ao = act ? act.own[DKSwap.norm(p.first_name + " " + p.last_name)] : null, c = state.dkRows[p.player_id] || {};
+  var pv = po && po[p.player_id] != null ? +po[p.player_id] : null;
+  if (pv != null && !(act && (ao != null || (c.game && rev[c.game]))))
+    return { text: Math.round(pv) + "%", proj: true, title: pv.toFixed(1) + "% projected (our ownership as published at lock); italic = projected, until the loaded standings reveal his game" };
+  return { text: act ? (ao != null ? Math.round(ao) : 0) + "%" : "–", proj: false,
+           title: act ? (ao != null ? ao.toFixed(1) : "0") + "% drafted in " + act.title + " (" + act.n.toLocaleString() + " entries, standings as loaded for late swap)" : "" };
+}
 function renderGamesBar(sl, rows, dx) {
   var bar = $("gamesBar"), act = dkActual(sl), po = dkProjOwn(sl);
   var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -1657,11 +1676,12 @@ function render() {
   var head = document.createElement("div");
   head.className = "head";
   head.innerHTML = sl.dkbr ? '<span class="r" title="Your exposure: the share of your lineups in this contest with him">Exp</span><span class="r" title="Drafted %: the share of this contest\'s drafts (6-team pods) that took him (DK\'s %Drafted x 6)">Drafted</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points (DD/TD bonuses in)">Pts</span><span class="r" title="Value so far: DK points over ETR\'s at-lock projection (green deepens from 1x to 2x)">Val</span>'
-    : sl.dk ? '<span class="r" title="Your exposure: the share of your DraftKings entries with him">Exp</span><span class="r" title="The field\'s real ownership: % drafted in a contest whose standings are loaded on this device for late swap">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points">Pts</span><span class="r" title="Value so far: DraftKings points per $1,000 of salary (green deepens from 1x to 6x)">Val</span>'
+    : sl.dk ? '<span class="r" title="Your exposure: the share of your DraftKings entries with him">Exp</span><span class="r" title="The field\'s ownership: real, % drafted in a contest whose standings are loaded on this device for late swap; italic = projected (ours, published at lock) where his game isn\'t revealed yet">Field</span><span>Player</span><span class="r">Game</span><span class="r" title="DraftKings fantasy points">Pts</span><span class="r" title="Value so far: DraftKings points per $1,000 of salary (green deepens from 1x to 6x)">Val</span>'
     : '<span class="r">ADP</span><span class="exph">Exp</span><span>Player</span><span class="r">Game</span><span class="r" title="Underdog fantasy points">Pts</span>';
   host.appendChild(head);
   var prevRound = null;
   var simShare = sportOf(state.slate) === "nba" && fld && fld.users ? fieldSim(fld, rowsByApp).share : null;
+  var dkAct = sl.dk && !sl.dkbr ? dkActual(sl) : null, dkPo = sl.dk && !sl.dkbr ? dkProjOwn(sl) : null, dkRev = dkPo ? dkRevealed(dkAct) : {};
   rows.forEach(function (r) {
     var p = r.p, el = document.createElement("div");
     el.className = "row";
@@ -1697,9 +1717,9 @@ function render() {
       if (r.own != null) fo.title = "Drafted in " + (100 * r.own).toFixed(1) + "% of " + fld.title + "'s " + fld.pods.toLocaleString() + " pods";
       el.appendChild(fo);
     } else if (sl.dk) {           // the field's real ownership beside yours (2026-11-23)
-      var act = dkActual(sl), ao = act && act.own[DKSwap.norm(p.first_name + " " + p.last_name)], fc = document.createElement("span"); fc.className = "fld";
-      fc.textContent = act ? (ao != null ? Math.round(ao) : 0) + "%" : "–";
-      if (act) fc.title = (ao != null ? ao.toFixed(1) : "0") + "% drafted in " + act.title + " (" + act.n.toLocaleString() + " entries, standings as loaded for late swap)";
+      var fx = dkFieldCell(p, dkAct, dkPo, dkRev), fc = document.createElement("span"); fc.className = "fld" + (fx.proj ? " proj" : "");
+      fc.textContent = fx.text;
+      if (fx.title) fc.title = fx.title;
       el.appendChild(fc);
     }
     var chip = document.createElement("span"); chip.className = "expo";
@@ -1764,6 +1784,7 @@ function render() {
         Math.round(100 * TOP_SHARE_FULL) + "%, bold at " + Math.round(100 * TOP_SHARE_BOLD) + "%+; none under " + Math.round(100 * TOP_SHARE_MIN) + "%"
       : " · dark green: his round's leader so far (players yet to start count at their usual" +
         (state.projFrom ? ", ETR's median from today's file" : "") + "); light green: ahead of his round's usual and close behind, within " + CLOSE + " points at the final horn (5 at the half)") : "";
+  if (sl.dk && !sl.dkbr && dkProjOwn(sl)) legend += " · Field: italic = projected";
   var hm = { hour: "numeric", minute: "2-digit" };
   if (sl.dk) msg += ex ? " · exposure: " + of : " · no DraftKings portfolios found: pick them on the DK page, or Save build there and send it in";
   if (sl.dkbr) {
