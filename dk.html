@@ -925,17 +925,22 @@ async function nbaFieldBuild() {
 /* The NBA field saved (2026-12-10, the hub: record only; NBA mode only). Each time the build is written to the sync repo
    (buildWrite), the field the page used for it goes to the PRIVATE research repo through srcBank (never to anything
    public: it is drawn on ETR's paid Own): data/dk/nba/field/<day>_<group>.json, holding ETR's Own as applied, the pool,
-   the P+D field per contest type as used (after Mark-out refills), its settings, the noise and the ETR file's time.
+   the P+D field per contest type as used (after Mark-out refills), its settings, the noise, the ETR file's time and
+   field_own (the field's player shares, which the build no longer carries).
    srcBank never overwrites: a changed field (a new ETR file, a Mark-out) is a new numbered file, the same one is "already
    banked". Nothing here feeds the bank, the cut, the fill or the pick. */
 var NBA_FIELD_SAVED = {};
+function nbaFieldOwn(F) {                // each player's share of the field's lineups, % to 0.1 (the build's field_own before 2026-12-10)
+  var fc = {}; F.field.forEach(function (L) { L.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
+  return Object.keys(fc).reduce(function (o, id) { o[id] = Math.round(1000 * fc[id] / F.field.length) / 10; return o; }, {});
+}
 function nbaFieldDoc() {
   var dg = String(slate.draft_group_id), F0 = fieldDoc && fieldDoc.slates[dg], F = fieldOf();
   if (!ETR || !F0 || !F0.field || !F) return null;
   var outs = rows.filter(function (r) { return r.status === "Out" && r._status0 !== "Out"; }).map(function (r) { return r.id; });
   return { kind: "nba-field", draft_group: dg, day: slate.day, etr_at: ETR.at, etr_name: ETR.name || "", etr_rows: ETR.rows || null,
            own: F0.own, pd: VA_PD_NBA, size: NBA_FIELD, noise: apNoise(), z: fieldDoc.z, field_pool: F0.field_pool,
-           types: F.types || F0.types || {}, field: F.field, own_field: F.own || null, marked_out: outs, adjusted: outs.length };
+           types: F.types || F0.types || {}, field: F.field, own_field: F.own || null, field_own: nbaFieldOwn(F0), marked_out: outs, adjusted: outs.length };
 }
 function nbaFieldSave() {
   if (CBB_ONLY || !slate) return false;
@@ -4161,14 +4166,11 @@ function buildDoc() {
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
               autopilot: state.autopilot || null };
-  // NBA (2026-12-03): the field's player shares and ETR's Own beside them, for the grader's field-vs-Own check (E), and
-  // the noise the bank was drawn at
+  // NBA (2026-12-03): the field's size and the noise the bank was drawn at. The field's player shares (field_own, drawn
+  // on ETR's paid Own) left the build on 2026-12-10 (the hub, option 3: the build goes to the public sync repo); they are
+  // in the private field file (nbaFieldDoc's field_own), where the grader reads them (nba_dk_classic.py own)
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
-  if (NF && NF.field) {
-    var fc = {}; NF.field.forEach(function (L) { L.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
-    doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise(),
-                field_own: Object.keys(fc).reduce(function (o, id) { o[id] = Math.round(1000 * fc[id] / NF.field.length) / 10; return o; }, {}) };
-  }
+  if (NF && NF.field) doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise() };
   // NBA's ownership model (2026-12-10, record only): ETR's Own pushed through the P+D field, in place of CBB's VA note
   // (VAINFO's "no Gajewski file" means nothing in NBA). Settings and counts only; no per-player number (the build is public)
   if (!CBB_ONLY) {
@@ -4176,6 +4178,11 @@ function buildDoc() {
                       etr_at: ETR ? ETR.at : null, etr_players: ETR ? Object.keys(ETR.by || {}).length : 0, field: NF && NF.field ? "pd" : null,
                       pd: VA_PD_NBA, size: NBA_FIELD, noise: apNoise(),
                       marked_out: rows.filter(function (r) { return r.status === "Out" && r._status0 !== "Out"; }).length };
+    // the cut board's per-idea "own" is ETR's Own in NBA: kept on the page (CUT, the Ideas table) and out of the written
+    // build (copies; CUT itself untouched). CBB keeps it: there it is our ownership
+    var noOwn = function (b) { return b && b.rows ? Object.assign({}, b, { rows: b.rows.map(function (r) { var o = Object.assign({}, r); delete o.own; return o; }) }) : b; };
+    if (doc.idea_board) doc.idea_board = noOwn(doc.idea_board);
+    if (doc.cut_state && doc.cut_state.board) doc.cut_state = Object.assign({}, doc.cut_state, { board: noOwn(doc.cut_state.board) });
   }     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
   return doc;
 }

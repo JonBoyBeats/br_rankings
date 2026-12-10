@@ -6,7 +6,8 @@
 Inputs: ETR's DK file (battle-royale-research data/dk/nba/sources/etr/, banked by the page; or nba/inputs/dk_classic/etr/),
 DraftKings standings (analysis/nba/dk/standings/contest-standings-<id>.csv from 2026-12-10; the earlier ones stay in
 analysis/cbb/dk/standings and both are read), BRR data/dk/nba/<date>_<group>.csv and
-_lobby.json (salaries, contests). The page's build (field shares) from the dk-sync repo. A night is graded once its
+_lobby.json (salaries, contests). The field's shares from the page's private field file (BRR data/dk/nba/field/, from
+2026-12-10), else the page's build in the dk-sync repo (nba.field_own, builds before 2026-12-10). A night is graded once its
 ETR file and standings are both banked; its contest is the largest with standings.
 Outputs: analysis/nba/dk_classic/own_grade.csv, own_grade.md, noise_fit.csv, noise.json (the page reads noise.json).
 """
@@ -137,6 +138,26 @@ def nights(brr, sdir=None):
     return [by[k] for k in sorted(by)]
 
 
+def field_own(brr, date, g):
+    """The field's player shares from the page's private field file (battle-royale-research data/dk/nba/field/<date>_<group>
+    .json, from 2026-12-10; the latest numbered one: the field the last build write used), or None. Builds from 2026-12-10
+    no longer carry nba.field_own (the hub, option 3); the older ones still do in the sync repo."""
+    pat = re.compile(r"%s_%s(?:_(\d+))?\.json" % (re.escape(date), re.escape(g)))
+    fs = []
+    for f in glob.glob(os.path.join(brr, "data", "dk", "nba", "field", "%s_%s*.json" % (date, g))):
+        m = pat.fullmatch(os.path.basename(f))
+        if m:
+            fs.append((int(m.group(1) or 1), f))
+    for _, f in sorted(fs, reverse=True):
+        try:
+            fo = json.load(open(f)).get("field_own")
+        except (OSError, ValueError):
+            continue
+        if fo:
+            return fo
+    return None
+
+
 def build(date, g):
     try:
         with urllib.request.urlopen(SYNC % (date, g), timeout=30) as r:
@@ -174,8 +195,10 @@ def own(a):
     for n in nights(a.brr, a.standings):
         E, (entries, P) = etr(n["etr"]), standings(n["standings"])
         byname = {norm(k): v for k, v in P.items()}
+        fo = field_own(a.brr, n["date"], n["group"])
         b = build(n["date"], n["group"])
-        fo = (b or {}).get("nba", {}).get("field_own") if b else None
+        if fo is None:
+            fo = (b or {}).get("nba", {}).get("field_own") if b else None      # builds before 2026-12-10 carried it
         for i, e in E.items():
             real = (byname.get(norm(e["name"])) or (0.0, None))[0] or 0.0
             rows.append({"date": n["date"], "draft_group": n["group"], "contest_id": n["cid"], "entries": len(entries), "dk_id": i,

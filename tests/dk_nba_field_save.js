@@ -3,7 +3,9 @@
 // number invented here), the GitHub API mocked (no network). Checks: own_model before and after ETR's file (settings and
 // counts only, no per-player number); with no token the field isn't sent anywhere; with tokens, a build write sends the
 // field to the private repo at data/dk/nba/field/<day>_<group>.json (ETR's Own as applied, pool, the P+D field per type,
-// settings), never to the sync repo; the same field isn't sent twice; and the picks' inputs untouched by the save.
+// settings, field_own), never to the sync repo; the NBA build doc carries no field_own and no board "own" (the hub's option
+// 3, 2026-12-10) while the page keeps them; the same field isn't sent twice; the picks' inputs untouched by the save; and
+// in CBB mode the build doc is unchanged (board own kept: our ownership there).
 //   node tests/dk_nba_field_save.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
@@ -90,13 +92,47 @@ const blob = t => { const b = Buffer.from(t, "utf8"); return crypto.createHash("
         Object.values(om.om).every(v => typeof v !== "object" || v === null || Object.keys(v).length < 10), JSON.stringify(om.om));
   check("the build file's own_model is the same", !!bput && JSON.parse(bput.t).own_model.model === "ETR+PD");
 
+  const pickAfter = await pg.evaluate(() => JSON.stringify([BANK.lineups.map(L => L.ids), PF, CUT]));
+  check("the bank, portfolios and cut unchanged by the save", pickAfter === pickBefore);
+  // option 3 (2026-12-10): an NBA build written to the sync repo carries no field_own and no board "own"; the page keeps both
+  const strip = await pg.evaluate(async () => {
+    CUT = { keep: [0], rounds: [], settings: {}, board: { rows: [{ idea: "a", kept: 1, roi: 0.5, own: 140.2, cores: 1 }], values: [0.3] } };
+    var d = buildDoc(), raw = JSON.stringify(d);
+    return { nba: d.nba, ib: d.idea_board.rows[0], cs: d.cut_state.board.rows[0], keep: d.cut_state.keep, vals: d.cut_state.board.values,
+             cutOwn: CUT.board.rows[0].own, fieldOwn: /field_own/.test(raw), ownKey: /"own":/.test(raw) };
+  });
+  check("NBA build doc: the nba block without field_own (size, noise, ETR time kept)", !!strip.nba && !("field_own" in strip.nba) && strip.nba.field_n === 200 && !!strip.nba.etr_at && !strip.fieldOwn, JSON.stringify(strip.nba));
+  check("NBA build doc: no board own in cut_state.board.rows or idea_board.rows, the rest of the row and board kept",
+        !("own" in strip.ib) && !("own" in strip.cs) && strip.cs.roi === 0.5 && strip.cs.cores === 1 && strip.keep[0] === 0 && strip.vals[0] === 0.3 && !strip.ownKey, JSON.stringify(strip));
+  check("the page keeps the board's own in memory (the Ideas table)", strip.cutOwn === 140.2);
+  check("the private field file carries field_own (the shares the build no longer has)", F.field_own && Object.keys(F.field_own).length > 0 &&
+        Math.abs(Object.values(F.field_own).reduce((a, b) => a + b, 0) - 800) < 5, JSON.stringify(F.field_own).slice(0, 200));
+
   // the same field again: not sent again
   const n0 = puts.filter(x => x.p.startsWith(PRIV)).length;
   await pg.evaluate(async () => { nbaFieldSave(); await new Promise(r => setTimeout(r, 500)); });
   check("the same field again: not sent", puts.filter(x => x.p.startsWith(PRIV)).length === n0);
-  const pickAfter = await pg.evaluate(() => JSON.stringify([BANK.lineups.map(L => L.ids), PF, CUT]));
-  check("the bank, portfolios and cut unchanged by the save", pickAfter === pickBefore);
   check("no page errors", errors.length === 0, JSON.stringify(errors));
+
+  // CBB mode: the build doc unchanged, the board's own still in it (our ownership there)
+  const cb = await ctx.newPage(), cerr = []; cb.on("pageerror", e => cerr.push(e.message));
+  const CF = path.join(__dirname, "dk_fixture");
+  await cb.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  for (const [re, f] of [[/dk_cbb_morning/, "dk_cbb_morning.json"], [/dk_cbb_field/, "dk_cbb_field.json"], [/cbb_news/, "cbb_news.json"], [/dk_cbb_teams/, "dk_cbb_teams.json"]])
+    await cb.route(re, r => r.fulfill({ path: path.join(CF, f), contentType: "application/json" }));
+  await cb.route(/dk_cbb_writeups|gate\.json|own_watch\.json|field_fit\.json|lab\.json|api\.github\.com|bank_noise|triangulation|own_va/, r => r.fulfill({ status: 404, body: "" }));
+  await cb.goto("file://" + path.join(ROOT, "dk.html"));
+  await cb.waitForSelector(".row");
+  const c = await cb.evaluate(() => {
+    var ids = rows.filter(r => r.status !== "Out").slice(0, 8).map(r => r.id);
+    BANK = { lineups: [{ ids: ids, slots: ids }], tags: [[]], tagRules: {}, groups: {} };
+    CUT = { keep: [0], rounds: [], settings: {}, board: { rows: [{ idea: "a", kept: 1, own: 140.2 }], values: [0.3] } };
+    var d = buildDoc();
+    return { cbb: CBB_ONLY, nba: "nba" in d, ib: d.idea_board.rows[0].own, cs: d.cut_state.board.rows[0].own, same: d.cut_state === CUT && d.idea_board === CUT.board,
+             om: d.own_model, saved: nbaFieldSave() };
+  });
+  check("CBB build doc: unchanged, the board's own in cut_state and idea_board (the CUT objects themselves), no nba block, VA own_model, no field save",
+        c.cbb === true && !c.nba && c.ib === 140.2 && c.cs === 140.2 && c.same && c.om.model !== "ETR+PD" && c.saved === false && !cerr.length, JSON.stringify([c, cerr]));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
   console.log(passes.length + " passed, " + fails.length + " failed");
