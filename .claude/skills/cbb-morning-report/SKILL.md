@@ -191,7 +191,8 @@ push; the 2:17am job grades it (`scripts/dk_eval.py nightly`), or run it now:
 `python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror`.
 
 **NBA Classic standings take the same path** (2026-12-03, the NBA DK Classic mode): an NBA contest's standings are
-saved the same way, in the same folder. The 2:17am job can't grade them, because ETR's file is banked only in
+saved the same way, from 2026-12-10 in `analysis/nba/dk/standings/` (the earlier ones stay here; both are read), and an
+NBA build never goes in `analysis/cbb/dk/builds/` (the NBA morning report's `scripts/nba_dk_bank.py` banks NBA builds). The 2:17am job can't grade them, because ETR's file is banked only in
 battle-royale-research (the page saves it there when it is loaded). So every morning, with both repos checked out,
 run `python3 scripts/nba_dk_classic.py own && python3 scripts/nba_dk_classic.py fit` (it finds the NBA contests by
 the saved NBA lobbies, about 6 minutes for each new night's fit) and commit `analysis/nba/dk_classic/`. Give one
