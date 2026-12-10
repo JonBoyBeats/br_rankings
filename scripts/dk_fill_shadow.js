@@ -73,6 +73,10 @@ async function routes(pg) {
     const FF = pk.pujFill === "andone" ? "andone" : pk.flagFill === "best" ? "best" : "random", SF = pk.smallFill === "andone" ? "andone" : "pick";
     if ($("flagFill")) $("flagFill").value = FF;
     if ($("smallFill")) $("smallFill").value = SF;
+    // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
+    // previous; absent: a build saved before the switch shipped, which filled by sim value); fill_shadow_valorder below is its PREVIOUS
+    const FR = pk.fillRank === "proj" ? "proj" : "value";
+    if ($("fillRank")) $("fillRank").value = FR;
     const msgs = {}, res = {};
     const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
     // best first: the random fill's keys replaced by the cut's board value (higher first), so the same caps and relax
@@ -136,6 +140,15 @@ async function routes(pg) {
         Object.keys(fo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && profileOf(c) === "flagship") res.fill_shadow_flagrand[cid] = fo[cid]; });
       } finally { $("mainFill").value = mf0; $("flagFill").value = FF; }
     }
+    // fill_shadow_valorder (2026-12-10, the owner via the hub, option A: the mains and the Pull Up Jumper fill best first by projection
+    // order from the 12-10 slate; PREVIOUS = sim value order): the live fill (the build's Main / Flagship / Small fill) with Fill order on
+    // Sim value (previous), every contest kept (the grading reads the mains and the PUJ); only for a build filled by projection order.
+    // Logging only: nothing entered changes. Run before the zs pair (which truncates the bank), so every arm above is unchanged
+    if (pk.fillRank === "proj" && $("fillRank")) {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("fillRank").value = "value";
+      try { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
+      finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -167,7 +180,7 @@ async function routes(pg) {
       } finally { TEAM_ZS = zs0; state.nightsSeed = ns0; }
       zsPair.secs = (Date.now() - t0) / 1000;
     }
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null,
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);

@@ -152,6 +152,7 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
             continue
         doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
                "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "fill_shadow_capsoff": o["fill_shadow_capsoff"], "fill_shadow_rand": o.get("fill_shadow_rand"), "fill_shadow_flagrand": o.get("fill_shadow_flagrand"),
+               "fill_shadow_valorder": o.get("fill_shadow_valorder"), "fill_rank": (B.get("pick") or {}).get("fillRank") or "value",
                "fill_shadow_zs": o.get("fill_shadow_zs"), "fill_shadow_nozs": o.get("fill_shadow_nozs"), "zs_pair": o.get("zs_pair"),
                "main_fill": (B.get("pick") or {}).get("mainFill") or "random", "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
                "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],
