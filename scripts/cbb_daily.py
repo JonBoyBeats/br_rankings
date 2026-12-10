@@ -44,7 +44,9 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import statistics as S
+import unicodedata
 import sys
 from collections import defaultdict
 
@@ -96,16 +98,26 @@ def at_lock(mirror, file, slate):
 
 
 def box(event):
-    """{espn athlete id: {min, pts, ...}} for a final game, plus the team ids that played; None if not final."""
+    """{espn athlete id: {min, pts, ...}} for a final game, plus the team ids that played and the box score's athletes
+    [{id, name, jersey, team}] (did-not-plays too: the name fallback, name_match); None if not final.
+
+    Not final also covers a game ESPN marks completed before its player box score is posted (2026-12-10): a competitor
+    with no stat line at all. PSU@MSST on 2026-11-27 (event 401929289) was served that way for days (the box-score cache
+    battle-royale-research data/cbb/box holds it with no players, fetched 2026-12-01), and the record wrote every player
+    in it as 0 minutes and 0 points."""
     s = fetch_json(f"{ESPN}/summary?event={event}")
     comp = (s.get("header") or {}).get("competitions", [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
         return None
-    out, teams = {}, set()
+    out, teams, ath, lined = {}, set(), [], set()
     for team in (s.get("boxscore") or {}).get("players", []):
         teams.add(str(team["team"]["id"]))
-        st = team["statistics"][0]
+        st = team["statistics"][0] if team.get("statistics") else {"athletes": [], "names": []}
         for a in st["athletes"]:
+            x = a.get("athlete") or {}
+            if x.get("id"):
+                ath.append({"id": str(x["id"]), "name": x.get("displayName") or "", "jersey": x.get("jersey") or "",
+                            "team": (team.get("team") or {}).get("abbreviation") or ""})
             v = dict(zip(st["names"], a.get("stats") or []))
             if a.get("didNotPlay") or not v:
                 continue
@@ -119,7 +131,35 @@ def box(event):
             row["actual_dk"] = dk_points(row)
             row["dd"] = int(sum(row[k] >= 10 for k in ("pts", "reb", "ast", "stl", "blk")) >= 2)
             out[str(a["athlete"]["id"])] = row
-    return out, teams
+            lined.add(str(team["team"]["id"]))
+    played_in = {str((c.get("team") or {}).get("id") or c.get("id")) for c in comp.get("competitors") or []} or teams
+    if not played_in or played_in - lined:
+        return None             # final, but a team's player box score isn't posted yet
+    return out, teams, ath
+
+
+def norm(s):
+    """dk_swap.js norm: accents folded, lowercase, suffixes and punctuation dropped."""
+    s = unicodedata.normalize("NFD", str(s or ""))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def name_match(r, ath):
+    """dk_swap.js nameMatch: a card's ESPN athlete in the game's box score by name, then first initial + last name, the
+    team breaking a tie; None unless exactly one. (The page's live points and dk_lateswap_study.py do the same for a
+    card with no ESPN id, 2026-11-24; the record took it on 2026-12-10.)"""
+    nm = norm(r.get("name"))
+    c = [a for a in ath if norm(a["name"]) == nm]
+    if len(c) != 1:
+        w = nm.split(" ")
+        if not c:
+            c = [a for a in ath if norm(a["name"]).split(" ")[-1:] == w[-1:] and norm(a["name"])[:1] == nm[:1]]
+        if len(c) > 1 and r.get("team"):
+            t = [a for a in c if a["team"] and a["team"].upper() == str(r["team"]).upper()]
+            c = t or c
+    return c[0]["id"] if len(c) == 1 else None
 
 
 def events_by_opp(day):
@@ -157,7 +197,7 @@ def build(mirror, slate):
             boxes[ev] = box(ev)
         if boxes[ev] is None:
             return None                     # a game not final yet: build the slate next run
-        played, _ = boxes[ev]
+        played = boxes[ev][0]
         a = played.get(str(r.get("espn"))) if r.get("espn") else None
         if not a and not r.get("espn"):
             continue                        # not matched to ESPN: his night can't be read
@@ -221,17 +261,22 @@ def record_dk(a, mirror, since, now):
         boxes, out, ready = {}, [], True
         for pid, r in sorted(s["players"].items(), key=lambda x: -(x[1].get("fp_dk") or 0)):
             ev = r.get("event")
-            if not ev or not r.get("espn"):
-                continue                        # not matched to ESPN: his night can't be read
+            if not ev:
+                continue                        # no game: his night can't be read
             if ev not in boxes:
                 boxes[ev] = box(ev)
             if boxes[ev] is None:
                 ready = False
                 break
-            played, _ = boxes[ev]
-            b = played.get(str(r["espn"])) or {"min": 0, "pts": 0, "reb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "tpm": 0,
-                                                 "actual": 0, "actual_dk": 0, "dd": 0}
-            out.append({"date": pacific_day(start), "draft_group": g, "dk_id": pid, "espn": r["espn"], "name": r.get("name"),
+            played, _, ath = boxes[ev]
+            # a card with no ESPN id: by name in his game's box score (2026-12-10; before, he was left out of the record,
+            # e.g. Malique Ewin on 2026-11-19 main, 44.5 DraftKings points)
+            espn = r.get("espn") or name_match(r, ath)
+            if not espn:
+                continue                        # not matched to ESPN: his night can't be read
+            b = played.get(str(espn)) or {"min": 0, "pts": 0, "reb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "tpm": 0,
+                                          "actual": 0, "actual_dk": 0, "dd": 0}
+            out.append({"date": pacific_day(start), "draft_group": g, "dk_id": pid, "espn": espn, "name": r.get("name"),
                         "team": r.get("team"), "game": r.get("game"), "position": r.get("position"), "salary": r.get("salary"), "src": r.get("src"),
                         "status": r.get("status", ""), "fp_dk": r.get("fp_dk"), "fp_base_dk": r.get("fp_base_dk", ""),
                         "dk_avg": r.get("dk_avg"), "value": r.get("value"), "own": own.get(pid, ""), "own_raw": own_raw.get(pid, own.get(pid, "")), "fp": r.get("fp", ""),
