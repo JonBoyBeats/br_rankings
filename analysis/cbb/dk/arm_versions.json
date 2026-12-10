@@ -155,12 +155,14 @@
     "note": "VA + the game total term (ou_c) when a Gajewski file is loaded (V0 otherwise, flagged); PREVIOUS VA (own-2026-12-01-va); review at 7 slates"
    },
    {
-    "tag": "own-2026-12-10-va-total-imp",
+    "tag": "own-2026-12-10-va-stack",
     "from": "2026-12-10",
     "rows": [
-     "2026-12-10 | OWN VA + game total + implied team total (layer 1) | Layer 1, the implied team total, on top "
+     "2026-12-10 | OWN VA + game total + implied team total (layer 1) | Layer 1, the implied team total, on top ",
+     "2026-12-10 | OWN VA + game total + the 12-10 stack (layers 1-3, value floor, cap 80) | Supersedes own-2026-12-10-va-total-imp b",
+     "2026-12-10 | OWN VA coefficients frozen at the 12-09 set | From the 2026-12-10 slate the VA coeffic"
     ],
-    "note": "VA + the game total + layer 1 (the implied team total, coefficient 1.0) when a Gajewski file is loaded (V0 otherwise, flagged); the owner's override of the freeze (12-09); PREVIOUS own-2026-12-03-va-total, selectable on the page (Ownership: VA (previous)); no shadow arm"
+    "note": "VA + the game total + the 12-10 stack (layer 1 implied team total, layer 2 GJ value gap, layer 3 nearly-out cut, value floor, cap 80) when a Gajewski file is loaded (V0 otherwise, flagged); own-2026-12-10-va-total-imp (layer 1 alone) was superseded before its first slate; the owner's override of the freeze (12-09); PREVIOUS own-2026-12-03-va-total (cap 85), selectable on the page (Ownership: VA (previous)); no shadow arm; VA coefficients frozen at the 12-09 set (nightly fit recorded only)"
    }
   ],
   "field": [

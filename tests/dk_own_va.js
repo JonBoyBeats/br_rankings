@@ -25,7 +25,7 @@ fs.writeFileSync(gjf, ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tFPTs", "Milan M
 
 // the rule itself, no page
 const pl = { a: { team: "X", salary: 8000, fp_dk: 40, dk_avg: 35, last5: [["d", 30, 50]] }, b: { team: "X", salary: 5000, fp_dk: 25 }, d: { team: "Y", salary: 3000, fp_dk: 9 } };
-const v = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, { a: 44 });
+const v = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, { a: 44 }, { imp: false });     // VA alone (PREVIOUS)
 check("ownVA: a = 40 - 30 - 2 + 4 + 8 x 5.5 = 56 before the scale; under FROM untouched", Math.abs(v.a - 56 * 800 / 89) < 0.01 && Math.abs(v.d - 5 * 800 / 89) < 0.01, JSON.stringify(v));
 // the ownership cap (2026-12-03 hotfix): nobody over OWN_CAP, the excess spread in proportion, the sum kept
 { const o = { a: 109, b: 81, c: 76, d: 63, e: 63 }; for (let i = 0; i < 60; i++) o["p" + i] = 408 / 60;
@@ -39,7 +39,7 @@ const pt = { a: Object.assign({}, pl.a, { game: "G1", ou: 150 }), b: Object.assi
 const oc = B.ouCentred(pt);
 check("ouCentred: +5 / -5 around the games' mean; no line -> 0, counted", oc.c.a === 5 && oc.c.e === -5 && oc.c.d === 0 && oc.noLine === 1, JSON.stringify(oc));
 const ct = Object.assign({}, coef.current, { b: Object.assign({}, coef.current.b, { ou_c: 2 }) });
-const vt = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, ct, { a: 44 }), vn = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, coef.current, { a: 44 });
+const vt = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, ct, { a: 44 }, { imp: false }), vn = B.ownVA(pt, { a: 40, b: 20, d: 5, e: 0 }, coef.current, { a: 44 }, { imp: false });
 // a: 56 + 2 x 5 = 66; b: 20 - 30 - 2 + 8 x 5 + 2 x 5 = 38; d under FROM 5; e under FROM 0 -> total 109
 check("ownVA with ou_c: the term on players over FROM, then the scale", Math.abs(vt.a - 66 * 800 / 109) < 0.01 && Math.abs(vt.b - 38 * 800 / 109) < 0.01, JSON.stringify(vt));
 check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a) < 1e-9);
@@ -65,8 +65,26 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
   // the order: VA terms, clip, layer 1, scale. e: 12 - 30 - 2 = -20 -> 0 before the shift (X's team_own 84): a 58, b 29, d 2; 89
   const po = { a: Object.assign({}, pl.a), b: Object.assign({}, pl.b), d: Object.assign({}, pl.d), e: { team: "X", salary: 3000, fp_dk: 0 } };
   Object.keys(po).forEach(k => Object.assign(po[k], { game: "G", ou: 150, spread: po[k].team === "X" ? -6 : 6 }));
-  const ov = B.ownVA(po, { a: 40, b: 20, d: 5, e: 12 }, coef.current, { a: 44 });
+  const ov = B.ownVA(po, { a: 40, b: 20, d: 5, e: 12 }, coef.current, { a: 44 }, { layers: false });
   check("layer 1 order: VA terms, clip at 0, the shift, then the scale", ov.a === Math.round(58 * 800 / 89 * 100) / 100 && ov.b === Math.round(29 * 800 / 89 * 100) / 100 && ov.e === 0 && ov.d === Math.round(2 * 800 / 89 * 100) / 100, JSON.stringify(ov)); }
+// the 12-10 stack (own-2026-12-10-va-stack), the same hand case as battle-royale-research tests/dk_own_va.py: no lines, FROM
+// 100, salary 5000. Layer 2: a1 50, a2 15, c1 52.5, a5 (GJ 0) skipped; layer 3: a3 (Q) 4, a5 (GJ 0) 3.2, b1 (missing) 2.4,
+// b2 (Q) 1.6; A's 10.8 to a1 and a2 only (a4 Out: no share) x 75.8 / 65; B all cut (lost until the scale): 144.5; scaled to
+// 800; the floor on that slate a1 + 2, a3 + 1, c1 + 3: 806; scaled to 800 again
+{ const sp = { a1: ["A", null, 20], a2: ["A", null, 20], a3: ["A", "Questionable", 20], a4: ["A", "Out", 20], a5: ["A", null, 20], b1: ["B", null, 20], b2: ["B", "Questionable", 20], c1: ["C", null, 15] };
+  const spl = {}; Object.keys(sp).forEach(k => { spl[k] = { team: sp[k][0], status: sp[k][1], salary: 5000, fp_dk: sp[k][2] }; });
+  const sraw = { a1: 40, a2: 20, a3: 10, a4: 5, a5: 8, b1: 6, b2: 4, c1: 30 }, sgj = { a1: 25, a2: 15, a3: 20, a4: 20, a5: 0, c1: 30 }, hc = Object.assign({}, coef.current, { from: 100 });
+  const pre3 = { a1: 50 * 75.8 / 65, a2: 15 * 75.8 / 65, a3: 4, a4: 5, a5: 3.2, b1: 2.4, b2: 1.6, c1: 52.5 }, fl = { a1: 2, a3: 1, c1: 3 }, info = {};
+  const sv = B.ownVA(spl, sraw, hc, sgj, { info: info });
+  check("stack constants: gap 0.25, keep 0.4, floor 1.0 over 3.0, cap 80", JSON.stringify(B.STACK) === JSON.stringify({ gap: 0.25, keep: 0.4, floorFrom: 3, floorCoef: 1, cap: 80 }), JSON.stringify(B.STACK));
+  check("GJ lists him: DK points there and not 0", B.gjListed(sgj, "a1") && !B.gjListed(sgj, "a5") && !B.gjListed(sgj, "b1"));
+  check("stack by hand: layer 2, layer 3 (GJ 0 cut, Out no share, a whole team cut), the floor on the 800 slate, 800",
+        Object.keys(pre3).every(k => Math.abs(sv[k] - Math.round((pre3[k] * 800 / 144.5 + (fl[k] || 0)) * 800 / 806 * 100) / 100) < 0.011), JSON.stringify(sv));
+  check("stack: each step's count", JSON.stringify(info) === JSON.stringify({ l1: 0, l2: 5, l3: 4, l3_q: 2, l3_gj: 3, floor: 3 }), JSON.stringify(info));
+  const nv = B.ownVA(spl, sraw, hc, {}), wn = { a1: 40 * 74 / 68, a2: 20 * 74 / 68, a3: 4, a4: 5, a5: 8 * 74 / 68, b1: 8.4, b2: 1.6, c1: 30 };
+  check("no GJ file: only the Questionable cut", Object.keys(wn).every(k => Math.abs(nv[k] - Math.round(wn[k] * 800 / 123 * 100) / 100) < 0.011), JSON.stringify(nv));
+  const c80 = B.capOwn({ a: 90, b: 70, c: 40 }, B.STACK.cap);
+  check("capOwn at 80: the excess spread by share", c80.a === 80 && c80.b === 76.36 && c80.c === 43.64, JSON.stringify(c80)); }
 
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
@@ -86,7 +104,7 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
     const F = fieldOf(), F0 = fieldDoc.slates[String(slate.draft_group_id)], sum = Object.values(F.own).reduce((t, x) => t + x, 0);
     const players = {}; rows.forEach(r => { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg }; });
     const gj = {}; Object.keys(BLEND.per).forEach(id => { if (BLEND.per[id].gajewski) gj[id] = BLEND.per[id].gajewski.fp; });
-    const want = DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj);
+    const want = DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj, { imp: false });     // the fixture day is before 12-10
     return { line: $("ownLine").textContent, sum, same: Object.keys(want).every(k => Math.abs((F.own[k] || 0) - want[k]) < 1e-9), n: F.field.length, n0: F0.field.length,
              differs: Object.keys(F0.own).some(k => Math.abs((F.own[k] || 0) - F0.own[k]) > 0.5), v0kept: !!F.own_v0 };
   });
@@ -101,23 +119,28 @@ check("ownVA without an ou_c coefficient ignores the line", Math.abs(vn.a - v.a)
     const F0 = fieldDoc.slates[String(slate.draft_group_id)], players = {};
     rows.forEach(r => { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
     const gj = {}; Object.keys(BLEND.per).forEach(id => { if (BLEND.per[id].gajewski) gj[id] = BLEND.per[id].gajewski.fp; });
-    const prev = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj, { imp: false })), on = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj));
+    const prev = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj, { imp: false })), on = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj), DKBlend.STACK.cap),
+          l1only = DKBlend.capOwn(DKBlend.ownVA(players, F0.own_raw, OWNVA.current, gj, { layers: false }), DKBlend.STACK.cap);
     const same = (a, b) => Object.keys(b).every(k => Math.abs((a[k] || 0) - b[k]) < 1e-9);
     const team = (o, sgn) => { let t = 0; rows.forEach(r => { if (Math.sign(r.spread) === sgn) t += o[r.id] || 0; }); return t; };
     const before = { imp: VAINFO.imp, same: same(fieldOf().own, prev), box: $("ownModelBox").hidden, day: slate.day };
-    const from0 = OWN_IMP.from; OWN_IMP.from = slate.day; adjustField();
+    const from0 = OWN_IMP.from; OWN_IMP.from = slate.day; OWNVA.current.coef_version = "frozen at 12-09"; adjustField();    // the published pinned set carries coef_version
     const live = { imp: VAINFO.imp, version: VAINFO.version, mean: VAINFO.imp_mean, nol: VAINFO.imp_no_line, same: same(fieldOf().own, on), box: $("ownModelBox").hidden,
                    line: $("ownLine").textContent, sum: Object.values(fieldOf().own).reduce((t, x) => t + x, 0),
-                   favUp: team(on, -1) > team(prev, -1), dogDown: team(on, 1) < team(prev, 1) };
+                   favUp: team(l1only, -1) > team(prev, -1), dogDown: team(l1only, 1) < team(prev, 1), cap: VAINFO.cap, max: Math.max(...Object.values(fieldOf().own)),
+                   steps: VAINFO.steps, coef: VAINFO.coef_version };
     $("ownModel").value = "va"; $("ownModel").dispatchEvent(new Event("change"));
-    const back = { imp: VAINFO.imp, version: VAINFO.version, same: same(fieldOf().own, prev), line: $("ownLine").textContent };
-    $("ownModel").value = "imp"; $("ownModel").dispatchEvent(new Event("change")); OWN_IMP.from = from0; adjustField();
+    const back = { imp: VAINFO.imp, version: VAINFO.version, same: same(fieldOf().own, prev), line: $("ownLine").textContent, cap: VAINFO.cap, steps: VAINFO.steps };
+    $("ownModel").value = "imp"; $("ownModel").dispatchEvent(new Event("change")); OWN_IMP.from = from0; delete OWNVA.current.coef_version; adjustField();
     return { before, live, back, restored: VAINFO.imp === false };
   });
   check("layer 1: a slate before 2026-12-10 keeps VA (previous), no shift, no Ownership select", l1.before.imp === false && l1.before.same && l1.before.box, JSON.stringify(l1.before));
-  check("layer 1 live: = DKBlend.ownVA with the spreads, favourites' teams up and underdogs' down, sums to 800, tagged, the select shown",
-        l1.live.imp && l1.live.same && l1.live.favUp && l1.live.dogDown && Math.abs(l1.live.sum - 800) < 0.1 && l1.live.version === "own-2026-12-10-va-total-imp" && l1.live.nol === 0 && !l1.live.box && /implied total/.test(l1.live.line), JSON.stringify(l1.live));
-  check("Ownership: VA (previous) brings back the shift-free VA, tagged with the coefficients' version", !l1.back.imp && l1.back.same && l1.back.version === "own-2026-12-01-va" && /VA \(previous\)/.test(l1.back.line), JSON.stringify(l1.back));
+  check("12-10 stack live: = capOwn(DKBlend.ownVA, 80) with the spreads; layer 1 alone moves favourites' teams up, underdogs' down; 800; tagged; the select shown",
+        l1.live.imp && l1.live.same && l1.live.favUp && l1.live.dogDown && Math.abs(l1.live.sum - 800) < 0.1 && l1.live.version === "own-2026-12-10-va-stack" && l1.live.nol === 0 && !l1.live.box
+        && /implied total/.test(l1.live.line) && l1.live.cap === 80 && l1.live.max <= 80 && l1.live.coef === "frozen at 12-09" && /coefficients frozen at 12-09/.test(l1.live.line), JSON.stringify(l1.live));
+  check("12-10 stack: own_model records each step's count (l1, l2, l3 with its Questionable and not-listed parts, floor, capped)",
+        l1.live.steps && ["l1", "l2", "l3", "l3_q", "l3_gj", "floor", "capped"].every(k => typeof l1.live.steps[k] === "number") && l1.live.steps.l2 === 3 && l1.live.steps.l3 > 0, JSON.stringify(l1.live.steps));
+  check("Ownership: VA (previous) brings back the shift-free VA, tagged with the coefficients' version", !l1.back.imp && l1.back.same && l1.back.version === "own-2026-12-01-va" && /VA \(previous\)/.test(l1.back.line) && l1.back.cap === 85 && l1.back.steps === null, JSON.stringify(l1.back));
   check("layer 1: back to the slate's own day after the test", l1.restored);
   check("the field re-weighted at its size", va.n === va.n0, va.n + " vs " + va.n0);
   const md = await pg.evaluate(() => { var b = null; try { b = Object.assign({}, VAINFO); } catch (e) {} return b; });

@@ -306,7 +306,49 @@
       if (t in ic && teamOwn[t] > 0) own[k] = Math.max(0, own[k] * (1 + b * ic[t] / teamOwn[t])); });
     return own;
   }
-  // opts.imp === false: PREVIOUS (own-2026-12-03-va-total, no layer 1); otherwise layer 1 is on (the live rule)
+  // The rest of the 12-10 stack (own-2026-12-10-va-stack; the owner via the hub, 2026-12-09, over the ownership freeze;
+  // battle-royale-research reports/2026/cbb/own_study; dk_own_va.py gap_layer / nearly_out / value_floor / cap_own, the same
+  // rules and constants). After layer 1: layer 2, the GJ value gap (players GJ lists: own x (1 + gap x (GJ value - our
+  // value)), clipped at 0); layer 3, the nearly-out cut (a live player who is Questionable, or not listed by GJ while a GJ
+  // file is loaded, keeps 40%; his team's live players not cut take the rest by own share, Out players none; a team all
+  // cut keeps the loss and the scale returns it); the slate scaled to 800; the value floor on that slate (a live player GJ
+  // lists: + floorCoef x (GJ value - floorFrom) own points where positive); scaled to 800 again; then capOwn at cap (80).
+  // GJ lists him = his GJ DK points are there and not 0. Values are DK points per $1k of DK salary; ours is fp_dk.
+  var STACK = { gap: 0.25, keep: 0.4, floorFrom: 3.0, floorCoef: 1.0, cap: 80 };
+  function gjListed(gjFp, k) { return gjFp[k] != null && gjFp[k] !== 0; }
+  function val(fp, sal) { return (fp || 0) / (sal / 1000); }
+  function gapLayer(players, own, gjFp, info) {
+    var n = 0;
+    Object.keys(own).forEach(function (k) { var r = players[k] || {};
+      if (gjListed(gjFp, k) && r.salary) { own[k] = Math.max(0, own[k] * (1 + STACK.gap * (val(gjFp[k], r.salary) - val(r.fp_dk, r.salary)))); n++; } });
+    if (info) info.l2 = n;
+    return own;
+  }
+  function nearlyOut(players, own, live, gjFp, info) {
+    var loaded = Object.keys(gjFp).length > 0, cut = {}, teams = {}, nq = 0, ng = 0;
+    Object.keys(live).forEach(function (k) { var r = players[k];
+      if (r.status === "Questionable" || (loaded && !gjListed(gjFp, k))) { cut[k] = 1; if (r.status === "Questionable") nq++; if (loaded && !gjListed(gjFp, k)) ng++; }
+      (teams[r.team] = teams[r.team] || []).push(k); });
+    Object.keys(teams).forEach(function (t) {
+      var ix = teams[t], gone = 0, so = 0, oth = ix.filter(function (k) { return !cut[k]; });
+      ix.forEach(function (k) { if (cut[k]) gone += own[k] * (1 - STACK.keep); });
+      oth.forEach(function (k) { so += own[k]; });
+      ix.forEach(function (k) { if (cut[k]) own[k] *= STACK.keep; });
+      if (so > 0) oth.forEach(function (k) { own[k] *= 1 + gone / so; });
+    });
+    if (info) { info.l3 = Object.keys(cut).length; info.l3_q = nq; info.l3_gj = ng; }
+    return own;
+  }
+  function valueFloor(players, own, live, gjFp, info) {
+    var n = 0;
+    Object.keys(live).forEach(function (k) { var r = players[k];
+      if (gjListed(gjFp, k) && r.salary) { var add = STACK.floorCoef * (val(gjFp[k], r.salary) - STACK.floorFrom); if (add > 0) { own[k] += add; n++; } } });
+    if (info) info.floor = n;
+    return own;
+  }
+  function scale800(own) { var s = 0; Object.keys(own).forEach(function (k) { s += own[k]; }); s = s || 1; Object.keys(own).forEach(function (k) { own[k] *= 800 / s; }); return own; }
+  // opts.imp === false: PREVIOUS (own-2026-12-03-va-total: no layer 1, no stack); otherwise the 12-10 stack (the live rule);
+  // opts.layers === false: layer 1 only (analysis). opts.info, if given, gets each step's player count.
   function ownVA(players, raw, coef, gjFp, opts) {
     var live = {}, teamN = {}, out = {}, tot = 0, ouc = coef.b && "ou_c" in coef.b ? ouCentred(players).c : {};
     Object.keys(raw).forEach(function (k) { var r = players[k]; if (r && r.status !== "Out" && raw[k] != null) live[k] = 1; });
@@ -321,7 +363,17 @@
       }
       out[k] = v;
     });
-    if (!opts || opts.imp !== false) teamImpShift(players, out, live);
+    var info = opts && opts.info;
+    if (!opts || opts.imp !== false) {
+      teamImpShift(players, out, live);
+      if (info) { var ic = teamImp(players).c; info.l1 = Object.keys(live).filter(function (k) { return players[k].team in ic; }).length; }
+      if (!opts || opts.layers !== false) {
+        var loaded = Object.keys(gjFp).length > 0;
+        if (loaded) gapLayer(players, out, gjFp, info);
+        nearlyOut(players, out, live, gjFp, info);
+        if (loaded) { scale800(out); valueFloor(players, out, live, gjFp, info); }
+      }
+    }
     Object.keys(out).forEach(function (k) { tot += out[k]; });
     var s = tot || 1; Object.keys(out).forEach(function (k) { out[k] = Math.round(out[k] * 800 / s * 100) / 100; });
     return out;
@@ -349,7 +401,7 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, STACK: STACK, gjListed: gjListed, gapLayer: gapLayer, nearlyOut: nearlyOut, valueFloor: valueFloor, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);
