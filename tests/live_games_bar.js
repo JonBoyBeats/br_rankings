@@ -16,7 +16,8 @@ const box = { boxscore: { players: [{ team: { abbreviation: "X" }, statistics: [
   athletes: [{ athlete: { id: P.espn, displayName: P.name }, stats: ["30", "8-14", "4-7", "2-2", "11", "3", "1", "0", "2", "22"] }] }] }] } };
 const board = { events: [{ id: P.event, date: P.game_start, status: { period: 2, displayClock: "10:00", type: { state: "in", name: "STATUS_IN_PROGRESS" } },
   competitions: [{ competitors: [{ homeAway: "home", team: { abbreviation: "AAA" } }, { homeAway: "away", team: { abbreviation: "BBB" } }] }] }] };
-let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+let fails = 0, shownDoc = null;     // shownDoc: the mirror's dk_cbb_own_shown.json when set, else missing (404)
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 375, height: 800 } }), pg = await ctx.newPage();
   const errs = []; pg.on("pageerror", e => errs.push(e.message));
@@ -24,6 +25,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   await pg.route(/br-adp-mirror/, r => {
     const u = r.request().url();
     if (/dk_cbb_morning/.test(u)) return r.fulfill({ path: FIX + "/dk_cbb_morning.json", contentType: "application/json" });
+    if (/dk_cbb_own_shown/.test(u)) return shownDoc ? r.fulfill({ body: JSON.stringify(shownDoc), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" });
     if (/nba_tonight/.test(u)) return r.fulfill({ body: JSON.stringify({ slates: [{ slate_id: "nba1", label: "nba_mon_main", title: "Main Slate", sport: "nba", cutoff: sl.start,
       players: [{ player_id: "p1", appearance_id: "a1", first_name: "Test", last_name: "Guard", team: "LAL", adp: 1.5 }] }] }), contentType: "application/json" });
     return r.fulfill({ body: JSON.stringify({ slates: [], players: {} }), contentType: "application/json" });
@@ -71,6 +73,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   ok(g.foot === wantF && M >= 1, "footer, one line: '" + wantF + "' (" + g.foot + ")");
   ok(/^As of .+ PT · Me: 46 lineups \(the saved build\) · Fld: no contest standings loaded/.test(g.footTitle), "footer hover: the as-of time and the sources (" + g.footTitle + ")");
   ok(g.wide <= 375, "no sideways scroll at 375px (" + g.wide + ")");
+  ok(await pg.evaluate(() => state.dkProjOwn === undefined), "no dk_cbb_own_shown.json on the mirror: nothing filled, Fld real-only");
   // the field's %Drafted from a contest's standings loaded for late swap (as the Field column)
   const g2 = await pg.evaluate(async ([dg, name, team]) => {
     const stand = "Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS\r\n1,111,someone,0,10,G " + name + ",," + name + ",G,37.5%,10\r\n";
@@ -91,7 +94,30 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   ok(g2.modes[P.game] === "fld real" && / fld real 45 \/ \d+ DK pts$/.test(g2.line) && Object.keys(g2.modes).filter(k => k !== P.game).every(k => g2.modes[k] === ""),
      "Fld real labelled on the revealed game's line; games the standings don't reveal stay blank (no projected ownership tonight) (" + g2.line + ")");
   ok(/Fld: CBB \$5 Pull Up Jumper %Drafted/.test(g2.foot), "footer hover names the standings");
-  // the proj hook: a projected ownership map in state.dkProjOwn[dg] (none is published yet) gives every unrevealed game
+  // the mirror file (battle-royale-research dk_own_shown.py): its players' own fills state.dkProjOwn[dg] at the slate load
+  const dgS = String(sl.draft_group_id), sOwn = {};
+  Object.keys(sl.players).forEach((id, i) => { sOwn[id] = Math.round(((i * 7) % 23) * 0.9 * 100) / 100; });
+  shownDoc = { generated_at: "2026-11-16T22:00:00Z", slates: { ["2026-11-15_999"]: { draft_group: "999", players: { [Object.keys(sl.players)[0]]: { name: "x", team: "y", own: 99 } } } } };
+  const g4a = await pg.evaluate(async () => { state.slates = await loadSlates(); render(); return state.dkProjOwn === undefined; });
+  ok(g4a, "a file with no entry for tonight's dg leaves Fld real-only");
+  shownDoc = { generated_at: "2026-11-16T22:00:00Z", slates: { [sl.day + "_" + dgS]: { draft_group: dgS, model: "VA", version: "own-2026-12-10-va-stack",
+    players: Object.fromEntries(Object.keys(sOwn).map(id => [id, { name: sl.players[id].name, team: sl.players[id].team, own: sOwn[id], own_prev: null }])) } } };
+  const g4 = await pg.evaluate(async ([dg, own]) => {
+    state.slates = await loadSlates(); render(); await new Promise(r => setTimeout(r, 100));
+    const got = state.dkProjOwn && state.dkProjOwn[dg], blocks = [...document.querySelectorAll("#gamesBar .gb-g")], out = { same: JSON.stringify(got) === JSON.stringify(own), modes: {}, bad: [] };
+    blocks.forEach(b => {
+      out.modes[b.dataset.game] = (b.querySelector(".gb-md") || {}).textContent || "";
+      if (out.modes[b.dataset.game] !== "fld proj") return;
+      [...b.querySelectorAll(".gb-t")].forEach(t => { const tm = t.children[0].textContent;
+        const want = Object.keys(state.dkRows).filter(id => state.dkRows[id].game === b.dataset.game && state.dkRows[id].team === tm).reduce((a, id) => a + (own[id] || 0) / 100, 0);
+        if (t.children[3].textContent !== want.toFixed(2)) out.bad.push([b.dataset.game, tm, t.children[3].textContent, want.toFixed(2)]); });
+    });
+    return out;
+  }, [dgS, sOwn]);
+  ok(g4.same && g4.modes[P.game] === "fld real" && Object.keys(g4.modes).filter(k => k !== P.game).every(k => g4.modes[k] === "fld proj") && !g4.bad.length,
+     "mirror dk_cbb_own_shown.json fills FLD proj: state.dkProjOwn[dg] = its own; unrevealed games 'fld proj' = the file's ownership summed /100 (" + JSON.stringify(g4.bad.slice(0, 2)) + ")");
+  shownDoc = null; await pg.evaluate(() => { delete state.dkProjOwn; render(); });
+  // the proj hook: a projected ownership map in state.dkProjOwn[dg] gives every unrevealed game
   // "fld proj", Fld = its players' projected ownership summed /100; the revealed game stays real
   const g3 = await pg.evaluate(async ([dg, team]) => {
     const own = {}; Object.keys(state.dkRows).forEach((id, i) => { own[id] = (i % 9) * 1.5; });

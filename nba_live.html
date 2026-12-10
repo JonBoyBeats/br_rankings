@@ -395,6 +395,9 @@ async function loadSlates() {
     if (t < now - 20 * 3600e3 || t > now + 16 * 3600e3) return;
     out.push(dkSlate(d));
   });
+  // FLD proj (2026-12-10): our shown ownership per DK slate, published by battle-royale-research dk_own_shown.py
+  var shown = await mirror("dk_cbb_own_shown.json").catch(function () { return null; });
+  dkShownFill(shown, out.filter(function (s) { return s.dk; }).map(function (s) { return s.dg; }));
   return out.sort(function (a, b) { return a.cutoff < b.cutoff ? -1 : 1; });
 }
 
@@ -1475,9 +1478,22 @@ function gamesSummary(o) {
   return { games: games, foot: { N: N, tot: tot, pct: tot ? N / tot : 0, M: Object.keys(inG).length, next: next }, lineups: L.length };
 }
 /* FLD proj's hook (2026-12-10): a per-player projected ownership map for the slate, {DK id: %}, in state.dkProjOwn[dg].
-   Nothing on the public mirror carries the DK page's shown ownership yet (the field file's own is the field file's, not
-   the shown VA stack; the own queue lists post-lock misses only), so nothing fills it tonight and FLD is real-only. A later
-   mirror publish sets state.dkProjOwn[sl.dg] and the bar's proj mode follows with no other change. */
+   Filled from the mirror's dk_cbb_own_shown.json (dkShownFill, at each slate load); with no file or no entry for the dg,
+   FLD is real-only. */
+/* The fill (2026-12-10): the mirror's dk_cbb_own_shown.json (battle-royale-research scripts/dk_own_shown.py: the DK page's
+   shown ownership, VA + the 12-10 stack capped at 80, per slate "<date>_<dg>", players {dk_id: {name, team, own}}) sets
+   state.dkProjOwn[dg] = {dk_id: own} for each tonight's DK slate it has; no file, or no entry for a dg, leaves it as it was. */
+function dkShownFill(doc, dgs) {
+  var sl = doc && doc.slates;
+  if (!sl || typeof sl !== "object") return;
+  Object.keys(sl).forEach(function (k) {
+    var e = sl[k], dg = e && String(e.draft_group || k.split("_")[1] || "");
+    if (!dg || dgs.indexOf(dg) < 0 || !e.players || typeof e.players !== "object") return;
+    var m = {}, n = 0;
+    Object.keys(e.players).forEach(function (id) { var v = e.players[id] && e.players[id].own; if (typeof v === "number") { m[id] = v; n++; } });
+    if (n) { state.dkProjOwn = state.dkProjOwn || {}; state.dkProjOwn[dg] = m; }
+  });
+}
 function dkProjOwn(sl) { var m = state.dkProjOwn && state.dkProjOwn[sl.dg]; return m && typeof m === "object" ? m : null; }
 function renderGamesBar(sl, rows, dx) {
   var bar = $("gamesBar"), act = dkActual(sl), po = dkProjOwn(sl);
