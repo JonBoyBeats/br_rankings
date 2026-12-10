@@ -1442,6 +1442,11 @@ function audit(name, L, o) {
       const d = buildDoc().pick;
       out.doc = { fill: d.pujFill, flag: d.flagFill, tags: d.puj_src && d.puj_src[P] && d.puj_src[P].tags, seed: d.puj_src && d.puj_src[P] && d.puj_src[P].seed === LAST_PUJ[P].seed,
                   drawn: d.puj_src && JSON.stringify(d.puj_src[P].drawn) === JSON.stringify(LAST_PUJ[P].drawn), port: JSON.stringify(d.puj_src && d.puj_src[P].tags.map((t, k) => t === "andone" ? LAST_PUJ[P].drawn.includes(PF[P][k]) : true)) };
+      // the rank in its source (2026-12-10, record only), aligned with the tags: an And-One draw's place in the And-One portfolio
+      // as filled (andone_fill, the page's PF[AO]); a flagship entry's place in the flagship fill (flagship_fill)
+      { const ps = d.puj_src[P], vals = {}; CUT.keep.forEach((bi, k) => { vals[bi] = CUT.board.values[k] || 0; });
+        out.rank = { rank: ps.rank, tags: ps.tags, port: PF[P].slice(), aoFill: ps.andone_fill, aoNow: PF[AO].slice(), ff: ps.flagship_fill,
+                     aoVals: PF[AO].map(bi => vals[bi]), json: JSON.stringify(JSON.parse(JSON.stringify(buildDoc().pick.puj_src[P]))) === JSON.stringify(ps) }; }
       out.page = ($("entriesBox").querySelector('.pujSplit[data-puj="' + P + '"]') || {}).textContent || "";
       strict();
       view.ftOpen = P; renderFillTable();
@@ -1451,9 +1456,11 @@ function audit(name, L, o) {
       const t0 = pujTags(P, PF[P].slice(0, 9).concat([-1]));
       out.hand = t0[9] === "hand" && t0.slice(0, 9).every(t => t === "andone" || t === "flagship");
       // a reload of the build brings the tags back
-      const doc = buildDoc(); PUJ_SRC = {}; const back = Object.assign({}, doc.pick.puj_src[P]);
-      PF = doc.portfolios; PUJ_SRC = {}; Object.keys(doc.pick.puj_src).forEach(cid => { const r = Object.assign({}, doc.pick.puj_src[cid]), src = {}; PF[cid].forEach((bi, k) => { if (r.tags[k] !== "hand") src[bi] = r.tags[k]; }); r.src = src; PUJ_SRC[cid] = r; });
+      // (the saved file, JSON round-trip, read back by loadBuild's own pujFromBuild)
+      const doc = JSON.parse(JSON.stringify(buildDoc())); PUJ_SRC = {}; const back = Object.assign({}, doc.pick.puj_src[P]);
+      PF = doc.portfolios; PUJ_SRC = pujFromBuild(doc, PF);
       out.reload = JSON.stringify(pujTags(P, PF[P])) === JSON.stringify(back.tags);
+      out.reloadRank = JSON.stringify(pujRanks(P, PF[P])) === JSON.stringify(back.rank) && JSON.stringify(pujPick().puj_src[P]) === JSON.stringify(back);
       // NBA: no split, nothing in the build
       CBB_ONLY = false; const nb = {}; await pickPortfolios(nb); out.nba = { split: Object.keys(LAST_PUJ).length, doc: pujPick().pujFill === undefined }; CBB_ONLY = true;
     } finally {
@@ -1473,6 +1480,18 @@ function audit(name, L, o) {
   check("PUJ split: Best first, own payout (previous) restores the 12-07 fill (the PUJ its flagship fill, every other contest identical)", pj.prev, JSON.stringify(pj));
   check("PUJ split: the build records pick.pujFill andone and puj_src (tags aligned with the portfolio, the seed, the drawn lineups), pick.flagFill still best; a hand edit reads hand; a reload keeps the tags",
         pj.doc.fill === "andone" && pj.doc.flag === "best" && Array.isArray(pj.doc.tags) && pj.doc.tags.length === 10 && pj.doc.tags.filter(t => t === "andone").length === 6 && pj.doc.seed && pj.doc.drawn && !/false/.test(pj.doc.port) && pj.hand && pj.reload, JSON.stringify(pj.doc));
+  {
+    const R = pj.rank, okAll = Array.isArray(R.rank) && R.rank.length === 10 && R.rank.every(x => Number.isInteger(x) && x >= 1);
+    const match = okAll && R.tags.every((t, k) => (t === "andone" ? R.aoFill : R.ff)[R.rank[k] - 1] === R.port[k]);
+    const distinct = okAll && ["andone", "flagship"].every(t => { const r = R.rank.filter((_, k) => R.tags[k] === t); return new Set(r).size === r.length; });
+    const fl = R.rank.filter((_, k) => R.tags[k] === "flagship");
+    check("PUJ rank (2026-12-10, record only): the build records source and rank for all 10 Pull Up Jumper slots (6 andone, 4 flagship), aligned with the portfolio",
+          okAll && R.tags.filter(t => t === "andone").length === 6 && R.tags.filter(t => t === "flagship").length === 4, JSON.stringify(R));
+    check("PUJ rank: each rank is the entry's place in its source's order (andone: the And-One portfolio as filled, best first by board value; flagship: the flagship fill, its first 4 = 1-4); distinct within a source; survives the JSON file",
+          match && distinct && JSON.stringify(R.aoFill) === JSON.stringify(R.aoNow) && R.aoVals.every((v, i) => !i || v <= R.aoVals[i - 1] + 1e-12) && JSON.stringify(fl.slice().sort((a, b) => a - b)) === "[1,2,3,4]" && R.json,
+          JSON.stringify({ rank: R.rank, tags: R.tags, aoVals: R.aoVals }));
+    check("PUJ rank: a reload of the build (the saved file through loadBuild's pujFromBuild) keeps source and rank; the build written again is the same record", pj.reload && pj.reloadRank, JSON.stringify(pj.doc));
+  }
   check("PUJ split: the page shows it before Export (the contest row and the fill table: 6 from And-One (random) + 4 flagship), each lineup marked by its source",
         /^6 from And-One \(random\) \+ 4 flagship · from \$1\.25K And-One$/.test(pj.page) && pj.ft.row === pj.page && pj.ft.ao === 6 && pj.ft.fl === 4, JSON.stringify([pj.page, pj.ft]));
   check("PUJ split: NBA unaffected (no split, nothing in the build)", pj.nba.split === 0 && pj.nba.doc, JSON.stringify(pj.nba));

@@ -3727,10 +3727,13 @@ async function pickPortfolios(into, objective, opt) {
     var p = job.p, isP = job.rest === "flagship", restN = isP ? "the flagship fill" : "the small group's pick", short = isP ? "Pull Up Jumper" : "Full Court Press";
     var pid = String(p.id), n = nOf(p), nA = job.nA, nFl = n - nA, F = (into[pid] || []).slice(), ao = pujAndOne(p, mainsOn);
     var A0 = ao ? (into[String(ao.id)] || []) : [], seedP = (nightsSeed() ^ Math.imul(+pid || 0, 2654435761) ^ 0x0a0d1e09) >>> 0;
-    var rec = { kind: isP ? "puj" : "fcp", rest: job.rest, n: n, n_andone: nA, n_flagship: nFl, andone_contest: ao ? String(ao.id) : null, andone_name: ao ? ao.name : null, seed: seedP, flagship_fill: F.slice(), drawn: [], src: {}, got_andone: 0, got_flagship: 0, note: "" };
+    var rec = { kind: isP ? "puj" : "fcp", rest: job.rest, n: n, n_andone: nA, n_flagship: nFl, andone_contest: ao ? String(ao.id) : null, andone_name: ao ? ao.name : null, seed: seedP, flagship_fill: F.slice(), andone_fill: A0.slice(), drawn: [], src: {}, rank: {}, got_andone: 0, got_flagship: 0, note: "" };
+    // rank (2026-12-10, record only): each entry's 1-based place in its source's order, the And-One portfolio as its fill picked
+    // it (best first) for a draw, the flagship fill (best first, own payout; for the FCP the small group's pick) otherwise
+    var rankOf = function (bi, s) { var k = (s === "andone" ? A0 : F).indexOf(bi); return k >= 0 ? k + 1 : null; };
     pujSplit[pid] = rec;
     if (!A0.length) {
-      F.forEach(function (bi) { rec.src[bi] = job.rest; }); rec.got_flagship = F.length;
+      F.forEach(function (bi) { rec.src[bi] = job.rest; rec.rank[bi] = rankOf(bi, job.rest); }); rec.got_flagship = F.length;
       rec.fallback = true;
       rec.note = "No And-One portfolio tonight: the " + short + " keeps " + (isP ? "its flagship fill (best first, " + (projFill(p, prof[p.id]) ? "projection order" : "own payout") + ")" : "the small group's pick") + " entirely.";
       return;
@@ -3741,7 +3744,7 @@ async function pickPortfolios(into, objective, opt) {
     F.forEach(function (bi) { addBi(bi, -1); });
     var keepF = F.slice(0, nFl), restF = F.slice(nFl), got = [], cnt = {}, coreN = {}, cx = ctx(), lk = fillLock(), nl = nightLimit(), caps = capsAll();
     var coreOf = function (bi) { return DKSim.cores(cx, [BANK.lineups[bi]])[0]; };
-    var put = function (bi, s) { got.push(bi); rec.src[bi] = s; addBi(bi, 1); BANK.lineups[bi].ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); var k = coreOf(bi); coreN[k] = (coreN[k] || 0) + 1; };
+    var put = function (bi, s) { got.push(bi); rec.src[bi] = s; rec.rank[bi] = rankOf(bi, s); addBi(bi, 1); BANK.lineups[bi].ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); var k = coreOf(bi); coreN[k] = (coreN[k] || 0) + 1; };
     keepF.forEach(function (bi) { put(bi, job.rest); });
     var whyN = {};      // the cap each skipped draw broke (its first), for the red note
     var legal = function (bi, o, tally) {
@@ -3857,6 +3860,11 @@ function pujSplitHtml(cid, cls, tag) {
 function pujTags(cid, list) {
   var r = PUJ_SRC[String(cid)]; if (!r || !r.src) return null;
   return (list || []).map(function (bi) { return r.src[bi] || "hand"; });
+}
+// each entry's rank in its source (aligned with pujTags; null for a hand add, or a split saved before ranks were kept)
+function pujRanks(cid, list) {
+  var r = PUJ_SRC[String(cid)]; if (!r || !r.src) return null;
+  return (list || []).map(function (bi) { return r.src[bi] && r.rank && r.rank[bi] != null ? r.rank[bi] : null; });
 }
 var PROF_NAMES = { flagship: "Flagship (best first, own payout; the PUJ with an And-One draw)", main: "Main (best first)", lab: "Main · lab", qualifier: "Qualifier (max ROI, chalk field)", standard: "Standard" };
 var PROF_STATS = {};      // after a fill: each flagship's {at, set, top1, n, ev, fee}, _joint, each qualifier's {own, fieldMed}
@@ -4085,7 +4093,10 @@ function scanPublic(sc) {
 }
 /* the PUJ split in the build (2026-12-09): pick.pujFill "andone" when the fill ran it; pick.puj_src, per PUJ contest: tags (each
    entry's source, aligned with portfolios[cid]: andone / flagship / hand), the And-One it drew from, the draw's seed, the lineups
-   drawn (bank indexes), the counts asked and got, the flagship fill it started from, and any note. Older builds have neither. */
+   drawn (bank indexes), the counts asked and got, the flagship fill it started from, and any note. Older builds have neither.
+   2026-12-10 (record only): rank, aligned with tags: each entry's 1-based place in its source's order (andone: in andone_fill,
+   the And-One portfolio as its fill picked it, best first; flagship: in flagship_fill, best first by own payout (by projection order from the 12-10 slate); hand: null),
+   and andone_fill itself, so the study can follow the 6 vs 4 slots. */
 function pujPick() {
   var out = {}, ids = Object.keys(PUJ_SRC || {}).filter(function (cid) { return (PF[cid] || []).length; });
   if (CBB_ONLY && $("flagFill").value === "andone") out.pujFill = "andone";
@@ -4093,7 +4104,7 @@ function pujPick() {
   if (ids.length) {
     out.puj_src = {};
     ids.forEach(function (cid) { var r = PUJ_SRC[cid];
-      out.puj_src[cid] = { tags: pujTags(cid, PF[cid]), andone_contest: r.andone_contest, andone_name: r.andone_name, seed: r.seed, drawn: r.drawn || [],
+      out.puj_src[cid] = { tags: pujTags(cid, PF[cid]), rank: pujRanks(cid, PF[cid]), andone_fill: r.andone_fill || [], andone_contest: r.andone_contest, andone_name: r.andone_name, seed: r.seed, drawn: r.drawn || [],
                            n: r.n, n_andone: r.n_andone, n_flagship: r.n_flagship, got_andone: r.got_andone, got_flagship: r.got_flagship,
                            flagship_fill: r.flagship_fill || [], fallback: !!r.fallback, note: r.note || "", kind: r.kind || "puj", rest: r.rest || "flagship" }; });
   }
@@ -4137,6 +4148,16 @@ function buildDoc() {
   return doc;
 }
 
+// pick.puj_src -> PUJ_SRC (per contest: src and rank keyed by bank index, from the tags and ranks aligned with portfolios[cid])
+function pujFromBuild(doc, pf) {
+  var out = {};
+  Object.keys((doc.pick && doc.pick.puj_src) || {}).forEach(function (cid) {
+    var r = Object.assign({}, doc.pick.puj_src[cid]), src = {}, rank = {};
+    (pf[cid] || []).forEach(function (bi, k) { if (r.tags && r.tags[k] && r.tags[k] !== "hand") { src[bi] = r.tags[k]; if (r.rank && r.rank[k] != null) rank[bi] = r.rank[k]; } });
+    delete r.tags; r.src = src; r.rank = rank; out[cid] = r;
+  });
+  return out;
+}
 /* Load build (2026-11-20, the operator): a saved build file of this slate restores the bank (lineups, tags, groups, tag
    settings), the cut (kept order, settings, rounds, values, variants), the portfolios, the entry counts and the slate's
    nights seed, so a crashed or discarded tab with a bank past the browser's storage needn't re-bank. A build of another
@@ -4155,12 +4176,7 @@ function loadBuild(doc) {
         contests: Object.keys(doc.entries_n || doc.portfolios || {}) } : null;
   if (CUT) CUT.bankN = BANK.lineups.length;
   PF = doc.portfolios || {};
-  PUJ_SRC = {};       // the PUJ's source tags back from the build (2026-12-09; none in older builds)
-  Object.keys((doc.pick && doc.pick.puj_src) || {}).forEach(function (cid) {
-    var r = Object.assign({}, doc.pick.puj_src[cid]), src = {};
-    (PF[cid] || []).forEach(function (bi, k) { if (r.tags && r.tags[k] && r.tags[k] !== "hand") src[bi] = r.tags[k]; });
-    delete r.tags; r.src = src; PUJ_SRC[cid] = r;
-  });
+  PUJ_SRC = pujFromBuild(doc, PF);       // the PUJ's source tags and ranks back from the build (2026-12-09; none in older builds)
   pujSave();
   if (doc.nights_seed != null) { state.nightsSeed = doc.nights_seed; save(); }
   bankSaveState(true); cutSave(); pfSave(); renderBank();
