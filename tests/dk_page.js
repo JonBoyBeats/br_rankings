@@ -3365,7 +3365,8 @@ function audit(name, L, o) {
   check("Games bar: on the CBB live sheet (the Swap step), right under its heading, closed by default; a Late swap press leaves its live state (SWAP.live at the press)",
         !gb0.hidden && !gb0.open && gb0.top && gb0.stored === null && gb0.live, JSON.stringify(gb0));
   const gb = await pg.evaluate(() => {
-    const keep = { ent: SWAP.ent, res: SWAP.res, live: SWAP.live, acc: SWAP.acc, at: document.getElementById("swapAt").value, only: document.getElementById("swapOnly").value };
+    const keep = { ent: SWAP.ent, res: SWAP.res, live: SWAP.live, acc: SWAP.acc, stand: SWAP.stand, at: document.getElementById("swapAt").value, only: document.getElementById("swapOnly").value };
+    SWAP.stand = [];                    // no standings: Fld is proj everywhere
     const at = Date.parse("2026-11-17T01:30Z"), d = new Date(at), pad = x => String(x).padStart(2, "0");
     document.getElementById("swapAt").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
     document.getElementById("swapOnly").value = "";
@@ -3379,13 +3380,32 @@ function audit(name, L, o) {
       [ev("JAC@UGA")]: { el: 20, per: 1, clock: "0:00", done: false } } };
     renderGamesBar();
     const P = {}, O = {}; rows.forEach(r => { P[r.id] = proj(r); O[r.id] = own(r); });
-    const blocks = [...document.querySelectorAll("#gamesBar .gb-g")].map(b => ({ game: b.dataset.game, line: [...b.querySelector(".gb-gl").children].map(x => x.textContent),
-      teams: [...b.querySelectorAll(".gb-t")].map(t => [...t.children].map(x => [x.textContent, x.className])) }));
-    const out = { L, pts, P, O, rows: rows.map(r => ({ id: r.id, team: r.team, game: r.game, status: r.status || "", gs: r.game_start })), blocks,
-                  foot: document.getElementById("gamesFoot").textContent, sum: document.getElementById("gamesSum").textContent,
+    const grab = () => ({ blocks: [...document.querySelectorAll("#gamesBar .gb-g")].map(b => ({ game: b.dataset.game, line: [...b.querySelector(".gb-gl").children].map(x => x.textContent),
+        fld: b.querySelector(".gb-md") && b.querySelector(".gb-md").dataset.fld, teams: [...b.querySelectorAll(".gb-t")].map(t => [...t.children].map(x => [x.textContent, x.className])) })),
+      head: [...document.querySelectorAll("#gamesBar .gb-h > span")].map(x => x.textContent), cols: document.getElementById("gamesBody").style.getPropertyValue("--gb-cols"),
+      foot: document.getElementById("gamesFoot").textContent, footTitle: document.getElementById("gamesFoot").title });
+    const g0 = grab();
+    const out = { L, pts, P, O, rows: rows.map(r => ({ id: r.id, team: r.team, game: r.game, status: r.status || "", gs: r.game_start })), blocks: g0.blocks, head: g0.head, cols: g0.cols,
+                  foot: g0.foot, footTitle: g0.footTitle, sum: document.getElementById("gamesSum").textContent,
                   tip3: new Date("2026-11-17T03:00Z").toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) };
+    // real mode (2026-12-10): a made-up Pull Up Jumper standings file whose %Drafted lists players of GRAM@UK and RICH@VT
+    // (unique names only); JAC@UGA and CARK@OKST tipped but unlisted, the rest not tipped: those stay proj
+    const uniq = rows.filter(r => rows.filter(x => x.name === r.name).length === 1), drafted = {};
+    uniq.filter(r => ["GRAM@UK", "RICH@VT"].includes(r.game)).forEach((r, i) => { if (i % 3) drafted[r.id] = { name: r.name, pct: +(5 + (i * 7.3) % 41).toFixed(2) }; });
+    const stand = "Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS\r\n1,9000001,someone (1/1),0,10,G X,," +
+      Object.values(drafted).map((d, k) => (k ? ",,,,,,," : "") + d.name + ",UTIL," + d.pct.toFixed(2) + "%,1").join("\r\n") + "\r\n";
+    SWAP.stand = [{ name: "contest-standings-424242.csv", text: stand, at: 1, contest: "CBB $5 Pull Up Jumper" }];
+    renderGamesBar();
+    window.__gbFix = { ent: SWAP.ent, live: SWAP.live, stand: SWAP.stand, at: document.getElementById("swapAt").value };      // for the phone check below
+    const g1 = grab(); out.real = g1; out.drafted = Object.fromEntries(Object.entries(drafted).map(([id, d]) => [id, d.pct]));
+    out.realAct = (() => { const A = swapActual(); return A ? { name: A.src.name, games: Object.keys(A.games).sort() } : null; })();
+    // blank columns hidden: no lineups, no live score, before any tip -> % lineups, per lu, ± and Pace are blank for every team
+    const keepPF = PF; SWAP.stand = []; SWAP.ent = null; PF = {}; SWAP.live = null;
+    const d0 = new Date(Date.parse("2026-11-16T20:00Z"));
+    document.getElementById("swapAt").value = d0.getFullYear() + "-" + pad(d0.getMonth() + 1) + "-" + pad(d0.getDate()) + "T" + pad(d0.getHours()) + ":" + pad(d0.getMinutes());
+    renderGamesBar(); out.blank = grab(); PF = keepPF;
     // the pace by the pure function: pre-tip (none), live share, Final share 1
-    const S = gamesSummary({ rows, L, live: SWAP.live, now: at, proj, own });
+    const S = gamesSummary({ rows, L, live: window.__gbFix.live, now: at, proj, own });
     out.S = S.games.map(g => ({ game: g.game, share: g.share, status: g.status, teams: g.teams.map(t => ({ team: t.team, act: t.act, proj: t.proj, pace: t.pace })) }));
     // gamesLive from plays: the last play before the moment, End Game -> done
     const pl = [{ wallclock: "2026-11-17T00:10:00Z", period: { number: 1 }, clock: { displayValue: "12:00" }, type: { text: "JumpShot" } },
@@ -3393,7 +3413,7 @@ function audit(name, L, o) {
                 { wallclock: "2026-11-17T01:40:00Z", period: { number: 2 }, clock: { displayValue: "0:00" }, type: { text: "End Game" } }];
     const gl1 = gamesLive({ pts: {} }, { e: pl }, Date.parse("2026-11-17T01:00Z")).ev.e, gl2 = gamesLive({ pts: {} }, { e: pl }, Date.parse("2026-11-17T02:00Z")).ev.e;
     out.gl = { mid: gl1, midTxt: gamesClock(gl1), end: gl2, endTxt: gamesClock(gl2), ot: gamesClock({ per: 4, clock: "1:10" }) };
-    SWAP.ent = keep.ent; SWAP.res = keep.res; SWAP.live = keep.live; SWAP.acc = keep.acc; document.getElementById("swapAt").value = keep.at; document.getElementById("swapOnly").value = keep.only; renderGamesBar();
+    SWAP.ent = keep.ent; SWAP.res = keep.res; SWAP.live = keep.live; SWAP.acc = keep.acc; SWAP.stand = keep.stand; document.getElementById("swapAt").value = keep.at; document.getElementById("swapOnly").value = keep.only; renderGamesBar();
     return out;
   });
   {
@@ -3413,36 +3433,61 @@ function audit(name, L, o) {
       const t = cells[0][0], ps = teamsOf[b.game][t], ids = new Set(ps.map(r => r.id));
       const cnt = gb.L.map(l => l.filter(id => ids.has(id)).length), me = cnt.filter(c => c > 0).length / gb.L.length, avg = cnt.reduce((s, c) => s + c, 0) / gb.L.length;
       const fld = ps.reduce((s, r) => s + (gb.O[r.id] || 0) / 100, 0), dif = avg - fld;
-      const wantMe = Math.round(100 * me) + "% " + f2(avg), wantD = (dif >= 0 ? "+" : "−") + f2(Math.abs(dif)), wantCls = dif >= 0.05 ? "gb-up" : dif <= -0.05 ? "gb-dn" : "";
-      if (cells[1][0] !== wantMe || cells[2][0] !== f2(fld) || cells[3][0] !== wantD || cells[3][1] !== wantCls) bad.push([b.game, t, cells.map(c => c[0]), wantMe, f2(fld), wantD]);
+      const wantD = (dif >= 0 ? "+" : "−") + f2(Math.abs(dif)), wantCls = dif >= 0.05 ? "gb-up" : dif <= -0.05 ? "gb-dn" : "";
+      if (cells[1][0] !== Math.round(100 * me) + "%" || cells[2][0] !== f2(avg) || cells[3][0] !== f2(fld) || cells[4][0] !== wantD || cells[4][1] !== wantCls)
+        bad.push([b.game, t, cells.map(c => c[0]), Math.round(100 * me) + "%", f2(avg), f2(fld), wantD]);
     }));
-    const nTeams = gb.blocks.reduce((s, b) => s + b.teams.length, 0), someMe = gb.blocks.some(b => b.teams.some(c => c[1][0] !== "0% 0.00"));
-    check("Games bar exposure: per team Me % (lineups with 1+), Me average players, Field (projected ownership summed /100), Me − Field coloured by sign (" + nTeams + " teams, two rows a game)",
+    const nTeams = gb.blocks.reduce((s, b) => s + b.teams.length, 0), someMe = gb.blocks.some(b => b.teams.some(c => c[1][0] !== "0%"));
+    check("Games bar exposure: per team % lineups (lineups with 1+) and per lu (average players) in two columns, Fld (projected ownership summed /100), ± = per lu − Fld coloured by sign (" + nTeams + " teams, two rows a game)",
           !bad.length && nTeams === 12 && gb.blocks.every(b => b.teams.length === 2) && someMe, JSON.stringify(bad.slice(0, 3)));
+    check("Games bar headers (2026-12-10): Team, % lineups, per lu, Fld, ±, DK pts, Pace, seven grid columns",
+          JSON.stringify(gb.head) === JSON.stringify(["Team", "% lineups", "per lu", "Fld", "±", "DK pts", "Pace"]) && gb.cols.trim().split(/\s+(?![^(]*\))/).length === 7, JSON.stringify([gb.head, gb.cols]));
+    check("Games bar Fld in proj mode: no standings loaded, every game line reads 'fld proj' and Fld is the shown ownership summed /100 (checked above)",
+          gb.blocks.every(b => b.fld === "proj" && / fld proj$/.test(b.line[0])) && /projected ownership \(no standings loaded\)/.test(gb.footTitle), JSON.stringify(gb.blocks.map(b => [b.game, b.line[0]])));
+    // real mode: the standings' %Drafted summed /100 in the games they reveal; ± = per lu − Fld there too
+    const rbad = [];
+    gb.real.blocks.forEach(b => {
+      const real = ["GRAM@UK", "RICH@VT"].includes(b.game);
+      if (b.fld !== (real ? "real" : "proj") || !new RegExp(" fld " + b.fld + "$").test(b.line[0])) rbad.push([b.game, b.line[0], b.fld]);
+      b.teams.forEach(cells => {
+        const t = cells[0][0], ps = teamsOf[b.game][t], ids = new Set(ps.map(r => r.id)), avg = gb.L.reduce((s, l) => s + l.filter(id => ids.has(id)).length, 0) / gb.L.length;
+        const fld = ps.reduce((s, r) => s + (real ? gb.drafted[r.id] || 0 : gb.O[r.id] || 0) / 100, 0), dif = avg - fld;
+        if (cells[3][0] !== f2(fld) || cells[4][0] !== (dif >= 0 ? "+" : "−") + f2(Math.abs(dif)) || cells[2][0] !== f2(avg)) rbad.push([b.game, t, cells.map(c => c[0]), f2(fld)]);
+      });
+    });
+    const someReal = gb.real.blocks.some(b => b.fld === "real" && b.teams.some(c => +c[3][0] > 0));
+    check("Games bar Fld in real mode: with standings loaded, a game they reveal reads 'fld real' and Fld = its players' %Drafted summed /100, ± = per lu − Fld; unrevealed games stay 'fld proj'",
+          !rbad.length && someReal && gb.realAct && gb.realAct.games.join() === "GRAM@UK,RICH@VT" && /CBB \$5 Pull Up Jumper %Drafted/.test(gb.real.footTitle), JSON.stringify([rbad.slice(0, 3), gb.realAct]));
+    // blank columns: no lineups and nothing tipped -> % lineups, per lu, ± and Pace hidden in the header, the rows and the grid
+    const bl = gb.blank, blCells = bl.blocks.every(b => b.teams.every(c => c.length === 3 && c[2][0].startsWith("–/")));
+    check("Games bar hides a column blank for every team: no lineups and nothing tipped leaves Team, Fld and DK pts (header, rows and a three-column grid)",
+          JSON.stringify(bl.head) === JSON.stringify(["Team", "Fld", "DK pts"]) && bl.cols.trim().split(/\s+(?![^(]*\))/).length === 3 && blCells && /^No lineups yet/.test(bl.foot),
+          JSON.stringify([bl.head, bl.cols, bl.blocks[0], bl.foot]));
     // pace: actual / (projected x share played); pre-tip –; Final share 1; the game line's actual vs projected
     const pbad = [];
     gb.blocks.forEach(b => {
       const share = !tipped(b.game) ? 0 : liveG[b.game] != null ? liveG[b.game] : null, gp = Object.keys(teamsOf[b.game]).reduce((s, t) => s + teamsOf[b.game][t].reduce((x, r) => x + (r.status === "Out" ? 0 : gb.P[r.id]), 0), 0);
       const st = !tipped(b.game) ? gb.tip3 : { "GRAM@UK": "Final", "RICH@VT": "2H 10:00", "JAC@UGA": "Half", "CARK@OKST": "Tipped" }[b.game];
-      if (b.line[0] !== st || b.line[1] !== (gAct(b.game) == null ? "–" : Math.round(gAct(b.game))) + " / " + Math.round(gp) + " pts") pbad.push([b.game, b.line, st]);
+      if (b.line[0] !== st + " fld proj" || b.line[1] !== (gAct(b.game) == null ? "–" : Math.round(gAct(b.game))) + " / " + Math.round(gp) + " DK pts") pbad.push([b.game, b.line, st]);
       b.teams.forEach(cells => {
         const t = cells[0][0], pj = teamsOf[b.game][t].reduce((x, r) => x + (r.status === "Out" ? 0 : gb.P[r.id]), 0), a = tAct(b.game, t);
         const pace = a != null && share > 0 && pj > 0 ? a / (pj * share) : null, cls = pace == null ? "" : pace > 1.1 ? "hot" : pace < 0.9 ? "cold" : "";
-        if (cells[4][0] !== (a == null ? "–" : Math.round(a)) + "/" + Math.round(pj) || cells[5][0] !== (pace == null ? "–" : pace.toFixed(2)) || cells[5][1] !== cls) pbad.push([b.game, t, cells.map(c => c[0]), pace]);
+        if (cells[5][0] !== (a == null ? "–" : Math.round(a)) + "/" + Math.round(pj) || cells[6][0] !== (pace == null ? "–" : pace.toFixed(2)) || cells[6][1] !== cls) pbad.push([b.game, t, cells.map(c => c[0]), pace]);
       });
     });
     const sg = Object.fromEntries(gb.S.map(g => [g.game, g]));
-    check("Games bar pace: actual / (projected × share played); Final share 1, live 30 of 40 minutes 0.75, the half 0.5; pre-tip and no-score games '–'; hot over 1.1, cold under 0.9; the game line's status and actual / projected",
+    check("Games bar pace: actual / (projected × share played); Final share 1, live 30 of 40 minutes 0.75, the half 0.5; pre-tip and no-score games '–'; hot over 1.1, cold under 0.9; the game line's status and actual / projected labelled 'DK pts'",
           !pbad.length && sg["GRAM@UK"].share === 1 && sg["RICH@VT"].share === 0.75 && sg["JAC@UGA"].share === 0.5 && sg["CARK@OKST"].share === null && sg["LBS@UCLA"].share === 0 &&
           sg["LBS@UCLA"].teams.every(t => t.pace === null && t.act === null) && sg["GRAM@UK"].teams.every(t => Math.abs(t.pace - t.act / t.proj) < 1e-9),
           JSON.stringify(pbad.slice(0, 3)));
     check("Games bar clock from the plays: the last play before the moment (2H 15:00 is 25 minutes in), End Game -> Final; overtime reads 2OT",
           gb.gl.mid.el === 25 && !gb.gl.mid.done && gb.gl.midTxt === "2H 15:00" && gb.gl.end.done && gb.gl.endTxt === "Final" && gb.gl.ot === "2OT 1:10", JSON.stringify(gb.gl));
     // footer: slots in games not tipped, of all slots; the games they fall in; the next tip
-    const byG = Object.fromEntries(gb.rows.map(r => [r.id, r.game])), slots = gb.L.flat(), N = slots.filter(id => !tipped(byG[id])).length, M = new Set(slots.filter(id => !tipped(byG[id])).map(id => byG[id])).size;
-    const wantF = "Still to tip: " + N + " of your player slots (" + Math.round(100 * N / slots.length) + "%) across " + M + " game" + (M === 1 ? "" : "s") + " · next tip " + gb.tip3;
-    check("Games bar footer: '" + wantF + "' (slots in untipped games / all slots, the untipped games they're in, the earliest untipped tip, local time)",
-          gb.foot.startsWith(wantF) && slots.length === 32 && /Me: your entries file with accepted swaps \(4\)/.test(gb.foot) && /6 games, 3 live, 1 final, 2 to tip/.test(gb.sum), JSON.stringify([gb.foot, wantF, gb.sum]));
+    const byG = Object.fromEntries(gb.rows.map(r => [r.id, r.game])), slots = gb.L.flat(), N = slots.filter(id => !tipped(byG[id])).length;
+    const wantF = N + " slots (" + Math.round(100 * N / slots.length) + "%) to tip · next " + gb.tip3;
+    check("Games bar footer, exactly '" + wantF + "' (slots in untipped games, their share of all slots, the earliest untipped tip, local time); its sources in the hover",
+          gb.foot === wantF && /^\d+ slots \(\d+%\) to tip · next \d{1,2}:\d\d [AP]M$/.test(gb.foot) && slots.length === 32 && /lineups: your entries file with accepted swaps \(4\)/.test(gb.footTitle) &&
+          /6 games, 3 live, 1 final, 2 to tip/.test(gb.sum), JSON.stringify([gb.foot, wantF, gb.footTitle, gb.sum]));
   }
   const gbOpen = await pg.evaluate(() => {
     const bar = document.getElementById("gamesBar"), sum = bar.querySelector("summary");
@@ -3456,14 +3501,35 @@ function audit(name, L, o) {
   });
   check("Games bar: a tap opens it and the open state is remembered in this browser (read back at boot); closed again, it boots closed",
         gbOpen.open && gbOpen.stored === "1" && gbOpen.reopened && gbOpen.closed && gbOpen.staysClosed, JSON.stringify(gbOpen));
+  // at phone width (375px), in proj mode (no standings) and real mode (the made-up standings above): open, no sideways
+  // scroll, every cell inside the screen. DK_GB_SHOTS=<dir> also saves a screenshot of the bar in each mode.
   const vp0 = pg.viewportSize(); await pg.setViewportSize({ width: 375, height: 800 });
-  const gbPhone = await pg.evaluate(async () => {
-    const bar = document.getElementById("gamesBar"); bar.open = true; showStep("swap"); renderGamesBar(); await new Promise(r => setTimeout(r, 50));
-    const r = bar.getBoundingClientRect(), worst = Math.max(...[...bar.querySelectorAll(".gb-t span, .gb-gl span")].map(x => x.getBoundingClientRect().right));
-    const out = { page: document.documentElement.scrollWidth, right: r.right, worst, w: innerWidth }; bar.open = false; try { localStorage.removeItem("dkcbb:gamesOpen"); } catch (e) {} return out;
-  });
+  const gbPhone = {};
+  for (const mode of ["proj", "real"]) {
+    gbPhone[mode] = await pg.evaluate(async m => {
+      const bar = document.getElementById("gamesBar"), F = window.__gbFix;
+      const keep = { ent: SWAP.ent, res: SWAP.res, live: SWAP.live, acc: SWAP.acc, stand: SWAP.stand, at: document.getElementById("swapAt").value, only: document.getElementById("swapOnly").value };
+      SWAP.ent = F.ent; SWAP.res = null; SWAP.acc = {}; SWAP.live = F.live; SWAP.stand = m === "real" ? F.stand : []; document.getElementById("swapAt").value = F.at; document.getElementById("swapOnly").value = "";
+      bar.open = true; showStep("swap"); renderGamesBar(); bar.scrollIntoView(); await new Promise(r => setTimeout(r, 50));
+      const r = bar.getBoundingClientRect(), worst = Math.max(...[...bar.querySelectorAll(".gb-t span, .gb-gl span, .gb-f")].map(x => x.getBoundingClientRect().right));
+      const over = [...bar.querySelectorAll(".gb-t > span")].filter(x => x.scrollWidth > x.clientWidth + 1 && !x.matches(":first-child")).map(x => x.textContent);
+      window.__gbKeep = keep;
+      return { page: document.documentElement.scrollWidth, right: r.right, worst, w: innerWidth, over, modes: [...bar.querySelectorAll(".gb-md")].map(x => x.dataset.fld).join(",") };
+    }, mode);
+    if (process.env.DK_GB_SHOTS) {      // the sticky banner and masthead off for the picture only, so they don't cover the bar
+      await pg.evaluate(() => { window.__gbSticky = [...document.querySelectorAll("body *")].filter(e => /sticky|fixed/.test(getComputedStyle(e).position)).map(e => [e, e.style.position]);
+        window.__gbSticky.forEach(([e]) => { e.style.position = "static"; }); });
+      await pg.locator("#gamesBar").screenshot({ path: path.join(process.env.DK_GB_SHOTS, "games_bar_375_" + mode + ".png") });
+      await pg.evaluate(() => { window.__gbSticky.forEach(([e, p]) => { e.style.position = p; }); });
+    }
+    await pg.evaluate(() => { const k = window.__gbKeep; SWAP.ent = k.ent; SWAP.res = k.res; SWAP.live = k.live; SWAP.acc = k.acc; SWAP.stand = k.stand;
+      document.getElementById("swapAt").value = k.at; document.getElementById("swapOnly").value = k.only; renderGamesBar(); });
+  }
+  await pg.evaluate(() => { document.getElementById("gamesBar").open = false; try { localStorage.removeItem("dkcbb:gamesOpen"); } catch (e) {} });
   await pg.setViewportSize(vp0);
-  check("Games bar on a phone (375px): open, no sideways scroll, every cell inside the screen", gbPhone.page <= gbPhone.w && gbPhone.right <= gbPhone.w && gbPhone.worst <= gbPhone.w, JSON.stringify(gbPhone));
+  for (const mode of ["proj", "real"]) { const x = gbPhone[mode];
+    check("Games bar on a phone (375px), Fld " + mode + ": open, no sideways scroll, every cell inside the screen, no value clipped",
+          x.page <= x.w && x.right <= x.w && x.worst <= x.w && !x.over.length && x.modes.split(",").includes(mode), JSON.stringify(x)); }
   await pg.evaluate(() => { try { localStorage.removeItem("dkcbb:swapUpDay"); } catch (e) {} const f = document.getElementById("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); });
   // the chalk assumption fitted per contest: revealed slots that pile onto the top-owned players fit power 2, slots
   // spread as projected fit power 1; under SWAP_FIT_MIN revealed players, as projected
