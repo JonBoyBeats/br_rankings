@@ -922,6 +922,30 @@ async function nbaFieldBuild() {
   Object.assign(F, { field: types.main, field_pool: pool, types: types, built_s: Math.round((Date.now() - t0) / 100) / 10 });
   adjustField(); renderPlayers();
 }
+/* The NBA field saved (2026-12-10, the hub: record only; NBA mode only). Each time the build is written to the sync repo
+   (buildWrite), the field the page used for it goes to the PRIVATE research repo through srcBank (never to anything
+   public: it is drawn on ETR's paid Own): data/dk/nba/field/<day>_<group>.json, holding ETR's Own as applied, the pool,
+   the P+D field per contest type as used (after Mark-out refills), its settings, the noise and the ETR file's time.
+   srcBank never overwrites: a changed field (a new ETR file, a Mark-out) is a new numbered file, the same one is "already
+   banked". Nothing here feeds the bank, the cut, the fill or the pick. */
+var NBA_FIELD_SAVED = {};
+function nbaFieldDoc() {
+  var dg = String(slate.draft_group_id), F0 = fieldDoc && fieldDoc.slates[dg], F = fieldOf();
+  if (!ETR || !F0 || !F0.field || !F) return null;
+  var outs = rows.filter(function (r) { return r.status === "Out" && r._status0 !== "Out"; }).map(function (r) { return r.id; });
+  return { kind: "nba-field", draft_group: dg, day: slate.day, etr_at: ETR.at, etr_name: ETR.name || "", etr_rows: ETR.rows || null,
+           own: F0.own, pd: VA_PD_NBA, size: NBA_FIELD, noise: apNoise(), z: fieldDoc.z, field_pool: F0.field_pool,
+           types: F.types || F0.types || {}, field: F.field, own_field: F.own || null, marked_out: outs, adjusted: outs.length };
+}
+function nbaFieldSave() {
+  if (CBB_ONLY || !slate) return false;
+  var d = nbaFieldDoc(); if (!d) return false;
+  var dg = d.draft_group, text = JSON.stringify(d);
+  if (NBA_FIELD_SAVED[dg] === text) return false;
+  NBA_FIELD_SAVED[dg] = text;
+  srcBank([{ name: "field_" + d.day + "_" + dg + ".json", text: text }], function () { return { source: "NBA field", stem: "data/dk/nba/field/" + d.day + "_" + dg, ext: "json" }; });
+  return true;
+}
 var SLOTS = DKSim.SLOTS;
 var doc = null, slate = null, rows = [], state = null, news = [], newsUnsourced = [], analyst = [], fieldDoc = null, gate = null, BP = null, wuDoc = null;
 var teamsDoc = null, ruleCounts = {}, editing = -1;
@@ -4144,6 +4168,14 @@ function buildDoc() {
     var fc = {}; NF.field.forEach(function (L) { L.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
     doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise(),
                 field_own: Object.keys(fc).reduce(function (o, id) { o[id] = Math.round(1000 * fc[id] / NF.field.length) / 10; return o; }, {}) };
+  }
+  // NBA's ownership model (2026-12-10, record only): ETR's Own pushed through the P+D field, in place of CBB's VA note
+  // (VAINFO's "no Gajewski file" means nothing in NBA). Settings and counts only; no per-player number (the build is public)
+  if (!CBB_ONLY) {
+    doc.own_model = { model: ETR ? "ETR+PD" : "none", why: ETR ? "ETR's DK file ProjOwn, the P+D field drawn on it" : "no ETR file loaded",
+                      etr_at: ETR ? ETR.at : null, etr_players: ETR ? Object.keys(ETR.by || {}).length : 0, field: NF && NF.field ? "pd" : null,
+                      pd: VA_PD_NBA, size: NBA_FIELD, noise: apNoise(),
+                      marked_out: rows.filter(function (r) { return r.status === "Out" && r._status0 !== "Out"; }).length };
   }     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
   return doc;
 }
@@ -6130,6 +6162,7 @@ async function buildWrite(manual) {
     AUTOSAVE.pending = false;
     if (ok) { AUTOSAVE.wroteSha = SYNC.sha[path] || null; AUTOSAVE.at = Date.now(); AUTOSAVE.err = ""; AUTOSAVE.warn = ""; autoKeep(); }
     else AUTOSAVE.err = SYNC.err || "the write failed";
+    if (ok && !CBB_ONLY) nbaFieldSave();      // NBA only: the field this build used, to the private repo (record only)
     autoPaint(); return ok;
   } finally { AUTOSAVE.busy = false; }
 }
