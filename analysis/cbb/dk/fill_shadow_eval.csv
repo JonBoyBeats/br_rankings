@@ -2,6 +2,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-20,157013,197996180,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,entered,2,20,30.0,0.3697,0.5
 2026-11-20,157013,197996180,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,fill_prev_off,2,25,30.0,0.3825,0.5
 2026-11-20,157013,197996180,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,fill_shadow_bf,2,20,30.0,0.3718,0.5
+2026-11-20,157013,197996180,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,andone_in_puj,20,85,300.0,0.56,0.3
 2026-11-20,157013,197996182,CBB $750 And-One (Early),main,891,1.0,entered,20,10.0,20.0,0.4667,0.15
 2026-11-20,157013,197996182,CBB $750 And-One (Early),main,891,1.0,fill_prev_off,20,22.5,20.0,0.441,0.2
 2026-11-20,157013,197996182,CBB $750 And-One (Early),main,891,1.0,fill_shadow_bf,20,17.0,20.0,0.451,0.2
@@ -21,6 +22,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-20,157015,197996197,CBB $6K Pull Up Jumper [$2K to 1st],flagship,455,15.0,entered,3,25,45.0,0.417,0.3333
 2026-11-20,157015,197996197,CBB $6K Pull Up Jumper [$2K to 1st],flagship,455,15.0,fill_prev_off,3,2025,45.0,0.2474,0.6667
 2026-11-20,157015,197996197,CBB $6K Pull Up Jumper [$2K to 1st],flagship,455,15.0,fill_shadow_bf,3,25,45.0,0.2247,0.3333
+2026-11-20,157015,197996197,CBB $6K Pull Up Jumper [$2K to 1st],flagship,455,15.0,andone_in_puj,20,895,300.0,0.2373,0.6
 2026-11-20,157015,197996199,CBB $1.25K And-One,main,1486,1.0,entered,20,106.0,20.0,0.2294,0.3
 2026-11-20,157015,197996199,CBB $1.25K And-One,main,1486,1.0,fill_prev_off,17,109.5,17.0,0.2238,0.3529
 2026-11-20,157015,197996199,CBB $1.25K And-One,main,1486,1.0,fill_shadow_bf,17,48.0,17.0,0.201,0.2941
@@ -39,6 +41,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-23,157021,198025111,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,entered,4,0,60.0,0.875,0.0
 2026-11-23,157021,198025111,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,fill_prev_off,4,0,60.0,0.7188,0.0
 2026-11-23,157021,198025111,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,fill_shadow_bf,3,0,45.0,0.8483,0.0
+2026-11-23,157021,198025111,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,andone_in_puj,20,0,300.0,0.6611,0.05
 2026-11-23,157021,198025113,CBB $1K And-One,main,1189,1.0,entered,20,0,20.0,0.6596,0.0
 2026-11-23,157021,198025113,CBB $1K And-One,main,1189,1.0,fill_prev_off,20,1.5,20.0,0.7278,0.0
 2026-11-23,157021,198025113,CBB $1K And-One,main,1189,1.0,fill_shadow_bf,18,0,18.0,0.7199,0.0
@@ -64,6 +67,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-24,157024,198134844,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,entered,3,60,45.0,0.1692,0.6667
 2026-11-24,157024,198134844,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,fill_prev_off,3,70,45.0,0.2033,0.6667
 2026-11-24,157024,198134844,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,fill_shadow_bf,3,430,45.0,0.1109,0.6667
+2026-11-24,157024,198134844,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,andone_in_puj,20,850,300.0,0.1521,0.6
 2026-11-24,157024,198134846,CBB $1K And-One (Early),main,1189,1.0,entered,20,59.0,20.0,0.1949,0.35
 2026-11-24,157024,198134846,CBB $1K And-One (Early),main,1189,1.0,fill_prev_off,16,58.0,16.0,0.2174,0.5
 2026-11-24,157024,198134846,CBB $1K And-One (Early),main,1189,1.0,fill_shadow_bf,15,40.0,15.0,0.251,0.2
@@ -89,6 +93,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-24,157026,198134860,CBB $7K Pull Up Jumper [$2K to 1st],flagship,508,15.0,entered,3,0,45.0,0.6778,0.0
 2026-11-24,157026,198134860,CBB $7K Pull Up Jumper [$2K to 1st],flagship,508,15.0,fill_prev_off,3,35,45.0,0.3485,0.3333
 2026-11-24,157026,198134860,CBB $7K Pull Up Jumper [$2K to 1st],flagship,508,15.0,fill_shadow_bf,3,50,45.0,0.2078,0.6667
+2026-11-24,157026,198134860,CBB $7K Pull Up Jumper [$2K to 1st],flagship,508,15.0,andone_in_puj,20,100,300.0,0.4211,0.2
 2026-11-24,157026,198134861,CBB $500 Big Five,flagship,118,5.0,entered,3,10,15.0,0.339,1.0
 2026-11-24,157026,198134861,CBB $500 Big Five,flagship,118,5.0,fill_prev_off,3,12,15.0,0.547,0.6667
 2026-11-24,157026,198134861,CBB $500 Big Five,flagship,118,5.0,fill_shadow_bf,3,20,15.0,0.2365,1.0
@@ -110,6 +115,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-25,157293,198173087,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,entered,4,0,60.0,0.6615,0.0
 2026-11-25,157293,198173087,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,fill_prev_off,4,0,60.0,0.726,0.0
 2026-11-25,157293,198173087,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,fill_shadow_bf,4,0,60.0,0.6114,0.0
+2026-11-25,157293,198173087,CBB $6K Pull Up Jumper [$2K to 1st] (Early),flagship,470,15.0,andone_in_puj,20,25,300.0,0.6917,0.05
 2026-11-25,157293,198173089,CBB $1K And-One (Early),main,1189,1.0,entered,20,2,20.0,0.6398,0.0
 2026-11-25,157293,198173089,CBB $1K And-One (Early),main,1189,1.0,fill_prev_off,20,0,20.0,0.6695,0.0
 2026-11-25,157293,198173089,CBB $1K And-One (Early),main,1189,1.0,fill_shadow_bf,20,0,20.0,0.692,0.0
@@ -131,6 +137,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-11-25,157295,198173098,CBB $6K Pull Up Jumper [$2K to 1st],flagship,369,15.0,entered,2,25,30.0,0.5747,0.5
 2026-11-25,157295,198173098,CBB $6K Pull Up Jumper [$2K to 1st],flagship,369,15.0,fill_prev_off,2,25,30.0,0.5747,0.5
 2026-11-25,157295,198173098,CBB $6K Pull Up Jumper [$2K to 1st],flagship,369,15.0,fill_shadow_bf,2,0,30.0,0.8995,0.0
+2026-11-25,157295,198173098,CBB $6K Pull Up Jumper [$2K to 1st],flagship,369,15.0,andone_in_puj,20,285,300.0,0.4424,0.4
 2026-11-25,157295,198173100,CBB $1K And-One,main,1189,1.0,entered,20,10.5,20.0,0.4782,0.05
 2026-11-25,157295,198173100,CBB $1K And-One,main,1189,1.0,fill_prev_off,20,10.5,20.0,0.4782,0.05
 2026-11-25,157295,198173100,CBB $1K And-One,main,1189,1.0,fill_shadow_bf,20,11.0,20.0,0.4809,0.1
@@ -217,6 +224,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-02,157583,198439038,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,entered,10,65,150.0,0.4727,0.1
 2026-12-02,157583,198439038,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_prev_off,10,130,150.0,0.3837,0.2
 2026-12-02,157583,198439038,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_bf,10,1280,150.0,0.2637,0.5
+2026-12-02,157583,198439038,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,andone_in_puj,20,1780,300.0,0.351,0.4
 2026-12-02,157583,198439039,CBB $500 Big Five,flagship,118,5.0,entered,3,0,15.0,0.8063,1.0
 2026-12-02,157583,198439039,CBB $500 Big Five,flagship,118,5.0,fill_prev_off,3,70,15.0,0.1681,1.0
 2026-12-02,157583,198439039,CBB $500 Big Five,flagship,118,5.0,fill_shadow_bf,3,60,15.0,0.1823,1.0
@@ -239,6 +247,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-03,157585,198470525,CBB $4K Pull Up Jumper [$1K to 1st],flagship,301,15.0,fill_prev_off,9,25,135.0,0.5693,0.2222
 2026-12-03,157585,198470525,CBB $4K Pull Up Jumper [$1K to 1st],flagship,301,15.0,fill_shadow_bf,8,25,120.0,0.5892,0.125
 2026-12-03,157585,198470525,CBB $4K Pull Up Jumper [$1K to 1st],flagship,301,15.0,fill_shadow_rand,9,25,135.0,0.477,0.4444
+2026-12-03,157585,198470525,CBB $4K Pull Up Jumper [$1K to 1st],flagship,301,15.0,andone_in_puj,20,235,300.0,0.4782,0.5
 2026-12-03,157585,198470527,CBB $1K And-One,main,1189,1.0,entered,20,16.0,20.0,0.4538,0.15
 2026-12-03,157585,198470527,CBB $1K And-One,main,1189,1.0,fill_prev_off,19,9.0,19.0,0.5816,0.0526
 2026-12-03,157585,198470527,CBB $1K And-One,main,1189,1.0,fill_shadow_bf,18,3.5,18.0,0.5903,0.0
@@ -264,6 +273,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-04,157825,198491896,CBB $5K Pull Up Jumper [$1K to 1st],flagship,336,15.0,fill_shadow_rand,11,0,165.0,0.7094,0.0
 2026-12-04,157825,198491896,CBB $5K Pull Up Jumper [$1K to 1st],flagship,336,15.0,fill_shadow_zs,11,75,165.0,0.686,0.2727
 2026-12-04,157825,198491896,CBB $5K Pull Up Jumper [$1K to 1st],flagship,336,15.0,fill_shadow_nozs,11,25,165.0,0.6537,0.0909
+2026-12-04,157825,198491896,CBB $5K Pull Up Jumper [$1K to 1st],flagship,336,15.0,andone_in_puj,20,110,300.0,0.7078,0.2
 2026-12-04,157825,198491898,CBB $1.25K And-One,main,1365,1.0,entered,20,7.0,20.0,0.669,0.0
 2026-12-04,157825,198491898,CBB $1.25K And-One,main,1365,1.0,fill_prev_off,20,5.0,20.0,0.664,0.0
 2026-12-04,157825,198491898,CBB $1.25K And-One,main,1365,1.0,fill_shadow_bf,20,7.0,20.0,0.669,0.0
@@ -291,6 +301,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-05,157589,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,fill_shadow_rand,1,0,15.0,0.4573,0.0
 2026-12-05,157589,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,fill_shadow_zs,1,0,15.0,0.3248,1.0
 2026-12-05,157589,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,fill_shadow_nozs,1,20,15.0,0.1752,1.0
+2026-12-05,157589,198521292,CBB $3K Pull Up Jumper [$1K to 1st] (Early),flagship,235,15.0,andone_in_puj,20,200,300.0,0.3062,0.65
 2026-12-05,157589,198521293,CBB $750 And-One (Early),main,891,1.0,entered,20,19.0,20.0,0.2858,0.25
 2026-12-05,157589,198521293,CBB $750 And-One (Early),main,891,1.0,fill_prev_off,20,22.0,20.0,0.2723,0.3
 2026-12-05,157589,198521293,CBB $750 And-One (Early),main,891,1.0,fill_shadow_bf,20,19.0,20.0,0.2858,0.25
@@ -311,6 +322,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-05,157591,198521307,CBB $3K Pull Up Jumper [$1K to 1st],flagship,206,15.0,fill_shadow_rand,1,50,15.0,0.0439,1.0
 2026-12-05,157591,198521307,CBB $3K Pull Up Jumper [$1K to 1st],flagship,206,15.0,fill_shadow_zs,1,0,15.0,0.522,0.0
 2026-12-05,157591,198521307,CBB $3K Pull Up Jumper [$1K to 1st],flagship,206,15.0,fill_shadow_nozs,1,25,15.0,0.0683,1.0
+2026-12-05,157591,198521307,CBB $3K Pull Up Jumper [$1K to 1st],flagship,206,15.0,andone_in_puj,20,340,300.0,0.4132,0.55
 2026-12-05,157591,198521308,CBB $750 And-One,main,815,1.0,entered,20,24.5,20.0,0.3623,0.2
 2026-12-05,157591,198521308,CBB $750 And-One,main,815,1.0,fill_prev_off,20,23.5,20.0,0.3943,0.1
 2026-12-05,157591,198521308,CBB $750 And-One,main,815,1.0,fill_shadow_bf,20,24.5,20.0,0.3623,0.2
@@ -367,6 +379,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-07,157595,198521342,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,fill_shadow_flagrand,9,25,135.0,0.5858,0.1111
 2026-12-07,157595,198521342,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,fill_shadow_zs,9,25,135.0,0.5545,0.2222
 2026-12-07,157595,198521342,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,fill_shadow_nozs,9,0,135.0,0.5965,0.2222
+2026-12-07,157595,198521342,CBB $4K Pull Up Jumper [$1K to 1st],flagship,313,15.0,andone_in_puj,20,50,300.0,0.5064,0.25
 2026-12-07,157595,198521345,CBB $1K And-One,main,1189,1.0,entered,20,8.0,20.0,0.4825,0.0
 2026-12-07,157595,198521345,CBB $1K And-One,main,1189,1.0,fill_prev_off,20,13.0,20.0,0.4471,0.05
 2026-12-07,157595,198521345,CBB $1K And-One,main,1189,1.0,fill_shadow_bf,20,8.0,20.0,0.4825,0.0
@@ -416,6 +429,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-08,157597,198621860,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_flagrand,10,50,150.0,0.5855,0.1
 2026-12-08,157597,198621860,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_zs,10,105,150.0,0.3757,0.3
 2026-12-08,157597,198621860,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_nozs,10,100,150.0,0.4188,0.3
+2026-12-08,157597,198621860,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,andone_in_puj,20,200,300.0,0.358,0.35
 2026-12-08,157597,198621861,CBB $500 Big Five,other,118,5.0,entered,1,0,5.0,0.4615,1.0
 2026-12-08,157597,198621861,CBB $500 Big Five,other,118,5.0,fill_prev_off,1,0,5.0,0.7863,1.0
 2026-12-08,157597,198621861,CBB $500 Big Five,other,118,5.0,fill_shadow_bf,1,0,5.0,0.7863,1.0
@@ -444,6 +458,7 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-08,157597,198621864,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_flagrand,1,0,33.0,0.3269,1.0
 2026-12-08,157597,198621864,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_zs,1,0,33.0,0.3077,1.0
 2026-12-08,157597,198621864,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_nozs,1,0,33.0,0.3077,1.0
+2026-12-08,157597,198621864,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,andone_in_fcp,20,1025,660.0,0.3721,1.0
 2026-12-08,157597,198621866,CBB $1K High Five [Single Entry],other,237,5.0,entered,1,0,5.0,0.7331,0.0
 2026-12-08,157597,198621866,CBB $1K High Five [Single Entry],other,237,5.0,fill_prev_off,1,10,5.0,0.1144,1.0
 2026-12-08,157597,198621866,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_bf,1,0,5.0,0.7331,0.0
@@ -477,3 +492,78 @@ date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,fi
 2026-12-08,157597,198650459,CBB $20 Quarter Jukebox [Just $0.25!],other,95,0.25,fill_shadow_bf,1,0.4,0.25,0.1915,1.0
 2026-12-08,157597,198650459,CBB $20 Quarter Jukebox [Just $0.25!],other,95,0.25,fill_shadow_flagrand,2,0.4,0.5,0.2766,1.0
 2026-12-08,157597,198650459,CBB $20 Quarter Jukebox [Just $0.25!],other,95,0.25,fill_shadow_nozs,1,0,0.25,0.3404,1.0
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,entered,10,585,150.0,0.308,0.4
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_prev_off,10,30,150.0,0.3968,0.1
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_bf,8,585,120.0,0.2748,0.5
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_rand,10,640,150.0,0.2442,0.5
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_flagrand,10,525,150.0,0.3958,0.2
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_zs,10,85,150.0,0.3008,0.2
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,fill_shadow_nozs,8,60,120.0,0.2901,0.25
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,andone_in_puj,20,795,300.0,0.2314,0.55
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,entered_andone,4,55,60.0,0.3175,0.5
+2026-12-09,157973,198651970,CBB $8K Pull Up Jumper [$2K to 1st],flagship,627,15.0,entered_flagship,4,530,60.0,0.232,0.5
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,entered,1,15,5.0,0.096,1.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_prev_off,1,0,5.0,0.8418,0.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_shadow_bf,1,0,5.0,0.2429,1.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_shadow_rand,1,15,5.0,0.096,1.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_shadow_flagrand,1,0,5.0,0.8362,0.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_shadow_zs,1,10,5.0,0.113,1.0
+2026-12-09,157973,198651971,CBB $750 Big Five,other,178,5.0,fill_shadow_nozs,1,10,5.0,0.113,1.0
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,entered,20,55.0,20.0,0.2188,0.25
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_prev_off,20,41.0,20.0,0.2521,0.15
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_shadow_bf,20,55.0,20.0,0.2188,0.25
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_shadow_capsoff,20,31.5,20.0,0.2604,0.2
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_shadow_rand,20,32.0,20.0,0.2714,0.2
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_shadow_zs,20,32.5,20.0,0.3366,0.1
+2026-12-09,157973,198651972,CBB $1.5K And-One,main,1783,1.0,fill_shadow_nozs,20,43.5,20.0,0.2476,0.15
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,entered,20,19.5,5.0,0.2554,0.25
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_prev_off,20,24.5,5.0,0.329,0.15
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_shadow_bf,20,19.5,5.0,0.2554,0.25
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_shadow_capsoff,20,12.5,5.0,0.3818,0.15
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_shadow_rand,20,13.25,5.0,0.3991,0.2
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_shadow_zs,20,13.0,5.0,0.3736,0.15
+2026-12-09,157973,198651973,CBB $200 Quarter Jukebox,main,951,0.25,fill_shadow_nozs,20,14.75,5.0,0.2863,0.15
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,entered,1,50,33.0,0.1923,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_prev_off,1,50,33.0,0.1538,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_bf,1,500,33.0,0.0,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_rand,1,100,33.0,0.0577,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_flagrand,1,0,33.0,0.25,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_zs,1,50,33.0,0.1923,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,fill_shadow_nozs,1,0,33.0,0.5,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,andone_in_fcp,20,3100,660.0,0.1942,1.0
+2026-12-09,157973,198651974,CBB $1.5K Full Court Press [3 Entry Max],other,53,33.0,entered_andone,1,50,33.0,0.1923,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,entered,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_prev_off,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_bf,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_capsoff,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_rand,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_zs,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198651976,CBB $1K High Five [Single Entry],other,237,5.0,fill_shadow_nozs,1,10,5.0,0.1864,1.0
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,entered,20,9.65,2.0,0.2155,0.25
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_prev_off,20,9.5,2.0,0.2723,0.3
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_shadow_bf,20,9.65,2.0,0.2155,0.25
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_shadow_capsoff,20,8.1,2.0,0.3267,0.2
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_shadow_rand,20,8.2,2.0,0.333,0.25
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_shadow_zs,20,7.5,2.0,0.3314,0.15
+2026-12-09,157973,198652038,CBB $100 Dime Time [Just $0.10!],main,1189,0.1,fill_shadow_nozs,20,8.7,2.0,0.2404,0.15
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,entered,1,0,20.0,0.25,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_prev_off,1,0,20.0,0.4167,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_shadow_bf,1,0,20.0,0.1667,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_shadow_rand,1,0,20.0,0.25,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_shadow_flagrand,1,0,20.0,0.5,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_shadow_zs,1,222,20.0,0.0,1.0
+2026-12-09,157973,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,other,13,20.0,fill_shadow_nozs,1,222,20.0,0.0,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,entered,3,10.5,3.0,0.2803,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_prev_off,3,10.0,3.0,0.197,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_shadow_bf,3,6,3.0,0.2614,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_shadow_rand,2,7.5,2.0,0.3807,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_shadow_flagrand,3,2.5,3.0,0.4394,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_shadow_zs,2,0,2.0,0.4034,1.0
+2026-12-09,157973,198677310,CBB $75 And-One,other,89,1.0,fill_shadow_nozs,1,0,1.0,0.5227,1.0
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,entered,7,6.75,1.75,0.1877,0.8571
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_prev_off,6,2.0,1.5,0.3199,0.8333
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_shadow_bf,7,5.75,1.75,0.3069,0.7143
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_shadow_capsoff,7,10.0,1.75,0.1483,1.0
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_shadow_rand,7,5.5,1.75,0.2306,0.8571
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_shadow_zs,6,2.0,1.5,0.2684,0.8333
+2026-12-09,157973,198677602,CBB $50 Quarter Jukebox [Just $0.25!],main,237,0.25,fill_shadow_nozs,6,4.75,1.5,0.2182,1.0

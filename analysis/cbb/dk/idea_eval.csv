@@ -9539,3 +9539,233 @@ date,draft_group,idea,kind,contest_id,contest,banked,shared,kept,entered,kept_sh
 2026-12-08,157597,variant of #71,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],20,0,20,0,1.0,0.0,0.0,0.35,,,,,fix-2026-12-08-small-payouts-regrade
 2026-12-08,157597,variant of #87,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],28,0,28,0,1.0,0.0,0.03571428571428571,0.03571428571428571,,,,,fix-2026-12-08-small-payouts-regrade
 2026-12-08,157597,variant of #91,no rules,198650459,CBB $20 Quarter Jukebox [Just $0.25!],29,0,29,0,1.0,0.0,0.034482758620689655,0.13793103448275862,,,,,fix-2026-12-08-small-payouts-regrade
+2026-12-09,157973,AP2 base,excludes,198651970,CBB $8K Pull Up Jumper [$2K to 1st],8500,8,1720,7,0.2024,0.7,0.16058823529411764,0.31941176470588234,0.2857142857142857,0.42857142857142855,79.1,73.3,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651970,CBB $8K Pull Up Jumper [$2K to 1st],1000,5,204,0,0.204,0.0,0.172,0.323,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651970,CBB $8K Pull Up Jumper [$2K to 1st],500,3,81,0,0.162,0.0,0.132,0.288,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],23,0,23,1,1.0,0.1,0.043478260869565216,0.08695652173913043,0.0,0.0,48.8,46.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],16,0,16,0,1.0,0.0,0.125,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],15,0,15,0,1.0,0.0,0.0,0.13333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],16,0,16,0,1.0,0.0,0.0625,0.3125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],12,0,12,0,1.0,0.0,0.08333333333333333,0.16666666666666666,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],9,0,9,0,1.0,0.0,0.0,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],19,0,19,0,1.0,0.0,0.2631578947368421,0.8421052631578947,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],10,0,10,0,1.0,0.0,0.1,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],17,0,17,0,1.0,0.0,0.35294117647058826,0.5882352941176471,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],13,0,13,0,1.0,0.0,0.0,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],17,0,17,1,1.0,0.1,0.11764705882352941,0.35294117647058826,1.0,1.0,93.8,80.7,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],23,0,23,0,1.0,0.0,0.08695652173913043,0.30434782608695654,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],11,0,11,0,1.0,0.0,0.09090909090909091,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],22,0,22,0,1.0,0.0,0.3181818181818182,0.6363636363636364,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],10,0,10,0,1.0,0.0,0.1,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],20,0,20,1,1.0,0.1,0.15,0.65,0.0,0.0,43.2,18.1,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651970,CBB $8K Pull Up Jumper [$2K to 1st],10,0,10,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198651971,CBB $750 Big Five,8500,8,1720,1,0.2024,1.0,0.21894117647058822,0.3423529411764706,1.0,1.0,89.0,81.5,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651971,CBB $750 Big Five,1000,5,204,0,0.204,0.0,0.229,0.337,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651971,CBB $750 Big Five,500,3,81,0,0.162,0.0,0.19,0.308,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651971,CBB $750 Big Five,23,0,23,0,1.0,0.0,0.043478260869565216,0.08695652173913043,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651971,CBB $750 Big Five,16,0,16,0,1.0,0.0,0.1875,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651971,CBB $750 Big Five,8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651971,CBB $750 Big Five,15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651971,CBB $750 Big Five,16,0,16,0,1.0,0.0,0.0625,0.375,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651971,CBB $750 Big Five,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651971,CBB $750 Big Five,12,0,12,0,1.0,0.0,0.16666666666666666,0.25,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651971,CBB $750 Big Five,9,0,9,0,1.0,0.0,0.2222222222222222,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651971,CBB $750 Big Five,16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651971,CBB $750 Big Five,19,0,19,0,1.0,0.0,0.5263157894736842,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651971,CBB $750 Big Five,10,0,10,0,1.0,0.0,0.1,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651971,CBB $750 Big Five,17,0,17,0,1.0,0.0,0.4117647058823529,0.6470588235294118,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651971,CBB $750 Big Five,13,0,13,0,1.0,0.0,0.15384615384615385,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651971,CBB $750 Big Five,17,0,17,0,1.0,0.0,0.17647058823529413,0.35294117647058826,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651971,CBB $750 Big Five,23,0,23,0,1.0,0.0,0.17391304347826086,0.30434782608695654,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651971,CBB $750 Big Five,11,0,11,0,1.0,0.0,0.36363636363636365,0.8181818181818182,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651971,CBB $750 Big Five,22,0,22,0,1.0,0.0,0.36363636363636365,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651971,CBB $750 Big Five,10,0,10,0,1.0,0.0,0.2,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651971,CBB $750 Big Five,20,0,20,0,1.0,0.0,0.4,0.65,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651971,CBB $750 Big Five,10,0,10,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198651972,CBB $1.5K And-One,8500,8,1720,13,0.2024,0.65,0.17847058823529413,0.37776470588235295,0.46153846153846156,0.6923076923076923,99.4,98.7,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651972,CBB $1.5K And-One,1000,5,204,0,0.204,0.0,0.183,0.388,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651972,CBB $1.5K And-One,500,3,81,1,0.162,0.05,0.152,0.336,0.0,0.0,41.6,32.1,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651972,CBB $1.5K And-One,23,0,23,1,1.0,0.05,0.043478260869565216,0.13043478260869565,0.0,0.0,47.4,44.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651972,CBB $1.5K And-One,16,0,16,1,1.0,0.05,0.125,0.1875,0.0,1.0,44.1,90.8,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651972,CBB $1.5K And-One,8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651972,CBB $1.5K And-One,15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651972,CBB $1.5K And-One,16,0,16,0,1.0,0.0,0.0625,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651972,CBB $1.5K And-One,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651972,CBB $1.5K And-One,12,0,12,0,1.0,0.0,0.16666666666666666,0.4166666666666667,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651972,CBB $1.5K And-One,9,0,9,0,1.0,0.0,0.1111111111111111,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651972,CBB $1.5K And-One,16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651972,CBB $1.5K And-One,19,0,19,0,1.0,0.0,0.3684210526315789,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651972,CBB $1.5K And-One,10,0,10,0,1.0,0.0,0.1,0.6,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651972,CBB $1.5K And-One,17,0,17,1,1.0,0.05,0.35294117647058826,0.6470588235294118,0.0,1.0,32.3,66.8,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651972,CBB $1.5K And-One,13,0,13,0,1.0,0.0,0.07692307692307693,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651972,CBB $1.5K And-One,17,0,17,1,1.0,0.05,0.11764705882352941,0.35294117647058826,1.0,1.0,93.5,81.7,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651972,CBB $1.5K And-One,23,0,23,0,1.0,0.0,0.13043478260869565,0.34782608695652173,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651972,CBB $1.5K And-One,11,0,11,0,1.0,0.0,0.18181818181818182,1.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651972,CBB $1.5K And-One,22,0,22,0,1.0,0.0,0.3181818181818182,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651972,CBB $1.5K And-One,10,0,10,1,1.0,0.05,0.1,0.5,0.0,0.0,45.2,25.3,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651972,CBB $1.5K And-One,20,0,20,1,1.0,0.05,0.15,0.75,0.0,1.0,43.9,62.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651972,CBB $1.5K And-One,10,0,10,0,1.0,0.0,0.0,0.1,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198651973,CBB $200 Quarter Jukebox,8500,8,1720,13,0.2024,0.65,0.11552941176470588,0.29305882352941176,0.38461538461538464,0.6153846153846154,99.4,98.8,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651973,CBB $200 Quarter Jukebox,1000,5,204,0,0.204,0.0,0.116,0.305,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651973,CBB $200 Quarter Jukebox,500,3,81,1,0.162,0.05,0.088,0.264,0.0,0.0,45.7,36.5,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651973,CBB $200 Quarter Jukebox,23,0,23,1,1.0,0.05,0.043478260869565216,0.08695652173913043,0.0,0.0,47.8,45.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651973,CBB $200 Quarter Jukebox,16,0,16,1,1.0,0.05,0.125,0.1875,0.0,1.0,44.5,90.3,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651973,CBB $200 Quarter Jukebox,8,0,8,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651973,CBB $200 Quarter Jukebox,15,0,15,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651973,CBB $200 Quarter Jukebox,16,0,16,0,1.0,0.0,0.0625,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651973,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651973,CBB $200 Quarter Jukebox,12,0,12,0,1.0,0.0,0.08333333333333333,0.16666666666666666,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651973,CBB $200 Quarter Jukebox,9,0,9,0,1.0,0.0,0.0,0.2222222222222222,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651973,CBB $200 Quarter Jukebox,16,0,16,0,1.0,0.0,0.0,0.0625,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651973,CBB $200 Quarter Jukebox,19,0,19,0,1.0,0.0,0.2631578947368421,0.7368421052631579,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651973,CBB $200 Quarter Jukebox,10,0,10,0,1.0,0.0,0.0,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651973,CBB $200 Quarter Jukebox,17,0,17,1,1.0,0.05,0.058823529411764705,0.5882352941176471,0.0,0.0,47.5,21.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651973,CBB $200 Quarter Jukebox,13,0,13,0,1.0,0.0,0.0,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651973,CBB $200 Quarter Jukebox,17,0,17,1,1.0,0.05,0.0,0.29411764705882354,0.0,1.0,50.0,84.2,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651973,CBB $200 Quarter Jukebox,23,0,23,0,1.0,0.0,0.043478260869565216,0.2608695652173913,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651973,CBB $200 Quarter Jukebox,11,0,11,0,1.0,0.0,0.09090909090909091,0.6363636363636364,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651973,CBB $200 Quarter Jukebox,22,0,22,0,1.0,0.0,0.18181818181818182,0.6363636363636364,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651973,CBB $200 Quarter Jukebox,10,0,10,1,1.0,0.05,0.1,0.4,0.0,0.0,45.0,30.5,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651973,CBB $200 Quarter Jukebox,20,0,20,1,1.0,0.05,0.15,0.55,0.0,1.0,41.8,72.5,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651973,CBB $200 Quarter Jukebox,10,0,10,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198651974,CBB $1.5K Full Court Press [3 Entry Max],8500,8,1720,0,0.2024,0.0,0.25188235294117645,0.37776470588235295,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651974,CBB $1.5K Full Court Press [3 Entry Max],1000,5,204,0,0.204,0.0,0.269,0.388,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651974,CBB $1.5K Full Court Press [3 Entry Max],500,3,81,0,0.162,0.0,0.218,0.336,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],16,0,16,0,1.0,0.0,0.1875,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],16,0,16,0,1.0,0.0,0.1875,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],12,0,12,0,1.0,0.0,0.16666666666666666,0.4166666666666667,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],9,0,9,0,1.0,0.0,0.2222222222222222,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],19,0,19,0,1.0,0.0,0.631578947368421,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],10,0,10,0,1.0,0.0,0.2,0.6,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],17,0,17,1,1.0,1.0,0.4117647058823529,0.6470588235294118,0.0,1.0,29.6,68.3,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],13,0,13,0,1.0,0.0,0.23076923076923078,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],17,0,17,0,1.0,0.0,0.29411764705882354,0.35294117647058826,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],23,0,23,0,1.0,0.0,0.21739130434782608,0.34782608695652173,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],11,0,11,0,1.0,0.0,0.45454545454545453,1.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],22,0,22,0,1.0,0.0,0.5909090909090909,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],10,0,10,0,1.0,0.0,0.4,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],20,0,20,0,1.0,0.0,0.5,0.75,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651974,CBB $1.5K Full Court Press [3 Entry Max],10,0,10,0,1.0,0.0,0.0,0.1,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198651976,CBB $1K High Five [Single Entry],8500,8,1720,1,0.2024,1.0,0.22470588235294117,0.3815294117647059,0.0,1.0,38.5,81.0,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198651976,CBB $1K High Five [Single Entry],1000,5,204,0,0.204,0.0,0.234,0.391,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198651976,CBB $1K High Five [Single Entry],500,3,81,0,0.162,0.0,0.198,0.342,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198651976,CBB $1K High Five [Single Entry],23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198651976,CBB $1K High Five [Single Entry],16,0,16,0,1.0,0.0,0.1875,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198651976,CBB $1K High Five [Single Entry],8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198651976,CBB $1K High Five [Single Entry],15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198651976,CBB $1K High Five [Single Entry],16,0,16,0,1.0,0.0,0.125,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198651976,CBB $1K High Five [Single Entry],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198651976,CBB $1K High Five [Single Entry],12,0,12,0,1.0,0.0,0.16666666666666666,0.4166666666666667,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198651976,CBB $1K High Five [Single Entry],9,0,9,0,1.0,0.0,0.2222222222222222,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198651976,CBB $1K High Five [Single Entry],16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198651976,CBB $1K High Five [Single Entry],19,0,19,0,1.0,0.0,0.5263157894736842,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198651976,CBB $1K High Five [Single Entry],10,0,10,0,1.0,0.0,0.1,0.6,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198651976,CBB $1K High Five [Single Entry],17,0,17,0,1.0,0.0,0.4117647058823529,0.6470588235294118,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198651976,CBB $1K High Five [Single Entry],13,0,13,0,1.0,0.0,0.23076923076923078,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198651976,CBB $1K High Five [Single Entry],17,0,17,0,1.0,0.0,0.17647058823529413,0.4117647058823529,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198651976,CBB $1K High Five [Single Entry],23,0,23,0,1.0,0.0,0.17391304347826086,0.34782608695652173,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198651976,CBB $1K High Five [Single Entry],11,0,11,0,1.0,0.0,0.45454545454545453,1.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198651976,CBB $1K High Five [Single Entry],22,0,22,0,1.0,0.0,0.4090909090909091,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198651976,CBB $1K High Five [Single Entry],10,0,10,0,1.0,0.0,0.2,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198651976,CBB $1K High Five [Single Entry],20,0,20,0,1.0,0.0,0.45,0.75,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198651976,CBB $1K High Five [Single Entry],10,0,10,0,1.0,0.0,0.0,0.1,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198652038,CBB $100 Dime Time [Just $0.10!],8500,8,1720,13,0.2024,0.65,0.15364705882352941,0.37470588235294117,0.38461538461538464,0.6923076923076923,97.5,98.9,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198652038,CBB $100 Dime Time [Just $0.10!],1000,5,204,0,0.204,0.0,0.159,0.381,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198652038,CBB $100 Dime Time [Just $0.10!],500,3,81,1,0.162,0.05,0.128,0.332,0.0,0.0,42.8,34.6,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198652038,CBB $100 Dime Time [Just $0.10!],23,0,23,1,1.0,0.05,0.043478260869565216,0.13043478260869565,0.0,0.0,47.5,44.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198652038,CBB $100 Dime Time [Just $0.10!],16,0,16,1,1.0,0.05,0.125,0.1875,0.0,1.0,43.9,90.3,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198652038,CBB $100 Dime Time [Just $0.10!],8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198652038,CBB $100 Dime Time [Just $0.10!],15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198652038,CBB $100 Dime Time [Just $0.10!],16,0,16,0,1.0,0.0,0.0625,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198652038,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198652038,CBB $100 Dime Time [Just $0.10!],12,0,12,0,1.0,0.0,0.08333333333333333,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198652038,CBB $100 Dime Time [Just $0.10!],9,0,9,0,1.0,0.0,0.0,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198652038,CBB $100 Dime Time [Just $0.10!],16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198652038,CBB $100 Dime Time [Just $0.10!],19,0,19,0,1.0,0.0,0.2631578947368421,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198652038,CBB $100 Dime Time [Just $0.10!],10,0,10,0,1.0,0.0,0.1,0.6,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198652038,CBB $100 Dime Time [Just $0.10!],17,0,17,1,1.0,0.05,0.35294117647058826,0.6470588235294118,0.0,1.0,32.9,67.3,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198652038,CBB $100 Dime Time [Just $0.10!],13,0,13,0,1.0,0.0,0.0,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198652038,CBB $100 Dime Time [Just $0.10!],17,0,17,1,1.0,0.05,0.11764705882352941,0.35294117647058826,1.0,1.0,93.8,83.0,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198652038,CBB $100 Dime Time [Just $0.10!],23,0,23,0,1.0,0.0,0.08695652173913043,0.34782608695652173,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198652038,CBB $100 Dime Time [Just $0.10!],11,0,11,0,1.0,0.0,0.09090909090909091,1.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198652038,CBB $100 Dime Time [Just $0.10!],22,0,22,0,1.0,0.0,0.3181818181818182,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198652038,CBB $100 Dime Time [Just $0.10!],10,0,10,1,1.0,0.05,0.1,0.5,0.0,0.0,45.0,25.9,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198652038,CBB $100 Dime Time [Just $0.10!],20,0,20,1,1.0,0.05,0.15,0.75,0.0,1.0,42.7,62.2,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198652038,CBB $100 Dime Time [Just $0.10!],10,0,10,0,1.0,0.0,0.0,0.1,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,8500,8,1720,0,0.2024,0.0,0.2691764705882353,0.26635294117647057,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,1000,5,204,0,0.204,0.0,0.284,0.281,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,500,3,81,0,0.162,0.0,0.246,0.24,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,23,0,23,0,1.0,0.0,0.043478260869565216,0.043478260869565216,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,16,0,16,0,1.0,0.0,0.1875,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,15,0,15,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,16,0,16,0,1.0,0.0,0.1875,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,9,0,9,0,1.0,0.0,0.1111111111111111,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,12,0,12,0,1.0,0.0,0.16666666666666666,0.16666666666666666,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,9,0,9,0,1.0,0.0,0.2222222222222222,0.2222222222222222,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,16,0,16,0,1.0,0.0,0.0625,0.0625,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,19,0,19,0,1.0,0.0,0.7368421052631579,0.7368421052631579,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,10,0,10,0,1.0,0.0,0.2,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,17,0,17,0,1.0,0.0,0.5294117647058824,0.47058823529411764,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,13,0,13,1,1.0,1.0,0.23076923076923078,0.23076923076923078,0.0,0.0,37.8,38.4,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,17,0,17,0,1.0,0.0,0.29411764705882354,0.29411764705882354,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,23,0,23,0,1.0,0.0,0.21739130434782608,0.21739130434782608,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,11,0,11,0,1.0,0.0,0.45454545454545453,0.45454545454545453,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,22,0,22,0,1.0,0.0,0.5909090909090909,0.5909090909090909,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,10,0,10,0,1.0,0.0,0.4,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,20,0,20,0,1.0,0.0,0.5,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198652049,CBB Satellite to CBB 12-12 $222 Slam Jam Special,10,0,10,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198677310,CBB $75 And-One,8500,8,1720,2,0.2024,0.6667,0.16729411764705882,0.3815294117647059,0.5,0.5,82.2,60.1,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198677310,CBB $75 And-One,1000,5,204,0,0.204,0.0,0.175,0.391,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198677310,CBB $75 And-One,500,3,81,0,0.162,0.0,0.138,0.342,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198677310,CBB $75 And-One,23,0,23,0,1.0,0.0,0.043478260869565216,0.13043478260869565,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198677310,CBB $75 And-One,16,0,16,0,1.0,0.0,0.125,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198677310,CBB $75 And-One,8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198677310,CBB $75 And-One,15,0,15,0,1.0,0.0,0.0,0.2,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198677310,CBB $75 And-One,16,0,16,0,1.0,0.0,0.0625,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198677310,CBB $75 And-One,9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198677310,CBB $75 And-One,12,0,12,0,1.0,0.0,0.16666666666666666,0.4166666666666667,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198677310,CBB $75 And-One,9,0,9,0,1.0,0.0,0.0,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198677310,CBB $75 And-One,16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198677310,CBB $75 And-One,19,0,19,0,1.0,0.0,0.3157894736842105,0.8947368421052632,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198677310,CBB $75 And-One,10,0,10,0,1.0,0.0,0.1,0.6,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198677310,CBB $75 And-One,17,0,17,0,1.0,0.0,0.35294117647058826,0.6470588235294118,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198677310,CBB $75 And-One,13,0,13,0,1.0,0.0,0.0,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198677310,CBB $75 And-One,17,0,17,1,1.0,0.3333,0.11764705882352941,0.4117647058823529,1.0,1.0,94.0,78.6,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198677310,CBB $75 And-One,23,0,23,0,1.0,0.0,0.13043478260869565,0.34782608695652173,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198677310,CBB $75 And-One,11,0,11,0,1.0,0.0,0.18181818181818182,1.0,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198677310,CBB $75 And-One,22,0,22,0,1.0,0.0,0.3181818181818182,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198677310,CBB $75 And-One,10,0,10,0,1.0,0.0,0.1,0.5,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198677310,CBB $75 And-One,20,0,20,0,1.0,0.0,0.15,0.75,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198677310,CBB $75 And-One,10,0,10,0,1.0,0.0,0.0,0.1,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 base,excludes,198677602,CBB $50 Quarter Jukebox [Just $0.25!],8500,8,1720,4,0.2024,0.5714,0.16388235294117648,0.31941176470588234,0.5,0.75,93.0,94.5,display-2026-12-09-own-review
+2026-12-09,157973,AP2 bust,excludes,198677602,CBB $50 Quarter Jukebox [Just $0.25!],1000,5,204,0,0.204,0.0,0.175,0.323,,,,,display-2026-12-09-own-review
+2026-12-09,157973,AP2 shock,excludes,198677602,CBB $50 Quarter Jukebox [Just $0.25!],500,3,81,0,0.162,0.0,0.138,0.288,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1021,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],23,0,23,1,1.0,0.1429,0.043478260869565216,0.08695652173913043,0.0,0.0,48.0,45.8,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1053,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],16,0,16,0,1.0,0.0,0.125,0.1875,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1116,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],8,0,8,0,1.0,0.0,0.125,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #129,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],15,0,15,0,1.0,0.0,0.0,0.13333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1489,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],16,0,16,0,1.0,0.0,0.0625,0.3125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #15,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],9,0,9,0,1.0,0.0,0.0,0.1111111111111111,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1739,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],12,0,12,0,1.0,0.0,0.08333333333333333,0.16666666666666666,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #19,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],9,0,9,0,1.0,0.0,0.0,0.3333333333333333,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #1931,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],16,0,16,0,1.0,0.0,0.0,0.125,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #2,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],19,0,19,0,1.0,0.0,0.2631578947368421,0.8421052631578947,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #225,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],10,0,10,0,1.0,0.0,0.1,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #258,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],17,0,17,0,1.0,0.0,0.35294117647058826,0.5882352941176471,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #270,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],13,0,13,0,1.0,0.0,0.0,0.23076923076923078,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #297,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],17,0,17,1,1.0,0.1429,0.11764705882352941,0.35294117647058826,1.0,1.0,94.3,81.8,display-2026-12-09-own-review
+2026-12-09,157973,variant of #301,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],23,0,23,0,1.0,0.0,0.08695652173913043,0.30434782608695654,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #326,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],11,0,11,0,1.0,0.0,0.09090909090909091,0.7272727272727273,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #381,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],22,0,22,0,1.0,0.0,0.3181818181818182,0.6363636363636364,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #396,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],10,0,10,0,1.0,0.0,0.1,0.4,,,,,display-2026-12-09-own-review
+2026-12-09,157973,variant of #666,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],20,0,20,1,1.0,0.1429,0.15,0.65,0.0,1.0,42.2,67.8,display-2026-12-09-own-review
+2026-12-09,157973,variant of #862,no rules,198677602,CBB $50 Quarter Jukebox [Just $0.25!],10,0,10,0,1.0,0.0,0.0,0.0,,,,,display-2026-12-09-own-review

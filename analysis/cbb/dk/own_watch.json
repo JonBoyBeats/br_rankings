@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-10T01:48Z",
+ "updated": "2026-12-10T12:39Z",
  "rule": "confirmed: 30+ player-nights on 5+ nights, the same direction on 75%+ of nights, real/projected 25%+ off 1; dead: 5+ nights and the direction under 60% or within 10%",
  "patterns": [
   {
    "pattern": "top-2 projected in the highest-total game",
    "status": "dead",
-   "player_nights": 60,
-   "nights": 30,
-   "ratio": 1.07,
-   "same_direction": "19 of 30",
+   "player_nights": 62,
+   "nights": 31,
+   "ratio": 1.08,
+   "same_direction": "20 of 31",
    "examples": [
-    "11-16 Anthony Felesi 2/3%",
     "11-16 Kashie Natt 5/2%",
-    "11-17 Andrej Stojakovic 4/9%",
+    "11-16 Anthony Felesi 2/3%",
     "11-17 Patrick Ngongba II 42/22%",
+    "11-17 Andrej Stojakovic 4/9%",
     "11-18 Tahaad Pettiford 24/9%",
     "11-18 Tyrin Jones 28/29%"
    ]
@@ -21,129 +21,129 @@
   {
    "pattern": "blue bloods",
    "status": "dead",
-   "player_nights": 552,
-   "nights": 23,
-   "ratio": 1.08,
-   "same_direction": "15 of 23",
+   "player_nights": 566,
+   "nights": 24,
+   "ratio": 1.07,
+   "same_direction": "15 of 24",
    "examples": [
-    "11-16 Nikola Kusturica 43/45%",
-    "11-16 Mason Williams 2/0%",
-    "11-17 Joaquim Boumtje Boumtje 8/2%",
-    "11-17 Carlos Medlock Jr. 1/0%",
-    "11-18 Christian Reeves 2/3%",
-    "11-18 Egor Amosov 0/0%"
+    "11-16 Alex Wilkins 1/0%",
+    "11-16 Eric Dailey Jr. 9/22%",
+    "11-17 Jacob Theodosiou 0/0%",
+    "11-17 Kur Teng 0/0%",
+    "11-18 Maksim Brnovic 0/0%",
+    "11-18 Jaye Nash 0/0%"
    ]
   },
   {
    "pattern": "coming off a big game",
    "status": "emerging",
-   "player_nights": 249,
-   "nights": 28,
-   "ratio": 1.22,
-   "same_direction": "22 of 28",
+   "player_nights": 257,
+   "nights": 29,
+   "ratio": 1.21,
+   "same_direction": "22 of 29",
    "examples": [
     "11-18 Dillon Battie 50/40%",
-    "11-18 Caleb Holt 14/20%",
-    "11-19 Roman Domon 65/52%",
-    "11-19 Denzel Aberdeen 32/4%",
+    "11-18 Leroy Blyden Jr. 46/24%",
+    "11-19 George Kimble III 44/13%",
+    "11-19 Braeden Smith 16/37%",
     "11-19 Ilay Dolinski 0/0%",
-    "11-19 Jasper Johnson 15/1%"
+    "11-19 Tariq Francis 32/12%"
    ]
   },
   {
    "pattern": "top-2 projected on the biggest favourite",
    "status": "dead",
-   "player_nights": 60,
-   "nights": 30,
-   "ratio": 1.04,
-   "same_direction": "15 of 30",
+   "player_nights": 62,
+   "nights": 31,
+   "ratio": 1.05,
+   "same_direction": "16 of 31",
    "examples": [
     "11-16 Nikola Kusturica 43/45%",
     "11-16 Eric Dailey Jr. 9/22%",
-    "11-17 Tyran Stokes 20/8%",
     "11-17 Tre White 15/13%",
-    "11-18 Tahaad Pettiford 24/9%",
-    "11-18 Thomas Dowd 5/7%"
+    "11-17 Tyran Stokes 20/8%",
+    "11-18 Thomas Dowd 5/7%",
+    "11-18 Tahaad Pettiford 24/9%"
    ]
   },
   {
    "pattern": "the 5 highest salaries",
    "status": "watching",
-   "player_nights": 150,
-   "nights": 30,
-   "ratio": 0.87,
-   "same_direction": "20 of 30",
+   "player_nights": 155,
+   "nights": 31,
+   "ratio": 0.88,
+   "same_direction": "20 of 31",
    "examples": [
-    "11-16 Amani Hansberry 31/29%",
+    "11-16 Ben Hammond 52/42%",
     "11-16 Milan Momcilovic 1/0%",
-    "11-17 Andrej Stojakovic 4/9%",
-    "11-17 Baye Ndongo 9/12%",
-    "11-18 Motiejus Krivas 5/15%",
-    "11-18 Ivan Kharchenkov 24/49%"
+    "11-17 Luigi Suigo 4/20%",
+    "11-17 Billy Richmond III 2/1%",
+    "11-18 Tahaad Pettiford 24/9%",
+    "11-18 Caleb Holt 14/20%"
    ]
   },
   {
    "pattern": "round-number salaries",
    "status": "dead",
-   "player_nights": 1552,
-   "nights": 30,
+   "player_nights": 1610,
+   "nights": 31,
    "ratio": 0.98,
-   "same_direction": "17 of 30",
+   "same_direction": "18 of 31",
    "examples": [
-    "11-16 Kaleb Smith 0/0%",
-    "11-16 Jordan Houegban 0/0%",
-    "11-17 Ilia Frolov 0/0%",
-    "11-17 Timofei Rudovskii 0/1%",
-    "11-18 Christian Reeves 2/3%",
-    "11-18 Jelani McKoy 0/0%"
+    "11-16 Koren Johnson 0/0%",
+    "11-16 Trent MacLean 0/0%",
+    "11-17 Thomas Dowd 1/2%",
+    "11-17 Tajuan Simpkins 1/2%",
+    "11-18 Jaye Nash 0/0%",
+    "11-18 Luke Barnett 0/0%"
    ]
   },
   {
    "pattern": "ranked teams (AP, else coaches)",
    "status": "dead",
-   "player_nights": 1425,
-   "nights": 29,
+   "player_nights": 1481,
+   "nights": 30,
    "ratio": 1.08,
-   "same_direction": "23 of 29",
+   "same_direction": "23 of 30",
    "examples": [
-    "11-16 Nikola Kusturica 43/45%",
     "11-16 Eric Dailey Jr. 9/22%",
-    "11-17 Ilia Frolov 0/0%",
-    "11-17 Jalen Haralson 4/6%",
-    "11-18 Christian Reeves 2/3%",
-    "11-18 Egor Amosov 0/0%"
+    "11-16 Eric Freeny 0/5%",
+    "11-17 Davion Thompson 46/30%",
+    "11-17 Jordan Smith Jr. 2/1%",
+    "11-18 Maksim Brnovic 0/0%",
+    "11-18 Jaye Nash 0/0%"
    ]
   },
   {
    "pattern": "the national TV games",
    "status": "dead",
-   "player_nights": 2767,
-   "nights": 27,
-   "ratio": 1.03,
-   "same_direction": "17 of 27",
+   "player_nights": 2823,
+   "nights": 28,
+   "ratio": 1.02,
+   "same_direction": "17 of 28",
    "examples": [
-    "11-17 Ilia Frolov 0/0%",
-    "11-17 Jalen Haralson 4/6%",
-    "11-18 Christian Reeves 2/3%",
-    "11-18 Tyran Stokes 0/0%",
-    "11-19 Isaiah Brown 0/0%",
-    "11-19 Martin Somerville 12/34%"
+    "11-17 Davion Thompson 46/30%",
+    "11-17 Cam Miles 6/14%",
+    "11-18 Drake Cardwell 0/0%",
+    "11-18 Jalen Cunningham 0/0%",
+    "11-19 Devin Brown 0/0%",
+    "11-19 Logan Duncomb 12/9%"
    ]
   },
   {
    "pattern": "salary down $300+ from his last slate",
    "status": "dead",
-   "player_nights": 798,
-   "nights": 28,
-   "ratio": 0.93,
-   "same_direction": "19 of 28",
+   "player_nights": 822,
+   "nights": 29,
+   "ratio": 0.92,
+   "same_direction": "20 of 29",
    "examples": [
-    "11-18 Thomas Dowd 5/7%",
+    "11-18 Martin Somerville 0/6%",
     "11-18 Kolby King 5/9%",
-    "11-19 Seydou Traore 4/4%",
-    "11-19 Owen Freeman 21/6%",
-    "11-19 Braden East 0/0%",
-    "11-19 Jackson Kiss 3/4%"
+    "11-19 Javan Buchanan 2/6%",
+    "11-19 Thomas Dowd 5/11%",
+    "11-19 Sebastian Mack 17/12%",
+    "11-19 Corey Hadnot II 0/0%"
    ]
   }
  ]
