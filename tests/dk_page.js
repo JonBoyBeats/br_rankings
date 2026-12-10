@@ -99,6 +99,11 @@ function audit(name, L, o) {
   await pg.route(/dk_cbb_field/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_field.json"), contentType: "application/json" }));
   await pg.route(/cbb_news/, r => r.fulfill({ path: path.join(FIX, "cbb_news.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_teams/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_teams.json"), contentType: "application/json" }));
+  // pinned (2026-12-10): the page fetches these two live (BANK_NOISE_URL from br_rankings main, rewritten by every nightly
+  // grading commit; the mirror's own_va coefficients), so the same DK_PAGE_SEED drew a different bank from day to day and
+  // seed-dependent checks flipped. bank_noise.json is 18e28d7's, dk_cbb_own_va.json the mirror's a513b80.
+  await pg.route(/bank_noise\.json/, r => r.fulfill({ path: path.join(FIX, "bank_noise.json"), contentType: "application/json" }));
+  await pg.route(/dk_cbb_own_va\.json/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_own_va.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_writeups/, r => r.fulfill({ status: 404, body: "" }));      // the write-up test injects its own
   // the lobby run's own file (CBB's contest recheck and Check now read it, 2026-12-08): the fixture's contests; the test sets its time
   let latestDoc = { generated_at: "2026-11-16T21:23:40Z", slates: morning.slates.map(s => ({ draft_group_id: s.draft_group_id, start: s.start, contests: s.contests, contests_at: s.contests_at })) };
@@ -1338,7 +1343,8 @@ function audit(name, L, o) {
              // in board-value order within each pass: the strict pass, then each C4 relax step (dk.html, "a short set completes
              // itself"), which keeps what it had and adds lineups the tighter cap had blocked, so a relaxed slot can carry a higher
              // value than the strict pass's last pick (2026-12-07, pinned: DK_PAGE_SEED=29, And-One 6.93 6.54 5.21 3.88 | 4.32 with
-             // "Max exposure relaxed to 70% to fill 1 slot"); the slot counts come from the contest's own fill message
+             // "Max exposure relaxed to 70% to fill 1 slot"; the pin assumes the fixture's bank_noise.json, tests/dk_fixture, from
+             // 18e28d7: with another bank_noise the seed draws another bank); the slot counts come from the contest's own fill message
              ordered: mains.every(cid => {
                const c = slate.contests.find(x => String(x.id) === cid), at = ma.indexOf(c.name + " [");
                const m = at < 0 ? null : ma.slice(at + c.name.length).match(/^ \[[^\]]*\]: \d+ of \d+(?: \(([^)]*)\))?/);
