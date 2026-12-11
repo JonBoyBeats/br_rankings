@@ -135,9 +135,9 @@ def run_nba(mirror, force=False, only=None, builds=None, brr=None):
             continue
         base = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "date": day, "draft_group": g}
         night, why = nba_night(mirror, B, brr)
-        if not night:
-            log(dict(base, status="failed", why=why))
-            print("  fill shadow %s: %s" % (key, why))
+        if not night:             # an input not here (no --brr, no ETR file, no slate at lock): informational, not a failure;
+            log(dict(base, status="skipped", why=why))      # the scorecard's hand-step RED line names a graded night left without one
+            print("  fill shadow %s: skipped (%s)" % (key, why))
             continue
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as t:
             json.dump(night, t)

@@ -2,21 +2,54 @@
  "meta": {
   "sport": "nba",
   "title": "NBA DraftKings results",
-  "generated": "2026-12-11T17:47:54+00:00",
-  "nights": 1,
-  "first": "2026-12-10_158092",
+  "generated": "2026-12-11T18:11:30+00:00",
+  "nights": 4,
+  "first": "2026-12-04_156304",
   "last": "2026-12-10_158092"
  },
  "money": {
   "totals": {
-   "contests": 7,
-   "entries": 140,
-   "fees": 43.0,
-   "won": 42.13,
-   "net": -0.87,
-   "roi": -0.0202
+   "contests": 23,
+   "entries": 460,
+   "fees": 138.0,
+   "won": 174.8,
+   "net": 36.8,
+   "roi": 0.2667
   },
   "series": [
+   {
+    "contests": 5,
+    "entries": 100,
+    "fees": 31.0,
+    "won": 21.04,
+    "net": -9.96,
+    "roi": -0.3212,
+    "slate": "2026-12-04_156304",
+    "date": "2026-12-04",
+    "cum_net": -9.96
+   },
+   {
+    "contests": 4,
+    "entries": 80,
+    "fees": 29.0,
+    "won": 82.87,
+    "net": 53.87,
+    "roi": 1.8577,
+    "slate": "2026-12-07_157907",
+    "date": "2026-12-07",
+    "cum_net": 43.91
+   },
+   {
+    "contests": 7,
+    "entries": 140,
+    "fees": 35.0,
+    "won": 28.75,
+    "net": -6.25,
+    "roi": -0.1786,
+    "slate": "2026-12-08_157921",
+    "date": "2026-12-08",
+    "cum_net": 37.66
+   },
    {
     "contests": 7,
     "entries": 140,
@@ -26,17 +59,17 @@
     "roi": -0.0202,
     "slate": "2026-12-10_158092",
     "date": "2026-12-10",
-    "cum_net": -0.87
+    "cum_net": 36.79
    }
   ],
   "by_type": [
    {
-    "contests": 7,
-    "entries": 140,
-    "fees": 43.0,
-    "won": 42.13,
-    "net": -0.87,
-    "roi": -0.0202,
+    "contests": 23,
+    "entries": 460,
+    "fees": 138.0,
+    "won": 174.8,
+    "net": 36.8,
+    "roi": 0.2667,
     "key": "main",
     "paused": false,
     "paused_from": null
@@ -44,43 +77,52 @@
   ],
   "by_fee": [
    {
-    "contests": 5,
-    "entries": 100,
-    "fees": 13.0,
-    "won": 15.63,
-    "net": 2.63,
-    "roi": 0.2026,
+    "contests": 18,
+    "entries": 360,
+    "fees": 48.0,
+    "won": 55.3,
+    "net": 7.3,
+    "roi": 0.1521,
     "key": "$0.25 or less"
    },
    {
-    "contests": 2,
-    "entries": 40,
-    "fees": 30.0,
-    "won": 26.5,
-    "net": -3.5,
-    "roi": -0.1167,
+    "contests": 5,
+    "entries": 100,
+    "fees": 90.0,
+    "won": 119.5,
+    "net": 29.5,
+    "roi": 0.3278,
     "key": "$0.26-$1"
    }
   ],
   "by_entries": [
    {
-    "contests": 7,
-    "entries": 140,
-    "fees": 43.0,
-    "won": 42.13,
-    "net": -0.87,
-    "roi": -0.0202,
+    "contests": 23,
+    "entries": 460,
+    "fees": 138.0,
+    "won": 174.8,
+    "net": 36.8,
+    "roi": 0.2667,
     "key": "20+ entries"
    }
   ],
   "by_week": [
    {
-    "contests": 7,
-    "entries": 140,
-    "fees": 43.0,
-    "won": 42.13,
-    "net": -0.87,
-    "roi": -0.0202,
+    "contests": 5,
+    "entries": 100,
+    "fees": 31.0,
+    "won": 21.04,
+    "net": -9.96,
+    "roi": -0.3212,
+    "key": "2026-W49"
+   },
+   {
+    "contests": 18,
+    "entries": 360,
+    "fees": 107.0,
+    "won": 153.76,
+    "net": 46.76,
+    "roi": 0.437,
     "key": "2026-W50"
    }
   ],
@@ -95,13 +137,13 @@
  },
  "finishes": {
   "season": {
-   "entries": 140,
-   "top1": 0.0,
-   "top10": 0.2143,
-   "cash": 0.4214,
+   "entries": 460,
+   "top1": 0.0174,
+   "top10": 0.1717,
+   "cash": 0.3348,
    "exp_top1": 0.0101,
    "exp_top10": 0.1002,
-   "exp_cash": 0.2367,
+   "exp_cash": 0.2418,
    "vs_random_dollars": {
     "mean": null,
     "se": null,
@@ -110,6 +152,45 @@
    "note": "rates per entry; exp = the field's rate (1% / 10% / paid places over entries); vs_random = entered minus random fills from the kept pool, $ per slate"
   },
   "nights": [
+   {
+    "slate": "2026-12-04_156304",
+    "date": "2026-12-04",
+    "entries": 100,
+    "top1": 0.0,
+    "top10": 0.1,
+    "cash": 0.28,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2465,
+    "vs_random_dollars": null,
+    "vs_random_pct": null
+   },
+   {
+    "slate": "2026-12-07_157907",
+    "date": "2026-12-07",
+    "entries": 80,
+    "top1": 0.075,
+    "top10": 0.275,
+    "cash": 0.3625,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1001,
+    "exp_cash": 0.2435,
+    "vs_random_dollars": null,
+    "vs_random_pct": null
+   },
+   {
+    "slate": "2026-12-08_157921",
+    "date": "2026-12-08",
+    "entries": 140,
+    "top1": 0.0143,
+    "top10": 0.1214,
+    "cash": 0.2714,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2425,
+    "vs_random_dollars": null,
+    "vs_random_pct": null
+   },
    {
     "slate": "2026-12-10_158092",
     "date": "2026-12-10",
@@ -126,16 +207,43 @@
   ],
   "by_type": {
    "main": {
-    "entries": 140,
-    "top1": 0.0,
-    "top10": 0.2143,
-    "cash": 0.4214,
+    "entries": 460,
+    "top1": 0.0174,
+    "top10": 0.1717,
+    "cash": 0.3348,
     "exp_top1": 0.0101,
     "exp_top10": 0.1002,
-    "exp_cash": 0.2367
+    "exp_cash": 0.2418
    }
   },
   "by_date": {
+   "2026-12-04": {
+    "entries": 100,
+    "top1": 0.0,
+    "top10": 0.1,
+    "cash": 0.28,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2465
+   },
+   "2026-12-07": {
+    "entries": 80,
+    "top1": 0.075,
+    "top10": 0.275,
+    "cash": 0.3625,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1001,
+    "exp_cash": 0.2435
+   },
+   "2026-12-08": {
+    "entries": 140,
+    "top1": 0.0143,
+    "top10": 0.1214,
+    "cash": 0.2714,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2425
+   },
    "2026-12-10": {
     "entries": 140,
     "top1": 0.0,
@@ -149,6 +257,69 @@
  },
  "fill_shadow": {
   "nights": [
+   {
+    "slate": "2026-12-04_156304",
+    "fill_shadow_valorder": {
+     "contests": 5,
+     "lineups": 100,
+     "entered_dollars": 21.15,
+     "arm_dollars": 21.15,
+     "entered_finish": 0.4879,
+     "arm_finish": 0.4879,
+     "arm_minus_entered": 0.0
+    },
+    "fill_shadow_projorder": {
+     "contests": 5,
+     "lineups": 100,
+     "entered_dollars": 21.15,
+     "arm_dollars": 26.25,
+     "entered_finish": 0.4879,
+     "arm_finish": 0.4184,
+     "arm_minus_entered": 5.1
+    }
+   },
+   {
+    "slate": "2026-12-07_157907",
+    "fill_shadow_valorder": {
+     "contests": 4,
+     "lineups": 80,
+     "entered_dollars": 35.75,
+     "arm_dollars": 35.75,
+     "entered_finish": 0.363,
+     "arm_finish": 0.363,
+     "arm_minus_entered": 0.0
+    },
+    "fill_shadow_projorder": {
+     "contests": 4,
+     "lineups": 80,
+     "entered_dollars": 35.75,
+     "arm_dollars": 25.95,
+     "entered_finish": 0.363,
+     "arm_finish": 0.4071,
+     "arm_minus_entered": -9.8
+    }
+   },
+   {
+    "slate": "2026-12-08_157921",
+    "fill_shadow_valorder": {
+     "contests": 7,
+     "lineups": 140,
+     "entered_dollars": 20.7,
+     "arm_dollars": 20.7,
+     "entered_finish": 0.5329,
+     "arm_finish": 0.5329,
+     "arm_minus_entered": 0.0
+    },
+    "fill_shadow_projorder": {
+     "contests": 7,
+     "lineups": 140,
+     "entered_dollars": 20.7,
+     "arm_dollars": 24.7,
+     "entered_finish": 0.5329,
+     "arm_finish": 0.5306,
+     "arm_minus_entered": 4.0
+    }
+   },
    {
     "slate": "2026-12-10_158092",
     "fill_shadow_valorder": {
@@ -172,18 +343,18 @@
    }
   ],
   "projorder": {
-   "nights": 1,
-   "ahead": 0,
-   "behind": 1,
+   "nights": 4,
+   "ahead": 2,
+   "behind": 2,
    "dollars": {
-    "mean": -17.65,
-    "se": null,
-    "n": 1
+    "mean": -4.588,
+    "se": 5.518,
+    "n": 4
    },
    "finish": {
-    "mean": 0.042,
-    "se": null,
-    "n": 1
+    "mean": 0.004,
+    "se": 0.027,
+    "n": 4
    }
   }
  },
@@ -255,12 +426,33 @@
  },
  "ownership": {
   "season": {
-   "n": 130,
-   "mae": 5.26,
-   "off": 0.0923,
-   "bias": 3.59
+   "n": 456,
+   "mae": 4.81,
+   "off": 0.0899,
+   "bias": 0.95
   },
   "nights": [
+   {
+    "n": 112,
+    "mae": 3.49,
+    "off": 0.0089,
+    "bias": -0.52,
+    "slate": "2026-12-04_156304"
+   },
+   {
+    "n": 69,
+    "mae": 6.26,
+    "off": 0.1739,
+    "bias": 1.93,
+    "slate": "2026-12-07_157907"
+   },
+   {
+    "n": 145,
+    "mae": 4.72,
+    "off": 0.1103,
+    "bias": -0.75,
+    "slate": "2026-12-08_157921"
+   },
    {
     "n": 130,
     "mae": 5.26,
@@ -269,5 +461,6 @@
     "slate": "2026-12-10_158092"
    }
   ]
- }
+ },
+ "hand_steps": []
 }

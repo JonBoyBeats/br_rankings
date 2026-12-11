@@ -5,7 +5,8 @@ the slates file are CBB's, and an unknown sport stops; with DK_SPORT=nba the pat
 dk_nba_latest.json; an NBA standings Lineup cell (PG SG SF PF C G F UTIL) reads as 8 names, a CBB cell as before; swaps
 --sync grades every nba/<group>/swaplog.json with a night record and no cbb/ log; fill_shadow_rows grades entered, the
 value-order replay and the projection-order shadow arm; results (dk_results.build) gives NBA's money, finishes, fill
-shadow, late swap and chalk band, and scorecard.md renders from it."""
+shadow, late swap and chalk band, and scorecard.md renders from it; a graded night missing a hand step (bank, own, fit,
+fill shadow) is a RED line with its reason."""
 import csv, json, os, subprocess, sys, tempfile, types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -123,9 +124,19 @@ fs = doc["fill_shadow"]
 check("results: projection order minus entered per night", fs["projorder"]["nights"] == 1 and fs["nights"][0]["fill_shadow_projorder"]["arm_minus_entered"] == round(3 - who["entered"]["dollars"], 2), fs)
 check("results: late swap, accepted 2 (in won 1), not taken 1", doc["swaps"]["season"]["accepted"]["swaps"] == 2 and doc["swaps"]["season"]["accepted"]["in_won"] == 1 and doc["swaps"]["season"]["not_taken"]["swaps"] == 1, doc["swaps"]["season"])
 check("results: the chalk band (15%+ either way: 3 players, MAE 7, bias +3.67)", doc["ownership"]["season"] == {"n": 3, "mae": 7.0, "off": 0.3333, "bias": 3.67}, doc["ownership"]["season"])
+check("hand steps: the graded night without own / fit is RED, with the bank and the shadow in",
+      sorted(r["step"] for r in doc["hand_steps"]) == ["fit", "own"] and all(r["slate"] == "2026-12-10_900001" for r in doc["hand_steps"]), doc["hand_steps"])
+cl = os.path.join(T, "analysis", "nba", "dk_classic")
+os.makedirs(cl)
+for f in ("own_grade.csv", "noise_fit.csv"):
+    open(os.path.join(cl, f), "w").write("date,draft_group\n2026-12-10,900001\n")
+check("hand steps: all in, no RED", R.nba_hand_red(["2026-12-10_900001"]) == [])
+red = R.nba_hand_red(["2026-12-10_900009"])
+check("hand steps: a night with nothing on file: bank, own, fit and the shadow RED, the shadow's reason no build",
+      [r["step"] for r in red] == ["bank", "own", "fit", "fill_shadow"] and "no banked build" in red[3]["why"], red)
 R.write(doc)
 md = open(S.SCORECARD).read()
-check("scorecard.md rendered from it", md.startswith("# DraftKings NBA scorecard") and "## Fill: projection order" in md and "## Late swap" in md and os.path.exists(R.RESULTS), md[:200])
+check("scorecard.md rendered from it, the RED lines in it", md.startswith("# DraftKings NBA scorecard") and "- **RED** 2026-12-10_900001 own:" in md and "## Fill: projection order" in md and "## Late swap" in md and os.path.exists(R.RESULTS), md[:200])
 check("results: no entry ID or account in the document", "8000000" not in json.dumps(doc) and E.USER not in json.dumps(doc).lower())
 
 print("\n%d passed, %d failed" % (ok, bad))

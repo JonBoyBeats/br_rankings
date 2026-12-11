@@ -1,4 +1,52 @@
 date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,finish_pct,top100
+2026-12-04,156304,198491487,NBA $3K Quarter Jukebox [Just $0.25!],main,13451,0.25,entered,20,3.75,5.0,0.511,0.0
+2026-12-04,156304,198491487,NBA $3K Quarter Jukebox [Just $0.25!],main,13451,0.25,fill_shadow_valorder,20,3.75,5.0,0.511,0.0
+2026-12-04,156304,198491487,NBA $3K Quarter Jukebox [Just $0.25!],main,13451,0.25,fill_shadow_projorder,20,4.25,5.0,0.4313,0.0
+2026-12-04,156304,198492311,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.2,2.0,0.4531,0.0
+2026-12-04,156304,198492311,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.2,2.0,0.4531,0.0
+2026-12-04,156304,198492311,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,2.8,2.0,0.3994,0.1
+2026-12-04,156304,198492312,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.5,2.0,0.5196,0.0
+2026-12-04,156304,198492312,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.5,2.0,0.5196,0.0
+2026-12-04,156304,198492312,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.4,2.0,0.4375,0.0
+2026-12-04,156304,198492313,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.2,2.0,0.4488,0.0
+2026-12-04,156304,198492313,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.2,2.0,0.4488,0.0
+2026-12-04,156304,198492313,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,3.8,2.0,0.3972,0.1
+2026-12-04,156304,198500874,NBA $15K And-One,main,17835,1.0,entered,20,13.5,20.0,0.5069,0.0
+2026-12-04,156304,198500874,NBA $15K And-One,main,17835,1.0,fill_shadow_valorder,20,13.5,20.0,0.5069,0.0
+2026-12-04,156304,198500874,NBA $15K And-One,main,17835,1.0,fill_shadow_projorder,20,14.0,20.0,0.4267,0.0
+2026-12-07,157907,198574756,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.85,2.0,0.3596,0.05
+2026-12-07,157907,198574756,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.85,2.0,0.3596,0.05
+2026-12-07,157907,198574756,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,2.1,2.0,0.4038,0.1
+2026-12-07,157907,198574757,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.65,2.0,0.355,0.05
+2026-12-07,157907,198574757,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.65,2.0,0.355,0.05
+2026-12-07,157907,198574757,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,2.1,2.0,0.3989,0.1
+2026-12-07,157907,198597754,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,entered,20,7.25,5.0,0.3628,0.05
+2026-12-07,157907,198597754,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_valorder,20,7.25,5.0,0.3628,0.05
+2026-12-07,157907,198597754,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_projorder,20,5.25,5.0,0.406,0.0
+2026-12-07,157907,198600529,NBA $12K And-One [20 Entry Max],main,14268,1.0,entered,20,23.0,20.0,0.3746,0.0
+2026-12-07,157907,198600529,NBA $12K And-One [20 Entry Max],main,14268,1.0,fill_shadow_valorder,20,23.0,20.0,0.3746,0.0
+2026-12-07,157907,198600529,NBA $12K And-One [20 Entry Max],main,14268,1.0,fill_shadow_projorder,20,16.5,20.0,0.4198,0.0
+2026-12-08,157921,198617753,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,entered,20,3.5,5.0,0.5003,0.0
+2026-12-08,157921,198617753,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_valorder,20,3.5,5.0,0.5003,0.0
+2026-12-08,157921,198617753,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_projorder,20,4.0,5.0,0.5165,0.05
+2026-12-08,157921,198618974,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.2,2.0,0.5579,0.05
+2026-12-08,157921,198618974,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.2,2.0,0.5579,0.05
+2026-12-08,157921,198618974,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,0.6,2.0,0.5295,0.0
+2026-12-08,157921,198618975,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.2,2.0,0.5681,0.05
+2026-12-08,157921,198618975,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.2,2.0,0.5681,0.05
+2026-12-08,157921,198618975,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,0.6,2.0,0.5462,0.0
+2026-12-08,157921,198618976,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.1,2.0,0.5739,0.05
+2026-12-08,157921,198618976,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.1,2.0,0.5739,0.05
+2026-12-08,157921,198618976,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,0.6,2.0,0.5462,0.0
+2026-12-08,157921,198618977,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.1,2.0,0.5206,0.0
+2026-12-08,157921,198618977,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.1,2.0,0.5206,0.0
+2026-12-08,157921,198618977,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.2,2.0,0.5338,0.05
+2026-12-08,157921,198618978,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,1.1,2.0,0.5131,0.0
+2026-12-08,157921,198618978,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,1.1,2.0,0.5131,0.0
+2026-12-08,157921,198618978,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.2,2.0,0.5289,0.05
+2026-12-08,157921,198626388,NBA $15K And-One,main,17835,1.0,entered,20,11.5,20.0,0.4963,0.0
+2026-12-08,157921,198626388,NBA $15K And-One,main,17835,1.0,fill_shadow_valorder,20,11.5,20.0,0.4963,0.0
+2026-12-08,157921,198626388,NBA $15K And-One,main,17835,1.0,fill_shadow_projorder,20,16.5,20.0,0.5129,0.0
 2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,entered,20,6.5,5.0,0.3478,0.0
 2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_valorder,20,6.5,5.0,0.3478,0.0
 2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_projorder,20,3.75,5.0,0.3854,0.0

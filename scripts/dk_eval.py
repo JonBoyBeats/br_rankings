@@ -4045,9 +4045,9 @@ def swaps(a):
             if d.get("kind") == "dk-swap-log" and str(d.get("slate")) in have:
                 logs.append(d)
             else:
-                print("  %s: no night record for it yet" % os.path.relpath(lp, a.sync))
+                print("  %s: skipped, no night record for it yet (informational)" % os.path.relpath(lp, a.sync))
         if not logs:
-            print("  swap logs: nothing to grade")
+            print("  swap logs: nothing new to grade (informational)")
             return
     else:
         sys.exit("swaps: --group, --log or --sync")
