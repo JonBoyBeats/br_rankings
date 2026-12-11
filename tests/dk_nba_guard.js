@@ -52,7 +52,7 @@ const ENTRIES = [[/And-One/, 10], [/Fadeaway/, 3], [/High Five/, 1], [/Four Poin
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
   const out = await pg.evaluate(async () => {
     $("cutKeep").value = 30; $("cutNights").value = 300;
-    const cutMsg = await runCut();
+    const cutMsg = await cutAndVariants();      // 2026-12-11 (item 10): Re-sim & cut runs Variants of the top too
     const into = {}; const fillMsg = await pickPortfolios(into);
     const cx = ctx(), lines = BANK.lineups.map(L => L.ids), F = fieldDoc.slates[String(slate.draft_group_id)];
     return { dg: String(slate.draft_group_id), cbb: CBB_ONLY, entries: entriesN(), field: { n: F.field.length, pool: F.field_pool.length, first: F.field.slice(0, 5), check: nbaOwnCheck(F).text },

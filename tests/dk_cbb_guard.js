@@ -62,7 +62,7 @@ async function routes(pg) {
     if (mu) $("maxUse").value = mu;                              // GUARD_MAX_USE=3: the previous Max contests per lineup (byte-identical to before 2026-12-07 default 10)
     if (ff && $("flagFill")) $("flagFill").value = ff;        // GUARD_FLAG_FILL=random: the previous flagship fill (byte-identical to before 2026-12-07 best first)
     if (va && $("valuation")) $("valuation").value = va;     // GUARD_VALUATION=sim: the previous lineup value (byte-identical to before 2026-12-09)
-    const cutMsg = await runCut();
+    const cutMsg = await cutAndVariants();      // 2026-12-11 (item 10): Re-sim & cut runs Variants of the top too
     const into = {}; const fillMsg = await pickPortfolios(into);
     const cx = ctx(), lines = BANK.lineups.map(L => L.ids);
     return { cid, entries: entriesN(), bank: BANK.lineups.map(L => [L.ids, L.slots]), tags: BANK.tags, cut: CUT && CUT.keep, cutMsg: typeof cutMsg === "string" ? cutMsg : null,

@@ -415,7 +415,7 @@ function audit(name, L, o) {
     return { L, msg: await pg.textContent("#buildStatus") };
   };
   const emptyBank = () => pg.evaluate(() => { BANK = { lineups: [], tags: [], tagRules: {} }; CUT = null; PF = {}; bankSaveState(); renderBank(); });
-  const base = { levW: 0, minSal: 48500, maxTeam: 5, stackN: 0, stackBoth: false, maxOwn: "", lowN: 0, lowPct: 10 };
+  const base = { levW: 0, minSal: 49000, maxTeam: 5, stackN: 0, stackBoth: false, maxOwn: "", lowN: 0, lowPct: 10 };
   const rulesOf = v => ({ minSal: v.minSal, maxTeam: v.maxTeam, stackN: v.stackN, stackBoth: v.stackBoth, maxOwn: v.maxOwn === "" ? null : +v.maxOwn, lowN: v.lowN, lowPct: v.lowPct });
 
   // the page reads top to bottom: the draw's settings, then the cut and the pick's (Max exposure, Min unique)
@@ -1071,8 +1071,10 @@ function audit(name, L, o) {
   await pg.fill("#cutKeep", "100"); await pg.fill("#cutPct", "25"); await pg.fill("#cutNights", "300");
   check("cut: by merit (floor 5) is the default, equal share an option", await pg.evaluate(() => $("cutMode").value === "merit" && [...$("cutMode").options].some(o => o.value === "equal")));
   await pg.selectOption("#cutMode", "equal");
+  await pg.evaluate(() => { window.__rv = runVariants; runVariants = async () => "(variants skipped by the test)"; });      // 2026-12-11 (item 10): the cut alone here; the click's variants are checked below
   await pg.click("#cutRun");
   await pg.waitForFunction(() => /^Cut |failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
+  await pg.evaluate(() => { runVariants = window.__rv; });
   let cmsg = await pg.textContent("#cutStatus"), cut = await pg.evaluate(() => CUT);
   check("cut: rounds shrinking, no lineup twice", cut && new Set(cut.keep).size === cut.keep.length && cut.keep.length <= 102 &&
         cut.rounds.every((r, i) => i === 0 || r.survivors <= cut.rounds[i - 1].survivors), cmsg);
@@ -1087,8 +1089,10 @@ function audit(name, L, o) {
   // by merit (the default since C2): every lineup ranked together, each idea keeping at least min(its bank, max(5, 1%))
   await pg.selectOption("#cutMode", "merit");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
+  await pg.evaluate(() => { window.__rv = runVariants; runVariants = async () => "(variants skipped by the test)"; });      // 2026-12-11 (item 10): the cut alone here; the click's variants are checked below
   await pg.click("#cutRun");
   await pg.waitForFunction(() => /^Cut |failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
+  await pg.evaluate(() => { runVariants = window.__rv; });
   const mmsg = await pg.textContent("#cutStatus");
   check("cut by merit: the status says by merit (floor 5) with the kept counts by idea, not each idea's share", /By merit \(floor 5\): kept by idea .+ \d+/.test(mmsg) && !/kept its share/.test(mmsg), mmsg);
   const mcut = await pg.evaluate(() => CUT), mN = tagN(mcut.keep), floor = t => Math.min(allN[t], Math.max(5, Math.ceil(0.01 * allN[t])));
@@ -1980,8 +1984,10 @@ function audit(name, L, o) {
   check("groups: ticked tags merge into one idea in the bank table", (await pg.$$eval("#bankBox > table tr", r => r.length)) === 2 && /Both ideas/.test(await pg.textContent("#bankBox")) &&
         (await pg.evaluate(() => Object.values(BANK.groups).filter(g => g === "Both ideas").length)) === 2);
   await pg.fill("#cutKeep", "60"); await pg.fill("#cutNights", "200");
+  await pg.evaluate(() => { window.__rv = runVariants; runVariants = async () => "(variants skipped by the test)"; });      // 2026-12-11 (item 10): the cut alone here; the click's variants are checked below
   await pg.click("#cutRun");
   await pg.waitForFunction(() => /^Cut |failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
+  await pg.evaluate(() => { runVariants = window.__rv; });
   const gk = await pg.evaluate(() => ({ kept: CUT.keep.length, n: BANK.lineups.length }));
   check("groups: the cut keeps the group's share as one idea", Math.abs(gk.kept - Math.round(gk.n * Math.min(1, 60 / gk.n))) <= 1, JSON.stringify(gk));
   await pg.click('button[data-review="197791874"]');
@@ -2192,6 +2198,18 @@ function audit(name, L, o) {
   check("variants (C3): every K-of-8 keep-set is the default, 56 each at K 5 (Variants each follows K), and the run used every set once",
         vr.def && vr.def.sets === "all" && vr.def.M === "56" && vr.def.Mdis && vr.def.note === "Variants: every 5-of-8 keep-set, 56 each" &&
         vr.six.M === "28" && /every 6-of-8 keep-set, 28 each/.test(vr.six.note) && vr.each === 28 && vr.ks === "all" && /every keep-set, 28 draws each/.test(vr.msg), JSON.stringify(vr));
+  // Re-sim & cut runs Variants of the top after the cut (2026-12-11, Jon's item 10), at Top kept 20 when blank (was 15)
+  const cv = await pg.evaluate(async () => {
+    const rc = runCut, rv = runVariants, seen = []; document.getElementById("varN").value = "";
+    runCut = async () => { seen.push("cut"); return "Cut stub."; };
+    runVariants = async () => { seen.push("variants " + (+$("varN").value ? +$("varN").value : VAR_TOP)); return "Variants stub."; };
+    document.getElementById("cutStatus").textContent = ""; document.getElementById("cutRun").click();
+    for (let k = 0; k < 50 && !/Variants stub/.test(document.getElementById("cutStatus").textContent); k++) await new Promise(r => setTimeout(r, 50));
+    runCut = rc; runVariants = rv;
+    return { seen, msg: document.getElementById("cutStatus").textContent, ph: document.getElementById("varN").placeholder, top: VAR_TOP };
+  });
+  check("Re-sim & cut: the cut, then Variants of the top at Top kept 20 (blank), one status line (2026-12-11, item 10)",
+        cv.seen.join() === "cut,variants 20" && cv.msg === "Cut stub. Then: Variants stub." && cv.ph === "20" && cv.top === 20, JSON.stringify(cv));
   // --- the slate scan ------------------------------------------------------------------------------------
   await pg.fill("#scanN", "20"); await pg.fill("#scanP", "20");
   await pg.click("#scanRun");
@@ -2995,8 +3013,8 @@ function audit(name, L, o) {
   const swDef = await pg.evaluate(() => { const d = { field: document.getElementById("swapField").value, standHidden: document.getElementById("swapStandF").hidden, chalkHidden: document.getElementById("swapChalkF").hidden,
     btn: document.getElementById("swapRun").textContent };
     const f = document.getElementById("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); d.standShown = !document.getElementById("swapStandF").hidden; return d; });
-  check("late-swap build: the field from projected ownership by default (the standings and chalk controls hidden), the button Late swap; Contest standings brings them back",
-        swDef.field === "own" && swDef.standHidden && swDef.chalkHidden && swDef.btn === "Late swap" && swDef.standShown, JSON.stringify(swDef));
+  check("late-swap build: Contest standings is the field by default (2026-12-11, item 17; the standings and chalk controls shown), the button Late swap",
+        swDef.field === "stand" && !swDef.standHidden && !swDef.chalkHidden && swDef.btn === "Late swap" && swDef.standShown, JSON.stringify(swDef));
   await pg.setInputFiles("#swapStand", { name: "contest-standings-" + swIn.cid + ".csv", mimeType: "text/csv", buffer: Buffer.from(swIn.stand) });
   await pg.setInputFiles("#swapEnt", { name: "DKEntries.csv", mimeType: "text/csv", buffer: Buffer.from(swIn.ent) });
   await pg.fill("#swapAt", swIn.local); await pg.fill("#swapNights", "300");
