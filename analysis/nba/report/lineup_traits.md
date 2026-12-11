@@ -6,15 +6,15 @@ Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entr
 
 | trait | ours | field | Top 1% | slates ours above field | slates | our lineups with it |
 |---|---|---|---|---|---|---|
-| ETR's final top quartile | 37.8% | 24.9% | 47.5% | 33 | 41 | 975 of 2629 |
-| CLV top quartile | 22.0% | 25.4% | 35.1% | 15 | 42 | 643 of 2633 |
-| CLV bottom quartile | 22.4% | 27.5% | 20.0% | 13 | 42 | 634 of 2633 |
-| least-drafted six | 35.0% | 25.5% | 23.0% | 26 | 42 | 969 of 2633 |
-| unique 3-man core | 1.7% | 3.4% | 2.0% | 7 | 42 | 38 of 2633 |
-| 3+ team stack | 13.0% | 13.6% | 12.6% | 13 | 42 | 266 of 2633 |
-| no center (avoid) | 26.3% | 23.7% | 19.7% | 21 | 42 | 656 of 2633 |
-| 2+ team stack, no bring-back (avoid) | 33.0% | 32.4% | 28.5% | 22 | 42 | 861 of 2633 |
-| R1 pick's opponent in rounds 5-6 (avoid) | 20.4% | 20.5% | 18.0% | 17 | 42 | 498 of 2633 |
+| ETR's final top quartile | 38.0% | 24.9% | 46.9% | 34 | 42 | 998 of 2677 |
+| CLV top quartile | 21.9% | 25.3% | 35.1% | 15 | 43 | 652 of 2681 |
+| CLV bottom quartile | 22.4% | 27.4% | 19.9% | 13 | 43 | 646 of 2681 |
+| least-drafted six | 34.5% | 25.5% | 23.3% | 26 | 43 | 975 of 2681 |
+| unique 3-man core | 1.6% | 3.4% | 2.0% | 7 | 43 | 38 of 2681 |
+| 3+ team stack | 12.7% | 13.3% | 12.3% | 13 | 43 | 266 of 2681 |
+| no center (avoid) | 26.2% | 23.5% | 19.5% | 22 | 43 | 666 of 2681 |
+| 2+ team stack, no bring-back (avoid) | 33.1% | 32.2% | 28.3% | 23 | 43 | 878 of 2681 |
+| R1 pick's opponent in rounds 5-6 (avoid) | 20.1% | 20.3% | 17.7% | 17 | 43 | 502 of 2681 |
 
 ## By slate (ours / field / Top 1%)
 
@@ -68,3 +68,4 @@ Our share, the field's and the Top 1%'s, per main slate (contests with 900+ entr
 | 2026-12-06 | 30 | 50 / 25 / 20 | 3 / 25 / 31 | 7 / 25 / 14 | 30 / 27 / 20 | 0 / 2 / 0 | 20 / 10 / 3 | 23 / 18 / 41 | 33 / 52 / 44 | 3 / 6 / 2 |
 | 2026-12-07 | 60 | 37 / 25 / 60 | 25 / 25 / 15 | 15 / 25 / 25 | 30 / 25 / 19 | 2 / 6 / 6 | 12 / 16 / 23 | 7 / 14 / 2 | 52 / 48 / 45 | 22 / 20 / 16 |
 | 2026-12-08 | 69 | 26 / 25 / 93 | 26 / 25 / 18 | 48 / 25 / 35 | 42 / 26 / 65 | 0 / 1 / 0 | 41 / 48 / 26 | 4 / 19 / 0 | 6 / 11 / 1 | 54 / 41 / 40 |
+| 2026-12-10 | 48 | 48 / 25 / 21 | 19 / 25 / 35 | 25 / 25 / 15 | 12 / 25 / 34 | 0 / 4 / 3 | 0 / 0 / 1 | 21 / 17 / 11 | 35 / 25 / 19 | 8 / 11 / 5 |

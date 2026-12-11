@@ -2813,5 +2813,63 @@
    "first": "2026-12-08T07:22:59+00:00"
   },
   "orders": 37
+ },
+ "2026-12-10_thu_main.csv": {
+  "lock": "2026-12-10T23:52:00+00:00",
+  "adp_am_at": "2026-12-10T11:23:00+00:00",
+  "adp_etr_at": "2026-12-10T18:22:57+00:00",
+  "adp_close_at": "2026-12-10T23:22:52+00:00",
+  "morning_through": "2026-12-08",
+  "etr_first": {
+   "at": "2026-12-10T19:03:27.413Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-10T102911.567.csv"
+  },
+  "etr_last": {
+   "at": "2026-12-10T19:03:27.413Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-10T102911.567.csv"
+  },
+  "etr_pm": {
+   "at": "2026-12-10T19:03:27.413Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-10T102911.567.csv"
+  },
+  "adp_pm_at": "2026-12-10T18:22:57+00:00",
+  "am": null,
+  "pm": {
+   "at": "2026-12-10T19:05:47.002Z",
+   "from": "fallback: last export",
+   "ours": false,
+   "tiers": [
+    5,
+    14,
+    23,
+    31
+   ]
+  },
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-10T14:52:57+00:00",
+   "am_by_from": "first AM draft (from 4:30am)",
+   "close": "2026-12-10T23:52:00+00:00",
+   "swaps_at": "2026-12-11T00:00:00+00:00",
+   "seen": {
+    "am": [
+     "2026-12-10T18:59:57.552Z",
+     "2026-12-10T19:02:54.163Z"
+    ],
+    "pm": [],
+    "exp": [
+     "2026-12-10T19:05:47.002Z"
+    ],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": {
+   "at": "2026-12-10T05:39:19.605Z",
+   "source": "overnight: last board saved before the first overnight draft",
+   "drafts": 23,
+   "first": "2026-12-10T07:23:05+00:00"
+  },
+  "orders": 34
  }
 }
