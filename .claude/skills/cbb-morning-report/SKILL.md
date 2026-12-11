@@ -212,12 +212,15 @@ draw used); the monthly readout shows his results on nights each was used (direc
 
 **The fill shadows, every morning, before grading (2026-12-03, battle-royale-research cutfill_prereg amendment 2):**
 the mains review compares the entries with two fills the page would have made from the same build: Max ROI
-(`fill_prev`, offline) and best first by board value (`fill_shadow_bf`). First make sure last night's synced build
-is in `analysis/cbb/dk/builds/` (copy `builds/dk_bank_<day>_<dg>.json` from the JonBoyBeats/dk-sync clone unchanged
-when it's missing or newer). Then run
+(`fill_prev`, offline) and best first by board value (`fill_shadow_bf`). Last night's synced build is copied
+into `analysis/cbb/dk/builds/` automatically (2026-12-11: nba_daily's "CBB morning" step, ~10:17 UTC, from the public
+JonBoyBeats/dk-sync; a build holding an entry ID, an e-mail or the account name is held with a warning). Only check it
+is there; copy `builds/dk_bank_<day>_<dg>.json` by hand only when the step held or missed it. That step also runs the
+fill shadows, but every build that blended the paid source files is an expected, informational skip there, so run them
+here by hand, when the standings are uploaded:
 `python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources`
 (headless dk.html on the build, about a minute a build; the private source files make its blend match the page's,
-and a build that blended sources fails loudly without them), `python3 scripts/dk_eval.py fillshadow` and
+without them a build that blended sources is skipped, logged as informational), `python3 scripts/dk_eval.py fillshadow` and
 `python3 scripts/dk_eval.py cutshadow`, and commit `analysis/cbb/dk/fill_shadow/`, `fill_shadow_log.csv`,
 `fill_shadow_eval.csv` and `cut_shadow_eval.csv`. A build with graded standings and no shadow is a **RED** line in the
 scorecard's "Mains review, three arms": say it in the report. **The cut shadow (2026-12-04):** a build cut by sim cash %
@@ -225,8 +228,10 @@ scorecard's "Mains review, three arms": say it in the report. **The cut shadow (
 `cutshadow` grades the live cut against it on the real top 100 within 2. A cash-cut build with standings and no cut
 shadow is a **RED** line in the scorecard's "Cut rank" section and on the Bank card: say it in the report, with the
 slate count toward the review at 10.
-**The P+D field check (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):** after the fill
-shadows, run `python3 scripts/dk_pd_field.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources
+**The P+D field check (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):** the fields are built
+automatically on battle-royale-research's 11 UTC run (nba_adp_poll.yml "DK P+D fields", 2026-12-11); run the build
+step below by hand only if that run missed a build. Then, after the fill shadows, the grading stays by hand: (fallback)
+`python3 scripts/dk_pd_field.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources
 --out ../battle-royale-research/data/dk/cbb/pd_field` (the page's live P+D fields per class for each new build from 12-03 on;
 they carry paid-source ownership, so commit them in battle-royale-research only), then
 `python3 scripts/dk_eval.py pdfield --pd-dir ../battle-royale-research/data/dk/cbb/pd_field` and commit
