@@ -1,6 +1,6 @@
 // Autopilot v2 (2026-12-03, the operator; version bank-2026-12-03-apv2): the default, three steps (AP2 base / bust /
 // shock) sized by the slate's games, on the clean pool (not Out, PUNT_MIN+ projected minutes, hand excludes kept; no
-// write-up pool rule or cap, no scan floors or caps), at bank noise 0.20 / projection noise 0.5; the state exactly as
+// scan floors or caps; the team write-ups' rule and cap left the page 2026-12-11), at bank noise 0.20 / projection noise 0.5; the state exactly as
 // before after the run; "Autopilot (previous)" still selectable. And DKSim.v2Night (the pointed nights) in node.
 //   node tests/dk_autopilot_v2.js
 const { chromium } = require("playwright");
@@ -49,7 +49,8 @@ const SNAP = () => JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloo
   const sz = await pg.evaluate(() => { const g = window.apGames, out = {}; window.apGames = () => ["a", "b", "c"]; out.s = apV2Sizes(); window.apGames = () => ["a", "b", "c", "d"]; out.b = apV2Sizes(); window.apGames = g; return out; });
   check("sizes: 3 games 3,500 + 1,000 + 500; 4 games 8,500 + 1,000 + 500", JSON.stringify(sz) === JSON.stringify({ s: { base: 3500, bust: 1000, shock: 500 }, b: { base: 8500, bust: 1000, shock: 500 } }), JSON.stringify(sz));
 
-  // the clean pool: write-up / deep-bench outs with 8+ minutes come in; under 8, Out and hand excludes stay out
+  // the clean pool: any default-pool out with 8+ minutes comes in (none since 2026-12-11: the default pool is the punt rule
+  // alone); under 8, Out and hand excludes stay out
   const pool = await pg.evaluate(() => {
     const live = rows.filter(r => r.status !== "Out");
     const deep = live.filter(r => r.deepOut && apMin(r) >= PUNT_MIN), punt = live.filter(r => apMin(r) < PUNT_MIN && !state.deepIn[r.id]);
@@ -63,7 +64,7 @@ const SNAP = () => JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloo
     AP2.small = { base: 30, bust: 12, shock: 12 }; AP2.big = { base: 30, bust: 12, shock: 12 };
     const r = rows.filter(r => usable(r)).sort((a, b) => proj(b) - proj(a));
     state.floor[r[0].id] = 20; state.cap[r[1].id] = 40; save(); renderRules(); renderPlayers();
-    window.__wu = JSON.stringify(WU_CAPS); window.__deep = JSON.stringify(rows.map(r => !!r.deepOut));
+    window.__wu = JSON.stringify(capsAll()); window.__deep = JSON.stringify(rows.map(r => !!r.deepOut));
   });
   const before = await pg.evaluate(SNAP);
   await pg.click("#apRun");
@@ -73,7 +74,7 @@ const SNAP = () => JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloo
     BANK.lineups.forEach(L => L.ids.forEach(id => { const r = byId(id); if (!apV2In(r)) bad.push(r.name); }));
     const tr = BANK.tagRules["AP2 bust"] || {};
     return { tags, bad, st: $("apStatus").textContent, snap: JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloors", "lock", "excl"].map(k => state[k])),
-             wu: JSON.stringify(WU_CAPS) === window.__wu, deep: JSON.stringify(rows.map(r => !!r.deepOut)) === window.__deep,
+             wu: JSON.stringify(capsAll()) === window.__wu, deep: JSON.stringify(rows.map(r => !!r.deepOut)) === window.__deep,
              noise: [tr.nightS, tr.projK, tr.ap2, (tr.ap2_ids || []).length, (BANK.tagRules["AP2 shock"] || {}).ap2],
              steps: (state.autopilot.steps || []).map(s => [s.tag, s.step, s.drawn]), doc: buildDoc().autopilot && buildDoc().autopilot.steps.length,
              floorsTag: BANK.tags.some(ts => ts.some(t => /SCANFLOOR/.test(t))) };
@@ -81,7 +82,7 @@ const SNAP = () => JSON.stringify(["rules", "floor", "cap", "scanSet", "gameFloo
   check("run: every lineup tagged AP2 base / bust / shock", res.tags["AP2 base"] > 0 && res.tags["AP2 bust"] > 0 && res.tags["AP2 shock"] > 0 && Object.keys(res.tags).every(t => /^AP2 /.test(t)), JSON.stringify(res.tags));
   check("run: only clean-pool players", res.bad.length === 0, res.bad.slice(0, 5).join());
   check("run: tag rules carry bank noise 0.20 / projection noise 0.5 and the step (busts on the top 8 owned)", res.noise[0] === 0.2 && res.noise[1] === 0.5 && res.noise[2] === "bust" && res.noise[3] === 8 && res.noise[4] === "shock", JSON.stringify(res.noise));
-  check("run: rules, Min% / Max%, scan marks, locks, excludes byte-equal after; write-up caps and the default pool back", res.snap === before && res.wu && res.deep);
+  check("run: rules, Min% / Max%, scan marks, locks, excludes byte-equal after; the Max% in force and the default pool back", res.snap === before && res.wu && res.deep);
   check("run: the build logs the three steps", res.doc === 3 && res.steps.map(s => s[1]).join() === "base,bust,shock", JSON.stringify(res.steps));
   check("run: no scan step, no scan floors", !res.floorsTag && !/[Ss]can/.test(res.steps.map(s => s[0]).join()));
 

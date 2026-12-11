@@ -104,7 +104,8 @@ function audit(name, L, o) {
   // seed-dependent checks flipped. bank_noise.json is 18e28d7's, dk_cbb_own_va.json the mirror's a513b80.
   await pg.route(/bank_noise\.json/, r => r.fulfill({ path: path.join(FIX, "bank_noise.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_own_va\.json/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_own_va.json"), contentType: "application/json" }));
-  await pg.route(/dk_cbb_writeups/, r => r.fulfill({ status: 404, body: "" }));      // the write-up test injects its own
+  let wuHits = 0;      // the team write-ups file: the page stopped reading it 2026-12-11 (checked below)
+  await pg.route(/dk_cbb_writeups/, r => { wuHits++; r.fulfill({ status: 404, body: "" }); });
   // the lobby run's own file (CBB's contest recheck and Check now read it, 2026-12-08): the fixture's contests; the test sets its time
   let latestDoc = { generated_at: "2026-11-16T21:23:40Z", slates: morning.slates.map(s => ({ draft_group_id: s.draft_group_id, start: s.start, contests: s.contests, contests_at: s.contests_at })) };
   const latestUrls = [];
@@ -258,23 +259,22 @@ function audit(name, L, o) {
         "his team at 200; Undo out again; a doubtful news item: out, his team refit to 200",
         db.s1 === "Out" && db.refit1 === 0 && db.tag && db.s2 === "Questionable" && Math.abs(db.t2 - 200) < 1e-6 && db.ins && db.s3 === "Out" &&
         db.s4 === "Out" && Math.abs(db.t4 - 200) < 1e-6 && db.s5 === undefined, JSON.stringify(db));
-  // the deep bench (team card): out of the pool by default, for the page and the sim; one tap brings him back
+  // the team card's deep bench no longer leaves the pool (2026-12-11, pool-2026-12-11-no-writeups: the pool comes from the
+  // projections alone): a deep-bench player projected PUNT_MIN+ minutes is in, for the page and the sim, not shown excluded
   const dp = await pg.evaluate(() => {
-    const T = teamsOf(), t = T.teams[0], r = rows.find(x => x.team === t.team && x.status !== "Out");
+    const T = teamsOf(), t = T.teams[0], r = rows.find(x => x.team === t.team && x.status !== "Out" && (x.min || 0) >= PUNT_MIN && !state.excl[x.id]);
     const keep = t.card; t.card = { games: 5, lines: [{ kind: "deep", text: "Deep bench" }], absorb: [], deep: [r.id], rule: "card-1" };
     applyOuts(); view.panel = null; renderTiles(); renderPlayers();
     const out = { deep: r.deepOut, page: usable(r), sim: DKSim.usable ? DKSim.usable(ctx(), r) : null, cls: document.querySelector(`#players .row[data-id="${r.id}"]`).classList.contains("excluded") };
-    document.querySelector(`#players .row[data-id="${r.id}"] .excl`).click();      // X is the one pool toggle (2026-11-23)
-    Object.assign(out, { back: !r.deepOut && usable(r) && !!state.deepIn[r.id] });
     t.card = keep; state.deepIn = {}; applyOuts(); renderPlayers();
     return out;
   });
-  check("deep bench: out of the pool by default (page and sim), shown excluded; Use brings him back",
-        dp.deep === true && dp.page === false && dp.sim === false && dp.cls && dp.back, JSON.stringify(dp));
+  check("deep bench (team card): no longer out of the pool by default (page and sim), not shown excluded",
+        dp.deep === false && dp.page === true && dp.sim !== false && !dp.cls, JSON.stringify(dp));
   // no punts without news: under PUNT_MIN (8 from 2026-12-03; was 15) projected minutes is out of the pool by default, unless a teammate is out and his
   // refit minutes pass his season average; Use brings him back
   const pu = await pg.evaluate(() => {
-    const r = rows.find(x => x.status !== "Out" && x.min > 3 && x.min < PUNT_MIN - 0.5 && !deepIds()[x.id] && rows.filter(y => y.team === x.team && y.status !== "Out" && y.min > 0).length >= 6 &&
+    const r = rows.find(x => x.status !== "Out" && x.min > 3 && x.min < PUNT_MIN - 0.5 && rows.filter(y => y.team === x.team && y.status !== "Out" && y.min > 0).length >= 6 &&
       !rows.some(y => y.team === x.team && y.status === "Out"));
     const was = { min_avg: r.min_avg }; r.min_avg = r.min - 0.5;
     applyOuts(); const def = { punt: r.punt, out: r.deepOut, usable: usable(r), sim: DKSim.usable(ctx(), r) };
@@ -291,9 +291,8 @@ function audit(name, L, o) {
   // X is the one pool toggle (2026-11-23): on when he's out of the pool for any reason (a Questionable player out by
   // default too); one tap in, one tap out; the row has no separate use / drop button
   const xt = await pg.evaluate(() => {
-    const r = rows.find(x => x.status !== "Out" && x._status0 === "Questionable") || rows.find(x => x.status !== "Out");
-    state.excl = {}; state.deepIn = {}; const keep = state.deepIn;
-    const deep = deepIds(); deep[r.id] = 1; const was = deepIds; deepIds = function () { return deep; };
+    state.excl = {}; state.deepIn = {}; applyOuts();
+    const r = rows.find(x => x.status !== "Out" && x.min > 0 && isPunt(x));       // out by default: a punt (the only default since 2026-12-11)
     applyOuts(); view.panel = null; renderTiles(); renderPlayers();
     const x = () => document.querySelector(`#players .row[data-id="${r.id}"] .excl`);
     const x2 = (y) => document.querySelector(`#players .row[data-id="${y.id}"] .excl`);
@@ -301,7 +300,7 @@ function audit(name, L, o) {
     x().click(); o.in = usable(r) && x().getAttribute("aria-pressed") === "false";
     x().click(); o.out = !usable(r) && x().getAttribute("aria-pressed") === "true" && !state.excl[r.id];
     x().click(); x().click(); o.mine = !usable(r) && !!state.excl[r.id] === false;
-    deepIds = was; state.deepIn = {}; state.excl = {}; applyOuts(); renderPlayers();
+    state.deepIn = {}; state.excl = {}; applyOuts(); renderPlayers();
     // a flip saved under an older default: a player in by default with a stale state.deepIn is out; X brings him in
     const q = rows.find(y => y.status !== "Out" && !y.deepOut && usable(y) && y.id !== r.id);
     state.deepIn[q.id] = 1; applyOuts(); renderPlayers();
@@ -309,7 +308,7 @@ function audit(name, L, o) {
     state.deepIn = {}; applyOuts(); renderPlayers();
     return o;
   });
-  check("X is the one pool toggle: on for a player out by default (a Q player too), one tap in, one tap back out; no use / drop button",
+  check("X is the one pool toggle: on for a player out by default (a punt), one tap in, one tap back out; no use / drop button",
         Object.values(xt).every(Boolean), JSON.stringify(xt));
   // the field after a Mark out: his field lineups swap him for a player who fits, ownership recounted; undo restores the field
   const fa = await pg.evaluate(() => {
@@ -680,72 +679,38 @@ function audit(name, L, o) {
                        { kind: "deep", text: "Deep bench, out of the pool by default: someone (1 a game)", dk_id: null, tag: null }],
                mins: { [mates[2].id]: { season: 24.4, last3: 30.2, played: 4, of: 5 }, [mates[1].id]: { season: 20, last3: 18, played: 2, of: 5 } },
                absorb: [{ name: sit.name, dk_id: sit.id, sat: 1, games: 5, rows: [{ name: mates[1].name, dk_id: mates[1].id, with: 20, without: 30, n_with: 4, n_without: 1 }] }] };
-    // the write-up (2026-11-23: replaced the rotation table and its tags): prose with bold, its table, Use / Drop chips (the X action)
-    const keepWu = wuDoc;
-    wuDoc = { slates: { [String(slate.draft_group_id)]: { [t.team]: { games: 5, paras: [["Bottom line.", "Core: " + mates[0].name + ". Fade: **" + mates[1].name + "**."], ["", "A player line."]],
-      table: [{ id: mates[0].id, name: mates[0].name, starts: 5, gp: 5, season_mpg: 31.6, last3: 32, proj_min: 32.9, dk_pg: 30.6, dk_pm: 0.97, hits: 3, ceil: 1, floor: 0, obpr: 3.59, obpr_rank: 1, form: "in line", pool_out: false },
-              { id: mates[1].id, name: mates[1].name, starts: 4, gp: 5, season_mpg: 15.6, last3: 15.3, proj_min: 14.4, dk_pg: 14.4, dk_pm: 0.92, hits: 0, ceil: 0, floor: 2, obpr: 1.85, obpr_rank: 5, form: null, pool_out: true }] } } } };
+    // 2026-12-11: no write-up (prose, table, Use / Drop chips) and no deep bench chips; the rotation table stays gone
     renderTeamPanel();
     const el = () => document.querySelector('#teamPanel details.card[data-card="' + t.team + '"]');
-    const a = el().textContent, html = el().innerHTML, rot = el().querySelectorAll("table.rot").length;
-    const wrows = [...el().querySelectorAll(".wu .wt tr[data-id]")].map(tr => tr.dataset.id);
-    const poolTag = !!el().querySelector('.wu .wt tr[data-id="' + mates[1].id + '"] .tag');
-    const chip = () => el().querySelector('.wuchip[data-id="' + mates[1].id + '"]');
-    const c0 = chip().textContent; chip().click();
-    const dropped = !!state.excl[mates[1].id], c1 = chip().textContent; chip().click();
-    const used = !state.excl[mates[1].id];
+    const a = el().textContent, rot = el().querySelectorAll("table.rot").length, wu = el().querySelectorAll(".wu, .wuchip, .deepin").length;
     state.outs[sit.id] = 1; applyOuts(); renderTeamPanel();
-    const b = el().textContent, firstOut = el().querySelector("summary").nextElementSibling, tbl = !!el().querySelector("table:not(.rot)");
-    delete state.outs[sit.id]; t.card = keep; wuDoc = null; renderTeamPanel();
-    const none = el().textContent; wuDoc = keepWu; applyOuts(); renderTeamPanel();
-    return { a, html, rot, wrows, poolTag, c0, c1, dropped, used, none, first: firstOut && firstOut.textContent, tbl };
+    const firstOut = el().querySelector("summary").nextElementSibling, tbl = !!el().querySelector("table:not(.rot)");
+    delete state.outs[sit.id]; t.card = keep; applyOuts(); renderTeamPanel();
+    return { a, rot, wu, first: firstOut && firstOut.textContent, tbl };
   });
-  check("team card: the write-up replaces the rotation table: its prose (bold kept), its numbers table, a pool tag, no rotation table or tag lines; an Out player's with / without table first",
-        /Team card · 5 games/.test(card.a) && /<b>Bottom line\.<\/b>/.test(card.html) && /Fade: <b>/.test(card.html) && card.rot === 0 && card.wrows.length === 2 && card.poolTag &&
-        !/swingy/.test(card.a) && card.tbl && /is out tonight; when he sat before \(1 of 5 games\)/.test(card.first || "") && /No write-up for this team yet/.test(card.none), JSON.stringify(card));
-  // the default pool follows the write-up's pool rule (2026-11-23): out / in per player, the deep bench in with a 5x, one tap flips it.
-  // The write-up cap (2026-12-03): the pool rule's 8-20 minute band stays in at Max% 8 (PREVIOUS: out); under 3 games stays out.
-  const dpool = await pg.evaluate(async () => {
-    const t = teamsOf().teams[0], mates = rows.filter(r => r.team === t.team && r.status !== "Out" && r.min > 0).sort((a, b) => b.min - a.min);
-    const hi = mates[0], mid = mates[1], lo = mates[mates.length - 1], dId = ((t.card && t.card.deep) || [])[0], keepWu = wuDoc, keepDeep = Object.assign({}, state.deepIn);
-    const keepCap = Object.assign({}, state.cap);
-    state.deepIn = {}; delete state.cap[hi.id];
-    const pool = { [hi.id]: { pool: "out", why: "no 5x game in his last 5 and projected under 20 minutes", deep: false },
-                   [mid.id]: { pool: "out", why: "under 3 games: projected under 8 minutes", deep: false },
-                   [lo.id]: { pool: "in", why: "the pool rule doesn't fire", deep: false } };
-    if (dId) pool[dId] = { pool: "in", why: "deep bench, but a 5x game in his last 5", deep: true };
-    wuDoc = { slates: { [String(slate.draft_group_id)]: { [t.team]: { paras: [], table: [{ id: mid.id, name: mid.name, starts: 5, gp: 5, hits: 0, ceil: 0, floor: 0, pool_out: true }], pool } } } };
-    applyOuts(); renderTeamPanel(); renderPlayers();
-    const out = { midOut: mid.deepOut, loIn: !lo.deepOut, deepIn: dId ? !byId(dId).deepOut : true, usable: !usable(mid) && usable(lo) };
-    // the capped one: in the pool, Max% 8 everywhere (capOf, the sim's state, the row's flag and placeholder)
-    const rowEl = () => document.querySelector(`#players .row[data-id="${hi.id}"]`);
-    out.cap = { in: usable(hi) && !hi.deepOut && hi.wuCap, capOf: capOf(hi.id), sim: ctx().state.cap[hi.id], all: capsAll()[hi.id],
-                tag: !!rowEl() && /write-up: capped 8%/.test(rowEl().textContent), ph: rowEl() && rowEl().querySelector("input.cap").placeholder };
-    // the bank's draw keeps him to 8%: a 50-lineup draw has him in at most 4
-    const res = await drawBank(ctx(), drawRules(), 50, { noBank: true });
-    out.cap.drawN = res.lineups.length; out.cap.drawHas = res.lineups.filter(l => l.ids.includes(hi.id)).length;
-    // a hand Max% wins; clearing it brings the 8 back
-    state.cap[hi.id] = 30; out.cap.hand = capOf(hi.id) === 30; delete state.cap[hi.id]; out.cap.back = capOf(hi.id) === 8;
-    // under PUNT_MIN minutes the pool rule still leaves him out
-    const m0 = hi.min; hi.min = PUNT_MIN - 1; applyOuts(); out.cap.under8 = hi.deepOut && !hi.wuCap && capOf(hi.id) == null; hi.min = m0; applyOuts();
-    const chip = () => document.querySelector('.wuchip[data-id="' + mid.id + '"]');
-    out.chip0 = chip() && chip().textContent; chip().click();
-    out.flipped = !byId(mid.id).deepOut && !!state.deepIn[mid.id] && /^Drop /.test(chip().textContent);
-    // the news exception: a teammate Out and his projection above his season average lets a pool-out player in
-    state.deepIn = {}; const avg = mid.min_avg; mid.min_avg = 0; state.outs[lo.id] = 1; applyOuts();
-    out.news = !byId(mid.id).deepOut; delete state.outs[lo.id]; mid.min_avg = avg;
-    // no write-ups file: the old rule (punts and the deep bench out), no write-up caps
-    wuDoc = null; applyOuts(); out.fallback = byId(lo.id).deepOut === ((lo.min || 0) < PUNT_MIN || !!deepIds()[lo.id]) && !Object.keys(WU_CAPS).length;
-    wuDoc = keepWu; state.deepIn = keepDeep; state.cap = keepCap; applyOuts(); renderTeamPanel(); renderPlayers();
+  check("team card: no write-up and no deep bench chips (2026-12-11), no rotation table or tag lines; an Out player's with / without table first",
+        /Team card · 5 games/.test(card.a) && card.rot === 0 && card.wu === 0 && !/write-up/i.test(card.a) && !/Deep bench/.test(card.a) &&
+        !/swingy/.test(card.a) && card.tbl && /is out tonight; when he sat before \(1 of 5 games\)/.test(card.first || ""), JSON.stringify(card));
+  // the default pool from the projections alone (2026-12-11, pool-2026-12-11-no-writeups): the write-ups file is never read;
+  // a player projected PUNT_MIN to 20 minutes is in with no cap (was out, or in at the write-up cap of 8%), a punt is out,
+  // a hand Max% is the only Max%, and the page's write-up code is gone
+  const dpool = await pg.evaluate(() => {
+    const keepCap = Object.assign({}, state.cap); state.deepIn = {}; applyOuts(); renderPlayers();
+    const band = rows.find(r => r.status !== "Out" && r.min >= PUNT_MIN && r.min < 20 && (state.cap[r.id] == null || state.cap[r.id] === "") && !state.excl[r.id]);
+    const punt = rows.find(r => r.status !== "Out" && r.min > 0 && isPunt(r));
+    const rowEl = () => document.querySelector(`#players .row[data-id="${band.id}"]`);
+    const sim = ctx().state.cap[band.id];
+    const out = { bandIn: usable(band) && !band.deepOut, capOf: capOf(band.id), all: capsAll()[band.id], sim: sim == null || sim === "",
+                  ph: rowEl() && rowEl().querySelector("input.cap").placeholder, tag: !!rowEl() && /write-up/.test(rowEl().textContent),
+                  puntOut: !!punt && punt.deepOut && !usable(punt),
+                  gone: ["WU_CAPS", "WU_CAP", "wuDoc", "wuPoolIndex", "wuCapped", "wuHtml", "deepIds"].every(k => typeof window[k] === "undefined") };
+    state.cap[band.id] = 30; out.hand = capOf(band.id) === 30 && +capsAll()[band.id] === 30; delete state.cap[band.id];
+    state.cap = keepCap; applyOuts(); renderPlayers();
     return out;
   });
-  check("default pool: the write-up's verdicts (out / in, the deep bench in with a 5x), the chip shows the real state and one tap flips it, the news exception, the old rule without the file",
-        dpool.midOut && dpool.loIn && dpool.deepIn && dpool.usable && /^Use /.test(dpool.chip0 || "") && dpool.flipped && dpool.news && dpool.fallback, JSON.stringify(dpool));
-  check("write-up cap: the pool rule's 8-20 band stays in at Max% 8 (the row's flag and placeholder, the sim's caps, the bank draw within 8%), a hand Max% wins, under 8 minutes still out",
-        dpool.cap.in && dpool.cap.capOf === 8 && +dpool.cap.sim === 8 && +dpool.cap.all === 8 && dpool.cap.tag && dpool.cap.ph === "8" &&
-        dpool.cap.drawN > 0 && dpool.cap.drawHas <= Math.floor(0.08 * dpool.cap.drawN + 1e-9) && dpool.cap.hand && dpool.cap.back && dpool.cap.under8, JSON.stringify(dpool.cap));
-  check("team card: the write-up's Drop / Use chips are the X action (state.excl) and stay reachable",
-        /^Drop /.test(card.c0) && card.dropped && /^Use /.test(card.c1) && card.used, JSON.stringify([card.c0, card.c1, card.dropped, card.used]));
+  check("default pool from the projections alone: the write-ups file never fetched, an 8-20 minute player in with no cap (row, sim, placeholder), a punt out, a hand Max% the only Max%, the write-up code gone",
+        wuHits === 0 && dpool.bandIn && dpool.capOf === null && dpool.all === undefined && dpool.sim && dpool.ph === "–" && !dpool.tag && dpool.puntOut && dpool.hand && dpool.gone,
+        JSON.stringify(Object.assign({ wuHits }, dpool)));
   const an = await pg.evaluate(() => {
     const t = teamsOf().teams[0], keep = analyst;
     analyst = [{ id: "a1", author: "BuriedTreys", at: new Date().toISOString(), url: "https://x.com/BuriedTreys/status/1", text: "Game writeup text",
@@ -2565,7 +2530,7 @@ function audit(name, L, o) {
   // projected minutes, the 5x / under-2x rates half last 5, half season; badge, shading, sort, Set greens beside Draw the 9
   const ckt = await pg.evaluate(() => {
     const keys = ["min_avg", "gp", "obpr", "bpr_rank", "dk_avg", "last5", "season_dk", "min", "p_play", "status"], was = rows.map(r => keys.map(k => r[k]));
-    const n0 = state.rules.length, rules0 = JSON.stringify(state.rules), wu0 = wuDoc;
+    const n0 = state.rules.length, rules0 = JSON.stringify(state.rules);
     try { localStorage.removeItem("dkcbb:checks"); } catch (e) {}
     // a spread of made-up season lines so every box has a pool
     rows.forEach((r, i) => { r.min_avg = 16 + (i % 12); r.gp = 6; r.obpr = (i % 10) / 2; r.bpr_rank = 3 + (i % 5); r.dk_avg = r.min_avg * (0.5 + (i % 7) / 20); r.min = r.min_avg;
@@ -2615,12 +2580,8 @@ function audit(name, L, o) {
     const inp = document.querySelector('#teamPanel .ckm[data-k="bankRatio"]'); inp.value = "1.5"; inp.dispatchEvent(new Event("change", { bubbles: true }));
     const remembered = ckOpts().bankRatio === 1.5 && document.querySelector('#teamPanel .ckm[data-k="bankRatio"]').value === "1.5" && !document.querySelector('#teamPanel .ckm[data-k="mpgAbs"]');
     try { localStorage.removeItem("dkcbb:checks"); } catch (e) {}
-    // the write-up's player line carries his badge
-    wuDoc = { slates: { [String(slate.draft_group_id)]: { [P.team]: { paras: [["", "**" + P.name + "** ($9,000) averages 36 minutes."]], table: [{ id: P.id, name: P.name, starts: 5, gp: 5 }] } } } };
-    renderTeamPanel();
-    const wuB = document.querySelector("#teamPanel .wu p .ck"), wuOk = !!wuB && wuB.textContent.indexOf(m[P.id].score.toFixed(1) + " of 7") === 0;
-    wuDoc = wu0; rows.forEach((r, i) => keys.forEach((k, j) => { r[k] = was[i][j]; })); state.rules = JSON.parse(rules0); save(); renderRules(); view.panel = null; renderTiles(); renderPlayers(); renderTeamPanel();
-    return { G, boxes, blend, sumOk, greenRule, badges, shade, sortOk, hover, greyed, fallbackTip, nGreens: greens.length, setOk, tagOk, pressed, beside, msg, cleared, remembered, wuOk };
+    rows.forEach((r, i) => keys.forEach((k, j) => { r[k] = was[i][j]; })); state.rules = JSON.parse(rules0); save(); renderRules(); view.panel = null; renderTiles(); renderPlayers(); renderTeamPanel();
+    return { G, boxes, blend, sumOk, greenRule, badges, shade, sortOk, hover, greyed, fallbackTip, nGreens: greens.length, setOk, tagOk, pressed, beside, msg, cleared, remembered };
   });
   check("checks (weighted): score = sum of box percentile x weight (0.42 / 1.63 / 0 / 4.45 / 0.50), out of 7; the 5x rate blends last 5 and season half and half; a top player scores high and is green, a weak one low",
         ckt.blend && ckt.sumOk && ckt.boxes.P >= 5.2 && ckt.boxes.Plevel === "g" && ckt.boxes.W < 2 && ckt.boxes.Wlevel === "" && ckt.boxes.marks === ckt.boxes.wantMarks, JSON.stringify(ckt));
@@ -2628,8 +2589,8 @@ function audit(name, L, o) {
         ckt.greenRule && ckt.boxes.F >= 5.2 && ckt.boxes.Flevel === "" && /Questionable/.test(ckt.boxes.Qgrey) && ckt.boxes.Qlevel === "" && ckt.boxes.Sgrey === "sit risk" && ckt.boxes.Slevel === "", JSON.stringify(ckt));
   check("checks fallback: no season log, the 5x and under-2x rates are the last 5 only, and the hover says so",
         ckt.boxes.Nlog && /last 5 only \(no season log\)/.test(ckt.boxes.Nhow) && Math.abs(ckt.boxes.Nx5 - 0.4) < 1e-12 && ckt.fallbackTip, JSON.stringify(ckt));
-  check("checks: the game view shows 'x.x of 7' on every row (hover: each box's score x weight; greyed with the reason), green rows shaded, highest score first by default; the write-up's player line carries it too",
-        ckt.badges && ckt.shade && ckt.sortOk && ckt.hover && ckt.greyed && ckt.wuOk, JSON.stringify(ckt));
+  check("checks: the game view shows 'x.x of 7' on every row (hover: each box's score x weight; greyed with the reason), green rows shaded, highest score first by default",
+        ckt.badges && ckt.shade && ckt.sortOk && ckt.hover && ckt.greyed, JSON.stringify(ckt));
   check("checks: Set greens adds at least N of the game's greens (N 3 for 5+, else 2; 10% spread), names the batch GREENS <game>, sits beside Draw the 9; again clears it; the bank/field ratio is remembered",
         ckt.nGreens >= 1 && ckt.setOk && ckt.tagOk && ckt.pressed && ckt.beside && /GREENS/.test(ckt.msg) && ckt.cleared && ckt.remembered, JSON.stringify(ckt));
   // checks box 6 on the BASE bank (2026-11-24): base tags matched, frozen, hand pick, no-base fallback, the Bank column's base option
