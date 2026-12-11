@@ -157,7 +157,15 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 from nba_daily import Mirror, iso  # noqa: E402
 
-DK = os.path.join(os.path.dirname(__file__), "..", "analysis", "cbb", "dk")
+# The sport (2026-12-11, NBA grading: the owner's batch 2 item 2.4). DK_SPORT=nba points every path below at
+# analysis/nba/dk and the slates at the mirror's dk_nba_latest.json, so nightly, fillshadow, swaps and results grade the
+# NBA builds with the same code; unset (CBB) nothing changes. Only those commands are for NBA: the rest are CBB's.
+SPORT = (os.environ.get("DK_SPORT") or "cbb").lower()
+if SPORT not in ("cbb", "nba"):
+    sys.exit("DK_SPORT is cbb or nba, not %r" % SPORT)
+NBA = SPORT == "nba"
+DK = os.path.join(os.path.dirname(__file__), "..", "analysis", SPORT, "dk")
+SLATES = "dk_nba_latest.json" if NBA else "dk_cbb_morning.json"     # the mirror's DraftKings slates (lobby, start)
 STANDINGS = os.path.join(DK, "standings")
 EVAL, OWN_EVAL, GATE = os.path.join(DK, "eval.csv"), os.path.join(DK, "own_eval.csv"), os.path.join(DK, "gate.json")
 USER = "jonboyjackson"
@@ -379,9 +387,12 @@ def own_log_rows(rec, cid, players, n):
     return rows
 
 
+LINEUP_SLOTS = re.compile(r"(?:^|\s)(PG|SG|SF|PF|C|G|F|UTIL)\s" if NBA else r"(?:^|\s)(G|F|UTIL)\s")   # NBA: PG SG SF PF C G F UTIL
+
+
 def lineup_names(s):
-    """The player names in a standings Lineup cell ("F Name G Name ... UTIL Name")."""
-    parts = re.split(r"(?:^|\s)(G|F|UTIL)\s", " " + s.strip())
+    """The player names in a standings Lineup cell ("F Name G Name ... UTIL Name"; NBA "C Name F Name ... UTIL Name")."""
+    parts = LINEUP_SLOTS.split(" " + s.strip())
     return [x.strip() for x in parts[2::2] if x.strip()]
 
 
@@ -434,10 +445,10 @@ def slate_for(mirror, cid):
         if not rows:
             continue
         g = rows[0]["draft_group"]
-        vs = mirror.versions("dk_cbb_morning.json", iso(rows[0]["date"] + "T00:00:00Z") - dt.timedelta(days=1),
+        vs = mirror.versions(SLATES, iso(rows[0]["date"] + "T00:00:00Z") - dt.timedelta(days=1),
                              iso(rows[0]["date"] + "T00:00:00Z") + dt.timedelta(days=2))
         for t, sha in reversed(vs):
-            doc = mirror.show(sha, "dk_cbb_morning.json")
+            doc = mirror.show(sha, SLATES)
             s = next((x for x in doc.get("slates", []) if str(x["draft_group_id"]) == g), None)
             if s and any(str(c["id"]) == cid for c in s.get("contests", [])):
                 return rows, s, iso(s["start"])
@@ -479,9 +490,9 @@ def supplement_slate(mirror, cid):
     rows = read(f)
     if not rows:
         return None, None, None
-    for t, sha in reversed(mirror.versions("dk_cbb_morning.json", iso(d + "T00:00:00Z") - dt.timedelta(days=1),
+    for t, sha in reversed(mirror.versions(SLATES, iso(d + "T00:00:00Z") - dt.timedelta(days=1),
                                            iso(d + "T00:00:00Z") + dt.timedelta(days=2))):
-        s = next((x for x in mirror.show(sha, "dk_cbb_morning.json").get("slates", []) if str(x["draft_group_id"]) == g), None)
+        s = next((x for x in mirror.show(sha, SLATES).get("slates", []) if str(x["draft_group_id"]) == g), None)
         if s:
             return rows, dict(s, contests=list(s.get("contests") or []) + [c]), iso(s["start"])
     return None, None, None
@@ -523,7 +534,7 @@ def nightly(a):
         cut = {"win": field[0], "top10": field[top10 - 1], "cash": field[paid - 1] if paid and paid <= n else None}
         by_name = {r["name"]: r for r in rec}
         pts = night_points(rec, players)
-        shadow = at_lock(mirror, "dk_cbb_shadow.json", start, slate["draft_group_id"]) or {}
+        shadow = {} if NBA else at_lock(mirror, "dk_cbb_shadow.json", start, slate["draft_group_id"]) or {}   # NBA: no shadow sets
         sh = (shadow.get("slates") or {}).get(str(slate["draft_group_id"]))
         hc = hand_copy(cid)          # a hand copy (contests_supplement.json): our entries for money only, no shadow / build arms
         if hc:
@@ -629,6 +640,8 @@ def nightly(a):
                 w.writerows(rows)
     if not out:
         print("  DraftKings standings: nothing new to grade")
+    if NBA:              # the contest profiles below are CBB's (its lobby, its qualifiers, its shadow files)
+        return
     for step in (fieldusers, fieldlineups, flagjoint, coreshadow, banknoise, bankprev, stars):    # contest profiles (2026-11-24): the qualifier fields (users, 2026-11-28 their lineups) and the flagships' record; the bank's noise sizes and PREVIOUS (2026-11-28)
         try:
             step(a)
@@ -2444,6 +2457,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # projection order for the mains and the PUJ (2026-12-10): PREVIOUS, sim value order (its reopen rule: versions.csv
                     # fill-2026-12-10-proj-order)
                     "fill_shadow_valorder": ((sd.get("ids") or {}).get("fill_shadow_valorder") or {}).get(cid) or [],
+                    # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
+                    # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
+                    "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],
                     # teammate zero-sum (F8, 2026-12-04): the cut and fill replayed with TEAM_ZS and without (PREVIOUS)
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],
                     "fill_shadow_nozs": (sd.get("ids") or {}).get("fill_shadow_nozs", {}).get(cid) or []}
@@ -4012,13 +4028,35 @@ def swaps(a):
     repo on export and read with --group, or an older saved file with --log), each
     proposed swap scored on the night's box scores: DraftKings points of the player in less the player out, beside the
     expected payout the tool gave it. Accepted swaps are the decisions made; the rest are the tool's advice not taken.
-    Appends to swap_grades.csv (a log's rows replace any earlier ones for its slate and export time)."""
+    Appends to swap_grades.csv (a log's rows replace any earlier ones for its slate and export time).
+    The sync repo keeps each sport's logs apart: <sport>/<group>/swaplog.json (DK_SPORT=nba: nba/<group>). --sync, a local
+    clone of it, grades every log of the sport there that has a night record (2026-12-11, for the NBA morning steps)."""
     if a.group:       # the sync repo's merged log (2026-11-24: the DK page writes it; no file to send)
         import urllib.request
-        url = "https://raw.githubusercontent.com/%s/main/cbb/%s/swaplog.json" % (a.sync_repo, a.group)
-        d = json.loads(urllib.request.urlopen(url, timeout=30).read().decode("utf-8"))
+        url = "https://raw.githubusercontent.com/%s/main/%s/%s/swaplog.json" % (a.sync_repo, SPORT, a.group)
+        logs = [json.loads(urllib.request.urlopen(url, timeout=30).read().decode("utf-8"))]
+    elif a.log:
+        logs = [json.load(open(a.log))]
+    elif getattr(a, "sync", None):
+        logs = []
+        have = {str(r.get("draft_group")) for r in records()}
+        for lp in sorted(glob.glob(os.path.join(a.sync, SPORT, "*", "swaplog.json"))):
+            d = json.load(open(lp))
+            if d.get("kind") == "dk-swap-log" and str(d.get("slate")) in have:
+                logs.append(d)
+            else:
+                print("  %s: no night record for it yet" % os.path.relpath(lp, a.sync))
+        if not logs:
+            print("  swap logs: nothing to grade")
+            return
     else:
-        d = json.load(open(a.log))
+        sys.exit("swaps: --group, --log or --sync")
+    for d in logs:
+        swap_log(d)
+
+
+def swap_log(d):
+    """swaps() for one log."""
     if d.get("kind") != "dk-swap-log":
         sys.exit("not a DK swap log")
     dg, day = str(d["slate"]), d.get("day")
@@ -4607,6 +4645,7 @@ def main():
     sub.add_parser("ownaudit")
     sw = sub.add_parser("swaps"); sw.add_argument("--log", help="a saved swap log file"); sw.add_argument("--group", help="a draft group: its log from the sync repo")
     sw.add_argument("--sync-repo", default="JonBoyBeats/dk-sync")
+    sw.add_argument("--sync", help="a local clone of the sync repo: every <sport>/<group>/swaplog.json with a night record")
     ss = sub.add_parser("smallswap"); ss.add_argument("--mirror", required=True); ss.add_argument("--sync", default=os.path.join(os.path.dirname(__file__), "..", "..", "dk-sync"))
     ow = sub.add_parser("ownwatch")
     ow.add_argument("--mirror", required=True)

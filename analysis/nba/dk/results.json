@@ -1,0 +1,273 @@
+{
+ "meta": {
+  "sport": "nba",
+  "title": "NBA DraftKings results",
+  "generated": "2026-12-11T17:47:54+00:00",
+  "nights": 1,
+  "first": "2026-12-10_158092",
+  "last": "2026-12-10_158092"
+ },
+ "money": {
+  "totals": {
+   "contests": 7,
+   "entries": 140,
+   "fees": 43.0,
+   "won": 42.13,
+   "net": -0.87,
+   "roi": -0.0202
+  },
+  "series": [
+   {
+    "contests": 7,
+    "entries": 140,
+    "fees": 43.0,
+    "won": 42.13,
+    "net": -0.87,
+    "roi": -0.0202,
+    "slate": "2026-12-10_158092",
+    "date": "2026-12-10",
+    "cum_net": -0.87
+   }
+  ],
+  "by_type": [
+   {
+    "contests": 7,
+    "entries": 140,
+    "fees": 43.0,
+    "won": 42.13,
+    "net": -0.87,
+    "roi": -0.0202,
+    "key": "main",
+    "paused": false,
+    "paused_from": null
+   }
+  ],
+  "by_fee": [
+   {
+    "contests": 5,
+    "entries": 100,
+    "fees": 13.0,
+    "won": 15.63,
+    "net": 2.63,
+    "roi": 0.2026,
+    "key": "$0.25 or less"
+   },
+   {
+    "contests": 2,
+    "entries": 40,
+    "fees": 30.0,
+    "won": 26.5,
+    "net": -3.5,
+    "roi": -0.1167,
+    "key": "$0.26-$1"
+   }
+  ],
+  "by_entries": [
+   {
+    "contests": 7,
+    "entries": 140,
+    "fees": 43.0,
+    "won": 42.13,
+    "net": -0.87,
+    "roi": -0.0202,
+    "key": "20+ entries"
+   }
+  ],
+  "by_week": [
+   {
+    "contests": 7,
+    "entries": 140,
+    "fees": 43.0,
+    "won": 42.13,
+    "net": -0.87,
+    "roi": -0.0202,
+    "key": "2026-W50"
+   }
+  ],
+  "hand": {
+   "lineups": 0,
+   "fees": 0,
+   "won": 0,
+   "net": 0,
+   "roi": null,
+   "note": "Quick lineup hand builds, graded apart from the page's picks (also inside the totals)"
+  }
+ },
+ "finishes": {
+  "season": {
+   "entries": 140,
+   "top1": 0.0,
+   "top10": 0.2143,
+   "cash": 0.4214,
+   "exp_top1": 0.0101,
+   "exp_top10": 0.1002,
+   "exp_cash": 0.2367,
+   "vs_random_dollars": {
+    "mean": null,
+    "se": null,
+    "n": 0
+   },
+   "note": "rates per entry; exp = the field's rate (1% / 10% / paid places over entries); vs_random = entered minus random fills from the kept pool, $ per slate"
+  },
+  "nights": [
+   {
+    "slate": "2026-12-10_158092",
+    "date": "2026-12-10",
+    "entries": 140,
+    "top1": 0.0,
+    "top10": 0.2143,
+    "cash": 0.4214,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2367,
+    "vs_random_dollars": null,
+    "vs_random_pct": null
+   }
+  ],
+  "by_type": {
+   "main": {
+    "entries": 140,
+    "top1": 0.0,
+    "top10": 0.2143,
+    "cash": 0.4214,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2367
+   }
+  },
+  "by_date": {
+   "2026-12-10": {
+    "entries": 140,
+    "top1": 0.0,
+    "top10": 0.2143,
+    "cash": 0.4214,
+    "exp_top1": 0.0101,
+    "exp_top10": 0.1002,
+    "exp_cash": 0.2367
+   }
+  }
+ },
+ "fill_shadow": {
+  "nights": [
+   {
+    "slate": "2026-12-10_158092",
+    "fill_shadow_valorder": {
+     "contests": 7,
+     "lineups": 140,
+     "entered_dollars": 44.8,
+     "arm_dollars": 44.6,
+     "entered_finish": 0.3434,
+     "arm_finish": 0.3469,
+     "arm_minus_entered": -0.2
+    },
+    "fill_shadow_projorder": {
+     "contests": 7,
+     "lineups": 140,
+     "entered_dollars": 44.8,
+     "arm_dollars": 27.15,
+     "entered_finish": 0.3434,
+     "arm_finish": 0.3858,
+     "arm_minus_entered": -17.65
+    }
+   }
+  ],
+  "projorder": {
+   "nights": 1,
+   "ahead": 0,
+   "behind": 1,
+   "dollars": {
+    "mean": -17.65,
+    "se": null,
+    "n": 1
+   },
+   "finish": {
+    "mean": 0.042,
+    "se": null,
+    "n": 1
+   }
+  }
+ },
+ "swaps": {
+  "season": {
+   "accepted": {
+    "swaps": 119,
+    "in_won": 57,
+    "gain": {
+     "mean": -1.987,
+     "se": 1.569,
+     "n": 119
+    }
+   },
+   "not_taken": {
+    "swaps": 0,
+    "in_won": 0,
+    "gain": {
+     "mean": null,
+     "se": null,
+     "n": 0
+    }
+   }
+  },
+  "nights": [
+   {
+    "slate": "2026-12-08_157921",
+    "accepted": {
+     "swaps": 88,
+     "in_won": 52,
+     "gain": {
+      "mean": 2.153,
+      "se": 1.721,
+      "n": 88
+     }
+    },
+    "not_taken": {
+     "swaps": 0,
+     "in_won": 0,
+     "gain": {
+      "mean": null,
+      "se": null,
+      "n": 0
+     }
+    }
+   },
+   {
+    "slate": "2026-12-10_158092",
+    "accepted": {
+     "swaps": 31,
+     "in_won": 5,
+     "gain": {
+      "mean": -13.742,
+      "se": 2.558,
+      "n": 31
+     }
+    },
+    "not_taken": {
+     "swaps": 0,
+     "in_won": 0,
+     "gain": {
+      "mean": null,
+      "se": null,
+      "n": 0
+     }
+    }
+   }
+  ]
+ },
+ "ownership": {
+  "season": {
+   "n": 130,
+   "mae": 5.26,
+   "off": 0.0923,
+   "bias": 3.59
+  },
+  "nights": [
+   {
+    "n": 130,
+    "mae": 5.26,
+    "off": 0.0923,
+    "bias": 3.59,
+    "slate": "2026-12-10_158092"
+   }
+  ]
+ }
+}

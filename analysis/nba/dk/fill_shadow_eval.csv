@@ -1,0 +1,22 @@
+date,draft_group,contest_id,contest,type,entries,fee,who,lineups,dollars,fees,finish_pct,top100
+2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,entered,20,6.5,5.0,0.3478,0.0
+2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_valorder,20,6.5,5.0,0.3478,0.0
+2026-12-10,158092,198648247,NBA $2.5K Quarter Jukebox [Just $0.25!],main,11890,0.25,fill_shadow_projorder,20,3.75,5.0,0.3854,0.0
+2026-12-10,158092,198648248,NBA $25K mini-MAX [150 Entry Max],main,59453,0.5,entered,20,9.0,10.0,0.3663,0.0
+2026-12-10,158092,198648248,NBA $25K mini-MAX [150 Entry Max],main,59453,0.5,fill_shadow_valorder,20,9.0,10.0,0.3663,0.0
+2026-12-10,158092,198648248,NBA $25K mini-MAX [150 Entry Max],main,59453,0.5,fill_shadow_projorder,20,4,10.0,0.41,0.0
+2026-12-10,158092,198649515,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.7,2.0,0.3176,0.0
+2026-12-10,158092,198649515,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.5,2.0,0.3292,0.1
+2026-12-10,158092,198649515,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.6,2.0,0.3619,0.05
+2026-12-10,158092,198649516,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.6,2.0,0.321,0.0
+2026-12-10,158092,198649516,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.6,2.0,0.334,0.15
+2026-12-10,158092,198649516,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.5,2.0,0.372,0.05
+2026-12-10,158092,198653972,NBA $12K And-One [20 Entry Max],main,14268,1.0,entered,20,19.0,20.0,0.3618,0.0
+2026-12-10,158092,198653972,NBA $12K And-One [20 Entry Max],main,14268,1.0,fill_shadow_valorder,20,19.0,20.0,0.3618,0.0
+2026-12-10,158092,198653972,NBA $12K And-One [20 Entry Max],main,14268,1.0,fill_shadow_projorder,20,13.5,20.0,0.4047,0.0
+2026-12-10,158092,198685862,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.5,2.0,0.3416,0.1
+2026-12-10,158092,198685862,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.5,2.0,0.3416,0.1
+2026-12-10,158092,198685862,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.6,2.0,0.3786,0.05
+2026-12-10,158092,198686209,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,entered,20,2.5,2.0,0.3476,0.1
+2026-12-10,158092,198686209,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_valorder,20,2.5,2.0,0.3476,0.1
+2026-12-10,158092,198686209,NBA $250 Dime Time [Just $0.10!],main,2972,0.1,fill_shadow_projorder,20,1.2,2.0,0.3877,0.05

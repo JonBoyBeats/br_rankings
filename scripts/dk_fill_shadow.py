@@ -17,6 +17,15 @@ build's cut and fill replayed twice on the bank as cut with the same seeds, fill
 fill_shadow_nozs (teamZS off, PREVIOUS); dk_eval.py grades the pair (zs_pair: bank_at, kept, secs).
 
   python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror [--force] [--only DAY_DG]
+
+NBA (2026-12-11, the owner's batch 2 item 2.4; logging and grading only, the NBA fill unchanged):
+  DK_SPORT=nba python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror --brr ../battle-royale-research
+reads analysis/nba/dk/builds and writes analysis/nba/dk/fill_shadow/<day>_<dg>.json. The page is dk.html?sport=nba on the
+mirror's dk_nba_latest.json as it stood at lock (or the build's save, if earlier), with ETR's file as the build had it
+(battle-royale-research data/dk/nba/sources/etr, private: the last one banked before the save) loaded, so the page builds
+the same seeded NBA field. Two arms from the build's kept pool: fill_shadow_valorder (the live NBA fill, sim value order:
+the replay, against which entered is checked) and fill_shadow_projorder (the same fill with the mains best first by
+projection order, CBB's FILL_PROJ; the NBA shadow arm, not live). dk_eval.py fillshadow grades both with entered.
 """
 import argparse, csv, datetime as dt, glob, json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,6 +94,82 @@ def night_files(mirror, B, src_dir=None):
         return None, "no morning file with the slate before lock"
     d["sources"] = source_files(src_dir, B)
     return d, None
+
+
+def nba_night(mirror, B, brr):
+    """night_files for an NBA build: {sport, dg, slates (dk_nba_latest.json at lock with the slate), etr {name, text}}."""
+    import nba_dk_classic as NC
+    import nba_dk_record as NR
+    g, day = str(B["draft_group"]), B.get("day")
+    start, slate = NR.slate_at_lock(mirror, day, g)
+    if not slate:
+        return None, "no dk_nba_latest.json with the slate before lock"
+    sv = B.get("saved_at")
+    t = min(start, dt.datetime.fromisoformat(sv.replace("Z", "+00:00"))) if sv else start
+    doc = None
+    for _, sha in reversed(mirror.versions("dk_nba_latest.json", t - dt.timedelta(days=2), t)):
+        d = mirror.show(sha, "dk_nba_latest.json")
+        if any(str(x.get("draft_group_id")) == g for x in (d or {}).get("slates") or []):
+            doc = d
+            break
+    if not doc:
+        return None, "no dk_nba_latest.json with the slate before the save"
+    if not brr:
+        return None, "ETR's file is in battle-royale-research (--brr)"
+    fs = [f for f in NC.etr_files(brr, day, g) if added_before(f, sv) or not sv]
+    if not fs:
+        return None, "no ETR file banked for %s_%s before the save" % (day, g)
+    return {"sport": "nba", "dg": g, "at": (t - dt.timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "slates": doc, "etr": {"name": os.path.basename(fs[-1]), "text": open(fs[-1], encoding="utf-8").read()}}, None
+
+
+def run_nba(mirror, force=False, only=None, builds=None, brr=None):
+    """run() for NBA builds: the two NBA arms (fill_shadow_valorder, fill_shadow_projorder), one file per build."""
+    os.makedirs(OUT, exist_ok=True)
+    done = []
+    for bf in sorted(glob.glob(os.path.join(builds or E.BUILDS, "dk_bank_*.json"))):
+        B = json.load(open(bf))
+        day, g = B.get("day"), str(B.get("draft_group"))
+        key = "%s_%s" % (day, g)
+        of = os.path.join(OUT, key + ".json")
+        if (only and key not in only) or not wanted(B) or (os.path.exists(of) and not force):
+            continue
+        base = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "date": day, "draft_group": g}
+        night, why = nba_night(mirror, B, brr)
+        if not night:
+            log(dict(base, status="failed", why=why))
+            print("  fill shadow %s: %s" % (key, why))
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as t:
+            json.dump(night, t)
+            nf = t.name
+        r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_fill_shadow.js"), nf, bf],
+                           capture_output=True, text=True, timeout=3600)
+        os.unlink(nf)
+        try:
+            o = json.loads(r.stdout) if not r.returncode else None
+        except ValueError:
+            o = None
+        if not o or o.get("err") or not o.get("fill_shadow_valorder") or o.get("fill_shadow_projorder") is None:
+            why = (o or {}).get("err") or (r.stderr.strip()[-300:] if r.returncode else "") or "an empty fill"
+            log(dict(base, status="failed", why=why))
+            print("  fill shadow %s: FAILED %s" % (key, why))
+            continue
+        pf = B.get("portfolios") or {}
+        hand = lambda c: set(((B.get("hand_entries") or {}).get(c) or {}).get("idx") or [])
+        same = {cid: sorted(v) == sorted(i for i in pf.get(cid) or [] if i not in hand(cid)) for cid, v in o["fill_shadow_valorder"].items()}
+        doc = {"date": day, "draft_group": g, "sport": "nba", "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
+               "etr": night["etr"]["name"], "fill_shadow_valorder": o["fill_shadow_valorder"], "fill_shadow_projorder": o["fill_shadow_projorder"],
+               # the replay check: per contest, whether the value-order replay is the entered portfolio (hand builds out)
+               "replay_same": same, "main_fill": (B.get("pick") or {}).get("mainFill") or "random", "ids": o["ids"],
+               "profiles": o.get("profiles"), "contests": o.get("contests"), "entries": o.get("entries"), "msgs": o.get("msgs"),
+               "field": o.get("field"), "page_errors": o.get("errors") or []}
+        json.dump(doc, open(of, "w"), indent=0)
+        n = lambda a: sum(len(v) for v in o[a].values())
+        log(dict(base, status="ok", why="nba: replay = entered in %d of %d contests" % (sum(same.values()), len(same))))
+        print("  fill shadow %s: value order %d (= entered in %d of %d contests), projection order %d" % (
+            key, n("fill_shadow_valorder"), sum(same.values()), len(same), n("fill_shadow_projorder")))
+        done.append(key)
+    return done
 
 
 def log(row):
@@ -175,7 +260,10 @@ def main(argv=None):
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--builds")
     ap.add_argument("--sources", help="battle-royale-research data/dk/cbb/sources (private): blend the paid files as the page could")
+    ap.add_argument("--brr", help="NBA (DK_SPORT=nba): the battle-royale-research checkout, for ETR's banked file")
     a = ap.parse_args(argv)
+    if E.NBA:
+        return run_nba(E.Mirror(a.mirror), a.force, set(a.only) if a.only else None, a.builds, a.brr)
     run(E.Mirror(a.mirror), a.force, set(a.only) if a.only else None, a.builds, a.sources)
 
 

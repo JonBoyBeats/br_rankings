@@ -550,7 +550,147 @@ def decisions(md_all, srcdoc, sel=None):
 
 
 # ---- the document ------------------------------------------------------------------------------------------------
+# ---- NBA (2026-12-11, the owner's batch 2 item 2.4) --------------------------------------------------------------
+# DK_SPORT=nba python3 scripts/dk_eval.py results: analysis/nba/dk/results.json and scorecard.md, from NBA's own eval.csv
+# (dk_eval.py nightly), fill_shadow_eval.csv (fillshadow), swap_grades.csv (swaps) and own_eval.csv. Aggregates only, as
+# CBB's: money (P&L), finishes, the fill shadow (entered vs the value-order replay and the projection-order shadow arm),
+# late swap, and the ownership chalk band. No arms table, decisions or cards: NBA has no versioned arms yet.
+NBA_FILL_ARMS = ("fill_shadow_valorder", "fill_shadow_projorder")
+
+
+def nba_fill_shadow(rows=None):
+    """Per night, entered against each NBA fill arm on the real standings, every contest both were graded in: dollars
+    (the arm scaled to the entered count) and mean finish pct (lower = better); the projection-order arm's counter."""
+    rows = (E.read(E.FILL_SHADOW_EVAL) if os.path.exists(E.FILL_SHADOW_EVAL) else []) if rows is None else rows
+    by = defaultdict(lambda: defaultdict(dict))
+    for r in rows:
+        by["%s_%s" % (r["date"], r["draft_group"])][r["contest_id"]][r["who"]] = r
+    nights = []
+    for k, cs in sorted(by.items()):
+        n = {"slate": k}
+        for a in NBA_FILL_ARMS:
+            full = [c for c in cs.values() if "entered" in c and a in c]
+            if not full:
+                n[a] = None
+                continue
+            sc = lambda c: S.num(c["entered"]["lineups"]) / S.num(c[a]["lineups"]) if S.num(c[a]["lineups"]) else 1
+            w = sum(S.num(c["entered"]["lineups"]) for c in full)
+            n[a] = {"contests": len(full), "lineups": int(w),
+                    "entered_dollars": r2(sum(S.num(c["entered"]["dollars"]) for c in full)),
+                    "arm_dollars": r2(sum(S.num(c[a]["dollars"]) * sc(c) for c in full)),
+                    "entered_finish": r2(sum(S.num(c["entered"]["finish_pct"]) * S.num(c["entered"]["lineups"]) for c in full) / w, 4),
+                    "arm_finish": r2(sum(S.num(c[a]["finish_pct"]) * S.num(c["entered"]["lineups"]) for c in full) / w, 4)}
+            n[a]["arm_minus_entered"] = r2(n[a]["arm_dollars"] - n[a]["entered_dollars"])
+        nights.append(n)
+    po = [n["fill_shadow_projorder"] for n in nights if n.get("fill_shadow_projorder")]
+    return {"nights": nights, "projorder": {"nights": len(po), "ahead": sum(1 for x in po if x["arm_minus_entered"] > 0),
+                                            "behind": sum(1 for x in po if x["arm_minus_entered"] < 0),
+                                            "dollars": ms([x["arm_minus_entered"] for x in po]),
+                                            "finish": ms([x["arm_finish"] - x["entered_finish"] for x in po])}}
+
+
+def nba_swaps(rows=None):
+    """Late swap graded (swap_grades.csv): per night and in all, accepted and not-taken swaps, the player in minus the
+    player out in DraftKings points."""
+    rows = (E.read(E.SWAP_GRADES) if os.path.exists(E.SWAP_GRADES) else []) if rows is None else rows
+    def agg(rs):
+        g = [S.num(r["gain_actual"]) for r in rs if S.num(r.get("gain_actual")) is not None]
+        return {"swaps": len(g), "in_won": sum(1 for x in g if x > 0), "gain": ms(g)}
+    out = {"season": {}, "nights": []}
+    for lab, v in (("accepted", "1"), ("not_taken", "0")):
+        out["season"][lab] = agg([r for r in rows if r.get("accepted") == v])
+    for sl in sorted({"%s_%s" % (r["date"], r["draft_group"]) for r in rows}):
+        rs = [r for r in rows if "%s_%s" % (r["date"], r["draft_group"]) == sl]
+        out["nights"].append({"slate": sl, **{lab: agg([r for r in rs if r.get("accepted") == v]) for lab, v in (("accepted", "1"), ("not_taken", "0"))}})
+    return out
+
+
+def nba_own(rows=None):
+    """The ownership grade's chalk band (dk_eval CHALK_OWN, the CBB headline): players with max(projected, actual) at or
+    over 15%, MAE in points, the share off by CHALK_OFF+ and the bias (actual minus projected), per night and in all."""
+    rows = (E.read(E.OWN_EVAL) if os.path.exists(E.OWN_EVAL) else []) if rows is None else rows
+    def band(rs):
+        b = [(S.num(r["own_proj"]), S.num(r["own_actual"])) for r in rs if S.num(r.get("own_proj")) is not None and S.num(r.get("own_actual")) is not None]
+        b = [(p, a) for p, a in b if max(p, a) >= E.CHALK_OWN]
+        if not b:
+            return {"n": 0, "mae": None, "off": None, "bias": None}
+        return {"n": len(b), "mae": r2(St.mean(abs(a - p) for p, a in b)), "off": r2(sum(1 for p, a in b if abs(a - p) >= E.CHALK_OFF) / len(b), 4),
+                "bias": r2(St.mean(a - p for p, a in b))}
+    nights = defaultdict(list)
+    for r in rows:
+        nights["%s_%s" % (r["date"], r["draft_group"])].append(r)
+    return {"season": band(rows), "nights": [dict(band(v), slate=k) for k, v in sorted(nights.items())]}
+
+
+def build_nba(today=None):
+    evals = E.read(E.EVAL) if os.path.exists(E.EVAL) else []
+    mine = my_rows(evals)
+    slates = sorted({r["slate"] for r in mine})
+    meta = {"sport": "nba", "title": "NBA DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "nights": len(slates), "first": slates[0] if slates else None, "last": slates[-1] if slates else None}
+    return {"meta": meta, "money": money(mine, hand_rows(evals)), "finishes": finishes(mine), "fill_shadow": nba_fill_shadow(),
+            "swaps": nba_swaps(), "ownership": nba_own()}
+
+
+def f_money(x):
+    return "-" if x is None else ("-$%.2f" % -x if x < 0 else "$%.2f" % x)
+
+
+def nba_md(doc):
+    m, f, fs, sw, ow = doc["meta"], doc["money"], doc["finishes"], doc["swaps"], doc["ownership"]
+    t = f["totals"]
+    out = ["# DraftKings NBA scorecard", "",
+           "%d graded nights (%s to %s). Generated by `DK_SPORT=nba python3 scripts/dk_eval.py results` with results.json; "
+           "do not edit by hand." % (m["nights"], m["first"] or "-", m["last"] or "-"), "",
+           "## Money", "",
+           "- Season: %d contests, %d entries, fees %s, won %s, net %s, ROI %s" % (t["contests"], t["entries"], f_money(t["fees"]), f_money(t["won"]),
+                                                                                f_money(t["net"]), "-" if t["roi"] is None else "%+.1f%%" % (100 * t["roi"])), ""]
+    if f["series"]:
+        out += ["| Night | Contests | Entries | Fees | Won | Net | Cumulative |", "|---|---|---|---|---|---|---|"]
+        out += ["| %s | %d | %d | %s | %s | %s | %s |" % (r["slate"], r["contests"], r["entries"], f_money(r["fees"]), f_money(r["won"]), f_money(r["net"]), f_money(r["cum_net"]))
+                for r in f["series"]]
+        out.append("")
+    s = fs["season"]
+    out += ["## Finishes", "", "- Per entry: top 1%% %s (field %s), top 10%% %s (field %s), cash %s (field %s); %d entries" % (
+        s.get("top1"), s.get("exp_top1"), s.get("top10"), s.get("exp_top10"), s.get("cash"), s.get("exp_cash"), s.get("entries") or 0), ""]
+    out += ["## Fill: projection order (shadow) and the value-order replay", "",
+            "Entered (the live NBA fill, sim value order) against fill_shadow_projorder (the same fill, the mains best first by "
+            "projection order, CBB's FILL_PROJ; a shadow, not live) and fill_shadow_valorder (the replay of the live fill: equal to "
+            "entered when the page's state was rebuilt exactly). Dollars: the arm scaled to the entered count; finish pct: lower is better.", ""]
+    po = doc["fill_shadow"]["projorder"]
+    out.append("- Projection order minus entered: %d nights, ahead %d, behind %d; $ %s a night; finish pct %s" % (
+        po["nights"], po["ahead"], po["behind"], fms(po["dollars"]), fms(po["finish"], 4)))
+    for n in doc["fill_shadow"]["nights"]:
+        for a in NBA_FILL_ARMS:
+            x = n.get(a)
+            if x:
+                out.append("- %s %s: %d contests, %d lineups; entered %s, arm %s (%s); finish %.4f vs %.4f" % (
+                    n["slate"], a, x["contests"], x["lineups"], f_money(x["entered_dollars"]), f_money(x["arm_dollars"]),
+                    f_money(x["arm_minus_entered"]), x["entered_finish"], x["arm_finish"]))
+    out.append("")
+    out += ["## Late swap", ""]
+    for lab in ("accepted", "not_taken"):
+        x = sw["season"][lab]
+        out.append("- %s: %d swaps graded, the player in outscored the player out on %d; %s DK points a swap" % (
+            lab.replace("_", " "), x["swaps"], x["in_won"], fms(x["gain"])))
+    out.append("")
+    o = ow["season"]
+    out += ["## Ownership: the chalk band", "",
+            "- Players at 15%%+ projected or actual: n %d, MAE %s points, off by 10+ %s, bias (actual − projected) %s" % (
+                o["n"], o["mae"], o["off"], o["bias"]), ""]
+    return out
+
+
+def fms(x, k=2):
+    """A ms() summary as text: mean ± SE (n)."""
+    if not x or x.get("n", 0) == 0 or x.get("mean") is None:
+        return "-"
+    return ("%+." + str(k) + "f ± %s (n %d)") % (x["mean"], "-" if x.get("se") is None else ("%." + str(k) + "f") % x["se"], x["n"])
+
+
 def build(slates=None, arms=None, today=None):
+    if E.NBA:
+        return build_nba(today)
     slates = S.collect() if slates is None else slates
     arms = arms or dk_arms.load()
     today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
@@ -800,6 +940,8 @@ def conform(sc, dec, mon, fin, slates, last):
 
 def render_md(doc):
     """scorecard.md from the document (the same text the scorecard always wrote)."""
+    if (doc.get("meta") or {}).get("sport") == "nba":
+        return nba_md(doc)
     t = doc["scorecard"]
     out = list(t["head"])
     if not t["arms"]:
@@ -850,6 +992,10 @@ def tracker_md(doc):
 def main(a=None):
     doc = build()
     write(doc)
+    if E.NBA:
+        print("NBA results.json: %d nights of money, %d nights of finishes, %d fill-shadow nights, %d swap nights" % (
+            len(doc["money"]["series"]), len(doc["finishes"]["nights"]), len(doc["fill_shadow"]["nights"]), len(doc["swaps"]["nights"])))
+        return doc
     print("results.json: %d decisions due, %d nights of money, %d nights of finishes, %d tracker rows, %d shadows" % (
         len(doc["decisions"]), len((doc.get("money") or {}).get("series", [])), len((doc.get("finishes") or {}).get("nights", [])),
         len(doc["tracker"]["arms"]), len(doc["tracker"]["shadows"])))

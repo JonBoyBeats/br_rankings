@@ -30,7 +30,75 @@ async function routes(pg) {
   await pg.route(/dk_cbb_writeups|own_watch\.json|field_fit\.json|lab\.json|bank_noise|triangulation|api\.github\.com|espn/, r => r.fulfill({ status: 404, body: "" }));
 }
 
-(async () => {
+// NBA (2026-12-11, the owner's batch 2 item 2.4; logging only): night.json { sport: "nba", dg, slates (dk_nba_latest.json at
+// lock), etr { name, text } }. dk.html?sport=nba with the build's saved state and ETR's file loaded (the page builds the
+// same seeded NBA field from it), Load build, the build's pick settings, then two fills from its kept pool:
+//   fill_shadow_valorder   the live NBA fill (sim value order; NBA never took CBB's projection order): the replay
+//   fill_shadow_projorder  the same fill with fillProjLive() true: the mains best first by projection order (FILL_PROJ)
+async function nba() {
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "fillshadow-")), { viewport: { width: 1440, height: 1000 } });
+  const op = B.operator || {};
+  const st = { proj: op.proj || {}, lock: op.lock || {}, excl: op.excl || {}, cap: op.cap || {}, floor: op.floor || {}, outs: B.outs || {},
+               ins: B.ins || {}, deepIn: op.deep_in || {}, stars: {}, rules: op.rules || [], lockFill: op.lock_fill || "draws", qplay: B.q_play || {} };
+  await ctx.addInitScript(([dg, st, day]) => {
+    let a = 20261203; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    if (!sessionStorage.getItem("fs:init")) {
+      sessionStorage.setItem("fs:init", "1");
+      localStorage.setItem("dkcbb:slatePick", JSON.stringify({ day: day, dg: dg }));
+      localStorage.setItem("dkcbb:" + dg, JSON.stringify(st));
+    }
+  }, [dg, st, B.day]);
+  const pg = await ctx.newPage(), errors = [];
+  await pg.clock.setFixedTime(new Date(N.at));        // the page as it was just before the save (or lock): the slate still open
+  pg.on("pageerror", e => errors.push(e.message));
+  await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await pg.route(/raw\.githubusercontent|api\.github\.com|espn|dk_cbb|cbb_news|gate\.json|own_watch|field_fit|lab\.json|bank_noise|nba_noise|noise\.json|triangulation|own_va/,
+    r => r.fulfill({ status: 404, body: "" }));
+  await pg.route(/dk_nba_latest/, r => r.fulfill({ body: JSON.stringify(N.slates), contentType: "application/json" }));   // after: the last route wins
+  await pg.goto("file://" + path.join(ROOT, "dk.html") + "?sport=nba");
+  await pg.waitForFunction(() => typeof rows !== "undefined" && rows && rows.length > 0 && document.querySelector("#players .row"), null, { timeout: 120000 });
+  const pre = await pg.evaluate(([dg, etr]) => {
+    if (String(slate.draft_group_id) !== dg) { $("slate").value = dg; pick(); }
+    if (String(slate.draft_group_id) !== dg) return { err: "slate " + dg + " not in dk_nba_latest.json at lock" };
+    const m = etrIngest(etr.text, etr.name);
+    return m ? { err: "ETR: " + m } : {};
+  }, [dg, N.etr]);
+  let out = pre;
+  if (!pre.err) {
+    await pg.waitForFunction(() => { const F = fieldDoc.slates[String(slate.draft_group_id)]; return F && F.field && F.field.length; }, null, { timeout: 1800000 });
+    out = await pg.evaluate(async B => {
+      const lr = loadBuild(B);
+      if (lr.err) return { err: lr.err };
+      const pk = B.pick || {};
+      if (pk.maxExpo != null) $("maxExpo").value = pk.maxExpo;
+      if (pk.minUnique != null) $("minUnique").value = pk.minUnique;
+      if (pk.maxCore != null) $("maxCore").value = pk.maxCore;
+      $("maxUse").value = pk.maxUse != null ? pk.maxUse : 3;
+      if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
+      if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
+      if ($("smallFill") && pk.smallFill) $("smallFill").value = pk.smallFill;
+      const msgs = {}, res = {};
+      { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
+      const fpl = window.fillProjLive;
+      window.fillProjLive = function () { return true; };
+      try { const po = {}; msgs.fill_shadow_projorder = await pickPortfolios(po); res.fill_shadow_projorder = po; } finally { window.fillProjLive = fpl; }
+      const ids = {}, prof = {}, contests = {};
+      Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
+      Object.keys(entriesN()).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c) { prof[cid] = profileOf(c);
+        contests[cid] = { name: c.name, size: c.size, fee: c.entry_fee, payouts: c.payouts, max_per_user: c.max_per_user, profile: prof[cid] }; } });
+      const F = fieldDoc.slates[String(slate.draft_group_id)];
+      return { fill_shadow_valorder: res.fill_shadow_valorder, fill_shadow_projorder: res.fill_shadow_projorder, ids, msgs, profiles: prof, contests,
+               entries: entriesN(), bank: BANK.lineups.length, kept: CUT && CUT.keep ? CUT.keep.length : 0, field: { n: F.field.length, pool: F.field_pool.length } };
+    }, B);
+  }
+  out.errors = errors;
+  process.stdout.write(JSON.stringify(out));
+  await ctx.close();
+}
+
+if (N.sport === "nba") nba().catch(e => { console.error(e); process.exit(1); });
+else (async () => {
   const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "fillshadow-")), { viewport: { width: 1440, height: 1000 } });
   const op = B.operator || {};
   const st = { proj: op.proj || {}, lock: op.lock || {}, excl: op.excl || {}, cap: op.cap || {}, floor: op.floor || {}, outs: B.outs || {},
