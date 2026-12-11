@@ -43,3 +43,5 @@ date,draft_group,group,players,exposure,exp_src,own_proj,hit25,rate25,top1_lineu
 2026-12-08,157597,kept,26,0.0738,entered,5.39,2,0.0769,53,54,0.0392,7,fix-2026-12-08-small-payouts-regrade
 2026-12-09,157973,capped,12,0,entered,0.22,0,0.0,55,0,0.0,7,display-2026-12-09-own-review
 2026-12-09,157973,kept,19,0.0025,entered,1.92,2,0.1053,55,13,0.0124,7,display-2026-12-09-own-review
+2026-12-10,157975,capped,13,0.0061,entered,0.87,1,0.0769,46,42,0.0702,6,test-2026-12-10-dkpage-pinned-fixtures
+2026-12-10,157975,kept,12,0.0581,entered,12.86,1,0.0833,46,36,0.0652,6,test-2026-12-10-dkpage-pinned-fixtures

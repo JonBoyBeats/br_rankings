@@ -13,86 +13,86 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 ### Scoreboards
 
 - **F1+F2: bench refit before the team fit** · ADOPTED · since 2026-12-03
-  - Kept 2026-12-09; ▲ on 6 of 8 nights, 3 of the last 5.
-  - Nights: ▲▲▲▲▼▲▲▼
-  - Forward: gain +0.029 ± 0.025 over 8 nights (DIRECTIONAL).
+  - Kept 2026-12-09; ▲ on 6 of 9 nights, 2 of the last 5.
+  - Nights: ▲▲▲▲▼▲▲▼▼
+  - Forward: gain +0.009 ± 0.030 over 9 nights (DIRECTIONAL).
   - Backtest: n 6: T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS. (battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md))
-  - Forward: 8 of 7; decision: Closed: kept 2026-12-09 (versions.csv proj-2026-12-09-f1f2-kept); flag for review if behind on most of the last 7 nights. The test's rule was: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
+  - Forward: 9 of 7; decision: Closed: kept 2026-12-09 (versions.csv proj-2026-12-09-f1f2-kept); flag for review if behind on most of the last 7 nights. The test's rule was: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
 - **Source blend: median of ours / Gajewski / RotoWire** · ADOPTED · since 2026-11-28
-  - Adopted 2026-12-08; ▲ on 10 of 13 nights, 3 of the last 5.
-  - Nights: ▲▲▲▲▲▼▲▲▲▼▼▲▲
-  - Forward: gain +0.224 ± 0.082 over 13 nights (PROVEN).
+  - Adopted 2026-12-08; ▲ on 11 of 14 nights, 3 of the last 5.
+  - Nights: ▲▲▲▲▲▼▲▲▲▼▼▲▲▲
+  - Forward: gain +0.224 ± 0.076 over 14 nights (PROVEN).
   - Backtest: n 10: 7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired. (versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8))
-  - Forward: 13 of 7; decision: Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
+  - Forward: 14 of 7; decision: Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
 - **Minutes by tier, per source**
-  - ▲ on 3 of 15 nights, 2 of the last 5.
-  - Nights: ▲▼·▼▼▼▼▼▼▼▼▲▼▲▼
-  - Era 3 5.50 ± 0.23 over 8 nights; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
+  - ▲ on 3 of 16 nights, 2 of the last 5.
+  - Nights: ▲▼·▼▼▼▼▼▼▼▼▲▼▲▼▼
+  - Era 3 5.45 ± 0.21 over 9 nights; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
 - **Points per minute, rolling, per source**
-  - ▲ on 3 of 15 nights, 2 of the last 5.
-  - Nights: ▼▼▲▼··▼▼·▼▲▲···
-  - Era 3 0.238 ± 0.009 over 8 nights; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
+  - ▲ on 3 of 16 nights, 1 of the last 5.
+  - Nights: ▼▼▲▼··▼▼·▼▲▲···▼
+  - Era 3 0.232 ± 0.010 over 9 nights; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
 - **Median blend vs component blend**
-  - ▲ on 8 of 15 nights, 3 of the last 5.
-  - Nights: ·▼▲·▼▲▼▲▲▲▲▲▼▲▼
-  - Forward: median − component points MAE +0.042 ± 0.066 (▲ component better), ahead on 1 of 2 (too few); re-read at 10; Backfill 2026-11-27 to 2026-12-07 (prereg replay, context only): median − component points MAE +0.026 ± 0.021 (▲ component better), ahead on 9 of 13
+  - ▲ on 9 of 16 nights, 3 of the last 5.
+  - Nights: ·▼▲·▼▲▼▲▲▲▲▲▼▲▼▲
+  - Forward: median − component points MAE +0.042 ± 0.038 (▲ component better), ahead on 2 of 3 (DIRECTIONAL); re-read at 10; Backfill 2026-11-27 to 2026-12-07 (prereg replay, context only): median − component points MAE +0.026 ± 0.021 (▲ component better), ahead on 9 of 13
 - **Starters and outs at lock, by source**
-  - ▲ on 8 of 15 nights, 3 of the last 5.
-  - Nights: ▲··▼▲▲▲▲·▼▲▲▼▲▼
-  - Era 3 2.5% ± 1.0% over 8 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
-  - Night records, every graded night: outs at lock that played 8 of 193; starters under 8 minutes 15 of 856.
+  - ▲ on 9 of 16 nights, 3 of the last 5.
+  - Nights: ▲··▼▲▲▲▲·▼▲▲▼▲▼▲
+  - Era 3 2.2% ± 0.9% over 9 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
+  - Night records, every graded night: outs at lock that played 8 of 195; starters under 8 minutes 15 of 867.
 - **Team totals vs Vegas**
-  - ▲ on 14 of 33 nights, 3 of the last 5.
-  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼··▼▲▲▲▲▲▼▼▼▲▲▲▼
-  - Era 3 7.5 ± 0.6 over 8 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
-  - Season: bias (actual − implied) +0.4 ± 0.8 points over 33 nights; our team DK points vs actual, MAE 17.2 ± 0.8.
+  - Trending better over the last 5 nights.
+  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼··▼▲▲▲▲▲▼▼▼▲▲▲▼▲
+  - Era 3 7.2 ± 0.6 over 9 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
+  - Season: bias (actual − implied) +0.3 ± 0.8 points over 34 nights; our team DK points vs actual, MAE 17.0 ± 0.8.
 
 ## Ownership
 
 ### Open tests
 
 - **Ownership: Gajewski value + game total (VA + T)** · ADOPTED · since 2026-12-01 (VA); 2026-12-03 (game-total term)
-  - Backtested strong on 6 nights; ahead on 7 of the first 9 forward nights.
-  - Nights: ▲▲▲▼▲▲▲▲▼
-  - Forward: gain +1.231 ± 0.558 over 9 nights (PROVEN).
+  - DECISION DUE: 10 of 10 in, ahead 8.
+  - Nights: ▲▲▲▼▲▲▲▲▼▲
+  - Forward: gain +1.242 ± 0.499 over 10 nights (PROVEN).
   - Backtest: n 6: VA vs V0 chalk MAE +1.09 ± 0.13 (6 of 6); the game-total term on VA +0.173 ± 0.068 (5 of 6, PROVEN), off-10+ +0.031 ± 0.010 (6 of 6), top-8 not worse. (versions.csv own-2026-12-03-va-total; battle-royale-research own_ship 43d97cb0)
-  - Forward: 9 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
+  - Forward: 10 of 10; decision: Keep if ahead of V0 on most Gajewski nights by rule 5; revert to V0 (game term: to VA) if behind on most.
 ### Scoreboards
 
 - **Chalk miss**
-  - ▲ on 12 of 31 nights, 1 of the last 5.
-  - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼▲▼·▼▲·▼▼
-  - Era 3 11.20 ± 1.05 over 8 nights; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
+  - ▲ on 13 of 32 nights, 1 of the last 5.
+  - Nights: ▲▼▼▼▼▲▼▲▲▲▼▲·▲▲▼▼▼▲▲▼·▼▲▼▲▼▲·▼▼·
+  - Era 3 11.16 ± 0.93 over 9 nights; Prior era: Era 2 10.36 ± 1.30 over 5 nights (chalk-band MAE)
 - **Top-8 concentration**
-  - ▲ on 13 of 27 nights, 2 of the last 5.
-  - Nights: ▲▲▼▲▼▲▼▼▲▲·▼▼▲▲▼▲▲▼▲▼▼▲▲▼▼·
-  - Mains: signed +13.0, |miss| 25.2; we under-project concentration on 18 of 27 nights.
-  - Flagship: signed -10.4, |miss| 33.1; we under-project concentration on 10 of 24 nights. Small group: signed +32.7, |miss| 58.8; we under-project concentration on 3 of 4 nights. Positive = the real field chalkier than we fed the sim.
+  - ▲ on 13 of 28 nights, 2 of the last 5.
+  - Nights: ▲▲▼▲▼▲▼▼▲▲·▼▼▲▲▼·▲▼▲▼▼▲▲▼▼·▲
+  - Mains: signed +12.6, |miss| 24.4; we under-project concentration on 19 of 28 nights.
+  - Flagship: signed -8.5, |miss| 33.3; we under-project concentration on 11 of 25 nights. Small group: signed +32.7, |miss| 58.8; we under-project concentration on 3 of 4 nights. Positive = the real field chalkier than we fed the sim.
 - **Top-3 chalk hit rate**
-  - ▲ on 15 of 31 nights, 3 of the last 5.
-  - Nights: ▼▲▼▲▼▲▲▲▼▲▼▼▲▲▲▲▼▲▲▼▼▼▼▼▼▼▼▲▲·▲
-  - Era 3 54% ± 8% over 8 nights; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
+  - ▲ on 16 of 32 nights, 4 of the last 5.
+  - Nights: ▼▲▼▲▼▲▲▲▼▲▼▼▲▲▲▲▼▲▲▼▼▼▼▼▼▼▼▲▲▼▲▲
+  - Era 3 56% ± 8% over 9 nights; Prior era: Era 2 46% ± 8% over 5 nights (of the real top 3 we had in our top 3)
 - **Ownership grid by PREDICTED band**
   - A standing table, no nightly mark.
-  - Era 3: 85% of player-contests land in their predicted band (6502 player-contests).
+  - Era 3: 84% of player-contests land in their predicted band (7036 player-contests).
 - **Chalk miss by contest type**
   - A standing table, no nightly mark.
   - Chalk-band MAE per contest, by type and era.
 - **Nightly top-5 ownership misses**
   - A standing table, no nightly mark.
-  - 2026-12-08 (slate 157597): the five biggest misses, real − projected ownership.
-  - Causes over 30 slates: chalk team 48, other 32, Vegas total 29, late out / replacement 25, value concentration 10, price point 3, recency 3.
+  - 2026-12-09 (slate 157973): the five biggest misses, real − projected ownership.
+  - Causes over 31 slates: chalk team 49, other 33, Vegas total 29, late out / replacement 28, value concentration 10, price point 3, recency 3.
 
 ## Field simulation
 
 ### Open tests
 
 - **P+D field: pool draw + chalk core + same-user copies** · ADOPTED · since 2026-12-03
-  - DECISION DUE: 7 of 5 in, ahead 2.
-  - Nights: ▼▼▼▲▲▼▼
-  - Forward: gain -0.429 ± 0.369 over 7 nights (NOISE).
+  - DECISION DUE: 8 of 5 in, ahead 2.
+  - Nights: ▼▼▼▲▲▼▼▼
+  - Forward: gain -0.500 ± 0.327 over 8 nights (NOISE).
   - Backtest: n 5: Main (5 slates): duplicates 60.5% → 26.3% vs real 24.7% (+31.3 ± 2.4, 5 of 5), top-10 share +1.6 ± 1.9 (3 of 5), own-sum +3.2 ± 1.7 (4 of 5), chalk MAE within noise, calibration +0.122 ± 0.068 (4 of 5). Flagship (2 slates): FAILED top-10 −1.3 ± 0.5 and own-sum −2.1 ± 0.3 (0 of 2); adopted by the operator. (battle-royale-research 7b193e73 (vapd_gate_2026-12-03.md))
-  - Forward: 7 of 5; decision: Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights.
+  - Forward: 8 of 5; decision: Monitoring. Flagship: at 5 flagship slates, revert flagship to PREVIOUS (vaReweight) if behind on most. Main: revert if duplicates, top-10 share or calibration fall behind PREVIOUS on most nights.
 - **Mixture valuation: equal vs weighted** · FORWARD TEST · since 2026-11-28 (backfilled)
   - DECISION DUE: 11 of 10 in, ahead 7.
   - Nights: ·▲▼▲▲▲▲▲▼▼▲
@@ -104,25 +104,25 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 
 - **Over-trust gauge**
   - Trending better over the last 5 nights.
-  - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲·▼·▲▲▼▲▲
-  - Era 3 +2.2 ± 4.2 over 8 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
+  - Nights: ▼▼▼▼▼▲·▼·▼▼▼▼▼▼▲▼▼▲·▼·▲▲▼▲▲·
+  - Era 3 +2.1 ± 3.7 over 9 nights; Prior era: Era 2 +1.5 ± 2.6 over 4 nights (ours − field, real − projected points)
 - **Calibration**
   - Trending worse over the last 5 nights.
   - Nights: ▲▼▲▲▲▲▲··▲▼
   - Era 3 +0.26 ± 0.25 over 7 nights; Prior era: Era 2 +0.45 ± 0.49 over 4 nights (quintile monotonicity of the live valuation)
-  - Predicted vs realised over 8 graded builds: top 1% 3.86% vs 3.02%; cash 39.0% vs 32.3%.
+  - Predicted vs realised over 9 graded builds: top 1% 3.61% vs 2.60%; cash 38.1% vs 33.4%.
 - **Score bar: cash line**
-  - ▲ on 0 of 25 nights, 0 of the last 5.
-  - Nights: ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
-  - Era 3 +1.8 ± 3.5 over 8 nights; Prior era: Era 2 +3.5 ± 5.7 over 4 nights (sim − real points)
+  - ▲ on 0 of 26 nights, 0 of the last 5.
+  - Nights: ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
+  - Era 3 -0.2 ± 3.7 over 9 nights; Prior era: Era 2 +3.5 ± 5.7 over 4 nights (sim − real points)
 - **Score bar: top 10%**
-  - ▲ on 2 of 25 nights, 0 of the last 5.
-  - Nights: ▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▼
-  - Era 3 +4.1 ± 3.9 over 8 nights; Prior era: Era 2 +3.6 ± 5.1 over 4 nights (sim − real points)
+  - ▲ on 2 of 26 nights, 0 of the last 5.
+  - Nights: ▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▼▼
+  - Era 3 +1.9 ± 4.1 over 9 nights; Prior era: Era 2 +3.6 ± 5.1 over 4 nights (sim − real points)
 - **Field construction, sim vs real**
-  - ▲ on 3 of 31 nights, 0 of the last 5.
-  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▲▼▼▼▼▼▼▼
-  - Era 3 -30.4 ± 6.7 over 8 nights; Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)
+  - ▲ on 3 of 32 nights, 0 of the last 5.
+  - Nights: ▼▼▼▼▼▼▼▼▲▼▼▼▼▼▼▼▼▼▲▼▼▼▼▲▼▼▼▼▼▼▼▼
+  - Era 3 -31.0 ± 5.9 over 9 nights; Prior era: Era 2 -26.7 ± 7.0 over 5 nights (sim − real own-sum)
 
 ### To build (not a test)
 
@@ -140,76 +140,76 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 ### Scoreboards
 
 - **Bank draw: plain + projection noise vs Draw-the-9** · ADOPTED · since 2026-11-28
-  - Kept 2026-12-09; ▲ on 11 of 13 nights, 4 of the last 5.
-  - Nights: ▲▲▲▲▲▼▲▲▲▲▼▲▲
-  - Forward: gain +7.510 ± 2.971 over 13 nights (PROVEN).
+  - Kept 2026-12-09; ▲ on 12 of 14 nights, 4 of the last 5.
+  - Nights: ▲▲▲▲▲▼▲▲▲▲▼▲▲▲
+  - Forward: gain +8.444 ± 2.905 over 14 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 13 of 10; decision: Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 13, batch item 2): the fallback is all plain (k 0).
+  - Forward: 14 of 10; decision: Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 14, batch item 2): the fallback is all plain (k 0).
 - **Top-100 coverage lift: bank vs the field**
-  - ▲ on 14 of 28 nights, 2 of the last 5.
-  - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▲▲▲▼▲▲▼▲▼▲▲▲▼▼▼▲
-  - Era 3 +8.0 ± 2.8 over 8 nights; Prior era: Era 2 +13.3 ± 4.7 over 5 nights (higher is better)
+  - ▲ on 14 of 29 nights, 1 of the last 5.
+  - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▲▲▲▼▲▲▼▲▼▲▲▲▼·▼▲▼
+  - Era 3 +7.5 ± 2.5 over 9 nights; Prior era: Era 2 +13.3 ± 4.7 over 5 nights (higher is better)
 
 ## Cut and keep
 
 ### Open tests
 
 - **Cut rank: cash %** · ADOPTED · since 2026-12-04
-  - Backtested strong on 19 nights; ahead on 6 of the first 7 forward nights.
-  - Nights: ▲▲▲▲▲·▲
-  - Forward: gain +1.971 ± 0.801 over 7 nights (PROVEN).
+  - Backtested strong on 19 nights; ahead on 7 of the first 8 forward nights.
+  - Nights: ▲▲▲▲▲·▲▲
+  - Forward: gain +1.800 ± 0.715 over 8 nights (PROVEN).
   - Backtest: n 19: C3, 19 slates x 2 seeds, the page's cut re-run at today's keep, cash % minus board value on real top-100 coverage: within 2 +3.5 ± 1.1 (14/19) on the pre-v2 bank and +4.2 ± 1.3 (16/19) on the v2 bank, within 1 +1.2 / +1.4, all PROVEN; C6 (14 slates, ranking within the contest) within 2 +8.5 ± 2.1 (12/14), PROVEN. (battle-royale-research C3 (94c81aa8 / final) and C6 3fa7d783)
-  - Forward: 7 of 10; decision: Review at 10 slates (paired; the operator, 2026-12-04): keep cash % unless the board-value shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to Cut rank: Board value (previous), still selectable.
+  - Forward: 8 of 10; decision: Review at 10 slates (paired; the operator, 2026-12-04): keep cash % unless the board-value shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to Cut rank: Board value (previous), still selectable.
 - **Keep 2,000** · ADOPTED · since 2026-12-04
-  - No backtest; ahead on 6 of the first 7 forward nights.
-  - Nights: ▲▲▲▲▼▲▲
-  - Forward: gain +4.743 ± 1.338 over 7 nights (PROVEN).
+  - No backtest; ahead on 7 of the first 8 forward nights.
+  - Nights: ▲▲▲▲▼▲▲▲
+  - Forward: gain +4.800 ± 1.161 over 8 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 7 of 10; decision: Review at 10 slates (paired; the operator, 2026-12-04): keep 2,000 unless the keep-1,000 shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to keep 1,000.
+  - Forward: 8 of 10; decision: Review at 10 slates (paired; the operator, 2026-12-04): keep 2,000 unless the keep-1,000 shadow is ahead on within 2 on 7+ of 10, or the mean paired within-2 difference is negative with its 2-SE range excluding 0; either goes back to keep 1,000.
 ### Scoreboards
 
 - **Kept minus bank, finish pct**
-  - ▲ on 13 of 27 nights, 3 of the last 5.
-  - Nights: ▼▲▲▼▼▲▲▼▼▲▲▼▼▲▼▼▼▲▲▼▼▲▲▼·▲▲
-  - Era 3 +6.3 ± 1.1 over 8 nights; Prior era: Era 2 +6.7 ± 3.2 over 4 nights (higher is better)
+  - ▲ on 14 of 28 nights, 3 of the last 5.
+  - Nights: ▼▲▲▼▼▲▲▼▼▲▲▼▼▲▼▼▼▲▲▼▼▲▲▼▲▲▲▼
+  - Era 3 +6.0 ± 1.0 over 9 nights; Prior era: Era 2 +6.7 ± 3.2 over 4 nights (higher is better)
 
 ## Fill
 
 ### Open tests
 
 - **Mains fill: best first by board value** · ADOPTED · since 2026-12-04
-  - Noisy on all 7 nights, no signal.
-  - Nights: ▲▼▼▲▼▲▲
-  - Forward: gain +3.527 ± 9.885 over 7 nights (NOISE).
+  - Noisy on all 8 nights, no signal.
+  - Nights: ▲▼▼▲▼▲▲▼
+  - Forward: gain +1.501 ± 8.797 over 8 nights (NOISE).
   - Backtest: none (forward test only)
-  - Forward: 7 of 10; decision: Review at 10 nights (paired; the operator, 2026-12-04): keep best first unless top-half random is ahead on dollars on 7+ of 10, or the mean paired difference is negative with its 2-SE range excluding 0; either goes back to top-half random.
+  - Forward: 8 of 10; decision: Review at 10 nights (paired; the operator, 2026-12-04): keep best first unless top-half random is ahead on dollars on 7+ of 10, or the mean paired difference is negative with its 2-SE range excluding 0; either goes back to top-half random.
 ### Scoreboards
 
 - **Entered minus random fills, $**
-  - ▲ on 13 of 27 nights, 3 of the last 5.
-  - Nights: ▲▲▲▲▼▲▲·▲▼▼▲▼▼▼▼▼▲▼▼▼▲▲▲▼▼▲
-  - Era 3 -0.27 ± 65.28 over 8 nights; Prior era: Era 2 -16.71 ± 9.04 over 4 nights (higher is better)
+  - ▲ on 14 of 28 nights, 3 of the last 5.
+  - Nights: ▲▲▲▲▼▲▲▼▲▼▼▲▼▼▼▼▼▲▼▼▼▲▲▲▼▼▲▲
+  - Era 3 +3.09 ± 57.67 over 9 nights; Prior era: Era 2 -16.71 ± 9.04 over 4 nights (higher is better)
 
 ## Contest selection
 
 ### Open tests
 
 - **Flagships small: about 3 entries a night** · FORWARD TEST · since 2026-11-16
-  - Noisy on all 25 nights, no signal.
-  - Nights: ▼▲▲▼▲▼▼▼▼▲▼▼▼····▼▼▼▲▼▼▼▼
-  - Forward: gain -7.671 ± 3.071 over 21 nights (NOISE).
+  - Noisy on all 26 nights, no signal.
+  - Nights: ▼▲▲▼▲▼▼▼▼▲▼▼▼····▼▼▼▲▼▼▼▼▼
+  - Forward: gain -7.618 ± 2.928 over 22 nights (NOISE).
   - Backtest: none (forward test only)
-  - Forward: 25 of 30; decision: Review at 30 flagship nights (contest-selection rules, 5d1d430): size up, hold or quit on luck-removed ROI and finish pct against mains.
+  - Forward: 26 of 30; decision: Review at 30 flagship nights (contest-selection rules, 5d1d430): size up, hold or quit on luck-removed ROI and finish pct against mains.
 - **Pull Up Jumper: And-One lineups against the flagship's own picks** · FORWARD TEST · since 2026-11-20
-  - No backtest; ahead on 12 of the first 15 forward nights.
-  - Nights: ▼▲▲▲▲▼▲▲▲▲▼▲▲▲▲
-  - Forward: gain +5.886 ± 3.398 over 15 nights (DIRECTIONAL).
+  - No backtest; ahead on 13 of the first 16 forward nights.
+  - Nights: ▼▲▲▲▲▼▲▲▲▲▼▲▲▲▲▲
+  - Forward: gain +7.101 ± 3.403 over 16 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 15 of 30; decision: Read at the flagship review (30 flagship nights, now 25): keep half the Pull Up Jumper from the And-One portfolio, go back to the flagship's own fill, or go all And-One.
+  - Forward: 16 of 30; decision: Read at the flagship review (30 flagship nights, now 26): keep half the Pull Up Jumper from the And-One portfolio, go back to the flagship's own fill, or go all And-One.
 ### Scoreboards
 
 - **Contest mix vs the rules**
-  - ▲ on 4 of 8 nights, 2 of the last 5.
-  - Nights: ▲▼▲▲▼▼▲▼
-  - 4 of 8 checked nights with no flag
+  - ▲ on 5 of 9 nights, 2 of the last 5.
+  - Nights: ▲▼▲▲▼▼▲▼▲
+  - 5 of 9 checked nights with no flag
 
