@@ -419,9 +419,11 @@ function audit(name, L, o) {
   const rulesOf = v => ({ minSal: v.minSal, maxTeam: v.maxTeam, stackN: v.stackN, stackBoth: v.stackBoth, maxOwn: v.maxOwn === "" ? null : +v.maxOwn, lowN: v.lowN, lowPct: v.lowPct });
 
   // the page reads top to bottom: the draw's settings, then the cut and the pick's (Max exposure, Min unique)
-  const order = await pg.evaluate(() => ["minSal", "apRun", "entriesFile", "cutRun", "pfRun", "pfExport", "bpTable", "playersSec", "levW", "maxOwn", "ruleList", "bankDraw", "maxExpo", "minUnique"]
+  const order = await pg.evaluate(() => ["minSal", "apRun", "entriesFile", "cutRun", "maxExpo", "minUnique", "pfRun", "pfExport", "bpTable", "playersSec", "levW", "maxOwn", "ruleList", "bankDraw"]
     .map(id => document.getElementById(id)).every((el, i, a) => i === 0 || (a[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
   check("layout (2026-12-11): each step's inputs and buttons (draw, cut, fill, review), the player table, then the draw's other settings and the fill settings below it", order);
+  check("Fill settings (2026-12-11, item 23): on the Fill step's top beside Contest profiles, the same chip, closed when the page opens",
+        await pg.evaluate(() => { const f = document.getElementById("fillSet"); return !f.open && !!f.closest('section.step[data-step="fill"]:not(.steplow)') && f.previousElementSibling.id === "profBox" && f.querySelector(".cfgchip") !== null; }));
   check("layout: the old one-contest flow is gone", await pg.evaluate(() => ["simPick", "build", "export", "saveEntries", "bankBuilt", "contest", "nCand", "nLineups", "bpBuild", "bpUse", "bpSave"].every(id => !document.getElementById(id))));
 
   // Draw & bank under each setting: every lineup drawn is legal and within it, and tagged with it
@@ -2024,9 +2026,13 @@ function audit(name, L, o) {
     const cutHas = ["cutRun", "cutKeep", "varRun", "entriesFile"].every(id => document.getElementById(id).closest('section.step[data-step="cut"]'));
     const fillHas = ["pfRun", "maxExpo", "entriesBox", "nb", "classic3"].every(id => document.getElementById(id).closest('section.step[data-step="fill"]'));
     // 2026-12-11 (Jon's desktop batch): each step's top holds its inputs and buttons, the rest below the player list
-    const low = { bank: ["levW", "stackN", "maxOwn", "lowN", "ruleList", "bankDraw", "bankDraw9", "ideaName", "labBox"], cut: ["cutMode", "cutRank", "cutKeep", "cutPct", "valLine", "varRun"],
-                  fill: ["fillSet", "qbRow"], swap: ["gamesBar", "swapNote", "swapAdv", "swapPackSave"] };
-    const top = { bank: ["minSal", "maxTeam", "apBox", "apRun"], cut: ["entriesFile", "cutNights", "cutRun", "varN", "cutHow"], fill: ["profBox", "pfRun", "pfExport"], swap: ["swapStand", "swapEnt", "swapOnly", "swapSort", "swapRun", "swapActsTop"] };
+    const low = { bank: ["apLow", "apV2Note", "apPrevGrid", "apReview", "levW", "stackN", "maxOwn", "lowN", "ruleList", "bankDraw", "bankDraw9", "ideaName", "labBox"], cut: ["cutMode", "cutRank", "cutKeep", "cutPct", "valLine", "varRun"],
+                  fill: ["qbRow", "nbSum", "nbList", "nbDetails", "nbTabsNote"], swap: ["gamesBar", "swapNote", "swapAdv", "swapPackSave"] };
+    const top = { bank: ["minSal", "maxTeam", "apVer", "apRun", "apReplay", "apStatus"], cut: ["entriesFile", "cutNights", "cutRun", "varN", "cutHow"], fill: ["profBox", "fillSet", "pfRun", "pfExport"], swap: ["swapStand", "swapEnt", "swapOnly", "swapSort", "swapRun", "swapActsTop"] };
+    // 2026-12-11 (Jon's follow-up, items 21-25): Bank's one line; CUT / FILL / LATE SWAP / BANK; Fill settings on top, green and closed
+    const line = [...document.getElementById("bankMain").querySelectorAll("input, select, button:not([hidden])")].map(x => x.id).join();
+    const names = ["apRun", "cutRun", "pfRun", "swapRun"].map(id => document.getElementById(id).textContent).join("|");
+    const fset = [true, document.getElementById("fillSetChip").classList.contains("cfgchip"), !document.getElementById("apBox").closest("details")].join();
     const pAt = document.getElementById("playersSec"), below = id => !!(pAt.compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING);
     const split = Object.keys(low).every(k => low[k].every(id => below(id) && document.getElementById(id).closest('section.step.steplow[data-step="' + k + '"]'))) &&
       Object.keys(top).every(k => top[k].every(id => !below(id) && document.getElementById(id).closest('section.step[data-step="' + k + '"]'))) &&
@@ -2036,14 +2042,16 @@ function audit(name, L, o) {
     const after = JSON.stringify([BANK.lineups.length, CUT && CUT.keep && CUT.keep.length, PF]);
     document.querySelector('#stepBar button[data-step="fill"]').click();      // a second tap closes it
     const closed = stepNow() === null && [...document.querySelectorAll("section.step")].every(x => x.hidden) && !document.querySelector("#stepBar button[aria-pressed=true]");
-    // Quick sim (2026-11-24): a 5th tab holding Quick lineup / Quick sim / the count / the contest; nothing else between the tabs and step 1 but the page's status line
-    const quickHas = ["quickRun", "quickSim", "quickN", "quickContest", "quickBox"].every(id => document.getElementById(id).closest("#stepQuick")), quickClosed = document.getElementById("stepQuick").hidden;
+    // Quick sim (2026-12-11, item 25): off the step bar; a closed fold at the very bottom of the page holding Quick lineup / Quick sim / the count / the contest
+    const qs = document.getElementById("stepQuick"), quickHas = ["quickRun", "quickSim", "quickN", "quickContest", "quickBox"].every(id => document.getElementById(id).closest("#stepQuick")), quickClosed = qs.tagName === "DETAILS" && !qs.open;
+    const qLast = !!(document.getElementById("slateInfo").compareDocumentPosition(qs) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.querySelector('#stepBar button[data-step="quick"]');
     const between = []; for (let e = document.getElementById("stepBar").parentElement.nextElementSibling; e && e.id !== "stepBank"; e = e.nextElementSibling) between.push(e.id);
-    document.querySelector('#stepBar button[data-step="quick"]').click(); const qOpen = !document.getElementById("stepQuick").hidden && document.getElementById("stepBank").hidden; showStep(null);
-    return { seen, kept, labels, bankHas, cutHas, fillHas, split, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qOpen };
+    return { seen, kept, labels, bankHas, cutHas, fillHas, split, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qLast, line, names, fset };
   });
-  check("step bar: a 5th tab, Quick sim (after Swap), holds Quick lineup, Quick sim, the count and the contest; closed by default; nothing between the tabs and step 1 but the page's status",
-        sb.labels[4] === "Quick sim" && sb.labels.length === 5 && sb.quickHas && sb.quickClosed && JSON.stringify(sb.between) === JSON.stringify(["cutStatus"]) && sb.qOpen, JSON.stringify(sb));
+  check("Quick sim (2026-12-11, item 25): no step-bar tab (four tabs); a closed fold at the bottom of the page holding Quick lineup, Quick sim, the count and the contest; nothing between the tabs and step 1 but the page's status",
+        sb.labels.length === 4 && sb.quickHas && sb.quickClosed && sb.qLast && JSON.stringify(sb.between) === JSON.stringify(["cutStatus"]), JSON.stringify(sb));
+  check("Jon's follow-up (2026-12-11, items 21-24): Bank's one line reads Min salary, Max per team, Version, BANK, Replay a build (Autopilot out of its fold); CUT, FILL, LATE SWAP; Fill settings on top",
+        sb.line === "minSal,maxTeam,apVer,apRun,apReplay" && sb.names === "BANK|CUT|FILL|LATE SWAP" && sb.fset === "true,true,true", JSON.stringify([sb.line, sb.names, sb.fset]));
   check("step bar: Bank / Cut / Fill show one panel each (kept with the slate), with live counts; switching leaves the bank, cut and picks alone; none open by default and a second tap closes (2026-11-23)",
         sb.seen.bank === "bank,bank|bank" && sb.seen.cut === "cut,cut|cut" && sb.seen.fill === "fill,fill|fill" && sb.kept && sb.closed && /^Bank [\d,]+$/.test(sb.labels[0]) && /^Cut [\d,]+ kept$/.test(sb.labels[1]) && /^Fill \d+\/\d+$/.test(sb.labels[2]) &&
         sb.same && sb.dflt === null, JSON.stringify(sb));
@@ -2506,7 +2514,7 @@ function audit(name, L, o) {
     sum: document.getElementById("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
     heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
-        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
+        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["FILL", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
         fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(fb.sum) &&
         ["Tonight %", "\u0394", "Min"].every(h => fb.heads.includes(h)) && fb.heads.some(h => /^Bank/.test(h)) && !fb.heads.includes("Here") && !fb.heads.includes("Room"), JSON.stringify(fb));      // 2026-12-11: the one table on the Fill step too
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
@@ -2528,7 +2536,7 @@ function audit(name, L, o) {
   check("fill tab: Fill settings confirmed automatically (no Confirm step, 2026-12-11; a change shows in the summary line); Contest profiles red until confirmed, green after, red again on a change",
         fc4.red0 && fc4.fOk && fc4.fRed && fc4.fBack && fc4.pOk && fc4.pRed !== false, JSON.stringify(fc4));
   check("fill tab: Auto top-up reads 'Fill short contests (break caps least)' with a one-line hint; Fill all contests, Export DK entries and Save build visible, the rest in More with a line each",
-        fc4.label === "Fill short contests (break caps least)" && fc4.hint && JSON.stringify(fc4.vis) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build"]) &&
+        fc4.label === "Fill short contests (break caps least)" && fc4.hint && JSON.stringify(fc4.vis) === JSON.stringify(["FILL", "Export DK entries", "Save build"]) &&
         fc4.more.length === 6 && fc4.more.every(x => /\|true$/.test(x)), JSON.stringify(fc4));
   // the operator's case (2026-11-20, a Fill-step row's "use" clipped off the name): at 1280px in the Fill step every
   // action button is in the L / X group and is what a click at its centre lands on
@@ -3019,7 +3027,7 @@ function audit(name, L, o) {
     btn: document.getElementById("swapRun").textContent };
     const f = document.getElementById("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); d.standShown = !document.getElementById("swapStandF").hidden; return d; });
   check("late-swap build: Contest standings is the field by default (2026-12-11, item 17; the standings and chalk controls shown), the button Late swap",
-        swDef.field === "stand" && !swDef.standHidden && !swDef.chalkHidden && swDef.btn === "Late swap" && swDef.standShown, JSON.stringify(swDef));
+        swDef.field === "stand" && !swDef.standHidden && !swDef.chalkHidden && swDef.btn === "LATE SWAP" && swDef.standShown, JSON.stringify(swDef));
   await pg.setInputFiles("#swapStand", { name: "contest-standings-" + swIn.cid + ".csv", mimeType: "text/csv", buffer: Buffer.from(swIn.stand) });
   await pg.setInputFiles("#swapEnt", { name: "DKEntries.csv", mimeType: "text/csv", buffer: Buffer.from(swIn.ent) });
   await pg.fill("#swapAt", swIn.local); await pg.fill("#swapNights", "300");

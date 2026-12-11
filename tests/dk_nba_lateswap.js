@@ -28,7 +28,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     return { cbb: CBB_ONLY, field: f.value, shown: !f.closest("label").hidden, opts: [...f.options].map(o => o.value + ":" + o.textContent), standShown: !$("swapStandF").hidden,
              run: $("swapRun").textContent, note: $("swapNote").textContent, b5: swapB5() }; });
   check("NBA: Contest standings is the default, Projected ownership offered beside it (the Field box shown)", !ui.cbb && ui.field === "stand" && ui.shown && !ui.b5 && ui.standShown &&
-        JSON.stringify(ui.opts) === JSON.stringify(["stand:Contest standings (default)", "own:Projected ownership (previous; no standings)"]) && ui.run === "Late swap" && /standings/.test(ui.note), JSON.stringify(ui));
+        JSON.stringify(ui.opts) === JSON.stringify(["stand:Contest standings (default)", "own:Projected ownership (previous; no standings)"]) && ui.run === "LATE SWAP" && /standings/.test(ui.note), JSON.stringify(ui));
 
   // a made-up ETR file and the field, then an entries file of 4 field lineups (made-up 8-digit entry IDs) in two contests
   await pg.evaluate(() => {
