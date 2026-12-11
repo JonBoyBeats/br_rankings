@@ -1671,11 +1671,9 @@ async function load() {
   if (!CBB_ONLY) try {     // NBA (2026-12-11, the 12-10 storage-quota fix): ETR's file and the field pool of slates no longer listed
     nbaGoneKeys(doc.slates).forEach(function (sk) { localStorage.removeItem(sk); });
   } catch (e) {}
-  if (CBB_ONLY) try {      // X news for tonight's players (scripts/cbb_news.py); the page works without it
-    var nr = await fetch(MIRROR + "cbb_news.json?t=" + Date.now(), { cache: "no-store" });
-    var nj = nr.ok ? await nr.json() : {};
-    news = nj.items || []; newsUnsourced = nj.unsourced || []; analyst = nj.analyst || [];
-  } catch (e) { news = []; newsUnsourced = []; analyst = []; }
+  // X news (cbb_news.json) is no longer fetched (2026-12-11): the news read was switched off and the workflow wrote an empty
+  // file; news, newsUnsourced and analyst stay empty, exactly as that file left them
+  news = []; newsUnsourced = []; analyst = [];
   if (CBB_ONLY) try {      // the team write-ups (scripts/dk_team_cards.py, nightly; display only)
     var wr0 = await fetch(MIRROR + "dk_cbb_writeups.json?t=" + Date.now(), { cache: "no-store" });
     wuDoc = wr0.ok ? await wr0.json() : null;
