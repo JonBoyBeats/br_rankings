@@ -1,7 +1,7 @@
 """The fill shadows (scripts/dk_fill_shadow.py, dk_eval.py fillshadow): python3 tests/dk_fill_shadow.py
 
 Made-up builds: which builds the shadows apply to (a cut's board values and entries), the paid source files picked by
-the row counts the build's blend recorded, and a build that blended sources failing loudly without them; the caps-off
+the row counts the build's blend recorded, and a build that blended sources skipped (logged, not failed) without them; the caps-off
 backfill (2026-12-04) adding the arm to a stored file only when the rerun reproduces its fill_prev and fill_shadow_bf."""
 import json, os, sys, tempfile
 
@@ -66,6 +66,24 @@ with tempfile.TemporaryDirectory() as td:
     check("caps-off backfill: fill_prev not reproduced -> logged failed, the file byte-identical",
           a2 == before[2] and "failed" in open(F.LOG).read() and "differ from the stored" in open(F.LOG).read())
     check("caps-off backfill: a file that has the arm is not rerun", F.run(None, builds=bd) == [])
+
+# a build that blended the paid sources, run without them (nba_daily's CBB morning step): skipped, logged "skipped", not failed
+with tempfile.TemporaryDirectory() as td:
+    import contextlib, io
+    bd, od = os.path.join(td, "b"), os.path.join(td, "o")
+    os.makedirs(bd)
+    json.dump({"day": "2026-12-02", "draft_group": 5, "cut_state": cut, "entries_n": {"9": 2}, "pool": [[1]],
+               "blend": {"loaded": True, "sources": [{"source": "gajewski", "rows": 3}]}}, open(os.path.join(bd, "dk_bank_2026-12-02_5.json"), "w"))
+    F.OUT, F.LOG = od, os.path.join(td, "log.csv")
+    F.night_files = lambda m, B, src=None: ({"dg": str(B["draft_group"]), "sources": []}, None)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        done = F.run(None, builds=bd)
+    lg, out = open(F.LOG).read(), buf.getvalue()
+    check("blended build without the source files: skipped (logged 'skipped', an informational line, no failure wording)",
+          done == [] and ",skipped," in lg and "failed" not in lg
+          and "fill shadow: skipped 2026-12-02_5 (blended private sources; run by hand in the morning report)" in out
+          and not any(w in out.lower() for w in ("error", "fail")), (lg, out))
 
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

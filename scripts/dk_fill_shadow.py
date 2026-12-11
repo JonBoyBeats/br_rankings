@@ -5,7 +5,7 @@ slate as it stood at lock (scripts/dk_fill_shadow.js, headless dk.html): fill_pr
 top-1%: the fill before 2026-11-28, which Save build stores only when the operator presses it) and fill_shadow_bf (the
 same caps and relax steps, each flagship / main taking lineups best first by the cut's board value). One file per build
 in analysis/cbb/dk/fill_shadow/<day>_<dg>.json (bank indexes and DraftKings player ids; no entry ids, no paid data), and
-one row per attempt in fill_shadow_log.csv (ok / failed and why), which the scorecard shows: a build graded without its
+one row per attempt in fill_shadow_log.csv (ok / failed / skipped and why), which the scorecard shows: a build graded without its
 shadow is a red line, not a silent gap. dk_eval.py nightly grades both arms (who = fill_prev_offline, fill_shadow_bf).
 The cut shadow (2026-12-04): a build cut by sim cash % (cut.rank "cash") is also re-cut by board value, the previous
 ranking (cut_shadow_board in the same file); dk_eval.py cutshadow grades it against the live cut.
@@ -198,7 +198,11 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
         night, why = night_files(mirror, B, sources)
         need = [x["source"] for x in (B.get("blend") or {}).get("sources") or []] if (B.get("blend") or {}).get("loaded") else []
         if night and len(night.get("sources") or []) < len(need):
-            night, why = None, "the build blended %s; the source files aren't here (--sources: battle-royale-research data/dk/cbb/sources)" % "+".join(need)
+            # without the private source files (nba_daily's CBB morning step, which can't read battle-royale-research): an
+            # expected skip, logged "skipped", not a failure; the CBB morning report runs it by hand with --sources (2026-12-11)
+            log(dict(base, status="skipped", why="blended private sources (%s); run by hand in the morning report" % "+".join(need)))
+            print("  fill shadow: skipped %s (blended private sources; run by hand in the morning report)" % key)
+            continue
         if not night:
             log(dict(base, status="pending" if why == "no night record yet" else "failed", why=why))
             print("  fill shadow %s: %s" % (key, why))
