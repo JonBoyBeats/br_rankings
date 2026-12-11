@@ -3808,10 +3808,13 @@ async function pickPortfolios(into, objective, opt) {
     for (var a = 0; a < A.length && rec.got_andone < nA; a++) if (legal(A[a], po, true)) { put(A[a], "andone"); rec.drawn.push(A[a]); rec.got_andone++; }
     // short: the rest from the flagship fill, in its order (under the fill's relax steps, as it was picked)
     var steps = [{}, { maxCore: 0.2 }, { maxCore: 0.25 }, { maxCore: 0.25, maxExpo: Math.max(po.maxExpo, 0.7) }], relaxedP = "";
+    // the note names each relax step that placed a slot (2026-12-11, display only): a slot first fits at the step that freed it
+    var stepName = ["", "Max core relaxed to 20%", "Max core relaxed to 25%", po.maxExpo < 0.7 ? "Max exposure relaxed to 70%" : "Max core relaxed to 25%"], stepN = {};
     for (var si = 0; si < steps.length && got.length < n; si++) {
       var o2 = Object.assign({}, po, steps[si]); if (po.maxCore == null) o2.maxCore = null;
-      for (var f = 0; f < restF.length && got.length < n; f++) if (legal(restF[f], o2)) { put(restF[f], job.rest); if (si) relaxedP = " (the flagship's relax steps used)"; }
+      for (var f = 0; f < restF.length && got.length < n; f++) if (legal(restF[f], o2)) { put(restF[f], job.rest); if (si) stepN[stepName[si]] = (stepN[stepName[si]] || 0) + 1; }
     }
+    if (Object.keys(stepN).length) relaxedP = " (the flagship's relax steps used: " + Object.keys(stepN).map(function (k) { return k + " to fill " + stepN[k] + " slot" + (stepN[k] > 1 ? "s" : ""); }).join("; ") + ")";
     rec.got_flagship = got.length - rec.got_andone;
     into[pid] = got;
     if (rec.got_andone < nA) rec.note = "The And-One " + (isP ? "half" : "draw") + " is short: " + rec.got_andone + " of " + nA + " drawn from the " + nbShort(ao.name) + " portfolio fit the caps (" +
