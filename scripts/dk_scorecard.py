@@ -1562,7 +1562,7 @@ def fillrank_group(name, entries, date):
 def fillrank_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
     """Per graded contest and arm from FILLRANK_FROM: {date, draft_group, contest_id, contest, entries, fill_rank, who,
     lineups, finish_sum, dollars, top10}; who = entered / valorder / page_fill (the PUJ's entered less its hand slots,
-    pick.puj_src tags). RED lines for a projection-order build with graded standings and no valorder shadow."""
+    pick.puj_src tags via dk_eval.puj_tags: Auto top-up seats count as page fill from 2026-12-11). RED lines for a projection-order build with graded standings and no valorder shadow."""
     out, red = [], []
     for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
         try:
@@ -1597,7 +1597,9 @@ def fillrank_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
             hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
             mine = [i for i in (pf.get(cid) or []) if i not in hand]
             arms = {"entered": [b["pool"][i] for i in mine], "valorder": vo.get(cid) or []}
-            tags = (((b.get("pick") or {}).get("puj_src") or {}).get(cid) or {}).get("tags") or []
+            # page fill: the PUJ's entered less its hand seats; Auto top-up seats ("topup", E.puj_tags; 2026-12-11) are the
+            # page's own fill and stay in
+            tags = E.puj_tags(b, cid)
             if tags and len(tags) == len(pf.get(cid) or []):
                 tag = dict(zip(pf[cid], tags))
                 arms["page_fill"] = [b["pool"][i] for i in mine if tag.get(i) != "hand"]

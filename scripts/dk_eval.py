@@ -2354,11 +2354,40 @@ def andone_for(cid, contests, b=None):
     return ao[0][0] if ao else None
 
 
+def puj_tags(b, cid):
+    """A PUJ / Full Court Press portfolio's source tags (pick.puj_src[cid].tags, aligned with portfolios[cid]), with Auto
+    top-up seats labelled "topup" (2026-12-11, a label fix; grading only, never a pick). From 2026-12-11 the page tags a
+    top-up seat "topup" itself (dk.html autoTopUp); before, every seat outside the split read "hand", hand build or not. For
+    such a build (no "topup" tag in it) a "hand" seat that is no Quick lineup hand build (not in hand_entries[cid], no
+    "Hand build" bank tag) is relabelled "topup", at most the split's shortfall of them (n - got_andone - got_flagship): the
+    seats Auto top-up added after the split came up short (12-10's PUJ 198676987: 2 of 5 And-One drawn, 2 short, 2 "hand"
+    seats, no hand build that night). [] when the build has no tags aligned with the portfolio."""
+    rec = ((b.get("pick") or {}).get("puj_src") or {}).get(str(cid)) or {}
+    tags, mine = list(rec.get("tags") or []), (b.get("portfolios") or {}).get(str(cid)) or []
+    if not tags or len(tags) != len(mine):
+        return []
+    if "topup" in tags:
+        return tags
+    hand = set(((b.get("hand_entries") or {}).get(str(cid)) or {}).get("idx") or [])
+    bt = b.get("tags") or []
+    try:
+        short = max(0, int(rec.get("n") or 0) - int(rec.get("got_andone") or 0) - int(rec.get("got_flagship") or 0))
+    except (TypeError, ValueError):
+        short = 0
+    for k, (i, t) in enumerate(zip(mine, tags)):
+        if short <= 0:
+            break
+        if t == "hand" and i not in hand and not (isinstance(i, int) and 0 <= i < len(bt) and "Hand build" in (bt[i] or [])):
+            tags[k], short = "topup", short - 1
+    return tags
+
+
 def andone_arms(cid, meta, contests, b):
     """The And-One split's arms in a PUJ / Full Court Press (2026-12-09, the owner's override of the fill freeze; a free
     nightly shadow): andone_in_puj / andone_in_fcp, EVERY lineup of the night's And-One portfolio (hand builds out) scored
     alone into this contest's real standings with its real payout table; and the real entries split by the build's source
-    tag (pick.puj_src[cid].tags): entered_andone, entered_flagship (PUJ) / entered_small (FCP). {who: [lineup ids]}."""
+    tag (puj_tags: pick.puj_src[cid].tags, top-up seats "topup"): entered_andone, entered_flagship (PUJ) / entered_small
+    (FCP); hand and top-up seats are in neither. {who: [lineup ids]}."""
     if not ANDONE_SPLIT.search(meta.get("name") or ""):
         return {}
     pool, pf = b.get("pool") or [], b.get("portfolios") or {}
@@ -2367,10 +2396,9 @@ def andone_arms(cid, meta, contests, b):
     aid = andone_for(cid, contests, b)
     if aid and pf.get(aid):
         out["andone_in_puj" if re.search(r"pull up jumper", meta.get("name") or "", re.I) else "andone_in_fcp"] = [pool[i] for i in pf[aid] if i not in hand(aid)]
-    rec = ((b.get("pick") or {}).get("puj_src") or {}).get(str(cid)) or {}
-    tags, mine = rec.get("tags") or [], pf.get(str(cid)) or []
+    tags, mine = puj_tags(b, cid), pf.get(str(cid)) or []
     if tags and len(tags) == len(mine):
-        for t in sorted(set(tags) - {"hand"}):
+        for t in sorted(set(tags) - {"hand", "topup"}):      # the split's own halves; hand and Auto top-up seats are neither
             out["entered_" + t] = [pool[i] for i, tg in zip(mine, tags) if tg == t and i not in hand(str(cid))]
     return {k: v for k, v in out.items() if v}
 

@@ -290,7 +290,6 @@ The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group o
   - 2026-12-10_157975: entered 75 lineups, finish 0.3878, $33.15, top-10% 14; valorder 63 lineups, finish 0.3175, $32.30, top-10% 19; BELOW
 - PUJ: night 1 of 8, below on finish 1
   - 2026-12-10_157975: entered 9 lineups, finish 0.4319, $225.00, top-10% 3; valorder 7 lineups, finish 0.3259, $85.00, top-10% 2; BELOW
-    - page fill only (hand slots out): 7 lineups, finish 0.5497, $55.00, top-10% 1
 
 
 ## And-One lineups in the Pull Up Jumper / Full Court Press (2026-12-09, Jon's override; shadow, read at the flagship review)

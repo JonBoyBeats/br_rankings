@@ -504,5 +504,29 @@ open(os.path.join(_fre, "contest-standings-910001.csv"), "w").write("")
 _fr_rows, _fr_red = SC.fillrank_rows(builds_dir=_fre, shadow_dir=_fre, standings_dir=_fre)
 check("fillrank: a proj build with graded standings and no valorder shadow is RED",
       _fr_red == ["- **RED** sim value shadow (fill_shadow_valorder) missing for 2026-12-10_9201 (standings in for 1 contest)"] and not _fr_rows, _fr_red)
+# Auto top-up seats in a PUJ split (2026-12-11, a label fix; grading only): dk_eval.puj_tags relabels a pre-fix build's "hand"
+# seats that are no hand build as "topup", up to the split's shortfall; the page's own "topup" tags are read as they are
+_pb = {"pool": [["p%d" % i] for i in range(12)], "tags": [["AP2 base"]] * 10 + [["Hand build"], ["AP2 bust"]],
+       "portfolios": {"910004": [0, 1, 2, 3, 4, 5, 6, 7, 10]}, "hand_entries": {},
+       "pick": {"puj_src": {"910004": {"tags": ["flagship"] * 4 + ["andone"] * 2 + ["flagship", "hand", "hand"], "n": 9, "got_andone": 2, "got_flagship": 5}}}}
+check("puj_tags: a pre-fix build's short-split 'hand' seat that is no hand build reads topup; a Hand build seat stays hand",
+      E.puj_tags(_pb, "910004") == ["flagship"] * 4 + ["andone"] * 2 + ["flagship", "topup", "hand"], E.puj_tags(_pb, "910004"))
+_pb2 = json.loads(json.dumps(_pb)); _pb2["pick"]["puj_src"]["910004"]["got_flagship"] = 7
+check("puj_tags: never more topups than the split's shortfall (n - got_andone - got_flagship)",
+      E.puj_tags(_pb2, "910004").count("topup") == 0, E.puj_tags(_pb2, "910004"))
+_pb3 = json.loads(json.dumps(_pb)); _pb3["pick"]["puj_src"]["910004"]["tags"][7] = "topup"
+check("puj_tags: a build the page tagged itself (a topup present) is read as it is",
+      E.puj_tags(_pb3, "910004") == _pb3["pick"]["puj_src"]["910004"]["tags"], E.puj_tags(_pb3, "910004"))
+_pb4 = json.loads(json.dumps(_pb)); _pb4["hand_entries"] = {"910004": {"source": "hand", "idx": [7]}}; _pb4["pick"]["puj_src"]["910004"]["n"] = 10
+check("puj_tags: a seat in hand_entries stays hand", E.puj_tags(_pb4, "910004")[7] == "hand", E.puj_tags(_pb4, "910004"))
+check("andone_arms: topup and hand seats are in neither entered_andone nor entered_flagship",
+      E.andone_arms("910004", {"name": "CBB $4K Pull Up Jumper"}, {"910004": {"name": "CBB $4K Pull Up Jumper"}}, _pb).get("entered_flagship") == [["p0"], ["p1"], ["p2"], ["p3"], ["p6"]])
+# the 12-10 relabel on the real banked build (byte-identical to dk-sync; nothing in it edited): PUJ 198676987's two "hand" seats
+_b1210 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis", "cbb", "dk", "builds", "dk_bank_2026-12-10_157975.json")
+if os.path.exists(_b1210):
+    _t1210 = E.puj_tags(json.load(open(_b1210)), "198676987")
+    check("12-10 PUJ 198676987: the two 'hand' seats (got_andone 2 of 5, short 2) read topup; no hand left",
+          _t1210.count("topup") == 2 and "hand" not in _t1210 and _t1210.count("andone") == 2 and _t1210.count("flagship") == 5, _t1210)
+
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

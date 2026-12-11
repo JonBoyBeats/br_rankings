@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-11T15:53:51+00:00",
+  "generated": "2026-12-11T16:28:38+00:00",
   "through": "2026-12-10",
   "nights": 25,
   "note": "25 nights (34 slates), 2026-11-16 to 2026-12-10. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -2579,7 +2579,7 @@
   },
   {
    "title": "Projection-order fill vs sim value order: reopen counter (from 2026-12-10; the owner via the hub, 8c7e8be)",
-   "note": "The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group out) and the Pull Up Jumper fill best first by projection order; PREVIOUS = sim value order, re-run nightly as fill_shadow_valorder. Counted separately per group, on nights whose build has pick.fillRank proj: mean finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split); top-10% finishes. The two arms can hold different lineup counts (a shadow fills under its own caps), so read the counts. Below = projection order's mean finish pct worse than the shadow's. Reopen at 5+ below in the first 8 nights: that group goes back to Sim value (previous). Hand copies out. - MAINS: night 1 of 8, below on finish 1 - 2026-12-10_157975: entered 75 lineups, finish 0.3878, $33.15, top-10% 14; valorder 63 lineups, finish 0.3175, $32.30, top-10% 19; BELOW - PUJ: night 1 of 8, below on finish 1 - 2026-12-10_157975: entered 9 lineups, finish 0.4319, $225.00, top-10% 3; valorder 7 lineups, finish 0.3259, $85.00, top-10% 2; BELOW - page fill only (hand slots out): 7 lineups, finish 0.5497, $55.00, top-10% 1"
+   "note": "The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group out) and the Pull Up Jumper fill best first by projection order; PREVIOUS = sim value order, re-run nightly as fill_shadow_valorder. Counted separately per group, on nights whose build has pick.fillRank proj: mean finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split); top-10% finishes. The two arms can hold different lineup counts (a shadow fills under its own caps), so read the counts. Below = projection order's mean finish pct worse than the shadow's. Reopen at 5+ below in the first 8 nights: that group goes back to Sim value (previous). Hand copies out. - MAINS: night 1 of 8, below on finish 1 - 2026-12-10_157975: entered 75 lineups, finish 0.3878, $33.15, top-10% 14; valorder 63 lineups, finish 0.3175, $32.30, top-10% 19; BELOW - PUJ: night 1 of 8, below on finish 1 - 2026-12-10_157975: entered 9 lineups, finish 0.4319, $225.00, top-10% 3; valorder 7 lineups, finish 0.3259, $85.00, top-10% 2; BELOW"
   },
   {
    "title": "And-One lineups in the Pull Up Jumper / Full Court Press (2026-12-09, Jon's override; shadow, read at the flagship review)",
@@ -3964,7 +3964,6 @@
      "  - 2026-12-10_157975: entered 75 lineups, finish 0.3878, $33.15, top-10% 14; valorder 63 lineups, finish 0.3175, $32.30, top-10% 19; BELOW",
      "- PUJ: night 1 of 8, below on finish 1",
      "  - 2026-12-10_157975: entered 9 lineups, finish 0.4319, $225.00, top-10% 3; valorder 7 lineups, finish 0.3259, $85.00, top-10% 2; BELOW",
-     "    - page fill only (hand slots out): 7 lineups, finish 0.5497, $55.00, top-10% 1",
      ""
     ],
     "headline": "The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group out) and the Pull Up Jumper fill best first by projection order; PREVIOUS = sim value order, re-run nightly as fill_shadow_valorder. Counted separately per group, on nights whose build has pick.fillRank proj: mean finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split); top-10% finishes. The two arms can hold different lineup counts (a shadow fills under its own caps), so read the counts. Below = projection order's mean finish pct worse than the shadow's. Reopen at 5+ below in the first 8 nights: that group goes back to Sim value (previous). Hand copies out.",
