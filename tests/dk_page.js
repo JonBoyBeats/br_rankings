@@ -2186,13 +2186,18 @@ function audit(name, L, o) {
     const vo = buildDoc().variant_of, link = added.every(i => { const m = /variant of #(\d+)/.exec(BANK.tags[i][0]); return BANK.lineups[i].parent === keep0[+m[1] - 1] && vo[i] === keep0[+m[1] - 1]; }),
           rounds = CUT.variantRounds === r0 + 1 && buildDoc().cut_state.variantRounds === r0 + 1;
     const row = document.querySelector('#ideaTable tr[data-idea="Variants of the top"]');
-    return { def, six, each: CUT.variants.each, ks: CUT.variants.keepSets, msg, added: added.length, bankGrew: BANK.lineups.length - n0, legal, near, parent, grouped, link, rounds, bankN: CUT.bankN === BANK.lineups.length, tierA: !!CUT.board.tierA,
+    // item 11 (2026-12-11): the parent is the kept lineup with the most projected points (an Out player 0), ties by board value
+    const pts = i => BANK.lineups[i].ids.reduce((t, id) => { const r = byId(id); return t + (r.status === "Out" ? 0 : (proj(r) || 0)); }, 0);
+    const want = keep0.map((bi, k) => k).sort((x, y) => pts(keep0[y]) - pts(keep0[x]) || x - y)[0] + 1;
+    const seed = added.length > 0 && added.every(i => BANK.tags[i][0] === "variant of #" + want);
+    return { seed, want, def, six, each: CUT.variants.each, ks: CUT.variants.keepSets, msg, added: added.length, bankGrew: BANK.lineups.length - n0, legal, near, parent, grouped, link, rounds, bankN: CUT.bankN === BANK.lineups.length, tierA: !!CUT.board.tierA,
              res: document.getElementById("varResult").textContent, row: row ? [...row.cells].map(c => c.textContent) : null };
   });
   check("variants: the result line under the row (new, joined) and a Variants of the top row in the idea table, after the cut in Banked",
         new RegExp("^\\d+ new, " + vr.added + " joined$").test(vr.res || "") && vr.row && vr.row[1] === "after the cut" && +vr.row[3] === vr.added, JSON.stringify([vr.res, vr.row]));
   check("variants of the top: legal, near their parent (5+ of 8), none sharing 7+ with a kept lineup, in the kept pool, tagged and grouped; the scoreboard redone",
-        !vr.skipped && vr.added === vr.bankGrew && vr.legal && vr.near && vr.parent && vr.grouped && vr.bankN && vr.tierA && vr.added > 0 && /^Variants of the top 1 by sim value /.test(vr.msg), JSON.stringify(vr));
+        !vr.skipped && vr.added === vr.bankGrew && vr.legal && vr.near && vr.parent && vr.grouped && vr.bankN && vr.tierA && vr.added > 0 && /^Variants of the top 1 by projection /.test(vr.msg), JSON.stringify(vr));
+  check("variants (item 11, 2026-12-11): Top kept 1 grows around the kept lineup with the most projected points, not the best board value", !vr.skipped && vr.seed, JSON.stringify({ seed: vr.seed, want: vr.want }));
   check("variants (Lab e): each variant stores its parent's bank index at creation (the tag's #N), carried in Save build's variant_of; the cut counts the rounds run",
         !vr.skipped && vr.added > 0 && vr.link && vr.rounds, JSON.stringify({ link: vr.link, rounds: vr.rounds, added: vr.added }));
   check("variants (C3): every K-of-8 keep-set is the default, 56 each at K 5 (Variants each follows K), and the run used every set once",
