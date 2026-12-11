@@ -3761,7 +3761,9 @@ function audit(name, L, o) {
   check("no page errors", !errors.length, errors.join("; "));
   // the lobby note's times in the viewer's zone (2026-12-08): generated_at and the schedule in local time, the next read
   // the first listed UTC hour still to come (the current hour while its read hasn't landed), across midnight; the
-  // schedule comes from LOBBY_HOURS_UTC alone, so the item-1 change (every run's hour) changes only that constant
+  // schedule comes from LOBBY_HOURS_UTC alone, so the item-1 change (every run's hour) changes only that constant.
+  // 2026-12-11 (alignment item 5): LOBBY_HOURS_UTC comes from dk_hours.js DK_LOBBY_UTC (the heavy runs and the 21 UTC
+  // lobby-only read); the note's wording is checked on the 5 heavy hours, pinned here, and the page's list against dk_hours.js
   for (const [tz, sched, last, next] of [["America/Los_Angeles", "on the runs at 3 AM, 6 AM, 8 AM, 2 PM and 3 PM your time", "Dec 8, 11:25 AM", "2 PM"],
                                           ["Asia/Kolkata", "on the runs at 3:30 AM, 4:30 AM, 4:30 PM, 7:30 PM and 9:30 PM your time", "Dec 9, 12:55 AM", "3:30 AM"]]) {
     const tc = await b.newContext({ timezoneId: tz }), tp = await tc.newPage();
@@ -3772,6 +3774,8 @@ function audit(name, L, o) {
     await tp.waitForSelector(".row");
     const lt = await tp.evaluate(() => {
       const T = s => Date.parse(s), H = [11, 14, 16, 22, 23];
+      const same = JSON.stringify(LOBBY_HOURS_UTC) === JSON.stringify(DK_LOBBY_UTC);
+      const live = LOBBY_HOURS_UTC; LOBBY_HOURS_UTC = H;
       LOBBY_AT = "2026-12-08T19:25:53Z";
       const text = lobbyText(T("2026-12-08T21:40:00Z"));
       LOBBY_AT = "2026-12-08T21:23:10Z";
@@ -3783,10 +3787,9 @@ function audit(name, L, o) {
                   lobbyNext(T("2026-12-08T23:40:00Z"), T("2026-12-08T23:28:00Z")),     // the day's last read in: 11 UTC tomorrow
                   lobbyNext(T("2026-12-09T05:00:00Z"), null),                          // nothing read yet: the next listed hour
                   lobbyNext(T("2026-12-09T11:05:00Z"), null)].map(iso);                // unknown last read: not the current hour
-      const same = JSON.stringify(LOBBY_HOURS_UTC) === JSON.stringify(H);
       LOBBY_HOURS_UTC = [0, 1, 2, 3, 7, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];    // item 1: every run's hour
       const hourly = iso(lobbyNext(T("2026-12-08T12:30:00Z"), T("2026-12-08T11:24:00Z"))), hourlyText = lobbyText(T("2026-12-08T12:30:00Z"));
-      LOBBY_HOURS_UTC = H;
+      LOBBY_HOURS_UTC = live;
       return { text, dueNow, nx, same, hourly, hourlyText };
     });
     check(`lobby note (${tz}): the schedule, the last read (generated_at) and the next read in local time`,
