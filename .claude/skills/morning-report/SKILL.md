@@ -23,7 +23,7 @@ git -C ../br-adp-mirror fetch -q --unshallow 2>/dev/null || true
 
 The tier rules use the board's Boom %, which reads the mirror's history: it must be a full clone.
 
-**DK NBA builds (2026-12-10, record only):** with the dk-sync and battle-royale-research clones beside this repo, run `python3 scripts/nba_dk_bank.py --write` (NBA draft groups only, by BRR's NBA lobbies; it strips the ETR-derived nba block and board own, which live in BRR's `data/dk/nba/field/`) and commit `analysis/nba/dk/builds/`; a build it lists as held (still private after stripping) is not copied: name it in chat, never trim it by hand. NBA DK standings go in `analysis/nba/dk/standings/` (the earlier ones stay in CBB's folder; `nba_dk_classic.py` reads both).
+**DK NBA builds (2026-12-10, record only):** with the dk-sync and battle-royale-research clones beside this repo, run `python3 scripts/nba_dk_bank.py --write` (NBA draft groups only, by BRR's NBA lobbies; byte for byte as CBB's from 2026-12-11, the nba block and board own kept: ETR-derived numbers may be public by the owner's override) and commit `analysis/nba/dk/builds/`; a build it lists as held (an entry ID, an e-mail or the account name) is not copied: name it in chat, never trim it by hand. Then the night record: `python3 scripts/nba_dk_record.py --mirror ../br-adp-mirror` (analysis/nba/dk/<date>_<group>.csv, once ETR's file is banked and the games are final). NBA DK standings go in `analysis/nba/dk/standings/` (the earlier ones stay in CBB's folder; `nba_dk_classic.py` reads both).
 
 The newest file should be yesterday's main slate (`analysis/nba/daily/<date>_<day>_main.csv`).
 If it isn't there, say so first: the nightly run may have failed or not run yet (the

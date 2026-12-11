@@ -2,13 +2,12 @@
 python3 tests/nba_dk_bank.py
 
 Made-up files in a temp dir (no real build, no network): a sync clone with NBA, CBB and unknown builds; lobbies for NBA
-and CBB groups. Checks: only NBA draft groups are picked (an NBA lobby and no CBB lobby of the same group); a clean
-NBA build is copied unchanged only with --write; the nba block and the board rows' own are stripped on copy (a
-"stripped" marker, every other byte the same, numbers keeping their text); a build with an entry ID, an e-mail or the
-account name is still held after stripping, and one whose text can't be kept byte for byte is held; nba_dk_classic reads NBA's one
-standings folder by default (a list of folders: an NBA contest in two once, the first's; a CBB contest never); the field's
-shares come from the private field file; the build comes from the local bank first, else dk-sync; the 16 moved NBA
-standings are in NBA's folder and not CBB's."""
+and CBB groups. Checks: only NBA draft groups are picked (an NBA lobby and no CBB lobby of the same group); an NBA build
+is copied byte for byte only with --write, its nba block and board own kept (2026-12-11, the owner: NBA builds save like
+CBB; option 3's strip undone); a build with an entry ID, an e-mail or the account name is held; an older stripped copy is
+replaced by the full one; nba_dk_classic reads NBA's one standings folder by default (a list of folders: an NBA contest in
+two once, the first's; a CBB contest never); the field's shares come from the private field file; the build comes from the
+local bank first, else dk-sync; the 16 moved NBA standings are in NBA's folder and not CBB's."""
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -57,34 +56,23 @@ done, held = B.run(sync, brr, write=False, out=out)
 check("without --write nothing is copied", sorted(done) == ["dk_bank_2026-12-10_900001.json", "dk_bank_2026-12-10_900002.json", "dk_bank_2026-12-10_900003.json"]
       and not os.path.exists(out), (done, held))
 hw = dict(held)
-check("held after stripping: an entry ID, an e-mail, the account name",
+check("held: an entry ID, an e-mail, the account name",
       "entry IDs" in " ".join(hw.get("dk_bank_2026-12-10_900004.json", [])) and "e-mail" in " ".join(hw.get("dk_bank_2026-12-10_900005.json", []))
       and "account" in " ".join(hw.get("dk_bank_2026-12-10_900006.json", [])) and len(held) == 3, hw)
-check("the privacy check still flags an nba block or board own if one were left", any("nba block" in w for w in B.privacy(json.dumps({"nba": {"x": 1}})))
-      and any("ownership" in w for w in B.privacy(json.dumps({"idea_board": {"rows": [{"own": 1}]}}))))
-
-# the strip itself, on a JS-shaped build (compact, numbers as JS writes them: 2.1e-7, 1e21, -0.000021999979857354954)
-raw = ('{"kind":"build","draft_group":900007,"day":"2026-12-10","pool":[["1","2"]],"x":2.1e-7,"y":1e21,"z":-0.000021999979857354954,'
-       '"s":"Jos\u00e9 \\"Q\\" \\n","t":"José","cut_state":{"keep":[0],"board":{"rows":[{"idea":"a","kept":3,"roi":1.25,"own":249.3279329608938,"cores":5},'
-       '{"idea":"b","own":0}],"values":[0.5]}},"idea_board":{"rows":[{"idea":"a","own":12.5,"top1":0.01}],"p_top1":[0.1]},'
-       '"nba":{"etr_at":"2026-12-10T00:00:00Z","field_own":{"1":30.0}},"own_model":{"model":"ETR+PD"}}')
-txt, gone = B.strip(raw)
-exp = raw.replace(',"own":249.3279329608938', "").replace(',"own":0', "").replace(',"own":12.5', "").replace(
-    ',"nba":{"etr_at":"2026-12-10T00:00:00Z","field_own":{"1":30.0}}', "")[:-1] + ',"stripped":["nba","board.own"]}'
-check("stripped copy: no nba block, no board own, the marker, every other byte the same", gone == ["nba", "board.own"] and txt == exp, txt)
-check("a build with nothing to strip comes back byte for byte, no marker", B.strip(json.dumps(clean, separators=(",", ":"))) ==
-      (json.dumps(clean, separators=(",", ":")), []))
-check("text that can't be kept byte for byte (pretty-printed) is refused", B.strip(json.dumps(clean, indent=1))[0] is None)
+check("an nba block or board own is no reason to hold (ETR-derived numbers may be public, 2026-12-11)",
+      B.privacy(json.dumps({"nba": {"field_own": {"1": 30.0}}, "idea_board": {"rows": [{"own": 1}]}})) == [])
+check("no strip left in the bank script", not hasattr(B, "strip"))
+# an older stripped copy already in the folder (12-04 to 12-10): replaced by the full build
+os.makedirs(out)
+put(os.path.join(out, "dk_bank_2026-12-10_900002.json"), json.dumps(dict(clean, draft_group=900002, stripped=["nba"])))
 done, held = B.run(sync, brr, write=True, out=out)
-src = open(os.path.join(sync, "builds", "dk_bank_2026-12-10_900002.json")).read()
-got = open(os.path.join(out, "dk_bank_2026-12-10_900002.json")).read()
-d2 = json.loads(got)
-check("--write copies the three clean-after-strip NBA builds", sorted(os.listdir(out)) == ["dk_bank_2026-12-10_900001.json", "dk_bank_2026-12-10_900002.json",
-      "dk_bank_2026-12-10_900003.json"], os.listdir(out))
-check("the copied 900002: no nba block, marker, the rest as in the sync repo", "nba" not in d2 and d2["stripped"] == ["nba"] and
-      {k: v for k, v in d2.items() if k != "stripped"} == {k: v for k, v in json.loads(src).items() if k != "nba"}, got)
-check("the clean build is copied unchanged", open(os.path.join(out, "dk_bank_2026-12-10_900001.json")).read() ==
-      open(os.path.join(sync, "builds", "dk_bank_2026-12-10_900001.json")).read())
+check("--write copies the three NBA builds", sorted(os.listdir(out)) == ["dk_bank_2026-12-10_900001.json", "dk_bank_2026-12-10_900002.json",
+      "dk_bank_2026-12-10_900003.json"] and len(done) == 3, (os.listdir(out), done))
+same = lambda n: open(os.path.join(out, n)).read() == open(os.path.join(sync, "builds", n)).read()
+check("each copied byte for byte: the nba block (field_own) and the board own in", all(same(n) for n in os.listdir(out))
+      and json.loads(open(os.path.join(out, "dk_bank_2026-12-10_900002.json")).read())["nba"]["field_own"] == {"1": 30.0}
+      and json.loads(open(os.path.join(out, "dk_bank_2026-12-10_900003.json")).read())["cut_state"]["board"]["rows"][0]["own"] == 120.5)
+check("the older stripped copy replaced (no stripped marker)", "stripped" not in json.loads(open(os.path.join(out, "dk_bank_2026-12-10_900002.json")).read()))
 done, _ = B.run(sync, brr, write=True, out=out)
 check("a second run copies nothing (already there, unchanged)", done == [], done)
 
