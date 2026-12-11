@@ -8,6 +8,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import dk_eval as E  # noqa: E402
 import dk_results as R  # noqa: E402
+import dk_cards  # noqa: E402
 
 ok = bad = 0
 
@@ -105,8 +106,14 @@ for k in ("pair_rerun", "value_own", "triangulation", "qualifier"):
 # the reviews drawn as cards (dk_cards.py, 2026-12-03) are listed once, as cards, not in the tracker
 cids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["tests"]]
 sids = [c["id"] for s in (doc.get("cards") or {}).get("sections", []) for c in s["scoreboards"]]
-for k in ("blend", "own-va"):
-    check("review carded once, not in the tracker: " + k, (cids + sids).count(k) == 1 and k.replace("-", "_") not in ids, (cids, ids))
+check("review carded once, not in the tracker: blend", (cids + sids).count("blend") == 1 and "blend" not in ids, (cids, ids))
+# own-va (2026-12-11): carded once and never a tracker row; listed under Decisions due only while its review is due (DUE at
+# 10 of 10, dk_results.py line 36) and not yet decided (once in dk_cards.DECIDED it moves to the scoreboards)
+tids = [a["id"] for a in doc["tracker"]["arms"]]
+ova = [a for a in doc["decisions"] if a["id"] == "own_va"]
+ova_ok = not ova or (len(ova) == 1 and ova[0].get("chip") == "DUE" and "own-va" not in dk_cards.DECIDED)
+check("review carded once, not in the tracker: own-va; in Decisions only while due and undecided",
+      (cids + sids).count("own-va") == 1 and "own_va" not in tids and ova_ok, (cids, ids, ova))
 # decided tests close to the scoreboards (the owner via the hub, Results-tab review 2026-12-09): the source blend (adopted 12-08),
 # bench minutes first and the bank draw (kept 12-09); not open tests, not Decisions due; the ownership model stays a test
 for k in ("blend", "f1f2", "bank-draw"):
