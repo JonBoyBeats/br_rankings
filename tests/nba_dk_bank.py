@@ -7,7 +7,8 @@ NBA build is copied unchanged only with --write; the nba block and the board row
 "stripped" marker, every other byte the same, numbers keeping their text); a build with an entry ID, an e-mail or the
 account name is still held after stripping, and one whose text can't be kept byte for byte is held; nba_dk_classic reads NBA's one
 standings folder by default (a list of folders: an NBA contest in two once, the first's; a CBB contest never); the field's
-shares come from the private field file; the 16 moved NBA standings are in NBA's folder and not CBB's."""
+shares come from the private field file; the build comes from the local bank first, else dk-sync; the 16 moved NBA
+standings are in NBA's folder and not CBB's."""
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -117,6 +118,17 @@ put(os.path.join(fd, "2026-12-10_900001_2.json"), json.dumps({"field_own": {"1":
 put(os.path.join(fd, "2026-12-10_9000012.json"), json.dumps({"field_own": {"1": 99.0}}))     # another group's prefix: not read
 check("field_own: from the private field file, the latest numbered one", C.field_own(brr, "2026-12-10", "900001") == {"1": 20.0})
 check("field_own: no field file gives None (the grader then reads the older build's nba.field_own)", C.field_own(brr, "2026-12-10", "900002") is None)
+
+# nba_dk_classic.build (2026-12-11, audit item 6): the local bank first, dk-sync only when the bank hasn't the night
+bd = os.path.join(T, "bank")
+put(os.path.join(bd, "dk_bank_2026-12-10_900001.json"), json.dumps(dict(clean, stripped=["nba"])))
+calls = []
+C.sync_build = lambda d, g: calls.append((d, g)) or {"kind": "build", "from": "sync", "nba": {"field_own": {"1": 7.0}}}
+b1 = C.build("2026-12-10", "900001", bd)
+check("build: the local bank's file, dk-sync not asked", b1.get("draft_group") == 900001 and b1.get("stripped") == ["nba"] and calls == [], (b1, calls))
+b2 = C.build("2026-12-10", "900002", bd)
+check("build: a night not in the bank comes from dk-sync", b2.get("from") == "sync" and calls == [("2026-12-10", "900002")], (b2, calls))
+check("the default bank is analysis/nba/dk/builds", os.path.relpath(C.BUILDS, R0) == os.path.join("analysis", "nba", "dk", "builds"), C.BUILDS)
 
 # the moved standings (2026-12-11): the 16 NBA Classic files are in NBA's folder and none is left in CBB's
 MOVED = ("198491487 198492311 198492312 198492313 198500874 198574756 198574757 198597754 198600529 198617753 198618974 "

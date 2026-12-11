@@ -73,7 +73,8 @@ page, the last version; or `nba/inputs/dk_classic/etr/`), DraftKings' standings 
 `analysis/cbb/dk/standings/contest-standings-<contest id>.csv`, as CBB's), the salary file (battle-royale-research
 `data/dk/nba/<date>_<group>.csv`) and the page's build (dk-sync `builds/dk_bank_<date>_<group>.json`, field shares).
 (Paths amended the same day, before any night was graded: no rule changed. Paths amended 2026-12-11, no rule changed:
-the standings are in `analysis/nba/dk/standings/`, NBA's one folder.)
+the standings are in `analysis/nba/dk/standings/`, NBA's one folder, and the build is read from the local bank
+`analysis/nba/dk/builds/` first, then dk-sync.)
 The night's contest is its largest with standings.
 
 **1. ETR's Own against %Drafted** (`own`; `analysis/nba/dk_classic/own_grade.csv` and `own_grade.md`).

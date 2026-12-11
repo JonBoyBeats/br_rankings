@@ -6,9 +6,10 @@
 Inputs: ETR's DK file (battle-royale-research data/dk/nba/sources/etr/, banked by the page; or nba/inputs/dk_classic/etr/),
 DraftKings standings (analysis/nba/dk/standings/contest-standings-<id>.csv: NBA's one standings folder; the 16 saved in
 CBB's analysis/cbb/dk/standings before 2026-12-10 moved here on 2026-12-11), BRR data/dk/nba/<date>_<group>.csv and
-_lobby.json (salaries, contests). The field's shares from the page's private field file (BRR data/dk/nba/field/, from
-2026-12-10), else the page's build in the dk-sync repo (nba.field_own, builds before 2026-12-10). A night is graded once its
-ETR file and standings are both banked; its contest is the largest with standings.
+_lobby.json (salaries, contests). The page's build: the local bank (analysis/nba/dk/builds, scripts/nba_dk_bank.py) first,
+else the dk-sync repo (2026-12-11). The field's shares from the page's private field file (BRR data/dk/nba/field/, from
+2026-12-10), else the build's nba.field_own (builds before 2026-12-10; the local bank strips it, so those come from dk-sync).
+A night is graded once its ETR file and standings are both banked; its contest is the largest with standings.
 Outputs: analysis/nba/dk_classic/own_grade.csv, own_grade.md, noise_fit.csv, noise.json (the page reads noise.json).
 """
 import argparse
@@ -29,6 +30,7 @@ OUT = os.path.join(ROOT, "analysis", "nba", "dk_classic")
 # NBA standings: one folder (2026-12-11: the 16 NBA Classic files saved in CBB's analysis/cbb/dk/standings before 2026-12-10
 # moved here, so the college nightly no longer re-scans them)
 STANDINGS_DIRS = [os.path.join(ROOT, "analysis", "nba", "dk", "standings")]
+BUILDS = os.path.join(ROOT, "analysis", "nba", "dk", "builds")      # scripts/nba_dk_bank.py --write (ETR-side numbers stripped)
 SYNC = "https://raw.githubusercontent.com/JonBoyBeats/dk-sync/main/builds/dk_bank_%s_%s.json"
 SLOT_RE = re.compile(r"(?:^|\s)(PG|SG|SF|PF|C|G|F|UTIL)\s")
 BANDS = [(0, 5), (5, 10), (10, 20), (20, 30), (30, 101)]
@@ -159,12 +161,26 @@ def field_own(brr, date, g):
     return None
 
 
-def build(date, g):
+def sync_build(date, g):
+    """The page's build as the dk-sync repo holds it (unstripped: pre-2026-12-10 builds carry nba.field_own), or None."""
     try:
         with urllib.request.urlopen(SYNC % (date, g), timeout=30) as r:
             return json.load(r)
     except Exception:
         return None
+
+
+def build(date, g, builds=None):
+    """The page's build for a night: the local bank (analysis/nba/dk/builds/dk_bank_<date>_<group>.json, copied from
+    dk-sync by nba_dk_bank.py with the ETR-side numbers stripped) first, else dk-sync over the network (2026-12-11, audit
+    item 6: the bank had no reader). None if neither has it."""
+    f = os.path.join(builds or BUILDS, "dk_bank_%s_%s.json" % (date, g))
+    if os.path.exists(f):
+        try:
+            return json.load(open(f))
+        except (OSError, ValueError):
+            pass
+    return sync_build(date, g)
 
 
 # --- 1. ETR's Own against %Drafted ----------------------------------------------------------------------------------
@@ -198,8 +214,10 @@ def own(a):
         byname = {norm(k): v for k, v in P.items()}
         fo = field_own(a.brr, n["date"], n["group"])
         b = build(n["date"], n["group"])
-        if fo is None:
-            fo = (b or {}).get("nba", {}).get("field_own") if b else None      # builds before 2026-12-10 carried it
+        if fo is None and b is not None:          # builds before 2026-12-10 carried it; the local bank strips it: dk-sync's
+            fo = (b.get("nba") or {}).get("field_own")
+            if fo is None and "nba" in (b.get("stripped") or []):
+                fo = ((sync_build(n["date"], n["group"]) or {}).get("nba") or {}).get("field_own")
         for i, e in E.items():
             real = (byname.get(norm(e["name"])) or (0.0, None))[0] or 0.0
             rows.append({"date": n["date"], "draft_group": n["group"], "contest_id": n["cid"], "entries": len(entries), "dk_id": i,
