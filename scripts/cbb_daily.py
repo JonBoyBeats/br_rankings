@@ -97,7 +97,7 @@ def at_lock(mirror, file, slate):
     return mirror.show(v[-1][1], file) if v else None
 
 
-def box(event):
+def box(event, base=None):
     """{espn athlete id: {min, pts, ...}} for a final game, plus the team ids that played and the box score's athletes
     [{id, name, jersey, team}] (did-not-plays too: the name fallback, name_match); None if not final.
 
@@ -105,7 +105,7 @@ def box(event):
     with no stat line at all. PSU@MSST on 2026-11-27 (event 401929289) was served that way for days (the box-score cache
     battle-royale-research data/cbb/box holds it with no players, fetched 2026-12-01), and the record wrote every player
     in it as 0 minutes and 0 points."""
-    s = fetch_json(f"{ESPN}/summary?event={event}")
+    s = fetch_json(f"{base or ESPN}/summary?event={event}")      # base: the NBA's ESPN for the NBA DK record (nba_dk_record.py)
     comp = (s.get("header") or {}).get("competitions", [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
         return None
