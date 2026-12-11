@@ -475,7 +475,6 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
-    <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-11)</summary><div style="padding:4px 0 2px">2026-12-11 (the pool, college only): the team write-ups are gone, and your pool now comes from the projections alone. A player who isn't Out is in your pool unless he's projected under 8 minutes with no news raising them (the punt rule, unchanged; X brings one back). The write-ups' pool rule (no 5x game in his last 5 and under 20 projected minutes: out, or in at Max% 8 from 8 minutes up) and its 8% cap are removed, so no row reads 'write-up: capped 8%' and the team card no longer shows a write-up. The deep-bench rule is removed too: it came from the team cards, and the pool now comes from the projections only, so the team card's deep bench no longer leaves anyone out and its chips are gone. Out and the 8-minute punt rule stay; Doubtful / Play him, Mark out and your own Max% are unchanged. Rerunning the last 9 builds (12-03 to 12-10) with and without the write-up cap, it changed the fill on 2 nights (12-03: 27 of 48 entries; 12-10: 33 of 71), each time a player held to his 8% whom the fill wanted more of; the cut never reads it. There is no switch back on the page: the write-ups file is no longer built. NBA mode is unchanged. 2026-12-11 (display only, no pick changes): a Pull Up Jumper seat that Auto top-up adds after the And-One split now reads Auto top-up (it read by hand), on the contest line (e.g. 2 from And-One (random) + 5 flagship + 2 Auto top-up) and in the fill table; by hand now means only your own adds. 2026-12-11 (display only): the note for a contest your entries file names but the slate doesn't list now counts the lobby-only read at 1:22 PM Pacific (21 UTC) among the lobby reads, 6 a day. 2026-12-11 (NBA mode only; housekeeping, no pick changes): when your entries file names a contest the slate doesn't list, the recheck and Check now read the NBA lobby file (they read a college file and never found it), and the note says the hours the lobby is really read. NBA mode also clears ETR's file and its field pool for slates no longer listed, so the browser stops filling up. 2026-12-10 (the fill, college only; the owner's decision, relayed by the hub): from the 12-10 slate the mains (And-One, Quarter Jukebox, Dime Time, the High Five) and the Pull Up Jumper take the kept lineups best first by projection order (the lineup's projected points: its players' Proj as the page shows it, added up) instead of by sim value. Only the order changes: every cap, the relax steps, Auto top-up and the Pull Up Jumper's 6 And-One + 4 split are the same (the 6 are drawn from the And-One portfolio, which is now filled by projection; the 4 are its own first picks, now by projection). The small group (satellites, the Big Five, the Full Court Press) fills as before; the Full Court Press's one And-One draw comes from the same And-One portfolio. In the study's replays with the page's own fill and caps, projection order beat sim-value order on the test nights: the mains 63.5 against 62.7 mean finish percentile over 4 nights (62 top-10% finishes against 48, of 301 entries), the Pull Up Jumper 67.1 against 54.4 over 3 nights (21 entries); on the fit nights 54.4 against 51.3 (mains) and 49.5 against 41.3 (PUJ). Provisional until 8 nights. The sim-value order is re-run every night as a shadow (nothing extra entered); if projection order finishes below it on 5 or more of its first 8 nights, mains or Pull Up Jumper counted separately, that one goes back. Fill settings → Fill order → Sim value (previous) brings back the old order for a night; slates before 12-10 always use it. NBA mode is unchanged. 2026-12-10 (display only, college only): the Games bar on the Swap step reads more plainly. Me is now two columns: % lineups (the share of your lineups with a player from that game's team) and per lu (your players a lineup from it). Fld says where it comes from on each game line: proj (our projected ownership, the one the page shows, summed /100) until you load contest standings, then real (their %Drafted) for each game they reveal; ± is per lu minus Fld either way. A column that is blank for every team is hidden. The game line's points read DK pts, so they don't read as the score. The footer is one line, e.g. 461 slots (57%) to tip · next 5:30 PM (hover it for its sources). No number elsewhere changes. NBA mode is unchanged. 2026-12-09 (last, college only; the owner's override of the freeze): from the 12-10 slate, with Gajewski loaded, the simulated Pull Up Jumper field (and the small group, which shares it) draws toward the ownership the page shows, with the 12-10 layers and the 80% cap, raised to the power 1.05, instead of the field file's own ownership raised to 1.25. (The power was set at 1.15 first and lowered to 1.05 before the 12-10 lock, on the study's re-measure against the live ownership.) On the study's six Pull Up Jumper nights the new layers with a lower power matched the real Pull Up Jumper better, and nobody goes over 100%. This changes the definition of T3's live arm (the Pull Up Jumper field target of 12-07) from 12-10: its 10-night review counts the nights from 12-10 apart from the earlier ones and never mixes them. The main contests' field and the ownership shown are unchanged. Pull Up Jumper field (previous), beside the Ownership choice, brings back the old target for a night; slates before 12-10 always use it, and the saved build records the power and the base. NBA mode is unchanged. 2026-12-09 (last, display only, college only): with the 12-10 layers on, the ownership line also says how many players the nearly-out cut took for being missing or at 0 in Gajewski's file, and names any of them we had at 5% or more before the cut (e.g. Layer 3: 48 cut (GJ 0); 5%+: none), so a late or partial Gajewski file at lock shows. No number changes. 2026-12-09 (latest, college only; the owner's override of the ownership freeze): from the 12-10 slate, with Gajewski loaded, three more steps follow the implied total below. Players Gajewski values above us get more ownership and those he values below us less (a quarter of the gap in DK points per $1K). A player who is Questionable, or whom Gajewski leaves out of his file or has at 0 points, keeps 40% of his ownership and his teammates who aren't Out share the rest. Then, on the slate at 800, every player Gajewski values above 3.0 points per $1K gets the excess as ownership points, so cheap players he likes are no longer near 0%. The slate is scaled back to 800 and nobody goes over 80% (was 85%). Questionable here is the player's status on this page: the feed's (the outs file or DraftKings' tag), or Questionable once you put a Doubtful player back, Out once you mark him out; the research grading reads the status in the lock file, so those two hand changes are the only place the two can differ. X (exclude) changes only your pool, never the ownership. Ownership: VA (previous) turns all of it off at once (the implied total too, and the cap goes back to 85%). The VA coefficients are also frozen at the set used for 12-09 (the one these layers were measured on): the nightly refit is recorded but no longer changes them, and the ownership line reads 'coefficients frozen at 12-09'. The ownership line says how many players the cut touched. Tonight's 12-09 slate is unchanged; NBA mode is unchanged. 2026-12-09 (late, college only; the owner's override of the ownership freeze): from the 12-10 slate, with Gajewski loaded, the ownership also follows each team's implied total, (over/under minus its spread) / 2: a team above the slate's average implied total gets 1 point of team ownership more for each point above, one below gets less, shared among its players (not Out) in proportion to their ownership, before the slate is scaled to 800, so the total is unchanged. Within a game the favourite gains on the underdog; a team with no line is left alone. The ownership line says when it is on; Ownership: VA (previous), under that line, brings back the ownership before. Tonight's 12-09 slate is unchanged. NBA mode is unchanged. 2026-12-09 (night, college only; Jon's override of the freeze): lineups are now valued on an equal mix of ours, Gajewski's and RotoWire's projections. In the sim, a third of the nights use ours, a third Gajewski's and a third RotoWire's (where one doesn't have a player, or isn't loaded, those nights use ours), instead of every night using the blended Proj. This value orders the board, the mains' best-first fill, the Pull Up Jumper's best first and tier A, so the And-One portfolio (and the Pull Up Jumper's and Full Court Press's random draws from it) now comes from the mix's top lineups. The draws themselves, the cut's Cash % rank, the projections, the field and the caps are unchanged. Over 11 past slates the equal mix came out ahead on net $ on 9; it is checked every night against the old value, and reconsidered if it trails on most of its first 10 nights. The Cut step names the value in use; Cut step → Lineup value: Our sim (previous) brings back the old one (set it before Re-sim &amp; cut). NBA mode is unchanged. 2026-12-09 (evening, later; the small group, college only; Jon's override of the fill freeze): the Full Court Press now takes 1 entry drawn at random from tonight's And-One portfolio (the same And-One as the Pull Up Jumper's, Early with Early), seeded so a refill repeats it, under every cap, and never a lineup your satellite holds (it draws again); its other entries keep the small group's pick, and the satellite and every other small contest are unchanged. With no And-One tonight it keeps the small group's pick, said in red. The contests table and the fill table show it (1 from And-One (random)), and the saved build tags the entry. Fill settings → Small fill → Small-group pick (previous) brings back the fill before. NBA mode is unchanged. 2026-12-09 (evening, the fill, college only; Jon's override of the fill freeze): the Pull Up Jumper now takes 6 of its 10 entries drawn at random from tonight's And-One portfolio (the biggest And-One you enter; an Early Pull Up Jumper uses the Early And-One) and 4 from its own fill (best first by its own payout, as before). With fewer than 10 entries it scales: round(0.6 x its entries) from the And-One, the rest its own (5: 3 + 2, 3: 2 + 1, 1: 1 + 0). The draw is seeded, so a refill repeats it, and each drawn lineup must still fit every cap (a lineup that breaks one is skipped for the next); if the And-One can't supply its share, the rest comes from the Pull Up Jumper's own fill, and with no And-One tonight it keeps its own fill entirely, both said in red. The contest row and the fill table show the split (e.g. 6 from And-One (random) + 4 flagship), and each lineup is marked And-One draw or flagship; the saved build tags each entry so the grading can compare the two halves. Every other contest fills exactly as before. Fill settings → Flagship fill → Best first, own payout (previous) brings back the 12-07 fill for a night. NBA mode is unchanged. 2026-12-09 (display only, college only): the Swap step opens with a Games bar (closed; tap to open, and it stays as you left it). One block per game, tipped games first by their DraftKings points so far, then the rest by tip time; each team shows Me (the share of your lineups with one of its players, and your average players a lineup from it), Field (its players' projected ownership summed: the field's average players a lineup), Me minus Field in players a lineup, its points so far against its projected total, and Pace (points against what its projection would have by now: hot over 1.1, cold under 0.9). The footer counts your player slots still to tip and the next tip. Live points come from your last Late swap press. NBA mode and every number elsewhere are unchanged. 2026-12-08 (late, a fix, college only): when your entries file names a contest the slate doesn't list yet, the recheck and Check now now read the lobby run's own file instead of the projections file, which only updates on the projection runs. The note no longer says the lobby is read hourly (it isn't): it says which hours it is read, your time, when the contest list was last read and when the next read is due. NBA mode is unchanged. 2026-12-08 (no change to the page): the source blend (Load source files: the median of ours, Gajewski and RotoWire) is now adopted after its review: it missed less than ours on 8 of 10 nights. It works exactly as before. 2026-12-08 (a fix): if Fill all contests fails partway, your portfolios now go back to how they were before it (it used to keep the contests it had filled and leave the rest empty, with only a short red line); a red line names the error and says nothing changed, and Export DK entries is off until a fill completes. CBB and NBA alike. 2026-12-08 (NBA mode only): Late swap now counts live NBA points. At each press it finds the slate's games on ESPN's NBA scoreboard, matches each player to the box score by name, and scores the started players from the play-by-play by DraftKings' NBA scoring (the triple-double bonus included). A started game it can't find is named in red and its players are simulated in full, as before. College is unchanged. 2026-12-07 (late, a fix): a contest under 100 entries is now small whatever its name, so tonight's $75 And-One (capped at 89) joins the small group (the Pull Up Jumper's field, filled on its own after the rest) instead of the mains; the full-size And-One, Quarter Jukebox, Dime Time, the High Five and the Pull Up Jumper are unchanged, and the grading counts it as small. 2026-12-07 (night): Max contests per lineup now defaults to 10 (it was 3; a night has at most 9 contests, so in practice no limit). Under best first the old limit was binding: on 12-04 each of the 20 main lineups was in all 3 mains. Now the same top lineups can go in every contest, so the same ~20 lineups can carry (or sink) the night. Your call, provisional: reviewed with the mains' best first after 10 nights; type 3 in Fill settings → Max contests per lineup to go back for a night. Every other cap is unchanged, the night cap included. The saved build now records the setting. 2026-12-07 (last): the Pull Up Jumper now fills best first by its own simulated payout: the kept lineups that pay most in the Pull Up Jumper itself (its field and payouts, the cut's nights) go in first, under the same caps; the small contests do the same on their own draw. The mains are unchanged (best first by the value across your contests). Provisional, your call: the previous top-half random draw is re-run nightly as a shadow and reviewed with T3 after 10 Pull Up Jumper nights (Fill settings: Flagship fill → Top-half random brings it back). The Cut step also shows tonight's tier A: how many lineups sit within the sim's own noise of the best, and from how many ideas (display only). 2026-12-07 (later): contest classes. The High Five is now a main contest (the main field and best-first fill, like the And-One). The small contests (qualifiers and satellites, the Big Five, the Full Court Press and anything under 100 entries) now get the Pull Up Jumper's field and fill method (they used the qualifier chalk field and Max ROI; Contest profiles → Qualifier still sets that by hand), filled on their own after the rest of the night with their own caps, so the Pull Up Jumper's picks are exactly what they would be without them. Small contests are back as a capped data-gathering bet, graded apart from the mains and the Pull Up Jumper, and a late swap's log now notes the field it used and which contests had standings loaded. 2026-12-07: the simulated Pull Up Jumper field is chalkier, closer to the real one: with Gajewski loaded, its lineups are drawn toward the field's ownership raised to the power 1.25 (the popular players a little more owned, the rest a little less). On past nights this matched how the real Pull Up Jumper builds its lineups better. The main contests' field and the ownership shown are unchanged. Provisional: checked nightly against the previous field and reviewed after 10 Pull Up Jumper nights. 2026-12-04: the CBB Results page reads top to bottom: season P&amp;L, then by contest class (mains / flagship / other, each with its money and finishes), then a night-by-night table (one row per night, with the contest-selection check); the scorecard sections show once, under Research. Display only: no number changed. 2026-12-04 (later): the Results money now pays tied entries the way DraftKings does (a tie splits the places it covers; the season's won fell $22.35), adds the 12-02 $50 And-One's payout from your screenshot ($16 won), splits Other into Qualifiers / satellites and Small field, lists the 10-night reviews with their counts and the dated reviews (12-05 blend, 12-09 flagship P+D, 12-10 mixture, 12-16 tiers and F9) so Due fires, and shows mains top-half random as the nightly shadow of best first. 2026-12-04 (last): Bank, cut, fill and contest selection are cards on the Results page like projections, ownership and the field. Bank: coverage lift, Autopilot v2 and the bank draw (plain + noise vs Draw-the-9, 5 of 10). Cut and keep: cash % cut and Keep 2,000, with kept minus bank. Fill: mains best first, with entered minus random fills. Contest selection: flagships small (19 of 30) and the nightly rules check. The tracker no longer repeats them until their review is due. Display only: no number changed. 2026-12-04: Late swap no longer needs contest standings. Add your entries file in the morning; at each tip press Late swap: each contest's field is drawn from our projected ownership at the contest's size, with live scores from the first tip on and up to 2 swaps per entry. On 20 replayed nights this gained as much as the standings way (+$31 and +$29 a slate over no swaps, on two seeds). Export DK entries writes one file for every contest; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups (tonight, the first time: check DK took it). Adding a fresh entries file shows which entries differ from your lineups here, or whether DK took the last upload. Advanced → Field: Contest standings (previous) brings back the old way. 2026-12-04: the sim now has teammates trade off: when one player on a team has a big night, his teammates score a little less (from this season's box scores, a team's total swings about 80% as much as independent draws would give). It runs in every college sim (the bank, the cut, the fill, the board, late swap); NBA is unchanged. Replaying past builds, the cut and fill scored the same within noise. 2026-12-04: Swap step: the EV, cash, top 1% and P&amp;L figures for your entries now count them 7.17 points lower, because the sim has overstated our own lineups (stated payout was 2.8x what was paid; about 1.7x with this). Display only: the swaps it proposes are exactly the same. 2026-12-04: the simulated Pull Up Jumper (flagship) field with Gajewski loaded is refitted: fewer same-user copies, more of it on the chalk core, so its duplicate lineups track the real flagship's more closely (tested on 19 past nights). The main contests' field is unchanged. 2026-12-04: main contests (And-One, Quarter Jukebox, Dime Time) now fill best first: the kept lineups with the highest board value (sim average payout) go in first, under the same caps; the flagship is still a random draw from the top half. Main fill: Top-half random (previous) brings back the old way. Keep is now 2,000 on every slate (the cut keeps 2,000 lineups for the fill; it was often set to 1,000); the backtest kept more of the real top-100 lineups at 2,000, with no extra wait. Type a smaller Keep to go back for one cut; a reload starts at 2,000 again. The cut now keeps the lineups that cash most often in the sim (weighted by your entries in each contest) instead of the ones with the best average payout; in the backtest it kept more of the real top-100 lineups. Cut rank: Board value (previous) brings back the old cut. What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line. A player the write-up's pool rule leaves out (no 5x in his last 5, under 20 minutes) but projected 8+ minutes now stays in your pool at Max% 8 (was out); his row reads 'write-up: capped 8%', and your own Max% overrides it. Autopilot v2 (the default; Version: Autopilot (previous) keeps the old run): base, chalk busts and minutes shocks (3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+) on the clean pool (not Out, 8+ projected minutes, your excludes and your own Min% / Max% kept; no write-up pool rule or cap, no scan floors or caps), bank noise 0.20; tagged AP2 base / bust / shock. Dime Time now defaults to Main (it was Lab), so ideas marked test have no default contest: set one to Lab in Contest profiles to use them.</div></details>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -491,9 +490,213 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   <section class="step" id="stepBank" data-step="bank" hidden>
   <h2>1. Draw lineups into the bank</h2>
   <div class="opts">
-    <label class="field" title="Each player's night less this x his projected ownership in % points (0: off; 0.1 takes 3 points off a 30%-owned player)"><span class="field-label">Leverage weight</span><input class="num" id="levW" type="number" min="0" max="2" step="0.05" value="0"></label>
     <label class="field"><span class="field-label">Min salary</span><input class="num" id="minSal" type="number" min="0" max="50000" step="100" value="48500"></label>
     <label class="field"><span class="field-label">Max per team</span><input class="num" id="maxTeam" type="number" min="1" max="8" value="5"></label>
+  </div>
+  <details class="news" id="apBox"><summary><b>Autopilot</b> <span class="mut" id="apSum">bank the night in one go (v2: base, chalk busts, minutes shocks)</span></summary>
+    <div class="opts" style="padding:2px 0"><label class="field" title="Autopilot v2 (2026-12-03, the operator; the default): the clean pool (every player not Out with 8+ projected minutes, your excludes and your own Min% / Max% kept; no scan floors or caps), bank noise 0.20 / projection noise 0.5; base 3,500 + chalk busts 1,000 + minutes shocks 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+. Autopilot (previous): the run below, as it was."><span class="field-label">Version</span><select id="apVer"><option value="v2">Autopilot v2</option><option value="prev">Autopilot (previous)</option></select></label>
+      <span class="note" id="apV2Note" style="align-self:center;margin:0"></span></div>
+    <div class="apgrid" id="apPrevGrid">
+      <label class="field" title="Step 2: one plain draw under the rules as they stand, tagged AP base"><span class="field-label">Base</span><input class="num" id="apBase" type="number" min="0" max="5000" step="50"></label>
+      <label class="field" title="Step 3, per game: at least 3 of the game's best players (the review below), tagged AP game:&lt;game&gt; stack"><span class="field-label">Per-game stack</span><input class="num" id="apStack" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 3, per game: the game's greens (3 or fewer: all of them; more: at least 3), tagged AP game:&lt;game&gt; greens"><span class="field-label">Per-game greens</span><input class="num" id="apGreens" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 4: at least 3, 4 and 5 of the slate's greens, this many each, tagged AP slate greens 3/4/5"><span class="field-label">Slate greens ×3/4/5</span><input class="num" id="apSG" type="number" min="0" max="2000" step="50"></label>
+      <label class="field" title="Step 5: at least 3, 4 and 5 of the slate's 3✓ players (source files loaded), this many each, tagged AP slate blues 3/4/5"><span class="field-label">Slate blues ×3/4/5</span><input class="num" id="apSB" type="number" min="0" max="2000" step="50"></label>
+    </div>
+    <div class="apsteps" id="apPrevSteps"><label><input type="checkbox" id="apStScan">1 Scan + scan floors</label><label><input type="checkbox" id="apStBase">2 Base</label><label><input type="checkbox" id="apStGames">3 Each game</label><label><input type="checkbox" id="apStSG">4 Slate greens</label><label><input type="checkbox" id="apStSB">5 Slate blues</label></div>
+    <div class="opts" style="padding:2px 0"><button type="button" id="apReview">Review picks</button><button type="button" class="primary" id="apRun">Run autopilot</button>
+      <button type="button" id="apStop" hidden>Stop after this step</button><button type="button" id="apResume" hidden>Resume</button>
+      <label class="field" title="Replays a past build's autopilot (this slate's) into a scratch bank, seeded; the live bank is not touched. Downloads the scratch bank."><span class="field-label">Replay a build</span><input type="file" id="apReplay" accept=".json" style="height:auto;max-width:190px"></label></div>
+    <div class="note" id="apStatus" style="margin:2px 0"></div>
+    <div id="apLog"></div>
+    <div id="apPicks"></div>
+  </details>
+  <div class="status" id="buildStatus"></div>
+
+  <div class="note" id="bankCheck" style="margin:2px 0 6px"></div>
+  <div id="bankBox"></div>
+  <div class="opts" style="padding:2px 0"><button type="button" id="bankClear" title="Empties this slate's bank (asks first)">Clear bank</button>
+    <button type="button" id="clearOld" title="Removes other slates' saved banks, cuts, portfolios, entries and scans from this browser (asks first; today's slates, unlocked ones and this one stay)">Clear old slates</button></div>
+  </section>
+
+  <section class="step" id="stepCut" data-step="cut" hidden>
+  <div class="opts" id="cutSetup">
+    <label class="field"><span class="field-label">DraftKings entries file</span><input type="file" id="entriesFile" accept=".csv" style="height:auto"></label>
+    <span class="note" id="entriesSum" style="align-self:center;margin:0"></span>
+    <label class="field"><span class="field-label">Nights a round</span><input class="num" id="cutNights" type="number" min="200" max="10000" step="100" value="2000"></label>
+    <button type="button" class="primary" id="cutRun">Re-sim &amp; cut</button>
+    <label class="field" title="Blank: the top 15 by sim value"><span class="field-label">Top kept</span><input class="num" id="varN" type="number" min="1" max="100" placeholder="15"></label>
+    <button type="button" id="cutHow" class="infobtn" title="How the cut and the pick work" aria-expanded="false">i</button>
+  </div>
+  <div class="note" id="cutHowText" hidden>Load DraftKings' <b>entries file</b>
+    (Lineups → Edit Entries → download): each contest's entry count fills in. <b>Group</b> the bank's tags into ideas (e.g. six
+    Kansas tags into "Kansas"): the cut works within each group. <b>Re-sim &amp; cut</b> takes the bank down to Keep: each round
+    simulates the survivors over fresh nights and adds each lineup's payout alone in every contest you're entering to its running
+    total; a lineup's rank is its best in ANY of them (with <b>Cut rank: Board value (previous)</b>). <b>Cut rank: Cash %</b>, the
+    default since 2026-12-04, ranks each round by how often a lineup cashes in the sim instead, weighted by your entries in each contest. <b>Cut: by merit (floor 5)</b>, the default: every lineup is ranked
+    together and the best overall survive, Cut % a round down to Keep, each group keeping at least its best max(5, 1% of its
+    lineups) so no idea vanishes. <b>Equal share per idea</b> (for comparison): each group keeps the same share of its own
+    lineups (Keep / bank), its best-ranked. Either way a lineup sharing 7+ of 8 players with a better one its group kept is skipped. <b>Build</b> on a contest
+    opens its builder below (your picks save as you go); <b>Fill all contests</b> builds a starting portfolio for every contest instead (Start from: Max ROI, Balanced or Max coverage), within
+    Max exposure, each player's Max%, Min unique and Max core; each lineup goes in one contest only. <b>Export DK entries</b>
+    fills the entries file for upload; <b>Save build</b> downloads the bank and portfolios to send in with the standings.</div>
+  <div id="cutUnlisted"></div>
+  <div class="note" id="cutBankLine"></div>
+  <div id="cutProgress" hidden><progress id="cutBar" max="1" value="0" style="width:220px;vertical-align:middle"></progress> <span class="note" id="cutProgText" style="margin:0"></span></div>
+  <div id="cutIdeas"></div>
+  <div class="note" id="varResult"></div>
+  </section>
+
+  <section class="step" id="stepFill" data-step="fill" hidden>
+  <details id="profBox"><summary><span class="cfgchip" id="profChip" title="Red: not confirmed for this slate (or edited since). Open, check, Confirm">Contest profiles</span> <span id="profSum">Contest profiles</span></summary><div id="profList"></div>
+    <div class="opts" style="padding:4px 0 6px"><button type="button" id="profOk">Confirm contest profiles</button></div></details>
+  <div class="opts" id="fillButtons">
+    <button type="button" class="primary" id="pfRun">Fill all contests</button>
+    <button type="button" id="pfExport" disabled>Export DK entries</button>
+    <button type="button" id="bankSave">Save build</button>
+    <details id="fillMore"><summary>More</summary><div class="fmore">
+    <div><button type="button" id="bpAuto" disabled>Auto-fill the rest</button> <span class="mut">fills the open contest's empty seats, best first, within the caps</span></div>
+    <div><button type="button" id="pfUndo" disabled title="Put back the portfolios the last fill replaced">Undo fill</button> <span class="mut">puts back the portfolios the last fill replaced</span></div>
+    <div><button type="button" id="swinOpen" title="Before lock: the best few swaps across the night that bring in lineups meeting the rule editor's rule (or your +set players), each within the caps">Swap one in</button> <span class="mut">the best few swaps that bring in lineups meeting the rule editor's rule, within the caps</span></div>
+    <div><button type="button" id="pfNights" title="Draw new simulated nights for this slate (the fills, the builder and the scoreboard all use the slate's nights)">New nights</button> <span class="mut">draws new simulated nights for this slate</span></div>
+    <div><button type="button" id="bankLoad" title="Restore a saved build of this slate: the bank, the cut, the variants, the portfolios and the slate's nights">Load build</button>
+      <button type="button" id="bankLoadSync" title="Restore this slate's build from your sync repo: the page checkpoints the bank, cut and portfolios there about a minute after each change (Sync on)">Restore from sync</button>
+ <span class="mut">restores a saved build of this slate</span><input type="file" id="bankLoadFile" accept=".json,application/json" hidden></div>
+    <div><button type="button" class="linkbtn" id="nbOff" title="The old layout, the same bank, cut and portfolios">Classic view</button>
+    <button type="button" class="linkbtn" id="nbOn" title="The one-screen builder">New builder view</button> <span class="mut">switch layout</span></div>
+    </div></details>
+  </div>
+  <div id="fillTable"></div>
+  <div class="note" id="fillUnder"></div>
+  <div class="note" id="strandBox" hidden></div>
+  <div class="note" id="swinBox" hidden></div>
+  <div id="s2out">
+  <div id="entriesBox"></div>
+  <div id="pfBox"></div>
+  <div id="cutSharesBox"></div>
+  </div>
+
+  <section id="nb" hidden>
+    <div id="nbBar">
+      <div class="nbrow"><span id="nbTabs"></span></div>
+      <div id="nbSum"></div>
+    </div>
+    <div id="nbStatusSlot"></div>
+    <div id="nbFilters"></div><div class="nbscroll" id="nbList"><div class="note" style="padding:8px">Cut the bank, then Fill all contests or pick a contest above.</div></div>
+    <details class="news" id="nbDetails"><summary>Details: contests and entries, the night's players, pairs and cores</summary><div id="nbDetailsBody"></div></details>
+  </section>
+
+  <div id="classic3">
+  <h2>3. Build a contest's portfolio</h2>
+  <details class="news"><summary>The builder's columns</summary><div class="note">Press <b>Build</b> on a contest above.
+    <b>Tier</b>: A / B / C, split where lineups differ by more than the sim's own noise (its odd nights against its even), so
+    lineups in one tier are a toss-up; <b>ROI %</b>: its expected payout alone less the fee, over the fee; <b>Top 10% / Top 1% /
+    Cash</b>: how often it gets there alone; <b>Added ROI</b>: what it adds to the set (with it less without: your lineups
+    compete with each other), over the fee; <b>+Cover</b>: the rise in nights at least one of yours reaches the top 1% (or
+    cashes); <b>Shared</b>: the most players it shares with a pick; <b>Own</b>: its players' projected ownership summed;
+    <b>Core %</b>: the simulated field's share holding its three highest salaries; <b>Dupes</b>: field entries expected to
+    hold the identical lineup. Click an idea to highlight its lineups and bring them to the top. Auto-fill adds by Added
+    within Max exposure, Min unique and Max core. Picks save to the contest as you go.</div></details>
+  <div class="opts">
+    <label class="field"><span class="field-label">+Cover counts</span><select id="bpCover" style="width:auto"><option value="top1">top 1%</option><option value="cash">cashing</option></select></label>
+    <button type="button" id="bpClear" disabled>Clear picks</button>
+  </div>
+  <div class="status" id="bpStatus"></div>
+  <div id="bpSummary"></div>
+  <div class="opts" id="bpGroups"></div>
+  <div class="opts" id="bpWithout"></div>
+  <div class="bpgrid">
+    <div class="bpwrap" id="bpTableWrap" hidden><table class="bp" id="bpTable"></table></div>
+    <div class="bpside" id="bpSide" hidden>
+      <div class="opts" style="padding:0 0 4px"><button type="button" data-tab="p" aria-pressed="true">Players</button><button type="button" data-tab="pair" aria-pressed="false">Combos</button><button type="button" data-tab="core" aria-pressed="false">Cores</button></div>
+      <input id="bpSideQ" type="search" placeholder="Find a player" autocomplete="off" style="width:100%;height:28px">
+      <div class="note" style="margin:4px 0">Tap: <b class="w">with</b> (only lineups with it), again: <b class="wo">without</b>, again: off. Counts: lineups in view / your picks.</div>
+      <div id="bpSideList"></div>
+    </div>
+  </div>
+  </div>
+  </section>
+  <section class="step" id="stepSwap" data-step="swap" hidden>
+  <h2>Late swap <span class="mut" style="font-size:12px;font-weight:400;cursor:help" title="In the morning: download your entries file (Lineups → Edit Entries) and add it here; it stays in this browser for the slate. At each tip press Late swap: the live score is taken then, and each contest's field is drawn from our projected ownership at the contest's size (no standings needed). Each entry gets up to 2 swaps that most raise its expected payout in its own contest; players already started stay. Export DK entries writes one file for every contest with the swaps you accept; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups. Loading a fresh entries file shows what differs from your lineups here. Advanced → Field: Contest standings brings back the standings path (previous).">(i)</span></h2>
+  <div class="opts">
+    <label class="field" id="swapStandF"><span class="field-label">Contest standings</span><input type="file" id="swapStand" accept=".csv,.zip" multiple style="height:auto"></label>
+    <label class="field"><span class="field-label">Entries file</span><input type="file" id="swapEnt" accept=".csv" style="height:auto"></label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex-basis:100%">
+    <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
+    <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
+    <button type="button" class="primary" id="swapRun">Late swap</button></div>
+  </div>
+  <div class="note" id="swapList"></div>
+  <div class="status" id="swapStatus"></div>
+  <div class="note" id="swapEV" hidden></div>
+  <div class="opts" id="swapActsTop" hidden><button type="button" id="swapAllTop">Accept all</button><button type="button" id="swapExportTop" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
+  <div id="swapBox"></div>
+  <div class="opts" id="swapActs" hidden><button type="button" id="swapAll">Accept all</button><button type="button" id="swapNone">Accept none</button>
+    <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
+  <div class="note" id="swapUp" hidden></div>
+  <div id="swapOwn"></div>
+  </section>
+
+  <section class="step" id="stepQuick" data-step="quick" hidden>
+  <h2>Quick sim</h2>
+  <div class="opts" id="quickBar" style="padding:2px 0"><button type="button" id="quickRun" title="One lineup, the highest total Proj under the draw panel as it stands: your rules, stack, Min salary, Leverage, ownership limits, locks (L) and excludes (X); Outs and punts left out, as in a draw. No bank or sim">Quick lineup</button>
+      <button type="button" id="quickMore" hidden title="The next best lineup: differs from each one shown by at least one player">Another</button>
+      <button type="button" id="quickSim" title="Draws 10x this many lineups under the same panel (each the best for its own simulated night, as Draw &amp; bank does), cuts them in waves on fresh nights as the cut does (25% a round) down to this many, and ranks those by ROI over every night they went through. Nothing is banked">Quick sim</button>
+      <input class="num" id="quickN" type="number" min="2" max="200" step="10" value="20" aria-label="Lineups to keep" title="Lineups to keep (10x as many are drawn and cut down to this)" style="width:56px">
+      <select id="quickContest" aria-label="Contest to sim" style="width:auto;max-width:220px"></select></div>
+  <div id="quickBox"></div>
+  </section>
+
+  <h2>Teams</h2>
+  <div class="teambar" id="teamBar"></div>
+  <div id="teamPanel"></div>
+
+  <div id="playersHome"><div id="playersSec">
+  <h2>Players</h2>
+  <div class="note" id="ownWatch" hidden></div>
+  <div class="note" id="fieldFit" hidden></div>
+  <div class="filters">
+    <button type="button" data-pos="all" aria-pressed="true">All</button>
+    <button type="button" data-pos="PG" aria-pressed="false" class="nbaOnly" hidden>PG</button>
+    <button type="button" data-pos="SG" aria-pressed="false" class="nbaOnly" hidden>SG</button>
+    <button type="button" data-pos="SF" aria-pressed="false" class="nbaOnly" hidden>SF</button>
+    <button type="button" data-pos="PF" aria-pressed="false" class="nbaOnly" hidden>PF</button>
+    <button type="button" data-pos="C" aria-pressed="false" class="nbaOnly" hidden>C</button>
+    <button type="button" data-pos="G" aria-pressed="false">G</button>
+    <button type="button" data-pos="F" aria-pressed="false">F</button>
+    <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
+    <label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label>
+    <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
+    <input type="search" id="search" placeholder="Search players">
+    <button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button>
+    <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
+    <button type="button" id="srcPasteBtn" title="Paste Gajewski's sheet (copy the rows with the header, e.g. from your phone): the same as loading his .tsv file">Paste Gajewski</button>
+    <div id="srcPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="srcPasteText" rows="6" placeholder="Paste Gajewski's rows here, header line included (Player, Team, Pos, Salary, ... FPTs)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
+    </div>
+    <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
+    <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
+    <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center"><button type="button" id="etrPasteGo">Load pasted</button><button type="button" id="etrPasteCancel">Cancel</button></div>
+    </div>
+    <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
+    <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
+  </div>
+  <div class="note" id="srcLine" hidden></div>
+  <div class="note mut" id="ownLine" hidden></div>
+  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label></div>
+  <div class="note" id="srcBankLine" hidden></div>
+  <div id="srcDiff" hidden></div>
+  <div id="players"></div>
+  </div></div>
+
+  <div id="belowPlayers">
+  <section class="step steplow" data-step="bank" hidden>
+  <h3>Draw options</h3>
+  <div class="opts">
+    <label class="field" title="Each player's night less this x his projected ownership in % points (0: off; 0.1 takes 3 points off a 30%-owned player)"><span class="field-label">Leverage weight</span><input class="num" id="levW" type="number" min="0" max="2" step="0.05" value="0"></label>
     <label class="field"><span class="field-label">Game stack</span><input class="num" id="stackN" type="number" min="0" max="8" value="0" title="At least this many players from one game (0: off)"></label>
     <label class="field" style="flex-direction:row;align-items:center;gap:6px;height:34px"><input type="checkbox" id="stackBoth" style="height:auto"><span class="field-label">from both teams</span></label>
     <label class="field"><span class="field-label">Max total own %</span><input class="num" id="maxOwn" type="number" min="0" max="800" step="10" placeholder="off"></label>
@@ -539,77 +742,29 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="The idea these draws bank under (the bank groups them by it); blank: the rules' own tag. Kept until you rename it."><span class="field-label">Idea name</span><input id="ideaName" type="text" placeholder="e.g. BYU guards" style="width:150px"></label>
     <span class="note" id="tagNow" style="align-self:center;margin:0"></span>
   </div>
-  <details class="news" id="apBox"><summary><b>Autopilot</b> <span class="mut" id="apSum">bank the night in one go (v2: base, chalk busts, minutes shocks)</span></summary>
-    <div class="opts" style="padding:2px 0"><label class="field" title="Autopilot v2 (2026-12-03, the operator; the default): the clean pool (every player not Out with 8+ projected minutes, your excludes and your own Min% / Max% kept; no scan floors or caps), bank noise 0.20 / projection noise 0.5; base 3,500 + chalk busts 1,000 + minutes shocks 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+. Autopilot (previous): the run below, as it was."><span class="field-label">Version</span><select id="apVer"><option value="v2">Autopilot v2</option><option value="prev">Autopilot (previous)</option></select></label>
-      <span class="note" id="apV2Note" style="align-self:center;margin:0"></span></div>
-    <div class="apgrid" id="apPrevGrid">
-      <label class="field" title="Step 2: one plain draw under the rules as they stand, tagged AP base"><span class="field-label">Base</span><input class="num" id="apBase" type="number" min="0" max="5000" step="50"></label>
-      <label class="field" title="Step 3, per game: at least 3 of the game's best players (the review below), tagged AP game:&lt;game&gt; stack"><span class="field-label">Per-game stack</span><input class="num" id="apStack" type="number" min="0" max="2000" step="50"></label>
-      <label class="field" title="Step 3, per game: the game's greens (3 or fewer: all of them; more: at least 3), tagged AP game:&lt;game&gt; greens"><span class="field-label">Per-game greens</span><input class="num" id="apGreens" type="number" min="0" max="2000" step="50"></label>
-      <label class="field" title="Step 4: at least 3, 4 and 5 of the slate's greens, this many each, tagged AP slate greens 3/4/5"><span class="field-label">Slate greens ×3/4/5</span><input class="num" id="apSG" type="number" min="0" max="2000" step="50"></label>
-      <label class="field" title="Step 5: at least 3, 4 and 5 of the slate's 3✓ players (source files loaded), this many each, tagged AP slate blues 3/4/5"><span class="field-label">Slate blues ×3/4/5</span><input class="num" id="apSB" type="number" min="0" max="2000" step="50"></label>
-    </div>
-    <div class="apsteps" id="apPrevSteps"><label><input type="checkbox" id="apStScan">1 Scan + scan floors</label><label><input type="checkbox" id="apStBase">2 Base</label><label><input type="checkbox" id="apStGames">3 Each game</label><label><input type="checkbox" id="apStSG">4 Slate greens</label><label><input type="checkbox" id="apStSB">5 Slate blues</label></div>
-    <div class="opts" style="padding:2px 0"><button type="button" id="apReview">Review picks</button><button type="button" class="primary" id="apRun">Run autopilot</button>
-      <button type="button" id="apStop" hidden>Stop after this step</button><button type="button" id="apResume" hidden>Resume</button>
-      <label class="field" title="Replays a past build's autopilot (this slate's) into a scratch bank, seeded; the live bank is not touched. Downloads the scratch bank."><span class="field-label">Replay a build</span><input type="file" id="apReplay" accept=".json" style="height:auto;max-width:190px"></label></div>
-    <div class="note" id="apStatus" style="margin:2px 0"></div>
-    <div id="apLog"></div>
-    <div id="apPicks"></div>
-  </details>
-  <div class="status" id="buildStatus"></div>
-
-  <div class="note" id="bankCheck" style="margin:2px 0 6px"></div>
-  <div id="bankBox"></div>
   <details class="news" id="labBox"><summary id="labSum"><b>Lab</b>: loading…</summary><div id="labBody"></div></details>
-  <div class="opts" style="padding:2px 0"><button type="button" id="bankClear" title="Empties this slate's bank (asks first)">Clear bank</button>
-    <button type="button" id="clearOld" title="Removes other slates' saved banks, cuts, portfolios, entries and scans from this browser (asks first; today's slates, unlocked ones and this one stay)">Clear old slates</button></div>
   <div class="note" style="margin:0 0 4px">Closing the tab after a slate is what frees the page's memory; Save build is the durable copy (Load build restores it).</div>
   </section>
-
-  <section class="step" id="stepCut" data-step="cut" hidden>
-  <div class="opts" id="cutSetup">
-    <label class="field"><span class="field-label">DraftKings entries file</span><input type="file" id="entriesFile" accept=".csv" style="height:auto"></label>
-    <span class="note" id="entriesSum" style="align-self:center;margin:0"></span>
+  <section class="step steplow" data-step="cut" hidden>
+  <h3>Cut options</h3>
+  <div class="opts" id="cutMore">
     <label class="field" title="By merit (adopted 2026-11-20 from the C2 test): every lineup ranked together each round, each idea keeping at least its best max(5, 1% of its bank). Equal share: each idea keeps the same share of its own lineups (the old cut, for comparison)"><span class="field-label">Cut</span><select id="cutMode"><option value="merit" selected>by merit (floor 5)</option><option value="equal">equal share per idea</option></select></label>
     <label class="field" title="Cash % (the default since 2026-12-04, the operator; backtest CUT/FILL C6 and C3: it kept more of the real top-100 lineups): each round ranks the lineups by how often they cash in the sim, weighted by your entries in each contest. Board value (previous): each lineup's best rank by mean payout across the contests, the cut until 2026-12-04"><span class="field-label">Cut rank</span><select id="cutRank"><option value="cash" selected>Cash % (default)</option><option value="board">Board value (previous)</option></select></label>
     <label class="field" id="valField" title="Lineup value (2026-12-09, Jon's override of the freeze; college only): what the board values each kept lineup on, its sim mean payout across your contests. The board's value orders the mains' best-first fill, the flagship's best first (its per-contest payout), the top half, tier A and the contest builder's values and tiers. Equal mix (the default): each simulated night takes its players' projections from ONE source, ours, Gajewski's or RotoWire's, a third of the nights each (a source without the player, or not loaded, counts as ours; Out stays 0); the blend is not a source. Our sim (previous): every night on the page's Proj (the blend when sources are loaded), the board until 2026-12-09. Set it before Re-sim &amp; cut: the board is valued at the cut. The cut's own rank (Cash %), the projections, the field, the caps and the PUJ / FCP And-One draws are unchanged"><span class="field-label">Lineup value</span><select id="valuation"><option value="mix" selected>Equal mix of sources (default)</option><option value="sim">Our sim (previous)</option></select></label>
     <label class="field" title="2,000 on every slate size (adopted 2026-12-04, the operator; backtest CUT/FILL C3: under the cash % cut it kept more of the real top-100 lineups than keep 1,000, at the same runtime). Keep 1,000 (previous) is re-cut nightly as a shadow. A value you type is not remembered: a reload or a new slate starts at 2,000"><span class="field-label">Keep</span><input class="num" id="cutKeep" type="number" min="20" max="5000" step="50" value="2000" autocomplete="off"></label>
     <label class="field"><span class="field-label">Cut % a round</span><input class="num" id="cutPct" type="number" min="1" max="50" value="10"></label>
-    <label class="field"><span class="field-label">Nights a round</span><input class="num" id="cutNights" type="number" min="200" max="10000" step="100" value="2000"></label>
-    <button type="button" class="primary" id="cutRun">Re-sim &amp; cut</button>
-    <button type="button" id="cutHow" class="infobtn" title="How the cut and the pick work" aria-expanded="false">i</button>
   </div>
-  <div class="note" id="cutHowText" hidden>Load DraftKings' <b>entries file</b>
-    (Lineups → Edit Entries → download): each contest's entry count fills in. <b>Group</b> the bank's tags into ideas (e.g. six
-    Kansas tags into "Kansas"): the cut works within each group. <b>Re-sim &amp; cut</b> takes the bank down to Keep: each round
-    simulates the survivors over fresh nights and adds each lineup's payout alone in every contest you're entering to its running
-    total; a lineup's rank is its best in ANY of them (with <b>Cut rank: Board value (previous)</b>). <b>Cut rank: Cash %</b>, the
-    default since 2026-12-04, ranks each round by how often a lineup cashes in the sim instead, weighted by your entries in each contest. <b>Cut: by merit (floor 5)</b>, the default: every lineup is ranked
-    together and the best overall survive, Cut % a round down to Keep, each group keeping at least its best max(5, 1% of its
-    lineups) so no idea vanishes. <b>Equal share per idea</b> (for comparison): each group keeps the same share of its own
-    lineups (Keep / bank), its best-ranked. Either way a lineup sharing 7+ of 8 players with a better one its group kept is skipped. <b>Build</b> on a contest
-    opens its builder below (your picks save as you go); <b>Fill all contests</b> builds a starting portfolio for every contest instead (Start from: Max ROI, Balanced or Max coverage), within
-    Max exposure, each player's Max%, Min unique and Max core; each lineup goes in one contest only. <b>Export DK entries</b>
-    fills the entries file for upload; <b>Save build</b> downloads the bank and portfolios to send in with the standings.</div>
-  <div id="cutUnlisted"></div>
   <div class="note" id="valLine"></div>
-  <div class="note" id="cutBankLine"></div>
-  <div id="cutProgress" hidden><progress id="cutBar" max="1" value="0" style="width:220px;vertical-align:middle"></progress> <span class="note" id="cutProgText" style="margin:0"></span></div>
-  <div id="cutIdeas"></div>
   <div class="opts" title="After the cut, before Fill: variants around the top kept lineups, each keeping some of its players and redrawing the rest under its idea's rules, the bank noise and the pool rules; those that reach the kept pool's top half on the same nights join it, tagged &quot;variant of #rank&quot; (grouped as Variants of the top). Backtest in versions.csv">
-    <label class="field" title="Blank: the top 15 by sim value"><span class="field-label">Top kept</span><input class="num" id="varN" type="number" min="1" max="100" placeholder="15"></label>
     <label class="field" title="Every keep-set (adopted 2026-11-20 from the C3 test): each variant keeps a different K of the parent's 8, every K-of-8 set once, so every player is dropped equally often. Random: a fresh random K each draw (the old way)"><span class="field-label">Keep-sets</span><select id="varSets"><option value="all" selected>every K-of-8 set</option><option value="random">random each draw</option></select></label>
     <label class="field"><span class="field-label">Variants each</span><input class="num" id="varM" type="number" min="1" max="100" value="56" disabled></label>
     <label class="field"><span class="field-label">Players kept</span><input class="num" id="varK" type="number" min="3" max="7" value="5"></label>
     <span class="note" id="varSetsNote" style="align-self:center;margin:0">Variants: every 5-of-8 keep-set, 56 each</span>
     <button type="button" id="varRun">Variants of the top by value</button>
   </div>
-  <div class="note" id="varResult"></div>
   </section>
-
-  <section class="step" id="stepFill" data-step="fill" hidden>
-  <details id="fillSet"><summary><span class="cfgchip" id="fillSetChip" title="Red: not confirmed for this slate (or changed since). Open, check, Confirm">Fill settings</span> <span id="fillSetSum">Fill settings</span></summary>
+  <section class="step steplow" data-step="fill" hidden>
+  <details id="fillSet"><summary><span class="cfgchip" id="fillSetChip" title="Confirmed automatically (2026-12-11): a changed setting shows in the summary line">Fill settings</span> <span id="fillSetSum">Fill settings</span></summary>
   <div class="opts">
     <label class="field"><span class="field-label">Max exposure %</span><input class="num" id="maxExpo" type="number" min="1" max="100" value="60"></label>
     <label class="field"><span class="field-label">Min unique</span><input class="num" id="minUnique" type="number" min="1" max="8" value="3"></label>
@@ -629,88 +784,16 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="When Fill all contests or Finish for me leaves seats open after its relax steps, add the lineup that breaks the caps least (Add best) to each open seat, one at a time, until every contest is full; the note lists each over-cap add (the operator, 2026-11-24: caps_backtest_2026-11-24 setting (e)). Off: seats stay open with the stranded-seat line"><span class="field-label">Fill short contests (break caps least)</span><input type="checkbox" id="autoTopUp" checked></label>
   </div>
   <div class="note" style="margin:0 0 4px">Fill short contests: when a fill still leaves seats open after relaxing the caps, it adds the lineup that breaks the caps least to each open seat, and says which cap each one broke.</div>
-  <div class="opts" style="padding:0 0 6px"><button type="button" id="fillSetOk">Confirm fill settings</button></div></details>
-  <details id="profBox"><summary><span class="cfgchip" id="profChip" title="Red: not confirmed for this slate (or edited since). Open, check, Confirm">Contest profiles</span> <span id="profSum">Contest profiles</span></summary><div id="profList"></div>
-    <div class="opts" style="padding:4px 0 6px"><button type="button" id="profOk">Confirm contest profiles</button></div></details>
-  <div class="opts" id="fillButtons">
-    <button type="button" class="primary" id="pfRun">Fill all contests</button>
-    <button type="button" id="pfExport" disabled>Export DK entries</button>
-    <button type="button" id="bankSave">Save build</button>
-    <details id="fillMore"><summary>More</summary><div class="fmore">
-    <div><button type="button" id="bpAuto" disabled>Auto-fill the rest</button> <span class="mut">fills the open contest's empty seats, best first, within the caps</span></div>
-    <div><button type="button" id="pfUndo" disabled title="Put back the portfolios the last fill replaced">Undo fill</button> <span class="mut">puts back the portfolios the last fill replaced</span></div>
-    <div><button type="button" id="swinOpen" title="Before lock: the best few swaps across the night that bring in lineups meeting the rule editor's rule (or your +set players), each within the caps">Swap one in</button> <span class="mut">the best few swaps that bring in lineups meeting the rule editor's rule, within the caps</span></div>
-    <div><button type="button" id="pfNights" title="Draw new simulated nights for this slate (the fills, the builder and the scoreboard all use the slate's nights)">New nights</button> <span class="mut">draws new simulated nights for this slate</span></div>
-    <div><button type="button" id="bankLoad" title="Restore a saved build of this slate: the bank, the cut, the variants, the portfolios and the slate's nights">Load build</button>
-      <button type="button" id="bankLoadSync" title="Restore this slate's build from your sync repo: the page checkpoints the bank, cut and portfolios there about a minute after each change (Sync on)">Restore from sync</button>
- <span class="mut">restores a saved build of this slate</span><input type="file" id="bankLoadFile" accept=".json,application/json" hidden></div>
-    <div><button type="button" class="linkbtn" id="nbOff" title="The old layout, the same bank, cut and portfolios">Classic view</button>
-    <button type="button" class="linkbtn" id="nbOn" title="The one-screen builder">New builder view</button> <span class="mut">switch layout</span></div>
-    </div></details>
-  </div>
-  <div id="fillTable"></div>
-  <div class="note" id="fillUnder"></div>
-  <div class="note" id="strandBox" hidden></div>
-  <div class="note" id="swinBox" hidden></div>
-  <div id="s2out">
-  <div id="entriesBox"></div>
-  <div id="pfBox"></div>
-  <div id="cutSharesBox"></div>
-  </div>
-
-  <section id="nb" hidden>
-    <div id="nbBar">
-      <div class="nbrow"><span id="nbTabs"></span></div>
-      <div id="nbSum"></div>
-    </div>
-    <div id="nbStatusSlot"></div>
-    <div id="nbFilters"></div><div class="nbscroll" id="nbList"><div class="note" style="padding:8px">Cut the bank, then Fill all contests or pick a contest above.</div></div>
+  </details>
+  <div id="nbLow" hidden>
     <div class="opts" style="padding:0 0 4px" id="nbRTabs"><button type="button" data-rt="p" aria-pressed="true">Players</button><button type="button" data-rt="pair" aria-pressed="false">Pairs</button><button type="button" data-rt="core" aria-pressed="false">Cores</button></div>
     <div class="qbrow" id="qbRow"><aside id="qb" hidden></aside><div class="qbmain"><div id="fillPlayersSlot"></div><div id="fillSideSlot"></div></div></div>
-    <details class="news" id="nbDetails"><summary>Details: contests and entries, the night's players, pairs and cores</summary><div id="nbDetailsBody"></div></details>
-  </section>
-
-  <div id="classic3">
-  <h2>3. Build a contest's portfolio</h2>
-  <details class="news"><summary>The builder's columns</summary><div class="note">Press <b>Build</b> on a contest above.
-    <b>Tier</b>: A / B / C, split where lineups differ by more than the sim's own noise (its odd nights against its even), so
-    lineups in one tier are a toss-up; <b>ROI %</b>: its expected payout alone less the fee, over the fee; <b>Top 10% / Top 1% /
-    Cash</b>: how often it gets there alone; <b>Added ROI</b>: what it adds to the set (with it less without: your lineups
-    compete with each other), over the fee; <b>+Cover</b>: the rise in nights at least one of yours reaches the top 1% (or
-    cashes); <b>Shared</b>: the most players it shares with a pick; <b>Own</b>: its players' projected ownership summed;
-    <b>Core %</b>: the simulated field's share holding its three highest salaries; <b>Dupes</b>: field entries expected to
-    hold the identical lineup. Click an idea to highlight its lineups and bring them to the top. Auto-fill adds by Added
-    within Max exposure, Min unique and Max core. Picks save to the contest as you go.</div></details>
-  <div class="opts">
-    <label class="field"><span class="field-label">+Cover counts</span><select id="bpCover" style="width:auto"><option value="top1">top 1%</option><option value="cash">cashing</option></select></label>
-    <button type="button" id="bpClear" disabled>Clear picks</button>
-  </div>
-  <div class="status" id="bpStatus"></div>
-  <div id="bpSummary"></div>
-  <div class="opts" id="bpGroups"></div>
-  <div class="opts" id="bpWithout"></div>
-  <div class="bpgrid">
-    <div class="bpwrap" id="bpTableWrap" hidden><table class="bp" id="bpTable"></table></div>
-    <div class="bpside" id="bpSide" hidden>
-      <div class="opts" style="padding:0 0 4px"><button type="button" data-tab="p" aria-pressed="true">Players</button><button type="button" data-tab="pair" aria-pressed="false">Combos</button><button type="button" data-tab="core" aria-pressed="false">Cores</button></div>
-      <input id="bpSideQ" type="search" placeholder="Find a player" autocomplete="off" style="width:100%;height:28px">
-      <div class="note" style="margin:4px 0">Tap: <b class="w">with</b> (only lineups with it), again: <b class="wo">without</b>, again: off. Counts: lineups in view / your picks.</div>
-      <div id="bpSideList"></div>
-    </div>
-  </div>
   </div>
   </section>
-  <section class="step" id="stepSwap" data-step="swap" hidden>
-  <h2>Late swap <span class="mut" style="font-size:12px;font-weight:400;cursor:help" title="In the morning: download your entries file (Lineups → Edit Entries) and add it here; it stays in this browser for the slate. At each tip press Late swap: the live score is taken then, and each contest's field is drawn from our projected ownership at the contest's size (no standings needed). Each entry gets up to 2 swaps that most raise its expected payout in its own contest; players already started stay. Export DK entries writes one file for every contest with the swaps you accept; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups. Loading a fresh entries file shows what differs from your lineups here. Advanced → Field: Contest standings brings back the standings path (previous).">(i)</span></h2>
+  <section class="step steplow" data-step="swap" hidden>
   <details id="gamesBar" hidden><summary>Games <span class="mut" id="gamesSum"></span></summary><div id="gamesBody"></div></details>
   <div class="note" id="swapNote">Add your entries file in the morning, then press Late swap at each tip: the live score is taken when you press it.</div>
   <div class="opts">
-    <label class="field" id="swapStandF"><span class="field-label">Contest standings</span><input type="file" id="swapStand" accept=".csv,.zip" multiple style="height:auto"></label>
-    <label class="field"><span class="field-label">Entries file</span><input type="file" id="swapEnt" accept=".csv" style="height:auto"></label>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex-basis:100%">
-    <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
-    <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
-    <button type="button" class="primary" id="swapRun">Late swap</button></div>
     <details id="swapAdv" style="flex-basis:100%"><summary class="mut" style="cursor:pointer;font-size:12px">Advanced</summary><div class="opts" style="padding:4px 0">
     <label class="field" title="Simulated nights (1,000: the replay's choice; fewer is quicker and noisier)"><span class="field-label">Nights</span><input class="num" id="swapNights" type="number" min="200" max="5000" step="100" value="1000"></label>
     <label class="field" title="The decision moment: blank for now, or a time to replay a past tip"><span class="field-label">As of</span><input id="swapAt" type="datetime-local"></label>
@@ -720,81 +803,16 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </div>
   <div class="opts" style="padding:0"><button type="button" id="swapPackSave" title="One file with the standings and entries file loaded here, to open this on your phone (AirDrop, email, Drive); it carries your entry IDs, keep it private">Save swap pack</button>
     <label class="field" style="flex-direction:row;align-items:center;gap:6px"><span class="field-label">Load swap pack</span><input type="file" id="swapPackLoad" accept=".json" style="height:auto"></label></div>
-  <div class="note" id="swapList"></div>
-  <div class="status" id="swapStatus"></div>
-  <div class="note" id="swapEV" hidden></div>
-  <div id="swapBox"></div>
-  <div class="opts" id="swapActs" hidden><button type="button" id="swapAll">Accept all</button><button type="button" id="swapNone">Accept none</button>
-    <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
-  <div class="note" id="swapUp" hidden></div>
-  <div id="swapOwn"></div>
   </section>
-
-  <section class="step" id="stepQuick" data-step="quick" hidden>
-  <h2>Quick sim</h2>
-  <div class="opts" id="quickBar" style="padding:2px 0"><button type="button" id="quickRun" title="One lineup, the highest total Proj under the draw panel as it stands: your rules, stack, Min salary, Leverage, ownership limits, locks (L) and excludes (X); Outs and punts left out, as in a draw. No bank or sim">Quick lineup</button>
-      <button type="button" id="quickMore" hidden title="The next best lineup: differs from each one shown by at least one player">Another</button>
-      <button type="button" id="quickSim" title="Draws 10x this many lineups under the same panel (each the best for its own simulated night, as Draw &amp; bank does), cuts them in waves on fresh nights as the cut does (25% a round) down to this many, and ranks those by ROI over every night they went through. Nothing is banked">Quick sim</button>
-      <input class="num" id="quickN" type="number" min="2" max="200" step="10" value="20" aria-label="Lineups to keep" title="Lineups to keep (10x as many are drawn and cut down to this)" style="width:56px">
-      <select id="quickContest" aria-label="Contest to sim" style="width:auto;max-width:220px"></select></div>
-  <div id="quickBox"></div>
-  </section>
-
-  <details class="news" id="newsBox"><summary id="newsSum">News: loading…</summary><div id="news"></div></details>
-  <details class="news" id="slateInfo"><summary>Slate details</summary><div class="status" id="statusInfo"></div><div class="note" id="slateLine">No team tiles yet.</div></details>
-
+  <details class="note" id="whatChanged" style="margin:2px 0 6px"><summary>What's new (latest 2026-12-11)</summary><div style="padding:4px 0 2px">2026-12-11 (display only, college and NBA; Jon's desktop batch): each step's top now holds only its inputs and buttons, and everything else (options, notes, explanations) sits under the player list. Bank: Min salary, Max per team and Autopilot on top; Leverage, Game stack, Max total own, Min players under, the Rules box, the manual draw row (Draw &amp; bank, Draw the 1, Draw the 9, Sweeps, Idea name) and the Lab are below. Cut: one line (entries file, Nights a round, Re-sim &amp; cut, Top kept, i); Cut, Cut rank, Lineup value, Keep, Cut % and the variants settings are below. Fill: no Confirm fill settings step (the settings count as confirmed; a changed one still shows in the summary line; no value changed); contest profiles read ours N · max M, without the Fill order note; Fill settings and the quick lineup builder are below. Swap: standings, entries file, Contest, Order and Late swap on top; Accept all and Export DK entries also sit above the proposed swaps; the Games bar, the help and Advanced are below. One player table on every step: the +set button, the star, the ★ filter, MPG, QMIN, OBPR and DK avg are gone (Set floors from scan too); Us / GJ / RW minutes sit beside MIN (blank when a source isn't loaded; NBA: ETR's minutes if its file has them); Tonight % (our share of tonight's entries) and its delta against ownership follow Bank, blank before a fill. A team click now filters the same table under a game line (time, spread, o/u) with the game's teams, Both teams and Show all; the team view's own table, card, stack row, checks, Min 1/2/3 and Stack with buttons are gone. What's new and the Slate scan moved under the player list. No pick changes. 2026-12-11 (the pool, college only): the team write-ups are gone, and your pool now comes from the projections alone. A player who isn't Out is in your pool unless he's projected under 8 minutes with no news raising them (the punt rule, unchanged; X brings one back). The write-ups' pool rule (no 5x game in his last 5 and under 20 projected minutes: out, or in at Max% 8 from 8 minutes up) and its 8% cap are removed, so no row reads 'write-up: capped 8%' and the team card no longer shows a write-up. The deep-bench rule is removed too: it came from the team cards, and the pool now comes from the projections only, so the team card's deep bench no longer leaves anyone out and its chips are gone. Out and the 8-minute punt rule stay; Doubtful / Play him, Mark out and your own Max% are unchanged. Rerunning the last 9 builds (12-03 to 12-10) with and without the write-up cap, it changed the fill on 2 nights (12-03: 27 of 48 entries; 12-10: 33 of 71), each time a player held to his 8% whom the fill wanted more of; the cut never reads it. There is no switch back on the page: the write-ups file is no longer built. NBA mode is unchanged. 2026-12-11 (display only, no pick changes): a Pull Up Jumper seat that Auto top-up adds after the And-One split now reads Auto top-up (it read by hand), on the contest line (e.g. 2 from And-One (random) + 5 flagship + 2 Auto top-up) and in the fill table; by hand now means only your own adds. 2026-12-11 (display only): the note for a contest your entries file names but the slate doesn't list now counts the lobby-only read at 1:22 PM Pacific (21 UTC) among the lobby reads, 6 a day. 2026-12-11 (NBA mode only; housekeeping, no pick changes): when your entries file names a contest the slate doesn't list, the recheck and Check now read the NBA lobby file (they read a college file and never found it), and the note says the hours the lobby is really read. NBA mode also clears ETR's file and its field pool for slates no longer listed, so the browser stops filling up. 2026-12-10 (the fill, college only; the owner's decision, relayed by the hub): from the 12-10 slate the mains (And-One, Quarter Jukebox, Dime Time, the High Five) and the Pull Up Jumper take the kept lineups best first by projection order (the lineup's projected points: its players' Proj as the page shows it, added up) instead of by sim value. Only the order changes: every cap, the relax steps, Auto top-up and the Pull Up Jumper's 6 And-One + 4 split are the same (the 6 are drawn from the And-One portfolio, which is now filled by projection; the 4 are its own first picks, now by projection). The small group (satellites, the Big Five, the Full Court Press) fills as before; the Full Court Press's one And-One draw comes from the same And-One portfolio. In the study's replays with the page's own fill and caps, projection order beat sim-value order on the test nights: the mains 63.5 against 62.7 mean finish percentile over 4 nights (62 top-10% finishes against 48, of 301 entries), the Pull Up Jumper 67.1 against 54.4 over 3 nights (21 entries); on the fit nights 54.4 against 51.3 (mains) and 49.5 against 41.3 (PUJ). Provisional until 8 nights. The sim-value order is re-run every night as a shadow (nothing extra entered); if projection order finishes below it on 5 or more of its first 8 nights, mains or Pull Up Jumper counted separately, that one goes back. Fill settings → Fill order → Sim value (previous) brings back the old order for a night; slates before 12-10 always use it. NBA mode is unchanged. 2026-12-10 (display only, college only): the Games bar on the Swap step reads more plainly. Me is now two columns: % lineups (the share of your lineups with a player from that game's team) and per lu (your players a lineup from it). Fld says where it comes from on each game line: proj (our projected ownership, the one the page shows, summed /100) until you load contest standings, then real (their %Drafted) for each game they reveal; ± is per lu minus Fld either way. A column that is blank for every team is hidden. The game line's points read DK pts, so they don't read as the score. The footer is one line, e.g. 461 slots (57%) to tip · next 5:30 PM (hover it for its sources). No number elsewhere changes. NBA mode is unchanged. 2026-12-09 (last, college only; the owner's override of the freeze): from the 12-10 slate, with Gajewski loaded, the simulated Pull Up Jumper field (and the small group, which shares it) draws toward the ownership the page shows, with the 12-10 layers and the 80% cap, raised to the power 1.05, instead of the field file's own ownership raised to 1.25. (The power was set at 1.15 first and lowered to 1.05 before the 12-10 lock, on the study's re-measure against the live ownership.) On the study's six Pull Up Jumper nights the new layers with a lower power matched the real Pull Up Jumper better, and nobody goes over 100%. This changes the definition of T3's live arm (the Pull Up Jumper field target of 12-07) from 12-10: its 10-night review counts the nights from 12-10 apart from the earlier ones and never mixes them. The main contests' field and the ownership shown are unchanged. Pull Up Jumper field (previous), beside the Ownership choice, brings back the old target for a night; slates before 12-10 always use it, and the saved build records the power and the base. NBA mode is unchanged. 2026-12-09 (last, display only, college only): with the 12-10 layers on, the ownership line also says how many players the nearly-out cut took for being missing or at 0 in Gajewski's file, and names any of them we had at 5% or more before the cut (e.g. Layer 3: 48 cut (GJ 0); 5%+: none), so a late or partial Gajewski file at lock shows. No number changes. 2026-12-09 (latest, college only; the owner's override of the ownership freeze): from the 12-10 slate, with Gajewski loaded, three more steps follow the implied total below. Players Gajewski values above us get more ownership and those he values below us less (a quarter of the gap in DK points per $1K). A player who is Questionable, or whom Gajewski leaves out of his file or has at 0 points, keeps 40% of his ownership and his teammates who aren't Out share the rest. Then, on the slate at 800, every player Gajewski values above 3.0 points per $1K gets the excess as ownership points, so cheap players he likes are no longer near 0%. The slate is scaled back to 800 and nobody goes over 80% (was 85%). Questionable here is the player's status on this page: the feed's (the outs file or DraftKings' tag), or Questionable once you put a Doubtful player back, Out once you mark him out; the research grading reads the status in the lock file, so those two hand changes are the only place the two can differ. X (exclude) changes only your pool, never the ownership. Ownership: VA (previous) turns all of it off at once (the implied total too, and the cap goes back to 85%). The VA coefficients are also frozen at the set used for 12-09 (the one these layers were measured on): the nightly refit is recorded but no longer changes them, and the ownership line reads 'coefficients frozen at 12-09'. The ownership line says how many players the cut touched. Tonight's 12-09 slate is unchanged; NBA mode is unchanged. 2026-12-09 (late, college only; the owner's override of the ownership freeze): from the 12-10 slate, with Gajewski loaded, the ownership also follows each team's implied total, (over/under minus its spread) / 2: a team above the slate's average implied total gets 1 point of team ownership more for each point above, one below gets less, shared among its players (not Out) in proportion to their ownership, before the slate is scaled to 800, so the total is unchanged. Within a game the favourite gains on the underdog; a team with no line is left alone. The ownership line says when it is on; Ownership: VA (previous), under that line, brings back the ownership before. Tonight's 12-09 slate is unchanged. NBA mode is unchanged. 2026-12-09 (night, college only; Jon's override of the freeze): lineups are now valued on an equal mix of ours, Gajewski's and RotoWire's projections. In the sim, a third of the nights use ours, a third Gajewski's and a third RotoWire's (where one doesn't have a player, or isn't loaded, those nights use ours), instead of every night using the blended Proj. This value orders the board, the mains' best-first fill, the Pull Up Jumper's best first and tier A, so the And-One portfolio (and the Pull Up Jumper's and Full Court Press's random draws from it) now comes from the mix's top lineups. The draws themselves, the cut's Cash % rank, the projections, the field and the caps are unchanged. Over 11 past slates the equal mix came out ahead on net $ on 9; it is checked every night against the old value, and reconsidered if it trails on most of its first 10 nights. The Cut step names the value in use; Cut step → Lineup value: Our sim (previous) brings back the old one (set it before Re-sim &amp; cut). NBA mode is unchanged. 2026-12-09 (evening, later; the small group, college only; Jon's override of the fill freeze): the Full Court Press now takes 1 entry drawn at random from tonight's And-One portfolio (the same And-One as the Pull Up Jumper's, Early with Early), seeded so a refill repeats it, under every cap, and never a lineup your satellite holds (it draws again); its other entries keep the small group's pick, and the satellite and every other small contest are unchanged. With no And-One tonight it keeps the small group's pick, said in red. The contests table and the fill table show it (1 from And-One (random)), and the saved build tags the entry. Fill settings → Small fill → Small-group pick (previous) brings back the fill before. NBA mode is unchanged. 2026-12-09 (evening, the fill, college only; Jon's override of the fill freeze): the Pull Up Jumper now takes 6 of its 10 entries drawn at random from tonight's And-One portfolio (the biggest And-One you enter; an Early Pull Up Jumper uses the Early And-One) and 4 from its own fill (best first by its own payout, as before). With fewer than 10 entries it scales: round(0.6 x its entries) from the And-One, the rest its own (5: 3 + 2, 3: 2 + 1, 1: 1 + 0). The draw is seeded, so a refill repeats it, and each drawn lineup must still fit every cap (a lineup that breaks one is skipped for the next); if the And-One can't supply its share, the rest comes from the Pull Up Jumper's own fill, and with no And-One tonight it keeps its own fill entirely, both said in red. The contest row and the fill table show the split (e.g. 6 from And-One (random) + 4 flagship), and each lineup is marked And-One draw or flagship; the saved build tags each entry so the grading can compare the two halves. Every other contest fills exactly as before. Fill settings → Flagship fill → Best first, own payout (previous) brings back the 12-07 fill for a night. NBA mode is unchanged. 2026-12-09 (display only, college only): the Swap step opens with a Games bar (closed; tap to open, and it stays as you left it). One block per game, tipped games first by their DraftKings points so far, then the rest by tip time; each team shows Me (the share of your lineups with one of its players, and your average players a lineup from it), Field (its players' projected ownership summed: the field's average players a lineup), Me minus Field in players a lineup, its points so far against its projected total, and Pace (points against what its projection would have by now: hot over 1.1, cold under 0.9). The footer counts your player slots still to tip and the next tip. Live points come from your last Late swap press. NBA mode and every number elsewhere are unchanged. 2026-12-08 (late, a fix, college only): when your entries file names a contest the slate doesn't list yet, the recheck and Check now now read the lobby run's own file instead of the projections file, which only updates on the projection runs. The note no longer says the lobby is read hourly (it isn't): it says which hours it is read, your time, when the contest list was last read and when the next read is due. NBA mode is unchanged. 2026-12-08 (no change to the page): the source blend (Load source files: the median of ours, Gajewski and RotoWire) is now adopted after its review: it missed less than ours on 8 of 10 nights. It works exactly as before. 2026-12-08 (a fix): if Fill all contests fails partway, your portfolios now go back to how they were before it (it used to keep the contests it had filled and leave the rest empty, with only a short red line); a red line names the error and says nothing changed, and Export DK entries is off until a fill completes. CBB and NBA alike. 2026-12-08 (NBA mode only): Late swap now counts live NBA points. At each press it finds the slate's games on ESPN's NBA scoreboard, matches each player to the box score by name, and scores the started players from the play-by-play by DraftKings' NBA scoring (the triple-double bonus included). A started game it can't find is named in red and its players are simulated in full, as before. College is unchanged. 2026-12-07 (late, a fix): a contest under 100 entries is now small whatever its name, so tonight's $75 And-One (capped at 89) joins the small group (the Pull Up Jumper's field, filled on its own after the rest) instead of the mains; the full-size And-One, Quarter Jukebox, Dime Time, the High Five and the Pull Up Jumper are unchanged, and the grading counts it as small. 2026-12-07 (night): Max contests per lineup now defaults to 10 (it was 3; a night has at most 9 contests, so in practice no limit). Under best first the old limit was binding: on 12-04 each of the 20 main lineups was in all 3 mains. Now the same top lineups can go in every contest, so the same ~20 lineups can carry (or sink) the night. Your call, provisional: reviewed with the mains' best first after 10 nights; type 3 in Fill settings → Max contests per lineup to go back for a night. Every other cap is unchanged, the night cap included. The saved build now records the setting. 2026-12-07 (last): the Pull Up Jumper now fills best first by its own simulated payout: the kept lineups that pay most in the Pull Up Jumper itself (its field and payouts, the cut's nights) go in first, under the same caps; the small contests do the same on their own draw. The mains are unchanged (best first by the value across your contests). Provisional, your call: the previous top-half random draw is re-run nightly as a shadow and reviewed with T3 after 10 Pull Up Jumper nights (Fill settings: Flagship fill → Top-half random brings it back). The Cut step also shows tonight's tier A: how many lineups sit within the sim's own noise of the best, and from how many ideas (display only). 2026-12-07 (later): contest classes. The High Five is now a main contest (the main field and best-first fill, like the And-One). The small contests (qualifiers and satellites, the Big Five, the Full Court Press and anything under 100 entries) now get the Pull Up Jumper's field and fill method (they used the qualifier chalk field and Max ROI; Contest profiles → Qualifier still sets that by hand), filled on their own after the rest of the night with their own caps, so the Pull Up Jumper's picks are exactly what they would be without them. Small contests are back as a capped data-gathering bet, graded apart from the mains and the Pull Up Jumper, and a late swap's log now notes the field it used and which contests had standings loaded. 2026-12-07: the simulated Pull Up Jumper field is chalkier, closer to the real one: with Gajewski loaded, its lineups are drawn toward the field's ownership raised to the power 1.25 (the popular players a little more owned, the rest a little less). On past nights this matched how the real Pull Up Jumper builds its lineups better. The main contests' field and the ownership shown are unchanged. Provisional: checked nightly against the previous field and reviewed after 10 Pull Up Jumper nights. 2026-12-04: the CBB Results page reads top to bottom: season P&amp;L, then by contest class (mains / flagship / other, each with its money and finishes), then a night-by-night table (one row per night, with the contest-selection check); the scorecard sections show once, under Research. Display only: no number changed. 2026-12-04 (later): the Results money now pays tied entries the way DraftKings does (a tie splits the places it covers; the season's won fell $22.35), adds the 12-02 $50 And-One's payout from your screenshot ($16 won), splits Other into Qualifiers / satellites and Small field, lists the 10-night reviews with their counts and the dated reviews (12-05 blend, 12-09 flagship P+D, 12-10 mixture, 12-16 tiers and F9) so Due fires, and shows mains top-half random as the nightly shadow of best first. 2026-12-04 (last): Bank, cut, fill and contest selection are cards on the Results page like projections, ownership and the field. Bank: coverage lift, Autopilot v2 and the bank draw (plain + noise vs Draw-the-9, 5 of 10). Cut and keep: cash % cut and Keep 2,000, with kept minus bank. Fill: mains best first, with entered minus random fills. Contest selection: flagships small (19 of 30) and the nightly rules check. The tracker no longer repeats them until their review is due. Display only: no number changed. 2026-12-04: Late swap no longer needs contest standings. Add your entries file in the morning; at each tip press Late swap: each contest's field is drawn from our projected ownership at the contest's size, with live scores from the first tip on and up to 2 swaps per entry. On 20 replayed nights this gained as much as the standings way (+$31 and +$29 a slate over no swaps, on two seeds). Export DK entries writes one file for every contest; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups (tonight, the first time: check DK took it). Adding a fresh entries file shows which entries differ from your lineups here, or whether DK took the last upload. Advanced → Field: Contest standings (previous) brings back the old way. 2026-12-04: the sim now has teammates trade off: when one player on a team has a big night, his teammates score a little less (from this season's box scores, a team's total swings about 80% as much as independent draws would give). It runs in every college sim (the bank, the cut, the fill, the board, late swap); NBA is unchanged. Replaying past builds, the cut and fill scored the same within noise. 2026-12-04: Swap step: the EV, cash, top 1% and P&amp;L figures for your entries now count them 7.17 points lower, because the sim has overstated our own lineups (stated payout was 2.8x what was paid; about 1.7x with this). Display only: the swaps it proposes are exactly the same. 2026-12-04: the simulated Pull Up Jumper (flagship) field with Gajewski loaded is refitted: fewer same-user copies, more of it on the chalk core, so its duplicate lineups track the real flagship's more closely (tested on 19 past nights). The main contests' field is unchanged. 2026-12-04: main contests (And-One, Quarter Jukebox, Dime Time) now fill best first: the kept lineups with the highest board value (sim average payout) go in first, under the same caps; the flagship is still a random draw from the top half. Main fill: Top-half random (previous) brings back the old way. Keep is now 2,000 on every slate (the cut keeps 2,000 lineups for the fill; it was often set to 1,000); the backtest kept more of the real top-100 lineups at 2,000, with no extra wait. Type a smaller Keep to go back for one cut; a reload starts at 2,000 again. The cut now keeps the lineups that cash most often in the sim (weighted by your entries in each contest) instead of the ones with the best average payout; in the backtest it kept more of the real top-100 lineups. Cut rank: Board value (previous) brings back the old cut. What changed (2026-11-28): flagship and main contests now fill from a random draw of the kept pool's top half; the bank draws plain with Projection noise 0.5 (Draw the 1); the qualifier field is 35% chalk (was 80%); Load source files (beside Reset Proj) blends tonight's Gajewski / RotoWire files into Proj (median). 2026-11-29: the files also save, as received, to your private research repo for the grading (Sync settings: Private repo token). Fill tab: a quick lineup builder beside the players (+ on a row), to hand-build one lineup and add it to a contest. 2026-11-30: in/out splits now follow the sources, not ours (all play: their median; none: 0; they split: half). A blue 3✓ badge (display only) marks players ours, Gajewski and RotoWire all agree on (minutes ±15%, points per minute ±10%); 'mixed' = they disagree. Hover Min (and Proj) for ours, Gajewski, RotoWire and the sources' median side by side; the game view shows Min. A newer source file lists what changed. 2026-12-01: with Gajewski loaded, the ownership is VA (ours + his value; the line under the sources says which). ☆ stars a player; ★ (n) filters. 2026-12-02: the build auto-saves to your sync repo about 45 s after any change to the bank, cut, entries or a late swap (and when the tab is hidden); the Sync line says when, and red if it can't. Autopilot (Bank step): base, each game's stack and greens, slate greens and blues, banked in one run after you review the picks. Paste Gajewski (beside Load source files): paste his sheet, header included, e.g. from your phone; it loads and banks like his file. 2026-12-03: the punt rule's cut is now under 8 projected minutes (was 15): a player projected under 8 with no news is out of the pool by default. A newer build saved from another device loads by itself when you open the slate or come back to the tab (not over changes this tab hasn't saved yet). With Gajewski loaded, the ownership (VA) also weighs each game's over/under (higher totals, a little more owned); the ownership line says when a game has no line. A player the write-up's pool rule leaves out (no 5x in his last 5, under 20 minutes) but projected 8+ minutes now stays in your pool at Max% 8 (was out); his row reads 'write-up: capped 8%', and your own Max% overrides it. Autopilot v2 (the default; Version: Autopilot (previous) keeps the old run): base, chalk busts and minutes shocks (3,500 + 1,000 + 500 on 3 or fewer games, 8,500 + 1,000 + 500 on 4+) on the clean pool (not Out, 8+ projected minutes, your excludes and your own Min% / Max% kept; no write-up pool rule or cap, no scan floors or caps), bank noise 0.20; tagged AP2 base / bust / shock. Dime Time now defaults to Main (it was Lab), so ideas marked test have no default contest: set one to Lab in Contest profiles to use them.</div></details>
   <details class="news" id="scanBox" open><summary><b>Slate scan</b>: which players sim best, before any rules</summary>
     <div class="opts"><label class="field"><span class="field-label">Lineups a player</span><input class="num" id="scanP" type="number" min="0" max="400" step="10" value="60"></label>
       <label class="field" title="The plain batch (no rules): every player's gain is measured against it"><span class="field-label">Plain lineups</span><input class="num" id="scanN" type="number" min="100" max="2000" step="50" value="500"></label>
       <button type="button" id="scanRun">Scan the slate</button><span class="note" id="scanStatus" style="align-self:center;margin:0"></span></div>
     <div id="scanTable"></div></details>
-
-  <h2>Teams</h2>
-  <div class="teambar" id="teamBar"></div>
-  <div id="teamPanel"></div>
-
-  <div id="playersHome"><div id="playersSec">
-  <h2>Players</h2>
-  <div class="note" id="ownWatch" hidden></div>
-  <div class="note" id="fieldFit" hidden></div>
-  <div class="filters">
-    <button type="button" data-pos="all" aria-pressed="true">All</button>
-    <button type="button" data-pos="PG" aria-pressed="false" class="nbaOnly" hidden>PG</button>
-    <button type="button" data-pos="SG" aria-pressed="false" class="nbaOnly" hidden>SG</button>
-    <button type="button" data-pos="SF" aria-pressed="false" class="nbaOnly" hidden>SF</button>
-    <button type="button" data-pos="PF" aria-pressed="false" class="nbaOnly" hidden>PF</button>
-    <button type="button" data-pos="C" aria-pressed="false" class="nbaOnly" hidden>C</button>
-    <button type="button" data-pos="G" aria-pressed="false">G</button>
-    <button type="button" data-pos="F" aria-pressed="false">F</button>
-    <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
-    <button type="button" id="starOnly" aria-pressed="false" title="Only your starred players (the same filter on the game view and the scan)">★ (0)</button>
-    <label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label>
-    <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
-    <input type="search" id="search" placeholder="Search players">
-    <button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button>
-    <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
-    <button type="button" id="srcPasteBtn" title="Paste Gajewski's sheet (copy the rows with the header, e.g. from your phone): the same as loading his .tsv file">Paste Gajewski</button>
-    <div id="srcPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
-      <textarea id="srcPasteText" rows="6" placeholder="Paste Gajewski's rows here, header line included (Player, Team, Pos, Salary, ... FPTs)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
-    </div>
-    <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
-    <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
-    <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
-      <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
-      <div style="display:flex;gap:6px;align-items:center"><button type="button" id="etrPasteGo">Load pasted</button><button type="button" id="etrPasteCancel">Cancel</button></div>
-    </div>
-    <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
-    <button type="button" id="sfSet" title="Each scanned player's Min% / Max% from his Read times his field ownership (core 1.1, leverage 1.75, lean 1.0 x own; fade 0.6 x own, skip a flat 10%); hand entries are left alone">Set floors from scan</button>
-    <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
+  <details class="news" id="newsBox"><summary id="newsSum">News: loading…</summary><div id="news"></div></details>
+  <details class="news" id="slateInfo"><summary>Slate details</summary><div class="status" id="statusInfo"></div><div class="note" id="slateLine">No team tiles yet.</div></details>
   </div>
-  <div class="note" id="srcLine" hidden></div>
-  <div class="note mut" id="ownLine" hidden></div>
-  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label></div>
-  <div class="note" id="srcBankLine" hidden></div>
-  <div id="srcDiff" hidden></div>
-  <div id="players"></div>
-  </div></div>
 </div>
 
 <script src="vendor/lp_solver.js"></script>
@@ -841,9 +859,10 @@ function etrRead(text) {
   if (c.FPTS == null || c.ProjOwn == null || (c.DKSlateID == null && c.DKName == null)) return null;
   var num = function (v) { v = parseFloat(String(v == null ? "" : v).replace(/[$,%\s]/g, "")); return isNaN(v) ? null : v; };
   var cell = function (r, k) { return c[k] == null ? "" : String(r[c[k]] == null ? "" : r[c[k]]).trim(); };
+  var mk = Object.keys(c).find(function (k) { return /^(min|mins|minutes|projmin|projmins|projminutes)$/i.test(k.replace(/[\s_]/g, "")); });      // display only (2026-12-11): ETR's minutes, if the file has them
   // prereg: Scenario "Default" rows only (Slate "MAIN" is kept by the DKSlateID join: a slate's ids are its own)
   return t.slice(1).filter(function (r) { return r.length > 1 && (c.Scenario == null || /^(default)?$/i.test(cell(r, "Scenario"))); }).map(function (r) {
-    return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")), ceil: num(cell(r, "Ceiling")) };
+    return { id: cell(r, "DKSlateID"), name: cell(r, "DKName") || cell(r, "Player"), team: cell(r, "Team"), fp: num(cell(r, "FPTS")), own: num(cell(r, "ProjOwn")), ceil: num(cell(r, "Ceiling")), min: mk ? num(cell(r, mk)) : null };
   });
 }
 function etrNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
@@ -853,7 +872,7 @@ function etrIngest(text, name) {
   rows.forEach(function (r) { ids[r.id] = 1; nm[etrNorm(r.name) + "|" + r.team] = r.id; });
   list.forEach(function (e) {
     var id = ids[e.id] ? e.id : nm[etrNorm(e.name) + "|" + e.team];
-    if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0, ceil: e.ceil }; n++; }
+    if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0, ceil: e.ceil }; if (e.min != null) by[id].min = e.min; n++; }
   });
   if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
   try { localStorage.setItem(etrKey(), JSON.stringify({ at: new Date().toISOString(), name: name || "", rows: list.length, by: by })); } catch (x) { return "Couldn't keep it in this browser (storage full?)."; }
@@ -1967,6 +1986,61 @@ $("qb").addEventListener("click", function (e) {
   var i = +s.dataset.i; QB.sel = QB.sel === i ? null : i; QB.msg = ""; qbRender();
 });
 $("qb").addEventListener("change", function (e) { if (e.target.id === "qbContest") { QB.force = null; QB.msg = ""; } });
+/* One player table (2026-12-11, Jon's desktop batch; display only): the same table on every step (items 15, 16),
+   a clicked team filters it (item 6), Us / GJ / RW minutes beside MIN in college and ETR's minutes in NBA (item 5),
+   Tonight % (our share of tonight's entered portfolios) and its delta against ownership after Bank (item 16). */
+var PT_FILL = false;
+function tonightShare() {          // our exposure across tonight's entered portfolios: {n, c: {id: count}}; null before a fill
+  if (!BANK || !BANK.lineups || typeof PF === "undefined" || !PF) return null;
+  var c = {}, n = 0;
+  Object.keys(PF).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); }); });
+  return n ? { n: n, c: c } : null;
+}
+function tonightCols() { return [["tnt", "Tonight %", "r col-tnt"], ["tdel", "Δ", "r col-tdel"]]; }
+function tonightCells(r, tn) {
+  if (!tn) return '<span class="m r col-tnt"></span><span class="m r col-tdel"></span>';
+  var t = 100 * (tn.c[r.id] || 0) / tn.n, d = Math.round(t - own(r));
+  return '<span class="m r col-tnt" title="' + esc("In " + (tn.c[r.id] || 0) + " of tonight's " + tn.n + " entries") + '">' + Math.round(t) + "%</span>" +
+    '<span class="m r col-tdel" title="Tonight % minus his projected ownership, in points"' + (d ? ' style="color:var(' + (d > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (d > 0 ? "+" : "") + d + "</span>";
+}
+function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
+function minSrcCols() {
+  if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
+  return [["us", "Us", "r col-msrc"], ["gj", "GJ", "r col-msrc"], ["rw", "RW", "r col-msrc"]];
+}
+function srcLoaded(k) { return !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === k; })); }
+function minSrc(r, key) {           // a minutes source's number for the player: undefined = the source isn't loaded, null = not in its file
+  if (key === "us") return r.min != null ? r.min : null;
+  if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
+  var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
+  var per = BLEND.per && BLEND.per[r.id]; return per && per[k] && per[k].min != null ? per[k].min : null;
+}
+function minSrcCells(r, cols) {
+  return cols.map(function (c) { var v = minSrc(r, c[0]); return '<span class="m r mut col-msrc">' + (v === undefined ? "" : v == null ? "–" : Math.round(v)) + "</span>"; }).join("");
+}
+// the grid from the columns the table shows (one template for every step; the CSS ones were per layout)
+var PT_W = { lx: "112px", name: "minmax(170px, 230px)", pos: "30px", team: "44px", opp: "48px", salary: "44px", proj: "56px", value: "38px", own: "36px", bank: "44px",
+             tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", rw: "30px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
+             scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px" };
+function ptGrid(box) {
+  box = box || $("players"); var hd = box && box.querySelector(".head"); if (!hd) return;
+  var phone = window.matchMedia && window.matchMedia("(max-width: 620px)").matches, main = [], tail = [];
+  Array.prototype.forEach.call(hd.children, function (el) {
+    if (getComputedStyle(el).display === "none") return;
+    var k = el.dataset.sort || el.dataset.w, w = PT_W[k] || "40px";
+    if (phone && k === "lx") w = "88px"; else if (phone && k === "name") w = "168px";
+    (phone && (k === "pos" || k === "team" || k === "opp") ? tail : main).push(w);      // a phone moves Pos / Team / Opp to the end
+  });
+  var t = main.concat(tail).join(" ");
+  box.querySelectorAll(".head, .row").forEach(function (e) { e.style.gridTemplateColumns = t; });
+}
+// the team filter (item 6): a clicked team shows its players (2x value and up, or locked / excluded, unless Show all), Both: the game's two teams
+function panelKeep(r) {
+  if (!view.panel || !teamsOf()) return true;
+  var g = gameOf(view.panel);
+  if (view.pboth ? gameOf(r.team) !== g : r.team !== view.panel) return false;
+  return view.showAll || r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || !!state.lock[r.id] || !!state.excl[r.id];
+}
 function renderPlayers() {
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -1974,29 +2048,29 @@ function renderPlayers() {
     if (view.pos === "F" && !isF(r)) return false;
     if (!CBB_ONLY && view.pos !== "all" && !DKSim.slotFits(view.pos, r)) return false;
     if (view.team && r.team !== view.team) return false;
+    if (!panelKeep(r)) return false;
     if (view.q && r.name.toLowerCase().indexOf(view.q) < 0) return false;
     if (view.qOnly && !isQ(r)) return false;
-    if (view.starOnly && !starOn(r.id)) return false;
     if (view.pool === "in" && !(usable(r))) return false;
     if (view.pool === "out" && !(r.status !== "Out" ? (r.deepOut || state.excl[r.id]) : isDoubtful(r))) return false;
     if (view.pool === "sit" && !sitRisk(r)) return false;
     return true;
   });
   $("qOnly").textContent = "Q (" + rows.filter(isQ).length + ")";
-  $("starOnly").textContent = "\u2605 (" + starN() + ")"; $("starOnly").setAttribute("aria-pressed", String(!!view.starOnly));
   if ($("sfClear") && typeof scanFloorsOn === "function") $("sfClear").hidden = !scanFloorsOn();
-  var fs = fillStats(), cv = cutView();
-  $("players").classList.toggle("fillcols", !!fs);
+  var cv = cutView();
+  $("players").classList.remove("fillcols");
   $("players").classList.toggle("cutcols", cv);
   $("players").classList.toggle("noscan", !rows.some(function (r) { return !!scanRowOf(r.id); }));   // no player scan yet: its columns hidden
   var sv = !cv && swapView();
   $("players").classList.toggle("swapcols", sv);
-  if (sv) { MINE = swapMineShare(); PT_SWAP = true; try { $("players").innerHTML = playerTable(sortList(list), true, null); } finally { PT_SWAP = false; } cutGrid(); }
+  PT_FILL = fillMode();
+  if (sv) { MINE = swapMineShare(); PT_SWAP = true; try { $("players").innerHTML = playerTable(sortList(list), true, null); } finally { PT_SWAP = false; } }
   else if (cv) {        // the Cut tab (2026-11-24): its own sort (Cut, high to low, by default), the Bank tab's left alone
     var s0 = view.sort, d0 = view.dir; view.sort = view.cutSort || "cut"; view.dir = view.cutDir || -1; PT_CUT = true;
     try { $("players").innerHTML = playerTable(sortList(list), true, null); } finally { view.sort = s0; view.dir = d0; PT_CUT = false; }
-    cutGrid();
-  } else $("players").innerHTML = playerTable(sortList(list), true, fs);
+  } else $("players").innerHTML = playerTable(sortList(list), true, null);
+  ptGrid();
   qbRender();
   renderTeamPanel();
 }
@@ -2020,6 +2094,10 @@ function sortList(list) {
               checks: function (r) { var c = ckSort[r.id]; return (c ? c.score : 0) * 1000 + proj(r); },
               here: function (r) { var f = fillStats(); return f && f[r.id] ? f[r.id].here : 0; },
               tonight: function (r) { var f = fillStats(); return f && f[r.id] ? f[r.id].tonight : 0; },
+              tnt: function (r) { var t = tonightShare(); return t ? (t.c[r.id] || 0) / t.n : -1; },
+              tdel: function (r) { var t = tonightShare(); return t ? 100 * (t.c[r.id] || 0) / t.n - own(r) : -999; },
+              us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
+              rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
               fcut: function (r) { return cutKeptShare()[r.id] || 0; },
@@ -2139,17 +2217,17 @@ function starBtn(id) { var on = starOn(id); return '<button type="button" class=
 function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">\u2605</span>' : ""; }
 function starToggle(id) { if (!state.stars) state.stars = {}; if (state.stars[id]) delete state.stars[id]; else state.stars[id] = 1; save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
-  var head = '<div class="head"><span>L / X</span>' +
+  var head = '<div class="head"><span data-w="lx">L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
-].concat(PT_SWAP ? [] : fs && fillCutOn() ? [["fcut", "Cut", "r col-bank"]] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]]).concat([["mpg", "MPG", "r col-mpg"], ["qmin", "QMIN", "r col-qmin"], ["obpr", "OBPR", "r col-obpr"], ["avg", "DK avg", "r col-avg"], ["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]]).concat(fs ? [["here", "Here", "r"], ["tonight", "Tonight", "r"], ["room", fillCutOn() ? "\u0394 cut" : "Room", "r"]] : [])
+].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
       .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
                                           : '<span class="' + c[2] + '">' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
-    '<span class="col-scan col-pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
+    '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
-    '<span class="r col-max" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
-    '<span class="r col-max" title="In at most this % of each draw\'s lineups, and of a contest\'s set when the builder auto-fills (a baseline: listed in the rules\' Baseline block)">Max%</span></div>');
-  var bshare = bankShare(), qbi = fs ? qbInfo() : null;
+    '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
+    '<span class="r col-max" data-w="maxp" title="In at most this % of each draw\'s lineups, and of a contest\'s set when the builder auto-fills (a baseline: listed in the rules\' Baseline block)">Max%</span></div>');
+  var bshare = bankShare(), qbi = PT_FILL ? qbInfo() : null, tn = tonightShare(), msc = minSrcCols();
   var body = list.map(function (r) {
     var nw = newsOf(r.id);
     // the tags (2026-11-20 layout): Q / D / OUT / new kept beside the name; the rest may truncate, each still in the hover
@@ -2193,8 +2271,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="lx"><button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>' +
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
         (r.punt ? " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>' +
-      (r.status !== "Out" ? '<button type="button" class="setadd" title="Add him to the rule editor\'s players (template 5: at least N from these players)">+set</button>' : "") + act + "</span>" +
-      '<span class="who"><div class="name">' + starBtn(r.id) + (fs && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (fs && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (fs ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
+      act + "</span>" +
+      '<span class="who"><div class="name">' + (PT_FILL && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (PT_FILL && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" title="' + esc(whoTip(r)) + (PT_FILL ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
@@ -2203,31 +2281,16 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="m r val"' + greenBg(value(r), 2, 4.5) + ">" + value(r).toFixed(2) + "</span>" +
       '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>" +
       // Bank (back 2026-11-20, beside Own, whenever a bank exists): his share of the bank; the hover against the field, with the flag
-      (PT_SWAP ? "" : fs && fillCutOn() ? (function () { var c = cutKeptShare()[r.id] || 0;      // the Fill list (2026-11-24): Cut in place of Bank
-        return '<span class="m r col-bank" title="' + esc("In " + Math.round(100 * c) + "% of the kept lineups (the cut) vs " + Math.round(own(r)) + "% field") + '">' + Math.round(100 * c) + "%</span>"; })() :
+      (PT_SWAP ? "" :
        (function () { var hasB = BANK && BANK.lineups && BANK.lineups.length, bs = hasB ? bshare[r.id] || 0 : 0, gp2 = hasB && sc ? bankGap(r, bs, sc) : null;
         var bb = view.bankBase && hasB ? baseBank() : null, shown = bb ? bb.share[r.id] || 0 : bs;        // the column's base option (2026-11-24): display only
         return '<span class="m r col-bank"' + (hasB ? ' title="' + esc((bb ? "In " + Math.round(100 * shown) + "% of the base bank (" + bb.n + " lineups)" : view.bankBase ? "No base yet: in " + Math.round(100 * bs) + "% of the whole bank" : "In " + Math.round(100 * bs) + "% of the bank") +
           " vs " + Math.round(own(r)) + "% field" + (gp2 ? " · " + gp2.tip : "")) + '"' : "") + ">" + (hasB ? Math.round(100 * shown) + "%" : "–") + "</span>"; })()) +
-      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(minTip(r)) + '">' + (r.min != null ? r.min.toFixed(0) : "–") + "</span>") +
-      // MPG (2026-11-20): his season minutes a game played, beside our minutes projection; the hover his last 5 and their spread
-      '<span class="m r mut col-mpg"' + (r.min_avg != null ? ' title="' + esc("Season " + r.min_avg.toFixed(1) + " min a game played" + (r.min_last5 && r.min_last5.length ? "; last " + r.min_last5.length + ": " +
-        r.min_last5.map(function (m) { return Math.round(m); }).join(", ") : "") + (r.min_cv != null ? "; minutes CV " + r.min_cv.toFixed(2) : "")) + '"' : "") + ">" + (r.min_avg != null ? r.min_avg.toFixed(0) : "–") + "</span>" +
-      // QMIN (2026-11-25, the minutes rebuild): his on-court rate in competitive time x 40 (cbb_pbp.qmin_rate, his clean games)
-      '<span class="m r mut col-qmin" title="' + esc(r.qmin != null ? "QMIN " + r.qmin.toFixed(1) + ": his minutes a 40 of competitive play (the win probability under 90%), his clean games, recent ones weighted up" +
-        (r.min_parts ? "; tonight: QMIN states " + r.min_parts.qmin + (r.min_parts.form != null ? ", FORM " + r.min_parts.form : "") + " -> " + r.min_parts.pre + " before the team fit, " + r.min_parts.final + " after" : "") : "No clean play-by-play games yet") + '">' +
-        (r.qmin != null ? r.qmin.toFixed(0) : "–") + "</span>" +
-      // OBPR (2026-11-20): EvanMiya's offensive BPR; the hover BPR, DBPR and his OBPR rank on his team; "–" with no EvanMiya match
-      '<span class="m r mut col-obpr"' + (r.obpr != null ? ' title="' + esc("EvanMiya OBPR " + r.obpr.toFixed(2) + (r.bpr != null ? "; BPR " + r.bpr.toFixed(2) : "") + (r.dbpr != null ? "; DBPR " + r.dbpr.toFixed(2) : "") +
-        (r.bpr_rank != null ? "; #" + r.bpr_rank + " on " + (r.team || "his team") + " by OBPR" : "")) + '"' : "") + ">" + (r.obpr != null ? r.obpr.toFixed(1) : "–") + "</span>" +
-      '<span class="m r mut col-avg' + (r.last5 && r.last5.length ? ' has5" title="' + esc(last5Text(r)) + '"' : '"') + ">" + (r.dk_avg ? r.dk_avg.toFixed(1) : "–") + "</span>" +
+      tonightCells(r, tn) +
+      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(minTip(r)) + '">' + (r.min != null ? r.min.toFixed(0) : "–") + "</span>" + minSrcCells(r, msc)) +
       '<span class="m r col-scan col-cash">' + (sc ? sgn(sc.g_cash, 1) : "–") + "</span>" +
       // Read (2026-11-20: Top 1%, ROI and Bank folded into its hover; the bank-gap stripe stays on the row)
       '<span class="col-scan rdc"' + (sc ? ' title="' + esc(readTip(r, sc, bshare)) + '"' : "") + ">" + (sc ? '<span class="' + readCls(sc.read) + '">' + sc.read + "</span>" + (gap ? '<span class="gapm ' + (gap.cls === "bankgap-in" ? "in" : "out") + '" title="' + esc(gap.tip) + '">\u25ae</span>' : "") : '<span class="mut">–</span>') + "</span>" +
-      (fs ? (function (x) { x = x || {}; var hd = '<span class="m r">' + Math.round(100 * (x.here || 0)) + '%</span><span class="m r">' + Math.round(100 * (x.tonight || 0)) + "%</span>";
-        if (fillCutOn()) { var dc = Math.round(100 * ((x.tonight || 0) - (cutKeptShare()[r.id] || 0)));      // Tonight - Cut, in points (2026-11-24, in place of Room)
-          return hd + '<span class="m r" title="Tonight minus his share of the kept lineups, in points"' + (dc ? ' style="color:var(' + (dc > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (dc > 0 ? "+" : "") + dc + "</span>"; }
-        return hd + '<span class="m r"' + (x.room != null && x.room <= 0 ? ' style="color:var(--bad)"' : "") + ">" + (x.room == null ? "–" : x.room) + "</span>"; })(fs[r.id]) : "") +
       '<span class="col-scan col-pb"><button type="button" class="pbank" title="Bank this: at least 1 of ' + esc(r.name) + ' in your next draw"' + (r.status === "Out" ? " disabled" : "") + ">+</button></span>" +
       '<span class="col-max"><input class="floor' + (byScan("floor", r.id) ? ' byscan" title="Set by scan: ' + esc(byScan("floor", r.id)) : "") + '" type="number" min="0" max="100" step="5" placeholder="–" value="' + (state.floor[r.id] != null ? state.floor[r.id] : "") + '" aria-label="Min exposure for ' + esc(r.name) + (byScan("floor", r.id) ? " (set by scan)" : "") + '"></span>' +
       '<span class="col-max"><input class="cap' + (byScan("cap", r.id) ? ' byscan" title="Set by scan: ' + esc(byScan("cap", r.id)) : "") + '" type="number" min="0" max="100" step="5" placeholder="–" value="' + (state.cap[r.id] != null ? state.cap[r.id] : "") + '" aria-label="Max exposure for ' + esc(r.name) + (byScan("cap", r.id) ? " (set by scan)" : "") + '"></span>' +
@@ -2504,28 +2567,18 @@ function tileMini(t) {
     '<button data-act="min3">Min 3</button><button data-act="stack">Stack with ' + esc(oppOf(t.team) || "opp") + "</button></div></div>";
 }
 function withPanelSort(fn) { var s0 = view.sort, d0 = view.dir; view.sort = view.psort || "checks"; view.dir = view.pdir || -1; try { return fn(); } finally { view.sort = s0; view.dir = d0; } }
-function renderTeamPanel() {
+function renderTeamPanel() {      // 2026-12-11 (item 6): the game line only; the clicked team filters the one player table (panelKeep)
   var T = teamsOf();
-  if (!fillMode()) $("playersSec").hidden = !!(T && view.panel);       // the full list only when no team is clicked (the Fill step's list always shows)
-  if (!T || !view.panel) { $("teamPanel").innerHTML = ""; return; }
-  var t = T.teams.find(function (x) { return x.team === view.panel; });
+  var t = T && view.panel ? T.teams.find(function (x) { return x.team === view.panel; }) : null;
   if (!t) { $("teamPanel").innerHTML = ""; return; }
-  var o = T.teams.find(function (x) { return x.team === oppOf(t.team); }), game = gameOf(t.team), mine = o ? [t, o] : [t];
-  var sideT = mine.find(function (x) { return x.team === view.pside; }) || t;
-  var tabs = '<div class="tvtabs">' + mine.map(function (x) {
-    return '<button type="button" class="ptab" data-team="' + esc(x.team) + '" aria-pressed="' + (x === sideT) + '">' + esc(x.team) + "</button>"; }).join("") + "</div>";
-  var all = 0, shown = 0, ckm = checksMap();
-  if (view._ckGame !== game) { view._ckGame = game; view.psort = "checks"; view.pdir = -1; }     // a game just opened: most boxes first
-  var lists = mine.map(function (x) {
-    var tr = rows.filter(function (r) { return r.team === x.team; }); all += tr.length;
-    var list = view.showAll ? tr : tr.filter(function (r) { return r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || state.lock[r.id] || state.excl[r.id] || starOn(r.id); });
-    if (view.starOnly) list = list.filter(function (r) { return starOn(r.id); });
-    shown += list.length;
-    return '<div class="tvteam"><b>' + esc(x.team) + "</b></div>" + withPanelSort(function () { return playerTable(sortList(list), true, null, ckm); });
-  }).join("");
-  $("teamPanel").innerHTML = gameHead(game, T) + stackQuick(game) + '<div class="tvgrid"><div class="tvl">' + tabs + tileMini(sideT) + cardHtml(sideT).replace("<details", "<details open") + scanBlock(sideT.team) + "</div>" +
-    '<div class="plist tv">' + '<button type="button" class="starflt" aria-pressed="' + !!view.starOnly + '" title="Only your starred players (the same filter as the Players list)" style="height:24px;padding:0 8px;font-size:11.5px;margin:0 0 4px">\u2605 (' + starN() + ")</button>" + lists + '<button type="button" class="showall" style="height:24px;padding:0 8px;font-size:11.5px;margin:4px 0">' +
-    (view.showAll ? "Only " + PANEL_MIN_VALUE + "x value and up" : "Show all " + all + " (" + (all - shown) + " under " + PANEL_MIN_VALUE + "x or out)") + "</button></div></div>";
+  var game = gameOf(t.team), mine = game.split("@").filter(function (x) { return T.teams.some(function (y) { return y.team === x; }); });
+  if (mine.indexOf(t.team) < 0) mine = [t.team];
+  var all = rows.filter(function (r) { return view.pboth ? gameOf(r.team) === game : r.team === view.panel; }).length, shown = rows.filter(panelKeep).length;
+  var b = function (cls, on, txt, team) { return '<button type="button" class="' + cls + '"' + (team ? ' data-team="' + esc(team) + '"' : "") + ' aria-pressed="' + on + '" style="height:24px;padding:0 8px;font-size:11.5px">' + txt + "</button>"; };
+  $("teamPanel").innerHTML = '<div class="opts" style="padding:2px 0 6px;align-items:center">' + gameHead(game, T).replace('<div class="gamehead">', '<div class="gamehead" style="margin:0 6px 0 0">') +
+    mine.map(function (x) { return b("ptab", !view.pboth && x === view.panel, esc(x), x); }).join("") + (mine.length > 1 ? b("pboth", !!view.pboth, "Both teams") : "") +
+    b("showall", !!view.showAll, view.showAll ? "Only " + PANEL_MIN_VALUE + "x value and up" : "Show all " + all + " (" + (all - shown) + " under " + PANEL_MIN_VALUE + "x or out)") +
+    b("poff", false, "All teams") + "</div>";
 }
 
 /* The team card (battle-royale-research dk_cbb_teams.py team_card): facts from this season's box scores, each with its
@@ -3045,9 +3098,9 @@ function stepNow() { return OPEN_STEP; }
    lineups (with, without, off); Pairs and Cores are tabs above it. In the other steps it is back at the page's bottom. */
 function fillMode() { return !!(typeof NB !== "undefined" && NB.on && state && stepNow() === "fill"); }
 function placePlayers() {
-  var sec = $("playersSec"), want = fillMode() ? $("fillPlayersSlot") : $("playersHome");
+  var sec = $("playersSec"), want = $("playersHome");      // 2026-12-11 (item 15): the same table on every step
   if (sec.parentNode !== want) { want.appendChild(sec); renderPlayers(); }
-  if (fillMode()) sec.hidden = NB.rt !== "p";
+  sec.hidden = false;
 }
 function fillStats() {          // this contest's and tonight's exposure and the room, for the Players list
   if (!fillMode() || !BP || !BP.review) return null;
@@ -3957,7 +4010,7 @@ function renderProfiles() {
     var c = x.c, cid = String(c.id), p = profileOf(c), auto = profileAuto(c), st = PROF_STATS[cid];
     count[p] = (count[p] || 0) + 1;
     return '<div class="prow" data-cid="' + esc(cid) + '"><div class="pname"><b>' + esc(nbShort(c.name)) + "</b> <span class=\"mut\">" + (c.size || 0).toLocaleString() + " entries · " + money(c.entry_fee) +
-      " · ours " + x.n + (c.ticket ? " · winner-take-all (1 ticket)" : "") + "</span></div>" +
+      " · ours " + x.n + " · max " + (c.max_per_user || 1) + (c.ticket ? " · winner-take-all (1 ticket)" : "") + "</span></div>" +
       '<select data-cid="' + esc(cid) + '" aria-label="Profile for ' + esc(c.name) + '">' + '<option value="">Auto: ' + esc(PROF_NAMES[auto]) + "</option>" +
       Object.keys(PROF_NAMES).map(function (k) { return '<option value="' + k + '"' + (ov[cid] === k ? " selected" : "") + ">" + esc(PROF_NAMES[k]) + "</option>"; }).join("") + "</select>" +
       (p === "flagship" && st && st.pickNights ? '<div class="pstat">Top 1%: ' + pct1(st.top1) + " of nights · P(1st) " + pct1(st.set) + " with your " + st.n + " (a random draw from the top half; the pick's nights, in-sim)</div>" : "") +
@@ -3968,11 +4021,7 @@ function renderProfiles() {
         pct1(st.p1) + " (fresh nights, in-sim) · " + st.chalk + " from the chalk batch, " + st.kept + " from the kept pool</div>" : "") +
       (p === "lab" ? '<div class="pstat">Test ideas: ' + (tests.length ? esc(tests.join(", ")) : "none marked (Bank step: test on an idea's row)") + "</div>" : "") + "</div>";
   }).join("") + (count.qualifier ? '<div class="note" id="profQual">The qualifier field is a chalk style at ' + Math.round(100 * QUAL_CHALK) + "% chalk lineups, refit 2026-11-28 from the real qualifier fields (was " +
-    Math.round(100 * QUAL_CHALK_PREV) + "%; PROVISIONAL, reviewed at " + QUAL_REFIT_AT + " more; <code>dk_eval.py qualcheck</code> counts them).</div>" : "") + (PROF_STATS._joint && PROF_STATS._joint.n > 1 ? '<div class="note" id="profJoint">The flagships together: one of their lineups in its top 1% on ' + pct1(PROF_STATS._joint.joint) + " of nights (fresh nights, in-sim).</div>" : "") +
-    '<div class="note">Fill order: the flagships first, each ' + ($("flagFill").value === "random" ? "a random draw from the kept pool\'s top half by sim value (Flagship fill: Top-half random, previous)" : "best first by its own simulated payout (2026-12-07; Fill settings: Flagship fill)") + ', the small group on its own, then each main contest, ' + ($("mainFill").value === "random" ? "the same random draw (Main fill: Top-half random, previous)" : "best first by board value (2026-12-04; Fill settings: Main fill)") + ' (before the cut: the flagships together by top-1% coverage, the mains by Max ROI), then the rest by stake' +
-    (CBB_ONLY && $("flagFill").value === "andone" ? "; then each Pull Up Jumper keeps the first 40% of its flagship fill and draws the other round(0.6 x its entries) at random from tonight\'s largest And-One portfolio, under the same caps (2026-12-09; Flagship fill: Best first, own payout, previous, skips it)" : "") +
-    (fillProjLive() ? "; from the 12-10 slate the mains\' and the Pull Up Jumper\'s best first go by projection order (the lineup\'s projected points) in place of sim value, the caps unchanged (Fill settings: Fill order; Sim value, previous)" : "") + '; a lineup in up to ' +
-    maxUses() + " contests under the 60% night cap. The 60/60 caps and Auto top-up apply to all.</div>";
+    Math.round(100 * QUAL_CHALK_PREV) + "%; PROVISIONAL, reviewed at " + QUAL_REFIT_AT + " more; <code>dk_eval.py qualcheck</code> counts them).</div>" : "") + (PROF_STATS._joint && PROF_STATS._joint.n > 1 ? '<div class="note" id="profJoint">The flagships together: one of their lineups in its top 1% on ' + pct1(PROF_STATS._joint.joint) + " of nights (fresh nights, in-sim).</div>" : "");      // 2026-12-11 (item 14): the Fill order note under the profiles removed
   $("profSum").textContent = "Contest profiles: " + Object.keys(PROF_NAMES).filter(function (k) { return count[k]; }).map(function (k) { return PROF_NAMES[k] + " " + count[k]; }).join(" · ");
 }
 $("profList").addEventListener("change", function (e) {
@@ -4468,7 +4517,7 @@ function nbStored() { try { return localStorage.getItem("dkcbb:nb") !== "false";
 function nbSet(on) {
   NB.on = !!on;
   try { localStorage.setItem("dkcbb:nb", String(NB.on)); } catch (e) {}
-  $("nb").hidden = !NB.on; $("classic3").hidden = NB.on; $("nbOn").hidden = NB.on; $("nbOff").hidden = !NB.on;
+  $("nb").hidden = !NB.on; if ($("nbLow")) $("nbLow").hidden = !NB.on; $("classic3").hidden = NB.on; $("nbOn").hidden = NB.on; $("nbOff").hidden = !NB.on;
   var out = $("s2out"), det = $("nbDetailsBody");
   // the bank table (tag boxes, Group the ticked tags) stays under Draw & bank in both views: grouping comes before the cut
   // the status line sits under the step bar and the bank table in the Bank step, in both views (2026-11-20)
@@ -4650,7 +4699,7 @@ function capShort(k) {
 function nbSide(show, tab) {
   var side = $("bpSide");
   if (show) {
-    $("fillSideSlot").appendChild(side); side.hidden = false; $("playersSec").hidden = true;
+    $("fillSideSlot").appendChild(side); side.hidden = false;
     bpTab = tab;
     document.querySelectorAll("#bpSide [data-tab]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.tab === tab)); x.hidden = x.dataset.tab === "p"; });
   } else {
@@ -4863,7 +4912,7 @@ function renderScan() {
   var strip = levs.length ? '<div class="topreads"><b>Reads</b><span class="mut">Leverage:</span>' + levs.map(function (r) {
       return '<button type="button" class="topread read-leverage" data-team="' + esc(r.team) + '" title="Open its game">' + esc(r.key) + starMk(r.id) + " " + sgn(r.g_t1, 2) + agreeTag(r.id) + "</button>";
     }).join("") + "</div>" : "";
-  $("scanTable").innerHTML = '<div style="margin:4px 0"><button type="button" class="starflt" aria-pressed="' + !!view.starOnly + '" title="Only your starred players (the same filter as the Players list)" style="height:22px;padding:0 8px;font-size:11px">\u2605 (' + starN() + ")</button></div>" + strip + '<details id="scanAll"' + (scanAllOpen ? " open" : "") + '><summary>All scan rows</summary><div class="note">Scanned ' + new Date(S.at).toLocaleTimeString() + ": " + (pl.length ? pl.length + " players at " + S.perP + " lineups each, in the Players list's Top 1% / ROI / Cash / Read columns (Read on their own noise, ±" + (100 * S.pbar).toFixed(2) +
+  $("scanTable").innerHTML = strip + '<details id="scanAll"' + (scanAllOpen ? " open" : "") + '><summary>All scan rows</summary><div class="note">Scanned ' + new Date(S.at).toLocaleTimeString() + ": " + (pl.length ? pl.length + " players at " + S.perP + " lineups each, in the Players list's Top 1% / ROI / Cash / Read columns (Read on their own noise, ±" + (100 * S.pbar).toFixed(2) +
     " (2√2 × sigma, sigma from each player's gain on odd nights against even nights, the tiers' test); core: strong and field own at or over the players' median " + Math.round(S.pownMedian || 0) + "%, leverage: strong and under it, lean core / lean leverage: a gain inside the noise, fade: weak, over it and " + SCAN_FADE_OWN + "%+ owned, skip: every other weak player; a team's Bank this adds at least 2 of its core and leverage players), " : "") +
     (S.plainN || 5 * (S.per || 0)) + " plain lineups, bank noise " + S.nightS + ", " + S.nights + " nights, weighted by your entries in " + esc(S.contests.map(function (c) { return c.name + " x" + c.n; }).join(", ")) + ". Plain: ROI " + roiTxt(S.plain.roi) + ", top 10% " + p(S.plain.t10) + ", top 1% " +
     p(S.plain.t1, 2) + ", cash " + p(S.plain.cash) + ". Gains are in points over the plain batch. Players only: the scan has no team or game stacks (2026-11-24; the Stack buttons in a game's view still bank them). On the slate's own nights (seed " + S.seed + "), so a rerun repeats. Click a header to sort.</div>" +
@@ -5450,17 +5499,6 @@ function cutCells(r, bs) {
     (Math.abs(gap) >= 0.05 ? '<span class="ar">' + (gap > 0 ? "▲" : "▼") + "</span>" : "") + "</span>" +
     '<span class="m r col-down ' + (d > 0 ? "up" : d < 0 ? "dn" : "") + '" title="Cut ' + Math.round(100 * c) + "% less field own " + Math.round(own(r)) + '%">' + (d > 0 ? "+" : "") + d + "</span>";
 }
-function cutGrid() {         // the grid from the columns the Cut tab shows (the CSS templates are for the Bank / Fill lists)
-  var phone = window.matchMedia && window.matchMedia("(max-width: 620px)").matches, scan = !$("players").classList.contains("noscan");
-  var w = phone ? ["88px", "160px", "44px", "52px", "36px", "34px", "44px", "42px", "38px", "32px", "32px", "36px", "34px"] :
-                  ["120px", "minmax(150px, 200px)", "28px", "40px", "44px", "42px", "50px", "36px", "34px", "44px", "42px", "38px", "32px", "32px", "36px", "34px"];
-  // desktop: L/X, name, pos, team, opp, sal, proj, val, own, bank, cut, Δ own, mpg, qmin, obpr, dk avg; phone: pos / team / opp go last
-  if ($("players").classList.contains("swapcols")) { w = w.slice(); w.splice(phone ? 6 : 9, 3, "42px", "38px", "44px"); }      // Swap: own, actual, Δ, mine
-  var cols = w.concat(scan ? ["66px", "24px"] : []).concat(["40px", "40px"]).concat(phone ? ["28px", "40px", "44px"] : []);
-  var t = cols.join(" ");
-  $("players").querySelectorAll(".head, .row").forEach(function (e) { e.style.gridTemplateColumns = t; });
-}
-
 /* Fill settings and Contest profiles behind one button each (2026-11-24, the operator): red until confirmed for this
    slate, green after; changing a setting (or a profile) after confirming turns it red again. Confirmed: the settings'
    values (or the contests' profiles) at Confirm, kept with the slate (state.cfgFill / state.cfgProf). */
@@ -5468,7 +5506,8 @@ function fillSig() { var o = {}; document.querySelectorAll("#fillSet input, #fil
 function profSig() { var o = {}; (typeof nbContests === "function" ? nbContests() : []).forEach(function (x) { o[String(x.c.id)] = profileOf(x.c); }); return JSON.stringify(o); }
 function cfgRender() {
   if (!state || !$("fillSetChip")) return;
-  var f = state.cfgFill === fillSig(), p = state.cfgProf && state.cfgProf === profSig();
+  if (state.cfgFill !== fillSig()) { state.cfgFill = fillSig(); save(); }      // 2026-12-11 (Jon, item 12): no Confirm step; the settings count as confirmed, a changed one shows in the summary line
+  var f = true, p = state.cfgProf && state.cfgProf === profSig();
   $("fillSetChip").classList.toggle("ok", f); $("fillSetChip").textContent = "Fill settings" + (f ? " ✓" : "");
   $("profChip").classList.toggle("ok", !!p); $("profChip").textContent = "Contest profiles" + (p ? " ✓" : "");
 }
@@ -7190,7 +7229,6 @@ function fillSetText() {
 }
 $("fillSet").addEventListener("input", fillSetText);
 $("fillSet").addEventListener("input", cfgRender); $("fillSet").addEventListener("change", cfgRender);
-$("fillSetOk").addEventListener("click", function () { state.cfgFill = fillSig(); save(); cfgRender(); $("fillSet").open = false; });
 $("profOk").addEventListener("click", function () { state.cfgProf = profSig(); save(); cfgRender(); $("profBox").open = false; });
 $("fillSet").addEventListener("change", fillSetText);
 $("lockFill").addEventListener("change", function () { state.lockFill = $("lockFill").value; save(); if (BP && BP.review) bpRender(); if (NB.on) nbRender(); });
@@ -7518,34 +7556,16 @@ $("entriesBox").addEventListener("click", function (e) { var b = e.target.closes
 $("teamBar").addEventListener("click", function (e) {
   var b = e.target.closest("button[data-team]"); if (!b) return;
   view.panel = view.panel && gameOf(view.panel) === gameOf(b.dataset.team) && view.panel === b.dataset.team ? null : b.dataset.team;
-  view.pside = view.panel;
-  renderTiles();
+  view.pside = view.panel; view.pboth = false;
+  renderTiles(); renderPlayers();
 });
-$("teamPanel").addEventListener("click", function (e) {
-  if (e.target.closest(".showall")) { view.showAll = !view.showAll; renderTeamPanel(); return; }
-  if (e.target.closest(".starflt")) { starFilterToggle(); return; }
-  var pt = e.target.closest(".ptab"); if (pt) { view.pside = pt.dataset.team; renderTeamPanel(); return; }
-  if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
-  var hp = e.target.closest("#teamPanel [data-sort]");
-  if (hp) { var pk = hp.dataset.sort; view.pdir = (view.psort || "checks") === pk ? -(view.pdir || -1) : (pk === "name" ? 1 : -1); view.psort = pk; renderTeamPanel(); return; }
-  var hs = e.target.closest("[data-sort]");
-  if (hs) { var sk = hs.dataset.sort; view.dir = view.sort === sk ? -view.dir : (sk === "name" ? 1 : -1); view.sort = sk; renderPlayers(); return; }
-  var sb2 = e.target.closest(".scanBank"); if (sb2) { scanBankApply(sb2); return; }
-  if (e.target.closest(".scanlink")) { e.preventDefault(); $("scanBox").open = true; $("scanBox").scrollIntoView({ block: "start" }); return; }
-  var gf = e.target.closest(".gfClear, .gfRestore");
-  if (gf) { stackMsgText = gf.dataset.game + "|" + (gf.classList.contains("gfClear") ? gameFloorsClear : gameFloorsRestore)(gf.dataset.game); renderTeamPanel(); return; }
-  if (e.target.closest("#ckSet")) { ckMsgText = e.target.closest("#ckSet").dataset.game + "|" + greensApply(e.target.closest("#ckSet").dataset.game); renderTeamPanel(); return; }
-  if (e.target.closest("#ckDraw9")) { if (!draw9.on) { showStep("bank"); drawSweep(); } return; }
-  var sq = e.target.closest(".stackq button[data-shape]");
-  if (sq) { stackMsgText = sq.dataset.game + "|" + stackApply(sq.dataset.game, sq.dataset.a, +sq.dataset.x, +sq.dataset.y); renderTeamPanel(); return; }
-  var b = e.target.closest(".tile button[data-act]");
-  if (b) {
-    var t = teamsOf().teams.find(function (x) { return x.team === b.closest(".tile").dataset.team; });
-    addRules(tileRules(b.dataset.act, t, +b.dataset.k));
-    return;
-  }
-  rowClick(e);
+$("teamPanel").addEventListener("click", function (e) {      // the game line (2026-12-11, item 6): a team, both, show all, or back to the full list
+  if (e.target.closest(".showall")) { view.showAll = !view.showAll; renderPlayers(); return; }
+  if (e.target.closest(".pboth")) { view.pboth = !view.pboth; renderPlayers(); return; }
+  if (e.target.closest(".poff")) { view.panel = null; view.pboth = false; renderTiles(); renderPlayers(); return; }
+  var pt = e.target.closest(".ptab"); if (pt) { view.panel = view.pside = pt.dataset.team; view.pboth = false; renderTiles(); renderPlayers(); return; }
 });
+
 $("teamPanel").addEventListener("change", rowChange);
 $("ruleList").addEventListener("click", function (e) {
   var b = e.target.closest("button[data-act]"); if (!b) return;
@@ -7663,7 +7683,6 @@ $("search").addEventListener("input", function (e) { view.q = e.target.value.tri
 $("team").addEventListener("change", function (e) { view.team = e.target.value; renderPlayers(); });
 $("poolShow").addEventListener("change", function () { view.pool = this.value; renderPlayers(); });
 $("qOnly").addEventListener("click", function () { view.qOnly = !view.qOnly; this.setAttribute("aria-pressed", String(view.qOnly)); renderPlayers(); });
-$("starOnly").addEventListener("click", starFilterToggle);
 function starFilterToggle() { view.starOnly = !view.starOnly; renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 document.querySelectorAll(".filters [data-pos]").forEach(function (b) {
   b.addEventListener("click", function () {
@@ -7728,7 +7747,6 @@ $("srcDiff").addEventListener("click", function (e) {
   SRCDIFF = null; srcDiffPaint(); renderSteps();
 });
 $("clearLx").addEventListener("click", function () { state.lock = {}; state.excl = {}; state.cap = {}; state.floor = {}; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); });
-$("sfSet").addEventListener("click", function () { var m = applyScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });
 $("sfClear").addEventListener("click", function () { var m = clearScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });
 $("players").addEventListener("click", function (e) {
   if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
@@ -7798,6 +7816,12 @@ function rowChange(e) {
   $(id).addEventListener("change", function () { if (slate) renderRules(); });
 });
 load();
+// Accept all and Export DK entries at the top of the proposed swaps too (2026-12-11, item 19; display only): each presses the bottom one
+$("swapAllTop").addEventListener("click", function () { $("swapAll").click(); });
+$("swapExportTop").addEventListener("click", function () { $("swapExport").click(); });
+function swapTopSync() { $("swapActsTop").hidden = $("swapActs").hidden; $("swapExportTop").disabled = $("swapExport").disabled; }
+if (typeof MutationObserver === "function") { var swapTopObs = new MutationObserver(swapTopSync); swapTopObs.observe($("swapActs"), { attributes: true }); swapTopObs.observe($("swapExport"), { attributes: true }); }
+swapTopSync();
 </script>
 </body>
 </html>

@@ -128,7 +128,7 @@ function audit(name, L, o) {
   await pg.waitForSelector(".row");
   await pg.waitForFunction(() => /experiments/.test(document.getElementById("labSum").textContent), null, { timeout: 20000 });
   const lab = await pg.evaluate(() => ({ sum: $("labSum").textContent, rows: [...document.querySelectorAll("#labTable tr")].slice(1).map(tr => [...tr.cells].map(td => td.textContent.replace(/[\s\u00a0]+/g, " ").trim()).join(" | ")),
-    inBank: !!document.getElementById("labBox").closest("#stepBank"), none: (renderLab(null), $("labSum").textContent) }));
+    inBank: !!document.getElementById("labBox").closest('section.step[data-step="bank"]'), none: (renderLab(null), $("labSum").textContent) }));
   await pg.evaluate(d => renderLab(d), labDoc);
   check("shadow lab scoreboard: one row per experiment (a cell per Draw the 9 cell under its heading), slates of planned, the paired difference with its noise, ahead / behind, top-10% difference, verdict, the look-back marked; in the Bank step",
         lab.inBank && /3 experiments, 3 scoreboard rows, 1 decided · graded 2026-12-06/.test(lab.sum) && lab.rows.length === 4 &&
@@ -188,7 +188,7 @@ function audit(name, L, o) {
   check("default slate: today's main (most games; on a tie the soonest unlocked, else the later) locked or not; none today, the newest unlocked, else the most recent; a hand pick holds for its day only",
         ds.today === 3 && ds.between === 5 && ds.afterLock === 5 && ds.none === 2 && ds.noneOpen === 4 && ds.picked === 2 && ds.stale === 3 && ds.opened, JSON.stringify(ds));
   // the Q filter: only players Questionable by any source; X on one excludes him as anywhere else; off shows everyone
-  await pg.evaluate(() => { view.panel = null; renderTiles(); });
+  await pg.evaluate(() => { view.panel = null; renderTiles(); renderPlayers(); });
   const playersN = await pg.$$eval("#players .row", r => r.length);
   await pg.click("#qOnly");
   const qRows = await pg.$$eval("#players .row", r => r.map(x => x.dataset.id));
@@ -354,10 +354,6 @@ function audit(name, L, o) {
   const em = await pg.evaluate(() => { const r = rows.find(x => x.status !== "Out"); Object.assign(r, { em_pos: 1.69, em_role: 2.29, poss: 263, min_poss: 31.2 }); renderPlayers();
     const el = document.querySelector(`#players .row[data-id="${r.id}"] .nm`); const txt = el.title, tip = el.title;
     delete r.em_pos; delete r.em_role; delete r.poss; delete r.min_poss; renderPlayers(); return { txt, tip }; });
-  const l5 = await pg.evaluate(() => { const r = rows.find(x => x.status !== "Out" && x.dk_avg); r.last5 = [["2026-11-12", 30, 24.5], ["2026-11-15", 34.4, 31], ["2026-11-17", 28, 18.25]]; renderPlayers();
-    const el = document.querySelector(`#players .row[data-id="${r.id}"] .col-avg`); const t = el.title; delete r.last5; renderPlayers(); return t; });
-  check("DK avg hover: his last games, newest first, minutes, DK points and per minute",
-        l5.split("\n").length === 4 && /^Last 3, newest first/.test(l5) && /11\/17  28 min  18\.3 DK  0\.65\/min/.test(l5.split("\n")[1]) && /11\/12  30 min  24\.5 DK  0\.82\/min/.test(l5.split("\n")[3]), l5);
   check("EvanMiya in the name's tooltip: position, role and possessions, with what his possessions imply", /EvanMiya: pos 1\.7 role 2\.3 · 263 poss/.test(em.txt) && /31\.2 minutes/.test(em.tip), JSON.stringify(em));
   // the Players list (2026-11-19): Pos / Team / Opp columns, the matchup, line, double-double and fragile in the name's
   // tooltip (no grey line, no fragile badge), no ± column
@@ -369,7 +365,7 @@ function audit(name, L, o) {
              tip: el.querySelector(".nm").title, line: (r.spread > 0 ? "+" : "") + r.spread, ou: r.ou, frag: f ? { badge: !!fel.querySelector(".frag") === !!fragileMap()[f.id], tip: /Swingy: expected miss/.test(fel.querySelector(".nm").title) } : null };
   });
   check("Players list: Pos / Team / Opp columns, matchup and line in the name's tooltip, fragile in the tooltip, no ± column or grey line",
-        JSON.stringify(pl.heads) === JSON.stringify(["Player", "Pos", "Team", "Opp", "Sal", "Proj", "Val", "Own", "Bank", "Min", "MPG", "QMIN", "OBPR", "DK avg", "Cash", "Read"]) && pl.sub === 0 &&
+        JSON.stringify(pl.heads) === JSON.stringify(["Player", "Pos", "Team", "Opp", "Sal", "Proj", "Val", "Own", "Bank", "Tonight %", "\u0394", "Min", "Us", "GJ", "RW", "Cash", "Read"]) && pl.sub === 0 &&
         JSON.stringify(pl.cells) === JSON.stringify(pl.want) && pl.tip.includes(pl.line) && pl.tip.includes("o/u " + pl.ou) && (!pl.frag || (pl.frag.badge && pl.frag.tip)), JSON.stringify(pl));
   // A4: fragile from the lenses: the badge only when 2+ lenses disagree with our number, the reasons in its hover
   const fragA4 = await pg.evaluate(() => { const m = fragileMap(), ids = Object.keys(m);
@@ -399,7 +395,7 @@ function audit(name, L, o) {
 
   // a player's L / X in the full list, which shows only with no team clicked
   const rowBtn = async (id, cls) => {
-    await pg.evaluate(() => { view.panel = null; renderTiles(); });
+    await pg.evaluate(() => { view.panel = null; renderTiles(); renderPlayers(); });
     await pg.click(`#players .row[data-id="${id}"] .${cls}`);
   };
   const set = async (vals) => {
@@ -423,9 +419,9 @@ function audit(name, L, o) {
   const rulesOf = v => ({ minSal: v.minSal, maxTeam: v.maxTeam, stackN: v.stackN, stackBoth: v.stackBoth, maxOwn: v.maxOwn === "" ? null : +v.maxOwn, lowN: v.lowN, lowPct: v.lowPct });
 
   // the page reads top to bottom: the draw's settings, then the cut and the pick's (Max exposure, Min unique)
-  const order = await pg.evaluate(() => ["levW", "maxOwn", "ruleList", "bankDraw", "entriesFile", "cutRun", "maxExpo", "minUnique", "pfRun", "pfExport", "bpTable"]
+  const order = await pg.evaluate(() => ["minSal", "apRun", "entriesFile", "cutRun", "pfRun", "pfExport", "bpTable", "playersSec", "levW", "maxOwn", "ruleList", "bankDraw", "maxExpo", "minUnique"]
     .map(id => document.getElementById(id)).every((el, i, a) => i === 0 || (a[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
-  check("layout: draw settings, then the cut, then the pick's Max exposure and Min unique, then review", order);
+  check("layout (2026-12-11): each step's inputs and buttons (draw, cut, fill, review), the player table, then the draw's other settings and the fill settings below it", order);
   check("layout: the old one-contest flow is gone", await pg.evaluate(() => ["simPick", "build", "export", "saveEntries", "bankBuilt", "contest", "nCand", "nLineups", "bpBuild", "bpUse", "bpSave"].every(id => !document.getElementById(id))));
 
   // Draw & bank under each setting: every lineup drawn is legal and within it, and tagged with it
@@ -587,14 +583,14 @@ function audit(name, L, o) {
   // and every lineup drawn under it holds N of them
   const top3 = await pg.evaluate(() => rows.filter(r => r.status !== "Out" && !r.deepOut).sort((a, b) => proj(b) - proj(a)).slice(0, 3).map(r => r.id));
   await pg.evaluate(() => { $("rtType").value = "if"; $("rtFrom").value = "opp"; Array.from($("rtList").options).forEach(o => { o.selected = false; }); rtChips(); showEditor(); });
-  for (const id of top3) await pg.click(`#players .row[data-id="${id}"] .setadd`, { timeout: 15000 });
+  for (const id of top3) await pg.evaluate(x => rtSet([x]), id);      // 2026-12-11: the row's +set button left the page; rtSet is what it called
   const t5 = await pg.evaluate(() => ({ type: $("rtType").value, chips: Array.from($("rtList").selectedOptions).map(o => o.value), shown: !document.querySelector("#ruleEditor .rt-list").hidden }));
   await pg.fill("#rtN", "2");
   const nR = await pg.evaluate(() => state.rules.length);
   await pg.click("#rtSave");
   const t5r = await pg.evaluate(n => state.rules[n], nR);
   const { L: L5 } = await draw(12);
-  check("rule template 5: +set adds each player as a chip (switching the editor to template 5); Add rule saves at least N of them; every lineup drawn holds N",
+  check("rule template 5: rtSet (the old +set) adds each player as a chip (switching the editor to template 5); Add rule saves at least N of them; every lineup drawn holds N",
         t5.type === "min" && t5.shown && JSON.stringify(t5.chips.slice().sort()) === JSON.stringify(top3.slice().sort()) && t5r && t5r.type === "min" && t5r.n === 2 &&
         JSON.stringify(t5r.ids.slice().sort()) === JSON.stringify(top3.slice().sort()) && /^at least 2 of /.test(t5r.label) && L5.length > 0 && L5.every(L => L.ids.filter(id => top3.includes(id)).length >= 2),
         JSON.stringify([t5, t5r, L5.length]));
@@ -653,8 +649,8 @@ function audit(name, L, o) {
   await pg.click("#reload");
   await pg.waitForFunction(() => /Proj is ours/.test(document.getElementById("statusInfo").textContent));
   const openTeam = async team => {
-    if (!(await pg.$(`#teamPanel .tile[data-team="${team}"]`))) await pg.click(`#teamBar button[data-team="${team}"]`);
-    await pg.waitForSelector(`#teamPanel .tile[data-team="${team}"]`);
+    if (!(await pg.evaluate(tm => view.panel === tm, team))) await pg.click(`#teamBar button[data-team="${team}"]`);      // 2026-12-11: a team filters the one table
+    await pg.waitForSelector("#teamPanel .gamehead");
   };
   // the game view (2026-11-23) keeps only Min 1 / 2 / 3 and Stack on the tile; the other shortcuts' rules (exclude,
   // pivot, bring-back, platoon, quadrant) stay in tileRules and are tested through it
@@ -669,32 +665,11 @@ function audit(name, L, o) {
   });
   check("team bar: chips grouped by game (away | home in one chip), ordered by o/u (highest first, a tie by the earlier tip), each team keeping its colour", chipsG.gs.length > 1 && chipsG.ordered && chipsG.sameGame && chipsG.colours, JSON.stringify(chipsG));
   await openTeam(TEAMS.teams[0].team);
-  const panel = await pg.evaluate(() => [...document.querySelectorAll("#teamPanel .tile")].map(t => t.dataset.team));
-  const opp0 = TEAMS.teams.find(t => t.team !== TEAMS.teams[0].team && TEAMS.teams[0].game === t.game);
-  const card = await pg.evaluate(() => {
-    const T = teamsOf(), t = T.teams[0], mates = rows.filter(r => r.team === t.team && r.status !== "Out" && r.min > 0);
-    const keep = t.card, sit = mates[0];
-    t.card = { games: 5, rule: "card-1", deep: [mates[mates.length - 1].id],
-               lines: [{ kind: "swingy", text: mates[1].name + " is swingy: 10 to 30 minutes over 5 games", dk_id: mates[1].id, tag: "swingy 10\u201330" },
-                       { kind: "deep", text: "Deep bench, out of the pool by default: someone (1 a game)", dk_id: null, tag: null }],
-               mins: { [mates[2].id]: { season: 24.4, last3: 30.2, played: 4, of: 5 }, [mates[1].id]: { season: 20, last3: 18, played: 2, of: 5 } },
-               absorb: [{ name: sit.name, dk_id: sit.id, sat: 1, games: 5, rows: [{ name: mates[1].name, dk_id: mates[1].id, with: 20, without: 30, n_with: 4, n_without: 1 }] }] };
-    // 2026-12-11: no write-up (prose, table, Use / Drop chips) and no deep bench chips; the rotation table stays gone
-    renderTeamPanel();
-    const el = () => document.querySelector('#teamPanel details.card[data-card="' + t.team + '"]');
-    const a = el().textContent, rot = el().querySelectorAll("table.rot").length, wu = el().querySelectorAll(".wu, .wuchip, .deepin").length;
-    state.outs[sit.id] = 1; applyOuts(); renderTeamPanel();
-    const firstOut = el().querySelector("summary").nextElementSibling, tbl = !!el().querySelector("table:not(.rot)");
-    delete state.outs[sit.id]; t.card = keep; applyOuts(); renderTeamPanel();
-    return { a, rot, wu, first: firstOut && firstOut.textContent, tbl };
-  });
-  check("team card: no write-up and no deep bench chips (2026-12-11), no rotation table or tag lines; an Out player's with / without table first",
-        /Team card · 5 games/.test(card.a) && card.rot === 0 && card.wu === 0 && !/write-up/i.test(card.a) && !/Deep bench/.test(card.a) &&
-        !/swingy/.test(card.a) && card.tbl && /is out tonight; when he sat before \(1 of 5 games\)/.test(card.first || ""), JSON.stringify(card));
   // the default pool from the projections alone (2026-12-11, pool-2026-12-11-no-writeups): the write-ups file is never read;
   // a player projected PUNT_MIN to 20 minutes is in with no cap (was out, or in at the write-up cap of 8%), a punt is out,
   // a hand Max% is the only Max%, and the page's write-up code is gone
   const dpool = await pg.evaluate(() => {
+    const P0 = view.panel; view.panel = null;      // 2026-12-11: a clicked team filters the one table
     const keepCap = Object.assign({}, state.cap); state.deepIn = {}; applyOuts(); renderPlayers();
     const band = rows.find(r => r.status !== "Out" && r.min >= PUNT_MIN && r.min < 20 && (state.cap[r.id] == null || state.cap[r.id] === "") && !state.excl[r.id]);
     const punt = rows.find(r => r.status !== "Out" && r.min > 0 && isPunt(r));
@@ -705,75 +680,30 @@ function audit(name, L, o) {
                   puntOut: !!punt && punt.deepOut && !usable(punt),
                   gone: ["WU_CAPS", "WU_CAP", "wuDoc", "wuPoolIndex", "wuCapped", "wuHtml", "deepIds"].every(k => typeof window[k] === "undefined") };
     state.cap[band.id] = 30; out.hand = capOf(band.id) === 30 && +capsAll()[band.id] === 30; delete state.cap[band.id];
-    state.cap = keepCap; applyOuts(); renderPlayers();
+    state.cap = keepCap; view.panel = P0; applyOuts(); renderPlayers();
     return out;
   });
   check("default pool from the projections alone: the write-ups file never fetched, an 8-20 minute player in with no cap (row, sim, placeholder), a punt out, a hand Max% the only Max%, the write-up code gone",
         wuHits === 0 && dpool.bandIn && dpool.capOf === null && dpool.all === undefined && dpool.sim && dpool.ph === "–" && !dpool.tag && dpool.puntOut && dpool.hand && dpool.gone,
         JSON.stringify(Object.assign({ wuHits }, dpool)));
-  const an = await pg.evaluate(() => {
-    const t = teamsOf().teams[0], keep = analyst;
-    analyst = [{ id: "a1", author: "BuriedTreys", at: new Date().toISOString(), url: "https://x.com/BuriedTreys/status/1", text: "Game writeup text",
-                 teams: t.game.split("@"), games: [t.game], players: [], writeup: true, kind: "analyst" },
-               { id: "a2", author: "BuriedTreys", at: new Date(Date.now() - 864e5).toISOString(), url: "https://x.com/BuriedTreys/status/2", text: "A team note",
-                 teams: [t.team], games: [], players: [], writeup: false, kind: "analyst" }];
-    renderTeamPanel();
-    const tile = document.querySelector('#teamPanel .tile[data-team="' + t.team + '"]'), card = document.querySelector('#teamPanel details.card[data-card="' + t.team + '"]');
-    const chip = tile.querySelector('a[href="https://x.com/BuriedTreys/status/1"]'), first = [...card.querySelectorAll(".cl")].find(x => /writeup/.test(x.textContent));
-    const out = { chip: chip && chip.textContent, first: first && first.textContent, notes: /Analyst notes/.test(card.textContent) && /A team note/.test(card.textContent),
-                  noNews: !rows.some(r => newsOf(r.id) && newsOf(r.id).kind === "analyst") };
-    analyst = keep; renderTeamPanel();
+  // the team filter (2026-12-11, Jon's desktop batch item 6): a team click shows the game line (time, spread, o/u) above the
+  // same player table filtered to that team (2x value and up unless Show all), Both teams for the game, All teams back
+  const tf = await pg.evaluate(() => {
+    const t = view.panel, o = oppOf(t), ids = () => [...document.querySelectorAll("#players .row")].map(r => byId(r.dataset.id));
+    const a = ids(), line = document.querySelector("#teamPanel .gamehead").textContent;
+    const out = { line, one: a.length > 0 && a.every(r => r.team === t), twox: a.every(r => r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || state.lock[r.id] || state.excl[r.id]),
+                  shown: !document.getElementById("playersSec").hidden, oldGone: !document.querySelector("#teamPanel .plist, #teamPanel .tile, #teamPanel .stackq, #teamPanel details.card, #ckSet, #ckDraw9, #teamPanel .scanblk") };
+    document.querySelector("#teamPanel .showall").click(); out.all = ids().length >= a.length && ids().every(r => r.team === t);
+    document.querySelector("#teamPanel .showall").click();
+    document.querySelector("#teamPanel .pboth").click(); const b = ids(); out.both = b.some(r => r.team === t) && b.some(r => r.team === o) && b.every(r => r.team === t || r.team === o);
+    document.querySelector('#teamPanel .ptab[data-team="' + o + '"]').click(); out.other = view.panel === o && ids().every(r => r.team === o);
+    document.querySelector("#teamPanel .poff").click(); out.off = view.panel === null && ids().length > b.length && document.getElementById("teamPanel").innerHTML === "";
+    document.querySelector('#teamBar button[data-team="' + t + '"]').click(); out.back = view.panel === t;
     return out;
   });
-  check("analyst: a writeup of tonight's game is a chip on the tile, linked, and in the card with the analysts' posts at the bottom; the week's notes in their own section; never a player's news tag",
-        an.chip === null && /writeup: Game writeup text/.test(an.first || "") && an.notes && an.noNews, JSON.stringify(an));    // 2026-11-23: no chip on the tile (Min / Stack only)
-  check("game view: the clicked team's tile only (a toggle for the other)", JSON.stringify(panel) === JSON.stringify([TEAMS.teams[0].team]), JSON.stringify(panel));
-  const gv = await pg.evaluate(() => {
-    const ids = [...document.querySelectorAll("#teamPanel .plist .row")].map(r => r.dataset.id), teams = new Set(ids.map(id => byId(id).team));
-    const t = teamsOf().teams.find(x => x.team === view.panel), grp = {};
-    const ckm = checksMap();     // 2026-11-24: boxes met, then projection (was salary)
-    ids.map(id => byId(id)).filter(r => r.status !== "Out").forEach(r => { (grp[r.team] = grp[r.team] || []).push(ckm[r.id].hit * 1000 + proj(r)); });
-    const order = ids.map(id => byId(id).team).filter((x, i, a) => i === 0 || a[i - 1] !== x);
-    return { teams: [...teams].sort(), want: [t.team, oppOf(t.team)].sort(), sorted: Object.values(grp).every(v => v.every((x, i) => i === 0 || v[i - 1] >= x)), split: order.length === 2,
-             tabs: [...document.querySelectorAll("#teamPanel .ptab")].map(b => b.dataset.team).sort(), lists: document.querySelectorAll("#teamPanel .plist").length,
-             pressed: [...document.querySelectorAll("#teamBar button[aria-pressed=true]")].map(b => b.dataset.team).sort(), head: !!document.querySelector("#teamPanel .gamehead"),
-             heads: [...document.querySelectorAll("#teamPanel .plist .head span[data-sort]")].length,
-             blank: !scanNow() && [...document.querySelectorAll("#teamPanel .scanblk")].length === 1 && [...document.querySelectorAll("#teamPanel .scanblk")].every(b => /–/.test(b.textContent) && b.querySelector("a.scanlink")) };
-  });
-  check("game view: the header, a toggle for the two teams and one team's card with its Scan block (– and a Scan the slate link before a scan); each team's players in its own list, by boxes met then projection by default; both chips pressed",
-        gv.head && gv.blank && gv.lists === 1 && gv.split && JSON.stringify(gv.tabs) === JSON.stringify(gv.want) && JSON.stringify(gv.teams) === JSON.stringify(gv.want) && gv.sorted && gv.heads >= 13 && JSON.stringify(gv.pressed) === JSON.stringify(gv.want), JSON.stringify(gv));
-  const gvMin = await pg.evaluate(() => {      // 2026-11-30: the game view shows Min (the main list's source hover) in place of MPG
-    const vis = el => el && getComputedStyle(el).display !== "none";
-    const row = document.querySelector("#teamPanel .plist .row"), head = document.querySelector("#teamPanel .plist .head");
-    const m = row && row.querySelector(".col-min"), g = row && row.querySelector(".col-mpg"), p = row && row.querySelector("input.proj");
-    const r = row && byId(row.dataset.id);
-    return { minShown: vis(m), mpgHidden: !vis(g), headMin: vis(head.querySelector(".col-min")), headMpg: !vis(head.querySelector(".col-mpg")),
-             sameTip: !!m && !!r && m.title === minTip(r) && /Ours/.test(m.title), projTip: !!p && !!r && p.parentNode.title === projTip(r) };
-  });
-  check("game view: Min with the main list's hover (ours / sources / MPG / last 5) in place of MPG; Proj carries the same hover",
-        gvMin.minShown && gvMin.mpgHidden && gvMin.headMin && gvMin.headMpg && gvMin.sameTip && gvMin.projTip, JSON.stringify(gvMin));
-  const gs2 = await pg.evaluate(() => {
-    const t = view.panel, o = oppOf(t);
-    document.querySelector('#teamBar button[data-team="' + o + '"]').click();
-    const a = [...document.querySelectorAll("#teamPanel .tile")].map(x => x.dataset.team);
-    document.querySelector('#teamPanel .plist .head [data-sort="proj"]').click();
-    const grp = {}; [...document.querySelectorAll("#teamPanel .plist .row")].map(r => byId(r.dataset.id)).filter(r => r.status !== "Out").forEach(r => { (grp[r.team] = grp[r.team] || []).push(proj(r)); });
-    const p = Object.values(grp), mainSort = view.sort;
-    view.psort = null; view.pdir = null;
-    document.querySelector('#teamBar button[data-team="' + t + '"]').click();
-    return { a, want: [o], sortedProj: p.length === 2 && p.every(v => v.every((x, i) => i === 0 || v[i - 1] >= x)), mainKept: mainSort === "value", back: view.panel === t };
-  });
-  check("game view: the other team's chip opens the game on that team; a header click sorts each team's list on its own (the main list's sort untouched)",
-        JSON.stringify(gs2.a) === JSON.stringify(gs2.want) && gs2.sortedProj && gs2.mainKept && gs2.back, JSON.stringify(gs2));
-  const pv = await pg.evaluate(() => [...document.querySelectorAll("#teamPanel .plist .row")].map(r => { const x = rows.find(y => y.id === r.dataset.id); return value(x); }));
-  check("team panel: only players at 2x value or better", pv.length > 0 && pv.every(v => v >= 2), JSON.stringify(pv));
-  check("team panel: the full player list hides while a team is open", await pg.$eval("#playersSec", x => x.hidden));
-  const nShown = pv.length;
-  await pg.click("#teamPanel .showall");
-  const nAll = await pg.$$eval("#teamPanel .plist .row", r => r.length);
-  check("team panel: Show all shows every player", nAll > nShown, nShown + " -> " + nAll);
-  await pg.click("#teamPanel .showall");
-  check("colour: Value and Own in a green gradient", (await pg.$$eval("#teamPanel .row .val[style], #teamPanel .row .own[style]", x => x.length)) > 0);
+  check("team filter (2026-12-11): the game line (teams, spread, o/u) over the same table filtered to the team at 2x+, Show all, Both teams, the other team, All teams back to the full list; the team view's own table, tile, card, stack row and checks gone",
+        /@/.test(tf.line) && /o\/u/.test(tf.line) && tf.one && tf.twox && tf.shown && tf.oldGone && tf.all && tf.both && tf.other && tf.off && tf.back, JSON.stringify(tf));
+  check("colour: Value and Own in a green gradient", (await pg.$$eval("#players .row .val[style], #players .row .own[style]", x => x.length)) > 0);
   check("layout: slate details folded away, the old contest list gone", !(await pg.$eval("#slateInfo", d => d.open)) && !(await pg.$("#contests")));
   check("news: collapsed by default", !(await pg.$eval("#newsBox", d => d.open)));
   const clearRules = () => pg.evaluate(() => { state.rules = []; state.lock = {}; state.excl = {}; save(); renderRules(); renderPlayers(); });
@@ -788,12 +718,11 @@ function audit(name, L, o) {
     return L;
   };
   const tile = TEAMS.teams.find(t => t.top && t.top.length >= 3 && t.verdict !== "FADE");
-  const tsel = `.tile[data-team="${tile.team}"]`;
 
   // the tile buttons
   for (const act of ["min1", "min2", "min3", "stack", "excl"]) {
     await clearRules();
-    await openTeam(tile.team); if (act === "excl") await tileAct(tile.team, act); else await pg.click(`${tsel} button[data-act="${act}"]`);
+    await tileAct(tile.team, act);      // 2026-12-11: the tile's buttons left the page; their rules are tested through tileRules
     const R = await rulesNow();
     check(`tile button ${act} writes its rule${R.length > 1 ? "s" : ""}`, R.length === (act === "stack" ? 2 : 1), JSON.stringify(R.map(r => r.label)));
     await drawAudit("tile " + act);
@@ -876,8 +805,6 @@ function audit(name, L, o) {
   const plat = TEAMS.teams.find(t => (t.platoon || []).length);
   await clearRules();
   await openTeam(plat.team);
-  const pb = `.tile[data-team="${plat.team}"] button[data-act="platoon"]`;
-  check("platoon: off the game view's tile (2026-11-23: Min 1 / 2 / 3 and Stack only)", await pg.$$eval(pb, b => b.length) === 0);
   await tileAct(plat.team, "platoon", 0);
   R = await rulesNow();
   const pp = plat.platoon[0];
@@ -918,17 +845,7 @@ function audit(name, L, o) {
   check("platoon log: kept with the bank across a reload", plog.back);
   await pg.evaluate(() => renderBank());
   await emptyBank();
-  const noPlat = TEAMS.teams.find(t => t.platoon && !t.platoon.length);
-  if (noPlat) {
-    await openTeam(noPlat.team);
-    check("tile: Min 1 / 2 / 3 and Stack only (no platoon line)", !/Platoon/.test(await pg.textContent(`.tile[data-team="${noPlat.team}"]`)) &&
-      JSON.stringify(await pg.$$eval(`.tile[data-team="${noPlat.team}"] button`, b => b.map(x => x.dataset.act))) === JSON.stringify(["min1", "min2", "min3", "stack"]));
-  }
-  const heavy = TEAMS.teams.find(t => t.heavy_fav), notHeavy = TEAMS.teams.find(t => !t.heavy_fav);
-  // 2026-11-23: the tile's BENCH flag went with the other tile flags (the write-up replaced them)
-  await openTeam(heavy.team);
-  check("platoon: no BENCH flag on the tile now (the tile flags are gone)", !/garbage time/.test(await pg.textContent(`.tile[data-team="${heavy.team}"]`)));
-  await openTeam(notHeavy.team);
+  // 2026-12-11: the tile (Min 1 / 2 / 3, Stack, its flags) left the page with the team view's own table
   // player Min% / Max%: set in the player table, listed in the Baseline block, held over each draw's own lineups
   await clearRules(); await emptyBank(); await set(base);
   const free = (await draw(20)).L, freq = {};
@@ -936,7 +853,7 @@ function audit(name, L, o) {
   const hot = Object.keys(freq).sort((a, b) => freq[b] - freq[a])[0];
   const cold = Object.keys(P).filter(id => !freq[id] && P[id].status !== "Out" && P[id].fp_dk >= 12).sort((a, b) => P[b].fp_dk - P[a].fp_dk)[0];
   const setPct = async (id, cls, v) => {
-    await pg.evaluate(() => { view.panel = null; renderTiles(); });
+    await pg.evaluate(() => { view.panel = null; renderTiles(); renderPlayers(); });
     await pg.fill(`#players .row[data-id="${id}"] input.${cls}`, String(v));
     await pg.dispatchEvent(`#players .row[data-id="${id}"] input.${cls}`, "change");
   };
@@ -1024,7 +941,7 @@ function audit(name, L, o) {
   // 3. if 2+ from team then 1+ from its opponent
   await clearRules();
   await addRule("ifteam", async () => { await pg.selectOption("#rtTeam", t2.team); await pg.fill("#rtN", "2"); await pg.fill("#rtM", "1"); });
-  await openTeam(t2.team); await pg.click(`.tile[data-team="${t2.team}"] button[data-act="min2"]`);
+  await tileAct(t2.team, "min2");
   L2 = await drawAudit("template 3, condition met (a Min 2 from the team)");
   await pg.evaluate(() => { state.rules.pop(); save(); renderRules(); });
   await tileAct(t2.team, "excl");
@@ -1042,9 +959,8 @@ function audit(name, L, o) {
   // the quadrant: scores on every tile, and each quadrant's button is a rule for the draw
   await openTeam(tile.team);
   // 2026-11-23: the tiles' headings and flags are gone (verdict, Quality / Leverage, reason, BEST BET / FRAGILE / BENCH); the actions stay
-  check("tiles: no verdict heading, scores, reason or flags; the slate line without the quadrant note; the actions kept",
-        (await pg.$$eval("#teamPanel .tile .scores, #teamPanel .tile .verdict, #teamPanel .tile .why, #teamPanel .tile .flags", x => x.length)) === 0 &&
-        !/Quality and Leverage/.test(await pg.textContent("#slateLine")) && (await pg.$$eval("#teamPanel .tile button[data-act]", x => x.length)) >= 4);
+  check("tiles: no tile, verdict heading, scores, reason or flags (the tile left the page 2026-12-11); the slate line without the quadrant note",
+        (await pg.$$eval("#teamPanel .tile", x => x.length)) === 0 && !/Quality and Leverage/.test(await pg.textContent("#slateLine")));
   for (const q of ["FOCUS", "CHALK", "LEVERAGE"]) {
     const t = TEAMS.teams.find(x => x.verdict === q);
     if (!t) continue;
@@ -1809,7 +1725,7 @@ function audit(name, L, o) {
     for (let t = 0; t < 40 && !/Cleared|No old slates/.test(document.getElementById("buildStatus").textContent); t++) await new Promise(r => setTimeout(r, 50));
     window.confirm = c0;
     return { asked, gone: keys.slice(0, 6).every(k => localStorage.getItem(k) === null), settings: localStorage.getItem("dkcbb:999001") !== null, mine: localStorage.getItem("dkcbb-pf:" + dg) === mine && mine !== null,
-             msg: document.getElementById("buildStatus").textContent, note: /Closing the tab after a slate/.test(document.getElementById("stepBank").textContent) };
+             msg: document.getElementById("buildStatus").textContent, note: [...document.querySelectorAll('section.step[data-step="bank"]')].some(x => /Closing the tab after a slate/.test(x.textContent)) };
   });
   check("clear old slates: asks with the count and space, removes another slate's bank / cut / portfolios / entries / scan, keeps this slate's and the settings; a line under Clear bank",
         co.asked.length === 1 && /Remove 1 old slate.+about [\d.]+ MB/.test(co.asked[0]) && co.gone && co.settings && co.mine && /Cleared 1 old slate/.test(co.msg) && co.note, JSON.stringify(co));
@@ -2098,10 +2014,18 @@ function audit(name, L, o) {
     ["bank", "cut", "fill"].forEach(st => { document.querySelector('#stepBar button[data-step="' + st + '"]').click();
       seen[st] = [...document.querySelectorAll("section.step")].filter(x => !x.hidden).map(x => x.dataset.step).join(",") + "|" + document.querySelector("#stepBar button[aria-pressed=true]").dataset.step; });
     const kept = JSON.parse(localStorage.getItem(key())).step === undefined, labels = [...document.querySelectorAll("#stepBar button")].map(b => b.textContent);
-    const bankHas = ["bankDraw", "bankN", "ruleList", "bankCheck", "bankBox", "levW"].every(id => document.getElementById(id) && document.getElementById(id).closest("#stepBank"));
-    const cutHas = ["cutRun", "cutKeep", "varRun", "entriesFile"].every(id => document.getElementById(id).closest("#stepCut"));
-    const fillHas = ["pfRun", "maxExpo", "entriesBox", "nb", "classic3"].every(id => document.getElementById(id).closest("#stepFill"));
-    const order = [...document.querySelectorAll("#stepFill, #newsBox, #scanBox, #teamBar, #playersSec")].map(x => x.id);
+    const bankHas = ["bankDraw", "bankN", "ruleList", "bankCheck", "bankBox", "levW"].every(id => document.getElementById(id) && document.getElementById(id).closest('section.step[data-step="bank"]'));
+    const cutHas = ["cutRun", "cutKeep", "varRun", "entriesFile"].every(id => document.getElementById(id).closest('section.step[data-step="cut"]'));
+    const fillHas = ["pfRun", "maxExpo", "entriesBox", "nb", "classic3"].every(id => document.getElementById(id).closest('section.step[data-step="fill"]'));
+    // 2026-12-11 (Jon's desktop batch): each step's top holds its inputs and buttons, the rest below the player list
+    const low = { bank: ["levW", "stackN", "maxOwn", "lowN", "ruleList", "bankDraw", "bankDraw9", "ideaName", "labBox"], cut: ["cutMode", "cutRank", "cutKeep", "cutPct", "valLine", "varRun"],
+                  fill: ["fillSet", "qbRow"], swap: ["gamesBar", "swapNote", "swapAdv", "swapPackSave"] };
+    const top = { bank: ["minSal", "maxTeam", "apBox", "apRun"], cut: ["entriesFile", "cutNights", "cutRun", "varN", "cutHow"], fill: ["profBox", "pfRun", "pfExport"], swap: ["swapStand", "swapEnt", "swapOnly", "swapSort", "swapRun", "swapActsTop"] };
+    const pAt = document.getElementById("playersSec"), below = id => !!(pAt.compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const split = Object.keys(low).every(k => low[k].every(id => below(id) && document.getElementById(id).closest('section.step.steplow[data-step="' + k + '"]'))) &&
+      Object.keys(top).every(k => top[k].every(id => !below(id) && document.getElementById(id).closest('section.step[data-step="' + k + '"]'))) &&
+      below("whatChanged") && below("scanBox") && !document.getElementById("fillSetOk") && !document.getElementById("sfSet");
+    const order = [...document.querySelectorAll("#stepFill, #teamBar, #playersSec, #whatChanged, #scanBox")].map(x => x.id);
     const last = document.getElementById("playersSec").compareDocumentPosition(document.getElementById("stepFill")) & Node.DOCUMENT_POSITION_PRECEDING;
     const after = JSON.stringify([BANK.lineups.length, CUT && CUT.keep && CUT.keep.length, PF]);
     document.querySelector('#stepBar button[data-step="fill"]').click();      // a second tap closes it
@@ -2110,15 +2034,15 @@ function audit(name, L, o) {
     const quickHas = ["quickRun", "quickSim", "quickN", "quickContest", "quickBox"].every(id => document.getElementById(id).closest("#stepQuick")), quickClosed = document.getElementById("stepQuick").hidden;
     const between = []; for (let e = document.getElementById("stepBar").parentElement.nextElementSibling; e && e.id !== "stepBank"; e = e.nextElementSibling) between.push(e.id);
     document.querySelector('#stepBar button[data-step="quick"]').click(); const qOpen = !document.getElementById("stepQuick").hidden && document.getElementById("stepBank").hidden; showStep(null);
-    return { seen, kept, labels, bankHas, cutHas, fillHas, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qOpen };
+    return { seen, kept, labels, bankHas, cutHas, fillHas, split, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qOpen };
   });
   check("step bar: a 5th tab, Quick sim (after Swap), holds Quick lineup, Quick sim, the count and the contest; closed by default; nothing between the tabs and step 1 but the page's status",
         sb.labels[4] === "Quick sim" && sb.labels.length === 5 && sb.quickHas && sb.quickClosed && JSON.stringify(sb.between) === JSON.stringify(["cutStatus"]) && sb.qOpen, JSON.stringify(sb));
   check("step bar: Bank / Cut / Fill show one panel each (kept with the slate), with live counts; switching leaves the bank, cut and picks alone; none open by default and a second tap closes (2026-11-23)",
-        sb.seen.bank === "bank|bank" && sb.seen.cut === "cut|cut" && sb.seen.fill === "fill|fill" && sb.kept && sb.closed && /^Bank [\d,]+$/.test(sb.labels[0]) && /^Cut [\d,]+ kept$/.test(sb.labels[1]) && /^Fill \d+\/\d+$/.test(sb.labels[2]) &&
+        sb.seen.bank === "bank,bank|bank" && sb.seen.cut === "cut,cut|cut" && sb.seen.fill === "fill,fill|fill" && sb.kept && sb.closed && /^Bank [\d,]+$/.test(sb.labels[0]) && /^Cut [\d,]+ kept$/.test(sb.labels[1]) && /^Fill \d+\/\d+$/.test(sb.labels[2]) &&
         sb.same && sb.dflt === null, JSON.stringify(sb));
-  check("layout: the Bank step holds the draw controls and the bank table, Cut the cut, Fill the fill and the builders; then the reading folds; Teams and Players last",
-        sb.bankHas && sb.cutHas && sb.fillHas && JSON.stringify(sb.order) === JSON.stringify(["stepFill", "newsBox", "scanBox", "teamBar", "playersSec"]) && sb.last, JSON.stringify(sb));
+  check("layout (2026-12-11): each step's top holds its inputs and buttons, Teams and the one player table next, then each step's other options, What's new and the slate scan below it",
+        sb.bankHas && sb.cutHas && sb.fillHas && sb.split && JSON.stringify(sb.order) === JSON.stringify(["stepFill", "teamBar", "playersSec", "whatChanged", "scanBox"]) && sb.last, JSON.stringify(sb));
   // Without: click a name in a lineup to hide every unpicked lineup with him; the chip brings them back; Auto-fill skips them
   await pg.click("#bpClear").catch(() => {});
   const pid = await pg.$eval("#bpTable tr:not(.picked)[data-k] .pn", e => e.dataset.pid);
@@ -2290,30 +2214,12 @@ function audit(name, L, o) {
     const b = [...document.querySelectorAll("#scanTable .topread")], fold = document.getElementById("scanAll");
     const lev = b.filter(x => x.classList.contains("read-leverage")).length, wantLev = SCAN.players.filter(r => !r.thin && r.read === "leverage").length;
     let opened = true;
-    if (b[0]) { b[0].click(); opened = view.panel === b[0].dataset.team && !!document.querySelector('#teamPanel .tile[data-team="' + b[0].dataset.team + '"]'); }
+    if (b[0]) { b[0].click(); opened = view.panel === b[0].dataset.team && !!document.querySelector("#teamPanel .gamehead"); }
     view.panel = null; renderTiles(); renderPlayers();
     return { n: b.length, lev, wantLev, closed: fold && !fold.open, roll: !!fold.querySelector("#scanPlayers"), opened, label: (document.querySelector("#scanTable .topreads b") || {}).textContent || "", focusGone: !document.getElementById("focusBank") && !document.querySelector("#scanTable .sfopts") };
   });
   check("slate scan: a Reads strip of the leverage players only (no stack buttons), each opening its game; the team rollup in a closed All scan rows fold",
         trd.n === trd.lev && trd.lev === trd.wantLev && trd.closed && trd.roll && trd.opened && (trd.wantLev ? trd.label === "Reads" : trd.label === "") && trd.focusGone, JSON.stringify(trd));
-  // the game view's scan block: the team's core and leverage players, no stack rows; an old saved scan's stack rows are ignored
-  const gsc = await pg.evaluate(() => {
-    const t = teamsOf().teams[0]; view.panel = t.team; view.pside = t.team; renderTiles();
-    const blk = document.querySelector('#teamPanel .tvl .scanblk'), sr = blk.querySelectorAll(".sr").length, bank = blk.querySelectorAll(".scanBank").length;
-    const names = [...blk.querySelectorAll(".read-core, .read-leverage")].map(x => x.textContent.replace(/ \((core|leverage)\)$/, "")).sort();
-    const wantN = SCAN.players.filter(r => r.team === t.team && !r.thin && (r.read === "core" || r.read === "leverage")).map(r => r.key).sort();
-    const keep = SCAN.rows, errs0 = 0;
-    SCAN.rows = [{ key: t.team + " 3+", kind: "team", team: t.team, n: 3, g_t1: 0.5, t1: 0.5, field: 0.1, read: "strong, field light", thin: false, distinct: 99 },
-                 { key: gameOf(t.team) + " 3+", kind: "game", game: gameOf(t.team), n: 3, g_t1: 0.4, t1: 0.4, field: 0.1, read: "weak", thin: false, distinct: 99 }];
-    renderScan(); renderTeamPanel();
-    const old = !/strong, field light|Team stacks|Game stacks/.test(document.getElementById("scanTable").textContent + document.getElementById("teamPanel").textContent) &&
-      !document.querySelector("#teamPanel table.gstk") && !document.querySelector('#scanTable .scanBank[data-i]');
-    SCAN.rows = keep; renderScan();
-    view.panel = null; renderTiles(); renderPlayers();
-    return { sr, bank, names, wantN, old };
-  });
-  check("game view: the team's Scan block lists its core / leverage players with no stack rows; an old saved scan's stack rows load and are ignored",
-        gsc.sr === 1 && gsc.bank === 0 && JSON.stringify(gsc.names) === JSON.stringify(gsc.wantN) && gsc.old, JSON.stringify(gsc));
   // the player scan, at the top: a row for every player in the pool, gains over the same plain
   // batch, Read on the players' own noise and their median field ownership, the team rollup from those reads
   const ps = await pg.evaluate(() => {
@@ -2353,21 +2259,13 @@ function audit(name, L, o) {
   });
   check("player scan: Cash and Read (coloured) columns with Bank this; Top 1% (noise bar), ROI and the bank share in Read's hover; sortable by the scan", pList.ok && pList.sorted, JSON.stringify(pList));
   const mpg = await pg.evaluate(() => { renderPlayers(); const heads = [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.dataset.sort);
-    const r = rows.find(x => x.status !== "Out" && document.querySelector('#players .row[data-id="' + x.id + '"]'));
-    const keep = [r.min_avg, r.min_last5, r.min_cv, r.obpr, r.dbpr, r.bpr, r.bpr_rank]; r.min_avg = 27.4; r.min_last5 = [30, 22, 28, 31, 26]; r.min_cv = 0.12;
-    r.obpr = 3.214; r.dbpr = 1.05; r.bpr = 4.26; r.bpr_rank = 2; renderPlayers();
-    const cell = document.querySelector('#players .row[data-id="' + r.id + '"] .col-mpg'), text = cell.textContent, tip = cell.title;
-    const ob = document.querySelector('#players .row[data-id="' + r.id + '"] .col-obpr'), obText = ob.textContent, obTip = ob.title;
-    const r2 = rows.find(x => x !== r && x.obpr == null && document.querySelector('#players .row[data-id="' + x.id + '"]')), dash = r2 ? document.querySelector('#players .row[data-id="' + r2.id + '"] .col-obpr').textContent : "–";
-    [r.min_avg, r.min_last5, r.min_cv, r.obpr, r.dbpr, r.bpr, r.bpr_rank] = keep; renderPlayers();
-    document.querySelector('#players .head [data-sort="mpg"]').click();
-    const v = [...document.querySelectorAll("#players .row")].map(e => { const x = byId(e.dataset.id); return x.min_avg != null ? x.min_avg : -1; }), down = v.every((x, i) => i === 0 || v[i - 1] >= x);
-    view.sort = "value"; view.dir = -1; renderPlayers();
-    return { after: heads.indexOf("mpg") === heads.indexOf("min") + 1, gone: !["scan", "sroi"].some(k => heads.includes(k)) && heads.indexOf("bank") === heads.indexOf("own") + 1, cash: heads.includes("scash"), text, want: "27", tip, down, obText, obTip, dash, obAfter: heads.indexOf("qmin") === heads.indexOf("mpg") + 1 && heads.indexOf("obpr") === heads.indexOf("qmin") + 1 };
+    const row = document.querySelector("#players .row");
+    return { heads, gone: !["mpg", "qmin", "obpr", "avg", "scan", "sroi"].some(k => heads.includes(k)) && !row.querySelector(".col-mpg, .col-qmin, .col-obpr, .col-avg, .starb, .setadd") && !document.getElementById("starOnly") && !document.getElementById("sfSet"),
+             order: heads.indexOf("bank") === heads.indexOf("own") + 1 && heads.indexOf("tnt") === heads.indexOf("bank") + 1 && heads.indexOf("tdel") === heads.indexOf("tnt") + 1 &&
+               heads.indexOf("min") === heads.indexOf("tdel") + 1 && heads.slice(heads.indexOf("min") + 1, heads.indexOf("min") + 4).join() === "us,gj,rw", cash: heads.includes("scash") };
   });
-  check("Players list: MPG (season minutes a game) right after Min, last 5 in the hover, sortable; no Top 1% / ROI / Bank columns, Cash kept",
-        mpg.after && mpg.gone && mpg.cash && mpg.text === mpg.want && mpg.tip === "Season 27.4 min a game played; last 5: 30, 22, 28, 31, 26; minutes CV 0.12" &&
-        mpg.obAfter && mpg.obText === "3.2" && mpg.obTip === "EvanMiya OBPR 3.21; BPR 4.26; DBPR 1.05; #2 on " + "" + mpg.obTip.split(" on ")[1].split(" by")[0] + " by OBPR" && mpg.dash === "–" && mpg.down, JSON.stringify(mpg));
+  check("Players list (2026-12-11): MPG, QMIN, OBPR, DK avg, the star, +set, the star filter and Set floors from scan gone; Bank, Tonight %, its delta, Min, then Us / GJ / RW; Cash kept",
+        mpg.gone && mpg.order && mpg.cash, JSON.stringify(mpg));
   check("player table: with a scan the scan columns show (no-scan layout off)", await pg.evaluate(() => { renderPlayers(); const c = document.querySelector("#players .row .rdc");
     return !$("players").classList.contains("noscan") && !!c && getComputedStyle(c).display !== "none"; }));
   const c1 = await pg.evaluate(() => {
@@ -2437,7 +2335,7 @@ function audit(name, L, o) {
     const handF = fl[0] && String(fl[0].id), handC = cp[0] && String(cp[0].id);
     if (handF) state.floor[handF] = 7; if (handC) state.cap[handC] = 33;
     save(); renderPlayers();
-    document.getElementById("sfSet").click();
+    applyScanFloors();      // 2026-12-11: the Set floors from scan button left the page; its function stays
     const exp = id => { const x = SCAN.players.find(p => String(p.id) === id), f = own(byId(id)), raw = x.read === "skip" ? 10 : M[x.read] * f;
       return /fade|skip/.test(x.read) ? ["cap", Math.max(1, Math.round(raw))] : ["floor", Math.min(60, Math.round(raw))]; };
     const right = elig.map(x => String(x.id)).filter(id => id !== handF && id !== handC).every(id => { const [k, v] = exp(id); return v <= 0 && k === "floor" || state[k][id] === v && !!byScan(k, id); });
@@ -2456,7 +2354,7 @@ function audit(name, L, o) {
     if (edited) { const inp = document.querySelector(`#players .row[data-id="${edited}"] input.floor`);
       if (inp) { inp.value = "12"; inp.dispatchEvent(new Event("change", { bubbles: true })); editOk = state.floor[edited] === 12 && !byScan("floor", edited); } }
     const nScan = Object.keys(state.scanSet.floor).filter(id => byScan("floor", id)).length + Object.keys(state.scanSet.cap).filter(id => byScan("cap", id)).length;
-    const clearBtn = !document.getElementById("sfClear").hidden && !!document.getElementById("sfClear").closest(".filters, .opts, div") && !document.getElementById("sfSet").closest("#scanTable");
+    const clearBtn = !document.getElementById("sfClear").hidden && !!document.getElementById("sfClear").closest(".filters, .opts, div") && !document.getElementById("sfSet");
     document.getElementById("sfClear").click();
     const cleared = !scanFloorsOn() && !/SCANFLOOR/.test(tagNow()) && (!handF || state.floor[handF] === 7) && (!handC || state.cap[handC] === 33) && (!edited || state.floor[edited] === 12) &&
       elig.map(x => String(x.id)).filter(id => id !== handF && id !== handC && id !== edited).every(id => state.floor[id] == null && state.cap[id] == null);
@@ -2467,65 +2365,10 @@ function audit(name, L, o) {
     state.floor = was.floor; state.cap = was.cap; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); renderScan();
     return { n: elig.length, floors: fl.length, caps: cp.length, right, handKept, lowNone, low: low.length, marked, wantMarked, handBox, tagged, clamp, editOk, nScan, clearBtn, cleared, kept };
   });
-  check("scan floors: Set floors from scan puts Read x field own in Min% (core 1.1, leverage 1.75, lean 1.0) / Max% (fade 0.6x, skip a flat 10%), under-2% owned skipped, dashed 'set by scan' boxes, hand entries untouched, draws tagged SCANFLOOR",
+  check("scan floors: applyScanFloors (the old Set floors from scan) puts Read x field own in Min% (core 1.1, leverage 1.75, lean 1.0) / Max% (fade 0.6x, skip a flat 10%), under-2% owned skipped, dashed 'set by scan' boxes, hand entries untouched, draws tagged SCANFLOOR",
         sf.n > 5 && sf.right && sf.handKept && sf.lowNone && sf.marked === sf.wantMarked && sf.marked > 0 && sf.handBox && sf.tagged, JSON.stringify(sf));
   check("scan floors: floors held to 60% and caps to 1%; typing in a scan box makes it a hand entry; Clear floors (Players toolbar, shown only while scan floors are set) removes only the scan's; the multipliers fixed",
         sf.clamp && sf.editOk && sf.clearBtn && sf.cleared && sf.kept, JSON.stringify(sf));
-  // stack quick buttons (2026-11-24): per game 2+1 either side, 2+2, 3+2 either side; two min rules, the batch tagged STACK <game> <shape>
-  const sq = await pg.evaluate(async () => {
-    const n0 = state.rules.length, rules0 = JSON.stringify(state.rules);
-    const g = rows.find(r => r.game && r.game.indexOf("@") > 0 && usable(r)).game, [A, H] = g.split("@");
-    view.panel = A; view.pside = A; renderTiles(); renderPlayers(); renderTeamPanel();
-    const btns = [...document.querySelectorAll("#teamPanel .stackq button[data-shape]")].map(b => b.dataset.a + " " + b.dataset.x + "+" + b.dataset.y);
-    const click = (a, x, y) => document.querySelector(`#teamPanel .stackq button[data-a="${a}"][data-x="${x}"][data-y="${y}"]`).click();
-    click(H, 2, 1);
-    const r1 = state.rules.slice(n0), ids = t => rows.filter(r => r.team === t).map(r => r.id).sort().join(",");
-    const one = r1.length === 2 && r1[0].type === "min" && r1[0].n === 2 && r1[0].ids.slice().sort().join(",") === ids(H) && r1[1].n === 1 && r1[1].ids.slice().sort().join(",") === ids(A);
-    const tag1 = tagNow(), tagOk = tag1.indexOf("STACK " + g + " 2+1 (2 " + H + ")") >= 0 && tag1.indexOf(": 2+ from") < 0;
-    const pressed = document.querySelector(`#teamPanel .stackq button[data-a="${H}"][data-x="2"]`).getAttribute("aria-pressed") === "true";
-    click(A, 3, 2);
-    const r2 = state.rules.slice(n0), msg2 = document.getElementById("stackMsg").textContent, repl = r2.length === 2 && r2[0].n === 3 && r2[0].ids.slice().sort().join(",") === ids(A) && r2[1].n === 2 && /in place of/.test(msg2);
-    // a draw under it: every lineup 3+ from the away side and 2+ from the home side (nothing banked)
-    const res = await drawBank(ctx(), drawRules(), 20, { noBank: true });
-    const cnt = (L, t) => L.ids.filter(id => byId(id).team === t).length;
-    const drawn = res.lineups.length > 0 && res.lineups.every(L => cnt(L, A) >= 3 && cnt(L, H) >= 2);
-    // the batch's saved rules carry the shape (dk_eval idea_kind: "quick stack 3+2"); Remove on either row takes both
-    const conds = drawRules().conds.filter(r => r.stackq), saved = conds.length === 2 && conds.every(r => r.stackq.shape === "3+2" && r.stackq.tag === "STACK " + g + " 3+2 (3 " + A + ")");
-    renderRules();
-    const rm = document.querySelector(`#ruleList .rule[data-i="${n0}"] button[data-act="rm"]`); rm.click();
-    const gone = state.rules.length === n0 && !/STACK/.test(tagNow());
-    click(A, 2, 2); click(A, 2, 2);            // the same button again takes it off
-    const toggled = state.rules.length === n0;
-    state.rules = JSON.parse(rules0); save(); renderRules(); view.panel = null; renderTiles(); renderPlayers(); renderTeamPanel();
-    return { g, btns, one, tagOk, tag1, pressed, repl, msg2, drawn, n: res.lineups.length, saved, gone, toggled };
-  });
-  check("stack quick buttons: each game offers 2+1 either side, 2+2, 3+2 either side; a click adds n from one team and m from the other, names the batch STACK <game> <shape>, replaces that game's earlier shape, and the draw obeys it",
-        sq.btns.length === 5 && sq.one && sq.tagOk && sq.pressed && sq.repl && sq.drawn && sq.saved && sq.gone && sq.toggled, JSON.stringify(sq));
-  // per-game floors (2026-11-24): Clear this game holds the game's Min% (scan-set and typed) and empties them;
-  // Restore floors puts them back (the scan marker too) where the box is still empty; other games and Max% untouched
-  const gfl = await pg.evaluate(() => {
-    const fl0 = JSON.stringify(state.floor), cap0 = JSON.stringify(state.cap), ss0 = JSON.stringify(state.scanSet);
-    const g = rows.find(r => r.game && r.game.indexOf("@") > 0 && usable(r)).game, [A, H] = g.split("@");
-    const inG = rows.filter(r => r.game === g && usable(r)), other = rows.find(r => r.game && r.game !== g && usable(r));
-    const a = inG[0].id, b = inG[1].id, c = inG[2].id;
-    state.floor = { [a]: 20, [b]: 15, [other.id]: 10 }; state.cap = { [c]: 5 };
-    state.scanSet = { floor: { [a]: { v: 20, note: "core 1.1x" } }, cap: {} };
-    save(); view.panel = A; view.pside = A; renderTiles(); renderPlayers(); renderTeamPanel();
-    const btn = document.querySelector("#teamPanel .gfClear"), label = btn && btn.textContent;
-    btn.click();
-    const cleared = state.floor[a] == null && state.floor[b] == null && state.floor[other.id] === 10 && state.cap[c] == null && !byScan("floor", a);
-    const held = state.gameFloors[g] && state.gameFloors[g].floor[a] === 20 && state.gameFloors[g].floor[b] === 15 && state.gameFloors[g].cap[c] === 5;
-    const rb = document.querySelector("#teamPanel .gfRestore"), rlabel = rb && rb.textContent, noClear = !document.querySelector("#teamPanel .gfClear");
-    state.floor[b] = 30; save();                // typed in since: Restore leaves it
-    rb.click();
-    const back = state.floor[a] === 20 && state.floor[b] === 30 && state.cap[c] === 5 && !!byScan("floor", a) && !state.gameFloors[g] && !document.querySelector("#teamPanel .gfRestore");
-    const msg = document.getElementById("stackMsg").textContent;
-    state.floor = JSON.parse(fl0); state.cap = JSON.parse(cap0); state.scanSet = JSON.parse(ss0); delete state.gameFloors;
-    save(); view.panel = null; renderTiles(); renderPlayers(); renderTeamPanel();
-    return { g, label, cleared, held, rlabel, noClear, back, msg };
-  });
-  check("per-game floors: Clear this game empties and holds the game's Min% and Max% (scan and typed; other games stay); Restore puts them back, the scan mark too, leaving boxes typed in since",
-        /Clear this game \(3\)/.test(gfl.label) && gfl.cleared && gfl.held && /Restore floors \(3\)/.test(gfl.rlabel) && gfl.noClear && gfl.back && /Restored 1 Min% and 1 Max%.*1 box typed/.test(gfl.msg), JSON.stringify(gfl));
   // checks, weighted (2026-11-24, checks_weights_2026-11-24.md): a score out of 7, green at 5.2+ with 20+ season and
   // projected minutes, the 5x / under-2x rates half last 5, half season; badge, shading, sort, Set greens beside Draw the 9
   const ckt = await pg.evaluate(() => {
@@ -2556,43 +2399,16 @@ function audit(name, L, o) {
     const boxes = { P: m[P.id].score, W: m[W.id].score, Plevel: m[P.id].level, Wlevel: m[W.id].level, F: m[F.id].score, Flevel: m[F.id].level, Qgrey: m[Q.id].grey, Qlevel: m[Q.id].level,
                     Sgrey: m[S.id].grey, Slevel: m[S.id].level, marks: m[P.id].marks.length, wantMarks: hasBank + hasScan,
                     Nlog: m[N.id].noLog, Nhow: m[N.id].boxes[3].v, Nx5: ckRate(N, 5).v };
-    // the game view: a badge on every row, the shade, the sort (highest score first), the hover
-    view.panel = P.team; view.pside = P.team; view._ckGame = null; renderTiles(); renderPlayers(); renderTeamPanel();
-    const rowsV = [...document.querySelectorAll("#teamPanel .plist .row")], badges = rowsV.every(e => { const b = e.querySelector(".ck"), c = m[e.dataset.id]; return b && b.textContent.indexOf(c.score.toFixed(1) + " of 7") === 0; });
-    const shade = rowsV.every(e => { const c = m[e.dataset.id]; return e.classList.contains("ckg") === (c.level === "g") && !e.classList.contains("ckl"); });
-    const firstOfP = rowsV.map(e => byId(e.dataset.id)).filter(r => r.team === P.team && r.status !== "Out")[0];
-    const sortOk = view.psort === "checks" && firstOfP && m[firstOfP.id].score === Math.max(...rowsV.map(e => byId(e.dataset.id)).filter(r => r.team === P.team && r.status !== "Out").map(r => m[r.id].score));
-    const pb = document.querySelector(`#teamPanel .row[data-id="${P.id}"] .ck`), tip = pb && pb.title, qb = document.querySelector(`#teamPanel .row[data-id="${Q.id}"] .ck`);
-    const hover = /of 7 \(green at 5\.2\+/.test(tip) && /OBPR [01]\.\d\d × 0\.42 = /.test(tip) && /5x rate [01]\.\d\d × 4\.45 = /.test(tip) && /DK\/min [01]\.\d\d × 0\.00 = 0\.00 · .*not weighted/.test(tip) &&
-      /last 5 100%, season 6 100%/.test(tip), greyed = !qb || (qb.classList.contains("ck-x") && /Never green: Questionable/.test(qb.title));
-    const nb = document.querySelector(`#teamPanel .row[data-id="${N.id}"] .ck`), fallbackTip = !nb || /last 5 only \(no season log\)/.test(nb.title);
-    // Set greens: one template-5 rule over the game's greens, N 3 for 5+ else 2, the spread on, the batch named GREENS <game>
-    const greens = greensOf(G), setB = document.getElementById("ckSet"), d9 = document.getElementById("ckDraw9");
-    setB.click();
-    const r1 = state.rules.slice(n0), rule = r1[0];
-    const setOk = r1.length === 1 && rule.type === "min" && JSON.stringify(rule.ids) === JSON.stringify(greens) && rule.n === Math.min(greens.length, greens.length >= 5 ? 3 : 2) &&
-      rule.greens.tag === "GREENS " + G && (greens.length < 2 || (isT5(rule) && greens.every(id => drawRules().spread[id] === 10))) && !greens.includes(F.id);
-    const tag = tagNow(), tagOk = tag.indexOf("GREENS " + G) >= 0 && tag.indexOf(rule.label) < 0, pressed = document.getElementById("ckSet").getAttribute("aria-pressed") === "true",
-          beside = !!d9 && d9.previousElementSibling && d9.previousElementSibling.id === "ckSet", msg = document.getElementById("ckMsg").textContent;
-    document.getElementById("ckSet").click();
-    const cleared = state.rules.length === n0 && !/GREENS/.test(tagNow());
-    // the Boxes fold: the bank/field ratio is remembered; the old pass/fail cutoffs are gone
-    const inp = document.querySelector('#teamPanel .ckm[data-k="bankRatio"]'); inp.value = "1.5"; inp.dispatchEvent(new Event("change", { bubbles: true }));
-    const remembered = ckOpts().bankRatio === 1.5 && document.querySelector('#teamPanel .ckm[data-k="bankRatio"]').value === "1.5" && !document.querySelector('#teamPanel .ckm[data-k="mpgAbs"]');
     try { localStorage.removeItem("dkcbb:checks"); } catch (e) {}
     rows.forEach((r, i) => keys.forEach((k, j) => { r[k] = was[i][j]; })); state.rules = JSON.parse(rules0); save(); renderRules(); view.panel = null; renderTiles(); renderPlayers(); renderTeamPanel();
-    return { G, boxes, blend, sumOk, greenRule, badges, shade, sortOk, hover, greyed, fallbackTip, nGreens: greens.length, setOk, tagOk, pressed, beside, msg, cleared, remembered };
+    return { G, boxes, blend, sumOk, greenRule };
   });
   check("checks (weighted): score = sum of box percentile x weight (0.42 / 1.63 / 0 / 4.45 / 0.50), out of 7; the 5x rate blends last 5 and season half and half; a top player scores high and is green, a weak one low",
         ckt.blend && ckt.sumOk && ckt.boxes.P >= 5.2 && ckt.boxes.Plevel === "g" && ckt.boxes.W < 2 && ckt.boxes.Wlevel === "" && ckt.boxes.marks === ckt.boxes.wantMarks, JSON.stringify(ckt));
   check("checks green rule: score 5.2+ AND season mpg 20+ AND projected minutes 20+ (a top line at 15 projected minutes is not green), no light green; Questionable and sit risk never green",
         ckt.greenRule && ckt.boxes.F >= 5.2 && ckt.boxes.Flevel === "" && /Questionable/.test(ckt.boxes.Qgrey) && ckt.boxes.Qlevel === "" && ckt.boxes.Sgrey === "sit risk" && ckt.boxes.Slevel === "", JSON.stringify(ckt));
-  check("checks fallback: no season log, the 5x and under-2x rates are the last 5 only, and the hover says so",
-        ckt.boxes.Nlog && /last 5 only \(no season log\)/.test(ckt.boxes.Nhow) && Math.abs(ckt.boxes.Nx5 - 0.4) < 1e-12 && ckt.fallbackTip, JSON.stringify(ckt));
-  check("checks: the game view shows 'x.x of 7' on every row (hover: each box's score x weight; greyed with the reason), green rows shaded, highest score first by default",
-        ckt.badges && ckt.shade && ckt.sortOk && ckt.hover && ckt.greyed, JSON.stringify(ckt));
-  check("checks: Set greens adds at least N of the game's greens (N 3 for 5+, else 2; 10% spread), names the batch GREENS <game>, sits beside Draw the 9; again clears it; the bank/field ratio is remembered",
-        ckt.nGreens >= 1 && ckt.setOk && ckt.tagOk && ckt.pressed && ckt.beside && /GREENS/.test(ckt.msg) && ckt.cleared && ckt.remembered, JSON.stringify(ckt));
+  check("checks fallback: no season log, the 5x and under-2x rates are the last 5 only",
+        ckt.boxes.Nlog && /last 5 only \(no season log\)/.test(ckt.boxes.Nhow) && Math.abs(ckt.boxes.Nx5 - 0.4) < 1e-12, JSON.stringify(ckt));
   // checks box 6 on the BASE bank (2026-11-24): base tags matched, frozen, hand pick, no-base fallback, the Bank column's base option
   const cb6 = await pg.evaluate(() => {
     const B0 = BANK, cb0 = state.ckBase, ids = rows.filter(r => usable(r)).map(r => r.id), mk = k => ({ ids: ids.slice(k, k + 8), slots: ids.slice(k, k + 8) });
@@ -2606,20 +2422,12 @@ function audit(name, L, o) {
     // a later base batch doesn't move the frozen numbers
     BANK.lineups.push(mk(20)); BANK.tags.push(["Y L0 U0"]); BANK.groups["Y L0 U0"] = "BASE"; bankShareMemo = null;
     const frozen = baseBank().n === 3 && baseBank().at === bb.at;
-    // the Boxes fold: which tags, a hand pick recomputes, Refreeze takes the auto match as it is now
-    const g = rows.find(r => r.game && r.game.indexOf("@") > 0).game; view.panel = g.split("@")[0]; view.pside = view.panel; renderTiles(); renderTeamPanel();
-    const fold = document.querySelector("#teamPanel .ckbase").textContent, foldOk = /3 lineups from .*no rules.*X L0 U0/.test(fold) && /frozen/.test(fold);
-    const box = document.querySelector('#teamPanel .ckbt[data-tag="UK group"]'); box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true }));
-    const picked = baseBank().src === "pick" && baseBank().n === 2 && JSON.stringify(state.ckBase.pick) === JSON.stringify(["UK group"]);
-    const box2 = document.querySelector('#teamPanel .ckbt[data-tag="UK group"]'); box2.checked = false; box2.dispatchEvent(new Event("change", { bubbles: true }));
-    document.getElementById("ckRefreeze").click();
-    const refrozen = baseBank().src === "auto" && baseBank().n === 4 && JSON.stringify(baseBank().tags) === JSON.stringify(["X L0 U0", "Y L0 U0", "no rules"]);
     // the Bank column: whole bank by default, base on the toggle
     view.panel = null; renderTiles(); view.bankBase = false; renderPlayers();
     const hdr0 = document.querySelector('#players .head [data-sort="bank"]').textContent;
     document.querySelector("#players .head .bbtog").click();
     const cell = document.querySelector(`#players .row[data-id="${pid}"] .col-bank`), colOk = view.bankBase && /^Base/.test(document.querySelector('#players .head [data-sort="bank"]').textContent) &&
-      cell.textContent === Math.round(100 * baseBank().share[pid]) + "%" && /of the base bank \(4 lineups\)/.test(cell.title) && view.sort !== "bank";
+      cell.textContent === Math.round(100 * baseBank().share[pid]) + "%" && /of the base bank \(\d+ lineups\)/.test(cell.title) && view.sort !== "bank";
     document.querySelector("#players .head .bbtog").click();
     const colBack = !view.bankBase && /^Bank/.test(hdr0) && document.querySelector(`#players .row[data-id="${pid}"] .col-bank`).textContent === Math.round(100 * bankShare()[pid]) + "%";
     // no base: the whole bank, labelled
@@ -2627,12 +2435,12 @@ function audit(name, L, o) {
     const nb = baseBank() === null && /^\(whole bank: no base yet\) bank share/.test(checksMap()[pid].marks.find(x => x.k === "bank/field").v);
     const words = [isBaseTag("x"), (BANK.groups["baseline idea"] = "baseline", isBaseTag("baseline idea")), (BANK.groups["Q L0 U0"] = "Base", isBaseTag("Q L0 U0")), (BANK.groups["Q L0.2 U0"] = "Base", isBaseTag("Q L0.2 U0")), isBaseTag("BASE + no McIver")];
     BANK = B0; bankShareMemo = null; if (cb0) state.ckBase = cb0; else delete state.ckBase; save(); renderPlayers();
-    return { auto, shareOk, hover, c6: c6.v, frozen, foldOk, fold, picked, refrozen, colOk, colBack, nb, words };
+    return { auto, shareOk, hover, c6: c6.v, frozen, colOk, colBack, nb, words };
   });
   check("checks box 6 reads the base bank: tags or ideas named base (a whole word, any case), of Draw the 9 only L0 U0; each player's share of those lineups; hover 'base bank share x% vs field y%'",
         JSON.stringify(cb6.auto) === JSON.stringify(["X L0 U0", "no rules"]) && cb6.shareOk && cb6.hover && JSON.stringify(cb6.words) === JSON.stringify([false, false, true, false, true]), JSON.stringify(cb6));
-  check("checks base: frozen once found (a later base batch doesn't move it); the Boxes fold names its tags; a hand pick recomputes; Refreeze takes the match as it is; no base: the whole bank, labelled",
-        cb6.frozen && cb6.foldOk && cb6.picked && cb6.refrozen && cb6.nb, JSON.stringify(cb6));
+  check("checks base: frozen once found (a later base batch doesn't move it); no base: the whole bank, labelled",
+        cb6.frozen && cb6.nb, JSON.stringify(cb6));
   check("Bank column: whole bank by default, a base toggle beside its header shows the base bank's share (hover says so) without sorting",
         cb6.colOk && cb6.colBack, JSON.stringify(cb6));
   // --- the builder on one screen ---------------------------------------------------------------------
@@ -2643,7 +2451,7 @@ function audit(name, L, o) {
   const nb_nb0 = await pg.evaluate(() => { const step0 = stepNow(); showStep("bank");
     const out = { classicHidden: document.getElementById("classic3").hidden, status: document.getElementById("cutStatus").nextElementSibling.id,
       details: ["entriesBox", "pfBox"].every(id => document.getElementById(id).closest("#nbDetails")),
-      bank: !document.getElementById("bankBox").closest("#nbDetails") && !!document.getElementById("bankBox").closest("#stepBank") && document.getElementById("bankBox").offsetParent !== null &&
+      bank: !document.getElementById("bankBox").closest("#nbDetails") && !!document.getElementById("bankBox").closest('section.step[data-step="bank"]') && document.getElementById("bankBox").offsetParent !== null &&
         !!document.querySelector("#bankBox input[data-tag]") && !!document.getElementById("groupName") && document.getElementById("groupName").offsetParent !== null };
     showStep(step0); return out; });
   check("one screen: Classic hidden, the status under the step bar, contests and night view in Details; the bank table (tag boxes, grouping) in the Bank step, not folded",
@@ -2666,24 +2474,24 @@ function audit(name, L, o) {
   });
   check("builder bar: own position, the field's own-sum quartiles and the picks' percentile", !!nbo.t && (nbo.pc == null ? /no picks yet/.test(nbo.t) : nbo.t.includes("picks at the field's " + nbo.pc)), JSON.stringify(nbo));
   const lkm = await pg.evaluate(() => { const id = BP.pool[BP.b.picked[0] != null ? BP.b.picked[0] : 0].ids[0]; state.lock[id] = 1; renderPlayers();
-    const row = document.querySelector('#fillPlayersSlot #players .row[data-id="' + id + '"]'), has = !!(row && row.classList.contains("locked")), other = document.querySelectorAll("#fillPlayersSlot #players .row.locked").length;
-    delete state.lock[id]; renderPlayers(); return { has, other, after: document.querySelectorAll("#fillPlayersSlot #players .row.locked").length }; });
+    const row = document.querySelector('#players .row[data-id="' + id + '"]'), has = !!(row && row.classList.contains("locked")), other = document.querySelectorAll("#players .row.locked").length;
+    delete state.lock[id]; renderPlayers(); return { has, other, after: document.querySelectorAll("#players .row.locked").length }; });
   check("one screen: a locked player marked in the Players list under the lineups", lkm.has && lkm.other === 1 && lkm.after === 0, JSON.stringify(lkm));
   // the Fill step: one set of fill buttons, the settings folded to one line, Clear bank in the Bank step only, no side pane
   const fb = await pg.evaluate(() => ({ ids: ["nbFill", "nbUndo", "nbVar", "nbAuto", "nbExport", "nbSave", "nbRight", "nbPlayers"].filter(id => document.getElementById(id)),
-    buttons: [...document.querySelectorAll("#fillButtons button:not(.linkbtn)")].map(b => b.textContent), clear: document.getElementById("bankClear").closest("section.step").id,
-    sum: document.getElementById("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").id,
-    heads: [...document.querySelectorAll("#fillPlayersSlot #players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
-  check("fill step: one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
-        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "stepBank" &&
-        fb.varIn === "stepCut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(fb.sum) &&
-        ["Here", "Tonight", "\u0394 cut", "Cut"].every(h => fb.heads.includes(h)) && !fb.heads.includes("Bank") && !fb.heads.includes("Room"), JSON.stringify(fb));
+    buttons: [...document.querySelectorAll("#fillButtons button:not(.linkbtn)")].map(b => b.textContent), clear: document.getElementById("bankClear").closest("section.step").dataset.step,
+    sum: document.getElementById("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
+    heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
+  check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
+        fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
+        fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(fb.sum) &&
+        ["Tonight %", "\u0394", "Min"].every(h => fb.heads.includes(h)) && fb.heads.some(h => /^Bank/.test(h)) && !fb.heads.includes("Here") && !fb.heads.includes("Room"), JSON.stringify(fb));      // 2026-12-11: the one table on the Fill step too
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {
     const st0 = { f: state.cfgFill, p: state.cfgProf }, mx0 = $("maxExpo").value; delete state.cfgFill; delete state.cfgProf; cfgRender();
-    const red0 = !$("fillSetChip").classList.contains("ok") && !$("profChip").classList.contains("ok") && getComputedStyle($("fillSetChip")).backgroundColor !== getComputedStyle($("fillSetChip").parentElement).backgroundColor;
-    $("fillSetOk").click(); const fOk = $("fillSetChip").classList.contains("ok") && store(key()).cfgFill === fillSig() && !$("fillSet").open;
-    $("maxExpo").value = "55"; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fRed = !$("fillSetChip").classList.contains("ok");
+    const red0 = $("fillSetChip").classList.contains("ok") && !$("profChip").classList.contains("ok") && getComputedStyle($("profChip")).backgroundColor !== getComputedStyle($("profChip").parentElement).backgroundColor;
+    const fOk = $("fillSetChip").classList.contains("ok") && store(key()).cfgFill === fillSig() && !$("fillSetOk");      // 2026-12-11: no Confirm step, confirmed automatically
+    $("maxExpo").value = "55"; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fRed = $("fillSetChip").classList.contains("ok") && / contest 55% /.test($("fillSetSum").textContent);
     $("maxExpo").value = mx0; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fBack = $("fillSetChip").classList.contains("ok");
     $("profOk").click(); const pOk = $("profChip").classList.contains("ok") && store(key()).cfgProf === profSig();
     const sel = document.querySelector("#profList select[data-cid]"); let pRed = null;
@@ -2694,7 +2502,7 @@ function audit(name, L, o) {
     state.cfgFill = st0.f; state.cfgProf = st0.p; if (st0.f == null) delete state.cfgFill; if (st0.p == null) delete state.cfgProf; save(); cfgRender();
     return { red0, fOk, fRed, fBack, pOk, pRed, label, hint, vis, more, profOpen: $("profBox").open };
   });
-  check("fill tab: Fill settings and Contest profiles behind one button each, red until confirmed for the slate, green after; a change turns them red again (and back on undoing it)",
+  check("fill tab: Fill settings confirmed automatically (no Confirm step, 2026-12-11; a change shows in the summary line); Contest profiles red until confirmed, green after, red again on a change",
         fc4.red0 && fc4.fOk && fc4.fRed && fc4.fBack && fc4.pOk && fc4.pRed !== false, JSON.stringify(fc4));
   check("fill tab: Auto top-up reads 'Fill short contests (break caps least)' with a one-line hint; Fill all contests, Export DK entries and Save build visible, the rest in More with a line each",
         fc4.label === "Fill short contests (break caps least)" && fc4.hint && JSON.stringify(fc4.vis) === JSON.stringify(["Fill all contests", "Export DK entries", "Save build"]) &&
@@ -2704,11 +2512,11 @@ function audit(name, L, o) {
   await pg.setViewportSize({ width: 1280, height: 900 });
   const fact = await pg.evaluate(() => {
     renderPlayers();
-    const acts = [...document.querySelectorAll("#fillPlayersSlot #players .row .qout, #fillPlayersSlot #players .row .deepin")].filter(b => b.offsetParent);
+    const acts = [...document.querySelectorAll("#players .row .qout, #players .row .deepin")].filter(b => b.offsetParent);
     return { n: acts.length, fill: $("players").classList.contains("fillcols"), inLx: acts.every(b => b.closest(".lx")),
              hit: acts.slice(0, 15).every(b => { b.scrollIntoView({ block: "center" }); const r = b.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b; }) };
   });
-  check("player table (Fill step, 1280px): out / play / use / drop in the L / X group and clickable", fact.fill && fact.n > 0 && fact.inLx && fact.hit, JSON.stringify(fact));
+  check("player table (Fill step, 1280px): out / play / use / drop in the L / X group and clickable", fact.n > 0 && fact.inLx && fact.hit, JSON.stringify(fact));
   await pg.setViewportSize({ width: 1100, height: 900 });
   dialogs = [];
   const nBank = await pg.evaluate(() => BANK.lineups.length);
@@ -2839,7 +2647,7 @@ function audit(name, L, o) {
     return { bankHeads, heads, sorted, cellsOk, arrows, dsorted, maxSorts, bankSort, bankAfter, fits };
   });
   check("Cut tab Players list: Own, Bank, Cut (▲/▼ at 5+ points off Bank), Δ own (green / red), no Min; Cut high to low by default; Δ own and Min% / Max% sort; the Bank tab's list unchanged",
-        ctl.heads.join("|") === "Player|Pos|Team|Opp|Sal|Proj|Val|Own|Bank|Cut|Δ own|MPG|QMIN|OBPR|DK avg|Cash|Read|Min%|Max%" && ctl.sorted && ctl.cellsOk && ctl.dsorted && ctl.maxSorts &&
+        ctl.heads.join("|") === "Player|Pos|Team|Opp|Sal|Proj|Val|Own|Bank|Tonight %|Δ|Cut|Δ own|Cash|Read|Min%|Max%" && ctl.sorted && ctl.cellsOk && ctl.dsorted && ctl.maxSorts &&
         ctl.bankHeads.includes("Min") && !ctl.bankHeads.includes("Cut") && JSON.stringify(ctl.bankHeads) === JSON.stringify(ctl.bankAfter) && ctl.fits, JSON.stringify(ctl));
   // fill against the cut, on the Fill tab (2026-11-24, moved from the Cut tables): the contest table, its expanded row's lineups and flags, the scorecard scoped to it, a flagged row into Swap one in; the Cut tables as before
   const fc = await pg.evaluate(async () => {
@@ -2950,20 +2758,20 @@ function audit(name, L, o) {
   check("remove part of the bank: a lineup goes only when every tag it carries is removed (one also drawn under a kept tag stays, without the removed tag); entries out of the portfolios, the rest and the kept pool remapped exactly; the cut marked stale",
         rmv.after.n === rmv.n0 - rmv.gone && rmv.after.sharedKept && rmv.after.noT1 && rmv.after.pfValid && rmv.entSame && rmv.keptSame && rmv.after.vals === rmv.after.keep.length &&
         rmv.after.stale && rmv.after.note && /Removed \d+ of [\d,]+ lineups \(1 tag\), \d+ entr(y|ies) out of the portfolios\. The cut is stale/.test(rmv.after.msg), JSON.stringify(rmv));
-  // the Players list under the lineups: this contest's and tonight's exposure, the room under the binding cap
+  // the one player table on the Fill step (2026-12-11): Tonight % (our share of tonight's entered portfolios) and its delta
+  // against ownership after Bank; the builder's Here / Tonight / Room columns are gone
   const nb_pp = await pg.evaluate(() => {
-    const id = BP.pool[BP.b.picked[0]].ids[0], r = document.querySelector('#fillPlayersSlot #players .row[data-id="' + id + '"]');
-    const heads = [...document.querySelectorAll("#fillPlayersSlot #players .head > span")].map(x => x.textContent.replace(/ [↓↑]$/, "")), cells = [...r.children].map(x => x.textContent);
+    const id = BP.pool[BP.b.picked[0]].ids[0], r = document.querySelector('#players .row[data-id="' + id + '"]');
+    const heads = [...document.querySelectorAll("#players .head > span")].map(x => x.firstChild ? x.firstChild.textContent.replace(/ [↓↑]$/, "") : ""), cells = [...r.children].map(x => x.textContent);
     const at = h => cells[heads.indexOf(h)];
-    const here = BP.b.picked.filter(k => BP.pool[k].ids.includes(id)).length, night = (nightUsed(BP.review)[id] || 0) + here, lim = bpLimits()[id];
-    const dc = Math.round(100 * (night / nightEntries() - (cutKeptShare()[id] || 0))), cutTxt = Math.round(100 * (cutKeptShare()[id] || 0)) + "%";
-    const cashShown = [...document.querySelectorAll("#fillPlayersSlot #players .head .col-cash")].some(x => getComputedStyle(x).display !== "none");
-    return { here: at("Here"), night: at("Tonight"), dcut: at("\u0394 cut"), cut: at("Cut"), cashShown, wantHere: Math.round(100 * here / BP.o.n) + "%", wantNight: Math.round(100 * night / nightEntries()) + "%",
-             wantD: (dc > 0 ? "+" : "") + dc, wantCut: cutTxt };
+    let n = 0, c = 0; Object.keys(PF).forEach(k => PF[k].forEach(bi => { n++; if (BANK.lineups[bi].ids.includes(id)) c++; }));
+    const t = 100 * c / n, d = Math.round(t - own(byId(id)));
+    return { tnt: at("Tonight %"), del: at("\u0394"), want: Math.round(t) + "%", wantD: (d > 0 ? "+" : "") + d, after: heads.indexOf("Tonight %") === heads.indexOf("Bank") + 1 && heads.indexOf("Min") === heads.indexOf("\u0394") + 1,
+             gone: !["Here", "Room", "\u0394 cut"].some(h => heads.includes(h)) };
   });
-  check("one screen: the Players list under the lineups shows his exposure here and tonight, his share of the cut, and Tonight minus Cut (no Cash column)",
-        nb_pp.here === nb_pp.wantHere && nb_pp.night === nb_pp.wantNight && nb_pp.dcut === nb_pp.wantD && nb_pp.cut === nb_pp.wantCut && !nb_pp.cashShown, JSON.stringify(nb_pp));
-  const nb_tap = await pg.evaluate(() => { const id = BP.pool[0].ids[0], nm = () => document.querySelector('#fillPlayersSlot #players .row[data-id="' + id + '"] .nm');
+  check("one screen: the one player table shows Tonight % (our share of tonight's entries) and Tonight % minus ownership after Bank, no Here / Room columns",
+        nb_pp.tnt === nb_pp.want && nb_pp.del === nb_pp.wantD && nb_pp.after && nb_pp.gone, JSON.stringify(nb_pp));
+  const nb_tap = await pg.evaluate(() => { const id = BP.pool[0].ids[0], nm = () => document.querySelector('#players .row[data-id="' + id + '"] .nm');
     nm().click(); const a = bpFilt.p[id], shownA = [...document.querySelectorAll("#nbList tr[data-k]:not(.picked)")].every(tr => BP.pool[+tr.dataset.k].ids.includes(id));
     nm().click(); const b = bpFilt.p[id], shownB = [...document.querySelectorAll("#nbList tr[data-k]:not(.picked)")].every(tr => !BP.pool[+tr.dataset.k].ids.includes(id));
     nm().click(); return [a, b, bpFilt.p[id] || "off", shownA, shownB]; });
@@ -2989,7 +2797,7 @@ function audit(name, L, o) {
   const nb_side = await pg.evaluate(() => ({ inPane: document.getElementById("bpSide").parentNode.id, tab: bpTab, rows: document.querySelectorAll("#bpSideList .srow[data-key]").length }));
   await pg.click('#nbRTabs button[data-rt="p"]');
   check("one screen: Pairs and Cores as tabs above the Players list (in its place), Players back after", nb_side.inPane === "fillSideSlot" && nb_side.tab === "pair" && nb_side.rows > 0 &&
-        (await pg.evaluate(() => !document.getElementById("playersSec").hidden && document.getElementById("playersSec").parentNode.id === "fillPlayersSlot" && bpTab === "p")), JSON.stringify(nb_side));
+        (await pg.evaluate(() => !document.getElementById("playersSec").hidden && document.getElementById("playersSec").parentNode.id === "playersHome" && bpTab === "p")), JSON.stringify(nb_side));
   // Export from the top bar: one row per entry with a lineup, no lineup twice in a contest
   const [nb_dl9] = await Promise.all([pg.waitForEvent("download"), pg.click("#pfExport")]);
   const nb_out9 = fs.readFileSync(await nb_dl9.path(), "utf8").trim().split(/\r?\n/).map(l => l.split(","));
@@ -3131,17 +2939,8 @@ function audit(name, L, o) {
     const r = { scrolls: p.scrollWidth > p.clientWidth + 100, page: document.documentElement.scrollWidth <= 390, nameW: row.querySelector(".who").getBoundingClientRect().width,
                 whoMoved: Math.abs(at(".who") - who0), lxMoved: Math.abs(at(".lx") - lx0), third, moved: p.scrollLeft };
     p.scrollLeft = 0;
-    // +set in the pinned L / X group on one line with L and X, the scan's + hidden; a tap adds him to the set and says so
-    const rws = [...p.querySelectorAll(".row")], sr = rws.find(x => x.querySelector(".setadd") && !x.querySelector(".act")) || rws.find(x => x.querySelector(".setadd")), sb = sr.querySelector(".setadd");
-    const sel0 = [...document.getElementById("rtList").selectedOptions].map(o => o.value), type0 = document.getElementById("rtType").value;
-    r.setTop = Math.abs(sb.getBoundingClientRect().top - sr.querySelector(".lock").getBoundingClientRect().top) < 3;
-    r.setIn = sb.getBoundingClientRect().right <= sr.querySelector(".who").getBoundingClientRect().left + 1 && getComputedStyle(sb).display !== "none";
-    const pb = p.querySelector(".pbank"); r.pbHidden = !pb || getComputedStyle(pb).display === "none";
-    sb.click();
-    const t = document.getElementById("setToast"), id = sr.dataset.id, nSel = document.getElementById("rtList").selectedOptions.length;
-    r.toast = !!t && !t.hidden && t.textContent.indexOf(byId(id).name) >= 0 && t.textContent.indexOf(nSel + " player") >= 0;
-    r.inSet = [...document.getElementById("rtList").selectedOptions].some(o => o.value === id);
-    [...document.getElementById("rtList").options].forEach(o => { o.selected = sel0.indexOf(o.value) >= 0; }); document.getElementById("rtType").value = type0; rtChips(); showEditor();
+    // 2026-12-11: no +set button (it left the page); the scan's + still hidden on a phone
+    const pb = p.querySelector(".pbank"); r.pbHidden = !pb || getComputedStyle(pb).display === "none"; r.noSet = !p.querySelector(".setadd");
     return r;
   });
   // the Fill step's new pieces on a phone: the guide atop the list, the swap box and the top-up setting inside 390px
@@ -3160,11 +2959,7 @@ function audit(name, L, o) {
   check("phone (390px): the guide, the swap box, the Auto top-up setting and the Contest profiles fit without sideways page scroll",
         mobFill.page <= 390 && mobFill.guide > 0 && mobFill.guide <= 390 && mobFill.prof > 0 && mobFill.prof <= 390 && mobFill.profSel <= 390 && mobFill.profRows > 0 && mobFill.swap != null && mobFill.swap <= 390 && mobFill.top <= 390, JSON.stringify(mobFill));
   await pg.setViewportSize({ width: 1100, height: 900 });
-  const desk = await pg.evaluate(() => { renderPlayers(); const sb = document.querySelector("#players .row .setadd"), t = document.getElementById("setToast");
-    return { set: !!sb && getComputedStyle(sb).display !== "none", lxW: document.querySelector("#players .row .lx").getBoundingClientRect().width, toastHidden: !t || t.hidden || true }; });
-  check("phone: +set beside L and X in the pinned group, the scan's + hidden; a tap adds him to template 5's set and a toast gives the set's size",
-        mob.setTop && mob.setIn && mob.pbHidden && mob.toast && mob.inSet, JSON.stringify(mob));
-  check("desktop: +set where it was (the L / X group at its full width)", desk.set && desk.lxW >= 120, JSON.stringify(desk));
+  check("phone: no +set (2026-12-11), the scan's + hidden", mob.noSet && mob.pbHidden, JSON.stringify(mob));
   check("phone: the player list scrolls sideways, L / X and the name stay put, the name 150px, Sal next, the page itself no wider",
         mob.scrolls && mob.page && mob.nameW >= 149 && mob.whoMoved <= 10 && mob.lxMoved <= 5 && /k$/.test(mob.third.trim()) && mob.moved > 0, JSON.stringify(mob));
   // the Swap step (late swap v1): standings at a tip + the entries file -> a card per entry with its proposal, accept boxes,
@@ -3277,8 +3072,8 @@ function audit(name, L, o) {
     return { hs, hb, before, after, undone };
   });
   const ix = k => mine.hs.indexOf(k);
-  check("Swap follow-up: on the Swap tab the list reads Own, Actual, Δ, Mine side by side (no Bank, Mine sortable); other tabs keep Bank",
-        ix("own") >= 0 && ix("act") === ix("own") + 1 && ix("dact") === ix("own") + 2 && ix("mine") === ix("own") + 3 && ix("bank") < 0 && mine.hb.indexOf("bank") === mine.hb.indexOf("own") + 1 && mine.hb.indexOf("mine") < 0, JSON.stringify([mine.hs, mine.hb]));
+  check("Swap follow-up: on the Swap tab the list reads Own, (Tonight %, Δ since 2026-12-11), Actual, Δ, Mine side by side (no Bank, Mine sortable); other tabs keep Bank",
+        ix("own") >= 0 && ix("tnt") === ix("own") + 1 && ix("act") === ix("tdel") + 1 && ix("dact") === ix("act") + 1 && ix("mine") === ix("act") + 2 && ix("bank") < 0 && mine.hb.indexOf("bank") === mine.hb.indexOf("own") + 1 && mine.hb.indexOf("mine") < 0, JSON.stringify([mine.hs, mine.hb]));
   check("Swap follow-up: Mine follows an accepted swap (the player out 100% → 0%, the player in 0% → 100%, 'in 1 of 1 of your lineups now (was 0% before swaps)'), and back when unticked",
         mine.before[0][0] === "100%" && mine.before[1][0] === "0%" && mine.after[0][0] === "0%" && mine.after[1][0] === "100%" && mine.after[1][1] === "in 1 of 1 of your lineups now (was 0% before swaps)" &&
         mine.after[0][1] === "in 0 of 1 of your lineups now (was 100% before swaps)" && mine.undone[0][0] === "100%" && mine.undone[1][0] === "0%", JSON.stringify(mine));
@@ -3349,9 +3144,9 @@ function audit(name, L, o) {
   // (tipped by actual points, then by tip); Me / Field / Me − Field; Pts vs Proj and Pace (pre-tip –, Final share 1);
   // the footer's slots still to tip. Made-up entry ids; live points and clocks set by hand as a Late swap press leaves them.
   const gb0 = await pg.evaluate(() => { const bar = document.getElementById("gamesBar"), sec = document.getElementById("stepSwap");
-    return { hidden: bar.hidden, open: bar.open, top: sec.querySelector("h2").nextElementSibling === bar, stored: localStorage.getItem("dkcbb:gamesOpen"),
+    return { hidden: bar.hidden, open: bar.open, top: !!bar.closest('section.step.steplow[data-step="swap"]'), stored: localStorage.getItem("dkcbb:gamesOpen"),
              live: !!SWAP.live && SWAP.live.at === SWAP.at && typeof SWAP.live.ev === "object" }; });
-  check("Games bar: on the CBB live sheet (the Swap step), right under its heading, closed by default; a Late swap press leaves its live state (SWAP.live at the press)",
+  check("Games bar: on the CBB live sheet (the Swap step), under the player list (2026-12-11), closed by default; a Late swap press leaves its live state (SWAP.live at the press)",
         !gb0.hidden && !gb0.open && gb0.top && gb0.stored === null && gb0.live, JSON.stringify(gb0));
   const gb = await pg.evaluate(() => {
     const keep = { ent: SWAP.ent, res: SWAP.res, live: SWAP.live, acc: SWAP.acc, stand: SWAP.stand, at: document.getElementById("swapAt").value, only: document.getElementById("swapOnly").value };

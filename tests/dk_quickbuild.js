@@ -43,8 +43,8 @@ async function open(ctx) {
     nbSet(true); showStep("fill");
   });
   await pg.waitForFunction(() => NB.on && BP && BP.review && !$("qb").hidden, null, { timeout: 120000 });
-  check("the builder shows in the Fill tab, beside the players", await pg.evaluate(() => !$("qb").hidden && $("qbRow").classList.contains("qbon") && $("qb").querySelectorAll(".qbs").length === 8 &&
-    $("qb").nextElementSibling.contains($("players"))));
+  check("the builder shows in the Fill tab, under the player list (2026-12-11)", await pg.evaluate(() => !$("qb").hidden && $("qbRow").classList.contains("qbon") && $("qb").querySelectorAll(".qbs").length === 8 &&
+    !!($("players").compareDocumentPosition($("qb")) & Node.DOCUMENT_POSITION_FOLLOWING) && !!$("qb").closest('section.step.steplow[data-step="fill"]')));
   check("eight slots in DraftKings' order, from DKSim.SLOTS", await pg.evaluate(() => Array.from($("qb").querySelectorAll(".qbs .pos")).map(x => x.textContent).join(" ") === "G G G F F F UTIL UTIL"));
 
   // pick players: the bank's first lineup, by its slots, so the lineup is valid
