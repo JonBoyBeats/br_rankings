@@ -75,6 +75,50 @@ jobs:
         name: ETR scenarios
         continue-on-error: true
         run: if [ -d ../gist ]; then python3 scripts/nba_etr_scenarios.py --gist ../gist; fi
+      # Two of the CBB morning's hand steps, folded in (2026-12-11, cleanup batch 4 item 2.6), with this workflow's own
+      # access only (no new secret): (1) each CBB build the DK page saved to the sync repo (JonBoyBeats/dk-sync builds/,
+      # public, read here as ownsync reads it; a draft group the mirror's dk_cbb_morning.json listed in the last 4 days) from
+      # the last 3 days, copied unchanged into analysis/cbb/dk/builds when missing or newer (saved_at), never one with an
+      # entry ID (a seed aside), an e-mail or the account name (held, with a warning); (2) the fill shadows
+      # (scripts/dk_fill_shadow.py, headless dk.html: Node + Playwright's Chromium). A build that blended the paid source
+      # files (battle-royale-research data/dk/cbb/sources, which this job can't read) is an expected skip, logged "skipped"
+      # with an informational line; the CBB morning report runs those by hand, and grades the P+D fields (--pd-dir) by
+      # hand too. The P+D fields are built in battle-royale-research's nba_adp_poll.yml (11 UTC).
+      # Before the CBB record, which grades them (fillshadow, cutshadow).
+      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+        name: CBB morning (builds, fill shadows)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/JonBoyBeats/dk-sync ../dk-sync || { echo "::warning::could not read the sync repo: the CBB builds stay by hand"; exit 0; }
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os, re, shutil, sys
+          sys.path.insert(0, "scripts")
+          import nba_dk_bank as NB
+          from nba_daily import Mirror
+          now = dt.datetime.now(dt.timezone.utc)
+          M, cbb = Mirror("../br-adp-mirror"), set()
+          for t, sha in M.versions("dk_cbb_morning.json", now - dt.timedelta(days=4), now):
+              cbb |= {str(s.get("draft_group_id")) for s in M.show(sha, "dk_cbb_morning.json").get("slates") or []}
+          since, out = (now - dt.timedelta(days=3)).strftime("%Y-%m-%d"), "analysis/cbb/dk/builds"   # recent nights only
+          for f in sorted(glob.glob("../dk-sync/builds/dk_bank_*.json")):
+              m = NB.NAME.match(os.path.basename(f))
+              if not m or m.group(1) < since or m.group(2) not in cbb:
+                  continue
+              text, dst = open(f).read(), os.path.join(out, os.path.basename(f))
+              why = [w for w, r in (("an entry ID", NB.ENTRY_ID), ("an e-mail", NB.EMAIL), ("the account name", NB.ACCOUNT))
+                     if r.search(re.sub(r'"seed":\s*\d+', "", text))]
+              if why:
+                  print("::warning::held %s: %s" % (os.path.basename(f), ", ".join(why)))
+                  continue
+              old = json.load(open(dst)) if os.path.exists(dst) else None
+              if old is None or (json.loads(text).get("saved_at") or "") > (old.get("saved_at") or ""):
+                  shutil.copyfile(f, dst)
+                  print("  build %s copied" % os.path.basename(f))
+          PY
+          npm install -q --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 > /dev/null
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          python3 scripts/dk_fill_shadow.py --mirror ../br-adp-mirror || true
       # College basketball: every CBB slate's projection at lock against the box scores
       # (scripts/cbb_daily.py), then the running grade in the log. Must not hold up the NBA.
       - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
@@ -98,8 +142,8 @@ jobs:
           # the bank's top-100 coverage: the real top 100 within 2 players of the bank vs a random field sample (bank_cover.csv; the Bank card)
           python3 scripts/dk_eval.py bankcover || true
           # the fill shadows graded (2026-12-03, cutfill amendment 2): entered vs Max ROI (offline) vs best first, from the
-          # shadow files the CBB morning report writes (scripts/dk_fill_shadow.py needs the private source files, so it runs
-          # there, not here); a graded build without its shadow shows as a RED line on the scorecard
+          # shadow files the CBB morning step above writes (a build that blended the private source files: the CBB morning
+          # report, by hand); a graded build without its shadow shows as a RED line on the scorecard
           python3 scripts/dk_eval.py fillshadow || true
           # the cut shadow (2026-12-04): the live cash-% cut vs the board-value re-cut in the same shadow files, on the real
           # top 100 within 2 / within 1 (cut_shadow_eval.csv; the Bank card "Cut rank: cash %"; missing shadows are RED)
@@ -143,6 +187,21 @@ jobs:
           # the field fit: each graded contest's real field against the simulated one at lock, by contest-size band, and
           # the last 14 nights' summary the DK page shows (scripts/dk_field_fit.py)
           python3 scripts/dk_field_fit.py --mirror ../br-adp-mirror || true
+      # NBA DraftKings (2026-12-11, batch 2 item 2.6): the token-free part of the NBA morning, the grading of what is already
+      # committed here, with the CBB scripts and DK_SPORT=nba: eval.csv / own_eval.csv / team_eval.csv from the night records
+      # and analysis/nba/dk/standings (nightly), the fill shadow files graded (fillshadow), then results.json and scorecard.md.
+      # The bank, ETR's Own grade, the noise fit, the night record, the swap logs and the fill shadow itself read the private
+      # research repo (no token here): they are the NBA morning report's hand steps, and the scorecard shows a RED line for
+      # a graded night missing one. A contest whose record isn't committed yet is an informational line, not a failure.
+      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+        name: NBA DK grading
+        continue-on-error: true
+        env:
+          DK_SPORT: nba
+        run: |
+          python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror || true
+          python3 scripts/dk_eval.py fillshadow || true
+          python3 scripts/dk_eval.py results > /dev/null || true
       # College contests: every settled tournament on last night's CBB main slate, then its field measures
       # (scripts/nba_contests.py --sport cbb), from the CBB record above for names, closing ADP and points.
       - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
@@ -240,8 +299,8 @@ jobs:
       # inputs a chat pushed meanwhile), and the push is retried, three times at most.
       - run: |
           git config user.name "analysis-bot"; git config user.email "analysis-bot@users.noreply.github.com"
-          mkdir -p analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests
-          OWNED="analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests analysis/nba/daily analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/*.json analysis/nba/contests analysis/nba/report/etr_match.md analysis/nba/report/field.md analysis/nba/report/forward_tests.json analysis/nba/report/tier_history.csv analysis/nba/report/swaps.csv analysis/nba/report/shadow.md analysis/nba/report/shadow.csv analysis/nba/report/shadow.json analysis/nba/report/takes_history.csv analysis/nba/report/swap_board.md analysis/nba/report/my_swaps.md analysis/nba/contests/tips.json analysis/nba/report/money_report.md analysis/nba/report/money_tiers.json analysis/nba/report/money_proposals.json analysis/nba/report/pod_replay.md analysis/nba/report/pod_replay.json analysis/nba/report/order_grades.json analysis/nba/report/order_grades.md analysis/nba/report/today.md analysis/nba/report/rulebook.md analysis/nba/report/gallagher_arrows.csv analysis/nba/report/lineup_traits.csv analysis/nba/report/lineup_traits.md analysis/nba/report/draft_windows.csv analysis/nba/report/draft_windows_mix.csv analysis/nba/report/draft_windows.md analysis/nba/report/seat_rules.csv analysis/nba/report/seat_rules.md analysis/nba/report/tracker.md analysis/nba/report/results.json analysis/nba/dashboard.json"
+          mkdir -p analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests analysis/nba/dk
+          OWNED="analysis/cbb/daily analysis/cbb/dk analysis/cbb/contests analysis/nba/dk analysis/nba/daily analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/*.json analysis/nba/contests analysis/nba/report/etr_match.md analysis/nba/report/field.md analysis/nba/report/forward_tests.json analysis/nba/report/tier_history.csv analysis/nba/report/swaps.csv analysis/nba/report/shadow.md analysis/nba/report/shadow.csv analysis/nba/report/shadow.json analysis/nba/report/takes_history.csv analysis/nba/report/swap_board.md analysis/nba/report/my_swaps.md analysis/nba/contests/tips.json analysis/nba/report/money_report.md analysis/nba/report/money_tiers.json analysis/nba/report/money_proposals.json analysis/nba/report/pod_replay.md analysis/nba/report/pod_replay.json analysis/nba/report/order_grades.json analysis/nba/report/order_grades.md analysis/nba/report/today.md analysis/nba/report/rulebook.md analysis/nba/report/gallagher_arrows.csv analysis/nba/report/lineup_traits.csv analysis/nba/report/lineup_traits.md analysis/nba/report/draft_windows.csv analysis/nba/report/draft_windows_mix.csv analysis/nba/report/draft_windows.md analysis/nba/report/seat_rules.csv analysis/nba/report/seat_rules.md analysis/nba/report/tracker.md analysis/nba/report/results.json analysis/nba/dashboard.json"
           git checkout -- analysis/nba/report/decision_register.csv 2>/dev/null || true
           git add $OWNED
           git diff --cached --quiet && exit 0
