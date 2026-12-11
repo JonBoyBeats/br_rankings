@@ -80,7 +80,8 @@ ruler would be a new file with a new id, and the old one would keep running.
    - a new version in `arm_versions.json` with that date (plus `first_slate` if it lands between a day's slates),
      listing its `versions.csv` rows.
 
-   `tests/dk_scorecard.py` checks that every listed row exists.
+   `tests/dk_scorecard.py` checks that every listed row exists. NBA DK changes go in their own file,
+   `analysis/nba/dk/versions.csv` (from 2026-12-11; the same columns and writer).
 
 ## Standing re-runs
 
