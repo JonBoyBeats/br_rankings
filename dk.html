@@ -938,11 +938,11 @@ async function nbaFieldBuild() {
    (buildWrite), the field the page used for it goes to the PRIVATE research repo through srcBank (never to anything
    public: it is drawn on ETR's paid Own): data/dk/nba/field/<day>_<group>.json, holding ETR's Own as applied, the pool,
    the P+D field per contest type as used (after Mark-out refills), its settings, the noise, the ETR file's time and
-   field_own (the field's player shares, which the build no longer carries).
+   field_own (the field's player shares; the build carries them too, again from 2026-12-11).
    srcBank never overwrites: a changed field (a new ETR file, a Mark-out) is a new numbered file, the same one is "already
    banked". Nothing here feeds the bank, the cut, the fill or the pick. */
 var NBA_FIELD_SAVED = {};
-function nbaFieldOwn(F) {                // each player's share of the field's lineups, % to 0.1 (the build's field_own before 2026-12-10)
+function nbaFieldOwn(F) {                // each player's share of the field's lineups, % to 0.1 (the build's nba.field_own, and the field file's)
   var fc = {}; F.field.forEach(function (L) { L.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
   return Object.keys(fc).reduce(function (o, id) { o[id] = Math.round(1000 * fc[id] / F.field.length) / 10; return o; }, {});
 }
@@ -4198,11 +4198,11 @@ function buildDoc() {
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
               autopilot: state.autopilot || null };
-  // NBA (2026-12-03): the field's size and the noise the bank was drawn at. The field's player shares (field_own, drawn
-  // on ETR's paid Own) left the build on 2026-12-10 (the hub, option 3: the build goes to the public sync repo); they are
-  // in the private field file (nbaFieldDoc's field_own), where the grader reads them (nba_dk_classic.py own)
+  // NBA (2026-12-03): the field's player shares (field_own) for the grader's field-vs-Own check (E), the field's size and
+  // the noise the bank was drawn at. field_own left the build on 2026-12-10 (option 3) and is back from 2026-12-11 (the
+  // owner's override: ETR-derived numbers may be public; NBA builds save like CBB's); the private field file keeps it too
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
-  if (NF && NF.field) doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise() };
+  if (NF && NF.field) doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise(), field_own: nbaFieldOwn(NF) };
   // NBA's ownership model (2026-12-10, record only): ETR's Own pushed through the P+D field, in place of CBB's VA note
   // (VAINFO's "no Gajewski file" means nothing in NBA). Settings and counts only; no per-player number (the build is public)
   if (!CBB_ONLY) {
@@ -4210,11 +4210,7 @@ function buildDoc() {
                       etr_at: ETR ? ETR.at : null, etr_players: ETR ? Object.keys(ETR.by || {}).length : 0, field: NF && NF.field ? "pd" : null,
                       pd: VA_PD_NBA, size: NBA_FIELD, noise: apNoise(),
                       marked_out: rows.filter(function (r) { return r.status === "Out" && r._status0 !== "Out"; }).length };
-    // the cut board's per-idea "own" is ETR's Own in NBA: kept on the page (CUT, the Ideas table) and out of the written
-    // build (copies; CUT itself untouched). CBB keeps it: there it is our ownership
-    var noOwn = function (b) { return b && b.rows ? Object.assign({}, b, { rows: b.rows.map(function (r) { var o = Object.assign({}, r); delete o.own; return o; }) }) : b; };
-    if (doc.idea_board) doc.idea_board = noOwn(doc.idea_board);
-    if (doc.cut_state && doc.cut_state.board) doc.cut_state = Object.assign({}, doc.cut_state, { board: noOwn(doc.cut_state.board) });
+    // the cut board's per-idea "own" (ETR's Own in NBA) stays in cut_state and idea_board as in CBB (from 2026-12-11)
   }     // the Bank autopilot's last run: sizes, picks proposed and final, per-step counts
   return doc;
 }
@@ -5820,14 +5816,13 @@ function swapPick(p) { return SWAP.use[p.entryId] === "alt" && p.alt ? p.alt : p
    drawn whole from projected ownership (swapOwn) at the contest's size (DKSwap.run's o.field: LS3's b5, +$31.24 / +$28.85
    a slate PROVEN against no swaps, b5 - b1 NOISE), cap 2, live points from the first tip on. The export is one file for
    every contest; the state moves to it on Uploaded ✓ (SWAP.pend until then), and a fresh entries file is diffed against
-   the state. CBB only: NBA keeps the standings path, its export moving the state at once. Advanced → Field: Contest
-   standings is the previous path (the live fallback). */
-function swapB5() { return CBB_ONLY && $("swapField").value !== "stand"; }
+   the state. Advanced → Field: Contest standings is the previous path (the live fallback).
+   NBA (2026-12-11, batch 3.2): both fields as in CBB, Contest standings its default (Projected ownership the option), the
+   same Uploaded ✓ state, and no display haircut (SWAP_HC is CBB's measure; NBA's stated figures are the sim's as is). */
+function swapB5() { return $("swapField").value !== "stand"; }
 function swapFieldUi() {
-  if (!CBB_ONLY) {            // NBA: as before the build
-    $("swapField").value = "stand"; $("swapField").closest("label").hidden = true; $("swapRun").textContent = "Propose swaps";
-    $("swapNote").textContent = "Add each contest's standings and your entries file, then Propose swaps: the live score is taken when you press it.";
-  }
+  if (!CBB_ONLY) $("swapNote").textContent = swapB5() ? "Add your entries file in the morning, then press Late swap at each tip: the live score is taken when you press it." :
+    "Add each contest's standings and your entries file, then press Late swap: the live score is taken when you press it.";
   $("swapStandF").hidden = swapB5(); $("swapChalkF").hidden = swapB5();
 }
 function swapFirstNight() { var d = null; try { d = localStorage.getItem("dkcbb:swapUpDay"); } catch (e) {} return !d || !!(slate && d === slate.day); }
@@ -5931,7 +5926,7 @@ async function swapRun() {
       var ours5 = SWAP.ent.rows.filter(function (r) { return r.contestId === cid5; }), table5 = {};
       (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
       $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
-      var res5 = DKSwap.run({ by: by, own: own, ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table5, M: 6, random: rnd, maxSwaps: 2, chalk: 1, hc: SWAP_HC });
+      var res5 = DKSwap.run({ by: by, own: own, ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table5, M: 6, random: rnd, maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 });
       res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; out.push(p); });
       notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" +
         (res5.stats.unknownGames.length ? ", " + res5.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
@@ -6049,9 +6044,8 @@ function swapExport() {
   swapLog(edits); syncBuild();          // a late swap exported: the auto-save (2026-12-02)
   // what's entered now (once uploaded): the next run, the swap pack and the Live page start from the swapped lineups
   var pe = DKSwap.parseEntries(x.csv);
-  if (pe && !pe.error && CBB_ONLY) { SWAP.pend = { ent: pe, text: x.csv }; renderSwapUp(); }      // the state moves on Uploaded ✓
-  else if (pe && !pe.error) { SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = pe; SWAP.entText = x.csv; swapSave(); swapMine(); renderSwapList(); }
-  return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries" + (CBB_ONLY ? ", then tap Uploaded \u2713." : ".");
+  if (pe && !pe.error) { SWAP.pend = { ent: pe, text: x.csv }; renderSwapUp(); }      // the state moves on Uploaded ✓ (NBA too from 2026-12-11)
+  return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries, then tap Uploaded \u2713.";
 }
 /* Your lineups as entered (2026-11-23, the owner: the Live page showed the build's exposure after late swaps): the entries
    file's lineups (swapped ones once exported), for the Live page (dkcbb-mylu:<group>, player ids only, no entry IDs). */
@@ -6075,7 +6069,7 @@ function swapLog(edits) {
   if (CBB_ONLY && SWAP_HC) entry.hc = SWAP_HC;      // the stated figures were the display haircut's (2026-12-04)
   // the small group's late swap, measured (the owner via the hub, 2026-12-07; logging only): the field the swaps were drawn
   // against (own: projected ownership; stand: standings) and the contests whose real lineups (standings) were loaded
-  if (CBB_ONLY) { entry.field = swapB5() ? "own" : "stand"; entry.stand = SWAP.stand.map(function (f) { return swapCid(f.name); }).filter(Boolean); }
+  entry.field = swapB5() ? "own" : "stand"; entry.stand = SWAP.stand.map(function (f) { return swapCid(f.name); }).filter(Boolean);     // NBA too from 2026-12-11
   log.push(entry);
   try { localStorage.setItem(key, JSON.stringify(log)); } catch (e) {}
   syncLog(entry);
@@ -6602,6 +6596,10 @@ $("swapEnt").addEventListener("change", function (e) { swapFiles(e.target).then(
   SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; if (SWAP.ent) SWAP.pend = null; swapSave(); swapMine(); renderSwapUp();
   $("swapStatus").textContent = !p ? "" : p.error ? p.error : p.rows.length + " entries read (kept in this browser for this slate)." + diff; renderSwapList(); }); });
 $("swapSort").addEventListener("change", function () { if (SWAP.res) renderSwap(); });
+if (!CBB_ONLY) {               // NBA (2026-12-11): Contest standings is the default; Projected ownership the option
+  $("swapField").value = "stand"; $("swapField").querySelector('option[value="stand"]').textContent = "Contest standings (NBA default)";
+  $("swapField").querySelector('option[value="own"]').textContent = "Projected ownership (no standings)";
+}
 $("swapField").addEventListener("change", function () { swapFieldUi(); renderSwapList(); }); swapFieldUi();
 /* The swap pack (2026-11-23, the owner: late swap from a phone after the computer's done): the standings and entries
    file loaded here in one file to open on the phone; nothing leaves the device but the file you send yourself. */

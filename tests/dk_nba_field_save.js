@@ -3,9 +3,10 @@
 // number invented here), the GitHub API mocked (no network). Checks: own_model before and after ETR's file (settings and
 // counts only, no per-player number); with no token the field isn't sent anywhere; with tokens, a build write sends the
 // field to the private repo at data/dk/nba/field/<day>_<group>.json (ETR's Own as applied, pool, the P+D field per type,
-// settings, field_own), never to the sync repo; the NBA build doc carries no field_own and no board "own" (the hub's option
-// 3, 2026-12-10) while the page keeps them; the same field isn't sent twice; the picks' inputs untouched by the save; and
-// in CBB mode the build doc is unchanged (board own kept: our ownership there).
+// settings, field_own), never to the sync repo; the NBA build doc carries field_own and the board's "own" as CBB's does
+// (2026-12-11, the owner: NBA builds save like CBB; the hub's option 3 of 2026-12-10, which took them out, undone); the same
+// field isn't sent twice; the picks' inputs untouched by the save; and in CBB mode the build doc is unchanged (board own
+// kept: our ownership there).
 //   node tests/dk_nba_field_save.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
@@ -94,18 +95,19 @@ const blob = t => { const b = Buffer.from(t, "utf8"); return crypto.createHash("
 
   const pickAfter = await pg.evaluate(() => JSON.stringify([BANK.lineups.map(L => L.ids), PF, CUT]));
   check("the bank, portfolios and cut unchanged by the save", pickAfter === pickBefore);
-  // option 3 (2026-12-10): an NBA build written to the sync repo carries no field_own and no board "own"; the page keeps both
+  // 2026-12-11 (option 3 undone): an NBA build written to the sync repo carries field_own and the board's "own", as CBB's
   const strip = await pg.evaluate(async () => {
     CUT = { keep: [0], rounds: [], settings: {}, board: { rows: [{ idea: "a", kept: 1, roi: 0.5, own: 140.2, cores: 1 }], values: [0.3] } };
     var d = buildDoc(), raw = JSON.stringify(d);
     return { nba: d.nba, ib: d.idea_board.rows[0], cs: d.cut_state.board.rows[0], keep: d.cut_state.keep, vals: d.cut_state.board.values,
-             cutOwn: CUT.board.rows[0].own, fieldOwn: /field_own/.test(raw), ownKey: /"own":/.test(raw) };
+             cutOwn: CUT.board.rows[0].own, same: d.cut_state === CUT && d.idea_board === CUT.board, fo: nbaFieldOwn(fieldOf()) };
   });
-  check("NBA build doc: the nba block without field_own (size, noise, ETR time kept)", !!strip.nba && !("field_own" in strip.nba) && strip.nba.field_n === 200 && !!strip.nba.etr_at && !strip.fieldOwn, JSON.stringify(strip.nba));
-  check("NBA build doc: no board own in cut_state.board.rows or idea_board.rows, the rest of the row and board kept",
-        !("own" in strip.ib) && !("own" in strip.cs) && strip.cs.roi === 0.5 && strip.cs.cores === 1 && strip.keep[0] === 0 && strip.vals[0] === 0.3 && !strip.ownKey, JSON.stringify(strip));
+  check("NBA build doc: the nba block with field_own (each player's share of the field, as the private file's), size, noise, ETR time",
+        !!strip.nba && JSON.stringify(strip.nba.field_own) === JSON.stringify(strip.fo) && Object.keys(strip.nba.field_own).length > 0 && strip.nba.field_n === 200 && !!strip.nba.etr_at, JSON.stringify(strip.nba).slice(0, 300));
+  check("NBA build doc: the board's own in cut_state.board.rows and idea_board.rows (the CUT objects themselves, as CBB's)",
+        strip.ib.own === 140.2 && strip.cs.own === 140.2 && strip.same && strip.cs.roi === 0.5 && strip.keep[0] === 0 && strip.vals[0] === 0.3, JSON.stringify(strip));
   check("the page keeps the board's own in memory (the Ideas table)", strip.cutOwn === 140.2);
-  check("the private field file carries field_own (the shares the build no longer has)", F.field_own && Object.keys(F.field_own).length > 0 &&
+  check("the private field file carries field_own too", F.field_own && Object.keys(F.field_own).length > 0 &&
         Math.abs(Object.values(F.field_own).reduce((a, b) => a + b, 0) - 800) < 5, JSON.stringify(F.field_own).slice(0, 200));
 
   // the same field again: not sent again

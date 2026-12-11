@@ -93,7 +93,7 @@ const ENTRIES = [[/And-One/, 10], [/Fadeaway/, 3], [/High Five/, 1], [/Four Poin
   await ctx.close();
   if (!CHECK) return process.stdout.write(text);
   const want = fs.existsSync(EXPECTED) ? fs.readFileSync(EXPECTED, "utf8") : null, same = want === text;
-  console.log((same ? "PASS" : "FAIL") + " NBA guard byte-identical to tests/nba_guard_expected.json (" + text.length + " bytes" + (same ? ")" : ", expected " + (want ? want.length : "none") + ")"));
+  console.log((same ? "PASS" : "FAIL") + " NBA guard byte-identical to tests/" + path.basename(EXPECTED) + " (" + text.length + " bytes" + (same ? ")" : ", expected " + (want ? want.length : "none") + ")"));
   console.log((errors.length ? "FAIL" : "PASS") + " no page errors" + (errors.length ? ": " + JSON.stringify(errors) : ""));
   process.exit(same && !errors.length ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });
