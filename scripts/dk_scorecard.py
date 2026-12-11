@@ -1540,6 +1540,137 @@ def flag_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=N
     return out + [""]
 
 
+# Projection-order fill reopen counter (2026-12-11, the hub; the fill of 8c7e8be, versions.csv fill-2026-12-10-proj-order):
+# from the 12-10 slate the mains (every main-class contest outside the small group: And-One, Quarter Jukebox, Dime Time, the
+# High Five; dk_contest_type) and the Pull Up Jumper fill best first by projection order; PREVIOUS = sim value order, re-run
+# nightly as fill_shadow_valorder. Counted separately per group, on nights whose build has pick.fillRank "proj" and a
+# valorder shadow: entered (the build's portfolio, as fill_shadow_eval) against valorder on mean finish pct (rank - 1) /
+# (n - 1), rank = 1 + entries scoring more, lineup-weighted over the group's contests, lower is better; won $ (DraftKings'
+# tie split) and top-10% count beside it. Reopen: projection order below the shadow on 5+ of its first 8 nights reverts
+# that group to Sim value (previous). Hand copies (contests_supplement.json hand_copy) are out. Grading only.
+FILLRANK_FROM, FILLRANK_WINDOW, FILLRANK_REOPEN = "2026-12-10", 8, 5
+FILLRANK_ARMS = ("entered", "valorder", "page_fill")
+
+
+def fillrank_group(name, entries, date):
+    import dk_contest_type as CT
+    if re.search(r"pull up jumper", name or "", re.I):
+        return "puj"
+    return "mains" if CT.contest_type(name, int(float(entries or 0)), date=date) == "main" else None
+
+
+def fillrank_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
+    """Per graded contest and arm from FILLRANK_FROM: {date, draft_group, contest_id, contest, entries, fill_rank, who,
+    lineups, finish_sum, dollars, top10}; who = entered / valorder / page_fill (the PUJ's entered less its hand slots,
+    pick.puj_src tags). RED lines for a projection-order build with graded standings and no valorder shadow."""
+    out, red = [], []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("day") or "") < FILLRANK_FROM:
+            continue
+        key, rank = "%s_%s" % (b.get("day"), b.get("draft_group")), (b.get("pick") or {}).get("fillRank")
+        pf = b.get("portfolios") or {}
+        graded = [c for c, v in pf.items() if v and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        sf = os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")
+        try:
+            sd = json.load(open(sf)) if os.path.exists(sf) else {}
+        except (OSError, ValueError):
+            sd = {}
+        vo = (sd.get("ids") or {}).get("fill_shadow_valorder")
+        if rank == "proj" and graded and not vo:
+            red.append("- **RED** sim value shadow (fill_shadow_valorder) missing for %s (standings in for %d contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
+        rec = E.read(os.path.join(E.DK, key + ".csv")) if os.path.exists(os.path.join(E.DK, key + ".csv")) else []
+        if not vo or not rec:
+            continue
+        for cid, meta in sorted((sd.get("contests") or {}).items()):
+            sp = os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % cid)
+            if not os.path.exists(sp):
+                continue
+            entries, players = E.standings(sp)
+            if not entries:
+                continue
+            pts, field = E.night_points(rec, players), sorted((e["points"] for e in entries), reverse=True)
+            n, pay = len(field), E.pay_table(meta.get("payouts"))
+            hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
+            mine = [i for i in (pf.get(cid) or []) if i not in hand]
+            arms = {"entered": [b["pool"][i] for i in mine], "valorder": vo.get(cid) or []}
+            tags = (((b.get("pick") or {}).get("puj_src") or {}).get(cid) or {}).get("tags") or []
+            if tags and len(tags) == len(pf.get(cid) or []):
+                tag = dict(zip(pf[cid], tags))
+                arms["page_fill"] = [b["pool"][i] for i in mine if tag.get(i) != "hand"]
+            for who, Ls in arms.items():
+                if not Ls:
+                    continue
+                sc = [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
+                ps = [E.placed(s, field) for s in sc]
+                out.append({"date": b["day"], "draft_group": str(b.get("draft_group")), "contest_id": cid, "contest": meta.get("name"),
+                            "entries": n, "fill_rank": rank, "who": who, "lineups": len(Ls),
+                            "finish_sum": sum((p - 1) / max(1, n - 1) for p in ps),
+                            "dollars": sum(E.split_prize(s, field, pay) for s in sc),
+                            "top10": sum(1 for p in ps if p <= math.ceil(0.1 * n))})
+    return out, red
+
+
+def fillrank_nights(rows, hand_ids=None):
+    """{group: [(night, {arm: {lineups, finish, dollars, top10}})]} over projection-order nights, hand copies out, a contest
+    counted when it has both entered and valorder."""
+    hand = E.hand_copy_ids() if hand_ids is None else hand_ids
+    by = defaultdict(lambda: defaultdict(dict))
+    for r in rows:
+        if r.get("fill_rank") != "proj" or str(r["contest_id"]) in hand:
+            continue
+        g = fillrank_group(r.get("contest"), r.get("entries"), r["date"])
+        if g:
+            by[(g, "%s_%s" % (r["date"], r["draft_group"]))][str(r["contest_id"])][r["who"]] = r
+    out = defaultdict(list)
+    for (g, k), cs in sorted(by.items()):
+        full = [c for c in cs.values() if "entered" in c and "valorder" in c]
+        if not full:
+            continue
+        agg_ = {}
+        for a in FILLRANK_ARMS:
+            rs = [c[a] for c in full if a in c]
+            if not rs:
+                continue
+            ln = sum(int(r["lineups"]) for r in rs)
+            agg_[a] = {"lineups": ln, "finish": sum(float(r["finish_sum"]) for r in rs) / ln,
+                       "dollars": sum(float(r["dollars"]) for r in rs), "top10": sum(int(r["top10"]) for r in rs)}
+        out[g].append((k, agg_))
+    return out
+
+
+def fillrank_lines(rows=None, red=None, hand_ids=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    if rows is None:
+        rows, red = fillrank_rows(builds_dir, shadow_dir, standings_dir)
+    nights = fillrank_nights(rows, hand_ids)
+    out = ["## Projection-order fill vs sim value order: reopen counter (from %s; the owner via the hub, 8c7e8be)" % FILLRANK_FROM, "",
+           "The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group out) and the Pull Up Jumper fill best first by "
+           "projection order; PREVIOUS = sim value order, re-run nightly as fill_shadow_valorder. Counted separately per group, on nights "
+           "whose build has pick.fillRank proj: mean finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split); "
+           "top-10%% finishes. The two arms can hold different lineup counts (a shadow fills under its own caps), so read the counts. "
+           "Below = projection order's mean finish pct worse than the shadow's. Reopen at %d+ below in the first %d nights: that group "
+           "goes back to Sim value (previous). Hand copies out." % (FILLRANK_REOPEN, FILLRANK_WINDOW), ""]
+    out += red or []
+    cell = lambda a: "%d lineups, finish %.4f, $%.2f, top-10%% %d" % (a["lineups"], a["finish"], a["dollars"], a["top10"])
+    for g, label in (("mains", "MAINS"), ("puj", "PUJ")):
+        ns = nights.get(g, [])
+        win = ns[:FILLRANK_WINDOW]
+        below = sum(1 for _, a in win if a["entered"]["finish"] > a["valorder"]["finish"])
+        out.append("- %s: night %d of %d, below on finish %d%s" % (label, len(win), FILLRANK_WINDOW, below,
+                                                                  " (%d later night%s outside the window)" % (len(ns) - len(win), "" if len(ns) - len(win) == 1 else "s") if len(ns) > len(win) else ""))
+        if below >= FILLRANK_REOPEN:
+            out.append("- **RED** REOPEN: revert %s to Sim value (previous) (below on finish on %d of the first %d nights)" % (label, below, FILLRANK_WINDOW))
+        for k, a in ns:
+            e, v = a["entered"], a["valorder"]
+            out.append("  - %s: entered %s; valorder %s; %s" % (k, cell(e), cell(v), "BELOW" if e["finish"] > v["finish"] else "above" if e["finish"] < v["finish"] else "level"))
+            if g == "puj" and "page_fill" in a and a["page_fill"]["lineups"] != e["lineups"]:
+                out.append("    - page fill only (hand slots out): %s" % cell(a["page_fill"]))
+    return out + [""]
+
+
 # Tier A per night (2026-12-07, display only): each saved build's tier A from its idea board (lineups within the sim's own noise
 # of the best, and from how many ideas)
 def tier_a_lines(builds_dir=None, last=10):

@@ -282,6 +282,17 @@ The Pull Up Jumper and the small group (on its own draw) fill best first by thei
 - Small group (read at its 30-contest review): 11 contests graded, finish pct shadow − live +0.168, dollars live − shadow +102.60
 
 
+## Projection-order fill vs sim value order: reopen counter (from 2026-12-10; the owner via the hub, 8c7e8be)
+
+The mains (And-One, Quarter Jukebox, Dime Time, the High Five; the small group out) and the Pull Up Jumper fill best first by projection order; PREVIOUS = sim value order, re-run nightly as fill_shadow_valorder. Counted separately per group, on nights whose build has pick.fillRank proj: mean finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split); top-10% finishes. The two arms can hold different lineup counts (a shadow fills under its own caps), so read the counts. Below = projection order's mean finish pct worse than the shadow's. Reopen at 5+ below in the first 8 nights: that group goes back to Sim value (previous). Hand copies out.
+
+- MAINS: night 1 of 8, below on finish 1
+  - 2026-12-10_157975: entered 75 lineups, finish 0.3878, $33.15, top-10% 14; valorder 63 lineups, finish 0.3175, $32.30, top-10% 19; BELOW
+- PUJ: night 1 of 8, below on finish 1
+  - 2026-12-10_157975: entered 9 lineups, finish 0.4319, $225.00, top-10% 3; valorder 7 lineups, finish 0.3259, $85.00, top-10% 2; BELOW
+    - page fill only (hand slots out): 7 lineups, finish 0.5497, $55.00, top-10% 1
+
+
 ## And-One lineups in the Pull Up Jumper / Full Court Press (2026-12-09, Jon's override; shadow, read at the flagship review)
 
 Each graded night: the night's whole And-One portfolio, each lineup scored alone into the real standings with the contest's own payout table (finish pct: 0 first, 1 last; dollars and fees as if entered), beside our real entries and, from 12-09, our entries split by source (And-One draw / flagship or small-group pick).

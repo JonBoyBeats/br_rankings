@@ -459,5 +459,50 @@ check("t3_defn: the saved field's puj base wins (stack / shown new, field old), 
       E.t3_defn({"puj": {"base": "stack"}}, "2026-12-01") == "new" and E.t3_defn({"puj": {"base": "shown"}}, "2026-12-01") == "new"
       and E.t3_defn({"puj": {"base": "field"}}, "2026-12-12") == "old" and E.t3_defn({}, "2026-12-10") == "new" and E.t3_defn({"puj": None}, "2026-12-09") == "old"
       and "defn" in E.T3_SHADOW_COLS)
+
+# Projection-order fill reopen counter (2026-12-11): made-up per-contest rows (fillrank_rows' shape)
+def _fr(date, cid, name, size, who, ln, fin, won=0.0, t10=0, rank="proj"):
+    return {"date": date, "draft_group": "9200", "contest_id": cid, "contest": name, "entries": size, "fill_rank": rank, "who": who,
+            "lineups": ln, "finish_sum": fin * ln, "dollars": won, "top10": t10}
+
+
+def _frn(date, e_fin, v_fin, rank="proj"):
+    return [_fr(date, "910001", "CBB $1K And-One", 1200, "entered", 20, e_fin, 10, 2, rank), _fr(date, "910001", "CBB $1K And-One", 1200, "valorder", 20, v_fin, 12, 3, rank),
+            _fr(date, "910002", "CBB $500 High Five [Single Entry]", 118, "entered", 1, 0.1, 15, 1, rank), _fr(date, "910002", "CBB $500 High Five [Single Entry]", 118, "valorder", 1, 0.5, 0, 0, rank),
+            _fr(date, "910003", "CBB $200 Big Five", 47, "entered", 3, 0.9, 0, 0, rank), _fr(date, "910003", "CBB $200 Big Five", 47, "valorder", 2, 0.1, 30, 1, rank),
+            _fr(date, "910004", "CBB $4K Pull Up Jumper [$1K to 1st]", 303, "entered", 9, v_fin, 50, 1, rank), _fr(date, "910004", "CBB $4K Pull Up Jumper [$1K to 1st]", 303, "valorder", 7, e_fin, 20, 1, rank),
+            _fr(date, "910004", "CBB $4K Pull Up Jumper [$1K to 1st]", 303, "page_fill", 7, 0.6, 5, 0, rank)]
+
+
+_frl = SC.fillrank_lines(_frn("2026-12-10", 0.5, 0.3) + _frn("2026-12-11", 0.2, 0.4), red=[], hand_ids=set())
+check("fillrank: mains counted on And-One + High Five (Big Five, small, out), lineup-weighted; PUJ apart",
+      "- MAINS: night 2 of 8, below on finish 1" in _frl and "- PUJ: night 2 of 8, below on finish 1" in _frl
+      and "  - 2026-12-10_9200: entered 21 lineups, finish 0.4810, $25.00, top-10% 3; valorder 21 lineups, finish 0.3095, $12.00, top-10% 3; BELOW" in _frl
+      and "    - page fill only (hand slots out): 7 lineups, finish 0.6000, $5.00, top-10% 0" in _frl, _frl)
+_fr4 = SC.fillrank_lines(sum([_frn("2026-12-%02d" % (10 + i), 0.5, 0.3) for i in range(4)] + [_frn("2026-12-%02d" % (14 + i), 0.2, 0.3) for i in range(4)], []), red=[], hand_ids=set())
+_fr5 = SC.fillrank_lines(sum([_frn("2026-12-%02d" % (10 + i), 0.5, 0.3) for i in range(5)] + [_frn("2026-12-%02d" % (15 + i), 0.2, 0.3) for i in range(4)], []), red=[], hand_ids=set())
+check("fillrank: 4 below of 8, no REOPEN line",
+      "- MAINS: night 8 of 8, below on finish 4" in _fr4 and not any("REOPEN" in l for l in _fr4), _fr4)
+check("fillrank: 5 below in the first 8, RED REOPEN for each group; a 9th night outside the window",
+      "- **RED** REOPEN: revert MAINS to Sim value (previous) (below on finish on 5 of the first 8 nights)" in _fr5
+      and "- MAINS: night 8 of 8, below on finish 5 (1 later night outside the window)" in _fr5
+      and not any("revert PUJ" in l for l in _fr5), _fr5)
+_frv = SC.fillrank_lines(_frn("2026-12-10", 0.5, 0.3, rank="value") + _frn("2026-12-11", 0.5, 0.3) + [dict(r, fill_rank=None) for r in _frn("2026-12-12", 0.5, 0.3)], red=[], hand_ids=set())
+check("fillrank: only fillRank proj nights counted",
+      "- MAINS: night 1 of 8, below on finish 1" in _frv and not any("2026-12-10_9200" in l or "2026-12-12_9200" in l for l in _frv), _frv)
+_frh = SC.fillrank_lines(_frn("2026-12-10", 0.5, 0.3), red=[], hand_ids={"910001", "910004"})
+check("fillrank: hand copies out (And-One and PUJ marked hand_copy: mains on the High Five alone, no PUJ night)",
+      "- PUJ: night 0 of 8, below on finish 0" in _frh
+      and "  - 2026-12-10_9200: entered 1 lineups, finish 0.1000, $15.00, top-10% 1; valorder 1 lineups, finish 0.5000, $0.00, top-10% 0; above" in _frh, _frh)
+check("fillrank: a contest without its valorder arm is not counted",
+      "- MAINS: night 0 of 8, below on finish 0" in SC.fillrank_lines([r for r in _frn("2026-12-10", 0.5, 0.3) if r["who"] != "valorder"], red=[], hand_ids=set()))
+_fre = tempfile.mkdtemp()
+json_ = __import__("json")
+json_.dump({"day": "2026-12-10", "draft_group": 9201, "pick": {"fillRank": "proj"}, "portfolios": {"910001": [0]}, "pool": [[1]]},
+           open(os.path.join(_fre, "dk_bank_2026-12-10_9201.json"), "w"))
+open(os.path.join(_fre, "contest-standings-910001.csv"), "w").write("")
+_fr_rows, _fr_red = SC.fillrank_rows(builds_dir=_fre, shadow_dir=_fre, standings_dir=_fre)
+check("fillrank: a proj build with graded standings and no valorder shadow is RED",
+      _fr_red == ["- **RED** sim value shadow (fill_shadow_valorder) missing for 2026-12-10_9201 (standings in for 1 contest)"] and not _fr_rows, _fr_red)
 print("\n%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
