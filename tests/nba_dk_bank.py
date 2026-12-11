@@ -5,8 +5,9 @@ Made-up files in a temp dir (no real build, no network): a sync clone with NBA, 
 and CBB groups. Checks: only NBA draft groups are picked (an NBA lobby and no CBB lobby of the same group); a clean
 NBA build is copied unchanged only with --write; the nba block and the board rows' own are stripped on copy (a
 "stripped" marker, every other byte the same, numbers keeping their text); a build with an entry ID, an e-mail or the
-account name is still held after stripping, and one whose text can't be kept byte for byte is held; nba_dk_classic reads the NBA and CBB standings folders, an NBA
-contest in both once (NBA's), and a CBB contest never; the field's shares come from the private field file."""
+account name is still held after stripping, and one whose text can't be kept byte for byte is held; nba_dk_classic reads NBA's one
+standings folder by default (a list of folders: an NBA contest in two once, the first's; a CBB contest never); the field's
+shares come from the private field file; the 16 moved NBA standings are in NBA's folder and not CBB's."""
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -86,7 +87,11 @@ check("the clean build is copied unchanged", open(os.path.join(out, "dk_bank_202
 done, _ = B.run(sync, brr, write=True, out=out)
 check("a second run copies nothing (already there, unchanged)", done == [], done)
 
-# nba_dk_classic: both standings folders
+# nba_dk_classic: one standings folder by default (2026-12-11: the NBA files left CBB's folder); the reader still takes a
+# list, an NBA contest in two folders read once, from the first
+R0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+check("STANDINGS_DIRS is NBA's one folder (analysis/nba/dk/standings), not CBB's",
+      [os.path.relpath(d, R0) for d in C.STANDINGS_DIRS] == [os.path.join("analysis", "nba", "dk", "standings")], C.STANDINGS_DIRS)
 nba_s, cbb_s = os.path.join(T, "nba_st"), os.path.join(T, "cbb_st")
 put(os.path.join(nba_s, "contest-standings-9000010.csv"), "x\n")       # NBA, new folder
 put(os.path.join(cbb_s, "contest-standings-9000020.csv"), "x\n")       # NBA, old folder
@@ -112,6 +117,15 @@ put(os.path.join(fd, "2026-12-10_900001_2.json"), json.dumps({"field_own": {"1":
 put(os.path.join(fd, "2026-12-10_9000012.json"), json.dumps({"field_own": {"1": 99.0}}))     # another group's prefix: not read
 check("field_own: from the private field file, the latest numbered one", C.field_own(brr, "2026-12-10", "900001") == {"1": 20.0})
 check("field_own: no field file gives None (the grader then reads the older build's nba.field_own)", C.field_own(brr, "2026-12-10", "900002") is None)
+
+# the moved standings (2026-12-11): the 16 NBA Classic files are in NBA's folder and none is left in CBB's
+MOVED = ("198491487 198492311 198492312 198492313 198500874 198574756 198574757 198597754 198600529 198617753 198618974 "
+         "198618975 198618976 198618977 198618978 198626388").split()
+nst, cst = os.path.join(R0, "analysis", "nba", "dk", "standings"), os.path.join(R0, "analysis", "cbb", "dk", "standings")
+check("the 16 NBA Classic standings are in analysis/nba/dk/standings", all(os.path.exists(os.path.join(nst, "contest-standings-%s.csv" % c)) for c in MOVED))
+check("none of them is left in analysis/cbb/dk/standings (the college nightly no longer scans them)",
+      not any(os.path.exists(os.path.join(cst, "contest-standings-%s.csv" % c)) for c in MOVED))
+check("the NBA folder's reader lists all 16", set(MOVED) <= {os.path.basename(f)[18:-4] for f in C.standings_files(nst)})
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

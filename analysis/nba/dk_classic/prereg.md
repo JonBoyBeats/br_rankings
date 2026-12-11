@@ -72,7 +72,8 @@ Inputs per night: ETR's file (battle-royale-research `data/dk/nba/sources/etr/<d
 page, the last version; or `nba/inputs/dk_classic/etr/`), DraftKings' standings (br_rankings
 `analysis/cbb/dk/standings/contest-standings-<contest id>.csv`, as CBB's), the salary file (battle-royale-research
 `data/dk/nba/<date>_<group>.csv`) and the page's build (dk-sync `builds/dk_bank_<date>_<group>.json`, field shares).
-(Paths amended the same day, before any night was graded: no rule changed.)
+(Paths amended the same day, before any night was graded: no rule changed. Paths amended 2026-12-11, no rule changed:
+the standings are in `analysis/nba/dk/standings/`, NBA's one folder.)
 The night's contest is its largest with standings.
 
 **1. ETR's Own against %Drafted** (`own`; `analysis/nba/dk_classic/own_grade.csv` and `own_grade.md`).
@@ -98,8 +99,9 @@ The night's contest is its largest with standings.
   again. Nothing in this section changes after the first night is graded.
 - **How they run (2026-12-03, the coordinator: nothing extra from the operator beyond CBB's routine):** ETR's file is
   banked to battle-royale-research by the page when he loads it (`data/dk/nba/sources/etr/<date>_<group>[_k].csv`, the
-  Gajewski / RotoWire path); NBA standings are saved as CBB's are (`analysis/cbb/dk/standings/contest-standings-<contest
-  id>.csv`; a contest is NBA by the saved NBA lobbies). The CBB morning report runs `own` and `fit` and commits
+  Gajewski / RotoWire path); NBA standings are saved in their own folder (`analysis/nba/dk/standings/contest-standings-<contest
+  id>.csv`; a contest is NBA by the saved NBA lobbies. 2026-12-11, a path fix: they were saved in CBB's
+  `analysis/cbb/dk/standings` until 2026-12-10; those 16 moved to the NBA folder). The CBB morning report runs `own` and `fit` and commits
   `analysis/nba/dk_classic/` (the public 2:17am job can't read the private repo). A night's fit scores are kept while
   the tiers are unchanged (about 6 minutes a new night); the tiers change only at the first fit and the refit, when
   every night is rescored.

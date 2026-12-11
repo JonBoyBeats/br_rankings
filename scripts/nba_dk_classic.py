@@ -4,8 +4,8 @@
   python3 scripts/nba_dk_classic.py fit [--brr DIR] [--n N]  the NBA bank-noise fit (bake-off method; 24 arms)
 
 Inputs: ETR's DK file (battle-royale-research data/dk/nba/sources/etr/, banked by the page; or nba/inputs/dk_classic/etr/),
-DraftKings standings (analysis/nba/dk/standings/contest-standings-<id>.csv from 2026-12-10; the earlier ones stay in
-analysis/cbb/dk/standings and both are read), BRR data/dk/nba/<date>_<group>.csv and
+DraftKings standings (analysis/nba/dk/standings/contest-standings-<id>.csv: NBA's one standings folder; the 16 saved in
+CBB's analysis/cbb/dk/standings before 2026-12-10 moved here on 2026-12-11), BRR data/dk/nba/<date>_<group>.csv and
 _lobby.json (salaries, contests). The field's shares from the page's private field file (BRR data/dk/nba/field/, from
 2026-12-10), else the page's build in the dk-sync repo (nba.field_own, builds before 2026-12-10). A night is graded once its
 ETR file and standings are both banked; its contest is the largest with standings.
@@ -26,8 +26,9 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "analysis", "nba", "dk_classic")
-# NBA standings: their own folder from 2026-12-10; those saved before stay in CBB's (both are read)
-STANDINGS_DIRS = [os.path.join(ROOT, "analysis", "nba", "dk", "standings"), os.path.join(ROOT, "analysis", "cbb", "dk", "standings")]
+# NBA standings: one folder (2026-12-11: the 16 NBA Classic files saved in CBB's analysis/cbb/dk/standings before 2026-12-10
+# moved here, so the college nightly no longer re-scans them)
+STANDINGS_DIRS = [os.path.join(ROOT, "analysis", "nba", "dk", "standings")]
 SYNC = "https://raw.githubusercontent.com/JonBoyBeats/dk-sync/main/builds/dk_bank_%s_%s.json"
 SLOT_RE = re.compile(r"(?:^|\s)(PG|SG|SF|PF|C|G|F|UTIL)\s")
 BANDS = [(0, 5), (5, 10), (10, 20), (20, 30), (30, 101)]
@@ -104,16 +105,16 @@ def etr_files(brr, date, g):
 
 
 def standings_files(sdir=None):
-    """The standings files to read: the given folder alone (tests), else NBA's own folder (analysis/nba/dk/standings,
-    from 2026-12-10) first, then CBB's (analysis/cbb/dk/standings, where NBA standings were saved before; they stay)."""
+    """The standings files to read: the given folder alone (tests), else STANDINGS_DIRS in order (NBA's one folder,
+    analysis/nba/dk/standings, from 2026-12-11)."""
     dirs = [sdir] if sdir else STANDINGS_DIRS
     return [f for d in dirs for f in sorted(glob.glob(os.path.join(d, "contest-standings-*.csv")))]
 
 
 def nights(brr, sdir=None):
     """Every night with ETR's file and standings banked: [{date, group, cid, etr, standings, salaries}]. Standings
-    are read from both folders (standings_files: analysis/nba/dk/standings, then analysis/cbb/dk/standings; a contest in
-    both is read once, from NBA's); a contest is NBA when it is in a saved NBA lobby."""
+    are read from standings_files (a contest in two folders is read once, from the first); a contest is NBA when it is in
+    a saved NBA lobby."""
     lobby = {}
     for f in glob.glob(os.path.join(brr, "data", "dk", "nba", "*_lobby.json")):
         d = json.load(open(f))
@@ -123,7 +124,7 @@ def nights(brr, sdir=None):
     for f in standings_files(sdir):
         cid = re.sub(r"\D", "", os.path.basename(f))
         if cid not in lobby or cid in seen:
-            continue                     # a CBB contest, or one already read from the NBA folder
+            continue                     # a CBB contest, or one already read from an earlier folder
         seen.add(cid)
         date, g, c = lobby[cid]
         ef = etr_files(brr, date, g)
@@ -347,7 +348,7 @@ def main(argv=None):
     p.add_argument("cmd", choices=["own", "fit"])
     p.add_argument("--brr", default=os.path.join(os.path.dirname(ROOT), "battle-royale-research"))
     p.add_argument("--n", type=int, default=1000)
-    p.add_argument("--standings", help="one standings folder only (default: analysis/nba/dk/standings and analysis/cbb/dk/standings; tests)")
+    p.add_argument("--standings", help="one standings folder only (default: analysis/nba/dk/standings; tests)")
     p.add_argument("--out", help="write here instead of analysis/nba/dk_classic (tests)")
     a = p.parse_args(argv)
     global OUT
