@@ -18,6 +18,24 @@ Unlike the NBA report there's no ETR and no board locks or tier rules on the CBB
 questions are whether our projection is accurate, where it misses (minutes or rate), whether
 EvanMiya is earning its place, and what the field did.
 
+## 0. File last night's DraftKings standings (first, 2026-12-11)
+
+```
+git pull origin main
+git -C ../battle-royale-research pull -q          # the private research repo, beside this one
+python3 scripts/dk_standings_intake.py --brr ../battle-royale-research
+```
+
+The DK puller's Morning commits last night's final standings to battle-royale-research (private)
+`data/dk_contests/<sport>/<date>/`. The intake files each one, byte for byte, as
+`contest-standings-<id>.csv` where the graders read it: CBB in `analysis/cbb/dk/standings/`, NBA
+Classic in `analysis/nba/dk/standings/` (newest 3 dates; `--date YYYY-MM-DD` for another). A file
+already there is skipped; one that differs is printed row by row and kept (exit 1): say it in the
+report and leave both. A Battle Royale contest is only listed, with its `scripts/dkbr_intake.py`
+command. Commit the new standings files (`git add analysis/cbb/dk/standings analysis/nba/dk/standings`).
+**Fallback:** when the puller's files for last night aren't there, the owner uploads the standings by
+hand (6b).
+
 ## 1. Get the newest record
 
 ```
@@ -185,7 +203,7 @@ features in the report; point to that file.
 
 ## 6b. DraftKings standings, the shadow test, and the monthly readout
 
-**When the owner sends a DraftKings standings CSV**: save it unchanged as
+**When the owner sends a DraftKings standings CSV** (the fallback to step 0's intake): save it unchanged as
 `analysis/cbb/dk/standings/contest-standings-<contest id>.csv` (the name DraftKings gives it), commit and
 push; the 2:17am job grades it (`scripts/dk_eval.py nightly`), or run it now:
 `python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror`.
