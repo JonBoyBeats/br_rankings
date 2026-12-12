@@ -338,6 +338,7 @@ def lines(slates=None, arms=None, today=None):
     out += [""] + main_best_lines()
     out += [""] + cut_shadow_lines()
     out += [""] + keep_shadow_lines()
+    out += [""] + e2_shadow_lines()
     out += [""] + pd_field_lines()
     out += [""] + f6_shadow_lines()
     out += [""] + t3_shadow_lines()
@@ -931,6 +932,22 @@ def keep_shadow_lines(rows=None, missing=None):
             m, (" ± %.1f" % se) if se is not None else "", k, sum(1 for v in d if v > 0), sum(1 for v in d if v < 0), (C.cut_verdict(sl) or "not yet").upper()))
     return out
 
+
+
+def e2_shadow_lines(rows=None, missing=None):
+    """The e2 projection shadow (2026-12-12, Jon via the hub; battle-royale-research research/bank_cut_oracle/minutes_blend.py):
+    the bank re-cut on e2 vs the lock projection, coverage of the largest And-One's real top 10 / top 1%, the running
+    comparison (DIRECTIONAL until E2_REVIEW slates), and a RED line for each graded slate with no e2 row."""
+    rows = E.read(E.E2_SHADOW_EVAL) if rows is None else rows
+    missing = E.e2_shadow_missing() if missing is None else missing
+    out = ["## Projection e2 (blended minutes x median points per minute) vs live, the cut (shadow, from 2026-11-28; Jon, 2026-12-12)", "",
+           "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real "
+           "top-10 and top-1%% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): "
+           "scripts/dk_e2_shadow.py. Read at %d slates, counting only slates whose source tables were all committed before lock "
+           "(src_after_lock 0); a slate flagged 1 (a table committed after lock) or unknown is AMBER and not counted." % E.E2_REVIEW, ""]
+    out += ["- **RED** e2 shadow missing for %s (And-One %s graded): %s" % (k, c, w) for k, c, w in missing]
+    out += ["- " + ("**AMBER**" + x[5:] if x.startswith("AMBER") else x.strip()) for x in E.e2_summary_lines(rows)]
+    return out
 
 # The live P+D field against the real field (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):
 # per class and P+D night (12-03 on), sim minus real top-5 summed ownership, MAE on the real top-10 owned and share

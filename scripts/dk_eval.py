@@ -2194,6 +2194,158 @@ def cutshadow(a=None):
     sl = cut_shadow_slates(rows)
     print("  keep_shadow_eval.csv: %d contests, %d slates; live cut (keep 2,000) minus keep-1,000 shadow, top-100 within 2: %s" % (
         len(rows), len(sl), "%+.1f mean" % S.mean(x["d6"] for x in sl) if sl else "n/a"))
+    e2shadow()
+
+
+# The e2 projection shadow (2026-12-12, Jon via the hub; battle-royale-research research/bank_cut_oracle/minutes_blend.py):
+# per slate, the saved bank re-cut on the lock projection ("live") and on e2 (blended minutes x median points per minute,
+# scripts/dk_e2_shadow.py, by hand: the sources are private), graded as minutes_blend.py's oracle grades the cut
+# (grade_minutes.py): the night's largest And-One's real top-10 and top-1% lineups from its standings file, every entry
+# (the owner's too) whose 8 players the slate's record places (rank <= 10; rank <= max(1, round(1% of those lineups))),
+# within 1 (7 of 8 shared with a kept lineup) and within 2 (6 of 8), % of targets, each with its n. Aggregates only.
+E2_SHADOW = os.path.join(DK, "e2_shadow")
+E2_SHADOW_EVAL = os.path.join(DK, "e2_shadow_eval.csv")
+E2_SHADOW_COLS = ["date", "draft_group", "contest_id", "entries", "arm", "kept", "top10_n", "top10_w1", "top10_w2", "top1pct_n", "top1pct_w1", "top1pct_w2",
+                  "src_after_lock", "src_reason"]
+# src_after_lock (2026-12-12, the hub): 1 when a source table the run read was last committed after the slate's lock (a
+# later upload would flatter e2), 0 when all were before it, unknown when git can't tell; only 0 counts toward the read
+E2_REVIEW = 10            # read at 10 slates; DIRECTIONAL before
+E2_FROM = "2026-12-12"    # the shadow's first night: the slates counted toward the read (earlier ones: the read-only backfill)
+E2_METRICS = ("top10_w1", "top10_w2", "top1pct_w1", "top1pct_w2")
+
+
+E2_POS = re.compile(r"(?:^| )(F|G|UTIL) ")
+
+
+def e2_targets(cid, names, standings_dir=None):
+    """(lineups in the contest with all 8 players placed, top-10 lineups, top-1% lineups) from its standings file, every
+    entry the owner's included (minutes_blend.py's grading: coverage.py standings(), rank <= 10, rank <= max(1, round(1%
+    of n))); names: {player name: dk id} from the slate's record. (0, [], []) without the file."""
+    f = os.path.join(standings_dir or STANDINGS, "contest-standings-%s.csv" % cid)
+    if not os.path.exists(f):
+        return 0, [], []
+    lst = []
+    with open(f, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if not r.get("Rank") or not (r.get("Lineup") or "").strip():
+                continue
+            nm = [x.strip() for x in E2_POS.split(r["Lineup"].strip())[2::2]]
+            ids = [names.get(x) for x in nm]
+            if len(ids) == 8 and all(ids):
+                lst.append((int(float(r["Rank"])), ids))
+    n = len(lst)
+    return n, [L for k, L in lst if k <= 10], [L for k, L in lst if k <= max(1, round(n * 0.01))]
+
+
+def e2_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
+    builds = {}
+    for f in sorted(glob.glob(os.path.join(builds_dir or BUILDS, "dk_bank_*.json"))):
+        b = json.load(open(f))
+        builds["%s_%s" % (b.get("day"), b.get("draft_group"))] = b
+    out = []
+    for f in sorted(glob.glob(os.path.join(shadow_dir or E2_SHADOW, "*.json"))):
+        sd = json.load(open(f))
+        key = "%s_%s" % (sd["date"], sd["draft_group"])
+        b = builds.get(key)
+        if not b:
+            continue
+        names = {r["name"]: r["dk_id"] for r in read(os.path.join(os.path.dirname(shadow_dir or E2_SHADOW), key + ".csv")) if r.get("name") and r.get("dk_id")}
+        n, t10, t1 = e2_targets(sd["contest_id"], names, standings_dir)
+        if not n:
+            continue
+        for arm in ("live", "e2"):
+            near = nearest([b["pool"][i] for i in sd["arms"][arm]["keep"]])
+            pct = lambda T, k: round(100.0 * sum(1 for L in T if near(L) >= k) / len(T), 1) if T else ""
+            out.append({"date": sd["date"], "draft_group": str(sd["draft_group"]), "contest_id": sd["contest_id"], "entries": n, "arm": arm,
+                        "kept": len(sd["arms"][arm]["keep"]), "top10_n": len(t10), "top10_w1": pct(t10, 7), "top10_w2": pct(t10, 6),
+                        "top1pct_n": len(t1), "top1pct_w1": pct(t1, 7), "top1pct_w2": pct(t1, 6),
+                        "src_after_lock": str(sd.get("src_after_lock", "unknown")), "src_reason": sd.get("src_reason") or "made before the flag"})
+    return out
+
+
+def e2_summary(rows, lo=None, hi=None, clean=False):
+    """{slates, metric: (live mean, e2 mean, slates e2 ahead, behind)} over the slates with both arms, dated lo <= date < hi
+    (clean: only rows whose source tables were all committed before lock, src_after_lock 0)."""
+    per = defaultdict(dict)
+    for r in rows:
+        if clean and str(r.get("src_after_lock")) != "0":
+            continue
+        if (lo is None or r["date"] >= lo) and (hi is None or r["date"] < hi):
+            per[(r["date"], str(r["draft_group"]))][r["arm"]] = r
+    both = [v for _, v in sorted(per.items()) if "live" in v and "e2" in v]
+    out = {"slates": len(both)}
+    for m in E2_METRICS:
+        pr = [(float(v["live"][m]), float(v["e2"][m])) for v in both if v["live"][m] not in ("", None) and v["e2"][m] not in ("", None)]
+        out[m] = (S.mean(a for a, _ in pr), S.mean(z for _, z in pr), sum(1 for a, z in pr if z > a), sum(1 for a, z in pr if z < a)) if pr else None
+    return out
+
+
+def e2_amber(rows, lo=E2_FROM):
+    """[(slate, flag, reason)] for the slates from lo whose e2 row has src_after_lock 1 or unknown (not counted)."""
+    seen = {}
+    for r in rows:
+        if r["date"] >= lo and str(r.get("src_after_lock")) != "0":
+            seen["%s_%s" % (r["date"], r["draft_group"])] = (str(r.get("src_after_lock") or "unknown"), r.get("src_reason") or "")
+    return [(k, f, w) for k, (f, w) in sorted(seen.items())]
+
+
+def e2_summary_lines(rows=None):
+    """The running live-vs-e2 comparison: the slates from E2_FROM with src_after_lock 0 count toward the read at
+    E2_REVIEW (DIRECTIONAL until then); a slate flagged 1 or unknown is an AMBER line, not counted; the backfill before
+    E2_FROM (read-only, the committed builds) is shown apart, as context, with its flag counts."""
+    rows = (read(E2_SHADOW_EVAL) if rows is None else rows)
+    out = []
+    for lab, lo, hi in (("from %s, sources committed before lock" % E2_FROM, E2_FROM, None), ("backfill before %s, context only" % E2_FROM, None, E2_FROM)):
+        sm = e2_summary(rows, lo, hi, clean=bool(lo))
+        k = sm["slates"]
+        if lo is None and not k:
+            continue
+        if lo:
+            tag = "DIRECTIONAL, %d of %d slates, no verdict" % (k, E2_REVIEW) if k < E2_REVIEW else "%d slates: due for the read at %d" % (k, E2_REVIEW)
+        else:
+            fl = Counter(str(r.get("src_after_lock") or "unknown") for r in rows if r["date"] < E2_FROM and r["arm"] == "e2")
+            tag = "not counted toward the read; src_after_lock 0 / 1 / unknown: %d / %d / %d" % (fl["0"], fl["1"], fl["unknown"])
+        out.append("e2 vs live, cut coverage of the night's largest And-One, %s: n = %d slate%s (%s)" % (lab, k, "" if k == 1 else "s", tag))
+        for m in E2_METRICS:
+            if sm[m]:
+                a, z, up, dn = sm[m]
+                out.append("  %-10s live %5.1f%%  e2 %5.1f%%  (e2 %+.1f; ahead on %d, behind on %d of %d)" % (m, a, z, z - a, up, dn, k))
+    out += ["AMBER %s: src_after_lock %s, not counted (%s)" % x for x in e2_amber(rows)]
+    return out
+
+
+def e2_shadow_missing(builds_dir=None, shadow_dir=None, field_rows=None):
+    """[(slate, contest, why)] for each build from dk_e2_shadow.E2_START whose night has an And-One in field_lineups.csv
+    (graded) and no e2 shadow file."""
+    import dk_e2_shadow as X
+    lp = X.LOG
+    why = {"%s_%s" % (r["date"], r["draft_group"]): "%s: %s" % (r.get("status"), r.get("why")) for r in read(lp)}
+    if field_rows is None:
+        field_rows = read(FIELD_LINEUPS)
+    out = []
+    for _, b, key in X.builds(builds_dir):
+        cid, _ = X.main_contest(b["day"], b["draft_group"], field_rows)
+        if cid and not os.path.exists(os.path.join(shadow_dir or E2_SHADOW, key + ".json")):
+            out.append((key, cid, why.get(key) or "not run (python3 scripts/dk_e2_shadow.py --sources ...)"))
+    return out
+
+
+def e2shadow(a=None):
+    """analysis/cbb/dk/e2_shadow_eval.csv, rebuilt whole each run from the e2 shadow files; the nightly job (no private
+    sources) logs each build without one "e2: skipped (private sources)"."""
+    if NBA:
+        return
+    import dk_e2_shadow as X
+    for key in X.log_skips():
+        print("  e2: skipped (private sources) %s; run by hand in the morning report" % key)
+    rows = e2_shadow_rows()
+    with open(E2_SHADOW_EVAL, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=E2_SHADOW_COLS, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(rows)
+    print("  e2_shadow_eval.csv: %d rows" % len(rows))
+    for ln in e2_summary_lines(rows):
+        print("  " + ln)
 
 
 # The live P+D field against the real field (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):
@@ -4665,6 +4817,7 @@ def main():
     sub.add_parser("bankcover")
     sub.add_parser("fillshadow")
     sub.add_parser("cutshadow")
+    sub.add_parser("e2shadow")
     pdf = sub.add_parser("pdfield")
     pdf.add_argument("--pd-dir", dest="pd_dir", help="battle-royale-research data/dk/cbb/pd_field (private): the saved P+D fields")
     wc = sub.add_parser("wucap")
@@ -4722,7 +4875,7 @@ def main():
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "e2shadow": e2shadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

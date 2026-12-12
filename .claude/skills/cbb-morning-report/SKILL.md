@@ -246,6 +246,24 @@ scorecard's "Mains review, three arms": say it in the report. **The cut shadow (
 `cutshadow` grades the live cut against it on the real top 100 within 2. A cash-cut build with standings and no cut
 shadow is a **RED** line in the scorecard's "Cut rank" section and on the Bank card: say it in the report, with the
 slate count toward the review at 10.
+**The e2 projection shadow (2026-12-12, Jon via the hub; battle-royale-research research/bank_cut_oracle/minutes_blend.py):**
+e2 = blended minutes (ours / Gajewski / RotoWire, each weighted 1 / its minutes MAE by tier over earlier slates) x the
+player's median points per minute across sources. Shadow only: the live projection and the fill don't change. The sources
+are private, so the nightly job only logs "e2: skipped (private sources)"; run it here by hand once the standings are in:
+`python3 scripts/dk_e2_shadow.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources`
+(re-cuts each new build's bank on the lock projection and on e2 for the night's largest And-One; 1-3 minutes a build),
+then `python3 scripts/dk_eval.py e2shadow`, and commit `analysis/cbb/dk/e2_shadow/`, `e2_shadow_log.csv` and
+`e2_shadow_eval.csv` (bank indexes and coverage shares only, never a source value). Print the running comparison into the
+report as it comes out of `e2shadow` (or the scorecard's "Projection e2" section): live vs e2, top-10 and top-1% within 1
+and within 2, with the slates ahead / behind and **n slates**. Label it **DIRECTIONAL** until 10 slates and call no verdict
+before then; at 10 slates (REOPEN), bring the comparison to the coordinator. A graded slate with no e2 row is a **RED**
+line in that section: say it.
+Each row carries `src_after_lock` (2026-12-12, the hub): 1 when a source table the run read
+(battle-royale-research `gajewski_table.csv` / `rotowire_table.csv`, by its last git commit as of the run) was committed
+after the slate's lock, so a later upload could flatter e2; 0 when both were committed before lock; unknown when git can't
+tell. Only 0 rows count toward the 10; print each 1 / unknown slate as **AMBER** with its reason (the `AMBER` lines of
+`e2shadow`). The backfill before 2026-12-12 is context only whatever its flag. Run the step soon after lock, before the
+next table commit, or the night comes out AMBER.
 **The P+D field check (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):** the fields are built
 automatically on battle-royale-research's 11 UTC run (nba_adp_poll.yml "DK P+D fields", 2026-12-11); run the build
 step below by hand only if that run missed a build. Then, after the fill shadows, the grading stays by hand: (fallback)

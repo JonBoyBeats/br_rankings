@@ -745,7 +745,7 @@ def build(slates=None, arms=None, today=None):
     # fill_shadow / main_best / cut / keep / wucap (2026-12-04 tidy-up): written by dk_scorecard but missing here, so their
     # sections and RED lines never reached scorecard.md or the Results tab
     parts = [("standings", S.unlisted_standings_lines()), ("sources", S.source_lines()), ("over_trust", S.over_trust_lines()), ("fill", S.fill_type_lines()), ("fill_shadow", S.fill_shadow_lines()),
-             ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()),
+             ("main_best", S.main_best_lines()), ("cut", S.cut_shadow_lines()), ("keep", S.keep_shadow_lines()), ("e2", S.e2_shadow_lines()),
              ("vapd", S.vapd_lines()), ("f6", S.f6_shadow_lines()), ("t3", S.t3_shadow_lines()), ("gamma", S.gamma_dial_lines()), ("flag_best", S.flag_best_lines()), ("fillrank", S.fillrank_lines()), ("small_rules", S.small_rules_lines()), ("andone_split", S.andone_split_lines()), ("tier_a", S.tier_a_lines()), ("f8", S.f8_shadow_lines()), ("pd_field", S.pd_field_lines()),
              ("bank", S.bank_lines()), ("wucap", S.wucap_lines()), ("autopilot", S.autopilot_lines()), ("core_shadow", S.core_shadow_lines()), ("selection", selection_lines(sel))]
     notes = ("Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); "
