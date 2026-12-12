@@ -56,6 +56,7 @@ from nba_daily import ET, Mirror, UTC, at_pt, fetch_json, iso, pacific_day  # no
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "analysis", "cbb", "daily")
 DK_OUT = os.path.join(os.path.dirname(__file__), "..", "analysis", "cbb", "dk")
+SLATE_CSV = re.compile(r"\d{4}-\d{2}-\d{2}_\d+\.csv$")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball"
 MISS_PTS = 8                # a miss worth writing up: ours off by this many points
 SCORING = {"PTS": 1, "REB": 1.2, "AST": 1.5, "STL": 3, "BLK": 3, "TO": -1}
@@ -408,6 +409,8 @@ def report_dk(a, ud_rows):
     """DraftKings' slates, then the one projection under both sites (see the docstring)."""
     rows = []
     for f in sorted(glob.glob(os.path.join(DK_OUT, "*.csv"))):
+        if not SLATE_CSV.match(os.path.basename(f)):   # the night files only; evals and logs share the folder
+            continue
         if not a.since or os.path.basename(f) >= a.since:
             rows += list(csv.DictReader(open(f)))
     print("\n" + "=" * 30 + " DRAFTKINGS " + "=" * 30)
