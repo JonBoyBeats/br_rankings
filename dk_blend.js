@@ -349,7 +349,41 @@
     if (info) info.floor = n;
     return own;
   }
+  /* Step 6b, the GJ-outlier set-and-hold (own-2026-12-12-gj-outlier-sal; the owner via the hub, 2026-12-12; battle-royale-research
+     research/gj_outliers/fit4.py, dk_own_va.py gj_outlier the same rule and constants). On the slate scaled to 800, after the value
+     floor: gap = GJ FP - our fp_dk, gv = gap per $1k; both centred on their median over the players GJ projects above hiFp (of those
+     GJ lists, with a salary). Effective gap e: under s1 the centred points gap; s1 to under s2 the centred value gap x 6 (points at
+     $6K); s2 and up STAR x that. A live player GJ lists with GJ value >= vMin and e >= eMin targets K x (e + G0); where that is above
+     his ownership he is lifted to it and held, the lifts scaled down together if their sum passes LMAX, and the others rescaled so
+     the slate keeps its total. capOwn (80) after, as before. K null: no step. */
+  var GJO = { hiFp: 15, s1: 6000, s2: 7500, vMin: 4.0, eMin: 2.0, K: 1.25, G0: 4.0, STAR: 0.33, LMAX: 33.5 };      // fit4, the hub 12-12 12:25Z (LMAX fixed)
+  function median(a) { if (!a.length) return NaN; var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+  function gjOutlier(players, own, live, gjFp, info) {
+    var G = GJO, gap = {}, gv = {}, hp = [], hv = [], lift = {}, held = {}, nq = 0, sum = 0, tot = 0, hs = 0, rest = 0;
+    if (G.K == null) { if (info) { info.gjo = 0; info.gjo_lift = 0; } return own; }
+    Object.keys(own).forEach(function (k) { var r = players[k] || {};
+      if (!gjListed(gjFp, k) || !r.salary) return;
+      gap[k] = gjFp[k] - (r.fp_dk || 0); gv[k] = gap[k] / r.salary * 1000;
+      if (gjFp[k] > G.hiFp) { hp.push(gap[k]); hv.push(gv[k]); } });
+    var mp = median(hp), mv = median(hv);
+    Object.keys(live).forEach(function (k) { var r = players[k];
+      if (!(k in gap)) return;
+      var gp = gap[k] - mp, gvc = gv[k] - mv, e = r.salary < G.s1 ? gp : r.salary < G.s2 ? gvc * 6 : G.STAR * gvc * 6;
+      if (!(val(gjFp[k], r.salary) >= G.vMin && e >= G.eMin)) return;
+      nq++; var t = G.K * (e + G.G0);
+      if (t > own[k]) { held[k] = 1; lift[k] = t - own[k]; sum += lift[k]; } });
+    var f = G.LMAX != null && sum > G.LMAX ? G.LMAX / sum : 1;
+    Object.keys(own).forEach(function (k) { tot += own[k]; });
+    Object.keys(held).forEach(function (k) { own[k] += lift[k] * f; hs += own[k]; });
+    Object.keys(own).forEach(function (k) { if (!held[k]) rest += own[k]; });
+    var sc = rest > 0 ? Math.max(0, tot - hs) / rest : 0;
+    Object.keys(own).forEach(function (k) { if (!held[k]) own[k] *= sc; });
+    if (info) { info.gjo_q = nq; info.gjo = Object.keys(held).length; info.gjo_raw = sum; info.gjo_lift = sum * f; info.gjo_scale = sc; }
+    return own;
+  }
   function scale800(own) { var s = 0; Object.keys(own).forEach(function (k) { s += own[k]; }); s = s || 1; Object.keys(own).forEach(function (k) { own[k] *= 800 / s; }); return own; }
+  // opts.outlier (true from own-2026-12-12-gj-outlier-sal, the page's day gate): step 6b after the floor (gjOutlier); absent or false: PREVIOUS
+  // (own-2026-12-10-va-stack).
   // opts.imp === false: PREVIOUS (own-2026-12-03-va-total: no layer 1, no stack); otherwise the 12-10 stack (the live rule);
   // opts.layers === false: layer 1 only (analysis). opts.info, if given, gets each step's player count; opts.gjCut (display
   // only) gets layer 3's not-listed cuts with their ownership before it (nearlyOut).
@@ -376,6 +410,7 @@
         if (loaded) gapLayer(players, out, gjFp, info);
         nearlyOut(players, out, live, gjFp, info, opts && opts.gjCut);
         if (loaded) { scale800(out); valueFloor(players, out, live, gjFp, info); }
+        if (loaded && opts && opts.outlier) { scale800(out); gjOutlier(players, out, live, gjFp, info); }     // step 6b (2026-12-12)
       }
     }
     Object.keys(out).forEach(function (k) { tot += out[k]; });
@@ -405,7 +440,7 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, STACK: STACK, gjListed: gjListed, gapLayer: gapLayer, nearlyOut: nearlyOut, valueFloor: valueFloor, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, GJO: GJO, gjOutlier: gjOutlier, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, STACK: STACK, gjListed: gjListed, gapLayer: gapLayer, nearlyOut: nearlyOut, valueFloor: valueFloor, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);

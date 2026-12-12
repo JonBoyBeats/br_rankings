@@ -23,6 +23,29 @@ const gjf = path.join(tmp, "gajewski.tsv");
 fs.writeFileSync(gjf, ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tFPTs", "Milan Momcilovic\tUK\tF\t8600\tGRAM\t32\t44.0",
   "Malachi Moreno\tUK\tF\t8200\tGRAM\t28\t26.0", "Ousmane N'Diaye\tUK\tF\t5300\tGRAM\t20\t21.7"].join("\n") + "\n");
 
+// step 6b, the GJ-outlier set-and-hold (own-2026-12-12-gj-outlier), on a hand case with test constants (K 1, G0 2, STAR 0.5):
+// gaps 2 / 2 / 18 (median 2), per $1k 0.4 / 0.22 / 4.5 (median 0.4); a ($5K) e 0, b ($9K) e < 0, c ($4K) e 16 at GJ value 7 -> target
+// 18 over his 5: held at 18 (lift 13), a and b scaled to 782 of 795; d ($3K, GJ 14: under hiFp, out of the medians) would qualify
+// (value 4.7, e 7) but is Out (not live): untouched by the hold
+{
+  const G0 = Object.assign({}, B.GJO);
+  check("GJO: fit4's constants (K 1.25, G0 4.0, STAR 0.33, LMAX 33.5; hiFp 15, $6K / $7.5K, value 4.0, e 2.0)",
+        JSON.stringify(G0) === JSON.stringify({ hiFp: 15, s1: 6000, s2: 7500, vMin: 4.0, eMin: 2.0, K: 1.25, G0: 4.0, STAR: 0.33, LMAX: 33.5 }), JSON.stringify(G0));
+  const P = { a: { salary: 5000, fp_dk: 20 }, b: { salary: 9000, fp_dk: 40 }, c: { salary: 4000, fp_dk: 10 }, d: { salary: 3000, fp_dk: 5, status: "Out" } };
+  const gj = { a: 22, b: 42, c: 28, d: 14 }, live = { a: 1, b: 1, c: 1 };
+  B.GJO.K = null; const off = B.gjOutlier(P, { a: 500, b: 295, c: 5, d: 0 }, live, gj, {}); B.GJO.K = G0.K;
+  Object.assign(B.GJO, { K: 1, G0: 2, STAR: 0.5, LMAX: null });
+  const inf = {}, o = B.gjOutlier(P, { a: 500, b: 295, c: 5, d: 0 }, live, gj, inf);
+  check("gjOutlier: c held at K x (e + G0) = 18; a, b scaled to 782 of 795; the Out d untouched; the slate keeps 800",
+        Math.abs(o.c - 18) < 1e-9 && Math.abs(o.a - 500 * 782 / 795) < 1e-9 && Math.abs(o.b - 295 * 782 / 795) < 1e-9 && o.d === 0 &&
+        Math.abs(o.a + o.b + o.c + o.d - 800) < 1e-9 && inf.gjo === 1 && inf.gjo_q === 1 && Math.abs(inf.gjo_lift - 13) < 1e-9, JSON.stringify([o, inf]));
+  B.GJO.LMAX = 6.5;
+  const g = B.gjOutlier(P, { a: 500, b: 295, c: 5, d: 0 }, live, gj, {});
+  check("gjOutlier: the lift guard (LMAX 6.5 < 13) scales the lifts by LMAX / total: c 11.5, the rest to 788.5",
+        Math.abs(g.c - 11.5) < 1e-9 && Math.abs(g.a - 500 * 788.5 / 795) < 1e-9, JSON.stringify(g));
+  Object.assign(B.GJO, G0);
+  check("gjOutlier with K null: no step", off.c === 5 && off.a === 500, JSON.stringify(off));
+}
 // the rule itself, no page
 const pl = { a: { team: "X", salary: 8000, fp_dk: 40, dk_avg: 35, last5: [["d", 30, 50]] }, b: { team: "X", salary: 5000, fp_dk: 25 }, d: { team: "Y", salary: 3000, fp_dk: 9 } };
 const v = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, { a: 44 }, { imp: false });     // VA alone (PREVIOUS)
@@ -33,6 +56,11 @@ check("ownVA: a = 40 - 30 - 2 + 4 + 8 x 5.5 = 56 before the scale; under FROM un
   check("capOwn: max at OWN_CAP 85, sum still 800, order kept", B.OWN_CAP === 85 && Math.max(...Object.values(c)) <= 85 && Math.abs(sum - 800) < 0.5 && c.b > c.c && c.c > c.d && c.p0 > o.p0, JSON.stringify([c.a, c.b, c.c, c.p0, sum]));
   const u = B.capOwn({ a: 50, b: 30 });
   check("capOwn: nothing over the cap -> unchanged", u.a === 50 && u.b === 30, JSON.stringify(u)); }
+{ const gq = { a: 44 }, on = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, gq, { outlier: true }), offv = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, gq);
+  const ng1 = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, {}, { outlier: true }), ng0 = B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, {});
+  check("ownVA step 6b: no GJ file, outlier on = off (no step); the default (no opts.outlier) is PREVIOUS; on sums to 800",
+        JSON.stringify(ng1) === JSON.stringify(ng0) && JSON.stringify(offv) === JSON.stringify(B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, gq, { outlier: false })) &&
+        Math.abs(Object.values(on).reduce((t, x) => t + x, 0) - 800) < 0.05, JSON.stringify([on, offv, ng1, ng0])); }
 check("ownVA: sums to 800", Math.abs(Object.values(v).reduce((t, x) => t + x, 0) - 800) < 0.05);
 // the game total term (2026-12-03): G1 150, G2 140 (mean 145); a game with no line gets 0 and is counted
 const pt = { a: Object.assign({}, pl.a, { game: "G1", ou: 150 }), b: Object.assign({}, pl.b, { game: "G1", ou: "150" }), d: Object.assign({}, pl.d, { game: "H" }), e: { team: "Z", salary: 4000, fp_dk: 10, game: "G2", ou: 140 } };
