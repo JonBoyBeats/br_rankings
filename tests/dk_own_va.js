@@ -62,6 +62,13 @@ check("ownVA: a = 40 - 30 - 2 + 4 + 8 x 5.5 = 56 before the scale; under FROM un
         JSON.stringify(ng1) === JSON.stringify(ng0) && JSON.stringify(offv) === JSON.stringify(B.ownVA(pl, { a: 40, b: 20, d: 5 }, coef.current, gq, { outlier: false })) &&
         Math.abs(Object.values(on).reduce((t, x) => t + x, 0) - 800) < 0.05, JSON.stringify([on, offv, ng1, ng0])); }
 check("ownVA: sums to 800", Math.abs(Object.values(v).reduce((t, x) => t + x, 0) - 800) < 0.05);
+// the field's-view layer list (opts.stack, 2026-12-12; switch off): null and the live constants spelled out = the live stack;
+// gap false skips layer 2 (battle-royale-research tests/dk_own_va.py: the hand case and JS = Python on banked slates)
+{ const gq = { a: 44 }, r0 = { a: 40, b: 20, d: 5 }, live = B.ownVA(pl, r0, coef.current, gq), i1 = {}, i0 = {};
+  const same = B.ownVA(pl, r0, coef.current, gq, { stack: null }), spelled = B.ownVA(pl, r0, coef.current, gq, { stack: { gap: true, keep: 0.4, floor_from: 3, floor_coef: 1 } });
+  B.ownVA(pl, r0, coef.current, gq, { info: i0 }); B.ownVA(pl, r0, coef.current, gq, { info: i1, stack: { gap: false } });
+  check("ownVA opts.stack: null and the live constants = the live stack; gap false skips layer 2",
+        JSON.stringify(same) === JSON.stringify(live) && JSON.stringify(spelled) === JSON.stringify(live) && "l2" in i0 && !("l2" in i1), JSON.stringify([i0, i1])); }
 // the game total term (2026-12-03): G1 150, G2 140 (mean 145); a game with no line gets 0 and is counted
 const pt = { a: Object.assign({}, pl.a, { game: "G1", ou: 150 }), b: Object.assign({}, pl.b, { game: "G1", ou: "150" }), d: Object.assign({}, pl.d, { game: "H" }), e: { team: "Z", salary: 4000, fp_dk: 10, game: "G2", ou: 140 } };
 const oc = B.ouCentred(pt);

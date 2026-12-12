@@ -326,7 +326,8 @@
   }
   // gjCut (display only, 2026-12-10): if given, each player cut as not listed by GJ -> his ownership just before the cut, as a
   // share of that moment's slate scaled to 800 (the page names those at 5%+); changes no number
-  function nearlyOut(players, own, live, gjFp, info, gjCut) {
+  function nearlyOut(players, own, live, gjFp, info, gjCut, keep) {      // keep: STACK.keep unless given (the field's-view set)
+    keep = keep == null ? STACK.keep : keep;
     var loaded = Object.keys(gjFp).length > 0, cut = {}, teams = {}, nq = 0, ng = 0, s0 = 0;
     if (gjCut) Object.keys(own).forEach(function (k) { s0 += own[k]; });
     Object.keys(live).forEach(function (k) { var r = players[k];
@@ -334,18 +335,18 @@
       (teams[r.team] = teams[r.team] || []).push(k); });
     Object.keys(teams).forEach(function (t) {
       var ix = teams[t], gone = 0, so = 0, oth = ix.filter(function (k) { return !cut[k]; });
-      ix.forEach(function (k) { if (cut[k]) gone += own[k] * (1 - STACK.keep); });
+      ix.forEach(function (k) { if (cut[k]) gone += own[k] * (1 - keep); });
       oth.forEach(function (k) { so += own[k]; });
-      ix.forEach(function (k) { if (cut[k]) own[k] *= STACK.keep; });
+      ix.forEach(function (k) { if (cut[k]) own[k] *= keep; });
       if (so > 0) oth.forEach(function (k) { own[k] *= 1 + gone / so; });
     });
     if (info) { info.l3 = Object.keys(cut).length; info.l3_q = nq; info.l3_gj = ng; }
     return own;
   }
-  function valueFloor(players, own, live, gjFp, info) {
-    var n = 0;
+  function valueFloor(players, own, live, gjFp, info, frm, coef) {      // frm / coef: STACK's unless given (the field's-view set)
+    var n = 0; frm = frm == null ? STACK.floorFrom : frm; coef = coef == null ? STACK.floorCoef : coef;
     Object.keys(live).forEach(function (k) { var r = players[k];
-      if (gjListed(gjFp, k) && r.salary) { var add = STACK.floorCoef * (val(gjFp[k], r.salary) - STACK.floorFrom); if (add > 0) { own[k] += add; n++; } } });
+      if (gjListed(gjFp, k) && r.salary) { var add = coef * (val(gjFp[k], r.salary) - frm); if (add > 0) { own[k] += add; n++; } } });
     if (info) info.floor = n;
     return own;
   }
@@ -406,10 +407,10 @@
       teamImpShift(players, out, live);
       if (info) { var ic = teamImp(players).c; info.l1 = Object.keys(live).filter(function (k) { return players[k].team in ic; }).length; }
       if (!opts || opts.layers !== false) {
-        var loaded = Object.keys(gjFp).length > 0;
-        if (loaded) gapLayer(players, out, gjFp, info);
-        nearlyOut(players, out, live, gjFp, info, opts && opts.gjCut);
-        if (loaded) { scale800(out); valueFloor(players, out, live, gjFp, info); }
+        var loaded = Object.keys(gjFp).length > 0, st = (opts && opts.stack) || {};      // opts.stack: the field's-view set's layers (gap, keep, floor_from, floor_coef)
+        if (loaded && st.gap !== false) gapLayer(players, out, gjFp, info);
+        nearlyOut(players, out, live, gjFp, info, opts && opts.gjCut, st.keep);
+        if (loaded) { scale800(out); valueFloor(players, out, live, gjFp, info, st.floor_from, st.floor_coef); }
         if (loaded && opts && opts.outlier) { scale800(out); gjOutlier(players, out, live, gjFp, info); }     // step 6b (2026-12-12)
       }
     }

@@ -1419,6 +1419,12 @@ var OWN_IMP = { from: "2026-12-10", version: "own-2026-12-10-va-stack", prev: "o
 // Step 6b, the GJ-outlier set-and-hold (2026-12-12, the owner via the hub; versions.csv own-2026-12-12-gj-outlier-sal): DKBlend.gjOutlier
 // after the value floor, on the stack's switch, from OWN_GJO.from. PREVIOUS: own-2026-12-10-va-stack (the step off), a code path.
 var OWN_GJO = { from: "2026-12-12", version: "own-2026-12-12-gj-outlier-sal" };
+/* The field's view (2026-12-12, Jon via the hub; battle-royale-research dk_cbb_field.FV, dk_own_va.FV_COEF): on a slate whose field
+   file says params.fv.on (the server built the raw field on the field's-view projection, with a Gajewski file banked), VA uses the
+   set that file carries (params.fv.coef: coefficients and its layer list; layers: gap = layer 2, outlier = step 6b, keep, floor_from, floor_coef; layer 1 and the 80 cap
+   as live). The switch is the server's (FV.on); PREVIOUS: it off, the live stack on the 12-09 set (and Ownership: VA (previous) as before). */
+var OWN_FV = { version: "own-2026-12-12-field-view" };
+function ownFvLive(F0) { var p = F0 && F0.params && F0.params.fv; return CBB_ONLY && !!(p && p.on && p.coef && p.coef.b && p.coef.layers); }
 function ownGjoLive(imp) { return !!imp && String(slate.day || "") >= OWN_GJO.from && DKBlend.GJO.K != null; }
 function ownImpLive() { return CBB_ONLY && !!slate && String(slate.day || "") >= OWN_IMP.from && !($("ownModel") && $("ownModel").value === "va"); }
 function vaReweight(lines, target) {
@@ -1485,12 +1491,12 @@ var OWN_L3 = null, OWN_L3_MIN = 5;
 function vaField(F0) {
   var gj = {}, ng = 0; OWN_L3 = null;
   if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp != null) { gj[id] = x.fp; ng++; } });
-  var cf = OWNVA && OWNVA.current;
+  var fv = ownFvLive(F0) && ownImpLive(), cf = fv ? F0.params.fv.coef : OWNVA && OWNVA.current;
   if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return F0; }
   if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return F0; }
   var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
-  var imp = ownImpLive(), gjo = ownGjoLive(imp), ti = imp ? DKBlend.teamImp(players) : null;
-  var steps = {}, gjCut = {}, pre = DKBlend.ownVA(players, F0.own_raw, cf, gj, { imp: imp, outlier: gjo, info: steps, gjCut: gjCut }), cap = imp ? DKBlend.STACK.cap : DKBlend.OWN_CAP;
+  var imp = ownImpLive(), gjo = fv ? !!cf.layers.outlier : ownGjoLive(imp), ti = imp ? DKBlend.teamImp(players) : null;
+  var steps = {}, gjCut = {}, pre = DKBlend.ownVA(players, F0.own_raw, cf, gj, { imp: imp, outlier: gjo, info: steps, gjCut: gjCut, stack: fv ? cf.layers : null }), cap = imp ? DKBlend.STACK.cap : DKBlend.OWN_CAP;
   if (imp) steps.capped = Object.keys(pre).filter(function (k) { return pre[k] > cap; }).length;
   var own = DKBlend.capOwn(pre, cap), bands = null;
   // display only (2026-12-10, the hub): layer 3's cuts for not being in GJ's file, and those we had at OWN_L3.min% or more just
@@ -1515,7 +1521,7 @@ function vaField(F0) {
     fld = types.main;
   } else fld = vaReweight(F0.field || [], own);
   var dupLog = { field: fieldDup(fld) }; if (types) Object.keys(types).forEach(function (t) { dupLog[t] = fieldDup(types[t]); });
-  VAINFO = { model: "VA", version: gjo ? OWN_GJO.version : imp ? OWN_IMP.version : /^own-2026-12-10-/.test(String(cf.version)) ? OWN_IMP.prev : cf.version, fitted_at: cf.fitted_at, gajewski: ng, total: total, no_line: noLine,
+  VAINFO = { model: "VA", version: fv ? OWN_FV.version : gjo ? OWN_GJO.version : imp ? OWN_IMP.version : /^own-2026-12-10-/.test(String(cf.version)) ? OWN_IMP.prev : cf.version, fitted_at: cf.fitted_at, gajewski: ng, total: total, no_line: noLine,
              coef_version: cf.coef_version || null,      // "frozen at 12-09" once battle-royale-research publishes the pinned set (2026-12-09 freeze)
              gjo: gjo, gjo_n: gjo ? steps.gjo || 0 : null, gjo_lift: gjo ? Math.round((steps.gjo_lift || 0) * 10) / 10 : null,
              gjo_guard: gjo ? (steps.gjo_raw > 0 ? steps.gjo_lift / steps.gjo_raw : 1) : null,
