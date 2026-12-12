@@ -72,8 +72,8 @@ async function routes(pg) {
   check("a contest's entries above the default raise U (Mains 30 of 40, Sharp 7, Small 9)", JSON.stringify(u.raise) === "[30,7,9]", JSON.stringify(u.raise));
   check("Max contests per lineup: a lineup at its limit is skipped for the next, the next lineups take its slots (none in two contests; 60 uniques past U 24)", u.room.max === 1 && u.room.got === 60 && u.room.uniq === 60 && u.room.skips > 0, JSON.stringify(u.room));
   check("Unique lineups typed wins, but never under one contest's entries", JSON.stringify(u.set) === "[30,40]", JSON.stringify(u.set));
-  check("the college UI: per-type Unique lineups / Max exposure (75, 60, none, none); Max core and Max mains per lineup gone",
-        u.ui.core && u.ui.mainsCap && u.ui.tf && JSON.stringify(u.ui.x) === "[75,60,null,null]", JSON.stringify(u.ui));
+  check("the college UI: per-type Unique lineups / Max exposure (75, 70, none, none); Max core and Max mains per lineup gone",
+        u.ui.core && u.ui.mainsCap && u.ui.tf && JSON.stringify(u.ui.x) === "[75,70,null,null]", JSON.stringify(u.ui));
 
   // the page fill: the PUJ 1, the And-One 5, the High Five 1 (Small), Max contests per lineup 1
   await pg.evaluate(() => {
