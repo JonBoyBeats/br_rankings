@@ -2416,6 +2416,28 @@ def andone_arms(cid, meta, contests, b):
     return {k: v for k, v in out.items() if v}
 
 
+def flag_arms(cid, b):
+    """The flagship flags (2026-12-12, Jon's decision; tracked, not rules): the main PUJ's entered lineups (hand builds out) split
+    by the build's pick.flagship_flags[cid] (aligned with portfolios[cid]): entered_flag_8k25 ("8K<25": a $8K+ player under 25%
+    owned), entered_flag_mid ("<2 mid": fewer than two players 10-20% owned), entered_flagged (either), entered_unflagged
+    (neither). After 7-8 nights flagged and unflagged are compared. {who: [lineup ids]}; {} without flags."""
+    fl, mine = ((b.get("pick") or {}).get("flagship_flags") or {}).get(str(cid)), (b.get("portfolios") or {}).get(str(cid)) or []
+    if not fl or len(fl) != len(mine):
+        return {}
+    pool, hand = b.get("pool") or [], set(((b.get("hand_entries") or {}).get(str(cid)) or {}).get("idx") or [])
+    out = {"entered_flag_8k25": [], "entered_flag_mid": [], "entered_flagged": [], "entered_unflagged": []}
+    for i, f in zip(mine, fl):
+        if i in hand:
+            continue
+        f = f or []
+        if "8K<25" in f:
+            out["entered_flag_8k25"].append(pool[i])
+        if "<2 mid" in f:
+            out["entered_flag_mid"].append(pool[i])
+        out["entered_flagged" if f else "entered_unflagged"].append(pool[i])
+    return {k: v for k, v in out.items() if v}
+
+
 def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
     """The fill shadows graded (2026-12-03, cutfill_prereg amendment 2): for every contest with standings and a shadow
     file (scripts/dk_fill_shadow.py), four arms on the real standings: entered (the page's pick: the build's portfolio
@@ -2460,6 +2482,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # the small-field rules (2026-12-12): the small group's fill without rules (a)-(d), same caps and projection order
                     # (its reopen rule: versions.csv fill-2026-12-12-small-rules; dk_scorecard small_rules_lines)
                     "fill_shadow_small_norules": ((sd.get("ids") or {}).get("fill_shadow_small_norules") or {}).get(cid) or [],
+                    # the flagship rule (2026-12-12): the main PUJ's previous fill, the 6 And-One + 4 split with no rules (versions.csv
+                    # fill-2026-12-12-flagship-rule; read beside the 12-17 projection-order verdict)
+                    "fill_shadow_pujsplit": ((sd.get("ids") or {}).get("fill_shadow_pujsplit") or {}).get(cid) or [],
                     # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
                     # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
                     "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],
@@ -2467,6 +2492,7 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],
                     "fill_shadow_nozs": (sd.get("ids") or {}).get("fill_shadow_nozs", {}).get(cid) or []}
             arms.update(andone_arms(cid, meta, sd.get("contests") or {}, b))      # the PUJ / FCP And-One split (2026-12-09)
+            arms.update(flag_arms(cid, b))      # the flagship flags (2026-12-12): entered lineups split by flag
             for who, Ls in arms.items():
                 if not Ls:
                     continue

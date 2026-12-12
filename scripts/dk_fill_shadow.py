@@ -244,6 +244,8 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                "fill_shadow_valorder": o.get("fill_shadow_valorder"), "fill_rank": (B.get("pick") or {}).get("fillRank") or "value",
                # the small-field rules (2026-12-12): the small group filled without rules (a)-(d), graded against what was entered
                "fill_shadow_small_norules": o.get("fill_shadow_small_norules"), "small_fill": (B.get("pick") or {}).get("smallFill") or "pick", "small": o.get("small"),
+               # the flagship rule (2026-12-12): the main PUJ's old fill (the 6/4 split, no rules), and the build's flagship flags
+               "fill_shadow_pujsplit": o.get("fill_shadow_pujsplit"), "flagship_flags": (B.get("pick") or {}).get("flagship_flags"),
                "fill_shadow_zs": o.get("fill_shadow_zs"), "fill_shadow_nozs": o.get("fill_shadow_nozs"), "zs_pair": o.get("zs_pair"),
                "main_fill": (B.get("pick") or {}).get("mainFill") or "random", "ids": o["ids"], "profiles": o.get("profiles"), "contests": o.get("contests"),
                "entries": o.get("entries"), "msgs": o.get("msgs"), "blend": o.get("blend"), "sources": [x["name"] for x in night.get("sources") or []], "page_errors": o.get("errors") or [],

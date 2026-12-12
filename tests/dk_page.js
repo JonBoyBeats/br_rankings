@@ -1266,20 +1266,21 @@ function audit(name, L, o) {
     const rp = per ? rank(per) : [], rb = rank(B.values), differ = JSON.stringify(rp.slice(0, 20)) !== JSON.stringify(rb.slice(0, 20));
     const seed0 = state.nightsSeed; state.nightsSeed = 7;
     const def = $("flagFill").value; $("flagFill").value = "best";       // the 12-07 fill (previous since 2026-12-09's PUJ split)
+    const fr0 = FILL_RULES.flagship.live; FILL_RULES.flagship.live = false;      // 2026-12-12: the fill before the flagship rule (its own test: dk_flag_rules.js)
     const a = {}; await pickPortfolios(a);
     const save = B.per_contest[P]; B.per_contest[P] = B.values.slice(); const b = {}; await pickPortfolios(b);
     // a payout table that ranks the other way from the blended values: the PUJ's picks must differ from the blended ranking's
     B.per_contest[P] = B.values.map(x => -x); const d = {}; await pickPortfolios(d); B.per_contest[P] = save;
     $("flagFill").value = "random"; const c = {}; await pickPortfolios(c); $("flagFill").value = def;
-    state.nightsSeed = seed0;
+    state.nightsSeed = seed0; FILL_RULES.flagship.live = fr0;
     const first = (a[P] || [])[0], k0 = CUT.keep.indexOf(first);
     return { def, has: !!per && per.length === CUT.keep.length, differ, nA: (a[P] || []).length,
              top: per ? per[k0] === Math.max.apply(null, per) : false, vsBlended: JSON.stringify(d[P]) !== JSON.stringify(b[P]), natSame: JSON.stringify(a[P]) === JSON.stringify(b[P]), vsRandom: JSON.stringify(a[P]) !== JSON.stringify(c[P]),
              mainsSame: Object.keys(a).filter(cid => profileOf(slate.contests.find(x => String(x.id) === cid)) === "main").every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])),
              doc: buildDoc().pick.flagFill, tierA: (renderCut(), ($("tierAn") || {}).textContent || "") };
   });
-  check("flagship best first by its own payout (previous since 2026-12-09): Flagship fill defaults to the PUJ split; the board keeps each contest's own simulated payout; the PUJ's first pick is its own best, and its picks differ from the blended ranking's (the payout tables differ) and from top-half random; the build records pick.flagFill best",
-        fbo.def === "andone" && fbo.has && fbo.differ && fbo.nA >= 1 && fbo.top && fbo.vsBlended && fbo.vsRandom && fbo.doc === "best", JSON.stringify(fbo));
+  check("flagship best first by its own payout (previous since 2026-12-09): Flagship fill defaults to Best first (2026-12-12: the split is code only, PUJ_SPLIT); the board keeps each contest's own simulated payout; the PUJ's first pick is its own best, and its picks differ from the blended ranking's (the payout tables differ) and from top-half random; the build records pick.flagFill best",
+        fbo.def === "best" && fbo.has && fbo.differ && fbo.nA >= 1 && fbo.top && fbo.vsBlended && fbo.vsRandom && fbo.doc === "best", JSON.stringify(fbo));
   /* The PUJ split (2026-12-09, the owner's override of the fill freeze): each Pull Up Jumper of n entries takes round(0.6 x n) lineups
      drawn at random (seeded: the nights seed and its contest id) from tonight's largest And-One portfolio and the first n - that of its
      own best-first fill, under every cap; Best first, own payout (previous) restores the 12-07 fill; NBA has no split. */
@@ -1287,6 +1288,8 @@ function audit(name, L, o) {
     const P = "197791872", AO = "197791874", HF = "197791877", inp = cid => document.querySelector('#entriesBox input[data-cid="' + cid + '"]');
     const keep = { [P]: inp(P).value, [AO]: inp(AO).value }, seed0 = state.nightsSeed, mc0 = $("maxCore").value, mn0 = $("maxNight").value, mu0 = $("maxUse").value, mx0 = $("maxExpo").value, mq0 = $("minUnique").value, def = $("flagFill").value;
     const pf0 = PF, src0 = PUJ_SRC, out = { def, maxUse0: mu0 };
+    // 2026-12-12: the split is the previous fill (code only): on, with the flagship rule off, as the shadow fill_shadow_pujsplit runs it
+    const sp0 = PUJ_SPLIT.on, fr0 = FILL_RULES.flagship.live; PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false;
     $("maxUse").value = 10;       // the default (this run set it lower above): an And-One lineup can go in the PUJ too
     const run = async (seed, nP, nA) => { state.nightsSeed = seed; inp(P).value = nP; inp(AO).value = nA; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[P] || null)) }; };
     try {
@@ -1307,7 +1310,7 @@ function audit(name, L, o) {
       out.otherSeed = r2.rec.seed !== r1.rec.seed && JSON.stringify(r2.rec.drawn) !== JSON.stringify(r1.rec.drawn);
       out.msg = /Pull Up Jumper \[\$2K to 1st\] split: 6 from And-One \(random\) \+ 4 flagship/.test(r1.m);
       // PREVIOUS: Best first, own payout gives the 12-07 fill: the PUJ is its flagship fill, every other contest identical
-      $("flagFill").value = "best"; const rp = await run(7, 10, 20); $("flagFill").value = def;
+      PUJ_SPLIT.on = false; const rp = await run(7, 10, 20); PUJ_SPLIT.on = true;
       out.prev = JSON.stringify(rp.a[P]) === JSON.stringify(r1.rec.flagship_fill) && rp.rec === null &&
                  Object.keys(r1.a).filter(cid => cid !== P).every(cid => JSON.stringify(rp.a[cid]) === JSON.stringify(r1.a[cid]));
       // the caps, on the default settings (Max core 15%): Max contests per lineup, the night cap, the PUJ's Max exposure, Min unique, Max core
@@ -1361,13 +1364,13 @@ function audit(name, L, o) {
       // NBA: no split, nothing in the build
       CBB_ONLY = false; const nb = {}; await pickPortfolios(nb); out.nba = { split: Object.keys(LAST_PUJ).length, doc: pujPick().pujFill === undefined }; CBB_ONLY = true;
     } finally {
-      $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; $("maxUse").value = mu0; $("flagFill").value = def; state.nightsSeed = seed0; inp(P).value = keep[P]; inp(AO).value = keep[AO];
+      $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; $("maxUse").value = mu0; $("flagFill").value = def; PUJ_SPLIT.on = sp0; FILL_RULES.flagship.live = fr0; state.nightsSeed = seed0; inp(P).value = keep[P]; inp(AO).value = keep[AO];
       PF = pf0; PUJ_SRC = src0; pfSave(); pujSave(); renderEntries();
     }
     return out;
   });
-  check("PUJ split: Flagship fill defaults to the split; a 10-entry PUJ takes 6 from the And-One portfolio and 4 from its flagship fill (its first 4), said in the fill line",
-        pj.def === "andone" && JSON.stringify(pj.split) === "[6,4,10,6,4]" && pj.first4 && pj.msg, JSON.stringify(pj));
+  check("PUJ split (previous from 2026-12-12, PUJ_SPLIT.on, code only; Flagship fill defaults to Best first): a 10-entry PUJ takes 6 from the And-One portfolio and 4 from its flagship fill (its first 4), said in the fill line",
+        pj.def === "best" && JSON.stringify(pj.split) === "[6,4,10,6,4]" && pj.first4 && pj.msg, JSON.stringify(pj));
   check("PUJ split: the drawn lineups are a subset of the And-One portfolio, each entry tagged by its source", pj.subset, JSON.stringify(pj));
   check("PUJ split: a seeded random draw, not the And-One's top 6 by board value; the same seed repeats it exactly, another seed draws differently", pj.notTop6 && pj.repro && pj.otherSeed, JSON.stringify(pj));
   check("PUJ split: caps respected (Max contests per lineup, the night cap, the PUJ's Max exposure and Max%, Min unique, Max core; distinct entries)",
@@ -1479,7 +1482,7 @@ function audit(name, L, o) {
     const others = Object.keys(b);
     return { small, profs: small.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid))), puj: JSON.stringify(a["197791872"]) === JSON.stringify(b["197791872"]) && (b["197791872"] || []).length > 0,
              same: others.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), others: others.length, got: small.map(cid => (a[cid] || []).length),
-             msg: /The small group, filled on its own/.test(ma), short: small.map(cid => { const c = slate.contests.find(x => String(x.id) === cid); return new RegExp(c.name.replace(/[$[\]().+*?]/g, "\\$&") + " \\[Small[^\\]]*\\]: \\d+ of \\d+[^;]*; short by \\d+: ").test(ma); }) };
+             msg: /The small group, filled on its own/.test(ma), short: small.map(cid => { const c = slate.contests.find(x => String(x.id) === cid); return new RegExp(c.name.replace(/[$[\]().+*?]/g, "\\$&") + " \\[Small[^\\]]*\\]: \\d+ of \\d+[^\\[]*short by \\d+: ").test(ma); }) };
   });
   check("the small group fills on its own: the Pull Up Jumper's picks and every other contest's identical with and without small contests entered; the small contests (flagship profile) get their own",
         iso.small.length >= 1 && iso.profs.every(p => p === "flagship") && iso.puj && iso.same && iso.others >= 2 && iso.got.every((n, i) => n >= 1 || iso.short[i]) && iso.msg, JSON.stringify(iso));      // 2026-12-12: a small contest the rules leave empty says short by N
@@ -1706,7 +1709,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · small rules$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first · flagships best first \(own payout\) · flagship rule · small rules$/.test(await pg.textContent("#fillSetSum")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -2522,7 +2525,7 @@ function audit(name, L, o) {
     heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["FILL", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
-        fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · small rules$/.test(fb.sum) &&
+        fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · flagship rule · small rules$/.test(fb.sum) &&
         ["Tonight %", "\u0394", "Min"].every(h => fb.heads.includes(h)) && fb.heads.some(h => /^Bank/.test(h)) && !fb.heads.includes("Here") && !fb.heads.includes("Room"), JSON.stringify(fb));      // 2026-12-11: the one table on the Fill step too
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {

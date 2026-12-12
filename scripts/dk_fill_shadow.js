@@ -141,9 +141,14 @@ else (async () => {
     // (2026-12-12) the small-field type: Small fill "rules" (pick.smallFill, the default from 12-12) as the build ran it, its cutoff
     // (pick.small.cut; a build before it: prev, the 12-07 rule it was filled under) and its field's shape (pick.small.shape;
     // before it: "flag", the small group shared the Pull Up Jumper's field)
-    const FF = pk.pujFill === "andone" ? "andone" : pk.flagFill === "best" ? "best" : "random", SF = pk.smallFill === "andone" || pk.smallFill === "rules" ? pk.smallFill : "pick";
+    // (2026-12-12) the PUJ split is no longer a Flagship fill option (PUJ_SPLIT.on, code only): a build that ran it (pick.pujFill
+    // "andone") replays with Best first and PUJ_SPLIT on; the flagship rule as the build ran it (pick.rules.flagship; absent: off)
+    const FF = pk.flagFill === "best" || pk.pujFill === "andone" ? "best" : "random", SF = pk.smallFill === "andone" || pk.smallFill === "rules" ? pk.smallFill : "pick";
     if ($("flagFill")) $("flagFill").value = FF;
     if ($("smallFill")) $("smallFill").value = SF;
+    const SPLIT0 = typeof PUJ_SPLIT !== "undefined" && pk.pujFill === "andone", FRULE0 = !!(pk.rules && pk.rules.flagship);
+    if (typeof PUJ_SPLIT !== "undefined") PUJ_SPLIT.on = SPLIT0;
+    if (typeof FILL_RULES !== "undefined" && FILL_RULES.flagship) FILL_RULES.flagship.live = FRULE0;
     if ($("smallCut")) $("smallCut").value = (pk.small && pk.small.cut) || "prev";
     if ($("smallShape")) $("smallShape").value = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
@@ -232,6 +237,17 @@ else (async () => {
         Object.keys(so).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && isSmallC(c)) res.fill_shadow_small_norules[cid] = so[cid]; });
       } finally { SMALL_RULES.off = false; $("mainFill").value = mf0; }
     }
+    // fill_shadow_pujsplit (2026-12-12, Jon's decision: the main Pull Up Jumper fills from its own top under the flagship rule, the 6/4
+    // split dropped; PREVIOUS = the fill before: the 6 And-One + 4 split, no rules): the live fill with PUJ_SPLIT on and the rules
+    // off (FILL_RULES[k].live false), kept for the main PUJ; only for a build filled with the flagship rule. Logging only; read
+    // beside the 12-17 projection-order verdict. Run before the zs pair (which truncates the bank), so every arm above is unchanged
+    if (FRULE0 && !SPLIT0) {
+      const mf0 = $("mainFill").value, live0 = {}; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; PUJ_SPLIT.on = true;
+      ["flagship", "main"].forEach(k => { if (FILL_RULES[k]) { live0[k] = FILL_RULES[k].live; FILL_RULES[k].live = false; } });
+      try { const po = {}; msgs.fill_shadow_pujsplit = await pickPortfolios(po); res.fill_shadow_pujsplit = {};
+        Object.keys(po).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && flagFlagsC(c)) res.fill_shadow_pujsplit[cid] = po[cid]; });
+      } finally { PUJ_SPLIT.on = SPLIT0; Object.keys(live0).forEach(k => { FILL_RULES[k].live = live0[k]; }); $("mainFill").value = mf0; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -264,7 +280,7 @@ else (async () => {
       zsPair.secs = (Date.now() - t0) / 1000;
     }
     return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
-             fill_shadow_small_norules: res.fill_shadow_small_norules || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
+             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
