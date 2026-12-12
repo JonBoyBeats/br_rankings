@@ -1701,8 +1701,11 @@ SMALLRULES_FROM, SMALLRULES_REVIEW, SMALLRULES_REOPEN = "2026-12-12", 10, 6
 
 
 def small_rules_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
-    """Per graded small contest from SMALLRULES_FROM: {date, draft_group, contest_id, contest, entries, who (entered / norules),
-    lineups, finish_sum, dollars}. RED lines for a rules build with graded small standings and no norules shadow."""
+    """Per graded small contest from SMALLRULES_FROM: {date, draft_group, contest_id, contest, entries, who (entered / norules /
+    as_entered), lineups, finish_sum, dollars}. RED lines for a rules build with graded small standings and no norules shadow.
+    entered is the build's portfolio AS FILLED; as_entered (2026-12-12, Jon via the hub, the late swap audit) is our own entries
+    AS ENTERED in the standings (E.USER's rows: late swaps included, hand copies too), on their real points; absent when the file
+    has none of ours."""
     out, red = [], []
     for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
         try:
@@ -1735,10 +1738,11 @@ def small_rules_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
             n, pay = len(field), E.pay_table(meta.get("payouts"))
             hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
             arms = {"entered": [b["pool"][i] for i in pf.get(cid) or [] if i not in hand], "norules": nr.get(cid) or []}
-            for who, Ls in arms.items():
+            ours = [e["points"] for e in entries if (e.get("name") or "").lower().startswith(E.USER)]
+            for who, Ls in list(arms.items()) + ([("as_entered", ours)] if ours else []):
                 if not Ls:
                     continue
-                sc = [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
+                sc = Ls if who == "as_entered" else [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
                 ps = [E.placed(s, field) for s in sc]
                 out.append({"date": b["day"], "draft_group": str(b.get("draft_group")), "contest_id": cid, "contest": meta.get("name"),
                             "entries": n, "who": who, "lineups": len(Ls), "finish_sum": sum((p - 1) / max(1, n - 1) for p in ps),
@@ -1763,6 +1767,10 @@ def small_rules_lines(rows=None, red=None, hand_ids=None, builds_dir=None, shado
            "finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split). Review at %d small contests: rules-on "
            "worse on finish in %d+ of them reopens the rules. Hand copies out." % (SMALLRULES_REVIEW, SMALLRULES_REOPEN), ""]
     out += red or []
+    if any("as_entered" in a for _, a in cs):
+        out.append("Two grades (2026-12-12, the late swap audit): AS FILLED is the build's portfolio (the reopen counter's); AS ENTERED is our own "
+                   "entries in the standings, late swaps included (hand copies too), against the same no-rules control.")
+        out.append("")
     win = cs[:SMALLRULES_REVIEW]
     worse = sum(1 for _, a in win if fin(a["entered"]) > fin(a["norules"]))
     better = sum(1 for _, a in win if fin(a["entered"]) < fin(a["norules"]))
@@ -1775,9 +1783,18 @@ def small_rules_lines(rows=None, red=None, hand_ids=None, builds_dir=None, shado
                    if worse >= SMALLRULES_REOPEN else "- REVIEW DUE: %d small contests graded; rules-on worse in %d (reopen at %d+)" % (len(win), worse, SMALLRULES_REOPEN))
     for (d, cid), a in cs:
         e, v = a["entered"], a["norules"]
-        out.append("  - %s %s (%s): entered %d lineups, finish %.4f, $%.2f; no rules %d lineups, finish %.4f, $%.2f; %s" % (
-            d, cid, e.get("contest") or "", int(e["lineups"]), fin(e), float(e["dollars"]), int(v["lineups"]), fin(v), float(v["dollars"]),
+        out.append("  - %s %s (%s): %s %d lineups, finish %.4f, $%.2f; no rules %d lineups, finish %.4f, $%.2f; %s" % (
+            d, cid, e.get("contest") or "", "as filled" if "as_entered" in a else "entered", int(e["lineups"]), fin(e), float(e["dollars"]), int(v["lineups"]), fin(v), float(v["dollars"]),
             "WORSE" if fin(e) > fin(v) else "better" if fin(e) < fin(v) else "level"))
+        if "as_entered" in a:
+            x = a["as_entered"]
+            out.append("    - as entered (standings, late swaps in) %d lineups, finish %.4f, $%.2f; %s than no rules" % (
+                int(x["lineups"]), fin(x), float(x["dollars"]), "WORSE" if fin(x) > fin(v) else "better" if fin(x) < fin(v) else "level"))
+    ae = [a for _, a in win if "as_entered" in a]
+    if ae:
+        out.append("- as entered (standings): worse than no rules on finish in %d of %d of these contests, better in %d; won $ as entered − no rules %+.2f" % (
+            sum(1 for a in ae if fin(a["as_entered"]) > fin(a["norules"])), len(ae), sum(1 for a in ae if fin(a["as_entered"]) < fin(a["norules"])),
+            sum(float(a["as_entered"]["dollars"]) - float(a["norules"]["dollars"]) for a in ae)))
     return out + [""]
 
 

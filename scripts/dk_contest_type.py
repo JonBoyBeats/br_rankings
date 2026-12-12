@@ -160,6 +160,14 @@ def _read(path):
         return list(csv.DictReader(f))
 
 
+def page_type_of(c, lobby=None):
+    """The page's four-way type (mains / flagship / small / sharp) for a lobby record c: its stored row in contest_types.csv
+    (the type column) when there is one, else page_type on the lobby (2026-12-12, the late swap audit: Small and Sharp graded apart)."""
+    k = None if c is None or c.get("id") is None else str(c.get("id"))
+    st = stored_types().get(k) if k else None
+    return st["type"] if st and st.get("type") else page_type(c, lobby)
+
+
 def type_row(c, lobby, date, draft_group):
     t = page_type(c, lobby)
     return {"date": date, "draft_group": str(draft_group), "contest_id": str(c.get("id")), "contest": c.get("name") or "",

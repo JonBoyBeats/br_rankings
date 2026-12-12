@@ -118,6 +118,20 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
         stAll.rules.length === 3 && stAll.rules.filter(r => r.type === "flagship").every(r => r.ok && r.src === "standings") && stSome.rules.filter(r => r.type === "flagship").every(r => r.ok && r.src === "standings+page") &&
         stAll.ruleHtml.some(t => /on real ownership \(standings\)/.test(t)) && stSome.ruleHtml.some(t => /real ownership for the started players \(standings\), the page's for the rest/.test(t)),
         JSON.stringify([stAll.rules.slice(0, 3), stSome.rules.slice(0, 3), stAll.ruleHtml.slice(0, 1)]));
+  // the swap log (S3): each entry's contest type, its rule failures and flags as entered and after, and the ownership they were on
+  await runOwn("own", "75");
+  const lg = await pg.evaluate(() => {
+    try { localStorage.removeItem("dkcbb-swaplog:" + slate.draft_group_id); } catch (e) {}
+    SWAP.acc = {}; SWAP.res.filter(p => p.steps.length).forEach(p => { SWAP.acc[p.entryId] = 1; });
+    swapExport();
+    const e = (JSON.parse(localStorage.getItem("dkcbb-swaplog:" + slate.draft_group_id) || "[]").pop() || {}).entries || [];
+    return { n: e.length, ok: e.every((x, k) => { const p = SWAP.res[k], R = p.rules;
+      return x.type === contestType(contestOf(x.contest)) && x.rules && x.rules.own === "page" && x.rules.set === rulesFor(contestOf(x.contest)) &&
+        JSON.stringify(x.rules.before) === JSON.stringify(R.before) && JSON.stringify(x.rules.after) === JSON.stringify(R.after); }),
+      types: [...new Set(e.map(x => x.type))].sort(), flags: e.filter(x => x.type === "flagship").every(x => Array.isArray(x.rules.after.flags)) };
+  });
+  check("swap log: every entry's contest type, rule failures and flagship flags as entered and after, and the ownership used", lg.n === 13 && lg.ok && lg.flags &&
+        JSON.stringify(lg.types) === JSON.stringify(["flagship", "mains", "sharp", "small"]), JSON.stringify(lg));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

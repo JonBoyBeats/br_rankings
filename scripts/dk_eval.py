@@ -4284,6 +4284,7 @@ def swap_log(d):
 
 
 SMALL_SWAP = os.path.join(DK, "small_swap.csv")
+SHARP_SWAP = os.path.join(DK, "sharp_swap.csv")         # the Sharp contests' rows from 2026-12-12 (small_swap.csv keeps Small's)
 SMALL_SWAP_COLS = ["date", "draft_group", "contest_id", "contest", "field", "standings_loaded", "exports", "swaps", "entries",
                    "entered_finish", "noswap_finish", "entered_dollars", "noswap_dollars", "fees"]
 
@@ -4295,9 +4296,12 @@ def smallswap(a):
     before the page logged it), whether the contest's real lineups (standings) were loaded, the exports and accepted swap
     steps, and on the real standings the entered lineups (the last export's: after if accepted, else before) against no
     swap (the first export's befores): mean finish percentile (rank - 1) / (n - 1) and dollars (ties split). Rewrites
-    small_swap.csv; aggregates only (no entry IDs, no lineups)."""
+    small_swap.csv; aggregates only (no entry IDs, no lineups).
+    Small and Sharp apart (2026-12-12, Jon via the hub, the late swap audit): from dk_contest_type.FEE_CLASSES_FROM a small contest
+    whose page type (contest_types.csv, else page_type on the lobby: dk_contest_type.page_type_of) is sharp goes to sharp_swap.csv
+    (same columns; written once it has a row), the rest stay in small_swap.csv; nights before stay as they were."""
     import dk_contest_type as CT
-    mirror, out = Mirror(a.mirror), []
+    mirror, out, sharp = Mirror(a.mirror), [], []
     for lp in sorted(glob.glob(os.path.join(a.sync, "cbb", "*", "swaplog.json"))):
         try:
             d = json.load(open(lp))
@@ -4335,12 +4339,16 @@ def smallswap(a):
                         if sc:
                             row[lab + "_finish"] = round(S.mean((placed(x, field) - 1) / max(1, n - 1) for x in sc), 4)
                             row[lab + "_dollars"] = round(sum(split_prize(x, field, pay) for x in sc), 2)
-            out.append(row)
-    with open(SMALL_SWAP, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=SMALL_SWAP_COLS, lineterminator="\r\n"); w.writeheader(); w.writerows(out)
-    g = [r for r in out if r.get("entered_finish") is not None and r.get("noswap_finish") is not None]
-    print("small-group late swap: %d contests logged, %d graded%s -> %s" % (len(out), len(g), (": entered minus no swap, finish %+.3f, $%+.2f" % (
-        S.mean(r["entered_finish"] - r["noswap_finish"] for r in g), sum(r["entered_dollars"] - r["noswap_dollars"] for r in g))) if g else "", SMALL_SWAP))
+            sharp_c = d["day"] >= CT.FEE_CLASSES_FROM and CT.page_type_of(c, (sl or {}).get("contests")) == "sharp"
+            (sharp if sharp_c else out).append(row)
+    for path, rows, lab in ((SMALL_SWAP, out, "small-group"), (SHARP_SWAP, sharp, "sharp")):
+        if path == SHARP_SWAP and not rows and not os.path.exists(path):
+            continue
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SMALL_SWAP_COLS, lineterminator="\r\n"); w.writeheader(); w.writerows(rows)
+        g = [r for r in rows if r.get("entered_finish") is not None and r.get("noswap_finish") is not None]
+        print("%s late swap: %d contests logged, %d graded%s -> %s" % (lab, len(rows), len(g), (": entered minus no swap, finish %+.3f, $%+.2f" % (
+            S.mean(r["entered_finish"] - r["noswap_finish"] for r in g), sum(r["entered_dollars"] - r["noswap_dollars"] for r in g))) if g else "", path))
 
 
 FIELD_USERS = os.path.join(DK, "field_users.csv")

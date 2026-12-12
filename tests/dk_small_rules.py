@@ -63,6 +63,19 @@ try:
     ls = SC.small_rules_lines(sr, red, hand_ids=set())
     check("the counter: 1 of 10 contests, rules-on worse in 1; WORSE on the contest line", any("small contests 1 of 10: rules-on worse on finish in 1, better in 0, level 0" in x for x in ls) and any("WORSE" in x for x in ls), ls)
     check("no review line before 10 contests", not any("REVIEW DUE" in x or "REOPEN" in x for x in ls))
+    # as entered (2026-12-12, the late swap audit): our own rows in the standings (E.USER) graded beside as filled, named apart
+    sp = os.path.join(ST, "contest-standings-7.csv")
+    keep = open(sp).read()
+    with open(sp, "a", newline="") as f:
+        csv.writer(f).writerow([6, 5006, E.USER + " (1/1)", 0, 95, "", "", "", "", "", ""])      # 95 -> 2nd of 6 (tied 90 below)
+    sa, _ = SC.small_rules_rows(B, SH, ST)
+    ae = next((r for r in sa if r["who"] == "as_entered"), None)
+    la = SC.small_rules_lines(sa, [], hand_ids=set())
+    check("as entered: our standings row graded (1 lineup, its real points, 2nd of 6) beside as filled and no rules; both named on the lines",
+          ae is not None and ae["lineups"] == 1 and ae["finish_sum"] == (2 - 1) / 5 and {r["who"] for r in sa} == {"entered", "norules", "as_entered"} and
+          any("as filled 2 lineups" in x for x in la) and any("as entered (standings, late swaps in) 1 lineups" in x for x in la) and
+          any(x.startswith("- as entered (standings): worse than no rules on finish in 0 of 1") for x in la), (ae, la))
+    open(sp, "w", newline="").write(keep)
     # ten made-up contests: 6 worse -> RED REOPEN; 5 worse -> REVIEW DUE
     mk = lambda i, e, v: [dict(date="2026-12-%02d" % (12 + i), draft_group="1", contest_id=str(100 + i), contest="c", entries=10, who="entered", lineups=2, finish_sum=2 * e, dollars=0),
                           dict(date="2026-12-%02d" % (12 + i), draft_group="1", contest_id=str(100 + i), contest="c", entries=10, who="norules", lineups=2, finish_sum=2 * v, dollars=5)]
@@ -91,6 +104,13 @@ check("contest_type: $1 And-One at 89, 237 and 47,000; a 95-entry Quarter Jukebo
 check("contest_type: Pull Up Jumpers at 100 and 470 and a Pull-Up name: flagship", [ct("CBB $1K Early Pull Up Jumper", 100, 15), ct("CBB $6K Pull Up Jumper", 470, 15), ct("CBB $3K Pull-Up", 235, 15)] == ["flagship"] * 3)
 check("contest_type: no fee, or before 12-12, the 12-07 rule unchanged (High Five main, a 89 And-One small)",
       ct("CBB $500 High Five", 237, None) == "main" and ct("CBB $75 And-One", 89, 1, "2026-12-11") == "small" and T.contest_type("CBB $75 And-One", 89, date=D) == "small")
+
+# Small and Sharp apart (2026-12-12, the late swap audit): page_type_of reads contest_types.csv's type, else page_type on the lobby
+lob = [{"id": "901", "name": "CBB $1.25K Full Court Press [3 Entry Max]", "size": 44, "entry_fee": 33}, {"id": "902", "name": "CBB $750 High Five [Single Entry]", "size": 178, "entry_fee": 5}]
+st0 = next((r for r in T.stored_types().values() if r.get("type") == "sharp"), None)
+check("page_type_of: the lobby's Full Court Press (44 seats, ~30 users) sharp, the High Five (178) small; a stored contest its stored type",
+      T.page_type_of(lob[0], lob) == "sharp" and T.page_type_of(lob[1], lob) == "small" and
+      (st0 is None or T.page_type_of({"id": st0["contest_id"], "name": "x", "size": 100000, "entry_fee": 1}, []) == "sharp"), st0)
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
