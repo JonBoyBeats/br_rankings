@@ -1078,8 +1078,12 @@ function store(k, v) {
 }
 function key() { return "dkcbb:" + slate.draft_group_id; }
 function save() {
+  // the marks' own time: they changed now. X / L / punt-in sync too from 2026-12-12 (_mk2 carries them): a state saved before keeps
+  // its time until a mark really changes (its old _mk compared), and a device with no marks yet never claims to be newer
   var mk = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars]);
-  if (mk !== state._mk) { state.syncAt = Date.now(); state._mk = mk; }      // the marks' own time: they changed now
+  var mk2 = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars, state.excl, state.lock, state.deepIn]);
+  if (state._mk2 != null ? mk2 !== state._mk2 : state._mk != null && mk !== state._mk) state.syncAt = Date.now();
+  state._mk = mk; state._mk2 = mk2;
   store(key(), state); if (typeof syncMarks === "function") syncMarks();
 }
 var isG = DKSim.isG, isF = DKSim.isF;
@@ -6662,9 +6666,11 @@ function syncLater(name, fn, ms) {      // debounced: the latest state goes once
 }
 function syncDir() { return (CBB_ONLY ? "cbb/" : "nba/") + slate.draft_group_id + "/"; }
 function syncMarks() { syncLater("marks", function () {
-  var body = JSON.stringify({ outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {} });
+  // excl (X), lock (L) and deepIn (a punt brought in) since 2026-12-12: before, they reached another device only inside a saved build
+  var mk = { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {},
+             excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} }, body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
-  syncPut(syncDir() + "marks.json", JSON.stringify({ at: state.syncAt || Date.now(), outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {} })); }); }
+  syncPut(syncDir() + "marks.json", JSON.stringify(Object.assign({ at: state.syncAt || Date.now() }, mk))); }); }
 function syncSwap() { syncLater("swap", function () {
   syncPut(syncDir() + "swap.json", JSON.stringify({ at: SWAP.syncAt = Date.now(), stand: SWAP.stand.map(function (f) { return { name: f.name, text: f.text, at: f.at, contest: f.contest }; }), ent: SWAP.entText || null })); }); }
 function syncMine(lu) { syncLater("mylu", function () { syncPut(syncDir() + "mylu.json", JSON.stringify(lu)); }, 1500); }
@@ -6786,7 +6792,8 @@ async function syncPull() {             // when a slate opens: the newer of each
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
     if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; state.syncAt = mk.at;
-      store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars and Proj edits"); } } catch (e) {} }
+      if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
+      store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
   var w = await syncGet(dir + "swap.json");
   if (w && String(slate.draft_group_id) === dg) { try { var sw = JSON.parse(w.text); SYNC.last[dir + "swap.json"] = w.text;
     if (sw.at > (SWAP.syncAt || 0) && (sw.stand && sw.stand.length || sw.ent)) { SWAP.stand = sw.stand || []; SWAP.syncAt = sw.at;
