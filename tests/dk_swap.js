@@ -323,6 +323,18 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
         exD.csv === null && exD.errors.length === 1 && /the same lineup as entry/.test(exD.errors[0]) && !!exOk.csv && key(same) === key(solo[1].next),
         JSON.stringify([exD.errors, exOk.errors])); }
 
+// the page's hooks (2026-12-12, the type's Max exposure): o.check refusing a player passes his swap over for the next best, named
+// in p.skipped; o.commit hears each entry's lineup as entered and as proposed
+{ const seedR = () => { let x = 21; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const base = { by, own: C.own, field: 120, plays, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 1, ours: OURS.rows };
+  const a = W.run(Object.assign({ random: seedR() }, base)).proposals[0], bar = a.steps[0] && a.steps[0].swap[1], heard = [];
+  const b = W.run(Object.assign({ random: seedR(), check: (eid, ids, old) => ids.indexOf(bar) >= 0 && old.indexOf(bar) < 0 ? { kind: "expo", id: bar } : null,
+    commit: (eid, old, ids) => heard.push([eid, old.slice().sort().join(), ids.slice().sort().join()]) }, base)).proposals[0];
+  check("hooks: o.check refusing the best swap's player gives the next best without him (skipped names it); o.commit hears the entry as entered and as proposed",
+        !!bar && b.steps.every(x => x.swap[1] !== bar) && b.skipped && b.skipped[0].why.kind === "expo" && b.skipped[0].swap.join() === a.steps[0].swap.join() &&
+        heard.length === 1 && heard[0][0] === OURS.rows[0].entryId && heard[0][1] === OURS.rows[0].ids.slice().sort().join() && heard[0][2] === b.next.slice().sort().join(),
+        JSON.stringify([a.steps.map(x => x.swap), b.steps.map(x => x.swap), b.skipped, heard.length])); }
+
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
 console.log(`${passes.length} passed, ${fails.length} failed`);

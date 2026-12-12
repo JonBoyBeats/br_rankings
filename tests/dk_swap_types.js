@@ -1,0 +1,98 @@
+// Late swap by contest type (2026-12-12, Jon via the hub, the late swap audit; college only): dk.html on the page fixture
+// (tests/dk_fixture, the 2026-11-16 slate, 156660) with a MADE-UP entries file (8-digit made-up entry IDs, the page's own field
+// lineups) in a Pull Up Jumper (Flagship), the And-One and Quarter Jukebox (Mains), the High Five (Small) and the Swish (Sharp).
+// Checks: the Projected ownership field draws toward the contest type's field gamma (1.00 / 1.05 / 1.10 / 1.20) through the
+// fill's own ownTarget, Contest standings' ownership is unchanged; the type's Max exposure holds across its entries after the
+// proposed swaps (a swap bringing a player past it passed over for the next best and named), Small and Sharp uncapped.
+//   node tests/dk_swap_types.js [root dir]
+const { chromium } = require("playwright");
+const fs = require("fs"), os = require("os"), path = require("path");
+const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "..")), FIX = path.join(__dirname, "dk_fixture");
+const passes = [], fails = [];
+function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !detail ? "" : ": " + detail)); }
+
+(async () => {
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "swtypes-")), { viewport: { width: 1440, height: 1000 }, timezoneId: "UTC" });
+  await ctx.addInitScript(() => { let a = 20261212; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
+  const pg = await ctx.newPage(), errors = [];
+  pg.on("pageerror", e => errors.push(e.message));
+  await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await pg.route(/raw\.githubusercontent|api\.github\.com|site\.api\.espn\.com|dk_cbb_writeups|gate\.json|own_watch\.json|field_fit\.json|lab\.json|bank_noise|triangulation|own_va/, r => r.fulfill({ status: 404, body: "" }));
+  for (const [re, f] of [[/dk_cbb_morning/, "dk_cbb_morning.json"], [/dk_cbb_field/, "dk_cbb_field.json"], [/cbb_news/, "cbb_news.json"], [/dk_cbb_teams/, "dk_cbb_teams.json"]])
+    await pg.route(re, r => r.fulfill({ path: path.join(FIX, f), contentType: "application/json" }));
+  await pg.goto("file://" + path.join(ROOT, "dk.html"));
+  await pg.waitForFunction(() => typeof rows !== "undefined" && rows && rows.length > 0 && fieldOf() && fieldOf().field && fieldOf().field.length, null, { timeout: 60000 });
+
+  // the entries file and a spy on DKSwap.run (each call's contest, ownership and hooks)
+  const setup = await pg.evaluate(() => {
+    const by = {}; rows.forEach(r => { by[r.id] = r; });
+    const F = fieldOf(), cx = ctx(), at = Date.parse("2026-11-17T01:30Z"), isSt = id => Date.parse(by[id].game_start || "") < at;
+    const want = [[/Pull Up Jumper/, 3], [/And-One/, 3], [/Quarter Jukebox/, 3], [/High Five/, 2], [/Swish/, 2]];
+    const ent = ["Entry ID,Contest Name,Contest ID,Entry Fee,G,G,G,F,F,F,UTIL,UTIL,,Instructions"], cs = [];
+    let n = 0, j = 0;
+    want.forEach(([re, k]) => { const c = slate.contests.find(x => re.test(x.name)); cs.push([String(c.id), c.name, contestType(c)]);
+      for (let e = 0; e < k; e++) { const ids = DKSim.assign(cx, F.field[j++]);
+        ent.push([String(93000000 + n++), '"' + c.name + '"', c.id, "$" + c.entry_fee].concat(ids.map(id => by[id].name + " (" + id + ")" + (isSt(id) ? " (LOCKED)" : ""))).join(",") + ","); } });
+    window.__ENT = ent.join("\n") + "\n";
+    window.__spy = []; const run0 = DKSwap.run;
+    DKSwap.run = function (o) { const cid = o.ours && o.ours[0] && o.ours[0].contestId; window.__spy.push({ cid, own: o.own, standings: !!o.standings, check: !!o.check, commit: !!o.commit }); return run0(o); };
+    return { cs, gammas: cs.map(([cid]) => typeFieldGamma(contestOf(cid))) };
+  });
+  check("the fixture's contests are one of each type: Flagship, Mains x2, Small, Sharp",
+        JSON.stringify(setup.cs.map(c => c[2])) === JSON.stringify(["flagship", "mains", "mains", "small", "sharp"]), JSON.stringify(setup.cs));
+  check("typeFieldGamma: Mains 1.00, Flagship 1.05 (OWN_GAMMA.flagship), Small 1.10, Sharp 1.20 (smallGamma), as the fill's fields",
+        JSON.stringify(setup.gammas) === JSON.stringify([1.05, 1, 1, 1.1, 1.2]), JSON.stringify(setup.gammas));
+
+  const runOwn = async (field, mainsCap) => pg.evaluate(async ([field, mainsCap]) => {
+    SWAP.ent = DKSwap.parseEntries(window.__ENT); SWAP.entText = window.__ENT; SWAP.pend = null; SWAP.stand = [];
+    if (field === "stand") {      // made-up standings for the Pull Up Jumper: field lineups, the unstarted slots LOCKED
+      const by = {}; rows.forEach(r => { by[r.id] = r; }); const at = Date.parse("2026-11-17T01:30Z"), isSt = id => Date.parse(by[id].game_start || "") < at;
+      const c = slate.contests.find(x => /Pull Up Jumper/.test(x.name)), cx = ctx(), ours = SWAP.ent.rows.filter(r => r.contestId === String(c.id));
+      const st = ["Rank,EntryId,EntryName,TimeRemaining,Points,Lineup"];
+      ours.map(r => r.ids).concat(fieldOf().field.slice(20, 220).map(x => DKSim.assign(cx, x))).forEach((ids, i) =>
+        st.push([i + 1, i < ours.length ? ours[i].entryId : String(94000000 + i), "user" + i + " (1/1)", 0, 0, '"' + ids.map((id, k) => DKSwap.SLOTS[k] + " " + (isSt(id) ? by[id].name : "LOCKED")).join(" ") + '"'].join(",")));
+      SWAP.stand = [{ name: "contest-standings-" + c.id + ".csv", text: st.join("\n") + "\n", at: Date.now() }];
+    }
+    $("tfX_mains").value = mainsCap;
+    $("swapField").value = field; swapFieldUi();
+    $("swapAt").value = "2026-11-17T01:30"; $("swapNights").value = 200; $("swapChalk").value = "1"; $("swapOnly").value = "";
+    window.__spy = [];
+    const msg = await swapRun(), at = Date.parse("2026-11-17T01:30Z"), base = swapOwn(at);
+    const same = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Math.abs(a[k] - b[k]) < 1e-12);
+    const spy = window.__spy.map(s => { const c = contestOf(s.cid), g = typeFieldGamma(c);
+      return { cid: s.cid, type: contestType(c), standings: s.standings, hooks: s.check && s.commit, asIs: same(s.own, base), typed: same(s.own, g === 1 ? base : ownTarget(base, g)) }; });
+    const typeOf = {}; SWAP.ent.rows.forEach(r => { typeOf[r.entryId] = contestType(contestOf(r.contestId)); });
+    const cnt = (t, k) => { const n = {}; SWAP.res.filter(p => typeOf[p.entryId] === t).forEach(p => p[k].forEach(id => { n[id] = (n[id] || 0) + 1; })); return n; };
+    return { msg, spy, before: cnt("mains", "ids"), after: cnt("mains", "next"), nMains: SWAP.res.filter(p => typeOf[p.entryId] === "mains").length,
+             skips: SWAP.res.map(p => [p.entryId, typeOf[p.entryId], (p.skipped || []).map(k => k.why)]), html: [...document.querySelectorAll("#swapBox .swapSkip")].map(x => x.textContent),
+             lim: typeExpoLimit(typeExpo("mains"), 6), small: typeExpo("small"), sharp: typeExpo("sharp"), stepsIn: SWAP.res.filter(p => typeOf[p.entryId] === "mains").map(p => p.steps.map(x => x.swap[1])) };
+  }, [field, mainsCap]);
+
+  const own = await runOwn("own", "75");
+  check("Projected ownership: each contest's field drawn toward its type's gamma (ownTarget of the ownership, the fill's), Mains the ownership as is",
+        own.spy.length === 5 && own.spy.every(s => !s.standings && s.typed) && own.spy.filter(s => s.type === "mains").every(s => s.asIs) && own.spy.filter(s => s.type !== "mains").every(s => !s.asIs) &&
+        /\^ 1\.05 \(Flagship\)/.test(own.msg) && /\^ 1\.10 \(Small\)/.test(own.msg) && /\^ 1\.20 \(Sharp\)/.test(own.msg), JSON.stringify([own.spy, own.msg.slice(0, 600)]));
+  const st = await runOwn("stand", "75");
+  check("Contest standings: unchanged, the ownership as is (no gamma); the exposure hooks passed", st.spy.length === 2 && st.spy.every(s => s.standings && s.asIs && s.hooks), JSON.stringify(st.spy));
+
+  // the mains' Max exposure: uncapped (blank) the swaps bring a player into 2+ of the 6 mains entries; at 1% (a limit of 1 entry)
+  // none goes past max(1, as entered), the passed-over swaps named; Small and Sharp have no cap
+  const free = await runOwn("own", ""), capped = await runOwn("own", "1");
+  const over = (r) => Object.keys(r.after).filter(id => r.after[id] > Math.max(r.lim, r.before[id] || 0));
+  const freeOver = Object.keys(free.after).filter(id => free.after[id] > Math.max(1, free.before[id] || 0));
+  const exSkips = capped.skips.filter(s => s[2].some(w => w.kind === "expo"));
+  check("Max exposure: uncapped, the mains' swaps take a player past one entry (the case the cap bites)", free.nMains === 6 && freeOver.length > 0, JSON.stringify([free.before, free.after]));
+  check("Max exposure: at 1% (1 of 6 entries) no mains player goes past max(the limit, his entries as entered); the passed-over swaps are Mains entries, named on the cards",
+        capped.lim === 1 && over(capped).length === 0 && exSkips.length > 0 && exSkips.every(s => s[1] === "mains" && s[2].every(w => w.kind !== "expo" || (w.type === "mains" && w.cap === 1 && w.lim === 1 && w.n === 6))) &&
+        capped.html.some(t => /would pass the Mains Max exposure \(1%: 1 of your 6 Mains entries\)/.test(t)) && /passed over at the contest type's Max exposure \(Mains 1%: 1 of 6 entries/.test(capped.msg),
+        JSON.stringify([over(capped), exSkips, capped.html.slice(0, 3)]));
+  check("Max exposure: Small and Sharp have none (no expo skip there)", capped.small === null && capped.sharp === null && capped.skips.filter(s => s[1] === "small" || s[1] === "sharp").every(s => s[2].every(w => w.kind !== "expo")),
+        JSON.stringify(capped.skips));
+  check("Max exposure at the default (75%: 4 of 6) proposes as uncapped here unless a player passes 4", JSON.stringify(own.stepsIn) === JSON.stringify(free.stepsIn) || Object.values(free.after).some(v => v > 4), JSON.stringify([own.stepsIn, free.stepsIn]));
+  check("no page errors", errors.length === 0, JSON.stringify(errors));
+  await ctx.close();
+  passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
+  console.log(passes.length + " passed, " + fails.length + " failed");
+  process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
