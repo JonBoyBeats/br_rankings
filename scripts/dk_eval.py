@@ -4026,7 +4026,7 @@ def ownwatch(a):
             fl = [nt["lr"][k] for k in f if k in nt["lr"]]
             if fl and rest:
                 per.append((nt["date"], S.mean(fl) - S.mean(rest))); n += len(fl)
-                ex += ["%s %s %.0f/%.0f%%" % (nt["date"][5:], nt["names"][k], nt["act"][k], nt["proj"][k]) for k in f if k in nt["lr"]][:2]
+                ex += ["%s %s %.0f/%.0f%%" % (nt["date"][5:], nt["names"][k], nt["act"][k], nt["proj"][k]) for k in sorted(f) if k in nt["lr"]][:2]
         if not per:
             st, ratio, same = "watching", None, 0
         else:
