@@ -1454,8 +1454,8 @@ function audit(name, L, o) {
         fcp.sat && fcp.noSat && (fcp.forced.ok == null || fcp.forced.ok), JSON.stringify(fcp));
   check("FCP: the satellite, the Big Five and every other contest unchanged against Small-group pick (previous), which gives the small group's pick",
         fcp.others && fcp.keepFirst, JSON.stringify(fcp));
-  check("FCP: the build records pick.smallFill andone and the entry's tags (andone, small), beside the PUJ's; the page shows 1 from And-One (random)",
-        fcp.doc.fill === "andone" && JSON.stringify(fcp.doc.tags) === '["small","andone"]' && fcp.doc.rest === "small" && fcp.doc.puj &&
+  check("FCP: the build records pick.smallFill andone and the entry's tags (andone, small), and no PUJ split beside it (dropped 2026-12-12); the page shows 1 from And-One (random)",
+        fcp.doc.fill === "andone" && JSON.stringify(fcp.doc.tags) === '["small","andone"]' && fcp.doc.rest === "small" && !fcp.doc.puj &&
         /^1 from And-One \(random\) \+ 1 small-group pick · from \$1\.25K And-One$/.test(fcp.page), JSON.stringify([fcp.doc, fcp.page]));
   check("FCP: no And-One tonight: the small group's pick, with a red note", fcp.fallback, JSON.stringify(fcp));
   // Early pairing: an Early PUJ takes the Early And-One when both kinds are entered; otherwise the largest And-One
@@ -1520,7 +1520,7 @@ function audit(name, L, o) {
         new Set(pf[c]).size === pf[c].length), JSON.stringify(pf));
   const pfAll = Object.values(pf).flat();
   check("portfolios: each lineup in one contest only, the flagship first (its profile named)", new Set(pfAll).size === pfAll.length &&
-        /the flagships first, then the main contests \(each best first by board value\), then the rest by stake: CBB \$6K Pull Up Jumper \[\$2K to 1st\] \[Flagship \(best first, own payout\)\]: 1 of 1/.test(pmsg), pmsg);
+        /the flagships first, then the main contests \(each best first by board value\), then the rest by stake: CBB \$6K Pull Up Jumper \[\$2K to 1st\] \[Flagship \(flagship rule, projection order\)\]: 1 of 1/.test(pmsg), pmsg);      // 2026-12-12: the flagship rule
   check("portfolios: each fills its entries, or says what stops it", Object.keys(size).every(c => pf[c].length === size[c]) || /short: .* stops it|runs out/.test(pmsg), pmsg);
   // a short set completes itself by relaxing one cap a step (C4) and says so: the audit holds it to what it reports
   const rxExpo = /Max exposure relaxed to 70%/.test(pmsg) ? 0.7 : 0.6, rxCore = /Max core relaxed to 25%/.test(pmsg) ? 0.25 : /Max core relaxed to 20%/.test(pmsg) ? 0.2 : 0.15;

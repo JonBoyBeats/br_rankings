@@ -7510,7 +7510,7 @@ $("pfRun").addEventListener("click", function () {
   // red "Pick failed" line; now the portfolios go back to the set before this fill, Export DK entries is off until a fill
   // completes (the success path re-enables it), and the red line names the error and says nothing changed. CBB and NBA alike.
   pickPortfolios(null, obj).then(function (m) { var tu = autoTopUp(); fillMsg(m, tu); renderStrand(); if (NB.on) { if (BP && BP.review) review(BP.review); else nbOpen(); } }, function (e) {
-    PF = before; renderEntries(); $("pfExport").disabled = true;
+    PF = before; pfSave(); renderEntries(); $("pfExport").disabled = true;      // saved too (2026-12-12): the small group's own pass saves the night's first pass before it runs
     $("cutStatus").innerHTML = '<span class="bad">Fill failed: ' + esc(e && e.message || String(e)) + ". Nothing changed: your portfolios are as they were before this fill. Export DK entries is off until a fill completes.</span>";
   });
 });
