@@ -74,8 +74,8 @@ Drafted% leaves 100% at ADP 27.8. Tag: at Lock AM / at lock. Tiers: yours at Loc
 
 | Player | ADP at lock | Drafted | Band | Tag | Tiers | Actual |
 |---|---|---|---|---|---|---|
-| Donovan Clingan | 27.8 | 99.4% | 60-99.5 | - / - | -/4 | 24.5 |
 | Keyonte George | 27.8 | 95.7% | 60-99.5 | - / - | -/- | 51.3 |
+| Donovan Clingan | 27.8 | 99.4% | 60-99.5 | - / - | -/4 | 24.5 |
 | Tyrese Haliburton | 28.6 | 91.2% | 60-99.5 | - / - | -/- | 29.4 |
 | Brandon Ingram | 29.9 | 92.0% | 60-99.5 | - / - | -/- | 29.8 |
 | Michael Porter Jr. | 31.2 | 94.2% | 60-99.5 | - / - | -/4 | 42.6 |
