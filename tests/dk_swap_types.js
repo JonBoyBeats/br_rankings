@@ -81,10 +81,24 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   }, [field, mainsCap]);
 
   const own = await runOwn("own", "75");
+  // a contest with no payouts (S6): the Swish lists none in the lobby; a red warning names it, its cards say why there's no swap
+  const np = await pg.evaluate(() => { const sw = slate.contests.find(x => /Swish/.test(x.name));
+    return { name: sw.name, pays: !!(sw.payouts && sw.payouts.length), html: swapNoLiveHtml(), steps: SWAP.res.filter(p => p.cid === String(sw.id)).map(p => p.steps.length),
+             cards: [...document.querySelectorAll("#swapBox .swapNoPayCard")].length, others: SWAP.nopay.length }; });
+  check("no payouts: a red warning names the contest, its entries get no swap and their cards say why; contests with payouts not named",
+        !np.pays && np.others === 1 && /id="swapNoPay"><b>No payouts for /.test(np.html) && np.html.indexOf(np.name.replace(/&/g, "&amp;")) >= 0 && /proposes none/.test(np.html) &&
+        np.steps.length === 2 && np.steps.every(n => n === 0) && np.cards === 2, JSON.stringify(np));
   check("Projected ownership: each contest's field drawn toward its type's gamma (ownTarget of the ownership, the fill's), Mains the ownership as is",
         own.spy.length === 5 && own.spy.every(s => !s.standings && s.typed) && own.spy.filter(s => s.type === "mains").every(s => s.asIs) && own.spy.filter(s => s.type !== "mains").every(s => !s.asIs) &&
         /\^ 1\.05 \(Flagship\)/.test(own.msg) && /\^ 1\.10 \(Small\)/.test(own.msg) && /\^ 1\.20 \(Sharp\)/.test(own.msg), JSON.stringify([own.spy, own.msg.slice(0, 600)]));
+  const heldNoPay = () => pg.evaluate(() => { const held = new Set(SWAP.ent.rows.map(r => r.contestId)), cs = slate.contests || [];
+    return { warned: SWAP.nopay.slice().sort(), held: cs.filter(c => held.has(String(c.id)) && !(c.payouts && c.payouts.length)).map(c => c.name).sort(),
+             lobby: cs.filter(c => !(c.payouts && c.payouts.length)).length }; });
+  const npOwn = await heldNoPay();
   const st = await runOwn("stand", "75");
+  const npSt = await heldNoPay();
+  check("no payouts: under both fields the warned contests are exactly the held ones without payouts (a held contest without standings included), never the lobby's others",
+        [npOwn, npSt].every(x => x.held.length === 1 && JSON.stringify(x.warned) === JSON.stringify(x.held)), JSON.stringify([npOwn, npSt]));
   check("Contest standings: unchanged, the ownership as is (no gamma); the exposure hooks passed", st.spy.length === 2 && st.spy.every(s => s.standings && s.asIs && s.hooks), JSON.stringify(st.spy));
 
   // the mains' Max exposure: uncapped (blank) the swaps bring a player into 2+ of the 6 mains entries; at 1% (a limit of 1 entry)
