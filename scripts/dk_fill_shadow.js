@@ -77,7 +77,7 @@ async function nba() {
       $("maxUse").value = pk.maxUse != null ? pk.maxUse : 3;
       if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
       if ($("flagFill")) $("flagFill").value = pk.flagFill === "best" ? "best" : "random";
-      if ($("smallFill") && pk.smallFill) $("smallFill").value = pk.smallFill;
+      if (typeof SMALL_FILL !== "undefined" && pk.smallFill) SMALL_FILL.mode = pk.smallFill;      // code only since 2026-12-12
       const msgs = {}, res = {};
       { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
       const fpl = window.fillProjLive;
@@ -145,15 +145,17 @@ else (async () => {
     // "andone") replays with Best first and PUJ_SPLIT on; the flagship rule as the build ran it (pick.rules.flagship; absent: off)
     const FF = pk.flagFill === "best" || pk.pujFill === "andone" ? "best" : "random", SF = pk.smallFill === "andone" || pk.smallFill === "rules" ? pk.smallFill : "pick";
     if ($("flagFill")) $("flagFill").value = FF;
-    if ($("smallFill")) $("smallFill").value = SF;
+    // (2026-12-12, the four contest types) Small fill, the cutoff and the small field's shape are code only (no UI): set on the page's
+    // own switches (SMALL_FILL.mode, SMALL_CUT.rule, SMALL_FIELD.shape), as the build ran them
+    if (typeof SMALL_FILL !== "undefined") SMALL_FILL.mode = SF;
     const SPLIT0 = typeof PUJ_SPLIT !== "undefined" && pk.pujFill === "andone", FRULE0 = !!(pk.rules && pk.rules.flagship);
     if (typeof PUJ_SPLIT !== "undefined") PUJ_SPLIT.on = SPLIT0;
     if (typeof FILL_RULES !== "undefined" && FILL_RULES.flagship) FILL_RULES.flagship.live = FRULE0;
     // (2026-12-12) the mains rule as the build ran it (pick.rules.main; absent: off)
     const MRULE0 = !!(pk.rules && pk.rules.main);
     if (typeof FILL_RULES !== "undefined" && FILL_RULES.main) FILL_RULES.main.live = MRULE0;
-    if ($("smallCut")) $("smallCut").value = (pk.small && pk.small.cut) || "prev";
-    if ($("smallShape")) $("smallShape").value = (pk.small && pk.small.shape) || "flag";
+    if (typeof SMALL_CUT !== "undefined") SMALL_CUT.rule = (pk.small && pk.small.cut) || "prev";
+    if (typeof SMALL_FIELD !== "undefined") SMALL_FIELD.shape = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
     // previous; absent: a build saved before the switch shipped, which filled by sim value); fill_shadow_valorder below is its PREVIOUS
     const FR = pk.fillRank === "proj" ? "proj" : "value";
@@ -277,7 +279,7 @@ else (async () => {
       $("cutMode").value = B.cut.mode === "equal" ? "equal" : "merit"; $("cutRank").value = B.cut.rank === "cash" ? "cash" : "board";
       if ($("mainFill")) $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
       if ($("flagFill")) $("flagFill").value = FF;
-      if ($("smallFill")) $("smallFill").value = SF;
+      if (typeof SMALL_FILL !== "undefined") SMALL_FILL.mode = SF;
       const zs0 = TEAM_ZS, ns0 = state.nightsSeed;
       zsPair = { bank_at: bankAt };
       try {

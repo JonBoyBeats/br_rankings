@@ -36,7 +36,7 @@ async function routes(pg) {
   const k = await pg.evaluate(() => {
     const sj = { id: 198716902, name: "CBB $20K Slam Jam Special", size: 100, entry_fee: 222, max_per_user: 3 };
     const cls = c => [isSmallC(c), useType(c), profileAuto(c)].join("/");
-    const out = { def: $("smallCut").value, sj: [isSmallC(sj), useType(sj), profileAuto(sj), fieldClass(sj)],
+    const out = { def: SMALL_CUT.rule, sj: [isSmallC(sj), useType(sj), profileAuto(sj), fieldClass(sj)],
                   small: [{ name: "CBB $500 High Five [Single Entry]", size: 237, entry_fee: 5, max_per_user: 1 }, { name: "CBB $300 Big Five [3 Entry Max]", size: 71, entry_fee: 5, max_per_user: 3 },
                           { name: "CBB $1K Full Court Press [2 Entry Max]", size: 35, entry_fee: 33, max_per_user: 2 }, { name: "CBB Satellite to CBB 12-12 $222 Slam Jam Special", size: 6, entry_fee: 20, max_per_user: 1 },
                           { name: "CBB $3 Buzzer Beater", size: 39, entry_fee: 3, max_per_user: 3 }].map(cls),
@@ -59,10 +59,10 @@ async function routes(pg) {
                           ["CBB $500 High Five [Single Entry]", 118, 5], ["CBB $500 High Five [Single Entry]", 237, 5], ["CBB $3 Buzzer Beater", 101, 3]]
                     .map(([name, size, entry_fee]) => { const c = { name, size, entry_fee, max_per_user: 1 }, t = contestTier(c); return [t.tier, smallGamma(c), Math.round(10 * expectedUsers(c)) / 10, isSmallC(c)].join("/"); }),
                   noFee: [isSmallC({ name: "CBB $1K Full Court Press", size: 35 }), isSmallC({ name: "CBB Late Add", size: 300 })] };
-    $("smallCut").value = "prev";
+    SMALL_CUT.rule = "prev";
     out.prev = [isSmallC(sj), isSmallC({ name: "CBB $500 High Five [Single Entry]", size: 237, entry_fee: 5, max_per_user: 1 }), profileAuto({ name: "CBB $500 High Five [Single Entry]", size: 237, entry_fee: 5 }),
                 isSmallC({ name: "CBB $75 And-One", size: 89, entry_fee: 1, max_per_user: 1 }), isSmallC({ name: "CBB $1K Full Court Press", size: 35, entry_fee: 33, max_per_user: 2 })];
-    $("smallCut").value = SMALL_CUT.rule;
+    SMALL_CUT.rule = "fee3";
     // hand-built lineups: ids 1..8, own and salary per id; F returns the failing letters
     const F = (own, sal) => smallRuleFails([1, 2, 3, 4, 5, 6, 7, 8], id => own[id - 1], id => sal[id - 1]);
     const S = [8000, 7000, 6500, 6000, 6000, 5500, 5500, 5500];        // 50,000: $0 left
@@ -147,13 +147,13 @@ async function routes(pg) {
     $("maxUseSmall").value = 10; fillSetText(); const sum10 = $("fillSetSum").textContent;
     const smallUses = into => { const u = {}; sc.forEach(cid => (into[cid] || []).forEach(bi => { u[bi] = (u[bi] || 0) + 1; })); return Object.values(u); };
     // the previous Small fill: the small group's pick (no rules)
-    $("smallFill").value = "pick"; const prevPick = await fill(); $("smallFill").value = "rules";
+    SMALL_FILL.mode = "pick"; const prevPick = await fill(); SMALL_FILL.mode = "rules";
     // the small field's shape
     const F0 = { own: { a: 50, b: 30, c: 20 }, types: { flagship: [["x"]] }, small_src: { pool: [["a", "b"], ["a", "c"], ["b", "c"]], n: 3 } };
     const sjC = { name: "CBB $20K Slam Jam Special", size: 100, entry_fee: 222, max_per_user: 3 }, hfC = { name: "CBB $500 High Five", size: 237, entry_fee: 5, max_per_user: 1 };
     const sharp = smallField(F0, sjC), g110 = smallField(F0, hfC), again = smallField(F0, hfC), againS = smallField(F0, sjC);
-    $("smallShape").value = "g110"; const oneT = [smallField(F0, sjC) === g110, smallGamma(sjC)];
-    $("smallShape").value = "flag"; const prevF = smallField(F0, sjC); $("smallShape").value = "tiers";
+    SMALL_FIELD.shape = "g110"; const oneT = [smallField(F0, sjC) === g110, smallGamma(sjC)];
+    SMALL_FIELD.shape = "flag"; const prevF = smallField(F0, sjC); SMALL_FIELD.shape = "tiers";
     return { sc, passN, nKept: all.length, n: sc.map(cid => entriesN()[cid]), got: sc.map(cid => (def.into[cid] || []).length), det: JSON.stringify(def) === JSON.stringify(def2),
              failIn: sc.map(cid => (def.into[cid] || []).filter(fails).length), firstTop, msg: def.msg, rec, red, topup, afterTop, shortAfter,
              pick: { smallFill: pick.smallFill, small: pick.small, maxUseSmall: pick.maxUseSmall }, pick1: pick1.maxUseSmall, sigSame: sig10 === fillSig(), sig1Diff: sig1 !== sig10, sum1, sum10,
@@ -168,7 +168,7 @@ async function routes(pg) {
   check("the small fill is deterministic", r.det);
   check("every lineup entered in a small contest passes the small-field rules", r.failIn.every(x => x === 0), JSON.stringify(r.failIn));
   check("projection order: each small contest's first pick is the highest-projected passing kept lineup", r.firstTop.every(Boolean), JSON.stringify(r.firstTop));
-  check("the fill message names the small fill", /Small \(small-field rules, projection order\)/.test(r.msg) && /the small-field rules, projection order, its own caps/.test(r.msg), r.msg.slice(-600));
+  check("the fill message names the small fill", /(Small|Sharp) \(small-field rules, projection order\)/.test(r.msg) && /the small-field rules, projection order, its own caps/.test(r.msg), r.msg.slice(-600));
   const shortI = r.got.map((g, i) => r.n[i] - g);
   check("a contest the rules leave short says short by N with the passing count (the Big Five, 12 seats)", shortI.some(x => x > 0) && /short by \d+: (only \d+ kept lineups? pass the small-field rules|\d+ kept lineups pass the small-field rules; the caps leave it short)/.test(r.msg),
         JSON.stringify({ n: r.n, got: r.got, pass: r.passN, kept: r.nKept }) + " " + r.msg.slice(r.msg.indexOf("small group"), r.msg.indexOf("small group") + 1500));
@@ -178,7 +178,7 @@ async function routes(pg) {
   check("the build records Small fill rules, the cutoff, the shape (gamma 1.10) and each small contest", r.pick.smallFill === "rules" && r.pick.small && r.pick.small.cut === "fee3" && r.pick.small.shape === "tiers" &&
         r.pick.small.gamma === 1.1 && r.pick.small.gamma_sharp === 1.2 && r.sc.every(cid => !r.pick.small.contests[cid] || r.pick.small.contests[cid].pass === r.passN), JSON.stringify(r.pick));
   check("shadow switch (no rules): the same fill without (a)-(d), in projection order over the whole kept pool", r.offGot.every((g, i) => g >= r.got[i]) && r.offOrder.every(x => x !== false) &&
-        /Small \(no rules, projection order\)/.test(r.offMsg), JSON.stringify([r.offGot, r.got, r.offOrder]));
+        /(Small|Sharp) \(no rules, projection order\)/.test(r.offMsg), JSON.stringify([r.offGot, r.got, r.offOrder]));
   check("shadow switch: lets failing lineups in (the rules have work to do on this slate)", r.offFail.some(x => x > 0), JSON.stringify(r.offFail));
   check("Max small per lineup 10: the fill exactly as with no small cap", r.capSame);
   check("Max small per lineup 1: no lineup in more than one small contest (at 10 some lineup is in two)", r.oneUses.every(x => x <= 1) && r.defUses.some(x => x > 1), JSON.stringify([r.oneUses.filter(x => x > 1), r.defUses.filter(x => x > 1).length]));

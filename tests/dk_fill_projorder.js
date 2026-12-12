@@ -37,7 +37,7 @@ async function routes(pg) {
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
   await pg.evaluate(() => {
-    $("smallCut").value = "prev"; $("smallFill").value = "andone";      // the previous small group (see the header)
+    SMALL_CUT.rule = "prev"; SMALL_FILL.mode = "andone";      // the previous small group, code only (see the header)
     PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false; FILL_RULES.main.live = false;      // 2026-12-12: the previous PUJ and mains fill (code only), so this stays the 12-10 order test
     const C = re => slate.contests.find(c => re.test(c.name));
     C(/Full Court Press/).payouts = [[1, 1, 500], [2, 2, 50]]; C(/Big Five/).payouts = [[1, 1, 150], [2, 3, 30]]; renderEntries();

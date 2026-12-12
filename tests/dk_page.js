@@ -1404,7 +1404,7 @@ function audit(name, L, o) {
     const AO = "197791874", F = "197791871", BF = "197791873", inp = cid => document.querySelector('#entriesBox input[data-cid="' + cid + '"]');
     const C = id => slate.contests.find(c => String(c.id) === id), pay0 = { [F]: C(F).payouts, [BF]: C(BF).payouts };
     const keepV = {}, seed0 = state.nightsSeed, pf0 = PF, src0 = PUJ_SRC, out = {};
-    const ids = ["mc", "maxCore", "maxNight", "minUnique", "maxUse", "smallFill"], v0 = {}; ids.slice(1).forEach(k => { v0[k] = $(k).value; });
+    const ids = ["mc", "maxCore", "maxNight", "minUnique", "maxUse"], v0 = { smallFill: SMALL_FILL.mode }; ids.slice(1).forEach(k => { v0[k] = $(k).value; });      // Small fill code only (2026-12-12)
     try {
       C(F).payouts = [[1, 1, 500], [2, 2, 50]]; C(BF).payouts = [[1, 1, 150], [2, 3, 30]]; renderEntries();
       const sat = slate.contests.find(c => /satellite/i.test(c.name) && c.payouts && inp(c.id) && isSmallC(c)), S = sat ? String(sat.id) : null;
@@ -1412,7 +1412,7 @@ function audit(name, L, o) {
       [AO, F, BF, S].forEach(cid => { if (cid) keepV[cid] = inp(cid).value; });
       inp(AO).value = 20; inp(F).value = 2; inp(BF).value = 2; if (S) inp(S).value = 1;
       $("maxCore").value = ""; $("maxNight").value = ""; $("minUnique").value = 1; $("maxUse").value = 10;
-      const run = async (seed, sf) => { state.nightsSeed = seed; $("smallFill").value = sf; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[F] || null)) }; };
+      const run = async (seed, sf) => { state.nightsSeed = seed; SMALL_FILL.mode = sf; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[F] || null)) }; };
       const a = await run(7, "andone"), a2 = await run(7, "andone"), b = await run(7, "pick");
       out.def = v0.smallFill;
       out.draw = a.rec && [a.rec.got_andone, a.rec.got_flagship, a.rec.drawn.length, a.rec.rest, (a.a[F] || []).length];
@@ -1434,7 +1434,7 @@ function audit(name, L, o) {
         finally { DKSim.seeded = sd0; }
       }
       // the build and the page
-      state.nightsSeed = 7; $("smallFill").value = "andone"; PF = {}; await pickPortfolios(null); renderEntries();
+      state.nightsSeed = 7; SMALL_FILL.mode = "andone"; PF = {}; await pickPortfolios(null); renderEntries();
       const d = pujPick();
       out.doc = { fill: d.smallFill, tags: d.puj_src && d.puj_src[F] && d.puj_src[F].tags, rest: d.puj_src && d.puj_src[F] && d.puj_src[F].rest,
                   puj: d.puj_src && !!d.puj_src["197791872"] };
@@ -1443,7 +1443,7 @@ function audit(name, L, o) {
       inp(AO).value = ""; const f0 = await run(7, "andone");
       out.fallback = !!f0.rec && f0.rec.fallback === true && /keeps the small group's pick/.test(f0.rec.note) && JSON.stringify(f0.a[F]) === JSON.stringify(f0.rec.flagship_fill);
     } finally {
-      ids.slice(1).forEach(k => { $(k).value = v0[k]; }); state.nightsSeed = seed0;
+      ids.slice(1).forEach(k => { $(k).value = v0[k]; }); SMALL_FILL.mode = v0.smallFill; state.nightsSeed = seed0;
       Object.keys(keepV).forEach(cid => { inp(cid).value = keepV[cid]; });
       C(F).payouts = pay0[F]; C(BF).payouts = pay0[BF];
       PF = pf0; PUJ_SRC = src0; pfSave(); pujSave(); renderEntries();
@@ -1821,25 +1821,32 @@ function audit(name, L, o) {
   });
   check("profiles: recognised by name (Pull Up Jumper flagship; And-One, Quarter Jukebox, Dime Time and, from 2026-12-07, the High Five main; the small group, qualifiers / satellites on a ticket table, the Big Five, the Full Court Press and anything under 100 whatever its name (a $75 And-One capped at 89, from the 2026-12-07 fix), the flagship's field and fill) and a late add by size (<800 flagship, 800+ main)",
         pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "main" && pr0.ticket &&
-        JSON.stringify(pr0.late) === JSON.stringify(["flagship", "flagship", "main"]) && pr0.du === "flagship" &&
+        // 2026-12-12 (the four types): a made-up contest with no fee keeps the old small rule (under 100: Small); 100+ is Mains (the
+        // old "<800 flagship" late-add rule is gone: Flagship is the slate's main PUJ)
+        JSON.stringify(pr0.late) === JSON.stringify(["flagship", "main", "main"]) && pr0.du === "flagship" &&
         JSON.stringify(pr0.named) === JSON.stringify(["main", "flagship", "flagship", "flagship"]) &&
         JSON.stringify(pr0.sub) === JSON.stringify(["flagship/true", "main/false", "main/false", "flagship/false", "main/false", "flagship/true"]) &&
         // 2026-12-12 (the fee classes): the fixture's King of the Bracket qualifier is a $1 contest, main by fee (profile and field);
         // the small group has its own field class "small"; a made-up contest without a fee keeps the 12-07 rule
         JSON.stringify(pr0.fc) === JSON.stringify(["main", "main", "small", "small", "flagship", "main"]), JSON.stringify(pr0));
+  // contest types (2026-12-12, the four types; college): each entered contest with its auto type ("auto Flagship") and one picker
+  // (auto, Mains, Flagship, Small, Sharp); an override changes the type and its rules, is kept for the slate, and auto puts it back
   const pr1 = await pg.evaluate(() => {
     renderProfiles();
     const rowsP = [...document.querySelectorAll("#profList .prow")].map(r => r.dataset.cid), sel = document.querySelector('#profList select[data-cid="197791874"]');
-    const first = rowsP[0], sum = $("profSum").textContent, stat = (document.querySelector('#profList .prow[data-cid="197791872"] .pstat') || {}).textContent || "", joint = ($("profJoint") || {}).textContent || "";
-    sel.value = "qualifier"; sel.dispatchEvent(new Event("change", { bubbles: true }));
-    const over = profileOf(slate.contests.find(c => String(c.id) === "197791874")), kept = (store(profKey()) || {})["197791874"];
+    const lab = cid => (document.querySelector('#profList .prow[data-cid="' + cid + '"] .ctype') || {}).textContent || "";
+    const first = rowsP[0], sum = $("profSum").textContent, opts = [...sel.options].map(o => o.value + "=" + o.textContent), labels = rowsP.map(lab);
+    const AO = slate.contests.find(c => String(c.id) === "197791874");
+    sel.value = "sharp"; sel.dispatchEvent(new Event("change", { bubbles: true }));
+    const over = [contestType(AO), rulesFor(AO), isSmallC(AO), profileOf(AO), fieldClass(AO), smallGamma(AO)], kept = (store(typeKey()) || {})["197791874"], labOver = lab("197791874");
     const sel2 = document.querySelector('#profList select[data-cid="197791874"]'); sel2.value = ""; sel2.dispatchEvent(new Event("change", { bubbles: true }));
-    return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
+    return { rowsP, first, sum, opts, labels, over, kept, labOver, back: [contestType(AO), rulesFor(AO)], keptAfter: (store(typeKey()) || {})["197791874"] || null };
   });
-  check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout; the PUJ with an And-One draw\) 2 · Main \(best first\) 1$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
-        pr1.joint === "" &&
-        pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
+  check("contest types: each entered contest with its auto type (the flagship first), one picker (auto, Mains, Flagship, Small, Sharp); an override changes the type and its rules (the And-One set to Sharp: small-field rules, ^1.20, its own field), is kept for the slate, and auto puts it back",
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest types: Mains 1 · Flagship 1 · Small 1$/.test(pr1.sum) && pr1.labels.join("|") === "auto Flagship|auto Mains|auto Small" &&
+        pr1.opts.join("|") === "=auto (Mains)|mains=Mains|flagship=Flagship|small=Small|sharp=Sharp" &&
+        JSON.stringify(pr1.over) === '["sharp","small",true,"flagship","small",1.2]' && pr1.kept === "sharp" && pr1.labOver === "Sharp (set)" &&
+        JSON.stringify(pr1.back) === '["mains","main"]' && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the
   // (contest, lineup) reaching its top 1% on the most nights; the joint mask is the union of each set's own top-1% nights
   const jt = await pg.evaluate(() => {
@@ -1898,8 +1905,9 @@ function audit(name, L, o) {
     const flag = (PF["197791872"] || []).concat(PF["197791877"] || []);
     return { A: A.length, Q: Q.length, D: D.length, testOut: !A.concat(Q, flag).some(testIn), maxUses: Math.max(...Object.values(uses)),
              nightMax: Math.max(...Object.keys(used).filter(id => !lk[id]).map(id => used[id])), nightLim: nightLimit(),
-             own: /\$1\.25K And-One \[Main \(best first\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(best first\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main · lab\]: \d of 3/.test(st),
-             lab: (document.querySelector('#profList .prow[data-cid="197873654"] .pstat') || {}).textContent || "",
+             own: /\$1\.25K And-One \[Main \(best first\)\]: \d of 4/.test(st) && /Quarter Jukebox \[Main \(best first\)\]: \d of 4/.test(st) && /Dime Time \[Just \$0\.10!\] \[Main \(best first\)\]: \d of 3/.test(st),
+             // 2026-12-12 (the four types): a stored "lab" profile is ignored in college; Dime Time is auto Mains, and a test idea goes in no contest
+             lab: [profileOf(slate.contests.find(c => String(c.id) === "197873654")), typeLabel(slate.contests.find(c => String(c.id) === "197873654"))].join("|"), testD: D.some(testIn),
              ...passes(), shut: dimeShut(),
              failed: /failed/.test(st) ? { status: st.slice(0, 1500), err: window.__fillErr } : null };
     /* the caps can bind on this fixture (2026-12-09; DK_PAGE_SEED=957303055, 116449243, 53): its night is small, and the small
@@ -1917,7 +1925,7 @@ function audit(name, L, o) {
       return { lim1, night1: mx(c1), uses1: mx(u1), uses2: mx(u2),
                segA: seg(/\$1\.25K And-One \[Main \(best first\)\]: (\d) of 4(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/),
                segQ: seg(/Quarter Jukebox \[Main \(best first\)\]: (\d) of 4(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/),
-               segD: seg(/Dime Time \[Just \$0\.10!\] \[Main · lab\]: (\d) of 3(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/) };
+               segD: seg(/Dime Time \[Just \$0\.10!\] \[Main \(best first\)\]: (\d) of 3(?: \([^)]*\))?(, short: [^;]*?(?:stops it|runs out under the caps together))?/) };
     }
     // Dime Time empty: recomputed from the portfolios, not read off the page's fill. Every kept lineup still under Max contests
     // after the main pass's other contests holds a player already at that pass's night cap (his room 0), and the page says
@@ -1928,7 +1936,7 @@ function audit(name, L, o) {
       const cnt = {}, u = {};
       before.forEach(k => PF[k].forEach(bi => { u[bi] = (u[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }); }));
       const free = finalIdx().filter(bi => (u[bi] || 0) < maxUses() && !BANK.lineups[bi].ids.some(id => !lk[id] && (cnt[id] || 0) >= lim1)).length;
-      return { free, night: /Dime Time \[Just \$0\.10!\] \[Main · lab\]: 0 of 3, short: [^;]*\bnight\b/.test(st) };
+      return { free, night: /Dime Time \[Just \$0\.10!\] \[Main \(best first\)\]: 0 of 3, short: [^;]*\bnight\b/.test(st) };
     }
   }, blk0.g);
   if (blk.failed) console.log("FILL FAILED at the main-contests check (2026-12-07 candidate (i)): " + JSON.stringify(blk.failed));
@@ -1936,9 +1944,9 @@ function audit(name, L, o) {
   // empty only where the night cap provably leaves it no lineup
   const dimeOut = blk.D === 0 && blk.shut.free === 0 && blk.shut.night;
   const fullOr = (s, k, n) => !!s && s.n === k && (k === n || s.said);
-  check("main contests: And-One and Quarter Jukebox each best first by board value (2026-12-04; top-half random before), Dime Time by its own Max ROI; each full or short only where the page names the cap that stops it (Dime Time empty only where the main pass's night cap leaves it no kept lineup, 2026-12-09); a lineup in up to 3 contests in each pass (the small group apart since 2026-12-07); a test idea never outside Dime Time; no player past the night cap (the main pass's own, and the night's)",
+  check("main contests: And-One, Quarter Jukebox and Dime Time each best first by board value (2026-12-04; top-half random before; Dime Time a lab by hand until 2026-12-12, when college dropped the profiles: a stored lab is ignored, auto Mains); each full or short only where the page names the cap that stops it (Dime Time empty only where the main pass's night cap leaves it no kept lineup, 2026-12-09); a lineup in up to 3 contests in each pass (the small group apart since 2026-12-07); a test idea in no contest (no lab); no player past the night cap (the main pass's own, and the night's)",
         fullOr(blk.segA, blk.A, 4) && blk.A >= 1 && fullOr(blk.segQ, blk.Q, 4) && blk.Q >= 1 && fullOr(blk.segD, blk.D, 3) && (blk.D >= 1 || dimeOut) &&
-        blk.own && blk.testOut && blk.uses1 <= 3 && blk.uses2 <= 3 && blk.night1 <= blk.lim1 && blk.nightMax <= blk.nightLim && /^Test ideas: /.test(blk.lab), JSON.stringify(blk));
+        blk.own && blk.testOut && !blk.testD && blk.uses1 <= 3 && blk.uses2 <= 3 && blk.night1 <= blk.lim1 && blk.nightMax <= blk.nightLim && blk.lab === "main|auto Mains", JSON.stringify(blk));
   if (PAGE_SEED === 957303055) check("main contests, pinned DK_PAGE_SEED=957303055: Dime Time 0 of 3, every kept lineup under Max contests holding a player at the main pass's night cap (7 of 13), the status naming the night cap",
                                      dimeOut && blk.lim1 === 7, JSON.stringify(blk));
   const chk = await pg.evaluate(async () => {      // the chalk batch: near the top projections (above the kept pool on projection and ownership)
@@ -1961,18 +1969,19 @@ function audit(name, L, o) {
     const q = slate.contests.find(c => String(c.id) === "197873655"), m = slate.contests.find(c => String(c.id) === "197791874"), F = fieldOf();
     const stat = (document.querySelector('#profList .prow[data-cid="197873655"] .pstat') || {}).textContent || "", nm = (document.querySelector('#profList .prow[data-cid="197873655"] .pname') || {}).textContent || "";
     const fq = fieldFor(q), fm = fieldFor(m), dup = fq.length - new Set(fq.map(L => L.slice().sort().join())).size;
-    return { prof: profileOf(q), wta: JSON.stringify(q.payouts) === JSON.stringify([[1, 1, q.prizes]]), n: (PF["197873655"] || []).length, size: fq.length === fm.length,
+    return { prof: profileOf(q), type: typeLabel(q), wta: JSON.stringify(q.payouts) === JSON.stringify([[1, 1, q.prizes]]), n: (PF["197873655"] || []).length, size: fq.length === fm.length,
              medQ: fieldOwnMedian(fq), medM: fieldOwnMedian(fm), dup, stat, nm, pstats: PROF_STATS["197873655"],
              msg: (document.getElementById("cutStatus").textContent.match(/Qualifier Satellite \[[^;]*/) || [""])[0], ns: entriesN()["197873655"],
              note: ($("profQual") || {}).textContent || "", inBank: (PF["197873655"] || []).filter(bi => (BANK.tags[bi] || []).includes("Qualifier chalk")).length,
              chalkKept: (PF["197873655"] || []).filter(bi => (BANK.tags[bi] || []).includes("Qualifier chalk") && CUT && CUT.keep.includes(bi)).length,
              cut: !!(CUT && CUT.keep), bankN: BANK.lineups.length, keepN: CUT && CUT.keep ? CUT.keep.length : null };
   });
-  check("qualifier: winner-take-all (one ticket to 1st), simulated against the chalk field (the slate's field reweighted to its top fifth by DraftKings average: a higher own-sum median, repeated lineups); Max ROI from the chalk batch and the kept pool; its lineups' own sum against that median, P(1st), and where they came from; a chosen chalk lineup joins the bank, not the kept pool, the cut kept; the assumed-style note",
-        qf.prof === "qualifier" && qf.wta && qf.n === 2 && qf.size && qf.medQ > qf.medM && qf.dup > 0 && /winner-take-all \(1 ticket\)/.test(qf.nm) && !/assumed/.test(qf.nm) &&
-        /^Own sum \d+% \/ \d+% vs the chalk field's median \d+% · P\(1st\) \d+\.\d% \(fresh nights, in-sim\) · \d from the chalk batch, \d from the kept pool$/.test(qf.stat) &&
-        qf.pstats.chalk + qf.pstats.kept === 2 && qf.inBank === qf.pstats.chalk && qf.chalkKept === 0 && qf.cut && qf.keepN === bankN0.keep && qf.bankN >= bankN0.n && qf.bankN <= bankN0.n + qf.pstats.chalk &&
-        /^The qualifier field is a chalk style at 35% chalk lineups, refit 2026-11-28 from the real qualifier fields \(was 80%; PROVISIONAL, reviewed at 10 more/.test(qf.note), JSON.stringify(qf));
+  // 2026-12-12 (the four types): college has no qualifier profile; a stored one is ignored, the contest keeps its auto type and that
+  // type's rules, and the qualifier fill (chalk field, chalk batch) is NBA-only. Its check before this (Max ROI from the chalk batch against
+  // the chalk field) is removed with the profile; qualifier chalk batch above still checks qualChalk itself.
+  check("qualifier profile stored by hand in college: ignored (reset to auto, not mapped); the qualifier keeps its auto type (" + qf.type + ") and fills under that type's rules, from the kept pool only (no chalk batch), on its type's field",
+        qf.prof !== "qualifier" && /^auto (Mains|Flagship|Small|Sharp)$/.test(qf.type) && qf.n === 2 && qf.inBank === 0 && qf.size &&
+        new RegExp("Qualifier Satellite \\[(Main|Flagship|Small|Sharp) \\(").test(qf.msg), JSON.stringify(qf));
   // the bank's test toggle on an idea row: one tap marks it (kept with the bank), another clears it
   const tt = await pg.evaluate(g => {
     showStep("bank"); renderBank();

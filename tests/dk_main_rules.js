@@ -65,7 +65,7 @@ async function routes(pg) {
     // the previous fill (code only), as the shadow fill_shadow_mains_norules runs it
     R.live = false; const prev = await fill(); R.live = true;
     out.prev = { set: null, failIn: ms.map(cid => (prev.into[cid] || []).filter(fails).length), msg: !/mains rule/.test(prev.msg), differs: JSON.stringify(prev.into) !== JSON.stringify(a.into) };
-    // a hand-set qualifier profile: no mains rule; NBA: none
+    // a hand-set qualifier profile: ignored in college from 2026-12-12 (the four types), so the mains rule holds; NBA: none
     const c0 = contestOf(ao), pk = profKey(), sv = store(profKey()) || {};
     store(pk, Object.assign({}, sv, { [ao]: "qualifier" })); out.hand = rulesFor(c0); store(pk, sv);
     CBB_ONLY = false; out.nba = rulesFor(c0); CBB_ONLY = true;
@@ -79,7 +79,7 @@ async function routes(pg) {
   check("the build records rules.main true; the settings line says mains rule", r.rules && r.rules.main === true && r.sum, JSON.stringify([r.rules, r.sum]));
   check("never relaxed: a rule nothing passes leaves the mains empty, short by 20, said in red", r.zero.got.every(x => x === 0) && r.zero.msg && r.zero.red >= 1, JSON.stringify(r.zero));
   check("the previous fill (code only, the shadow's): no rule, failing lineups let in, a different fill", r.prev.msg && r.prev.failIn.some(x => x > 0) && r.prev.differs, JSON.stringify(r.prev));
-  check("a hand-set qualifier profile carries no mains rule; NBA none", r.hand === null && r.nba === null, JSON.stringify([r.hand, r.nba]));
+  check("a hand-set qualifier profile is ignored (the type decides: the mains rule); NBA none", r.hand === "main" && r.nba === null, JSON.stringify([r.hand, r.nba]));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

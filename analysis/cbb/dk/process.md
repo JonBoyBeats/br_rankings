@@ -83,6 +83,11 @@ ruler would be a new file with a new id, and the old one would keep running.
    `tests/dk_scorecard.py` checks that every listed row exists. NBA DK changes go in their own file,
    `analysis/nba/dk/versions.csv` (from 2026-12-11; the same columns and writer).
 
+   **Exception: contest types (the hub, 2026-12-12).** The four contest types (Mains / Flagship / Small / Sharp) and their
+   fill rules ship with no PREVIOUS selector on the page. The revert path is in code and in the `versions.csv` rows: each
+   PREVIOUS is a named code path (`FILL_RULES.<type>.live`, `PUJ_SPLIT.on`, `SMALL_FILL.mode`, `SMALL_CUT.rule`,
+   `SMALL_FIELD.shape`, `isSmallCPrev`) that the nightly shadows run, and reverting one is a code change, not a setting.
+
 ## Standing re-runs
 
 **The green-core shadow logs every main night** (added 2026-11-28, the operator; logging only).
