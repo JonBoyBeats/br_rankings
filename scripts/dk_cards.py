@@ -593,15 +593,15 @@ def blend_card(doc, loaded=None, today=None):
 # ---- OWNERSHIP ---------------------------------------------------------------------------------------------------
 def own_rows():
     """[{date, group, contest_id, type, p, a, n}] over contests of 100+ entries."""
-    names = {r["contest_id"]: (r.get("contest"), num(r.get("entries"))) for r in E.read(E.EVAL)}
+    names = {r["contest_id"]: (r.get("contest"), num(r.get("entries")), r.get("fee")) for r in E.read(E.EVAL)}
     out = []
     for r in E.own_grade_rows():
         if r["n"] < 100:
             continue
-        nm, size = names.get(r["contest_id"], (None, None))
+        nm, size, fee = names.get(r["contest_id"], (None, None, None))
         # cls: the contest's class under today's rules (CT.CLASSES_FROM on every night), for the sim-input target
-        cls = CT.contest_type(nm, size or r["n"], date=max(r.get("date") or "", CT.CLASSES_FROM))
-        out.append(dict(r, type=CT.contest_type(nm, size or r["n"], date=r.get("date")), cls=cls, contest=nm))
+        cls = CT.contest_type(nm, size or r["n"], date=max(r.get("date") or "", CT.CLASSES_FROM), fee=fee, contest_id=r["contest_id"])
+        out.append(dict(r, type=CT.contest_type(nm, size or r["n"], date=r.get("date"), fee=fee, contest_id=r["contest_id"]), cls=cls, contest=nm))
     return out
 
 

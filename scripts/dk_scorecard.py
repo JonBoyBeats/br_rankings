@@ -1508,7 +1508,7 @@ def flag_best_lines(rows=None, builds_dir=None, shadow_dir=None, standings_dir=N
             continue
         if puj(r.get("contest")):
             by["%s_%s" % (r["date"], r["draft_group"])].setdefault(r["contest_id"], {})[r["who"]] = r
-        elif CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0)), date=r["date"]) == "small":
+        elif CT.contest_type(r.get("contest"), int(float(r.get("entries") or 0)), date=r["date"], fee=r.get("fee"), contest_id=r.get("contest_id")) == "small":
             sm[r["contest_id"]][r["who"]] = r
     d, dd, nights = [], [], []
     for k, cs in sorted(by.items()):
@@ -1552,11 +1552,11 @@ FILLRANK_FROM, FILLRANK_WINDOW, FILLRANK_REOPEN = "2026-12-10", 8, 5
 FILLRANK_ARMS = ("entered", "valorder", "page_fill")
 
 
-def fillrank_group(name, entries, date):
+def fillrank_group(name, entries, date, fee=None, contest_id=None):
     import dk_contest_type as CT
     if re.search(r"pull up jumper", name or "", re.I):
         return "puj"
-    return "mains" if CT.contest_type(name, int(float(entries or 0)), date=date) == "main" else None
+    return "mains" if CT.contest_type(name, int(float(entries or 0)), date=date, fee=fee, contest_id=contest_id) == "main" else None
 
 
 def fillrank_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
@@ -1609,7 +1609,7 @@ def fillrank_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
                 sc = [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
                 ps = [E.placed(s, field) for s in sc]
                 out.append({"date": b["day"], "draft_group": str(b.get("draft_group")), "contest_id": cid, "contest": meta.get("name"),
-                            "entries": n, "fill_rank": rank, "who": who, "lineups": len(Ls),
+                            "entries": n, "fee": meta.get("fee"), "fill_rank": rank, "who": who, "lineups": len(Ls),
                             "finish_sum": sum((p - 1) / max(1, n - 1) for p in ps),
                             "dollars": sum(E.split_prize(s, field, pay) for s in sc),
                             "top10": sum(1 for p in ps if p <= math.ceil(0.1 * n))})
@@ -1624,7 +1624,7 @@ def fillrank_nights(rows, hand_ids=None):
     for r in rows:
         if r.get("fill_rank") != "proj" or str(r["contest_id"]) in hand:
             continue
-        g = fillrank_group(r.get("contest"), r.get("entries"), r["date"])
+        g = fillrank_group(r.get("contest"), r.get("entries"), r["date"], r.get("fee"), r.get("contest_id"))
         if g:
             by[(g, "%s_%s" % (r["date"], r["draft_group"]))][str(r["contest_id"])][r["who"]] = r
     out = defaultdict(list)
@@ -1897,3 +1897,5 @@ def main(a=None):
     doc = dk_results.build()
     dk_results.write(doc)
     print("\n".join(dk_results.render_md(doc)))
+    import dk_contest_type as CT
+    CT.report_tally("dk_scorecard (results.json, dk_cards, dk_scorecard):")

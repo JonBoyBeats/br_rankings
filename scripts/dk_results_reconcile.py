@@ -61,7 +61,7 @@ def main(argv=None):
             continue
         cid = str(r["contest_id"])
         x = {"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "contest_id": cid, "contest": r["contest"],
-             "class": CLASS[DR.klass({"type": CT.contest_type(r["contest"], int(num(r.get("entries")) or 0), date=r["date"]), "contest": r["contest"]})],
+             "class": CLASS[DR.klass({"type": CT.contest_type(r["contest"], int(num(r.get("entries")) or 0), date=r["date"], fee=r.get("fee"), contest_id=cid), "contest": r["contest"]})],
              "tab_lineups": int(num(r.get("lineups")) or 0), "tab_fees": round(num(r["fees"]), 2), "tab_won": round(num(r.get("dollars_back")) or 0.0, 2),
              "std_lineups": None, "std_fees": None, "std_won": None, "note": ""}
         p = files.get(cid)
@@ -146,6 +146,7 @@ def main(argv=None):
     with open(os.path.join(OUT, "reconcile.md"), "w", newline="\n") as f:
         f.write("\n".join(out) + "\n")
     print("\n".join(out))
+    CT.report_tally("dk_results_reconcile:")
 
 
 if __name__ == "__main__":

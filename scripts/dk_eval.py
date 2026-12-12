@@ -512,6 +512,8 @@ def nightly(a):
     done = {(r["contest_id"]) for r in read(EVAL)}
     own_done = {r["contest_id"] for r in read(OWN_EVAL)}
     out, own_out, team_out = [], [], []
+    import dk_contest_type
+    CT_FEE_FROM, types_new = dk_contest_type.FEE_CLASSES_FROM, []
     for path in sorted(glob.glob(os.path.join(STANDINGS, "*.csv"))):
         m = re.search(r"(\d{6,})", os.path.basename(path))
         if not m or m.group(1) in done:
@@ -526,6 +528,8 @@ def nightly(a):
             print("  %s: no graded DraftKings slate lists contest %s yet" % (os.path.basename(path), cid))
             continue
         contest = next(c for c in slate["contests"] if str(c["id"]) == cid)
+        if not NBA and rec[0]["date"] >= CT_FEE_FROM:      # the page's type from the lobby (2026-12-12; contest_types.csv)
+            types_new.append(dk_contest_type.type_row(contest, slate["contests"], rec[0]["date"], slate["draft_group_id"]))
         contest = contest_info(slate, cid) or contest      # a lobby without payouts: contests_supplement.json (2026-12-04)
         pay, fee, n = pay_table(contest.get("payouts")), contest.get("entry_fee") or 0, len(entries)
         paid = max(pay) if pay else 0
@@ -638,6 +642,8 @@ def nightly(a):
                 if new:
                     w.writeheader()
                 w.writerows(rows)
+    if types_new:        # append only, one row per contest_id (2026-12-12)
+        print("  contest types: %d new row(s) in contest_types.csv" % dk_contest_type.append_types(types_new))
     if not out:
         print("  DraftKings standings: nothing new to grade")
     if NBA:              # the contest profiles below are CBB's (its lobby, its qualifiers, its shadow files)
@@ -2206,7 +2212,7 @@ def pd_class(r):
     its name: the 2026-12-07 bug fix), so a sub-100 And-One is never graded against the mains' field."""
     import dk_contest_type as CT
     cls = next((k for k, rx in PD_CLASS.items() if rx.search(r.get("contest") or "")), None)
-    if cls and CT.contest_type(r.get("contest"), num(r.get("size")) or 0, date=r.get("date")) == "small":
+    if cls and CT.contest_type(r.get("contest"), num(r.get("size")) or 0, date=r.get("date"), fee=r.get("fee"), contest_id=r.get("contest_id")) == "small":
         return None
     return cls
 
@@ -4157,7 +4163,7 @@ def smallswap(a):
             sp = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
             rec, sl, _ = slate_for(mirror, cid)
             c = (contest_info(sl, cid) if sl else None) or next((x for x in (sl or {}).get("contests") or [] if str(x.get("id")) == cid), None)
-            if not c or CT.contest_type(c.get("name"), num(c.get("size")) or 0, date=d["day"]) != "small":
+            if not c or CT.contest_type(c.get("name"), num(c.get("size")) or 0, date=d["day"], fee=c.get("entry_fee"), contest_id=cid, lobby=(sl or {}).get("contests")) != "small":
                 continue
             first, last = min(k for k, _, _ in es), max(k for k, _, _ in es)
             noswap = [e.get("before") for k, e, _ in es if k == first]
@@ -4243,11 +4249,12 @@ FIELD_LINEUPS = os.path.join(DK, "field_lineups.csv")
 FIELD_LINEUPS_COLS = ["date", "draft_group", "contest_id", "contest", "contest_type", "size", "user", "rank", "points", "lineup"]
 
 
-def contest_type(c, date=None):
+def contest_type(c, date=None, lobby=None):
     """The contest's type, the DK page's profile (scripts/dk_contest_type.py, the one definition): flagship / main /
     qualifier (to 2026-12-06), flagship / main / small (the slate's date from 2026-12-07)."""
     import dk_contest_type
-    return dk_contest_type.contest_type((c or {}).get("name"), num((c or {}).get("size")) or 0, num((c or {}).get("prizes")) or 0, date)
+    return dk_contest_type.contest_type((c or {}).get("name"), num((c or {}).get("size")) or 0, num((c or {}).get("prizes")) or 0, date,
+                                         fee=(c or {}).get("entry_fee"), contest_id=(c or {}).get("id"), lobby=lobby)
 
 
 def lineup_ids(lineup, ids):
@@ -4308,7 +4315,7 @@ def fieldlineups(a):
             seen[r["name"]] += 1
             ids[r["name"]] = r["dk_id"]
         ids = {nm: i for nm, i in ids.items() if seen[nm] == 1}
-        kind = contest_type(c, rows[0]["date"])
+        kind = contest_type(c, rows[0]["date"], (slate or {}).get("contests"))
         for e in entries:
             u = re.sub(r"\s*\(\d+/\d+\)$", "", e["name"]).strip()
             if u.lower() == USER:          # the field only: the owner's own entries are graded elsewhere

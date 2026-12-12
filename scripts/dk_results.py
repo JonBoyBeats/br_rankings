@@ -133,7 +133,7 @@ def my_rows(evals):
             continue
         n, fee = int(S.num(r.get("entries")) or 0), S.num(r.get("fee")) or 0
         out.append({"date": r["date"], "slate": "%s_%s" % (r["date"], r["draft_group"]), "contest_id": r["contest_id"],
-                    "contest": r["contest"], "type": CT.contest_type(r["contest"], n, date=r["date"]), "fee": fee, "size": n,
+                    "contest": r["contest"], "type": CT.contest_type(r["contest"], n, date=r["date"], fee=r.get("fee"), contest_id=r["contest_id"]), "fee": fee, "size": n,
                     "lineups": int(S.num(r.get("lineups")) or 0), "fees": S.num(r["fees"]), "won": S.num(r.get("dollars_back")) or 0.0,
                     "field_cash": S.num(r.get("field_cash"))})
     return sorted(out, key=lambda r: (r["date"], r["slate"], r["contest_id"]))
@@ -1027,4 +1027,5 @@ def main(a=None):
     print("results.json: %d decisions due, %d nights of money, %d nights of finishes, %d tracker rows, %d shadows" % (
         len(doc["decisions"]), len((doc.get("money") or {}).get("series", [])), len((doc.get("finishes") or {}).get("nights", [])),
         len(doc["tracker"]["arms"]), len(doc["tracker"]["shadows"])))
+    CT.report_tally("dk_results (with dk_cards, dk_scorecard):")
     return doc
