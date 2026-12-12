@@ -154,6 +154,10 @@ else (async () => {
     // (2026-12-12) the mains rule as the build ran it (pick.rules.main; absent: off)
     const MRULE0 = !!(pk.rules && pk.rules.main);
     if (typeof FILL_RULES !== "undefined" && FILL_RULES.main) FILL_RULES.main.live = MRULE0;
+    // (2026-12-12) the per-type fill as the build ran it (pick.type_fill.on; absent: off, the per-contest fill with its caps). The three
+    // no-rules shadows below stay today's fill (TYPE_FILL off: per contest, today's caps), as the hub asked
+    const TF0 = !!(pk.type_fill && pk.type_fill.on), tfSet = on => { if (typeof TYPE_FILL !== "undefined") TYPE_FILL.on = on; if (typeof ALL_PASS_CAP !== "undefined") ALL_PASS_CAP.on = on; };
+    tfSet(TF0);
     if (typeof SMALL_CUT !== "undefined") SMALL_CUT.rule = (pk.small && pk.small.cut) || "prev";
     if (typeof SMALL_FIELD !== "undefined") SMALL_FIELD.shape = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
@@ -237,10 +241,10 @@ else (async () => {
     // the live fill with SMALL_RULES.off, kept for the small group's contests (isSmallC); only for a build filled with the rules.
     // Logging only: rules-on is what was entered. Run before the zs pair (which truncates the bank), so every arm above is unchanged
     if (pk.smallFill === "rules" && typeof SMALL_RULES !== "undefined") {
-      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; SMALL_RULES.off = true;
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; SMALL_RULES.off = true; tfSet(false);
       try { const so = {}; msgs.fill_shadow_small_norules = await pickPortfolios(so); res.fill_shadow_small_norules = {};
         Object.keys(so).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && isSmallC(c)) res.fill_shadow_small_norules[cid] = so[cid]; });
-      } finally { SMALL_RULES.off = false; $("mainFill").value = mf0; }
+      } finally { SMALL_RULES.off = false; tfSet(TF0); $("mainFill").value = mf0; }
     }
     // fill_shadow_pujsplit (2026-12-12, Jon's decision: the main Pull Up Jumper fills from its own top under the flagship rule, the 6/4
     // split dropped; PREVIOUS = the fill before: the 6 And-One + 4 split, no rules): the live fill with PUJ_SPLIT on and the rules
@@ -248,19 +252,19 @@ else (async () => {
     // beside the 12-17 projection-order verdict. Run before the zs pair (which truncates the bank), so every arm above is unchanged
     if (FRULE0 && !SPLIT0) {
       const mf0 = $("mainFill").value, live0 = {}; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; PUJ_SPLIT.on = true;
-      ["flagship", "main"].forEach(k => { if (FILL_RULES[k]) { live0[k] = FILL_RULES[k].live; FILL_RULES[k].live = false; } });
+      ["flagship", "main"].forEach(k => { if (FILL_RULES[k]) { live0[k] = FILL_RULES[k].live; FILL_RULES[k].live = false; } }); tfSet(false);
       try { const po = {}; msgs.fill_shadow_pujsplit = await pickPortfolios(po); res.fill_shadow_pujsplit = {};
         Object.keys(po).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && flagFlagsC(c)) res.fill_shadow_pujsplit[cid] = po[cid]; });
-      } finally { PUJ_SPLIT.on = SPLIT0; Object.keys(live0).forEach(k => { FILL_RULES[k].live = live0[k]; }); $("mainFill").value = mf0; }
+      } finally { PUJ_SPLIT.on = SPLIT0; Object.keys(live0).forEach(k => { FILL_RULES[k].live = live0[k]; }); tfSet(TF0); $("mainFill").value = mf0; }
     }
     // fill_shadow_mains_norules (2026-12-12, Jon's decision: every main contest fills under the mains rule, at most one player under
     // 10% owned; PREVIOUS = the fill before, no rules): the live fill with the mains rule off (FILL_RULES.main.live false), kept for the
     // main contests; only for a build filled with the rule. Logging only. Run before the zs pair, so every arm above is unchanged
     if (MRULE0) {
-      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; FILL_RULES.main.live = false;
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; FILL_RULES.main.live = false; tfSet(false);
       try { const mo = {}; msgs.fill_shadow_mains_norules = await pickPortfolios(mo); res.fill_shadow_mains_norules = {};
         Object.keys(mo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && !isSmallC(c) && profileOf(c) === "main") res.fill_shadow_mains_norules[cid] = mo[cid]; });
-      } finally { FILL_RULES.main.live = MRULE0; $("mainFill").value = mf0; }
+      } finally { FILL_RULES.main.live = MRULE0; tfSet(TF0); $("mainFill").value = mf0; }
     }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });

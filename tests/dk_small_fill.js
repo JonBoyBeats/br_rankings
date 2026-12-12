@@ -140,7 +140,7 @@ async function routes(pg) {
     const pick = buildDoc().pick, sig10 = fillSig();
     PF = PF0;
     // the shadow switch: no rules
-    SMALL_RULES.off = true; const off = await fill(); SMALL_RULES.off = false;
+    SMALL_RULES.off = true; TYPE_FILL.on = false; const off = await fill(); SMALL_RULES.off = false; TYPE_FILL.on = true;      // as the shadow runs it: today's fill (2026-12-12)
     // Max small per lineup: off (no type cap) vs 10 vs 1
     const real = typeCap; window.typeCap = t => t === "small" ? Infinity : real(t); const noCap = await fill(); window.typeCap = real;
     $("maxUseSmall").value = 1; const one = await fill(); const pick1 = buildDoc().pick, sig1 = fillSig(); fillSetText(); const sum1 = $("fillSetSum").textContent;

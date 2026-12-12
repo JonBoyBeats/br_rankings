@@ -41,6 +41,9 @@ async function routes(pg) {
     await runCut();
     const fill = async () => { const into = {}; const msg = await pickPortfolios(into); return { into, msg }; };
     const typeOfCid = {}; Object.keys(entriesN()).forEach(cid => { const c = contestOf(cid); if (c) typeOfCid[cid] = useType(c); });
+    // 2026-12-12: the per-type fill (TYPE_FILL) has its own test (dk_type_fill.js); this checks the per-contest fill's type caps, which
+    // the shadows still run (Max mains per lineup is code only from then)
+    TYPE_FILL.on = false;
     const real = typeCap;
     window.typeCap = () => Infinity;             // no type caps at all: the fill before them
     const old1 = await fill();

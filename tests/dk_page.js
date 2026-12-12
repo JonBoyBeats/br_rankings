@@ -126,6 +126,10 @@ function audit(name, L, o) {
   await pg.route(/lab\.json/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify(labDoc) }));
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector(".row");
+  // 2026-12-12: the per-type fill (TYPE_FILL, fill-2026-12-12-type-fill) has its own test, tests/dk_type_fill.js. This page test
+  // checks the per-contest fill and its caps (the night cap, the pair cap, Max core, the relax steps, the stranded-seat line), the
+  // code path the nightly shadows still run, so it runs with TYPE_FILL off; Max contests per lineup across every pass stays on
+  await pg.evaluate(() => { TYPE_FILL.on = false; });
   await pg.waitForFunction(() => /experiments/.test(document.getElementById("labSum").textContent), null, { timeout: 20000 });
   const lab = await pg.evaluate(() => ({ sum: $("labSum").textContent, rows: [...document.querySelectorAll("#labTable tr")].slice(1).map(tr => [...tr.cells].map(td => td.textContent.replace(/[\s\u00a0]+/g, " ").trim()).join(" | ")),
     inBank: !!document.getElementById("labBox").closest('section.step[data-step="bank"]'), none: (renderLab(null), $("labSum").textContent) }));
@@ -1524,10 +1528,10 @@ function audit(name, L, o) {
   check("portfolios: one per contest, from the final pool", Object.keys(size).every(c => pf[c] && pf[c].length >= 1 && pf[c].length <= size[c] && pf[c].every(i => cut.keep.includes(i)) &&
         new Set(pf[c]).size === pf[c].length), JSON.stringify(pf));
   const pfAll = Object.values(pf).flat();
-  // 2026-12-12: the High Five is Small (the fee classes), so it fills in the small group's own pass, which counts Max contests per
-  // lineup apart (2026-12-07): one contest only holds within each pass (the night: the PUJ and the And-One; the small group: the HF)
-  const PASSES = [["197791872", "197791874"], ["197791877"]], perPass = (o, f) => PASSES.every(ks => { const a = ks.flatMap(k => (o[k] || []).map(f || (x => x))); return new Set(a).size === a.length; });
-  check("portfolios: each lineup in one contest only (within each fill pass), the flagship first (its profile named)", perPass(pf) &&
+  // 2026-12-12: the High Five is Small, in the small group's own pass; Max contests per lineup counts across every pass (the per-type
+  // fill, fill-2026-12-12-type-fill; 12-07 to 12-12 it counted each pass apart), so one contest only holds across all of them
+  const allOnce = o => { const a = Object.values(o).flat(); return new Set(a).size === a.length; };
+  check("portfolios: each lineup in one contest only (across every fill pass), the flagship first (its profile named)", allOnce(pf) &&
         /the flagships first, then the main contests \(each best first by board value\), then the rest by stake: CBB \$6K Pull Up Jumper \[\$2K to 1st\] \[Flagship \(flagship rule, projection order\)\]: 1 of 1/.test(pmsg), pmsg);      // 2026-12-12: the flagship rule
   check("portfolios: each fills its entries, or says what stops it", Object.keys(size).every(c => pf[c].length === size[c]) || /short: .* stops it|runs out/.test(pmsg), pmsg);
   // a short set completes itself by relaxing one cap a step (C4) and says so: the audit holds it to what it reports
@@ -1610,8 +1614,7 @@ function audit(name, L, o) {
     audit("export: " + cid + "'s lineups", L, Object.assign(rulesOf(base), { minUnique: 1 }));
   });
   const outKeys = rowsOut.map(r => r.slice(4).slice().sort().join(","));
-  const outBy = {}; rowsOut.forEach(r => { (outBy[r[2]] = outBy[r[2]] || []).push(r.slice(4).slice().sort().join(",")); });
-  check("export: no lineup twice across the night's contests (within each fill pass; the small group apart)", perPass(outBy), outKeys.length + " rows, " + new Set(outKeys).size + " distinct");
+  check("export: no lineup twice across the night's contests (every fill pass)", new Set(outKeys).size === outKeys.length, outKeys.length + " rows, " + new Set(outKeys).size + " distinct");
 
   const pfBefore = await pg.evaluate(() => JSON.stringify(PF));
   const [dl6] = await Promise.all([pg.waitForEvent("download", { timeout: 300000 }), pg.click("#bankSave")]);
@@ -1656,8 +1659,8 @@ function audit(name, L, o) {
         lbMsg + (lbAfter === lbBefore ? "" : " differs"));
   // the Auto-fill benchmark: Pick portfolios' entries from the same final pool, apart from yours, each lineup once
   const ap = bs.auto_portfolios || {}, apAll = Object.values(ap).flat();
-  check("Save build: the Auto-fill benchmark for each contest with entries, from the final pool, each lineup once (within each fill pass)",
-        ["197791872", "197791874", "197791877"].every(c => (ap[c] || []).length > 0) && apAll.every(k => cut.keep.includes(k)) && perPass(ap),
+  check("Save build: the Auto-fill benchmark for each contest with entries, from the final pool, each lineup once (every fill pass)",
+        ["197791872", "197791874", "197791877"].every(c => (ap[c] || []).length > 0) && apAll.every(k => cut.keep.includes(k)) && new Set(apAll).size === apAll.length,
         JSON.stringify(Object.fromEntries(Object.entries(ap).map(([c, v]) => [c, v.length]))));
   check("Save build: your portfolios untouched by the benchmark", await pg.evaluate(() => JSON.stringify(PF)) === pfBefore);
 
