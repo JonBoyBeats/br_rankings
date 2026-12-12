@@ -2004,7 +2004,9 @@ function audit(name, L, o) {
   // the Swap step: the flagship's contest first
   const soP = await pg.evaluate(() => swapFlagFirst([{ name: "contest-standings-197791874.csv" }, { name: "contest-standings-197791877.csv" }, { name: "contest-standings-197791872.csv" }], f => swapCid(f.name)).map(f => swapCid(f.name)));
   // 2026-12-12: the High Five is small, on the flagship profile as the small group is, so it goes first with the PUJ (in input order)
-  check("swap step: the flagship profile's contests first in the order (the rest as they were)", JSON.stringify(soP) === JSON.stringify(["197791877", "197791872", "197791874"]), JSON.stringify(soP));
+  // 2026-12-12 (the late swap audit, swap-2026-12-12-flagship-first-type): the Flagship TYPE only first (the PUJ); the High Five (Small)
+  // stays in its place with the rest
+  check("swap step: the Flagship type's contest first in the order (the rest by contest id)", JSON.stringify(soP) === JSON.stringify(["197791872", "197791874", "197791877"]), JSON.stringify(soP));
   await pg.evaluate(b => { BANK.test = {}; BANK.lineups.length = b.bankN; BANK.tags.length = b.bankN; delete BANK.tagRules["Qualifier chalk"]; if (CUT) { CUT.bankN = b.bankN; cutSave(); } bankSaveState(); renderBank(); Object.keys(b.keep).forEach(cid => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); if (i) i.value = b.keep[cid]; }); PF = JSON.parse(b.pf); pfSave(); renderEntries(); }, blk0);
   await pg.fill("#maxUse", blk0.maxUse);
   await pg.fill("#maxUse", "1");

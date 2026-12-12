@@ -44,6 +44,21 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("typeFieldGamma: Mains 1.00, Flagship 1.05 (OWN_GAMMA.flagship), Small 1.10, Sharp 1.20 (smallGamma), as the fill's fields",
         JSON.stringify(setup.gammas) === JSON.stringify([1.05, 1, 1, 1.1, 1.2]), JSON.stringify(setup.gammas));
 
+  // the Swap step's order (S4): the Flagship type first, then the rest by contest id (Small / Sharp no longer pulled up with it)
+  const ord = await pg.evaluate(() => { const f = re => String(slate.contests.find(x => re.test(x.name)).id);
+    const L = [f(/And-One/), f(/High Five/), f(/Pull Up Jumper/), f(/Swish/), f(/Quarter Jukebox/)];
+    const perms = [L, L.slice().reverse(), L.slice(2).concat(L.slice(0, 2)), [L[3], L[0], L[4], L[2], L[1]]].map(P => swapFlagFirst(P, x => x).join());
+    const rest = swapFlagFirst(L, x => x).slice(1), byNum = rest.slice().sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
+    const r1 = swapRnd(L[0]), r2 = swapRnd(L[0]), r3 = swapRnd(L[1]), a1 = [r1(), r1(), r1()], a2 = [r2(), r2(), r2()], a3 = [r3(), r3(), r3()];
+    return { got: swapFlagFirst(L, x => x).map(cid => contestType(contestOf(cid))), prof: L.map(cid => profileOf(contestOf(cid))),
+             perms, restById: JSON.stringify(rest) === JSON.stringify(byNum), rnd: { same: JSON.stringify(a1) === JSON.stringify(a2), differ: JSON.stringify(a1) !== JSON.stringify(a3) } }; });
+  check("swapFlagFirst: Flagship first, then the rest by contest id (Mains, Mains, Sharp, Small here; each of Small / Sharp profiles flagship, no longer first)",
+        JSON.stringify(ord.got) === JSON.stringify(["flagship", "mains", "mains", "sharp", "small"]) && ord.prof[1] === "flagship" && ord.prof[3] === "flagship", JSON.stringify(ord));
+  // S4 seeding (2026-12-12): the rest by contest id, so any input order gives the same Swap order; each contest's own random stream
+  check("swapFlagFirst (college): the Flagship first, the rest by contest id; four input orders give one order",
+        ord.restById && new Set(ord.perms).size === 1, JSON.stringify(ord.perms));
+  check("swapRnd: one stream per contest id, the same on each call, a different one for another contest", ord.rnd.same && ord.rnd.differ, JSON.stringify(ord.rnd));
+
   const runOwn = async (field, mainsCap) => pg.evaluate(async ([field, mainsCap]) => {
     SWAP.ent = DKSwap.parseEntries(window.__ENT); SWAP.entText = window.__ENT; SWAP.pend = null; SWAP.stand = [];
     if (field === "stand") {      // made-up standings for the Pull Up Jumper: field lineups, the unstarted slots LOCKED
