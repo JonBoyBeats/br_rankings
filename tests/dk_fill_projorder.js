@@ -9,6 +9,9 @@
 //   - every DKSim.pick call gets the same pool, the same caps and options, and the same eligible set (keys above -1e9): only rand;
 //   - the PUJ keeps its 6 And-One + 4 split, its 4 the first of its projection fill, the 6 drawn from the And-One portfolio;
 //   - the small group's own picks and the Big Five are unchanged; NBA unchanged.
+//   (2026-12-12: the small group is pinned to its previous settings here, Small contests "Under 100, by name (previous)" and
+//   Small fill "Small-group pick + FCP 1 And-One (previous)", so this stays the 12-10 order test; the small-field rules have
+//   their own test, tests/dk_small_fill.js)
 //   node tests/dk_fill_projorder.js [root dir]      (exits 1 on any failure)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -34,6 +37,7 @@ async function routes(pg) {
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
   await pg.evaluate(() => {
+    $("smallCut").value = "prev"; $("smallFill").value = "andone";      // the previous small group (see the header)
     const C = re => slate.contests.find(c => re.test(c.name));
     C(/Full Court Press/).payouts = [[1, 1, 500], [2, 2, 50]]; C(/Big Five/).payouts = [[1, 1, 150], [2, 3, 30]]; renderEntries();
     const set = (c, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'); i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); };

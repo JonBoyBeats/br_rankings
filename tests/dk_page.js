@@ -1250,14 +1250,14 @@ function audit(name, L, o) {
         bfm.ordered && bfm.passes.some(x => /relaxed to 70% to fill 1 slot/.test(x)) && bfm.seq.some(q => q.some((v, k) => k > 0 && v > q[k - 1] + 1e-9)), JSON.stringify({ seq: bfm.seq, passes: bfm.passes }));
   check("mains best first: Main fill defaults to Best first; each main's first pick is the top board value the flagships left and its picks run in board-value order within each pass (the strict pass, then each C4 relax step); the flagships unchanged; Top-half random (previous) draws differently; the build records pick.mainFill best; over 20 fixed seeds too (" + (bfm.sweep ? bfm.sweep.flagTook : "?") + " where a flagship took the top lineup)",
         !bfm.skip && bfm.def === "best" && bfm.mains >= 1 && bfm.firstBest && bfm.sweep.n === 20 && bfm.sweep.ok === 20 && bfm.ordered && bfm.flagSame && bfm.mainDiff && bfm.msgA && bfm.msgB && bfm.doc === "best", JSON.stringify(bfm));
-  // the High Five a main (2026-12-07): it fills best first beside the And-One, from the kept pool, after the flagship
+  // the High Five ($5) small from 2026-12-12 (the fee classes; a main 12-07 to 12-11): the small group's pass, the small-field rules
   const hf = await pg.evaluate(async () => {
-    const a = {}; const m = await pickPortfolios(a), keep = new Set(CUT && CUT.keep || []);
-    return { prof: profileOf(slate.contests.find(x => String(x.id) === "197791877")), n: (a["197791877"] || []).length,
-             kept: (a["197791877"] || []).every(bi => keep.has(bi)), msg: /High Five \[Single Entry\] \[Main \(best first\)\]/.test(m),
-             order: Object.keys(a).indexOf("197791872") < Object.keys(a).indexOf("197791877") };
+    const a = {}; const m = await pickPortfolios(a), keep = new Set(CUT && CUT.keep || []), c = slate.contests.find(x => String(x.id) === "197791877");
+    return { prof: profileOf(c), small: isSmallC(c) && useType(c) === "small", n: (a["197791877"] || []).length,
+             kept: (a["197791877"] || []).every(bi => keep.has(bi) && !smallRuleFails(BANK.lineups[bi].ids)), msg: /High Five \[Single Entry\] \[Small \(small-field rules, projection order\)\]/.test(m),
+             short: /High Five \[Single Entry\] \[Small[^\]]*\]: 0 of 1[^;]*; short by 1: /.test(m) };
   });
-  check("the High Five is a main (2026-12-07): it fills best first from the kept pool, after the flagship", hf.prof === "main" && hf.n >= 1 && hf.kept && hf.msg, JSON.stringify(hf));
+  check("the High Five is small (2026-12-12, moved from main): the small group's pass, kept lineups passing the small-field rules (or short by 1, said)", hf.prof === "flagship" && hf.small && hf.msg && (hf.n >= 1 ? hf.kept : hf.short), JSON.stringify(hf));
   // flagship best first by its own payout (2026-12-07, PROVISIONAL): the PUJ's order is its own contest's simulated mean payout
   // (the board's per_contest), not the mains' blended board value; where the two rankings differ the PUJ's picks differ
   const fbo = await pg.evaluate(async () => {
@@ -1314,8 +1314,9 @@ function audit(name, L, o) {
       strict();
       const rc = await run(7, 10, 20), L = rc.a[P]; out.capsNote = rc.rec.note; const n = 10, cnt = {}, night = {}, uses = {}, cx = ctx(), caps = capsAll(), lk = fillLock();
       L.forEach(bi => BANK.lineups[bi].ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
-      Object.keys(rc.a).forEach(cid => rc.a[cid].forEach(bi => { uses[bi] = (uses[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { night[id] = (night[id] || 0) + 1; }); }));
-      const nl = nightLimit(), po = pickRules(n), cores = DKSim.cores(cx, L.map(bi => BANK.lineups[bi])), coreN = {};
+      // the small group (the High Five from 2026-12-12) fills in its own pass with its own night cap: the PUJ's night is the rest
+      Object.keys(rc.a).filter(cid => !isSmallC(contestOf(cid))).forEach(cid => rc.a[cid].forEach(bi => { uses[bi] = (uses[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { night[id] = (night[id] || 0) + 1; }); }));
+      const nl = (() => { const f0 = FILL_SCOPE; FILL_SCOPE = c => !isSmallC(c); try { return nightLimit(); } finally { FILL_SCOPE = f0; } })(), po = pickRules(n), cores = DKSim.cores(cx, L.map(bi => BANK.lineups[bi])), coreN = {};
       cores.forEach(k => { coreN[k] = (coreN[k] || 0) + 1; });
       let uniq = true; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const sh = BANK.lineups[L[i]].ids.filter(id => BANK.lineups[L[j]].ids.includes(id)).length; if (sh > 8 - po.minUnique) uniq = false; }
       // Max exposure as the split was held to it (2026-12-10): its short top-up walks the flagship's relax steps, the last of
@@ -1444,8 +1445,8 @@ function audit(name, L, o) {
     }
     return out;
   });
-  check("FCP: Small fill defaults to the And-One draw; 1 of its 2 entries drawn from the And-One portfolio (seeded, reproducible), the other the small group's first pick",
-        fcp.def === "andone" && JSON.stringify(fcp.draw) === '[1,1,1,"small",2]' && fcp.inAO && fcp.keepFirst && fcp.repro && fcp.msg, JSON.stringify(fcp));
+  check("FCP: Small fill defaults to the small-field rules (2026-12-12); on Small-group pick + FCP 1 And-One (previous) 1 of its 2 entries drawn from the And-One portfolio (seeded, reproducible), the other the small group's first pick",
+        fcp.def === "rules" && JSON.stringify(fcp.draw) === '[1,1,1,"small",2]' && fcp.inAO && fcp.keepFirst && fcp.repro && fcp.msg, JSON.stringify(fcp));
   check("FCP: no lineup shared with the satellite (" + fcp.sat + "); a draw forced onto the satellite's lineup draws again (" + (fcp.forced.ok != null ? "exercised" : fcp.forced) + ")",
         fcp.sat && fcp.noSat && (fcp.forced.ok == null || fcp.forced.ok), JSON.stringify(fcp));
   check("FCP: the satellite, the Big Five and every other contest unchanged against Small-group pick (previous), which gives the small group's pick",
@@ -1478,10 +1479,10 @@ function audit(name, L, o) {
     const others = Object.keys(b);
     return { small, profs: small.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid))), puj: JSON.stringify(a["197791872"]) === JSON.stringify(b["197791872"]) && (b["197791872"] || []).length > 0,
              same: others.every(cid => JSON.stringify(a[cid]) === JSON.stringify(b[cid])), others: others.length, got: small.map(cid => (a[cid] || []).length),
-             msg: /The small group, filled on its own/.test(ma) };
+             msg: /The small group, filled on its own/.test(ma), short: small.map(cid => { const c = slate.contests.find(x => String(x.id) === cid); return new RegExp(c.name.replace(/[$[\]().+*?]/g, "\\$&") + " \\[Small[^\\]]*\\]: \\d+ of \\d+[^;]*; short by \\d+: ").test(ma); }) };
   });
   check("the small group fills on its own: the Pull Up Jumper's picks and every other contest's identical with and without small contests entered; the small contests (flagship profile) get their own",
-        iso.small.length >= 1 && iso.profs.every(p => p === "flagship") && iso.puj && iso.same && iso.others >= 2 && iso.got.every(n => n >= 1) && iso.msg, JSON.stringify(iso));
+        iso.small.length >= 1 && iso.profs.every(p => p === "flagship") && iso.puj && iso.same && iso.others >= 2 && iso.got.every((n, i) => n >= 1 || iso.short[i]) && iso.msg, JSON.stringify(iso));      // 2026-12-12: a small contest the rules leave empty says short by N
   dialogs = [];
   await pg.selectOption("#pfObj", "cover");
   await pg.evaluate(() => { document.getElementById("cutStatus").textContent = ""; });
@@ -1705,7 +1706,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · small rules$/.test(await pg.textContent("#fillSetSum")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -1756,17 +1757,20 @@ function audit(name, L, o) {
   await pg.fill("#maxNight", "40");
   await pg.click("#pfRun");
   await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
-  const nc = await pg.evaluate(() => { const c = {}; let n = 0;
-    Object.values(PF).forEach(v => v.forEach(bi => { n++; BANK.lineups[bi].ids.forEach(id => { if (!state.lock[id]) c[id] = (c[id] || 0) + 1; }); }));
-    return { n, max: Math.max(0, ...Object.values(c)), lim: nightLimit(), night: nightEntries() }; });
-  check("night cap: at 40%, no unlocked player past 40% of the night's entries", nc.n > 0 && nc.max <= nc.lim && nc.lim === Math.max(1, Math.floor(0.4 * nc.night + 1e-9)), JSON.stringify(nc));
+  // the small group (2026-12-07; the High Five from 2026-12-12) fills in its own pass under its own night cap: checked per group
+  const nc = await pg.evaluate(() => [c => !isSmallC(c), c => isSmallC(c)].map(sc => { const c = {}; let n = 0, f0 = FILL_SCOPE;
+    Object.keys(PF).filter(k => sc(contestOf(k))).forEach(k => PF[k].forEach(bi => { n++; BANK.lineups[bi].ids.forEach(id => { if (!state.lock[id]) c[id] = (c[id] || 0) + 1; }); }));
+    FILL_SCOPE = sc; try { return { n, max: Math.max(0, ...Object.values(c)), lim: nightLimit(), night: nightEntries() }; } finally { FILL_SCOPE = f0; } }));
+  check("night cap: at 40%, no unlocked player past 40% of the night's entries (each fill pass: the night, the small group)", nc[0].n > 0 && nc.every(g => !g.n || (g.max <= g.lim && g.lim === Math.max(1, Math.floor(0.4 * g.night + 1e-9)))), JSON.stringify(nc));
   // Locks apply to: draws only by default (a locked player capped like the rest in the fill), with a note naming each
   // locked player's share of the night; "Draws and fill" exempts him again
   const lk0 = await pg.evaluate(() => { const c = {}; BANK.lineups.forEach(L => L.ids.forEach(id => { c[id] = (c[id] || 0) + 1; }));
     const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; state.lock = { [top]: 1 }; save(); return { top, sel: document.getElementById("lockFill").value }; });
   await pg.click("#pfRun");
   await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
-  const lk1 = await pg.evaluate(top => { const used = nightUsed(null); return { share: used[top] || 0, lim: nightLimit(), note: document.getElementById("cutStatus").textContent }; }, lk0.top);
+  const lk1 = await pg.evaluate(top => { const f0 = FILL_SCOPE; FILL_SCOPE = c => !isSmallC(c);       // the night pass (the small group has its own)
+    try { let share = 0; Object.keys(PF).filter(k => !isSmallC(contestOf(k))).forEach(k => PF[k].forEach(bi => { if (BANK.lineups[bi].ids.includes(top)) share++; }));
+      return { share, lim: nightLimit(), note: document.getElementById("cutStatus").textContent }; } finally { FILL_SCOPE = f0; } }, lk0.top);
   check("locks apply to draws only by default: a locked player capped like the rest in Fill, and the note names his share tonight",
         lk0.sel === "draws" && lk1.share <= lk1.lim && /1 locked player capped like the rest in the fill \(Locks apply to: draws only\): .+ \d+% tonight/.test(lk1.note), JSON.stringify([lk0, lk1]));
   await pg.selectOption("#lockFill", "fill");
@@ -1811,11 +1815,13 @@ function audit(name, L, o) {
                   fieldClass({ id: 3, name: "CBB Late Add", size: 40 }), fieldClass(by("197791872")), fieldClass(by("197791874"))] };
   });
   check("profiles: recognised by name (Pull Up Jumper flagship; And-One, Quarter Jukebox, Dime Time and, from 2026-12-07, the High Five main; the small group, qualifiers / satellites on a ticket table, the Big Five, the Full Court Press and anything under 100 whatever its name (a $75 And-One capped at 89, from the 2026-12-07 fix), the flagship's field and fill) and a late add by size (<800 flagship, 800+ main)",
-        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "flagship" && pr0.ticket &&
+        pr0.puj === "flagship" && pr0.and1 === "main" && pr0.qj === "main" && pr0.dime === "main" && pr0.q === "main" && pr0.ticket &&
         JSON.stringify(pr0.late) === JSON.stringify(["flagship", "flagship", "main"]) && pr0.du === "flagship" &&
         JSON.stringify(pr0.named) === JSON.stringify(["main", "flagship", "flagship", "flagship"]) &&
         JSON.stringify(pr0.sub) === JSON.stringify(["flagship/true", "main/false", "main/false", "flagship/false", "main/false", "flagship/true"]) &&
-        JSON.stringify(pr0.fc) === JSON.stringify(["main", "flagship", "flagship", "flagship", "flagship", "main"]), JSON.stringify(pr0));
+        // 2026-12-12 (the fee classes): the fixture's King of the Bracket qualifier is a $1 contest, main by fee (profile and field);
+        // the small group has its own field class "small"; a made-up contest without a fee keeps the 12-07 rule
+        JSON.stringify(pr0.fc) === JSON.stringify(["main", "main", "small", "small", "flagship", "main"]), JSON.stringify(pr0));
   const pr1 = await pg.evaluate(() => {
     renderProfiles();
     const rowsP = [...document.querySelectorAll("#profList .prow")].map(r => r.dataset.cid), sel = document.querySelector('#profList select[data-cid="197791874"]');
@@ -1826,7 +1832,7 @@ function audit(name, L, o) {
     return { rowsP, first, sum, stat, joint, over, kept, back: profileOf(slate.contests.find(c => String(c.id) === "197791874")), keptAfter: (store(profKey()) || {})["197791874"] || null };
   });
   check("profiles screen: each entered contest with its recognised profile (the flagship first) and a dropdown; an override is kept for the slate and Auto puts it back; after a fill each flagship shows its top-1% coverage and P(1st) (a top-half random draw since 2026-11-28; no joint pick)",
-        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout; the PUJ with an And-One draw\) 1 · Main \(best first\) 2$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
+        pr1.rowsP.length === 3 && pr1.first === "197791872" && /^Contest profiles: Flagship \(best first, own payout; the PUJ with an And-One draw\) 2 · Main \(best first\) 1$/.test(pr1.sum) && /^Top 1%: \d+\.\d% of nights · P\(1st\) \d+\.\d% with your 1 \(a random draw from the top half; the pick's nights, in-sim\)$/.test(pr1.stat) &&
         pr1.joint === "" &&
         pr1.over === "qualifier" && pr1.kept === "qualifier" && pr1.back === "main" && pr1.keptAfter === null, JSON.stringify(pr1));
   // the flagships' joint coverage: the PUJ and the High Five picked together on the same nights; the first pick is the
@@ -1972,7 +1978,8 @@ function audit(name, L, o) {
   check("bank: a test toggle on each idea row, kept with the bank", tt.on0 === "true" && tt.off && tt.on, JSON.stringify(tt));
   // the Swap step: the flagship's contest first
   const soP = await pg.evaluate(() => swapFlagFirst([{ name: "contest-standings-197791874.csv" }, { name: "contest-standings-197791877.csv" }, { name: "contest-standings-197791872.csv" }], f => swapCid(f.name)).map(f => swapCid(f.name)));
-  check("swap step: the flagship profile's contests first in the order (the rest as they were)", JSON.stringify(soP) === JSON.stringify(["197791872", "197791874", "197791877"]), JSON.stringify(soP));
+  // 2026-12-12: the High Five is small, on the flagship profile as the small group is, so it goes first with the PUJ (in input order)
+  check("swap step: the flagship profile's contests first in the order (the rest as they were)", JSON.stringify(soP) === JSON.stringify(["197791877", "197791872", "197791874"]), JSON.stringify(soP));
   await pg.evaluate(b => { BANK.test = {}; BANK.lineups.length = b.bankN; BANK.tags.length = b.bankN; delete BANK.tagRules["Qualifier chalk"]; if (CUT) { CUT.bankN = b.bankN; cutSave(); } bankSaveState(); renderBank(); Object.keys(b.keep).forEach(cid => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); if (i) i.value = b.keep[cid]; }); PF = JSON.parse(b.pf); pfSave(); renderEntries(); }, blk0);
   await pg.fill("#maxUse", blk0.maxUse);
   await pg.fill("#maxUse", "1");
@@ -2515,7 +2522,7 @@ function audit(name, L, o) {
     heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["FILL", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
-        fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · FCP 1 And-One draw$/.test(fb.sum) &&
+        fb.varIn === "cut" && fb.folded && /^Fill: contest 60% · night 60% · unique 3 · core 15% · max 3 contests · locks: draws only · Max ROI · \d+ nights( · fill short off)? · mains best first · flagships best first \(own payout\) · PUJ 60% And-One draw · small rules$/.test(fb.sum) &&
         ["Tonight %", "\u0394", "Min"].every(h => fb.heads.includes(h)) && fb.heads.some(h => /^Bank/.test(h)) && !fb.heads.includes("Here") && !fb.heads.includes("Room"), JSON.stringify(fb));      // 2026-12-11: the one table on the Fill step too
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {

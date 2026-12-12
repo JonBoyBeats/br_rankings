@@ -138,9 +138,14 @@ else (async () => {
     // so the arms differ from the live fill only where they always did; fill_shadow_flagrand below is its PREVIOUS
     // (2026-12-09) the And-One splits: the PUJ's (pick.pujFill "andone") and the Full Court Press's (pick.smallFill "andone") as the
     // build ran them; a build before them: Best first, own payout / Small-group pick, the fill it had
-    const FF = pk.pujFill === "andone" ? "andone" : pk.flagFill === "best" ? "best" : "random", SF = pk.smallFill === "andone" ? "andone" : "pick";
+    // (2026-12-12) the small-field type: Small fill "rules" (pick.smallFill, the default from 12-12) as the build ran it, its cutoff
+    // (pick.small.cut; a build before it: prev, the 12-07 rule it was filled under) and its field's shape (pick.small.shape;
+    // before it: "flag", the small group shared the Pull Up Jumper's field)
+    const FF = pk.pujFill === "andone" ? "andone" : pk.flagFill === "best" ? "best" : "random", SF = pk.smallFill === "andone" || pk.smallFill === "rules" ? pk.smallFill : "pick";
     if ($("flagFill")) $("flagFill").value = FF;
     if ($("smallFill")) $("smallFill").value = SF;
+    if ($("smallCut")) $("smallCut").value = (pk.small && pk.small.cut) || "prev";
+    if ($("smallShape")) $("smallShape").value = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
     // previous; absent: a build saved before the switch shipped, which filled by sim value); fill_shadow_valorder below is its PREVIOUS
     const FR = pk.fillRank === "proj" ? "proj" : "value";
@@ -217,6 +222,16 @@ else (async () => {
       try { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
       finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
     }
+    // fill_shadow_small_norules (2026-12-12, Jon's decision: the small group fills under the small-field rules, best first by
+    // projection order; PREVIOUS-style control = the same fill WITHOUT rules (a)-(d), plain projection order under the same caps):
+    // the live fill with SMALL_RULES.off, kept for the small group's contests (isSmallC); only for a build filled with the rules.
+    // Logging only: rules-on is what was entered. Run before the zs pair (which truncates the bank), so every arm above is unchanged
+    if (pk.smallFill === "rules" && typeof SMALL_RULES !== "undefined") {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; SMALL_RULES.off = true;
+      try { const so = {}; msgs.fill_shadow_small_norules = await pickPortfolios(so); res.fill_shadow_small_norules = {};
+        Object.keys(so).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && isSmallC(c)) res.fill_shadow_small_norules[cid] = so[cid]; });
+      } finally { SMALL_RULES.off = false; $("mainFill").value = mf0; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -249,6 +264,7 @@ else (async () => {
       zsPair.secs = (Date.now() - t0) / 1000;
     }
     return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
+             fill_shadow_small_norules: res.fill_shadow_small_norules || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);

@@ -48,6 +48,9 @@ async function routes(pg) {
     if (String(slate.draft_group_id) !== dg) return { err: "slate " + dg + " not in the morning file at lock" };
     const lr = loadBuild(B);
     if (lr.err) return { err: lr.err };
+    // the small-field contests' fields (2026-12-12): built when a small contest first asks (dk.html smallField), so ask for each
+    // small contest here and its types.small / types.small_sharp are saved with the rest
+    if (typeof smallField === "function") (slate.contests || []).forEach(c => { if (fieldClass(c) === "small") fieldFor(c); });
     const F = fieldOf(), types = {}, classes = {};
     if (F && F.types) Object.keys(F.types).forEach(k => { if (F.types[k] && F.types[k].length) types[k] = F.types[k].map(L => (L.ids || L).map(String)); });
     (slate.contests || []).forEach(c => { classes[String(c.id)] = fieldClass(c); });

@@ -2457,6 +2457,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # projection order for the mains and the PUJ (2026-12-10): PREVIOUS, sim value order (its reopen rule: versions.csv
                     # fill-2026-12-10-proj-order)
                     "fill_shadow_valorder": ((sd.get("ids") or {}).get("fill_shadow_valorder") or {}).get(cid) or [],
+                    # the small-field rules (2026-12-12): the small group's fill without rules (a)-(d), same caps and projection order
+                    # (its reopen rule: versions.csv fill-2026-12-12-small-rules; dk_scorecard small_rules_lines)
+                    "fill_shadow_small_norules": ((sd.get("ids") or {}).get("fill_shadow_small_norules") or {}).get(cid) or [],
                     # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
                     # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
                     "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],

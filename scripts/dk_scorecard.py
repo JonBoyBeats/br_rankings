@@ -1673,6 +1673,97 @@ def fillrank_lines(rows=None, red=None, hand_ids=None, builds_dir=None, shadow_d
     return out + [""]
 
 
+# Small-field rules reopen counter (2026-12-12, Jon's decision; versions.csv fill-2026-12-12-small-rules): the small group's contests
+# fill under the small-field rules (dk.html smallRuleFails: no $8K+ player under 25% owned, at most one under 10%, under $300 left,
+# two or more 10-20% owned; on projected ownership), best first by projection order; the control, the same fill WITHOUT the rules
+# (plain projection order, same caps), is re-run nightly as fill_shadow_small_norules. Per graded small contest, on builds with
+# pick.smallFill "rules": entered (the build's portfolio less hand builds) against norules on mean finish pct (rank - 1) / (n - 1),
+# lineup-weighted, lower is better; won $ (ties split). The review reads the first SMALLRULES_REVIEW contests: rules-on worse on
+# finish in SMALLRULES_REOPEN+ of them reopens the rules (RED). A contest where both arms hold the same lineups counts as level.
+SMALLRULES_FROM, SMALLRULES_REVIEW, SMALLRULES_REOPEN = "2026-12-12", 10, 6
+
+
+def small_rules_rows(builds_dir=None, shadow_dir=None, standings_dir=None):
+    """Per graded small contest from SMALLRULES_FROM: {date, draft_group, contest_id, contest, entries, who (entered / norules),
+    lineups, finish_sum, dollars}. RED lines for a rules build with graded small standings and no norules shadow."""
+    out, red = [], []
+    for f in sorted(glob.glob(os.path.join(builds_dir or E.BUILDS, "dk_bank_*.json"))):
+        try:
+            b = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if (b.get("day") or "") < SMALLRULES_FROM or (b.get("pick") or {}).get("smallFill") != "rules":
+            continue
+        key = "%s_%s" % (b.get("day"), b.get("draft_group"))
+        small = set((((b.get("pick") or {}).get("small") or {}).get("contests") or {}).keys())
+        pf = b.get("portfolios") or {}
+        sf = os.path.join(shadow_dir or E.FILL_SHADOW, key + ".json")
+        try:
+            sd = json.load(open(sf)) if os.path.exists(sf) else {}
+        except (OSError, ValueError):
+            sd = {}
+        nr = (sd.get("ids") or {}).get("fill_shadow_small_norules")
+        graded = [c for c in sorted(small | set(nr or {})) if pf.get(c) and os.path.exists(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % c))]
+        if graded and nr is None:
+            red.append("- **RED** no-rules shadow (fill_shadow_small_norules) missing for %s (standings in for %d small contest%s)" % (key, len(graded), "" if len(graded) == 1 else "s"))
+        rec = E.read(os.path.join(E.DK, key + ".csv")) if os.path.exists(os.path.join(E.DK, key + ".csv")) else []
+        if nr is None or not rec:
+            continue
+        for cid in graded:
+            meta = (sd.get("contests") or {}).get(cid) or {}
+            entries, players = E.standings(os.path.join(standings_dir or E.STANDINGS, "contest-standings-%s.csv" % cid))
+            if not entries:
+                continue
+            pts, field = E.night_points(rec, players), sorted((e["points"] for e in entries), reverse=True)
+            n, pay = len(field), E.pay_table(meta.get("payouts"))
+            hand = set(((b.get("hand_entries") or {}).get(cid) or {}).get("idx") or [])
+            arms = {"entered": [b["pool"][i] for i in pf.get(cid) or [] if i not in hand], "norules": nr.get(cid) or []}
+            for who, Ls in arms.items():
+                if not Ls:
+                    continue
+                sc = [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
+                ps = [E.placed(s, field) for s in sc]
+                out.append({"date": b["day"], "draft_group": str(b.get("draft_group")), "contest_id": cid, "contest": meta.get("name"),
+                            "entries": n, "who": who, "lineups": len(Ls), "finish_sum": sum((p - 1) / max(1, n - 1) for p in ps),
+                            "dollars": sum(E.split_prize(s, field, pay) for s in sc)})
+    return out, red
+
+
+def small_rules_lines(rows=None, red=None, hand_ids=None, builds_dir=None, shadow_dir=None, standings_dir=None):
+    if rows is None:
+        rows, red = small_rules_rows(builds_dir, shadow_dir, standings_dir)
+    hand = E.hand_copy_ids() if hand_ids is None else hand_ids
+    by = defaultdict(dict)
+    for r in rows:
+        if str(r["contest_id"]) not in hand:
+            by[(r["date"], str(r["contest_id"]))][r["who"]] = r
+    cs = [(k, a) for k, a in sorted(by.items()) if "entered" in a and "norules" in a]
+    fin = lambda r: float(r["finish_sum"]) / max(1, int(r["lineups"]))
+    out = ["## Small-field rules vs no rules: reopen counter (from %s; Jon's decision, versions.csv fill-2026-12-12-small-rules)" % SMALLRULES_FROM, "",
+           "The small group fills under the small-field rules (no $8K+ player under 25%% owned, at most one under 10%%, under $300 left, "
+           "two or more 10-20%% owned; cutoffs measured on real ownership, applied to projected), best first by projection order; the "
+           "control is the same fill without the rules, re-run nightly as fill_shadow_small_norules. Per graded small contest: mean "
+           "finish pct (rank - 1) / (n - 1), lineup-weighted, lower is better; won $ (ties split). Review at %d small contests: rules-on "
+           "worse on finish in %d+ of them reopens the rules. Hand copies out." % (SMALLRULES_REVIEW, SMALLRULES_REOPEN), ""]
+    out += red or []
+    win = cs[:SMALLRULES_REVIEW]
+    worse = sum(1 for _, a in win if fin(a["entered"]) > fin(a["norules"]))
+    better = sum(1 for _, a in win if fin(a["entered"]) < fin(a["norules"]))
+    dol = sum(float(a["entered"]["dollars"]) - float(a["norules"]["dollars"]) for _, a in win)
+    out.append("- small contests %d of %d: rules-on worse on finish in %d, better in %d, level %d; won $ rules-on − no rules %+.2f%s" % (
+        len(win), SMALLRULES_REVIEW, worse, better, len(win) - worse - better, dol,
+        " (%d later contest%s outside the window)" % (len(cs) - len(win), "" if len(cs) - len(win) == 1 else "s") if len(cs) > len(win) else ""))
+    if len(win) >= SMALLRULES_REVIEW:
+        out.append("- **RED** REOPEN: rules-on worse than no rules on finish in %d of the first %d small contests" % (worse, SMALLRULES_REVIEW)
+                   if worse >= SMALLRULES_REOPEN else "- REVIEW DUE: %d small contests graded; rules-on worse in %d (reopen at %d+)" % (len(win), worse, SMALLRULES_REOPEN))
+    for (d, cid), a in cs:
+        e, v = a["entered"], a["norules"]
+        out.append("  - %s %s (%s): entered %d lineups, finish %.4f, $%.2f; no rules %d lineups, finish %.4f, $%.2f; %s" % (
+            d, cid, e.get("contest") or "", int(e["lineups"]), fin(e), float(e["dollars"]), int(v["lineups"]), fin(v), float(v["dollars"]),
+            "WORSE" if fin(e) > fin(v) else "better" if fin(e) < fin(v) else "level"))
+    return out + [""]
+
+
 # Tier A per night (2026-12-07, display only): each saved build's tier A from its idea board (lineups within the sim's own noise
 # of the best, and from how many ideas)
 def tier_a_lines(builds_dir=None, last=10):

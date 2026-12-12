@@ -26,12 +26,22 @@ or before it, the rule above, unchanged, so every grade written before keeps its
 import re
 
 CLASSES_FROM = "2026-12-07"
+# The fee classification (2026-12-12, Jon's decision via the hub; battle-royale-research 39626db families.py; dk.html SMALL_CUT
+# "fee3", its default): for slates dated FEE_CLASSES_FROM on, when the caller passes fee: any Pull-Up / Pull Up Jumper / PUJ by name
+# is flagship; an entry fee of $3+ is small (the High Five moves from main to small); the rest is main ($1 or less at any size;
+# $1-$3 is not covered by the research and counts as main). Without fee (the callers before 12-12 pass none) the 12-07 rule below.
+# The page makes only the slate's main PUJ (the most seats in the draft group) flagship and sends a smaller PUJ through the fee rule;
+# this mirror sees one contest at a time, so every PUJ by name stays flagship here.
+FEE_CLASSES_FROM, FEE_SMALL = "2026-12-12", 3
+PUJ_NAME = re.compile(r"pull[\s-]?up|\bpuj\b", re.I)
 HIGH_FIVE = re.compile(r"high five", re.I)
 SMALL_NAMES = re.compile(r"qualifier|satellite|big five|full court press", re.I)
 
 
-def profile(name, size, prizes=0, date=None):
+def profile(name, size, prizes=0, date=None, fee=None):
     nm, n = name or "", int(size or 0)
+    if date is not None and date >= FEE_CLASSES_FROM and fee is not None and fee != "":
+        return "flagship" if PUJ_NAME.search(nm) else "small" if float(fee) >= FEE_SMALL else "main"
     if re.search(r"pull up jumper", nm, re.I):
         return "flagship"
     if date is not None and date >= CLASSES_FROM and 0 < n < 100:      # under 100 whatever the name (2026-12-07 bug fix)
@@ -51,8 +61,8 @@ def profile(name, size, prizes=0, date=None):
     return "qualifier" if n < 100 else "flagship" if n < 800 else "main"
 
 
-def contest_type(name, size, prizes=0, date=None):
-    p = profile(name, size, prizes, date)
+def contest_type(name, size, prizes=0, date=None, fee=None):
+    p = profile(name, size, prizes, date, fee)
     return "main" if p == "lab" else p
 
 

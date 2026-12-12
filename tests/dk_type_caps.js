@@ -54,7 +54,7 @@ async function routes(pg) {
     const cap = await fill();
     const sigCap = fillSig(), pickCap = buildDoc().pick; fillSetText(); const sumCap = $("fillSetSum").textContent;
     const count = into => { const u = {}; Object.keys(into).forEach(cid => into[cid].forEach(bi => {
-      const x = u[bi] = u[bi] || { all: 0, main: 0, flag: 0 }; x.all++; if (typeOfCid[cid]) x[typeOfCid[cid]]++; })); return Object.values(u); };
+      const x = u[bi] = u[bi] || { all: 0, main: 0, flag: 0, small: 0 }; x.all++; if (typeOfCid[cid]) x[typeOfCid[cid]]++; })); return Object.values(u); };
     // the message: a lineup in a main, offered to another main, is held by Max mains per lineup
     const PF0 = PF; PF = cap.into;
     const mains = Object.keys(cap.into).filter(cid => typeOfCid[cid] === "main" && cap.into[cid].length);
@@ -76,7 +76,9 @@ async function routes(pg) {
   check("defaults: some lineup is in more than 1 main (so the cap of 1 has work to do)", r.cDef.some(x => x.main > 1), JSON.stringify(r.cDef.slice(0, 5)));
   check("mains 1: no lineup in more than 1 main contest", r.cCap.every(x => x.main <= 1), JSON.stringify(r.cCap.filter(x => x.main > 1)));
   check("flagships 1: no lineup in more than 1 flagship contest", r.cCap.every(x => x.flag <= 1), JSON.stringify(r.cCap.filter(x => x.flag > 1)));
-  check("a lineup may still be in 2 contests in all (1 main + 1 flagship)", r.cCap.some(x => x.all === 2 && x.main === 1 && x.flag === 1) && r.cCap.every(x => x.all <= 2), JSON.stringify(r.cCap.filter(x => x.all > 2)));
+  // 2026-12-12: the High Five is a small contest now (Max small per lineup, 10 here), filled in the small group's own pass with its
+  // own counts, so a lineup may also sit in the small group: at most 1 main + 1 flagship + its small contests
+  check("a lineup may still be in 2 contests in all (1 main + 1 flagship), plus the small group's own pass", r.cCap.some(x => x.all - x.small === 2 && x.main === 1 && x.flag === 1) && r.cCap.every(x => x.all - x.small <= 2), JSON.stringify(r.cCap.filter(x => x.all - x.small > 2)));
   check("the capped fill still places entries", r.nCap > 0, r.nCap + " of " + r.nDef);
   check("the fill message names the type caps when set", /at most 1 main, at most 1 flagship/.test(r.capMsg), r.capMsg.slice(0, 400));
   check("a short main names the type cap that holds lineups out", /Max mains per lineup \(1\) holds \d+ lineups? out/.test(r.capMsg), r.capMsg);
