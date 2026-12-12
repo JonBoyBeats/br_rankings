@@ -696,6 +696,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   <div class="note mut" id="ownLine" hidden></div>
   <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label></div>
   <div class="note" id="srcBankLine" hidden></div>
+  <div class="note bad" id="srcSaveLine" hidden></div>
   <div id="srcDiff" hidden></div>
   <div id="players"></div>
   </div></div>
@@ -1108,7 +1109,10 @@ function proj(r) {
 function projOurs(r) { var o = state.proj[r.id]; return o != null ? o : DKSim.gatedProj(r, gate) * (minScale[r.id] || 1); }
 // the picked files (by source: a new Gajewski file replaces the old one, RotoWire kept) are kept in this browser and the
 // blend recomputed from them on every load, so a later projection run blends with the latest of ours
-function blendFiles() { try { return JSON.parse(localStorage.getItem(blendKey()) || "null") || []; } catch (e) { return []; } }
+/* BLEND_MEM (2026-12-12, the hub: RotoWire loaded and banked but never showed): when this browser can't save the files
+   (storage full: every slate keeps its source files here), they're kept in memory for this visit and said in red */
+var BLEND_MEM = {};
+function blendFiles() { if (BLEND_MEM[blendKey()]) return BLEND_MEM[blendKey()]; try { return JSON.parse(localStorage.getItem(blendKey()) || "null") || []; } catch (e) { return []; } }
 function blendLoad() {
   BLEND = null;
   var files = blendFiles();
@@ -8452,7 +8456,11 @@ function srcIngest(files) {
       else { meta.src[lab] = "diff"; prev[lab] = old; }
       have.push({ name: f.name, text: f.text, at: at });
     });
-    try { localStorage.setItem(blendKey(), JSON.stringify(have)); localStorage.setItem(srcPrevKey(), JSON.stringify(prev)); localStorage.setItem(srcDiffKey(), JSON.stringify(meta)); } catch (x) {}
+    var saved = true;
+    try { localStorage.setItem(blendKey(), JSON.stringify(have)); delete BLEND_MEM[blendKey()]; } catch (x) { saved = false; BLEND_MEM[blendKey()] = have; }
+    $("srcSaveLine").hidden = saved;
+    $("srcSaveLine").textContent = saved ? "" : "Couldn't save the source files in this browser (its storage is full): they're used for this visit only; a reload drops them.";
+    try { localStorage.setItem(srcPrevKey(), JSON.stringify(prev)); localStorage.setItem(srcDiffKey(), JSON.stringify(meta)); } catch (x) {}
     blendLoad(); renderPlayers();
     srcBank(files);
   }
@@ -8461,7 +8469,7 @@ $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlayers(); });
-$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
+$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
   try { var m = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); if (m) { m.dismissed = true; localStorage.setItem(srcDiffKey(), JSON.stringify(m)); } } catch (x) {}
