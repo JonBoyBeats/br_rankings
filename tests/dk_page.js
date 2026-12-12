@@ -3023,8 +3023,8 @@ function audit(name, L, o) {
         mobFill.page <= 390 && mobFill.guide > 0 && mobFill.guide <= 390 && mobFill.prof > 0 && mobFill.prof <= 390 && mobFill.profSel <= 390 && mobFill.profRows > 0 && mobFill.swap != null && mobFill.swap <= 390 && mobFill.top <= 390, JSON.stringify(mobFill));
   await pg.setViewportSize({ width: 1100, height: 900 });
   check("phone: no +set (2026-12-11), the scan's + hidden", mob.noSet && mob.pbHidden, JSON.stringify(mob));
-  check("phone: the player list scrolls sideways, L / X and the name stay put, the name 150px, Sal next, the page itself no wider",
-        mob.scrolls && mob.page && mob.nameW >= 149 && mob.whoMoved <= 10 && mob.lxMoved <= 5 && /k$/.test(mob.third.trim()) && mob.moved > 0, JSON.stringify(mob));
+  check("phone: the player list scrolls sideways, L / X and the name stay put, the name 108px (was 150, 2026-12-12), Sal next, the page itself no wider",
+        mob.scrolls && mob.page && mob.nameW >= 100 && mob.nameW <= 112 && mob.whoMoved <= 10 && mob.lxMoved <= 5 && /k$/.test(mob.third.trim()) && mob.moved > 0, JSON.stringify(mob));
   // the Swap step (late swap v1): standings at a tip + the entries file -> a card per entry with its proposal, accept boxes,
   // Export off (SWAP_EXPORT) until the read-only night; turned on, the export is valid with the started cells as read
   await pg.route(/site\.api\.espn\.com\/.*summary/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify({ plays: [] }) }));
