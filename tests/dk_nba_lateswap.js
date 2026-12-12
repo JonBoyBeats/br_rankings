@@ -75,6 +75,33 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("an export waits for Uploaded ✓ (the state as it was), the tap moves it to the export", !up.none && up.pend && up.shown && up.btn && up.same && up.moved &&
         /then tap Uploaded/.test(up.msg), JSON.stringify(up));
   check("the swap log records the field (own) and no haircut", up.logField === "own" && !up.logHc && Array.isArray(up.logStand), JSON.stringify(up));
+  // no two of our entries in one contest the same lineup (2026-12-12, the late swap audit; DKSwap.run is NBA's too): three entries
+  // one player apart, the odd player the slot's least-owned affordable one, so alone each one's best swap lands on the same
+  // lineup; run together, no two end the same and the passed-over swaps are named
+  const dup = await pg.evaluate(() => {
+    const by = {}; rows.forEach(r => { by[r.id] = r; });
+    const F = fieldDoc.slates[String(slate.draft_group_id)], cx = ctx(), c = slate.contests[0], at = Date.parse("2026-12-11T03:10Z"), isSt = id => Date.parse(by[id].game_start || "") < at;
+    const sr = rows.map(r => ({ id: r.id, team: r.team, game: r.game, status: r.status || "", miss_dk: r.miss_dk, proj: r.status === "Out" ? 0 : proj(r) }));
+    const ids = sr.map(r => r.id), nights = [], cs = { rows: sr, proj: r => r.proj, random: DKSim.seeded(7) };
+    for (let k = 0; k < 200; k++) { const pp = DKSim.nightPoints(cs, fieldDoc.z, 1); nights.push(ids.map(id => pp[id] || 0)); }
+    const table = {}; (c.payouts || []).forEach(p => { for (let q = p[0]; q <= p[1]; q++) table[q] = p[2]; });
+    const seed = () => DKSim.seeded(21), own = swapOwn(at), base = { by, own, field: 120, plays: {}, roster: {}, at, nights, ids, table, M: 6, maxSwaps: 1, chalk: 1 };
+    const run = ours => DKSwap.run(Object.assign({ random: seed(), ours }, base));
+    const key = x => x.slice().sort().join(), sal = x => x.reduce((t, id) => t + by[id].salary, 0);
+    let r0 = null, sw0 = null;
+    for (let j = 0; j < F.field.length && !sw0; j++) { const r = { entryId: "90000101", contestId: String(c.id), ids: DKSim.assign(cx, F.field[j]) }; const p = run([r]).proposals[0]; if (p.steps.length) { r0 = r; sw0 = p.steps[0].swap; } }
+    if (!sw0) return { none: true };
+    const k0 = r0.ids.indexOf(sw0[0]), room = DKSwap.CAP - sal(r0.ids) + by[sw0[0]].salary;
+    const cheap = rows.filter(r => !isSt(r.id) && r.status !== "Out" && r0.ids.indexOf(r.id) < 0 && r.id !== sw0[1] && DKSwap.fits(DKSwap.SLOTS[k0], r) && r.salary <= room)
+      .sort((a, b) => (own[a.id] || 0) - (own[b.id] || 0) || a.salary - b.salary).slice(0, 2);
+    const three = [r0].concat(cheap.map((r, j) => Object.assign({}, r0, { entryId: "9000010" + (j + 2), ids: r0.ids.map((x, k) => k === k0 ? r.id : x) })));
+    const solo = three.map(r => run([r]).proposals[0]), R3 = run(three).proposals;
+    return { n: cheap.length, conv: solo.every(p => p.steps.length === 1 && key(p.steps[0].ids) === key(solo[0].steps[0].ids)), fin: R3.map(p => key(p.next)), first: key(solo[0].next),
+             skip: R3.map(p => (p.skipped || []).map(k => [k.why.kind, k.why.with, k.swap.join(">")])), soloSw: solo.map(p => p.steps.map(x => x.swap.join(">"))) };
+  });
+  check("NBA: alone, each of 3 entries' best swap lands on the same lineup; together, no two end the same, the first takes it, the others' swaps passed over (dup)",
+        !dup.none && dup.n === 2 && dup.conv && new Set(dup.fin).size === 3 && dup.fin[0] === dup.first &&
+        dup.skip[0].length === 0 && dup.skip.slice(1).every((s, j) => s.length === 1 && s[0][0] === "dup" && s[0][1] === "90000101" && s[0][2] === dup.soloSw[j + 1][0]), JSON.stringify(dup));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

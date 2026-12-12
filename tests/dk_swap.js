@@ -292,6 +292,37 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
     n++; if (W.canFill(ps, sl, byR) !== W.canFillPermute(ps, sl, byR)) diff++; }
   check("canFill (matching) gives canFillPermute's answer on every set (" + n + ")", diff === 0, diff + " of " + n); }
 
+// no two of our entries in one contest the same lineup (2026-12-12, the late swap audit): three entries one player apart, the
+// odd player the cheapest the slot takes, so alone each one's best swap lands on the same lineup; run together, each is
+// proposed against the others as already proposed, so no two end the same, the passed-over swaps named (p.skipped)
+{ const seedR = () => { let x = 21; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const isSt = id => Date.parse(by[id].game_start || "") < AT, r0 = OURS.rows[0], N = 120;
+  const base = { by, own: C.own, field: N, plays, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 1 };
+  const alone = W.run(Object.assign({ random: seedR(), ours: [r0] }, base)).proposals[0], sw0 = alone.steps[0] && alone.steps[0].swap;
+  const k0 = sw0 ? r0.ids.indexOf(sw0[0]) : -1, room = W.CAP - sal(r0.ids) + (k0 >= 0 ? by[r0.ids[k0]].salary : 0);
+  const cheap = k0 < 0 ? [] : rows.filter(r => !isSt(r.id) && r.status !== "Out" && r0.ids.indexOf(r.id) < 0 && r.id !== sw0[1] && W.fits(W.SLOTS[k0], r) && r.salary <= room)
+    .sort((a, b) => (C.own[a.id] || 0) - (C.own[b.id] || 0) || a.salary - b.salary).slice(0, 2);
+  const mk = (id, n) => Object.assign({}, r0, { entryId: "9000000" + n, ids: r0.ids.map((x, k) => k === k0 ? id : x) });
+  const three = [r0].concat(cheap.map((r, j) => mk(r.id, j + 1)));
+  const key = ids => ids.slice().sort().join();
+  const solo = three.map(r => W.run(Object.assign({ random: seedR(), ours: [r] }, base)).proposals[0]);
+  const conv = solo.every(p => p.steps.length === 1 && key(p.steps[0].ids) === key(solo[0].steps[0].ids));
+  const R3 = W.run(Object.assign({ random: seedR(), ours: three }, base)), fin = R3.proposals.map(p => key(p.next));
+  const skip = R3.proposals.reduce((t, p) => t + (p.skipped || []).filter(k => k.why.kind === "dup").length, 0);
+  check("duplicates: alone, each of 3 entries' best swap lands on the same lineup; together, no two end the same lineup, the first takes it, the others' passed-over swaps named",
+        cheap.length === 2 && conv && new Set(fin).size === 3 && fin[0] === key(solo[0].next) && skip === 2 &&
+        R3.proposals.slice(1).every(p => p.skipped[0].why.with === three[0].entryId && p.skipped[0].swap.join() === solo[three.indexOf(three.find(r => r.entryId === p.entryId))].steps[0].swap.join()),
+        JSON.stringify({ conv, fin: fin.map(f => f.slice(0, 30)), skip, solo: solo.map(p => p.steps.map(x => x.swap)), joint: R3.proposals.map(p => [p.steps.map(x => x.swap), p.skipped]) }));
+  // the export refuses an edit leaving two entries in one contest the same lineup (an entry's field assumption is picked apart)
+  const csv3 = "Entry ID,Contest Name,Contest ID,Entry Fee,G,G,G,F,F,F,UTIL,UTIL\r\n" + three.map(r => [r.entryId, con.name, con.id, "$" + con.entry_fee]
+    .concat(r.ids.map(id => by[id].name + " (" + id + ")" + (isSt(id) ? " (LOCKED)" : ""))).map(W.csvCell).join(",")).join("\r\n") + "\r\n";
+  const E3 = W.parseEntries(csv3), same = solo[0].next;
+  const exD = W.exportEntries(E3, { [three[1].entryId]: solo[1].next, [three[2].entryId]: solo[2].next }, by, isSt);
+  const exOk = W.exportEntries(E3, Object.fromEntries(R3.proposals.filter(p => p.steps.length).map(p => [p.entryId, p.next])), by, isSt);
+  check("export: edits leaving two entries in one contest the same lineup refuse the file, naming them; the joint proposals export",
+        exD.csv === null && exD.errors.length === 1 && /the same lineup as entry/.test(exD.errors[0]) && !!exOk.csv && key(same) === key(solo[1].next),
+        JSON.stringify([exD.errors, exOk.errors])); }
+
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
 console.log(`${passes.length} passed, ${fails.length} failed`);

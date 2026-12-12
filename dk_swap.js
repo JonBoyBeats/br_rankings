@@ -445,20 +445,29 @@
   /* Entry e's proposal: its score as entered, then the best single swap by expected payout (top-1% breaking ties, as
      the study's EV policy), then while maxSwaps allows, the best further swap on top of it that adds expected payout.
      {cur, steps: [{swap, ids, score}]} (no steps: keep it as entered). */
-  function propose(B, e, lu, started, pool, by, maxSwaps) {
-    var full = B.score(e, lu.map(function (x) { return x[1]; }), true), cur = { top1: full.top1, cash: full.cash, ev: full.ev }, best = cur, steps = [], L = lu;
+  /* check (optional, 2026-12-12, the late swap audit): check(ids) -> null (allowed) or why a candidate lineup may not be
+     proposed ({kind: "dup" | "expo", ...}); a refused candidate is passed over for the next best, and each step where the
+     best candidate was refused (and would have been proposed) is kept in skipped [{swap, ev, why}]. No check: as before. */
+  function propose(B, e, lu, started, pool, by, maxSwaps, check) {
+    var full = B.score(e, lu.map(function (x) { return x[1]; }), true), cur = { top1: full.top1, cash: full.cash, ev: full.ev }, best = cur, steps = [], L = lu, skipped = [];
+    var better = function (sc, t) { return !t || sc.ev > t.score.ev || (sc.ev === t.score.ev && sc.top1 > t.score.top1); };
     for (var k = 0; k < (maxSwaps || 2); k++) {
-      var top = null;
+      var top = null, topAll = null;
       swaps(L, started, pool, by).forEach(function (c) {
-        var sc = B.score(e, c.ids);
-        if (!top || sc.ev > top.score.ev || (sc.ev === top.score.ev && sc.top1 > top.score.top1)) top = { swap: c.swap, ids: c.ids, score: sc };
+        var sc = B.score(e, c.ids), why = check ? check(c.ids) : null;
+        if (check && better(sc, topAll)) topAll = { swap: c.swap, score: sc, why: why };
+        if (why) return;
+        if (better(sc, top)) top = { swap: c.swap, ids: c.ids, score: sc };
       });
+      if (topAll && topAll.why && topAll.score.ev > best.ev + 1e-9) skipped.push({ swap: topAll.swap, ev: topAll.score.ev, why: topAll.why });
       if (!top || top.score.ev <= best.ev + 1e-9) break;
       steps.push(top); best = top.score;
       L = L.map(function (x) { return [x[0], x[1] === top.swap[0] ? top.swap[1] : x[1]]; });
     }
     var after = steps.length ? B.score(e, L.map(function (x) { return x[1]; }), true) : full;
-    return { cur: cur, steps: steps, paysNow: full.pays, paysAfter: after.pays };
+    var p = { cur: cur, steps: steps, paysNow: full.pays, paysAfter: after.pays };
+    if (check) p.skipped = skipped;
+    return p;
   }
 
   /* The display haircut (2026-12-04, the operator; battle-royale-research analysis/cbb/dk/lateswap_ls2_2026-12-04.md): the
@@ -498,6 +507,14 @@
         if (next.some(function (id, k) { return id !== r.ids[k]; })) n++;
       }
       rowsAt[r.entryId] = [r.entryId, r.contestName, r.contestId, r.fee].concat(cells, r.rest || []).map(csvCell).join(",");
+    });
+    /* no edit may leave two of the entries in one contest the same lineup (2026-12-12, the late swap audit: the proposer
+       refuses these, but each entry's field assumption is picked apart); entries already the same as read are let be */
+    var seen = {};
+    parsed.rows.forEach(function (r) {
+      var ids = edits[r.entryId] || r.ids, k = r.contestId + "|" + ids.slice().sort().join(","), o_ = seen[k];
+      if (o_ && (edits[r.entryId] || edits[o_])) errors.push("Entry " + r.entryId + ": the same lineup as entry " + o_ + " in contest " + r.contestId);
+      else if (!o_) seen[k] = r.entryId;
     });
     if (errors.length) return { csv: null, n: 0, errors: errors };
     // back in the file's own order: the entries where they were, the other rows (instructions, the player list) too
@@ -564,13 +581,30 @@
     var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table };
     var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
     var pool = hidden.map(function (r) { return r.id; });
+    /* no two of our entries in the contest the same lineup (2026-12-12, Jon via the hub, the late swap audit): the entries are
+       proposed in turn, each against the others' lineups as already proposed (the later ones as entered), and a swap making
+       it the same player set as one of them is passed over for its next best (p.skipped). An entry kept as entered is never
+       refused. o.check (optional, the page's): check(entryId, ids, entered ids) -> null or why not (the type's exposure cap);
+       o.commit(entryId, entered ids, proposed ids) after each entry's proposal. */
+    var setKey = function (ids) { return ids.slice().sort().join(","); }, now_ = {};
+    mine.forEach(function (e) { now_[e] = rowOf[e].ids; });
     var proposals = mine.map(function (e) {
-      var r = rowOf[e], p = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2);
+      var r = rowOf[e], taken = {};
+      mine.forEach(function (j) { if (j !== e) taken[setKey(now_[j])] = rowOf[j].entryId; });
+      var check = function (ids) {
+        var w = taken[setKey(ids)];
+        if (w != null) return { kind: "dup", with: w };
+        return o.check ? o.check(r.entryId, ids, r.ids) : null;
+      };
+      var p = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
       if (Bh) restate(Bh, e, lineups[e], p);
       var next = p.steps.length ? applySwaps(r.ids, p.steps.map(function (x) { return x.swap; }), by, started) : r.ids.slice();
+      now_[e] = p.steps.length ? p.steps[p.steps.length - 1].ids : r.ids;
+      if (o.commit) o.commit(r.entryId, r.ids, now_[e]);
       var now = r.ids.reduce(function (t, id) { return t + (stMap[id] ? base[id] || 0 : 0); }, 0);
       var q = { entryId: r.entryId, ids: r.ids, cur: p.cur, steps: p.steps, next: next, now: Math.round(now * 100) / 100, paysNow: p.paysNow, paysAfter: p.paysAfter };
       if (p.raw) q.raw = p.raw;
+      if (p.skipped && p.skipped.length) q.skipped = p.skipped;
       return q;
     });
     return { proposals: proposals, stats: { entries: o.standings.entries.length, field: lineups.length, unmatched: unmatched, unknownGames: live.unknown, nolive: live.nolive,
