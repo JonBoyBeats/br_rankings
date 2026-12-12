@@ -31,6 +31,7 @@ S=list(csv.DictReader(open(os.path.join(REP, 'swaps.csv'))))
 f=lambda v: float(v) if v not in ('',None) else None
 sw=collections.defaultdict(lambda:[0,0.0]); night=collections.defaultdict(lambda:[0,0.0])
 for r in S:
+    if r['swap_fp'] in ('', None): continue      # a blank swap_fp: no swap made (2026-12-12)
     n=int(r['teams']); x=sw[(r['date'],r['out_id'])]; x[0]+=n; x[1]+=n*float(r['swap_fp'])
     y=night[r['date']]; y[0]+=n; y[1]+=n*float(r['swap_fp'])
 allsw=sum(v[1] for v in night.values())/sum(v[0] for v in night.values())

@@ -6890,7 +6890,8 @@ async function syncPull() {             // when a slate opens: the newer of each
   if (slate && String(slate.draft_group_id) === dg) await buildAutoPull();
 }
 $("syncSaveCfg").addEventListener("click", function () {
-  try { localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: $("syncRepo").value.trim() || "JonBoyBeats/dk-sync", token: $("syncToken").value.trim() })); } catch (e) {}
+  var st = $("syncToken").value.trim();      // a blank box keeps the saved token (2026-12-12: Save with the repo alone wiped it)
+  try { localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: $("syncRepo").value.trim() || "JonBoyBeats/dk-sync", token: st || syncCfg().token || "" })); } catch (e) {}
   $("syncToken").value = "";
   var sb = srcBankCfg(), tok = $("srcToken").value.trim();
   try { localStorage.setItem("dkcbb:srcbank", JSON.stringify({ repo: $("srcRepo").value.trim() || "JonBoyBeats/battle-royale-research", token: tok || sb.token || "" })); } catch (e) {}

@@ -57,6 +57,10 @@ fs.writeFileSync(gj, GJ); fs.writeFileSync(rw, RW); fs.writeFileSync(gj2, GJ.rep
   await pg.evaluate(t => { $("syncBox").open = true; $("srcToken").value = t; }, TOKEN);
   await pg.click("#syncSaveCfg");
   check("the token field is cleared after Save", (await pg.evaluate(() => $("srcToken").value)) === "");
+  // the sync token: Save with its box blank keeps the saved one (2026-12-12); a new one replaces it
+  const syncTok = await pg.evaluate(() => { $("syncToken").value = "sync-tok-1"; $("syncSaveCfg").click(); const a = syncCfg().token;
+    $("syncToken").value = ""; $("syncSaveCfg").click(); const b = syncCfg().token; $("syncToken").value = "sync-tok-2"; $("syncSaveCfg").click(); return [a, b, syncCfg().token]; });
+  check("sync token: saved, kept by a Save with the box blank, replaced by a new one", syncTok.join() === "sync-tok-1,sync-tok-1,sync-tok-2", syncTok.join());
   await pg.setInputFiles("#srcFiles", [gj, rw]);
   await pg.waitForFunction(() => /RotoWire/.test($("srcBankLine").textContent));
   l = await line();
