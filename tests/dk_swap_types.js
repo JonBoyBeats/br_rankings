@@ -49,9 +49,13 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     if (field === "stand") {      // made-up standings for the Pull Up Jumper: field lineups, the unstarted slots LOCKED
       const by = {}; rows.forEach(r => { by[r.id] = r; }); const at = Date.parse("2026-11-17T01:30Z"), isSt = id => Date.parse(by[id].game_start || "") < at;
       const c = slate.contests.find(x => /Pull Up Jumper/.test(x.name)), cx = ctx(), ours = SWAP.ent.rows.filter(r => r.contestId === String(c.id));
-      const st = ["Rank,EntryId,EntryName,TimeRemaining,Points,Lineup"];
-      ours.map(r => r.ids).concat(fieldOf().field.slice(20, 220).map(x => DKSim.assign(cx, x))).forEach((ids, i) =>
-        st.push([i + 1, i < ours.length ? ours[i].entryId : String(94000000 + i), "user" + i + " (1/1)", 0, 0, '"' + ids.map((id, k) => DKSwap.SLOTS[k] + " " + (isSt(id) ? by[id].name : "LOCKED")).join(" ") + '"'].join(",")));
+      // with the Player / %Drafted columns: every drafted player's real ownership (window.__stOwn "all"), or the started players' only ("started")
+      const st = ["Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted"], L = ours.map(r => r.ids).concat(fieldOf().field.slice(20, 220).map(x => DKSim.assign(cx, x)));
+      const cnt = {}; L.forEach(ids => ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
+      const pl = Object.keys(cnt).filter(id => window.__stOwn === "all" || isSt(id)); window.__stPct = {};
+      L.forEach((ids, i) => { const p = pl[i]; if (p) window.__stPct[p] = Math.round(10000 * cnt[p] / L.length) / 100;
+        st.push([i + 1, i < ours.length ? ours[i].entryId : String(94000000 + i), "user" + i + " (1/1)", 0, 0, '"' + ids.map((id, k) => DKSwap.SLOTS[k] + " " + (isSt(id) ? by[id].name : "LOCKED")).join(" ") + '"',
+                 "", p ? '"' + by[p].name + '"' : "", p ? by[p].roster : "", p ? window.__stPct[p].toFixed(2) + "%" : ""].join(",")); });
       SWAP.stand = [{ name: "contest-standings-" + c.id + ".csv", text: st.join("\n") + "\n", at: Date.now() }];
     }
     $("tfX_mains").value = mainsCap;
@@ -64,7 +68,14 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
       return { cid: s.cid, type: contestType(c), standings: s.standings, hooks: s.check && s.commit, asIs: same(s.own, base), typed: same(s.own, g === 1 ? base : ownTarget(base, g)) }; });
     const typeOf = {}; SWAP.ent.rows.forEach(r => { typeOf[r.entryId] = contestType(contestOf(r.contestId)); });
     const cnt = (t, k) => { const n = {}; SWAP.res.filter(p => typeOf[p.entryId] === t).forEach(p => p[k].forEach(id => { n[id] = (n[id] || 0) + 1; })); return n; };
-    return { msg, spy, before: cnt("mains", "ids"), after: cnt("mains", "next"), nMains: SWAP.res.filter(p => typeOf[p.entryId] === "mains").length,
+    // the rules and flags marked on each proposal, recomputed here from FILL_RULES / ruleFails on the ownership said
+    const ownPct = id => { const p = window.__stPct || {}; if (id in p) return p[id]; if (window.__stOwn === "all") return 0; const r = byId(id); return r ? own(r) : 0; };
+    const rules = SWAP.res.map(p => { const c = contestOf(p.cid), set = rulesFor(c), R = p.rules, of = R && R.own !== "page" ? ownPct : null;
+      return { type: contestType(c), src: R && R.own, ok: !!R && R.set === set && R.before.fails === ruleFails(FILL_RULES[set], p.ids, of) && R.after.fails === ruleFails(FILL_RULES[set], p.next, of) &&
+        (contestType(c) === "flagship" ? JSON.stringify(R.after.flags) === JSON.stringify(flagshipFlags(p.next, of)) && JSON.stringify(R.before.flags) === JSON.stringify(flagshipFlags(p.ids, of)) : R.after.flags === null),
+        steps: p.steps.map(x => x.swap.join(">")).join(",") }; });
+    const ruleHtml = [...document.querySelectorAll("#swapBox .swapRules")].map(x => x.textContent);
+    return { rules, ruleHtml, msg, spy, before: cnt("mains", "ids"), after: cnt("mains", "next"), nMains: SWAP.res.filter(p => typeOf[p.entryId] === "mains").length,
              skips: SWAP.res.map(p => [p.entryId, typeOf[p.entryId], (p.skipped || []).map(k => k.why)]), html: [...document.querySelectorAll("#swapBox .swapSkip")].map(x => x.textContent),
              lim: typeExpoLimit(typeExpo("mains"), 6), small: typeExpo("small"), sharp: typeExpo("sharp"), stepsIn: SWAP.res.filter(p => typeOf[p.entryId] === "mains").map(p => p.steps.map(x => x.swap[1])) };
   }, [field, mainsCap]);
@@ -90,6 +101,23 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("Max exposure: Small and Sharp have none (no expo skip there)", capped.small === null && capped.sharp === null && capped.skips.filter(s => s[1] === "small" || s[1] === "sharp").every(s => s[2].every(w => w.kind !== "expo")),
         JSON.stringify(capped.skips));
   check("Max exposure at the default (75%: 4 of 6) proposes as uncapped here unless a player passes 4", JSON.stringify(own.stepsIn) === JSON.stringify(free.stepsIn) || Object.values(free.after).some(v => v > 4), JSON.stringify([own.stepsIn, free.stepsIn]));
+  // the type's rules and flags on each proposal (S2): a warning only, the same proposals with the marking off
+  check("rules: every proposal marked with its type's rule failures as entered and after (ruleFails), flagship flags on the Flagship only, on the page's ownership without standings; shown on the cards",
+        own.rules.length === 13 && own.rules.every(r => r.ok && r.src === "page") && own.ruleHtml.length > 0 && own.ruleHtml.every(t => /rules broken: .* as entered → .* after · .*on the page's ownership \(projected\)/.test(t)),
+        JSON.stringify([own.rules, own.ruleHtml.slice(0, 2)]));
+  await pg.evaluate(() => { window.__mark = swapRuleMark; swapRuleMark = function () {}; });
+  const unmarked = await runOwn("own", "75");
+  await pg.evaluate(() => { swapRuleMark = window.__mark; });
+  check("rules: a warning, never a block (the same proposals with the marking off)", JSON.stringify(unmarked.rules.map(r => r.steps)) === JSON.stringify(own.rules.map(r => r.steps)) && !unmarked.ruleHtml.length,
+        JSON.stringify([unmarked.rules.map(r => r.steps), own.rules.map(r => r.steps)]));
+  await pg.evaluate(() => { window.__stOwn = "all"; });
+  const stAll = await runOwn("stand", "75");
+  await pg.evaluate(() => { window.__stOwn = "started"; });
+  const stSome = await runOwn("stand", "75");
+  check("rules after lock: on the standings' real ownership (every player listed: 'real ownership (standings)'; the started players only: theirs real, the page's for the rest, said so)",
+        stAll.rules.length === 3 && stAll.rules.filter(r => r.type === "flagship").every(r => r.ok && r.src === "standings") && stSome.rules.filter(r => r.type === "flagship").every(r => r.ok && r.src === "standings+page") &&
+        stAll.ruleHtml.some(t => /on real ownership \(standings\)/.test(t)) && stSome.ruleHtml.some(t => /real ownership for the started players \(standings\), the page's for the rest/.test(t)),
+        JSON.stringify([stAll.rules.slice(0, 3), stSome.rules.slice(0, 3), stAll.ruleHtml.slice(0, 1)]));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
