@@ -282,8 +282,19 @@
      and its share left 1, so the sim plays their whole game (the study's rule). A started player in a game with plays
      whom neither his id nor his name finds is listed in nolive (the page shows him) and counts 0 so far.
      {pts, left, unknown: [events], nolive: [dk ids]}. */
-  function liveState(by, plays, untilMs, roster) {
-    var e2d = {}, ev = {}, out = { pts: {}, left: {}, unknown: [], nolive: [] }, ided = {};
+  /* fb (optional, 2026-12-12, the hub: GT@UF had no ESPN plays and an empty box score mid-game): {fpts: {dk id: DraftKings
+     points from a loaded standings file's player table, FPTS as of its download}, gstat: {event: {period, clock, done, state}
+     from the summary's header}}. A started game with no plays whose players the standings list: each player at his FPTS
+     (0 if not listed), the share left from the header's clock; the game in out.fpts. Without FPTS for the game: as before
+     (unknown: simulated in full). */
+  function headerLeft(g) {          // the game's share of regulation left from ESPN's header status
+    if (!g || g.done) return g && g.done ? 0 : 1;
+    if (g.state === "pre" || !g.period) return 1;
+    var el = elapsed({ period: { number: g.period }, clock: { displayValue: g.clock || "0:00" } }), reg = NBA ? 48 : 40;
+    return el < reg ? Math.max(0, (reg - el) / reg) : 0.03;
+  }
+  function liveState(by, plays, untilMs, roster, fb) {
+    var e2d = {}, ev = {}, out = { pts: {}, left: {}, unknown: [], nolive: [], fpts: [] }, ided = {}, fp = (fb && fb.fpts) || {}, gs = (fb && fb.gstat) || {};
     Object.keys(by).forEach(function (id) {
       var r = by[id];
       if (r.espn) { e2d[String(r.espn)] = id; ided[id] = 1; }
@@ -292,7 +303,14 @@
     });
     Object.keys(ev).forEach(function (e) {
       var pl = plays[e];
-      if (!pl || !pl.length) { out.unknown.push(e); ev[e].forEach(function (id) { out.pts[id] = null; out.left[id] = 1; }); return; }
+      if (!pl || !pl.length) {
+        if (gs[e] && ev[e].some(function (id) { return fp[id] != null; })) {      // the standings' FPTS, the header's clock
+          out.fpts.push(e); var lf = headerLeft(gs[e]);
+          ev[e].forEach(function (id) { out.pts[id] = fp[id] != null ? fp[id] : 0; out.left[id] = lf; });
+          return;
+        }
+        out.unknown.push(e); ev[e].forEach(function (id) { out.pts[id] = null; out.left[id] = 1; }); return;
+      }
       var map = Object.assign({}, e2d), list = roster && roster[e];
       ev[e].forEach(function (id) {
         if (ided[id]) return;
@@ -545,7 +563,7 @@
       o = Object.assign({}, o, { standings: { entries: fe } });
     }
     var by = o.by, at = o.at, started = function (id) { return !!by[id] && Date.parse(by[id].game_start || "") < at; };
-    var live = liveState(by, o.plays || {}, at, o.roster), stMap = {}, base = {}, left = {};
+    var live = liveState(by, o.plays || {}, at, o.roster, o.fb), stMap = {}, base = {}, left = {};
     Object.keys(by).forEach(function (id) { if (started(id)) stMap[id] = 1; });
     Object.keys(live.pts).forEach(function (id) { base[id] = live.pts[id] || 0; left[id] = live.left[id]; });
     var rows = Object.keys(by).map(function (id) { return Object.assign({ id: id }, by[id]); });
@@ -607,12 +625,12 @@
       if (p.skipped && p.skipped.length) q.skipped = p.skipped;
       return q;
     });
-    return { proposals: proposals, stats: { entries: o.standings.entries.length, field: lineups.length, unmatched: unmatched, unknownGames: live.unknown, nolive: live.nolive,
+    return { proposals: proposals, stats: { entries: o.standings.entries.length, field: lineups.length, unmatched: unmatched, unknownGames: live.unknown, fptsGames: live.fpts, nolive: live.nolive,
              draws: stats.draws, fallback: stats.fallback, hiddenMass: mass, chalk: o.chalk || 1,
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
+  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, headerLeft: headerLeft, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
            parseEntries: parseEntries, cellId: cellId, norm: norm, matchNames: matchNames, fits: fits, validate: validate,
            arrangeOpen: arrangeOpen };
 });

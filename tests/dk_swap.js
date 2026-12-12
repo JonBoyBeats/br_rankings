@@ -119,6 +119,23 @@ check("live points: a started player with no ESPN id gets his real points from t
       lsNo.nolive.indexOf(kuTop.id) >= 0 && lsNo.pts[kuTop.id] === 0 && lsDup.nolive.indexOf(kuTop.id) >= 0 &&
       ath.length === 1 && ath[0].id === "7" && ath[0].team === "KU" && ath[0].jersey === "3", JSON.stringify([kuTop.name, ls.pts[kuTop.id], lsName.pts[kuTop.id], lsNo.nolive]));
 
+// no ESPN live stats (2026-12-12, the hub: GT@UF mid-game, plays 0 and an empty box score): a started game with no plays takes
+// its players' points from the loaded standings' FPTS (0 if not listed) and its share left from the header's clock; without FPTS, unknown
+const wf = {}; wich.slice(0, 3).forEach((r, i) => { wf[r.id] = 10 + i; });
+const gst = { "401911232": { period: 2, clock: "18:17", done: false, state: "in" } };
+const lsF = W.liveState(by, { "401920515": PL }, Date.parse(TIP), null, { fpts: wf, gstat: gst });
+const lsG = W.liveState(by, { "401920515": PL }, Date.parse(TIP), null, { fpts: {}, gstat: gst });
+const lfW = (40 - (20 + (20 - (18 + 17 / 60)))) / 40;
+check("no live stats: a started game without plays takes the standings' FPTS as points so far (0 for players not listed) and the share left from ESPN's header clock; with no FPTS it stays unknown",
+      wich.length > 3 && wich.every(r => lsF.pts[r.id] === (wf[r.id] != null ? wf[r.id] : 0) && Math.abs(lsF.left[r.id] - lfW) < 1e-9) &&
+      lsF.fpts.join() === "401911232" && lsF.unknown.length === 0 && ku.every(r => lsF.pts[r.id] === ls.pts[r.id]) &&
+      lsG.unknown.join() === "401911232" && lsG.fpts.length === 0 && wich.every(r => lsG.pts[r.id] === null),
+      JSON.stringify([lfW, wich.map(r => [lsF.pts[r.id], lsF.left[r.id]]).slice(0, 4), lsF.fpts, lsG.unknown]));
+check("headerLeft: final 0, pregame 1, 1st half 10:00 0.75, 2nd half 18:17 as elapsed gives, overtime 0.03",
+      W.headerLeft({ done: true }) === 0 && W.headerLeft({ state: "pre" }) === 1 && Math.abs(W.headerLeft({ period: 1, clock: "10:00" }) - 0.75) < 1e-9 &&
+      Math.abs(W.headerLeft(gst["401911232"]) - lfW) < 1e-9 && W.headerLeft({ period: 3, clock: "2:00" }) === 0.03,
+      JSON.stringify([W.headerLeft({ period: 1, clock: "10:00" }), W.headerLeft(gst["401911232"]), W.headerLeft({ period: 3, clock: "2:00" })]));
+
 // --- 4. the hidden field ---
 const pre = C.own, hiddenIds = rows.filter(r => !started(r.id) && r.status !== "Out").map(r => r.id);
 const mass = W.hiddenMass(st.entries), nulls = st.entries.reduce((t, e) => t + e.slots.filter(x => x.name === null).length, 0);
@@ -334,6 +351,15 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
         !!bar && b.steps.every(x => x.swap[1] !== bar) && b.skipped && b.skipped[0].why.kind === "expo" && b.skipped[0].swap.join() === a.steps[0].swap.join() &&
         heard.length === 1 && heard[0][0] === OURS.rows[0].entryId && heard[0][1] === OURS.rows[0].ids.slice().sort().join() && heard[0][2] === b.next.slice().sort().join(),
         JSON.stringify([a.steps.map(x => x.swap), b.steps.map(x => x.swap), b.skipped, heard.length])); }
+
+// run() with the fallback: the Wichita game's plays gone, FPTS for its players in o.fb; it is no longer unknown, the proposals still come
+{ const seedR = () => { let x = 21; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const wr = rows.filter(r => r.event === "401911232"), fp = {}; wr.forEach((r, i) => { fp[r.id] = i % 3 ? 7.5 : 0; });
+  const base = { by, own: C.own, field: 120, plays: { "401920515": PL }, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 1, ours: OURS.rows };
+  const u = W.run(Object.assign({ random: seedR() }, base)), f = W.run(Object.assign({ random: seedR(), fb: { fpts: fp, gstat: { "401911232": { period: 2, clock: "5:00", state: "in" } } } }, base));
+  check("run: a game with no plays and the standings' FPTS loaded counts as fptsGames (not unknown) and still proposes; without FPTS it is unknown",
+        u.stats.unknownGames.join() === "401911232" && u.stats.fptsGames.length === 0 && f.stats.fptsGames.join() === "401911232" && f.stats.unknownGames.length === 0 &&
+        f.proposals.length === u.proposals.length && f.proposals.length > 0, JSON.stringify([u.stats.unknownGames, f.stats.fptsGames, f.stats.unknownGames, f.proposals.length])); }
 
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));

@@ -6414,11 +6414,29 @@ function swapFiles(input) {
                                   : f.text().then(function (t) { return [{ name: f.name, text: t }]; });
   })).then(function (a) { return [].concat.apply([], a); });
 }
+/* A started game with no plays from ESPN (2026-12-12, the hub: GT@UF had no plays and an empty box score mid-game): its
+   header's status {period, clock, done, state}, the clock late swap's share left reads when the standings' FPTS stand in. */
+function swapHeader(d) {
+  var c = (((d || {}).header || {}).competitions || [])[0] || {}, st = c.status || {}, ty = st.type || {};
+  return { period: st.period || 0, clock: st.displayClock || "", done: !!ty.completed, state: ty.state || "" };
+}
+/* {dk id: FPTS} from every loaded standings file's player table (FPTS as of its download; the largest where files differ) */
+function swapFpts() {
+  var out = {}, rw = rows.map(function (r) { return { id: r.id, name: r.name }; });
+  (SWAP.stand || []).forEach(function (f) {
+    var st = DKSwap.parseStandings(f.text); if (st.error || !st.fpts) return;
+    var mt = DKSwap.matchNames(Object.keys(st.fpts), rw);
+    Object.keys(mt.ids).forEach(function (nm) { var id = mt.ids[nm]; if (out[id] == null || st.fpts[nm] > out[id]) out[id] = st.fpts[nm]; });
+  });
+  return out;
+}
 function swapNoLiveHtml() {     // the started players no live score found, in red above the run's line
-  var nl = SWAP.nolive || [], ne = SWAP.noev || [], np = SWAP.nopay || [];
+  var nl = SWAP.nolive || [], ne = SWAP.noev || [], np = SWAP.nopay || [], ns = SWAP.nostats || [];
   /* a contest with no payout table (2026-12-12, Jon via the hub, the late swap audit): the proposer's objective is the expected
      payout from c.payouts, so with none every swap adds $0 and none is proposed; said in red, never silently "Keep it" */
-  return (np.length ? '<div class="bad" id="swapNoPay"><b>No payouts for ' + esc(np.join(", ")) + "</b>: DraftKings' lobby lists no payout table" + (np.length === 1 ? " for it" : " for them") +
+  return (ns.length ? '<div class="bad" id="swapNoStats">' + ns.map(function (g) { return "<b>" + esc(g.game) + "</b>: ESPN has no live stats; " +
+    (g.fpts ? "using the standings' FPTS (as of their download) and ESPN's game clock" : "none (no standings with FPTS loaded: its players simulated in full, at 0 so far)"); }).join("<br>") + "</div>" : "") +
+    (np.length ? '<div class="bad" id="swapNoPay"><b>No payouts for ' + esc(np.join(", ")) + "</b>: DraftKings' lobby lists no payout table" + (np.length === 1 ? " for it" : " for them") +
     ", so late swap can't value a swap there and proposes none. Swap " + (np.length === 1 ? "it" : "them") + " by hand if needed.</div>" : "") + (ne.length ? '<div class="bad" id="swapNoEvent">no ESPN game found: ' + esc(ne.join(", ")) + " (its players simulated in full; check the scores)</div>" : "") + (nl.length ? '<div class="bad" id="swapNoLive">no live score: ' + esc(nl.map(function (id) { return SWAP.by && SWAP.by[id] ? SWAP.by[id].name : id; }).join(", ")) +
     " (counted 0 so far; check his box score)</div>" : "");
 }
@@ -6503,11 +6521,12 @@ async function swapRun() {
   SWAP.noev = CBB_ONLY ? [] : await swapNbaEvents(at);
   var startedEv = {}; rows.forEach(function (r) { if (r.event && Date.parse(r.game_start || "") < at) startedEv[r.event] = 1; });
   $("swapStatus").textContent = "Live points: " + Object.keys(startedEv).length + " started game(s) from ESPN…"; await tick();
-  var plays = {}, roster = {};     // roster: the box score's athletes, the name fallback for a card with no ESPN id
+  var plays = {}, roster = {}, gstat = {};     // roster: the box score's athletes, the name fallback for a card with no ESPN id
   await Promise.all(Object.keys(startedEv).map(function (ev) {
     return fetch(ESPN_SUMMARY + ev, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { plays[ev] = d && d.plays && d.plays.length ? d.plays : null; roster[ev] = DKSwap.athletes(d); }, function () { plays[ev] = null; });
+      .then(function (d) { plays[ev] = d && d.plays && d.plays.length ? d.plays : null; roster[ev] = DKSwap.athletes(d); gstat[ev] = swapHeader(d); }, function () { plays[ev] = null; });
   }));
+  var fb = { fpts: swapFpts(), gstat: gstat };     // a started game with no plays: the standings' FPTS and the header's clock (2026-12-12)
   $("swapStatus").textContent = "Simulating " + S.toLocaleString() + " nights…"; await tick();
   var sr = rows.map(function (r) { return { id: r.id, team: r.team, game: r.game, status: r.status || "", miss_dk: r.miss_dk, proj: r.status === "Out" ? 0 : proj(r) }; });
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
@@ -6528,7 +6547,7 @@ async function swapRun() {
       (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
       $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
       var g5 = CBB_ONLY ? typeFieldGamma(c5) : 1;
-      var res5 = DKSwap.run(Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table5, M: 6, random: CBB_ONLY ? swapRnd(cid5) : rnd, maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
+      var res5 = DKSwap.run(Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, random: CBB_ONLY ? swapRnd(cid5) : rnd, maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
       res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; if (CBB_ONLY) p.gamma = g5; swapRuleMark(p, c5, { src: "page", f: null }); out.push(p); });
       notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" + (g5 !== 1 ? " ^ " + g5.toFixed(2) + " (" + CTYPES[contestType(c5)] + ")" : "") +
         (res5.stats.unknownGames.length ? ", " + res5.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
@@ -6548,8 +6567,8 @@ async function swapRun() {
     $("swapStatus").textContent = "Contest " + (i + 1) + " of " + SWAP.stand.length + ": " + (c.name || cid) + "…"; await tick();
     var mode = $("swapChalk").value, fit = swapChalkFit(st, own), chalk = mode === "auto" ? fit.p : +mode || 1, alt = chalk === 1 ? 2 : 1;
     var EXa = swapExpoCopy(EX);       // the other chalk assumption's proposals: the same cap from the state before this contest
-    var res = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : rnd, maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
-    var resAlt = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : DKSim.seeded(20261121), maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EXa)));
+    var res = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : rnd, maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
+    var resAlt = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : DKSim.seeded(20261121), maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EXa)));
     var altBy = {}; resAlt.proposals.forEach(function (p) { altBy[p.entryId] = p; });
     res.proposals.forEach(function (p) { var a = altBy[p.entryId], k = function (x) { return x.steps.map(function (y) { return y.swap.join(">"); }).join(","); };
       p.chalk = chalk; p.fit = { mode: mode, n: fit.n }; if (a && k(a) !== k(p)) { p.alt = a; p.alt.chalk = alt; } });
@@ -6564,9 +6583,11 @@ async function swapRun() {
   }
   /* a started player no live score finds (no ESPN id, and no single box-score name matches him: 2026-11-24, the late-swap
      calibration) counts 0 so far: named here, not silently */
-  var ls = DKSwap.liveState(by, plays, at, roster), nl = ls.nolive;
+  var ls = DKSwap.liveState(by, plays, at, roster, fb), nl = ls.nolive;
   SWAP.nolive = nl; SWAP.nopay = noPay;
-  SWAP.live = gamesLive(ls, plays, at);         // the Games bar's live points and clocks (display only)
+  var evGame = {}; rows.forEach(function (r) { if (r.event && !evGame[r.event]) evGame[r.event] = r.game || r.event; });
+  SWAP.nostats = ls.unknown.map(function (e) { return { game: evGame[e], fpts: false }; }).concat(ls.fpts.map(function (e) { return { game: evGame[e], fpts: true }; }));
+  SWAP.live = gamesLive(ls, plays, at, gstat);         // the Games bar's live points and clocks (display only)
   SWAP.res = out; SWAP.by = by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {};
   out.forEach(function (p) { if (p.steps.length) SWAP.acc[p.entryId] = 1; });     // the main run's pick accepted by default
   renderSwap(); renderSteps();
@@ -7048,8 +7069,12 @@ function swapMineCell(r) {
    for every team is hidden; the game line's points read "DK pts"; the footer is "N slots (P%) to tip · next H:MM PM"
    (its sources in the hover). */
 var GAMES_HOT = 1.1, GAMES_COLD = 0.9, GAMES_REG = 40;
-function gamesLive(ls, plays, at) {      // {at, pts: {dk id: points so far or null}, ev: {event: {el, per, clock, done}}}
+function gamesLive(ls, plays, at, gstat) {      // {at, pts: {dk id: points so far or null}, ev: {event: {el, per, clock, done}}}
   var ev = {};
+  (ls.fpts || []).forEach(function (e) {     // no plays, the standings' FPTS: the header's clock (2026-12-12)
+    var g = (gstat || {})[e]; if (!g) return;
+    ev[e] = { el: g.done ? 40 : (1 - DKSwap.headerLeft(g)) * GAMES_REG, per: g.period || 0, clock: g.clock || "", done: g.done, fpts: true };
+  });
   Object.keys(plays || {}).forEach(function (e) {
     var pl = plays[e]; if (!pl || !pl.length) return;
     var last = null, done = false;
