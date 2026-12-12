@@ -38,7 +38,7 @@ async function routes(pg) {
   await pg.waitForSelector("#players .row");
   await pg.evaluate(() => {
     $("smallCut").value = "prev"; $("smallFill").value = "andone";      // the previous small group (see the header)
-    PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false;      // 2026-12-12: the previous PUJ fill (code only), so this stays the 12-10 order test
+    PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false; FILL_RULES.main.live = false;      // 2026-12-12: the previous PUJ and mains fill (code only), so this stays the 12-10 order test
     const C = re => slate.contests.find(c => re.test(c.name));
     C(/Full Court Press/).payouts = [[1, 1, 500], [2, 2, 50]]; C(/Big Five/).payouts = [[1, 1, 150], [2, 3, 30]]; renderEntries();
     const set = (c, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'); i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); };

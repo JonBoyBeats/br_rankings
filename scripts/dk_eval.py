@@ -2485,6 +2485,8 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # the flagship rule (2026-12-12): the main PUJ's previous fill, the 6 And-One + 4 split with no rules (versions.csv
                     # fill-2026-12-12-flagship-rule; read beside the 12-17 projection-order verdict)
                     "fill_shadow_pujsplit": ((sd.get("ids") or {}).get("fill_shadow_pujsplit") or {}).get(cid) or [],
+                    # the mains rule (2026-12-12): the main contests' previous fill, no rules (versions.csv fill-2026-12-12-mains-rule)
+                    "fill_shadow_mains_norules": ((sd.get("ids") or {}).get("fill_shadow_mains_norules") or {}).get(cid) or [],
                     # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
                     # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
                     "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],

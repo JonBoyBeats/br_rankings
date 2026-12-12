@@ -15,6 +15,8 @@
 //   the diff names what the equal mix moved (2026-12-09)
 // GUARD_PUJ_SPLIT=1 runs the main Pull Up Jumper's previous fill (code only since 2026-12-12: PUJ_SPLIT on, the flagship rule off):
 //   byte-identical to the page before the flagship rule (fill-2026-12-12-flagship-rule)
+// GUARD_MAINS_NORULE=1 runs the mains' previous fill (code only since 2026-12-12: FILL_RULES.main.live false): byte-identical to the
+//   page before the mains rule (fill-2026-12-12-mains-rule)
 // GUARD_TEAM_ZS=off runs the sim without the teammate zero-sum (previous, teamZS null): byte-identical to the page before F8 (2026-12-04)
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -57,7 +59,7 @@ async function routes(pg) {
   await pg.evaluate(off => { AP2.small = { base: 40, bust: 12, shock: 12 }; AP2.big = { base: 40, bust: 12, shock: 12 }; if (off) TEAM_ZS = null; }, process.env.GUARD_TEAM_ZS === "off");
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 300000 });
-  const out = await pg.evaluate(async ([cid, rank, mf, ff, mu, va, ps]) => {
+  const out = await pg.evaluate(async ([cid, rank, mf, ff, mu, va, ps, mn]) => {
     $("cutKeep").value = 30; $("cutNights").value = 300;
     if (rank && $("cutRank")) $("cutRank").value = rank;      // GUARD_CUT_RANK=board: the previous cut (byte-identical to before 2026-12-04)
     if (mf && $("mainFill")) $("mainFill").value = mf;        // GUARD_MAIN_FILL=random: the previous main fill (byte-identical to before 2026-12-04 best first)
@@ -65,6 +67,7 @@ async function routes(pg) {
     if (ff && $("flagFill")) $("flagFill").value = ff;        // GUARD_FLAG_FILL=random: the previous flagship fill (byte-identical to before 2026-12-07 best first)
     if (va && $("valuation")) $("valuation").value = va;     // GUARD_VALUATION=sim: the previous lineup value (byte-identical to before 2026-12-09)
     if (ps && typeof PUJ_SPLIT !== "undefined") { PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false; }      // GUARD_PUJ_SPLIT=1 (2026-12-12)
+    if (mn && typeof FILL_RULES !== "undefined" && FILL_RULES.main) FILL_RULES.main.live = false;      // GUARD_MAINS_NORULE=1 (2026-12-12)
     const cutMsg = await cutAndVariants();      // 2026-12-11 (item 10): Re-sim & cut runs Variants of the top too
     const into = {}; const fillMsg = await pickPortfolios(into);
     const cx = ctx(), lines = BANK.lineups.map(L => L.ids);
@@ -72,7 +75,7 @@ async function routes(pg) {
              fill: into, fillMsg: typeof fillMsg === "string" ? fillMsg : null,
              late: lines.slice(0, 40).map(ids => DKSim.lateSlots(cx, ids)), assign: lines.slice(0, 40).map(ids => DKSim.assign ? DKSim.assign(cx, ids) : null),
              slots: DKSim.SLOTS };
-  }, [c0, process.env.GUARD_CUT_RANK || "", process.env.GUARD_MAIN_FILL || "", process.env.GUARD_FLAG_FILL || "", process.env.GUARD_MAX_USE || "", process.env.GUARD_VALUATION || "", process.env.GUARD_PUJ_SPLIT || ""]);
+  }, [c0, process.env.GUARD_CUT_RANK || "", process.env.GUARD_MAIN_FILL || "", process.env.GUARD_FLAG_FILL || "", process.env.GUARD_MAX_USE || "", process.env.GUARD_VALUATION || "", process.env.GUARD_PUJ_SPLIT || "", process.env.GUARD_MAINS_NORULE || ""]);
   out.errors = errors;
   process.stdout.write(JSON.stringify(out));
   await ctx.close();

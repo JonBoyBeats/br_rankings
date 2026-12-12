@@ -149,6 +149,9 @@ else (async () => {
     const SPLIT0 = typeof PUJ_SPLIT !== "undefined" && pk.pujFill === "andone", FRULE0 = !!(pk.rules && pk.rules.flagship);
     if (typeof PUJ_SPLIT !== "undefined") PUJ_SPLIT.on = SPLIT0;
     if (typeof FILL_RULES !== "undefined" && FILL_RULES.flagship) FILL_RULES.flagship.live = FRULE0;
+    // (2026-12-12) the mains rule as the build ran it (pick.rules.main; absent: off)
+    const MRULE0 = !!(pk.rules && pk.rules.main);
+    if (typeof FILL_RULES !== "undefined" && FILL_RULES.main) FILL_RULES.main.live = MRULE0;
     if ($("smallCut")) $("smallCut").value = (pk.small && pk.small.cut) || "prev";
     if ($("smallShape")) $("smallShape").value = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
@@ -248,6 +251,15 @@ else (async () => {
         Object.keys(po).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && flagFlagsC(c)) res.fill_shadow_pujsplit[cid] = po[cid]; });
       } finally { PUJ_SPLIT.on = SPLIT0; Object.keys(live0).forEach(k => { FILL_RULES[k].live = live0[k]; }); $("mainFill").value = mf0; }
     }
+    // fill_shadow_mains_norules (2026-12-12, Jon's decision: every main contest fills under the mains rule, at most one player under
+    // 10% owned; PREVIOUS = the fill before, no rules): the live fill with the mains rule off (FILL_RULES.main.live false), kept for the
+    // main contests; only for a build filled with the rule. Logging only. Run before the zs pair, so every arm above is unchanged
+    if (MRULE0) {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; FILL_RULES.main.live = false;
+      try { const mo = {}; msgs.fill_shadow_mains_norules = await pickPortfolios(mo); res.fill_shadow_mains_norules = {};
+        Object.keys(mo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && !isSmallC(c) && profileOf(c) === "main") res.fill_shadow_mains_norules[cid] = mo[cid]; });
+      } finally { FILL_RULES.main.live = MRULE0; $("mainFill").value = mf0; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -280,7 +292,7 @@ else (async () => {
       zsPair.secs = (Date.now() - t0) / 1000;
     }
     return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
-             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
+             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
