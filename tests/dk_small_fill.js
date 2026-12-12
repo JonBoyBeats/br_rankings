@@ -187,6 +187,24 @@ async function routes(pg) {
   check("Small-group pick (previous) fills without the rules", r.prevGot.every(g => g > 0) && r.prevFail.some(x => x > 0), JSON.stringify([r.prevGot, r.prevFail]));
   check("the small field: small ^ 1.10 and small-sharp ^ 1.20 by default (each built once); One small tier ^ 1.10 (previous) puts the Slam Jam on the 1.10 field; the Pull Up Jumper's on 12-11's",
         r.shape.def && r.shape.cached && r.shape.one && r.shape.prev, JSON.stringify(r.shape));
+  // rule (a)'s top-3 escape (2026-12-12, Jon via the hub; versions.csv fill-2026-12-12-rule-a-top3): made-up ownership on the slate's
+  // $8K+ players (all under 25%), the top 3 by it escape (a) and the "8K<25" flag, the 4th doesn't; PREVIOUS (RULE_A_TOP.on false) none
+  const ra = await pg.evaluate(() => {
+    const big = rows.filter(r => r.status !== "Out" && +r.salary >= 8000).map(r => r.id);
+    if (big.length < 4) return { n: big.length };
+    const o = {}; big.forEach((id, i) => { o[id] = 20 - i; }); const of = id => o[id] != null ? o[id] : 30;
+    const cheap = rows.filter(r => r.status !== "Out" && +r.salary < 8000).slice(0, 7).map(r => r.id);
+    const L = id => [id].concat(cheap), a = id => ruleFails(FILL_RULES.small, L(id), of).indexOf("a") >= 0, fl = id => flagshipFlags(L(id), of).indexOf("8K<25") >= 0;
+    const top = Object.keys(ruleATop(8000, of)).sort(), want = big.slice(0, 3).map(String).sort();
+    const live = { top: JSON.stringify(top) === JSON.stringify(want), a: big.slice(0, 4).map(a), flag: big.slice(0, 4).map(fl), at25: ruleFails(FILL_RULES.small, L(big[5] || big[3]), id => id === (big[5] || big[3]) ? 25 : of(id)).indexOf("a") };
+    RULE_A_TOP.on = false; const prev = { a: big.slice(0, 4).map(a), flag: big.slice(0, 4).map(fl) }; RULE_A_TOP.on = true;
+    const gone = String(big[0]), rr = byId(gone), st = rr.status; rr.status = "Out"; const outTop = Object.keys(ruleATop(8000, of)).sort(); rr.status = st;
+    return { n: big.length, live, prev, outShift: outTop.indexOf(gone) < 0 && outTop.indexOf(String(big[3])) >= 0, k: RULE_A_TOP.k, on: RULE_A_TOP.on };
+  });
+  check("rule (a) top 3 (K 3, on): the 3 most-owned $8K+ players under 25% pass (a) and carry no 8K<25 flag; the 4th fails both; 25% passes",
+        ra.n >= 4 && ra.k === 3 && ra.on && ra.live.top && JSON.stringify(ra.live.a) === "[false,false,false,true]" && JSON.stringify(ra.live.flag) === "[false,false,false,true]" && ra.live.at25 < 0, JSON.stringify(ra));
+  check("rule (a) PREVIOUS (RULE_A_TOP.on false): every $8K+ player under 25% fails (a) and is flagged", ra.n >= 4 && JSON.stringify(ra.prev.a) === "[true,true,true,true]" && JSON.stringify(ra.prev.flag) === "[true,true,true,true]", JSON.stringify(ra));
+  check("rule (a) top 3: an Out player is not one of them (the next one moves up)", ra.outShift, JSON.stringify(ra));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
