@@ -1,8 +1,9 @@
 // The e2 projection shadow's cut (scripts/dk_e2_shadow.py; logging only). Ported from battle-royale-research
 // research/bank_cut_oracle/oracle_cut.js (its cut, arms a and --proj e2): the build's saved bank re-cut through
 // DKSim.cutPool at the build's Keep / Cut % / nights, mode merit, rank cash, the build's idea groups, on the simulated
-// field at lock, for one contest (the night's largest And-One). Two arms with the same seed:
-//   live = the lock projection (DKSim.gatedProj); e2 = proj.json's e2 (the lock value where a player is missing).
+// field at lock, for one contest (the night's largest And-One). The arms with the same seed:
+//   live = the lock projection (DKSim.gatedProj); e2 = proj.json's e2 (the lock value where a player is missing);
+//   ppmcal, gjcheap (2026-12-12) the same way, each when proj.json has it.
 // Output (stdout, JSON): {bank, cut, arms: {live: {keep: [bank indexes]}, e2: {...}}}.
 //   node dk_e2_shadow.js <night.json> <build.json> <proj.json> <contest id>
 const fs = require("fs"), path = require("path");
@@ -24,7 +25,7 @@ const projLock = r => S.gatedProj(r, gate);
 const ctxOf = (rnd, proj) => ({ rows, proj, own: x => N.field.own[x.id] || 0, state: { lock: {}, excl: {}, cap: {}, floor: {} }, random: rnd });
 (async () => {
   const out = { bank: bank.length, cut: { keep: KEEP, pct: PCT * 100, nights: CN, mode: "merit", rank: "cash", contest: String(cid), n: C.n }, arms: {} };
-  for (const arm of ["live", "e2"]) {
+  for (const arm of ["live", "e2", "ppmcal", "gjcheap"].filter(a => a === "live" || PX[a])) {     // ppmcal / gjcheap: 2026-12-12
     const P = PX[arm], proj = P ? (r => (P[r.id] != null ? P[r.id] : projLock(r))) : projLock, t0 = Date.now();
     const res = await S.cutPool(ctxOf(S.seeded(seed + 1), proj), bank, [{ contest: C, n: C.n }], N.field.field, N.z, KEEP, PCT, CN, null,
                                 bank.map((_, i) => group(ix[i])), { mode: "merit", rank: "cash" });

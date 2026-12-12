@@ -38,6 +38,15 @@ TIERS = [0, 12, 22, 30, 99]
 LAB = ["under 12", "12-22", "22-30", "30+"]
 S3 = ("ours", "gaj", "rw")
 SKIP_WHY = "private sources (gajewski+rotowire); run by hand in the morning report"
+# Two more arms in the same re-cut (2026-12-12, the hub; shadow, graded forward from ARMS_FROM, read at 10 slates like e2):
+#   ppmcal   the rate recalibration by salary band (proj-2026-12-13-ppm-band): the lock value x the band's factor for a
+#            player with minutes of ours, not Out (fit on 12-03..12-11: actual points / (our ppm x actual minutes), players
+#            we projected 15+ minutes; $4.5-6K held at 1.00, its minutes run 5% high and its points were even)
+#   gjcheap  under $4.5K, where (Gajewski - ours - m) >= 3 (m = the slate's median Gajewski - ours over Gajewski 15+, the
+#            field's view's m): ours + 0.65 x (Gajewski - ours), x the Questionable factor; everyone else the lock value
+ARMS_FROM = "2026-12-13"
+PPM_BANDS = ((4500, 1.10), (6000, 1.00), (7500, 1.05), (float("inf"), 1.04))     # (salary below, factor)
+GJC = {"sal_below": 4500, "edge": 3.0, "w": 0.65, "med_fp": 15.0}
 
 
 def tier(m):
@@ -88,6 +97,37 @@ def project(rows, wt):
         out[r["id"]] = blend * ppm if ok and _ok(ppm) else r["lock"]
         info[r["id"]] = (blend, ppm)
     return out, info
+
+
+def ppm_band(sal):
+    return next(f for hi, f in PPM_BANDS if (sal or 0) < hi)
+
+
+def lock_value(v, qf):
+    return v["fp_dk"] * (qf if v.get("status") == "Questionable" and not v.get("zero_gp") else 1)
+
+
+def ppmcal(players, qf):
+    """{id: ppmcal} for every player with a projection: the lock value x ppm_band(salary) when he has minutes of ours and
+    isn't Out, else the lock value."""
+    return {k: lock_value(v, qf) * (ppm_band(v.get("salary")) if v.get("status") != "Out" and (v.get("min") or 0) > 0 else 1.0)
+            for k, v in players.items() if v.get("fp_dk") is not None}
+
+
+def gjcheap(players, gaj, qf):
+    """({id: gjcheap}, m, moved) for every player with a projection; gaj: {id: {fp}} (the pinned table's slate rows)."""
+    g = {k: gaj[k]["fp"] for k in gaj if _ok(gaj[k].get("fp")) and gaj[k]["fp"] > 0 and k in players and players[k].get("fp_dk") is not None}
+    gaps = [g[k] - players[k]["fp_dk"] for k in g if g[k] > GJC["med_fp"]]
+    m = statistics.median(gaps) if gaps else None
+    out, moved = {}, 0
+    for k, v in players.items():
+        if v.get("fp_dk") is None:
+            continue
+        out[k] = lock_value(v, qf)
+        if m is not None and k in g and v.get("status") != "Out" and (v.get("salary") or 0) < GJC["sal_below"] and g[k] - v["fp_dk"] - m >= GJC["edge"]:
+            out[k] = (v["fp_dk"] + GJC["w"] * (g[k] - v["fp_dk"])) * (lock_value(v, qf) / v["fp_dk"] if v["fp_dk"] else 1)
+            moved += 1
+    return out, m, moved
 
 
 def slate_rows(players, gaj, rw, actual, qf):
@@ -313,6 +353,8 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
         wt = weights(past)
         rows = tab(key, players, qf)
         e2, _ = project(rows, wt)
+        pc = ppmcal(players, qf)
+        gc, gm, g_moved = gjcheap(players, T["gajewski"].get(key, {}), qf)
         cov = coverage(B["pool"], T, key)
         flag, reason = src_flag(V, cov, start)
         if flag != "0" and not any(key in (T.get(x) or {}) for x in SOURCES) and raw_prelock(src_dir, key, start):
@@ -322,7 +364,7 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
         with tempfile.TemporaryDirectory() as td:
             nf, pf = os.path.join(td, "night.json"), os.path.join(td, "proj.json")
             json.dump(night, open(nf, "w"))
-            json.dump({"e2": {k: round(v, 3) for k, v in e2.items()}}, open(pf, "w"))
+            json.dump({a: {k: round(v, 3) for k, v in d.items()} for a, d in (("e2", e2), ("ppmcal", pc), ("gjcheap", gc))}, open(pf, "w"))
             r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_e2_shadow.js"), nf, bf, pf, str(cid)],
                                capture_output=True, text=True, timeout=7200)
         try:
@@ -341,6 +383,9 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
                "weights": {t: {c: round(wt[t][c] / tot[t], 4) for c in S3} for t in LAB}, "past_rows": len(past),
                "players": len(rows), "with_gajewski": sum(1 for x in rows if _ok(x["gaj"])), "with_rotowire": sum(1 for x in rows if _ok(x["rw"])),
                "changed": sum(1 for x in rows if round(e2[x["id"]], 3) != round(x["lock"], 3)),
+               # ppmcal / gjcheap (2026-12-12): players moved; gjcheap's slate median m (an aggregate, as the field file's median_gap)
+               "changed_ppmcal": sum(1 for x in rows if round(pc[x["id"]], 3) != round(x["lock"], 3)), "changed_gjcheap": g_moved,
+               "gjcheap_m": round(gm, 2) if gm is not None else None,
                # point-in-time inputs (2026-12-12, the hub): the commit time of each table version read (last commit before lock; its
                # sha is the private repo's, printed during the run, never written here), the bank's coverage
                "inputs": "pinned", "lock": start.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "src_versions": {k: {"committed": v["committed"]} for k, v in V.items()},

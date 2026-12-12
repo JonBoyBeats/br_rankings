@@ -215,5 +215,31 @@ check("tally: in-sample slates never count", E.e2_raw_trigger_lines(RAWR(["2026-
 LS = SC.e2_shadow_lines(RAWR(["2026-12-13", "2026-12-15"], ["2026-12-12"]), missing=[])
 check("scorecard: the tally line and a TRIGGER FIRED line", any("Raw-file trigger: 2 of the first 5" in x for x in LS) and any(x.startswith("- **TRIGGER FIRED**") and "raw-file path (b)" in x for x in LS), LS)
 
+# 5. ppmcal and gjcheap (2026-12-12, the hub): two more arms in the same re-cut
+P = {"c": {"fp_dk": 5.0, "min": 20, "salary": 4000}, "d": {"fp_dk": 20.0, "min": 25, "salary": 5000},
+     "e": {"fp_dk": 30.0, "min": 30, "salary": 7000}, "f": {"fp_dk": 40.0, "min": 32, "salary": 9000},
+     "o": {"fp_dk": 8.0, "min": 18, "salary": 4100, "status": "Out"}, "z": {"fp_dk": 5.0, "min": 0, "salary": 3500},
+     "q": {"fp_dk": 5.0, "min": 20, "salary": 4200, "status": "Questionable"}, "n": {"fp_dk": None, "salary": 3000}}
+pc = X.ppmcal(P, 0.5)
+check("ppmcal: x 1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+; Out / no minutes keep the lock; Q x the factor first; no projection left out",
+      [round(pc[k], 6) for k in "cdefozq"] == [5.5, 20.0, 31.5, 41.6, 8.0, 5.0, 2.75] and "n" not in pc, pc)
+check("ppmcal bands: the edges belong to the band above", [X.ppm_band(x) for x in (4499, 4500, 5999, 6000, 7499, 7500)] == [1.10, 1.00, 1.00, 1.05, 1.05, 1.04])
+# m = median(GJ - ours over GJ > 15) = median(d 26-20, e 33-30, f 41-40) = 3 (the cheap ones' GJ is 14: not in m); c: 14 - 5 - 3 = 6 >= 3 ->
+# 5 + .65 x 9; q the same edge, x its Q factor; o is Out; z: 9.5 - 5 - 3 = 1.5 < 3; d is $5K (not cheap)
+GJ = {"c": {"fp": 14.0}, "d": {"fp": 26.0}, "e": {"fp": 33.0}, "f": {"fp": 41.0}, "o": {"fp": 14.0}, "z": {"fp": 9.5}, "q": {"fp": 14.0}}
+gc, gm, mv = X.gjcheap(P, GJ, 0.5)
+check("gjcheap: m 3; under $4.5K with GJ - ours - m >= 3: ours + 0.65 x (GJ - ours); Q x its factor; Out, under the edge, $4.5K+ keep the lock",
+      gm == 3.0 and mv == 2 and near(gc["c"], 5 + 0.65 * 9) and near(gc["q"], (5 + 0.65 * 9) * 0.5) and gc["o"] == 8.0 and gc["z"] == 5.0 and gc["d"] == 20.0 and gc["e"] == 30.0, (gc, gm, mv))
+check("gjcheap: no Gajewski rows -> everyone the lock value, m None", X.gjcheap(P, {}, 0.5) == ({k: X.lock_value(v, 0.5) for k, v in P.items() if v["fp_dk"] is not None}, None, 0))
+A4 = [dict(base, date="2026-12-%d" % d, arm=arm, sample="forward", src_coverage=100.0, src_after_lock="0", src_reason="pinned", top10_w2=w, top10_w1=0.0, top1pct_w1=0.0, top1pct_w2=0.0)
+      for d, ws in ((12, (10.0, 20.0, 30.0, 40.0)), (13, (10.0, 20.0, 30.0, 5.0))) for arm, w in zip(E.E2_ARMS, ws)]
+sm4 = E.e2_summary(A4, "2026-12-13", None, clean=True, arm="gjcheap")
+check("summary per arm: gjcheap vs live from 12-13 (1 slate, behind there)", sm4["slates"] == 1 and sm4["top10_w2"] == (10.0, 5.0, 0, 1), sm4)
+L4 = E.e2_summary_lines(A4)
+check("lines: ppmcal and gjcheap each forward from 12-13 (DIRECTIONAL 1 of 10) and 12-12 apart as context; e2's lines unchanged in form",
+      any(x.startswith("ppmcal vs live") and "forward from 2026-12-13" in x and "n = 1 slate (DIRECTIONAL, 1 of 10" in x for x in L4)
+      and any(x.startswith("gjcheap vs live") and "before 2026-12-13, never counted: n = 1 slate (context only)" in x for x in L4)
+      and any(x.startswith("e2 vs live") and "n = 2 slates" in x for x in L4), L4)
+
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

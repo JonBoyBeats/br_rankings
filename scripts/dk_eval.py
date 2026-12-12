@@ -2218,6 +2218,10 @@ E2_INSAMPLE = "in-sample (spec window)"     # the backfill before E2_FROM: the s
 E2_REVIEW = 10            # read at 10 slates; DIRECTIONAL before
 E2_FROM = "2026-12-12"    # the shadow's first night: the slates counted toward the read (earlier ones: the read-only backfill)
 E2_METRICS = ("top10_w1", "top10_w2", "top1pct_w1", "top1pct_w2")
+# ppmcal / gjcheap (2026-12-12, the hub): more arms in the same re-cut (dk_e2_shadow.py), each against live, forward from
+# their own first night; the same counting (src_after_lock 0) and read at E2_REVIEW slates
+E2_ARMS = ("live", "e2", "ppmcal", "gjcheap")
+E2_ARM_FROM = {"e2": E2_FROM, "ppmcal": "2026-12-13", "gjcheap": "2026-12-13"}
 
 
 E2_POS = re.compile(r"(?:^| )(F|G|UTIL) ")
@@ -2259,31 +2263,31 @@ def e2_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
         n, t10, t1 = e2_targets(sd["contest_id"], names, standings_dir)
         if not n:
             continue
-        for arm in ("live", "e2"):
+        for arm in [x for x in E2_ARMS if x in sd["arms"]]:
             near = nearest([b["pool"][i] for i in sd["arms"][arm]["keep"]])
             pct = lambda T, k: round(100.0 * sum(1 for L in T if near(L) >= k) / len(T), 1) if T else ""
             out.append({"date": sd["date"], "draft_group": str(sd["draft_group"]), "contest_id": sd["contest_id"], "entries": n, "arm": arm,
                         "kept": len(sd["arms"][arm]["keep"]), "top10_n": len(t10), "top10_w1": pct(t10, 7), "top10_w2": pct(t10, 6),
                         "top1pct_n": len(t1), "top1pct_w1": pct(t1, 7), "top1pct_w2": pct(t1, 6),
-                        "sample": E2_INSAMPLE if sd["date"] < E2_FROM else "forward", "src_coverage": sd.get("src_coverage", ""),
+                        "sample": E2_INSAMPLE if sd["date"] < E2_ARM_FROM.get(arm, E2_FROM) else "forward", "src_coverage": sd.get("src_coverage", ""),
                         "src_after_lock": str(sd.get("src_after_lock", "unknown")) if sd.get("inputs") == "pinned" else "unknown",
                         "src_reason": sd.get("src_reason") if sd.get("inputs") == "pinned" else "made before the point-in-time inputs"})
     return out
 
 
-def e2_summary(rows, lo=None, hi=None, clean=False):
-    """{slates, metric: (live mean, e2 mean, slates e2 ahead, behind)} over the slates with both arms, dated lo <= date < hi
-    (clean: only rows whose source tables were all committed before lock, src_after_lock 0)."""
+def e2_summary(rows, lo=None, hi=None, clean=False, arm="e2"):
+    """{slates, metric: (live mean, arm mean, slates the arm is ahead, behind)} over the slates with both arms, dated
+    lo <= date < hi (clean: only rows whose source tables were all committed before lock, src_after_lock 0)."""
     per = defaultdict(dict)
     for r in rows:
         if clean and str(r.get("src_after_lock")) != "0":
             continue
         if (lo is None or r["date"] >= lo) and (hi is None or r["date"] < hi):
             per[(r["date"], str(r["draft_group"]))][r["arm"]] = r
-    both = [v for _, v in sorted(per.items()) if "live" in v and "e2" in v]
+    both = [v for _, v in sorted(per.items()) if "live" in v and arm in v]
     out = {"slates": len(both)}
     for m in E2_METRICS:
-        pr = [(float(v["live"][m]), float(v["e2"][m])) for v in both if v["live"][m] not in ("", None) and v["e2"][m] not in ("", None)]
+        pr = [(float(v["live"][m]), float(v[arm][m])) for v in both if v["live"][m] not in ("", None) and v[arm][m] not in ("", None)]
         out[m] = (S.mean(a for a, _ in pr), S.mean(z for _, z in pr), sum(1 for a, z in pr if z > a), sum(1 for a, z in pr if z < a)) if pr else None
     return out
 
@@ -2321,6 +2325,18 @@ def e2_summary_lines(rows=None):
             if sm[m]:
                 a, z, up, dn = sm[m]
                 out.append("  %-10s live %5.1f%%  e2 %5.1f%%  (e2 %+.1f; ahead on %d, behind on %d of %d)" % (m, a, z, z - a, up, dn, k))
+    for arm in ("ppmcal", "gjcheap"):        # 2026-12-12: forward from their first night; the slates before it shown apart, never counted
+        for lab, lo, hi in (("forward from %s, pinned pre-lock sources" % E2_ARM_FROM[arm], E2_ARM_FROM[arm], None), ("before %s, never counted" % E2_ARM_FROM[arm], None, E2_ARM_FROM[arm])):
+            sm = e2_summary(rows, lo, hi, clean=True, arm=arm)
+            k = sm["slates"]
+            if not k and not lo:
+                continue
+            tag = ("DIRECTIONAL, %d of %d slates, no verdict" % (k, E2_REVIEW) if k < E2_REVIEW else "%d slates: due for the read at %d" % (k, E2_REVIEW)) if lo else "context only"
+            out.append("%s vs live, cut coverage of the night's largest And-One, %s: n = %d slate%s (%s)" % (arm, lab, k, "" if k == 1 else "s", tag))
+            for m in E2_METRICS:
+                if sm[m]:
+                    a, z, up, dn = sm[m]
+                    out.append("  %-10s live %5.1f%%  %s %5.1f%%  (%s %+.1f; ahead on %d, behind on %d of %d)" % (m, a, arm, z, arm, z - a, up, dn, k))
     out += ["AMBER %s: src_after_lock %s, not counted (%s)" % x for x in e2_amber(rows)]
     out += e2_raw_trigger_lines(rows)
     return out
