@@ -5,6 +5,7 @@ are unchanged). battle-royale-research research/bank_cut_oracle/minutes_blend.py
 
   minutes sources  ours = the lock-time slate's `min` (the mirror's dk_cbb_morning.json, last version before the start);
                    Gajewski / RotoWire = src_min in battle-royale-research data/dk/cbb/sources/<source>_table.csv
+                   (point-in-time, 2026-12-12: each table as of its last git commit before the slate's lock)
   blended minutes  per tier of OUR projected minutes (under 12, 12-22, 22-30, 30+): each source weighted 1 / (its minutes
                    MAE in that tier over EARLIER slates only, against the real `min` in analysis/cbb/dk/<slate>.csv,
                    Out players left out), normalised over the sources the player has; weight 1 where a source has no
@@ -24,7 +25,7 @@ The paid source tables live only in battle-royale-research, which the nightly jo
 "e2: skipped (private sources)" (e2_shadow_log.csv) and the CBB morning report runs this by hand:
   python3 scripts/dk_e2_shadow.py --mirror ../br-adp-mirror --sources ../battle-royale-research/data/dk/cbb/sources [--force] [--only DAY_DG]
 """
-import argparse, csv, datetime as dt, glob, json, os, statistics, subprocess, sys, tempfile
+import argparse, csv, datetime as dt, glob, io, json, os, statistics, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dk_eval as E                  # noqa: E402
 
@@ -105,51 +106,97 @@ def slate_rows(players, gaj, rw, actual, qf):
     return rows
 
 
+def parse_table(text):
+    """{slate: {dk_id: {min, fp}}} from a <source>_table.csv's text (the first row per slate and player; NaN where blank)."""
+    d = {}
+    for r in csv.DictReader(io.StringIO(text, newline="")):
+        p = d.setdefault(r["slate"], {})
+        if r["dk_id"] not in p:
+            p[r["dk_id"]] = {a: (x if x is not None else float("nan")) for a, x in (("min", E.num(r.get("src_min"))), ("fp", E.num(r.get("src_fp"))))}
+    return d
+
+
 def source_tables(src_dir):
-    """{source: {slate: {dk_id: {min, fp}}}} from <source>_table.csv (the first row per slate and player)."""
-    out = {}
+    """{source: {slate: {dk_id: {min, fp}}}} from the CURRENT <source>_table.csv files (the tests; the runs read
+    pinned_tables)."""
+    return {s: parse_table(open(os.path.join(src_dir, s + "_table.csv"), encoding="utf-8").read()) for s in SOURCES}
+
+
+def _git(src_dir, *a):
+    if not os.path.isdir(src_dir):
+        return None
+    r = subprocess.run(["git", "-C", src_dir] + list(a), capture_output=True, text=True)
+    return r.stdout if not r.returncode else None
+
+
+def pinned_version(src_dir, source, lock):
+    """(sha, commit time ISO) of the source table's last commit before the lock, in the --sources checkout (git log -1
+    --before=<lock>); (None, None) when there is none or git can't tell."""
+    out = _git(src_dir, "log", "-1", "--before=" + lock.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "--format=%H %cI", "--", source + "_table.csv")
+    if not out or not out.strip():
+        return None, None
+    sha, t = out.split()
+    return sha, t
+
+
+_TABLES = {}
+
+
+def pinned_tables(src_dir, lock):
+    """({source: {slate: {dk_id: {min, fp}}}}, {source: {sha, committed}}) as the tables stood at the lock: each one's
+    last commit before it (git show <sha>:<table>), never the current file. A source with no pre-lock version: {}."""
+    T, V = {}, {}
     for s in SOURCES:
-        d = {}
-        with open(os.path.join(src_dir, s + "_table.csv"), newline="", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                p = d.setdefault(r["slate"], {})
-                if r["dk_id"] not in p:
-                    p[r["dk_id"]] = {"min": E.num(r.get("src_min")), "fp": E.num(r.get("src_fp"))}
-        for sl in d.values():
-            for k, v in sl.items():
-                sl[k] = {a: (x if x is not None else float("nan")) for a, x in v.items()}
-        out[s] = d
-    return out
+        sha, t = pinned_version(src_dir, s, lock)
+        V[s] = {"sha": sha, "committed": t}
+        if sha and (s, sha) not in _TABLES:
+            txt = _git(src_dir, "show", "%s:./%s_table.csv" % (sha, s))
+            _TABLES[(s, sha)] = parse_table(txt) if txt is not None else None
+        T[s] = _TABLES.get((s, sha)) or {} if sha else {}
+        if sha and _TABLES.get((s, sha)) is None:
+            V[s]["sha"] = None
+    return T, V
 
 
-def table_commits(src_dir):
-    """{source: the table's last commit time (ISO) in the checkout --sources points into, as of this run} (None where git
-    can't tell: not a git checkout, the file untracked or missing)."""
-    out = {}
+RAW_PRELOCK = "table built after lock; raw files pre-lock"     # the fixed reason the raw-file trigger counts (the hub, 2026-12-12)
+
+
+def raw_prelock(src_dir, key, lock):
+    """True when a raw Gajewski or RotoWire file for the slate (<source>/<day>_<dg>* or <day>_all*, in the --sources
+    checkout) was first committed before the lock (git log --diff-filter=A --before, read-only)."""
+    day, g = key.split("_", 1)
     for s in SOURCES:
-        f = s + "_table.csv"
-        r = subprocess.run(["git", "-C", src_dir, "log", "-1", "--format=%cI", "--", f], capture_output=True, text=True) \
-            if os.path.isdir(src_dir) else None
-        t = (r.stdout.strip() if r is not None and not r.returncode else "")
-        out[s] = t or None
-    return out
+        out = _git(src_dir, "log", "-1", "--diff-filter=A", "--before=" + lock.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "--format=%H", "--", "%s/%s_%s*" % (s, day, g), "%s/%s_all*" % (s, day))
+        if out and out.strip():
+            return True
+    return False
 
 
-def src_after_lock(commits, start):
-    """("1" | "0" | "unknown", reason): "1" when any source table read was last committed after the slate's lock (it holds
-    an upload from after lock), "0" when every one was committed before it, "unknown" when git can't tell or no lock time."""
-    if start is None:
+COVER_MIN = 90.0          # % of the bank's players with a Gajewski or RotoWire row in the pre-lock tables; below: unknown
+
+
+def coverage(pool, T, key):
+    """% of the bank's distinct players with a Gajewski or RotoWire row for the slate in the tables T."""
+    ids = {str(x) for L in pool for x in L}
+    have = set((T.get("gajewski") or {}).get(key, {})) | set((T.get("rotowire") or {}).get(key, {}))
+    return round(100.0 * len(ids & have) / len(ids), 1) if ids else 0.0
+
+
+def src_flag(V, cov, lock):
+    """("0" | "unknown", reason) for a run on point-in-time tables: 0 when both tables were read at a version committed
+    before the lock and the bank coverage is at least COVER_MIN; unknown when a table has no pre-lock version or the
+    coverage is low. ("1", a table read after lock, can't happen with pinned inputs; it stays defined for older files.)"""
+    if lock is None:
         return "unknown", "no lock time for the slate"
-    st = start if start.tzinfo else start.replace(tzinfo=dt.timezone.utc)
-    lock = st.strftime("%Y-%m-%dT%H:%MZ")
-    none = [s for s in SOURCES if not commits.get(s)]
-    late = [s for s in SOURCES if commits.get(s) and E.iso(commits[s]) > st]
-    if late:
-        return "1", "%s committed after lock %s (%s)" % (" and ".join(s + "_table.csv" for s in late), lock,
-                                                          ", ".join(E.iso(commits[s]).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ") for s in late))
+    lk = lock.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    none = [s for s in SOURCES if not (V.get(s) or {}).get("sha")]
     if none:
-        return "unknown", "git can't tell when %s was committed" % " and ".join(s + "_table.csv" for s in none)
-    return "0", "every source table committed before lock %s" % lock
+        return "unknown", "no %s version committed before lock %s" % (" or ".join(s + "_table.csv" for s in none), lk)
+    if cov < COVER_MIN:
+        return "unknown", "pre-lock tables cover %.1f%% of the bank's players (under %.0f%%), lock %s" % (cov, COVER_MIN, lk)
+    return "0", "pinned pre-lock tables (lock %s), %.1f%% of the bank's players covered" % (lk, cov)
 
 
 def actual_minutes(key):
@@ -237,18 +284,13 @@ def log_skips(builds_dir=None, out_dir=None, path=None):
 
 
 def run(mirror, src_dir, force=False, only=None, builds_dir=None):
+    """Each build from E2_START, on point-in-time inputs: the source tables as they stood at the slate's lock (each one's
+    last commit before it, pinned_tables), for the slate itself and for the earlier slates its tier weights come from."""
     os.makedirs(OUT, exist_ok=True)
-    T = source_tables(src_dir)
-    commits = table_commits(src_dir)
     gate = json.load(open(os.path.join(E.DK, "gate.json")))
-    hist, done = [], []                  # hist: earlier slates' rows (walk-forward), in date order
+    seen, done = [], []                  # seen: earlier slates (key, players at lock, Q factor), in date order
     for bf, B, key in builds(builds_dir):
         base = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "date": B["day"], "draft_group": str(B["draft_group"])}
-        if key not in T["gajewski"]:
-            if (not only or key in only) and not os.path.exists(os.path.join(OUT, key + ".json")):
-                log(dict(base, status="failed", why="no Gajewski rows for the slate"))
-                print("  e2 shadow %s: no Gajewski rows" % key)
-            continue
         players, start, night, why = lock_slate(mirror, B)
         if not players:
             if not only or key in only:
@@ -256,20 +298,27 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
                 print("  e2 shadow %s: %s" % (key, why))
             continue
         qf = (((B.get("gate") or gate).get("questionable") or {}).get("factor")) or 1.0
-        rows = slate_rows(players, T["gajewski"].get(key, {}), T["rotowire"].get(key, {}), actual_minutes(key), qf)
-        past = [r for r in hist if _ok(r["actual"]) and r["status"] != "Out"]
-        wt = weights(past)
-        hist += rows
+        seen.append((key, players, qf))
         of = os.path.join(OUT, key + ".json")
         if (only and key not in only) or (os.path.exists(of) and not force):
             continue
         cid, size = main_contest(B["day"], B["draft_group"])
-        e2, _ = project(rows, wt)
-        flag, reason = src_after_lock(commits, start)
         if cid is None:
             log(dict(base, status="pending", why="no And-One in field_lineups.csv yet"))
             print("  e2 shadow %s: no And-One standings yet" % key)
             continue
+        T, V = pinned_tables(src_dir, start)
+        tab = lambda k, p_, q: slate_rows(p_, T["gajewski"].get(k, {}), T["rotowire"].get(k, {}), actual_minutes(k), q)
+        past = [r for k, p_, q in seen[:-1] for r in tab(k, p_, q) if _ok(r["actual"]) and r["status"] != "Out"]
+        wt = weights(past)
+        rows = tab(key, players, qf)
+        e2, _ = project(rows, wt)
+        cov = coverage(B["pool"], T, key)
+        flag, reason = src_flag(V, cov, start)
+        if flag != "0" and not any(key in (T.get(x) or {}) for x in SOURCES) and raw_prelock(src_dir, key, start):
+            reason = "%s (%s)" % (RAW_PRELOCK, reason)
+        # the private repo's commit ids stay out of this public repo: printed for the record of the run, never written
+        print("  e2 shadow %s: tables read at %s" % (key, ", ".join("%s %s (%s)" % (k, (v["sha"] or "none")[:12], v["committed"] or "-") for k, v in V.items())), flush=True)
         with tempfile.TemporaryDirectory() as td:
             nf, pf = os.path.join(td, "night.json"), os.path.join(td, "proj.json")
             json.dump(night, open(nf, "w"))
@@ -292,32 +341,17 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
                "weights": {t: {c: round(wt[t][c] / tot[t], 4) for c in S3} for t in LAB}, "past_rows": len(past),
                "players": len(rows), "with_gajewski": sum(1 for x in rows if _ok(x["gaj"])), "with_rotowire": sum(1 for x in rows if _ok(x["rw"])),
                "changed": sum(1 for x in rows if round(e2[x["id"]], 3) != round(x["lock"], 3)),
-               # a source upload after lock would flatter e2: the tables read, by their last commit as of this run
-               "lock": start.strftime("%Y-%m-%dT%H:%M:%SZ"), "src_commits": commits, "src_after_lock": flag, "src_reason": reason}
+               # point-in-time inputs (2026-12-12, the hub): the commit time of each table version read (last commit before lock; its
+               # sha is the private repo's, printed during the run, never written here), the bank's coverage
+               "inputs": "pinned", "lock": start.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "src_versions": {k: {"committed": v["committed"]} for k, v in V.items()},
+               "src_coverage": cov, "src_after_lock": flag, "src_reason": reason}
         json.dump(doc, open(of, "w"), separators=(",", ":"))
-        log(dict(base, status="ok", why="contest %s; kept live %d, e2 %d" % (cid, len(o["arms"]["live"]["keep"]), len(o["arms"]["e2"]["keep"]))))
-        print("  e2 shadow %s: contest %s, kept live %d, e2 %d (%ss / %ss)" % (key, cid, len(o["arms"]["live"]["keep"]), len(o["arms"]["e2"]["keep"]),
-                                                                            o["arms"]["live"]["seconds"], o["arms"]["e2"]["seconds"]))
+        log(dict(base, status="ok", why="contest %s; kept live %d, e2 %d; src_after_lock %s, coverage %.1f%%" % (
+            cid, len(o["arms"]["live"]["keep"]), len(o["arms"]["e2"]["keep"]), flag, cov)))
+        print("  e2 shadow %s: contest %s, kept live %d, e2 %d (%ss / %ss); src_after_lock %s (%s)" % (
+            key, cid, len(o["arms"]["live"]["keep"]), len(o["arms"]["e2"]["keep"]), o["arms"]["live"]["seconds"], o["arms"]["e2"]["seconds"], flag, reason), flush=True)
         done.append(key)
     return done
-
-
-def add_flags(mirror, src_dir, only=None, builds_dir=None):
-    """Existing e2 files without src_after_lock (made before 2026-12-12's flag): the flag added from the tables' last
-    commit as of this run and the slate's lock, nothing else rewritten."""
-    commits = table_commits(src_dir)
-    for _, B, key in builds(builds_dir):
-        of = os.path.join(OUT, key + ".json")
-        if (only and key not in only) or not os.path.exists(of):
-            continue
-        d = json.load(open(of))
-        if "src_after_lock" in d:
-            continue
-        _, start, _, _ = lock_slate(mirror, B)
-        flag, reason = src_after_lock(commits, start)
-        d.update({"lock": start.strftime("%Y-%m-%dT%H:%M:%SZ") if start else None, "src_commits": commits, "src_after_lock": flag, "src_reason": reason})
-        json.dump(d, open(of, "w"), separators=(",", ":"))
-        print("  e2 shadow %s: src_after_lock %s (%s)" % (key, flag, reason))
 
 
 def main(argv=None):
@@ -327,10 +361,7 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--builds")
-    ap.add_argument("--flags-only", action="store_true", help="add src_after_lock to existing files only (no cut)")
     a = ap.parse_args(argv)
-    if a.flags_only:
-        return add_flags(E.Mirror(a.mirror), a.sources, set(a.only) if a.only else None, a.builds)
     run(E.Mirror(a.mirror), a.sources, a.force, set(a.only) if a.only else None, a.builds)
 
 

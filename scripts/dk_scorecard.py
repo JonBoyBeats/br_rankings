@@ -938,15 +938,19 @@ def e2_shadow_lines(rows=None, missing=None):
     """The e2 projection shadow (2026-12-12, Jon via the hub; battle-royale-research research/bank_cut_oracle/minutes_blend.py):
     the bank re-cut on e2 vs the lock projection, coverage of the largest And-One's real top 10 / top 1%, the running
     comparison (DIRECTIONAL until E2_REVIEW slates), and a RED line for each graded slate with no e2 row."""
+    import dk_e2_shadow as X
     rows = E.read(E.E2_SHADOW_EVAL) if rows is None else rows
     missing = E.e2_shadow_missing() if missing is None else missing
     out = ["## Projection e2 (blended minutes x median points per minute) vs live, the cut (shadow, from 2026-11-28; Jon, 2026-12-12)", "",
            "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real "
            "top-10 and top-1%% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): "
-           "scripts/dk_e2_shadow.py. Read at %d slates, counting only slates whose source tables were all committed before lock "
-           "(src_after_lock 0); a slate flagged 1 (a table committed after lock) or unknown is AMBER and not counted." % E.E2_REVIEW, ""]
+           "scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at %d "
+           "forward slates from %s, counting only src_after_lock 0 (pinned pre-lock tables covering %.0f%%+ of the bank's players); a "
+           "slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before %s is "
+           "%s: context only, never counted." % (E.E2_REVIEW, E.E2_FROM, X.COVER_MIN, E.E2_FROM, E.E2_INSAMPLE), ""]
     out += ["- **RED** e2 shadow missing for %s (And-One %s graded): %s" % (k, c, w) for k, c, w in missing]
-    out += ["- " + ("**AMBER**" + x[5:] if x.startswith("AMBER") else x.strip()) for x in E.e2_summary_lines(rows)]
+    out += ["- " + ("**AMBER**" + x[5:] if x.startswith("AMBER") else "**TRIGGER FIRED**" + x[14:] if x.startswith("TRIGGER FIRED:") else x.strip())
+            for x in E.e2_summary_lines(rows)]
     return out
 
 # The live P+D field against the real field (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):

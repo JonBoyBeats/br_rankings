@@ -258,12 +258,19 @@ report as it comes out of `e2shadow` (or the scorecard's "Projection e2" section
 and within 2, with the slates ahead / behind and **n slates**. Label it **DIRECTIONAL** until 10 slates and call no verdict
 before then; at 10 slates (REOPEN), bring the comparison to the coordinator. A graded slate with no e2 row is a **RED**
 line in that section: say it.
-Each row carries `src_after_lock` (2026-12-12, the hub): 1 when a source table the run read
-(battle-royale-research `gajewski_table.csv` / `rotowire_table.csv`, by its last git commit as of the run) was committed
-after the slate's lock, so a later upload could flatter e2; 0 when both were committed before lock; unknown when git can't
-tell. Only 0 rows count toward the 10; print each 1 / unknown slate as **AMBER** with its reason (the `AMBER` lines of
-`e2shadow`). The backfill before 2026-12-12 is context only whatever its flag. Run the step soon after lock, before the
-next table commit, or the night comes out AMBER.
+The inputs are point-in-time (2026-12-12, the hub): each source table (battle-royale-research `gajewski_table.csv` /
+`rotowire_table.csv`) is read at its last git commit before the slate's lock, never the current file; the commit
+time used is in `e2_shadow/<slate>.json` (the private sha only in the run's printout: never commit it). Each row carries `src_coverage` (% of the bank's players with a Gajewski or
+RotoWire row in those pre-lock tables) and `src_after_lock`: 0 when the pinned pre-lock tables were used and coverage is
+90%+; unknown when a table has no pre-lock version or coverage is under 90% (the reason gives the %). Only forward rows
+(from 2026-12-12) with 0 count toward the 10; print each unknown (or 1) slate as **AMBER** with its reason (the `AMBER`
+lines of `e2shadow`). The backfill before 2026-12-12 is **in-sample (spec window)**: the slates the spec was drawn on,
+shown as context (all slates and its 0 rows), never counted, even when clean.
+**The raw-file trigger (2026-12-12, the hub):** a slate whose pinned table lacks it while its raw Gajewski / RotoWire
+files (`<source>/<day>_<dg>*` or `<day>_all*`) were committed before lock gets the fixed reason "table built after lock;
+raw files pre-lock" (still unknown, AMBER). `e2shadow` and the scorecard print "Raw-file trigger: N of the first 5 forward
+slates": print it. At 2 or more they print **TRIGGER FIRED**: say it to the coordinator; the hub's decision is to build
+the raw-file path (b) with battle-royale-research's own table builder.
 **The P+D field check (2026-12-04, battle-royale-research fill_diag_prereg_2026-12-04 amendment 2):** the fields are built
 automatically on battle-royale-research's 11 UTC run (nba_adp_poll.yml "DK P+D fields", 2026-12-11); run the build
 step below by hand only if that run missed a build. Then, after the fill shadows, the grading stays by hand: (fallback)

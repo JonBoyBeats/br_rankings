@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory() as td:
     json.dump({"day": "2026-12-20", "draft_group": 9, "pool": pool}, open(os.path.join(bd, "dk_bank_2026-12-20_9.json"), "w"))
     json.dump({"day": "2026-12-21", "draft_group": 10, "pool": pool}, open(os.path.join(bd, "dk_bank_2026-12-21_10.json"), "w"))
     json.dump({"date": "2026-12-20", "draft_group": "9", "contest_id": "77", "arms": {"live": {"keep": [2]}, "e2": {"keep": [0, 2]}},
-               "src_after_lock": "0", "src_reason": "every source table committed before lock"},
+               "inputs": "pinned", "src_coverage": 100.0, "src_after_lock": "0", "src_reason": "pinned pre-lock tables (before lock)"},
               open(os.path.join(sd, "2026-12-20_9.json"), "w"))
     R = E.e2_shadow_rows(sd, bd, stf)
     r = {x["arm"]: x for x in R}
@@ -95,7 +95,17 @@ with tempfile.TemporaryDirectory() as td:
     lines = SC.e2_shadow_lines(R, missing=[("2026-12-21_10", "88", "skipped: private sources")])
     check("scorecard: a graded slate with no e2 row is RED", any("**RED**" in x and "2026-12-21_10" in x for x in lines), lines)
     check("scorecard: DIRECTIONAL until 10 slates", any("DIRECTIONAL" in x and "n = 1 slate" in x for x in lines), lines)
-    check("rows: the shadow file's src_after_lock and reason carried", r["e2"]["src_after_lock"] == "0" and "before lock" in r["e2"]["src_reason"])
+    check("rows: the shadow file's src_after_lock, reason and coverage carried; a forward slate labelled forward",
+          r["e2"]["src_after_lock"] == "0" and "before lock" in r["e2"]["src_reason"] and r["e2"]["src_coverage"] == 100.0 and r["e2"]["sample"] == "forward", r["e2"])
+    old_ = json.load(open(os.path.join(sd, "2026-12-20_9.json")))
+    json.dump(dict(old_, date="2026-12-01", inputs=None), open(os.path.join(sd, "2026-12-01_9.json"), "w"))
+    json.dump({"day": "2026-12-01", "draft_group": 9, "pool": pool}, open(os.path.join(bd, "dk_bank_2026-12-01_9.json"), "w"))
+    import shutil
+    shutil.copy(os.path.join(td, "2026-12-20_9.csv"), os.path.join(td, "2026-12-01_9.csv"))
+    R2 = [x for x in E.e2_shadow_rows(sd, bd, stf) if x["date"] == "2026-12-01"]
+    check("rows: a file made before the point-in-time inputs reads unknown; a backfill slate is in-sample (spec window)",
+          R2 and all(x["src_after_lock"] == "unknown" and x["sample"] == "in-sample (spec window)" for x in R2), R2)
+    os.remove(os.path.join(sd, "2026-12-01_9.json")), os.remove(os.path.join(bd, "dk_bank_2026-12-01_9.json"))
     check("scorecard: nothing missing, no RED", not any("RED" in x for x in SC.e2_shadow_lines(R, missing=[])))
     old = (X.E2_START, E.BUILDS)
     X.E2_START = "2026-12-01"
@@ -108,51 +118,102 @@ with tempfile.TemporaryDirectory() as td:
           and E.read(lp)[0]["status"] == "skipped" and "private sources" in E.read(lp)[0]["why"], E.read(lp))
     X.E2_START = old[0]
 
-# 3. src_after_lock (2026-12-12, the hub): the source tables' last commit as of the run against the slate's lock
+# 3. point-in-time inputs (2026-12-12, the hub): each table at its last commit before the slate's lock, the bank's coverage
 import datetime as dt, subprocess  # noqa: E402
 lock = dt.datetime(2026, 12, 20, 23, 0, tzinfo=dt.timezone.utc)
+HDR = "slate,dk_id,src_fp,src_min\n"
 with tempfile.TemporaryDirectory() as td:
-    g = lambda *a, **k: subprocess.run(["git", "-C", td] + list(a), check=True, capture_output=True, env=dict(os.environ, **k))
-    g("init", "-q")
-    for f in ("gajewski_table.csv", "rotowire_table.csv"):
-        open(os.path.join(td, f), "w").write("slate,dk_id\n")
-    g("add", ".")
-    t = "2026-12-20T22:30:00+00:00"
-    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "a", GIT_AUTHOR_DATE=t, GIT_COMMITTER_DATE=t)
-    c0 = X.table_commits(td)
-    check("commits: each table's last commit time from git", all(v and E.iso(v) == E.iso(t) for v in c0.values()), c0)
-    f0 = X.src_after_lock(c0, lock)
-    check("flag: both tables committed before lock -> 0", f0[0] == "0", f0)
-    open(os.path.join(td, "rotowire_table.csv"), "a").write("2026-12-20_9,1\n")
-    t = "2026-12-20T23:33:00+00:00"
-    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "b", GIT_AUTHOR_DATE=t, GIT_COMMITTER_DATE=t)
-    f1 = X.src_after_lock(X.table_commits(td), lock)
-    check("flag: a table committed after lock -> 1, the reason names it", f1[0] == "1" and "rotowire_table.csv" in f1[1] and "gajewski" not in f1[1], f1)
-    os.remove(os.path.join(td, "gajewski_table.csv")); g("rm", "-q", "--cached", "gajewski_table.csv")
-    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c", GIT_AUTHOR_DATE="2026-12-20T20:00:00+00:00", GIT_COMMITTER_DATE="2026-12-20T20:00:00+00:00")
-    open(os.path.join(td, "gajewski_table.csv"), "w").write("x\n")      # untracked now
+    def commit(t, files, msg):
+        for f, txt in files.items():
+            open(os.path.join(td, f), "w").write(txt)
+        g = lambda *a: subprocess.run(["git", "-C", td] + list(a), check=True, capture_output=True,
+                                      env=dict(os.environ, GIT_AUTHOR_DATE=t, GIT_COMMITTER_DATE=t))
+        g("add", ".")
+        g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", msg)
+    subprocess.run(["git", "-C", td, "init", "-q"], check=True)
+    check("no pre-lock version: a checkout with no commits -> (None, None)", X.pinned_version(td, "gajewski", lock) == (None, None))
+    commit("2026-12-19T22:00:00+00:00", {"gajewski_table.csv": HDR + "2026-12-19_8,p1,20,30\n", "rotowire_table.csv": HDR}, "old slate")
+    commit("2026-12-20T22:30:00+00:00", {"gajewski_table.csv": HDR + "2026-12-19_8,p1,20,30\n2026-12-20_9,p1,40,36\n2026-12-20_9,p2,10,10\n",
+                                         "rotowire_table.csv": HDR + "2026-12-20_9,p3,9,9\n"}, "pre-lock")
+    pre = subprocess.run(["git", "-C", td, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit("2026-12-20T23:33:00+00:00", {"gajewski_table.csv": HDR + "2026-12-19_8,p1,20,30\n2026-12-20_9,p1,99,99\n2026-12-20_9,p2,10,10\n2026-12-20_9,p4,5,5\n"}, "after lock")
+    T, V = X.pinned_tables(td, lock)
+    check("pinned: the last commit before lock, its sha and commit time recorded", V["gajewski"]["sha"] == pre and V["rotowire"]["sha"] == pre
+          and E.iso(V["gajewski"]["committed"]) == E.iso("2026-12-20T22:30:00+00:00"), V)
+    check("pinned: the pre-lock values are read, the commit after lock ignored (p1 36 min, not 99; no p4)",
+          T["gajewski"]["2026-12-20_9"]["p1"] == {"min": 36.0, "fp": 40.0} and "p4" not in T["gajewski"]["2026-12-20_9"], T["gajewski"])
+    check("current file differs (the after-lock upload) and is not what pinned_tables read", X.source_tables(td)["gajewski"]["2026-12-20_9"]["p1"]["min"] == 99.0)
+    pool = [["p1", "p2", "p3", "p5"]]
+    cov = X.coverage(pool, T, "2026-12-20_9")
+    check("coverage: share of the bank's players with a Gajewski or RotoWire row (p1, p2, p3 of 4)", cov == 75.0, cov)
+    f_low = X.src_flag(V, cov, lock)
+    check("flag: coverage under 90% -> unknown, the reason gives the %", f_low[0] == "unknown" and "75.0%" in f_low[1], f_low)
+    f_ok = X.src_flag(V, X.coverage([["p1", "p2", "p3"]], T, "2026-12-20_9"), lock)
+    check("flag: pinned pre-lock tables and full coverage -> 0", f_ok[0] == "0" and "100.0%" in f_ok[1], f_ok)
+    T0, V0 = X.pinned_tables(td, dt.datetime(2026, 12, 19, 12, 0, tzinfo=dt.timezone.utc))
+    f_none = X.src_flag(V0, X.coverage(pool, T0, "2026-12-20_9"), dt.datetime(2026, 12, 19, 12, 0, tzinfo=dt.timezone.utc))
+    check("flag: no table version before lock -> unknown", V0["gajewski"]["sha"] is None and f_none[0] == "unknown" and "no gajewski_table.csv" in f_none[1], f_none)
+    T1, _ = X.pinned_tables(td, dt.datetime(2026, 12, 20, 12, 0, tzinfo=dt.timezone.utc))
+    check("pinned: a version before the slate's rows were added gives coverage 0 -> unknown",
+          X.coverage(pool, T1, "2026-12-20_9") == 0.0 and X.src_flag(_, 0.0, lock)[0] == "unknown")
 with tempfile.TemporaryDirectory() as nd:
-    cu = X.table_commits(nd)
-    check("commits: not a git checkout -> None for each table", cu == {"gajewski": None, "rotowire": None}, cu)
-    check("flag: git can't tell -> unknown", X.src_after_lock(cu, lock)[0] == "unknown")
-check("flag: no lock time -> unknown", X.src_after_lock(c0, None)[0] == "unknown")
-check("flag: untracked table -> unknown", X.src_after_lock({"gajewski": None, "rotowire": c0["rotowire"]}, lock)[0] == "unknown")
+    T2, V2 = X.pinned_tables(nd, lock)
+    check("not a git checkout: no version, unknown", V2["gajewski"]["sha"] is None and X.src_flag(V2, 0.0, lock)[0] == "unknown")
+check("flag: no lock time -> unknown", X.src_flag(V, 100.0, None)[0] == "unknown")
 base = {"draft_group": "9", "contest_id": "77", "entries": 300, "kept": 1, "top10_n": 10, "top10_w1": 10.0, "top10_w2": 50.0,
         "top1pct_n": 3, "top1pct_w1": 0.0, "top1pct_w2": 33.3}
 RR = []
 for d, fl, why in (("2026-12-20", "0", "every source table committed before lock"), ("2026-12-21", "1", "rotowire_table.csv committed after lock"),
-                   ("2026-12-22", "unknown", "git can't tell"), ("2026-12-01", "1", "backfill")):
+                   ("2026-12-22", "unknown", "pre-lock tables cover 40.0% of the bank's players"), ("2026-12-01", "1", "backfill")):
     for arm, w2 in (("live", 50.0), ("e2", 60.0)):
-        RR.append(dict(base, date=d, arm=arm, top10_w2=w2, src_after_lock=fl, src_reason=why))
+        RR.append(dict(base, date=d, arm=arm, top10_w2=w2, src_after_lock=fl, src_reason=why, sample="", src_coverage=100.0))
 sm = E.e2_summary(RR, E.E2_FROM, None, clean=True)
 check("count: only the src_after_lock 0 slate counts toward the read", sm["slates"] == 1, sm)
 L = SC.e2_shadow_lines(RR, missing=[])
 check("scorecard: the 1 and unknown slates are AMBER with their reason, the 0 slate is not",
-      any("**AMBER**" in x and "2026-12-21_9" in x and "after lock" in x for x in L) and any("**AMBER**" in x and "2026-12-22_9" in x and "can't tell" in x for x in L)
+      any("**AMBER**" in x and "2026-12-21_9" in x and "after lock" in x for x in L) and any("**AMBER**" in x and "2026-12-22_9" in x and "40.0%" in x for x in L)
       and not any("AMBER" in x and "2026-12-20_9" in x for x in L), L)
 check("scorecard: 1 of 10, DIRECTIONAL", any("n = 1 slate (DIRECTIONAL, 1 of 10" in x for x in L), L)
-check("backfill: context only, its flags counted, never AMBER", any("backfill" in x and "0 / 1 / unknown: 0 / 1 / 0" in x for x in L)
+check("backfill: in-sample (spec window), context only, its flags counted, never AMBER", any("in-sample (spec window)" in x and "0 / 1 / unknown: 0 / 1 / 0" in x for x in L)
       and not any("AMBER" in x and "2026-12-01" in x for x in L), L)
+
+# 4. the private repo's commit ids never reach this public repo (2026-12-12, the coordinator): no 40-hex string in the
+# committed e2 files, and the run's record of a table version keeps only its commit time
+import glob, re  # noqa: E402
+hexes = [f for f in glob.glob(os.path.join(E.E2_SHADOW, "*.json")) + [E.E2_SHADOW_EVAL, X.LOG] if os.path.exists(f) and re.search(r"\b[0-9a-f]{40}\b", open(f).read())]
+check("no private commit sha in the committed e2 files", not hexes, hexes)
+src = open(os.path.join(os.path.dirname(os.path.abspath(X.__file__)), "dk_e2_shadow.py")).read()
+check("the shadow file's src_versions keeps the commit time only", '"src_versions": {k: {"committed": v["committed"]} for k, v in V.items()}' in src)
+
+# 5. the raw-file trigger (the hub, 2026-12-12): the pinned table lacks the slate but its raw files were committed before lock
+with tempfile.TemporaryDirectory() as td:
+    def commit2(t, path, txt):
+        os.makedirs(os.path.dirname(os.path.join(td, path)) or td, exist_ok=True)
+        open(os.path.join(td, path), "w").write(txt)
+        g = lambda *a: subprocess.run(["git", "-C", td] + list(a), check=True, capture_output=True,
+                                      env=dict(os.environ, GIT_AUTHOR_DATE=t, GIT_COMMITTER_DATE=t))
+        g("add", "."), g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", path)
+    subprocess.run(["git", "-C", td, "init", "-q"], check=True)
+    commit2("2026-12-20T16:47:00+00:00", "gajewski/2026-12-20_all.csv", "x\n")
+    commit2("2026-12-21T23:40:00+00:00", "rotowire/2026-12-21_10.csv", "x\n")
+    check("raw files: a slate's raw file committed before lock -> True", X.raw_prelock(td, "2026-12-20_9", lock))
+    check("raw files: committed after lock, or none for the slate -> False",
+          not X.raw_prelock(td, "2026-12-21_10", dt.datetime(2026, 12, 21, 23, 0, tzinfo=dt.timezone.utc)) and not X.raw_prelock(td, "2026-12-22_11", lock))
+with tempfile.TemporaryDirectory() as nd:
+    check("raw files: not a git checkout -> False", not X.raw_prelock(nd, "2026-12-20_9", lock))
+RAWR = lambda days_raw, days_ok: [dict(base, date=d, arm=arm, sample="forward", src_coverage=0.0 if d in days_raw else 100.0,
+                                       src_after_lock="unknown" if d in days_raw else "0",
+                                       src_reason=(X.RAW_PRELOCK + " (pre-lock tables cover 0.0%)") if d in days_raw else "pinned pre-lock tables")
+                                  for d in sorted(days_raw + days_ok) for arm in ("live", "e2")]
+one = E.e2_raw_trigger_lines(RAWR(["2026-12-13"], ["2026-12-12", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-18"]))
+check("tally: 1 of the first 5 forward slates, not fired", one[0].startswith("Raw-file trigger: 1 of the first 5") and not any("FIRED" in x for x in one), one)
+late = E.e2_raw_trigger_lines(RAWR(["2026-12-13", "2026-12-20"], ["2026-12-12", "2026-12-14", "2026-12-15", "2026-12-16"]))
+check("tally: a slate after the first 5 is not counted", late[0].startswith("Raw-file trigger: 1 of the first 5") and len(late) == 1, late)
+two = E.e2_raw_trigger_lines(RAWR(["2026-12-13", "2026-12-15"], ["2026-12-12"]))
+check("tally: 2 of the first 5 -> the trigger has fired", two[0].startswith("Raw-file trigger: 2 of the first 5") and two[1].startswith("TRIGGER FIRED: build the raw-file path (b)"), two)
+check("tally: in-sample slates never count", E.e2_raw_trigger_lines(RAWR(["2026-12-05", "2026-12-09"], []))[0].startswith("Raw-file trigger: 0 of the first 5"))
+LS = SC.e2_shadow_lines(RAWR(["2026-12-13", "2026-12-15"], ["2026-12-12"]), missing=[])
+check("scorecard: the tally line and a TRIGGER FIRED line", any("Raw-file trigger: 2 of the first 5" in x for x in LS) and any(x.startswith("- **TRIGGER FIRED**") and "raw-file path (b)" in x for x in LS), LS)
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

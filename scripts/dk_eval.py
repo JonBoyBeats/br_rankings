@@ -2206,8 +2206,14 @@ def cutshadow(a=None):
 E2_SHADOW = os.path.join(DK, "e2_shadow")
 E2_SHADOW_EVAL = os.path.join(DK, "e2_shadow_eval.csv")
 E2_SHADOW_COLS = ["date", "draft_group", "contest_id", "entries", "arm", "kept", "top10_n", "top10_w1", "top10_w2", "top1pct_n", "top1pct_w1", "top1pct_w2",
-                  "src_after_lock", "src_reason"]
-# src_after_lock (2026-12-12, the hub): 1 when a source table the run read was last committed after the slate's lock (a
+                  "sample", "src_coverage", "src_after_lock", "src_reason"]
+E2_INSAMPLE = "in-sample (spec window)"     # the backfill before E2_FROM: the slates the spec was drawn on; never counted
+# sample: "in-sample (spec window)" before E2_FROM, "forward" from it. src_coverage: % of the bank's players with a
+# Gajewski or RotoWire row in the tables read. src_after_lock (2026-12-12, the hub; point-in-time inputs the same day):
+# 0 = the tables read at their last commit before the slate's lock and coverage >= dk_e2_shadow.COVER_MIN; unknown = no pre-lock
+# version, coverage under dk_e2_shadow.COVER_MIN, or a file made before the pinned inputs; 1 = a table read after lock (older files only). Only
+# forward rows with 0 count toward the read.
+# src_after_lock, as first defined (2026-12-12): 1 when a source table the run read was last committed after the slate's lock (a
 # later upload would flatter e2), 0 when all were before it, unknown when git can't tell; only 0 counts toward the read
 E2_REVIEW = 10            # read at 10 slates; DIRECTIONAL before
 E2_FROM = "2026-12-12"    # the shadow's first night: the slates counted toward the read (earlier ones: the read-only backfill)
@@ -2259,7 +2265,9 @@ def e2_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
             out.append({"date": sd["date"], "draft_group": str(sd["draft_group"]), "contest_id": sd["contest_id"], "entries": n, "arm": arm,
                         "kept": len(sd["arms"][arm]["keep"]), "top10_n": len(t10), "top10_w1": pct(t10, 7), "top10_w2": pct(t10, 6),
                         "top1pct_n": len(t1), "top1pct_w1": pct(t1, 7), "top1pct_w2": pct(t1, 6),
-                        "src_after_lock": str(sd.get("src_after_lock", "unknown")), "src_reason": sd.get("src_reason") or "made before the flag"})
+                        "sample": E2_INSAMPLE if sd["date"] < E2_FROM else "forward", "src_coverage": sd.get("src_coverage", ""),
+                        "src_after_lock": str(sd.get("src_after_lock", "unknown")) if sd.get("inputs") == "pinned" else "unknown",
+                        "src_reason": sd.get("src_reason") if sd.get("inputs") == "pinned" else "made before the point-in-time inputs"})
     return out
 
 
@@ -2292,11 +2300,14 @@ def e2_amber(rows, lo=E2_FROM):
 def e2_summary_lines(rows=None):
     """The running live-vs-e2 comparison: the slates from E2_FROM with src_after_lock 0 count toward the read at
     E2_REVIEW (DIRECTIONAL until then); a slate flagged 1 or unknown is an AMBER line, not counted; the backfill before
-    E2_FROM (read-only, the committed builds) is shown apart, as context, with its flag counts."""
+    E2_FROM (in-sample, the spec window: read-only, the committed builds) is shown apart, all of it and its clean (0) rows,
+    as context only, with its flag counts; never counted."""
     rows = (read(E2_SHADOW_EVAL) if rows is None else rows)
     out = []
-    for lab, lo, hi in (("from %s, sources committed before lock" % E2_FROM, E2_FROM, None), ("backfill before %s, context only" % E2_FROM, None, E2_FROM)):
-        sm = e2_summary(rows, lo, hi, clean=bool(lo))
+    for lab, lo, hi, clean in (("forward from %s, pinned pre-lock sources" % E2_FROM, E2_FROM, None, True),
+                               ("%s before %s, never counted, all slates" % (E2_INSAMPLE, E2_FROM), None, E2_FROM, False),
+                               ("%s before %s, never counted, src_after_lock 0 only" % (E2_INSAMPLE, E2_FROM), None, E2_FROM, True)):
+        sm = e2_summary(rows, lo, hi, clean=clean)
         k = sm["slates"]
         if lo is None and not k:
             continue
@@ -2304,13 +2315,35 @@ def e2_summary_lines(rows=None):
             tag = "DIRECTIONAL, %d of %d slates, no verdict" % (k, E2_REVIEW) if k < E2_REVIEW else "%d slates: due for the read at %d" % (k, E2_REVIEW)
         else:
             fl = Counter(str(r.get("src_after_lock") or "unknown") for r in rows if r["date"] < E2_FROM and r["arm"] == "e2")
-            tag = "not counted toward the read; src_after_lock 0 / 1 / unknown: %d / %d / %d" % (fl["0"], fl["1"], fl["unknown"])
+            tag = "context only; src_after_lock 0 / 1 / unknown: %d / %d / %d" % (fl["0"], fl["1"], fl["unknown"])
         out.append("e2 vs live, cut coverage of the night's largest And-One, %s: n = %d slate%s (%s)" % (lab, k, "" if k == 1 else "s", tag))
         for m in E2_METRICS:
             if sm[m]:
                 a, z, up, dn = sm[m]
                 out.append("  %-10s live %5.1f%%  e2 %5.1f%%  (e2 %+.1f; ahead on %d, behind on %d of %d)" % (m, a, z, z - a, up, dn, k))
     out += ["AMBER %s: src_after_lock %s, not counted (%s)" % x for x in e2_amber(rows)]
+    out += e2_raw_trigger_lines(rows)
+    return out
+
+
+E2_RAW_FIRST = 5          # the raw-file trigger (the hub, 2026-12-12): over the first 5 forward slates
+E2_RAW_FIRE = 2           # 2+ of them "table built after lock; raw files pre-lock": build the raw-file path (b)
+
+
+def e2_raw_trigger_lines(rows):
+    """The raw-file trigger: how many of the first E2_RAW_FIRST forward slates (E2_FROM on) came out unknown because the
+    pinned table lacked the slate while its raw source files were committed before lock; at E2_RAW_FIRE+ it has fired."""
+    import dk_e2_shadow as X
+    sl = {}
+    for r in rows:
+        if r["date"] >= E2_FROM and r["arm"] == "e2":
+            sl["%s_%s" % (r["date"], r["draft_group"])] = (r.get("src_reason") or "").startswith(X.RAW_PRELOCK)
+    first = [sl[k] for k in sorted(sl)][:E2_RAW_FIRST]
+    n = sum(first)
+    out = ["Raw-file trigger: %d of the first %d forward slates \"%s\" (%d forward slate%s graded; fires at %d)" % (
+        n, E2_RAW_FIRST, X.RAW_PRELOCK, len(first), "" if len(first) == 1 else "s", E2_RAW_FIRE)]
+    if n >= E2_RAW_FIRE:
+        out.append("TRIGGER FIRED: build the raw-file path (b) with battle-royale-research's own table builder (the hub, 2026-12-12)")
     return out
 
 
