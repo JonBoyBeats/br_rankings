@@ -223,7 +223,7 @@ const J0 = x => JSON.stringify(x);
     const F0 = fieldDoc.slates[String(slate.draft_group_id)], pool = F0.field.concat(F0.field.map(L => L.slice().reverse()));
     const r = vaField(Object.assign({}, F0, { field_pool: pool })), saved = fieldAdj; fieldAdj = r;
     const mk = (id, name, size) => ({ id, name, size, entry_fee: 1, payouts: [[1, 1, 100], [2, 5, 20], [6, Math.round(size / 5), 2]] });
-    const ao = mk(11, "CBB $1K And-One", 1000), qj = mk(12, "CBB $200 Quarter Jukebox", 800), dt = mk(13, "CBB $50 Dime Time [Just $0.10!]", 500), puj = mk(14, "CBB $4K Pull Up Jumper", 300);
+    const ao = mk(11, "CBB $1K And-One", 1000), qj = mk(12, "CBB $200 Quarter Jukebox", 800), dt = mk(13, "CBB $50 Dime Time [Just $0.10!]", 500), puj = Object.assign(mk(14, "CBB $4K Pull Up Jumper", 300), { size: 5000, entry_fee: 15 });      // 2026-12-12 (the fee classes): the slate's main PUJ is its biggest; a smaller $1 one is a main
     const P = {}; P[String(ao.id)] = "flagship"; P[String(puj.id)] = "main"; store(profKey(), P);      // profiles set against their family
     const o = { cls: [ao, qj, dt, puj].map(fieldClass), fld: [ao, qj, dt, puj].map(c => fieldFor(c) === r.types[fieldClass(c)]),
                 other: fieldClass({ id: 15, name: "CBB $500 High Five", size: 118 }) };
