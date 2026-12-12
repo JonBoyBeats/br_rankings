@@ -148,14 +148,14 @@
      "drafted": 99.7
     },
     {
-     "player": "Keyonte George",
-     "adp": 27.8,
-     "drafted": 95.7
-    },
-    {
      "player": "Donovan Clingan",
      "adp": 27.8,
      "drafted": 99.4
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 27.8,
+     "drafted": 95.7
     },
     {
      "player": "Tyrese Haliburton",
@@ -333,14 +333,14 @@
      "drafted": 0.4
     },
     {
-     "player": "Bones Hyland",
-     "adp": 36.0,
-     "drafted": 0.4
-    },
-    {
      "player": "Aday Mara",
      "adp": 36.0,
      "drafted": 0.3
+    },
+    {
+     "player": "Bones Hyland",
+     "adp": 36.0,
+     "drafted": 0.4
     },
     {
      "player": "Norman Powell",
@@ -348,14 +348,14 @@
      "drafted": 0.1
     },
     {
-     "player": "Ajay Mitchell",
-     "adp": 36.0,
-     "drafted": 0.8
-    },
-    {
      "player": "Isaiah Hartenstein",
      "adp": 36.0,
      "drafted": 0.2
+    },
+    {
+     "player": "Ajay Mitchell",
+     "adp": 36.0,
+     "drafted": 0.8
     },
     {
      "player": "Jonathan Kuminga",
@@ -499,9 +499,9 @@
     }
    ],
    "first_below_100": {
-    "player": "Keyonte George",
+    "player": "Donovan Clingan",
     "adp": 27.8,
-    "drafted": 95.7
+    "drafted": 99.4
    },
    "drafted_bands": {
     "99.5+": 25,
@@ -1925,14 +1925,14 @@
      "drafted": 99.8
     },
     {
-     "player": "Keyonte George",
-     "adp": 27.8,
-     "drafted": 98.5
-    },
-    {
      "player": "Donovan Clingan",
      "adp": 27.8,
      "drafted": 99.2
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 27.8,
+     "drafted": 98.5
     },
     {
      "player": "Tyrese Haliburton",
@@ -2090,14 +2090,14 @@
      "drafted": 1.0
     },
     {
-     "player": "Jonathan Kuminga",
-     "adp": 36.0,
-     "drafted": 1.0
-    },
-    {
      "player": "Ace Bailey",
      "adp": 36.0,
      "drafted": 0.6
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": 36.0,
+     "drafted": 1.0
     },
     {
      "player": "Daniel Gafford",
@@ -2216,9 +2216,9 @@
     }
    ],
    "first_below_100": {
-    "player": "Keyonte George",
+    "player": "Donovan Clingan",
     "adp": 27.8,
-    "drafted": 98.5
+    "drafted": 99.2
    },
    "drafted_bands": {
     "99.5+": 25,
@@ -2859,14 +2859,14 @@
      "drafted": 98.2
     },
     {
-     "player": "Keyonte George",
-     "adp": 27.8,
-     "drafted": 95.5
-    },
-    {
      "player": "Donovan Clingan",
      "adp": 27.8,
      "drafted": 96.4
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 27.8,
+     "drafted": 95.5
     },
     {
      "player": "Tyrese Haliburton",
@@ -2934,14 +2934,14 @@
      "drafted": 17.3
     },
     {
-     "player": "Day'Ron Sharpe",
-     "adp": 35.7,
-     "drafted": 7.3
-    },
-    {
      "player": "Josh Giddey",
      "adp": 35.7,
      "drafted": 3.6
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 35.7,
+     "drafted": 7.3
     },
     {
      "player": "Ayo Dosunmu",
@@ -3019,14 +3019,14 @@
      "drafted": 1.8
     },
     {
-     "player": "VJ Edgecombe",
-     "adp": 36.0,
-     "drafted": 1.8
-    },
-    {
      "player": "Matas Buzelis",
      "adp": 36.0,
      "drafted": 0.9
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 36.0,
+     "drafted": 1.8
     },
     {
      "player": "Ajay Mitchell",
@@ -3702,14 +3702,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Keyonte George",
-     "adp": 27.8,
-     "drafted": 97.2
-    },
-    {
      "player": "Donovan Clingan",
      "adp": 27.8,
      "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 27.8,
+     "drafted": 97.2
     },
     {
      "player": "Tyrese Haliburton",
@@ -3792,14 +3792,14 @@
      "drafted": 5.6
     },
     {
-     "player": "Day'Ron Sharpe",
-     "adp": 35.7,
-     "drafted": 13.9
-    },
-    {
      "player": "Josh Giddey",
      "adp": 35.7,
      "drafted": 16.7
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 35.7,
+     "drafted": 13.9
     },
     {
      "player": "Kyshawn George",
@@ -4507,12 +4507,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Keyonte George",
+     "player": "Donovan Clingan",
      "adp": 27.8,
      "drafted": 100.0
     },
     {
-     "player": "Donovan Clingan",
+     "player": "Keyonte George",
      "adp": 27.8,
      "drafted": 100.0
     },
