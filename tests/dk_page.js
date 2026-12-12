@@ -1204,6 +1204,7 @@ function audit(name, L, o) {
     // the High Five is a main from 2026-12-07; this check keeps its one-main fixture (the High Five set to Flagship by hand),
     // and the High Five as a second main is checked below
     const o0 = store(profKey()) || {}, hf0 = o0["197791877"]; o0["197791877"] = "flagship"; store(profKey(), o0);
+    const ml0 = FILL_RULES.main.live; FILL_RULES.main.live = false;      // 2026-12-12: the mains' fill before the mains rule (code only; its own test: dk_main_rules.js)
     const tv = {}; CUT.keep.forEach((bi, k) => { tv[bi] = CUT.board.values[k] || 0; });
     const prof = cid => profileOf(slate.contests.find(x => String(x.id) === cid));
     const def = $("mainFill").value, a = {}; const ma = await pickPortfolios(a);
@@ -1226,6 +1227,7 @@ function audit(name, L, o) {
     }
     state.nightsSeed = seed0;
     const o1 = store(profKey()) || {}; if (hf0 === undefined) delete o1["197791877"]; else o1["197791877"] = hf0; store(profKey(), o1);
+    FILL_RULES.main.live = ml0;
     return { def, mains: mains.length, sweep, firstBest: mains.every(cid => tv[a[cid][0]] === best || a[cid].length === 0),
              // in board-value order within each pass: the strict pass, then each C4 relax step (dk.html, "a short set completes
              // itself"), which keeps what it had and adds lineups the tighter cap had blocked, so a relaxed slot can carry a higher
@@ -1289,7 +1291,7 @@ function audit(name, L, o) {
     const keep = { [P]: inp(P).value, [AO]: inp(AO).value }, seed0 = state.nightsSeed, mc0 = $("maxCore").value, mn0 = $("maxNight").value, mu0 = $("maxUse").value, mx0 = $("maxExpo").value, mq0 = $("minUnique").value, def = $("flagFill").value;
     const pf0 = PF, src0 = PUJ_SRC, out = { def, maxUse0: mu0 };
     // 2026-12-12: the split is the previous fill (code only): on, with the flagship rule off, as the shadow fill_shadow_pujsplit runs it
-    const sp0 = PUJ_SPLIT.on, fr0 = FILL_RULES.flagship.live; PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false;
+    const sp0 = PUJ_SPLIT.on, fr0 = FILL_RULES.flagship.live, ml0 = FILL_RULES.main.live; PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false; FILL_RULES.main.live = false;      // and the mains' fill before the mains rule
     $("maxUse").value = 10;       // the default (this run set it lower above): an And-One lineup can go in the PUJ too
     const run = async (seed, nP, nA) => { state.nightsSeed = seed; inp(P).value = nP; inp(AO).value = nA; const a = {}; const m = await pickPortfolios(a); return { a, m, rec: JSON.parse(JSON.stringify(LAST_PUJ[P] || null)) }; };
     try {
@@ -1364,7 +1366,7 @@ function audit(name, L, o) {
       // NBA: no split, nothing in the build
       CBB_ONLY = false; const nb = {}; await pickPortfolios(nb); out.nba = { split: Object.keys(LAST_PUJ).length, doc: pujPick().pujFill === undefined }; CBB_ONLY = true;
     } finally {
-      $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; $("maxUse").value = mu0; $("flagFill").value = def; PUJ_SPLIT.on = sp0; FILL_RULES.flagship.live = fr0; state.nightsSeed = seed0; inp(P).value = keep[P]; inp(AO).value = keep[AO];
+      $("maxCore").value = mc0; $("maxNight").value = mn0; $("maxExpo").value = mx0; $("minUnique").value = mq0; $("maxUse").value = mu0; $("flagFill").value = def; PUJ_SPLIT.on = sp0; FILL_RULES.flagship.live = fr0; FILL_RULES.main.live = ml0; state.nightsSeed = seed0; inp(P).value = keep[P]; inp(AO).value = keep[AO];
       PF = pf0; PUJ_SRC = src0; pfSave(); pujSave(); renderEntries();
     }
     return out;
@@ -1876,7 +1878,8 @@ function audit(name, L, o) {
     const set = (cid, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + cid + '"]'); i.value = String(v); };
     set("197791874", 4); set("197791875", 4); set("197873654", 3); set("197873655", 2);
     const g = Object.entries(ideaCounts(finalIdx())).sort((a, b) => a[1] - b[1]).map(x => x[0]).find(x => !/Variants of the top/.test(x));   // the smallest idea
-    const po = store(profKey()) || {}; po["197873654"] = "lab"; store(profKey(), po);      // Dime Time defaults to main since 2026-12-03: set to Lab by hand to test the lab path
+    const po = store(profKey()) || {}; po["197873654"] = "lab"; store(profKey(), po);
+    window.__ml0 = FILL_RULES.main.live; FILL_RULES.main.live = false;      // 2026-12-12: the mains' fill before the mains rule (code only), which this check reads      // Dime Time defaults to main since 2026-12-03: set to Lab by hand to test the lab path
     BANK.test = { [g]: true }; bankSaveState(); renderBank(); renderEntries(); QUAL_CHALK_N = 60;     // the qualifier's chalk batch: 60 here, for time
     // candidate (i) of the 2026-12-07 one-off (D 0): keep the fill's error (message and stack) if this fill throws; the page shows
     // only "Pick failed: <message>" in the status line
@@ -1888,7 +1891,7 @@ function audit(name, L, o) {
   await pg.click("#pfRun");
   await pg.waitForFunction(() => /Portfolios from|failed/.test(document.getElementById("cutStatus").textContent), null, { timeout: 300000 });
   const blk = await pg.evaluate(g => {
-    QUAL_CHALK_N = 200;
+    QUAL_CHALK_N = 200; FILL_RULES.main.live = window.__ml0;
     const A = PF["197791874"] || [], Q = PF["197791875"] || [], D = PF["197873654"] || [], st = document.getElementById("cutStatus").textContent;
     const uses = {}; Object.values(PF).forEach(v => v.forEach(bi => { uses[bi] = (uses[bi] || 0) + 1; }));
     const testIn = bi => lineupGroups(bi).includes(g), used = nightUsed(null), lk = fillLock();
