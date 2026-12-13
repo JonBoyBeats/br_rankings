@@ -190,6 +190,8 @@ def main():
         S[k] = best
     swaps = collections.defaultdict(lambda: [0, 0.0])
     for r in csv.DictReader(open(os.path.join(REP, "swaps.csv"))):
+        if r["swap_fp"] in ("", None):      # a blank swap_fp: no swap made (2026-12-13, as nba_tier_takes)
+            continue
         swaps[r["date"]][0] += int(r["teams"])
         swaps[r["date"]][1] += int(r["teams"]) * float(r["swap_fp"])
     out += ["", "## b. The swap value S at each lock (best expected score among players under 50% drafted)", "",
@@ -373,6 +375,8 @@ def main():
         return bool(mates) and all(num(m["adp"]) is not None and num(m["adp"]) < 30 for m in mates)
     per_out = collections.defaultdict(lambda: [0, 0.0])
     for r in sw_rows:
+        if r["swap_fp"] in ("", None):      # a blank swap_fp: no swap made (2026-12-13)
+            continue
         t = r["out_tier_pm"] if r["out_tier_pm"] not in ("", "-") else r["out_tier_am"]
         k = (t, r["date"], r["out_id"])
         per_out[k][0] += int(r["teams"])

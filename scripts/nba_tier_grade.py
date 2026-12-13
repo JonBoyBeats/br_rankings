@@ -42,6 +42,8 @@ def load():
     H = list(csv.DictReader(open(os.path.join(REP, "tier_history.csv"))))
     sw, night = collections.defaultdict(lambda: [0, 0.0]), collections.defaultdict(lambda: [0, 0.0])
     for r in csv.DictReader(open(os.path.join(REP, "swaps.csv"))):
+        if r["swap_fp"] in ("", None):      # a blank swap_fp: no swap made (2026-12-13, as nba_tier_takes)
+            continue
         n = int(r["teams"])
         for d, k in ((sw, (r["date"], r["out_id"])), (night, r["date"])):
             d[k][0] += n
