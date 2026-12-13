@@ -52,7 +52,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
 import dk_arms  # noqa: E402
-from nba_daily import ET, Mirror, UTC, at_pt, fetch_json, iso, pacific_day  # noqa: E402
+from nba_daily import ET, Mirror, UTC, at_pt, fetch_json, iso, pacific_day, unshallow  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "analysis", "cbb", "daily")
 DK_OUT = os.path.join(os.path.dirname(__file__), "..", "analysis", "cbb", "dk")
@@ -215,6 +215,7 @@ def record(a):
     now = dt.datetime.now(UTC)
     since = at_pt(a.since, 0) if a.since else at_pt(pacific_day(now - dt.timedelta(days=3)), 0)
     os.makedirs(OUT, exist_ok=True)
+    unshallow(a.mirror)          # the graders after this read every slate (2026-12-13)
     mirror = Mirror(a.mirror)
     for slate in slates(mirror, since, now - dt.timedelta(hours=3)):
         path = os.path.join(OUT, "%s_%s.csv" % (pacific_day(slate["lock"]), slate["label"].replace("cbb_", "")))

@@ -114,6 +114,18 @@ def fetch_json(url):
 
 
 # ---------------------------------------------------------------- the ADP mirror
+def unshallow(path):
+    """Fetch the mirror's whole history when its clone is shallow (2026-12-13: the nightly clones it --shallow-since 7
+    days and unshallows it only after the CBB record step, so the college graders that rebuild a file whole from every
+    slate saw a week and cut field_lineups.csv from 96,694 rows to 24,376). The NBA steps never call this. Never fatal."""
+    try:
+        sh = subprocess.run(["git", "-C", path, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip()
+        if sh == "true":
+            subprocess.run(["git", "-C", path, "fetch", "-q", "--unshallow"], check=False)
+    except OSError:
+        pass
+
+
 class Mirror:
     latest = "nba_latest.json"      # the slates file main_slates and snapshots read (the contest script sets cbb_latest.json)
 

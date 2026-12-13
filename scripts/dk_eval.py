@@ -155,7 +155,7 @@ from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from nba_daily import Mirror, iso  # noqa: E402
+from nba_daily import Mirror, iso, unshallow  # noqa: E402
 
 # The sport (2026-12-11, NBA grading: the owner's batch 2 item 2.4). DK_SPORT=nba points every path below at
 # analysis/nba/dk and the slates at the mirror's dk_nba_latest.json, so nightly, fillshadow, swaps and results grade the
@@ -4931,6 +4931,8 @@ def main():
     r = sub.add_parser("readout")
     r.add_argument("--sim-z", dest="sim_z", help="a dk_cbb_field.json, for the sim's draw shape (default: none)")
     a = ap.parse_args()
+    if getattr(a, "mirror", None):
+        unshallow(a.mirror)      # a rebuilt-whole file must see every slate (2026-12-13)
     os.makedirs(STANDINGS, exist_ok=True)
     return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "e2shadow": e2shadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
