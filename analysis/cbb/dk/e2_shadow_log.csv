@@ -32,3 +32,4 @@ at,date,draft_group,status,why
 2026-12-12T05:19Z,2026-12-11,157993,pending,no And-One in field_lineups.csv yet
 2026-12-13T01:15Z,2026-12-12,157995,skipped,private sources (gajewski+rotowire); run by hand in the morning report
 2026-12-13T01:15Z,2026-12-12,157997,skipped,private sources (gajewski+rotowire); run by hand in the morning report
+2026-12-13T18:54Z,2026-12-12,157995,ok,"contest 198717087; kept live 2000, e2 2000; src_after_lock 0, coverage 100.0%"

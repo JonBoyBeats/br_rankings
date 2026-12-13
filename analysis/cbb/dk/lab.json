@@ -1194,7 +1194,7 @@
       "results": {
         "arms": {
           "vs parents": {
-            "nights": 20,
+            "nights": 23,
             "counted_for_verdict": 10,
             "planned": 10,
             "diff": -5.29,
@@ -1563,6 +1563,60 @@
                 "top_tenth_variants": 5,
                 "top_tenth_share": 0.0243,
                 "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-11",
+                "draft_group": "157993",
+                "counted": true,
+                "contests": 8,
+                "t_n": 43,
+                "c_n": 43,
+                "diff": -1.8,
+                "top10_diff": -0.0233,
+                "t_pct": 69.59,
+                "c_pct": 71.39,
+                "rounds": 1,
+                "variants_kept": 43,
+                "top_tenth": 205,
+                "top_tenth_variants": 6,
+                "top_tenth_share": 0.0293,
+                "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-12",
+                "draft_group": "157995",
+                "counted": true,
+                "contests": 9,
+                "t_n": 475,
+                "c_n": 475,
+                "diff": -18.7,
+                "top10_diff": -0.0685,
+                "t_pct": 56.07,
+                "c_pct": 74.77,
+                "rounds": 1,
+                "variants_kept": 475,
+                "top_tenth": 248,
+                "top_tenth_variants": 92,
+                "top_tenth_share": 0.371,
+                "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-12",
+                "draft_group": "157997",
+                "counted": true,
+                "contests": 4,
+                "t_n": 529,
+                "c_n": 529,
+                "diff": -8.54,
+                "top10_diff": -0.0033,
+                "t_pct": 62.41,
+                "c_pct": 70.95,
+                "rounds": 1,
+                "variants_kept": 529,
+                "top_tenth": 253,
+                "top_tenth_variants": 121,
+                "top_tenth_share": 0.4783,
+                "parent_link": "stored"
               }
             ],
             "lookback": [
@@ -1659,7 +1713,7 @@
             ]
           },
           "vs rest of top tenth": {
-            "nights": 20,
+            "nights": 23,
             "counted_for_verdict": 10,
             "planned": 10,
             "diff": -3.46,
@@ -2028,6 +2082,60 @@
                 "top_tenth_variants": 5,
                 "top_tenth_share": 0.0243,
                 "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-11",
+                "draft_group": "157993",
+                "counted": true,
+                "contests": 8,
+                "t_n": 43,
+                "c_n": 199,
+                "diff": -4.55,
+                "top10_diff": -0.0236,
+                "t_pct": 69.59,
+                "c_pct": 74.14,
+                "rounds": 1,
+                "variants_kept": 43,
+                "top_tenth": 205,
+                "top_tenth_variants": 6,
+                "top_tenth_share": 0.0293,
+                "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-12",
+                "draft_group": "157995",
+                "counted": true,
+                "contests": 9,
+                "t_n": 475,
+                "c_n": 156,
+                "diff": 15.12,
+                "top10_diff": 0.0373,
+                "t_pct": 56.07,
+                "c_pct": 40.95,
+                "rounds": 1,
+                "variants_kept": 475,
+                "top_tenth": 248,
+                "top_tenth_variants": 92,
+                "top_tenth_share": 0.371,
+                "parent_link": "stored"
+              },
+              {
+                "date": "2026-12-12",
+                "draft_group": "157997",
+                "counted": true,
+                "contests": 4,
+                "t_n": 529,
+                "c_n": 132,
+                "diff": -0.94,
+                "top10_diff": 0.0133,
+                "t_pct": 62.41,
+                "c_pct": 63.35,
+                "rounds": 1,
+                "variants_kept": 529,
+                "top_tenth": 253,
+                "top_tenth_variants": 121,
+                "top_tenth_share": 0.4783,
+                "parent_link": "stored"
               }
             ],
             "lookback": [
@@ -2091,5 +2199,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-13T01:15:48Z"
+  "updated_at": "2026-12-13T19:06:09Z"
 }

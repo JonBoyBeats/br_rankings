@@ -1,0 +1,56 @@
+Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS
+1,5374695066,Threeminds,0,228.75,F Amael L'Etang F Elyjah Freeman F Grant Randall G Jake Hall G Dante Allen G Austin Goosby UTIL Aiden Derkack UTIL KJ Cochran,,KJ Cochran,UTIL,64.29%,17.75
+2,5374579944,Varncass,0,226.25,F Roman Domon F Royce Parham F Grant Randall G Hudson Mayes G Nigel James Jr. G Chris Davis Jr. UTIL Thierry Darlan UTIL KJ Cochran,,Nigel James Jr.,G,50.00%,19.75
+3,5374679142,austino999,0,217.5,F Mantas Juzenas F Vangelis Zougris F Chris Tadjo G Jake Hall G Sonny Wilson G Jake Ensminger UTIL Thierry Darlan UTIL KJ Cochran,,Hudson Mayes,G,42.86%,38.5
+4,5374092886,IceHoya,0,216.5,F Magoon Gwath F Sananda Fru F Fredrick King G Jake Hall G Hudson Mayes G Nigel James Jr. UTIL Kellen Thames UTIL KJ Cochran,,Jake Hall,G,35.71%,38.5
+5,5374584886,TheCobra17,0,212.75,F Bryson Tiller F Vangelis Zougris F Massamba Diop G Hudson Mayes G Nigel James Jr. G Zaide Lowery UTIL Wes Enis UTIL KJ Cochran,,Fredrick King,F,28.57%,20.5
+6,5373759400,sboynton10,0,205.75,F Braden Huff F Sananda Fru F Fredrick King G Jake Hall G Nigel James Jr. G KJ Cochran UTIL Hudson Mayes UTIL Landen Joseph,,KJ Cochran,G,28.57%,17.75
+7,5374604802,ScottTSU4,0,200,F Na'jai Hines F Magoon Gwath F Fredrick King G BJ Davis G Wes Enis G Isaiah Johnson UTIL Elijah Mahi UTIL KJ Cochran,,Na'jai Hines,F,21.43%,18.5
+8,5374437516,bsampson07,0,199,F Roman Domon F Matas Vokietaitis F Marcus Spears Jr. G Hudson Mayes G Nigel James Jr. G KJ Cochran UTIL Jake Ensminger UTIL Thierry Darlan,,Adrien Stevens,G,21.43%,7.75
+9,5373608320,jenner150,0,196.75,F Braden Huff F Malik Reneau F Fredrick King G Hudson Mayes G Nigel James Jr. G Landen Joseph UTIL Tyran Stokes UTIL KJ Cochran,,Sananda Fru,F,21.43%,24
+10,5374672022,cedarpip,0,196.25,F Roman Domon F Na'jai Hines F Royce Parham G Kellen Thames G Uriah Tenette G Adrien Stevens UTIL Zaide Lowery UTIL KJ Cochran,,Roman Domon,F,21.43%,41.75
+11,5374557466,ian.mccarthy11,0,181.25,F Matas Vokietaitis F Sananda Fru F Garrett Johnson G Hudson Mayes G Landen Joseph G Zaide Lowery UTIL Trey Kaufman-Renn UTIL Sash Gavalyugov,,Matas Vokietaitis,F,21.43%,33
+12,5374627898,6068,0,177,F Zayden High F Boden Kapke F Caleb Gaskins G Adrien Stevens G Zaide Lowery G KJ Cochran UTIL Silas Demary Jr. UTIL Jake Hall,,Thierry Darlan,UTIL,21.43%,9.75
+13,5373674672,JonBoyJackson,0,176.25,F Zayden High F Na'jai Hines F Elijah Mahi G Jake Hall G Nigel James Jr. G Adrien Stevens UTIL Zaide Lowery UTIL KJ Cochran,,Zaide Lowery,G,21.43%,20
+14,5374677758,juves4783,0,175.5,F Matas Vokietaitis F Marcus Spears Jr. F Damon Wilkinson G Sonny Wilson G Joshua Dent G KJ Cochran UTIL Zayden High UTIL Talis Soulhac,,Braden Huff,F,14.29%,29.5
+,,,,,,,Landen Joseph,G,14.29%,17.25
+,,,,,,,Zayden High,F,14.29%,20.5
+,,,,,,,Zaide Lowery,UTIL,14.29%,20
+,,,,,,,Magoon Gwath,F,14.29%,29.25
+,,,,,,,Marcus Spears Jr.,F,14.29%,20.75
+,,,,,,,Royce Parham,F,14.29%,37.75
+,,,,,,,Grant Randall,F,14.29%,29.5
+,,,,,,,Vangelis Zougris,F,14.29%,50.25
+,,,,,,,Sonny Wilson,G,14.29%,24
+,,,,,,,Tyran Stokes,UTIL,7.14%,38.5
+,,,,,,,Malik Reneau,F,7.14%,15
+,,,,,,,Elijah Mahi,F,7.14%,33.5
+,,,,,,,Hudson Mayes,UTIL,7.14%,38.5
+,,,,,,,Landen Joseph,UTIL,7.14%,17.25
+,,,,,,,Kellen Thames,UTIL,7.14%,28.25
+,,,,,,,Jake Ensminger,UTIL,7.14%,17.75
+,,,,,,,Trey Kaufman-Renn,UTIL,7.14%,25.5
+,,,,,,,Sash Gavalyugov,UTIL,7.14%,0
+,,,,,,,Garrett Johnson,F,7.14%,23
+,,,,,,,Chris Davis Jr.,G,7.14%,31.5
+,,,,,,,Bryson Tiller,F,7.14%,25.75
+,,,,,,,Wes Enis,UTIL,7.14%,23.25
+,,,,,,,Massamba Diop,F,7.14%,17.5
+,,,,,,,BJ Davis,G,7.14%,39.5
+,,,,,,,Isaiah Johnson,G,7.14%,17.75
+,,,,,,,Silas Demary Jr.,UTIL,7.14%,40.25
+,,,,,,,Jake Hall,UTIL,7.14%,38.5
+,,,,,,,Boden Kapke,F,7.14%,26
+,,,,,,,Caleb Gaskins,F,7.14%,6.25
+,,,,,,,Uriah Tenette,G,7.14%,24.5
+,,,,,,,Zayden High,UTIL,7.14%,20.5
+,,,,,,,Joshua Dent,G,7.14%,27.25
+,,,,,,,Talis Soulhac,UTIL,7.14%,9.75
+,,,,,,,Damon Wilkinson,F,7.14%,22.5
+,,,,,,,Mantas Juzenas,F,7.14%,47.25
+,,,,,,,Chris Tadjo,F,7.14%,12.25
+,,,,,,,Aiden Derkack,UTIL,7.14%,15.75
+,,,,,,,Amael L'Etang,F,7.14%,48.5
+,,,,,,,Dante Allen,G,7.14%,24.5
+,,,,,,,Elyjah Freeman,F,7.14%,33
+,,,,,,,Austin Goosby,G,7.14%,21.25

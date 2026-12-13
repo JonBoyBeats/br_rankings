@@ -27,3 +27,7 @@ date,draft_group,contest_id,entries,arm,kept,top10_n,top10_w1,top10_w2,top1pct_n
 2026-12-09,157973,198651972,1771,e2,2000,10,10.0,60.0,18,16.7,55.6,in-sample (spec window),0.0,unknown,"table built after lock; raw files pre-lock (pre-lock tables cover 0.0% of the bank's players (under 90%), lock 2026-12-09T23:00Z)"
 2026-12-10,157975,198676989,1189,live,2000,11,45.5,90.9,12,41.7,91.7,in-sample (spec window),100.0,0,"pinned pre-lock tables (lock 2026-12-11T00:00Z), 100.0% of the bank's players covered"
 2026-12-10,157975,198676989,1189,e2,2000,11,63.6,90.9,12,66.7,91.7,in-sample (spec window),100.0,0,"pinned pre-lock tables (lock 2026-12-11T00:00Z), 100.0% of the bank's players covered"
+2026-12-12,157995,198717087,1783,live,2000,10,0.0,20.0,19,0.0,15.8,forward,100.0,0,"pinned pre-lock tables (lock 2026-12-12T17:00Z), 100.0% of the bank's players covered"
+2026-12-12,157995,198717087,1783,e2,2000,10,0.0,20.0,19,0.0,21.1,forward,100.0,0,"pinned pre-lock tables (lock 2026-12-12T17:00Z), 100.0% of the bank's players covered"
+2026-12-12,157995,198717087,1783,ppmcal,2000,10,0.0,20.0,19,0.0,15.8,in-sample (spec window),100.0,0,"pinned pre-lock tables (lock 2026-12-12T17:00Z), 100.0% of the bank's players covered"
+2026-12-12,157995,198717087,1783,gjcheap,2000,10,0.0,20.0,19,0.0,15.8,in-sample (spec window),100.0,0,"pinned pre-lock tables (lock 2026-12-12T17:00Z), 100.0% of the bank's players covered"
