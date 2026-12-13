@@ -1,49 +1,49 @@
 {
- "generated_at": "2026-12-11T14:57:15Z",
- "nights": 25,
+ "generated_at": "2026-12-13T01:14:38Z",
+ "nights": 27,
  "bands": [
   {
    "lo": 6000,
    "hi": 99999,
-   "n": 1133,
-   "nights": 25,
+   "n": 1212,
+   "nights": 27,
    "open": true,
    "w": 0.5,
-   "mae_ours": 8.448,
-   "mae_avg": 8.758,
-   "nights_avg_won": 9
+   "mae_ours": 8.543,
+   "mae_avg": 8.812,
+   "nights_avg_won": 11
   },
   {
    "lo": 4000,
    "hi": 5999,
-   "n": 1570,
-   "nights": 25,
+   "n": 1678,
+   "nights": 27,
    "open": false,
    "w": 1.0,
-   "mae_ours": 7.279,
+   "mae_ours": 7.312,
    "mae_avg": 8.016,
    "nights_avg_won": 3
   },
   {
    "lo": 0,
    "hi": 3999,
-   "n": 2359,
-   "nights": 25,
+   "n": 2558,
+   "nights": 27,
    "open": false,
    "w": 1.0,
-   "mae_ours": 3.209,
-   "mae_avg": 4.363,
+   "mae_ours": 3.169,
+   "mae_avg": 4.355,
    "nights_avg_won": 0
   }
  ],
  "questionable": {
-  "n": 159,
-  "nights": 23,
-  "actual": 943.25,
-  "projected": 1574.8,
+  "n": 171,
+  "nights": 25,
+  "actual": 965.25,
+  "projected": 1715.1,
   "factor": 1.0,
   "rule": "a Questionable player's projection x factor: actual / projected over the graded Questionable player-nights, once there are 5",
-  "factor_refit": 0.599,
+  "factor_refit": 0.563,
   "pinned": "lock-2026-11-23",
   "field_factor": 1.0
  },

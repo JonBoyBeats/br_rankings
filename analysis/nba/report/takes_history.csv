@@ -357,22 +357,22 @@ date,window,pod,sample,tier,you_first,button_first,gain,you_first_id,button_firs
 2026-11-01,am,4,primary,4,Day'Ron Sharpe,De'Anthony Melton,-3.1,ffb41f79-798e-4e36-a3f9-07af6c6f7a61,d7177a01-46ef-4896-baa8-808801c41cf2,NEWS
 2026-11-01,am,4,primary,5,Kris Dunn,Rui Hachimura,11.0,4fe6205f-3b28-4f12-af14-95bfa647875e,c759c9df-9bf2-4e05-9497-6a5ba5694984,NEWS
 2026-11-01,am,4,primary,5,Kris Dunn,Kelly Oubre,23.5,4fe6205f-3b28-4f12-af14-95bfa647875e,5a6d9324-cc0e-432b-8b40-44457bbc818c,NEWS
-2026-11-01,am,4,primary,5,Kris Dunn,Obi Toppin,10.4,4fe6205f-3b28-4f12-af14-95bfa647875e,7e61640c-d3cb-4a20-9e91-849ca68d6b26,NEWS
+2026-11-01,am,4,primary,5,Kris Dunn,Obi Toppin,11.4,4fe6205f-3b28-4f12-af14-95bfa647875e,7e61640c-d3cb-4a20-9e91-849ca68d6b26,NEWS
 2026-11-01,am,4,primary,5,Jarace Walker,Ja'Kobe Walter,-4.1,1fe44598-87f0-4708-83ae-0496ed8d7f13,1270856d-3c44-4450-98d8-160783483e8a,NEWS
 2026-11-01,am,4,primary,5,Jarace Walker,Derrick Jones Jr.,2.8,1fe44598-87f0-4708-83ae-0496ed8d7f13,8a7a6c80-3342-403f-ad44-d821f8de4f1f,NEWS
-2026-11-01,am,4,primary,5,Kelly Oubre,Obi Toppin,-13.1,5a6d9324-cc0e-432b-8b40-44457bbc818c,7e61640c-d3cb-4a20-9e91-849ca68d6b26,NEWS
+2026-11-01,am,4,primary,5,Kelly Oubre,Obi Toppin,-12.1,5a6d9324-cc0e-432b-8b40-44457bbc818c,7e61640c-d3cb-4a20-9e91-849ca68d6b26,NEWS
 2026-11-01,pm,4,primary,2,Julius Randle,Yaxel Lendeborg,-14.8,b56f125f-5890-4fcb-85a7-b023645fb1be,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,OTHER
 2026-11-01,pm,4,primary,2,Andrew Nembhard,Michael Porter Jr.,-4.7,fede9247-aa66-4a0d-81c6-48be5de3e3d9,9d687651-e23a-4817-91f5-148a95f4eaf9,NEWS
 2026-11-01,pm,4,primary,2,Darius Garland,Yaxel Lendeborg,-26.3,61f78bac-2767-4012-adb9-eeaa4970fdf7,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,OTHER
 2026-11-01,pm,4,primary,3,Immanuel Quickley,Brandin Podziemski,-5.9,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,b3f17585-a79a-44ac-a1a5-2c7b521ea88d,OTHER
 2026-11-01,pm,4,primary,5,Jarace Walker,Ja'Kobe Walter,-4.1,1fe44598-87f0-4708-83ae-0496ed8d7f13,1270856d-3c44-4450-98d8-160783483e8a,NEWS
-2026-11-01,pm,4,primary,5,Jakob Poeltl,Ja'Kobe Walter,7.2,cb68fac9-c715-40b4-b97c-ffc6dc74c772,1270856d-3c44-4450-98d8-160783483e8a,OTHER
+2026-11-01,pm,4,primary,5,Jakob Poeltl,Ja'Kobe Walter,6.2,cb68fac9-c715-40b4-b97c-ffc6dc74c772,1270856d-3c44-4450-98d8-160783483e8a,OTHER
 2026-11-01,pm,4,primary,5,Derrick Jones Jr.,Ja'Kobe Walter,-6.9,8a7a6c80-3342-403f-ad44-d821f8de4f1f,1270856d-3c44-4450-98d8-160783483e8a,OTHER
 2026-11-01,pm,4,primary,5,Jarace Walker,Derrick Jones Jr.,2.8,1fe44598-87f0-4708-83ae-0496ed8d7f13,8a7a6c80-3342-403f-ad44-d821f8de4f1f,NEWS
 2026-11-01,pm,4,primary,5,Jarace Walker,Collin Murray-Boyles,2.6,1fe44598-87f0-4708-83ae-0496ed8d7f13,d5348697-c7ae-49e9-a500-3dc5c505279a,NEWS
-2026-11-01,pm,4,primary,5,Jakob Poeltl,Brook Lopez,17.6,cb68fac9-c715-40b4-b97c-ffc6dc74c772,fc946619-6c83-4742-a0f7-6c1d864e9e69,OTHER
-2026-11-01,pm,4,primary,5,Jakob Poeltl,Derrick Jones Jr.,14.1,cb68fac9-c715-40b4-b97c-ffc6dc74c772,8a7a6c80-3342-403f-ad44-d821f8de4f1f,OTHER
-2026-11-01,pm,4,primary,5,Jakob Poeltl,Matisse Thybulle,7.1,cb68fac9-c715-40b4-b97c-ffc6dc74c772,e4069d2d-31f6-48b7-9183-6f7790b6a427,NEWS
+2026-11-01,pm,4,primary,5,Jakob Poeltl,Brook Lopez,16.6,cb68fac9-c715-40b4-b97c-ffc6dc74c772,fc946619-6c83-4742-a0f7-6c1d864e9e69,OTHER
+2026-11-01,pm,4,primary,5,Jakob Poeltl,Derrick Jones Jr.,13.1,cb68fac9-c715-40b4-b97c-ffc6dc74c772,8a7a6c80-3342-403f-ad44-d821f8de4f1f,OTHER
+2026-11-01,pm,4,primary,5,Jakob Poeltl,Matisse Thybulle,6.1,cb68fac9-c715-40b4-b97c-ffc6dc74c772,e4069d2d-31f6-48b7-9183-6f7790b6a427,NEWS
 2026-11-01,pm,4,primary,5,Aaron Nesmith,Derrick Jones Jr.,3.7,527ee0d2-a334-431a-ba8d-a413e1b5604e,8a7a6c80-3342-403f-ad44-d821f8de4f1f,NEWS
 2026-11-01,pm,4,primary,5,Collin Murray-Boyles,Derrick Jones Jr.,0.2,d5348697-c7ae-49e9-a500-3dc5c505279a,8a7a6c80-3342-403f-ad44-d821f8de4f1f,OTHER
 2026-11-01,pm,4,primary,5,Gui Santos,Derrick Jones Jr.,-5.8,38d0eb9e-c5dc-442d-a404-2c18a85b1416,8a7a6c80-3342-403f-ad44-d821f8de4f1f,OTHER
@@ -663,7 +663,7 @@ date,window,pod,sample,tier,you_first,button_first,gain,you_first_id,button_firs
 2026-11-13,pm,6,primary,5,Jalen Smith,Jarrett Allen,13.8,1dc5f283-636c-4460-b9a2-c96298249439,4768b110-abba-451e-ac80-c6f4962ef4af,ETR
 2026-11-13,pm,6,primary,5,OG Anunoby,Jarrett Allen,-7.2,ea2efcac-b586-471d-89df-f81bfe7472e4,4768b110-abba-451e-ac80-c6f4962ef4af,Bagel+ETR
 2026-11-13,pm,6,primary,5,Isaiah Hartenstein,Jarrett Allen,25.1,ecb83876-9303-4f2f-b504-4285e15fa660,4768b110-abba-451e-ac80-c6f4962ef4af,Bagel+ETR
-2026-11-13,pm,6,primary,5,Ajay Mitchell,Jarrett Allen,5.9,23907bb6-4b50-4b28-9772-dc7a2a298250,4768b110-abba-451e-ac80-c6f4962ef4af,Bagel+ETR
+2026-11-13,pm,6,primary,5,Ajay Mitchell,Jarrett Allen,4.9,23907bb6-4b50-4b28-9772-dc7a2a298250,4768b110-abba-451e-ac80-c6f4962ef4af,Bagel+ETR
 2026-11-13,pm,6,primary,5,Isaiah Hartenstein,OG Anunoby,32.3,ecb83876-9303-4f2f-b504-4285e15fa660,ea2efcac-b586-471d-89df-f81bfe7472e4,Bagel+ETR
 2026-11-16,am,6,primary,1,Giannis Antetokounmpo,Anthony Davis,19.8,fa5b03cd-b8c1-4b1f-8ce7-bf1da13c0744,b612acf0-6267-48a2-ac48-f52d45c27ece,NEWS
 2026-11-16,am,6,primary,2,Franz Wagner,LaMelo Ball,26.1,ffad7c30-f8a5-4125-bbd3-34b4226aa611,b78ba991-272a-438e-81d6-901d66c7e09a,NEWS
@@ -827,3 +827,182 @@ date,window,pod,sample,tier,you_first,button_first,gain,you_first_id,button_firs
 2026-11-24,pm,4,primary,5,PJ Washington,Wendell Carter Jr.,-5.4,4ec23d89-288a-42e5-bfdf-5e024f243365,48851f98-0d68-4b55-8709-f0c942959642,OTHER
 2026-11-24,pm,4,primary,5,PJ Washington,Payton Pritchard,7.4,4ec23d89-288a-42e5-bfdf-5e024f243365,8e9726e9-ed27-4e4b-8c4a-9b7971094472,OTHER
 2026-11-24,pm,4,primary,5,Kevin Huerter,Daniel Gafford,-2.0,192d86a6-5fb1-459a-9283-8b396357f073,d2af4c28-4c1d-42b3-ae03-953e8ee540a9,OTHER
+2026-11-30,am,6,primary,1,Luka Doncic,Shai Gilgeous-Alexander,-8.5,1acc32d8-5c04-496b-a643-64df26aafc57,dc71a323-ed03-4779-8fa1-1130280a6ef9,NEWS
+2026-11-30,am,6,primary,2,Darius Acuff Jr.,Cade Cunningham,19.4,538deb89-cae1-4376-a228-56bea3c4fe3b,9b2c4153-1d5b-4c7b-afa8-b4945affbe8d,NEWS
+2026-11-30,am,6,primary,2,Stephon Castle,Cade Cunningham,27.7,b863b59b-2841-42df-b869-299dd8d3e563,9b2c4153-1d5b-4c7b-afa8-b4945affbe8d,NEWS
+2026-11-30,am,6,primary,3,Austin Reaves,Tyler Herro,-9.6,f4a5e437-76b9-4864-bbdf-ca4f71762c63,56d72f51-4369-470a-b1f2-dc8cf32fa0f0,NEWS
+2026-11-30,am,6,primary,3,Zion Williamson,AJ Dybantsa,28.7,c311d754-8979-4374-a4af-af325e7b074a,6aca4dc0-4521-444c-9cf8-e1736c04562d,NEWS
+2026-11-30,am,6,primary,3,Jeremiah Fears,Zion Williamson,-26.3,7671dd78-6f07-4986-9218-98940c34e88b,c311d754-8979-4374-a4af-af325e7b074a,NEWS
+2026-11-30,am,6,primary,3,Kyrie Irving,AJ Dybantsa,-3.8,035ea519-23f8-4d07-80ab-75a3af09ef14,6aca4dc0-4521-444c-9cf8-e1736c04562d,NEWS
+2026-11-30,am,6,primary,3,Kevin Durant,AJ Dybantsa,-8.4,a15f3504-1ee9-4634-874d-fd95ad1f9dcd,6aca4dc0-4521-444c-9cf8-e1736c04562d,NEWS
+2026-11-30,am,6,primary,4,Brandon Miller,Paul George,13.3,794f5b4a-fc6c-4f3e-b386-246945335358,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,NEWS
+2026-11-30,pm,6,primary,2,Alperen Sengun,Anthony Davis,-1.9,4d183b00-1656-438f-a9ee-4726e702b560,b612acf0-6267-48a2-ac48-f52d45c27ece,ETR
+2026-11-30,pm,6,primary,2,Naz Reid,Julius Randle,-0.2,b220d07d-7cfc-4825-bcdc-2c3829a4c76d,b56f125f-5890-4fcb-85a7-b023645fb1be,ETR
+2026-11-30,pm,6,primary,2,Julius Randle,Jamal Murray,5.3,b56f125f-5890-4fcb-85a7-b023645fb1be,89d805df-6a3e-40d1-bbf2-ed440e503310,ETR
+2026-11-30,pm,6,primary,2,Naz Reid,Jamal Murray,5.1,b220d07d-7cfc-4825-bcdc-2c3829a4c76d,89d805df-6a3e-40d1-bbf2-ed440e503310,ETR
+2026-11-30,pm,6,primary,3,Tyler Herro,Kyrie Irving,8.2,56d72f51-4369-470a-b1f2-dc8cf32fa0f0,035ea519-23f8-4d07-80ab-75a3af09ef14,ETR
+2026-11-30,pm,6,primary,4,Kevin Durant,Brandon Miller,-22.8,a15f3504-1ee9-4634-874d-fd95ad1f9dcd,794f5b4a-fc6c-4f3e-b386-246945335358,NEWS
+2026-11-30,pm,6,primary,5,Ajay Mitchell,Michael Porter Jr.,-5.4,23907bb6-4b50-4b28-9772-dc7a2a298250,9d687651-e23a-4817-91f5-148a95f4eaf9,ETR
+2026-11-30,pm,6,primary,5,De'Aaron Fox,Michael Porter Jr.,-10.8,d81bde0d-6f87-46b6-a6c3-9fb0eb352c67,9d687651-e23a-4817-91f5-148a95f4eaf9,NEWS
+2026-11-30,pm,6,primary,5,Neemias Queta,Kel'el Ware,-35.7,f120a4ab-5e6e-42ce-8d6a-905ab0778fc6,4b19c641-8668-4966-bdf0-a92bd880dc6d,ETR
+2026-11-30,pm,6,primary,5,Devin Vassell,Kel'el Ware,5.6,4e232109-9f4e-44f3-bb39-dc34e0a64b77,4b19c641-8668-4966-bdf0-a92bd880dc6d,NEWS
+2026-11-30,pm,6,primary,5,Devin Vassell,Moussa Diabate,28.9,4e232109-9f4e-44f3-bb39-dc34e0a64b77,35eb0d47-4057-42b2-9586-07417f1f008f,NEWS
+2026-11-30,pm,6,primary,5,Saddiq Bey,Derrick White,-12.8,260d44ae-39e2-43f9-944a-b7af711566e7,ba4fd9b8-c122-4109-982c-366f8f7ecef7,ETR
+2026-11-30,pm,6,primary,5,Neemias Queta,Derrick White,-10.4,f120a4ab-5e6e-42ce-8d6a-905ab0778fc6,ba4fd9b8-c122-4109-982c-366f8f7ecef7,ETR
+2026-11-30,pm,6,primary,5,Devin Vassell,Derrick White,30.9,4e232109-9f4e-44f3-bb39-dc34e0a64b77,ba4fd9b8-c122-4109-982c-366f8f7ecef7,NEWS
+2026-12-01,am,6,primary,2,Alperen Sengun,Bam Adebayo,18.5,4d183b00-1656-438f-a9ee-4726e702b560,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,am,6,primary,2,Donovan Mitchell,Bam Adebayo,8.2,251127ed-be4a-4102-91f0-19678a44dcf5,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,am,6,primary,2,Joel Embiid,Bam Adebayo,21.2,3441daf3-fdb0-46ed-8caa-61335e90a18d,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,am,6,primary,2,Jalen Brunson,Bam Adebayo,14.3,cbcf7977-934a-402a-bbdc-b7795400fcac,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,am,6,primary,2,Yaxel Lendeborg,Devin Booker,11.7,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,cd80b263-d93f-4fb9-b406-b6e9241d4fa7,NEWS
+2026-12-01,am,6,primary,3,Keyonte George,Ayo Dosunmu,22.5,20ac0001-bd5e-42f8-9b9c-c445e2ac326b,a488038a-7548-46a6-bbf9-7ca1e409ed69,NEWS
+2026-12-01,am,6,primary,3,Ayo Dosunmu,Jaden McDaniels,-20.6,a488038a-7548-46a6-bbf9-7ca1e409ed69,643fcf01-0598-4533-b0eb-e5c21d7ce74e,NEWS
+2026-12-01,am,6,primary,3,Keyonte George,Jaden McDaniels,1.9,20ac0001-bd5e-42f8-9b9c-c445e2ac326b,643fcf01-0598-4533-b0eb-e5c21d7ce74e,NEWS
+2026-12-01,am,6,primary,3,James Harden,Jaden McDaniels,-2.8,446ae12c-b571-45ea-a1ee-0afe159d53b8,643fcf01-0598-4533-b0eb-e5c21d7ce74e,NEWS
+2026-12-01,am,6,primary,5,Jarrett Allen,Onyeka Okongwu,-9.1,4768b110-abba-451e-ac80-c6f4962ef4af,1464ff77-b5a1-4b13-9ef3-20ac265816a2,NEWS
+2026-12-01,pm,6,primary,2,Alperen Sengun,Bam Adebayo,18.5,4d183b00-1656-438f-a9ee-4726e702b560,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,pm,6,primary,2,Donovan Mitchell,Bam Adebayo,8.2,251127ed-be4a-4102-91f0-19678a44dcf5,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,pm,6,primary,2,Joel Embiid,Bam Adebayo,21.2,3441daf3-fdb0-46ed-8caa-61335e90a18d,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,NEWS
+2026-12-01,pm,6,primary,2,Joel Embiid,Alperen Sengun,2.7,3441daf3-fdb0-46ed-8caa-61335e90a18d,4d183b00-1656-438f-a9ee-4726e702b560,NEWS
+2026-12-01,pm,6,primary,2,Joel Embiid,Donovan Mitchell,13.0,3441daf3-fdb0-46ed-8caa-61335e90a18d,251127ed-be4a-4102-91f0-19678a44dcf5,NEWS
+2026-12-01,pm,6,primary,2,Tyrese Maxey,Dyson Daniels,14.9,73d4fb27-030d-4c2d-bcc7-ced393ef6322,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-01,pm,6,primary,2,LeBron James,Dyson Daniels,10.4,5b7b59e1-102f-41a7-ac78-fc25a78cbee9,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-01,pm,6,primary,2,Devin Booker,Dyson Daniels,-3.1,cd80b263-d93f-4fb9-b406-b6e9241d4fa7,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-01,pm,6,primary,2,Yaxel Lendeborg,Dyson Daniels,8.6,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-02,am,6,primary,1,Victor Wembanyama,Luka Doncic,-22.2,c0266623-325e-43a5-ac93-3def269a64ef,1acc32d8-5c04-496b-a643-64df26aafc57,NEWS
+2026-12-02,am,6,primary,1,Victor Wembanyama,Nikola Jokic,11.6,c0266623-325e-43a5-ac93-3def269a64ef,54a70cec-9c34-4113-bd3e-17b7531f06f5,NEWS
+2026-12-02,am,6,primary,5,Paul George,Kyrie Irving,-6.3,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,035ea519-23f8-4d07-80ab-75a3af09ef14,NEWS
+2026-12-02,am,6,primary,5,Kyrie Irving,Isaiah Hartenstein,18.3,035ea519-23f8-4d07-80ab-75a3af09ef14,ecb83876-9303-4f2f-b504-4285e15fa660,NEWS
+2026-12-02,am,6,primary,5,Kyrie Irving,Jaylen Brown,5.0,035ea519-23f8-4d07-80ab-75a3af09ef14,23f98978-87d4-4eff-acf2-bc9896ea8bb5,NEWS
+2026-12-02,am,6,primary,5,Paul George,Julius Randle,-3.8,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,b56f125f-5890-4fcb-85a7-b023645fb1be,NEWS
+2026-12-02,am,6,primary,5,Julius Randle,Michael Porter Jr.,-9.9,b56f125f-5890-4fcb-85a7-b023645fb1be,9d687651-e23a-4817-91f5-148a95f4eaf9,NEWS
+2026-12-02,am,6,primary,5,Julius Randle,Ty Jerome,4.7,b56f125f-5890-4fcb-85a7-b023645fb1be,c47d3b6a-9d07-48fc-9469-f8616d33b187,NEWS
+2026-12-02,am,6,primary,5,Julius Randle,Isaiah Hartenstein,15.8,b56f125f-5890-4fcb-85a7-b023645fb1be,ecb83876-9303-4f2f-b504-4285e15fa660,NEWS
+2026-12-02,am,6,primary,5,Immanuel Quickley,Julius Randle,7.4,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,b56f125f-5890-4fcb-85a7-b023645fb1be,NEWS
+2026-12-02,am,6,primary,5,Julius Randle,Jaylen Brown,2.5,b56f125f-5890-4fcb-85a7-b023645fb1be,23f98978-87d4-4eff-acf2-bc9896ea8bb5,NEWS
+2026-12-02,am,6,primary,5,Paul George,Michael Porter Jr.,-13.7,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,9d687651-e23a-4817-91f5-148a95f4eaf9,NEWS
+2026-12-02,am,6,primary,5,Paul George,Ty Jerome,0.9,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,c47d3b6a-9d07-48fc-9469-f8616d33b187,NEWS
+2026-12-02,am,6,primary,5,Paul George,Isaiah Hartenstein,12.0,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,ecb83876-9303-4f2f-b504-4285e15fa660,NEWS
+2026-12-02,am,6,primary,5,Paul George,Jaylen Brown,-1.3,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,23f98978-87d4-4eff-acf2-bc9896ea8bb5,NEWS
+2026-12-02,am,6,primary,5,Immanuel Quickley,Michael Porter Jr.,-2.5,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,9d687651-e23a-4817-91f5-148a95f4eaf9,NEWS
+2026-12-02,am,6,primary,5,Immanuel Quickley,Ty Jerome,12.1,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,c47d3b6a-9d07-48fc-9469-f8616d33b187,NEWS
+2026-12-02,am,6,primary,5,Immanuel Quickley,Isaiah Hartenstein,23.2,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,ecb83876-9303-4f2f-b504-4285e15fa660,NEWS
+2026-12-02,am,6,primary,5,Immanuel Quickley,Jaylen Brown,9.9,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,23f98978-87d4-4eff-acf2-bc9896ea8bb5,NEWS
+2026-12-02,pm,6,primary,2,Jalen Johnson,Jayson Tatum,-2.1,bbb07b7c-b8b5-4ac7-a45e-89be60ea34b8,280a5afc-a318-428e-8d67-3f1e13232277,OTHER
+2026-12-02,pm,6,primary,2,Cooper Flagg,Jayson Tatum,31.9,aa6e0b60-ecef-4c2c-bd18-aef879830742,280a5afc-a318-428e-8d67-3f1e13232277,NEWS
+2026-12-02,pm,6,primary,2,Franz Wagner,Scottie Barnes,16.1,ffad7c30-f8a5-4125-bbd3-34b4226aa611,b2dcd9a6-a4d7-453f-8bc0-1d40d15b9f03,NEWS
+2026-12-02,pm,6,primary,2,Darius Acuff Jr.,Jamal Murray,-11.5,538deb89-cae1-4376-a228-56bea3c4fe3b,89d805df-6a3e-40d1-bbf2-ed440e503310,OTHER
+2026-12-02,pm,6,primary,2,Jalen Brunson,Jamal Murray,-21.0,cbcf7977-934a-402a-bbdc-b7795400fcac,89d805df-6a3e-40d1-bbf2-ed440e503310,OTHER
+2026-12-02,pm,6,primary,3,Domantas Sabonis,Zion Williamson,-11.3,e8cd9da6-71e3-4555-afc9-bfa4a331f6f5,c311d754-8979-4374-a4af-af325e7b074a,OTHER
+2026-12-02,pm,6,primary,3,Zion Williamson,Austin Reaves,19.7,c311d754-8979-4374-a4af-af325e7b074a,f4a5e437-76b9-4864-bbdf-ca4f71762c63,OTHER
+2026-12-02,pm,6,primary,3,Ayo Dosunmu,Ausar Thompson,-12.4,a488038a-7548-46a6-bbf9-7ca1e409ed69,f6c11d2b-49dc-4311-940d-ebb700ba3c9e,NEWS
+2026-12-02,pm,6,primary,3,Austin Reaves,Ausar Thompson,-4.0,f4a5e437-76b9-4864-bbdf-ca4f71762c63,f6c11d2b-49dc-4311-940d-ebb700ba3c9e,NEWS
+2026-12-02,pm,6,primary,4,Jeremiah Fears,Kyrie Irving,13.4,7671dd78-6f07-4986-9218-98940c34e88b,035ea519-23f8-4d07-80ab-75a3af09ef14,NEWS
+2026-12-02,pm,6,primary,5,Michael Porter Jr.,Paul George,13.7,9d687651-e23a-4817-91f5-148a95f4eaf9,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,OTHER
+2026-12-02,pm,6,primary,5,Ajay Mitchell,Paul George,-11.3,23907bb6-4b50-4b28-9772-dc7a2a298250,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,OTHER
+2026-12-02,pm,6,primary,5,Ty Jerome,Paul George,-0.9,c47d3b6a-9d07-48fc-9469-f8616d33b187,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,OTHER
+2026-12-02,pm,6,primary,5,Daniss Jenkins,Paul George,0.9,4e362394-7dec-4301-907a-3cc7217768bf,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,NEWS
+2026-12-02,pm,6,primary,5,Nickeil Alexander-Walker,Paul George,-8.8,538a536e-a811-47fe-9a75-d180a620873e,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,OTHER
+2026-12-02,pm,6,primary,5,Ajay Mitchell,Onyeka Okongwu,-1.7,23907bb6-4b50-4b28-9772-dc7a2a298250,1464ff77-b5a1-4b13-9ef3-20ac265816a2,OTHER
+2026-12-02,pm,6,primary,5,Nickeil Alexander-Walker,Onyeka Okongwu,0.8,538a536e-a811-47fe-9a75-d180a620873e,1464ff77-b5a1-4b13-9ef3-20ac265816a2,OTHER
+2026-12-03,am,4,primary,2,Keyonte George,Trae Young,-4.3,20ac0001-bd5e-42f8-9b9c-c445e2ac326b,4bc97202-8305-42e7-b615-c0b8db8fef2a,NEWS
+2026-12-03,am,4,primary,3,James Harden,Davion Mitchell,-6.9,446ae12c-b571-45ea-a1ee-0afe159d53b8,8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696,NEWS
+2026-12-03,am,4,primary,3,Darryn Peterson,Davion Mitchell,4.5,bab5de80-ca38-465a-82f8-65cef19c2ad6,8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696,NEWS
+2026-12-03,am,4,primary,3,Darryn Peterson,Jalen Smith,14.9,bab5de80-ca38-465a-82f8-65cef19c2ad6,1dc5f283-636c-4460-b9a2-c96298249439,NEWS
+2026-12-03,am,4,primary,4,Kyshawn George,Matas Buzelis,11.4,2357ef8a-ae80-4698-9fb9-1a94525c56b1,66451c82-4c18-4220-8196-f26a9b2323a7,NEWS
+2026-12-03,am,4,primary,4,Ja Morant,Matas Buzelis,-11.1,1137ff4c-2db0-43ff-a94c-daba4282b2b2,66451c82-4c18-4220-8196-f26a9b2323a7,NEWS
+2026-12-03,pm,4,primary,1,Anthony Davis,Donovan Mitchell,6.6,b612acf0-6267-48a2-ac48-f52d45c27ece,251127ed-be4a-4102-91f0-19678a44dcf5,OTHER
+2026-12-03,pm,4,primary,3,Jarrett Allen,James Harden,7.4,4768b110-abba-451e-ac80-c6f4962ef4af,446ae12c-b571-45ea-a1ee-0afe159d53b8,OTHER
+2026-12-03,pm,4,primary,3,Darryn Peterson,James Harden,11.4,bab5de80-ca38-465a-82f8-65cef19c2ad6,446ae12c-b571-45ea-a1ee-0afe159d53b8,OTHER
+2026-12-03,pm,4,primary,3,Darryn Peterson,Ja Morant,28.7,bab5de80-ca38-465a-82f8-65cef19c2ad6,1137ff4c-2db0-43ff-a94c-daba4282b2b2,OTHER
+2026-12-03,pm,4,primary,5,Tre Jones,Toumani Camara,-18.8,956e588d-8b63-4c12-8202-d952a1f1cb8a,b9cd2968-7ad3-4798-b7b3-c64ce5eee152,OTHER
+2026-12-03,pm,4,primary,5,Tre Jones,Brice Sensabaugh,-5.2,956e588d-8b63-4c12-8202-d952a1f1cb8a,3d902e68-5d4b-415e-ab5a-bbc4ab9f1acb,OTHER
+2026-12-03,pm,4,primary,5,Toumani Camara,Brice Sensabaugh,13.6,b9cd2968-7ad3-4798-b7b3-c64ce5eee152,3d902e68-5d4b-415e-ab5a-bbc4ab9f1acb,OTHER
+2026-12-04,am,4,primary,1,Jalen Johnson,Cooper Flagg,-17.6,bbb07b7c-b8b5-4ac7-a45e-89be60ea34b8,aa6e0b60-ecef-4c2c-bd18-aef879830742,NEWS
+2026-12-04,am,4,primary,2,LeBron James,Dyson Daniels,10.3,5b7b59e1-102f-41a7-ac78-fc25a78cbee9,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-04,am,4,primary,2,Stephon Castle,Dyson Daniels,7.3,b863b59b-2841-42df-b869-299dd8d3e563,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-04,am,4,primary,3,De'Aaron Fox,Devin Vassell,35.1,d81bde0d-6f87-46b6-a6c3-9fb0eb352c67,4e232109-9f4e-44f3-bb39-dc34e0a64b77,NEWS
+2026-12-04,am,4,primary,4,Julian Champagnie,Dominick Barlow,8.4,64725f3d-a9df-4237-b4e1-e237316eff98,0c435cf5-29fe-45ab-9da6-afff11f32a52,NEWS
+2026-12-04,am,4,primary,4,Aaron Wiggins,Dominick Barlow,14.9,046c78d0-6297-436a-92ab-e50ef6fb2aeb,0c435cf5-29fe-45ab-9da6-afff11f32a52,NEWS
+2026-12-04,am,4,primary,5,Zaccharie Risacher,Anfernee Simons,8.8,b8220299-ab5f-4eae-85ac-5ea41a032a29,c4461a68-3389-4586-9d73-b8a7dd53fc46,NEWS
+2026-12-04,am,4,primary,5,Zaccharie Risacher,Keldon Johnson,-3.7,b8220299-ab5f-4eae-85ac-5ea41a032a29,dbcf9513-cf59-4bfb-b785-513154219d59,NEWS
+2026-12-04,am,4,primary,5,Keldon Johnson,Anfernee Simons,12.5,dbcf9513-cf59-4bfb-b785-513154219d59,c4461a68-3389-4586-9d73-b8a7dd53fc46,NEWS
+2026-12-04,pm,4,primary,2,Kyrie Irving,Stephon Castle,-5.0,035ea519-23f8-4d07-80ab-75a3af09ef14,b863b59b-2841-42df-b869-299dd8d3e563,ETR
+2026-12-04,pm,4,primary,3,VJ Edgecombe,Nickeil Alexander-Walker,5.6,39933cb9-ca1a-40cf-9d3a-86c15f586449,538a536e-a811-47fe-9a75-d180a620873e,ETR
+2026-12-04,pm,4,primary,3,Onyeka Okongwu,VJ Edgecombe,-12.4,1464ff77-b5a1-4b13-9ef3-20ac265816a2,39933cb9-ca1a-40cf-9d3a-86c15f586449,ETR
+2026-12-04,pm,4,primary,3,Onyeka Okongwu,Nickeil Alexander-Walker,-6.8,1464ff77-b5a1-4b13-9ef3-20ac265816a2,538a536e-a811-47fe-9a75-d180a620873e,ETR
+2026-12-04,pm,4,primary,4,Dominick Barlow,Daniel Gafford,-43.7,0c435cf5-29fe-45ab-9da6-afff11f32a52,d2af4c28-4c1d-42b3-ae03-953e8ee540a9,ETR
+2026-12-05,am,4,primary,2,Paul George,Cedric Coward,8.9,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,ba7e0647-7bf4-4a58-8357-b092ed9f7635,NEWS
+2026-12-05,am,4,primary,2,Ja Morant,Isaiah Joe,3.9,1137ff4c-2db0-43ff-a94c-daba4282b2b2,ea1d7ab1-e551-4f87-9328-6b4d979decf5,NEWS
+2026-12-05,am,4,primary,3,Jrue Holiday,Scoot Henderson,-2.9,9e719478-77ae-485a-912c-17dba230ed8a,229d1d81-7208-4255-b777-bc5848774535,NEWS
+2026-12-05,am,4,primary,4,Neemias Queta,John Collins,0.6,f120a4ab-5e6e-42ce-8d6a-905ab0778fc6,823d4a1d-aef5-449c-8db6-fbd1e491e7ae,NEWS
+2026-12-05,am,4,primary,4,Payton Pritchard,John Collins,13.1,8e9726e9-ed27-4e4b-8c4a-9b7971094472,823d4a1d-aef5-449c-8db6-fbd1e491e7ae,NEWS
+2026-12-05,am,4,primary,4,Neemias Queta,Payton Pritchard,-12.5,f120a4ab-5e6e-42ce-8d6a-905ab0778fc6,8e9726e9-ed27-4e4b-8c4a-9b7971094472,NEWS
+2026-12-05,am,4,primary,5,Kris Murray,Sidy Cissoko,19.1,3e2dd307-69cb-46b8-ae43-74d86447a9ab,96eed52e-3732-48e7-ba61-b141b1d2366c,NEWS
+2026-12-05,am,4,primary,5,Taylor Hendricks,Sidy Cissoko,9.7,f57e23b4-cbd9-43dd-ac00-7e2847a5bb35,96eed52e-3732-48e7-ba61-b141b1d2366c,NEWS
+2026-12-05,pm,4,primary,2,Paul George,Cedric Coward,8.9,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,ba7e0647-7bf4-4a58-8357-b092ed9f7635,OTHER
+2026-12-05,pm,4,primary,2,Ja Morant,Isaiah Joe,3.9,1137ff4c-2db0-43ff-a94c-daba4282b2b2,ea1d7ab1-e551-4f87-9328-6b4d979decf5,OTHER
+2026-12-05,pm,4,primary,3,Toumani Camara,Jrue Holiday,-2.5,b9cd2968-7ad3-4798-b7b3-c64ce5eee152,9e719478-77ae-485a-912c-17dba230ed8a,OTHER
+2026-12-05,pm,4,primary,3,Cam Spencer,Jrue Holiday,21.3,ed7b7236-22d1-4cf8-aa75-e3498df98dc1,9e719478-77ae-485a-912c-17dba230ed8a,OTHER
+2026-12-06,pm,6,primary,2,Donovan Mitchell,Jamal Murray,15.4,251127ed-be4a-4102-91f0-19678a44dcf5,89d805df-6a3e-40d1-bbf2-ed440e503310,NEWS
+2026-12-06,pm,6,primary,2,Darius Acuff Jr.,Jamal Murray,5.5,538deb89-cae1-4376-a228-56bea3c4fe3b,89d805df-6a3e-40d1-bbf2-ed440e503310,OTHER
+2026-12-06,pm,6,primary,2,Jalen Brunson,Jamal Murray,19.5,cbcf7977-934a-402a-bbdc-b7795400fcac,89d805df-6a3e-40d1-bbf2-ed440e503310,OTHER
+2026-12-06,pm,6,primary,2,James Harden,Domantas Sabonis,-2.1,446ae12c-b571-45ea-a1ee-0afe159d53b8,e8cd9da6-71e3-4555-afc9-bfa4a331f6f5,NEWS
+2026-12-06,pm,6,primary,2,Austin Reaves,Walker Kessler,11.8,f4a5e437-76b9-4864-bbdf-ca4f71762c63,a3f4ae1e-0cbe-424d-accf-f57c2aaa5a33,OTHER
+2026-12-06,pm,6,primary,2,Austin Reaves,AJ Dybantsa,6.4,f4a5e437-76b9-4864-bbdf-ca4f71762c63,6aca4dc0-4521-444c-9cf8-e1736c04562d,OTHER
+2026-12-06,pm,6,primary,3,Brandon Ingram,Jaden McDaniels,23.0,d65091bf-0afe-4979-b4a4-3daabc154ee6,643fcf01-0598-4533-b0eb-e5c21d7ce74e,NEWS
+2026-12-06,pm,6,primary,4,Desmond Bane,Jarrett Allen,-7.7,7c7c4ed8-3b4e-4466-9107-11904a6c4b00,4768b110-abba-451e-ac80-c6f4962ef4af,NEWS
+2026-12-06,pm,6,primary,4,Darius Garland,Jarrett Allen,-16.9,61f78bac-2767-4012-adb9-eeaa4970fdf7,4768b110-abba-451e-ac80-c6f4962ef4af,NEWS
+2026-12-06,pm,6,primary,4,Isaiah Hartenstein,Josh Hart,-4.0,ecb83876-9303-4f2f-b504-4285e15fa660,06df3427-6b4f-4ca0-9a29-59a0ee3957f6,OTHER
+2026-12-06,pm,6,primary,5,Wendell Carter Jr.,Terrence Shannon Jr.,-6.5,48851f98-0d68-4b55-8709-f0c942959642,e35ffb21-780b-4da5-a266-f52d4663bbe9,NEWS
+2026-12-07,am,6,primary,2,Michael Porter Jr.,Stephen Curry,-16.2,9d687651-e23a-4817-91f5-148a95f4eaf9,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,NEWS
+2026-12-07,am,6,primary,2,Pascal Siakam,Stephen Curry,-23.7,9af876e3-ad24-4655-aa39-d774419aedea,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,NEWS
+2026-12-07,am,6,primary,2,Yaxel Lendeborg,Stephen Curry,-29.1,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,NEWS
+2026-12-07,am,6,primary,2,Josh Giddey,Stephen Curry,-29.1,ee1a8262-108e-425a-86af-4d87b4e9d67c,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,NEWS
+2026-12-07,am,6,primary,2,Day'Ron Sharpe,Davion Mitchell,6.9,ffb41f79-798e-4e36-a3f9-07af6c6f7a61,8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696,NEWS
+2026-12-07,am,6,primary,3,Ivica Zubac,Tyrese Haliburton,-9.2,65ee4627-6193-4614-8ec6-b9b4a98ee9e8,8a6e8470-732e-49bc-9c14-cd7ac8b00a9c,NEWS
+2026-12-07,am,6,primary,3,Brandin Podziemski,Moussa Diabate,-14.9,b3f17585-a79a-44ac-a1a5-2c7b521ea88d,35eb0d47-4057-42b2-9586-07417f1f008f,NEWS
+2026-12-07,am,6,primary,4,Tre Jones,Jakob Poeltl,-8.0,956e588d-8b63-4c12-8202-d952a1f1cb8a,cb68fac9-c715-40b4-b97c-ffc6dc74c772,NEWS
+2026-12-07,am,6,primary,4,RJ Barrett,Jakob Poeltl,-17.7,81b32151-a7f8-4388-a18c-a2e96c1e8edd,cb68fac9-c715-40b4-b97c-ffc6dc74c772,NEWS
+2026-12-07,am,6,primary,4,RJ Barrett,Derik Queen,6.5,81b32151-a7f8-4388-a18c-a2e96c1e8edd,71c33275-bfac-4f2c-88f3-282714b38b20,NEWS
+2026-12-07,am,6,primary,4,RJ Barrett,Tre Jones,-9.7,81b32151-a7f8-4388-a18c-a2e96c1e8edd,956e588d-8b63-4c12-8202-d952a1f1cb8a,NEWS
+2026-12-07,am,6,primary,5,Mikel Brown Jr.,Collin Murray-Boyles,1.9,394e185c-ceeb-408b-932c-e18d53be149c,d5348697-c7ae-49e9-a500-3dc5c505279a,NEWS
+2026-12-07,am,6,primary,5,Collin Murray-Boyles,De'Anthony Melton,-1.7,d5348697-c7ae-49e9-a500-3dc5c505279a,d7177a01-46ef-4896-baa8-808801c41cf2,NEWS
+2026-12-07,am,6,primary,5,Kelly Oubre,Danny Wolf,-15.5,5a6d9324-cc0e-432b-8b40-44457bbc818c,1b95d694-a3f6-4442-adbb-0e18cc07517b,NEWS
+2026-12-07,am,6,primary,5,Jalen Green,Danny Wolf,-13.1,e23cb84e-49c7-4834-8a57-a0d510b35023,1b95d694-a3f6-4442-adbb-0e18cc07517b,NEWS
+2026-12-07,am,6,primary,5,Grayson Allen,Danny Wolf,-5.7,7fcb05f5-084c-46e0-a58c-bd166af0141e,1b95d694-a3f6-4442-adbb-0e18cc07517b,NEWS
+2026-12-07,am,6,primary,5,Draymond Green,Danny Wolf,-11.5,09c678f3-fe97-473d-b7b1-03fd9d26bf3e,1b95d694-a3f6-4442-adbb-0e18cc07517b,NEWS
+2026-12-07,pm,6,primary,2,Pascal Siakam,Stephen Curry,-23.7,9af876e3-ad24-4655-aa39-d774419aedea,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,OTHER
+2026-12-07,pm,6,primary,2,Yaxel Lendeborg,Stephen Curry,-29.1,f8a27b19-ad90-4ea8-a1a5-0fcab860f5f9,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,ETR
+2026-12-07,pm,6,primary,2,Jeremiah Fears,Stephen Curry,-19.6,7671dd78-6f07-4986-9218-98940c34e88b,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,ETR
+2026-12-07,pm,6,primary,2,Jeremiah Fears,Josh Giddey,9.5,7671dd78-6f07-4986-9218-98940c34e88b,ee1a8262-108e-425a-86af-4d87b4e9d67c,ETR
+2026-12-07,pm,6,primary,2,Davion Mitchell,Josh Giddey,-1.4,8ac84b3c-e6d8-4e6f-9c1e-dd6ad7788696,ee1a8262-108e-425a-86af-4d87b4e9d67c,ETR
+2026-12-07,pm,6,primary,2,Day'Ron Sharpe,Josh Giddey,5.5,ffb41f79-798e-4e36-a3f9-07af6c6f7a61,ee1a8262-108e-425a-86af-4d87b4e9d67c,ETR
+2026-12-07,pm,6,primary,3,Trey Murphy III,Naz Reid,-16.9,fd95eced-9a1e-4ac0-814f-5291ec4e3ebf,b220d07d-7cfc-4825-bcdc-2c3829a4c76d,ETR
+2026-12-07,pm,6,primary,4,Andrew Nembhard,Coby White,-0.5,fede9247-aa66-4a0d-81c6-48be5de3e3d9,ee47b47b-7710-4165-9d26-3de064277ad5,OTHER
+2026-12-07,pm,6,primary,4,Tre Jones,Coby White,11.1,956e588d-8b63-4c12-8202-d952a1f1cb8a,ee47b47b-7710-4165-9d26-3de064277ad5,OTHER
+2026-12-07,pm,6,primary,4,Tre Jones,Jakob Poeltl,-8.0,956e588d-8b63-4c12-8202-d952a1f1cb8a,cb68fac9-c715-40b4-b97c-ffc6dc74c772,ETR
+2026-12-07,pm,6,primary,4,Tre Jones,Mikel Brown Jr.,9.3,956e588d-8b63-4c12-8202-d952a1f1cb8a,394e185c-ceeb-408b-932c-e18d53be149c,NEWS
+2026-12-07,pm,6,primary,5,Draymond Green,De'Anthony Melton,3.0,09c678f3-fe97-473d-b7b1-03fd9d26bf3e,d7177a01-46ef-4896-baa8-808801c41cf2,OTHER
+2026-12-08,am,4,primary,2,Stephon Castle,Dyson Daniels,5.8,b863b59b-2841-42df-b869-299dd8d3e563,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-08,am,4,primary,2,De'Aaron Fox,Cam Spencer,-9.9,d81bde0d-6f87-46b6-a6c3-9fb0eb352c67,ed7b7236-22d1-4cf8-aa75-e3498df98dc1,NEWS
+2026-12-08,am,4,primary,3,Payton Pritchard,Cedric Coward,-4.7,8e9726e9-ed27-4e4b-8c4a-9b7971094472,ba7e0647-7bf4-4a58-8357-b092ed9f7635,NEWS
+2026-12-08,am,4,primary,3,Ty Jerome,Neemias Queta,-7.3,c47d3b6a-9d07-48fc-9469-f8616d33b187,f120a4ab-5e6e-42ce-8d6a-905ab0778fc6,NEWS
+2026-12-08,am,4,primary,4,Aaron Wiggins,Devin Vassell,-20.1,046c78d0-6297-436a-92ab-e50ef6fb2aeb,4e232109-9f4e-44f3-bb39-dc34e0a64b77,NEWS
+2026-12-08,pm,4,primary,2,Paul George,Dyson Daniels,-4.5,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,f92516da-a360-48f9-8ee5-527bde656f42,NEWS
+2026-12-08,pm,4,primary,2,Paul George,Stephon Castle,-10.3,24e6e69c-b95e-4a87-92d0-7dd3f3d93926,b863b59b-2841-42df-b869-299dd8d3e563,NEWS
+2026-12-08,pm,4,primary,4,Kingston Flemings,Zach Edey,-10.2,18d8989e-69e7-4d30-be67-1e559a65421a,2d6719b1-774e-43bd-94a8-96d15c28eb32,NEWS
+2026-12-08,pm,4,primary,5,Jaylen Wells,Kris Murray,4.6,61e9316c-c6c7-4341-af4f-f225acbe0264,3e2dd307-69cb-46b8-ae43-74d86447a9ab,NEWS
+2026-12-08,pm,4,primary,5,Taylor Hendricks,Kris Murray,13.7,f57e23b4-cbd9-43dd-ac00-7e2847a5bb35,3e2dd307-69cb-46b8-ae43-74d86447a9ab,NEWS
+2026-12-10,pm,6,primary,2,Cooper Flagg,Shai Gilgeous-Alexander,13.8,aa6e0b60-ecef-4c2c-bd18-aef879830742,dc71a323-ed03-4779-8fa1-1130280a6ef9,OTHER
+2026-12-10,pm,6,primary,2,Franz Wagner,Alperen Sengun,-7.0,ffad7c30-f8a5-4125-bbd3-34b4226aa611,4d183b00-1656-438f-a9ee-4726e702b560,OTHER
+2026-12-10,pm,6,primary,2,Deni Avdija,Karl-Anthony Towns,-28.2,5b2ab3bd-8796-4500-ac13-662a6b057bd0,553255f7-79bb-4b22-a925-7384cc42ec27,OTHER
+2026-12-10,pm,6,primary,2,Joel Embiid,Karl-Anthony Towns,-35.4,3441daf3-fdb0-46ed-8caa-61335e90a18d,553255f7-79bb-4b22-a925-7384cc42ec27,OTHER
+2026-12-10,pm,6,primary,2,Joel Embiid,Donovan Mitchell,-0.9,3441daf3-fdb0-46ed-8caa-61335e90a18d,251127ed-be4a-4102-91f0-19678a44dcf5,OTHER
+2026-12-10,pm,6,primary,2,Bam Adebayo,Stephen Curry,11.0,50e02dbc-3d90-4aa7-a733-ddc33730a9ae,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,NEWS
+2026-12-10,pm,6,primary,3,Zion Williamson,Ausar Thompson,15.3,c311d754-8979-4374-a4af-af325e7b074a,f6c11d2b-49dc-4311-940d-ebb700ba3c9e,NEWS
+2026-12-10,pm,6,primary,5,Michael Porter Jr.,Kyrie Irving,7.8,9d687651-e23a-4817-91f5-148a95f4eaf9,035ea519-23f8-4d07-80ab-75a3af09ef14,OTHER
+2026-12-10,pm,6,primary,5,Pascal Siakam,Kyrie Irving,1.9,9af876e3-ad24-4655-aa39-d774419aedea,035ea519-23f8-4d07-80ab-75a3af09ef14,OTHER
+2026-12-10,pm,6,primary,5,Domantas Sabonis,Tyler Herro,-14.4,e8cd9da6-71e3-4555-afc9-bfa4a331f6f5,56d72f51-4369-470a-b1f2-dc8cf32fa0f0,OTHER
+2026-12-10,pm,6,primary,5,Day'Ron Sharpe,Ja Morant,12.5,ffb41f79-798e-4e36-a3f9-07af6c6f7a61,1137ff4c-2db0-43ff-a94c-daba4282b2b2,OTHER
+2026-12-10,pm,6,primary,5,Immanuel Quickley,Tyler Herro,5.4,1ff8bad4-afc7-4f9b-9c37-106a30eccfbb,56d72f51-4369-470a-b1f2-dc8cf32fa0f0,OTHER
