@@ -16,8 +16,8 @@
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | season 37 | +6.3 ± 0.9 (31) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | last 7 | +132.20 ± 106.62 (7) (67 pct); +52 ± 35 (7) % of fees | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | season 37 | +28.80 ± 27.51 (31) (61 pct); +25 ± 18 (31) % of fees | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | last 7 | +25.74 ± 166.33 (7) (+25%) | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | season 37 | -4.42 ± 34.95 (35) (+11%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | last 7 | +57.03 ± 108.35 (7) (+19%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | season 37 | -10.85 ± 24.12 (35) (-5%) | n/a | n/a | n/a | n/a |
 
 Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first 7 slates):
 
@@ -516,7 +516,7 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 ## Contest selection vs the rules (operator, 2026-12-02)
 
 - Flagships: 29 nights; REVIEW at 30 flagship nights (now 29). Realized ROI -26% on $2350 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (166 entries) vs mains 0.41 (1780).
-- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 37 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $1264.00 fees, $970.90 won (net -293.10); finish pct 0.38 (primary; 61 graded entries, field 0.50); top-10% 20% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).
+- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $523.90 won (net -74.10); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).
 
 - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50.
 
@@ -550,6 +550,6 @@ The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (q
 | 2026-12-09 | 50.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 19% | 8% | 10% | 15% | small contest outside the cap list (3 entries) |
 | 2026-12-10 | 33.40 | 135.00 | 20.00 | 48.00 | 9 (9) | 14% | 8% | 11% | 8% | ok |
 | 2026-12-11 | 46.75 | 225.00 | 79.00 | 58.50 | 15 (15) | 11% | 5% | 7% | 9% | qualifier past the cap (9 entries of 1); big five past the cap (5 entries of 3); small group and High Five over the cap ($142.50 of $73.00); Pull Up Jumper sized up (15 entries) |
-| 2026-12-12 | 67.95 | 330.00 | 72.00 | 796.00 | 22 (22) | 5% | 2% | 4% | 4% | qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (8 entries); small group and High Five over the cap ($868.00 of $73.00); Pull Up Jumper sized up (22 entries) |
+| 2026-12-12 | 67.95 | 330.00 | 72.00 | 130.00 | 22 (22) | 11% | 4% | 8% | 9% | qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($202.00 of $73.00); Pull Up Jumper sized up (22 entries) |
 
 Notes: the field arm's top-1% line is not logged (eval.csv keeps the winning score, top 10% and cash); the field, pool and fill arms read LIVE only in the table (fill and bank PREVIOUS: their own sections below/above). Results: read over 20+ nights only.

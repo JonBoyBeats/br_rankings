@@ -6,7 +6,7 @@ For every contest we entered (eval.csv who=mine), recomputed independently of th
   fees  = the lobby entry fee x our entries in the contest's DraftKings standings file
   won   = each of our entries' prize at DraftKings' own Rank, prizes split among entries tied on points (the lobby's
           payout table; contests_supplement.json where the lobby has none)
-and compared with the Results tab's numbers (results.json money: totals, by contest type, per night). Writes
+both under the ticket rule (dk_eval.ticket_rule: a ticket won is $0 back, an entry paid by ticket a $0 fee), and compared with the Results tab's numbers (results.json money: totals, by contest type, per night). Writes
 analysis/cbb/dk/results_reconcile/reconcile.md and contests.csv (aggregates and contest names only: no entry ids, no
 usernames). A difference is listed with its contests, never smoothed over."""
 import argparse, csv, json, os, re, sys
@@ -77,7 +77,8 @@ def main(argv=None):
         fee = num(info.get("entry_fee"))
         fee = num(r.get("fee")) if fee is None else fee
         prize = prizes(entries, pay)
-        x.update(std_lineups=len(ours), std_fees=round(fee * len(ours), 2), std_won=round(sum(prize(e["points"]) for e in ours), 2))
+        won, fees, _ = E.ticket_rule(cid, r["contest"], fee, len(ours), sum(prize(e["points"]) for e in ours))   # the ticket rule (2026-12-13)
+        x.update(std_lineups=len(ours), std_fees=round(fees, 2), std_won=round(won, 2))
         if not pay:
             x["note"] = "no payout table"
         rows.append(x)

@@ -171,7 +171,8 @@ EVAL, OWN_EVAL, GATE = os.path.join(DK, "eval.csv"), os.path.join(DK, "own_eval.
 USER = "jonboyjackson"
 EVAL_COLS = ["date", "draft_group", "contest_id", "contest", "entries", "fee", "who", "lineups", "top10", "cash", "dollars_back",
              "fees", "pct_top10", "pct_cash", "pct_dollars", "pool_src", "pool_n", "pool_avg", "field_avg",
-             "field_win", "field_top10", "field_cash", "sim_win", "sim_top10", "sim_cash", "rules", "phase", "version"]
+             "field_win", "field_top10", "field_cash", "sim_win", "sim_top10", "sim_cash", "rules", "phase", "version"] + \
+    ([] if NBA else ["ticket_value"])       # the ticket rule (2026-12-13); NBA's eval.csv keeps its columns
 RANDOM_SETS = 1000
 TILES_EVAL = os.path.join(DK, "tiles_eval.csv")
 TILE_COLS = ["date", "draft_group", "team", "verdict", "borderline", "quality", "leverage", "pts_rank", "value_rank", "conc_rank", "blowout_rank",
@@ -421,6 +422,19 @@ def placed(points, field_desc):
     return lo + 1
 
 
+# The ticket rule (Jon, 2026-12-13): a ticket won in a qualifier / satellite is $0 back in that contest, its face kept in
+# ticket_value (display / eval only, so contest selection doesn't read a satellite as a loser), and an entry paid for
+# with a ticket is a $0 fee. Our entries (who=mine) only: the P&L. TICKET_ENTRIES: contest_id -> entries paid by ticket.
+TICKET_NAME = re.compile(r"qualifier|satellite", re.I)
+TICKET_ENTRIES = {"198716902": 3}      # 12-12 $20K Slam Jam Special: the 3 tickets won 11-24, 11-25 and 12-11
+
+
+def ticket_rule(cid, contest, fee, k, won):
+    """(dollars_back, fees, ticket_value) for our k entries in one contest that won `won` at face, under the ticket rule."""
+    t = bool(TICKET_NAME.search(contest or ""))
+    return (0.0 if t else won), fee * (k - min(k, TICKET_ENTRIES.get(str(cid), 0))), (won if t else "")
+
+
 def split_prize(points, field_desc, pay):
     """DraftKings' prize for an entry: entries tied on points split the places they cover (2026-12-04, the operator;
     before, a tied entry was paid its rank's full place). field_desc: every entry's points, high to low."""
@@ -568,6 +582,8 @@ def nightly(a):
                     row["pct_" + col] = round(100 * (sum(r < me for r in rs) + 0.5 * sum(r == me for r in rs)) / RANDOM_SETS, 1)
                 row.update(pool_n=len(pool), pool_avg=round(S.mean(a[3] for a in P), 2))
             row.update(extra or {})
+            if who == "mine" and not NBA:
+                row["dollars_back"], row["fees"], row["ticket_value"] = ticket_rule(cid, contest["name"], fee, k, row["dollars_back"])
             out.append(row)
 
         saved = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(BUILDS, "*.json")))]
