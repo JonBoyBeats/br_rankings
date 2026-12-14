@@ -369,7 +369,7 @@ function audit(name, L, o) {
              tip: el.querySelector(".nm").title, line: (r.spread > 0 ? "+" : "") + r.spread, ou: r.ou, frag: f ? { badge: !!fel.querySelector(".frag") === !!fragileMap()[f.id], tip: /Swingy: expected miss/.test(fel.querySelector(".nm").title) } : null };
   });
   check("Players list: Pos / Team / Opp columns, matchup and line in the name's tooltip, fragile in the tooltip, no ± column or grey line",
-        JSON.stringify(pl.heads) === JSON.stringify(["Player", "Pos", "Team", "Opp", "Sal", "Proj", "Val", "Own", "Bank", "Tonight %", "\u0394", "Min", "Us", "GJ", "RW", "Cash", "Read"]) && pl.sub === 0 &&
+        JSON.stringify(pl.heads) === JSON.stringify(["Player", "Pos", "Team", "Opp", "Sal", "Proj", "Val", "Own", "Bank", "Tonight %", "\u0394", "Min", "GJ", "\u0394", "RW", "Cash", "Read"]) && pl.sub === 0 &&
         JSON.stringify(pl.cells) === JSON.stringify(pl.want) && pl.tip.includes(pl.line) && pl.tip.includes("o/u " + pl.ou) && (!pl.frag || (pl.frag.badge && pl.frag.tip)), JSON.stringify(pl));
   // A4: fragile from the lenses: the badge only when 2+ lenses disagree with our number, the reasons in its hover
   const fragA4 = await pg.evaluate(() => { const m = fragileMap(), ids = Object.keys(m);
@@ -2327,9 +2327,9 @@ function audit(name, L, o) {
     const row = document.querySelector("#players .row");
     return { heads, gone: !["mpg", "qmin", "obpr", "avg", "scan", "sroi"].some(k => heads.includes(k)) && !row.querySelector(".col-mpg, .col-qmin, .col-obpr, .col-avg, .starb, .setadd") && !document.getElementById("starOnly") && !document.getElementById("sfSet"),
              order: heads.indexOf("bank") === heads.indexOf("own") + 1 && heads.indexOf("tnt") === heads.indexOf("bank") + 1 && heads.indexOf("tdel") === heads.indexOf("tnt") + 1 &&
-               heads.indexOf("min") === heads.indexOf("tdel") + 1 && heads.slice(heads.indexOf("min") + 1, heads.indexOf("min") + 4).join() === "us,gj,rw", cash: heads.includes("scash") };
+               heads.indexOf("min") === heads.indexOf("tdel") + 1 && heads.slice(heads.indexOf("min") + 1, heads.indexOf("min") + 4).join() === "gj,gjd,rw", cash: heads.includes("scash") };
   });
-  check("Players list (2026-12-11): MPG, QMIN, OBPR, DK avg, the star, +set, the star filter and Set floors from scan gone; Bank, Tonight %, its delta, Min, then Us / GJ / RW; Cash kept",
+  check("Players list (2026-12-11): MPG, QMIN, OBPR, DK avg, the star, +set, the star filter and Set floors from scan gone; Bank, Tonight %, its delta, Min, then GJ / GJ - ours / RW (Us dropped 2026-12-14); Cash kept",
         mpg.gone && mpg.order && mpg.cash, JSON.stringify(mpg));
   check("player table: with a scan the scan columns show (no-scan layout off)", await pg.evaluate(() => { renderPlayers(); const c = document.querySelector("#players .row .rdc");
     return !$("players").classList.contains("noscan") && !!c && getComputedStyle(c).display !== "none"; }));

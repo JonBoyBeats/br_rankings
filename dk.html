@@ -2043,21 +2043,23 @@ function tonightCells(r, tn) {
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
   if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
-  return [["us", "Us", "r col-msrc"], ["gj", "GJ", "r col-msrc"], ["rw", "RW", "r col-msrc"]];
+  return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["rw", "RW", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon)
 }
 function srcLoaded(k) { return !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === k; })); }
 function minSrc(r, key) {           // a minutes source's number for the player: undefined = the source isn't loaded, null = not in its file
   if (key === "us") return r.min != null ? r.min : null;
+  if (key === "gjd") { var g = minSrc(r, "gj"); return g === undefined ? undefined : g == null || r.min == null ? null : g - r.min; }   // Gajewski minutes minus ours
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
   var per = BLEND.per && BLEND.per[r.id]; return per && per[k] && per[k].min != null ? per[k].min : null;
 }
 function minSrcCells(r, cols) {
-  return cols.map(function (c) { var v = minSrc(r, c[0]); return '<span class="m r mut col-msrc">' + (v === undefined ? "" : v == null ? "–" : Math.round(v)) + "</span>"; }).join("");
+  return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v);
+    return '<span class="m r mut col-msrc">' + (v === undefined ? "" : v == null ? "–" : c[0] !== "gjd" ? n : n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") + "</span>"; }).join("");
 }
 // the grid from the columns the table shows (one template for every step; the CSS ones were per layout)
 var PT_W = { lx: "112px", name: "minmax(170px, 230px)", pos: "30px", team: "44px", opp: "48px", salary: "44px", proj: "56px", value: "38px", own: "36px", bank: "44px",
-             tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", rw: "30px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
+             tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", gjd: "34px", rw: "30px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
              scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px" };
 function ptGrid(box) {
   box = box || $("players"); var hd = box && box.querySelector(".head"); if (!hd) return;
@@ -2134,6 +2136,7 @@ function sortList(list) {
               tnt: function (r) { var t = tonightShare(); return t ? (t.c[r.id] || 0) / t.n : -1; },
               tdel: function (r) { var t = tonightShare(); return t ? 100 * (t.c[r.id] || 0) / t.n - own(r) : -999; },
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
+              gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : v; },     // missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
@@ -2141,7 +2144,8 @@ function sortList(list) {
               read: function (r) { var x = scanRowOf(r.id); return x ? ["core", "leverage", "lean core", "lean leverage", "even", "fade", "skip"].indexOf(x.read) : 9; } }[view.sort] || value;
   return list.sort(function (a, b) {
     var x = get(a), y = get(b);
-    return (a.status === "Out") - (b.status === "Out") || (x < y ? -1 : x > y ? 1 : 0) * view.dir || b.salary - a.salary;   // Out last
+    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" ? (x == null) - (y == null) : 0) ||
+      (x < y ? -1 : x > y ? 1 : 0) * view.dir || b.salary - a.salary;   // Out last; on GJ - ours, no number last in both directions
   });
 }
 
@@ -2259,9 +2263,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
   var head = '<div class="head"><span data-w="lx">L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
 ].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
-      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
+      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
-                                          : '<span class="' + c[2] + '">' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
+                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
     '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
