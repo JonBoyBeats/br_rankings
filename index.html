@@ -931,6 +931,7 @@
   </div>
 
   <div id="status"></div>
+  <div id="storeFull" class="notice bad" hidden>This browser's storage is full (dk.html's source files share it), so the board's sync state is kept for this visit only.</div>
   <div id="baselineNote"></div>
   <div id="unmatched"></div>
   <div id="poolHits" hidden></div>
@@ -2870,6 +2871,7 @@ function selectSlate(index) {
     // last week's board: start this slate fresh, and let sync treat this device as new to it
     var when = load(K.mod(s.label), null);
     [K.order, K.cut, K.added, K.mod, K.synced, K.syncedSig, K.tiers].forEach(function (k) {
+      delete SYNC_MEM[k(s.label)];
       try { localStorage.removeItem(k(s.label)); } catch (e) { /* ignore */ }
     });
     staleNote = "This device's " + slateLabel(s) + " board was from an earlier week's slate" +
@@ -7131,7 +7133,16 @@ async function syncConnect() {
 var syncTimer = null, syncBusy = false, syncApplying = false;
 var SYNC_POLL_MS = 60000;
 
-function rawSave(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } }
+// The sync's own marks (synced / syncedSig per slate) also live in memory (2026-12-14, the hub): with storage full their
+// save failed silently, so every sync took the first-sync path and asked "saved a board ... has its own" on each move.
+// The sync reads memory first; a failed save shows the red #storeFull line (dk.html's BLEND_MEM, the same pattern).
+var SYNC_MEM = {};
+function isSyncKey(key) { return key.indexOf("brr:synced:") === 0 || key.indexOf("brr:syncsig:") === 0; }
+function syncLoad(key) { return Object.prototype.hasOwnProperty.call(SYNC_MEM, key) ? SYNC_MEM[key] : load(key, null); }
+function rawSave(key, value) {
+  if (isSyncKey(key)) SYNC_MEM[key] = value;
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { var f = $("storeFull"); if (f) f.hidden = false; }
+}
 function isoMs(iso) { var t = Date.parse(iso); return isFinite(t) ? t : 0; }
 /** The ranked part of a board (all of it without a line): the part a first sync compares. */
 function rankedSig(order, cut) { return JSON.stringify(cut == null ? [order, null] : [order.slice(0, cut), cut]); }
@@ -7177,7 +7188,7 @@ async function autoSync(quiet) {
     if (!state.slate || state.slate.label !== label) return;
     var remote = cur.doc.slates[label] || null;
     if (entryIsStale(remote, state.slate)) remote = null;      // saved for an earlier week's slate
-    var syncedSig = load(K.syncedSig(label), null);
+    var syncedSig = syncLoad(K.syncedSig(label));
     var hasLocal = load(K.order(label), null) != null;
     var take = false, push = false, boardErr = null, entry = null;
     try {                                                       // a board problem must not hold up the projections
@@ -7192,7 +7203,7 @@ async function autoSync(quiet) {
       push = push || (!take && hasLocal);
     } else {
       var localChanged = boardSig() !== syncedSig;
-      var remoteChanged = !!remote && remote.saved_at !== load(K.synced(label), null);
+      var remoteChanged = !!remote && remote.saved_at !== syncLoad(K.synced(label));
       var wait = false;
       if (remoteChanged && localChanged) {
         if (quiet) wait = true;
