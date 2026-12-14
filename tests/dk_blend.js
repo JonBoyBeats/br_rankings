@@ -76,8 +76,8 @@ const A = "44942812", M = "44942816", N = "44942846";
   const bdo = JSON.parse(bd);
   check("the build records only a summary (loaded, sources, counts): no per-player value", bdo.loaded === true && bdo.changed === 3 && bdo.splits === 1 &&
         Object.keys(bdo).sort().join() === "at,changed,loaded,sources,splits" && !/25\.8|18\.7|31\.8|21\.7/.test(bd), bd);
-  const stored = await pg.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf("dkcbb-src:") === 0));
-  check("the files are kept in this browser only (localStorage dkcbb-src:<group>)", stored.length === 1, JSON.stringify(stored));
+  const stored = await pg.evaluate(async () => { await new Promise(r => setTimeout(r, 300)); return (await bigAll("dkcbb-src:")).map(x => x.k); });
+  check("the files are kept in this browser only (IndexedDB dkcbb-src:<group>, from 2026-12-14)", stored.length === 1, JSON.stringify(stored));
   // a reload recomputes the blend from the kept files
   await pg.reload(); await pg.waitForSelector(".row");
   const s2 = await snap();
@@ -104,7 +104,7 @@ const A = "44942812", M = "44942816", N = "44942846";
   await pg.click("#srcClear");
   const s3 = await snap();
   check("Clear sources: every Proj back exactly as before, the line gone", Object.keys(s0.p).every(id => s0.p[id] === s3.p[id]) && s3.lineHidden &&
-        (await pg.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf("dkcbb-src:") === 0).length)) === 0);
+        (await pg.evaluate(async () => (await bigAll("dkcbb-src:")).length)) === 0);
   const tip0 = await pg.evaluate(() => { renderPlayers(); const m = document.querySelector("#players .row .col-min"); return m ? m.title : ""; });
   check("Min hover with no files: sources 'not loaded'", /Gajewski not loaded/.test(tip0) && /RotoWire not loaded/.test(tip0), tip0);
   check("no page errors", !errors.length, errors.join("; "));

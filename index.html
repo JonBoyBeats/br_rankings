@@ -932,6 +932,7 @@
 
   <div id="status"></div>
   <div id="storeFull" class="notice bad" hidden>This browser's storage is full (dk.html's source files share it), so the board's sync state is kept for this visit only.</div>
+  <div id="storeLine" class="hint"></div>
   <div id="baselineNote"></div>
   <div id="unmatched"></div>
   <div id="poolHits" hidden></div>
@@ -7143,6 +7144,16 @@ function rawSave(key, value) {
   if (isSyncKey(key)) SYNC_MEM[key] = value;
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { var f = $("storeFull"); if (f) f.hidden = false; }
 }
+// The storage line (2026-12-14, the hub): this site's localStorage (shared with dk.html) used of Chrome's 5,242,880
+// characters (key + value), red from 80%; on load, then every 30 seconds.
+function storeMeter() {
+  var el = $("storeLine"), n = 0; if (!el) return;
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } } catch (e) { return; }
+  var pct = n / 5242880;
+  el.textContent = "Storage: " + (n / 1048576).toFixed(1) + " of 5.0 MB (" + Math.round(100 * pct) + "%) in this browser, shared with the DK page";
+  el.className = pct >= 0.8 ? "notice bad" : "hint";
+}
+storeMeter(); setInterval(storeMeter, 30000);
 function isoMs(iso) { var t = Date.parse(iso); return isFinite(t) ? t : 0; }
 /** The ranked part of a board (all of it without a line): the part a first sync compares. */
 function rankedSig(order, cut) { return JSON.stringify(cut == null ? [order, null] : [order.slice(0, cut), cut]); }

@@ -65,7 +65,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     if (!p.steps.length) return { none: true };
     SWAP.acc = {}; SWAP.acc[p.entryId] = 1;
     const before = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join(), msg = swapExport();
-    const log = JSON.parse(localStorage.getItem("dkcbb-swaplog:" + slate.draft_group_id) || "[]").pop() || {};
+    const log = (store("dkcbb-swaplog:" + slate.draft_group_id) || []).slice(-1)[0] || {};
     const o = { msg, pend: !!SWAP.pend, shown: !$("swapUp").hidden, btn: !!$("swapUploaded"), same: SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === before,
                 logField: log.field, logHc: "hc" in log, logStand: log.stand };
     $("swapUploaded").click();

@@ -63,7 +63,8 @@ check("compare: identical text (line endings aside) -> identical", B.compare(row
   check("exposure: entries 100% for Moreno, 0% for Momcilovic", /100%$/.test(p2.cells[0]) && /0%$/.test(p2.cells[1]), JSON.stringify(p2.cells));
   check("a dot on Fill: a changed player is in the entries", p2.dot);
   check("the redraw reminder", /redraw or re-check/.test(p2.head));
-  // survives a reload
+  // survives a reload (once the write has landed: from 2026-12-14 the files and the panel are kept in IndexedDB, asynchronously)
+  await pg.waitForFunction(async () => ((await idbGet(srcDiffKey())) || { src: {} }).src.gajewski === "diff");
   await pg.reload(); await pg.waitForSelector(".row");
   const p3 = await pg.evaluate(() => ({ hidden: $("srcDiff").hidden, rows: document.querySelectorAll("#srcDiff tr[data-id]").length }));
   check("a reload keeps the panel", !p3.hidden && p3.rows === 2, JSON.stringify(p3));
@@ -77,7 +78,7 @@ check("compare: identical text (line endings aside) -> identical", B.compare(row
   await pg.reload(); await pg.waitForSelector(".row");
   check("dismissed stays dismissed after a reload", await pg.evaluate(() => $("srcDiff").hidden));
   await pg.click("#srcClear");
-  check("Clear sources forgets the previous files too", (await pg.evaluate(() => Object.keys(localStorage).filter(k => /^dkcbb-src(prev|diff)?:/.test(k)).length)) === 0);
+  check("Clear sources forgets the previous files too", (await pg.evaluate(async () => (await bigAll("dkcbb-src:")).length + (await bigAll("dkcbb-srcprev:")).length + (await bigAll("dkcbb-srcdiff:")).length)) === 0);
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();
   passes.forEach(p => console.log("ok   " + p));

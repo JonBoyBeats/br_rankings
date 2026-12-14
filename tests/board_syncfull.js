@@ -31,12 +31,16 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const first = { asked, pushes };
     for (const o of [["b", "a", "c", "d"], ["b", "c", "a", "d"], ["c", "b", "a", "d"]]) { state.order = o; await autoSync(); }   // three moves
     const full = $("storeFull"), shown = !!full && !full.hidden && getComputedStyle(full).display !== "none";
+    storeMeter(); const m = $("storeLine"), meterFull = m ? [m.textContent, m.className] : null;
     for (let k = 0; k < i; k++) localStorage.removeItem("junk" + k);
-    return { first, asked, pushes, shown, text: full ? full.textContent : null, stored: localStorage.getItem(K.syncedSig("t1")) };
+    storeMeter(); const meterAfter = m ? [m.textContent, m.className] : null;
+    return { first, asked, pushes, shown, text: full ? full.textContent : null, stored: localStorage.getItem(K.syncedSig("t1")), meterFull, meterAfter };
   });
   check("first sync pushes the board without asking", out.first.asked === 0 && out.first.pushes === 1, JSON.stringify(out));
   check("storage full: three board moves sync without asking (the marks kept in memory), each pushed", out.asked === 0 && out.pushes === 4, JSON.stringify(out));
   check("storage full: the red line shows", out.shown && /storage is full/.test(out.text), JSON.stringify(out));
+  check("the storage line (2026-12-14): full shows ~100% of 5.0 MB in red; with room again, plain",
+        !!out.meterFull && /^Storage: [\d.]+ of 5\.0 MB \((99|100)%\)/.test(out.meterFull[0]) && out.meterFull[1] === "notice bad" && /\((\d|1\d)%\)/.test(out.meterAfter[0]) && out.meterAfter[1] === "hint", JSON.stringify([out.meterFull, out.meterAfter]));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await b.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

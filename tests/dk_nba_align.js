@@ -27,20 +27,26 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   await ctx.addInitScript(() => {
     if (sessionStorage.getItem("ab1:init")) return;
     sessionStorage.setItem("ab1:init", "1");
-    localStorage.setItem("dknba-etr:999000", "old etr"); localStorage.setItem("dknba-pool:999000", "old pool");
+    // the unlisted slate's as the page writes them (JSON; from 2026-12-14 they move to IndexedDB on load); the listed
+    // slate's unreadable on purpose (never parsed, never moved: the open slate's are untouched either way)
+    const J = JSON.stringify, old = "2026-12-01T20:00:00.000Z";
+    localStorage.setItem("dknba-etr:999000", J({ at: old, name: "old.csv", rows: 1, by: {} })); localStorage.setItem("dknba-pool:999000", J({ sig: "s", pool: [], at: old }));
     localStorage.setItem("dknba-etr:999001", "live etr"); localStorage.setItem("dknba-pool:999001", "live pool");
-    localStorage.setItem("dkcbb-bank:999000", "bank"); localStorage.setItem("dknba:dgs", JSON.stringify({ "999000": 1 }));
+    localStorage.setItem("dkcbb-bank:999000", J({ lineups: [] })); localStorage.setItem("dknba:dgs", J({ "999000": 1, "999001": 1 }));
   });
   await pg.goto("file://" + path.join(ROOT, "dk.html") + "?sport=nba");
   await pg.waitForFunction(() => typeof rows !== "undefined" && rows && rows.length > 0, null, { timeout: 30000 });
 
   // item 2
-  const ks = await pg.evaluate(() => ["dknba-etr:999000", "dknba-pool:999000", "dknba-etr:999001", "dknba-pool:999001", "dkcbb-bank:999000", "dknba:dgs"].map(k => localStorage.getItem(k)));
-  check("item 2: ETR's file and the field pool of a slate no longer listed are cleared on load", ks[0] === null && ks[1] === null, JSON.stringify(ks));
+  // from 2026-12-14 (storeHouse): the unlisted slate's pool goes (a cache, no age known: unlisted is enough); its ETR file
+  // stays until it is confirmed in the private repo (here: no token, never banked); the listed slate's stay; the bank stays
+  await pg.waitForFunction(() => !HOUSE.busy && /^Storage:/.test($("storeLine").textContent), null, { timeout: 30000 });
+  const ks = await pg.evaluate(async () => [await bigGet("dknba-etr:999000"), await bigGet("dknba-pool:999000"), localStorage.getItem("dknba-etr:999001"), localStorage.getItem("dknba-pool:999001"),
+    await bigGet("dkcbb-bank:999000"), localStorage.getItem("dknba:dgs"), $("storeLine").textContent]);
+  check("item 2: the field pool of a slate no longer listed is cleared on load; its ETR file, not yet confirmed in the private repo, stays", ks[1] === null && ks[0] && ks[0].name === "old.csv", JSON.stringify(ks));
   check("item 2: the listed slate's ETR file and pool stay", ks[2] === "live etr" && ks[3] === "live pool", JSON.stringify(ks));
-  check("item 2: other keys stay (the bank goes only with Clear old slates; dknba:dgs)", ks[4] === "bank" && ks[5] != null, JSON.stringify(ks));
-  check("item 2: nbaGoneKeys names only unlisted dknba-etr / dknba-pool keys",
-        await pg.evaluate(() => { localStorage.setItem("dknba-pool:5", "x"); localStorage.setItem("dknba-poolx:5", "x"); const g = nbaGoneKeys([{ draft_group_id: 999001 }]); localStorage.removeItem("dknba-pool:5"); localStorage.removeItem("dknba-poolx:5"); return JSON.stringify(g); }) === '["dknba-pool:5"]');
+  check("item 2: other keys stay (the bank is never cleaned; dknba:dgs)", ks[4] && Array.isArray(ks[4].lineups) && ks[5] != null, JSON.stringify(ks));
+  check("item 2: the storage line counts the unlisted ETR file as not backed up", / 1 not backed up$/.test(ks[6]), ks[6]);
 
   // item 1
   const m0 = hits.cbbMorning;

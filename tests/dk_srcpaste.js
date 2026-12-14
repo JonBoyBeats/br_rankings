@@ -50,7 +50,7 @@ const GJ = [HEAD, "Milan Momcilovic\tUK\tF\t8600\tGRAM\t30\t12\t1\t0\t0\t5\t1\t2
   await pg.click("#srcPasteBtn");
   await pg.fill("#srcPasteText", GJ.replace("31.8", "34.0"));
   await pg.click("#srcPasteGo");
-  const two = await pg.evaluate(() => ({ n: blendFiles().length, d: JSON.parse(localStorage.getItem(srcDiffKey()) || "{}") }));
+  const two = await pg.evaluate(() => ({ n: blendFiles().length, d: store(srcDiffKey()) || {} }));
   check("a newer paste replaces the old Gajewski, update panel told", two.n === 1 && two.d.src && two.d.src.gajewski === "diff", JSON.stringify(two));
 
   // the file upload still goes through the same path

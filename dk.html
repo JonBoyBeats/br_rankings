@@ -480,6 +480,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
+    <div class="note" id="storeLine" style="margin:2px 0"></div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
@@ -507,8 +508,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
 
   <div class="note" id="bankCheck" style="margin:2px 0 6px"></div>
   <div id="bankBox"></div>
-  <div class="opts" style="padding:2px 0"><button type="button" id="bankClear" title="Empties this slate's bank (asks first)">Clear bank</button>
-    <button type="button" id="clearOld" title="Removes other slates' saved banks, cuts, portfolios, entries and scans from this browser (asks first; today's slates, unlocked ones and this one stay)">Clear old slates</button></div>
+  <div class="opts" style="padding:2px 0"><button type="button" id="bankClear" title="Empties this slate's bank (asks first)">Clear bank</button></div>
   </section>
 
   <section class="step" id="stepCut" data-step="cut" hidden>
@@ -858,17 +858,7 @@ function nbaDoc(d) {
 var NBA_Z = [-2.51, -2.17, -2.01, -1.88, -1.77, -1.7, -1.63, -1.57, -1.51, -1.47, -1.42, -1.37, -1.33, -1.29, -1.25, -1.21, -1.18, -1.14, -1.11, -1.08, -1.05, -1.02, -0.99, -0.96, -0.93, -0.9, -0.87, -0.85, -0.82, -0.79, -0.77, -0.74, -0.71, -0.68, -0.65, -0.63, -0.6, -0.57, -0.55, -0.52, -0.49, -0.47, -0.44, -0.41, -0.38, -0.35, -0.32, -0.3, -0.27, -0.24, -0.21, -0.19, -0.16, -0.13, -0.1, -0.07, -0.04, -0.0, 0.03, 0.06, 0.1, 0.13, 0.17, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.45, 0.49, 0.53, 0.58, 0.62, 0.67, 0.71, 0.76, 0.81, 0.86, 0.91, 0.97, 1.02, 1.09, 1.15, 1.22, 1.28, 1.35, 1.43, 1.52, 1.61, 1.71, 1.81, 1.92, 2.05, 2.21, 2.4, 2.64, 2.93, 3.34, 4.34];   // provisional: CBB's outcome shape (dk_cbb_field SIM_Z) until NBA's is fitted (prereg D)
 var ETR = null;
 function etrKey() { return "dknba-etr:" + slate.draft_group_id; }
-/* NBA's per-slate browser caches (2026-12-11, alignment audit 1e / 4f; the 12-10 storage-quota fix): ETR's file
-   (dknba-etr:<group>, paid) and the field pool built from it (dknba-pool:<group>, about 0.5 MB each) were never cleared,
-   so the browser filled up. On load they are cleared for every slate the mirror's dk_nba_latest.json no longer lists
-   (it lists a slate from a day before its start to 20 hours after), as CBB clears its source files (dkcbb-src*). A cache
-   only: ETR's file is banked to the private repo on load, and the pool is rebuilt from it. No pick changes. */
-function nbaGoneKeys(slates) {
-  var live = {}, out = [];
-  (slates || []).forEach(function (s) { live[String(s.draft_group_id)] = 1; });
-  for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), m = /^dknba-(?:etr|pool):(.+)$/.exec(k || ""); if (m && !live[m[1]]) out.push(k); }
-  return out;
-}
+/* nbaGoneKeys (2026-12-11, on-load delete of unlisted dknba-etr:/pool: without a bank check) was replaced 2026-12-14 by storeHouse. */
 function etrRead(text) {
   var t = DKSwap.parseCsv(text), c = {};
   (t[0] || []).forEach(function (x, i) { c[String(x).trim()] = i; });
@@ -891,15 +881,18 @@ function etrIngest(text, name) {
     if (id && e.fp != null && !by[id]) { by[id] = { fp: e.fp, own: e.own || 0, ceil: e.ceil }; if (e.min != null) by[id].min = e.min; n++; }
   });
   if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
-  try { localStorage.setItem(etrKey(), JSON.stringify({ at: new Date().toISOString(), name: name || "", rows: list.length, by: by })); } catch (x) { return "Couldn't keep it in this browser (storage full?)."; }
+  var ek = etrKey();
+  if (!store(ek, { at: new Date().toISOString(), name: name || "", rows: list.length, by: by })) return "Couldn't keep it in this browser (storage full?).";
   pick(true);
-  // banked as received to the private research repo for the graders (scripts/nba_dk_classic.py), as CBB's source files
-  srcBank([{ name: name || "etr.csv", text: text }], function () { return { source: "etr", stem: "data/dk/nba/sources/etr/" + slate.day + "_" + slate.draft_group_id, ext: "csv" }; });
+  // banked as received to the private research repo for the graders (scripts/nba_dk_classic.py), as CBB's source files;
+  // where it went is kept on the stored file (bank: path, sha) so housekeeping can confirm it before ever deleting it
+  srcBank([{ name: name || "etr.csv", text: text }], function () { return { source: "etr", stem: "data/dk/nba/sources/etr/" + slate.day + "_" + slate.draft_group_id, ext: "csv", day: slate.day }; })
+    .then(function (res) { var e = store(ek); if (res && res[0] && e) { e.bank = res[0]; store(ek, e); storeLine(); } });
   return "";
 }
 // on every slate load: the stored file onto the rows, and the slate's field (ownership; field lineups come with step C)
 function etrApply() {
-  try { ETR = JSON.parse(localStorage.getItem(etrKey()) || "null"); } catch (e) { ETR = null; }
+  ETR = store(etrKey()) || null;
   var own = {};
   rows.forEach(function (r) {
     var e = ETR && ETR.by[r.id];
@@ -936,7 +929,7 @@ async function nbaFieldBuild() {
   // the file's players (your Mark-outs are taken out afterwards by adjustField's refill, as CBB's field)
   var live = rows.filter(function (r) { return r._status0 !== "Out" && r.fp_dk > 0 && r.salary; });
   var ck = "dknba-pool:" + dg, sig = ETR.at + "|" + live.map(function (r) { return r.id; }).join(","), cached = null;
-  try { cached = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
+  cached = store(ck) || null;
   if (cached && cached.sig === sig) { pool = cached.pool; k = NBA_FIELD.pool; }       // this file and these players: built before
   var cons = { n: { equal: 8 }, sal: { max: DKSim.CAP } }, vars = {}, ints = {};
   H.forEach(function (h, i) { cons["h" + i] = { min: h.k }; });
@@ -958,7 +951,7 @@ async function nbaFieldBuild() {
     var ids = live.filter(function (r) { return res[r.id] > 0.5; }).map(function (r) { return r.id; });
     if (ids.length === 8) pool.push(ids);
   }
-  if (!cached || cached.sig !== sig) try { localStorage.setItem(ck, JSON.stringify({ sig: sig, pool: pool })); } catch (e) {}
+  if (!cached || cached.sig !== sig) store(ck, { sig: sig, pool: pool, at: new Date().toISOString() });
   var types = {}; Object.keys(VA_PD_NBA).forEach(function (t) { types[t] = DKSim.vaFieldPD(pool, F.own, VA_PD_NBA[t], NBA_FIELD.n, 11); });
   Object.assign(F, { field: types.main, field_pool: pool, types: types, built_s: Math.round((Date.now() - t0) / 100) / 10 });
   adjustField(); renderPlayers();
@@ -1013,7 +1006,13 @@ function cents(n) { return "$" + Number(n).toLocaleString("en-US", { minimumFrac
    over and only then deletes it). Everything else stays in localStorage (settings, portfolios, entries, the Live page's
    dkcbb-pf: and dkcbb-pflu:), held under LS_CAP for all dkcbb keys together: a write past it is skipped (the page's
    "Not saved in this browser" note), never thrown. Without IndexedDB the big keys fall back to localStorage, capped too. */
-var BIG_PRE = ["dkcbb-bank:", "dkcbb-cut:", "dkcbb-scan:", "dkcbb-pf-prev:"], BIGMEM = {}, IDB = null, LS_CAP = 900 * 1024;
+/* 2026-12-14 (Jon via the hub; storage full on 12-10, 12-12 and 12-14): each slate's source files (dkcbb-src:, srcprev:,
+   srcdiff:), the browser-built field (dkcbb-fvb:), the entries file, the swap log and NBA's ETR file and field pool
+   (dknba-etr:, dknba-pool:) moved here too, by the same copy-then-delete (bigInit, which now reads each copy back before
+   it deletes the localStorage one). localStorage keeps settings, marks, tokens, the Live page's dkcbb-pf: / pflu: / mylu:
+   and the NBA board. */
+var BIG_PRE = ["dkcbb-bank:", "dkcbb-cut:", "dkcbb-scan:", "dkcbb-pf-prev:", "dkcbb-src:", "dkcbb-srcprev:", "dkcbb-srcdiff:", "dkcbb-fvb:",
+               "dkcbb-entries:", "dkcbb-swaplog:", "dknba-etr:", "dknba-pool:"], BIGMEM = {}, IDB = null, LS_CAP = 900 * 1024;
 function isBig(k) { return BIG_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
 function idbOpen() {
   return new Promise(function (res) {
@@ -1038,7 +1037,7 @@ async function bigInit(dgs) {
     var ks = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (isBig(k)) ks.push(k); } } catch (e) {}
     for (var j = 0; j < ks.length; j++) {
       var v = null; try { v = JSON.parse(localStorage.getItem(ks[j]) || "null"); } catch (e) { v = null; }
-      if (v != null && await idbPut(ks[j], v)) { BIGMEM[ks[j]] = v; try { localStorage.removeItem(ks[j]); } catch (e) {} }
+      if (v != null && await idbPut(ks[j], v) && JSON.stringify(await idbGet(ks[j])) === JSON.stringify(v)) { BIGMEM[ks[j]] = v; try { localStorage.removeItem(ks[j]); } catch (e) {} }
     }
   }
   for (var d = 0; d < dgs.length; d++) for (var p = 0; p < BIG_PRE.length; p++) {
@@ -1055,11 +1054,18 @@ function lsUse(skip) {               // characters in the dkcbb keys, the one be
 }
 function lsPut(k, s) { if (lsUse(k) + 2 * (k.length + s.length) > LS_CAP) return null; localStorage.setItem(k, s); return true; }
 function bigDel(k) { delete BIGMEM[k]; if (IDB) idbDel(k); try { localStorage.removeItem(k); } catch (e) {} }
+async function bigGet(k) {           // any slate's big key, loaded or not (housekeeping reads slates bigInit didn't)
+  if (k in BIGMEM) return BIGMEM[k];
+  var v = IDB ? await idbGet(k) : undefined;
+  if (v === undefined) { try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { v = null; } }
+  return v == null ? null : v;
+}
 var bigWriteFailed = {};
 function store(k, v) {
   try {
     if (isBig(k)) {
-      if (v === undefined) { if (k in BIGMEM) return BIGMEM[k]; return JSON.parse(localStorage.getItem(k) || "null"); }
+      // none kept here: a localStorage copy, if any (an older tab, a test writing it straight in) is read as before
+      if (v === undefined) { if (BIGMEM[k] != null) return BIGMEM[k]; return JSON.parse(localStorage.getItem(k) || "null"); }
       BIGMEM[k] = v;
       if (IDB) {
         // plain data only (2026-11-30 fix): a function anywhere in the value (the bank's tagRules carried projSigma, a
@@ -1068,6 +1074,7 @@ function store(k, v) {
         idbPut(k, pv).then(function (ok) {
           var was = !!bigWriteFailed[k]; bigWriteFailed[k] = !ok;
           if (k.indexOf("dkcbb-bank:") === 0 && slate && k === bankKey()) { bankSaveFailed = !ok; if (was !== !ok) renderBank(); storageBanner(); }
+          if (!ok && slate && k === blendKey()) { $("srcSaveLine").hidden = false; $("srcSaveLine").textContent = "Couldn't save the source files in this browser: they're used for this visit only; a reload drops them."; }
         });
         try { localStorage.removeItem(k); } catch (e) {}
         return true;
@@ -1112,7 +1119,7 @@ function projOurs(r) { var o = state.proj[r.id]; return o != null ? o : DKSim.ga
 /* BLEND_MEM (2026-12-12, the hub: RotoWire loaded and banked but never showed): when this browser can't save the files
    (storage full: every slate keeps its source files here), they're kept in memory for this visit and said in red */
 var BLEND_MEM = {};
-function blendFiles() { if (BLEND_MEM[blendKey()]) return BLEND_MEM[blendKey()]; try { return JSON.parse(localStorage.getItem(blendKey()) || "null") || []; } catch (e) { return []; } }
+function blendFiles() { if (BLEND_MEM[blendKey()]) return BLEND_MEM[blendKey()]; return store(blendKey()) || []; }
 function blendLoad() {
   BLEND = null;
   var files = blendFiles();
@@ -1135,10 +1142,10 @@ function blendLoad() {
 var SRCDIFF = null, SRCNAME = { gajewski: "Gajewski", rotowire: "RotoWire" };
 function srcPrevKey() { return "dkcbb-srcprev:" + slate.draft_group_id; }
 function srcDiffKey() { return "dkcbb-srcdiff:" + slate.draft_group_id; }
-function srcPrev() { try { return JSON.parse(localStorage.getItem(srcPrevKey()) || "null") || {}; } catch (e) { return {}; } }
+function srcPrev() { return store(srcPrevKey()) || {}; }
 function srcDiffLoad() {
   SRCDIFF = null;
-  var meta = null; try { meta = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); } catch (e) {}
+  var meta = store(srcDiffKey()) || null;
   if (!meta || meta.dismissed || typeof DKBlend === "undefined" || !DKBlend.compare) return;
   var files = blendFiles(), prev = srcPrev(), res = [];
   Object.keys(meta.src || {}).sort().forEach(function (lab) {
@@ -1274,21 +1281,26 @@ function srcBankPlan(f) {                // {source, path stem, ext} for one pic
   var ids = rows.map(function (r) { return [String(r.id), DKBlend.norm(r.name), String(r.team || "").toUpperCase(), r.salary == null ? null : +r.salary]; });
   var m = DKBlend.match(p.rows.map(function (r) { return Object.assign({}, r); }), ids), n = Object.keys(m.map).length;
   var scope = n < p.rows.length ? "all" : String(slate.draft_group_id);
-  return { source: lab, stem: "data/dk/cbb/sources/" + lab + "/" + slate.day + "_" + scope, ext: ext };
+  return { source: lab, stem: "data/dk/cbb/sources/" + lab + "/" + slate.day + "_" + scope, ext: ext, day: slate.day };
 }
-// plan (optional, NBA mode): the file's {source, stem, ext} in place of srcBankPlan's (ETR's DK file, etrIngest)
-async function srcBank(files, plan) {
-  var c = srcBankCfg(), tok = c.token || syncCfg().token, msgs = [], nm = { gajewski: "Gajewski", rotowire: "RotoWire", etr: "ETR" };
-  if (!tok) { srcBankLine(["not banked: no token (Sync, Private repo token)"]); return; }
+// plan (optional, NBA mode): the file's {source, stem, ext} in place of srcBankPlan's (ETR's DK file, etrIngest).
+// Returns, per file, {path, sha} where it is confirmed in the private repo (already there, or just written), else null
+// (2026-12-14: kept on the stored file, so a retry and the housekeeping know); quiet: a retry, the line left alone.
+async function srcBank(files, plan, quiet) {
+  var c = srcBankCfg(), tok = c.token || syncCfg().token, msgs = [], nm = { gajewski: "Gajewski", rotowire: "RotoWire", etr: "ETR" }, out = files.map(function () { return null; });
+  return srcBank1(files, plan, c, tok, msgs, nm, out, quiet ? function () {} : srcBankLine);
+}
+async function srcBank1(files, plan, c, tok, msgs, nm, out, say) {
+  if (!tok) { say(["not banked: no token (Sync, Private repo token)"]); return out; }
   var api = function (path, opt) { return fetch("https://api.github.com/repos/" + c.repo + path, Object.assign({ cache: "no-store",
     headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } }, opt || {})); };
   try {
     var rr = await api("");
-    if (!rr.ok) { srcBankLine([rr.status === 404 || rr.status === 403 || rr.status === 401 ? "not banked: the token has no access to " + c.repo + " (Contents: Read and write)" : "error: the private repo answered " + rr.status]); return; }
+    if (!rr.ok) { say([rr.status === 404 || rr.status === 403 || rr.status === 401 ? "not banked: the token has no access to " + c.repo + " (Contents: Read and write)" : "error: the private repo answered " + rr.status]); return out; }
     var rj = await rr.json();
-    if (rj.private !== true) { srcBankLine(["not banked: " + c.repo + " is not private"]); return; }
-  } catch (e) { srcBankLine(["error: offline"]); return; }
-  srcBankLine(["banking…"]);
+    if (rj.private !== true) { say(["not banked: " + c.repo + " is not private"]); return out; }
+  } catch (e) { say(["error: offline"]); return out; }
+  say(["banking…"]);
   for (var i = 0; i < files.length; i++) {
     var f = files[i], pl, who;
     try { pl = plan ? plan(f) : srcBankPlan(f); } catch (e) { msgs.push(f.name + ": error: unreadable"); continue; }
@@ -1303,14 +1315,15 @@ async function srcBank(files, plan) {
           var pth = pl.stem + (k > 1 ? "_" + k : "") + "." + e, g = await api("/contents/" + pth);
           if (g.ok) {
             var gj = await g.json(); taken = true;
-            if (want.indexOf(gj.sha) >= 0) { msgs.push(who + ": already banked" + (k > 1 || e !== pl.ext ? " (" + pth.split("/").pop() + ")" : "")); done = true; break; }
+            if (want.indexOf(gj.sha) >= 0) { msgs.push(who + ": already banked" + (k > 1 || e !== pl.ext ? " (" + pth.split("/").pop() + ")" : "")); out[i] = { path: pth, sha: gj.sha }; done = true; break; }
           } else if (g.status !== 404) { bad = g.status; break; }
         }
         if (done) break;
         if (bad) { msgs.push(who + ": error: " + bad); done = true; break; }
         if (taken) continue;            // a different file already there: never overwrite, try the next suffix
         var put = await api("/contents/" + path, { method: "PUT", body: JSON.stringify({
-          message: "Bank external " + (CBB_ONLY ? "CBB" : "NBA") + " projection source (" + pl.source + ") for " + slate.day + " from the DK page", content: b64utf8(f.text) }) });
+          message: "Bank external " + (CBB_ONLY ? "CBB" : "NBA") + " projection source (" + pl.source + ") for " + (pl.day || slate.day) + " from the DK page", content: b64utf8(f.text) }) });
+        if (put.ok) { try { var pj = await put.json(); if (pj && pj.content && pj.content.sha) out[i] = { path: path, sha: pj.content.sha }; } catch (x) {} }
         msgs.push(put.ok ? who + ": banked to private repo \u2713" + (k > 1 ? " as " + path.split("/").pop() + " (differs from the file already banked)" : "")
                          : who + ": error: " + put.status);
         done = true;
@@ -1318,7 +1331,150 @@ async function srcBank(files, plan) {
       if (!done) msgs.push(who + ": error: too many versions");
     } catch (e) { msgs.push(who + ": error: offline"); }
   }
-  srcBankLine(msgs);
+  say(msgs);
+  return out;
+}
+/* Storage housekeeping (2026-12-14, Jon via the hub; this browser's storage filled on 12-10, 12-12 and 12-14). On each
+   load, once the slate opens (storeHouse), for this page's sport only:
+   1. the copies that fired once are retried: a source file not yet confirmed in the private repo is banked again (quiet;
+      where it banked is kept on the file), and a swap log with exports the sync repo lacks is merged with it and pushed;
+   2. old slates are cleaned, never the open one. A slate's source files (dkcbb-src:, srcprev:, srcdiff:) and NBA's ETR
+      file go only when the slate is no longer listed or more than 3 days past lock AND every file is confirmed in the
+      private repo right now (its path answers with the same sha); no token, offline or any doubt: kept. The field caches
+      (dkcbb-fvb:, dknba-pool:) go by age alone (3 days past lock; a slate with no age known, once it's unlisted). The
+      bank, the cut, the portfolios, the swap log and the entries file are never deleted here;
+   3. the storage line: localStorage used of its quota (5,242,880 characters in Chrome), the whole origin's use, and how
+      many files aren't backed up yet (red when any aren't, or localStorage is 80% full). */
+var LS_QUOTA = 5242880, CLEAN_AGE = 3 * 86400000, HOUSE = { busy: false, unbacked: [] };
+function lsJson(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+function lockAtNote(slates) {          // each listed slate's lock (its start), kept to age it after the mirror stops listing it
+  var m = lsJson("dkcbb:lockAt", {}), now = Date.now();
+  (slates || []).forEach(function (s) { var t = Date.parse(s.start); if (isFinite(t)) m[String(s.draft_group_id)] = t; });
+  Object.keys(m).forEach(function (g) { if (now - m[g] > 60 * 86400000) delete m[g]; });
+  try { localStorage.setItem("dkcbb:lockAt", JSON.stringify(m)); } catch (e) {}
+}
+function slateAge(dg, v) {             // ms since the slate locked; null when unknown
+  var t = lsJson("dkcbb:lockAt", {})[dg];
+  if (t == null) {                     // a slate from before 2026-12-14: the newest time stored with it, + a day
+    var ts = [], add = function (x) { if (x && x.at) ts.push(Date.parse(x.at)); if (x && x.meta && x.meta.at) ts.push(Date.parse(x.meta.at)); };
+    (Array.isArray(v) ? v : v && typeof v === "object" ? [v].concat(Object.keys(v).map(function (k) { return v[k]; })) : []).forEach(add);
+    ts = ts.filter(isFinite); if (!ts.length) return null;
+    t = Math.max.apply(null, ts) + 86400000;
+  }
+  return Date.now() - t;
+}
+async function bankConfirm(b) {        // true: that exact file (path, sha) is in the private repo now; false: it isn't; null: can't tell
+  if (!b || !b.path || !b.sha) return false;
+  var c = srcBankCfg(), tok = c.token || syncCfg().token; if (!tok) return null;
+  try {
+    var r = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + b.path, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } });
+    if (r.status === 404) return false; if (!r.ok) return null;
+    var j = await r.json(); return j.sha === b.sha;
+  } catch (e) { return null; }
+}
+async function allConfirmed(list) {    // every file confirmed now (an empty list is)
+  for (var i = 0; i < list.length; i++) if ((await bankConfirm(list[i] && list[i].bank)) !== true) return false;
+  return true;
+}
+async function bigAll(pre) {           // [{k, dg}] for one prefix, IndexedDB and any localStorage copy
+  var ks = {};
+  (IDB ? await idbKeys() : []).forEach(function (k) { k = String(k); if (k.indexOf(pre) === 0) ks[k] = 1; });
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(pre) === 0) ks[k] = 1; } } catch (e) {}
+  return Object.keys(ks).map(function (k) { return { k: k, dg: k.slice(pre.length) }; });
+}
+async function srcMark(dg, files, res) {    // where the files banked, onto the stored copies (matched by their text)
+  if (res && res.some(Boolean)) {
+    var k = "dkcbb-src:" + dg, have = await bigGet(k), hit = false;
+    (have || []).forEach(function (h) { files.forEach(function (f, i) { if (res[i] && h.text === f.text) { h.bank = res[i]; hit = true; } }); });
+    if (hit) store(k, have);
+  }
+  storeLine();
+}
+async function swapLogMark(dg, remote) {    // the exports the sync repo now holds, marked on this browser's log
+  var k = "dkcbb-swaplog:" + dg, log = await bigGet(k), have = {}, ch = false; if (!log) return;
+  remote.forEach(function (x) { have[x.exported] = 1; });
+  log.forEach(function (x) { if (have[x.exported] && !x._synced) { x._synced = 1; ch = true; } });
+  if (ch) store(k, log);
+  storeLine();
+}
+async function swapLogPush(dg, log) {       // a log whose exports the sync repo lacks: merged with what's there, pushed
+  if (!syncOn()) return;
+  var path = (CBB_ONLY ? "cbb/" : "nba/") + dg + "/swaplog.json", rem = [], day = null, r;
+  try { r = await syncApi(path); } catch (e) { return; }
+  if (r.status !== 404) {              // there: read whole first (offline or unreadable: nothing is written)
+    if (!r.ok) return;
+    var cur = await syncGet(path); if (!cur) return;
+    try { var d = JSON.parse(cur.text); rem = d.log || []; day = d.day || null; } catch (e) { return; }
+  }
+  var have = {}; rem.forEach(function (x) { have[x.exported] = 1; });
+  var add = log.filter(function (x) { return !have[x.exported]; }).map(function (x) { var y = Object.assign({}, x); delete y._synced; return y; });
+  if (!day) { var s = (doc.slates || []).find(function (x) { return String(x.draft_group_id) === dg; }), t = log[0] && Date.parse(log[0].at);
+    day = s && s.day ? s.day : isFinite(t) ? new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : null; }
+  if (add.length && !(await syncPut(path, JSON.stringify({ kind: "dk-swap-log", slate: dg, day: day, log: rem.concat(add) })))) return;
+  await swapLogMark(dg, rem.concat(add));
+}
+async function storeHouse() {
+  if (HOUSE.busy || !doc || !(doc.slates || []).length) return storeLine();
+  HOUSE.busy = true;
+  try {
+    var listed = {}, open = slate ? String(slate.draft_group_id) : null, nd = nbaDgs();
+    doc.slates.forEach(function (s) { listed[String(s.draft_group_id)] = 1; });
+    var mine = function (g) { return CBB_ONLY ? !nd[g] : !!nd[g]; };
+    var old = function (g, v) { var a = slateAge(g, v); return g !== open && (!listed[g] || (a != null && a > CLEAN_AGE)); };
+    var aged = function (g, v) { var a = slateAge(g, v); return g !== open && (a != null ? a > CLEAN_AGE : !listed[g]); };
+    // 1. the retries
+    var src = await bigAll("dkcbb-src:");
+    for (var i = 0; i < src.length; i++) {
+      var g = src[i].dg; if (!mine(g)) continue;
+      var files = await bigGet(src[i].k), need = (files || []).filter(function (f) { return !f.bank && (f.plan || g === open); });
+      if (need.length) await srcMark(g, need, await srcBank(need, function (f) { return f.plan || srcBankPlan(f); }, true));
+    }
+    var logs = await bigAll("dkcbb-swaplog:");
+    for (var j = 0; j < logs.length; j++) {
+      if (!mine(logs[j].dg)) continue;
+      var lg = await bigGet(logs[j].k);
+      if (lg && lg.some(function (x) { return !x._synced; })) await swapLogPush(logs[j].dg, lg);
+    }
+    // 2. the cleaning
+    if (CBB_ONLY) {
+      var pre = ["dkcbb-src:", "dkcbb-srcprev:", "dkcbb-srcdiff:"], gs = {};
+      for (var p = 0; p < pre.length; p++) (await bigAll(pre[p])).forEach(function (x) { if (mine(x.dg)) gs[x.dg] = 1; });
+      for (var g2 in gs) {
+        var f2 = await bigGet("dkcbb-src:" + g2), pv = await bigGet("dkcbb-srcprev:" + g2), pl = pv ? Object.keys(pv).map(function (k) { return pv[k]; }) : [];
+        if (!old(g2, (f2 || []).concat(pl))) continue;
+        if (f2 && !(await allConfirmed(f2))) continue;      // one file unconfirmed: the slate's files all stay
+        if (!pl.length || await allConfirmed(pl)) bigDel("dkcbb-srcprev:" + g2);
+        if (f2) bigDel("dkcbb-src:" + g2);
+        bigDel("dkcbb-srcdiff:" + g2);
+      }
+      var fv = await bigAll("dkcbb-fvb:");
+      for (var q = 0; q < fv.length; q++) if (mine(fv[q].dg) && aged(fv[q].dg, await bigGet(fv[q].k))) bigDel(fv[q].k);
+    } else {
+      var et = await bigAll("dknba-etr:");
+      for (var u = 0; u < et.length; u++) { var ev = await bigGet(et[u].k); if (mine(et[u].dg) && ev && old(et[u].dg, ev) && (await bankConfirm(ev.bank)) === true) bigDel(et[u].k); }
+      var po = await bigAll("dknba-pool:");
+      for (var w = 0; w < po.length; w++) if (mine(po[w].dg) && aged(po[w].dg, await bigGet(po[w].k))) bigDel(po[w].k);
+    }
+  } catch (e) { /* housekeeping never stops the page */ }
+  finally { HOUSE.busy = false; }
+  return storeLine();
+}
+async function storeLine() {
+  var el = $("storeLine"); if (!el) return;
+  var un = [];
+  try {
+    for (var x of await bigAll("dkcbb-src:")) (await bigGet(x.k) || []).forEach(function (f) { if (!f.bank) un.push(f.name + " (" + x.dg + ")"); });
+    for (var y of await bigAll("dknba-etr:")) { var e = await bigGet(y.k); if (e && !e.bank) un.push("ETR (" + y.dg + ")"); }
+    for (var z of await bigAll("dkcbb-swaplog:")) { var l = await bigGet(z.k); if (l && l.some(function (t) { return !t._synced; })) un.push("swap log (" + z.dg + ")"); }
+  } catch (e2) {}
+  HOUSE.unbacked = un;
+  var n = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } } catch (e3) {}
+  var est = null; try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e4) {}
+  var pct = n / LS_QUOTA;
+  el.textContent = "Storage: " + (n / 1048576).toFixed(1) + " of 5.0 MB (" + Math.round(100 * pct) + "%) in localStorage" +
+    (est && est.usage != null ? " · " + (est.usage / 1048576).toFixed(1) + " MB in all" : "") + " · " + un.length + " not backed up";
+  el.className = "note" + (pct >= 0.8 || un.length ? " bad" : "");
+  el.title = un.length ? "Not yet confirmed in the private repo (source files, ETR) or the sync repo (swap logs): " + un.join("; ") : "";
 }
 /* Your Out toggle (a Questionable player you rule out, e.g. 2026-11-18's Stokes): he's Out for the draw and the pick,
    and his team's other players share 200 minutes again (DKSim.fitMinutes, the projection's own rule), each one's
@@ -1688,14 +1844,9 @@ async function load() {
     return;
   }
   try { await bigInit((doc.slates || []).map(function (s) { return String(s.draft_group_id); })); } catch (e) {}
-  if (CBB_ONLY) try {      // source files of slates no longer listed (2026-11-30): they only take space
-    var live = {}; (doc.slates || []).forEach(function (s) { live[String(s.draft_group_id)] = 1; });
-    var gone = []; for (var si = 0; si < localStorage.length; si++) { var sk = localStorage.key(si), sm = /^dkcbb-src(?:prev|diff)?:(.+)$/.exec(sk || ""); if (sm && !live[sm[1]]) gone.push(sk); }
-    gone.forEach(function (sk) { localStorage.removeItem(sk); });
-  } catch (e) {}
-  if (!CBB_ONLY) try {     // NBA (2026-12-11, the 12-10 storage-quota fix): ETR's file and the field pool of slates no longer listed
-    nbaGoneKeys(doc.slates).forEach(function (sk) { localStorage.removeItem(sk); });
-  } catch (e) {}
+  // source files / ETR / field caches of old slates (2026-11-30 CBB, 2026-12-11 NBA: deleted once unlisted; from 2026-12-14
+  // only once confirmed in the private repo, caches by age): storeHouse, after the slate opens
+  lockAtNote(doc.slates);
   // X news (cbb_news.json) is no longer fetched (2026-12-11): the news read was switched off and the workflow wrote an empty
   // file; news, newsUnsourced and analyst stay empty, exactly as that file left them
   news = []; newsUnsourced = []; analyst = [];
@@ -1754,6 +1905,7 @@ async function load() {
   // Reload on the same slate keeps the bank, the cut, the picks and the entries file as they are in this page (the
   // bank can outgrow the browser's storage, 2026-11-19), and takes the new rows, contests and field
   pick(!!(slate && BANK && sel.value === keep && String(slate.draft_group_id) === keep));
+  storeHouse();
 }
 
 var SCAN_FADE_OWN = 15;   // a fade read needs 15%+ field ownership (the operator, 2026-11-24)
@@ -2397,13 +2549,13 @@ function fvbSave(dg, key, b, meta) {
   try {
     var ids = Object.keys(b.own_raw), ix = {}; ids.forEach(function (k, i) { ix[k] = i; });
     var enc = function (Ls) { return Ls.map(function (L) { return L.map(function (k) { return ix[k]; }); }); };
-    localStorage.setItem("dkcbb-fvb:" + dg, JSON.stringify({ key: key, ids: ids, raw: ids.map(function (k) { return b.own_raw[k]; }), own: ids.map(function (k) { return b.own[k]; }),
-      field: enc(b.field), pool: enc(b.field_pool), m: b.m, meta: meta }));
+    store("dkcbb-fvb:" + dg, { key: key, ids: ids, raw: ids.map(function (k) { return b.own_raw[k]; }), own: ids.map(function (k) { return b.own[k]; }),
+      field: enc(b.field), pool: enc(b.field_pool), m: b.m, meta: meta, at: new Date().toISOString() });
   } catch (e) {}
 }
 function fvbLoad(dg, key) {
   try {
-    var c = JSON.parse(localStorage.getItem("dkcbb-fvb:" + dg) || "null"); if (!c || c.key !== key) return null;
+    var c = store("dkcbb-fvb:" + dg); if (!c || c.key !== key) return null;
     var dec = function (Ls) { return Ls.map(function (L) { return L.map(function (i) { return c.ids[i]; }); }); }, raw = {}, own = {};
     c.ids.forEach(function (k, i) { raw[k] = c.raw[i]; own[k] = c.own[i]; });
     return { b: { own_raw: raw, own: own, field: dec(c.field), field_pool: dec(c.pool), m: c.m }, meta: c.meta };
@@ -6714,8 +6866,7 @@ function swapMine(fromSync) {
    (scripts/dk_eval.py swaps --group; 2026-11-24: the Save swap log button retired). */
 function swapLog(edits) {
   if (!slate || !SWAP.res) return;
-  var key = "dkcbb-swaplog:" + slate.draft_group_id, log = [];
-  try { log = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+  var key = "dkcbb-swaplog:" + slate.draft_group_id, log = store(key) || [];
   var entry = { at: new Date(SWAP.at).toISOString(), exported: new Date().toISOString(), entries: SWAP.res.map(function (p0) { var p = swapPick(p0);
     return { contest: (SWAP.ent.rows.find(function (r) { return r.entryId === p0.entryId; }) || {}).contestId || null, before: p0.ids, after: p.next, accepted: !!edits[p0.entryId],
              cur: p.cur, steps: p.steps.map(function (x) { return { out: x.swap[0], in: x.swap[1], ev: x.score.ev, cash: x.score.cash, top1: x.score.top1 }; }), chalk: p.chalk || 1 }; }) };
@@ -6729,7 +6880,7 @@ function swapLog(edits) {
   // against (own: projected ownership; stand: standings) and the contests whose real lineups (standings) were loaded
   entry.field = swapB5() ? "own" : "stand"; entry.stand = SWAP.stand.map(function (f) { return swapCid(f.name); }).filter(Boolean);     // NBA too from 2026-12-11
   log.push(entry);
-  try { localStorage.setItem(key, JSON.stringify(log)); } catch (e) {}
+  store(key, log);
   syncLog(entry);
 }
 /* the standings add up (2026-11-23, the owner: a phone picks one file at a time): each pick is added, a contest picked
@@ -6896,10 +7047,10 @@ document.addEventListener("visibilitychange", function () {
 });
 async function syncLog(entry) {         // the swap log, merged across devices (by export time)
   if (!syncOn() || !slate) return;
-  var path = syncDir() + "swaplog.json", cur = await syncGet(path), log = [];
+  var dg = String(slate.draft_group_id), path = syncDir() + "swaplog.json", cur = await syncGet(path), log = [];
   try { log = cur ? JSON.parse(cur.text).log || [] : []; } catch (e) {}
   if (!log.some(function (x) { return x.exported === entry.exported; })) log.push(entry);
-  syncPut(path, JSON.stringify({ kind: "dk-swap-log", slate: String(slate.draft_group_id), day: slate.day, log: log }));
+  if (await syncPut(path, JSON.stringify({ kind: "dk-swap-log", slate: dg, day: slate.day, log: log }))) swapLogMark(dg, log);
 }
 async function syncPull() {             // when a slate opens: the newer of each file, this device's or the repo's
   if (!slate) return;
@@ -7799,41 +7950,7 @@ $("bankClear").addEventListener("click", function () {
   if (!confirm("Clear the bank (" + BANK.lineups.length + " lineups)?")) return;
   BANK = { lineups: [], tags: [], tagRules: {}, groups: {} }; CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(true); renderBank(); renderEntries(); $("pfExport").disabled = true;
 });
-/* Clear old slates (2026-11-20, the operator): the browser keeps each slate's bank, cut, portfolios (and the one before
-   the last fill), entries file and scan by draft group. This removes those of every slate except today's (Pacific),
-   any not yet locked and the one open, after asking with the count and the space it frees. Settings (dkcbb:<group>),
-   dkcbb:nb and dkcbb:slatePick stay. Today's portfolios must survive the games: the Live page reads dkcbb-pf: for exposures. */
-var OLD_KEYS = ["dkcbb-bank:", "dkcbb-cut:", "dkcbb-pf:", "dkcbb-pf-prev:", "dkcbb-pflu:", "dkcbb-entries:", "dkcbb-scan:", "dkcbb-mylu:", "dkcbb-swaplog:", "dkcbb-swapev:"];
-async function oldSlateKeys(now) {     // localStorage and IndexedDB (the banks, cuts and scans live there since 2026-11-20)
-  var pday = function (t) { return new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }, today = pday(now || Date.now()), keep = {};
-  ((doc && doc.slates) || []).forEach(function (s) { if (pday(s.start) === today || !s.locked || new Date(s.start).getTime() > (now || Date.now())) keep[String(s.draft_group_id)] = 1; });
-  if (slate) keep[String(slate.draft_group_id)] = 1;
-  var out = [], idb = [], bytes = 0, groups = {}, nd = nbaDgs();
-  // each sport clears only its own slates (NBA mode's draft groups are listed in dknba:dgs)
-  var mine = function (g) { return CBB_ONLY ? !nd[g] : !!nd[g]; };
-  var old = function (k) { var pre = OLD_KEYS.find(function (p) { return k.indexOf(p) === 0; }); return pre && !keep[k.slice(pre.length)] && mine(k.slice(pre.length)) ? k.slice(pre.length) : null; };
-  for (var i = 0; i < localStorage.length; i++) {
-    var k = localStorage.key(i), g = old(k);
-    if (g == null) continue;
-    out.push(k); groups[g] = 1; bytes += 2 * (k.length + (localStorage.getItem(k) || "").length);
-  }
-  var ik = IDB ? await idbKeys() : [];
-  for (var j = 0; j < ik.length; j++) {
-    var g2 = old(String(ik[j]));
-    if (g2 == null) continue;
-    var v = ik[j] in BIGMEM ? BIGMEM[ik[j]] : await idbGet(ik[j]);
-    idb.push(ik[j]); groups[g2] = 1; bytes += 2 * (String(ik[j]).length + JSON.stringify(v || null).length);
-  }
-  return { keys: out, idb: idb, slates: Object.keys(groups).length, bytes: bytes };
-}
-$("clearOld").addEventListener("click", async function () {
-  var o; try { o = await oldSlateKeys(); } catch (e) { $("buildStatus").textContent = "This browser's storage isn't readable here."; return; }
-  if (!o.keys.length && !o.idb.length) { $("buildStatus").textContent = "No old slates saved in this browser."; return; }
-  if (!confirm("Remove " + o.slates + " old slate" + (o.slates === 1 ? "" : "s") + "' saved banks, cuts, portfolios, entries and scans (about " + (o.bytes / 1048576).toFixed(1) + " MB)? Today's slates, unlocked ones and this one stay.")) return;
-  o.keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-  for (var i = 0; i < o.idb.length; i++) { delete BIGMEM[o.idb[i]]; await idbDel(o.idb[i]); }
-  $("buildStatus").textContent = "Cleared " + o.slates + " old slate" + (o.slates === 1 ? "" : "s") + " (about " + (o.bytes / 1048576).toFixed(1) + " MB freed).";
-});
+/* Clear old slates (2026-11-20) was retired 2026-12-14 (Jon via the hub): old slates are cleaned on load (storeHouse). */
 $("cutUnlisted").addEventListener("click", function (e) { if (e.target.id === "contestCheck") refreshContests(); });
 $("entriesFile").addEventListener("change", function (e) {
   var f = e.target.files[0]; if (!f) return;
@@ -8458,25 +8575,26 @@ function srcIngest(files) {
       if (!old) { meta.src[lab] = "first"; delete prev[lab]; }
       else if (DKBlend.sameText(old.text, f.text)) meta.src[lab] = "same";
       else { meta.src[lab] = "diff"; prev[lab] = old; }
-      have.push({ name: f.name, text: f.text, at: at });
+      var e = { name: f.name, text: f.text, at: at }; try { e.plan = srcBankPlan(f); } catch (x) {}      // where it banks: kept for a retry on any later load
+      have.push(e);
     });
-    var saved = true;
-    try { localStorage.setItem(blendKey(), JSON.stringify(have)); delete BLEND_MEM[blendKey()]; } catch (x) { saved = false; BLEND_MEM[blendKey()] = have; }
+    var saved = !!store(blendKey(), have), dg = String(slate.draft_group_id);
+    if (saved) delete BLEND_MEM[blendKey()]; else BLEND_MEM[blendKey()] = have;
     $("srcSaveLine").hidden = saved;
     $("srcSaveLine").textContent = saved ? "" : "Couldn't save the source files in this browser (its storage is full): they're used for this visit only; a reload drops them.";
-    try { localStorage.setItem(srcPrevKey(), JSON.stringify(prev)); localStorage.setItem(srcDiffKey(), JSON.stringify(meta)); } catch (x) {}
+    store(srcPrevKey(), prev); store(srcDiffKey(), meta);
     blendLoad(); renderPlayers();
-    srcBank(files);
+    srcBank(files).then(function (res) { return srcMark(dg, files, res); });
   }
 }
 $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlayers(); });
-$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; try { localStorage.removeItem(blendKey()); localStorage.removeItem(srcPrevKey()); localStorage.removeItem(srcDiffKey()); } catch (x) {} blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
+$("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
-  try { var m = JSON.parse(localStorage.getItem(srcDiffKey()) || "null"); if (m) { m.dismissed = true; localStorage.setItem(srcDiffKey(), JSON.stringify(m)); } } catch (x) {}
+  var m = store(srcDiffKey()); if (m) { m.dismissed = true; store(srcDiffKey(), m); }
   SRCDIFF = null; srcDiffPaint(); renderSteps();
 });
 $("clearLx").addEventListener("click", function () { state.lock = {}; state.excl = {}; state.cap = {}; state.floor = {}; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); });

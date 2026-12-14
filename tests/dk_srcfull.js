@@ -2,6 +2,8 @@
 // said banked, and the RW column stayed empty; srcIngest's save failed silently and the blend reread the old files). On the
 // fixture slate: Gajewski loaded and saved; storage filled to the quota; RotoWire loaded: it is used (the blend has both, the
 // RW minutes column shows him) and a red line says it couldn't be saved; Clear drops it; with room again, a load saves as before.
+// From 2026-12-14 (the storage fix) the source files live in IndexedDB: with localStorage full they load AND save, a reload
+// brings them back, and the red line is for IndexedDB refusing the write.
 //   node tests/dk_srcfull.js
 const { chromium } = require("playwright");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -24,31 +26,40 @@ const RW = [",,,,Projected Stats,,,,,,,", "Name,Team,Opp,Pos,MIN,PTS,REB,AST,STL
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector(".row");
 
-  const look = () => pg.evaluate(() => { const r = rows.find(x => x.name === "Milan Momcilovic"), per = BLEND && BLEND.per && BLEND.per[r.id];
+  const look = () => pg.evaluate(async () => { const r = rows.find(x => x.name === "Milan Momcilovic"), per = BLEND && BLEND.per && BLEND.per[r.id];
     renderPlayers(); const el = [...document.querySelectorAll("#players .row")].find(x => x.textContent.indexOf("Milan Momcilovic") >= 0);
-    let stored = []; try { stored = JSON.parse(localStorage.getItem(blendKey()) || "[]").map(f => f.name); } catch (e) {}
+    await new Promise(res => setTimeout(res, 300));      // the IndexedDB write settles
+    const stored = ((await idbGet(blendKey())) || []).map(f => f.name);
+    await storeLine();
     return { srcs: BLEND ? BLEND.sources.map(x => x.source) : [], rwMin: per && per.rotowire ? per.rotowire.min : null, cells: el ? [...el.querySelectorAll(".col-msrc")].map(c => c.textContent) : [],
-             line: $("srcSaveLine").hidden ? "" : $("srcSaveLine").textContent, stored }; });
+             line: $("srcSaveLine").hidden ? "" : $("srcSaveLine").textContent, stored, inLs: Object.keys(localStorage).filter(k => k.indexOf("dkcbb-src") === 0).length,
+             meter: $("storeLine").textContent, meterBad: $("storeLine").classList.contains("bad") }; });
   await pg.evaluate(t => srcIngest([{ name: "gj.tsv", text: t }]), GJ);
   const a = await look();
-  check("Gajewski loads and saves; no red line", a.srcs.join() === "gajewski" && a.stored.length === 1 && a.line === "", JSON.stringify(a));
-  const filled = await pg.evaluate(() => { let i = 0, err = null;      // big blocks, then smaller, down to one character: no room left at all
+  check("Gajewski loads and saves (IndexedDB, not localStorage); no red line", a.srcs.join() === "gajewski" && a.stored.length === 1 && a.inLs === 0 && a.line === "", JSON.stringify(a));
+  const fill = () => pg.evaluate(() => { let i = 0, err = null;      // big blocks, then smaller, down to one character: no room left at all
     for (let sz = 256 * 1024; sz >= 1; sz = Math.floor(sz / 4)) { const blk = "x".repeat(sz);
       for (;;) { try { localStorage.setItem("junk" + i, blk); i++; } catch (e) { err = e.name; break; } } }
     return { i, err }; });
-  check("the fixture fills this browser's storage to the quota", !!filled.err, JSON.stringify(filled));
+  const filled = await fill();
+  check("the fixture fills this browser's localStorage to the quota", !!filled.err, JSON.stringify(filled));
   await pg.evaluate(t => srcIngest([{ name: "rotowire.csv", text: t }]), RW);
   const c = await look();
-  check("storage full: RotoWire is used all the same (the blend has both, his RW minutes 27 in the column)",
-        c.srcs.join() === "gajewski,rotowire" && c.rwMin === 27 && c.cells.indexOf("27") >= 0, JSON.stringify(c));
-  check("storage full: a red line says the files couldn't be saved (this visit only); storage still holds the old file", /Couldn't save the source files/.test(c.line) && c.stored.length === 1, JSON.stringify(c));
+  check("localStorage full: RotoWire loads and saves all the same (the blend has both, his RW minutes 27; both files stored); no red line",
+        c.srcs.join() === "gajewski,rotowire" && c.rwMin === 27 && c.cells.indexOf("27") >= 0 && c.stored.length === 2 && c.line === "", JSON.stringify(c));
+  check("localStorage full: the storage line says so, in red (100%)", /^Storage: [\d.]+ of 5\.0 MB \((99|100)%\)/.test(c.meter) && c.meterBad, JSON.stringify(c));
+  await pg.reload(); await pg.waitForSelector(".row");
+  await pg.waitForFunction(() => BLEND && BLEND.sources.length === 2, null, { timeout: 15000 }).catch(() => {});
+  const r = await look();
+  check("a reload with localStorage still full: both files come back from IndexedDB and load", r.srcs.join() === "gajewski,rotowire" && r.rwMin === 27 && r.stored.length === 2, JSON.stringify(r));
+  const refused = await pg.evaluate(async t => { const p0 = idbPut; idbPut = () => Promise.resolve(false);
+    srcIngest([{ name: "rotowire.csv", text: t.replace("27.0", "28.0") }]); await new Promise(res => setTimeout(res, 300)); idbPut = p0;
+    return $("srcSaveLine").hidden ? "" : $("srcSaveLine").textContent; }, RW);
+  check("IndexedDB refusing the write: a red line says the files couldn't be saved (this visit only)", /Couldn't save the source files/.test(refused), refused);
   await pg.click("#srcClear").catch(() => pg.evaluate(() => $("srcClear").click()));
   const d = await look();
-  check("Clear drops the files kept in memory too", d.srcs.length === 0, JSON.stringify(d));
+  check("Clear drops the files, kept and in memory", d.srcs.length === 0 && d.stored.length === 0, JSON.stringify(d));
   await pg.evaluate(() => { for (let i = 0; i < 2000; i++) localStorage.removeItem("junk" + i); });
-  await pg.evaluate(([g, r]) => { srcIngest([{ name: "gj.tsv", text: g }]); srcIngest([{ name: "rotowire.csv", text: r }]); }, [GJ, RW]);
-  const e = await look();
-  check("with room again: both load and save, the red line gone", e.srcs.join() === "gajewski,rotowire" && e.stored.length === 2 && e.line === "", JSON.stringify(e));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await b.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

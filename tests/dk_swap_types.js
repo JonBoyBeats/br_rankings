@@ -150,10 +150,10 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   // the swap log (S3): each entry's contest type, its rule failures and flags as entered and after, and the ownership they were on
   await runOwn("own", "75");
   const lg = await pg.evaluate(() => {
-    try { localStorage.removeItem("dkcbb-swaplog:" + slate.draft_group_id); } catch (e) {}
+    bigDel("dkcbb-swaplog:" + slate.draft_group_id);
     SWAP.acc = {}; SWAP.res.filter(p => p.steps.length).forEach(p => { SWAP.acc[p.entryId] = 1; });
     swapExport();
-    const e = (JSON.parse(localStorage.getItem("dkcbb-swaplog:" + slate.draft_group_id) || "[]").pop() || {}).entries || [];
+    const e = ((store("dkcbb-swaplog:" + slate.draft_group_id) || []).slice(-1)[0] || {}).entries || [];
     return { n: e.length, ok: e.every((x, k) => { const p = SWAP.res[k], R = p.rules;
       return x.type === contestType(contestOf(x.contest)) && x.rules && x.rules.own === "page" && x.rules.set === rulesFor(contestOf(x.contest)) &&
         JSON.stringify(x.rules.before) === JSON.stringify(R.before) && JSON.stringify(x.rules.after) === JSON.stringify(R.after); }),

@@ -919,8 +919,8 @@ function audit(name, L, o) {
     bankLoadState();
     const back = BANK.lineups.length === n0 && JSON.stringify(bankPack(BANK)) === before && JSON.stringify(CUT) === cutBefore;
     localStorage.setItem("brr:locks:test", "nba");
-    let threw = false, r; try { r = store("dkcbb-entries:big", { x: "y".repeat(600000) }); } catch (e) { threw = true; }
-    const capped = r === null && !threw && localStorage.getItem("dkcbb-entries:big") === null && localStorage.getItem("brr:locks:test") === "nba";
+    let threw = false, r; try { r = store("dkcbb-pf:big", { x: "y".repeat(600000) }); } catch (e) { threw = true; }
+    const capped = r === null && !threw && localStorage.getItem("dkcbb-pf:big") === null && localStorage.getItem("brr:locks:test") === "nba";
     localStorage.removeItem("brr:locks:test");
     let use = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf("dkcbb") === 0) use += 2 * (k.length + localStorage.getItem(k).length); }
     BANK = held; bankSaveState(); await new Promise(r => setTimeout(r, 200)); renderBank(); renderEntries();
@@ -1738,20 +1738,12 @@ function audit(name, L, o) {
         tuDefaultOn && tu.open === 0 && /^auto top-up: .+ \d+ seats?, breaks .+ \+\d+ (night|contest)/.test(tu.note) && tu.named > 0 && tu.overNight && tu.seats > 0 && tu.unique && tu.strandHidden, JSON.stringify(tu));
   await pg.uncheck("#autoTopUp");
   await pg.fill("#maxNight", night0);
-  // Clear old slates: other slates' banks / cuts / portfolios / entries / scans go after asking; this slate's stay, and settings
-  const co = await pg.evaluate(async () => {
-    const dg = String(slate.draft_group_id), keys = ["dkcbb-bank:999001", "dkcbb-cut:999001", "dkcbb-pf:999001", "dkcbb-pf-prev:999001", "dkcbb-entries:999001", "dkcbb-scan:999001", "dkcbb:999001"];
-    keys.forEach(k => localStorage.setItem(k, JSON.stringify({ x: 1 })));
-    const mine = localStorage.getItem("dkcbb-pf:" + dg), asked = []; const c0 = window.confirm; window.confirm = m => { asked.push(m); return true; };
-    document.getElementById("clearOld").click();
-    for (let t = 0; t < 40 && !/Cleared|No old slates/.test(document.getElementById("buildStatus").textContent); t++) await new Promise(r => setTimeout(r, 50));
-    window.confirm = c0;
-    return { asked, gone: keys.slice(0, 6).every(k => localStorage.getItem(k) === null), settings: localStorage.getItem("dkcbb:999001") !== null, mine: localStorage.getItem("dkcbb-pf:" + dg) === mine && mine !== null,
-             msg: document.getElementById("buildStatus").textContent, note: [...document.querySelectorAll('section.step[data-step="bank"]')].some(x => /Closing the tab after a slate/.test(x.textContent)) };
-  });
-  check("clear old slates: asks with the count and space, removes another slate's bank / cut / portfolios / entries / scan, keeps this slate's and the settings; a line under Clear bank",
-        co.asked.length === 1 && /Remove 1 old slate.+about [\d.]+ MB/.test(co.asked[0]) && co.gone && co.settings && co.mine && /Cleared 1 old slate/.test(co.msg) && co.note, JSON.stringify(co));
-  await pg.evaluate(() => localStorage.removeItem("dkcbb:999001"));
+  // Clear old slates retired 2026-12-14 (old slates are cleaned on load, storeHouse; tests/dk_storehouse.js): no button,
+  // the line under Clear bank stays, and the storage line shows
+  const co = await pg.evaluate(() => ({ btn: !!document.getElementById("clearOld"), line: document.getElementById("storeLine").textContent,
+    note: [...document.querySelectorAll('section.step[data-step="bank"]')].some(x => /Closing the tab after a slate/.test(x.textContent)) }));
+  check("clear old slates retired: no button; the line under Clear bank stays; the storage line shows use of 5.0 MB and what isn't backed up",
+        !co.btn && co.note && /^Storage: [\d.]+ of 5\.0 MB \(\d+%\) in localStorage.* \d+ not backed up$/.test(co.line), JSON.stringify(co));
   // Max contests per lineup (3 by default): unique within a contest, a lineup in at most 3; the builder offers only
   // lineups under the max elsewhere; the export refuses only a lineup twice in one contest
   check("max contests per lineup: 10 by default (2026-12-07; 3 before), and the build records it", await pg.evaluate(() => { const x = document.getElementById("maxUse"), v0 = x.value; x.value = "3"; const b3 = buildDoc().pick.maxUse; x.value = v0; return x.defaultValue === "10" && b3 === 3 && buildDoc().pick.maxUse === maxUses(); }));
