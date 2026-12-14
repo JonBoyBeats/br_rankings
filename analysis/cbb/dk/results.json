@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-13T19:14:22+00:00",
+  "generated": "2026-12-14T03:07:00+00:00",
   "through": "2026-12-12",
   "nights": 27,
   "note": "27 nights (37 slates), 2026-11-16 to 2026-12-12. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -121,9 +121,9 @@
   "totals": {
    "entries": 2044,
    "fees": 4136.0,
-   "won": 3756.13,
-   "net": -379.87,
-   "roi": -0.0918
+   "won": 3831.13,
+   "net": -304.87,
+   "roi": -0.0737
   },
   "series": [
    {
@@ -279,14 +279,14 @@
    {
     "date": "2026-12-11",
     "fees": 409.25,
-    "won": 672.32,
-    "net_cum": -277.75
+    "won": 747.32,
+    "net_cum": -202.75
    },
    {
     "date": "2026-12-12",
     "fees": 599.95,
     "won": 497.83,
-    "net_cum": -379.87
+    "net_cum": -304.87
    }
   ],
   "by_type": [
@@ -310,9 +310,9 @@
     "label": "Qualifiers / satellites",
     "entries": 34,
     "fees": 498.0,
-    "won": 0.0,
-    "net": -498.0,
-    "roi": -1.0,
+    "won": 75.0,
+    "net": -423.0,
+    "roi": -0.8494,
     "note": "CAPPED from 2026-12-07 (PAUSED from 2026-12-01 until then)"
    },
    {
@@ -354,9 +354,9 @@
     "label": "$5.01-$20",
     "entries": 178,
     "fees": 2733.0,
-    "won": 1768.33,
-    "net": -964.67,
-    "roi": -0.353
+    "won": 1843.33,
+    "net": -889.67,
+    "roi": -0.3255
    },
    {
     "label": "over $20",
@@ -399,9 +399,9 @@
     "label": "2026-12-07",
     "entries": 652,
     "fees": 1997.25,
-    "won": 2396.44,
-    "net": 399.19,
-    "roi": 0.1999,
+    "won": 2471.44,
+    "net": 474.19,
+    "roi": 0.2374,
     "n_nights": 7
    }
   ],
@@ -444,9 +444,9 @@
     "contests": 29,
     "entries": 34,
     "fees": 498.0,
-    "won": 0.0,
-    "net": -498.0,
-    "roi": -1.0,
+    "won": 75.0,
+    "net": -423.0,
+    "roi": -0.8494,
     "top1": 0.1471,
     "top10": 0.1765,
     "cash": 0.1471,
@@ -829,9 +829,9 @@
     "contests": 19,
     "entries": 113,
     "fees": 409.25,
-    "won": 672.32,
-    "net": 263.07,
-    "net_cum": -277.75,
+    "won": 747.32,
+    "net": 338.07,
+    "net_cum": -202.75,
     "top1": 0.0619,
     "top10": 0.2124,
     "cash": 0.4159,
@@ -845,7 +845,7 @@
     "fees": 599.95,
     "won": 497.83,
     "net": -102.12,
-    "net_cum": -379.87,
+    "net_cum": -304.87,
     "top1": 0.0351,
     "top10": 0.2047,
     "cash": 0.386,
@@ -858,9 +858,9 @@
     "label": "1 entry",
     "entries": 67,
     "fees": 903.7,
-    "won": 431.9,
-    "net": -471.8,
-    "roi": -0.5221
+    "won": 506.9,
+    "net": -396.8,
+    "roi": -0.4391
    },
    {
     "label": "2-19 entries",
@@ -1614,9 +1614,9 @@
     "contests": 36,
     "entries": 58,
     "fees": 598.0,
-    "won": 523.9,
-    "net": -74.1,
-    "roi": -0.1239,
+    "won": 598.9,
+    "net": 0.9,
+    "roi": 0.0015,
     "since": "2026-12-07",
     "cap": {
      "fees": 73.0,
@@ -2216,12 +2216,12 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: +57.03 ± 108.35 (7) (+19%)",
+    "read": "last 7: +67.74 ± 112.20 (7) (+22%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Results: money",
     "what": "Our net winnings a night over the last week of nights.",
-    "plain_status": "Won $57.03 a night over the last 7 nights (return +19%). Higher is better.",
+    "plain_status": "Won $67.74 a night over the last 7 nights (return +22%). Higher is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2841,7 +2841,7 @@
   },
   {
    "title": "Contest selection vs the rules (operator, 2026-12-02)",
-   "note": "- Flagships: 29 nights; REVIEW at 30 flagship nights (now 29). Realized ROI -26% on $2350 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (166 entries) vs mains 0.41 (1780). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $523.90 won (net -74.10); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50. The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+   "note": "- Flagships: 29 nights; REVIEW at 30 flagship nights (now 29). Realized ROI -26% on $2350 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (166 entries) vs mains 0.41 (1780). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $598.90 won (net +0.90); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50. The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
    "columns": [
     "Night",
     "Main $",
@@ -3698,7 +3698,7 @@
      {
       "window": "last 7",
       "cells": [
-       "+57.03 ± 108.35 (7) (+19%)",
+       "+67.74 ± 112.20 (7) (+22%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3706,13 +3706,13 @@
       ],
       "fields": {
        "net": {
-        "mean": 57.027,
-        "se": 108.346,
+        "mean": 67.742,
+        "se": 112.203,
         "n": 7
        },
        "roi": {
-        "mean": 0.189,
-        "se": 0.4,
+        "mean": 0.215,
+        "se": 0.406,
         "n": 7
        }
       }
@@ -3720,7 +3720,7 @@
      {
       "window": "season 37",
       "cells": [
-       "-10.85 ± 24.12 (35) (-5%)",
+       "-8.71 ± 24.92 (35) (-4%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3728,13 +3728,13 @@
       ],
       "fields": {
        "net": {
-        "mean": -10.853,
-        "se": 24.125,
+        "mean": -8.711,
+        "se": 24.922,
         "n": 35
        },
        "roi": {
-        "mean": -0.049,
-        "se": 0.224,
+        "mean": -0.044,
+        "se": 0.225,
         "n": 35
        }
       }
@@ -4484,7 +4484,7 @@
      "## Contest selection vs the rules (operator, 2026-12-02)",
      "",
      "- Flagships: 29 nights; REVIEW at 30 flagship nights (now 29). Realized ROI -26% on $2350 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (166 entries) vs mains 0.41 (1780).",
-     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $523.90 won (net -74.10); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
+     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $598.90 won (net +0.90); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
      "",
      "- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50.",
      "",

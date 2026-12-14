@@ -427,11 +427,12 @@ def placed(points, field_desc):
 # with a ticket is a $0 fee. Our entries (who=mine) only: the P&L. TICKET_ENTRIES: contest_id -> entries paid by ticket.
 TICKET_NAME = re.compile(r"qualifier|satellite", re.I)
 TICKET_ENTRIES = {"198716902": 3}      # 12-12 $20K Slam Jam Special: the 3 tickets won 11-24, 11-25 and 12-11
+TICKET_CASH = {"198695091"}            # qualifiers whose win DK paid as cash: 12-11 $150 KotB satellite, a $75 split (Jon)
 
 
 def ticket_rule(cid, contest, fee, k, won):
     """(dollars_back, fees, ticket_value) for our k entries in one contest that won `won` at face, under the ticket rule."""
-    t = bool(TICKET_NAME.search(contest or ""))
+    t = bool(TICKET_NAME.search(contest or "")) and str(cid) not in TICKET_CASH
     return (0.0 if t else won), fee * (k - min(k, TICKET_ENTRIES.get(str(cid), 0))), (won if t else "")
 
 

@@ -16,8 +16,8 @@
 | pool | kept - bank, finish pct | cut-2026-11-28 (2026-11-28) | settled | season 37 | +6.3 ± 0.9 (31) | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | last 7 | +132.20 ± 106.62 (7) (67 pct); +52 ± 35 (7) % of fees | n/a | n/a | n/a | n/a |
 | fill | entered - random fills: $ (pct); % of fees | fill-2026-11-28 (2026-11-28) | settled | season 37 | +28.80 ± 27.51 (31) (61 pct); +25 ± 18 (31) % of fees | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | last 7 | +57.03 ± 108.35 (7) (+19%) | n/a | n/a | n/a | n/a |
-| results | net $ (ROI); 20+ nights only | - | - | season 37 | -10.85 ± 24.12 (35) (-5%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | last 7 | +67.74 ± 112.20 (7) (+22%) | n/a | n/a | n/a | n/a |
+| results | net $ (ROI); 20+ nights only | - | - | season 37 | -8.71 ± 24.92 (35) (-4%) | n/a | n/a | n/a | n/a |
 
 Same-night-pair check (process.md: after a change, PREVIOUS logged on each of the first 7 slates):
 
@@ -516,7 +516,7 @@ What two picks would have entered in each main contest (`scripts/dk_core_shadow.
 ## Contest selection vs the rules (operator, 2026-12-02)
 
 - Flagships: 29 nights; REVIEW at 30 flagship nights (now 29). Realized ROI -26% on $2350 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (166 entries) vs mains 0.41 (1780).
-- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $523.90 won (net -74.10); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).
+- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 36 contests of 30 for the review (when a small-field gamma can be fitted too), 6 nights, $598.00 fees, $598.90 won (net +0.90); finish pct 0.38 (primary; 58 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).
 
 - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50.
 
