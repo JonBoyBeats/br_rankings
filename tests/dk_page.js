@@ -104,6 +104,8 @@ function audit(name, L, o) {
   // seed-dependent checks flipped. bank_noise.json is 18e28d7's, dk_cbb_own_va.json the mirror's a513b80.
   await pg.route(/bank_noise\.json/, r => r.fulfill({ path: path.join(FIX, "bank_noise.json"), contentType: "application/json" }));
   await pg.route(/dk_cbb_own_va\.json/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_own_va.json"), contentType: "application/json" }));
+  // the contest library (2026-12-15) is checked by tests/dk_contest_history.js; none here, so this test's contests are as before
+  await pg.route(/contest_library\.json/, r => r.fulfill({ status: 404, body: "" }));
   let wuHits = 0;      // the team write-ups file: the page stopped reading it 2026-12-11 (checked below)
   await pg.route(/dk_cbb_writeups/, r => { wuHits++; r.fulfill({ status: 404, body: "" }); });
   // the lobby run's own file (CBB's contest recheck and Check now read it, 2026-12-08): the fixture's contests; the test sets its time

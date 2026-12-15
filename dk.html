@@ -1974,6 +1974,10 @@ async function load() {
     var ff = await fetch(FIELD_FIT + "?t=" + Date.now(), { cache: "no-store" }), fd = ff.ok ? await ff.json() : null;
     $("fieldFit").textContent = fieldFitText(fd); $("fieldFit").hidden = !$("fieldFit").textContent;
   } catch (e) { $("fieldFit").hidden = true; }
+  try {      // the contest library (2026-12-15): every contest the lobby has shown, for entries-file contests off today's list
+    var cl = await fetch(CLIB_URL + (CBB_ONLY ? "cbb" : "nba") + "/dk/contest_library.json?t=" + Date.now(), { cache: "no-store" });
+    CLIB = cl.ok ? await cl.json() : null;
+  } catch (e) { CLIB = null; }
   if (!CBB_ONLY) fieldDoc = { z: NBA_Z, slates: {} };
   if (!CBB_ONLY) try {      // NBA's fitted bank noise (step D); none on file yet means CBB's, provisional
     var nn = await fetch(NBA_NOISE_URL + "?t=" + Date.now(), { cache: "no-store" }); NBA_NOISE = nn.ok ? await nn.json() : null;
@@ -3724,6 +3728,7 @@ function unlistedRefresh() {      // the note alone (its times), the slate's lis
   $("cutUnlisted").innerHTML = unlistedHtml((slate.contests || []).filter(function (c) { return c.payouts; }));
 }
 function renderEntries(fromFileNow) {     // fromFileNow: the entries file just loaded, its counts win over typed ones
+  histFill(slate);
   var cs = (slate.contests || []).filter(function (c) { return c.payouts; }).sort(function (a, b) { return (b.size || 0) - (a.size || 0); });
   var fromFile = {};
   if (ENTRIES) ENTRIES.rows.forEach(function (r) { fromFile[r[2]] = (fromFile[r[2]] || 0) + 1; });
@@ -3731,7 +3736,8 @@ function renderEntries(fromFileNow) {     // fromFileNow: the entries file just 
     cs.map(function (c) {
       var n = fromFile[String(c.id)] || 0, pf = PF[String(c.id)] || [];
       var cur = document.querySelector('#entriesBox input[data-cid="' + c.id + '"]'), want = cur && !fromFileNow ? +cur.value || 0 : n;
-      return "<tr><td>" + esc(c.name) + (CBB_ONLY ? ' <span class="mut ctype" data-ctype="' + esc(contestType(c)) + '">' + esc(typeLabel(c)) + "</span>" : "") + '</td><td class="m">' + money(c.entry_fee) + '</td><td class="m">' + (c.size || 0).toLocaleString() + '</td><td class="m">' + (c.max_per_user || 1) +
+      return "<tr><td>" + esc(c.name) + (c.from_history ? ' <span class="mut" data-hist="1" title="Not on today\'s lobby list: size and payouts from the lobby read of ' + esc(String(c.from_history).slice(0, 10)) + '">from history</span>' : "") +
+        (c.type_table ? ' <span class="mut" data-ttable="1" title="No payout table read: built from the type, prize pool and fee">table from type</span>' : "") + (CBB_ONLY ? ' <span class="mut ctype" data-ctype="' + esc(contestType(c)) + '">' + esc(typeLabel(c)) + "</span>" : "") + '</td><td class="m">' + money(c.entry_fee) + '</td><td class="m">' + (c.size || 0).toLocaleString() + '</td><td class="m">' + (c.max_per_user || 1) +
         '</td><td class="m"><input data-cid="' + esc(c.id) + '" type="number" min="0" max="' + (c.max_per_user || 1) + '" value="' + want + '" style="width:64px;height:26px"></td>' +
         '<td class="m">' + (want ? pf.length + " / " + Math.min(want, c.max_per_user || 1) + ' <button type="button" data-review="' + esc(c.id) + '" style="height:24px;padding:0 7px;font-size:11.5px">Build</button>' : "") + "</td></tr>";
     }).join("") + "</table>" + cs.map(function (c) { var h = pujSplitHtml(c.id, "note", "span"); return h ? '<div class="note">' + esc(nbShort(c.name)) + ": " + h + "</div>" : ""; }).join("") + (ENTRIES ? '<div class="note">Entries file: ' + ENTRIES.rows.length + " entries loaded.</div>" : "");
@@ -3762,12 +3768,12 @@ function loadEntries(text) {
   var header = (t[0] || []).slice(0, 12);
   if (header[0] !== "Entry ID" || header[4] !== SLOTS[0] || header[11] !== "UTIL") return "That isn't DraftKings' entries file (Entry ID, Contest Name, Contest ID, Entry Fee, " + SLOTS[0] + " ... UTIL).";
   var entries = t.slice(1).filter(function (r) { return /^\d+$/.test((r[0] || "").trim()); }).map(function (r) { return r.slice(0, 12).map(function (x) { return x.trim(); }); });
-  var here = {}; (slate.contests || []).forEach(function (c) { here[String(c.id)] = 1; });
-  var other = entries.filter(function (r) { return !here[r[2]]; }).length;
   ENTRIES = { header: header, rows: entries };
   store("dkcbb-entries:" + slate.draft_group_id, ENTRIES);
   renderEntries(true);
-  return entries.length + " entries loaded" + (other ? " (" + other + " in contests not on this slate's list)" : "") + ".";
+  var here = {}; (slate.contests || []).forEach(function (c) { if (c.payouts) here[String(c.id)] = c; });
+  var other = entries.filter(function (r) { return !here[r[2]]; }).length, hist = entries.filter(function (r) { return here[r[2]] && here[r[2]].from_history; }).length;
+  return entries.length + " entries loaded" + (hist ? " (" + hist + " in contests filled from history)" : "") + (other ? " (" + other + " in contests not on this slate's list)" : "") + ".";
 }
 
 async function runCut() {
@@ -4433,6 +4439,53 @@ var PROF_STATS = {};      // after a fill: each flagship's {at, set, top1, n, ev
 function ticketTables(s) {
   ((s && s.contests) || []).forEach(function (c) {
     if (!c.payouts && c.prizes > 0 && /qualifier|satellite/i.test(c.name || "")) { c.payouts = [[1, 1, c.prizes]]; c.ticket = true; }
+  });
+}
+/* The contest library (2026-12-15, the owner): an entries-file contest that isn't on today's lobby list (DraftKings added
+   it after the last read, or refused the read) takes its size, max per user, prizes and payout table from the latest
+   lobby read of a contest with the same name (" (Early)"/" (Night)" dropped) and fee (scripts/dk_contest_library.py,
+   from the mirror's history), marked from_history, and is cut and filled like a listed one. An entries-file contest
+   with no table (the lobby run reads none for double ups, 50-50s and small ones) gets one from its type. No match
+   stays as before: named in the "not on this slate's list" note, not filled, its entries kept; so does a name and fee the
+   lobby listed at two sizes on one read (ambiguous). */
+var CLIB_URL = "https://raw.githubusercontent.com/JonBoyBeats/br_rankings/main/analysis/", CLIB = null;
+var CLIB_ON = true;      // contests-2026-12-15-history; PREVIOUS (false): the lobby list alone, no type tables
+function clibKey(name, fee) {
+  return String(name || "").replace(/\s*\((early|night)\)\s*/gi, " ").replace(/\s+/g, " ").trim().toLowerCase() + "|" + (+fee || 0).toFixed(2);
+}
+function typeTable(c) {        // [[first, last, dollars]] from the contest's type, prize pool and fee; null for any other type
+  var nm = c.name || "", fee = +c.entry_fee || 0, pool = +c.prizes || 0, n = +c.size || 0;
+  if (!fee || !pool) return null;
+  if (/winner takes? all/i.test(nm)) return [[1, 1, pool]];
+  var m = /double up/i.test(nm) ? 2 : /triple up/i.test(nm) ? 3 : 0, k;
+  if (m) { k = Math.round(pool / (m * fee)); return k >= 1 ? [[1, k, m * fee]] : null; }
+  if (/50-50/.test(nm)) { k = Math.floor(n / 2); return k >= 1 ? [[1, k, Math.round(100 * pool / k) / 100]] : null; }
+  return null;
+}
+function histFill(s) {
+  if (!CLIB_ON || !ENTRIES || !s) return;
+  s.contests = s.contests || [];
+  var have = {}, n = {};
+  s.contests.forEach(function (c) { have[String(c.id)] = c; });
+  ENTRIES.rows.forEach(function (r) { n[r[2]] = (n[r[2]] || 0) + 1; });
+  // another slate's contest (an entries file can span slates) is never pulled in: a row whose picks are all off this slate's
+  // pool, or tagged (Early)/(Night) where this slate's listed contests carry only the other tag, stays unlisted
+  var tag = function (nm) { var m = /\((early|night)\)/i.exec(nm || ""); return m ? m[1].toLowerCase() : ""; }, tags = {};
+  s.contests.forEach(function (c) { if (!c.from_history && tag(c.name)) tags[tag(c.name)] = 1; });
+  var offSlate = function (r) {
+    var ids = r.slice(4, 12).join(" ").match(/\d{5,}/g) || [];
+    if (ids.length && !ids.some(function (x) { return s.players && s.players[x]; })) return true;
+    return !!(tag(r[1]) && Object.keys(tags).length && !tags[tag(r[1])]);
+  };
+  ENTRIES.rows.forEach(function (r) {
+    var id = r[2], c = have[id];
+    if (!c && CLIB && CLIB.contests && !offSlate(r)) {
+      var h = CLIB.contests[clibKey(r[1], String(r[3] || "").replace(/[$,]/g, ""))];
+      if (h && !h.ambiguous) { c = have[id] = { id: /^\d+$/.test(id) ? +id : id, name: r[1], entry_fee: h.entry_fee, size: h.size, entries: h.size,
+        max_per_user: Math.max(h.max_per_user || 1, n[id]), prizes: h.prizes, payouts: h.payouts ? JSON.parse(JSON.stringify(h.payouts)) : null,
+        from_history: h.seen_at || true }; s.contests.push(c); }
+    }
+    if (c && !c.payouts) { var t = typeTable(c); if (t) { c.payouts = t; c.type_table = true; } }
   });
 }
 function profileAuto(c) {
