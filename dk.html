@@ -2563,7 +2563,7 @@ function own(r) { return (fieldOf() && fieldOf().own[r.id]) || 0; }
    field's-view set and layers on it. Seeded on the slate, the GJ points and the players (a reload gives the same field) and kept
    in this browser (localStorage dkcbb-fvb:<group>), so it builds once per GJ file and projection update. No GJ file, a locked
    slate or no set: the server's field, unchanged (PREVIOUS: the server's field and its params.fv). Nothing is uploaded. */
-var FVB = { done: {}, server: {}, run: 0, busy: null, prog: 0, paint: 0 };
+var FVB = { done: {}, server: {}, run: 0, busy: null, prog: 0, paint: 0, gj: {} };
 function fvbHash(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function fvbGj() { var gj = {}, n = 0; if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp > 0) { gj[id] = x.fp; n++; } }); return n ? gj : null; }
 function fvbQ() { var q = gate && gate.questionable, f = q && (q.field_factor != null ? q.field_factor : q.factor); return f != null && isFinite(+f) ? +f : 1; }      // dk_cbb_field.q_factor
@@ -2588,6 +2588,26 @@ function fvbLoad(dg, key) {
     return { b: { own_raw: raw, own: own, field: dec(c.field), field_pool: dec(c.pool), m: c.m }, meta: c.meta };
   } catch (e) { return null; }
 }
+/* The browser field in the build (2026-12-15, the hub; 12-13: the GJ file landed after the last server run, the server field had
+   no params.fv and only this browser's field's view shaped the night, which no grader could read). When the slate's field is
+   the one built here, Save build writes it as own_model.fvb: when it was built, the field's-view set and the settings it ran
+   with, the GJ file (name and git blob sha: the same file in the private repo), the field's raw and fixed player shares
+   (3 decimals) and its 1,000 raked lineups when they're under ~1 MB (else the shares alone). battle-royale-research
+   dk_own_live grades the field's-view arm from it when the server's field at lock carried none. No pick changes. */
+async function fvbGjFile(dg) {
+  try {
+    var fs = (store("dkcbb-src:" + dg) || []).filter(function (f) { return DKBlend.labelOf(f.name, DKBlend.readSource(f.text)) === "gajewski"; }), f = fs[fs.length - 1];
+    if (f) FVB.gj[dg] = { name: f.name, sha: (f.bank && f.bank.sha) || await gitBlobSha(f.text) };
+  } catch (e) {}
+}
+function fvbRecord(dg, F) {
+  var fv = F.params.fv, r3 = function (o) { var x = {}; Object.keys(o || {}).forEach(function (k) { x[k] = Math.round(o[k] * 1000) / 1000; }); return x; };
+  var r = { at: new Date(F.fvb.at).toISOString(), s: F.fvb.s,
+            params: { on: true, coef: fv.coef, median_gap: fv.median_gap, gj_n: fv.gj_n, q: fvbQ() }, gj_file: FVB.gj[dg] || null,
+            own_raw: r3(F.own_raw), own: r3(F.own), field_n: (F.field || []).length };
+  if (F.field && JSON.stringify(F.field).length < 1000000) r.field = F.field;
+  return r;
+}
 function fvbKick() {
   if (!CBB_ONLY || !slate || !fieldDoc || !fieldDoc.slates || typeof DKField === "undefined") return;
   var dg = String(slate.draft_group_id), cur = fieldDoc.slates[dg], srv = cur && cur.fvb ? FVB.server[dg] : cur;
@@ -2596,7 +2616,7 @@ function fvbKick() {
   var key = fvbHash(JSON.stringify(Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }))) + "." +
             fvbHash(JSON.stringify(Object.keys(P).sort().map(function (k) { var r = P[k]; return [k, r.fp_dk, r.status, r.salary, r.dk_avg, r.roster]; }))) + "." + fvbQ();
   var d = FVB.done[dg] && FVB.done[dg].key === key ? FVB.done[dg] : null;
-  if (!d) { var c = fvbLoad(dg, key); if (c) d = FVB.done[dg] = { key: key, F: fvbDoc(srv, c.b, fvc, Object.keys(gj).length, c.meta) }; }
+  if (!d) { var c = fvbLoad(dg, key); if (c) { d = FVB.done[dg] = { key: key, F: fvbDoc(srv, c.b, fvc, Object.keys(gj).length, c.meta) }; fvbGjFile(dg); } }
   if (d) { if (cur !== d.F) { FVB.server[dg] = srv; fieldDoc.slates[dg] = d.F; } return; }
   if (cur && cur.fvb) fieldDoc.slates[dg] = srv;          // an older browser field while the new one builds: the server's meanwhile
   if (FVB.busy === dg + "|" + key) return;
@@ -2615,6 +2635,7 @@ async function fvbBuild(dg, key, P, gj, fvc, srv) {
   var meta = { at: Date.now(), s: Math.round((Date.now() - t0) / 100) / 10 };
   fvbSave(dg, key, b, meta);
   FVB.done[dg] = { key: key, F: fvbDoc(srv, b, fvc, Object.keys(gj).length, meta) };
+  fvbGjFile(dg);
   if (stale()) return;
   adjustField(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
@@ -4905,6 +4926,8 @@ function buildDoc() {
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
               autopilot: state.autopilot || null };
+  var FB = CBB_ONLY && fieldDoc && fieldDoc.slates && fieldDoc.slates[String(slate.draft_group_id)];
+  if (FB && FB.fvb) doc.own_model.fvb = fvbRecord(String(slate.draft_group_id), FB);      // the browser-built field's view (2026-12-15)
   // NBA (2026-12-03): the field's player shares (field_own) for the grader's field-vs-Own check (E), the field's size and
   // the noise the bank was drawn at. field_own left the build on 2026-12-10 (option 3) and is back from 2026-12-11 (the
   // owner's override: ETR-derived numbers may be public; NBA builds save like CBB's); the private field file keeps it too
