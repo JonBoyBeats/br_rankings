@@ -30,14 +30,21 @@ const COEF = { c0: -26.704, b: { chalk_team: 0.498, big: 4.124, val_gj: 5.219, o
   await pg.waitForSelector("#players .row");
   const ids = await pg.evaluate(() => {
     const A = rows.find(r => r.name === "Eric Freeny"), B = rows.find(r => !r.status && r.fp_dk > 5 && r.min > 12 && r.name !== "Eric Freeny");
+    const lo = rows.filter(r => !r.status && r.fp_dk > 1 && r.min > 0 && r.min < 7), C = lo[0], E = lo[1];      // our punts
     const hd = "Player\tTeam\tSalary\tTTL Min\tFPTs", z = r => r.id === A.id || r.id === B.id;
-    const gj = [hd].concat(rows.filter(r => r.fp_dk != null).map(r => [r.name, r.team, r.salary, z(r) ? 0 : r.min == null ? 20 : r.min, z(r) ? 0 : r.fp_dk].join("\t"))).join("\n") + "\n";
+    const gmin = r => z(r) ? 0 : r.id === C.id ? 13 : r.id === E.id ? 5 : r.min == null ? 20 : r.min;
+    const gj = [hd].concat(rows.filter(r => r.fp_dk != null).map(r => [r.name, r.team, r.salary, gmin(r), z(r) ? 0 : r.fp_dk].join("\t"))).join("\n") + "\n";
     const rw = [hd].concat(rows.filter(r => r.fp_dk != null && r.id !== B.id).map(r => [r.name, r.team, r.salary, r.id === A.id ? 20 : r.min == null ? 20 : r.min, r.id === A.id ? 14 : r.fp_dk].join("\t"))).join("\n") + "\n";
     localStorage.setItem(blendKey(), JSON.stringify([{ name: "gajewski.tsv", text: gj, at: "2026-12-15T00:00:00Z" }, { name: "rotowire.tsv", text: rw, at: "2026-12-15T00:00:00Z" }]));
     blendLoad(); renderPlayers();
-    return { A: A.id, B: B.id, fa: A.fp_dk, rwA: BLEND.per[A.id].rotowire, rwB: BLEND.per[B.id] && BLEND.per[B.id].rotowire || null, ruleA: BLEND.rule[A.id], ruleB: BLEND.rule[B.id] };
+    const pool = r => ({ rule: BLEND.rule[r.id], ours: r.min, deepOut: r.deepOut, punt: isPunt(r), usable: usable(r), p: Math.round(proj(r) * 100) / 100,
+                         want: Math.round(DKSim.gatedProj(r, gate) * (minScale[r.id] || 1) * (13 * r.fp_dk / r.min) / r.fp_dk * 100) / 100 });
+    return { C: pool(C), E: pool(E), A: A.id, B: B.id, fa: A.fp_dk, rwA: BLEND.per[A.id].rotowire, rwB: BLEND.per[B.id] && BLEND.per[B.id].rotowire || null, ruleA: BLEND.rule[A.id], ruleB: BLEND.rule[B.id] };
   });
   check("setup: GJ 0 for both; RotoWire lists A (20 min, 14) and not B; A out (Q, GJ 0), B X", ids.rwA && ids.rwA.min === 20 && ids.rwA.fp === 14 && !ids.rwB && ids.ruleA === "q0" && ids.ruleB === "x", JSON.stringify(ids));
+  check("ours under 8, GJ 13 (rule 3): in the pool by default and usable, not a punt, Proj GJ minutes x our rate", ids.C.rule === "gjmin" && ids.C.ours < 8 &&
+        ids.C.deepOut === false && ids.C.punt === false && ids.C.usable === true && Math.abs(ids.C.p - ids.C.want) < 0.011, JSON.stringify(ids.C));
+  check("ours under 8, GJ 5 (rule 2, X): out of the pool by default, not usable", ids.E.rule === "x" && ids.E.deepOut === true && ids.E.usable === false, JSON.stringify(ids.E));
   const r2 = x => Math.round(x * 100) / 100;
   const pr = () => pg.evaluate(ids => [ids.A, ids.B].map(id => { const r = byId(id); return { p: proj(r), ours: projOurs(r), deepOut: r.deepOut }; }), ids);
   let [a, b] = await pr();

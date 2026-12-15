@@ -1158,6 +1158,9 @@ function srcPlayProj(r, p) {
   var m = (+r.fp_dk + +w.fp) / 2;
   return r.fp_dk > 0 ? p * m / r.fp_dk : (p + +w.fp) / 2;
 }
+// in by the source rules (2026-12-15, Jon: GJ lists him at 6+ minutes, rules 3 / 4): the rules decide his pool, not our minutes,
+// so our under-8 punt doesn't X him (Cameron Williams, ours 4 / GJ 13). PREVIOUS (pool-2026-12-11): our minutes alone.
+function srcIn(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BLEND.rule[r.id] === "gjmin" || BLEND.rule[r.id] === "median")); }
 function srcZero(r) { var g = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski; return !!(g && g.min === 0); }
 function proj(r) {
   var o = state.proj[r.id]; if (o != null) return o;
@@ -1573,7 +1576,7 @@ function isDoubtful(r) { return !!r.doubtful || (newsOf(r.id) || {}).kind === "d
    nights, the field and the shadow sets are unchanged. */
 function isPunt(r) {
   if (!CBB_ONLY) return false;            // NBA: no minutes, no deep-bench filter (prereg); ETR's 0 FPTS is Out
-  if (r.status === "Out" || (r.min || 0) * (minScale[r.id] || 1) >= PUNT_MIN) return false;
+  if (r.status === "Out" || (r.min || 0) * (minScale[r.id] || 1) >= PUNT_MIN || srcIn(r)) return false;
   return !newsUp(r);
 }
 // the news exception: a teammate is Out (by tag or by you) and his projection, after the refit, is above his season average
@@ -7794,7 +7797,7 @@ var AP_DEF = { ver: "v2", base: 600, stack: 300, greens: 300, sg: 300, sb: 300, 
 var AP2 = { nightS: 0.20, projK: 0.5, bustN: 8, bump: 12, shockMax: 20, small: { base: 3500, bust: 1000, shock: 500 }, big: { base: 8500, bust: 1000, shock: 500 } };
 function apV2In(r) {         // the clean pool: not Out, PUNT_MIN+ projected minutes (or brought in by hand), not excluded by hand
   if (!CBB_ONLY) return r.status !== "Out" && !state.excl[r.id] && proj(r) > 0;      // NBA: no minutes (prereg)
-  return r.status !== "Out" && !state.excl[r.id] && (apMin(r) >= PUNT_MIN || !!state.deepIn[r.id]);
+  return r.status !== "Out" && !state.excl[r.id] && ((apMin(r) >= PUNT_MIN && !srcOff(r)) || srcIn(r) || !!state.deepIn[r.id]);      // the source rules' pool (2026-12-15)
 }
 function apV2Sizes() {
   var z = apGames().length >= 4 ? AP2.big : AP2.small;
