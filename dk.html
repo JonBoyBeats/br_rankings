@@ -480,6 +480,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <button type="button" id="reload">Reload</button>
     </div>
     <div class="status" id="status">Loading…</div>
+    <div class="note bad" id="lpLine" hidden></div>
     <div class="note" id="storeLine" style="margin:2px 0"></div>
     <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
@@ -845,6 +846,7 @@ var SPORT = /[?&]sport=nba(&|$)/i.test(location.search) ? "nba" : "cbb", CBB_ONL
 /* NBA's solver (2026-12-15, the hub: an 8-game build took 15+ minutes, ~92% of it javascript-lp-solver): HiGHS in Web Workers
    (dk_lp.js), loaded at once on the NBA page only; lp_solver until it's ready and if it fails. CBB keeps lp_solver. */
 if (!CBB_ONLY) DKLP.load();
+DKLP.onfail = function (why) { var el = $("lpLine"); el.hidden = false; el.textContent = "Speed: " + why + ". The build carries on, slower (the same lineups)."; };
 function lpSolver() { return !CBB_ONLY && DKLP.state.ok ? DKLP.solver : solver; }
 if (!CBB_ONLY) { DKSim.setRoster("nba"); DKSwap.setRoster("nba"); }      // PG SG SF PF C G F UTIL (DKSim.SLOTS, in place)
 function nbaDgs() { try { return JSON.parse(localStorage.getItem("dknba:dgs") || "{}") || {}; } catch (e) { return {}; } }

@@ -3,6 +3,7 @@
 //   on 12 jiggled lineup models (DKSim's NBA field model) HiGHS returns lp_solver's objective (to 1e-6) and lineup;
 //   an infeasible model is infeasible; a template-3 rule (ifteam) splits as lp_solver's;
 //   results come back in request order whatever finishes first;
+//   a worker killed mid-batch or mid-field-build: the same answers; all killed: lp_solver finishes, a line says so;
 //   the bundle failing to load leaves the NBA page on lp_solver (DKLP.state.error says why), no page error.
 //   node tests/dk_lp.js
 const { chromium } = require("playwright");
@@ -67,6 +68,42 @@ async function open(b, sport, blockBundle) {
     return (await Promise.all(ps)).map(r => r.result);
   });
   check("results in request order", JSON.stringify(ord) === "[1,2,3,4,5,6,7,8]", JSON.stringify(ord));
+  // a worker dying mid-request (2026-12-15, the hub): its request goes to the others; with none left, lp_solver
+  const k1 = await pg.evaluate(async () => {
+    const H = DKSim.hall(), live = rows.filter(r => r.salary && (r.dk_avg || 0) > 0);
+    let a = 7; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+    const ms = []; for (let k = 0; k < 30; k++) { const cons = { n: { equal: 8 }, sal: { max: DKSim.CAP } }, vars = {}, ints = {};
+      H.forEach((h, i) => { cons["h" + i] = { min: h.k }; });
+      live.forEach(r => { const v = { n: 1, sal: r.salary, score: r.dk_avg * (1 + 0.25 * (rnd() - 0.5)) }, rp = DKSim.nbaPos(r);
+        H.forEach((h, i) => { if (rp.some(q => h.U.indexOf(q) >= 0)) v["h" + i] = 1; }); v["b_" + r.id] = 1; cons["b_" + r.id] = { max: 1 }; vars[r.id] = v; ints[r.id] = 1; });
+      ms.push({ optimize: "score", opType: "max", constraints: cons, variables: vars, ints }); }
+    const key = (m, x) => Object.keys(m.variables).filter(id => x[id] > 0.5).sort().join();
+    const ref = (await Promise.all(ms.map(m => DKLP.solver.Solve(m)))).map((x, k) => key(ms[k], x));
+    const w0 = DKLP.state.workers, ps = ms.map(m => DKLP.solver.Solve(m)); DKLP._kill(0);
+    const got = (await Promise.all(ps)).map((x, k) => key(ms[k], x));
+    return { w0, w1: DKLP.state.workers, ok: DKLP.state.ok, same: got.every((x, k) => x === ref[k]), line: $("lpLine").hidden };
+  });
+  check("a worker killed mid-batch: every request still answers, the same lineups, one worker fewer, no line", k1.same && k1.w1 === k1.w0 - 1 && k1.ok && k1.line, JSON.stringify(k1));
+  const fb2 = await pg.evaluate(async () => {
+    NBA_FIELD.n = 200; NBA_FIELD.pool = 300;
+    const L = ["Player,DKName,Team,DKSlateID,FPTS,ProjOwn,Ceiling,Scenario"];
+    rows.forEach((r, i) => { const fp = Math.max(0, Math.round(100 * (r.dk_avg || 0) * (1 + 0.2 * Math.sin(i))) / 100);
+      L.push([r.name, r.name, r.team, r.id, fp.toFixed(2), (Math.min(60, fp * fp / 40) * (1 + 0.3 * Math.cos(i))).toFixed(1), (fp * 1.35).toFixed(2), "Default"].join(",")); });
+    etrIngest(L.join("\n") + "\n", "etr_test.csv");
+    const dg = String(slate.draft_group_id), F = () => fieldDoc.slates[dg];
+    for (let t = 0; t < 600 && !(F() && F().field); t++) await new Promise(r => setTimeout(r, 100));
+    const ref = JSON.stringify(F().field_pool);
+    const again = async (kill) => { const f = F(); f.field = null; f.field_pool = null; bigDel("dknba-pool:" + dg);
+      const p = nbaFieldBuild(); setTimeout(kill, 150); await p; return JSON.stringify(F().field_pool); };
+    const one = await again(() => DKLP._kill(0)), w = DKLP.state.workers;
+    const all = await again(() => { while (DKLP.state.workers) DKLP._kill(0); });
+    const after = (await DKLP.solver.Solve({ optimize: "score", opType: "max", constraints: { c: { max: 3 } }, variables: { a: { score: 1, c: 1 } }, ints: { a: 1 } })).result;
+    return { n: JSON.parse(ref).length, one: one === ref, w, all: all === ref, ok: DKLP.state.ok, err: DKLP.state.error, line: $("lpLine").hidden ? "" : $("lpLine").textContent,
+             after, solver: ctx().solver === solver };
+  });
+  check("the field build with a worker killed mid-way finishes with the same pool", fb2.n > 250 && fb2.one && fb2.w >= 1, JSON.stringify(fb2).slice(0, 300));
+  check("every worker killed mid-build: lp_solver finishes it with the same pool, a line says so, later solves and ctx() use lp_solver",
+        fb2.all && !fb2.ok && /workers stopped/.test(fb2.err) && /^Speed: the solver workers stopped .+ carries on, slower/.test(fb2.line) && fb2.after === 3 && fb2.solver, JSON.stringify(fb2).slice(0, 400));
   check("no page errors (NBA)", errors.length === 0, JSON.stringify(errors));
   await pg.close();
 

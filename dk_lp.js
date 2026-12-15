@@ -9,7 +9,7 @@
    NBA mode only: the CBB page never calls DKLP.start and keeps lp_solver. Should HiGHS or the workers fail to start,
    DKLP.ready() resolves false and the page keeps lp_solver (DKLP.error says why). */
 (function (root) {
-  var W = [], idle = [], queue = [], wait = {}, seq = 0, started = null, loading = null, state = { ok: false, error: "" , workers: 0 };
+  var W = [], idle = [], queue = [], jobs = {}, seq = 0, fellBack = false, started = null, loading = null, state = { ok: false, error: "" , workers: 0 };
 
   function num(v) { var s = String(+v); return s === "-0" ? "0" : s; }
   function term(c, name, first) { return (c < 0 ? " - " : first ? " " : " + ") + num(Math.abs(c)) + " " + name; }
@@ -63,17 +63,37 @@
   var OPT = { mip_rel_gap: 0, mip_abs_gap: 1e-9, output_flag: false };
 
   function pump() {
-    while (idle.length && queue.length) { var w = idle.shift(), q = queue.shift(); w.postMessage(q); }
+    while (idle.length && queue.length) { var w = idle.shift(), j = queue.shift(); w._job = j; w.postMessage(j.msg); }
   }
   function onMsg(w) {
     return function (e) {
       var d = e.data;
-      if (d.init) return;
-      var p = wait[d.id]; delete wait[d.id];
+      if (d.init || w._dead) return;
+      if (d.status === "error") return fail(w, d.error || "solve error");      // an abort inside HiGHS: the worker is spent
+      var j = jobs[d.id]; delete jobs[d.id]; w._job = null;
       idle.push(w); pump();
-      if (p) p(d);
+      if (j) j.done(d);
     };
   }
+  /* A worker that dies after it started (2026-12-15, the hub: a wasm abort or out of memory on a phone would leave its
+     request waiting and the build hung with no word): it is stopped, the request it held goes back on the queue for the
+     others; with none left, everything waiting is solved here by lp_solver, every later solve too, and DKLP.onfail(why)
+     puts a line on the page. The same answers either way (the exact optimum), so the build carries on unchanged. */
+  function fail(w, why) {
+    if (w._dead) return;
+    w._dead = true; try { w.terminate(); } catch (x) {}
+    W = W.filter(function (x) { return x !== w; }); idle = idle.filter(function (x) { return x !== w; });
+    state.workers = W.length;
+    var j = w._job; w._job = null;
+    if (j) queue.unshift(j);
+    if (W.length) return pump();
+    fellBack = true; state.ok = false;
+    state.error = "the solver workers stopped (" + why + "): lp_solver from here";
+    var q = queue.splice(0);
+    q.forEach(function (x) { delete jobs[x.msg.id]; x.local(); });
+    if (typeof root.DKLP.onfail === "function") try { root.DKLP.onfail(state.error); } catch (x) {}
+  }
+  function lpSolve(m) { return root.solver.Solve(m); }
 
   function start(src, wasmB64, n) {
     if (started) return started;
@@ -89,7 +109,7 @@
             var d = e.data;
             if (!d.init) return;
             done++;
-            if (d.ok) { ok++; w.onmessage = onMsg(w); W.push(w); idle.push(w); }
+            if (d.ok) { ok++; w.onmessage = onMsg(w); w.onerror = function (ev) { fail(w, "worker: " + (ev && ev.message || "error")); }; W.push(w); idle.push(w); }
             else { state.error = d.error || "worker failed"; w.terminate(); }
             if (done === k) { state.ok = ok > 0; state.workers = ok; res(state.ok); }
           };
@@ -104,17 +124,20 @@
   var solver = {
     async: true, batch: true,
     Solve: function (m) {
-      var lp = lpText(m);
+      if (fellBack) return Promise.resolve(lpSolve(m));
+      var lp = lpText(m), snap = JSON.parse(JSON.stringify(m));      // the model as it is now: lp_solver's, should the workers stop
       if (lp.infeasible) return Promise.resolve({ feasible: false, result: 0 });
       return new Promise(function (res) {
-        var id = ++seq;
-        wait[id] = function (d) {
-          if (d.status !== "Optimal") return res({ feasible: false, result: 0, status: d.status, error: d.error });
-          var out = { feasible: true, result: d.obj };
-          lp.names.forEach(function (v, i) { var x = d.x[i]; if (x) out[v] = Math.abs(x - Math.round(x)) < 1e-6 ? Math.round(x) : x; });
-          res(out);
-        };
-        queue.push({ id: id, text: lp.text, n: lp.names.length, opt: OPT });
+        var id = ++seq, job = {
+          msg: { id: id, text: lp.text, n: lp.names.length, opt: OPT },
+          local: function () { res(lpSolve(snap)); },
+          done: function (d) {
+            if (d.status !== "Optimal") return res({ feasible: false, result: 0, status: d.status });
+            var out = { feasible: true, result: d.obj };
+            lp.names.forEach(function (v, i) { var x = d.x[i]; if (x) out[v] = Math.abs(x - Math.round(x)) < 1e-6 ? Math.round(x) : x; });
+            res(out);
+          } };
+        jobs[id] = job; queue.push(job);
         pump();
       });
     }
@@ -135,5 +158,6 @@
     });
   }
 
-  root.DKLP = { load: load, ready: function () { return loading || Promise.resolve(false); }, solver: solver, state: state, lpText: lpText };
+  root.DKLP = { load: load, ready: function () { return loading || Promise.resolve(false); }, solver: solver, state: state, lpText: lpText, onfail: null,
+                _kill: function (i) { var w = W[i]; if (w) fail(w, "stopped by a test"); } };      // tests: a worker dying mid-request
 })(typeof self !== "undefined" ? self : this);
