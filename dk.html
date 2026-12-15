@@ -1149,11 +1149,20 @@ function srcOff(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BL
 // played back in on a source 0 (rule 6): the pool's one tap back, or Play on a Questionable (2026-12-15, Jon: "a guy in play while
 // the others don't have him, I want our stuff to override"; Smiley 12-14, Questionable with GJ 0)
 function srcPlayed(r) { return !!(state.deepIn[r.id] || (state.qplay && state.qplay[r.id])); }
+// rule 6's projection (2026-12-15, Jon: "it will use us and RotoWire's proj ... Yes, mix in RotoWire"; Grant Polk 158003): the median
+// of ours and RotoWire (the mean of the two) when RotoWire lists him with minutes, else ours; scaled by the gate and refit as the
+// blend is (p x blend / fp_dk). PREVIOUS (proj-2026-12-15-src-rules-play): ours alone.
+function srcPlayProj(r, p) {
+  var w = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].rotowire;
+  if (!w || !(w.min > 0) || w.fp == null) return p;
+  var m = (+r.fp_dk + +w.fp) / 2;
+  return r.fp_dk > 0 ? p * m / r.fp_dk : (p + +w.fp) / 2;
+}
 function srcZero(r) { var g = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski; return !!(g && g.min === 0); }
 function proj(r) {
   var o = state.proj[r.id]; if (o != null) return o;
   var p = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), b = BLEND && BLEND.blend && BLEND.blend[r.id];
-  if (b != null && BLEND.rules && srcPlayed(r) && srcOff(r) && srcZero(r)) return p;      // rule 6: played on a source 0, ours
+  if (b != null && BLEND.rules && srcPlayed(r) && srcOff(r) && srcZero(r)) return srcPlayProj(r, p);      // rule 6: played on a source 0
   return b != null && r.fp_dk > 0 ? p * b / r.fp_dk : p;
 }
 // ours alone (no source blend): what a public file may carry (2026-12-02: the build goes to the PUBLIC sync repo)
