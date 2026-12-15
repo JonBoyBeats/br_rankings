@@ -47,6 +47,13 @@ SKIP_WHY = "private sources (gajewski+rotowire); run by hand in the morning repo
 ARMS_FROM = "2026-12-13"
 PPM_BANDS = ((4500, 1.10), (6000, 1.00), (7500, 1.05), (float("inf"), 1.04))     # (salary below, factor)
 GJC = {"sal_below": 4500, "edge": 3.0, "w": 0.65, "med_fp": 15.0}
+# 2026-12-15 (Jon): the source rules (versions.csv proj-2026-12-15-src-rules) are the page's projection from the 12-15 slate. Their arm,
+# "rules", joins the re-cut from RULES_FROM: each player's rules value (dk_blend.js DKBlend.rulesOne, the page's own rule, run in node;
+# battle-royale-research dk_blend.rules_one is checked against it) on the lock value, as the page applies it (lock x rules / fp_dk).
+# e2 stays as the comparison arm. ppmcal and gjcheap are retired from RETIRED on: not computed for those slates; their files and
+# graded rows before it are kept.
+RULES_FROM = "2026-12-15"
+RETIRED = {"ppmcal": "2026-12-15", "gjcheap": "2026-12-15"}
 
 
 def tier(m):
@@ -128,6 +135,24 @@ def gjcheap(players, gaj, qf):
             out[k] = (v["fp_dk"] + GJC["w"] * (g[k] - v["fp_dk"])) * (lock_value(v, qf) / v["fp_dk"] if v["fp_dk"] else 1)
             moved += 1
     return out, m, moved
+
+
+def rules_arm(players, gaj, rw, qf):
+    """({id: rules value}, {rule: players}) for every player with a projection: the lock value x (DKBlend.rulesOne's points / fp_dk),
+    the lock value where fp_dk is 0; gaj / rw: {id: {min, fp}} (the pinned tables' slate rows, NaN where blank)."""
+    js = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dk_blend.js")
+    cl = lambda d: None if not d or not _ok(d.get("min")) or not _ok(d.get("fp")) else {"min": d["min"], "fp": d["fp"]}
+    inp = {k: {"us": {"min": v.get("min"), "fp": v["fp_dk"], "gp": v.get("gp"), "status": v.get("status") or None},
+               "gj": cl(gaj.get(k)), "rw": cl(rw.get(k))} for k, v in players.items() if v.get("fp_dk") is not None}
+    r = subprocess.run(["node", "-e", "const B=require(process.argv[1]),I=JSON.parse(require('fs').readFileSync(0,'utf8')),o={};"
+                        "for(const k in I){const x=B.rulesOne(I[k].us,I[k].gj,I[k].rw);o[k]=[x.fp,x.rule];}console.log(JSON.stringify(o));", js],
+                       input=json.dumps(inp), capture_output=True, text=True, timeout=600, check=True)
+    o, out, n = json.loads(r.stdout), {}, {}
+    for k, (fp, rule) in o.items():
+        v = players[k]
+        out[k] = lock_value(v, qf) * (fp / v["fp_dk"]) if v["fp_dk"] else lock_value(v, qf)
+        n[rule] = n.get(rule, 0) + 1
+    return out, n
 
 
 def slate_rows(players, gaj, rw, actual, qf):
@@ -353,8 +378,10 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
         wt = weights(past)
         rows = tab(key, players, qf)
         e2, _ = project(rows, wt)
-        pc = ppmcal(players, qf)
-        gc, gm, g_moved = gjcheap(players, T["gajewski"].get(key, {}), qf)
+        live_arm = lambda a: B["day"] < RETIRED[a]      # ppmcal / gjcheap: computed only before their retirement (2026-12-15)
+        pc = ppmcal(players, qf) if live_arm("ppmcal") else None
+        gc, gm, g_moved = gjcheap(players, T["gajewski"].get(key, {}), qf) if live_arm("gjcheap") else (None, None, None)
+        ru, ru_n = rules_arm(players, T["gajewski"].get(key, {}), T["rotowire"].get(key, {}), qf) if B["day"] >= RULES_FROM else (None, None)
         cov = coverage(B["pool"], T, key)
         flag, reason = src_flag(V, cov, start)
         if flag != "0" and not any(key in (T.get(x) or {}) for x in SOURCES) and raw_prelock(src_dir, key, start):
@@ -364,7 +391,7 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
         with tempfile.TemporaryDirectory() as td:
             nf, pf = os.path.join(td, "night.json"), os.path.join(td, "proj.json")
             json.dump(night, open(nf, "w"))
-            json.dump({a: {k: round(v, 3) for k, v in d.items()} for a, d in (("e2", e2), ("ppmcal", pc), ("gjcheap", gc))}, open(pf, "w"))
+            json.dump({a: {k: round(v, 3) for k, v in d.items()} for a, d in (("e2", e2), ("ppmcal", pc), ("gjcheap", gc), ("rules", ru)) if d is not None}, open(pf, "w"))
             r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_e2_shadow.js"), nf, bf, pf, str(cid)],
                                capture_output=True, text=True, timeout=7200)
         try:
@@ -384,8 +411,10 @@ def run(mirror, src_dir, force=False, only=None, builds_dir=None):
                "players": len(rows), "with_gajewski": sum(1 for x in rows if _ok(x["gaj"])), "with_rotowire": sum(1 for x in rows if _ok(x["rw"])),
                "changed": sum(1 for x in rows if round(e2[x["id"]], 3) != round(x["lock"], 3)),
                # ppmcal / gjcheap (2026-12-12): players moved; gjcheap's slate median m (an aggregate, as the field file's median_gap)
-               "changed_ppmcal": sum(1 for x in rows if round(pc[x["id"]], 3) != round(x["lock"], 3)), "changed_gjcheap": g_moved,
+               "changed_ppmcal": sum(1 for x in rows if round(pc[x["id"]], 3) != round(x["lock"], 3)) if pc is not None else None, "changed_gjcheap": g_moved,
                "gjcheap_m": round(gm, 2) if gm is not None else None,
+               # the source rules (2026-12-15): players moved and the count per rule (aggregates only)
+               "changed_rules": sum(1 for x in rows if round(ru[x["id"]], 3) != round(x["lock"], 3)) if ru is not None else None, "rules_n": ru_n,
                # point-in-time inputs (2026-12-12, the hub): the commit time of each table version read (last commit before lock; its
                # sha is the private repo's, printed during the run, never written here), the bank's coverage
                "inputs": "pinned", "lock": start.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "src_versions": {k: {"committed": v["committed"]} for k, v in V.items()},

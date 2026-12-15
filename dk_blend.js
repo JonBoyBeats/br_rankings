@@ -177,7 +177,40 @@
     return { fp: Math.round(median(all.map(function (s) { return s.fp; })) * 100) / 100, split: false };
   }
 
-  // rows: the page's players [{id, name, team, salary, min, fp_dk, status}]; files: [{name, text}]
+  /* The source rules (2026-12-15, Jon: "build this now", over the freeze for these pieces; versions.csv proj-2026-12-15-src-rules;
+     20 past slates 11-27 to 12-14, in-sample). PREVIOUS: blendOne above for every player (build without opts.rules true). Per player,
+     us = {min, fp, gp, status}, gj / rw = the source's row ({min, fp}) or null:
+       DK Out                                  ours (as before)
+       1  out    GJ and RW both 0 minutes, or ours 8 or under and GJ 0       -> 0, out of the pool
+       5  q0     DraftKings Questionable and GJ 0                             -> 0 (GJ's 0), out of the pool
+       2  x      GJ under 6 minutes                                           -> out of the pool by default (one tap back),
+                                                                               Proj by rule 3's formula
+       3  gjmin  GJ 6 to under 15, or ours under 8 with GJ over 8, or under 5 games (our gp), GJ listing him
+                                                                            -> GJ minutes x our points a minute; no rate of
+                                                                               ours (no minutes): GJ's points x 0.87
+       4  median GJ 15+                                                       -> the median of ours, GJ and RW (no split rule)
+       -  GJ doesn't list him                                                 -> blendOne (ours and RW as before)
+     flag (display): untagged, ours 15+ and GJ 0: a news check. gjOff: GJ lists him under 6 minutes (the sources knew;
+     the page's Mark out then refits no teammate). battle-royale-research scripts/dk_source.py rules_one is the same rule. */
+  var RULES = { outMax: 8, xMin: 6, gjLo: 6, gjHi: 15, splitUs: 8, splitGj: 8, gpMin: 5, noRate: 0.87, flagUs: 15 };
+  function rulesOne(us, gj, rw) {
+    var R = RULES, r2 = function (x) { return Math.round(x * 100) / 100; };
+    if (us.status === "Out") return { fp: us.fp, rule: "dkout" };
+    if (!gj || gj.min == null || gj.fp == null) { var b = blendOne(us, rw && rw.fp != null ? [rw] : [], false); return { fp: b.fp, split: b.split, rule: "nogj" }; }
+    var um = us.min == null ? 0 : us.min, gm = gj.min, o = { gjOff: gm < R.xMin };
+    if (um <= R.outMax && gm === 0 || (rw && rw.min === 0 && gm === 0)) return Object.assign(o, { fp: 0, rule: "out", out: true });
+    if (us.status === "Questionable" && gm === 0) return Object.assign(o, { fp: 0, rule: "q0", out: true });
+    if (!us.status && um >= R.flagUs && gm === 0) o.flag = true;
+    var x = gm < R.xMin;
+    if (x || (gm >= R.gjLo && gm < R.gjHi) || (um < R.splitUs && gm > R.splitGj) || (us.gp != null && us.gp < R.gpMin)) {
+      var fp = um > 0 && us.fp != null ? gm * us.fp / um : gj.fp * R.noRate;
+      return Object.assign(o, { fp: r2(fp), rule: x ? "x" : "gjmin", x: x });
+    }
+    var v = [us.fp, gj.fp].concat(rw && rw.fp != null ? [rw.fp] : []);
+    return Object.assign(o, { fp: r2(median(v)), rule: "median" });
+  }
+
+  // rows: the page's players [{id, name, team, salary, min, fp_dk, status, gp}]; files: [{name, text}]; opts.rules true: the source rules, else PREVIOUS (the blend)
   // agreement (display only, 2026-11-30): dk_triangulate's groups. G1 = minutes range/mean <= 15% AND ppm range/mean
   // <= 10% over the sources listing him at 8+ min; the page's "3✓" badge needs G1 with all THREE (ours, GJ, RW).
   var MIN_AGREE = 0.15, PPM_AGREE = 0.10;
@@ -193,7 +226,8 @@
     return { group: ma && pa ? "G1" : pa ? "G2" : ma ? "G3" : "G4", n: v.length };
   }
 
-  function build(rows, files) {
+  function build(rows, files, opts) {
+    var useRules = !!(opts && opts.rules === true);      // the page passes rulesOn(); every other caller keeps the blend
     var ids = rows.map(function (r) { return [String(r.id), norm(r.name), String(r.team || "").toUpperCase(), r.salary == null ? null : +r.salary]; });
     var bySrc = {}, report = [];
     (files || []).forEach(function (f) {
@@ -201,12 +235,17 @@
       bySrc[lab] = m.map;
       report.push({ source: lab, file: f.name || "", rows: p.rows.length, matched: Object.keys(m.map).length, how: m.how });
     });
-    var blend = {}, split = {}, changed = 0, agree = {}, group = {}, per = {};
+    var blend = {}, split = {}, changed = 0, agree = {}, group = {}, per = {}, rule = {}, out = {}, x = {}, flag = {}, gjOff = {};
     rows.forEach(function (r) {
       if (r.fp_dk == null) return;
       var srcs = [];
       Object.keys(bySrc).sort().forEach(function (s) { var x = bySrc[s][String(r.id)]; if (x) { srcs.push({ min: x.min, fp: x.fp }); (per[r.id] = per[r.id] || {})[s] = { min: x.min, fp: x.fp }; } });
-      var b = blendOne({ min: r.min == null ? null : +r.min, fp: +r.fp_dk }, srcs, r.status === "Out");
+      var us = { min: r.min == null ? null : +r.min, fp: +r.fp_dk }, b;
+      if (useRules) {
+        var pp = per[r.id] || {};
+        b = rulesOne({ min: us.min, fp: us.fp, gp: r.gp == null ? null : +r.gp, status: r.status || null }, pp.gajewski || null, pp.rotowire || null);
+        rule[r.id] = b.rule; if (b.out) out[r.id] = 1; if (b.x) x[r.id] = 1; if (b.flag) flag[r.id] = 1; if (b.gjOff) gjOff[r.id] = 1;
+      } else b = blendOne(us, srcs, r.status === "Out");
       if (b.split) split[r.id] = 1;
       if (r.status !== "Out") {
         var c = classify([{ min: r.min == null ? 0 : +r.min, fp: +r.fp_dk }].concat(srcs.map(function (x) { return { min: x.min == null ? 0 : x.min, fp: x.fp || 0 }; })));
@@ -215,7 +254,8 @@
       if (Math.abs(b.fp - r.fp_dk) >= 0.005) { blend[r.id] = b.fp; changed++; }
     });
     return { sources: report, blend: blend, split: split, changed: changed, splits: Object.keys(split).length,
-             agree: agree, group: group, agrees: Object.keys(agree).length, per: per };
+             agree: agree, group: group, agrees: Object.keys(agree).length, per: per,
+             rules: useRules, rule: rule, out: out, x: x, flag: flag, gjOff: gjOff };
   }
 
   /* What changed in a source's new file (2026-11-30, the operator: "every time I upload Gajewski or RotoWire stuff,
@@ -441,7 +481,7 @@
     return out;
   }
 
-  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, GJO: GJO, gjOutlier: gjOutlier, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, STACK: STACK, gjListed: gjListed, gapLayer: gapLayer, nearlyOut: nearlyOut, valueFloor: valueFloor, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
+  var api = { norm: norm, readSource: readSource, match: match, blendOne: blendOne, rulesOne: rulesOne, RULES: RULES, build: build, classify: classify, labelOf: labelOf, compare: compare, sameText: sameText, ownVA: ownVA, GJO: GJO, gjOutlier: gjOutlier, teamImp: teamImp, teamImpShift: teamImpShift, TEAM_IMP_COEF: TEAM_IMP_COEF, STACK: STACK, gjListed: gjListed, gapLayer: gapLayer, nearlyOut: nearlyOut, valueFloor: valueFloor, capOwn: capOwn, OWN_CAP: OWN_CAP, ouCentred: ouCentred, G5_LOW: G5_LOW, G5_HIGH: G5_HIGH };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DKBlend = api;
 })(this);

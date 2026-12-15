@@ -700,7 +700,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </div>
   <div class="note" id="srcLine" hidden></div>
   <div class="note mut" id="ownLine" hidden></div>
-  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label></div>
+  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ and RW both have him at 0, or ours 8 or under and GJ 0, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
   <div class="note" id="srcBankLine" hidden></div>
   <div class="note bad" id="srcSaveLine" hidden></div>
   <div id="srcDiff" hidden></div>
@@ -1139,9 +1139,18 @@ var isG = DKSim.isG, isF = DKSim.isF;
    The field's ownership reads ours (adjustField uses DKSim.gatedProj directly), as before. */
 var BLEND = null;
 function blendKey() { return "dkcbb-src:" + slate.draft_group_id; }
+/* The source rules (2026-12-15, Jon; versions.csv proj-2026-12-15-src-rules; DKBlend.rulesOne): from SRC_RULES.from, college
+   only. "Source rules: blend (previous)" puts every player back on the median blend (DKBlend.blendOne). A player the rules
+   leave out (1 / 5) or X (2) is out of the pool by default, one tap back (state.deepIn, as a punt); brought back while
+   Gajewski has him at 0 minutes, Proj is ours (rule 6: "Play him: ours overrides"). */
+var SRC_RULES = { from: "2026-12-15", version: "proj-2026-12-15-src-rules", prev: "proj-2026-11-30-blend" };
+function rulesOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= SRC_RULES.from && !($("srcRules") && $("srcRules").value === "blend"); }
+function srcOff(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BLEND.out[r.id] || BLEND.x[r.id])); }
+function srcZero(r) { var g = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski; return !!(g && g.min === 0); }
 function proj(r) {
   var o = state.proj[r.id]; if (o != null) return o;
   var p = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), b = BLEND && BLEND.blend && BLEND.blend[r.id];
+  if (b != null && BLEND.rules && state.deepIn[r.id] && srcOff(r) && srcZero(r)) return p;      // rule 6: played on a source 0, ours
   return b != null && r.fp_dk > 0 ? p * b / r.fp_dk : p;
 }
 // ours alone (no source blend): what a public file may carry (2026-12-02: the build goes to the PUBLIC sync repo)
@@ -1156,13 +1165,14 @@ function blendLoad() {
   BLEND = null;
   var files = blendFiles();
   if (files.length && typeof DKBlend !== "undefined") {
-    var b = DKBlend.build(rows, files);
-    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0, per: b.per || {} };
+    var b = DKBlend.build(rows, files, { rules: rulesOn() });
+    BLEND = { at: files.reduce(function (m, f) { return f.at > m ? f.at : m; }, ""), sources: b.sources, blend: b.blend, split: b.split, changed: b.changed, splits: b.splits, agree: b.agree || {}, group: b.group || {}, agrees: b.agrees || 0, per: b.per || {},
+              rules: !!b.rules, rule: b.rule || {}, out: b.out || {}, x: b.x || {}, flag: b.flag || {}, gjOff: b.gjOff || {} };
   }
   srcDiffLoad();
   blendLine();
   srcDiffPaint();
-  adjustField();
+  applyOuts();          // the pool (rules out / X) and Mark out's refit read the blend (2026-12-15); applyOuts ends in adjustField
 }
 /* The source-update panel (2026-11-30, the operator: build mid-day, then load Gajewski's / RotoWire's latest before
    leaving and see at once what moved). Display only, this browser only: each source keeps the file its latest replaced
@@ -1285,11 +1295,18 @@ function blendLine() {
   var nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
   $("srcLine").textContent = "Sources loaded (this browser only): " + BLEND.sources.map(function (x) { return (nm[x.source] || x.source) + " " + x.matched + " of " + x.rows + " matched"; }).join(", ") +
     " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news)" + (BLEND.agrees ? ", " + BLEND.agrees + " 3\u2713 (all three agree)" : "") + "." +
+    (BLEND.rules ? " Source rules: " + Object.keys(BLEND.out).length + " out, " + Object.keys(BLEND.x).length + " X (GJ under 6), " + Object.keys(BLEND.flag).length + " news check." : "") +
     (SRCDIFF ? " " + SRCDIFF.res.filter(function (c) { return !c.first; }).map(function (c) { return srcDiffHead(c, srcExpo()) + "."; }).join(" ") : "");
 }
 function blendSummary() {
   return BLEND && BLEND.sources && BLEND.sources.length ? { loaded: true, sources: BLEND.sources.map(function (x) { return { source: x.source, rows: x.rows, matched: x.matched }; }),
     changed: BLEND.changed, splits: BLEND.splits, at: BLEND.at } : { loaded: false };
+}
+// the source rules in the build (2026-12-15): which ran, and counts only (never a per-player source value: the build is public)
+function srcRulesSummary() {
+  return BLEND && BLEND.sources && BLEND.sources.length ? { version: BLEND.rules ? SRC_RULES.version : SRC_RULES.prev,
+    rule_n: BLEND.rules ? Object.keys(BLEND.rule).reduce(function (o, k) { o[BLEND.rule[k]] = (o[BLEND.rule[k]] || 0) + 1; return o; }, {}) : null,
+    news_check: BLEND.rules ? Object.keys(BLEND.flag).length : 0 } : null;
 }
 /* Banking the source files (2026-11-29, the operator: "when I upload them to the page they auto save to the repo"):
    after Load source files, each raw file goes as received to the PRIVATE research repo, data/dk/cbb/sources/<source>/
@@ -1566,33 +1583,37 @@ function capsAll() {          // every Max% in force: your hand ones
   Object.keys(state.cap || {}).forEach(function (id) { if (state.cap[id] != null && state.cap[id] !== "") o[id] = state.cap[id]; });
   return o;
 }
+/* Rule 7 (2026-12-15, Jon): a Mark out on a player the sources already had out (Gajewski under 6 minutes: BLEND.gjOff)
+   refits no teammate: Gajewski's minutes, which the rules use, already gave his minutes away, and a refit on top counted
+   them twice. For the minutes he counts as his feed's status; he is Out everywhere else. */
+function minStatus(r) { return r.status === "Out" && state.outs[r.id] && BLEND && BLEND.rules && BLEND.gjOff[r.id] ? r._status0 : r.status; }
 function applyOuts() {
   minScale = {};
   rows.forEach(function (r) {
     r.status = isDoubtful(r) ? (state.ins[r.id] ? "Questionable" : "Out") : state.outs[r.id] ? "Out" : r._status0;
   });
   var teams = {};
-  rows.forEach(function (r) { if (r.status !== r._status0) teams[r.team] = 1; });
+  rows.forEach(function (r) { if (minStatus(r) !== r._status0) teams[r.team] = 1; });
   Object.keys(teams).forEach(function (t) {
     /* the rebuilt minutes (2026-11-25, cbb_nightly.rebuilt_minutes): each card's pre-fit minutes (min_pre), with
        min_ctx's value in place for a top-5 teammate whose availability you changed (lineup context), then the same
        fit to 200 in proportion and steepen 0.18 (DKSim.refitTeam): the minutes the pipeline gives that availability */
     var tc = rows.filter(function (r) { return r.team === t; });
     if (tc.some(function (r) { return r.min_pre != null; })) {
-      var flipped = tc.filter(function (r) { return r.status !== r._status0 && ((r.status === "Out") !== (r._status0 === "Out")); }).map(function (r) { return r.id; });
-      var cards = tc.filter(function (r) { return r.status !== "Out" && r.min_pre != null; });
+      var flipped = tc.filter(function (r) { return minStatus(r) !== r._status0 && ((minStatus(r) === "Out") !== (r._status0 === "Out")); }).map(function (r) { return r.id; });
+      var cards = tc.filter(function (r) { return minStatus(r) !== "Out" && r.min_pre != null; });
       var mm = DKSim.refitTeam(cards, flipped);
       cards.forEach(function (r) { if (r.min) minScale[r.id] = mm[r.id] / r.min; });
       return;
     }
-    var v = rows.filter(function (r) { return r.team === t && r.status !== "Out" && r.min != null && r.min > 0; });
+    var v = rows.filter(function (r) { return r.team === t && minStatus(r) !== "Out" && r.min != null && r.min > 0; });
     /* the pipeline's Out rule first (cbb_nightly team_minutes, OUT_REG_MIN / OUT_SHARE / OUT_POS_OTHER; 2026-11-23,
        Wright: the plain fit spread a starting guard's minutes evenly, forwards included): a regular you rule out
        (projected OUT_REG_MIN+) hands OUT_SHARE of his minutes to his teammates by m x (40 - m), at full weight to his
        position group (guards / forwards) and OUT_POS_OTHER to the rest, each held to 40; then the fit to 200 */
     var add = {};
     rows.forEach(function (o) {
-      if (o.team !== t || o.status !== "Out" || o._status0 === "Out" || (o.min || 0) < OUT_REG_MIN) return;
+      if (o.team !== t || minStatus(o) !== "Out" || o._status0 === "Out" || (o.min || 0) < OUT_REG_MIN) return;
       var og = isG(o), of = isF(o), w = {}, tot = 0;
       v.forEach(function (r) { var m = r.min + (add[r.id] || 0), same = (og && isG(r)) || (of && isF(r));
         w[r.id] = Math.max(0, m * (40 - m)) * (same ? 1 : OUT_POS_OTHER); tot += w[r.id]; });
@@ -1602,7 +1623,7 @@ function applyOuts() {
     v.forEach(function (r, i) { minScale[r.id] = fit[i] / r.min; });
   });
   rows.forEach(function (r) {
-    var defOut = isPunt(r);
+    var defOut = isPunt(r) || srcOff(r);      // the source rules' out / X (2026-12-15) join the punts: out by default, one tap back
     r.punt = defOut;
     // state.deepIn only ever brings a default-out player in: a flip saved under an older default (he's in by default
     // now) is dropped rather than turning him out (2026-11-23, Friedrichsen)
@@ -2489,6 +2510,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         "0 games: back to his unadjusted projection. Tap to scale him again (\u00d7" + (+r._zero.meta.f).toFixed(2) + ").") + '">0 games</span>' : "") +
       agreeTag(r.id, true) +
       (BLEND && BLEND.split && BLEND.split[r.id] ? '<span class="tag sit srcsplit" title="news: sources split on whether he plays (one has him out, another playing): Proj from the sources only, all play = their median, none = 0, they split = half the median of those that play">split</span>' : "") +
+      (BLEND && BLEND.rules && BLEND.flag[r.id] ? '<span class="tag sit srcflag" title="News check (source rules, 2026-12-15): untagged, ours 15+ minutes, Gajewski 0. Out of the pool by default (GJ under 6); if he plays, bring him back: Proj is then ours">news?</span>' : "") +
+      (BLEND && BLEND.rules && r.status !== "Out" && BLEND.out[r.id] ? '<span class="tag sit srcout" title="Out by the source rules (2026-12-15): ' + (BLEND.rule[r.id] === "q0" ? "Questionable and Gajewski 0" : "Gajewski and RotoWire both 0, or ours 8 or under and Gajewski 0") + '. Proj 0; one tap brings him back (Proj ours)">src out</span>' : "") +
       (sitRisk(r) ? '<span class="tag sit" title="' + esc("Sit risk: " + Math.round(100 * r.p_play) + "% to play" + (r.p_play_why ? " \u2014 " + r.p_play_why : "") + ". Check news before lock.") + '">sit risk</span>' : "");
     var moreTxt = [], more = (nw ? '<span class="tag k-' + nw.kind + '" title="' + esc("@" + nw.author + ", " + ago(nw.at) + ": " + nw.text) + '">' + (nw.late ? "late " : "") + (nw.kind === "questionable" ? "news: Q" : "news: " + nw.kind) + "</span>" : "") +
       (fragileMap()[r.id] ? '<span class="tag frag" title="' + esc("Fragile: " + fragileMap()[r.id].join("; ")) + '">fragile</span>' : "") +
@@ -4947,7 +4970,7 @@ function buildDoc() {
               variant_of: BANK.lineups.reduce(function (o, L, i) { if (L.parent != null) o[i] = L.parent; return o; }, {}),
               slots: BANK.lineups.map(function (L) { return L.slots; }), cut_state: CUT && CUT.keep ? CUT : null, entries_n: entriesN(),
               // the source blend (2026-11-28): whether it was on and how many matched; never a per-player value (paid sources, public build)
-              blend: blendSummary(), own_model: Object.assign({}, VAINFO),
+              blend: blendSummary(), src_rules: srcRulesSummary(), own_model: Object.assign({}, VAINFO),
               // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
@@ -8733,6 +8756,8 @@ function srcSumParts() {
   else if (fieldDoc && fieldDoc.generated_at) A("Field: server " + hm(fieldDoc.generated_at));
   if ($("ownModel").value !== "imp") A("Ownership: VA (previous)", "warn");
   if ($("pujModel").value !== "stack") A("Pull Up Jumper field (previous)", "warn");
+  if ($("srcRules").value !== "rules") A("Source rules: blend (previous)", "warn");
+  if (BLEND && BLEND.rules && Object.keys(BLEND.flag).length) A("News check: " + Object.keys(BLEND.flag).length, "warn", "Untagged, ours 15+ minutes, Gajewski 0: " + rows.filter(function (r) { return BLEND.flag[r.id]; }).map(function (r) { return r.name; }).join(", "));
   if (VAINFO && VAINFO.model && VAINFO.model !== "VA" && BLEND && BLEND.sources && BLEND.sources.length) A("Ownership: " + VAINFO.why + ", ours", "warn");
   var bad = SRCBANK_MSGS.filter(function (m) { return !/banked to private repo \u2713|already banked/.test(m); });     // anything but banked: not banked, no token, an error
   if (bad.length) A("Private repo: " + bad.join(" \u00b7 "), "bad");
@@ -8745,11 +8770,12 @@ function srcSumParts() {
    the swap contest list, the upload check) stay as they are: they are things to act on; the build line has its own Details. */
 var STEP_ROLLS = CBB_ONLY ? ["apStatus", "cutStatus", "cutBankLine", "bpStatus", "fillUnder", "swapStatus", "swapEV"].filter($).map(function (id) { return rollUp(id + "Roll", [$(id)]); }) : [];
 var SRC_ROLL = CBB_ONLY ? rollUp("srcRoll", ["srcLine", "ownLine", "ownModelBox", "srcBankLine", "srcSaveLine"].map($),
-  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"]] }) : null;
+  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"], [$("srcRules"), "change"]] }) : null;
 $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlayers(); });
+$("srcRules").addEventListener("change", function () { blendLoad(); renderPlayers(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;

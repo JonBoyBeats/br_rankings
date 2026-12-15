@@ -2237,8 +2237,11 @@ E2_FROM = "2026-12-12"    # the shadow's first night: the slates counted toward 
 E2_METRICS = ("top10_w1", "top10_w2", "top1pct_w1", "top1pct_w2")
 # ppmcal / gjcheap (2026-12-12, the hub): more arms in the same re-cut (dk_e2_shadow.py), each against live, forward from
 # their own first night; the same counting (src_after_lock 0) and read at E2_REVIEW slates
-E2_ARMS = ("live", "e2", "ppmcal", "gjcheap")
-E2_ARM_FROM = {"e2": E2_FROM, "ppmcal": "2026-12-13", "gjcheap": "2026-12-13"}
+# 2026-12-15 (Jon): "rules", the source rules (now the page's projection), joins forward from 12-15; ppmcal and gjcheap are retired:
+# not computed from 12-15 (E2_ARM_TO), their forward window 12-13 to 12-14 kept and shown as retired, never read for a verdict
+E2_ARMS = ("live", "e2", "ppmcal", "gjcheap", "rules")
+E2_ARM_FROM = {"e2": E2_FROM, "ppmcal": "2026-12-13", "gjcheap": "2026-12-13", "rules": "2026-12-15"}
+E2_ARM_TO = {"ppmcal": "2026-12-15", "gjcheap": "2026-12-15"}
 
 
 E2_POS = re.compile(r"(?:^| )(F|G|UTIL) ")
@@ -2342,13 +2345,15 @@ def e2_summary_lines(rows=None):
             if sm[m]:
                 a, z, up, dn = sm[m]
                 out.append("  %-10s live %5.1f%%  e2 %5.1f%%  (e2 %+.1f; ahead on %d, behind on %d of %d)" % (m, a, z, z - a, up, dn, k))
-    for arm in ("ppmcal", "gjcheap"):        # 2026-12-12: forward from their first night; the slates before it shown apart, never counted
-        for lab, lo, hi in (("forward from %s, pinned pre-lock sources" % E2_ARM_FROM[arm], E2_ARM_FROM[arm], None), ("before %s, never counted" % E2_ARM_FROM[arm], None, E2_ARM_FROM[arm])):
+    for arm in ("rules", "ppmcal", "gjcheap"):        # 2026-12-12: forward from their first night; the slates before it shown apart, never counted
+        to = E2_ARM_TO.get(arm)                      # retired (2026-12-15): its forward window ends there, no verdict
+        for lab, lo, hi in ((("forward %s to %s, retired %s (not read)" % (E2_ARM_FROM[arm], to, to)) if to else "forward from %s, pinned pre-lock sources" % E2_ARM_FROM[arm], E2_ARM_FROM[arm], to),
+                            ("before %s, never counted" % E2_ARM_FROM[arm], None, E2_ARM_FROM[arm])):
             sm = e2_summary(rows, lo, hi, clean=True, arm=arm)
             k = sm["slates"]
             if not k and not lo:
                 continue
-            tag = ("DIRECTIONAL, %d of %d slates, no verdict" % (k, E2_REVIEW) if k < E2_REVIEW else "%d slates: due for the read at %d" % (k, E2_REVIEW)) if lo else "context only"
+            tag = ("retired, context only" if to else "DIRECTIONAL, %d of %d slates, no verdict" % (k, E2_REVIEW) if k < E2_REVIEW else "%d slates: due for the read at %d" % (k, E2_REVIEW)) if lo else "context only"
             out.append("%s vs live, cut coverage of the night's largest And-One, %s: n = %d slate%s (%s)" % (arm, lab, k, "" if k == 1 else "s", tag))
             for m in E2_METRICS:
                 if sm[m]:

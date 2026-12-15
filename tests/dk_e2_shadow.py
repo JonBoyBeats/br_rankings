@@ -231,13 +231,25 @@ gc, gm, mv = X.gjcheap(P, GJ, 0.5)
 check("gjcheap: m 3; under $4.5K with GJ - ours - m >= 3: ours + 0.65 x (GJ - ours); Q x its factor; Out, under the edge, $4.5K+ keep the lock",
       gm == 3.0 and mv == 2 and near(gc["c"], 5 + 0.65 * 9) and near(gc["q"], (5 + 0.65 * 9) * 0.5) and gc["o"] == 8.0 and gc["z"] == 5.0 and gc["d"] == 20.0 and gc["e"] == 30.0, (gc, gm, mv))
 check("gjcheap: no Gajewski rows -> everyone the lock value, m None", X.gjcheap(P, {}, 0.5) == ({k: X.lock_value(v, 0.5) for k, v in P.items() if v["fp_dk"] is not None}, None, 0))
+# the source rules arm (2026-12-15): dk_blend.js rulesOne on the lock value; a rules-out player 0; GJ 6-15 -> GJ minutes x our rate,
+# x the Questionable factor as the page; no GJ row -> the blend of ours and RW; GJ 15+ -> the median of three
+PR = {"a": {"fp_dk": 20.0, "min": 20.0, "gp": 10, "status": ""}, "b": {"fp_dk": 10.0, "min": 10.0, "gp": 10, "status": "Questionable"},
+      "c": {"fp_dk": 6.0, "min": 6.0, "gp": 10, "status": ""}, "d": {"fp_dk": 30.0, "min": 30.0, "gp": 10, "status": ""},
+      "e": {"fp_dk": 30.0, "min": 30.0, "gp": 10, "status": ""}}
+nan = float("nan")
+ru, rn = X.rules_arm(PR, {"a": {"min": 12.0, "fp": 99.0}, "b": {"min": 12.0, "fp": 99.0}, "c": {"min": 0.0, "fp": 0.0}, "d": {"min": 30.0, "fp": 40.0}, "e": {"min": nan, "fp": nan}},
+                     {"d": {"min": 28.0, "fp": 33.0}, "e": {"min": 30.0, "fp": 34.0}}, 0.5)
+check("rules arm: GJ 6-15 -> GJ minutes x our rate (12); Questionable x 0.5 on it; ours 8 or under and GJ 0 -> 0; median of three; a blank GJ row -> the blend",
+      near(ru["a"], 12.0) and near(ru["b"], 6.0) and ru["c"] == 0.0 and near(ru["d"], 33.0) and near(ru["e"], 32.0)
+      and rn == {"gjmin": 2, "out": 1, "median": 1, "nogj": 1}, (ru, rn))
 A4 = [dict(base, date="2026-12-%d" % d, arm=arm, sample="forward", src_coverage=100.0, src_after_lock="0", src_reason="pinned", top10_w2=w, top10_w1=0.0, top1pct_w1=0.0, top1pct_w2=0.0)
       for d, ws in ((12, (10.0, 20.0, 30.0, 40.0)), (13, (10.0, 20.0, 30.0, 5.0))) for arm, w in zip(E.E2_ARMS, ws)]
 sm4 = E.e2_summary(A4, "2026-12-13", None, clean=True, arm="gjcheap")
 check("summary per arm: gjcheap vs live from 12-13 (1 slate, behind there)", sm4["slates"] == 1 and sm4["top10_w2"] == (10.0, 5.0, 0, 1), sm4)
 L4 = E.e2_summary_lines(A4)
-check("lines: ppmcal and gjcheap each forward from 12-13 (DIRECTIONAL 1 of 10) and 12-12 apart as context; e2's lines unchanged in form",
-      any(x.startswith("ppmcal vs live") and "forward from 2026-12-13" in x and "n = 1 slate (DIRECTIONAL, 1 of 10" in x for x in L4)
+check("lines: ppmcal and gjcheap forward 12-13 to 12-15, retired there (context, not read), and 12-12 apart as context; rules forward from 12-15; e2's lines unchanged in form",
+      any(x.startswith("ppmcal vs live") and "forward 2026-12-13 to 2026-12-15, retired 2026-12-15 (not read)" in x and "n = 1 slate (retired, context only)" in x for x in L4)
+      and any(x.startswith("rules vs live") and "forward from 2026-12-15" in x for x in L4)
       and any(x.startswith("gjcheap vs live") and "before 2026-12-13, never counted: n = 1 slate (context only)" in x for x in L4)
       and any(x.startswith("e2 vs live") and "n = 2 slates" in x for x in L4), L4)
 

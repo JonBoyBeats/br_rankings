@@ -949,8 +949,10 @@ def e2_shadow_lines(rows=None, missing=None):
            "slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before %s is "
            "%s: context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate "
            "recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K "
-           "where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from %s the same way; neither goes live "
-           "with e2 without a combined arm graded first." % (E.E2_REVIEW, E.E2_FROM, X.COVER_MIN, E.E2_FROM, E.E2_INSAMPLE, X.ARMS_FROM), ""]
+           "where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from %s the same way; both retired %s (Jon: "
+           "replaced by the source rules; their rows kept, not read). rules, the source rules (the page's projection from %s), counted "
+           "forward from %s the same way, e2 kept beside it as the comparison." % (E.E2_REVIEW, E.E2_FROM, X.COVER_MIN, E.E2_FROM, E.E2_INSAMPLE, X.ARMS_FROM,
+           X.RETIRED["ppmcal"], X.RULES_FROM, X.RULES_FROM), ""]
     out += ["- **RED** e2 shadow missing for %s (And-One %s graded): %s" % (k, c, w) for k, c, w in missing]
     out += ["- " + ("**AMBER**" + x[5:] if x.startswith("AMBER") else "**TRIGGER FIRED**" + x[14:] if x.startswith("TRIGGER FIRED:") else x.strip())
             for x in E.e2_summary_lines(rows)]
