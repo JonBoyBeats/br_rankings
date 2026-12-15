@@ -703,6 +703,26 @@ function dkStore(cid, text, at, idx) {
   }
 }
 var DKSYNC_KEEP = 3 * 864e5;      // contests sent to and kept in the gist: the last 3 days'
+/** Free this browser's storage at load (2026-12-15, the owner via the hub: the site's storage reached 84%): a contest's
+    standings text (dklive:c:<cid>, up to 1.2 MB each) and its index entry go once its upload is over DKSYNC_KEEP old AND
+    its final standings are filed in the repo (a "final" row in analysis/nba/dk_br/standings/contests.csv, one small
+    fetch). Without that file (offline, or not served) nothing is removed; contests from the last 3 days always stay.
+    Payout tables, fees and grading are untouched. Returns the ids removed. */
+async function dkbrPrune() {
+  var idx = load(DKBR_IDX, []), now = Date.now(), old = idx.filter(function (m) { return now - (m.at || 0) > DKSYNC_KEEP; });
+  if (!old.length) return [];
+  var filed = {};
+  try {
+    var r = await fetch("analysis/nba/dk_br/standings/contests.csv?t=" + now, { cache: "no-store" });
+    if (!r.ok) return [];
+    csvObjects(await r.text()).forEach(function (c) { if (c.stage === "final" && c.contest_id) filed[c.contest_id] = 1; });
+  } catch (e) { return []; }
+  var gone = old.filter(function (m) { return filed[String(m.cid)]; }).map(function (m) { return String(m.cid); });
+  if (!gone.length) return [];
+  gone.forEach(function (cid) { try { localStorage.removeItem("dklive:c:" + cid); } catch (e) {} });
+  save(DKBR_IDX, idx.filter(function (m) { return gone.indexOf(String(m.cid)) < 0; }));
+  return gone;
+}
 /** Write this device's NBA-DK uploads to the gist (contests whose standings it hasn't sent yet, and the index). It reads
     the gist first (2026-12-09, a bug fix: a push wrote this device's index over the gist's, so another device's upload not
     yet pulled here dropped out), sends the last 3 days' contests and deletes the gist's older contest files. */
@@ -1912,6 +1932,7 @@ function etrUsual() {
     .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   state.dkFees = await fetch("analysis/nba/dk_br/payouts/fees.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  await dkbrPrune();          // old contests already filed in the repo leave this browser's storage first
   state.slates = state.slates.concat(dkbrSlates());
   state.slates.forEach(function (s) { if (s.dkbr && s.cid && !s.payout) dkbrPayout(s.cid); });
   mirror("nba_morning.json").then(function (d) {
