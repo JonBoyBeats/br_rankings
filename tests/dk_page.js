@@ -2075,7 +2075,7 @@ function audit(name, L, o) {
     return { seen, kept, labels, bankHas, cutHas, fillHas, split, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qLast, line, names, fset };
   });
   check("Quick sim (2026-12-11, item 25): no step-bar tab (four tabs); a closed fold at the bottom of the page holding Quick lineup, Quick sim, the count and the contest; nothing between the tabs and step 1 but the page's status",
-        sb.labels.length === 4 && sb.quickHas && sb.quickClosed && sb.qLast && JSON.stringify(sb.between) === JSON.stringify(["cutStatus"]), JSON.stringify(sb));
+        sb.labels.length === 4 && sb.quickHas && sb.quickClosed && sb.qLast && JSON.stringify(sb.between) === JSON.stringify(["cutStatusRoll", "cutStatus"]), JSON.stringify(sb));   // the status and, from 2026-12-15, its short line (the roll-up)
   check("Jon's follow-up (2026-12-11, items 21-24): Bank's one line reads Min salary, Max per team, Version, BANK, Replay a build (Autopilot out of its fold); CUT, FILL, LATE SWAP; Fill settings on top",
         sb.line === "minSal,maxTeam,apVer,apRun,apReplay" && sb.names === "BANK|CUT|FILL|LATE SWAP" && sb.fset === "true,true,true", JSON.stringify([sb.line, sb.names, sb.fset]));
   check("step bar: Bank / Cut / Fill show one panel each (kept with the slate), with live counts; switching leaves the bank, cut and picks alone; none open by default and a second tap closes (2026-11-23)",

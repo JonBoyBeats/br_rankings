@@ -343,6 +343,11 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   .rule { display: flex; gap: 8px; align-items: center; font-size: 12.5px; border-bottom: 1px solid var(--line); padding: 3px 0; }
   details.fold > summary { cursor: pointer; font-size: 12px; color: var(--muted); padding: 3px 0; }
   details.fold > summary b { color: var(--ink); font-weight: 600; }
+  [data-rolled] { display: none !important; }
+  .roll { cursor: pointer; font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 2px 0 6px; }
+  .roll .rollmore { text-decoration: underline dotted; margin-left: 6px; white-space: nowrap; }
+  .roll .rollmore::before { content: "▸ "; } .roll.open .rollmore::before { content: "▾ "; }
+  .roll .warn { color: var(--warn); } .roll .bad { color: var(--bad); }
   .rule .lab { flex: 1; } .rule.off .lab { opacity: .45; text-decoration: line-through; } .rule .pc { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .rule button { height: 22px; padding: 0 7px; font-size: 11.5px; }
   .summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; font-family: var(--mono);
@@ -1294,7 +1299,8 @@ function blendSummary() {
    nothing is sent; the token (its own, else the sync token) stays in this browser and is never shown. Best effort: a
    failure leaves the page and the blend as they are. */
 function srcBankCfg() { var c = null; try { c = JSON.parse(localStorage.getItem("dkcbb:srcbank") || "null"); } catch (e) {} return c || { repo: "JonBoyBeats/battle-royale-research", token: "" }; }
-function srcBankLine(msgs) { var el = $("srcBankLine"); el.hidden = !msgs.length; el.textContent = msgs.length ? "Private repo: " + msgs.join(" · ") : ""; }
+var SRCBANK_MSGS = [];
+function srcBankLine(msgs) { SRCBANK_MSGS = msgs.slice(); var el = $("srcBankLine"); el.hidden = !msgs.length; el.textContent = msgs.length ? "Private repo: " + msgs.join(" · ") : ""; }
 function b64utf8(t) { return btoa(unescape(encodeURIComponent(t))); }
 async function gitBlobSha(text) {        // the git blob sha GitHub reports for a file with this content
   var bytes = new TextEncoder().encode(text), head = new TextEncoder().encode("blob " + bytes.length + "\0"), all = new Uint8Array(head.length + bytes.length);
@@ -2335,7 +2341,7 @@ function sortList(list) {
               tnt: function (r) { var t = tonightShare(); return t ? (t.c[r.id] || 0) / t.n : -1; },
               tdel: function (r) { var t = tonightShare(); return t ? 100 * (t.c[r.id] || 0) / t.n - own(r) : -999; },
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
-              gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : v; },     // missing: last either way (below)
+              gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
@@ -2462,9 +2468,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
   var head = '<div class="head"><span data-w="lx">L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
 ].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
-      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
+      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
-                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
+                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
     '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
@@ -8657,6 +8663,89 @@ function srcIngest(files) {
     srcBank(files).then(function (res) { return srcMark(dg, files, res); });
   }
 }
+/* The roll-up (2026-12-15, Jon via the hub; display only, college page): a long status paragraph becomes one short line
+   placed just before it, with a "details" toggle; the full text, exactly as before, shows under it when opened, open or
+   shut remembered per line (dkcbb:roll:<id>). Nothing moves and the writers are untouched: collapsed, the paragraphs carry
+   data-rolled (not shown); an observer repaints the short line on every change. Amber (.warn) and red (.bad) parts always show on the short line. A paragraph short
+   enough to read whole (120 characters or less, nothing to fold) shows as it always did. */
+function rollFirst(t) {
+  t = String(t || "").replace(/\s+/g, " ").trim();
+  var m = /^(.{12,140}?[.!?])(?=\s|$)/.exec(t), f = m ? m[1] : t.length > 120 ? t.slice(0, 117).replace(/\s\S*$/, "") + "\u2026" : t;
+  return f;
+}
+function rollBads(els) {         // the red parts inside: an element or descendant marked .bad, its own text
+  var out = [];
+  els.forEach(function (el) {
+    if (el.hidden) return;
+    var bs = el.classList.contains("bad") ? [el] : Array.prototype.slice.call(el.querySelectorAll(".bad"));
+    bs.forEach(function (b) { var t = rollFirst(b.textContent); if (t.length > 90) t = t.slice(0, 87).replace(/\s\S*$/, "") + "\u2026"; if (t && out.indexOf(t) < 0) out.push(t); });     // each its first 90 characters (the whole under details)
+  });
+  return out.map(function (t) { return { t: t, c: "bad" }; });
+}
+function rollUp(id, els, o) {     // els: the elements (in page order) folded under one short line placed before them; o.parts() custom, o.watch extra nodes
+  o = o || {};                      // the elements stay where they are (nothing moves): collapsed, they carry data-rolled (display: none)
+  var d = document.createElement("div"), sp = document.createElement("span"), more = document.createElement("span");
+  d.className = "roll"; d.id = id; sp.className = "rollsum"; more.className = "rollmore"; more.textContent = "details";
+  more.setAttribute("role", "button"); more.tabIndex = 0; d.appendChild(sp); d.appendChild(more);
+  els[0].parentNode.insertBefore(d, els[0]);
+  var key = "dkcbb:roll:" + id, open = false, short = false;
+  try { open = localStorage.getItem(key) === "1"; } catch (e) {}
+  var flip = function () { open = !open; try { localStorage.setItem(key, open ? "1" : "0"); } catch (e) {} paint(); };
+  d.addEventListener("click", function (e) { if (!e.target.closest("a")) flip(); });
+  more.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+  var paint = function () {
+    var vis = els.filter(function (el) { return !el.hidden && (el.textContent.trim() || el.querySelector("select,button,input")); }), P;
+    short = false;
+    if (!o.parts && vis.length) {
+      var txt = vis.map(function (el) { return el.textContent.replace(/\s+/g, " ").trim(); }).join(" ");
+      short = vis.length === 1 && txt.length <= 120 && !vis[0].querySelector("button,input,select,table,details");
+      var fc = vis[0].firstElementChild, lead = rollFirst(fc && fc.tagName === "DIV" && vis[0].children.length > 1 ? fc.textContent : txt);     // a headline div (the swap P&L): that line
+      P = [{ t: lead, c: vis.some(function (el) { return el.classList.contains("bad"); }) ? "bad" : "" }].concat(rollBads(vis).filter(function (b) { return b.t !== lead; }));
+    }
+    d.hidden = short || (!vis.length && !o.always);
+    d.classList.toggle("open", open);
+    more.setAttribute("aria-expanded", open ? "true" : "false");
+    els.forEach(function (el) { if (open || short) el.removeAttribute("data-rolled"); else el.setAttribute("data-rolled", ""); });
+    if (d.hidden) return;
+    if (o.parts) P = o.parts();
+    sp.innerHTML = P.map(function (x) { return '<span class="' + (x.c || "") + '"' + (x.tip ? ' title="' + esc(x.tip) + '"' : "") + ">" + esc(x.t) + "</span>"; }).join(" \u00b7 ");
+  };
+  var q = false, kick = function () { if (q) return; q = true; Promise.resolve().then(function () { q = false; paint(); }); };
+  var mo = new MutationObserver(kick);
+  els.concat(o.watch || []).forEach(function (el) { mo.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] }); });
+  (o.events || []).forEach(function (ev) { ev[0].addEventListener(ev[1], kick); });
+  paint();
+  return { paint: paint, el: d, isOpen: function () { return open; } };
+}
+/* The sources line above the players table (Jon via the hub, 2026-12-15): what is loaded, the field, the private repo,
+   one short line; anything off its default (the three dropdowns), amber; anything wrong (a file not banked, not saved
+   in this browser, storage full), red. The paragraphs and the dropdowns, as before, under details. */
+function srcSumParts() {
+  var P = [], ab = { gajewski: "GJ", rotowire: "RW" }, A = function (t, c, tip) { P.push({ t: t, c: c || "", tip: tip || "" }); };
+  if (BLEND && BLEND.sources && BLEND.sources.length)
+    A("Sources: " + BLEND.sources.map(function (x) { return (ab[x.source] || x.source) + " " + x.matched; }).join(" \u00b7 ") + " matched" + (BLEND.splits ? " \u00b7 " + BLEND.splits + " split" : ""));
+  else A("Sources: ours only");
+  var fs = $("fieldSrc").value !== "browser", dg = slate && String(slate.draft_group_id), F = dg && fieldDoc && fieldDoc.slates && fieldDoc.slates[dg],
+      hm = function (t) { return new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  if (fs) A("Field: server (previous)", "warn");
+  else if (FVB.busy && dg && FVB.busy.indexOf(dg + "|") === 0) A("Field: building in browser " + Math.round(100 * FVB.prog) + "%", "warn");
+  else if (F && F.fvb) A("Field: built in browser " + hm(F.fvb.at) + " \u2713");
+  else if (fieldDoc && fieldDoc.generated_at) A("Field: server " + hm(fieldDoc.generated_at));
+  if ($("ownModel").value !== "imp") A("Ownership: VA (previous)", "warn");
+  if ($("pujModel").value !== "stack") A("Pull Up Jumper field (previous)", "warn");
+  if (VAINFO && VAINFO.model && VAINFO.model !== "VA" && BLEND && BLEND.sources && BLEND.sources.length) A("Ownership: " + VAINFO.why + ", ours", "warn");
+  var bad = SRCBANK_MSGS.filter(function (m) { return !/banked to private repo \u2713|already banked/.test(m); });     // anything but banked: not banked, no token, an error
+  if (bad.length) A("Private repo: " + bad.join(" \u00b7 "), "bad");
+  else if (SRCBANK_MSGS.length && !$("srcBankLine").hidden) A("Private repo: banked \u2713");
+  if (!$("srcSaveLine").hidden) A("Not saved in this browser", "bad", $("srcSaveLine").textContent);
+  if (!$("storeBanner").hidden) A("Storage full", "bad", $("storeBanner").textContent);
+  return P;
+}
+/* The same on the steps (the hub, 2026-12-15): the paragraphs a run writes. Lines holding buttons (open seats, swap one in,
+   the swap contest list, the upload check) stay as they are: they are things to act on; the build line has its own Details. */
+var STEP_ROLLS = CBB_ONLY ? ["apStatus", "cutStatus", "cutBankLine", "bpStatus", "fillUnder", "swapStatus", "swapEV"].filter($).map(function (id) { return rollUp(id + "Roll", [$(id)]); }) : [];
+var SRC_ROLL = CBB_ONLY ? rollUp("srcRoll", ["srcLine", "ownLine", "ownModelBox", "srcBankLine", "srcSaveLine"].map($),
+  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"]] }) : null;
 $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
