@@ -541,10 +541,13 @@ def proj_team_totals(recs, today=None):
                         ["Source", "the night records (analysis/cbb/dk/<date>_<group>.csv)"]]}
 
 
+F1F2_TO = "2026-12-15"   # its separate review ends here: the source rules' tracking replaces it (Jon, 2026-12-15); the projection stays
+
+
 def f1f2_card(recs, today=None):
     rows = []
     for k, rs in sorted(recs.items()):
-        if slate_date(k) < "2026-12-03":
+        if not "2026-12-03" <= slate_date(k) < F1F2_TO:
             continue
         xs = [r for r in rs if r.get("status") != "Out" and num(r.get("old_fp")) is not None and num(r.get("fp_dk")) is not None
               and num(r.get("actual_dk")) is not None and (num(r.get("min_proj")) or 0) >= 8]
@@ -561,7 +564,8 @@ def f1f2_card(recs, today=None):
                                             "(min_old / old_fp, logged nightly) if behind on most."},
             "mark_rule": "▲ PREVIOUS (old_fp) − LIVE (fp_dk) DK points MAE > 0 on T1–T3 (our 8+ minutes, not Out).",
             "details": [["Version", "proj-2026-12-03-f1f2 (versions.csv)"], ["PREVIOUS", "old_fp / min_old in the night record"],
-                        ["Source", "the night records"]]}
+                        ["Source", "the night records"],
+                        ["Ended", "marked to 2026-12-14; from 2026-12-15 the source rules' tracking replaces this review (the projection stays)"]]}
 
 
 def blend_card(doc, loaded=None, today=None):

@@ -181,7 +181,8 @@
      20 past slates 11-27 to 12-14, in-sample). PREVIOUS: blendOne above for every player (build without opts.rules true). Per player,
      us = {min, fp, gp, status}, gj / rw = the source's row ({min, fp}) or null:
        DK Out                                  ours (as before)
-       1  out    GJ and RW both 0 minutes, or ours 8 or under and GJ 0       -> 0, out of the pool
+       1  out    GJ 0 and ours 8 or under (ours and GJ both 0 inside it)    -> 0, out of the pool (GJ 0 + RW 0 with ours
+                 above 8 is not: rule 2 / 5)
        5  q0     DraftKings Questionable and GJ 0                             -> 0 (GJ's 0), out of the pool
        2  x      GJ under 6 minutes                                           -> out of the pool by default (one tap back),
                                                                                Proj by rule 3's formula
@@ -198,7 +199,7 @@
     if (us.status === "Out") return { fp: us.fp, rule: "dkout" };
     if (!gj || gj.min == null || gj.fp == null) { var b = blendOne(us, rw && rw.fp != null ? [rw] : [], false); return { fp: b.fp, split: b.split, rule: "nogj" }; }
     var um = us.min == null ? 0 : us.min, gm = gj.min, o = { gjOff: gm < R.xMin };
-    if (um <= R.outMax && gm === 0 || (rw && rw.min === 0 && gm === 0)) return Object.assign(o, { fp: 0, rule: "out", out: true });
+    if (um <= R.outMax && gm === 0) return Object.assign(o, { fp: 0, rule: "out", out: true });      // ours and GJ both 0 is inside this (Q1, 2026-12-15)
     if (us.status === "Questionable" && gm === 0) return Object.assign(o, { fp: 0, rule: "q0", out: true });
     if (!us.status && um >= R.flagUs && gm === 0) o.flag = true;
     var x = gm < R.xMin;
