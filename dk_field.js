@@ -12,6 +12,13 @@
   var STYLES = [{ share: 0.2, w: 0.0, noise: 0.10 }, { share: 0.8, w: 0.5, noise: 0.25 }];
   var OWN_FIX = { c0: 0.53, team: -1.27, big: 8.44, from: 10.0, chalk: 15.0 }, BIG_GAME_PTS = 10.0;
   var FV = { w: 0.75, medFp: 15.0 };
+  // out by the source rules (2026-12-15, Jon; ownership only): GJ 0 minutes and ours (min) SRC_OUT_MAX or under, or GJ 0 and
+  // Questionable, can't be played in the field; X, news check and everyone else stay. dk_cbb_field.src_out is the same rule.
+  var SRC_OUT_MAX = 8;
+  function srcOut(players, gjMin) {
+    return Object.keys(players).filter(function (k) { var r = players[k]; return r.status !== "Out" && gjMin && gjMin[k] === 0 &&
+      ((r.min || 0) <= SRC_OUT_MAX || r.status === "Questionable"); }).sort();
+  }
 
   function eligible(roster, pos) { return String(roster || "").split("/").indexOf(pos) >= 0; }
   function bigGame(r) {
@@ -57,8 +64,8 @@
   function gauss(rnd) { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
 
   // dk_cbb_field.field: n lineups and every player's share of them (% to 0.1); q the field's Questionable factor
-  async function field(players, rnd, n, q, tick) {
-    var ids = Object.keys(players).filter(function (k) { var r = players[k]; return r.status !== "Out" && r.fp_dk != null; });
+  async function field(players, rnd, n, q, tick, out) {
+    var ids = Object.keys(players).filter(function (k) { var r = players[k]; return r.status !== "Out" && r.fp_dk != null && !(out && out[k]); });
     var qm = ids.map(function (k) { return players[k].status === "Questionable" ? q : 1; });
     var ours = ids.map(function (k, i) { return players[k].fp_dk * qm[i]; });
     var avg = ids.map(function (k, i) { var r = players[k]; return (r.dk_avg || r.fp_dk) * qm[i]; });
@@ -130,15 +137,17 @@
   }
 
   // the slate's field as dk_cbb_field.main builds it with FV on: {own_raw, own, field, field_pool, m}. seeded: DKSim.seeded
-  async function build(players, gj, seeded, seed, q, tick, sizes) {
-    var z = sizes || {}, n = z.n || FIELD_N, fvp = fvPlayers(players, gj), rnd = seeded(seed >>> 0);
-    var raw = await field(fvp.players, rnd, Math.round(n * RAKE_POOL), q, tick && function (i) { return tick(i); });
+  // gjMin: {id: GJ's minutes} (srcOut); none: no one out but DK Out (PREVIOUS)
+  async function build(players, gj, seeded, seed, q, tick, sizes, gjMin) {
+    var z = sizes || {}, n = z.n || FIELD_N, fvp = fvPlayers(players, gj), rnd = seeded(seed >>> 0), so = srcOut(players, gjMin), out = {};
+    so.forEach(function (k) { out[k] = 1; });
+    var raw = await field(fvp.players, rnd, Math.round(n * RAKE_POOL), q, tick && function (i) { return tick(i); }, out);
     var own = ownFix(players, raw.own, 800), rk = rake(raw.lineups, own, rnd, n);
-    var extra = await field(fvp.players, seeded((seed ^ 0x5bd1e995) >>> 0), z.extra != null ? z.extra : POOL_EXTRA, q, tick && function (i) { return tick(Math.round(n * RAKE_POOL) + i); });
-    return { own_raw: raw.own, own: own, field: rk.lineups, field_pool: raw.lineups.concat(extra.lineups), m: fvp.m, rake_miss: Math.round(rk.miss * 100) / 100 };
+    var extra = await field(fvp.players, seeded((seed ^ 0x5bd1e995) >>> 0), z.extra != null ? z.extra : POOL_EXTRA, q, tick && function (i) { return tick(Math.round(n * RAKE_POOL) + i); }, out);
+    return { own_raw: raw.own, own: own, field: rk.lineups, field_pool: raw.lineups.concat(extra.lineups), m: fvp.m, rake_miss: Math.round(rk.miss * 100) / 100, src_out: so };
   }
 
-  var api = { best8: best8, field: field, ownFix: ownFix, rake: rake, fvPlayers: fvPlayers, build: build, FV: FV, STYLES: STYLES, OWN_FIX: OWN_FIX,
+  var api = { best8: best8, field: field, srcOut: srcOut, SRC_OUT_MAX: SRC_OUT_MAX, ownFix: ownFix, rake: rake, fvPlayers: fvPlayers, build: build, FV: FV, STYLES: STYLES, OWN_FIX: OWN_FIX,
               FIELD_N: FIELD_N, RAKE_POOL: RAKE_POOL, POOL_EXTRA: POOL_EXTRA };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DKField = api;
 })(this);

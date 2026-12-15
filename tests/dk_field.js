@@ -54,6 +54,20 @@ const G = {}; Object.keys(S).slice(0, 25).forEach(k => G[k] = S[k].fp_dk + 3);
         && L.filter(k => /G/.test(S[k].roster)).length >= 3 && L.filter(k => /F/.test(S[k].roster)).length >= 3 && L.indexOf("p3") < 0));
   check("build: own_raw is each player's share of the 90 drawn (to 0.1), 800 in all", Math.abs(Object.values(A.own_raw).reduce((s, x) => s + x, 0) - 800) < 0.5 && A.own_raw.p3 === 0);
   check("rake: no lineup twice among the kept (drawn without replacement)", new Set(A.field.map(L => L.join())).size <= 60 && A.field.every(L => A.field_pool.slice(0, 90).indexOf(L) >= 0));
+  // the source rules' outs (2026-12-15): GJ 0 and ours 8 or under, or GJ 0 and Questionable; X (GJ under 6), news check, DK Out not
+  const SO = { a: { min: 8, status: null }, b: { min: 8.1, status: null }, c: { min: 30, status: "Questionable" }, d: { min: 20, status: null },
+               e: { min: 2, status: null }, f: { min: 3, status: "Out" }, g: { min: null, status: null } };
+  check("srcOut: GJ 0 with ours 8 or under, or Questionable; not ours over 8 untagged (news check), not GJ 3 (X), not DK Out, not GJ unlisted",
+        JSON.stringify(D.srcOut(SO, { a: 0, b: 0, c: 0, d: 0, e: 3, f: 0 })) === '["a","c"]' && D.srcOut(SO, null).length === 0 && D.SRC_OUT_MAX === 8,
+        JSON.stringify(D.srcOut(SO, { a: 0, b: 0, c: 0, d: 0, e: 3, f: 0 })));
+  const S2 = {}; Object.keys(S).forEach(k => S2[k] = Object.assign({}, S[k], { min: 20 }));
+  const top = Object.keys(A.own_raw).filter(k => k !== "p3").sort((x, y) => A.own_raw[y] - A.own_raw[x]).slice(0, 2);
+  S2[top[0]].min = 5; S2[top[1]].status = "Questionable";
+  const gm = {}; gm[top[0]] = 0; gm[top[1]] = 0;
+  const E = await D.build(S2, G, seeded, 99, 0.5, null, z, gm), E0 = await D.build(S2, G, seeded, 99, 0.5, null, z);
+  check("build with GJ minutes: the source-rule outs (the two most owned here) in no lineup, 0 owned, listed in src_out; without: PREVIOUS",
+        E.field_pool.every(L => L.indexOf(top[0]) < 0 && L.indexOf(top[1]) < 0) && E.own_raw[top[0]] === 0 && E.own_raw[top[1]] === 0 &&
+        JSON.stringify(E.src_out) === JSON.stringify(top.slice().sort()) && E0.src_out.length === 0 && E0.own_raw[top[0]] > 0, JSON.stringify([top, E.src_out]));
   passes.forEach(p => console.log("ok   " + p));
   fails.forEach(f => console.log("FAIL " + f));
   console.log(passes.length + " passed, " + fails.length + " failed");

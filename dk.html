@@ -1146,11 +1146,14 @@ function blendKey() { return "dkcbb-src:" + slate.draft_group_id; }
 var SRC_RULES = { from: "2026-12-15", version: "proj-2026-12-15-src-rules", prev: "proj-2026-11-30-blend" };
 function rulesOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= SRC_RULES.from && !($("srcRules") && $("srcRules").value === "blend"); }
 function srcOff(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BLEND.out[r.id] || BLEND.x[r.id])); }
+// played back in on a source 0 (rule 6): the pool's one tap back, or Play on a Questionable (2026-12-15, Jon: "a guy in play while
+// the others don't have him, I want our stuff to override"; Smiley 12-14, Questionable with GJ 0)
+function srcPlayed(r) { return !!(state.deepIn[r.id] || (state.qplay && state.qplay[r.id])); }
 function srcZero(r) { var g = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski; return !!(g && g.min === 0); }
 function proj(r) {
   var o = state.proj[r.id]; if (o != null) return o;
   var p = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), b = BLEND && BLEND.blend && BLEND.blend[r.id];
-  if (b != null && BLEND.rules && state.deepIn[r.id] && srcOff(r) && srcZero(r)) return p;      // rule 6: played on a source 0, ours
+  if (b != null && BLEND.rules && srcPlayed(r) && srcOff(r) && srcZero(r)) return p;      // rule 6: played on a source 0, ours
   return b != null && r.fp_dk > 0 ? p * b / r.fp_dk : p;
 }
 // ours alone (no source blend): what a public file may carry (2026-12-02: the build goes to the PUBLIC sync repo)
@@ -1628,7 +1631,7 @@ function applyOuts() {
     // state.deepIn only ever brings a default-out player in: a flip saved under an older default (he's in by default
     // now) is dropped rather than turning him out (2026-11-23, Friedrichsen)
     if (!defOut && state.deepIn[r.id]) delete state.deepIn[r.id];
-    r.deepOut = defOut && !state.deepIn[r.id];
+    r.deepOut = defOut && !state.deepIn[r.id] && !(srcOff(r) && state.qplay && state.qplay[r.id]);      // Play on a rules-out Q: in the pool too
   });
   adjustField();
 }
@@ -2615,10 +2618,30 @@ function own(r) { return (fieldOf() && fieldOf().own[r.id]) || 0; }
 var FVB = { done: {}, server: {}, run: 0, busy: null, prog: 0, paint: 0, gj: {} };
 function fvbHash(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function fvbGj() { var gj = {}, n = 0; if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp > 0) { gj[id] = x.fp; n++; } }); return n ? gj : null; }
+function fvbGjMin() { var m = {}; if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.min != null) m[id] = +x.min; }); return m; }    // dk_cbb_field.gj_points(mins=): DKField.srcOut
+/* The field's outs follow the final calls on the page (2026-12-15, Jon via his other chat; versions.csv field-2026-12-15-src-out):
+   the source rules set the starting outs (DKField.srcOut: GJ 0 and ours 8 or under, or Questionable and GJ 0; DK Out as before);
+   Mark out takes a player out (the row's status Out: Mark out, a Doubtful not put back), Play puts a rules-out player back in
+   (the pool's one tap back, state.deepIn, or Play on a Questionable, state.qplay) at his projection on the page (proj).
+   The browser field rebuilds on each tap up to lock (the taps are in fvbKick's key). PREVIOUS: no GJ minutes passed. */
+function fvbTaps(P) {
+  var auto = DKField.srcOut(P, fvbGjMin()), ai = {}, Q = {}, o = { auto: auto, out: [], played: [] };
+  auto.forEach(function (k) { ai[k] = 1; });
+  Object.keys(P).forEach(function (k) {
+    var r = byId(k), x = P[k];
+    if (r && r.status === "Out" && x.status !== "Out") { Q[k] = Object.assign({}, x, { status: "Out" }); o.out.push(k); }
+    else if (ai[k] && r && srcPlayed(r)) { Q[k] = Object.assign({}, x, { fp_dk: Math.round(proj(r) * 100) / 100 }); o.played.push([k, Q[k].fp_dk]); }
+    else if (ai[k]) { Q[k] = Object.assign({}, x, { status: "Out" }); o.out.push(k); }
+    else Q[k] = x;
+  });
+  o.out.sort(); o.played.sort();
+  return { P: Q, rec: o };
+}
 function fvbQ() { var q = gate && gate.questionable, f = q && (q.field_factor != null ? q.field_factor : q.factor); return f != null && isFinite(+f) ? +f : 1; }      // dk_cbb_field.q_factor
 function fvbDoc(srv, b, fvc, gjN, meta) {
   var F = Object.assign({}, srv, { own_raw: b.own_raw, own: b.own, field: b.field, field_pool: b.field_pool, fvb: meta,
-    params: Object.assign({}, srv.params || {}, { fv: { on: true, coef: fvc, browser: true, median_gap: Math.round(b.m * 1000) / 1000, gj_n: gjN } }) });
+    params: Object.assign({}, srv.params || {}, { fv: { on: true, coef: fvc, browser: true, median_gap: Math.round(b.m * 1000) / 1000, gj_n: gjN },
+      src_out: Object.assign({ on: true, version: "field-2026-12-15-src-out", browser: true }, b.src_out || {}) }) });
   delete F.own_raw_fv; return F;
 }
 function fvbSave(dg, key, b, meta) {
@@ -2626,7 +2649,7 @@ function fvbSave(dg, key, b, meta) {
     var ids = Object.keys(b.own_raw), ix = {}; ids.forEach(function (k, i) { ix[k] = i; });
     var enc = function (Ls) { return Ls.map(function (L) { return L.map(function (k) { return ix[k]; }); }); };
     store("dkcbb-fvb:" + dg, { key: key, ids: ids, raw: ids.map(function (k) { return b.own_raw[k]; }), own: ids.map(function (k) { return b.own[k]; }),
-      field: enc(b.field), pool: enc(b.field_pool), m: b.m, meta: meta, at: new Date().toISOString() });
+      field: enc(b.field), pool: enc(b.field_pool), m: b.m, so: b.src_out || null, meta: meta, at: new Date().toISOString() });
   } catch (e) {}
 }
 function fvbLoad(dg, key) {
@@ -2634,7 +2657,7 @@ function fvbLoad(dg, key) {
     var c = store("dkcbb-fvb:" + dg); if (!c || c.key !== key) return null;
     var dec = function (Ls) { return Ls.map(function (L) { return L.map(function (i) { return c.ids[i]; }); }); }, raw = {}, own = {};
     c.ids.forEach(function (k, i) { raw[k] = c.raw[i]; own[k] = c.own[i]; });
-    return { b: { own_raw: raw, own: own, field: dec(c.field), field_pool: dec(c.pool), m: c.m }, meta: c.meta };
+    return { b: { own_raw: raw, own: own, field: dec(c.field), field_pool: dec(c.pool), m: c.m, src_out: c.so || null }, meta: c.meta };
   } catch (e) { return null; }
 }
 /* The browser field in the build (2026-12-15, the hub; 12-13: the GJ file landed after the last server run, the server field had
@@ -2652,7 +2675,7 @@ async function fvbGjFile(dg) {
 function fvbRecord(dg, F) {
   var fv = F.params.fv, r3 = function (o) { var x = {}; Object.keys(o || {}).forEach(function (k) { x[k] = Math.round(o[k] * 1000) / 1000; }); return x; };
   var r = { at: new Date(F.fvb.at).toISOString(), s: F.fvb.s,
-            params: { on: true, coef: fv.coef, median_gap: fv.median_gap, gj_n: fv.gj_n, q: fvbQ() }, gj_file: FVB.gj[dg] || null,
+            params: { on: true, coef: fv.coef, median_gap: fv.median_gap, gj_n: fv.gj_n, q: fvbQ(), src_out: F.params.src_out || null }, gj_file: FVB.gj[dg] || null,
             own_raw: r3(F.own_raw), own: r3(F.own), field_n: (F.field || []).length };
   if (F.field && JSON.stringify(F.field).length < 1000000) r.field = F.field;
   return r;
@@ -2663,7 +2686,8 @@ function fvbKick() {
   var gj = fvbGj(), fvc = OWNVA && OWNVA.fv && OWNVA.fv.b && OWNVA.fv.layers ? OWNVA.fv : null, P = slate.players;
   if (!srv || slate.locked || !gj || !fvc || !P || ($("fieldSrc") && $("fieldSrc").value === "server")) { if (cur && cur.fvb) fieldDoc.slates[dg] = srv; return; }
   var key = fvbHash(JSON.stringify(Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }))) + "." +
-            fvbHash(JSON.stringify(Object.keys(P).sort().map(function (k) { var r = P[k]; return [k, r.fp_dk, r.status, r.salary, r.dk_avg, r.roster]; }))) + "." + fvbQ();
+            fvbHash(JSON.stringify(Object.keys(P).sort().map(function (k) { var r = P[k]; return [k, r.fp_dk, r.status, r.salary, r.dk_avg, r.roster]; }))) + "." + fvbQ() +
+            "." + fvbHash(JSON.stringify(fvbTaps(P).rec));          // the field's outs and put-backs (2026-12-15): a tap rebuilds
   var d = FVB.done[dg] && FVB.done[dg].key === key ? FVB.done[dg] : null;
   if (!d) { var c = fvbLoad(dg, key); if (c) { d = FVB.done[dg] = { key: key, F: fvbDoc(srv, c.b, fvc, Object.keys(gj).length, c.meta) }; fvbGjFile(dg); } }
   if (d) { if (cur !== d.F) { FVB.server[dg] = srv; fieldDoc.slates[dg] = d.F; } return; }
@@ -2676,9 +2700,11 @@ async function fvbBuild(dg, key, P, gj, fvc, srv) {
   var stale = function () { return run !== FVB.run || !slate || String(slate.draft_group_id) !== dg; };
   FVB.busy = tag; FVB.prog = 0; ownLine();
   try {
-    b = await DKField.build(P, gj, DKSim.seeded, fvbHash(tag), fvbQ(), async function (i) {
+    var T = fvbTaps(P);
+    b = await DKField.build(T.P, gj, DKSim.seeded, fvbHash(tag), fvbQ(), async function (i) {
       FVB.prog = i / total; if (Date.now() - FVB.paint > 400) { FVB.paint = Date.now(); ownLine(); }
       await new Promise(function (r) { setTimeout(r, 0); }); if (stale()) throw new Error("stale"); });
+    b.src_out = T.rec;
   } catch (e) { if (FVB.busy === tag) { FVB.busy = null; ownLine(); } return; }
   if (FVB.busy === tag) FVB.busy = null;
   var meta = { at: Date.now(), s: Math.round((Date.now() - t0) / 100) / 10 };
@@ -8814,7 +8840,7 @@ function rowClick(e) {
     return;
   }
   var qp = e.target.closest(".qplay");
-  if (qp) { var qpid = qp.closest(".row").dataset.id; if (state.qplay[qpid]) delete state.qplay[qpid]; else state.qplay[qpid] = 1; save(); renderPlayers(); if (view.panel) renderTeamPanel(); return; }
+  if (qp) { var qpid = qp.closest(".row").dataset.id; if (state.qplay[qpid]) delete state.qplay[qpid]; else state.qplay[qpid] = 1; save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); return; }
   var q = e.target.closest(".qout"), dp = e.target.closest(".deepin");
   if (dp) { togglePool(dp.dataset.id); return; }
   if (q || dp) {
