@@ -933,6 +933,7 @@
   <div id="status"></div>
   <div id="storeFull" class="notice bad" hidden>This browser's storage is full (dk.html's source files share it), so the board's sync state is kept for this visit only.</div>
   <div id="storeLine" class="hint"></div>
+  <div id="bankLine" class="hint" hidden></div>
   <div id="baselineNote"></div>
   <div id="unmatched"></div>
   <div id="poolHits" hidden></div>
@@ -3311,7 +3312,7 @@ function ingestProjections(text, sourceName, pasted) {
     }
     if (sources) next.sources = sources;
     if (parsed.sport === "nba") next.ours = keepOurs(store);
-    save(K.proj(parsed.sport), next);
+    if (save(K.proj(parsed.sport), next)) bankUpload(parsed.sport, String(text), parsed.format);
     if (parsed.sport !== state.slate.sport) {
       setStatus("Read " + parsed.entries.length + " " + parsed.format + " rows and saved them for " +
                 parsed.sport.toUpperCase() + ". The board is on a " + state.slate.sport.toUpperCase() +
@@ -7150,10 +7151,135 @@ function storeMeter() {
   var el = $("storeLine"), n = 0; if (!el) return;
   try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } } catch (e) { return; }
   var pct = n / 5242880;
-  el.textContent = "Storage: " + (n / 1048576).toFixed(1) + " of 5.0 MB (" + Math.round(100 * pct) + "%) in this browser, shared with the DK page";
-  el.className = pct >= 0.8 ? "notice bad" : "hint";
+  var un = bankUnbacked();
+  el.textContent = "Storage: " + (n / 1048576).toFixed(1) + " of 5.0 MB (" + Math.round(100 * pct) + "%) in this browser, shared with the DK page" +
+    " \u00b7 " + un + " not backed up";
+  el.className = pct >= 0.8 || un ? "notice bad" : "hint";
+}
+/* The projection archive (2026-12-15, Jon via the hub). Every projection upload (any sport, a file or a paste) goes as
+   received to the PRIVATE research repo as data/board/<sport>/<day>_<source>_<n>.csv, and the sport's whole store
+   (brr:proj:<sport>) as data/board/<sport>/proj_store_<day>.json once a day. The repo and token are dk.html's source bank
+   (dkcbb:srcbank, else the DK sync token); the repo must answer as private or nothing is sent. Nothing is overwritten:
+   the same content already there is "already banked", different content takes the next number. Once per sport, on load:
+   a store not banked before goes up whole as proj_store_backfill_<day>.json; CFB's store is then removed from this
+   browser, only when the repo holds that exact content (the sha it reports equals this browser's copy). A failure keeps
+   everything and counts as "not backed up" on the storage line; the next load retries with a store snapshot (the parsed
+   rows; a failed raw file itself is not kept). Best effort: the board works the same without it. */
+var BANK_SPORTS = ["cfb", "nba", "nfl"], BANK = { chain: Promise.resolve() };
+function bankMark(sport, v) {
+  if (v === undefined) return load("brr:bank:" + sport, {}) || {};
+  try { localStorage.setItem("brr:bank:" + sport, JSON.stringify(v)); } catch (e) {}
+  return v;
+}
+function bankUnbacked() {             // stores never banked, plus uploads whose raw file failed since the last snapshot
+  var n = 0;
+  BANK_SPORTS.forEach(function (sp) {
+    var m = bankMark(sp), has = false;
+    try { has = localStorage.getItem(K.proj(sp)) != null; } catch (e) {}
+    n += (has && !m.backfill && !m.snap ? 1 : 0) + (m.pending || 0);
+  });
+  return n;
+}
+function bankSay(msgs) { var el = $("bankLine"); if (!el) return; el.hidden = !msgs.length; el.textContent = msgs.length ? "Private repo: " + msgs.join(" \u00b7 ") : ""; storeMeter(); }
+function bankDay() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function b64utf8(t) { return btoa(unescape(encodeURIComponent(t))); }
+async function gitBlobSha(text) {      // the git blob sha GitHub reports for a file with this content
+  var bytes = new TextEncoder().encode(text), head = new TextEncoder().encode("blob " + bytes.length + "\0"), all = new Uint8Array(head.length + bytes.length);
+  all.set(head); all.set(bytes, head.length);
+  var h = new Uint8Array(await crypto.subtle.digest("SHA-1", all));
+  return Array.from(h).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+}
+async function bankOpen() {          // {api} once the private repo answers, else {error}
+  var c = null, sc = null;
+  try { c = JSON.parse(localStorage.getItem("dkcbb:srcbank") || "null"); sc = JSON.parse(localStorage.getItem("dkcbb:sync") || "null"); } catch (e) {}
+  var repo = (c && c.repo) || "JonBoyBeats/battle-royale-research", tok = (c && c.token) || (sc && sc.token) || "";
+  if (!tok) return { error: "not banked: no token (the DK page's Sync, Private repo token)" };
+  var api = function (path, opt) { return fetch("https://api.github.com/repos/" + repo + path, Object.assign({ cache: "no-store",
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } }, opt || {})); };
+  try {
+    var r = await api("");
+    if (!r.ok) return { error: r.status === 401 || r.status === 403 || r.status === 404 ? "not banked: the token has no access to " + repo : "error: the private repo answered " + r.status };
+    if ((await r.json()).private !== true) return { error: "not banked: " + repo + " is not private" };
+  } catch (e) { return { error: "error: offline" }; }
+  return { api: api };
+}
+// One file: <stem>_<n>.<ext> when numbered, else <stem>.<ext> then <stem>_2 ... Returns {path, sha[, already]} once the
+// repo reports this exact content there, else {error}.
+async function bankPut(api, stem, ext, text, numbered, message) {
+  try {
+    var want = await gitBlobSha(text);
+    for (var k = 1; k <= 9; k++) {
+      var path = stem + (numbered || k > 1 ? "_" + k : "") + "." + ext, g = await api("/contents/" + path);
+      if (g.ok) { var gj = await g.json(); if (gj.sha === want) return { path: path, sha: want, already: true }; continue; }
+      if (g.status !== 404) return { error: "error " + g.status };
+      var put = await api("/contents/" + path, { method: "PUT", body: JSON.stringify({ message: message, content: b64utf8(text) }) });
+      if (!put.ok) return { error: "error " + put.status };
+      var pj = await put.json();
+      return pj && pj.content && pj.content.sha === want ? { path: path, sha: want } : { error: "error: the repo reports a different file" };
+    }
+    return { error: "error: too many versions" };
+  } catch (e) { return { error: "error: offline" }; }
+}
+// The whole store, as this browser holds it: kind "backfill" (once) or "day" (the daily snapshot). Returns bankPut's result
+// with the text it banked, or null when there is no store.
+async function bankStore(api, sport, kind) {
+  var text = null; try { text = localStorage.getItem(K.proj(sport)); } catch (e) {}
+  if (text == null) return null;
+  var r = await bankPut(api, "data/board/" + sport + "/proj_store_" + (kind === "backfill" ? "backfill_" : "") + bankDay(), "json", text, false,
+    "Bank the board's " + sport.toUpperCase() + " projection store (" + kind + ") for " + bankDay());
+  if (r.error) return r;
+  var m = bankMark(sport);
+  if (kind === "backfill") m.backfill = { path: r.path, sha: r.sha };
+  else m.snap = { day: bankDay(), path: r.path, sha: r.sha };
+  m.pending = 0;
+  bankMark(sport, m);
+  r.text = text;
+  return r;
+}
+function bankName(sport, r, what) { return sport.toUpperCase() + " " + what + ": " + (r.error || (r.already ? "already banked" : "banked \u2713")); }
+// After an upload is saved: its raw text, then the day's snapshot (or a retry snapshot when a raw file failed).
+function bankUpload(sport, text, source) {
+  BANK.chain = BANK.chain.then(async function () {
+    var o = await bankOpen(), m, msgs = [];
+    if (o.error) { m = bankMark(sport); m.pending = (m.pending || 0) + 1; bankMark(sport, m); bankSay([o.error]); return; }
+    var src = String(source || "paste").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "paste";
+    var r = await bankPut(o.api, "data/board/" + sport + "/" + bankDay() + "_" + src, "csv", String(text), true,
+      "Bank a " + sport.toUpperCase() + " projection upload (" + src + ") from the board");
+    msgs.push(bankName(sport, r, source || "paste"));
+    m = bankMark(sport);
+    if (r.error) { m.pending = (m.pending || 0) + 1; bankMark(sport, m); }
+    if (!m.snap || m.snap.day !== bankDay() || m.pending) { var s = await bankStore(o.api, sport, "day"); if (s) msgs.push(bankName(sport, s, "store")); }
+    bankSay(msgs);
+  }).catch(function () {});
+  return BANK.chain;
+}
+// On load: the one-time backfill per sport (then CFB's store is cleared once the repo holds it), and the retry snapshot.
+function bankOnLoad() {
+  BANK.chain = BANK.chain.then(async function () {
+    var todo = BANK_SPORTS.filter(function (sp) {
+      var m = bankMark(sp), has = false; try { has = localStorage.getItem(K.proj(sp)) != null; } catch (e) {}
+      return has && (!m.backfill || m.pending);
+    });
+    if (!todo.length) return;
+    var o = await bankOpen(), msgs = [];
+    if (o.error) { bankSay([o.error]); return; }
+    for (var i = 0; i < todo.length; i++) {
+      var sp = todo[i], first = !bankMark(sp).backfill, r = await bankStore(o.api, sp, first ? "backfill" : "day");
+      if (!r) continue;
+      msgs.push(bankName(sp, r, first ? "store backfill" : "store"));
+      if (sp === "cfb" && first && !r.error) {
+        var now = null; try { now = localStorage.getItem(K.proj("cfb")); } catch (e) {}
+        if (now != null && await gitBlobSha(now) === r.sha) {
+          try { localStorage.removeItem(K.proj("cfb")); msgs.push("CFB store cleared from this browser (kept in " + r.path.split("/").pop() + ")"); } catch (e) {}
+        } else msgs.push("CFB store kept: it changed while banking");
+      }
+    }
+    bankSay(msgs);
+  }).catch(function () {});
+  return BANK.chain;
 }
 storeMeter(); setInterval(storeMeter, 30000);
+setTimeout(bankOnLoad, 1500);
 function isoMs(iso) { var t = Date.parse(iso); return isFinite(t) ? t : 0; }
 /** The ranked part of a board (all of it without a line): the part a first sync compares. */
 function rankedSig(order, cut) { return JSON.stringify(cut == null ? [order, null] : [order.slice(0, cut), cut]); }
