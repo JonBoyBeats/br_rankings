@@ -1440,6 +1440,25 @@ async function swapLogPush(dg, log) {       // a log whose exports the sync repo
   if (add.length && !(await syncPut(path, JSON.stringify({ kind: "dk-swap-log", slate: dg, day: day, log: rem.concat(add) })))) return;
   await swapLogMark(dg, rem.concat(add));
 }
+/* ETR files stored before their bank marker existed (2026-12-15, the hub): their raw CSV is in the private repo
+   (data/dk/nba/sources/etr/<day>_<group>[_n].csv) but the parsed copy here carries no bank, so it was never confirmed and
+   never cleaned. For each such copy the repo's folder is read once; the group's file there (the highest _n) is recorded as
+   bank = {path, sha (the repo's), by: "path"}: the raw CSV is the record and the parsed copy a cache derivable from it, so
+   the >3-days cleanup applies. None there: it stays unbacked. NBA page only (the CBB page doesn't count or clean them). */
+async function etrRepoMark() {
+  var et = await bigAll("dknba-etr:"), need = [];
+  for (var i = 0; i < et.length; i++) { var v = await bigGet(et[i].k); if (v && !v.bank) need.push([et[i], v]); }
+  if (!need.length) return;
+  var c = srcBankCfg(), tok = c.token || syncCfg().token; if (!tok) return;
+  var r = await fetch("https://api.github.com/repos/" + c.repo + "/contents/data/dk/nba/sources/etr", { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } });
+  if (!r.ok) return;
+  var L = await r.json(); if (!Array.isArray(L)) return;
+  need.forEach(function (x) {
+    var re = new RegExp("^\\d{4}-\\d\\d-\\d\\d_" + x[0].dg + "(?:_(\\d+))?\\.csv$"), best = null, bn = 0;
+    L.forEach(function (f) { var m = re.exec(f.name || ""); if (m && f.sha) { var n = m[1] ? +m[1] : 1; if (n >= bn) { bn = n; best = f; } } });
+    if (best) { x[1].bank = { path: best.path, sha: best.sha, by: "path" }; store(x[0].k, x[1]); }
+  });
+}
 async function storeHouse() {
   if (HOUSE.busy || !doc || !(doc.slates || []).length) return storeLine();
   HOUSE.busy = true;
@@ -1462,6 +1481,7 @@ async function storeHouse() {
       var lg = await bigGet(logs[j].k);
       if (lg && lg.some(function (x) { return !x._synced; })) await swapLogPush(logs[j].dg, lg);
     }
+    if (!CBB_ONLY) await etrRepoMark();
     // 2. the cleaning
     if (CBB_ONLY) {
       var pre = ["dkcbb-src:", "dkcbb-srcprev:", "dkcbb-srcdiff:"], gs = {};
@@ -1478,7 +1498,7 @@ async function storeHouse() {
       for (var q = 0; q < fv.length; q++) if (mine(fv[q].dg) && aged(fv[q].dg, await bigGet(fv[q].k))) bigDel(fv[q].k);
     } else {
       var et = await bigAll("dknba-etr:");
-      for (var u = 0; u < et.length; u++) { var ev = await bigGet(et[u].k); if (mine(et[u].dg) && ev && old(et[u].dg, ev) && (await bankConfirm(ev.bank)) === true) bigDel(et[u].k); }
+      for (var u = 0; u < et.length; u++) { var ev = await bigGet(et[u].k); if (ev && old(et[u].dg, ev) && (await bankConfirm(ev.bank)) === true) bigDel(et[u].k); }   // an ETR key is NBA by its prefix
       var po = await bigAll("dknba-pool:");
       for (var w = 0; w < po.length; w++) if (mine(po[w].dg) && aged(po[w].dg, await bigGet(po[w].k))) bigDel(po[w].k);
     }
@@ -1491,7 +1511,7 @@ async function storeLine() {
   var un = [];
   try {
     for (var x of await bigAll("dkcbb-src:")) (await bigGet(x.k) || []).forEach(function (f) { if (!f.bank) un.push(f.name + " (" + x.dg + ")"); });
-    for (var y of await bigAll("dknba-etr:")) { var e = await bigGet(y.k); if (e && !e.bank) un.push("ETR (" + y.dg + ")"); }
+    if (!CBB_ONLY) for (var y of await bigAll("dknba-etr:")) { var e = await bigGet(y.k); if (e && !e.bank) un.push("ETR (" + y.dg + ")"); }   // NBA page only (2026-12-15)
     for (var z of await bigAll("dkcbb-swaplog:")) { var l = await bigGet(z.k); if (l && l.some(function (t) { return !t._synced; })) un.push("swap log (" + z.dg + ")"); }
   } catch (e2) {}
   HOUSE.unbacked = un;
