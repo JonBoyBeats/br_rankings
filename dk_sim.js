@@ -302,7 +302,8 @@
         vars[r.id] = v; ints[r.id] = 1;
       });
       if (locks.some(function (r) { return !vars[r.id]; })) { why = "a locked player is out of the pool"; break; }
-      var res = solveSplit(ctx.solver, cons, vars, ints, active, inPool);
+      // ctx.solver.async (the NBA page's HiGHS in workers, dk_lp.js, 2026-12-15): the same split, awaited; else lp_solver as before
+      var res = ctx.solver.async ? await solveSplitA(ctx.solver, cons, vars, ints, active, inPool) : solveSplit(ctx.solver, cons, vars, ints, active, inPool);
       if (!res.feasible) { why = "no lineup left fits the rules (loosen Min unique, Max exposure, the stack or ownership rules, Min salary or the locks)"; break; }
       var ids = Object.keys(vars).filter(function (id) { return inPool[id] && res[id] > 0.5; });
       if (ids.length !== 8) { why = "the solver returned " + ids.length + " players"; break; }
@@ -440,6 +441,23 @@
       a["r" + i + "a"] = { max: rule.n - 1 };
       b["r" + i + "a"] = { min: rule.n }; b["r" + i + "b"] = { min: rule.m };
       var ra = solveSplit(solver, a, vars, ints, conds, inPool), rb = solveSplit(solver, b, vars, ints, conds, inPool);
+      if (!ra.feasible) return rb;
+      if (!rb.feasible) return ra;
+      return ra.result >= rb.result ? ra : rb;
+    }
+    return res;
+  }
+  async function solveSplitA(solver, cons, vars, ints, conds, inPool) {      // solveSplit for an async solver (both cases at once)
+    var res = await solver.Solve({ optimize: "score", opType: "max", constraints: cons, variables: vars, ints: ints });
+    if (!res.feasible) return res;
+    var ids = Object.keys(vars).filter(function (id) { return inPool[id] && res[id] > 0.5; });
+    for (var i = 0; i < conds.length; i++) {
+      var rule = conds[i];
+      if (rule.type !== "ifteam" || passes(rule, ids)) continue;
+      var a = Object.assign({}, cons), b = Object.assign({}, cons);
+      a["r" + i + "a"] = { max: rule.n - 1 };
+      b["r" + i + "a"] = { min: rule.n }; b["r" + i + "b"] = { min: rule.m };
+      var pa = solveSplitA(solver, a, vars, ints, conds, inPool), pb = solveSplitA(solver, b, vars, ints, conds, inPool), ra = await pa, rb = await pb;
       if (!ra.feasible) return rb;
       if (!rb.feasible) return ra;
       return ra.result >= rb.result ? ra : rb;
@@ -1003,6 +1021,7 @@
   // (analysis/cbb/dk/bank_recipe_2026-11-28 recipe (d)): variety from the projection's own measured miss
   async function poolDraw(ctx, o, K) {
     var seen = {}, out = [], tries = 0;
+    if (ctx.solver && ctx.solver.batch) return poolDrawBatch(ctx, o, K);
     while (out.length < K && tries < 3 * K) {
       if (tries % 25 === 24 && ctx.progress) await ctx.progress("Building the pool… " + out.length + " of " + K);
       var cx = ctx;
@@ -1019,6 +1038,37 @@
       if (!r.lineups.length) return { lineups: out, why: r.why };
       var key = r.lineups[0].ids.slice().sort().join(",");
       if (!seen[key]) { seen[key] = 1; out.push(r.lineups[0]); }
+    }
+    return { lineups: out, why: out.length < K ? "only " + out.length + " distinct lineups fit these rules" + (o.nightS != null && o.nightS < 1 ? " at this bank noise (" + o.nightS + ")" : "") + " in " + tries + " draws" : "" };
+  }
+
+  // poolDraw with the solves in parallel (an async batch solver: the NBA page's workers, 2026-12-15). The same draws in the
+  // same order: each batch is the lineups still wanted (the loop above makes at least that many more tries), its nights
+  // and jiggles drawn here one after another exactly as above (each solve() call draws its own before it waits), the
+  // solves farmed out, the results taken in order. The same lineups whatever the number of workers.
+  async function poolDrawBatch(ctx, o, K) {
+    var seen = {}, out = [], tries = 0;
+    while (out.length < K && tries < 3 * K) {
+      if (ctx.progress) await ctx.progress("Building the pool… " + out.length + " of " + K);
+      var B = Math.min(K - out.length, 3 * K - tries, 256), jobs = [];      // 256 at a time: the queue's LP texts stay small
+      for (var b = 0; b < B; b++) {
+        var cx = ctx;
+        if (o.projSigma) {
+          var mJ = {};
+          ctx.rows.forEach(function (r) { var sg = +o.projSigma(r) || 0; mJ[r.id] = sg > 0 ? ctx.proj(r) * Math.exp(sg * gauss(ctx.random) - sg * sg / 2) : ctx.proj(r); });
+          cx = Object.assign({}, ctx, { proj: (function (m) { return function (r) { return m[r.id] != null ? m[r.id] : ctx.proj(r); }; })(mJ) });
+        }
+        var night = o.z ? nightPoints(cx, o.z, o.nightS) : null;
+        if (night && o.v2) v2Night(cx, o, night);
+        jobs.push(solve(cx, Object.assign({}, o, { n: 1, minUnique: 1, rand: o.poolRand != null ? o.poolRand : CAND_RAND, noCaps: true, night: night })));
+      }
+      var rs = await Promise.all(jobs);
+      for (var j = 0; j < rs.length; j++) {
+        tries++;
+        if (!rs[j].lineups.length) return { lineups: out, why: rs[j].why };
+        var key = rs[j].lineups[0].ids.slice().sort().join(",");
+        if (!seen[key]) { seen[key] = 1; out.push(rs[j].lineups[0]); }
+      }
     }
     return { lineups: out, why: out.length < K ? "only " + out.length + " distinct lineups fit these rules" + (o.nightS != null && o.nightS < 1 ? " at this bank noise (" + o.nightS + ")" : "") + " in " + tries + " draws" : "" };
   }
@@ -1054,6 +1104,26 @@
   async function variants(ctx, o, parent, K, M) {
     var out = [], seen = {}, st = ctx.state, keep = st.lock;
     seen[parent.slice().sort().join(",")] = 1;
+    if (ctx.solver && ctx.solver.batch) {      // the M solves in parallel (2026-12-15): each draw's keep-set and night in order, as below
+      var jobs = [];
+      for (var m2 = 0; m2 < M; m2++) {
+        var ids2 = parent.slice();
+        if (o.keepSets && o.keepSets.length) ids2 = o.keepSets[m2 % o.keepSets.length].map(function (x) { return parent[x]; });
+        else for (var i2 = ids2.length - 1; i2 > 0; i2--) { var j2 = (ctx.random() * (i2 + 1)) | 0, t2 = ids2[i2]; ids2[i2] = ids2[j2]; ids2[j2] = t2; }
+        var lock2 = Object.assign({}, keep); ids2.slice(0, K).forEach(function (id) { lock2[id] = 1; });
+        st.lock = lock2;           // solve() reads the locks before it first waits: put back at once
+        try {
+          jobs.push(solve(ctx, Object.assign({}, o, { n: 1, minUnique: 1, rand: o.poolRand != null ? o.poolRand : CAND_RAND, noCaps: true,
+                                                     night: o.z ? nightPoints(ctx, o.z, o.nightS) : null })));
+        } finally { st.lock = keep; }
+      }
+      (await Promise.all(jobs)).forEach(function (r) {
+        var L = r.lineups[0]; if (!L) return;
+        var key = L.ids.slice().sort().join(",");
+        if (!seen[key]) { seen[key] = 1; out.push(L); }
+      });
+      return out;
+    }
     for (var m = 0; m < M; m++) {
       var ids = parent.slice();
       // a fresh random K of the parent's 8 each draw; o.keepSets (the page's default since 2026-11-20, adopted from the
