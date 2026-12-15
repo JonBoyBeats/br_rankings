@@ -556,6 +556,11 @@ def decisions(md_all, srcdoc, sel=None):
 # CBB's: money (P&L), finishes, the fill shadow (entered vs the value-order replay and the projection-order shadow arm),
 # late swap, and the ownership chalk band. No arms table, decisions or cards: NBA has no versioned arms yet.
 NBA_FILL_ARMS = ("fill_shadow_valorder", "fill_shadow_projorder")
+# Partial builds (2026-12-15, the hub): analysis/nba/dk/partial_builds.json, {"<date>_<group>": why}, nights entered
+# without the normal build. Their money counts; they are kept out of the finishes, the fill shadow, late swap, the
+# ownership band and the hand steps here, and out of nba_dk_classic's own grade and noise fit.
+NBA_PARTIAL_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "analysis", "nba", "dk", "partial_builds.json")
+NBA_PARTIAL = json.load(open(NBA_PARTIAL_FILE)) if os.path.exists(NBA_PARTIAL_FILE) else {}
 
 
 def nba_fill_shadow(rows=None):
@@ -651,8 +656,12 @@ def build_nba(today=None):
     slates = sorted({r["slate"] for r in mine})
     meta = {"sport": "nba", "title": "NBA DraftKings results", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "nights": len(slates), "first": slates[0] if slates else None, "last": slates[-1] if slates else None}
-    return {"meta": meta, "money": money(mine, hand_rows(evals)), "finishes": finishes(mine), "fill_shadow": nba_fill_shadow(),
-            "swaps": nba_swaps(), "ownership": nba_own(), "hand_steps": nba_hand_red(slates)}
+    sl = lambda r: "%s_%s" % (r["date"], r["draft_group"])
+    full = lambda path: [r for r in (E.read(path) if os.path.exists(path) else []) if sl(r) not in NBA_PARTIAL]
+    return {"meta": meta, "money": money(mine, hand_rows(evals)), "finishes": finishes([r for r in mine if r["slate"] not in NBA_PARTIAL]),
+            "fill_shadow": nba_fill_shadow(full(E.FILL_SHADOW_EVAL)), "swaps": nba_swaps(full(E.SWAP_GRADES)), "ownership": nba_own(full(E.OWN_EVAL)),
+            "hand_steps": nba_hand_red([x for x in slates if x not in NBA_PARTIAL]),
+            "partial": [{"slate": x, "why": NBA_PARTIAL[x]} for x in slates if x in NBA_PARTIAL]}
 
 
 def f_money(x):
@@ -669,7 +678,7 @@ def nba_md(doc):
            "The NBA morning report's hand steps for each graded night: bank, ETR's Own graded (own), the noise fit (fit) and "
            "the fill shadow. A missing one is RED with its reason.", ""]
     red = doc.get("hand_steps") or []
-    out += ["- **RED** %s %s: %s" % (r["slate"], r["step"], r["why"]) for r in red] or ["- All in for the %d graded nights." % m["nights"]]
+    out += ["- **RED** %s %s: %s" % (r["slate"], r["step"], r["why"]) for r in red] or ["- All in for the %d graded nights%s." % (m["nights"] - len(doc.get("partial") or []), " (partial builds aside)" if doc.get("partial") else "")]
     out += ["", "## Money", "",
            "- Season: %d contests, %d entries, fees %s, won %s, net %s, ROI %s" % (t["contests"], t["entries"], f_money(t["fees"]), f_money(t["won"]),
                                                                                 f_money(t["net"]), "-" if t["roi"] is None else "%+.1f%%" % (100 * t["roi"])), ""]
@@ -677,6 +686,9 @@ def nba_md(doc):
         out += ["| Night | Contests | Entries | Fees | Won | Net | Cumulative |", "|---|---|---|---|---|---|---|"]
         out += ["| %s | %d | %d | %s | %s | %s | %s |" % (r["slate"], r["contests"], r["entries"], f_money(r["fees"]), f_money(r["won"]), f_money(r["net"]), f_money(r["cum_net"]))
                 for r in f["series"]]
+        out.append("")
+    out += ["- Partial build %s (money only; out of every section below and the hand steps): %s" % (p["slate"], p["why"]) for p in doc.get("partial") or []]
+    if doc.get("partial"):
         out.append("")
     s = fs["season"]
     out += ["## Finishes", "", "- Per entry: top 1%% %s (field %s), top 10%% %s (field %s), cash %s (field %s); %d entries" % (

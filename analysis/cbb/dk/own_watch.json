@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-13T19:09Z",
+ "updated": "2026-12-15T13:42Z",
  "rule": "confirmed: 30+ player-nights on 5+ nights, the same direction on 75%+ of nights, real/projected 25%+ off 1; dead: 5+ nights and the direction under 60% or within 10%",
  "patterns": [
   {
    "pattern": "top-2 projected in the highest-total game",
    "status": "dead",
-   "player_nights": 70,
-   "nights": 35,
+   "player_nights": 74,
+   "nights": 37,
    "ratio": 1.05,
-   "same_direction": "22 of 35",
+   "same_direction": "23 of 37",
    "examples": [
     "11-16 Kashie Natt 5/2%",
     "11-16 Anthony Felesi 2/3%",
@@ -21,10 +21,10 @@
   {
    "pattern": "blue bloods",
    "status": "dead",
-   "player_nights": 637,
-   "nights": 26,
-   "ratio": 1.07,
-   "same_direction": "17 of 26",
+   "player_nights": 651,
+   "nights": 27,
+   "ratio": 1.05,
+   "same_direction": "17 of 27",
    "examples": [
     "11-16 Milan Momcilovic 1/0%",
     "11-16 Malachi Moreno 22/15%",
@@ -37,10 +37,10 @@
   {
    "pattern": "coming off a big game",
    "status": "emerging",
-   "player_nights": 315,
-   "nights": 33,
+   "player_nights": 333,
+   "nights": 35,
    "ratio": 1.24,
-   "same_direction": "26 of 33",
+   "same_direction": "27 of 35",
    "examples": [
     "11-18 Caleb Holt 14/20%",
     "11-18 Leroy Blyden Jr. 46/24%",
@@ -53,10 +53,10 @@
   {
    "pattern": "top-2 projected on the biggest favourite",
    "status": "dead",
-   "player_nights": 70,
-   "nights": 35,
-   "ratio": 1.03,
-   "same_direction": "18 of 35",
+   "player_nights": 74,
+   "nights": 37,
+   "ratio": 1.04,
+   "same_direction": "19 of 37",
    "examples": [
     "11-16 Eric Dailey Jr. 9/22%",
     "11-16 Nikola Kusturica 43/45%",
@@ -69,10 +69,10 @@
   {
    "pattern": "the 5 highest salaries",
    "status": "watching",
-   "player_nights": 175,
-   "nights": 35,
-   "ratio": 0.88,
-   "same_direction": "23 of 35",
+   "player_nights": 185,
+   "nights": 37,
+   "ratio": 0.87,
+   "same_direction": "25 of 37",
    "examples": [
     "11-16 Milan Momcilovic 1/0%",
     "11-16 Amani Hansberry 31/29%",
@@ -85,10 +85,10 @@
   {
    "pattern": "round-number salaries",
    "status": "dead",
-   "player_nights": 1867,
-   "nights": 35,
-   "ratio": 0.99,
-   "same_direction": "19 of 35",
+   "player_nights": 1924,
+   "nights": 37,
+   "ratio": 1.0,
+   "same_direction": "18 of 37",
    "examples": [
     "11-16 Kanon Catchings 17/26%",
     "11-16 Simm-Marten Saadi 0/0%",
@@ -101,10 +101,10 @@
   {
    "pattern": "ranked teams (AP, else coaches)",
    "status": "dead",
-   "player_nights": 1652,
-   "nights": 33,
-   "ratio": 1.07,
-   "same_direction": "24 of 33",
+   "player_nights": 1720,
+   "nights": 34,
+   "ratio": 1.06,
+   "same_direction": "24 of 34",
    "examples": [
     "11-16 Sergej Macura 3/12%",
     "11-16 Javonte Floyd 0/0%",
@@ -117,10 +117,10 @@
   {
    "pattern": "the national TV games",
    "status": "dead",
-   "player_nights": 3048,
-   "nights": 32,
+   "player_nights": 3102,
+   "nights": 33,
    "ratio": 1.02,
-   "same_direction": "19 of 32",
+   "same_direction": "20 of 33",
    "examples": [
     "11-17 Patrick Ngongba II 42/22%",
     "11-17 Thomas Dowd 1/2%",
@@ -133,10 +133,10 @@
   {
    "pattern": "salary down $300+ from his last slate",
    "status": "watching",
-   "player_nights": 1000,
-   "nights": 33,
+   "player_nights": 1035,
+   "nights": 35,
    "ratio": 0.89,
-   "same_direction": "24 of 33",
+   "same_direction": "26 of 35",
    "examples": [
     "11-18 Thomas Dowd 5/7%",
     "11-18 Kevin Overton 1/0%",

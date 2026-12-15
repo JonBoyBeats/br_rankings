@@ -2,19 +2,19 @@
  "meta": {
   "sport": "nba",
   "title": "NBA DraftKings results",
-  "generated": "2026-12-13T01:17:21+00:00",
-  "nights": 4,
+  "generated": "2026-12-15T13:52:42+00:00",
+  "nights": 5,
   "first": "2026-12-04_156304",
-  "last": "2026-12-10_158092"
+  "last": "2026-12-14_158247"
  },
  "money": {
   "totals": {
-   "contests": 23,
-   "entries": 460,
-   "fees": 138.0,
-   "won": 174.8,
-   "net": 36.8,
-   "roi": 0.2667
+   "contests": 28,
+   "entries": 547,
+   "fees": 168.75,
+   "won": 188.75,
+   "net": 20.0,
+   "roi": 0.1185
   },
   "series": [
    {
@@ -60,16 +60,27 @@
     "slate": "2026-12-10_158092",
     "date": "2026-12-10",
     "cum_net": 36.79
+   },
+   {
+    "contests": 5,
+    "entries": 87,
+    "fees": 30.75,
+    "won": 13.95,
+    "net": -16.8,
+    "roi": -0.5463,
+    "slate": "2026-12-14_158247",
+    "date": "2026-12-14",
+    "cum_net": 19.99
    }
   ],
   "by_type": [
    {
-    "contests": 23,
-    "entries": 460,
-    "fees": 138.0,
-    "won": 174.8,
-    "net": 36.8,
-    "roi": 0.2667,
+    "contests": 28,
+    "entries": 547,
+    "fees": 168.75,
+    "won": 188.75,
+    "net": 20.0,
+    "roi": 0.1185,
     "key": "main",
     "paused": false,
     "paused_from": null
@@ -77,32 +88,41 @@
   ],
   "by_fee": [
    {
-    "contests": 18,
-    "entries": 360,
-    "fees": 48.0,
-    "won": 55.3,
-    "net": 7.3,
-    "roi": 0.1521,
+    "contests": 22,
+    "entries": 427,
+    "fees": 58.75,
+    "won": 60.25,
+    "net": 1.5,
+    "roi": 0.0255,
     "key": "$0.25 or less"
    },
    {
-    "contests": 5,
-    "entries": 100,
-    "fees": 90.0,
-    "won": 119.5,
-    "net": 29.5,
-    "roi": 0.3278,
+    "contests": 6,
+    "entries": 120,
+    "fees": 110.0,
+    "won": 128.5,
+    "net": 18.5,
+    "roi": 0.1682,
     "key": "$0.26-$1"
    }
   ],
   "by_entries": [
    {
-    "contests": 23,
-    "entries": 460,
-    "fees": 138.0,
-    "won": 174.8,
-    "net": 36.8,
-    "roi": 0.2667,
+    "contests": 1,
+    "entries": 7,
+    "fees": 1.75,
+    "won": 0.0,
+    "net": -1.75,
+    "roi": -1.0,
+    "key": "2-19 entries"
+   },
+   {
+    "contests": 27,
+    "entries": 540,
+    "fees": 167.0,
+    "won": 188.75,
+    "net": 21.75,
+    "roi": 0.1302,
     "key": "20+ entries"
    }
   ],
@@ -124,6 +144,15 @@
     "net": 46.76,
     "roi": 0.437,
     "key": "2026-W50"
+   },
+   {
+    "contests": 5,
+    "entries": 87,
+    "fees": 30.75,
+    "won": 13.95,
+    "net": -16.8,
+    "roi": -0.5463,
+    "key": "2026-W51"
    }
   ],
   "hand": {
@@ -462,5 +491,11 @@
    }
   ]
  },
- "hand_steps": []
+ "hand_steps": [],
+ "partial": [
+  {
+   "slate": "2026-12-14_158247",
+   "why": "a missed upload: dummy lineups, then a rebuild on the 5 late games (the 6 teams of the three 7:00 PM ET games excluded) uploaded by Edit Entries"
+  }
+ ]
 }

@@ -123,12 +123,17 @@ def nights(brr, sdir=None):
         for c in d.get("contests", []):
             lobby[str(c["id"])] = (os.path.basename(f).split("_")[0], os.path.basename(f).split("_")[1], c)
     by, seen = {}, set()
+    pf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "analysis", "nba", "dk", "partial_builds.json")
+    partial = json.load(open(pf)) if os.path.exists(pf) else {}     # nights entered without the normal build: never graded here
     for f in standings_files(sdir):
         cid = re.sub(r"\D", "", os.path.basename(f))
         if cid not in lobby or cid in seen:
             continue                     # a CBB contest, or one already read from an earlier folder
         seen.add(cid)
         date, g, c = lobby[cid]
+        if "%s_%s" % (date, g) in partial:
+            print("  %s %s: partial build (analysis/nba/dk/partial_builds.json); skipped" % (date, g))
+            continue
         ef = etr_files(brr, date, g)
         sf = os.path.join(brr, "data", "dk", "nba", "%s_%s.csv" % (date, g))
         if not ef or not os.path.exists(sf):

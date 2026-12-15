@@ -25,3 +25,5 @@ date,draft_group,flagships,entries,sims,cov_joint,cov_separate,cov_diff,ev_joint
 2026-12-11,157993,CBB $4K Pull Up Jumper [$1K to 1st] + CBB $1K Pull Up Jumper [$200 to 1st] + CBB $500 High Five [Single Entry],9 + 3 + 1,3000,0.2213,0.2153,0.006,248.96,255.34,-6.38,0.254,0.2427,249.84,263.81,0.1563,213.78
 2026-12-12,157995,CBB $20K Slam Jam Special [$5K to 1st] + CBB $12K Pull Up Jumper [$3K to 1st] + CBB $500 Pull Up Jumper + CBB $500 Big Five + CBB $750 High Five [Single Entry],3 + 15 + 2 + 3 + 1,3000,0.6107,0.5167,0.094,2118.31,2967.48,-849.17,0.625,0.517,2140.18,2913.01,0.2567,1539.42
 2026-12-12,157997,CBB $3K Pull Up Jumper [$1K to 1st] (Night),7,3000,0.1707,0.1707,0.0,160.76,160.76,0.0,0.1967,0.1967,178.64,178.64,0.09,96.37
+2026-12-13,157999,CBB $1.5K Pull Up Jumper,3,3000,0.14,0.14,0.0,83.19,83.19,0.0,0.165,0.165,88.77,88.77,0.1283,84.1
+2026-12-14,158001,CBB $4K Pull Up Jumper [$1K to 1st] + CBB $500 Pull Up Jumper + CBB $500 High Five [Single Entry],9 + 1 + 1,3000,0.2913,0.2673,0.024,230.86,248.17,-17.32,0.2953,0.2743,229.97,244.77,0.1143,125.58
