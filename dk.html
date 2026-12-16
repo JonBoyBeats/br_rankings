@@ -565,11 +565,12 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="Per type (2026-12-11, Jon's request): one lineup in at most this many main contests (the And-One, Quarter Jukebox, Dime Time, the High Five: profile Main or Main · lab), inside Max contests per lineup. The small group (Small contests) counts toward Max small per lineup; Qualifier / Standard profiles count only toward Max contests per lineup. 10: no extra limit (the fill as before)"><span class="field-label">Max mains per lineup</span><input class="num" id="maxUseMain" type="number" min="1" max="10" step="1" value="10"></label>
     <label class="field" title="Per type (2026-12-11, Jon's request): one lineup in at most this many flagship contests (profile Flagship: the Pull Up Jumper, the Early PUJ), inside Max contests per lineup; a lineup the Pull Up Jumper draws from the And-One counts here too. The small group counts toward Max small per lineup. 10: no extra limit (the fill as before)"><span class="field-label">Max flagships per lineup</span><input class="num" id="maxUseFlag" type="number" min="1" max="10" step="1" value="10"></label>
     <label class="field" id="maxUseSmallField" title="Per type (2026-12-12, Jon's decision; college only): one lineup in at most this many small-field contests (the small group, see Small contests), inside Max contests per lineup. The small group fills in its own pass after the rest of the night, so this counts its own contests. 10: no extra limit (the fill as before)"><span class="field-label">Max small per lineup</span><input class="num" id="maxUseSmall" type="number" min="1" max="10" step="1" value="10"></label>
-    <div class="field" id="typeFillSet" style="flex-basis:100%"><span class="field-label" title="Per type (2026-12-12, Jon via the hub; college only): each type picks this many unique lineups from its rule pool in projection order under its Max exposure (across all its contests), then spreads them over its contests, each lineup once per contest at most, the top ones in more contests. Blank Unique lineups: the default (Mains max(20, 40% of the mains' entries, the biggest main's entries); Flagship its entries; Small max(6, the biggest small contest's entries); Sharp max(5, the biggest sharp's)). Blank Max exposure: no cap. A type that can't reach its entries says short by N, and Auto top-up fills the rest.">Per type: Unique lineups / Max exposure %</span>
+    <div class="field" id="typeFillSet" style="flex-basis:100%"><span class="field-label" title="Per type (2026-12-12, Jon via the hub; college only): each type picks this many unique lineups from its rule pool in projection order under its Max exposure (across all its contests), then spreads them over its contests, each lineup once per contest at most, the top ones in more contests. Blank Unique lineups: the default (Mains half the mains' entries rounded up, at most 40, never under the biggest main's entries; Flagship its entries; Small max(6, the biggest small contest's entries); Sharp half the sharp entries rounded up, at most Sharp max U (8), never under the biggest sharp's). Mains and sharp deal the lineups in rank order over balanced contest pairs (2026-12-16). Blank Max exposure: no cap. A type that can't reach its entries says short by N, and Auto top-up fills the rest.">Per type: Unique lineups / Max exposure %</span>
       <span class="tfrow">Mains <input class="num" id="tfU_mains" type="number" min="1" max="500" step="1" placeholder="auto" style="width:58px"> <input class="num" id="tfX_mains" type="number" min="1" max="100" step="1" value="75" placeholder="none" style="width:58px"></span>
       <span class="tfrow">Flagship <input class="num" id="tfU_flagship" type="number" min="1" max="500" step="1" placeholder="auto" style="width:58px"> <input class="num" id="tfX_flagship" type="number" min="1" max="100" step="1" value="70" placeholder="none" style="width:58px"></span>
       <span class="tfrow">Small <input class="num" id="tfU_small" type="number" min="1" max="500" step="1" placeholder="auto" style="width:58px"> <input class="num" id="tfX_small" type="number" min="1" max="100" step="1" placeholder="none" style="width:58px"></span>
-      <span class="tfrow">Sharp <input class="num" id="tfU_sharp" type="number" min="1" max="500" step="1" placeholder="auto" style="width:58px"> <input class="num" id="tfX_sharp" type="number" min="1" max="100" step="1" placeholder="none" style="width:58px"></span></div>
+      <span class="tfrow">Sharp <input class="num" id="tfU_sharp" type="number" min="1" max="500" step="1" placeholder="auto" style="width:58px"> <input class="num" id="tfX_sharp" type="number" min="1" max="100" step="1" placeholder="none" style="width:58px"></span>
+      <span class="tfrow" title="Sharp's auto Unique lineups (2026-12-16): half the sharp entries, rounded up, at most this many (default 8), never under the biggest sharp contest's entries">Sharp max U <input class="num" id="tfM_sharp" type="number" min="1" max="100" step="1" value="8" style="width:58px"></span></div>
     <label class="field" title="Locks are a draw-time rule: with Draws only (the default), a locked player is in every lineup you draw but Fill all contests, Auto-fill and hand adds cap him like anyone else (Max exposure, his Max%, the night cap). Draws and fill: a locked player is also exempt from those caps in the fill"><span class="field-label">Locks apply to</span><select id="lockFill" style="width:auto">
       <option value="draws">Draws only</option><option value="fill">Draws and fill</option></select></label>
     <label class="field" title="When Fill all contests or Finish for me leaves seats open after its relax steps, add the lineup that breaks the caps least (Add best) to each open seat, one at a time, until every contest is full; the note lists each over-cap add (the operator, 2026-11-24: caps_backtest_2026-11-24 setting (e)). Off: seats stay open with the stranded-seat line"><span class="field-label">Fill short contests (break caps least)</span><input type="checkbox" id="autoTopUp" checked></label>
@@ -4128,7 +4129,7 @@ async function pickPortfolios(into, objective, opt) {
       var cands = all.filter(function (bi) { return ruleOk[set][bi] && !isTest(bi) && useLeft(bi, tC) > 0; })
         .sort(function (a, b) { return smallKey[b] - smallKey[a] || a - b; })
         .map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids, room: Math.min(useLeft(bi, tC), tcs.length) }; });
-      var plan = typeFillPlan(cands, sizes, U, { limit: typeExpoLimit(xp, N), locked: lkU, minUnique: muU,
+      var plan = typeFillPlan(cands, sizes, U, { limit: typeExpoLimit(xp, N), locked: lkU, minUnique: muU, deal: typeDeal(t),
         capOf: function (id) { return capU[id] != null && capU[id] !== "" ? Math.max(0, Math.floor(+capU[id] / 100 * N + 1e-9)) : Infinity; } });
       tcs.forEach(function (c, ci) {
         var cid = String(c.id), L = plan.into[ci], n = sizes[ci];
@@ -4140,11 +4141,12 @@ async function pickPortfolios(into, objective, opt) {
             passN + " kept lineups pass " + FILL_RULES[set].label + "; the type's caps leave it short") + " (the rules and caps are never relaxed)" : ""));
       });
       var rec = { u: plan.uniques, target: plan.U, chosen: plan.chosen.length, entries: plan.got, n: plan.N, max_expo: Math.round(1000 * plan.maxExpo) / 10, max_player: plan.maxId,
-                  cap: xp, skips: plan.skips, contests: tcs.length, pass: passN };
+                  cap: xp, skips: plan.skips, contests: tcs.length, pass: passN, deal: plan.deal };
       if (into === PF) LAST_TYPE_FILL[t] = rec;
       var sk = [plan.skips.room ? plan.skips.room + " lineup" + (plan.skips.room === 1 ? "" : "s") + " skipped at Max contests per lineup or " + typeName(tC) : "",
-                plan.skips.expo ? plan.skips.expo + " skipped at Max exposure" : "", plan.skips.uniq ? plan.skips.uniq + " skipped at Min unique (among the uniques)" : ""].filter(Boolean);
-      msgs.push(CTYPES[t] + " (" + tcs.length + " contest" + (tcs.length === 1 ? "" : "s") + "): " + plan.uniques + " of " + plan.U + " unique lineups (U), " + plan.got + " of " + plan.N + " entries, max exposure " +
+                plan.skips.expo ? plan.skips.expo + " skipped at Max exposure" : "", plan.skips.uniq ? plan.skips.uniq + " skipped at Min unique (among the uniques)" : "",
+                plan.skips.moved ? plan.skips.moved + " seat" + (plan.skips.moved === 1 ? "" : "s") + " a check blocked went to the next valid lineup" : ""].filter(Boolean);
+      msgs.push(CTYPES[t] + " (" + tcs.length + " contest" + (tcs.length === 1 ? "" : "s") + (plan.deal && tcs.length > 1 ? ", dealt over contest pairs" : "") + "): " + plan.uniques + " of " + plan.U + " unique lineups (U), " + plan.got + " of " + plan.N + " entries, max exposure " +
         Math.round(100 * plan.maxExpo) + "%" + (xp == null ? " (no cap)" : " (cap " + xp + "%)") + (sk.length ? "; " + sk.join(", ") : "") +
         (plan.uniques < plan.U ? "; U short by " + (plan.U - plan.uniques) : "") + (plan.got < plan.N ? "; short by " + (plan.N - plan.got) + " entr" + (plan.N - plan.got === 1 ? "y" : "ies") + ": Auto top-up fills the rest" : ""));
     });
@@ -4778,6 +4780,20 @@ var PUJ_SPLIT = { on: false };
    fills as before. TYPE_FILL.on false is the PREVIOUS fill (today's caps per contest, Max contests counted per pass), which the
    nightly shadows run; a revert is this line (versions.csv fill-2026-12-12-type-fill). */
 var TYPE_FILL = { on: true, def: { mains: { uMin: 20, uShare: 0.4, expo: 75 }, flagship: { expo: 70 }, small: { uMin: 6, expo: null }, sharp: { uMin: 5, expo: null } } };
+/* The deal (2026-12-16, Jon via the hub; versions.csv fill-2026-12-16-deal): mains and sharp. U = half the type's entries rounded up,
+   at most 40 (mains) / Sharp max U (sharp, default 8), never under the biggest single contest's entries (a Unique lineups setting
+   still wins). Then each lineup's contest count: entries / U, the top ranks one more for the remainder (60 mains entries: 30 uniques,
+   each in exactly 2 mains; past 80 the top ones go in 3). The lineups are dealt in rank order, each into the contests with the most
+   seats left, ties to the pair used least so far, then rotating with the rank (rank 1 A+B, rank 2 C+B, rank 3 A+C, ...), so every
+   contest pair gets a mix of top and lower
+   ranks and every contest's entries are met, for any number of contests. Deterministic: a refill repeats. Every check stays (one
+   lineup per contest, Max contests per lineup and the type's cap, per-player Max%, locks, the rules, Max exposure); a lineup a check
+   stops takes fewer contests and the seats go to the next valid ones, said on the fill line. TYPE_DEAL.on false is the PREVIOUS
+   fill (mains max(20, 40%, biggest), sharp max(5, biggest), the roomiest-first cycle), which the nightly shadow
+   fill_shadow_deal_prev runs. */
+var TYPE_DEAL = { on: true, types: { mains: { uMax: 40 }, sharp: { uMax: 8 } } };
+function typeDeal(t) { return typeFillOn() && TYPE_DEAL.on && !!TYPE_DEAL.types[t]; }
+function typeUMax(t) { var e = $("tfM_" + t); return e && e.value !== "" && +e.value > 0 ? Math.round(+e.value) : TYPE_DEAL.types[t].uMax; }
 var LAST_TYPE_FILL = {};
 // Max contests per lineup across every fill pass (2026-12-12, the hub): the small group's pass counts the night pass's uses; off is the
 // PREVIOUS count (each pass apart, 12-07 to 12-12), which the no-rules shadows run
@@ -4787,7 +4803,8 @@ function typeSetting(t, k) { var e = $("tf" + k + "_" + t); return e && e.value 
 // the type's U target from its contests' entries (sizes); the Unique lineups setting when set, else the default
 function typeU(t, sizes) {
   var N = sizes.reduce(function (a, b) { return a + b; }, 0), mx = Math.max.apply(null, sizes.concat([0])), d = TYPE_FILL.def[t] || {}, set = typeSetting(t, "U");
-  var u = set != null && set > 0 ? Math.round(set) : t === "mains" ? Math.max(d.uMin, Math.round(d.uShare * N)) : t === "flagship" ? N : Math.max(d.uMin || 1, mx);
+  var u = set != null && set > 0 ? Math.round(set) : typeDeal(t) ? Math.min(typeUMax(t), Math.ceil(N / 2)) :
+    t === "mains" ? Math.max(d.uMin, Math.round(d.uShare * N)) : t === "flagship" ? N : Math.max(d.uMin || 1, mx);
   return Math.min(N, Math.max(u, mx));
 }
 function typeExpo(t) { var e = $("tfX_" + t); if (e) return e.value === "" ? null : +e.value; var d = TYPE_FILL.def[t] || {}; return d.expo == null ? null : d.expo; }
@@ -4817,22 +4834,90 @@ function typeFillPlan(cands, sizes, U, o) {
     }
     return { into: into, used: used, skip: skip, room: room };
   };
+  /* the deal (o.deal, TYPE_DEAL above): rank j's contest count, then rank order into the contests with the most seats left (ties
+     to the contest paired least with the lineup's others, then rotating with the rank), each lineup once per contest; seats a check
+     left open go, after, to the next valid lineups in rank order */
+  var K = sizes.length, dBase = U1 ? Math.floor(N / U1) : 0, dExtra = U1 ? N - dBase * U1 : 0;
+  var dMult = function (j) { return j < U1 ? Math.min(K, dBase + (j < dExtra ? 1 : 0)) : K; };
+  var deal = function (list, roomOf, ok) {
+    var room = sizes.slice(), into = sizes.map(function () { return []; }), used = list.map(function () { return 0; }), skip = { room: {}, expo: {}, uniq: 0, moved: 0 };
+    var rot = function (i, j) { return ((i - j) % K + K) % K; };
+    var co = sizes.map(function () { return sizes.map(function () { return 0; }); });      // lineups each contest pair holds
+    var put = function (x, j, i) { into[i].push(x.bi); room[i]--; used[j]++; if (ok) ok.add(x); };
+    list.forEach(function (x, j) {
+      var w = want[x.bi] != null ? want[x.bi] : dMult(j), cap = Math.min(w, roomOf(x));
+      if (cap < w && room.some(function (r) { return r > 0; })) skip.room[x.bi] = 1;
+      // the most seats left first; ties: the contest paired least with this lineup's others so far, then rotating with the rank
+      var mine = [];
+      while (used[j] < cap) {
+        var best = -1, bco = 0;
+        for (var i = 0; i < K; i++) {
+          if (room[i] <= 0 || mine.indexOf(i) >= 0) continue;
+          var c = mine.reduce(function (t, k) { return t + co[i][k]; }, 0);
+          if (best < 0 || room[i] > room[best] || (room[i] === room[best] && (c < bco || (c === bco && rot(i, j) < rot(best, j))))) { best = i; bco = c; }
+        }
+        if (best < 0) break;
+        if (ok && !ok.expo(x)) { skip.expo[x.bi] = 1; break; }
+        put(x, j, best); mine.push(best);
+      }
+      mine.forEach(function (i) { mine.forEach(function (k) { if (i !== k) co[i][k]++; }); });
+    });
+    for (var more = true; more && room.some(function (r) { return r > 0; });) {      // seats a check left open: the next valid lineups
+      more = false;
+      for (var j = 0; j < list.length; j++) {
+        var x = list[j]; if (used[j] >= roomOf(x)) continue;
+        var best = -1;
+        for (var i = 0; i < K; i++) if (room[i] > 0 && into[i].indexOf(x.bi) < 0 && (best < 0 || room[i] > room[best])) best = i;
+        if (best < 0 || (ok && !ok.expo(x))) continue;
+        put(x, j, best); skip.moved++; more = true; break;
+      }
+    }
+    return { into: into, used: used, skip: skip, room: room };
+  };
   // each rank position's multiplicity in the cycle (no caps): what a lineup at that rank will cost in exposure
-  var mult = cycle(sizes.length ? Array.apply(null, Array(U1)).map(function (_, j) { return { bi: "p" + j }; }) : [], function () { return Infinity; }).used;
+  var mult = o.deal ? Array.apply(null, Array(U1)).map(function (_, j) { return dMult(j); }) :
+    cycle(sizes.length ? Array.apply(null, Array(U1)).map(function (_, j) { return { bi: "p" + j }; }) : [], function () { return Infinity; }).used;
   // past U only where the lineups' own room (Max contests per lineup, its type's cap) leaves the entries short: the next lineups
   // take the slots the skipped ones can't (the uniques then exceed U, said in the record)
-  var cnt = {}, chosen = [], expoSkips = 0, uniqSkips = 0, expect = 0, roomCut = 0;
-  for (var k = 0; k < cands.length && (chosen.length < U1 || expect < N); k++) {
+  var want = {}, dCut = 0, cnt = {}, chosen = [], expoSkips = 0, uniqSkips = 0, expect = 0, roomCut = 0;
+  var tooAlike = function (x) { return mu > 1 && chosen.some(function (y) { var sh = 0; x.ids.forEach(function (id) { if (y.ids.indexOf(id) >= 0) sh++; }); return sh > 8 - mu; }); };
+  var over1 = function (x) { return x.ids.some(function (id) { return !lk[id] && (cnt[id] || 0) + 1 > lim(id); }); };
+  var roomX = function (x) { return Math.min(K, x.room == null ? Infinity : x.room); };
+  /* the deal's pick (o.deal): breadth first. The first U valid lineups in rank order at one contest each, then one more contest
+     each in rank order, round after round, while Max exposure allows, until the entries are met (unblocked: exactly rank j's
+     dMult); seats a check still leaves go to the next valid lineups past U, one contest each */
+  if (o.deal) {
+    var kk = 0, addNew = function () {
+      for (; kk < cands.length; kk++) {
+        var x = cands[kk]; if (roomX(x) <= 0) continue;
+        if (over1(x)) { expoSkips++; continue; }
+        if (tooAlike(x)) { uniqSkips++; continue; }
+        x.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); chosen.push(x); want[x.bi] = 1; expect++; kk++; return true;
+      }
+      return false;
+    };
+    while (chosen.length < U1 && expect < N && addNew());
+    for (var prog = true; expect < N && prog;) {
+      prog = false;
+      for (var j2 = 0; j2 < chosen.length && expect < N; j2++) {
+        var y = chosen[j2]; if (want[y.bi] >= roomX(y) || over1(y)) continue;
+        y.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); want[y.bi]++; expect++; prog = true;
+      }
+      if (!prog && expect < N) prog = addNew();
+    }
+    chosen.forEach(function (x, j) { if (j < U1 && want[x.bi] < dMult(j)) { if (roomX(x) < dMult(j)) roomCut++; else dCut++; } });
+  }
+  for (var k = 0; !o.deal && k < cands.length && (chosen.length < U1 || expect < N); k++) {
     var x = cands[k], rm = x.room == null ? Infinity : x.room, m = chosen.length < U1 ? Math.min(mult[chosen.length], rm) : Math.min(rm, N - expect);
     if (m <= 0) continue;
     if (x.ids.some(function (id) { return !lk[id] && (cnt[id] || 0) + m > lim(id); })) { expoSkips++; continue; }
     // Min unique among the uniques (any two differ in at least Min unique players), so a contest never holds two too alike
     if (mu > 1 && chosen.some(function (y) { var sh = 0; x.ids.forEach(function (id) { if (y.ids.indexOf(id) >= 0) sh++; }); return sh > 8 - mu; })) { uniqSkips++; continue; }
     if (chosen.length < U1 && rm < mult[chosen.length]) roomCut++;      // in fewer contests than its rank: its room
-    x.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + m; }); chosen.push(x); expect += m;
+    x.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + m; }); chosen.push(x); expect += m; want[x.bi] = m;
   }
   var pc = {};
-  var r = cycle(chosen, function (x) { return x.room == null ? Infinity : x.room; }, {
+  var r = (o.deal ? deal : cycle)(chosen, function (x) { return x.room == null ? Infinity : x.room; }, {
     expo: function (x) { return !x.ids.some(function (id) { return !lk[id] && (pc[id] || 0) + 1 > lim(id); }); },
     add: function (x) { x.ids.forEach(function (id) { pc[id] = (pc[id] || 0) + 1; }); },
     uniq: function () { return true; } });      // Min unique is checked among the uniques above
@@ -4842,7 +4927,7 @@ function typeFillPlan(cands, sizes, U, o) {
   Object.keys(pc).forEach(function (id) { if (!lk[id] && pc[id] > maxC) { maxC = pc[id]; maxId = id; } });
   return { chosen: chosen.map(function (x) { return x.bi; }), into: r.into, used: r.used, N: N, U: U1, got: got, uniques: r.used.filter(function (v) { return v > 0; }).length,
            maxCount: maxC, maxId: maxId, maxExpo: N ? maxC / N : 0,      // of the type's entries (the cap's base)
-           skips: { room: Math.max(roomCut, Object.keys(r.skip.room).length), expo: Object.keys(r.skip.expo).length + expoSkips, uniq: uniqSkips } };
+           skips: { room: Math.max(roomCut, Object.keys(r.skip.room).length), expo: Object.keys(r.skip.expo).length + expoSkips, uniq: uniqSkips, moved: (r.skip.moved || 0) + dCut }, deal: !!o.deal };
 }
 /* The flagship flags (2026-12-12, Jon's decision; tracked, NOT rules: the fill ignores them). Each entered lineup of the main Pull
    Up Jumper is marked after the fill when it has (i) a player at $8,000+ under 25% owned ("8K<25"), or (ii) fewer than two players
@@ -5026,7 +5111,7 @@ function pujPick() {
   if (CBB_ONLY) {
     out.rules = Object.assign(out.rules || {}, { flagship: !!FILL_RULES.flagship.live, main: !!FILL_RULES.main.live });
     // the per-type fill (2026-12-12): on, each type's settings (U blank: auto) and the last fill's record per type
-    if (typeFillOn()) out.type_fill = { on: true, settings: ["mains", "flagship", "small", "sharp"].reduce(function (o, t) { o[t] = { u: typeSetting(t, "U"), expo: typeExpo(t) }; return o; }, {}), types: LAST_TYPE_FILL };
+    if (typeFillOn()) out.type_fill = { on: true, deal: !!TYPE_DEAL.on, sharp_umax: typeUMax("sharp"), settings: ["mains", "flagship", "small", "sharp"].reduce(function (o, t) { o[t] = { u: typeSetting(t, "U"), expo: typeExpo(t) }; return o; }, {}), types: LAST_TYPE_FILL };
     var ffl = {}; Object.keys(PF).forEach(function (cid) { var f = flagFlagsOf(cid); if (f && f.length) ffl[cid] = f; });
     if (Object.keys(ffl).length) out.flagship_flags = ffl;
   }
@@ -5119,6 +5204,7 @@ function loadBuild(doc) {
   // the per-type caps (2026-12-11): saved only when not 10, so a build without them was filled at 10
   ["mains", "flagship", "small", "sharp"].forEach(function (t) { var st = doc.pick && doc.pick.type_fill && doc.pick.type_fill.settings && doc.pick.type_fill.settings[t];
     if ($("tfU_" + t)) $("tfU_" + t).value = st && st.u != null ? st.u : ""; if ($("tfX_" + t)) $("tfX_" + t).value = st ? (st.expo == null ? "" : st.expo) : $("tfX_" + t).defaultValue; });      // the per-type fill (2026-12-12)
+  if ($("tfM_sharp")) $("tfM_sharp").value = (doc.pick && doc.pick.type_fill && doc.pick.type_fill.sharp_umax) || $("tfM_sharp").defaultValue;      // the deal (2026-12-16)
   $("maxUseMain").value = (doc.pick && doc.pick.maxUseMain) || 10; $("maxUseFlag").value = (doc.pick && doc.pick.maxUseFlag) || 10; $("maxUseSmall").value = (doc.pick && doc.pick.maxUseSmall) || 10; fillSetText();
   bankSaveState(true); cutSave(); pfSave(); renderBank();
   renderEntries();

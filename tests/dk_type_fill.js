@@ -32,7 +32,9 @@ async function routes(pg) {
   await pg.waitForSelector("#players .row");
 
   // the plan, on made-up lineups (8 players each from 40; a seeded draw)
+  // (2026-12-16) the unit checks below are the PREVIOUS U rule and cycle (TYPE_DEAL off); the deal has tests/dk_type_deal.js
   const u = await pg.evaluate(() => {
+    const deal0 = TYPE_DEAL.on; TYPE_DEAL.on = false;
     let a = 7; const rnd = () => { a = (a * 1103515245 + 12345) % 2147483648; return a / 2147483648; };
     const mk = (n, hot) => Array.from({ length: n }, (_, k) => { const s = new Set(hot && rnd() < hot ? ["X"] : []); while (s.size < 8) s.add("p" + Math.floor(rnd() * 40)); return { bi: k, ids: [...s] }; });
     const inC = p => p.into.every(L => new Set(L).size === L.length);
@@ -60,6 +62,7 @@ async function routes(pg) {
     $("tfU_mains").value = 30; out.set = [typeU("mains", sz), typeU("mains", [40, 5])]; $("tfU_mains").value = "";
     out.ui = { core: $("maxCore").closest("label").hidden, mainsCap: $("maxUseMain").closest("label").hidden, tf: !$("typeFillSet").hidden,
                x: ["mains", "flagship", "small", "sharp"].map(typeExpo) };
+    TYPE_DEAL.on = deal0;
     return out;
   });
   check("Mains, 60 entries over 3 contests: U = 24 (max(20, 40% of 60, 20)), 24 uniques, all 60 filled, none twice in a contest, max exposure <= 75%",

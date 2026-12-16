@@ -158,6 +158,11 @@ else (async () => {
     // no-rules shadows below stay today's fill (TYPE_FILL off: per contest, today's caps), as the hub asked
     const TF0 = !!(pk.type_fill && pk.type_fill.on), tfSet = on => { if (typeof TYPE_FILL !== "undefined") TYPE_FILL.on = on; if (typeof ALL_PASS_CAP !== "undefined") ALL_PASS_CAP.on = on; };
     tfSet(TF0);
+    // (2026-12-16) the deal for mains and sharp as the build ran it (pick.type_fill.deal; absent: off, the 12-12 U rule and cycle) and
+    // its Sharp max U; fill_shadow_deal_prev below is its PREVIOUS
+    const DEAL0 = !!(pk.type_fill && pk.type_fill.deal);
+    if (typeof TYPE_DEAL !== "undefined") TYPE_DEAL.on = DEAL0;
+    if ($("tfM_sharp")) $("tfM_sharp").value = (pk.type_fill && pk.type_fill.sharp_umax) || 8;
     if (typeof SMALL_CUT !== "undefined") SMALL_CUT.rule = (pk.small && pk.small.cut) || "prev";
     if (typeof SMALL_FIELD !== "undefined") SMALL_FIELD.shape = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
@@ -266,6 +271,15 @@ else (async () => {
         Object.keys(mo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && !isSmallC(c) && profileOf(c) === "main") res.fill_shadow_mains_norules[cid] = mo[cid]; });
       } finally { FILL_RULES.main.live = MRULE0; tfSet(TF0); $("mainFill").value = mf0; }
     }
+    // fill_shadow_deal_prev (2026-12-16, Jon via the hub: mains and sharp U = half their entries, dealt over balanced contest pairs;
+    // PREVIOUS = the 12-12 U rule and the roomiest-first cycle): the live fill with TYPE_DEAL off, kept for the mains and sharp
+    // contests; only for a build filled with the deal. Logging only. Run before the zs pair, so every arm above is unchanged
+    if (DEAL0) {
+      TYPE_DEAL.on = false;
+      try { const dp = {}; msgs.fill_shadow_deal_prev = await pickPortfolios(dp); res.fill_shadow_deal_prev = {};
+        Object.keys(dp).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && TYPE_DEAL.types[contestType(c)]) res.fill_shadow_deal_prev[cid] = dp[cid]; });
+      } finally { TYPE_DEAL.on = DEAL0; }
+    }
     const ids = {};
     Object.keys(res).forEach(a => { ids[a] = {}; Object.keys(res[a]).forEach(cid => { ids[a][cid] = res[a][cid].map(bi => BANK.lineups[bi].ids.slice()); }); });
     const bankLen = BANK.lineups.length, kept0 = CUT && CUT.keep ? CUT.keep.length : 0, board0 = !!(CUT && CUT.board && CUT.board.values);
@@ -298,7 +312,7 @@ else (async () => {
       zsPair.secs = (Date.now() - t0) / 1000;
     }
     return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
-             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
+             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, fill_shadow_deal_prev: res.fill_shadow_deal_prev || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);

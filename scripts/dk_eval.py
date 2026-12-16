@@ -2716,6 +2716,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     "fill_shadow_pujsplit": ((sd.get("ids") or {}).get("fill_shadow_pujsplit") or {}).get(cid) or [],
                     # the mains rule (2026-12-12): the main contests' previous fill, no rules (versions.csv fill-2026-12-12-mains-rule)
                     "fill_shadow_mains_norules": ((sd.get("ids") or {}).get("fill_shadow_mains_norules") or {}).get(cid) or [],
+                    # the deal (2026-12-16): the mains' and sharp contests' previous fill, the 12-12 U rule and roomiest-first cycle
+                    # (versions.csv fill-2026-12-16-deal)
+                    "fill_shadow_deal_prev": ((sd.get("ids") or {}).get("fill_shadow_deal_prev") or {}).get(cid) or [],
                     # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
                     # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
                     "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],
