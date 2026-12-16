@@ -244,6 +244,8 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                "fill_shadow_valorder": o.get("fill_shadow_valorder"), "fill_rank": (B.get("pick") or {}).get("fillRank") or "value",
                # contest value (2026-12-16, FILL_CV): a build filled by contest value, re-filled by projection order (its PREVIOUS)
                "fill_shadow_projorder": o.get("fill_shadow_projorder"),
+               # the reverse (2026-12-16): a build filled by projection order, re-filled by contest value (FILL_CV on), logging only
+               "fill_shadow_cv": o.get("fill_shadow_cv"),
                # the small-field rules (2026-12-12): the small group filled without rules (a)-(d), graded against what was entered
                "fill_shadow_small_norules": o.get("fill_shadow_small_norules"), "small_fill": (B.get("pick") or {}).get("smallFill") or "pick", "small": o.get("small"),
                # the flagship rule (2026-12-12): the main PUJ's old fill (the 6/4 split, no rules), and the build's flagship flags

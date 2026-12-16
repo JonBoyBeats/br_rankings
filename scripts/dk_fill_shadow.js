@@ -253,6 +253,16 @@ else (async () => {
       try { const po = {}; msgs.fill_shadow_projorder = await pickPortfolios(po); res.fill_shadow_projorder = po; }
       finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
     }
+    // fill_shadow_cv (2026-12-16, the reverse of fill_shadow_projorder: contest value logged while the fill stays on projection
+    // order): the live fill with FILL_CV on and Fill order on Contest value, every contest kept; only for a build filled by
+    // projection order. Logging only: nothing entered changes. FILL_CV turned back off after (fillCVOff), as the build ran. Run
+    // before the zs pair (which truncates the bank), so every arm above is unchanged
+    if (pk.fillRank === "proj" && typeof FILL_CV !== "undefined" && $("fillRank")) {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random";
+      FILL_CV.on = true; fillCVSetup(); $("fillRank").value = "cv";
+      try { const co = {}; msgs.fill_shadow_cv = await pickPortfolios(co); res.fill_shadow_cv = co; }
+      finally { fillCVOff(); $("mainFill").value = mf0; $("fillRank").value = FR; }
+    }
     // fill_shadow_small_norules (2026-12-12, Jon's decision: the small group fills under the small-field rules, best first by
     // projection order; PREVIOUS-style control = the same fill WITHOUT rules (a)-(d), plain projection order under the same caps):
     // the live fill with SMALL_RULES.off, kept for the small group's contests (isSmallC); only for a build filled with the rules.
@@ -324,7 +334,7 @@ else (async () => {
       zsPair.secs = (Date.now() - t0) / 1000;
     }
     return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null, fill_shadow_projorder: res.fill_shadow_projorder || null,
-             fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, fill_shadow_deal_prev: res.fill_shadow_deal_prev || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
+             fill_shadow_cv: res.fill_shadow_cv || null, fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, fill_shadow_deal_prev: res.fill_shadow_deal_prev || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
   }, [B, dg]);
