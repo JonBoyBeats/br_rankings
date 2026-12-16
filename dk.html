@@ -4004,6 +4004,35 @@ function renderCut() {
    pick.fillRank; scripts/dk_fill_shadow.js re-runs the previous order nightly as fill_shadow_valorder. */
 var FILL_PROJ = { from: "2026-12-10" };
 function fillProjLive() { return CBB_ONLY && !!slate && String(slate.day || "") >= FILL_PROJ.from && !($("fillRank") && $("fillRank").value === "value"); }
+/* Contest value (2026-12-16, PROPOSED; versions.csv fill-2026-12-16-contest-value; battle-royale-research
+   research/fill_value_1216): inside the per-type fill (TYPE_FILL) each type's candidates are ranked by their simulated value in
+   that type's own contests instead of projection order. For each contest of the type: its sim (nightsCtx(c): the slate's
+   nights for that contest, its own field fieldFor(c), its own payout table and size, our entries n there), then DKSim.pick
+   with objective "roi" for our n entries (each pick the lineup adding the most expected payout given those already picked:
+   self-competition inside the contest; no caps here), each picked lineup keyed by the expected payout it added when picked
+   and every other candidate by what it would add to that contest's full roi set. A lineup's key is the sum over the type's
+   contests (dollars: a $20 contest counts 20x a $1 one); ties by projection, then bank order. Only the order changes: the
+   rules (FILL_RULES), U, the deal (TYPE_DEAL), Max exposure, per-player Max%, locks, Min unique, Max contests per lineup and
+   the type caps all stay hard limits in typeFillPlan, as for projection order. The contests outside the per-type fill (no
+   rule set) are unchanged. FILL_CV.on false is the PREVIOUS (projection order, byte-for-byte the page before it); on, Fill
+   order shows Contest value (the default) beside Projection order (previous) and Sim value (previous), the build records
+   pick.fillRank "cv", and scripts/dk_fill_shadow.js re-runs projection order nightly as fill_shadow_projorder. */
+var FILL_CV = { on: false };
+function fillCVLive() { return typeFillOn() && FILL_CV.on && !!$("fillRank") && $("fillRank").value === "cv"; }
+// the Fill order option, added once when the switch is on (selected then: the default); off, the select is as before
+function fillCVSetup() {
+  var s = $("fillRank"); if (!s || !FILL_CV.on || Array.prototype.some.call(s.options, function (o) { return o.value === "cv"; })) return;
+  var o = document.createElement("option"); o.value = "cv"; o.textContent = "Contest value (default)"; s.insertBefore(o, s.firstChild);
+  Array.prototype.forEach.call(s.options, function (x) { if (x.value === "proj") x.textContent = "Projection order (previous)"; });
+  s.value = "cv";
+}
+// the switch off at run time (a test pinned to projection order, the shadow replaying a build filled before contest value): the
+// option out, Projection order the default again, the page as with FILL_CV.on false at load
+function fillCVOff() {
+  FILL_CV.on = false; var s = $("fillRank"); if (!s) return;
+  Array.prototype.slice.call(s.options).forEach(function (o) { if (o.value === "cv") s.removeChild(o); else if (o.value === "proj") o.textContent = "Projection order (default)"; });
+  if (s.value === "" || s.value === "cv") s.value = "proj";
+}
 // into: where the portfolios go (the page's PF by default; Save build's Auto-fill benchmark passes its own object).
 // opt.prev: the fill as it was before 2026-11-28 (the flagships' joint top-1% pick, the mains' Max ROI), Save build's
 // PREVIOUS (fill_prev, graded beside the entries on the same nights; analysis/cbb/dk/process.md rule 3)
@@ -4030,7 +4059,7 @@ async function pickPortfolios(into, objective, opt) {
     var st1 = into === PF ? PROF_STATS : null;
     m2 = await run(2, isSmallC);
     if (st1) PROF_STATS = Object.assign({}, PROF_STATS, st1);
-    return (m1 ? m1 + " " : "") + "The small group, filled on its own (" + (!prevFill && smallFillMode() === "rules" ? "the small-field rules, projection order" : "the same method") + ", its own caps): " + m2;
+    return (m1 ? m1 + " " : "") + "The small group, filled on its own (" + (!prevFill && smallFillMode() === "rules" ? "the small-field rules, " + (fillCVLive() ? "contest value" : "projection order") : "the same method") + ", its own caps): " + m2;
   }
   if (FILL_SCOPE) cs = cs.filter(FILL_SCOPE);
   if (!BANK.lineups.length) return "The bank is empty.";
@@ -4189,8 +4218,22 @@ async function pickPortfolios(into, objective, opt) {
   /* the per-type fill (2026-12-12; TYPE_FILL above): each type's contests at once, U unique lineups from its rule pool in projection
      order under its Max exposure, spread by the cycle; the contests it fills skip the per-contest fill below */
   var ufDone = {};
+  // contest value (FILL_CV above): {bi: summed expected payout added} over the type's contests; cands in smallKey order
+  var cvKeyOf = function (cands, tcs, sizes) {
+    var pool = cands.map(function (x) { return BANK.lineups[x.bi]; }), key = {}, cxV = ctx();
+    cxV.state = Object.assign({}, state, { cap: {}, lock: {} });
+    cands.forEach(function (x) { key[x.bi] = 0; });
+    tcs.forEach(function (c, ci) {
+      var n = Math.min(sizes[ci], pool.length); if (!n) return;
+      var sim = DKSim.simulate(nightsCtx(c), pool, fieldFor(c), fieldDoc.z, c, n, S);
+      var r = DKSim.pick(cxV, { objective: "roi", maxExpo: 1, minUnique: 1 }, pool, sim, c, n), b = DKSim.builder(sim, c), got = {};
+      r.chosen.forEach(function (k) { key[cands[k].bi] += b.score(k).value; got[k] = 1; b.add(k); });
+      for (var k = 0; k < pool.length; k++) if (!got[k]) key[cands[k].bi] += b.score(k).value;
+    });
+    return key;
+  };
   if (typeFillOn() && !prevFill && smallOn) {
-    var lkU = fillLock(), capU = capsAll(), muU = pickRules(1).minUnique;
+    var lkU = fillLock(), capU = capsAll(), muU = pickRules(1).minUnique, cvOn = fillCVLive();
     ["flagship", "mains", "small", "sharp"].forEach(function (t) {
       var tcs = cs.filter(function (c) { return smallR(c) && contestType(c) === t; });
       if (!tcs.length) return;
@@ -4199,6 +4242,10 @@ async function pickPortfolios(into, objective, opt) {
       var cands = all.filter(function (bi) { return ruleOk[set][bi] && !isTest(bi) && useLeft(bi, tC) > 0; })
         .sort(function (a, b) { return smallKey[b] - smallKey[a] || a - b; })
         .map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids, room: Math.min(useLeft(bi, tC), tcs.length) }; });
+      if (cvOn && cands.length) {      // contest value (FILL_CV): the same candidates, ranked by their value in the type's contests
+        var cvK = cvKeyOf(cands, tcs, sizes);
+        cands.sort(function (a, b) { return cvK[b.bi] - cvK[a.bi] || smallKey[b.bi] - smallKey[a.bi] || a.bi - b.bi; });
+      }
       var plan = typeFillPlan(cands, sizes, U, { limit: typeExpoLimit(xp, N), locked: lkU, minUnique: muU, deal: typeDeal(t),
         capOf: function (id) { return typeCapCount(capU[id], N); } });
       tcs.forEach(function (c, ci) {
@@ -4206,17 +4253,18 @@ async function pickPortfolios(into, objective, opt) {
         into[cid] = L; ufDone[cid] = 1;
         L.forEach(function (bi) { taken[bi] = (taken[bi] || 0) + 1; tBump(bi, tC, 1); BANK.lineups[bi].ids.forEach(function (id) { nightCount[id] = (nightCount[id] || 0) + 1; }); });
         if (into === PF) RULE_REC[cid] = { set: set, n: n, pass: passN, got: L.length, off: !!FILL_RULES[set].off, type: t };
-        msgs.push(c.name + " [" + ruleMsgName(set, c) + "]: " + L.length + " of " + n + " (" + CTYPES[t] + " U " + plan.U + ")" +
+        msgs.push(c.name + " [" + (cvOn ? ruleMsgName(set, c).replace(", projection order)", ", contest value)") : ruleMsgName(set, c)) + "]: " + L.length + " of " + n + " (" + CTYPES[t] + " U " + plan.U + ")" +
           (L.length < n ? "; short by " + (n - L.length) + ": " + (FILL_RULES[set].off ? "the type's caps leave it short" : passN < n ? "only " + passN + " kept lineup" + (passN === 1 ? "" : "s") + " pass " + FILL_RULES[set].label :
             passN + " kept lineups pass " + FILL_RULES[set].label + "; the type's caps leave it short") + " (the rules and caps are never relaxed)" : ""));
       });
       var rec = { u: plan.uniques, target: plan.U, chosen: plan.chosen.length, entries: plan.got, n: plan.N, max_expo: Math.round(1000 * plan.maxExpo) / 10, max_player: plan.maxId,
                   cap: xp, skips: plan.skips, contests: tcs.length, pass: passN, deal: plan.deal };
+      if (cvOn) rec.order = "cv";
       if (into === PF) LAST_TYPE_FILL[t] = rec;
       var sk = [plan.skips.room ? plan.skips.room + " lineup" + (plan.skips.room === 1 ? "" : "s") + " skipped at Max contests per lineup or " + typeName(tC) : "",
                 plan.skips.expo ? plan.skips.expo + " skipped at Max exposure" : "", plan.skips.uniq ? plan.skips.uniq + " skipped at Min unique (among the uniques)" : "",
                 plan.skips.moved ? plan.skips.moved + " seat" + (plan.skips.moved === 1 ? "" : "s") + " a check blocked went to the next valid lineup" : ""].filter(Boolean);
-      msgs.push(CTYPES[t] + " (" + tcs.length + " contest" + (tcs.length === 1 ? "" : "s") + (plan.deal && tcs.length > 1 ? ", dealt over contest pairs" : "") + "): " + plan.uniques + " of " + plan.U + " unique lineups (U), " + plan.got + " of " + plan.N + " entries, max exposure " +
+      msgs.push(CTYPES[t] + " (" + tcs.length + " contest" + (tcs.length === 1 ? "" : "s") + (cvOn ? ", contest value order" : "") + (plan.deal && tcs.length > 1 ? ", dealt over contest pairs" : "") + "): " + plan.uniques + " of " + plan.U + " unique lineups (U), " + plan.got + " of " + plan.N + " entries, max exposure " +
         Math.round(100 * plan.maxExpo) + "%" + (xp == null ? " (no cap)" : " (cap " + xp + "%)") + (sk.length ? "; " + sk.join(", ") : "") +
         (plan.uniques < plan.U ? "; U short by " + (plan.U - plan.uniques) : "") + (plan.got < plan.N ? "; short by " + (plan.N - plan.got) + " entr" + (plan.N - plan.got === 1 ? "y" : "ies") + ": Auto top-up fills the rest" : ""));
     });
@@ -5205,7 +5253,7 @@ function buildDoc() {
   var doc = { kind: "build", draft_group: slate.draft_group_id, day: slate.day, saved_at: new Date().toISOString(), rule_set: rs,
               pool: BANK.lineups.map(function (L) { return L.ids; }), tags: BANK.tags, groups: BANK.groups || {}, test_ideas: BANK.test || {}, tag_settings: BANK.tagRules, final: CUT && CUT.keep ? CUT.keep : null, cut: CUT && CUT.settings ? CUT.settings : null,
               pick: Object.assign({ maxExpo: +$("maxExpo").value || null, minUnique: +$("minUnique").value || null, maxCore: +$("maxCore").value || null, maxUse: maxUses() }, capInt("maxUseMain") === 10 ? {} : { maxUseMain: capInt("maxUseMain") }, capInt("maxUseFlag") === 10 ? {} : { maxUseFlag: capInt("maxUseFlag") }, capInt("maxUseSmall") === 10 ? {} : { maxUseSmall: capInt("maxUseSmall") }, $("mainFill").value === "random" ? {} : { mainFill: "best" }, $("flagFill").value === "random" ? {} : { flagFill: "best" }, pujPick(),
-                CBB_ONLY && String(slate.day || "") >= FILL_PROJ.from ? { fillRank: fillProjLive() ? "proj" : "value" } : {}), portfolios: PF, start: $("pfObj").value, nights_seed: nightsSeed(), rule_log: BANK.ruleLog || [], idea_board: CUT && CUT.board ? CUT.board : null, auto_portfolios: CUT && CUT.auto ? CUT.auto : null, fill_prev: CUT && CUT.prev ? CUT.prev : null, gate: gate,
+                CBB_ONLY && String(slate.day || "") >= FILL_PROJ.from ? { fillRank: fillCVLive() ? "cv" : fillProjLive() ? "proj" : "value" } : {}), portfolios: PF, start: $("pfObj").value, nights_seed: nightsSeed(), rule_log: BANK.ruleLog || [], idea_board: CUT && CUT.board ? CUT.board : null, auto_portfolios: CUT && CUT.auto ? CUT.auto : null, fill_prev: CUT && CUT.prev ? CUT.prev : null, gate: gate,
               scan: SCAN && String(SCAN.draft_group) === String(slate.draft_group_id) ? scanPublic(SCAN) : null,
               // when this tab's bank / cut / entries last changed (2026-12-02: the auto-save's newest-wins check)
               changed_at: AUTOSAVE.changedAt ? new Date(AUTOSAVE.changedAt).toISOString() : null,
@@ -8408,12 +8456,13 @@ $("cutRun").addEventListener("click", function () {
   cutAndVariants().then(function (m) { $("cutStatus").textContent = m; if (NB.on) { BP = null; nbOpen(); } }, function (e) { CUT = null; cutSave(); renderBank(); $("cutStatus").innerHTML = '<span class="bad">Cut failed: ' + esc(e.message) + "</span>"; });
 });
 function fillSetText() {
+  if (typeof FILL_CV !== "undefined" && FILL_CV.on) fillCVSetup();
   var v = function (id) { return $(id).value; };
   $("fillSetSum").textContent = "Fill: contest " + (v("maxExpo") || "–") + "% · night " + (v("maxNight") || "off") + (v("maxNight") ? "%" : "") + " · unique " + v("minUnique") + " · core " +
     (v("maxCore") ? v("maxCore") + "%" : "off") + (v("maxPair") ? " · pair " + v("maxPair") + "%" : "") + " · max " + v("maxUse") + " contest" + (+v("maxUse") === 1 ? "" : "s") +
     (capInt("maxUseMain") !== 10 ? " · max " + capInt("maxUseMain") + " main" + (capInt("maxUseMain") === 1 ? "" : "s") : "") + (capInt("maxUseFlag") !== 10 ? " · max " + capInt("maxUseFlag") + " flagship" + (capInt("maxUseFlag") === 1 ? "" : "s") : "") + (CBB_ONLY && capInt("maxUseSmall") !== 10 ? " · max " + capInt("maxUseSmall") + " small" : "") +
     " · locks: " + (v("lockFill") === "fill" ? "draws and fill" : "draws only") + " · " + $("pfObj").selectedOptions[0].textContent + " · " + v("nSims") + " nights" + (topUpOn() ? "" : " · fill short off") + " · mains " + (v("mainFill") === "random" ? "top-half random" : "best first") + " · flagships " + (v("flagFill") === "random" ? "top-half random" : "best first (own payout)") + (CBB_ONLY && PUJ_SPLIT.on ? " · PUJ 60% And-One draw" : "") + (CBB_ONLY && FILL_RULES.flagship.live ? " · flagship rule" : "") + (CBB_ONLY && FILL_RULES.main.live ? " · mains rule" : "") + (typeFillOn() ? " · per-type U" : "") + (CBB_ONLY && smallFillMode() === "andone" ? " · FCP 1 And-One draw" : "") + (CBB_ONLY ? " · small " + (smallFillMode() === "rules" ? "rules" : "pick") + (smallCutRule() === "prev" ? " (small: previous rule)" : "") : "") +
-    (CBB_ONLY && slate && String(slate.day || "") >= FILL_PROJ.from ? " · order " + (fillProjLive() ? "projection" : "sim value (previous)") : "");
+    (CBB_ONLY && slate && String(slate.day || "") >= FILL_PROJ.from ? " · order " + (fillCVLive() ? "contest value" : fillProjLive() ? "projection" : "sim value (previous)") : "");
   if ($("fillRankField")) $("fillRankField").hidden = !CBB_ONLY;
   ["maxUseSmallField", "typeFillSet"].forEach(function (id) { if ($(id)) $(id).hidden = !CBB_ONLY; });
   // the per-type fill (2026-12-12): Max core and Max mains per lineup leave the college UI (code paths behind the shadows only)

@@ -128,6 +128,8 @@ function audit(name, L, o) {
   await pg.route(/lab\.json/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify(labDoc) }));
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector(".row");
+  // (2026-12-16) contest value (FILL_CV): this test is about projection order, so the switch is pinned off whatever its default
+  await pg.evaluate(() => { if (typeof fillCVOff === "function") fillCVOff(); });
   // 2026-12-12: the per-type fill (TYPE_FILL, fill-2026-12-12-type-fill) has its own test, tests/dk_type_fill.js. This page test
   // checks the per-contest fill and its caps (the night cap, the pair cap, Max core, the relax steps, the stranded-seat line), the
   // code path the nightly shadows still run, so it runs with TYPE_FILL off; Max contests per lineup across every pass stays on

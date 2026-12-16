@@ -30,6 +30,8 @@ async function routes(pg) {
   await routes(pg);
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
+  // (2026-12-16) contest value (FILL_CV): this test is about projection order, so the switch is pinned off whatever its default
+  await pg.evaluate(() => { if (typeof fillCVOff === "function") fillCVOff(); });
 
   // the plan, on made-up lineups (8 players each from 40; a seeded draw)
   // (2026-12-16) the unit checks below are the PREVIOUS U rule and cycle (TYPE_DEAL off); the deal has tests/dk_type_deal.js

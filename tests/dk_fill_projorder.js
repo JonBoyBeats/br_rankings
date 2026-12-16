@@ -36,6 +36,8 @@ async function routes(pg) {
   await routes(pg);
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
+  // (2026-12-16) contest value (FILL_CV): this test is about projection order, so the switch is pinned off whatever its default
+  await pg.evaluate(() => { if (typeof fillCVOff === "function") fillCVOff(); });
   await pg.evaluate(() => {
     SMALL_CUT.rule = "prev"; SMALL_FILL.mode = "andone";      // the previous small group, code only (see the header)
     PUJ_SPLIT.on = true; FILL_RULES.flagship.live = false; FILL_RULES.main.live = false;      // 2026-12-12: the previous PUJ and mains fill (code only), so this stays the 12-10 order test

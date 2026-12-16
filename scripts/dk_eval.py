@@ -2720,7 +2720,8 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # (versions.csv fill-2026-12-16-deal)
                     "fill_shadow_deal_prev": ((sd.get("ids") or {}).get("fill_shadow_deal_prev") or {}).get(cid) or [],
                     # NBA (2026-12-11, the owner's batch 2 item 2.4; shadow only, the NBA fill is unchanged): the live NBA fill
-                    # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place
+                    # (sim value order) with the mains best first by projection order, CBB's FILL_PROJ, in its place. CBB (2026-12-16): a
+                    # build filled by contest value (pick.fillRank "cv", FILL_CV) re-filled by projection order, its PREVIOUS
                     "fill_shadow_projorder": ((sd.get("ids") or {}).get("fill_shadow_projorder") or {}).get(cid) or [],
                     # teammate zero-sum (F8, 2026-12-04): the cut and fill replayed with TEAM_ZS and without (PREVIOUS)
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],

@@ -31,6 +31,8 @@ async function routes(pg) {
   await routes(pg);
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
+  // (2026-12-16) contest value (FILL_CV): this test is about projection order, so the switch is pinned off whatever its default
+  await pg.evaluate(() => { if (typeof fillCVOff === "function") fillCVOff(); });
 
   // classification and the rules (no bank needed)
   const k = await pg.evaluate(() => {
