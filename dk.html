@@ -4137,7 +4137,7 @@ async function pickPortfolios(into, objective, opt) {
         L.forEach(function (bi) { taken[bi] = (taken[bi] || 0) + 1; tBump(bi, tC, 1); BANK.lineups[bi].ids.forEach(function (id) { nightCount[id] = (nightCount[id] || 0) + 1; }); });
         if (into === PF) RULE_REC[cid] = { set: set, n: n, pass: passN, got: L.length, off: !!FILL_RULES[set].off, type: t };
         msgs.push(c.name + " [" + ruleMsgName(set, c) + "]: " + L.length + " of " + n + " (" + CTYPES[t] + " U " + plan.U + ")" +
-          (L.length < n ? "; short by " + (n - L.length) + ": " + (passN < n ? "only " + passN + " kept lineup" + (passN === 1 ? "" : "s") + " pass " + FILL_RULES[set].label :
+          (L.length < n ? "; short by " + (n - L.length) + ": " + (FILL_RULES[set].off ? "the type's caps leave it short" : passN < n ? "only " + passN + " kept lineup" + (passN === 1 ? "" : "s") + " pass " + FILL_RULES[set].label :
             passN + " kept lineups pass " + FILL_RULES[set].label + "; the type's caps leave it short") + " (the rules and caps are never relaxed)" : ""));
       });
       var rec = { u: plan.uniques, target: plan.U, chosen: plan.chosen.length, entries: plan.got, n: plan.N, max_expo: Math.round(1000 * plan.maxExpo) / 10, max_player: plan.maxId,
@@ -4809,7 +4809,9 @@ function typeU(t, sizes) {
 }
 function typeExpo(t) { var e = $("tfX_" + t); if (e) return e.value === "" ? null : +e.value; var d = TYPE_FILL.def[t] || {}; return d.expo == null ? null : d.expo; }
 // a type's Max exposure (xp %, null: none) as a count of its N entries: the fill's and Late swap's (2026-12-12) one definition
-function typeExpoLimit(xp, N) { return xp == null ? Infinity : Math.max(1, Math.floor(xp / 100 * N + 1e-9)); }
+// rounded as Auto top-up rounds it (DKSim.expoLimit: up at N <= 5, down above; 2026-12-16, the hub: 70% of 2 flagship entries
+// floored to 1, so the two lineups could share no player and the flagship ran short; PREVIOUS the floor at every N)
+function typeExpoLimit(xp, N) { return xp == null ? Infinity : Math.max(1, DKSim.expoLimit(xp / 100, N)); }
 // a player's hand Max% (v, "" / null: none) as a count of a type's N entries: never below 1 while Max% > 0 (2026-12-16, the hub:
 // a 1-seat Sharp type floored every Max% under 100 to 0 and left the seat empty); Max% 0 still means excluded
 function typeCapCount(v, N) { return v == null || v === "" ? Infinity : +v > 0 ? Math.max(1, Math.floor(+v / 100 * N + 1e-9)) : 0; }
