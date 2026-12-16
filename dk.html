@@ -3947,7 +3947,7 @@ function fillProjLive() { return CBB_ONLY && !!slate && String(slate.day || "") 
    rule set) are unchanged. FILL_CV.on false is the PREVIOUS (projection order, byte-for-byte the page before it); on, Fill
    order shows Contest value (the default) beside Projection order (previous) and Sim value (previous), the build records
    pick.fillRank "cv", and scripts/dk_fill_shadow.js re-runs projection order nightly as fill_shadow_projorder. */
-var FILL_CV = { on: false };
+var FILL_CV = { on: true };
 function fillCVLive() { return typeFillOn() && FILL_CV.on && !!$("fillRank") && $("fillRank").value === "cv"; }
 // the Fill order option, added once when the switch is on (selected then: the default); off, the select is as before
 function fillCVSetup() {
