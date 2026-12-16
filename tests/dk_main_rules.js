@@ -29,6 +29,8 @@ async function routes(pg) {
   await routes(pg);
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
   await pg.waitForSelector("#players .row");
+  // (2026-12-16) contest value (FILL_CV): this test is about projection order, so the switch is pinned off whatever its default
+  await pg.evaluate(() => { if (typeof fillCVOff === "function") fillCVOff(); });
   await pg.evaluate(() => {
     const set = (id, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + id + '"]'); i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); };
     for (const [nm, v] of [[/And-One/, 20], [/Quarter Jukebox/, 5]]) { const x = slate.contests.find(c => nm.test(c.name) && document.querySelector('#entriesBox input[data-cid="' + c.id + '"]')); if (x) set(x.id, v); }

@@ -167,7 +167,10 @@ else (async () => {
     if (typeof SMALL_FIELD !== "undefined") SMALL_FIELD.shape = (pk.small && pk.small.shape) || "flag";
     // Fill order (2026-12-10): every arm runs with the build's own (pick.fillRank "proj" from the 12-10 slate; "value" = Sim value,
     // previous; absent: a build saved before the switch shipped, which filled by sim value); fill_shadow_valorder below is its PREVIOUS
-    const FR = pk.fillRank === "proj" ? "proj" : "value";
+    // (2026-12-16) Contest value (pick.fillRank "cv", FILL_CV): the per-type fill's order as the build ran it; fill_shadow_projorder
+    // below is its PREVIOUS. A build without "cv" runs with FILL_CV off, as it was filled
+    const FR = pk.fillRank === "cv" ? "cv" : pk.fillRank === "proj" ? "proj" : "value", CV0 = FR === "cv";
+    if (typeof FILL_CV !== "undefined") { if (CV0) { FILL_CV.on = true; fillCVSetup(); } else fillCVOff(); }
     if ($("fillRank")) $("fillRank").value = FR;
     const msgs = {}, res = {};
     const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
@@ -236,9 +239,18 @@ else (async () => {
     // order from the 12-10 slate; PREVIOUS = sim value order): the live fill (the build's Main / Flagship / Small fill) with Fill order on
     // Sim value (previous), every contest kept (the grading reads the mains and the PUJ); only for a build filled by projection order.
     // Logging only: nothing entered changes. Run before the zs pair (which truncates the bank), so every arm above is unchanged
-    if (pk.fillRank === "proj" && $("fillRank")) {
+    if ((pk.fillRank === "proj" || pk.fillRank === "cv") && $("fillRank")) {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("fillRank").value = "value";
       try { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
+      finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
+    }
+    // fill_shadow_projorder (2026-12-16, contest value: each type's candidates ranked by their sim value in the type's own contests,
+    // FILL_CV; PREVIOUS = projection order): the live fill with Fill order on Projection order (FILL_CV's order off), every contest
+    // kept (the per-type fill's contests are the ones that differ); only for a build filled by contest value. Logging only. Run
+    // before the zs pair (which truncates the bank), so every arm above is unchanged
+    if (CV0 && $("fillRank")) {
+      const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("fillRank").value = "proj";
+      try { const po = {}; msgs.fill_shadow_projorder = await pickPortfolios(po); res.fill_shadow_projorder = po; }
       finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
     }
     // fill_shadow_small_norules (2026-12-12, Jon's decision: the small group fills under the small-field rules, best first by
@@ -311,7 +323,7 @@ else (async () => {
       } finally { TEAM_ZS = zs0; state.nightsSeed = ns0; }
       zsPair.secs = (Date.now() - t0) / 1000;
     }
-    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null,
+    return { fill_prev: res.fill_prev, fill_shadow_bf: res.fill_shadow_bf, fill_shadow_capsoff: res.fill_shadow_capsoff, fill_shadow_rand: res.fill_shadow_rand, fill_shadow_flagrand: res.fill_shadow_flagrand || null, fill_shadow_valorder: res.fill_shadow_valorder || null, fill_shadow_projorder: res.fill_shadow_projorder || null,
              fill_shadow_small_norules: res.fill_shadow_small_norules || null, fill_shadow_pujsplit: res.fill_shadow_pujsplit || null, fill_shadow_mains_norules: res.fill_shadow_mains_norules || null, fill_shadow_deal_prev: res.fill_shadow_deal_prev || null, small: { cut: smallCutRule(), shape: smallShape(), fill: SF },
              fill_shadow_zs: res.fill_shadow_zs || null, fill_shadow_nozs: res.fill_shadow_nozs || null, zs_pair: zsPair, cut_shadow_board: cutShadow, cut_shadow_keep: keepShadow, ids, msgs, profiles: prof, contests, entries: entriesN(), bank: bankLen,
              kept: kept0, board: board0, blend: !!BLEND, nSims: +$("nSims").value };
