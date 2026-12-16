@@ -14,7 +14,8 @@ const COEF = { c0: -26.704, b: { chalk_team: 0.498, big: 4.124, val_gj: 5.219, o
 
 (async () => {
   const morning = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_morning.json")));
-  morning.slates.forEach(s => { s.day = "2026-12-16"; s.locked = false; });
+  // the slate before its first lock (the lock gate): its first game six hours on
+  morning.slates.forEach(s => { s.day = "2026-12-16"; s.locked = false; s.start = new Date(Date.now() + 6 * 3600000).toISOString(); });
   const field = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_field.json")));
   Object.values(field.slates).forEach(s => { s.own_raw = Object.assign({}, s.own); s.params = Object.assign({}, s.params, { fv: { on: true, coef: COEF } }); });
   const va = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_own_va.json"))); va.fv = COEF;
@@ -99,6 +100,34 @@ const COEF = { c0: -26.704, b: { chalk_team: 0.498, big: 4.124, val_gj: 5.219, o
   // (the Mark out starts today's automatic browser rebuild, so CUT waits for it as before: through at once, or "Waiting for the field's view")
   check("Automatic (previous): nothing held as stale, the box hidden, a Mark out rebuilds by itself", !p.on && p.why === null && (p.seen === 1 || /^Waiting for the field's view/.test(p.label)) && p.rebuilt && p.box, JSON.stringify(p));
   check("a slate before 2026-12-16: never on the button", p.before === false, JSON.stringify(p));
+
+  // the lock gate (2026-12-16, Jon via the hub): after the slate's first lock nothing is held. A field older than the marks
+  // (here, never built since the reset) before lock: Late swap held; the first game starts; a status change and Late swap:
+  // not held, the field built as Automatic (previous) at once, and swap runs (its own first message: no standings loaded)
+  await pg.waitForFunction(() => !FVB.busy, null, { timeout: 600000, polling: 500 });      // Automatic's rebuild above, in
+  const lk = await pg.evaluate(() => {
+    FB.dg = null; FB.sig = null; FB.post = null; adjustField();
+    const o = { pre: fieldStale(), preOn: fieldBtnOn() };
+    window.SEEN.length = 0; $("swapRun").addEventListener("click", () => SEEN.push("swapRun"), true);
+    $("swapStatus").textContent = ""; $("swapRun").click(); o.preSeen = SEEN.length; o.preLine = $("fieldBuildLine").textContent;
+    // As of after the first game counts as started too (Late swap's replay clock)
+    const st0 = slate.start; $("swapAt").value = new Date(Date.parse(st0) + 3600000 - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    o.asOf = fieldStarted(); $("swapAt").value = ""; o.asOfOff = fieldStarted();
+    slate.start = new Date(Date.now() - 60000).toISOString();              // the first game has started
+    const r = rows.filter(x => x.status !== "Out" && x.fp_dk > 0 && (fieldOf().own[x.id] || 0) > 0)[2];
+    state.outs[r.id] = 1; save(); applyOuts(); renderPlayers();
+    Object.assign(o, { on: fieldBtnOn(), started: fieldStarted(), why: fieldStale(), box: $("fieldBuildBox").hidden, pend: fvbPending(), busy: FVB.busy,
+      notBuilt: /isn't built yet/.test(VAINFO.why || ""), outOwn: fieldOf().own[r.id] || 0, adj: !!fieldAdj });
+    SEEN.length = 0; $("swapRun").click(); o.seen = SEEN.slice();
+    return o;
+  });
+  await pg.waitForFunction(() => $("swapStatus").textContent.length > 0, null, { timeout: 60000, polling: 200 });
+  lk.status = await pg.evaluate(() => $("swapStatus").textContent);
+  check("before lock: Late swap held while the field isn't built", lk.preOn && /^Field not built yet/.test(lk.pre) && lk.preSeen === 0 && /LATE SWAP held/.test(lk.preLine), JSON.stringify(lk));
+  check("Late swap's As of after the first game counts as started", lk.asOf === true && lk.asOfOff === false, JSON.stringify(lk));
+  check("after lock: the button off, nothing stale, the box hidden, no build started or waited on", !lk.on && lk.started && lk.why === null && lk.box && lk.pend === false && !lk.busy, JSON.stringify(lk));
+  check("after lock, a status change: the field rebuilt as Automatic (the Out player at 0)", lk.adj && !lk.notBuilt && lk.outOwn === 0, JSON.stringify(lk));
+  check("after lock: Late swap isn't held and runs", lk.seen.join() === "swapRun" && /standings|entries file/.test(lk.status), JSON.stringify(lk));
   check("no page errors", !errors.length, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("ok   " + p));
