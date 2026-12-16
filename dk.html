@@ -4130,7 +4130,7 @@ async function pickPortfolios(into, objective, opt) {
         .sort(function (a, b) { return smallKey[b] - smallKey[a] || a - b; })
         .map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids, room: Math.min(useLeft(bi, tC), tcs.length) }; });
       var plan = typeFillPlan(cands, sizes, U, { limit: typeExpoLimit(xp, N), locked: lkU, minUnique: muU, deal: typeDeal(t),
-        capOf: function (id) { return capU[id] != null && capU[id] !== "" ? Math.max(0, Math.floor(+capU[id] / 100 * N + 1e-9)) : Infinity; } });
+        capOf: function (id) { return typeCapCount(capU[id], N); } });
       tcs.forEach(function (c, ci) {
         var cid = String(c.id), L = plan.into[ci], n = sizes[ci];
         into[cid] = L; ufDone[cid] = 1;
@@ -4810,6 +4810,9 @@ function typeU(t, sizes) {
 function typeExpo(t) { var e = $("tfX_" + t); if (e) return e.value === "" ? null : +e.value; var d = TYPE_FILL.def[t] || {}; return d.expo == null ? null : d.expo; }
 // a type's Max exposure (xp %, null: none) as a count of its N entries: the fill's and Late swap's (2026-12-12) one definition
 function typeExpoLimit(xp, N) { return xp == null ? Infinity : Math.max(1, Math.floor(xp / 100 * N + 1e-9)); }
+// a player's hand Max% (v, "" / null: none) as a count of a type's N entries: never below 1 while Max% > 0 (2026-12-16, the hub:
+// a 1-seat Sharp type floored every Max% under 100 to 0 and left the seat empty); Max% 0 still means excluded
+function typeCapCount(v, N) { return v == null || v === "" ? Infinity : +v > 0 ? Math.max(1, Math.floor(+v / 100 * N + 1e-9)) : 0; }
 /* The plan, pure (tests call it with made-up lineups): cands ranked best first, each {bi, ids, room (its contests left under Max
    contests and its type's cap)}; sizes the contests' entries; U the uniques; o {limit: player -> max entries (a number for all,
    or per id via capOf), locked, minUnique}. Picks the U, each at its expected multiplicity under the exposure limit, then the
