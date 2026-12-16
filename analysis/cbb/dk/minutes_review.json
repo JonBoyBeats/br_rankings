@@ -1,0 +1,3999 @@
+{
+ "kind": "dk-cbb-minutes-review",
+ "generated_at": "2026-12-16T13:09Z",
+ "since": "2026-11-20",
+ "causes": [
+  "late news / scratch",
+  "foul trouble / injury in game",
+  "rotation change",
+  "blowout",
+  "Q",
+  "newcomer / few games",
+  "unexplained"
+ ],
+ "precedence": [
+  "late news / scratch",
+  "foul trouble / injury in game",
+  "rotation change",
+  "blowout",
+  "Q",
+  "newcomer / few games"
+ ],
+ "knowable": [
+  "yes",
+  "no",
+  "unsure"
+ ],
+ "baseline": {
+  "n": 160,
+  "nights": 25,
+  "slates": 32,
+  "abs_min": 3031.2,
+  "by_cause": [
+   {
+    "cause": "late news / scratch",
+    "n": 62,
+    "n_share": 0.388,
+    "abs_min": 1362.4,
+    "err_share": 0.449
+   },
+   {
+    "cause": "foul trouble / injury in game",
+    "n": 3,
+    "n_share": 0.019,
+    "abs_min": 62.1,
+    "err_share": 0.02
+   },
+   {
+    "cause": "rotation change",
+    "n": 33,
+    "n_share": 0.206,
+    "abs_min": 600.3,
+    "err_share": 0.198
+   },
+   {
+    "cause": "blowout",
+    "n": 11,
+    "n_share": 0.069,
+    "abs_min": 172.5,
+    "err_share": 0.057
+   },
+   {
+    "cause": "Q",
+    "n": 3,
+    "n_share": 0.019,
+    "abs_min": 51.0,
+    "err_share": 0.017
+   },
+   {
+    "cause": "newcomer / few games",
+    "n": 15,
+    "n_share": 0.094,
+    "abs_min": 235.3,
+    "err_share": 0.078
+   },
+   {
+    "cause": "unexplained",
+    "n": 33,
+    "n_share": 0.206,
+    "abs_min": 547.6,
+    "err_share": 0.181
+   }
+  ],
+  "by_knowable": [
+   {
+    "knowable": "yes",
+    "n": 17,
+    "n_share": 0.106,
+    "abs_min": 300.5,
+    "err_share": 0.099
+   },
+   {
+    "knowable": "no",
+    "n": 10,
+    "n_share": 0.062,
+    "abs_min": 163.1,
+    "err_share": 0.054
+   },
+   {
+    "knowable": "unsure",
+    "n": 133,
+    "n_share": 0.831,
+    "abs_min": 2567.6,
+    "err_share": 0.847
+   }
+  ],
+  "last": "2026-12-14"
+ },
+ "latest": {
+  "n": 5,
+  "nights": 1,
+  "slates": 1,
+  "abs_min": 68.5,
+  "by_cause": [
+   {
+    "cause": "late news / scratch",
+    "n": 2,
+    "n_share": 0.4,
+    "abs_min": 35.6,
+    "err_share": 0.52
+   },
+   {
+    "cause": "foul trouble / injury in game",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "cause": "rotation change",
+    "n": 2,
+    "n_share": 0.4,
+    "abs_min": 23.6,
+    "err_share": 0.345
+   },
+   {
+    "cause": "blowout",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "cause": "Q",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "cause": "newcomer / few games",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "cause": "unexplained",
+    "n": 1,
+    "n_share": 0.2,
+    "abs_min": 9.3,
+    "err_share": 0.136
+   }
+  ],
+  "by_knowable": [
+   {
+    "knowable": "yes",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "knowable": "no",
+    "n": 0,
+    "n_share": 0.0,
+    "abs_min": 0,
+    "err_share": 0.0
+   },
+   {
+    "knowable": "unsure",
+    "n": 5,
+    "n_share": 1.0,
+    "abs_min": 68.5,
+    "err_share": 1.0
+   }
+  ],
+  "date": "2026-12-14"
+ },
+ "precedence_check": {
+  "rows": [
+   {
+    "cause": "late news / scratch",
+    "n": 24,
+    "mean_abs": 24.1,
+    "placed": "measured"
+   },
+   {
+    "cause": "foul trouble / injury in game",
+    "n": 1,
+    "mean_abs": 27.5,
+    "placed": "by mechanism (a night cut short)"
+   },
+   {
+    "cause": "rotation change",
+    "n": 22,
+    "mean_abs": 18.5,
+    "placed": "measured"
+   },
+   {
+    "cause": "blowout",
+    "n": 8,
+    "mean_abs": 14.8,
+    "placed": "measured"
+   },
+   {
+    "cause": "Q",
+    "n": 1,
+    "mean_abs": 13.7,
+    "placed": "by mechanism (the known risk, played through)"
+   },
+   {
+    "cause": "newcomer / few games",
+    "n": 15,
+    "mean_abs": 15.7,
+    "placed": "last: uncertainty, not a mechanism"
+   },
+   {
+    "cause": "unexplained",
+    "n": 33,
+    "mean_abs": 16.6,
+    "placed": "none applies"
+   }
+  ],
+  "agrees": true,
+  "out_of_order": []
+ },
+ "rows": [
+  {
+   "slate": "2026-12-08_157597",
+   "date": "2026-12-08",
+   "draft_group": "157597",
+   "subject": "Rodney Rice",
+   "team": "USC",
+   "dk_id": "45249466",
+   "proj": 35.0,
+   "played": 0.0,
+   "miss": -35.0,
+   "tags": [
+    "late news / scratch",
+    "stale DK avg"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "USC@SD",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-07_157595",
+   "date": "2026-12-07",
+   "draft_group": "157595",
+   "subject": "Xzayvier Brown",
+   "team": "OU",
+   "dk_id": "45237561",
+   "proj": 33.0,
+   "played": 0.0,
+   "miss": -33.2,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "ALST@OU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-06_157593",
+   "date": "2026-12-06",
+   "draft_group": "157593",
+   "subject": "DJ Wagner",
+   "team": "UMD",
+   "dk_id": "45229975",
+   "proj": 33.0,
+   "played": 0.0,
+   "miss": -32.8,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UMD@OSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-23_157021",
+   "date": "2026-11-23",
+   "draft_group": "157021",
+   "subject": "Robert Wright III",
+   "team": "BYU",
+   "dk_id": "45058752",
+   "proj": 32.0,
+   "played": 0.0,
+   "miss": -32.4,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "UW@BYU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157547",
+   "date": "2026-11-27",
+   "draft_group": "157547",
+   "subject": "Marcus Millender",
+   "team": "UGA",
+   "dk_id": "45134198",
+   "proj": 32.0,
+   "played": 0.0,
+   "miss": -31.5,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UGA@UCF",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157295",
+   "date": "2026-11-25",
+   "draft_group": "157295",
+   "subject": "Liutauras Lelevicius",
+   "team": "CLEM",
+   "dk_id": "45105527",
+   "proj": 30.0,
+   "played": 0.0,
+   "miss": -30.4,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "CLEM@CSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157591",
+   "date": "2026-12-05",
+   "draft_group": "157591",
+   "subject": "Tyrone Riley IV",
+   "team": "ORE",
+   "dk_id": "45213736",
+   "proj": 30.0,
+   "played": 0.0,
+   "miss": -30.3,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "USC@ORE",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157547",
+   "date": "2026-11-27",
+   "draft_group": "157547",
+   "subject": "Malachi Moreno",
+   "team": "UK",
+   "dk_id": "45134118",
+   "proj": 30.0,
+   "played": 0.0,
+   "miss": -29.9,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "WICH@UK",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157995",
+   "date": "2026-12-12",
+   "draft_group": "157995",
+   "subject": "Kam Craft",
+   "team": "GT",
+   "dk_id": "45299683",
+   "proj": 30.0,
+   "played": 0.0,
+   "miss": -29.9,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "yes",
+   "knowable_basis": "RotoWire had him at 0 minutes at lock",
+   "game": "GT@UF",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157547",
+   "date": "2026-11-27",
+   "draft_group": "157547",
+   "subject": "Franck Kepnang",
+   "team": "UK",
+   "dk_id": "45134457",
+   "proj": 6.0,
+   "played": 35.0,
+   "miss": 29.5,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Malachi Moreno sat: Q at lock, not ruled out before his game",
+   "game": "WICH@UK",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-09_157973",
+   "date": "2026-12-09",
+   "draft_group": "157973",
+   "subject": "Collin Chandler",
+   "team": "BYU",
+   "dk_id": "45264854",
+   "proj": 29.0,
+   "played": 0.0,
+   "miss": -28.8,
+   "tags": [
+    "late news / scratch",
+    "stale DK avg"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UTST@BYU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157995",
+   "date": "2026-12-12",
+   "draft_group": "157995",
+   "subject": "Andrej Stojakovic",
+   "team": "IL",
+   "dk_id": "45299558",
+   "proj": 28.0,
+   "played": 0.0,
+   "miss": -28.5,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "yes",
+   "knowable_basis": "RotoWire had him at 0 minutes at lock",
+   "game": "PSU@IL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157547",
+   "date": "2026-11-27",
+   "draft_group": "157547",
+   "subject": "Kam Williams",
+   "team": "UK",
+   "dk_id": "45134443",
+   "proj": 6.0,
+   "played": 34.0,
+   "miss": 28.3,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Malachi Moreno sat: Q at lock, not ruled out before his game",
+   "game": "WICH@UK",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-09_157973",
+   "date": "2026-12-09",
+   "draft_group": "157973",
+   "subject": "Christian Gurdak",
+   "team": "RU",
+   "dk_id": "45264874",
+   "proj": 28.0,
+   "played": 0.0,
+   "miss": -27.8,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "MICH@RU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-09_157973",
+   "date": "2026-12-09",
+   "draft_group": "157973",
+   "subject": "Moustapha Thiam",
+   "team": "MICH",
+   "dk_id": "45264868",
+   "proj": 28.0,
+   "played": 0.0,
+   "miss": -27.6,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "MICH@RU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-29_157384",
+   "date": "2026-11-29",
+   "draft_group": "157384",
+   "subject": "Luke Almodovar",
+   "team": "MEM",
+   "dk_id": "45143401",
+   "proj": 30.0,
+   "played": 2.0,
+   "miss": -27.5,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [
+    "foul trouble / injury in game"
+   ],
+   "cause": "foul trouble / injury in game",
+   "cause_rule": "Q on DraftKings before his next game (12-05)",
+   "knowable": "no",
+   "knowable_basis": "happened in the game",
+   "game": "MEM@DAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157293",
+   "date": "2026-11-25",
+   "draft_group": "157293",
+   "subject": "Robert Wright III",
+   "team": "BYU",
+   "dk_id": "45105169",
+   "proj": 27.0,
+   "played": 0.0,
+   "miss": -27.2,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "BYU@PROV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157380",
+   "date": "2026-11-26",
+   "draft_group": "157380",
+   "subject": "Caleb Gaskins",
+   "team": "MIA",
+   "dk_id": "45108657",
+   "proj": 27.0,
+   "played": 0.0,
+   "miss": -26.7,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "MIA@MICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157545",
+   "date": "2026-11-27",
+   "draft_group": "157545",
+   "subject": "Roddy Gayle Jr.",
+   "team": "MICH",
+   "dk_id": "45133567",
+   "proj": 26.0,
+   "played": 0.0,
+   "miss": -26.3,
+   "tags": [
+    "late news / scratch",
+    "blowout",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "MICH@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-22_157019",
+   "date": "2026-11-22",
+   "draft_group": "157019",
+   "subject": "Landen Joseph",
+   "team": "DAY",
+   "dk_id": "45047063",
+   "proj": 26.0,
+   "played": 0.0,
+   "miss": -26.1,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "DAY@NW",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-02_157583",
+   "date": "2026-12-02",
+   "draft_group": "157583",
+   "subject": "Nojus Indrusaitis",
+   "team": "CAL",
+   "dk_id": "45177529",
+   "proj": 26.0,
+   "played": 0.0,
+   "miss": -25.5,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "CAL@UTAH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-01_157388",
+   "date": "2026-12-01",
+   "draft_group": "157388",
+   "subject": "Gavin Doty",
+   "team": "SYR",
+   "dk_id": "45156621",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -25.4,
+   "tags": [
+    "late news / scratch",
+    "stale DK avg"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "SYR@OU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157295",
+   "date": "2026-11-25",
+   "draft_group": "157295",
+   "subject": "Jermaine O'Neal Jr.",
+   "team": "SMU",
+   "dk_id": "45105573",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -25.1,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "SMU@UTST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157591",
+   "date": "2026-12-05",
+   "draft_group": "157591",
+   "subject": "Jermaine O'Neal Jr.",
+   "team": "SMU",
+   "dk_id": "45213872",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -25.1,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "SMU@DPU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-09_157973",
+   "date": "2026-12-09",
+   "draft_group": "157973",
+   "subject": "Dorin Buca",
+   "team": "RU",
+   "dk_id": "45265023",
+   "proj": 2.0,
+   "played": 27.0,
+   "miss": 25.1,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Christian Gurdak sat: Q at lock, not ruled out before his game",
+   "game": "MICH@RU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157995",
+   "date": "2026-12-12",
+   "draft_group": "157995",
+   "subject": "Jackson Fields",
+   "team": "GT",
+   "dk_id": "45299578",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -24.8,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "GT@UF",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-14_158001",
+   "date": "2026-12-14",
+   "draft_group": "158001",
+   "subject": "Sash Gavalyugov",
+   "team": "STC",
+   "dk_id": "45320252",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -24.8,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "MCNE@STC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157026",
+   "date": "2026-11-24",
+   "draft_group": "157026",
+   "subject": "Isaiah Abraham",
+   "team": "KSU",
+   "dk_id": "45080984",
+   "proj": 29.0,
+   "played": 4.0,
+   "miss": -24.7,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "unsure",
+   "knowable_basis": "the line was 15.5 at lock",
+   "game": "GONZ@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-04_157825",
+   "date": "2026-12-04",
+   "draft_group": "157825",
+   "subject": "Isaiah Abraham",
+   "team": "KSU",
+   "dk_id": "45208152",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -24.7,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "KSU@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-01_157388",
+   "date": "2026-12-01",
+   "draft_group": "157388",
+   "subject": "Jasper Johnson",
+   "team": "ORE",
+   "dk_id": "45156684",
+   "proj": 25.0,
+   "played": 0.0,
+   "miss": -24.6,
+   "tags": [
+    "late news / scratch",
+    "stale DK avg"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "ORE@UCLA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157382",
+   "date": "2026-11-26",
+   "draft_group": "157382",
+   "subject": "Jermaine O'Neal Jr.",
+   "team": "SMU",
+   "dk_id": "45113357",
+   "proj": 24.0,
+   "played": 0.0,
+   "miss": -24.4,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "SMU@LSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157995",
+   "date": "2026-12-12",
+   "draft_group": "157995",
+   "subject": "Seth Trimble",
+   "team": "UL",
+   "dk_id": "45299600",
+   "proj": 24.0,
+   "played": 0.0,
+   "miss": -24.4,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "UL@UK",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157997",
+   "date": "2026-12-12",
+   "draft_group": "157997",
+   "subject": "Sash Gavalyugov",
+   "team": "STC",
+   "dk_id": "45299074",
+   "proj": 24.0,
+   "played": 0.0,
+   "miss": -24.2,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "MURR@STC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157995",
+   "date": "2026-12-12",
+   "draft_group": "157995",
+   "subject": "Jakub Szumert",
+   "team": "SMU",
+   "dk_id": "45299681",
+   "proj": 0.0,
+   "played": 24.0,
+   "miss": 24.0,
+   "tags": [
+    "teammate out",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Jermaine O'Neal Jr. sat: Q at lock, not ruled out before his game",
+   "game": "MINN@SMU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157015",
+   "date": "2026-11-20",
+   "draft_group": "157015",
+   "subject": "Rodney Brown",
+   "team": "SHU",
+   "dk_id": "45031674",
+   "proj": 13.0,
+   "played": 36.0,
+   "miss": 23.4,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "NCST@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-03_157585",
+   "date": "2026-12-03",
+   "draft_group": "157585",
+   "subject": "Iker Garmendia",
+   "team": "ELON",
+   "dk_id": "45195888",
+   "proj": 10.0,
+   "played": 33.0,
+   "miss": 23.2,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "JMU@ELON",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157295",
+   "date": "2026-11-25",
+   "draft_group": "157295",
+   "subject": "Lathan Sommerville",
+   "team": "UW",
+   "dk_id": "45105525",
+   "proj": 23.0,
+   "played": 0.0,
+   "miss": -23.1,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UW@VCU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157997",
+   "date": "2026-12-12",
+   "draft_group": "157997",
+   "subject": "Kruz McClure",
+   "team": "DPU",
+   "dk_id": "45299107",
+   "proj": 23.0,
+   "played": 0.0,
+   "miss": -23.1,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "DPU@STL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-04_157825",
+   "date": "2026-12-04",
+   "draft_group": "157825",
+   "subject": "Simeon Wilcher",
+   "team": "SHU",
+   "dk_id": "45208146",
+   "proj": 23.0,
+   "played": 0.0,
+   "miss": -23.0,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "KSU@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157591",
+   "date": "2026-12-05",
+   "draft_group": "157591",
+   "subject": "Lamar Washington",
+   "team": "BSU",
+   "dk_id": "45214169",
+   "proj": 0.0,
+   "played": 23.0,
+   "miss": 22.9,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "BSU@WICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157380",
+   "date": "2026-11-26",
+   "draft_group": "157380",
+   "subject": "Kai Rogers",
+   "team": "OU",
+   "dk_id": "45108906",
+   "proj": 10.0,
+   "played": 33.0,
+   "miss": 22.6,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "OU@PUR",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157015",
+   "date": "2026-11-20",
+   "draft_group": "157015",
+   "subject": "Simeon Wilcher",
+   "team": "SHU",
+   "dk_id": "45031614",
+   "proj": 27.0,
+   "played": 5.0,
+   "miss": -22.2,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "NCST@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157293",
+   "date": "2026-11-25",
+   "draft_group": "157293",
+   "subject": "Devin Vanterpool",
+   "team": "PROV",
+   "dk_id": "45105213",
+   "proj": 22.0,
+   "played": 0.0,
+   "miss": -22.2,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "BYU@PROV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157295",
+   "date": "2026-11-25",
+   "draft_group": "157295",
+   "subject": "Jakub Szumert",
+   "team": "SMU",
+   "dk_id": "45105521",
+   "proj": 0.0,
+   "played": 22.0,
+   "miss": 22.0,
+   "tags": [
+    "teammate out",
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "rotation change",
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Jermaine O'Neal Jr. sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "SMU@UTST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157997",
+   "date": "2026-12-12",
+   "draft_group": "157997",
+   "subject": "Cord Stansberry",
+   "team": "MIZZ",
+   "dk_id": "45299319",
+   "proj": 3.0,
+   "played": 25.0,
+   "miss": 22.0,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "NEB@MIZZ",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-23_157021",
+   "date": "2026-11-23",
+   "draft_group": "157021",
+   "subject": "Devin Vanterpool",
+   "team": "PROV",
+   "dk_id": "45058808",
+   "proj": 22.0,
+   "played": 0.0,
+   "miss": -21.9,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "VCU@PROV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157997",
+   "date": "2026-12-12",
+   "draft_group": "157997",
+   "subject": "Brandon Maclin",
+   "team": "DPU",
+   "dk_id": "45299461",
+   "proj": 0.0,
+   "played": 22.0,
+   "miss": 21.9,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Kruz McClure sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "DPU@STL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-02_157583",
+   "date": "2026-12-02",
+   "draft_group": "157583",
+   "subject": "Makaih Williams",
+   "team": "GRACA",
+   "dk_id": "45177565",
+   "proj": 26.0,
+   "played": 4.0,
+   "miss": -21.7,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "GRACA@OKST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157293",
+   "date": "2026-11-25",
+   "draft_group": "157293",
+   "subject": "Jonathan Griman",
+   "team": "ASU",
+   "dk_id": "45105041",
+   "proj": 10.0,
+   "played": 31.0,
+   "miss": 21.5,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "LSU@ASU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157545",
+   "date": "2026-11-27",
+   "draft_group": "157545",
+   "subject": "Robbie Avila",
+   "team": "TCU",
+   "dk_id": "45133685",
+   "proj": 21.0,
+   "played": 0.0,
+   "miss": -21.3,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "TCU@BAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-12_157997",
+   "date": "2026-12-12",
+   "draft_group": "157997",
+   "subject": "Trevan Leonhardt",
+   "team": "NEB",
+   "dk_id": "45299210",
+   "proj": 21.0,
+   "played": 0.0,
+   "miss": -21.1,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "NEB@MIZZ",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157591",
+   "date": "2026-12-05",
+   "draft_group": "157591",
+   "subject": "Massamba Diop",
+   "team": "GONZ",
+   "dk_id": "45213734",
+   "proj": 17.0,
+   "played": 38.0,
+   "miss": 21.0,
+   "tags": [
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "GONZ@UCLA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-08_157597",
+   "date": "2026-12-08",
+   "draft_group": "157597",
+   "subject": "Jadis Jones",
+   "team": "USC",
+   "dk_id": "45249552",
+   "proj": 10.0,
+   "played": 31.0,
+   "miss": 21.0,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Rodney Rice sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "USC@SD",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-03_157585",
+   "date": "2026-12-03",
+   "draft_group": "157585",
+   "subject": "Brock McClure",
+   "team": "SIU",
+   "dk_id": "45195896",
+   "proj": 4.0,
+   "played": 24.0,
+   "miss": 20.3,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "WSU@SIU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-23_157021",
+   "date": "2026-11-23",
+   "draft_group": "157021",
+   "subject": "Ryan Mela",
+   "team": "PROV",
+   "dk_id": "45058790",
+   "proj": 18.0,
+   "played": 38.0,
+   "miss": 20.1,
+   "tags": [
+    "teammate out",
+    "Q status"
+   ],
+   "candidates": [
+    "rotation change",
+    "Q"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Devin Vanterpool sat: Q at lock, not ruled out before his game",
+   "game": "VCU@PROV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-23_157021",
+   "date": "2026-11-23",
+   "draft_group": "157021",
+   "subject": "Wesley Yates III",
+   "team": "UW",
+   "dk_id": "45058832",
+   "proj": 20.0,
+   "played": 0.0,
+   "miss": -20.1,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UW@BYU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157591",
+   "date": "2026-12-05",
+   "draft_group": "157591",
+   "subject": "Jakub Szumert",
+   "team": "SMU",
+   "dk_id": "45213718",
+   "proj": 0.0,
+   "played": 20.0,
+   "miss": 20.0,
+   "tags": [
+    "teammate out",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Jermaine O'Neal Jr. sat: Q at lock, not ruled out before his game",
+   "game": "SMU@DPU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157547",
+   "date": "2026-11-27",
+   "draft_group": "157547",
+   "subject": "King Grace",
+   "team": "MSST",
+   "dk_id": "45134291",
+   "proj": 20.0,
+   "played": 0.0,
+   "miss": -19.9,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "PSU@MSST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-11_157993",
+   "date": "2026-12-11",
+   "draft_group": "157993",
+   "subject": "Makaih Williams",
+   "team": "GRACA",
+   "dk_id": "45291314",
+   "proj": 20.0,
+   "played": 0.0,
+   "miss": -19.9,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "GRACA@MEM",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157382",
+   "date": "2026-11-26",
+   "draft_group": "157382",
+   "subject": "Jaylin Stewart",
+   "team": "SMU",
+   "dk_id": "45113327",
+   "proj": 13.0,
+   "played": 33.0,
+   "miss": 19.8,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Jermaine O'Neal Jr. sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "SMU@LSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-13_157999",
+   "date": "2026-12-13",
+   "draft_group": "157999",
+   "subject": "Tayshawn Comer",
+   "team": "UW",
+   "dk_id": "45313507",
+   "proj": 26.0,
+   "played": 6.0,
+   "miss": -19.8,
+   "tags": [
+    "teammate out",
+    "Q status"
+   ],
+   "candidates": [
+    "rotation change",
+    "Q"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Wesley Yates III sat: Q at lock, not ruled out before his game",
+   "game": "UCLA@UW",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-06_157593",
+   "date": "2026-12-06",
+   "draft_group": "157593",
+   "subject": "Angelo Brizzi",
+   "team": "UNC",
+   "dk_id": "45230128",
+   "proj": 3.0,
+   "played": 23.0,
+   "miss": 19.6,
+   "tags": [
+    "teammate out",
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "teammate Out at lock (Neo Avdalas)",
+   "game": "BUTLE@UNC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-02_157583",
+   "date": "2026-12-02",
+   "draft_group": "157583",
+   "subject": "Christian Collins",
+   "team": "USC",
+   "dk_id": "45177602",
+   "proj": 12.0,
+   "played": 31.0,
+   "miss": 19.5,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "UW@USC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-01_157388",
+   "date": "2026-12-01",
+   "draft_group": "157388",
+   "subject": "Boogie Fland",
+   "team": "UF",
+   "dk_id": "45156731",
+   "proj": 19.0,
+   "played": 0.0,
+   "miss": -19.2,
+   "tags": [
+    "late news / scratch",
+    "minutes role change",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "rotation change",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "DUKE@UF",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-07_157595",
+   "date": "2026-12-07",
+   "draft_group": "157595",
+   "subject": "Tre Blassingame",
+   "team": "W&M",
+   "dk_id": "45237672",
+   "proj": 23.0,
+   "played": 4.0,
+   "miss": -19.2,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "unsure",
+   "knowable_basis": "the line was 21.5 at lock",
+   "game": "W&M@MISS",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-04_157825",
+   "date": "2026-12-04",
+   "draft_group": "157825",
+   "subject": "David Mirkovic",
+   "team": "IL",
+   "dk_id": "45208101",
+   "proj": 0.0,
+   "played": 19.0,
+   "miss": 18.9,
+   "tags": [
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 4.5 at lock; the margin came in the game",
+   "game": "UCONN@IL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-08_157597",
+   "date": "2026-12-08",
+   "draft_group": "157597",
+   "subject": "Kai Shinholster",
+   "team": "MINN",
+   "dk_id": "45249540",
+   "proj": 15.0,
+   "played": 34.0,
+   "miss": 18.9,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "IL@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-01_157388",
+   "date": "2026-12-01",
+   "draft_group": "157388",
+   "subject": "Jalen Washington",
+   "team": "TENN",
+   "dk_id": "45156789",
+   "proj": 4.0,
+   "played": 23.0,
+   "miss": 18.7,
+   "tags": [
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "Q",
+   "cause_rule": "tag: Q status",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock: the risk was on file, his minutes were not",
+   "game": "FSU@TENN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-11_157993",
+   "date": "2026-12-11",
+   "draft_group": "157993",
+   "subject": "Jojo McIver",
+   "team": "CSU",
+   "dk_id": "45291352",
+   "proj": 24.0,
+   "played": 43.0,
+   "miss": 18.7,
+   "tags": [
+    "stale DK avg"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "WYO@CSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-28_157555",
+   "date": "2026-11-28",
+   "draft_group": "157555",
+   "subject": "Lee Dort",
+   "team": "CAL",
+   "dk_id": "45143210",
+   "proj": 4.0,
+   "played": 23.0,
+   "miss": 18.6,
+   "tags": [
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "Q",
+   "cause_rule": "tag: Q status",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock: the risk was on file, his minutes were not",
+   "game": "CAL@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-01_157388",
+   "date": "2026-12-01",
+   "draft_group": "157388",
+   "subject": "Dwayne Aristode",
+   "team": "ORE",
+   "dk_id": "45156910",
+   "proj": 10.0,
+   "played": 29.0,
+   "miss": 18.6,
+   "tags": [
+    "teammate out",
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "teammate Out at lock (Tyrone Riley IV)",
+   "game": "ORE@UCLA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157589",
+   "date": "2026-12-05",
+   "draft_group": "157589",
+   "subject": "Seth Trimble",
+   "team": "UL",
+   "dk_id": "45214230",
+   "proj": 30.0,
+   "played": 11.0,
+   "miss": -18.6,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "foul trouble / injury in game",
+    "newcomer / few games"
+   ],
+   "cause": "foul trouble / injury in game",
+   "cause_rule": "Q on DraftKings before his next game (12-12)",
+   "knowable": "no",
+   "knowable_basis": "happened in the game",
+   "game": "UL@MICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-08_157597",
+   "date": "2026-12-08",
+   "draft_group": "157597",
+   "subject": "Hayden Jones",
+   "team": "WISC",
+   "dk_id": "45249542",
+   "proj": 12.0,
+   "played": 31.0,
+   "miss": 18.5,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "PUR@WISC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157382",
+   "date": "2026-11-26",
+   "draft_group": "157382",
+   "subject": "Rowan Brumbaugh",
+   "team": "SMU",
+   "dk_id": "45113170",
+   "proj": 20.0,
+   "played": 38.0,
+   "miss": 18.4,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Jermaine O'Neal Jr. sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "SMU@LSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157545",
+   "date": "2026-11-27",
+   "draft_group": "157545",
+   "subject": "Malique Ewin",
+   "team": "ORE",
+   "dk_id": "45133501",
+   "proj": 26.0,
+   "played": 8.0,
+   "miss": -18.3,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "teammate Out at lock (Tyrone Riley IV)",
+   "game": "ORE@UMD",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-23_157021",
+   "date": "2026-11-23",
+   "draft_group": "157021",
+   "subject": "Kyle Jorgensen",
+   "team": "CSU",
+   "dk_id": "45058788",
+   "proj": 27.0,
+   "played": 9.0,
+   "miss": -18.2,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "CSU@ARIZ",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157295",
+   "date": "2026-11-25",
+   "draft_group": "157295",
+   "subject": "Jasir Rencher",
+   "team": "UW",
+   "dk_id": "45105708",
+   "proj": 2.0,
+   "played": 20.0,
+   "miss": 18.2,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Lathan Sommerville sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "UW@VCU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157545",
+   "date": "2026-11-27",
+   "draft_group": "157545",
+   "subject": "Leon Bond III",
+   "team": "ISU",
+   "dk_id": "45133927",
+   "proj": 6.0,
+   "played": 24.0,
+   "miss": 18.2,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "ISU@STJN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157589",
+   "date": "2026-12-05",
+   "draft_group": "157589",
+   "subject": "Hayden Jones",
+   "team": "WISC",
+   "dk_id": "45214402",
+   "proj": 7.0,
+   "played": 25.0,
+   "miss": 18.1,
+   "tags": [
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 6.5 at lock; the margin came in the game",
+   "game": "WISC@MARQ",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-09_157973",
+   "date": "2026-12-09",
+   "draft_group": "157973",
+   "subject": "Kaden House",
+   "team": "UMD",
+   "dk_id": "45264928",
+   "proj": 24.0,
+   "played": 6.0,
+   "miss": -18.1,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "MSU@UMD",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157293",
+   "date": "2026-11-25",
+   "draft_group": "157293",
+   "subject": "Dillan Shaw",
+   "team": "ASU",
+   "dk_id": "45105373",
+   "proj": 32.0,
+   "played": 50.0,
+   "miss": 18.0,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "LSU@ASU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157589",
+   "date": "2026-12-05",
+   "draft_group": "157589",
+   "subject": "Adrian Wooley",
+   "team": "UL",
+   "dk_id": "45214238",
+   "proj": 31.0,
+   "played": 13.0,
+   "miss": -18.0,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "UL@MICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-13_157999",
+   "date": "2026-12-13",
+   "draft_group": "157999",
+   "subject": "Wesley Yates III",
+   "team": "UW",
+   "dk_id": "45313498",
+   "proj": 18.0,
+   "played": 0.0,
+   "miss": -18.0,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "UCLA@UW",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-04_157825",
+   "date": "2026-12-04",
+   "draft_group": "157825",
+   "subject": "Terry Copeland Jr.",
+   "team": "SHU",
+   "dk_id": "45208156",
+   "proj": 18.0,
+   "played": 0.0,
+   "miss": -17.9,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "KSU@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-11_157993",
+   "date": "2026-12-11",
+   "draft_group": "157993",
+   "subject": "Dez Lindsay",
+   "team": "KSU",
+   "dk_id": "45291324",
+   "proj": 18.0,
+   "played": 0.0,
+   "miss": -17.7,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "WICH@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-22_157019",
+   "date": "2026-11-22",
+   "draft_group": "157019",
+   "subject": "Samis Calderon",
+   "team": "BUTLE",
+   "dk_id": "45047119",
+   "proj": 16.0,
+   "played": 33.0,
+   "miss": 17.4,
+   "tags": [
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "BUTLE@NEB",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-06_157593",
+   "date": "2026-12-06",
+   "draft_group": "157593",
+   "subject": "Bishop Boswell",
+   "team": "UMD",
+   "dk_id": "45230112",
+   "proj": 18.0,
+   "played": 35.0,
+   "miss": 17.4,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate DJ Wagner sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "UMD@OSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-21_157017",
+   "date": "2026-11-21",
+   "draft_group": "157017",
+   "subject": "Fynn Lastring",
+   "team": "UNM",
+   "dk_id": "45041962",
+   "proj": 13.0,
+   "played": 30.0,
+   "miss": 17.2,
+   "tags": [
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 2.5 at lock; the margin came in the game",
+   "game": "UNM@WICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-27_157545",
+   "date": "2026-11-27",
+   "draft_group": "157545",
+   "subject": "Azavier Robinson",
+   "team": "UCLA",
+   "dk_id": "45133717",
+   "proj": 12.0,
+   "played": 29.0,
+   "miss": 17.2,
+   "tags": [
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "GU@UCLA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-25_157293",
+   "date": "2026-11-25",
+   "draft_group": "157293",
+   "subject": "Jacob Bannarbie",
+   "team": "PROV",
+   "dk_id": "45105061",
+   "proj": 12.0,
+   "played": 29.0,
+   "miss": 17.1,
+   "tags": [
+    "teammate out",
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "BYU@PROV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-02_157583",
+   "date": "2026-12-02",
+   "draft_group": "157583",
+   "subject": "Kam Williams",
+   "team": "UK",
+   "dk_id": "45177702",
+   "proj": 12.0,
+   "played": 29.0,
+   "miss": 17.0,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "UK@UVA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-07_157595",
+   "date": "2026-12-07",
+   "draft_group": "157595",
+   "subject": "Roman Siulepa",
+   "team": "MISS",
+   "dk_id": "45237670",
+   "proj": 17.0,
+   "played": 0.0,
+   "miss": -17.0,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "W&M@MISS",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157015",
+   "date": "2026-11-20",
+   "draft_group": "157015",
+   "subject": "Jeremiah Johnson",
+   "team": "TLSA",
+   "dk_id": "45031552",
+   "proj": 5.0,
+   "played": 22.0,
+   "miss": 16.9,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "TLSA@MSST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157380",
+   "date": "2026-11-26",
+   "draft_group": "157380",
+   "subject": "Jayden Hastings",
+   "team": "CINCY",
+   "dk_id": "45108723",
+   "proj": 8.0,
+   "played": 25.0,
+   "miss": 16.9,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "UGA@CINCY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157382",
+   "date": "2026-11-26",
+   "draft_group": "157382",
+   "subject": "Matt Gilhool",
+   "team": "KSU",
+   "dk_id": "45113383",
+   "proj": 17.0,
+   "played": 0.0,
+   "miss": -16.9,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "BAMA@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-11_157993",
+   "date": "2026-12-11",
+   "draft_group": "157993",
+   "subject": "Nemanja Popovic",
+   "team": "MEM",
+   "dk_id": "45291316",
+   "proj": 17.0,
+   "played": 0.0,
+   "miss": -16.9,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "GRACA@MEM",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157015",
+   "date": "2026-11-20",
+   "draft_group": "157015",
+   "subject": "Trevin Jirak",
+   "team": "IOWA",
+   "dk_id": "45031582",
+   "proj": 14.0,
+   "played": 31.0,
+   "miss": 16.8,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "IOWA@XAV",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-30_157386",
+   "date": "2026-11-30",
+   "draft_group": "157386",
+   "subject": "Clayton Jewell",
+   "team": "SEMO",
+   "dk_id": "45153038",
+   "proj": 17.0,
+   "played": 0.0,
+   "miss": -16.8,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "SEMO@WICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157589",
+   "date": "2026-12-05",
+   "draft_group": "157589",
+   "subject": "Kanye Clary",
+   "team": "OKST",
+   "dk_id": "45214357",
+   "proj": 17.0,
+   "played": 0.0,
+   "miss": -16.6,
+   "tags": [
+    "late news / scratch",
+    "blowout",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "STMRY@OKST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157380",
+   "date": "2026-11-26",
+   "draft_group": "157380",
+   "subject": "Luke Ertel",
+   "team": "PUR",
+   "dk_id": "45108800",
+   "proj": 14.0,
+   "played": 30.0,
+   "miss": 16.5,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "OU@PUR",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-03_157585",
+   "date": "2026-12-03",
+   "draft_group": "157585",
+   "subject": "Caleb Zhu",
+   "team": "ELON",
+   "dk_id": "45195842",
+   "proj": 20.0,
+   "played": 3.0,
+   "miss": -16.5,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "JMU@ELON",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-04_157825",
+   "date": "2026-12-04",
+   "draft_group": "157825",
+   "subject": "Jaylen Alexander",
+   "team": "KSU",
+   "dk_id": "45208164",
+   "proj": 14.0,
+   "played": 30.0,
+   "miss": 16.5,
+   "tags": [
+    "teammate out",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Isaiah Abraham sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "KSU@SHU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-08_157597",
+   "date": "2026-12-08",
+   "draft_group": "157597",
+   "subject": "Keitenn Bristow",
+   "team": "BAMA",
+   "dk_id": "45249374",
+   "proj": 16.0,
+   "played": 0.0,
+   "miss": -16.5,
+   "tags": [
+    "late news / scratch",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "UH@BAMA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-11_157993",
+   "date": "2026-12-11",
+   "draft_group": "157993",
+   "subject": "William Berg",
+   "team": "WICH",
+   "dk_id": "45291249",
+   "proj": 30.0,
+   "played": 14.0,
+   "miss": -16.5,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "WICH@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157026",
+   "date": "2026-11-24",
+   "draft_group": "157026",
+   "subject": "LeJuan Watts",
+   "team": "UW",
+   "dk_id": "45080963",
+   "proj": 29.0,
+   "played": 13.0,
+   "miss": -16.4,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "teammate Out at lock (Wesley Yates III)",
+   "game": "CLEM@UW",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-10_157975",
+   "date": "2026-12-10",
+   "draft_group": "157975",
+   "subject": "Cam Manyawu",
+   "team": "IOWA",
+   "dk_id": "45279717",
+   "proj": 5.0,
+   "played": 21.0,
+   "miss": 16.4,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "ISU@IOWA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157013",
+   "date": "2026-11-20",
+   "draft_group": "157013",
+   "subject": "Obomate Abbey",
+   "team": "UTAH",
+   "dk_id": "45017835",
+   "proj": 16.0,
+   "played": 0.0,
+   "miss": -16.3,
+   "tags": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "DAY@UTAH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-02_157583",
+   "date": "2026-12-02",
+   "draft_group": "157583",
+   "subject": "Keitenn Bristow",
+   "team": "BAMA",
+   "dk_id": "45177706",
+   "proj": 16.0,
+   "played": 0.0,
+   "miss": -16.2,
+   "tags": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "BAMA@MIA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157015",
+   "date": "2026-11-20",
+   "draft_group": "157015",
+   "subject": "Luke Laczkowski",
+   "team": "STL",
+   "dk_id": "45031917",
+   "proj": 4.0,
+   "played": 20.0,
+   "miss": 16.1,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "STL@STMRY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-05_157589",
+   "date": "2026-12-05",
+   "draft_group": "157589",
+   "subject": "Nemanja Popovic",
+   "team": "MEM",
+   "dk_id": "45214335",
+   "proj": 23.0,
+   "played": 7.0,
+   "miss": -16.0,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "foul trouble / injury in game",
+    "newcomer / few games"
+   ],
+   "cause": "foul trouble / injury in game",
+   "cause_rule": "Q on DraftKings before his next game (12-12)",
+   "knowable": "no",
+   "knowable_basis": "happened in the game",
+   "game": "MEM@BAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-07_157595",
+   "date": "2026-12-07",
+   "draft_group": "157595",
+   "subject": "Tyler Hendricks",
+   "team": "OU",
+   "dk_id": "45237613",
+   "proj": 0.0,
+   "played": 16.0,
+   "miss": 16.0,
+   "tags": [
+    "teammate out",
+    "minutes role change",
+    "blowout",
+    "Q status"
+   ],
+   "candidates": [
+    "rotation change",
+    "blowout",
+    "Q"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "ALST@OU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-10_157975",
+   "date": "2026-12-10",
+   "draft_group": "157975",
+   "subject": "Haki Muhammad II",
+   "team": "SELA",
+   "dk_id": "45279793",
+   "proj": 1.0,
+   "played": 17.0,
+   "miss": 16.0,
+   "tags": [
+    "minutes role change",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "SELA@CAL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157380",
+   "date": "2026-11-26",
+   "draft_group": "157380",
+   "subject": "Jadis Jones",
+   "team": "USC",
+   "dk_id": "45108942",
+   "proj": 5.0,
+   "played": 21.0,
+   "miss": 15.9,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "UTST@USC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157026",
+   "date": "2026-11-24",
+   "draft_group": "157026",
+   "subject": "Sean Stewart",
+   "team": "ORE",
+   "dk_id": "45081094",
+   "proj": 16.0,
+   "played": 0.0,
+   "miss": -15.8,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "STJN@ORE",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-22_157019",
+   "date": "2026-11-22",
+   "draft_group": "157019",
+   "subject": "Jerrell Colbert",
+   "team": "MCNE",
+   "dk_id": "45047099",
+   "proj": 22.0,
+   "played": 6.0,
+   "miss": -15.6,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 2.5 at lock; the margin came in the game",
+   "game": "MCNE@TXST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-13_157999",
+   "date": "2026-12-13",
+   "draft_group": "157999",
+   "subject": "Jacob Cofie",
+   "team": "USC",
+   "dk_id": "45313483",
+   "proj": 24.0,
+   "played": 8.0,
+   "miss": -15.6,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "USC@TTU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-06_157593",
+   "date": "2026-12-06",
+   "draft_group": "157593",
+   "subject": "Kaden Magwood",
+   "team": "MURR",
+   "dk_id": "45230074",
+   "proj": 6.0,
+   "played": 21.0,
+   "miss": 15.5,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "MURR@GT",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-26_157382",
+   "date": "2026-11-26",
+   "draft_group": "157382",
+   "subject": "Sean Stewart",
+   "team": "ORE",
+   "dk_id": "45113381",
+   "proj": 15.0,
+   "played": 0.0,
+   "miss": -15.4,
+   "tags": [
+    "late news / scratch"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "tag: late news / scratch",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "TTU@ORE",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-07_157595",
+   "date": "2026-12-07",
+   "draft_group": "157595",
+   "subject": "Kendyl Sanders",
+   "team": "MSST",
+   "dk_id": "45237714",
+   "proj": 5.0,
+   "played": 20.0,
+   "miss": 15.4,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "unsure",
+   "knowable_basis": "the line was 25.5 at lock",
+   "game": "AAMU@MSST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-06_157593",
+   "date": "2026-12-06",
+   "draft_group": "157593",
+   "subject": "Danny Carbuccia",
+   "team": "UMASS",
+   "dk_id": "45230062",
+   "proj": 29.0,
+   "played": 14.0,
+   "miss": -15.2,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 10.5 at lock; the margin came in the game",
+   "game": "WAKE@UMASS",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157013",
+   "date": "2026-11-20",
+   "draft_group": "157013",
+   "subject": "Kanye Clary",
+   "team": "OKST",
+   "dk_id": "45017744",
+   "proj": 14.0,
+   "played": 29.0,
+   "miss": 14.7,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "OKST@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157026",
+   "date": "2026-11-24",
+   "draft_group": "157026",
+   "subject": "Javon Bennett",
+   "team": "GONZ",
+   "dk_id": "45081162",
+   "proj": 15.0,
+   "played": 0.0,
+   "miss": -14.7,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "GONZ@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157026",
+   "date": "2026-11-24",
+   "draft_group": "157026",
+   "subject": "Matt Gilhool",
+   "team": "KSU",
+   "dk_id": "45081130",
+   "proj": 15.0,
+   "played": 0.0,
+   "miss": -14.7,
+   "tags": [
+    "newcomer / few games",
+    "blowout",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "GONZ@KSU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-13_157999",
+   "date": "2026-12-13",
+   "draft_group": "157999",
+   "subject": "Saliou Niang",
+   "team": "LSU",
+   "dk_id": "45313473",
+   "proj": 25.0,
+   "played": 10.0,
+   "miss": -14.7,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "LSU@UH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-30_157386",
+   "date": "2026-11-30",
+   "draft_group": "157386",
+   "subject": "Kenyon Aguino",
+   "team": "MONT",
+   "dk_id": "45153064",
+   "proj": 6.0,
+   "played": 20.0,
+   "miss": 14.1,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "MONT@ASU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-21_157017",
+   "date": "2026-11-21",
+   "draft_group": "157017",
+   "subject": "Joseph Hartman",
+   "team": "MICH",
+   "dk_id": "45042021",
+   "proj": 14.0,
+   "played": 0.0,
+   "miss": -13.9,
+   "tags": [
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "MICH@VU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157024",
+   "date": "2026-11-24",
+   "draft_group": "157024",
+   "subject": "Layden Blocker",
+   "team": "DPU",
+   "dk_id": "45079885",
+   "proj": 23.0,
+   "played": 37.0,
+   "miss": 13.8,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "DPU@PUR",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-10_157975",
+   "date": "2026-12-10",
+   "draft_group": "157975",
+   "subject": "Logan Suber",
+   "team": "SELA",
+   "dk_id": "45279787",
+   "proj": 14.0,
+   "played": 0.0,
+   "miss": -13.8,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "SELA@CAL",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-22_157019",
+   "date": "2026-11-22",
+   "draft_group": "157019",
+   "subject": "Symon Ghai",
+   "team": "NW",
+   "dk_id": "45047157",
+   "proj": 3.0,
+   "played": 17.0,
+   "miss": 13.7,
+   "tags": [
+    "minutes role change",
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "rotation change",
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "DAY@NW",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157024",
+   "date": "2026-11-24",
+   "draft_group": "157024",
+   "subject": "Malik Reneau",
+   "team": "MIA",
+   "dk_id": "45079859",
+   "proj": 15.0,
+   "played": 29.0,
+   "miss": 13.7,
+   "tags": [
+    "Q status"
+   ],
+   "candidates": [
+    "Q"
+   ],
+   "cause": "Q",
+   "cause_rule": "tag: Q status",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock: the risk was on file, his minutes were not",
+   "game": "TCU@MIA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157024",
+   "date": "2026-11-24",
+   "draft_group": "157024",
+   "subject": "Quincy Wadley",
+   "team": "OU",
+   "dk_id": "45080166",
+   "proj": 4.0,
+   "played": 18.0,
+   "miss": 13.6,
+   "tags": [
+    "minutes role change",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "PITT@OU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-21_157017",
+   "date": "2026-11-21",
+   "draft_group": "157017",
+   "subject": "Desmeon Jones",
+   "team": "WICH",
+   "dk_id": "45042029",
+   "proj": 14.0,
+   "played": 0.0,
+   "miss": -13.5,
+   "tags": [
+    "newcomer / few games",
+    "blowout"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "blowout",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "UNM@WICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157024",
+   "date": "2026-11-24",
+   "draft_group": "157024",
+   "subject": "Tanner Toolson",
+   "team": "TCU",
+   "dk_id": "45079974",
+   "proj": 26.0,
+   "played": 13.0,
+   "miss": -13.4,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "TCU@MIA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-13_157999",
+   "date": "2026-12-13",
+   "draft_group": "157999",
+   "subject": "Donovan Atwell",
+   "team": "TTU",
+   "dk_id": "45313502",
+   "proj": 27.0,
+   "played": 14.0,
+   "miss": -13.4,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "USC@TTU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-21_157017",
+   "date": "2026-11-21",
+   "draft_group": "157017",
+   "subject": "Lilian Marville",
+   "team": "GMU",
+   "dk_id": "45042009",
+   "proj": 13.0,
+   "played": 0.0,
+   "miss": -13.3,
+   "tags": [
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "USF@GMU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-22_157019",
+   "date": "2026-11-22",
+   "draft_group": "157019",
+   "subject": "Malick Kordel",
+   "team": "MINN",
+   "dk_id": "45047109",
+   "proj": 8.0,
+   "played": 21.0,
+   "miss": 13.1,
+   "tags": [
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "UTAH@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-28_157555",
+   "date": "2026-11-28",
+   "draft_group": "157555",
+   "subject": "Mantas Kocanas",
+   "team": "CAL",
+   "dk_id": "45143248",
+   "proj": 13.0,
+   "played": 0.0,
+   "miss": -13.1,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [
+    "late news / scratch"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "CAL@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-29_157384",
+   "date": "2026-11-29",
+   "draft_group": "157384",
+   "subject": "Zaide Lowery",
+   "team": "DAY",
+   "dk_id": "45143426",
+   "proj": 22.0,
+   "played": 35.0,
+   "miss": 13.1,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "MEM@DAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-10_157975",
+   "date": "2026-12-10",
+   "draft_group": "157975",
+   "subject": "Leon Bond III",
+   "team": "ISU",
+   "dk_id": "45279709",
+   "proj": 21.0,
+   "played": 34.0,
+   "miss": 12.7,
+   "tags": [
+    "minutes role change"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "ISU@IOWA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-10_157975",
+   "date": "2026-12-10",
+   "draft_group": "157975",
+   "subject": "Peyton McCollum",
+   "team": "IOWA",
+   "dk_id": "45279755",
+   "proj": 15.0,
+   "played": 2.0,
+   "miss": -12.7,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "ISU@IOWA",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157013",
+   "date": "2026-11-20",
+   "draft_group": "157013",
+   "subject": "Jackson Holcombe",
+   "team": "UTAH",
+   "dk_id": "45017694",
+   "proj": 32.0,
+   "played": 19.0,
+   "miss": -12.6,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Obomate Abbey sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "DAY@UTAH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-21_157017",
+   "date": "2026-11-21",
+   "draft_group": "157017",
+   "subject": "Joshua Lewis",
+   "team": "USF",
+   "dk_id": "45042057",
+   "proj": 13.0,
+   "played": 0.0,
+   "miss": -12.6,
+   "tags": [
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "USF@GMU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-30_157386",
+   "date": "2026-11-30",
+   "draft_group": "157386",
+   "subject": "TJ Williams",
+   "team": "WICH",
+   "dk_id": "45153107",
+   "proj": 5.0,
+   "played": 17.0,
+   "miss": 12.2,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "unsure",
+   "knowable_basis": "the line was 20.5 at lock",
+   "game": "SEMO@WICH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-29_157384",
+   "date": "2026-11-29",
+   "draft_group": "157384",
+   "subject": "Josh Omojafo",
+   "team": "USF",
+   "dk_id": "45143424",
+   "proj": 18.0,
+   "played": 30.0,
+   "miss": 12.1,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "STL@USF",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-24_157024",
+   "date": "2026-11-24",
+   "draft_group": "157024",
+   "subject": "Corey Stephenson",
+   "team": "MISS",
+   "dk_id": "45079883",
+   "proj": 22.0,
+   "played": 34.0,
+   "miss": 12.0,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "MISS@BYU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-29_157384",
+   "date": "2026-11-29",
+   "draft_group": "157384",
+   "subject": "Jalen Haynes",
+   "team": "DAY",
+   "dk_id": "45143467",
+   "proj": 9.0,
+   "played": 21.0,
+   "miss": 12.0,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "MEM@DAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-30_157386",
+   "date": "2026-11-30",
+   "draft_group": "157386",
+   "subject": "Ben Defty",
+   "team": "ASU",
+   "dk_id": "45153022",
+   "proj": 16.0,
+   "played": 28.0,
+   "miss": 12.0,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "MONT@ASU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-14_158001",
+   "date": "2026-12-14",
+   "draft_group": "158001",
+   "subject": "Elijah Mahi",
+   "team": "STC",
+   "dk_id": "45320156",
+   "proj": 21.0,
+   "played": 33.0,
+   "miss": 12.0,
+   "tags": [
+    "teammate out"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Sash Gavalyugov sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "MCNE@STC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157013",
+   "date": "2026-11-20",
+   "draft_group": "157013",
+   "subject": "Jalen Haynes",
+   "team": "DAY",
+   "dk_id": "45017762",
+   "proj": 7.0,
+   "played": 19.0,
+   "miss": 11.9,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "DAY@UTAH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-20_157013",
+   "date": "2026-11-20",
+   "draft_group": "157013",
+   "subject": "David Katoa",
+   "team": "UTAH",
+   "dk_id": "45017819",
+   "proj": 12.0,
+   "played": 0.0,
+   "miss": -11.8,
+   "tags": [
+    "teammate out",
+    "newcomer / few games",
+    "Q status"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "rotation change",
+    "Q",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "Q at lock, not ruled out before his game",
+   "game": "DAY@UTAH",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-14_158001",
+   "date": "2026-12-14",
+   "draft_group": "158001",
+   "subject": "Sidi Gueye",
+   "team": "STC",
+   "dk_id": "45320184",
+   "proj": 10.0,
+   "played": 22.0,
+   "miss": 11.6,
+   "tags": [
+    "teammate out",
+    "stale DK avg"
+   ],
+   "candidates": [
+    "rotation change"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: teammate out",
+   "knowable": "unsure",
+   "knowable_basis": "teammate Sash Gavalyugov sat: nothing on file either way (no DraftKings status, no news item)",
+   "game": "MCNE@STC",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-29_157384",
+   "date": "2026-11-29",
+   "draft_group": "157384",
+   "subject": "Nemanja Popovic",
+   "team": "MEM",
+   "dk_id": "45143438",
+   "proj": 10.0,
+   "played": 21.0,
+   "miss": 11.4,
+   "tags": [
+    "minutes role change",
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "rotation change",
+    "newcomer / few games"
+   ],
+   "cause": "rotation change",
+   "cause_rule": "tag: minutes role change",
+   "knowable": "yes",
+   "knowable_basis": "role change in his recent minutes, on file before lock",
+   "game": "MEM@DAY",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-03_157585",
+   "date": "2026-12-03",
+   "draft_group": "157585",
+   "subject": "Jaheem Webber",
+   "team": "SIU",
+   "dk_id": "45195858",
+   "proj": 22.0,
+   "played": 33.0,
+   "miss": 11.4,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "WSU@SIU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-30_157386",
+   "date": "2026-11-30",
+   "draft_group": "157386",
+   "subject": "Josiah Sanders",
+   "team": "MONT",
+   "dk_id": "45153113",
+   "proj": 11.0,
+   "played": 22.0,
+   "miss": 11.3,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "MONT@ASU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-14_158001",
+   "date": "2026-12-14",
+   "draft_group": "158001",
+   "subject": "Jemai Lake",
+   "team": "ORST",
+   "dk_id": "45320272",
+   "proj": 11.0,
+   "played": 0.0,
+   "miss": -10.8,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "late news / scratch",
+    "newcomer / few games"
+   ],
+   "cause": "late news / scratch",
+   "cause_rule": "played 0",
+   "knowable": "unsure",
+   "knowable_basis": "nothing on file either way (no DraftKings status, no news item)",
+   "game": "ASU@ORST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-03_157585",
+   "date": "2026-12-03",
+   "draft_group": "157585",
+   "subject": "Lazerek Houston",
+   "team": "WSU",
+   "dk_id": "45195801",
+   "proj": 29.0,
+   "played": 18.0,
+   "miss": -10.7,
+   "tags": [
+    "newcomer / few games"
+   ],
+   "candidates": [
+    "newcomer / few games"
+   ],
+   "cause": "newcomer / few games",
+   "cause_rule": "tag: newcomer / few games",
+   "knowable": "unsure",
+   "knowable_basis": "few games on file: the lack of history was known, his minutes were not",
+   "game": "WSU@SIU",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-12-14_158001",
+   "date": "2026-12-14",
+   "draft_group": "158001",
+   "subject": "Dennis Evans",
+   "team": "ORST",
+   "dk_id": "45320188",
+   "proj": 12.0,
+   "played": 21.0,
+   "miss": 9.3,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "ASU@ORST",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-28_157555",
+   "date": "2026-11-28",
+   "draft_group": "157555",
+   "subject": "Austin Swartz",
+   "team": "CRE",
+   "dk_id": "45143222",
+   "proj": 29.0,
+   "played": 21.0,
+   "miss": -8.4,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 6.5 at lock; the margin came in the game",
+   "game": "UL@CRE",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-28_157555",
+   "date": "2026-11-28",
+   "draft_group": "157555",
+   "subject": "Jake Wilkins",
+   "team": "CAL",
+   "dk_id": "45143228",
+   "proj": 22.0,
+   "played": 30.0,
+   "miss": 7.8,
+   "tags": [
+    "unexplained"
+   ],
+   "candidates": [],
+   "cause": "unexplained",
+   "cause_rule": "no tag explains minutes",
+   "knowable": "unsure",
+   "knowable_basis": "no cause on file",
+   "game": "CAL@MINN",
+   "jon_comment": ""
+  },
+  {
+   "slate": "2026-11-28_157555",
+   "date": "2026-11-28",
+   "draft_group": "157555",
+   "subject": "Alvaro Folgueiras",
+   "team": "UL",
+   "dk_id": "45143224",
+   "proj": 28.0,
+   "played": 20.0,
+   "miss": -7.6,
+   "tags": [
+    "blowout"
+   ],
+   "candidates": [
+    "blowout"
+   ],
+   "cause": "blowout",
+   "cause_rule": "tag: blowout",
+   "knowable": "no",
+   "knowable_basis": "the line was 6.5 at lock; the margin came in the game",
+   "game": "UL@CRE",
+   "jon_comment": ""
+  }
+ ]
+}

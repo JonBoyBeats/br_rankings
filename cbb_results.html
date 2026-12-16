@@ -40,6 +40,19 @@
   .lr-form button[disabled] { opacity: .4; cursor: default; }
   /* the ownership-miss review (own_review.js, 2026-12-09): the lock-miss bubble styles, plus the miss colour */
   .or-miss { font-family: var(--mono); font-weight: 600; } .or-over { color: var(--pos); } .or-under { color: var(--neg); }
+  /* the minutes-miss review (minutes_review.js, 2026-12-16): the lock-miss bubbles, plus the view switch, the summary tables */
+  .mr-ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .mr-ctl button, .mr-more { font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 4px 11px; border: 1px solid var(--line-strong);
+                             background: var(--surface-2); color: var(--ink-2); cursor: pointer; }
+  .mr-ctl button.on { border-color: var(--me); color: #fff; background: rgba(57, 135, 229, .16); }
+  .mr-ctl select { font: inherit; font-size: 12.5px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 6px; }
+  .mr-chk { font-size: 12.5px; color: var(--ink-2); display: inline-flex; gap: 4px; align-items: center; }
+  .mr-sumwrap { margin-top: 8px; }
+  .brr table.mr-sum { min-width: 0; margin-top: 6px; } .brr table.mr-sum td:first-child { white-space: normal; }
+  .brr table.mr-sum th, .brr table.mr-sum td { padding-right: 6px; }
+  .mr-k.mr-yes { border-color: var(--pos); color: #fff; } .mr-k.mr-no { border-color: var(--neg); color: #fff; } .mr-k.mr-unsure { border-style: dashed; }
+  .mr-done { opacity: .75; } .mr-saved { color: var(--ink); }
+  .mr-more { margin-top: 10px; width: 100%; border-radius: 8px; }
   h1 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; margin: 0; white-space: nowrap; }
 </style>
 </head>
@@ -51,6 +64,7 @@
       <nav id="sitenav" data-sport="cbb" data-page="results"></nav><script src="sitenav.js"></script>
     </div>
   </div>
+  <div id="minReview"></div>
   <div id="ownReview"></div>
   <div id="lockReview"></div>
   <div id="results"></div>
@@ -60,6 +74,8 @@
 <script>BRLockReview.load(document.getElementById("lockReview"));</script>
 <script src="own_review.js"></script>
 <script>BROwnReview.load(document.getElementById("ownReview"));</script>
+<script src="minutes_review.js"></script>
+<script>BRMinutesReview.load(document.getElementById("minReview"));</script>
 <script>BRResults.load("analysis/cbb/dk/results.json", document.getElementById("results"));</script>
 </body>
 </html>
