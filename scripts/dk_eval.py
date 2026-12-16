@@ -4425,6 +4425,78 @@ def smallswap(a):
             S.mean(r["entered_finish"] - r["noswap_finish"] for r in g), sum(r["entered_dollars"] - r["noswap_dollars"] for r in g))) if g else "", path))
 
 
+SWAP_MONEY = os.path.join(DK, "swap_money.csv")
+SWAP_MONEY_COLS = ["date", "group", "contest_id", "contest", "type", "fee", "entries", "swapped_entries", "noswap_pts", "entered_pts",
+                   "noswap_dollars", "entered_dollars", "delta", "ticket"]
+
+
+def swapmoney(a):
+    """Late swap in money, every contest type (Jon via the hub, 2026-12-16; grading only, no swap logic): smallswap's pattern
+    for each contest in every night's swap log (the sync repo's <sport>/<group>/swaplog.json, a local clone): on the real
+    standings, the entered lineups (the last export's: after if accepted, else before) against no swap (the first export's
+    befores), DraftKings points summed and dollars (ties split, at face). swapped_entries: entries (by place in the contest's
+    list) whose entered lineup differs from its no-swap one. ticket: 1 when the contest pays in tickets (ticket_rule), so its
+    delta is $0 cash and counts as ticket value only. Contests without standings are left out. Rewrites swap_money.csv."""
+    import dk_contest_type as CT
+    mirror, rows = Mirror(a.mirror), []
+    for lp in sorted(glob.glob(os.path.join(a.sync, SPORT, "*", "swaplog.json"))):
+        try:
+            d = json.load(open(lp))
+        except (OSError, ValueError):
+            continue
+        if d.get("kind") != "dk-swap-log" or not d.get("log"):
+            continue
+        log = sorted(d["log"], key=lambda x: x.get("exported") or "")
+        by = defaultdict(lambda: defaultdict(list))      # contest -> export index -> [entry]
+        for k, ex in enumerate(log):
+            for e in ex.get("entries") or []:
+                if e.get("contest"):
+                    by[str(e["contest"])][k].append(e)
+        for cid, ks in sorted(by.items()):
+            sp = os.path.join(STANDINGS, "contest-standings-%s.csv" % cid)
+            if not os.path.exists(sp):
+                continue
+            rec, sl, _ = slate_for(mirror, cid)
+            entries, players = standings(sp)
+            if not rec or not entries:
+                continue
+            c = (contest_info(sl, cid) if sl else None) or next((x for x in (sl or {}).get("contests") or [] if str(x.get("id")) == cid), None) or {}
+            noswap = [e.get("before") or [] for e in ks[min(ks)]]
+            entered = [(e.get("after") if e.get("accepted") else e.get("before")) or [] for e in ks[max(ks)]]
+            pts, field = night_points(rec, players), sorted((e["points"] for e in entries), reverse=True)
+            pay = pay_table(c.get("payouts"))
+            sc = lambda Ls: [sum(pts.get(str(i)) or 0 for i in L) for L in Ls]
+            ns, en = sc(noswap), sc(entered)
+            nd, ed = round(sum(split_prize(x, field, pay) for x in ns), 2), round(sum(split_prize(x, field, pay) for x in en), 2)
+            name = c.get("name") or ""
+            typ = next((e.get("type") for e in ks[max(ks)] if e.get("type")), None) or (CT.page_type_of(c, (sl or {}).get("contests")) if c else "")
+            rows.append({"date": d.get("day"), "group": d.get("slate"), "contest_id": cid, "contest": name, "type": typ,
+                         "fee": num(c.get("entry_fee")), "entries": len(entered),
+                         "swapped_entries": sum(1 for x, y in zip(noswap, entered) if sorted(map(str, x)) != sorted(map(str, y))),
+                         "noswap_pts": round(sum(ns), 2), "entered_pts": round(sum(en), 2), "noswap_dollars": nd, "entered_dollars": ed,
+                         "delta": round(ed - nd, 2), "ticket": int(ticket_rule(cid, name, 0, 0, 1)[2] != "")})
+    with open(SWAP_MONEY, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SWAP_MONEY_COLS, lineterminator="\r\n"); w.writeheader(); w.writerows(rows)
+    print(swap_money_line(rows) + " -> " + SWAP_MONEY)
+
+
+def swap_money_line(rows=None):
+    """The nightly swap money line (the Results tab / scorecard): the last night and the season, cash (ticket contests $0,
+    the ticket rule) and with ticket value."""
+    rows = (read(SWAP_MONEY) if os.path.exists(SWAP_MONEY) else []) if rows is None else rows
+    if not rows:
+        return "- Late swap money (dk_eval.py swapmoney): none graded yet."
+    f = lambda v: float(v or 0)
+    def tot(rs):
+        cash = sum(f(r["delta"]) for r in rs if str(r["ticket"]) != "1")
+        tick = sum(f(r["delta"]) for r in rs if str(r["ticket"]) == "1")
+        return "$%+.2f cash, $%+.2f with ticket value, %+.0f DK points (%d contests, %d swapped entries)" % (
+            cash, cash + tick, sum(f(r["entered_pts"]) - f(r["noswap_pts"]) for r in rs), len(rs), sum(int(f(r["swapped_entries"])) for r in rs))
+    last = max(r["date"] for r in rows)
+    return "- Late swap money, entered vs no swap on the real standings (dk_eval.py swapmoney): %s %s; season %s (%d nights)." % (
+        last, tot([r for r in rows if r["date"] == last]), tot(rows), len({r["date"] for r in rows}))
+
+
 FIELD_USERS = os.path.join(DK, "field_users.csv")
 FIELD_USERS_COLS = ["date", "draft_group", "contest_id", "contest", "size", "user", "entries", "lineups",
                     "own_sum", "own_avg", "sub5"]
@@ -4920,6 +4992,7 @@ def main():
     sw.add_argument("--sync-repo", default="JonBoyBeats/dk-sync")
     sw.add_argument("--sync", help="a local clone of the sync repo: every <sport>/<group>/swaplog.json with a night record")
     ss = sub.add_parser("smallswap"); ss.add_argument("--mirror", required=True); ss.add_argument("--sync", default=os.path.join(os.path.dirname(__file__), "..", "..", "dk-sync"))
+    sm_ = sub.add_parser("swapmoney"); sm_.add_argument("--mirror", required=True); sm_.add_argument("--sync", default=os.path.join(os.path.dirname(__file__), "..", "..", "dk-sync"))
     ow = sub.add_parser("ownwatch")
     ow.add_argument("--mirror", required=True)
     ms = sub.add_parser("misses")
@@ -4959,7 +5032,7 @@ def main():
     if getattr(a, "mirror", None):
         unshallow(a.mirror)      # a rebuilt-whole file must see every slate (2026-12-13)
     os.makedirs(STANDINGS, exist_ok=True)
-    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "e2shadow": e2shadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
+    return {"nightly": nightly, "gate": gate, "tiles": tiles, "weights": weights, "readout": readout, "cutcheck": cutcheck, "apyield": apyield, "bankcover": bankcover, "fillshadow": fillshadow, "pdfield": pdfield, "cutshadow": cutshadow, "e2shadow": e2shadow, "wucap": wucap, "vapd": vapd, "audit": audit, "calnote": calnote, "calweek": calweek, "ideas": ideas, "risers": risers, "fills": fills, "platoon": platoon, "pairs": pairs, "fieldcheck": fieldcheck, "owncard": owncard, "scan": scan_grade, "projaudit": projaudit, "misses": misses, "ownaudit": ownaudit, "ownwatch": ownwatch, "swaps": swaps, "smallswap": smallswap, "swapmoney": swapmoney, "fieldusers": fieldusers, "fieldlineups": fieldlineups, "stars": stars, "coreshadow": coreshadow, "banknoise": banknoise, "bankprev": bankprev, "qualcheck": qualcheck, "owngrade": owngrade, "projgrade": projgrade, "ownsync": ownsync, "flagjoint": flagjoint, "lab": lab, "scorecard": scorecard, "results": results}[a.cmd](a)
 
 
 if __name__ == "__main__":

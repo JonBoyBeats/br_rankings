@@ -402,6 +402,7 @@ def selection_lines(sel):
                "–" if sm["top10"] is None else "%.0f%%" % (100 * sm["top10"]), "–" if sm["exp_top10"] is None else "%.0f%%" % (100 * sm["exp_top10"]),
                cap_text()), "",
            small_swap_line(), "",
+           E.swap_money_line(), "",
            "The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry "
            "contests / $0.26-$1 fees; 3 flagships small, about %d entries a night (don't size up, don't quit), Pull Up Jumper about %d "
            "(operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field "
