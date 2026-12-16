@@ -133,6 +133,9 @@ jobs:
           # the late-swap standings the DK page synced (JonBoyBeats/dk-sync) into own_eval.csv, each contest once every
           # game is revealed and not already logged, so every slate feeds the chalk-band ownership grade
           python3 scripts/dk_eval.py ownsync || true
+          # late swap money (2026-12-16, Jon via the hub): every contest's entered vs no-swap lineups on the real standings,
+          # from the sync repo's swap logs (../dk-sync, cloned in the CBB morning step); swap_money.csv + the Results line
+          python3 scripts/dk_eval.py swapmoney --mirror ../br-adp-mirror --sync ../dk-sync || true
           python3 scripts/dk_eval.py tiles --mirror ../br-adp-mirror || true
           python3 scripts/dk_eval.py gate || true
           # the cut check: each saved bank's cut / kept / entered lineups, by rule tag, on the real points
@@ -201,6 +204,7 @@ jobs:
         run: |
           python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror || true
           python3 scripts/dk_eval.py fillshadow || true
+          python3 scripts/dk_eval.py swapmoney --mirror ../br-adp-mirror --sync ../dk-sync || true
           python3 scripts/dk_eval.py results > /dev/null || true
       # College contests: every settled tournament on last night's CBB main slate, then its field measures
       # (scripts/nba_contests.py --sport cbb), from the CBB record above for names, closing ADP and points.
