@@ -4111,6 +4111,13 @@ MISS_TAGS = ["late news / scratch", "teammate out", "minutes role change", "newc
              "salary-value spot", "chalk concentration", "Q status", "unexplained"]
 
 
+def split_tags(s):
+    """A misses.csv tags cell as a list: the writer joins with "; "; split on ";" and strip, so " blowout" and "blowout"
+    are one tag whatever the spacing (2026-12-16: a reader splitting on ";" alone counted every tag after the first
+    apart from the same tag in first place)."""
+    return [t.strip() for t in (s or "").split(";") if t.strip()]
+
+
 def misses(a):
     """A3, the biggest-misses log (2026-11-20, BUILD): each graded slate's largest misses on each lens, every one with
     its automatic reason tags (MISS_TAGS; none fits: "unexplained"). misses.csv is rebuilt whole from the graded slate
@@ -4264,7 +4271,7 @@ def misses(a):
         for label, rs in (("week of %s" % mon, [r for r in out if r["date"] >= mon]), ("all %d nights" % len({r["date"] for r in out}), out)):
             c, by = Counter(), defaultdict(Counter)
             for r in rs:
-                for t in r["tags"].split("; "):
+                for t in split_tags(r["tags"]):
                     c[t] += 1; by[t][r["lens"]] += 1
             print("Misses by tag, %s (%d misses on %d slates; a miss can carry several tags):" % (label, len(rs), len({(r["date"], r["draft_group"]) for r in rs})))
             for t, n in c.most_common():
