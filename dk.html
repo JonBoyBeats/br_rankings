@@ -700,8 +700,9 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
   <div class="note" id="srcLine" hidden></div>
+  <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
   <div class="note mut" id="ownLine" hidden></div>
-  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
+  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Field build (from the 2026-12-16 slate, Jon; college only). Build field button (the default): the field builds only when you tap Build field, after your Outs and X's; BANK, CUT and FILL are held while it is older than your marks or projections. Automatic (previous): the field builds itself when the files load and rebuilds on each Mark out"><span class="field-label">Field build</span><select id="fieldBuild"><option value="button" selected>Build field button (default)</option><option value="auto">Automatic (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
   <div class="note" id="srcBankLine" hidden></div>
   <div class="note bad" id="srcSaveLine" hidden></div>
   <div id="srcDiff" hidden></div>
@@ -1803,7 +1804,45 @@ function ownLine() {
   el.textContent += fvbText();
   var bx = $("ownModelBox"); if (bx) bx.hidden = !(VAINFO.model === "VA" && String(slate.day || "") >= OWN_IMP.from);
 }
+/* Build field (2026-12-16, Jon via the hub; versions.csv field-2026-12-16-build-button): from FIELD_BTN.from, college only, the
+   field no longer rebuilds by itself on a file load or a mark. Load the files, set the Outs and X's, tap Build field: the field is
+   built then (the browser's field's view where it applies, else the server's, with the Out rebuild), on the marks and projections
+   of that moment, and stays as built. BANK / CUT / FILL and the other steps that read the field (FVB_WAIT) still wait while it
+   builds, and are held with "Field is older than your marks: rebuild" when it isn't built or a mark (Out, X, Play, put back) or a
+   projection changed after it was (fieldMarksSig). Field build: Automatic (previous) is today's behaviour: adjustField on every
+   load and mark, fvbKick's own browser build. */
+var FIELD_BTN = { from: "2026-12-16", version: "field-2026-12-16-build-button", prev: "field-2026-12-15-src-out" };
+var FB = { dg: null, sig: null, at: null, go: false };
+function fieldBtnOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= FIELD_BTN.from && !($("fieldBuild") && $("fieldBuild").value === "auto"); }
+function fieldMarksSig() {
+  var gj = typeof fvbGj === "function" ? fvbGj() : null;
+  return fvbHash(JSON.stringify([rows.map(function (r) { return [r.id, r.status || "", state.excl[r.id] ? 1 : 0, state.deepIn[r.id] ? 1 : 0,
+    state.qplay && state.qplay[r.id] ? 1 : 0, Math.round(proj(r) * 100)]; }), gj ? Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }) : null]));
+}
+function fieldStale() {
+  if (!fieldBtnOn()) return null;
+  if (FB.dg !== String(slate.draft_group_id)) return "Field not built yet: tap Build field";
+  return FB.sig !== fieldMarksSig() ? "Field is older than your marks: rebuild" : null;
+}
+function fieldBuildPaint() {
+  var bx = $("fieldBuildBox"); if (!bx) return;
+  bx.hidden = !fieldBtnOn(); if (bx.hidden) return;
+  var why = fieldStale(), ln = $("fieldBuildLine");
+  ln.textContent = why || "Field built " + new Date(FB.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " on your current marks.";
+  ln.className = why ? "warn" : "mut";
+}
+function fieldBuildRun() {
+  if (!slate || !fieldBtnOn()) return;
+  FB.dg = String(slate.draft_group_id); FB.sig = fieldMarksSig(); FB.at = Date.now(); FB.go = true;
+  adjustField(); renderPlayers(); if (view.panel) renderTeamPanel();
+}
 function adjustField() {
+  if (!fieldBtnOn()) return adjustFieldNow();
+  if (FB.go) { FB.go = false; adjustFieldNow(); }
+  else if (FB.dg !== String(slate.draft_group_id)) { fieldAdj = null; VAINFO = { model: "V0", why: "the field isn't built yet (Build field)" }; ownLine(); }
+  fieldBuildPaint();
+}
+function adjustFieldNow() {
   fieldAdj = null; fvbKick();
   var F0 = fieldDoc && slate && fieldDoc.slates[String(slate.draft_group_id)];
   if (!F0 || !F0.field) { VAINFO = { model: "V0", why: "no simulated field" }; ownLine(); return; }
@@ -2327,6 +2366,7 @@ function panelKeep(r) {
   return view.showAll || r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || !!state.lock[r.id] || !!state.excl[r.id];
 }
 function renderPlayers() {
+  fieldBuildPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
     if (view.pos === "G" && !isG(r)) return false;
@@ -2729,12 +2769,20 @@ async function fvbBuild(dg, key, P, gj, fvc, srv) {
   FVB.done[dg] = { key: key, F: fvbDoc(srv, b, fvc, Object.keys(gj).length, meta) };
   fvbGjFile(dg);
   if (stale()) return;
+  if (fieldBtnOn()) FB.go = true;          // a build Build field started: it applies when in
   adjustField(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 // a step that reads the field or the ownership waits for the field's view being built here (hub 12-12 15:44Z): the click is held,
 // the button reads "Waiting for the field's view… N%", and the same click runs once the build is in (no extra click)
 var FVB_WAIT = ["apRun", "bankDraw", "bankDraw9", "cutRun", "pfRun", "swapRun", "quickRun", "quickMore", "varRun", "scanRun", "swinOpen"];
-function fvbPending() { if (!slate) return false; fvbKick(); return !!FVB.busy && FVB.busy.indexOf(String(slate.draft_group_id) + "|") === 0; }
+function fvbPending() { if (!slate) return false; if (!fieldBtnOn()) fvbKick(); return !!FVB.busy && FVB.busy.indexOf(String(slate.draft_group_id) + "|") === 0; }
+// Build field (2026-12-16): a step held while the field is older than the marks (fieldStale); a build under way waits as above
+document.addEventListener("click", function (e) {
+  var bt = e.target && e.target.closest && e.target.closest("button"); if (!bt || FVB_WAIT.indexOf(bt.id) < 0 || !slate || fvbPending()) return;
+  var why = fieldStale(); if (!why) return;
+  e.preventDefault(); e.stopImmediatePropagation(); fieldBuildPaint();
+  var ln = $("fieldBuildLine"); if (ln) ln.textContent = why + " (" + bt.textContent.trim() + " held)";
+}, true);
 document.addEventListener("click", function (e) {
   var bt = e.target && e.target.closest && e.target.closest("button"); if (!bt || FVB_WAIT.indexOf(bt.id) < 0 || !fvbPending()) return;
   e.preventDefault(); e.stopImmediatePropagation();
@@ -8939,6 +8987,7 @@ function srcSumParts() {
   if ($("ownModel").value !== "imp") A("Ownership: VA (previous)", "warn");
   if ($("pujModel").value !== "stack") A("Pull Up Jumper field (previous)", "warn");
   if ($("srcRules").value !== "rules") A("Source rules: blend (previous)", "warn");
+  if ($("fieldBuild").value !== "button") A("Field build: Automatic (previous)", "warn");
   if (BLEND && BLEND.rules && Object.keys(BLEND.flag).length) A("News check: " + Object.keys(BLEND.flag).length, "warn", "Untagged, ours 15+ minutes, Gajewski 0: " + rows.filter(function (r) { return BLEND.flag[r.id]; }).map(function (r) { return r.name; }).join(", "));
   if (VAINFO && VAINFO.model && VAINFO.model !== "VA" && BLEND && BLEND.sources && BLEND.sources.length) A("Ownership: " + VAINFO.why + ", ours", "warn");
   var bad = SRCBANK_MSGS.filter(function (m) { return !/banked to private repo \u2713|already banked/.test(m); });     // anything but banked: not banked, no token, an error
@@ -8952,11 +9001,13 @@ function srcSumParts() {
    the swap contest list, the upload check) stay as they are: they are things to act on; the build line has its own Details. */
 var STEP_ROLLS = CBB_ONLY ? ["apStatus", "cutStatus", "cutBankLine", "bpStatus", "fillUnder", "swapStatus", "swapEV"].filter($).map(function (id) { return rollUp(id + "Roll", [$(id)]); }) : [];
 var SRC_ROLL = CBB_ONLY ? rollUp("srcRoll", ["srcLine", "ownLine", "ownModelBox", "srcBankLine", "srcSaveLine"].map($),
-  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"], [$("srcRules"), "change"]] }) : null;
+  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"], [$("fieldBuild"), "change"], [$("srcRules"), "change"]] }) : null;
 $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlayers(); });
+$("fieldBuild").addEventListener("change", function () { adjustField(); renderPlayers(); });
+$("fieldBuildRun").addEventListener("click", fieldBuildRun);
 $("srcRules").addEventListener("change", function () { blendLoad(); renderPlayers(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
