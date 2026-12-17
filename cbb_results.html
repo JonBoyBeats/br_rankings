@@ -11,7 +11,8 @@
 <style>
   /* The CBB DraftKings Results tab: from 2026-12-17 (the CBB freeze) the tracked lines 1a-8a only (tracked.js over
      analysis/cbb/dk/tracked.json, scripts/dk_tracked.py), styled by results.css; results.json is still written.
-     PREVIOUS (2026-12-02): results.js over analysis/cbb/dk/results.json (scripts/dk_results.py). */
+     PREVIOUS (2026-12-02): results.js over analysis/cbb/dk/results.json (scripts/dk_results.py). From 2026-12-17 (Jon) the
+     contest P&L comes back under the tracked lines: results.js BRResults.loadPnl over results.json "money" only. */
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -75,6 +76,8 @@
     </div>
   </div>
   <div id="tracked"></div>
+  <!-- contest results (P&L), 2026-12-17 (Jon via the hub): our contest money from results.json, under the tracked lines -->
+  <div id="pnl"></div>
   <!-- the review tools (2026-12-17, hub Q8): data producers for misses / own_queue / lock_queue, not tracked lines -->
   <details class="rv-fold" id="reviewTools">
     <summary>Review tools (not tracked)</summary>
@@ -89,6 +92,8 @@
 <script>BROwnReview.load(document.getElementById("ownReview"));</script>
 <script src="minutes_review.js"></script>
 <script>BRMinutesReview.load(document.getElementById("minReview"));</script>
+<script src="results.js"></script>
+<script>BRResults.loadPnl("analysis/cbb/dk/results.json", document.getElementById("pnl"));</script>
 <script src="tracked.js"></script>
 <script>BRTracked.load("analysis/cbb/dk/tracked.json", document.getElementById("tracked"));</script>
 </body>

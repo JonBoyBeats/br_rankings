@@ -22,6 +22,7 @@ const ORDER = ["1a", "1b", "2a", "2b", "2c", "2d", "2e", "2f", "2g", "3a", "4a",
     });
     await pg.goto("http://results.test/cbb_results.html");
     await pg.waitForSelector("#tracked .tk-line, #tracked .brr-empty");
+    await pg.waitForSelector("#pnl .brr-card, #pnl .brr-empty");
     const o = await pg.evaluate(() => ({
       ids: [...document.querySelectorAll("#tracked .tk-line")].map(d => d.id.replace("line-", "")),
       sums: [...document.querySelectorAll("#tracked .tk-line > summary")].map(s => s.textContent),
@@ -32,6 +33,11 @@ const ORDER = ["1a", "1b", "2a", "2b", "2c", "2d", "2e", "2f", "2g", "3a", "4a",
         && ["minReview", "ownReview", "lockReview"].every(id => d.contains(document.getElementById(id))); })(),
       last: (() => { const t = document.getElementById("tracked"), r = document.getElementById("reviewTools"); return !!(t.compareDocumentPosition(r) & 4); })(),
       oldGone: !document.getElementById("results"),
+      pnl: (() => { const p = document.getElementById("pnl"), t = document.getElementById("tracked"), r = document.getElementById("reviewTools");
+        return { between: !!(t.compareDocumentPosition(p) & 4) && !!(p.compareDocumentPosition(r) & 4) && !r.contains(p),
+                 title: (p.querySelector("h2") || {}).textContent, tiles: [...p.querySelectorAll(".brr-tile .v")].map(x => x.textContent),
+                 heads: [...p.querySelectorAll("h3, summary")].map(x => x.textContent), nights: p.querySelectorAll("table")[1] ? p.querySelectorAll("table")[1].tBodies[0].rows.length : 0,
+                 noArms: !/\bshadow|\barms?\b|\btest\b/i.test([...p.querySelectorAll("h3, th")].map(x => x.textContent).join(" ")) }; })(),
       scrollX: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     const tag = w + "px: ";
     check(tag + "no page errors", !errors.length, errors);
@@ -41,6 +47,13 @@ const ORDER = ["1a", "1b", "2a", "2b", "2c", "2d", "2e", "2f", "2g", "3a", "4a",
     check(tag + "review tools folded, closed, at the bottom", o.folded && o.last);
     check(tag + "the old results.js tab is gone", o.oldGone);
     check(tag + "no horizontal page scroll", o.scrollX <= 0, o.scrollX);
+    // contest results (P&L), 2026-12-17: under the tracked lines, above the review fold, money only, the season net as results.json's
+    const M = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cbb/dk/results.json"))).money;
+    const sn = (M.totals.net > 0 ? "+" : M.totals.net < 0 ? "\u2212" : "") + "$" + Math.abs(M.totals.net).toFixed(2);
+    check(tag + "P&L section between the tracked lines and the review fold", o.pnl.between && o.pnl.title === "Contest results (P&L)", o.pnl);
+    check(tag + "P&L season net tile is results.json's totals.net", o.pnl.tiles[0] === sn, [o.pnl.tiles[0], sn]);
+    check(tag + "P&L by contest type and by night (every night)", o.pnl.heads.includes("By contest type (season)") && o.pnl.heads.includes("By night (" + M.nights.length + ")") && o.pnl.nights === M.nights.length, [o.pnl.heads, o.pnl.nights]);
+    check(tag + "P&L shows no shadow or test arms", o.pnl.noArms);
     if (process.env.SHOT) {
       await pg.screenshot({ path: path.join(process.env.SHOT, "tracked_" + w + ".png"), fullPage: true });
       await pg.evaluate(() => document.querySelectorAll("#line-6a, #line-1a").forEach(d => d.open = true));

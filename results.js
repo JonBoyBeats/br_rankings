@@ -332,5 +332,46 @@
       .catch(function (e) { root.innerHTML = '<div class="brr-empty">Couldn’t load the results (' + e.message + ").</div>"; });
   }
 
-  window.BRResults = { render: render, load: load, isDue: isDue };
+  // The contest P&L alone (2026-12-17, Jon via the hub: the CBB Results tab under the tracked lines): our actual contest
+  // money from results.json "money" only (the ticket rule already applied there, as in 7b), no shadow or test arms.
+  function cents(v) { return num(v) ? (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(2) : "–"; }
+  function scents(v) { return num(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2) : "–"; }
+  function pnl(D, root) {
+    root.innerHTML = "";
+    root.classList.add("brr");
+    var M = D.money || {}, t = M.totals, N = M.nights || [];
+    var c = card("pnl", "Contest results (P&L)", "Our entered lineups only: cash won minus entry fees. Won qualifier tickets count $0 back; " +
+      "ticket-paid entries count $0 fee. Same money as 7b above, which counts the last 7 slates.");
+    if (!t) { c.appendChild(h("div", { class: "brr-empty", text: "No contest results yet." })); root.appendChild(c); return; }
+    var L = N.slice(-7), sum = function (k) { return L.reduce(function (a, n) { return a + (n[k] || 0); }, 0); };
+    var lf = sum("fees"), ln = sum("net");
+    c.appendChild(h("div", { class: "brr-tiles" }, [
+      tile("Season net", scents(t.net), "on " + cents(t.fees) + " in fees · ROI " + spct(t.roi), tone(t.net)),
+      tile("Last 7 nights", L.length ? scents(ln) : "–", L.length ? "on " + cents(lf) + " · " + L[0].date.slice(5) + " to " + L[L.length - 1].date.slice(5) : null, tone(ln)),
+      tile("Entries", num(t.entries) ? t.entries.toLocaleString() : "–", cents(t.won) + " won")]));
+    var ch = M.series ? lineChart(M.series) : null;
+    if (ch) { c.appendChild(h("h3", { text: "Running net" })); c.appendChild(ch); }
+    if ((M.by_type || []).length) {
+      c.appendChild(h("h3", { text: "By contest type (season)" }));
+      c.appendChild(table(["", "Net", "ROI", "Fees", "Won", "Entries"], M.by_type.map(function (g) {
+        return [g.label, h("span", { class: tone(g.net), text: scents(g.net) }), spct(g.roi), cents(g.fees), cents(g.won), num(g.entries) ? g.entries.toLocaleString() : "–"];
+      }), [0, 1, 1, 1, 1, 1]));
+    }
+    if (N.length) {
+      var nf = h("details", { class: "brr-fold" }, [h("summary", { text: "By night (" + N.length + ")" })]);
+      nf.appendChild(table(["Night", "Net", "Running", "Fees", "Won", "Entries", "Contests"], N.slice().reverse().map(function (n) {
+        return [n.date.slice(5), h("span", { class: tone(n.net), text: scents(n.net) }), scents(n.net_cum), cents(n.fees), cents(n.won), n.entries, n.contests];
+      }), [0, 1, 1, 1, 1, 1, 1]));
+      c.appendChild(nf);
+    }
+    root.appendChild(c);
+  }
+  function loadPnl(url, root) {
+    return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { pnl(d, root); return d; })
+      .catch(function (e) { root.innerHTML = '<div class="brr-empty">Couldn’t load the contest results (' + e.message + ").</div>"; });
+  }
+
+  window.BRResults = { render: render, load: load, isDue: isDue, pnl: pnl, loadPnl: loadPnl };
 })();
