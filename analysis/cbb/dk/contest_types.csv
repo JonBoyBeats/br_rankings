@@ -247,3 +247,30 @@ date,draft_group,contest_id,contest,fee,seats,max_per_user,type,class,rule
 2026-12-14,158001,198818700,CBB $100 And-One,1,118,3,mains,main,fee
 2026-12-14,158001,198818707,CBB $500 Pull Up Jumper,15,39,3,sharp,small,fee
 2026-12-12,157995,198734307,CBB $100 Big Five,5,23,2,sharp,small,fee
+2026-12-15,158003,198817850,CBB $7K Pull Up Jumper [$2K to 1st],15,549,16,flagship,flagship,fee
+2026-12-15,158003,198817852,CBB $500 Big Five,5,118,3,small,small,fee
+2026-12-15,158003,198817853,CBB $1.25K And-One,1,1486,20,mains,main,fee
+2026-12-15,158003,198817854,CBB $200 Quarter Jukebox,0.25,951,20,mains,main,fee
+2026-12-15,158003,198817855,CBB $1.25K Full Court Press [3 Entry Max],33,44,3,sharp,small,fee
+2026-12-15,158003,198817857,CBB $1K High Five [Single Entry],5,237,1,small,small,fee
+2026-12-15,158003,198817933,CBB $100 Dime Time [Just $0.10!],0.1,1189,20,mains,main,fee
+2026-12-15,158003,198817936,CBB $520 King of the Bracket Qualifier Satellite,46,13,2,sharp,small,fee
+2026-12-15,158003,198817937,CBB $150 King of the Bracket Qualifier Satellite,11,16,2,sharp,small,fee
+2026-12-15,158003,198817938,CBB $30 King of the Bracket Qualifier Satellite,1,35,2,mains,main,fee
+2026-12-15,158003,198817939,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
+2026-12-16,158423,198852012,CBB $355 Fadeaway [Single Entry],50,8,1,sharp,small,fee
+2026-12-16,158423,198852013,CBB $750 Full Court Press [2 Entry Max],33,26,2,sharp,small,fee
+2026-12-16,158423,198852014,CBB $6K Pull Up Jumper [$2K to 1st],15,470,14,flagship,flagship,fee
+2026-12-16,158423,198852015,CBB $500 Big Five,5,118,3,small,small,fee
+2026-12-16,158423,198852016,CBB $1.25K And-One,1,1486,20,mains,main,fee
+2026-12-16,158423,198852017,CBB $200 Quarter Jukebox,0.25,951,20,mains,main,fee
+2026-12-16,158423,198852019,CBB $1K High Five [Single Entry],5,237,1,small,small,fee
+2026-12-16,158423,198852071,CBB $100 Dime Time [Just $0.10!],0.1,1189,20,mains,main,fee
+2026-12-16,158423,198852075,CBB $150 King of the Bracket Qualifier Satellite,11,16,2,sharp,small,fee
+2026-12-16,158423,198852076,CBB $30 King of the Bracket Qualifier Satellite,1,35,2,mains,main,fee
+2026-12-16,158423,198852077,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
+2026-12-15,158003,198835290,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
+2026-12-15,158003,198845769,CBB $150 King of the Bracket Qualifier Satellite,11,16,2,sharp,small,fee
+2026-12-15,158003,198846065,CBB $50 Quarter Jukebox [Just $0.25!],0.25,237,7,mains,main,fee
+2026-12-15,158003,198846123,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
+2026-12-15,158003,198849799,CBB $150 And-One,1,178,5,mains,main,fee

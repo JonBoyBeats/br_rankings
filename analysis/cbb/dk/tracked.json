@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-17T13:50Z",
-  "through": "2026-12-14",
+  "generated": "2026-12-17T15:55Z",
+  "through": "2026-12-16",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-17T11:25:43Z"
+  "source_grades_at": "2026-12-17T14:25:16Z"
  },
  "sections": [
   {
@@ -677,12 +677,12 @@
     {
      "id": "3a",
      "name": "Ownership miss vs real",
-     "value": "2.84 (mean of nights)",
-     "verdict": "Reading: 0 of 7 nights",
-     "n": 1099,
+     "value": "2.78 (mean of nights)",
+     "verdict": "Reading: 2 of 7 nights",
+     "n": 1095,
      "nights": 7,
      "window": "rolling 7",
-     "baseline": "set from the first 7 nights from 2026-12-15 (0 so far); reference 2.12 (research rebuild, different measure)",
+     "baseline": "set from the first 7 nights from 2026-12-15 (2 so far); reference 2.12 (research rebuild, different measure)",
      "method": "Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than the baseline by more than 2 x the night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands. Until the baseline's 7 nights exist: \"Reading\".",
      "feeds": "1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
      "columns": [
@@ -698,30 +698,6 @@
       "Worse > 2 SE"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       1783,
-       148,
-       2.83,
-       0.4,
-       10.29,
-       4.85,
-       1.12,
-       ""
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       1189,
-       89,
-       3.25,
-       0.63,
-       10.38,
-       5.31,
-       0.74,
-       ""
-      ],
       [
        "2026-12-11",
        "157993",
@@ -780,6 +756,30 @@
        7.46,
        4.84,
        0.45,
+       ""
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       1486,
+       113,
+       2.83,
+       0.48,
+       8.84,
+       6.63,
+       0.55,
+       ""
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       1486,
+       120,
+       2.78,
+       0.49,
+       11.33,
+       6.76,
+       0.43,
        ""
       ]
      ],
@@ -881,15 +881,15 @@
        "rows": [
         [
          "2026-12-09_157973",
-         2.83,
+         null,
          2.28,
-         -0.55
+         null
         ],
         [
          "2026-12-10_157975",
-         3.25,
+         null,
          3.14,
-         -0.11
+         null
         ],
         [
          "2026-12-11_157993",
@@ -1141,9 +1141,9 @@
     {
      "id": "5a",
      "name": "Bank coverage: real top 100 within 2",
-     "value": "70.3%",
+     "value": "71.5%",
      "verdict": "Holding",
-     "n": 3400,
+     "n": 3300,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "59.6%",
@@ -1157,23 +1157,23 @@
      "rows": [
       [
        "AP2 base",
-       65.3,
-       3400
+       69.2,
+       3300
       ],
       [
        "AP2 bust",
-       48.6,
-       3400
+       42.8,
+       3300
       ],
       [
        "AP2 shock",
-       41.1,
-       3400
+       33.0,
+       3300
       ],
       [
        "variant",
-       26.2,
-       3400
+       21.5,
+       3300
       ]
      ],
      "note": null
@@ -1181,9 +1181,9 @@
     {
      "id": "6a",
      "name": "Cut coverage: kept 2,000 vs real top 100 within 2",
-     "value": "58.8%",
+     "value": "55.4%",
      "verdict": "Keep",
-     "n": 2920,
+     "n": 2820,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "49.3% (flagship: real top 20)",
@@ -1198,22 +1198,6 @@
       "6a / 5a"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       70.6,
-       36.9,
-       5.0,
-       0.52
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       97.2,
-       93.8,
-       38.0,
-       0.97
-      ],
       [
        "2026-12-11",
        "157993",
@@ -1253,6 +1237,22 @@
        97.6,
        59.0,
        0.98
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       86.4,
+       54.3,
+       5.2,
+       0.63
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       94.2,
+       52.2,
+       6.2,
+       0.55
       ]
      ],
      "note": null
@@ -1260,9 +1260,9 @@
     {
      "id": "7a",
      "name": "Entered coverage: entered vs real top 100 within 2",
-     "value": "23.0%",
+     "value": "18.8%",
      "verdict": "Holding",
-     "n": 3400,
+     "n": 3300,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "14.0%",
@@ -1278,17 +1278,17 @@
      "rows": [
       [
        "flagship",
-       71.5,
-       70.8,
-       25.0,
-       0.35
+       74.7,
+       58.3,
+       18.5,
+       0.32
       ],
       [
        "main",
-       70.1,
-       58.3,
-       22.6,
-       0.39
+       70.9,
+       55.3,
+       18.8,
+       0.34
       ]
      ],
      "note": null
@@ -1302,7 +1302,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "+$997.31 on $1893.95 fees (season -$184.27)",
+     "value": "-$112.90 on $2116.55 fees (season -$653.72)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -1320,24 +1320,6 @@
       "Night"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       430.0,
-       121.51,
-       null,
-       33.0,
-       584.51
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       90.0,
-       -0.75,
-       null,
-       -33.0,
-       56.25
-      ],
       [
        "2026-12-11",
        "157993",
@@ -1382,6 +1364,24 @@
        10.0,
        56.0,
        191.7
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       -240.0,
+       -27.45,
+       84.0,
+       20.0,
+       -163.45
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       -150.0,
+       -26.0,
+       -110.0,
+       -20.0,
+       -306.0
       ]
      ],
      "note": null
@@ -1418,9 +1418,9 @@
     {
      "id": "8a",
      "name": "Swap money: swapped vs unswapped",
-     "value": "+$217.28 last 7 (season +$225.18)",
+     "value": "+$299.58 last 7 (season +$301.73)",
      "verdict": "Keep",
-     "n": 321,
+     "n": 386,
      "nights": 7,
      "window": "rolling 7 plus season",
      "baseline": "$0 (no swap)",
@@ -1436,15 +1436,6 @@
       "Below -2 SE"
      ],
      "rows": [
-      [
-       "2026-12-05",
-       "157591",
-       2,
-       -5.75,
-       5.25,
-       -37.0,
-       ""
-      ],
       [
        "2026-12-06",
        "157593",
@@ -1497,6 +1488,15 @@
        169.57,
        84.61,
        551.8,
+       ""
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       67,
+       76.55,
+       139.26,
+       -378.8,
        ""
       ]
      ],
