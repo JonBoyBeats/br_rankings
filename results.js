@@ -336,18 +336,22 @@
   // money from results.json "money" only (the ticket rule already applied there, as in 7b), no shadow or test arms.
   function cents(v) { return num(v) ? (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(2) : "–"; }
   function scents(v) { return num(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2) : "–"; }
-  function pnl(D, root) {
+  function pnl(D, root, T) {
     root.innerHTML = "";
     root.classList.add("brr");
     var M = D.money || {}, t = M.totals, N = M.nights || [];
     var c = card("pnl", "Contest results (P&L)", "Our entered lineups only: cash won minus entry fees. Won qualifier tickets count $0 back; " +
-      "ticket-paid entries count $0 fee. Same money as 7b above, which counts the last 7 slates.");
+      "ticket-paid entries count $0 fee. Same money as 7b above.");
     if (!t) { c.appendChild(h("div", { class: "brr-empty", text: "No contest results yet." })); root.appendChild(c); return; }
-    var L = N.slice(-7), sum = function (k) { return L.reduce(function (a, n) { return a + (n[k] || 0); }, 0); };
+    // "Last 7 slates": 7b's own window (tracked.json 7b rows: one per slate, a night can hold two), so the tile is 7b's
+    // number; without tracked.json, the last 7 nights
+    var b7 = T && (T.sections || []).reduce(function (a, s) { return a.concat(s.lines || []); }, []).filter(function (l) { return l.id === "7b"; })[0];
+    var w7 = b7 && (b7.rows || []).length ? b7.rows.map(function (r) { return r[0]; }) : null;
+    var L = w7 ? N.filter(function (n) { return w7.indexOf(n.date) >= 0; }) : N.slice(-7), sum = function (k) { return L.reduce(function (a, n) { return a + (n[k] || 0); }, 0); };
     var lf = sum("fees"), ln = sum("net");
     c.appendChild(h("div", { class: "brr-tiles" }, [
       tile("Season net", scents(t.net), "on " + cents(t.fees) + " in fees · ROI " + spct(t.roi), tone(t.net)),
-      tile("Last 7 nights", L.length ? scents(ln) : "–", L.length ? "on " + cents(lf) + " · " + L[0].date.slice(5) + " to " + L[L.length - 1].date.slice(5) : null, tone(ln)),
+      tile(w7 ? "Last 7 slates" : "Last 7 nights", L.length ? scents(ln) : "–", L.length ? "on " + cents(lf) + " · " + L[0].date.slice(5) + " to " + L[L.length - 1].date.slice(5) : null, tone(ln)),
       tile("Entries", num(t.entries) ? t.entries.toLocaleString() : "–", cents(t.won) + " won")]));
     var ch = M.series ? lineChart(M.series) : null;
     if (ch) { c.appendChild(h("h3", { text: "Running net" })); c.appendChild(ch); }
@@ -366,10 +370,11 @@
     }
     root.appendChild(c);
   }
-  function loadPnl(url, root) {
-    return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { pnl(d, root); return d; })
+  function loadPnl(url, root, trackedUrl) {
+    var get = function (u) { return fetch(u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); };
+    return Promise.all([get(url), trackedUrl ? get(trackedUrl).catch(function () { return null; }) : null])
+      .then(function (x) { pnl(x[0], root, x[1]); return x[0]; })
       .catch(function (e) { root.innerHTML = '<div class="brr-empty">Couldn’t load the contest results (' + e.message + ").</div>"; });
   }
 
