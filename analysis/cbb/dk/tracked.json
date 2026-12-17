@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-17T00:45Z",
+  "generated": "2026-12-17T00:51Z",
   "through": "2026-12-14",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
   "source_grades_at": "2026-12-13T16:25:16Z"
@@ -79,7 +79,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     }
    ]
   },
@@ -100,7 +100,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2b",
@@ -115,7 +115,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2c",
@@ -130,7 +130,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2d",
@@ -145,7 +145,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2e",
@@ -160,7 +160,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2f",
@@ -175,7 +175,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     },
     {
      "id": "2g",
@@ -487,7 +487,8 @@
        ""
       ]
      ],
-     "note": "the layer ladder and the leftover check: no data tonight (battle-royale-research)"
+     "note": "the layer ladder and the leftover check: no data tonight (battle-royale-research)",
+     "extra": []
     }
    ]
   },
@@ -508,7 +509,7 @@
      "feeds": "",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
     }
    ]
   },

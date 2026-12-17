@@ -41,6 +41,11 @@
     var x = h("div", { class: "x" }, [
       kv("How", l.method), kv("Window", l.window + (l.nights ? " (" + l.nights + (l.nights === 1 ? " night" : " nights") + ")" : "")),
       kv("Baseline", l.baseline), kv("Feeds / how", l.feeds), kv("Note", l.note), table(l.columns, l.rows)]);
+    (l.extra || []).forEach(function (t) {     // 3a's layer ladder and leftover check
+      x.appendChild(h("div", { class: "tk-sub", text: t.title }));
+      var tb = table(t.columns, t.rows);
+      if (tb) x.appendChild(tb);
+    });
     return h("details", { class: "brr-arm tk-line", id: "line-" + l.id }, [head, x]);
   }
 

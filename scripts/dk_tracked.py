@@ -196,10 +196,17 @@ def line_3a(src):
                     "by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands." % BASE_3A,
              feeds="1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
              columns=["Date", "Slate", "Entries", "Players", "Miss", "SE"] + [b[0] for b in OWN_BANDS] + ["Worse > 2 SE"], rows=tab, note=note)
+    d["extra"] = []
     if lad:
-        d["ladder"] = lad
+        d["extra"].append({"title": "Layer ladder: the miss after each step of the live chain (rebuilt at lock); a step hurts when "
+                                    "it raises the miss on 5 of 7 nights",
+                           "columns": ["Slate"] + list(lad.get("steps") or []),
+                           "rows": (lad.get("rows") or []) + [["mean"] + list(lad.get("mean") or []),
+                                                              ["nights worse than the step before"] + list(lad.get("worse_nights") or [])]})
     if left:
-        d["leftover"] = left
+        d["extra"].append({"title": "Leftover check: t of each variable in the night's regression of the live miss (ours - real); "
+                                    "a variable leans when |t| > 2 the same way on 6 of 7 nights",
+                           "columns": ["Slate"] + list(left.get("variables") or []), "rows": left.get("rows") or []})
     return d
 
 
@@ -464,8 +471,9 @@ def src_lines(src, generated):
             out[id_] = line(id_, d.get("name") or name, **{k: v for k, v in d.items() if k in ("value", "verdict", "n", "nights", "window",
                             "baseline", "method", "feeds", "columns", "rows", "note")})
         else:
-            out[id_] = line(id_, name, verdict=None, note="no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) "
-                                                         "are not in the mirror%s" % ((" (source grades %s)" % generated) if generated else ""))
+            out[id_] = line(id_, name, verdict=None, note="no data tonight: battle-royale-research did not send this line (%s)"
+                            % (("tracked: " + str(src.get("status"))) if src else "no tracked aggregates in the mirror's source grades"
+                               + ((", generated %s" % generated) if generated else "")))
     return out
 
 
