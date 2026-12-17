@@ -35,10 +35,12 @@ DEFS = {
               "band (the field is 1% in every band). Then how often you reached each line, the "
               "cash line to the top 0.1%: your finishes there over what the field's rate gives (1.00x is the field; cash uses each "
               "night's field cash rate).",
-    "t1": "Afternoon T1 (the button's tier at the PM lock). Every pair ETR's order and ADP's order put differently: the top-1% "
+    "t1": "Stopped 2026-12-17 (cut from the nightly): the top-1% multiples here no longer update (money_tiers.json). "
+          "Afternoon T1 (the button's tier at the PM lock). Every pair ETR's order and ADP's order put differently: the top-1% "
           "multiple of ETR's first minus ADP's first, averaged for the night. Marker: the side your PM board took. Tally on "
           "points, pushes under 3.",
-    "t2": "Afternoon T2, the same ETR-vs-ADP pairs. Elite-break teams (contest side's t2-elite-break) against the rest. "
+    "t2": "Stopped 2026-12-17 (cut from the nightly): the top-1% multiples here no longer update (money_tiers.json). "
+          "Afternoon T2, the same ETR-vs-ADP pairs. Elite-break teams (contest side's t2-elite-break) against the rest. "
           "Your 1/2 and 2/3 turn decisions: your share against the field's, each with its top-1% multiple.",
     "pod": "The main read on whether your moves help. Every real pod and seat replayed off your locked list and off each other "
            "list, placed in the real standings (contest side's pod replay). Each bar: your list's top-10% (or top-1%) rate minus "
@@ -47,11 +49,13 @@ DEFS = {
            "use (the ETR-tier button, pure ETR, ETR with the button's T5 rule; each row the first minus the second, since the "
            "PM button went to ETR tiers), and top 1% at your real seats against your list there. Each tier's own read (your "
            "moves in it, its ETR order) opens that tier's card below.",
-    "t34": "Secondary to the pod replay. Your moves against the button in the tier (takes_history.csv, Q-tagged pairs left out): for each move, the top-1% "
+    "t34": "Stopped 2026-12-17 (cut from the nightly): your moves no longer update (takes_history.csv, money_tiers.json). "
+          "Secondary to the pod replay. Your moves against the button in the tier (takes_history.csv, Q-tagged pairs left out): for each move, the top-1% "
            "multiple of the player you moved up minus the player you moved down, in that window; summed for the night, "
            "with a running total. Tally on points, pushes under 3. VALUE / normal / PRICEY: your share of lineups holding "
            "one against the field's, each group's top-1% multiple.",
-    "t5": "Drafted picks only. Lineups holding a T5 pick drafted in under 60% of pods, one at or over 60%, and (their own group) "
+    "t5": "Stopped 2026-12-17 (cut from the nightly): the groups' multiples no longer update (money_tiers.json); round 6 and swaps still do. "
+          "Drafted picks only. Lineups holding a T5 pick drafted in under 60% of pods, one at or over 60%, and (their own group) "
           "a T4 PRICEY player the button dropped into T5 (its tier before the T5 rules; left out of the two 60% groups so "
           "those read T5 leverage only): your share of lineups against the field's, each group's top-1% multiple. Second: your round-6 pick (each lineup's latest-ADP drafted pick, played) against the field's "
           "average round-6 pick, in points. Swaps apart: your swap list's player against the one your PM list would have "

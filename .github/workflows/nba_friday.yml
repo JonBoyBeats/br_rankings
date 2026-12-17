@@ -3,9 +3,10 @@ name: NBA Friday report
 # the nightly so its runtime doesn't grow. Starts when the nightly record finishes (GitHub's own cron runs hours late
 # here), and goes on only on a Friday morning, Pacific; or by hand.
 on:
-  workflow_run:
-    workflows: ["NBA daily record"]
-    types: [completed]
+  # cut 2026-12-17 (Jon): by hand only; was workflow_run on "NBA daily record" (completed)
+  # workflow_run:
+  #   workflows: ["NBA daily record"]
+  #   types: [completed]
   workflow_dispatch:
     inputs:
       monthly: { description: 'Also rerun the monthly tests (edge by tier, duds and smashes)', type: boolean, default: false }

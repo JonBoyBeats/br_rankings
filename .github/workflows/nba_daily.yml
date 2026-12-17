@@ -7,7 +7,7 @@ on:
     - cron: '17 9 * * *'
     # 8:17pm PT (7:17 in standard): tomorrow's Recent notes only, from every game already in, so the
     # next day's slate has them the night before; the 2:17am run refreshes anyone who played tonight
-    - cron: '17 3 * * *'
+    # cut 2026-12-17 (Jon): - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       evening: { description: "The 8pm run: only tomorrow's Recent notes", type: boolean, default: false }
@@ -50,31 +50,31 @@ jobs:
         continue-on-error: true
         run: python3 scripts/nba_dk_ratio.py
       # Review section 13's five lineup traits, ours / field / Top 1% per main slate (~30s; analysis/nba/report/lineup_traits.*)
-      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
-        name: Lineup traits
-        continue-on-error: true
-        run: python3 scripts/nba_lineup_traits.py > /dev/null
+      # cut 2026-12-17 (Jon): - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+      #   name: Lineup traits
+      #   continue-on-error: true
+      #   run: python3 scripts/nba_lineup_traits.py > /dev/null
       # The draft-window forward test: ours vs the field per window, our nightly mix vs 45/15/40 (analysis/nba/report/draft_windows.*)
       - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
         name: Draft windows
         continue-on-error: true
         run: python3 scripts/nba_draft_windows.py --mirror ../br-adp-mirror > /dev/null
       # The seat rules (adopted 2026-12-02, section 10b): our teams' compliance by estimated seat, nightly vs PREVIOUS
-      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
-        name: Seat rules
-        continue-on-error: true
-        run: python3 scripts/nba_seat_rules.py --mirror ../br-adp-mirror > /dev/null
+      # cut 2026-12-17 (Jon): - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+      #   name: Seat rules
+      #   continue-on-error: true
+      #   run: python3 scripts/nba_seat_rules.py --mirror ../br-adp-mirror > /dev/null
       # Our morning Proj against ETR's first upload, read against ADP (scripts/nba_etr_match.py)
-      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
-        name: ETR match
-        continue-on-error: true
-        run: python3 scripts/nba_etr_match.py --mirror ../br-adp-mirror > /dev/null
+      # cut 2026-12-17 (Jon): - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+      #   name: ETR match
+      #   continue-on-error: true
+      #   run: python3 scripts/nba_etr_match.py --mirror ../br-adp-mirror > /dev/null
       # Every ETR scenario file from the gist's history, next to the main file it came with (scripts/nba_etr_scenarios.py):
       # analysis/nba/daily/etr_scenarios.csv, for the study of the out bump against ETR's own
-      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
-        name: ETR scenarios
-        continue-on-error: true
-        run: if [ -d ../gist ]; then python3 scripts/nba_etr_scenarios.py --gist ../gist; fi
+      # cut 2026-12-17 (Jon): - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+      #   name: ETR scenarios
+      #   continue-on-error: true
+      #   run: if [ -d ../gist ]; then python3 scripts/nba_etr_scenarios.py --gist ../gist; fi
       # Two of the CBB morning's hand steps, folded in (2026-12-11, cleanup batch 4 item 2.6), with this workflow's own
       # access only (no new secret): (1) each CBB build the DK page saved to the sync repo (JonBoyBeats/dk-sync builds/,
       # public, read here as ownsync reads it; a draft group the mirror's dk_cbb_morning.json listed in the last 4 days) from
@@ -226,55 +226,55 @@ jobs:
         continue-on-error: true
         run: |
           python3 scripts/nba_contests.py measures --mirror ../br-adp-mirror --date "$(TZ=America/Los_Angeles date -d yesterday +%F)"
-          python3 scripts/nba_contests.py model
+          # cut 2026-12-17 (Jon): python3 scripts/nba_contests.py model
           # the Live page's lineup chances replayed on last night's flagship, against how they finished
-          pip install -q numpy && python3 scripts/nba_live_calibration.py --mirror ../br-adp-mirror
+          # cut 2026-12-17 (Jon): pip install -q numpy && python3 scripts/nba_live_calibration.py --mirror ../br-adp-mirror
       # The morning report's Field section (scripts/nba_field.py): the contest summary on top, the full tables as
       # reference, and last night's forward-test numbers into forward_tests.json. Boom reads the mirror's full history.
-      - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
-        name: Field
-        continue-on-error: true
-        run: |
-          git -C ../br-adp-mirror fetch -q --unshallow || true
-          python3 scripts/nba_field.py --mirror ../br-adp-mirror --out analysis/nba/report/field.md > /dev/null
+      # cut 2026-12-17 (Jon): - if: github.event.schedule != '17 3 * * *' && !inputs.notes_for && !inputs.evening
+      #   name: Field
+      #   continue-on-error: true
+      #   run: |
+      #     git -C ../br-adp-mirror fetch -q --unshallow || true
+      #     python3 scripts/nba_field.py --mirror ../br-adp-mirror --out analysis/nba/report/field.md > /dev/null
       # Today's Recent notes: last night into the ledger, a fresh note for everyone on today's
       # slates who has played since his last one, then the board's notes file. Before the Tiers block, so the AM board's
       # notes don't wait on the money report's runtime (none of these read the Tiers block's files).
-      - name: Recent notes
-        env:
-          NOTES_FOR: ${{ inputs.notes_for }}
-          EVENING: ${{ github.event.schedule == '17 3 * * *' || inputs.evening }}
-        run: |
-          if [ "$EVENING" = true ]; then NOTES_FOR=$(TZ=America/Los_Angeles date -d tomorrow +%F); fi
-          python3 scripts/nba_ledger.py auto --slates ../br-adp-mirror/nba_latest.json ${NOTES_FOR:+--date "$NOTES_FOR"}
-          python3 scripts/build_takes.py
+      # cut 2026-12-17 (Jon): - name: Recent notes
+      #   env:
+      #     NOTES_FOR: ${{ inputs.notes_for }}
+      #     EVENING: ${{ github.event.schedule == '17 3 * * *' || inputs.evening }}
+      #   run: |
+      #     if [ "$EVENING" = true ]; then NOTES_FOR=$(TZ=America/Los_Angeles date -d tomorrow +%F); fi
+      #     python3 scripts/nba_ledger.py auto --slates ../br-adp-mirror/nba_latest.json ${NOTES_FOR:+--date "$NOTES_FOR"}
+      #     python3 scripts/build_takes.py
       # Push the notes now, so the AM board has them without waiting on the Tiers and money steps. They're committed from a
       # worktree of the latest main (this checkout holds the other steps' files, unstaged), with the final push's retry:
       # this run's copy stands on a conflict. If it can't push, the final commit below still carries them.
-      - name: Push Recent notes
-        continue-on-error: true
-        run: |
-          git config user.name "analysis-bot"; git config user.email "analysis-bot@users.noreply.github.com"
-          NOTES="analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/takes.json analysis/nba_takes.json analysis/cfb_takes.json"
-          git fetch -q origin main
-          git worktree add -q --detach ../notes-push origin/main
-          for f in $NOTES; do
-            if [ -d "$f" ]; then mkdir -p "../notes-push/$f"; cp -r "$f/." "../notes-push/$f/"; elif [ -f "$f" ]; then cp "$f" "../notes-push/$f"; fi
-          done
-          cd ../notes-push
-          git add $NOTES
-          git diff --cached --quiet && exit 0
-          git commit -q -m "NBA daily: Recent notes through $(TZ=America/Los_Angeles date -d yesterday +%F)"
-          for try in 1 2 3; do
-            git push -q origin HEAD:main && exit 0
-            git fetch -q origin main
-            if ! git rebase -q origin/main; then
-              echo "::warning::push conflict on the notes files (try $try): keeping this run's copy"
-              for f in $(git diff --name-only --diff-filter=U); do git checkout --theirs -- "$f"; git add "$f"; done
-              GIT_EDITOR=true git rebase --continue
-            fi
-          done
-          echo "::error::could not push the notes after 3 tries; the final commit will carry them"; exit 1
+      # cut 2026-12-17 (Jon): - name: Push Recent notes
+      #   continue-on-error: true
+      #   run: |
+      #     git config user.name "analysis-bot"; git config user.email "analysis-bot@users.noreply.github.com"
+      #     NOTES="analysis/nba/ledger.csv analysis/nba/form.csv analysis/nba/takes analysis/takes.json analysis/nba_takes.json analysis/cfb_takes.json"
+      #     git fetch -q origin main
+      #     git worktree add -q --detach ../notes-push origin/main
+      #     for f in $NOTES; do
+      #       if [ -d "$f" ]; then mkdir -p "../notes-push/$f"; cp -r "$f/." "../notes-push/$f/"; elif [ -f "$f" ]; then cp "$f" "../notes-push/$f"; fi
+      #     done
+      #     cd ../notes-push
+      #     git add $NOTES
+      #     git diff --cached --quiet && exit 0
+      #     git commit -q -m "NBA daily: Recent notes through $(TZ=America/Los_Angeles date -d yesterday +%F)"
+      #     for try in 1 2 3; do
+      #       git push -q origin HEAD:main && exit 0
+      #       git fetch -q origin main
+      #       if ! git rebase -q origin/main; then
+      #         echo "::warning::push conflict on the notes files (try $try): keeping this run's copy"
+      #         for f in $(git diff --name-only --diff-filter=U); do git checkout --theirs -- "$f"; git add "$f"; done
+      #         GIT_EDITOR=true git rebase --continue
+      #       fi
+      #     done
+      #     echo "::error::could not push the notes after 3 tries; the final commit will carry them"; exit 1
       # The tiers: the Tiers button rebuilt at every lock (tier_history.csv), every swap read from the contests (swaps.csv),
       # the shadow orders: each replaced rule and each candidate graded against the button (shadow.md), then the money
       # report and the morning report (today.md)
@@ -284,14 +284,14 @@ jobs:
         run: |
           python3 scripts/nba_tier_history.py --mirror ../br-adp-mirror > /dev/null
           python3 scripts/nba_swaps.py > /dev/null
-          python3 scripts/nba_tier_takes.py > /dev/null
-          python3 scripts/nba_shadow.py > /dev/null
-          python3 scripts/nba_swap_board.py > /dev/null
-          python3 scripts/nba_my_swaps.py > /dev/null
+          # cut 2026-12-17 (Jon): python3 scripts/nba_tier_takes.py > /dev/null
+          # cut 2026-12-17 (Jon): python3 scripts/nba_shadow.py > /dev/null
+          # cut 2026-12-17 (Jon): python3 scripts/nba_swap_board.py > /dev/null
+          # cut 2026-12-17 (Jon): python3 scripts/nba_my_swaps.py > /dev/null
           # the contest side's money report: refreshes money_report.md and money_tiers.json (the weekly proposals moved to
           # the Friday job, nba_friday.yml), never decision_register.csv; after tier_history so last night's tiers are in
-          python3 scripts/nba_money.py --mirror ../br-adp-mirror > /dev/null || true
-          python3 scripts/nba_tier_report.py --mirror ../br-adp-mirror > /dev/null || true
+          # cut 2026-12-17 (Jon): python3 scripts/nba_money.py --mirror ../br-adp-mirror > /dev/null || true
+          # cut 2026-12-17 (Jon): python3 scripts/nba_tier_report.py --mirror ../br-adp-mirror > /dev/null || true
           # the pod replay (pod_replay.md/json): my lists through every real pod, season and since the rules; the Results
           # panel reads it, the Friday job copies it into money_friday.json
           python3 scripts/nba_pod_replay.py --mirror ../br-adp-mirror > /dev/null || true
@@ -324,11 +324,11 @@ jobs:
             GIT_EDITOR=true git rebase --continue
             python3 scripts/nba_tier_history.py --mirror ../br-adp-mirror > /dev/null
             python3 scripts/nba_swaps.py > /dev/null
-            python3 scripts/nba_tier_takes.py > /dev/null
-            python3 scripts/nba_shadow.py > /dev/null
-            python3 scripts/nba_swap_board.py > /dev/null
-            python3 scripts/nba_my_swaps.py > /dev/null
-            python3 scripts/nba_tier_report.py --mirror ../br-adp-mirror > /dev/null || true
+            # cut 2026-12-17 (Jon): python3 scripts/nba_tier_takes.py > /dev/null
+            # cut 2026-12-17 (Jon): python3 scripts/nba_shadow.py > /dev/null
+            # cut 2026-12-17 (Jon): python3 scripts/nba_swap_board.py > /dev/null
+            # cut 2026-12-17 (Jon): python3 scripts/nba_my_swaps.py > /dev/null
+            # cut 2026-12-17 (Jon): python3 scripts/nba_tier_report.py --mirror ../br-adp-mirror > /dev/null || true
             python3 scripts/nba_dashboard.py --mirror ../br-adp-mirror > /dev/null || true
             git checkout -- analysis/nba/report/decision_register.csv 2>/dev/null || true
             git add $OWNED

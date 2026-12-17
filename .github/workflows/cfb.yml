@@ -1,8 +1,9 @@
 name: Refresh college baseline
 on:
-  schedule:
-    # UTC, daily: lines move all week and the Saturday slate needs the latest.
-    - cron: '20 13 * * *'
+  # cut 2026-12-17 (Jon): CFB done for the season; by hand or on push only
+  # schedule:
+  #   # UTC, daily: lines move all week and the Saturday slate needs the latest.
+  #   - cron: '20 13 * * *'
   push:
     branches: [main]
     paths: ['analysis/cfb/takes/**', 'scripts/build_cfb.py']
