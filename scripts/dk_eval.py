@@ -665,7 +665,10 @@ def nightly(a):
         print("  DraftKings standings: nothing new to grade")
     if NBA:              # the contest profiles below are CBB's (its lobby, its qualifiers, its shadow files)
         return
-    for step in (fieldusers, fieldlineups, flagjoint, coreshadow, banknoise, bankprev, stars):    # contest profiles (2026-11-24): the qualifier fields (users, 2026-11-28 their lineups) and the flagships' record; the bank's noise sizes and PREVIOUS (2026-11-28)
+    # the CBB freeze (2026-12-16 -> the week of 2027-01-04; versions.csv shadow-2026-12-16-freeze-stops, bank-2026-12-16-noise-pinned):
+    # only fieldlineups (Results 5a / 6a / 2g / 4a) runs; banknoise is pinned (bank_noise.json as it stands, no nightly refit).
+    # PREVIOUS: (fieldusers, fieldlineups, flagjoint, coreshadow, banknoise, bankprev, stars)
+    for step in (fieldlineups,):    # contest profiles (2026-11-24): the qualifier fields (users, 2026-11-28 their lineups) and the flagships' record; the bank's noise sizes and PREVIOUS (2026-11-28)
         try:
             step(a)
         except Exception as e:      # noqa: BLE001 (a side record; the grading above stands)
@@ -2728,8 +2731,9 @@ def fill_shadow_rows(shadow_dir=None, builds_dir=None, standings_dir=None):
                     # teammate zero-sum (F8, 2026-12-04): the cut and fill replayed with TEAM_ZS and without (PREVIOUS)
                     "fill_shadow_zs": (sd.get("ids") or {}).get("fill_shadow_zs", {}).get(cid) or [],
                     "fill_shadow_nozs": (sd.get("ids") or {}).get("fill_shadow_nozs", {}).get(cid) or []}
-            arms.update(andone_arms(cid, meta, sd.get("contests") or {}, b))      # the PUJ / FCP And-One split (2026-12-09)
-            arms.update(flag_arms(cid, b))      # the flagship flags (2026-12-12): entered lineups split by flag
+            # the CBB freeze (2026-12-16): the And-One split and the flagship-flag split are off (PREVIOUS: both arms.update calls on)
+            # arms.update(andone_arms(cid, meta, sd.get("contests") or {}, b))      # the PUJ / FCP And-One split (2026-12-09)
+            # arms.update(flag_arms(cid, b))      # the flagship flags (2026-12-12): entered lineups split by flag
             for who, Ls in arms.items():
                 if not Ls:
                     continue

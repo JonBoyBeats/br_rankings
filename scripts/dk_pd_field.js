@@ -61,7 +61,10 @@ async function routes(pg) {
     // definition as this replay drew it (VAINFO.puj_gamma / puj_base), so the grading keeps the two definitions apart.
     const puj = typeof VAINFO !== "undefined" && VAINFO && VAINFO.puj_base ? { gamma: VAINFO.puj_gamma, base: VAINFO.puj_base } : null;
     const prev = {};
-    if (F && F.types && typeof OWN_GAMMA !== "undefined" && Object.keys(OWN_GAMMA).length) {
+    // the CBB freeze (2026-12-16 -> the week of 2027-01-04, Jon via the hub): the T3 PREVIOUS field is off (types_prev {}); the live
+    // fields above are unchanged. PREVIOUS: false
+    const FREEZE_OFF = true;
+    if (!FREEZE_OFF && F && F.types && typeof OWN_GAMMA !== "undefined" && Object.keys(OWN_GAMMA).length) {
       const G = OWN_GAMMA; OWN_GAMMA = {}; adjustField();
       const P = fieldOf();
       Object.keys(G).forEach(k => { if (P && P.types && P.types[k] && P.types[k].length) prev[k] = P.types[k].map(L => (L.ids || L).map(String)); });

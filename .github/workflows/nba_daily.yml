@@ -129,6 +129,8 @@ jobs:
           python3 scripts/cbb_daily.py report
           # DraftKings: shadow portfolios and the owner's entries against the standings files dropped in
           # analysis/cbb/dk/standings, then the projection gate the DK page and the shadow portfolios read
+          # the CBB freeze (2026-12-16 -> the week of 2027-01-04, Jon via the hub; br_rankings analysis/cbb/dk/versions.csv
+          # shadow-2026-12-16-freeze-stops): the side tests not on the Results tab are off ("# freeze:" lines; PREVIOUS: uncommented)
           python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror || true
           # the late-swap standings the DK page synced (JonBoyBeats/dk-sync) into own_eval.csv, each contest once every
           # game is revealed and not already logged, so every slate feeds the chalk-band ownership grade
@@ -136,12 +138,12 @@ jobs:
           # late swap money (2026-12-16, Jon via the hub): every contest's entered vs no-swap lineups on the real standings,
           # from the sync repo's swap logs (../dk-sync, cloned in the CBB morning step); swap_money.csv + the Results line
           python3 scripts/dk_eval.py swapmoney --mirror ../br-adp-mirror --sync ../dk-sync || true
-          python3 scripts/dk_eval.py tiles --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py tiles --mirror ../br-adp-mirror || true
           python3 scripts/dk_eval.py gate || true
           # the cut check: each saved bank's cut / kept / entered lineups, by rule tag, on the real points
-          python3 scripts/dk_eval.py cutcheck || true
+          # freeze: python3 scripts/dk_eval.py cutcheck || true
           # the Bank autopilot's per-step yield (shadow): banked, dups, kept, entered, finish pct, top-1% (ap_yield.csv)
-          python3 scripts/dk_eval.py apyield || true
+          # freeze: python3 scripts/dk_eval.py apyield || true
           # the bank's top-100 coverage: the real top 100 within 2 players of the bank vs a random field sample (bank_cover.csv; the Bank card)
           python3 scripts/dk_eval.py bankcover || true
           # the fill shadows graded (2026-12-03, cutfill amendment 2): entered vs Max ROI (offline) vs best first, from the
@@ -150,37 +152,37 @@ jobs:
           python3 scripts/dk_eval.py fillshadow || true
           # the cut shadow (2026-12-04): the live cash-% cut vs the board-value re-cut in the same shadow files, on the real
           # top 100 within 2 / within 1 (cut_shadow_eval.csv; the Bank card "Cut rank: cash %"; missing shadows are RED)
-          python3 scripts/dk_eval.py cutshadow || true
+          python3 scripts/dk_eval.py e2shadow || true      # freeze: the cut shadows' grading off; e2 (Results 2g) alone. PREVIOUS: dk_eval.py cutshadow
           # the P+D field vs the real field (fill_diag_prereg amendment 2): the fields are private, so the nightly job keeps
           # pd_field_eval.csv as the morning report wrote it; the scorecard's P+D section reads it (missing nights are RED)
-          python3 scripts/dk_eval.py pdfield || true
+          # freeze: python3 scripts/dk_eval.py pdfield || true
           # the write-up cap (shadow): the 8-20 minute band, capped (the pool rule fires) vs kept: exposure, 25+ rate, top-1% (wucap_eval.csv)
-          python3 scripts/dk_eval.py wucap --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py wucap --mirror ../br-adp-mirror || true
           # the flagship P+D re-gate: flagship P+D vs the redraw on the real flagship lineups, read at 5 slates (vapd_eval.csv)
-          python3 scripts/dk_eval.py vapd --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py vapd --mirror ../br-adp-mirror || true
           # the ideas: each saved bank's ideas, banked / kept / entered and how they finished
-          python3 scripts/dk_eval.py ideas || true
+          # freeze: python3 scripts/dk_eval.py ideas || true
           # risers vs fallers: do the players the cut raises beat their projections?
-          python3 scripts/dk_eval.py risers || true
+          # freeze: python3 scripts/dk_eval.py risers || true
           # random fills: would other parts of the bank have filled the contests better than the owner's picks?
-          python3 scripts/dk_eval.py fills --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py fills --mirror ../br-adp-mirror || true
           # the platoon rules' spot check: pair result, lineups blocked, projected and real cost
-          python3 scripts/dk_eval.py platoon || true
+          # freeze: python3 scripts/dk_eval.py platoon || true
           # both platoon pair sets (EvanMiya bands, ESPN G or F/C): how often each pair split
-          python3 scripts/dk_eval.py pairs --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py pairs --mirror ../br-adp-mirror || true
           # the field check: the simulated field against each graded contest's real field
           python3 scripts/dk_eval.py fieldcheck --mirror ../br-adp-mirror || true
           # the ownership card: calibration against the main $15 contest, leverage list, construction
-          python3 scripts/dk_eval.py owncard || true
+          # freeze: python3 scripts/dk_eval.py owncard || true
           # the slate scan graded: its stacks against the real field, beside the tile verdicts (log only)
-          python3 scripts/dk_eval.py scan || true
+          # freeze: python3 scripts/dk_eval.py scan || true
           # A1, the morning projection audit: minutes, shape, Vegas, salary, ownership agreement (tracking)
-          python3 scripts/dk_eval.py projaudit --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py projaudit --mirror ../br-adp-mirror || true
           # A3, the biggest-misses log: each lens's largest misses with reason tags (misses.csv; --friday counts by tag)
           # B1, the ownership audit by shape: team sums, within-team order and gaps, top-5, bands, duplication (own_audit.csv)
-          python3 scripts/dk_eval.py ownaudit || true
+          # freeze: python3 scripts/dk_eval.py ownaudit || true
           # B3, the ownership watchlist: patterns in real vs projected ownership, status by rule (own_watch.json; the page notes confirmed ones)
-          python3 scripts/dk_eval.py ownwatch --mirror ../br-adp-mirror || true
+          # freeze: python3 scripts/dk_eval.py ownwatch --mirror ../br-adp-mirror || true
           python3 scripts/dk_eval.py misses || true
           # the scorecard: each arm LIVE vs PREVIOUS vs the frozen ruler, settling and the same-night-pair check (scorecard.md)
           python3 scripts/dk_eval.py scorecard > /dev/null || true

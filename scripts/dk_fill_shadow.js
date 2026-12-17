@@ -173,7 +173,11 @@ else (async () => {
     if (typeof FILL_CV !== "undefined") { if (CV0) { FILL_CV.on = true; fillCVSetup(); } else fillCVOff(); }
     if ($("fillRank")) $("fillRank").value = FR;
     const msgs = {}, res = {};
-    const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev;
+    // the CBB freeze (2026-12-16 -> the week of 2027-01-04, Jon via the hub; versions.csv shadow-2026-12-16-freeze-stops): every
+    // side arm below is off; only fill_shadow_cv (Results 7c) and the two cut shadows (Results 6a's source until the live 6a ships)
+    // run. PREVIOUS = false (every arm as before)
+    const FREEZE_OFF = true;
+    if (!FREEZE_OFF) { const prev = {}; msgs.fill_prev = await pickPortfolios(prev, undefined, { prev: true }); res.fill_prev = prev; }
     // best first: the random fill's keys replaced by the cut's board value (higher first), so the same caps and relax
     // steps pick the best-valued lineup that fits instead of a random one
     const tv = new Map(); (CUT.keep || []).forEach((bi, k) => tv.set(BANK.lineups[bi], (CUT.board && CUT.board.values && CUT.board.values[k]) || 0));
@@ -182,7 +186,8 @@ else (async () => {
       if (o && o.objective === "random") o = Object.assign({}, o, { rand: pool.map(L => tv.has(L) ? tv.get(L) : -1e9) });
       return pick0.call(this, cx, o, pool, sim, c, n);
     };
-    try { const bfo = {}; msgs.fill_shadow_bf = await pickPortfolios(bfo); res.fill_shadow_bf = bfo; } finally { DKSim.pick = pick0; }
+    if (!FREEZE_OFF) try { const bfo = {}; msgs.fill_shadow_bf = await pickPortfolios(bfo); res.fill_shadow_bf = bfo; } finally { DKSim.pick = pick0; }
+    else DKSim.pick = pick0;
     const prof = {}, contests = {};
     Object.keys(entriesN()).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c) { prof[cid] = profileOf(c);
       contests[cid] = { name: c.name, size: c.size, fee: c.entry_fee, payouts: c.payouts, max_per_user: c.max_per_user, profile: prof[cid] }; } });
@@ -214,6 +219,7 @@ else (async () => {
     // flagships and the rest under their caps, so the mains see the same taken lineups); kept for the main contests only.
     // Run last, so fill_prev, fill_shadow_bf and the cut shadow are unchanged; its draws are seeded by nights_seed
     const isMain = c => !!c && profileOf(c) === "main";
+    if (!FREEZE_OFF) {
     DKSim.pick = function (cx, o, pool, sim, c, n) {
       if (isMain(c) && o && o.objective === "random") {
         o = Object.assign({}, o, { maxExpo: 1 });
@@ -223,13 +229,14 @@ else (async () => {
     };
     try { const co = {}; msgs.fill_shadow_capsoff = await pickPortfolios(co); res.fill_shadow_capsoff = {};
       Object.keys(co).forEach(cid => { if (isMain(slate.contests.find(x => String(x.id) === cid))) res.fill_shadow_capsoff[cid] = co[cid]; }); } finally { DKSim.pick = pick0; }
+    }
     // fill_shadow_rand (2026-12-04, the operator adopted best first for the mains; PREVIOUS = top-half random): the page's
     // fill with Main fill on Top-half random, every contest kept; run last, so every arm above is unchanged
-    { const ro = {}; msgs.fill_shadow_rand = await pickPortfolios(ro); res.fill_shadow_rand = ro; }
+    if (!FREEZE_OFF) { const ro = {}; msgs.fill_shadow_rand = await pickPortfolios(ro); res.fill_shadow_rand = ro; }
     // fill_shadow_flagrand (2026-12-07, the owner via the hub adopted best first by own payout for the flagship profile; PREVIOUS =
     // top-half random by the blended value): the live fill (the build's Main fill) with Flagship fill on Top-half random, kept for
     // the flagship-profile contests (the Pull Up Jumper, the small group); only for a build filled best first
-    if (pk.flagFill === "best" && $("flagFill")) {
+    if (!FREEZE_OFF && pk.flagFill === "best" && $("flagFill")) {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("flagFill").value = "random";
       try { const fo = {}; msgs.fill_shadow_flagrand = await pickPortfolios(fo); res.fill_shadow_flagrand = {};
         Object.keys(fo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && profileOf(c) === "flagship") res.fill_shadow_flagrand[cid] = fo[cid]; });
@@ -239,7 +246,7 @@ else (async () => {
     // order from the 12-10 slate; PREVIOUS = sim value order): the live fill (the build's Main / Flagship / Small fill) with Fill order on
     // Sim value (previous), every contest kept (the grading reads the mains and the PUJ); only for a build filled by projection order.
     // Logging only: nothing entered changes. Run before the zs pair (which truncates the bank), so every arm above is unchanged
-    if ((pk.fillRank === "proj" || pk.fillRank === "cv") && $("fillRank")) {
+    if (!FREEZE_OFF && (pk.fillRank === "proj" || pk.fillRank === "cv") && $("fillRank")) {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; $("fillRank").value = "value";
       try { const vo = {}; msgs.fill_shadow_valorder = await pickPortfolios(vo); res.fill_shadow_valorder = vo; }
       finally { $("mainFill").value = mf0; $("fillRank").value = FR; }
@@ -267,7 +274,7 @@ else (async () => {
     // projection order; PREVIOUS-style control = the same fill WITHOUT rules (a)-(d), plain projection order under the same caps):
     // the live fill with SMALL_RULES.off, kept for the small group's contests (isSmallC); only for a build filled with the rules.
     // Logging only: rules-on is what was entered. Run before the zs pair (which truncates the bank), so every arm above is unchanged
-    if (pk.smallFill === "rules" && typeof SMALL_RULES !== "undefined") {
+    if (!FREEZE_OFF && pk.smallFill === "rules" && typeof SMALL_RULES !== "undefined") {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; SMALL_RULES.off = true; tfSet(false);
       try { const so = {}; msgs.fill_shadow_small_norules = await pickPortfolios(so); res.fill_shadow_small_norules = {};
         Object.keys(so).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && isSmallC(c)) res.fill_shadow_small_norules[cid] = so[cid]; });
@@ -277,7 +284,7 @@ else (async () => {
     // split dropped; PREVIOUS = the fill before: the 6 And-One + 4 split, no rules): the live fill with PUJ_SPLIT on and the rules
     // off (FILL_RULES[k].live false), kept for the main PUJ; only for a build filled with the flagship rule. Logging only; read
     // beside the 12-17 projection-order verdict. Run before the zs pair (which truncates the bank), so every arm above is unchanged
-    if (FRULE0 && !SPLIT0) {
+    if (!FREEZE_OFF && FRULE0 && !SPLIT0) {
       const mf0 = $("mainFill").value, live0 = {}; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; PUJ_SPLIT.on = true;
       ["flagship", "main"].forEach(k => { if (FILL_RULES[k]) { live0[k] = FILL_RULES[k].live; FILL_RULES[k].live = false; } }); tfSet(false);
       try { const po = {}; msgs.fill_shadow_pujsplit = await pickPortfolios(po); res.fill_shadow_pujsplit = {};
@@ -287,7 +294,7 @@ else (async () => {
     // fill_shadow_mains_norules (2026-12-12, Jon's decision: every main contest fills under the mains rule, at most one player under
     // 10% owned; PREVIOUS = the fill before, no rules): the live fill with the mains rule off (FILL_RULES.main.live false), kept for the
     // main contests; only for a build filled with the rule. Logging only. Run before the zs pair, so every arm above is unchanged
-    if (MRULE0) {
+    if (!FREEZE_OFF && MRULE0) {
       const mf0 = $("mainFill").value; $("mainFill").value = pk.mainFill === "best" ? "best" : "random"; FILL_RULES.main.live = false; tfSet(false);
       try { const mo = {}; msgs.fill_shadow_mains_norules = await pickPortfolios(mo); res.fill_shadow_mains_norules = {};
         Object.keys(mo).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && !isSmallC(c) && profileOf(c) === "main") res.fill_shadow_mains_norules[cid] = mo[cid]; });
@@ -296,7 +303,7 @@ else (async () => {
     // fill_shadow_deal_prev (2026-12-16, Jon via the hub: mains and sharp U = half their entries, dealt over balanced contest pairs;
     // PREVIOUS = the 12-12 U rule and the roomiest-first cycle): the live fill with TYPE_DEAL off, kept for the mains and sharp
     // contests; only for a build filled with the deal. Logging only. Run before the zs pair, so every arm above is unchanged
-    if (DEAL0) {
+    if (!FREEZE_OFF && DEAL0) {
       TYPE_DEAL.on = false;
       try { const dp = {}; msgs.fill_shadow_deal_prev = await pickPortfolios(dp); res.fill_shadow_deal_prev = {};
         Object.keys(dp).forEach(cid => { const c = slate.contests.find(x => String(x.id) === cid); if (c && TYPE_DEAL.types[contestType(c)]) res.fill_shadow_deal_prev[cid] = dp[cid]; });
@@ -311,7 +318,7 @@ else (async () => {
     // neither). Run last (it truncates the bank and re-cuts), so every arm above is unchanged. Bank indexes < bank_at.
     let zsPair = null;
     const bankAt = cst.bankAt || cst.bankN;
-    if (B.day >= "2026-12-04" && B.cut && bankAt) {
+    if (!FREEZE_OFF && B.day >= "2026-12-04" && B.cut && bankAt) {
       const t0 = Date.now(), seedRand = () => { let a = 20261204; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
         t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
       BANK.lineups.length = bankAt;

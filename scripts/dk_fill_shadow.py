@@ -219,7 +219,11 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                 o = json.loads(r.stdout)
             except ValueError:
                 o = None
-        if not o or o.get("err") or not o.get("fill_prev") or not o.get("fill_shadow_bf") or o.get("fill_shadow_capsoff") is None:
+        # the CBB freeze (2026-12-16, versions.csv shadow-2026-12-16-freeze-stops): fill_prev / best first / caps off are off, so a
+        # new night is saved when fill_shadow_cv (Results 7c) came back; PREVIOUS: all three of those arms required (still so for
+        # the caps-off backfill of a stored file below)
+        missing = bool(o) and ((not o.get("fill_shadow_cv")) if old is None else (not o.get("fill_prev") or not o.get("fill_shadow_bf") or o.get("fill_shadow_capsoff") is None))
+        if not o or o.get("err") or missing:
             why = (o or {}).get("err") or (r.stderr.strip()[-300:] if r.returncode else "") or "an empty fill"
             log(dict(base, status="failed", why=why))
             print("  fill shadow %s: FAILED %s" % (key, why))
@@ -240,7 +244,7 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
             done.append(key)
             continue
         doc = {"date": day, "draft_group": g, "saved_at": B.get("saved_at"), "made_at": base["at"], "bank_n": len(B["pool"]),
-               "fill_prev": o["fill_prev"], "fill_shadow_bf": o["fill_shadow_bf"], "fill_shadow_capsoff": o["fill_shadow_capsoff"], "fill_shadow_rand": o.get("fill_shadow_rand"), "fill_shadow_flagrand": o.get("fill_shadow_flagrand"),
+               "fill_prev": o.get("fill_prev"), "fill_shadow_bf": o.get("fill_shadow_bf"), "fill_shadow_capsoff": o.get("fill_shadow_capsoff"), "fill_shadow_rand": o.get("fill_shadow_rand"), "fill_shadow_flagrand": o.get("fill_shadow_flagrand"),
                "fill_shadow_valorder": o.get("fill_shadow_valorder"), "fill_rank": (B.get("pick") or {}).get("fillRank") or "value",
                # contest value (2026-12-16, FILL_CV): a build filled by contest value, re-filled by projection order (its PREVIOUS)
                "fill_shadow_projorder": o.get("fill_shadow_projorder"),
@@ -260,9 +264,9 @@ def run(mirror, force=False, only=None, builds=None, sources=None):
                # the keep shadow (2026-12-04): a cash cut above keep_prev re-cut by cash % at keep_prev (1,000, the PREVIOUS keep)
                "cut_shadow_keep": o.get("cut_shadow_keep")}
         json.dump(doc, open(of, "w"), indent=0)
-        n = lambda a: sum(len(v) for v in o[a].values())
+        n = lambda a: sum(len(v) for v in (o.get(a) or {}).values())
         log(dict(base, status="ok", why="", fill_prev=n("fill_prev"), fill_shadow_bf=n("fill_shadow_bf"), blend=int(bool(o.get("blend")))))
-        print("  fill shadow %s: fill_prev %d, best first %d, caps off %d" % (key, n("fill_prev"), n("fill_shadow_bf"), n("fill_shadow_capsoff")))
+        print("  fill shadow %s: contest value %d, fill_prev %d, best first %d, caps off %d" % (key, n("fill_shadow_cv"), n("fill_prev"), n("fill_shadow_bf"), n("fill_shadow_capsoff")))
         done.append(key)
     return done
 
