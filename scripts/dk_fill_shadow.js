@@ -197,7 +197,9 @@ else (async () => {
     // their draws are unchanged
     let cutShadow = null;
     const cst = B.cut_state || {};
-    if (B.cut && B.cut.rank === "cash" && (cst.bankAt || cst.bankN)) {
+    // freeze (2026-12-17, #23 B1): the cut shadows stop; 6a reads the live cut on the Results tab. PREVIOUS: without !CUT_SHADOW_OFF
+    const CUT_SHADOW_OFF = true;
+    if (!CUT_SHADOW_OFF && B.cut && B.cut.rank === "cash" && (cst.bankAt || cst.bankN)) {
       const t0 = Date.now(), ns = entriesN(), F = fieldOf(), bank = BANK.lineups.slice(0, cst.bankAt || cst.bankN);
       const cs = (slate.contests || []).filter(c => ns[String(c.id)] && c.payouts);
       const r = await DKSim.cutPool(ctx(), bank, cs.map(c => ({ contest: c, n: ns[String(c.id)], field: fieldFor(c) })), F.field, fieldDoc.z,
@@ -207,7 +209,7 @@ else (async () => {
     // the keep shadow (2026-12-04, the operator adopted Keep 2,000; PREVIOUS = keep 1,000): a cash-cut build whose cut ran
     // above keep_prev is re-cut by cash % at keep_prev, everything else as runCut; run after the board shadow, so it is unchanged
     let keepShadow = null;
-    if (B.cut && B.cut.rank === "cash" && B.cut.keep_prev && (B.cut.keep || 0) > B.cut.keep_prev && (cst.bankAt || cst.bankN)) {
+    if (!CUT_SHADOW_OFF && B.cut && B.cut.rank === "cash" && B.cut.keep_prev && (B.cut.keep || 0) > B.cut.keep_prev && (cst.bankAt || cst.bankN)) {
       const t0 = Date.now(), ns = entriesN(), F = fieldOf(), bank = BANK.lineups.slice(0, cst.bankAt || cst.bankN);
       const cs = (slate.contests || []).filter(c => ns[String(c.id)] && c.payouts);
       const r = await DKSim.cutPool(ctx(), bank, cs.map(c => ({ contest: c, n: ns[String(c.id)], field: fieldFor(c) })), F.field, fieldDoc.z,

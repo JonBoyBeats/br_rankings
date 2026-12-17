@@ -1,0 +1,891 @@
+{
+ "meta": {
+  "title": "CBB results: what we track",
+  "generated": "2026-12-17T00:45Z",
+  "through": "2026-12-14",
+  "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
+  "source_grades_at": "2026-12-13T16:25:16Z"
+ },
+ "sections": [
+  {
+   "id": "1",
+   "title": "Projection inputs",
+   "lines": [
+    {
+     "id": "1a",
+     "name": "Our PPM bias vs actual, by salary band",
+     "value": "+1.4% (all bands, mean)",
+     "verdict": "Keep (corrected downstream)",
+     "n": 707,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "0%",
+     "method": "Per night and salary band, everyone who played (1+ minute): our points a minute at lock as a ratio of sums (sum of our PPM x our minutes / sum of our minutes) against the real one (sum of DK points / sum of minutes); bias = ours / real - 1. \"Test it\" only if a band is >5% the same direction on 5 of 7 nights AND 2a/2b's final-projection bias points the same way; else \"Keep (corrected downstream)\".",
+     "feeds": "2a, 2b, 2e (the final projection), and 3a through raw fp_dk.",
+     "columns": [
+      "Band",
+      "Mean bias %",
+      "Nights",
+      "Nights >+5%",
+      "Nights <-5%",
+      "Players"
+     ],
+     "rows": [
+      [
+       "<4.5k",
+       4.5,
+       7,
+       3,
+       2,
+       321
+      ],
+      [
+       "4.5-6k",
+       -0.3,
+       7,
+       2,
+       1,
+       179
+      ],
+      [
+       "6-7.5k",
+       1.8,
+       7,
+       3,
+       1,
+       115
+      ],
+      [
+       "7.5k+",
+       -0.5,
+       7,
+       1,
+       2,
+       92
+      ]
+     ],
+     "note": null
+    },
+    {
+     "id": "1b",
+     "name": "Our minutes miss vs Gajewski",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Source rules",
+   "lines": [
+    {
+     "id": "2a",
+     "name": "GJ 15+: median",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2b",
+     "name": "GJ 6-15: GJ minutes x our PPM",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2c",
+     "name": "News check: flagged vs really out",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2d",
+     "name": "X: GJ under 6 who scored 15+",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2e",
+     "name": "Play on GJ 0: mean of ours / RotoWire",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2f",
+     "name": "Out: Outs who played 10+ minutes",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    },
+    {
+     "id": "2g",
+     "name": "Source rules vs previous: cut coverage (e2)",
+     "value": "+4.5 pt (e2 - live, top 1% within 2, forward)",
+     "verdict": "Reading: 3 forward slates, read by 2026-12-25",
+     "n": 3,
+     "nights": 3,
+     "window": "all slates",
+     "baseline": "live (previous rules)",
+     "method": "The e2 shadow (scripts/dk_e2_shadow.py, by hand): the bank cut with the source rules vs the live cut, each contest's real top 1% and top 10 within 2 players. Read once at about 10 forward slates (2026-12-25), then removed.",
+     "feeds": "2a-2f (the rules) through the cut.",
+     "columns": [
+      "Date",
+      "Slate",
+      "Sample",
+      "Live top1% w2",
+      "e2 top1% w2",
+      "e2 - live",
+      "Live top10 w2",
+      "e2 top10 w2"
+     ],
+     "rows": [
+      [
+       "2026-11-28",
+       "157555",
+       null,
+       100.0,
+       100.0,
+       0.0,
+       100.0,
+       100.0
+      ],
+      [
+       "2026-11-29",
+       "157384",
+       null,
+       16.7,
+       16.7,
+       0.0,
+       36.4,
+       36.4
+      ],
+      [
+       "2026-11-30",
+       "157386",
+       null,
+       91.7,
+       91.7,
+       0.0,
+       100.0,
+       100.0
+      ],
+      [
+       "2026-12-01",
+       "157388",
+       null,
+       20.0,
+       26.7,
+       6.7,
+       23.1,
+       30.8
+      ],
+      [
+       "2026-12-02",
+       "157583",
+       null,
+       57.1,
+       57.1,
+       0.0,
+       70.0,
+       70.0
+      ],
+      [
+       "2026-12-03",
+       "157585",
+       null,
+       86.7,
+       93.3,
+       6.6,
+       80.0,
+       90.0
+      ],
+      [
+       "2026-12-04",
+       "157825",
+       null,
+       85.7,
+       85.7,
+       0.0,
+       90.0,
+       90.0
+      ],
+      [
+       "2026-12-05",
+       "157589",
+       null,
+       33.3,
+       33.3,
+       0.0,
+       30.0,
+       30.0
+      ],
+      [
+       "2026-12-05",
+       "157591",
+       null,
+       50.0,
+       50.0,
+       0.0,
+       60.0,
+       60.0
+      ],
+      [
+       "2026-12-06",
+       "157593",
+       null,
+       28.6,
+       14.3,
+       -14.3,
+       20.0,
+       10.0
+      ],
+      [
+       "2026-12-07",
+       "157595",
+       null,
+       100.0,
+       100.0,
+       0.0,
+       100.0,
+       100.0
+      ],
+      [
+       "2026-12-08",
+       "157597",
+       null,
+       20.0,
+       26.7,
+       6.7,
+       30.0,
+       40.0
+      ],
+      [
+       "2026-12-09",
+       "157973",
+       null,
+       55.6,
+       55.6,
+       0.0,
+       60.0,
+       60.0
+      ],
+      [
+       "2026-12-10",
+       "157975",
+       null,
+       91.7,
+       91.7,
+       0.0,
+       90.9,
+       90.9
+      ],
+      [
+       "2026-12-12",
+       "157995",
+       "forward",
+       15.8,
+       21.1,
+       5.3,
+       20.0,
+       20.0
+      ],
+      [
+       "2026-12-13",
+       "157999",
+       "forward",
+       12.5,
+       12.5,
+       0.0,
+       20.0,
+       20.0
+      ],
+      [
+       "2026-12-14",
+       "158001",
+       "forward",
+       91.7,
+       100.0,
+       8.3,
+       100.0,
+       100.0
+      ]
+     ],
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Ownership",
+   "lines": [
+    {
+     "id": "3a",
+     "name": "Ownership miss vs real",
+     "value": "2.84 (mean of nights)",
+     "verdict": "Keep",
+     "n": 1099,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "2.12 (live under the source-rules Out, 19 slates)",
+     "method": "Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than 2.12 by more than 2 x the night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands.",
+     "feeds": "1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
+     "columns": [
+      "Date",
+      "Slate",
+      "Entries",
+      "Players",
+      "Miss",
+      "SE",
+      "chalk 20%+",
+      "mid 5-20%",
+      "punts <5%",
+      "Worse > 2 SE"
+     ],
+     "rows": [
+      [
+       "2026-12-09",
+       "157973",
+       1783,
+       148,
+       2.83,
+       0.4,
+       10.29,
+       4.85,
+       1.12,
+       ""
+      ],
+      [
+       "2026-12-10",
+       "157975",
+       1189,
+       89,
+       3.25,
+       0.63,
+       10.38,
+       5.31,
+       0.74,
+       ""
+      ],
+      [
+       "2026-12-11",
+       "157993",
+       1486,
+       121,
+       3.15,
+       0.55,
+       12.23,
+       5.57,
+       1.13,
+       ""
+      ],
+      [
+       "2026-12-12",
+       "157995",
+       1783,
+       297,
+       1.71,
+       0.27,
+       12.58,
+       5.11,
+       0.75,
+       ""
+      ],
+      [
+       "2026-12-12",
+       "157997",
+       891,
+       273,
+       1.26,
+       0.15,
+       8.28,
+       3.62,
+       0.5,
+       ""
+      ],
+      [
+       "2026-12-13",
+       "157999",
+       713,
+       86,
+       5.15,
+       0.84,
+       13.92,
+       6.99,
+       1.55,
+       "yes"
+      ],
+      [
+       "2026-12-14",
+       "158001",
+       1189,
+       85,
+       2.56,
+       0.46,
+       7.46,
+       4.84,
+       0.45,
+       ""
+      ]
+     ],
+     "note": "the layer ladder and the leftover check: no data tonight (battle-royale-research)"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Field and pay line",
+   "lines": [
+    {
+     "id": "4a",
+     "name": "Pay-line miss by contest type",
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research's aggregates (dk_tracked_src.py) are not in the mirror (source grades 2026-12-13T16:25:16Z)"
+    }
+   ]
+  },
+  {
+   "id": "5-7",
+   "title": "Coverage funnel: bank -> cut -> entered",
+   "lines": [
+    {
+     "id": "5a",
+     "name": "Bank coverage: real top 100 within 2",
+     "value": "70.3%",
+     "verdict": "Holding",
+     "n": 3400,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "59.6%",
+     "method": "Each 200+ contest's real top 100 lineups: the share within 2 players (6 of 8 shared) of any lineup in the bank as saved; pooled over the window's contests. Below baseline: under 59.6% by more than 2 x the night's binomial SE on 5 of 7 nights.",
+     "feeds": "1-2 (the final projection the bank is drawn from).",
+     "columns": [
+      "Draw type",
+      "Within 2 %",
+      "Real lineups"
+     ],
+     "rows": [
+      [
+       "AP2 base",
+       65.3,
+       3400
+      ],
+      [
+       "AP2 bust",
+       48.6,
+       3400
+      ],
+      [
+       "AP2 shock",
+       41.1,
+       3400
+      ],
+      [
+       "variant",
+       26.2,
+       3400
+      ]
+     ],
+     "note": null
+    },
+    {
+     "id": "6a",
+     "name": "Cut coverage: kept 2,000 vs real top 100 within 2",
+     "value": "58.8%",
+     "verdict": "Keep",
+     "n": 2920,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "49.3% (flagship: real top 20)",
+     "method": "The cut's kept lineups (cut_state.keep, before variants joined) against each 200+ contest's real top 100 (a flagship contest's real top 20), within 2 players. \"Test it\" if below 49.3% by more than 2 x the night's binomial SE on 5 of 7 nights while 5a holds; if 5a dropped on those nights too: \"Upstream (see 5a)\".",
+     "feeds": "5a (the bank), 3a (ownership), 4a (the field the cut is valued against).",
+     "columns": [
+      "Date",
+      "Slate",
+      "5a %",
+      "6a %",
+      "7a %",
+      "6a / 5a"
+     ],
+     "rows": [
+      [
+       "2026-12-09",
+       "157973",
+       70.6,
+       36.9,
+       5.0,
+       0.52
+      ],
+      [
+       "2026-12-10",
+       "157975",
+       97.2,
+       93.8,
+       38.0,
+       0.97
+      ],
+      [
+       "2026-12-11",
+       "157993",
+       91.5,
+       78.1,
+       35.3,
+       0.85
+      ],
+      [
+       "2026-12-12",
+       "157995",
+       21.0,
+       14.4,
+       0.0,
+       0.69
+      ],
+      [
+       "2026-12-12",
+       "157997",
+       42.5,
+       33.8,
+       4.2,
+       0.79
+      ],
+      [
+       "2026-12-13",
+       "157999",
+       69.7,
+       56.3,
+       14.7,
+       0.81
+      ],
+      [
+       "2026-12-14",
+       "158001",
+       99.6,
+       97.6,
+       59.0,
+       0.98
+      ]
+     ],
+     "note": null
+    },
+    {
+     "id": "7a",
+     "name": "Entered coverage: entered vs real top 100 within 2",
+     "value": "23.0%",
+     "verdict": "Holding",
+     "n": 3400,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "14.0%",
+     "method": "Every lineup we entered on the slate against each 200+ contest's real top 100, within 2 players. Below baseline: under 14.0% by more than 2 x the night's binomial SE on 5 of 7 nights.",
+     "feeds": "6a (the kept lineups the fill picks from) and the fill rules.",
+     "columns": [
+      "Type",
+      "5a %",
+      "6a %",
+      "7a %",
+      "7a / 6a"
+     ],
+     "rows": [
+      [
+       "flagship",
+       71.5,
+       70.8,
+       25.0,
+       0.35
+      ],
+      [
+       "main",
+       70.1,
+       58.3,
+       22.6,
+       0.39
+      ]
+     ],
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Money and the fill",
+   "lines": [
+    {
+     "id": "7b",
+     "name": "$ net per night by contest type",
+     "value": "+$957.31 on $1873.95 fees (season -$224.27)",
+     "verdict": null,
+     "n": 7,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "fees",
+     "method": "Our entered lineups' cash won minus entry fees per night, by contest type (contest_types.csv); won qualifier tickets count $0. Descriptive: no verdict.",
+     "feeds": "Everything above.",
+     "columns": [
+      "Date",
+      "Slate",
+      "flagship",
+      "mains",
+      "sharp",
+      "small",
+      "Night"
+     ],
+     "rows": [
+      [
+       "2026-12-09",
+       "157973",
+       430.0,
+       121.51,
+       null,
+       33.0,
+       584.51
+      ],
+      [
+       "2026-12-10",
+       "157975",
+       90.0,
+       -0.75,
+       null,
+       -33.0,
+       56.25
+      ],
+      [
+       "2026-12-11",
+       "157993",
+       160.0,
+       3.67,
+       null,
+       174.4,
+       338.07
+      ],
+      [
+       "2026-12-12",
+       "157995",
+       -85.0,
+       -0.75,
+       -65.0,
+       15.0,
+       -135.75
+      ],
+      [
+       "2026-12-12",
+       "157997",
+       -20.0,
+       47.63,
+       -7.0,
+       13.0,
+       33.63
+      ],
+      [
+       "2026-12-13",
+       "157999",
+       -45.0,
+       -14.1,
+       -52.0,
+       null,
+       -111.1
+      ],
+      [
+       "2026-12-14",
+       "158001",
+       115.0,
+       10.7,
+       10.0,
+       56.0,
+       191.7
+      ]
+     ],
+     "note": null
+    },
+    {
+     "id": "7c",
+     "name": "Contest-value fill (side arm)",
+     "value": null,
+     "verdict": "Reading at 0 of 10 nights",
+     "n": 0,
+     "nights": 0,
+     "window": "all nights since 2026-12-16",
+     "baseline": "entered (projection order)",
+     "method": "fill_shadow_cv: the same build re-filled with contest value (FILL_CV on) on the same contests, scored on the real standings beside what we entered (projection order). One read at 10 graded nights, then the line is removed whichever way it goes; nothing changes on the page from it.",
+     "feeds": "6a (the kept lineups both fills pick from).",
+     "columns": [
+      "Date",
+      "Slate",
+      "Entered $",
+      "Contest value $",
+      "Diff $",
+      "Entered top 100 %",
+      "CV top 100 %"
+     ],
+     "rows": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "title": "Late swap",
+   "lines": [
+    {
+     "id": "8a",
+     "name": "Swap money: swapped vs unswapped",
+     "value": "+$217.28 last 7 (season +$225.18)",
+     "verdict": "Keep",
+     "n": 321,
+     "nights": 7,
+     "window": "rolling 7 plus season",
+     "baseline": "$0 (no swap)",
+     "method": "Each contest's entered lineups after late swap vs the same lineups unswapped, on the real standings ($ and points). \"Test it\" if the night's $ is negative by more than 2 x SE (SE of the night's sum over its contests) on 5 of 7 nights.",
+     "feeds": "1a-2f (the projection the swap reads), 3a.",
+     "columns": [
+      "Date",
+      "Slate",
+      "Swapped entries",
+      "Swap $",
+      "SE",
+      "Swap points",
+      "Below -2 SE"
+     ],
+     "rows": [
+      [
+       "2026-12-05",
+       "157591",
+       2,
+       -5.75,
+       5.25,
+       -37.0,
+       ""
+      ],
+      [
+       "2026-12-06",
+       "157593",
+       28,
+       7.17,
+       4.79,
+       188.0,
+       ""
+      ],
+      [
+       "2026-12-07",
+       "157595",
+       37,
+       1.03,
+       1.25,
+       359.8,
+       ""
+      ],
+      [
+       "2026-12-08",
+       "157597",
+       40,
+       18.73,
+       18.82,
+       188.5,
+       ""
+      ],
+      [
+       "2026-12-09",
+       "157973",
+       48,
+       22.03,
+       29.22,
+       231.8,
+       ""
+      ],
+      [
+       "2026-12-10",
+       "157975",
+       69,
+       4.5,
+       35.04,
+       -23.0,
+       ""
+      ],
+      [
+       "2026-12-12",
+       "157995",
+       97,
+       169.57,
+       84.61,
+       551.8,
+       ""
+      ]
+     ],
+     "note": null
+    }
+   ]
+  }
+ ],
+ "funnel": [
+  "5a",
+  "6a",
+  "7a"
+ ]
+}

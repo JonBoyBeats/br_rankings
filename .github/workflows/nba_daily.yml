@@ -192,6 +192,9 @@ jobs:
           # the field fit: each graded contest's real field against the simulated one at lock, by contest-size band, and
           # the last 14 nights' summary the DK page shows (scripts/dk_field_fit.py)
           python3 scripts/dk_field_fit.py --mirror ../br-adp-mirror || true
+          # the Results tab's tracked lines 1a-8a (tracked.json, 2026-12-17, the CBB freeze): after the scorecard and the
+          # graders above; the battle-royale-research lines come from the mirror's source grades ("no data" when absent)
+          python3 scripts/dk_tracked.py --mirror ../br-adp-mirror || true
       # NBA DraftKings (2026-12-11, batch 2 item 2.6): the token-free part of the NBA morning, the grading of what is already
       # committed here, with the CBB scripts and DK_SPORT=nba: eval.csv / own_eval.csv / team_eval.csv from the night records
       # and analysis/nba/dk/standings (nightly), the fill shadow files graded (fillshadow), then results.json and scorecard.md.

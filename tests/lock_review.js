@@ -61,6 +61,7 @@ async function open(b, repo, opt) {
     if (t != null) localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "owner/dk-sync", token: t }));
     if (p && !sessionStorage.getItem("seeded")) { localStorage.setItem("dkcbb:lockrev:pending", JSON.stringify(p)); sessionStorage.setItem("seeded", "1"); }
   }, [opt.token == null ? null : opt.token, opt.pending || null]);
+  await pg.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { const d = document.getElementById("reviewTools"); if (d) d.open = true; }));   // the review tools fold (2026-12-17)
   await pg.goto("http://results.test/cbb_results.html");
   await pg.waitForFunction(() => /Status: \d+ open/.test((document.getElementById("brr-lockrev") || {}).textContent || ""));
   return { ctx, pg, errors };
@@ -128,10 +129,10 @@ const state = pg => pg.evaluate(() => ({
   // 5 375 px: nothing wider than the screen; the Results cards still draw below
   repo = fakeRepo();
   ({ ctx, pg, errors } = await open(b, repo, { token: TOKEN, width: 375 }));
-  await pg.waitForFunction(() => document.querySelector("#results .brr-card"));
+  await pg.waitForFunction(() => document.querySelector("#tracked .tk-line"));
   const w = await pg.evaluate(() => ({ doc: document.documentElement.scrollWidth, wide: [...document.querySelectorAll("#lockReview *")].filter(e => e.getBoundingClientRect().right > 376).length }));
   check("375 px: the page and every bubble fit", w.doc <= 375 && w.wide === 0, w);
-  check("the Results cards still draw below the queue", await pg.evaluate(() => document.querySelectorAll("#results > section.brr-card").length > 3 && !!document.querySelector("#lockReview + #results")));
+  check("the tracked lines still draw above the queue", await pg.evaluate(() => document.querySelectorAll("#tracked section.brr-card").length > 3 && !!document.querySelector("#reviewTools #lockReview")));
   check("no page errors at 375 px", !errors.length, errors);
   if (process.env.LR_SHOT) {
     await ctx.close();
@@ -155,6 +156,7 @@ const state = pg => pg.evaluate(() => ({
     await p2.route(/^http:\/\/results\.test\//, r => { const f = path.join(ROOT, new URL(r.request().url()).pathname); fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
     await p2.route(/dk_cbb_lock_queue\.json/, r => r.fulfill({ status: 404, body: "" }));
     await p2.route(/api\.github\.com/, r => r.fulfill({ status: 404, body: "{}" }));
+    await p2.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { const d = document.getElementById("reviewTools"); if (d) d.open = true; }));   // the review tools fold (2026-12-17)
     await p2.goto("http://results.test/cbb_results.html");
     await p2.waitForFunction(() => /Status: \d+ open/.test((document.getElementById("brr-lockrev") || {}).textContent || ""));
     const t = await p2.evaluate(() => document.getElementById("lockReview").innerText);

@@ -69,6 +69,7 @@ async function open(b, repo, opt) {
     if (t != null) localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "owner/dk-sync", token: t }));
     if (p && !sessionStorage.getItem("seeded")) { localStorage.setItem("dkcbb:ownrev:pending", JSON.stringify(p)); sessionStorage.setItem("seeded", "1"); }
   }, [opt.token == null ? null : opt.token, opt.pending || null]);
+  await pg.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { const d = document.getElementById("reviewTools"); if (d) d.open = true; }));   // the review tools fold (2026-12-17)
   await pg.goto("http://results.test/cbb_results.html");
   await pg.waitForFunction(() => /Status: \d+ open/.test((document.getElementById("brr-ownrev") || {}).textContent || ""));
   return { ctx, pg, errors };
@@ -143,7 +144,7 @@ const disabled = (pg, k) => pg.$eval('#ownReview [data-key="' + k + '"] .lr-clea
   s = await state(pg);
   check("cleared bubbles disappear (2002 cleared on the other device too) and the open count drops", s.keys.join() === K3 && s.count === "1 open", s.keys);
   check("the token is never on the page", !s.html.includes(TOKEN));
-  check("the lock-miss review still draws beside it", await pg.evaluate(() => !!document.getElementById("brr-lockrev") && !!document.querySelector("#ownReview + #lockReview + #results")));
+  check("the lock-miss review still draws beside it", await pg.evaluate(() => !!document.getElementById("brr-lockrev") && !!document.querySelector("#ownReview + #lockReview")));
   check("no page errors", !errors.length, errors);
   await ctx.close();
   // 3 a fresh device (no localStorage): reads the file, shows both cleared; with no token a typed reason alone stays on this device
@@ -169,12 +170,12 @@ const disabled = (pg, k) => pg.$eval('#ownReview [data-key="' + k + '"] .lr-clea
   check("a clear kept on a device is sent on the next load and merged (3 entries, none lost)", f2.reviews.length === 3 && ["2001", "2002", "2003"].every(id => f2.reviews.some(r => r.dk_id === id)), f2.reviews);
   check("sent: nothing left pending", (await pg.evaluate(() => localStorage.getItem("dkcbb:ownrev:pending"))) === "[]");
   await ctx.close();
-  // 5 375 px: nothing wider than the screen; the lock-miss review and the Results cards still draw below
+  // 5 375 px: nothing wider than the screen; the lock-miss review and the tracked lines still draw
   ({ ctx, pg, errors } = await open(b, fakeRepo(), { token: TOKEN, width: 375 }));
-  await pg.waitForFunction(() => document.querySelector("#results .brr-card"));
+  await pg.waitForFunction(() => document.querySelector("#tracked .tk-line"));
   const w = await pg.evaluate(() => ({ doc: document.documentElement.scrollWidth, wide: [...document.querySelectorAll("#ownReview *")].filter(e => e.getBoundingClientRect().right > 376).length }));
   check("375 px: the page and every bubble fit", w.doc <= 375 && w.wide === 0, w);
-  check("the lock-miss review and the Results cards still draw below", await pg.evaluate(() => !!document.getElementById("brr-lockrev") && document.querySelectorAll("#results > section.brr-card").length > 3));
+  check("the lock-miss review and the tracked lines still draw", await pg.evaluate(() => !!document.getElementById("brr-lockrev") && document.querySelectorAll("#tracked section.brr-card").length > 3));
   check("no page errors at 375 px", !errors.length, errors);
   if (process.env.OR_SHOT) {
     await ctx.close();

@@ -72,6 +72,7 @@ async function open(b, repo, opt) {
     if (t != null) localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "owner/dk-sync", token: t }));
     if (p && !sessionStorage.getItem("seeded")) { localStorage.setItem("dkcbb:minrev:pending", JSON.stringify(p)); sessionStorage.setItem("seeded", "1"); }
   }, [opt.token == null ? null : opt.token, opt.pending || null]);
+  await pg.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { const d = document.getElementById("reviewTools"); if (d) d.open = true; }));   // the review tools fold (2026-12-17)
   await pg.goto("http://results.test/cbb_results.html");
   await pg.waitForFunction(() => /Status: \d+ to review/.test((document.getElementById("brr-minrev") || {}).textContent || ""));
   return { ctx, pg, errors };
@@ -161,7 +162,7 @@ const K1 = S1 + "|3001", K2 = S1 + "|3002", K3 = S2 + "|3003", K4 = S2 + "|3004"
     /Yours: cause Q · Q all day, sat/.test(t) && (await pg.$eval('#minReview [data-key="' + K1 + '"] .mr-cause', e => e.value)) === "Q" && (await disabled(pg, K1)), t);
   check("the token is never on the page", !s.html.includes(TOKEN));
   check("the ownership- and lock-miss reviews still draw below it", await pg.evaluate(() => !!document.getElementById("brr-ownrev") && !!document.getElementById("brr-lockrev")
-    && !!document.querySelector("#minReview + #ownReview + #lockReview + #results")));
+    && !!document.querySelector("#minReview + #ownReview + #lockReview")));
   check("no page errors", !errors.length, errors);
   await ctx.close();
   // 3 a fresh device (no localStorage): reads the file; with no token a save stays on this device
@@ -198,11 +199,11 @@ const K1 = S1 + "|3001", K2 = S1 + "|3002", K3 = S2 + "|3003", K4 = S2 + "|3004"
   await ctx.close();
   // 5 375 px: nothing wider than the screen; the other reviews and the Results cards still draw below
   ({ ctx, pg, errors } = await open(b, fakeRepo(), { token: TOKEN, width: 375 }));
-  await pg.waitForFunction(() => document.querySelector("#results .brr-card"));
+  await pg.waitForFunction(() => document.querySelector("#tracked .tk-line"));
   const w = await pg.evaluate(() => ({ doc: document.documentElement.scrollWidth, wide: [...document.querySelectorAll("#minReview *")].filter(e => e.getBoundingClientRect().right > 376).map(e => e.className) }));
   check("375 px: the page, the controls, the summary tables and every bubble fit", w.doc <= 375 && w.wide.length === 0, w);
   check("the other reviews and the Results cards still draw below", await pg.evaluate(() => !!document.getElementById("brr-lockrev") && !!document.getElementById("brr-ownrev")
-    && document.querySelectorAll("#results > section.brr-card").length > 3));
+    && document.querySelectorAll("#tracked section.brr-card").length > 3));
   check("no page errors at 375 px", !errors.length, errors);
   if (process.env.MR_SHOT) {
     await ctx.close();
