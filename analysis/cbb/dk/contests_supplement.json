@@ -525,6 +525,99 @@
     ],
     "note": "hand-entered 12-09: not in the lobby pull (posted and filled between the 16:23 and 22:12 UTC pulls), so the page never filled it; the owner entered the first 17 lineups of the $1.5K And-One (198651972) portfolio, slots 0-16, by hand (matched by player set, none late-swapped). Graded for money only; kept out of every fill, bank and cut verdict."
    }
+  },
+  "198723364": {
+   "id": 198723364,
+   "date": "2026-12-11",
+   "draft_group": 157993,
+   "name": "CBB $100 Big Five",
+   "entry_fee": 5,
+   "entries": 23,
+   "size": 23,
+   "max_per_user": 2,
+   "prizes": 100.0,
+   "payouts": [
+    [
+     1,
+     1,
+     35.0
+    ],
+    [
+     2,
+     2,
+     25.0
+    ],
+    [
+     3,
+     3,
+     17.5
+    ],
+    [
+     4,
+     4,
+     12.5
+    ],
+    [
+     5,
+     5,
+     10.0
+    ]
+   ],
+   "source": "DraftKings' public contest api (api.draftkings.com contests/v1/contests/{id}, the read scripts/dk_cbb.py api_contest() makes), fetched 2026-12-17 after the contest ended (23 of 23 entries, max 2 a user, $5, $100 in prizes; the table sums to $100). No lobby file lists it",
+   "hand_copy": {
+    "of": "198695025",
+    "slots": [
+     0,
+     16
+    ],
+    "note": "not in any lobby pull, so the page never filled it; the owner entered 2 lineups by hand, matched by player set to the 198695025 portfolio's slots 0 and 16. Graded for money only; kept out of every fill, bank and cut verdict."
+   }
+  },
+  "198734307": {
+   "id": 198734307,
+   "date": "2026-12-12",
+   "draft_group": 157995,
+   "name": "CBB $100 Big Five",
+   "entry_fee": 5,
+   "entries": 23,
+   "size": 23,
+   "max_per_user": 2,
+   "prizes": 100.0,
+   "payouts": [
+    [
+     1,
+     1,
+     35.0
+    ],
+    [
+     2,
+     2,
+     25.0
+    ],
+    [
+     3,
+     3,
+     17.5
+    ],
+    [
+     4,
+     4,
+     12.5
+    ],
+    [
+     5,
+     5,
+     10.0
+    ]
+   ],
+   "source": "DraftKings' public contest api (api.draftkings.com contests/v1/contests/{id}, the read scripts/dk_cbb.py api_contest() makes), fetched 2026-12-17 after the contest ended (23 of 23 entries, max 2 a user, $5, $100 in prizes; the table sums to $100). No lobby file lists it",
+   "hand_copy": {
+    "of": "198717217",
+    "slots": [
+     0
+    ],
+    "note": "not in any lobby pull, so the page never filled it; the owner entered 2 lineups by hand: one matches the 198717217 portfolio's slot 0 by player set, the other is in no portfolio and not in the night's bank pool (hand-built or swapped). Graded for money only; kept out of every fill, bank and cut verdict."
+   }
   }
  }
 }

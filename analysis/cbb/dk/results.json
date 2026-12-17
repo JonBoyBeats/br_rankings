@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-15T13:50:30+00:00",
+  "generated": "2026-12-17T05:24:59+00:00",
   "through": "2026-12-14",
   "nights": 29,
   "note": "29 nights (39 slates), 2026-11-16 to 2026-12-14. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -39,7 +39,7 @@
    "title": "Small group (qualifiers / satellites, Big Five, Full Court Press, under 100): capped data-gathering bet",
    "status": "AWAITING OPERATOR",
    "chip": "DUE",
-   "nights": 46,
+   "nights": 48,
    "of": 30,
    "read": "small contests since 2026-12-07",
    "stop_rule": "REVIEW at 30 small contests on finish pct (primary), top-10% and dollars; a small-field gamma fitted then; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over)",
@@ -47,7 +47,7 @@
    "source": "scorecard.md",
    "label": "Small contests: a capped bet to gather data",
    "what": "How our entries do in qualifiers, satellites, the Big Five, the Full Court Press and contests under 100 entries, under a nightly cap.",
-   "plain_status": "46 of 30 small contests in so far; the review comes at 30.",
+   "plain_status": "48 of 30 small contests in so far; the review comes at 30.",
    "do": "Decision due: we recommend reviewing it. Your call.",
    "tone": "due"
   },
@@ -204,11 +204,11 @@
  ],
  "money": {
   "totals": {
-   "entries": 2198,
-   "fees": 4502.6,
-   "won": 4278.33,
-   "net": -224.27,
-   "roi": -0.0498
+   "entries": 2202,
+   "fees": 4522.6,
+   "won": 4338.33,
+   "net": -184.27,
+   "roi": -0.0407
   },
   "series": [
    {
@@ -363,27 +363,27 @@
    },
    {
     "date": "2026-12-11",
-    "fees": 409.25,
-    "won": 747.32,
-    "net_cum": -202.75
+    "fees": 419.25,
+    "won": 782.32,
+    "net_cum": -177.75
    },
    {
     "date": "2026-12-12",
-    "fees": 599.95,
-    "won": 497.83,
-    "net_cum": -304.87
+    "fees": 609.95,
+    "won": 522.83,
+    "net_cum": -264.87
    },
    {
     "date": "2026-12-13",
     "fees": 122.2,
     "won": 11.1,
-    "net_cum": -415.97
+    "net_cum": -375.97
    },
    {
     "date": "2026-12-14",
     "fees": 244.4,
     "won": 436.1,
-    "net_cum": -224.27
+    "net_cum": -184.27
    }
   ],
   "by_type": [
@@ -414,11 +414,11 @@
    },
    {
     "label": "Small field",
-    "entries": 58,
-    "fees": 543.0,
-    "won": 667.9,
-    "net": 124.9,
-    "roi": 0.23,
+    "entries": 62,
+    "fees": 563.0,
+    "won": 727.9,
+    "net": 164.9,
+    "roi": 0.2929,
     "note": "CAPPED from 2026-12-07 (PAUSED from 2026-12-01 until then)"
    }
   ],
@@ -441,11 +441,11 @@
    },
    {
     "label": "$1.01-$5",
-    "entries": 62,
-    "fees": 296.0,
-    "won": 320.5,
-    "net": 24.5,
-    "roi": 0.0828
+    "entries": 66,
+    "fees": 316.0,
+    "won": 380.5,
+    "net": 64.5,
+    "roi": 0.2041
    },
    {
     "label": "$5.01-$20",
@@ -494,11 +494,11 @@
    },
    {
     "label": "2026-12-07",
-    "entries": 712,
-    "fees": 2119.45,
-    "won": 2482.54,
-    "net": 363.09,
-    "roi": 0.1713,
+    "entries": 716,
+    "fees": 2139.45,
+    "won": 2542.54,
+    "net": 403.09,
+    "roi": 0.1884,
     "n_nights": 8
    },
    {
@@ -564,18 +564,18 @@
    {
     "label": "Small field",
     "what": "the rest of the small group from 2026-12-07 (qualifiers / satellites are labelled apart, inside the same cap): the Big Five, the Full Court Press, anything under 100; a capped data-gathering bet, graded apart (finish pct, top-10%, dollars; review at 30 contests). Before: any other contest under 100, paused from 2026-12-01",
-    "contests": 34,
-    "entries": 58,
-    "fees": 543.0,
-    "won": 667.9,
-    "net": 124.9,
-    "roi": 0.23,
-    "top1": 0.069,
-    "top10": 0.1724,
-    "cash": 0.3448,
-    "exp_top1": 0.024,
-    "exp_top10": 0.1077,
-    "exp_cash": 0.1958,
+    "contests": 36,
+    "entries": 62,
+    "fees": 563.0,
+    "won": 727.9,
+    "net": 164.9,
+    "roi": 0.2929,
+    "top1": 0.0806,
+    "top10": 0.1935,
+    "cash": 0.3548,
+    "exp_top1": 0.0253,
+    "exp_top10": 0.1091,
+    "exp_cash": 0.1972,
     "note": "CAPPED from 2026-12-07 (PAUSED from 2026-12-01 until then)"
    }
   ],
@@ -932,31 +932,31 @@
    },
    {
     "date": "2026-12-11",
-    "contests": 19,
-    "entries": 113,
-    "fees": 409.25,
-    "won": 747.32,
-    "net": 338.07,
-    "net_cum": -202.75,
-    "top1": 0.0619,
-    "top10": 0.2124,
-    "cash": 0.4159,
+    "contests": 20,
+    "entries": 115,
+    "fees": 419.25,
+    "won": 782.32,
+    "net": 363.07,
+    "net_cum": -177.75,
+    "top1": 0.0696,
+    "top10": 0.2174,
+    "cash": 0.4174,
     "exp_cash": 0.2192,
-    "check": "qualifier past the cap (9 entries of 1); big five past the cap (5 entries of 3); small group and High Five over the cap ($142.50 of $73.00); Pull Up Jumper sized up (15 entries)"
+    "check": "qualifier past the cap (9 entries of 1); big five past the cap (7 entries of 3); small group and High Five over the cap ($152.50 of $73.00); Pull Up Jumper sized up (15 entries)"
    },
    {
     "date": "2026-12-12",
-    "contests": 24,
-    "entries": 171,
-    "fees": 599.95,
-    "won": 497.83,
-    "net": -102.12,
-    "net_cum": -304.87,
-    "top1": 0.0351,
-    "top10": 0.2047,
-    "cash": 0.386,
-    "exp_cash": 0.2197,
-    "check": "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($202.00 of $73.00); Pull Up Jumper sized up (22 entries)"
+    "contests": 25,
+    "entries": 173,
+    "fees": 609.95,
+    "won": 522.83,
+    "net": -87.12,
+    "net_cum": -264.87,
+    "top1": 0.0347,
+    "top10": 0.2081,
+    "cash": 0.3873,
+    "exp_cash": 0.2196,
+    "check": "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); big five past the cap (5 entries of 3); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($212.00 of $73.00); Pull Up Jumper sized up (22 entries)"
    },
    {
     "date": "2026-12-13",
@@ -965,7 +965,7 @@
     "fees": 122.2,
     "won": 11.1,
     "net": -111.1,
-    "net_cum": -415.97,
+    "net_cum": -375.97,
     "top1": 0.0,
     "top10": 0.05,
     "cash": 0.15,
@@ -979,7 +979,7 @@
     "fees": 244.4,
     "won": 436.1,
     "net": 191.7,
-    "net_cum": -224.27,
+    "net_cum": -184.27,
     "top1": 0.0745,
     "top10": 0.1596,
     "cash": 0.4043,
@@ -998,11 +998,11 @@
    },
    {
     "label": "2-19 entries",
-    "entries": 763,
-    "fees": 2813.9,
-    "won": 2525.53,
-    "net": -288.37,
-    "roi": -0.1025
+    "entries": 767,
+    "fees": 2833.9,
+    "won": 2585.53,
+    "net": -248.37,
+    "roi": -0.0876
    },
    {
     "label": "20+ entries",
@@ -1485,49 +1485,50 @@
     },
     {
      "date": "2026-12-11",
-     "fees": 409.25,
+     "fees": 419.25,
      "fees_by_type": {
       "main": 46.75,
       "flagship": 225.0,
       "qualifier": 79.0,
-      "small": 58.5
+      "small": 68.5
      },
      "flagship_entries": 15,
      "puj_entries": 15,
-     "share_main": 0.114,
-     "share_1000": 0.054,
-     "share_20": 0.066,
-     "share_low_fee": 0.086,
+     "share_main": 0.112,
+     "share_1000": 0.052,
+     "share_20": 0.064,
+     "share_low_fee": 0.083,
      "checked": true,
      "flags": [
       "qualifier past the cap (9 entries of 1)",
-      "big five past the cap (5 entries of 3)",
-      "small group and High Five over the cap ($142.50 of $73.00)",
+      "big five past the cap (7 entries of 3)",
+      "small group and High Five over the cap ($152.50 of $73.00)",
       "Pull Up Jumper sized up (15 entries)"
      ]
     },
     {
      "date": "2026-12-12",
-     "fees": 599.95,
+     "fees": 609.95,
      "fees_by_type": {
       "main": 67.95,
       "flagship": 330.0,
       "qualifier": 72.0,
-      "small": 130.0
+      "small": 140.0
      },
      "flagship_entries": 22,
      "puj_entries": 22,
-     "share_main": 0.113,
-     "share_1000": 0.045,
-     "share_20": 0.078,
-     "share_low_fee": 0.09,
+     "share_main": 0.111,
+     "share_1000": 0.044,
+     "share_20": 0.077,
+     "share_low_fee": 0.089,
      "checked": true,
      "flags": [
       "qualifier past the cap (5 entries of 1)",
       "full court press past the cap (2 entries of 1)",
+      "big five past the cap (5 entries of 3)",
       "high five past the cap (2 entries of 1)",
       "small contest outside the cap list (5 entries)",
-      "small group and High Five over the cap ($202.00 of $73.00)",
+      "small group and High Five over the cap ($212.00 of $73.00)",
       "Pull Up Jumper sized up (22 entries)"
      ]
     },
@@ -1799,12 +1800,12 @@
     "small_fees_since": 15.0
    },
    "small": {
-    "contests": 46,
-    "entries": 72,
-    "fees": 728.0,
-    "won": 742.9,
-    "net": 14.9,
-    "roi": 0.0205,
+    "contests": 48,
+    "entries": 76,
+    "fees": 748.0,
+    "won": 802.9,
+    "net": 54.9,
+    "roi": 0.0734,
     "since": "2026-12-07",
     "cap": {
      "fees": 73.0,
@@ -1819,19 +1820,19 @@
     "review_at": 30,
     "nights": 8,
     "finish_pct": 0.386,
-    "graded_entries": 72,
-    "top10": 0.2083,
-    "exp_top10": 0.1183
+    "graded_entries": 76,
+    "top10": 0.2237,
+    "exp_top10": 0.119
    }
   }
  },
  "finishes": {
   "season": {
-   "teams": 2198,
-   "top1": 0.03,
-   "top10": 0.1479,
-   "cash": 0.3198,
-   "exp_top1": 0.0125,
+   "teams": 2202,
+   "top1": 0.0304,
+   "top10": 0.1485,
+   "cash": 0.3202,
+   "exp_top1": 0.0126,
    "exp_top10": 0.1016,
    "exp_cash": 0.2332,
    "vs_random": {
@@ -2228,25 +2229,25 @@
    {
     "date": "2026-12-11",
     "slate": "2026-12-11_157993",
-    "teams": 113,
-    "top1": 0.0619,
-    "top10": 0.2124,
-    "cash": 0.4159,
-    "exp_top1": 0.0169,
-    "exp_top10": 0.1058,
+    "teams": 115,
+    "top1": 0.0696,
+    "top10": 0.2174,
+    "cash": 0.4174,
+    "exp_top1": 0.0173,
+    "exp_top10": 0.1062,
     "exp_cash": 0.2192,
     "vs_random_dollars": 620.95
    },
    {
     "date": "2026-12-12",
     "slate": "2026-12-12_157995",
-    "teams": 107,
-    "top1": 0.028,
-    "top10": 0.1121,
-    "cash": 0.3364,
-    "exp_top1": 0.0156,
-    "exp_top10": 0.1022,
-    "exp_cash": 0.2181,
+    "teams": 109,
+    "top1": 0.0275,
+    "top10": 0.1193,
+    "cash": 0.3394,
+    "exp_top1": 0.0161,
+    "exp_top10": 0.1027,
+    "exp_cash": 0.218,
     "vs_random_dollars": -136.94
    },
    {
@@ -2379,12 +2380,12 @@
     "chip": "settling 6 of 7",
     "since": "2026-12-10",
     "tag": "own-2026-12-10-va-stack",
-    "read": "last 7: LIVE 13.91 ± 1.12 (7) (57%); LIVE − PREV -0.09 ± 0.17 (7); LIVE − RULER -0.80 ± 0.58 (6)",
+    "read": "last 7: LIVE 13.92 ± 1.12 (7) (57%); LIVE − PREV -0.09 ± 0.17 (7); LIVE − RULER -0.81 ± 0.57 (6)",
     "rule": "6 of 6 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Ownership accuracy, popular players",
     "what": "How far our ownership projections miss for the popular players.",
-    "plain_status": "Off by 13.91 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 13.92 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2411,12 +2412,12 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: +136.76 ± 97.20 (7) (+43%)",
+    "read": "last 7: +142.47 ± 97.51 (7) (+44%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Results: money",
     "what": "Our net winnings a night over the last week of nights.",
-    "plain_status": "Won $136.76 a night over the last 7 nights (return +43%). Higher is better.",
+    "plain_status": "Won $142.47 a night over the last 7 nights (return +44%). Higher is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2466,10 +2467,6 @@
   "shadows": []
  },
  "research": [
-  {
-   "title": "Standings no lobby lists (2026-12-10)",
-   "note": "A CBB standings file whose contest no lobby file and no contests_supplement.json entry lists is graded nowhere (not in eval.csv, results or the reconcile). Add the contest to contests_supplement.json (draft_group, date, payout table; hand_copy when the page never filled it), then rerun the nightly. - **RED** contest 198723364 (players on the 2026-12-11_157993 record; 23 entries, ours 2): no lobby or supplement entry lists it, not graded - **RED** contest 198734307 (players on the 2026-12-12_157995 record; 23 entries, ours 2): no lobby or supplement entry lists it, not graded"
-  },
   {
    "title": "External projection sources (shadow)",
    "note": "Graded by battle-royale-research `scripts/dk_source.py` on the rows each source projects (aggregates only: the per-player values stay in the private repo). Bands by OUR projection; ours = 0 for a player Out at lock. Cells: mean over graded slates ± SE (slates); source − ours is paired per slate (negative = the source better); 'better on' counts slates."
@@ -2900,7 +2897,7 @@
   },
   {
    "title": "Projection e2 (blended minutes x median points per minute) vs live, the cut (shadow, from 2026-11-28; Jon, 2026-12-12)",
-   "note": "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; neither goes live with e2 without a combined arm graded first. - **RED** e2 shadow missing for 2026-12-11_157993 (And-One 198695025 graded): pending: no And-One in field_lineups.csv yet - **RED** e2 shadow missing for 2026-12-12_157997 (And-One 198717104 graded): skipped: private sources (gajewski+rotowire); run by hand in the morning report - e2 vs live, cut coverage of the night's largest And-One, forward from 2026-12-12, pinned pre-lock sources: n = 2 slates (DIRECTIONAL, 2 of 10 slates, no verdict) - top10_w1   live   5.0%  e2  40.0%  (e2 +35.0; ahead on 1, behind on 0 of 2) - top10_w2   live  60.0%  e2  60.0%  (e2 +0.0; ahead on 0, behind on 0 of 2) - top1pct_w1 live   4.2%  e2  37.5%  (e2 +33.4; ahead on 1, behind on 0 of 2) - top1pct_w2 live  53.8%  e2  60.5%  (e2 +6.8; ahead on 2, behind on 0 of 2) - e2 vs live, cut coverage of the night's largest And-One, in-sample (spec window) before 2026-12-12, never counted, all slates: n = 14 slates (context only; src_after_lock 0 / 1 / unknown: 8 / 0 / 6) - top10_w1   live  21.7%  e2  26.4%  (e2 +4.7; ahead on 6, behind on 0 of 14) - top10_w2   live  63.6%  e2  64.9%  (e2 +1.3; ahead on 3, behind on 1 of 14) - top1pct_w1 live  23.4%  e2  28.6%  (e2 +5.2; ahead on 6, behind on 0 of 14) - top1pct_w2 live  59.8%  e2  60.2%  (e2 +0.4; ahead on 3, behind on 1 of 14) - e2 vs live, cut coverage of the night's largest And-One, in-sample (spec window) before 2026-12-12, never counted, src_after_lock 0 only: n = 8 slates (context only; src_after_lock 0 / 1 / unknown: 8 / 0 / 6) - top10_w1   live  21.6%  e2  29.9%  (e2 +8.2; ahead on 6, behind on 0 of 8) - top10_w2   live  63.0%  e2  65.2%  (e2 +2.2; ahead on 3, behind on 1 of 8) - top1pct_w1 live  24.8%  e2  33.8%  (e2 +9.1; ahead on 6, behind on 0 of 8) - top1pct_w2 live  61.2%  e2  61.9%  (e2 +0.7; ahead on 3, behind on 1 of 8) - ppmcal vs live, cut coverage of the night's largest And-One, forward from 2026-12-13, pinned pre-lock sources: n = 1 slate (DIRECTIONAL, 1 of 10 slates, no verdict) - top10_w1   live  10.0%  ppmcal  10.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top10_w2   live 100.0%  ppmcal 100.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w1 live   8.3%  ppmcal   8.3%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w2 live  91.7%  ppmcal  91.7%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - ppmcal vs live, cut coverage of the night's largest And-One, before 2026-12-13, never counted: n = 1 slate (context only) - top10_w1   live   0.0%  ppmcal   0.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top10_w2   live  20.0%  ppmcal  20.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w1 live   0.0%  ppmcal   0.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w2 live  15.8%  ppmcal  15.8%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - gjcheap vs live, cut coverage of the night's largest And-One, forward from 2026-12-13, pinned pre-lock sources: n = 1 slate (DIRECTIONAL, 1 of 10 slates, no verdict) - top10_w1   live  10.0%  gjcheap  40.0%  (gjchea"
+   "note": "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; both retired 2026-12-15 (Jon: replaced by the source rules; their rows kept, not read). rules, the source rules (the page's projection from 2026-12-15), counted forward from 2026-12-15 the same way, e2 kept beside it as the comparison. - **RED** e2 shadow missing for 2026-12-11_157993 (And-One 198695025 graded): pending: no And-One in field_lineups.csv yet - **RED** e2 shadow missing for 2026-12-12_157997 (And-One 198717104 graded): skipped: private sources (gajewski+rotowire); run by hand in the morning report - e2 vs live, cut coverage of the night's largest And-One, forward from 2026-12-12, pinned pre-lock sources: n = 2 slates (DIRECTIONAL, 2 of 10 slates, no verdict) - top10_w1   live   5.0%  e2  40.0%  (e2 +35.0; ahead on 1, behind on 0 of 2) - top10_w2   live  60.0%  e2  60.0%  (e2 +0.0; ahead on 0, behind on 0 of 2) - top1pct_w1 live   4.2%  e2  37.5%  (e2 +33.4; ahead on 1, behind on 0 of 2) - top1pct_w2 live  53.8%  e2  60.5%  (e2 +6.8; ahead on 2, behind on 0 of 2) - e2 vs live, cut coverage of the night's largest And-One, in-sample (spec window) before 2026-12-12, never counted, all slates: n = 14 slates (context only; src_after_lock 0 / 1 / unknown: 8 / 0 / 6) - top10_w1   live  21.7%  e2  26.4%  (e2 +4.7; ahead on 6, behind on 0 of 14) - top10_w2   live  63.6%  e2  64.9%  (e2 +1.3; ahead on 3, behind on 1 of 14) - top1pct_w1 live  23.4%  e2  28.6%  (e2 +5.2; ahead on 6, behind on 0 of 14) - top1pct_w2 live  59.8%  e2  60.2%  (e2 +0.4; ahead on 3, behind on 1 of 14) - e2 vs live, cut coverage of the night's largest And-One, in-sample (spec window) before 2026-12-12, never counted, src_after_lock 0 only: n = 8 slates (context only; src_after_lock 0 / 1 / unknown: 8 / 0 / 6) - top10_w1   live  21.6%  e2  29.9%  (e2 +8.2; ahead on 6, behind on 0 of 8) - top10_w2   live  63.0%  e2  65.2%  (e2 +2.2; ahead on 3, behind on 1 of 8) - top1pct_w1 live  24.8%  e2  33.8%  (e2 +9.1; ahead on 6, behind on 0 of 8) - top1pct_w2 live  61.2%  e2  61.9%  (e2 +0.7; ahead on 3, behind on 1 of 8) - rules vs live, cut coverage of the night's largest And-One, forward from 2026-12-15, pinned pre-lock sources: n = 0 slates (DIRECTIONAL, 0 of 10 slates, no verdict) - ppmcal vs live, cut coverage of the night's largest And-One, forward 2026-12-13 to 2026-12-15, retired 2026-12-15 (not read): n = 1 slate (retired, context only) - top10_w1   live  10.0%  ppmcal  10.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top10_w2   live 100.0%  ppmcal 100.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w1 live   8.3%  ppmcal   8.3%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w2 live  91.7%  ppmcal  91.7%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - ppmcal vs live, cut coverage of the night's largest And-One, before 2026-12-13, never counted: n = 1 slate (context only) - top10_w1   live   0.0%  ppmcal   0.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top10_w2   live  20.0%  ppmcal  20.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1) - top1pct_w1 live   0.0%  ppmcal   0.0%  (ppmcal +"
   },
   {
    "title": "Field P+D flagship re-gate (from 2026-12-03)",
@@ -3036,7 +3033,7 @@
   },
   {
    "title": "Contest selection vs the rules (operator, 2026-12-02)",
-   "note": "- Flagships: 31 nights; REVIEW at 30 flagship nights (now 31). Realized ROI -21% on $2530 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (178 entries) vs mains 0.41 (1908). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 46 contests of 30 for the review (when a small-field gamma can be fitted too), 8 nights, $728.00 fees, $742.90 won (net +14.90); finish pct 0.39 (primary; 72 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50. The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
+   "note": "- Flagships: 31 nights; REVIEW at 30 flagship nights (now 31). Realized ROI -21% on $2530 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (178 entries) vs mains 0.41 (1908). - Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 48 contests of 30 for the review (when a small-field gamma can be fitted too), 8 nights, $748.00 fees, $802.90 won (net +54.90); finish pct 0.39 (primary; 76 graded entries, field 0.50); top-10% 22% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over). - Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50. - Late swap money, entered vs no swap on the real standings (dk_eval.py swapmoney): 2026-12-12 $+169.57 cash, $+319.57 with ticket value, +552 DK points (17 contests, 97 swapped entries); season $+225.18 cash, $+375.18 with ticket value, +1684 DK points (75 contests, 393 swapped entries) (8 nights). The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
    "columns": [
     "Night",
     "Main $",
@@ -3381,26 +3378,26 @@
      "46.75",
      "225.00",
      "79.00",
-     "58.50",
+     "68.50",
      "15 (15)",
      "11%",
      "5%",
-     "7%",
-     "9%",
-     "qualifier past the cap (9 entries of 1); big five past the cap (5 entries of 3); small group and High Five over the cap ($142.50 of $73.00); Pull Up Jumper sized up (15 entries)"
+     "6%",
+     "8%",
+     "qualifier past the cap (9 entries of 1); big five past the cap (7 entries of 3); small group and High Five over the cap ($152.50 of $73.00); Pull Up Jumper sized up (15 entries)"
     ],
     [
      "2026-12-12",
      "67.95",
      "330.00",
      "72.00",
-     "130.00",
+     "140.00",
      "22 (22)",
      "11%",
      "4%",
      "8%",
      "9%",
-     "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($202.00 of $73.00); Pull Up Jumper sized up (22 entries)"
+     "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); big five past the cap (5 entries of 3); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($212.00 of $73.00); Pull Up Jumper sized up (22 entries)"
     ],
     [
      "2026-12-13",
@@ -3629,36 +3626,36 @@
      {
       "window": "last 7",
       "cells": [
-       "13.91 ± 1.12 (7) (57%)",
-       "13.47 ± 1.15 (7) (54%)",
-       "13.15 ± 0.85 (6) (57%)",
+       "13.92 ± 1.12 (7) (57%)",
+       "13.49 ± 1.15 (7) (54%)",
+       "13.18 ± 0.87 (6) (57%)",
        "-0.09 ± 0.17 (7)",
-       "-0.80 ± 0.58 (6)"
+       "-0.81 ± 0.57 (6)"
       ],
       "fields": {
        "live": {
-        "mean": 13.913,
-        "se": 1.119,
+        "mean": 13.918,
+        "se": 1.118,
         "n": 7
        },
        "prev": {
-        "mean": 13.475,
-        "se": 1.148,
+        "mean": 13.486,
+        "se": 1.152,
         "n": 7
        },
        "ruler": {
-        "mean": 13.152,
-        "se": 0.854,
+        "mean": 13.18,
+        "se": 0.87,
         "n": 6
        },
        "d_prev": {
-        "mean": -0.091,
-        "se": 0.174,
+        "mean": -0.095,
+        "se": 0.173,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.795,
-        "se": 0.577,
+        "mean": -0.807,
+        "se": 0.574,
         "n": 6
        },
        "live_off": {
@@ -3667,13 +3664,13 @@
         "n": 7
        },
        "prev_off": {
-        "mean": 0.537,
+        "mean": 0.539,
         "se": 0.05,
         "n": 7
        },
        "ruler_off": {
-        "mean": 0.568,
-        "se": 0.03,
+        "mean": 0.571,
+        "se": 0.031,
         "n": 6
        },
        "ruler_backfilled": false
@@ -3684,34 +3681,34 @@
       "cells": [
        "12.45 ± 0.47 (37) (51%)",
        "12.43 ± 0.58 (26) (49%)",
-       "12.26 ± 0.52 (25) (51%)*",
+       "12.27 ± 0.52 (25) (51%)*",
        "-0.03 ± 0.12 (26)",
        "-0.44 ± 0.28 (25)"
       ],
       "fields": {
        "live": {
-        "mean": 12.446,
+        "mean": 12.447,
         "se": 0.474,
         "n": 37
        },
        "prev": {
-        "mean": 12.426,
-        "se": 0.583,
+        "mean": 12.429,
+        "se": 0.584,
         "n": 26
        },
        "ruler": {
-        "mean": 12.261,
-        "se": 0.519,
+        "mean": 12.267,
+        "se": 0.521,
         "n": 25
        },
        "d_prev": {
-        "mean": -0.03,
+        "mean": -0.031,
         "se": 0.121,
         "n": 26
        },
        "d_ruler": {
-        "mean": -0.442,
-        "se": 0.283,
+        "mean": -0.445,
+        "se": 0.282,
         "n": 25
        },
        "live_off": {
@@ -3720,12 +3717,12 @@
         "n": 37
        },
        "prev_off": {
-        "mean": 0.492,
+        "mean": 0.493,
         "se": 0.027,
         "n": 26
        },
        "ruler_off": {
-        "mean": 0.507,
+        "mean": 0.508,
         "se": 0.024,
         "n": 25
        },
@@ -3919,7 +3916,7 @@
      {
       "window": "last 7",
       "cells": [
-       "+136.76 ± 97.20 (7) (+43%)",
+       "+142.47 ± 97.51 (7) (+44%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3927,13 +3924,13 @@
       ],
       "fields": {
        "net": {
-        "mean": 136.758,
-        "se": 97.203,
+        "mean": 142.472,
+        "se": 97.51,
         "n": 7
        },
        "roi": {
-        "mean": 0.433,
-        "se": 0.378,
+        "mean": 0.445,
+        "se": 0.377,
         "n": 7
        }
       }
@@ -3941,7 +3938,7 @@
      {
       "window": "season 39",
       "cells": [
-       "-6.06 ± 24.35 (37) (-4%)",
+       "-4.98 ± 24.56 (37) (-4%)",
        "n/a",
        "n/a",
        "n/a",
@@ -3949,12 +3946,12 @@
       ],
       "fields": {
        "net": {
-        "mean": -6.061,
-        "se": 24.346,
+        "mean": -4.98,
+        "se": 24.563,
         "n": 37
        },
        "roi": {
-        "mean": -0.045,
+        "mean": -0.043,
         "se": 0.215,
         "n": 37
        }
@@ -3966,22 +3963,6 @@
    }
   ],
   "sections": [
-   {
-    "area": "standings",
-    "title": "Standings no lobby lists (2026-12-10)",
-    "level": 2,
-    "md": [
-     "## Standings no lobby lists (2026-12-10)",
-     "",
-     "A CBB standings file whose contest no lobby file and no contests_supplement.json entry lists is graded nowhere (not in eval.csv, results or the reconcile). Add the contest to contests_supplement.json (draft_group, date, payout table; hand_copy when the page never filled it), then rerun the nightly.",
-     "",
-     "- **RED** contest 198723364 (players on the 2026-12-11_157993 record; 23 entries, ours 2): no lobby or supplement entry lists it, not graded",
-     "- **RED** contest 198734307 (players on the 2026-12-12_157995 record; 23 entries, ours 2): no lobby or supplement entry lists it, not graded",
-     ""
-    ],
-    "headline": "A CBB standings file whose contest no lobby file and no contests_supplement.json entry lists is graded nowhere (not in eval.csv, results or the reconcile). Add the contest to contests_supplement.json (draft_group, date, payout table; hand_copy when the page never filled it), then rerun the nightly.",
-    "research_detail": false
-   },
    {
     "area": "sources",
     "title": "External projection sources (shadow)",
@@ -4287,7 +4268,7 @@
     "md": [
      "## Projection e2 (blended minutes x median points per minute) vs live, the cut (shadow, from 2026-11-28; Jon, 2026-12-12)",
      "",
-     "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; neither goes live with e2 without a combined arm graded first.",
+     "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; both retired 2026-12-15 (Jon: replaced by the source rules; their rows kept, not read). rules, the source rules (the page's projection from 2026-12-15), counted forward from 2026-12-15 the same way, e2 kept beside it as the comparison.",
      "",
      "- **RED** e2 shadow missing for 2026-12-11_157993 (And-One 198695025 graded): pending: no And-One in field_lineups.csv yet",
      "- **RED** e2 shadow missing for 2026-12-12_157997 (And-One 198717104 graded): skipped: private sources (gajewski+rotowire); run by hand in the morning report",
@@ -4306,7 +4287,8 @@
      "- top10_w2   live  63.0%  e2  65.2%  (e2 +2.2; ahead on 3, behind on 1 of 8)",
      "- top1pct_w1 live  24.8%  e2  33.8%  (e2 +9.1; ahead on 6, behind on 0 of 8)",
      "- top1pct_w2 live  61.2%  e2  61.9%  (e2 +0.7; ahead on 3, behind on 1 of 8)",
-     "- ppmcal vs live, cut coverage of the night's largest And-One, forward from 2026-12-13, pinned pre-lock sources: n = 1 slate (DIRECTIONAL, 1 of 10 slates, no verdict)",
+     "- rules vs live, cut coverage of the night's largest And-One, forward from 2026-12-15, pinned pre-lock sources: n = 0 slates (DIRECTIONAL, 0 of 10 slates, no verdict)",
+     "- ppmcal vs live, cut coverage of the night's largest And-One, forward 2026-12-13 to 2026-12-15, retired 2026-12-15 (not read): n = 1 slate (retired, context only)",
      "- top10_w1   live  10.0%  ppmcal  10.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
      "- top10_w2   live 100.0%  ppmcal 100.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
      "- top1pct_w1 live   8.3%  ppmcal   8.3%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
@@ -4316,7 +4298,7 @@
      "- top10_w2   live  20.0%  ppmcal  20.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
      "- top1pct_w1 live   0.0%  ppmcal   0.0%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
      "- top1pct_w2 live  15.8%  ppmcal  15.8%  (ppmcal +0.0; ahead on 0, behind on 0 of 1)",
-     "- gjcheap vs live, cut coverage of the night's largest And-One, forward from 2026-12-13, pinned pre-lock sources: n = 1 slate (DIRECTIONAL, 1 of 10 slates, no verdict)",
+     "- gjcheap vs live, cut coverage of the night's largest And-One, forward 2026-12-13 to 2026-12-15, retired 2026-12-15 (not read): n = 1 slate (retired, context only)",
      "- top10_w1   live  10.0%  gjcheap  40.0%  (gjcheap +30.0; ahead on 1, behind on 0 of 1)",
      "- top10_w2   live 100.0%  gjcheap 100.0%  (gjcheap +0.0; ahead on 0, behind on 0 of 1)",
      "- top1pct_w1 live   8.3%  gjcheap  33.3%  (gjcheap +25.0; ahead on 1, behind on 0 of 1)",
@@ -4329,7 +4311,7 @@
      "- **AMBER** 2026-12-13_157999: src_after_lock unknown, not counted (table built after lock; raw files pre-lock (pre-lock tables cover 0.0% of the bank's players (under 90%), lock 2026-12-13T19:00Z))",
      "- Raw-file trigger: 1 of the first 5 forward slates \"table built after lock; raw files pre-lock\" (3 forward slates graded; fires at 2)"
     ],
-    "headline": "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; neither goes live with e2 without a combined arm graded first.",
+    "headline": "The saved bank re-cut on the lock projection (live) and on e2, same seed; share of the night's largest And-One's real top-10 and top-1% lineups within 1 / within 2 players of a kept lineup. Run by hand (private sources): scripts/dk_e2_shadow.py, on point-in-time inputs (each source table at its last commit before the slate's lock). Read at 10 forward slates from 2026-12-12, counting only src_after_lock 0 (pinned pre-lock tables covering 90%+ of the bank's players); a slate flagged unknown (no pre-lock version, or low coverage) or 1 is AMBER and not counted. The backfill before 2026-12-12 is in-sample (spec window): context only, never counted. Two more arms in the same re-cut, each against live (2026-12-12, the hub): ppmcal, the rate recalibration by salary band (x1.10 under $4.5K, 1.00 $4.5-6K, 1.05 $6-7.5K, 1.04 $7.5K+), and gjcheap (under $4.5K where Gajewski - ours - m >= 3: ours + 0.65 x the gap), counted forward from 2026-12-13 the same way; both retired 2026-12-15 (Jon: replaced by the source rules; their rows kept, not read). rules, the source rules (the page's projection from 2026-12-15), counted forward from 2026-12-15 the same way, e2 kept beside it as the comparison.",
     "research_detail": false
    },
    {
@@ -4745,9 +4727,11 @@
      "## Contest selection vs the rules (operator, 2026-12-02)",
      "",
      "- Flagships: 31 nights; REVIEW at 30 flagship nights (now 31). Realized ROI -21% on $2530 fees; luck-removed +21% (80%: -18 to +64) at 5d1d430 over 16 nights (contest_selection_2026-12-02/cs.json, not re-run nightly). Finish pct (lower = better; field 0.50): flagships 0.49 (178 entries) vs mains 0.41 (1908).",
-     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 46 contests of 30 for the review (when a small-field gamma can be fitted too), 8 nights, $728.00 fees, $742.90 won (net +14.90); finish pct 0.39 (primary; 72 graded entries, field 0.50); top-10% 21% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
+     "- Small group (qualifiers / satellites, the Big Five, the Full Court Press and anything under 100): a CAPPED data-gathering bet from 2026-12-07 (the owner via the hub, 2026-12-07; paused from 2026-12-01 until 2026-12-07: 0 qualifiers and 1 other small entered, $15.00). Since 2026-12-07: 48 contests of 30 for the review (when a small-field gamma can be fitted too), 8 nights, $748.00 fees, $802.90 won (net +54.90); finish pct 0.39 (primary; 76 graded entries, field 0.50); top-10% 22% vs the field's 12%. Nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them (the owner, 2026-12-07; the High Five graded with the mains, counted here; any other small contest is over).",
      "",
      "- Small-group late swap (logged from 2026-12-07; dk_eval.py smallswap): 8 contests logged (8 with standings loaded, 9 swap steps accepted), 8 graded: entered minus no swap, finish pct -0.011, $+18.50.",
+     "",
+     "- Late swap money, entered vs no swap on the real standings (dk_eval.py swapmoney): 2026-12-12 $+169.57 cash, $+319.57 with ticket value, +552 DK points (17 contests, 97 swapped entries); season $+225.18 cash, $+375.18 with ticket value, +1684 DK points (75 contests, 393 swapped entries) (8 nights).",
      "",
      "The rules (br_rankings 5d1d430; rule 1 revised 2026-12-07): 1 the small group (qualifiers included) is a capped data-gathering bet, graded apart; 2 marginal volume to mains / 1,000+ fields / 20+-entry contests / $0.26-$1 fees; 3 flagships small, about 3 entries a night (don't size up, don't quit), Pull Up Jumper about 10 (operator, 2026-12-03); 4 watch the flagship finish pct against mains; 5 lean into And-One, especially its larger-field versions (its top-1% share of the pool steepens with size; our mains top-1% rate is about 2.3x the field's, DIRECTIONAL; operator, 2026-12-03, BRR contest_classes_2026-12-03.md). Nights from 2026-12-02 are checked; a flag is a qualifier or small-field contest entered (12-02 to 12-06, the pause), the nightly cap broken (from 2026-12-07: a count past 1 qualifier / 1 Full Court Press / 3 Big Five / 1 High Five / 2 small Quarter Jukebox entries, any other small contest, or over $73 across them), other flagship entries over 4, Pull Up Jumper entries over 12, or no flagship. Fees $ by type; shares are of the night's fees; flagship entries include Pull Up Jumper's (in brackets).",
      "",
@@ -4778,8 +4762,8 @@
      "| 2026-12-08 | 42.00 | 150.00 | 20.00 | 38.50 | 10 (10) | 17% | 9% | 11% | 12% | ok |",
      "| 2026-12-09 | 50.75 | 150.00 | 20.00 | 41.00 | 10 (10) | 19% | 8% | 10% | 15% | small contest outside the cap list (3 entries) |",
      "| 2026-12-10 | 33.40 | 135.00 | 20.00 | 48.00 | 9 (9) | 14% | 8% | 11% | 8% | ok |",
-     "| 2026-12-11 | 46.75 | 225.00 | 79.00 | 58.50 | 15 (15) | 11% | 5% | 7% | 9% | qualifier past the cap (9 entries of 1); big five past the cap (5 entries of 3); small group and High Five over the cap ($142.50 of $73.00); Pull Up Jumper sized up (15 entries) |",
-     "| 2026-12-12 | 67.95 | 330.00 | 72.00 | 130.00 | 22 (22) | 11% | 4% | 8% | 9% | qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($202.00 of $73.00); Pull Up Jumper sized up (22 entries) |",
+     "| 2026-12-11 | 46.75 | 225.00 | 79.00 | 68.50 | 15 (15) | 11% | 5% | 6% | 8% | qualifier past the cap (9 entries of 1); big five past the cap (7 entries of 3); small group and High Five over the cap ($152.50 of $73.00); Pull Up Jumper sized up (15 entries) |",
+     "| 2026-12-12 | 67.95 | 330.00 | 72.00 | 140.00 | 22 (22) | 11% | 4% | 8% | 9% | qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); big five past the cap (5 entries of 3); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($212.00 of $73.00); Pull Up Jumper sized up (22 entries) |",
      "| 2026-12-13 | 25.20 | 45.00 | 5.00 | 47.00 | 3 (3) | 21% | 0% | 16% | 16% | small contest outside the cap list (3 entries) |",
      "| 2026-12-14 | 31.40 | 135.00 | 10.00 | 68.00 | 9 (9) | 13% | 8% | 10% | 9% | qualifier past the cap (2 entries of 1); small contest outside the cap list (1 entries); small group and High Five over the cap ($78.00 of $73.00) |"
     ],
@@ -4987,6 +4971,10 @@
        [
         "Source",
         "the night records"
+       ],
+       [
+        "Ended",
+        "marked to 2026-12-14; from 2026-12-15 the source rules' tracking replaces this review (the projection stays)"
        ]
       ],
       "forward": {
@@ -9122,8 +9110,8 @@
        {
         "date": "2026-12-11",
         "slate": "2026-12-11_157993",
-        "v": 9.040107809676776,
-        "g": 9.040107809676776,
+        "v": 9.057483806477414,
+        "g": 9.057483806477414,
         "m": "+",
         "era": "Era 3",
         "mark": "▲"
@@ -9131,8 +9119,8 @@
        {
         "date": "2026-12-12",
         "slate": "2026-12-12_157995",
-        "v": -4.194056420233462,
-        "g": -4.194056420233462,
+        "v": -4.175423331717564,
+        "g": -4.175423331717564,
         "m": "-",
         "era": "Era 3",
         "mark": "▼"
@@ -12680,17 +12668,17 @@
         "v": 4,
         "m": "-",
         "g": null,
-        "note": "qualifier past the cap (9 entries of 1); big five past the cap (5 entries of 3); small group and High Five over the cap ($142.50 of $73.00); Pull Up Jumper sized up (15 entries)",
+        "note": "qualifier past the cap (9 entries of 1); big five past the cap (7 entries of 3); small group and High Five over the cap ($152.50 of $73.00); Pull Up Jumper sized up (15 entries)",
         "era": "Era 3",
         "mark": "▼"
        },
        {
         "date": "2026-12-12",
         "slate": "2026-12-12",
-        "v": 6,
+        "v": 7,
         "m": "-",
         "g": null,
-        "note": "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($202.00 of $73.00); Pull Up Jumper sized up (22 entries)",
+        "note": "qualifier past the cap (5 entries of 1); full court press past the cap (2 entries of 1); big five past the cap (5 entries of 3); high five past the cap (2 entries of 1); small contest outside the cap list (5 entries); small group and High Five over the cap ($212.00 of $73.00); Pull Up Jumper sized up (22 entries)",
         "era": "Era 3",
         "mark": "▼"
        },
@@ -12725,7 +12713,7 @@
        ],
        [
         "Small group",
-        "a capped data-gathering bet from 2026-12-07 (the owner via the hub): 46 contests of 30 for the review; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them"
+        "a capped data-gathering bet from 2026-12-07 (the owner via the hub): 48 contests of 30 for the review; nightly cap: 1 qualifier, 1 full court press, 3 big five, 1 high five, 2 quarter jukebox; $73 of fees across them"
        ],
        [
         "Nightly table",
