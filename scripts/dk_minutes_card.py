@@ -16,6 +16,13 @@ Sources: analysis/cbb/dk/<date>_<draft group>.csv (ours = min_proj, actual = min
 status); battle-royale-research data/dk/cbb/sources/gajewski_table.csv (src_min; the last row per player wins) and
 data/dk/cbb/<date>_<draft group>.csv (Game Info: the tip times, for the order).
 
+The game line on each team header (Jon via the hub, 2026-12-17): the lock-time spread and total from the night file
+(spread, ou: cbb_daily.py copies them from the mirror's dk_cbb_morning.json as it stood just before the first game; the
+spread is the team's side, negative = favourite), the implied team total (ou / 2 - spread / 2), and the final from
+battle-royale-research data/cbb/box/2026-27/<event>.json (ESPN's teams[id].score; the event is the one both teams' players
+are in, on the slate date or the next UTC day): the margin, d total = both scores - ou, d team = score - implied, covered by
+= margin + spread (negative: didn't cover). A game with no stored final shows its line only.
+
   python3 scripts/dk_minutes_card.py --brr ../battle-royale-research
 writes analysis/cbb/dk/minutes_card.json and prints the filter's counts.
 """
@@ -67,11 +74,55 @@ def real_own():
     return {s: cs[max(size[s], key=size[s].get)] for s, cs in by.items()}
 
 
+def finals(brr):
+    """(espn athlete id -> {event ids}, event id -> {"date", "teams": {team id: {"score"}}, "p": ...})."""
+    ath, evs = defaultdict(set), {}
+    for p in glob.glob(os.path.join(brr, "data", "cbb", "box", "*", "*.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        if "teams" not in d or "date" not in d:
+            continue
+        i = str(d.get("id") or os.path.basename(p)[:-5])
+        evs[i] = d
+        for a in d.get("p") or {}:
+            ath[a].add(i)
+    return ath, evs
+
+
+def game_line(rows, team, opp, fin, date):
+    """The team's line and result (None for any part not on file)."""
+    me = next((r for r in rows if r["team"] == team and r["spread"] != "" and r["ou"] != ""), None)
+    sp, ou = (f(me["spread"]), f(me["ou"])) if me else (None, None)
+    out = {"spread": sp, "ou": ou, "implied": None if sp is None or ou is None else round(ou / 2 - sp / 2, 2),
+           "score": None, "opp_score": None}
+    if fin:
+        ath, evs = fin
+        d0 = dt.date.fromisoformat(date)
+        win = {d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()}
+        side = lambda t: {e for r in rows if r["team"] == t for e in ath.get(r.get("espn") or "", ()) if evs[e]["date"][:10] in win}
+        ev = side(team) & side(opp)
+        if len(ev) == 1:
+            e = evs[ev.pop()]
+            mine = {e["p"][r["espn"]]["t"] for r in rows if r["team"] == team and r.get("espn") in e["p"]}
+            if len(mine) == 1:
+                tid = mine.pop()
+                sc = {k: v.get("score") for k, v in e["teams"].items()}
+                o = [v for k, v in sc.items() if k != tid]
+                if sc.get(tid) is not None and len(o) == 1 and o[0] is not None:
+                    out["score"], out["opp_score"] = sc[tid], o[0]
+    if out["score"] is not None:
+        m = out["score"] - out["opp_score"]
+        out["margin"] = m
+        out["d_total"] = None if ou is None else round(out["score"] + out["opp_score"] - ou, 2)
+        out["d_team"] = None if out["implied"] is None else round(out["score"] - out["implied"], 2)
+        out["cover"] = None if sp is None else round(m + sp, 2)
+    return out
+
+
 def r1(v):
     return None if v is None else round(v, 1)
 
 
-def card(slate, rows, gj, tip, own):
+def card(slate, rows, gj, tip, own, fin=None):
     teams = defaultdict(list)
     for r in rows:
         teams[r["team"]].append(r)
@@ -95,7 +146,8 @@ def card(slate, rows, gj, tip, own):
                             "d_ours": r1(act - ours), "d_gj": None if gm is None else r1(act - gm), "tag": tag})
             out.sort(key=lambda p: (-p["act"], -p["ours"], p["name"]))
             gjs = [abs(a - gm) for o, a, gm in ps if gm is not None]
-            blocks.append({"team": t, "game": g, "tip": tip[g].strftime("%I:%M %p ET").lstrip("0") if g in tip else "",
+            opp = [x for x in g.split("@") if x != t][0]
+            blocks.append({"team": t, "game": g, "line": game_line(rows, t, opp, fin, slate[:10]), "tip": tip[g].strftime("%I:%M %p ET").lstrip("0") if g in tip else "",
                            "sum_ours": r1(sum(abs(a - o) for o, a, gm in ps)), "sum_gj": r1(sum(gjs)) if gjs else None,
                            "rot_ours": sum(o >= ROT_MIN for o, a, gm in ps), "rot_act": sum(a >= ROT_MIN for o, a, gm in ps),
                            "players": out, "hidden": nh})
@@ -109,7 +161,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--brr", required=True)
     a = a.parse_args()
-    gj, own = gj_table(a.brr), real_own()
+    gj, own, fin = gj_table(a.brr), real_own(), finals(a.brr)
     slates = []
     for p in sorted(glob.glob(os.path.join(DK, "????-??-??_*.csv"))):
         slate = os.path.basename(p)[:-4]
@@ -118,7 +170,7 @@ def main():
         rows = list(csv.DictReader(open(p, encoding="utf-8")))
         if not rows or "min" not in rows[0] or not any(r["min"] != "" for r in rows):
             continue                                  # not graded yet
-        slates.append(card(slate, rows, gj.get(slate, {}), tips(a.brr, slate), own.get(slate, {})))
+        slates.append(card(slate, rows, gj.get(slate, {}), tips(a.brr, slate), own.get(slate, {}), fin))
     slates.sort(key=lambda s: s["slate"], reverse=True)
     doc = {"kind": "dk-cbb-minutes-card", "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "filter": {"min_low": MIN_LOW, "own_low": OWN_LOW, "fp_low": FP_LOW, "rot_min": ROT_MIN}, "slates": slates}
@@ -128,6 +180,9 @@ def main():
     for s in slates:
         if s["slate"] == "2026-12-14_158001":
             print("12-14 (158001): %d shown, %d hidden of %d" % (s["shown"], s["hidden"], s["shown"] + s["hidden"]))
+    lines = [t["line"] for s in slates for t in s["teams"]]
+    print("lines on file: %d of %d teams; finals on file: %d of %d" % (sum(l["spread"] is not None for l in lines), len(lines),
+                                                                      sum(l["score"] is not None for l in lines), len(lines)))
     print("%d slates: %d shown, %d hidden; per slate %.1f shown, %.1f hidden (%.0f%% hidden); %d with Gajewski; %d bytes" % (
         len(slates), tot_s, tot_h, tot_s / len(slates), tot_h / len(slates), 100.0 * tot_h / (tot_s + tot_h),
         sum(s["gj"] for s in slates), os.path.getsize(OUT)))

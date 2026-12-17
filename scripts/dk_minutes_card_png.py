@@ -24,7 +24,7 @@ th { color: #8b94a4; font-weight: 600; font-size: 11px; }
 .pl { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .n { text-align: right; font-family: ui-monospace, Menlo, monospace; white-space: nowrap; padding-left: 5px; }
 .a { font-weight: 700; } .up { color: #46b36b; font-weight: 700; } .dn { color: #e66767; font-weight: 700; }
-.q { color: #e0a43a; } .o { color: #e66767; } .hid { font-size: 11.5px; color: #8b94a4; margin-top: 3px; }
+.ln { color: #c3c2b7; } .q { color: #e0a43a; } .o { color: #e66767; } .hid { font-size: 11.5px; color: #8b94a4; margin-top: 3px; }
 """
 SHOT = """
 const { chromium } = require("playwright");
@@ -52,6 +52,23 @@ def delta(v):
     return '<td class="n%s">%s%s</td>' % (cls, "+" if v > 0 else "−" if v < 0 else "", num(abs(v)))
 
 
+def sgn(v):
+    return ("+" if v > 0 else "−" if v < 0 else "±") + num(abs(v))
+
+
+def line_text(l):
+    """Line -6.5 · O/U 141.5 · implied 74.0 -> final 81-70 (+11) · d total +9.5 · d team +7.0 · covered by 4.5"""
+    if not l or l.get("spread") is None:
+        return "Line not on file"
+    s = "Line %s · O/U %s · implied %.1f" % ("PK" if l["spread"] == 0 else sgn(l["spread"]), "%g" % l["ou"], l["implied"])
+    if l.get("score") is None:
+        return s + " → final not on file"
+    c = l["cover"]
+    cv = "covered by %s" % num(c) if c > 0 else "missed the cover by %s" % num(-c) if c < 0 else "push"
+    return s + " → final %s–%s (%s) · Δtotal %s · Δteam %s · %s" % (num(l["score"]), num(l["opp_score"]), sgn(l["margin"]),
+                                                                    sgn(l["d_total"]), sgn(l["d_team"]), cv)
+
+
 def team(t):
     opp = [x for x in t["game"].split("@") if x != t["team"]]
     at = "@ " if t["game"].startswith(t["team"] + "@") else "vs "
@@ -61,11 +78,12 @@ def team(t):
             {"Q": "q", "Out": "o"}.get(p["tag"], ""), p["tag"]) for p in t["players"])
     hid = '<div class="hid">+%d hidden (didn\'t matter before or after)</div>' % t["hidden"] if t["hidden"] else ""
     return ('<div class="blk"><div class="hd"><div class="tm"><b>%s</b> <span class="sub">%s%s%s</span></div>'
+            '<div class="sub ln">%s</div>'
             '<div class="sub">|miss| ours %s · GJ %s · rotation %d → %d</div></div>'
             '<table><colgroup><col class="p"><col class="s"><col class="n"><col class="n"><col class="n"><col class="d"><col class="d"><col class="t"></colgroup>'
             '<thead><tr><th class="pl">Player</th><th class="n">Sal</th><th class="n">Ours</th><th class="n">GJ</th><th class="n">Act</th>'
             '<th class="n">Δus</th><th class="n">ΔGJ</th><th class="n">DK</th></tr></thead><tbody>%s</tbody></table>%s</div>') % (
-        t["team"], at, opp[0] if opp else "", (" · " + t["tip"]) if t["tip"] else "", num(t["sum_ours"]), num(t["sum_gj"]),
+        t["team"], at, opp[0] if opp else "", (" · " + t["tip"]) if t["tip"] else "", html.escape(line_text(t.get("line"))), num(t["sum_ours"]), num(t["sum_gj"]),
         t["rot_ours"], t["rot_act"], rows, hid)
 
 
