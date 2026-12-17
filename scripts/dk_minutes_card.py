@@ -22,6 +22,9 @@ spread is the team's side, negative = favourite), the implied team total (ou / 2
 battle-royale-research data/cbb/box/2026-27/<event>.json (ESPN's teams[id].score; the event is the one both teams' players
 are in, on the slate date or the next UTC day): the margin, d total = both scores - ou, d team = score - implied, covered by
 = margin + spread (negative: didn't cover). A game with no stored final shows its line only.
+Starters (Jon via the hub, 2026-12-17): the box's own starter flag ("st") from the same event; each player carries st
+(true / false; null with no box), and the team header the starters' and the bench's net shift, sum(actual - ours), over
+every player (the hidden ones too). No box (PSU@MSST 11-27): no markers, no shift.
 
   python3 scripts/dk_minutes_card.py --brr ../battle-royale-research
 writes analysis/cbb/dk/minutes_card.json and prints the filter's counts.
@@ -89,11 +92,12 @@ def finals(brr):
 
 
 def game_line(rows, team, opp, fin, date):
-    """The team's line and result (None for any part not on file)."""
+    """(the team's line and result, None for any part not on file; the game's box players {espn id: {..., "st"}} or None)."""
     me = next((r for r in rows if r["team"] == team and r["spread"] != "" and r["ou"] != ""), None)
     sp, ou = (f(me["spread"]), f(me["ou"])) if me else (None, None)
     out = {"spread": sp, "ou": ou, "implied": None if sp is None or ou is None else round(ou / 2 - sp / 2, 2),
            "score": None, "opp_score": None}
+    box = None
     if fin:
         ath, evs = fin
         d0 = dt.date.fromisoformat(date)
@@ -102,6 +106,7 @@ def game_line(rows, team, opp, fin, date):
         ev = side(team) & side(opp)
         if len(ev) == 1:
             e = evs[ev.pop()]
+            box = e.get("p") or None
             mine = {e["p"][r["espn"]]["t"] for r in rows if r["team"] == team and r.get("espn") in e["p"]}
             if len(mine) == 1:
                 tid = mine.pop()
@@ -115,7 +120,7 @@ def game_line(rows, team, opp, fin, date):
         out["d_total"] = None if ou is None else round(out["score"] + out["opp_score"] - ou, 2)
         out["d_team"] = None if out["implied"] is None else round(out["score"] - out["implied"], 2)
         out["cover"] = None if sp is None else round(m + sp, 2)
-    return out
+    return out, box
 
 
 def r1(v):
@@ -133,23 +138,29 @@ def card(slate, rows, gj, tip, own, fin=None):
             if t not in teams:
                 continue
             ps, out, nh = [], [], 0
+            opp = [x for x in g.split("@") if x != t][0]
+            line, box = game_line(rows, t, opp, fin, slate[:10])
             for r in teams[t]:
+                st = None if not box else bool((box.get(r.get("espn") or "") or {}).get("st"))
                 ours, act, gm = f(r["min_proj"]) or 0.0, f(r["min"]) or 0.0, gj.get(r["dk_id"])
                 tag = {"Questionable": "Q", "Out": "Out"}.get(r.get("status") or "", "")
                 before = ours < MIN_LOW and (gm or 0) < MIN_LOW and (f(r.get("own")) or 0) < OWN_LOW and not tag
                 after = act < MIN_LOW and own.get(r["dk_id"], 0.0) < OWN_LOW and (f(r.get("actual_dk")) or 0) < FP_LOW
-                ps.append((ours, act, gm))
+                ps.append((ours, act, gm, st))
                 if before and after:
                     nh += 1
                     continue
                 out.append({"name": r["name"], "sal": int(f(r["salary"]) or 0), "ours": r1(ours), "gj": r1(gm), "act": r1(act),
-                            "d_ours": r1(act - ours), "d_gj": None if gm is None else r1(act - gm), "tag": tag})
+                            "d_ours": r1(act - ours), "d_gj": None if gm is None else r1(act - gm), "tag": tag, "st": st})
             out.sort(key=lambda p: (-p["act"], -p["ours"], p["name"]))
-            gjs = [abs(a - gm) for o, a, gm in ps if gm is not None]
-            opp = [x for x in g.split("@") if x != t][0]
-            blocks.append({"team": t, "game": g, "line": game_line(rows, t, opp, fin, slate[:10]), "tip": tip[g].strftime("%I:%M %p ET").lstrip("0") if g in tip else "",
-                           "sum_ours": r1(sum(abs(a - o) for o, a, gm in ps)), "sum_gj": r1(sum(gjs)) if gjs else None,
-                           "rot_ours": sum(o >= ROT_MIN for o, a, gm in ps), "rot_act": sum(a >= ROT_MIN for o, a, gm in ps),
+            gjs = [abs(a - gm) for o, a, gm, st in ps if gm is not None]
+            starters = [(o, a) for o, a, gm, st in ps if st] if box else None
+            blocks.append({"team": t, "game": g, "line": line,
+                           "starters": None if starters is None else len(starters),
+                           "st_shift": None if starters is None else r1(sum(a - o for o, a in starters)),
+                           "bench_shift": None if starters is None else r1(sum(a - o for o, a, gm, st in ps if not st)), "tip": tip[g].strftime("%I:%M %p ET").lstrip("0") if g in tip else "",
+                           "sum_ours": r1(sum(abs(a - o) for o, a, gm, st in ps)), "sum_gj": r1(sum(gjs)) if gjs else None,
+                           "rot_ours": sum(o >= ROT_MIN for o, a, gm, st in ps), "rot_act": sum(a >= ROT_MIN for o, a, gm, st in ps),
                            "players": out, "hidden": nh})
             shown += len(out)
             hidden += nh
@@ -181,6 +192,8 @@ def main():
         if s["slate"] == "2026-12-14_158001":
             print("12-14 (158001): %d shown, %d hidden of %d" % (s["shown"], s["hidden"], s["shown"] + s["hidden"]))
     lines = [t["line"] for s in slates for t in s["teams"]]
+    print("starters on file: %d of %d teams (5 each: %d)" % (sum(t["starters"] is not None for s in slates for t in s["teams"]), len(lines),
+                                                            sum(t["starters"] == 5 for s in slates for t in s["teams"])))
     print("lines on file: %d of %d teams; finals on file: %d of %d" % (sum(l["spread"] is not None for l in lines), len(lines),
                                                                       sum(l["score"] is not None for l in lines), len(lines)))
     print("%d slates: %d shown, %d hidden; per slate %.1f shown, %.1f hidden (%.0f%% hidden); %d with Gajewski; %d bytes" % (

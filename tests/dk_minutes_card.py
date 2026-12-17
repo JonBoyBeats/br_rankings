@@ -40,5 +40,15 @@ check("12-14 BEL header", txt["BEL"] == "Line +1.5 · O/U 152.5 · implied 75.5 
 check("12-14: every header has a line and a final", all(x.startswith("Line ") and "→ final " in x and "not on file" not in x for x in txt.values()), txt)
 check("12-14: 57 shown + 28 hidden = 85 players", s14["shown"] == 57 and s14["hidden"] == 28, (s14["shown"], s14["hidden"]))
 check("shown + hidden per team adds up to the slate", all(sum(len(t["players"]) for t in s["teams"]) == s["shown"] and sum(t["hidden"] for t in s["teams"]) == s["hidden"] for s in doc["slates"]))
+st = {t["team"]: [p["name"] for p in t["players"] if p["st"]] for t in s14["teams"]}
+check("12-14: 5 box starters per team", all(t["starters"] == 5 for t in s14["teams"]), {t["team"]: t["starters"] for t in s14["teams"]})
+check("12-14 COFC starters (box)", st["COFC"] == ["Tavari Johnson", "Ben Bradford", "Martin Kalu", "Xavier Abreu", "Braden Pierce"], st["COFC"])
+check("12-14 COFC: starters +8.9 / bench -31.6", s14["teams"][0]["st_shift"] == 8.9 and s14["teams"][0]["bench_shift"] == -31.6, s14["teams"][0])
+nobox = [t for s, t in teams if t["line"]["score"] is None]
+check("no box (PSU@MSST 11-27): no markers, no shift", nobox and all(t["starters"] is None and t["st_shift"] is None and all(p["st"] is None for p in t["players"]) for t in nobox))
+# hidden players count in the shifts (each under 6 minutes either way) but are not in the rows
+check("starters' + bench shift = the shown players' net minutes, give or take the hidden ones", all(t["starters"] is None or abs(t["st_shift"] + t["bench_shift"] - sum(p["d_ours"] for p in t["players"])) <= 6 * t["hidden"] + 0.1 * (len(t["players"]) + 2) for s, t in teams))
+html = P.team(s14["teams"][0])
+check("the image marks starters and shows the shift", html.count('class="st">S<') == 5 and "starters +8.9 / bench −31.6" in html)
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

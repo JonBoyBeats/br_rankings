@@ -1,7 +1,7 @@
 """Draw one slate (or one game) of the Minutes card as a 390 px PNG at device scale 2, for a review chat to post as an image
 (Jon via the hub, 2026-12-17: the card is read in the chat, not on the Results tab). Reads analysis/cbb/dk/minutes_card.json
 (scripts/dk_minutes_card.py); draws exactly what is there: team blocks in tip order, the header (|miss| ours / GJ, rotation
-projected -> actual), players by actual minutes, Player / Sal / Ours / GJ / Act / d ours / d GJ / DK, deltas of +5 or more
+projected -> actual, starters / bench net shift by the box's starters), players by actual minutes (S: started), Player / Sal / Ours / GJ / Act / d ours / d GJ / DK, deltas of +5 or more
 green and -5 or less red, "+N hidden" per team. No automatic tags. Uses Node's Playwright (the browser on this machine).
 
   python3 scripts/dk_minutes_card_png.py --slate 2026-12-14_158001 [--game ASU@ORST | --by-game] --out DIR
@@ -24,7 +24,7 @@ th { color: #8b94a4; font-weight: 600; font-size: 11px; }
 .pl { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .n { text-align: right; font-family: ui-monospace, Menlo, monospace; white-space: nowrap; padding-left: 5px; }
 .a { font-weight: 700; } .up { color: #46b36b; font-weight: 700; } .dn { color: #e66767; font-weight: 700; }
-.ln { color: #c3c2b7; } .q { color: #e0a43a; } .o { color: #e66767; } .hid { font-size: 11.5px; color: #8b94a4; margin-top: 3px; }
+.ln { color: #c3c2b7; } .st { display: inline-block; font-size: 9px; font-weight: 700; color: #080b11; background: #8b94a4; border-radius: 3px; padding: 0 3px; margin-right: 4px; vertical-align: 1px; } .q { color: #e0a43a; } .o { color: #e66767; } .hid { font-size: 11.5px; color: #8b94a4; margin-top: 3px; }
 """
 SHOT = """
 const { chromium } = require("playwright");
@@ -74,17 +74,18 @@ def team(t):
     at = "@ " if t["game"].startswith(t["team"] + "@") else "vs "
     rows = "".join(
         '<tr><td class="pl">%s</td><td class="n">%.1f</td><td class="n">%s</td><td class="n">%s</td><td class="n a">%s</td>%s%s<td class="n %s">%s</td></tr>' % (
-            html.escape(p["name"]), p["sal"] / 1000.0, num(p["ours"]), num(p["gj"]), num(p["act"]), delta(p["d_ours"]), delta(p["d_gj"]),
+            ('<span class="st">S</span>' if p.get("st") else "") + html.escape(p["name"]), p["sal"] / 1000.0, num(p["ours"]), num(p["gj"]), num(p["act"]), delta(p["d_ours"]), delta(p["d_gj"]),
             {"Q": "q", "Out": "o"}.get(p["tag"], ""), p["tag"]) for p in t["players"])
     hid = '<div class="hid">+%d hidden (didn\'t matter before or after)</div>' % t["hidden"] if t["hidden"] else ""
     return ('<div class="blk"><div class="hd"><div class="tm"><b>%s</b> <span class="sub">%s%s%s</span></div>'
             '<div class="sub ln">%s</div>'
-            '<div class="sub">|miss| ours %s · GJ %s · rotation %d → %d</div></div>'
+            '<div class="sub">|miss| ours %s · GJ %s · rotation %d → %d%s</div></div>'
             '<table><colgroup><col class="p"><col class="s"><col class="n"><col class="n"><col class="n"><col class="d"><col class="d"><col class="t"></colgroup>'
             '<thead><tr><th class="pl">Player</th><th class="n">Sal</th><th class="n">Ours</th><th class="n">GJ</th><th class="n">Act</th>'
             '<th class="n">Δus</th><th class="n">ΔGJ</th><th class="n">DK</th></tr></thead><tbody>%s</tbody></table>%s</div>') % (
         t["team"], at, opp[0] if opp else "", (" · " + t["tip"]) if t["tip"] else "", html.escape(line_text(t.get("line"))), num(t["sum_ours"]), num(t["sum_gj"]),
-        t["rot_ours"], t["rot_act"], rows, hid)
+        t["rot_ours"], t["rot_act"], "" if t.get("st_shift") is None else " · starters %s / bench %s" % (sgn(t["st_shift"]), sgn(t["bench_shift"])),
+        rows, hid)
 
 
 def page(s, teams, title):
