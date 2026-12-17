@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T13:44Z",
+ "generated_at": "2026-12-17T13:50Z",
  "window_nights": 14,
  "nights": [
   "2026-12-03_157585",
@@ -55,20 +55,20 @@
    "field": "one"
   },
   "Small": {
-   "contests": 22,
+   "contests": 24,
    "nights": 9,
    "dup": {
-    "real": 4.38,
+    "real": 4.56,
     "sim": 0.21
    },
    "punt": {
-    "real": 2.43,
-    "sim": 5.93
+    "real": 2.77,
+    "sim": 5.77
    },
-   "u5": 1.56,
+   "u5": 1.58,
    "trio_lift": {
-    "real": 1.98,
-    "sim": 1.17
+    "real": 2.08,
+    "sim": 1.18
    },
    "field": "one"
   }

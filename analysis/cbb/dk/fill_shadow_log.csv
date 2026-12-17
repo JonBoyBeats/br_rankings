@@ -46,3 +46,8 @@ at,date,draft_group,status,why,fill_prev,fill_shadow_bf,blend
 2026-12-13T01:11Z,2026-12-12,157997,pending,no night record yet,,,
 2026-12-15T13:21Z,2026-12-13,157999,ok,,42,50,1
 2026-12-15T12:37Z,2026-12-14,158001,ok,,89,88,1
+2026-12-17T13:46Z,2026-12-11,157993,skipped,blended private sources (rotowire+gajewski); run by hand in the morning report,,,
+2026-12-17T13:46Z,2026-12-12,157995,skipped,blended private sources (gajewski+rotowire); run by hand in the morning report,,,
+2026-12-17T13:46Z,2026-12-12,157997,skipped,blended private sources (rotowire+gajewski); run by hand in the morning report,,,
+2026-12-17T13:46Z,2026-12-15,158003,pending,no night record yet,,,
+2026-12-17T13:46Z,2026-12-16,158423,pending,no night record yet,,,

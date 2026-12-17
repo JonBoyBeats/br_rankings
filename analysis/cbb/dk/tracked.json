@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-17T00:53Z",
+  "generated": "2026-12-17T13:50Z",
   "through": "2026-12-14",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-13T16:25:16Z"
+  "source_grades_at": "2026-12-17T11:25:43Z"
  },
  "sections": [
   {
@@ -14,9 +14,9 @@
     {
      "id": "1a",
      "name": "Our PPM bias vs actual, by salary band",
-     "value": "+1.4% (all bands, mean)",
+     "value": "-0.1% (all bands, mean)",
      "verdict": "Keep (corrected downstream)",
-     "n": 707,
+     "n": 706,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "0%",
@@ -33,35 +33,35 @@
      "rows": [
       [
        "<4.5k",
-       4.5,
+       2.3,
        7,
        3,
-       2,
-       321
+       3,
+       317
       ],
       [
        "4.5-6k",
-       -0.3,
+       -2.2,
        7,
-       2,
        1,
+       2,
        179
       ],
       [
        "6-7.5k",
-       1.8,
+       -0.8,
        7,
-       3,
-       1,
-       115
+       2,
+       2,
+       116
       ],
       [
        "7.5k+",
-       -0.5,
+       0.2,
        7,
        1,
        2,
-       92
+       94
       ]
      ],
      "note": null
@@ -69,17 +69,89 @@
     {
      "id": "1b",
      "name": "Our minutes miss vs Gajewski",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "ours 4.84 vs GJ 3.62 min (MAE)",
+     "verdict": "Keep (corrected downstream)",
+     "n": 1096,
+     "nights": 7,
+     "window": "rolling 7",
+     "baseline": "Gajewski",
+     "method": "Every lock player with a Gajewski row: our projected minutes and Gajewski's against the minutes he played (did not play = 0), each night's MAE. \"Test it\" if Gajewski beats ours by more than 2 x SE (the night's paired SE) on 5 of 7 nights and 2a/2b's final projection leans the same way as our minutes; if it doesn't, \"Keep (corrected downstream)\".",
+     "feeds": "2a, 2b, 2c, 2e, 2f, and 3a through raw.",
+     "columns": [
+      "Slate",
+      "Players",
+      "Ours MAE",
+      "GJ MAE",
+      "Our bias",
+      "Ours - GJ",
+      "SE"
+     ],
+     "rows": [
+      [
+       "2026-12-11_157993",
+       121,
+       4.76,
+       3.77,
+       -0.96,
+       1.0,
+       0.33
+      ],
+      [
+       "2026-12-12_157995",
+       298,
+       5.26,
+       3.57,
+       0.78,
+       1.69,
+       0.34
+      ],
+      [
+       "2026-12-12_157997",
+       273,
+       4.81,
+       3.46,
+       0.34,
+       1.35,
+       0.29
+      ],
+      [
+       "2026-12-13_157999",
+       86,
+       4.97,
+       3.35,
+       0.97,
+       1.63,
+       0.61
+      ],
+      [
+       "2026-12-14_158001",
+       85,
+       3.68,
+       3.86,
+       0.27,
+       -0.17,
+       0.57
+      ],
+      [
+       "2026-12-15_158003",
+       113,
+       5.01,
+       3.82,
+       1.15,
+       1.19,
+       0.59
+      ],
+      [
+       "2026-12-16_158423",
+       120,
+       5.37,
+       3.5,
+       1.21,
+       1.87,
+       0.49
+      ]
+     ],
+     "note": null
     }
    ]
   },
@@ -90,92 +162,316 @@
     {
      "id": "2a",
      "name": "GJ 15+: median",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "MAE 7.54, bias -0.16 (live)",
+     "verdict": "Keep",
+     "n": 588,
+     "nights": 9,
+     "window": "last 9 nights",
+     "baseline": "live",
+     "method": "Players the rule sends to the median (GJ 15+ minutes): the live median of ours, GJ and RotoWire against ours, GJ, and GJ minutes x our points a minute, each night's MAE and bias against the real DK points. \"Test it\" if an alternative beats live on 7 of 9 nights AND its 9-night MAE is lower by more than 2 x SE.",
+     "feeds": "2e (final projection) -> 3a (raw) and 5a-7a.",
+     "columns": [
+      "Projection",
+      "MAE",
+      "Bias",
+      "Nights better than live",
+      "MAE diff vs live",
+      "SE"
+     ],
+     "rows": [
+      [
+       "live",
+       7.54,
+       -0.16,
+       null,
+       null,
+       null
+      ],
+      [
+       "ours",
+       7.77,
+       -1.71,
+       2,
+       0.23,
+       0.07
+      ],
+      [
+       "GJ",
+       7.62,
+       2.24,
+       2,
+       0.08,
+       0.12
+      ],
+      [
+       "GJ min x our PPM",
+       7.55,
+       -1.26,
+       5,
+       0.01,
+       0.08
+      ]
+     ],
+     "note": null
     },
     {
      "id": "2b",
      "name": "GJ 6-15: GJ minutes x our PPM",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "MAE 5.65, bias +0.02 (live)",
+     "verdict": "Keep",
+     "n": 214,
+     "nights": 9,
+     "window": "last 9 nights",
+     "baseline": "live",
+     "method": "Players the rule sets to GJ minutes x our points a minute (GJ 6 to under 15, ours under 8 with GJ over 8, or under 5 games): live against ours, GJ and the median, as 2a.",
+     "feeds": "2e (final projection) -> 3a and 5a-7a.",
+     "columns": [
+      "Projection",
+      "MAE",
+      "Bias",
+      "Nights better than live",
+      "MAE diff vs live",
+      "SE"
+     ],
+     "rows": [
+      [
+       "live",
+       5.65,
+       0.02,
+       null,
+       null,
+       null
+      ],
+      [
+       "ours",
+       5.88,
+       -0.68,
+       2,
+       0.24,
+       0.17
+      ],
+      [
+       "GJ",
+       5.82,
+       1.11,
+       3,
+       0.17,
+       0.08
+      ],
+      [
+       "median",
+       5.62,
+       0.46,
+       6,
+       -0.03,
+       0.07
+      ]
+     ],
+     "note": null
     },
     {
      "id": "2c",
      "name": "News check: flagged vs really out",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
+     "value": "5 of 7 flagged really out (71%)",
+     "verdict": "Working",
+     "n": 7,
+     "nights": 9,
+     "window": "last 9 nights, pooled",
+     "baseline": "20% really out",
+     "method": "Players the news check flags (no status, ours 15+ minutes, Gajewski 0): how many did not play. Pooled (per-night counts are tiny). \"Test it\" only if under 20% were really out with 10+ flagged; else \"Working\".",
+     "feeds": "the Outs the field and the bank see (3a through the Out set; 5a-7a).",
      "columns": [],
      "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "note": null
     },
     {
      "id": "2d",
      "name": "X: GJ under 6 who scored 15+",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "2 of 92 scored 15+ DK (2%)",
+     "verdict": "Keep",
+     "n": 92,
+     "nights": 9,
+     "window": "last 9 nights",
+     "baseline": "0 (out of the pool)",
+     "method": "Players X'd (Gajewski under 6 minutes, out of the pool by default): how many scored 15+ DK, and the error of 0 against the error of ours on them. \"Test it\" if ours is closer on 7 of 9 nights by more than 2 x SE.",
+     "feeds": "the pool (5a-7a); 3a through the Out set.",
+     "columns": [
+      "Slate",
+      "Players",
+      "Scored 15+ dk",
+      "Error of 0 - error of ours"
+     ],
+     "rows": [
+      [
+       "2026-12-09_157973",
+       6,
+       0,
+       -0.27
+      ],
+      [
+       "2026-12-10_157975",
+       8,
+       0,
+       -2.65
+      ],
+      [
+       "2026-12-11_157993",
+       12,
+       0,
+       -0.18
+      ],
+      [
+       "2026-12-12_157995",
+       17,
+       0,
+       -0.88
+      ],
+      [
+       "2026-12-12_157997",
+       17,
+       1,
+       -1.23
+      ],
+      [
+       "2026-12-13_157999",
+       3,
+       0,
+       -3.57
+      ],
+      [
+       "2026-12-14_158001",
+       10,
+       0,
+       -2.18
+      ],
+      [
+       "2026-12-15_158003",
+       7,
+       0,
+       1.06
+      ],
+      [
+       "2026-12-16_158423",
+       12,
+       1,
+       -1.92
+      ]
+     ],
+     "note": null
     },
     {
      "id": "2e",
      "name": "Play on GJ 0: mean of ours / RotoWire",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "MAE 5.14, bias +3.40 on 26 played",
+     "verdict": "Keep",
+     "n": 26,
+     "nights": 23,
+     "window": "season",
+     "baseline": "ours, RotoWire",
+     "method": "The page's play-back value (rule 6, 12-15) for a player Gajewski has at 0 whom we play over 8 minutes and not Out, on the ones who played: mean of ours and RotoWire (ours alone without RotoWire) against ours and RotoWire, season MAE and bias. \"Test it\" if an alternative's season MAE is lower by more than 2 x SE (paired, 10+ players).",
+     "feeds": "the final projection of the played-back players (5a-7a).",
+     "columns": [
+      "Projection",
+      "Players",
+      "MAE",
+      "Bias"
+     ],
+     "rows": [
+      [
+       "live: mean(ours, RW)",
+       26,
+       5.14,
+       3.4
+      ],
+      [
+       "ours",
+       26,
+       4.93,
+       2.52
+      ],
+      [
+       "RW",
+       11,
+       8.02,
+       5.49
+      ]
+     ],
+     "note": null
     },
     {
      "id": "2f",
      "name": "Out: Outs who played 10+ minutes",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "8 of 439 played 10+ min (2%)",
+     "verdict": "Keep",
+     "n": 439,
+     "nights": 9,
+     "window": "last 9 nights",
+     "baseline": "0 (Out)",
+     "method": "Players set Out (DK Out, the out rule, Questionable with Gajewski 0): how many played 10+ minutes, and the error of 0 against ours on them, as 2d.",
+     "feeds": "the Out set: 3a, the field, 5a-7a.",
+     "columns": [
+      "Slate",
+      "Players",
+      "Played 10+ min",
+      "Error of 0 - error of ours"
+     ],
+     "rows": [
+      [
+       "2026-12-09_157973",
+       50,
+       0,
+       -1.64
+      ],
+      [
+       "2026-12-10_157975",
+       27,
+       1,
+       -1.5
+      ],
+      [
+       "2026-12-11_157993",
+       39,
+       0,
+       -1.08
+      ],
+      [
+       "2026-12-12_157995",
+       102,
+       3,
+       -3.09
+      ],
+      [
+       "2026-12-12_157997",
+       97,
+       1,
+       -2.1
+      ],
+      [
+       "2026-12-13_157999",
+       32,
+       0,
+       -2.17
+      ],
+      [
+       "2026-12-14_158001",
+       22,
+       1,
+       -0.08
+      ],
+      [
+       "2026-12-15_158003",
+       36,
+       2,
+       -2.23
+      ],
+      [
+       "2026-12-16_158423",
+       34,
+       0,
+       -3.4
+      ]
+     ],
+     "note": null
     },
     {
      "id": "2g",
@@ -487,8 +783,216 @@
        ""
       ]
      ],
-     "note": "the layer ladder and the leftover check: no data tonight (battle-royale-research)",
-     "extra": []
+     "note": null,
+     "extra": [
+      {
+       "title": "Layer ladder: the miss after each step of the live chain (rebuilt at lock); a step hurts when it raises the miss on 5 of 7 nights",
+       "columns": [
+        "Slate",
+        "VA",
+        "+ implied total",
+        "+ Q/unlisted keep",
+        "+ floor/cap",
+        "+ 6b"
+       ],
+       "rows": [
+        [
+         "2026-12-09_157973",
+         2.54,
+         2.38,
+         2.43,
+         2.28,
+         2.28
+        ],
+        [
+         "2026-12-10_157975",
+         3.35,
+         3.33,
+         3.22,
+         3.14,
+         3.14
+        ],
+        [
+         "2026-12-11_157993",
+         2.86,
+         2.84,
+         2.55,
+         2.38,
+         2.38
+        ],
+        [
+         "2026-12-12_157995",
+         1.56,
+         1.49,
+         1.45,
+         1.34,
+         1.37
+        ],
+        [
+         "2026-12-12_157997",
+         1.24,
+         1.22,
+         1.23,
+         1.17,
+         1.24
+        ],
+        [
+         "2026-12-13_157999",
+         4.51,
+         4.5,
+         4.1,
+         3.99,
+         3.86
+        ],
+        [
+         "2026-12-14_158001",
+         2.4,
+         2.4,
+         2.72,
+         2.68,
+         2.74
+        ],
+        [
+         "mean",
+         2.64,
+         2.6,
+         2.53,
+         2.43,
+         2.43
+        ],
+        [
+         "nights worse than the step before",
+         null,
+         1,
+         3,
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "title": "Rebuilt vs logged: the live chain rebuilt at lock (the ladder's last step) against the miss logged at lock (own_eval); a growing gap is a post-freeze item",
+       "columns": [
+        "Slate",
+        "Logged",
+        "Rebuilt",
+        "Gap"
+       ],
+       "rows": [
+        [
+         "2026-12-09_157973",
+         2.83,
+         2.28,
+         -0.55
+        ],
+        [
+         "2026-12-10_157975",
+         3.25,
+         3.14,
+         -0.11
+        ],
+        [
+         "2026-12-11_157993",
+         3.15,
+         2.38,
+         -0.77
+        ],
+        [
+         "2026-12-12_157995",
+         1.71,
+         1.37,
+         -0.34
+        ],
+        [
+         "2026-12-12_157997",
+         1.26,
+         1.24,
+         -0.02
+        ],
+        [
+         "2026-12-13_157999",
+         5.15,
+         3.86,
+         -1.29
+        ],
+        [
+         "2026-12-14_158001",
+         2.56,
+         2.74,
+         0.18
+        ]
+       ]
+      },
+      {
+       "title": "Leftover check: t of each variable in the night's regression of the live miss (ours - real); a variable leans when |t| > 2 the same way on 6 of 7 nights",
+       "columns": [
+        "Slate",
+        "our min - GJ min",
+        "our pts - GJ pts",
+        "salary",
+        "team implied total",
+        "Q/unlisted"
+       ],
+       "rows": [
+        [
+         "2026-12-09_157973",
+         2.01,
+         -0.98,
+         -1.12,
+         -3.52,
+         null
+        ],
+        [
+         "2026-12-10_157975",
+         1.27,
+         -0.61,
+         -0.11,
+         0.74,
+         null
+        ],
+        [
+         "2026-12-11_157993",
+         1.26,
+         -0.4,
+         0.89,
+         -0.27,
+         -0.61
+        ],
+        [
+         "2026-12-12_157995",
+         0.3,
+         -0.34,
+         -0.05,
+         0.2,
+         0.46
+        ],
+        [
+         "2026-12-12_157997",
+         -0.98,
+         -0.2,
+         -1.43,
+         0.43,
+         1.2
+        ],
+        [
+         "2026-12-13_157999",
+         1.54,
+         -1.11,
+         -0.41,
+         -0.55,
+         -0.16
+        ],
+        [
+         "2026-12-14_158001",
+         -0.71,
+         -0.79,
+         -1.56,
+         1.11,
+         1.36
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -499,17 +1003,134 @@
     {
      "id": "4a",
      "name": "Pay-line miss by contest type",
-     "value": null,
-     "verdict": null,
-     "n": null,
-     "nights": 0,
-     "window": null,
-     "baseline": null,
-     "method": "",
-     "feeds": "",
-     "columns": [],
-     "rows": [],
-     "note": "no data tonight: battle-royale-research did not send this line (no tracked aggregates in the mirror's source grades, generated 2026-12-13T16:25:16Z)"
+     "value": "5.31 pooled (our-entries weighted)",
+     "verdict": "Reading: 0 of 7 nights",
+     "n": 36,
+     "nights": 4,
+     "window": "rolling 7",
+     "baseline": "set from the first 7 nights from 2026-12-17 (0 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
+     "method": "The page's own P+D field for each contest's type (the nightly headless save: mains -> main, flagship, sharp -> small_sharp, small) against the contest's real standings without our entries, both scored on the night's DK points. 50 draws of min(N', field) lineups; a paying place maps by rank share. Places: flat payouts -> last paid, 5th, 10th; top-heavy -> 1st, last paid. Contest MAE = mean |sim - real| over its places; a night = the contests we entered, weighted by our entries.",
+     "feeds": "3a (the ownership the field is drawn toward), plus Jon's Outs / X through Build field.",
+     "columns": [
+      "Type",
+      "Contests",
+      "Our entries",
+      "MAE",
+      "Bias",
+      "Nights",
+      "paybase MAE"
+     ],
+     "rows": [
+      [
+       "mains",
+       18,
+       260,
+       5.3,
+       -3.58,
+       4,
+       6.895
+      ],
+      [
+       "flagship",
+       4,
+       34,
+       8.57,
+       -8.46,
+       4,
+       10.223
+      ],
+      [
+       "sharp",
+       10,
+       19,
+       11.12,
+       -6.95,
+       4,
+       10.272
+      ],
+      [
+       "small",
+       4,
+       6,
+       12.69,
+       -10.9,
+       3,
+       10.559
+      ]
+     ],
+     "note": null,
+     "extra": [
+      {
+       "title": "Field vs real, each ours (the page's field, 10 draws) against the real field without our entries: dead slots %, unspent salary $, duplicate rate %, top-5 combined ownership %; \"Test it: <x>\" if one leans the same way on 6 of 7 nights by more than 2 x SE",
+       "columns": [
+        "Measure",
+        "Ours (sim)",
+        "Real",
+        "Mean sim - real",
+        "Nights sim > real by 2 SE",
+        "Nights sim < real by 2 SE"
+       ],
+       "rows": [
+        [
+         "dead",
+         0.14,
+         1.37,
+         -1.23,
+         0,
+         3
+        ],
+        [
+         "unspent",
+         232.34,
+         139.22,
+         93.12,
+         4,
+         0
+        ],
+        [
+         "dup_rate",
+         15.61,
+         18.77,
+         -3.16,
+         0,
+         1
+        ],
+        [
+         "top5",
+         229.83,
+         248.75,
+         -18.92,
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "title": "Pay-line MAE by night (pooled, our-entries weighted)",
+       "columns": [
+        "Slate",
+        "MAE"
+       ],
+       "rows": [
+        [
+         "2026-12-12_157995",
+         11.32
+        ],
+        [
+         "2026-12-12_157997",
+         2.28
+        ],
+        [
+         "2026-12-13_157999",
+         2.94
+        ],
+        [
+         "2026-12-14_158001",
+         4.7
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -681,7 +1302,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "+$957.31 on $1873.95 fees (season -$224.27)",
+     "value": "+$997.31 on $1893.95 fees (season -$184.27)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -723,17 +1344,17 @@
        160.0,
        3.67,
        null,
-       174.4,
-       338.07
+       199.4,
+       363.07
       ],
       [
        "2026-12-12",
        "157995",
        -85.0,
        -0.75,
-       -65.0,
+       -50.0,
        15.0,
-       -135.75
+       -120.75
       ],
       [
        "2026-12-12",

@@ -47,6 +47,10 @@
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_thu_main"
  },
+ "3f45a18b-a19e-4d4e-a4d7-9cbf4cdd7b8d": {
+  "reason": "leaderboard not public (HTTP 401)",
+  "slate": "nba_mon_main"
+ },
  "4832e966-3079-4148-87c3-bd1cff51c305": {
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_fri_main"
@@ -66,6 +70,10 @@
  "689d9b01-b020-4106-81ed-b10951569585": {
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_tue_main"
+ },
+ "7142f680-f726-4c6d-911a-9c142e3d99dd": {
+  "reason": "leaderboard not public (HTTP 401)",
+  "slate": "nba_wed_main"
  },
  "7e54c3c5-914f-4413-8cb7-e4b8f7275bb7": {
   "reason": "leaderboard not public (HTTP 401)",
@@ -118,6 +126,10 @@
  "af72932e-8d79-4c17-a602-fe04255d70ce": {
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_fri_main"
+ },
+ "b70fe5ed-6f0e-4b44-8119-b49939f4af0b": {
+  "reason": "leaderboard not public (HTTP 401)",
+  "slate": "nba_tue_main"
  },
  "b8e8bd8b-92d5-43a2-b7da-60fe32aff80d": {
   "reason": "leaderboard not public (HTTP 401)",

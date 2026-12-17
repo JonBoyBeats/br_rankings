@@ -2871,5 +2871,184 @@
    "first": "2026-12-10T07:23:05+00:00"
   },
   "orders": 34
+ },
+ "2026-12-14_mon_main.csv": {
+  "lock": "2026-12-14T23:52:00+00:00",
+  "adp_am_at": "2026-12-14T17:23:00+00:00",
+  "adp_etr_at": null,
+  "adp_close_at": "2026-12-14T23:23:01+00:00",
+  "morning_through": "2026-12-13",
+  "etr_first": null,
+  "etr_last": null,
+  "etr_pm": null,
+  "adp_pm_at": "2026-12-14T23:23:01+00:00",
+  "am": {
+   "at": "2026-12-14T17:32:44.992Z",
+   "from": "fallback: last Tiers build in the AM window",
+   "ours": false,
+   "tiers": [
+    5,
+    16,
+    24,
+    33
+   ]
+  },
+  "pm": {
+   "at": "2026-12-14T23:43:55.122Z",
+   "from": "fallback: last board saved before contests closed",
+   "ours": false,
+   "tiers": [
+    5,
+    16,
+    24,
+    33
+   ]
+  },
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-14T12:00:00-08:00",
+   "am_by_from": "noon (no AM draft found)",
+   "close": "2026-12-14T23:52:00+00:00",
+   "swaps_at": "2026-12-15T00:00:00+00:00",
+   "seen": {
+    "am": [],
+    "pm": [],
+    "exp": [],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": null,
+  "orders": 5
+ },
+ "2026-12-15_tue_main.csv": {
+  "lock": "2026-12-16T00:52:00+00:00",
+  "adp_am_at": "2026-12-15T11:23:10+00:00",
+  "adp_etr_at": "2026-12-15T22:22:51+00:00",
+  "adp_close_at": "2026-12-16T00:23:03+00:00",
+  "morning_through": "2026-12-14",
+  "etr_first": {
+   "at": "2026-12-15T22:22:53.382Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-15T142241.685.csv"
+  },
+  "etr_last": {
+   "at": "2026-12-15T22:30:09.025Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-15T142241.685.csv + NBA Full Day Projections (24).csv + Underdog NBA Daily Rankings - 2026-12-15T142801.297.csv + NBA Full Day Projections (25).csv"
+  },
+  "etr_pm": {
+   "at": "2026-12-15T22:30:09.025Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-15T142241.685.csv + NBA Full Day Projections (24).csv + Underdog NBA Daily Rankings - 2026-12-15T142801.297.csv + NBA Full Day Projections (25).csv"
+  },
+  "adp_pm_at": "2026-12-15T22:22:51+00:00",
+  "am": {
+   "at": "2026-12-15T11:45:50.520Z",
+   "from": "Lock AM",
+   "ours": true,
+   "tiers": [
+    4,
+    11,
+    16,
+    21
+   ]
+  },
+  "pm": {
+   "at": "2026-12-15T22:30:33.639Z",
+   "from": "Lock PM",
+   "ours": true,
+   "tiers": [
+    3,
+    10,
+    18,
+    25
+   ]
+  },
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-15T15:52:57+00:00",
+   "am_by_from": "first AM draft (from 4:30am)",
+   "close": "2026-12-16T00:52:00+00:00",
+   "swaps_at": "2026-12-16T01:00:00+00:00",
+   "seen": {
+    "am": [
+     "2026-12-15T11:45:50.520Z"
+    ],
+    "pm": [
+     "2026-12-15T22:30:33.639Z"
+    ],
+    "exp": [
+     "2026-12-15T11:45:51.588Z",
+     "2026-12-15T22:30:42.095Z"
+    ],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": null,
+  "orders": 41
+ },
+ "2026-12-16_wed_main.csv": {
+  "lock": "2026-12-16T23:52:00+00:00",
+  "adp_am_at": "2026-12-16T15:23:01+00:00",
+  "adp_etr_at": "2026-12-16T20:22:56+00:00",
+  "adp_close_at": "2026-12-16T23:23:09+00:00",
+  "morning_through": "2026-12-15",
+  "etr_first": {
+   "at": "2026-12-16T21:13:20.487Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-16T131312.625.csv"
+  },
+  "etr_last": {
+   "at": "2026-12-16T21:13:20.487Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-16T131312.625.csv"
+  },
+  "etr_pm": {
+   "at": "2026-12-16T21:13:20.487Z",
+   "file": "Underdog NBA Daily Rankings - 2026-12-16T131312.625.csv"
+  },
+  "adp_pm_at": "2026-12-16T20:22:56+00:00",
+  "am": {
+   "at": "2026-12-16T15:43:50.033Z",
+   "from": "Lock AM",
+   "ours": true,
+   "tiers": [
+    3,
+    17,
+    30,
+    38
+   ]
+  },
+  "pm": {
+   "at": "2026-12-16T21:16:25.933Z",
+   "from": "Lock PM",
+   "ours": true,
+   "tiers": [
+    3,
+    15,
+    23,
+    30
+   ]
+  },
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-16T15:53:01+00:00",
+   "am_by_from": "first AM draft (from 4:30am)",
+   "close": "2026-12-16T23:52:00+00:00",
+   "swaps_at": "2026-12-17T00:00:00+00:00",
+   "seen": {
+    "am": [
+     "2026-12-16T15:43:50.033Z"
+    ],
+    "pm": [
+     "2026-12-16T21:16:25.933Z"
+    ],
+    "exp": [
+     "2026-12-16T15:43:51.465Z",
+     "2026-12-16T21:16:27.097Z"
+    ],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": null,
+  "orders": 61
  }
 }
