@@ -145,7 +145,8 @@ def line_1a(recs, src):
 
 # ---------- 3a: ownership miss vs real (own_eval.csv; the layer ladder and leftover check from battle-royale-research) ----------
 
-BASE_3A = 2.12                      # the whole-slate miss of live under the source-rules Out (research/ownership_final, 19 slates)
+REF_3A = 2.12                       # reference only: the research rebuild under the source-rules Out (research/ownership_final), a different measure
+FWD_3A = "2026-12-15"                # the baseline is the mean miss of the first 7 nights from here (the source-rules Out live; the hub, 12-17)
 OWN_BANDS = (("chalk 20%+", 20, 101), ("mid 5-20%", 5, 20), ("punts <5%", -1, 5))
 
 
@@ -170,13 +171,17 @@ def line_3a(src):
         k = "%s_%s" % (d, g)
         if k not in per or v[0][2] > per[k][0]:
             per[k] = (v[0][2], v)
+    fwd = sorted(k for k in per if k >= FWD_3A)
+    def miss(k):
+        e = [abs(p - a) for p, a, _ in per[k][1]]
+        return S.mean(e), se(e)
+    base = S.mean(miss(k)[0] for k in fwd[:ROLL]) if len(fwd) >= ROLL else None
     win = last(per, ROLL)
     tab, worse = [], 0
     for k in win:
         v = per[k][1]
-        e = [abs(p - a) for p, a, _ in v]
-        m, s_ = S.mean(e), se(e)
-        w = s_ is not None and m - BASE_3A > 2 * s_
+        m, s_ = miss(k)
+        w = base is not None and s_ is not None and m - base > 2 * s_
         worse += w
         bands = []
         for _, lo, hi in OWN_BANDS:
@@ -188,12 +193,17 @@ def line_3a(src):
     note = None if lad and left else "the layer ladder and the leftover check: no data tonight (battle-royale-research)"
     allm = [x[4] for x in tab]
     d = line("3a", "Ownership miss vs real", value=("%.2f (mean of nights)" % S.mean(allm)) if allm else None,
-             verdict=(("Test it: " + ", ".join(flags)) if flags else "Keep") if win else None, nights=len(win), n=sum(x[3] for x in tab),
-             window="rolling %d" % ROLL, baseline="%.2f (live under the source-rules Out, 19 slates)" % BASE_3A,
+             verdict=(None if not win else ("Reading: %d of %d nights" % (len(fwd), ROLL)) if base is None
+                      else (("Test it: " + ", ".join(flags)) if flags else "Keep")), nights=len(win), n=sum(x[3] for x in tab),
+             window="rolling %d" % ROLL,
+             baseline=(("%.2f (the first %d nights from %s)" % (base, ROLL, FWD_3A)) if base is not None else
+                       "set from the first %d nights from %s (%d so far)" % (ROLL, FWD_3A, len(fwd)))
+                      + "; reference %.2f (research rebuild, different measure)" % REF_3A,
              method="Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - "
-                    "real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than %.2f by more than 2 x the "
+                    "real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than the baseline by more than 2 x the "
                     "night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 "
-                    "by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands." % BASE_3A,
+                    "by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands. Until the baseline's "
+                    "7 nights exist: \"Reading\".",
              feeds="1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
              columns=["Date", "Slate", "Entries", "Players", "Miss", "SE"] + [b[0] for b in OWN_BANDS] + ["Worse > 2 SE"], rows=tab, note=note)
     d["extra"] = []
@@ -203,6 +213,12 @@ def line_3a(src):
                            "columns": ["Slate"] + list(lad.get("steps") or []),
                            "rows": (lad.get("rows") or []) + [["mean"] + list(lad.get("mean") or []),
                                                               ["nights worse than the step before"] + list(lad.get("worse_nights") or [])]})
+    if lad and lad.get("rows"):
+        logged = {"%s_%s" % (x[0], x[1]): x[4] for x in tab}
+        g = [[x[0], logged.get(x[0]), x[-1], r1(x[-1] - logged[x[0]], 2) if logged.get(x[0]) is not None and x[-1] is not None else None]
+             for x in lad["rows"]]
+        d["extra"].append({"title": "Rebuilt vs logged: the live chain rebuilt at lock (the ladder's last step) against the miss logged "
+                                    "at lock (own_eval); a growing gap is a post-freeze item", "columns": ["Slate", "Logged", "Rebuilt", "Gap"], "rows": g})
     if left:
         d["extra"].append({"title": "Leftover check: t of each variable in the night's regression of the live miss (ours - real); "
                                     "a variable leans when |t| > 2 the same way on 6 of 7 nights",

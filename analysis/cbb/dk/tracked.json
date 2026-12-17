@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-17T00:51Z",
+  "generated": "2026-12-17T00:53Z",
   "through": "2026-12-14",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
   "source_grades_at": "2026-12-13T16:25:16Z"
@@ -382,12 +382,12 @@
      "id": "3a",
      "name": "Ownership miss vs real",
      "value": "2.84 (mean of nights)",
-     "verdict": "Keep",
+     "verdict": "Reading: 0 of 7 nights",
      "n": 1099,
      "nights": 7,
      "window": "rolling 7",
-     "baseline": "2.12 (live under the source-rules Out, 19 slates)",
-     "method": "Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than 2.12 by more than 2 x the night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands.",
+     "baseline": "set from the first 7 nights from 2026-12-15 (0 so far); reference 2.12 (research rebuild, different measure)",
+     "method": "Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than the baseline by more than 2 x the night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands. Until the baseline's 7 nights exist: \"Reading\".",
      "feeds": "1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
      "columns": [
       "Date",
@@ -472,7 +472,7 @@
        13.92,
        6.99,
        1.55,
-       "yes"
+       ""
       ],
       [
        "2026-12-14",
