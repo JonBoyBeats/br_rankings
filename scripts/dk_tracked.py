@@ -485,7 +485,7 @@ def src_lines(src, generated):
         d = (src or {}).get(id_)
         if d:
             out[id_] = line(id_, d.get("name") or name, **{k: v for k, v in d.items() if k in ("value", "verdict", "n", "nights", "window",
-                            "baseline", "method", "feeds", "columns", "rows", "note")})
+                            "baseline", "method", "feeds", "columns", "rows", "note", "extra")})
         else:
             out[id_] = line(id_, name, verdict=None, note="no data tonight: battle-royale-research did not send this line (%s)"
                             % (("tracked: " + str(src.get("status"))) if src else "no tracked aggregates in the mirror's source grades"
