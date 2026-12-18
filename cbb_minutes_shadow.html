@@ -92,6 +92,7 @@
   table.it input.ch { border-color: var(--amber); color: var(--amber); } table.it input::placeholder { color: #4a5263; }
   table.it .nmw { display: flex; align-items: center; gap: 3px; min-width: 0; margin-bottom: 2px; }
   table.it .pl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tonight .pc, .gnav .pc, .selh .pc { font: 600 9px/13px "IBM Plex Mono", monospace; color: var(--mut); border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
   table.it .pc { flex: none; font: 600 9px/13px "IBM Plex Mono", monospace; color: var(--mut); border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; }
   table.it .ax { flex: none; color: var(--amber); font-size: 11px; }
   table.it tr.lg td { border-bottom-color: transparent; } table.it tr.lg td:first-child { border-left: 1px solid var(--line2); }
@@ -425,6 +426,13 @@ function edBar(t, g, ef) {
 // played in, that lane's stints only, by first stint; each lane's total in its header, red unless it is the game length; an outline
 // per lane; "≈" when that lane's pairing is a guess), each row with tonight's Sal, Ours, GJ, You and range low / high; then
 // tonight's players who weren't in that game. The inputs are the same S.jon / S.lo / S.hi whatever game is shown.
+// his position for tonight's rows: ESPN's from his latest game on file with one, else DK's (the Game view's chip)
+function posNow(id, t) {
+  var x = S.st && S.st.teams[t], gs = x ? x.games : [];
+  for (var i = 0; i < gs.length; i++) { var p = gs[i].p && gs[i].p[id]; if (p && p[4]) return p[4]; }
+  return posOf(id);
+}
+function posChip(id, t) { var p = posNow(id, t); return p ? '<span class="pc" data-pos="' + id + '">' + esc(p) + "</span>" : ""; }
 function posOf(id, x) { var p = (x && x[4]) || ((S.byId[id] || {}).position || "").charAt(0); return p || ""; }
 function integTable(t, g, rs) {
   var P = g && g.pbp ? g.p : {}, nOT = g ? g.nOT || 0 : 0, groups = [], amb = {}, done = {}, split = {}, lseg = {};
@@ -550,7 +558,7 @@ function playerTl(t, rs) {
   var gs = stGames(t);
   if (!gs.length) return '<div class="note">No play-by-play on file for this team.</div>';
   var id = S.pp[t] && rs.some(function (r) { return r.id === S.pp[t]; }) ? S.pp[t] : rs[0] && rs[0].id;
-  var sel = '<div class="gnav"><select data-pp="' + t + '">' + rs.map(function (r) { return '<option value="' + r.id + '"' + (r.id === id ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" + (id ? startsChip(id, t) : "") + "</div>";
+  var sel = '<div class="gnav"><select data-pp="' + t + '">' + rs.map(function (r) { return '<option value="' + r.id + '"' + (r.id === id ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" + (id ? startsChip(id, t) + posChip(id, t) : "") + "</div>";
   return sel + playerLog(id, gs);
 }
 function playerLog(id, gs) {
@@ -567,7 +575,7 @@ function selStack(t) {
   if (!ids.length) return '<div class="note">Tap a name to stack his last games here.</div>';
   return '<div class="sels">' + ids.map(function (id) {
     var r = S.byId[id];
-    return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + (posOf(id) ? '<span class="pc">' + esc(posOf(id)) + "</span>" : "") +
+    return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + posChip(id, t) +
       '<span class="mut sm">ours ' + f1(S.final[id]) + " · GJ " + f1(S.gj[id]) + " · you " + f1(+S.jon[id]) + '</span><button class="x" data-unsel="' + id + '" title="remove">×</button></div>' +
       (gs.length ? playerLog(id, gs) : '<div class="note">No play-by-play on file for this team.</div>') + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></div>";
   }).join("") + "</div>";
@@ -596,7 +604,7 @@ function teamBlock(t, opp, home) {
       var ob = S.outBy[r.id];
       var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") +
         (r.status0 === "Out" ? '<span class="tag o">Out</span>' : r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
-      return '<tr class="' + (ob !== "none" ? "out" : "") + '"><td class="l pl" data-p="' + r.id + '">' + tag + esc(r.name) + '</td><td class="n">' + (r.salary / 1000).toFixed(1) +
+      return '<tr class="' + (ob !== "none" ? "out" : "") + '"><td class="l pl" data-p="' + r.id + '">' + tag + esc(r.name) + posChip(r.id, t) + '</td><td class="n">' + (r.salary / 1000).toFixed(1) +
         '</td><td class="n ours">' + f1(S.final[r.id]) + '</td><td class="n gj">' + f1(S.gj[r.id]) + '</td><td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' +
         (changed(r) ? ' class="ch"' : "") + '><span class="rg" data-rg="' + r.id + '">' + rgText(r.id) + "</span></td></tr>" +
         (S.open[r.id] ? '<tr><td colspan="5"><div class="rng">Range <input inputmode="decimal" data-lo="' + r.id + '" placeholder="low" value="' + (S.lo[r.id] == null ? "" : f1(S.lo[r.id])) +

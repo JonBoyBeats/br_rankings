@@ -514,6 +514,19 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click(T + ' .it .pl[data-sel="' + sel1 + '"]');
     const ds = await pg.evaluate(() => { const p = document.querySelector(".selp"), tls = [...p.querySelectorAll(".tl")]; return [tls.length, tls.every(x => x.querySelector("b.h")), tls[0].classList.contains("lab"), !!p.querySelector(".selh [data-starts]")]; });
     check("dividers: the stacked log too (halftime on every row, labels on its first); its header shows his starts", ds[0] > 3 && ds[1] && ds[2] && ds[3], JSON.stringify(ds));
+    // position chips (Jon via the hub, 20:49Z): ESPN's position from his latest game on file, else DK's; the tonight table, the picker, the stack header
+    const espnPos = id => { for (const g of ST.teams.ASU.games) { const p = g.p && g.p[id]; if (p && p[4]) return p[4]; } return null; };
+    const MORp = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_morning.json"))).slates.find(x => String(x.draft_group_id) === "158001").players;
+    const wantPos = id => espnPos(id) || ((MORp[id] || {}).position || "").charAt(0);
+    await pg.click(T + ' [data-v="player"]');
+    const pc = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tonight tbody tr")].filter(r => r.querySelector("[data-j]")).map(r => {
+      const c = r.querySelector("td.pl [data-pos]"); return [r.querySelector("[data-j]").dataset.j, c ? c.textContent : "", c ? c.previousSibling && c.previousSibling.nodeType === 3 : false]; }), T);
+    check("position: every tonight-table name has its G/F/C chip right after the name (ESPN's, else DK's)", pc.length >= 8 && pc.every(([id, p, afterName]) => p === wantPos(id) && /^[GFC]$/.test(p) && afterName), JSON.stringify(pc));
+    const pp = await pg.evaluate(t => { const g = document.querySelector(t + " .gnav"); return [g.querySelector("[data-pp]").value, (g.querySelector("[data-pos]") || {}).textContent, !!(g.querySelector("[data-starts]") && g.querySelector("[data-starts]").nextElementSibling === g.querySelector("[data-pos]"))]; }, T);
+    check("position: the Player-view picker shows his chip beside the starts chip (" + pp[1] + ")", pp[1] === wantPos(pp[0]) && pp[2], JSON.stringify(pp));
+    await pg.click(T + ' [data-v="game"]');
+    const sp = await pg.evaluate(() => [...document.querySelectorAll(".selp")].map(d => [d.dataset.selp, (d.querySelector(".selh [data-pos]") || {}).textContent]));
+    check("position: each stacked log's header shows his chip", sp.length >= 1 && sp.every(([id, p]) => p === wantPos(id)), JSON.stringify(sp));
     check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
     await K.ctx.close();
   }
