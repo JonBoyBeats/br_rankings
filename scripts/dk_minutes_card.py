@@ -26,16 +26,28 @@ Starters (Jon via the hub, 2026-12-17): the box's own starter flag ("st") from t
 (true / false; null with no box), and the team header the starters' and the bench's net shift, sum(actual - ours), over
 every player (the hidden ones too). No box (PSU@MSST 11-27): no markers, no shift.
 
-  python3 scripts/dk_minutes_card.py --brr ../battle-royale-research
+Ours is the FINAL minutes (Jon via the hub, 2026-12-18): what the board we played had at lock. A player Out tonight shows
+0, the pipeline's Out (its status, his minutes already with his teammates) or Jon's page Mark out (the build's outs,
+analysis/cbb/dk/builds/dk_bank_<slate>.json); out_by says which (pipeline / jon / none). A team with a Jon mark is refit
+the page's way (scripts/dk_final_minutes.js, dk.html applyOuts with DKSim) from the mirror's dk_cbb_morning.json as it stood
+at the last commit before the slate's start; with no min_pre there (projections before 2026-11-25) the page's older
+hand-off, and with no lock-time file at all only the marked player goes to 0: both counted approximate (team "approx").
+From 2026-12-15 a mark on a player Gajewski had under MIN_LOW refits no teammate (the page's Rule 7). A player whose final differs
+by PRE_SHOW+ keeps his pipeline minutes as "pre". |miss|, the starters / bench shift, the rotation and the deltas use final.
+Each team carries refit (a Jon mark refit it), approx, and min_total (final minutes of its players not Out, hidden included).
+
+  python3 scripts/dk_minutes_card.py --brr ../battle-royale-research --mirror ../br-adp-mirror
+(--mirror: a full git clone of br-adp-mirror; left out, Jon's marks still go to 0 but every marked team is approximate)
 writes analysis/cbb/dk/minutes_card.json and prints the filter's counts.
 """
-import argparse, csv, datetime as dt, glob, json, os, re
+import argparse, csv, datetime as dt, glob, json, os, re, subprocess
 from collections import defaultdict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DK = os.path.join(ROOT, "analysis", "cbb", "dk")
 OUT = os.path.join(DK, "minutes_card.json")
 MIN_LOW, OWN_LOW, FP_LOW, ROT_MIN = 6.0, 1.0, 10.0, 5.0
+PRE_SHOW = 0.5           # a player's pipeline minutes ("pre") are carried when final differs by this much or more
 
 
 def f(v):
@@ -123,16 +135,72 @@ def game_line(rows, team, opp, fin, date):
     return out, box
 
 
+RULE7_FROM = "2026-12-15"
+
+
+def lock_players(mirror, brr, slate, cache):
+    """{dk_id: card} from the mirror's dk_cbb_morning.json at its last commit before the slate's start; None if none."""
+    lob = os.path.join(brr, "data", "dk", "cbb", slate + "_lobby.json")
+    if not mirror or not os.path.exists(lob):
+        return None
+    start = json.load(open(lob))["draft_group"]["StartDate"][:19] + "Z"
+    dg = int(slate.split("_")[1])
+    hs = subprocess.run(["git", "-C", mirror, "log", "-40", "--format=%H", "--before=" + start, "--", "dk_cbb_morning.json"],
+                        capture_output=True, text=True, check=True).stdout.split()
+    for h in hs:
+        if h not in cache:
+            cache[h] = json.loads(subprocess.run(["git", "-C", mirror, "show", h + ":dk_cbb_morning.json"],
+                                                 capture_output=True, text=True, check=True).stdout)
+        s = next((x for x in cache[h].get("slates", []) if x.get("draft_group_id") == dg), None)
+        if s and s.get("players"):
+            return s["players"]
+    return None
+
+
+def final_minutes(slate, rows, gj, mirror, brr, cache):
+    """({dk_id: final minutes}, {dk_id: out_by}, {team: approximate}) for the slate: see the module's doc."""
+    b = os.path.join(DK, "builds", "dk_bank_%s.json" % slate)
+    outs = set((json.load(open(b)).get("outs") or {}) if os.path.exists(b) else ())
+    out_by = {r["dk_id"]: "pipeline" if r.get("status") == "Out" else "jon" if r["dk_id"] in outs else "none" for r in rows}
+    final = {r["dk_id"]: 0.0 if out_by[r["dk_id"]] != "none" else (f(r["min_proj"]) or 0.0) for r in rows}
+    team_of = {r["dk_id"]: r["team"] for r in rows}
+    marked = defaultdict(list)
+    for i in outs:
+        if out_by.get(i) == "jon" and not (slate[:10] >= RULE7_FROM and gj.get(i) is not None and gj[i] < MIN_LOW):
+            marked[team_of[i]].append(i)
+    if not marked:
+        return final, out_by, {}
+    lp = lock_players(mirror, brr, slate, cache)
+    approx = {t: True for t in marked}
+    if lp:
+        teams = []
+        for t, fl in sorted(marked.items()):
+            cards = [dict(id=i, min=p.get("min"), min_pre=p.get("min_pre"), min_ctx=p.get("min_ctx"), min_f1_from=p.get("min_f1_from"),
+                          p_play=p.get("p_play"), roster=p.get("roster") or "", out=p.get("status") == "Out" or i in outs)
+                     for i, p in lp.items() if team_of.get(i) == t]
+            teams.append((t, {"cards": cards, "flipped": fl}))
+        js = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dk_final_minutes.js")
+        res = json.loads(subprocess.run(["node", js], input=json.dumps({"teams": [x for _, x in teams]}), capture_output=True,
+                                        text=True, check=True).stdout)
+        for (t, _), r in zip(teams, res):
+            approx[t] = r["path"] != "refit"
+            for i, m in r["min"].items():
+                if i in final and out_by[i] == "none":
+                    final[i] = m
+    return final, out_by, approx
+
+
 def r1(v):
     return None if v is None else round(v, 1)
 
 
-def card(slate, rows, gj, tip, own, fin=None):
+def card(slate, rows, gj, tip, own, fin=None, fm=None):
     teams = defaultdict(list)
     for r in rows:
         teams[r["team"]].append(r)
     games = sorted({r["game"] for r in rows}, key=lambda g: (tip.get(g) or dt.datetime.max, g))
     blocks, shown, hidden = [], 0, 0
+    final, out_by, approx = fm or ({r["dk_id"]: f(r["min_proj"]) or 0.0 for r in rows}, {}, {})
     for g in games:
         for t in g.split("@"):
             if t not in teams:
@@ -142,16 +210,18 @@ def card(slate, rows, gj, tip, own, fin=None):
             line, box = game_line(rows, t, opp, fin, slate[:10])
             for r in teams[t]:
                 st = None if not box else bool((box.get(r.get("espn") or "") or {}).get("st"))
-                ours, act, gm = f(r["min_proj"]) or 0.0, f(r["min"]) or 0.0, gj.get(r["dk_id"])
+                pre, ours = f(r["min_proj"]) or 0.0, final[r["dk_id"]]
+                act, gm, ob = f(r["min"]) or 0.0, gj.get(r["dk_id"]), out_by.get(r["dk_id"], "none")
                 tag = {"Questionable": "Q", "Out": "Out"}.get(r.get("status") or "", "")
-                before = ours < MIN_LOW and (gm or 0) < MIN_LOW and (f(r.get("own")) or 0) < OWN_LOW and not tag
+                before = max(ours, pre) < MIN_LOW and (gm or 0) < MIN_LOW and (f(r.get("own")) or 0) < OWN_LOW and not tag
                 after = act < MIN_LOW and own.get(r["dk_id"], 0.0) < OWN_LOW and (f(r.get("actual_dk")) or 0) < FP_LOW
                 ps.append((ours, act, gm, st))
                 if before and after:
                     nh += 1
                     continue
                 out.append({"name": r["name"], "sal": int(f(r["salary"]) or 0), "ours": r1(ours), "gj": r1(gm), "act": r1(act),
-                            "d_ours": r1(act - ours), "d_gj": None if gm is None else r1(act - gm), "tag": tag, "st": st})
+                            "d_ours": r1(act - ours), "d_gj": None if gm is None else r1(act - gm), "tag": tag, "st": st,
+                            "pre": r1(pre) if abs(pre - ours) >= PRE_SHOW else None, "out_by": ob})
             out.sort(key=lambda p: (-p["act"], -p["ours"], p["name"]))
             gjs = [abs(a - gm) for o, a, gm, st in ps if gm is not None]
             starters = [(o, a) for o, a, gm, st in ps if st] if box else None
@@ -161,7 +231,8 @@ def card(slate, rows, gj, tip, own, fin=None):
                            "bench_shift": None if starters is None else r1(sum(a - o for o, a, gm, st in ps if not st)), "tip": tip[g].strftime("%I:%M %p ET").lstrip("0") if g in tip else "",
                            "sum_ours": r1(sum(abs(a - o) for o, a, gm, st in ps)), "sum_gj": r1(sum(gjs)) if gjs else None,
                            "rot_ours": sum(o >= ROT_MIN for o, a, gm, st in ps), "rot_act": sum(a >= ROT_MIN for o, a, gm, st in ps),
-                           "players": out, "hidden": nh})
+                           "players": out, "hidden": nh, "approx": bool(approx.get(t)), "refit": t in approx,
+                           "min_total": r1(sum(final[r["dk_id"]] for r in teams[t] if out_by.get(r["dk_id"], "none") == "none"))})
             shown += len(out)
             hidden += nh
     date, dg = slate.split("_")
@@ -171,7 +242,9 @@ def card(slate, rows, gj, tip, own, fin=None):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--brr", required=True)
+    a.add_argument("--mirror")
     a = a.parse_args()
+    cache = {}
     gj, own, fin = gj_table(a.brr), real_own(), finals(a.brr)
     slates = []
     for p in sorted(glob.glob(os.path.join(DK, "????-??-??_*.csv"))):
@@ -181,7 +254,8 @@ def main():
         rows = list(csv.DictReader(open(p, encoding="utf-8")))
         if not rows or "min" not in rows[0] or not any(r["min"] != "" for r in rows):
             continue                                  # not graded yet
-        slates.append(card(slate, rows, gj.get(slate, {}), tips(a.brr, slate), own.get(slate, {}), fin))
+        g = gj.get(slate, {})
+        slates.append(card(slate, rows, g, tips(a.brr, slate), own.get(slate, {}), fin, final_minutes(slate, rows, g, a.mirror, a.brr, cache)))
     slates.sort(key=lambda s: s["slate"], reverse=True)
     doc = {"kind": "dk-cbb-minutes-card", "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "filter": {"min_low": MIN_LOW, "own_low": OWN_LOW, "fp_low": FP_LOW, "rot_min": ROT_MIN}, "slates": slates}
@@ -196,6 +270,11 @@ def main():
                                                             sum(t["starters"] == 5 for s in slates for t in s["teams"])))
     print("lines on file: %d of %d teams; finals on file: %d of %d" % (sum(l["spread"] is not None for l in lines), len(lines),
                                                                       sum(l["score"] is not None for l in lines), len(lines)))
+    ap = [(s["slate"], t["team"]) for s in slates for t in s["teams"] if t["approx"]]
+    print("Jon's marks: %d players (%d at %g+ pipeline minutes) on %d teams; approximate (no lock-time min_pre / file): %d teams %s" % (
+        sum(p["out_by"] == "jon" for s in slates for t in s["teams"] for p in t["players"]),
+        sum(p["out_by"] == "jon" and (p["pre"] or 0) >= MIN_LOW for s in slates for t in s["teams"] for p in t["players"]), MIN_LOW,
+        len({(s["slate"], t["team"]) for s in slates for t in s["teams"] if any(p["out_by"] == "jon" for p in t["players"])}), len(ap), ap))
     print("%d slates: %d shown, %d hidden; per slate %.1f shown, %.1f hidden (%.0f%% hidden); %d with Gajewski; %d bytes" % (
         len(slates), tot_s, tot_h, tot_s / len(slates), tot_h / len(slates), 100.0 * tot_h / (tot_s + tot_h),
         sum(s["gj"] for s in slates), os.path.getsize(OUT)))
