@@ -30,7 +30,6 @@ SEASON, PACE = "2026-27", 1.0
 FT_GAP = 30          # s of game clock: a sub-out this soon after his foul is at the same stoppage
 F4_LEFT = 240        # s left in the 2nd half: a 4th foul with more than this left flags F4
 POS_RANK = {"G": 0, "F": 1, "C": 2}
-CREDIT = 60        # s of complement score a returning player's old lane is worth (rule 2a, now a tie-breaker)
 DECISIVE = 60      # s: a k-for-k's best matching must beat the next by this much to drop the ≈
 
 
@@ -117,10 +116,10 @@ def foul_trouble(fl, stints, end):
 def lanes(rec, team):
     """The team's game as 5 court lanes (Jon via the hub, 2026-12-18): each lane starts with a starter, G, G, F, F, C by
     ESPN's position, and is the chain of who replaced whom. At each second with subs, the outs leave their lanes and the
-    ins fill them: 1-for-1 is exact (whatever the positions); a k-for-k takes the out -> in matching with the best whole-game
-    complement (Jon via the hub, 2026-12-18: seconds the in is on while the out is off, minus seconds both are on), a
-    returning player's old lane worth CREDIT s (rule 2a), then by position (in = the one going out), then the lane's starting
-    position, then ESPN's order. A segment is marked amb when a k-for-k's best matching beats the next by under DECISIVE s,
+    ins fill them: 1-for-1 is exact (whatever the positions); a k-for-k takes the out -> in matching that sends the most
+    returning players back to a lane they've played in (rule 2a), then the best whole-game complement (Jon via the hub,
+    2026-12-18: seconds the in is on while the out is off, minus seconds both are on), then by position (in = the one going
+    out), then the lane's starting position, then ESPN's order. A segment is marked amb when a k-for-k's best matching beats the next by under DECISIVE s,
     or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
     x 5], mix {"one": 1-for-1, "clean": k-for-k decided, "amb": the rest} in sub moments, five_ok: 5 on court at every
     second and each player's lane time = his stint time)."""
@@ -168,13 +167,13 @@ def lanes(rec, team):
             for ei in itertools.permutations(empty, m):
                 pr = list(zip(ai, ei))
                 cs = sum(comp(a, e[2]) for a, e in pr)
-                score = cs + sum(CREDIT for a, e in pr if e[0] in seen[a])
-                cands.append((-score, -sum(P[a]["pos"] == e[1] for a, e in pr), -sum(P[a]["pos"] == slot[e[0]] for a, e in pr), len(cands), pr, cs))
-        cands.sort(key=lambda c: c[:4])
+                back = sum(e[0] in seen[a] for a, e in pr)
+                cands.append((-back, -cs, -sum(P[a]["pos"] == e[1] for a, e in pr), -sum(P[a]["pos"] == slot[e[0]] for a, e in pr), len(cands), pr, cs))
+        cands.sort(key=lambda c: c[:5])
         best = cands[0]
         # decisive: on the complement alone (no credit), the chosen matching beats every other by DECISIVE+ s (Jon via the hub, 2026-12-18)
-        decisive = m < 2 or all(best[5] - c[5] >= DECISIVE for c in cands[1:])
-        pairs = [(a, e[0], all_amb or not decisive) for a, e in best[4]]
+        decisive = m < 2 or all(best[6] - c[6] >= DECISIVE for c in cands[1:])
+        pairs = [(a, e[0], all_amb or not decisive) for a, e in best[5]]
         la = [a for a in ins if a not in {x[0] for x in pairs}]
         li = [e for e in empty if e[0] not in {x[1] for x in pairs}]
         for a, i, amb in pairs:
