@@ -7,6 +7,10 @@
 //   tapping a player opens his games and the Why ours line; marks come from this browser or, if none, the synced marks;
 //   Save before lock writes the CSV (slate, player, dk_id, team, ours, gj, jon, changed, out_by, late, saved_at) with
 //   changed = 1 on the edited row and late = 0; after lock it's marked late; no horizontal overflow; no page errors.
+// V2 (play-by-play timelines; tests/shadow_fixture/team_stints.json, STC's second game turned to no play-by-play here):
+//   each team toggles Bars | Game | Player; Game shows a game's players, starters first, on 40-minute timelines, an
+//   off-by-more-than-1-minute player-game as "≈" with no timeline, the arrows move between games and a game with no
+//   play-by-play says so; Player shows his last N games and follows the picker; tonight's rows are unchanged in every view.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -30,6 +34,11 @@ async function open(browser, width, opts) {
   await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   await pg.route(/br-adp-mirror\/main\/dk_cbb_morning/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_morning.json"), contentType: "application/json" }));
   await pg.route(/team_games\/2026-12-14_158001\.json/, r => r.fulfill({ path: path.join(FIX, "team_games.json"), contentType: "application/json" }));
+  await pg.route(/team_stints\/2026-12-14_158001\.json/, r => {
+    const d = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
+    Object.assign(d.teams.STC.games[1], { pbp: false, p: {} });
+    return r.fulfill({ body: JSON.stringify(d), contentType: "application/json" });
+  });
   await pg.route(/dk-sync\/main\/cbb\/158001\/marks\.json/, r => opts.synced ? r.fulfill({ body: JSON.stringify(MARKS), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" }));
   await pg.route(/api\.github\.com/, r => {
     if (r.request().method() === "PUT") { puts.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 201, body: JSON.stringify({ content: { sha: "x" } }) }); }
@@ -65,6 +74,33 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "every team starts at 200 (+-0.5: rounding to 0.1)", Object.values(tot).every(([t, c]) => Math.abs(parseFloat(t) - 200) <= 0.5 && /ok/.test(c)), JSON.stringify(tot));
     const src = await pg.textContent("#srcLine");
     check(W + "the source line names the marks' source and the missing GJ file", /this browser's DK page/.test(src) && /no Gajewski file/.test(src), src);
+    // V2: the view toggle
+    const v1 = await pg.evaluate(() => [...document.querySelectorAll(".tonight input")].map(i => i.dataset.j + "=" + i.value).join(","));
+    const vw = await pg.evaluate(() => [...document.querySelectorAll('[data-vw="STC"] button')].map(b => b.textContent + (b.classList.contains("on") ? "*" : "")).join("|"));
+    check(W + "each team has Bars | Game | Player, Bars on", vw === "Bars*|Game|Player" && await pg.evaluate(() => document.querySelectorAll("[data-vw]").length === 6), vw);
+    await pg.click('[data-vw="STC"] [data-v="game"]');
+    const gv = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); const rows = [...t.querySelectorAll(".tlt tbody tr")];
+      return { head: t.querySelector(".gnav .gt").textContent, n: rows.length, s: rows.map(r => !!r.querySelector(".tag")), tl: t.querySelectorAll(".tlt .tl").length,
+               seg: t.querySelectorAll(".tlt .tl i").length, approx: rows.filter(r => /≈/.test(r.textContent)).map(r => r.querySelector(".nm").textContent),
+               bars: !!t.querySelector(".bars") }; });
+    const sFirst = gv.s.indexOf(false) < 0 || gv.s.slice(gv.s.indexOf(false)).every(x => !x);
+    check(W + "Game: the newest game (12/12 @ MUR), starters first, timelines with stints, no bars", /12-12 @ MUR L -18 \(1 of 7\)/.test(gv.head) && gv.n >= 12 && gv.s.filter(Boolean).length === 5 && sFirst && gv.tl >= 10 && gv.seg > 20 && !gv.bars, JSON.stringify(gv));
+    check(W + "Game: Tadjo's player-game off by 7.5 min is ≈ with no timeline", gv.approx.length === 1 && /Chris Tadjo/.test(gv.approx[0]) && gv.tl === gv.n - 1, JSON.stringify(gv.approx));
+    await pg.click('[data-gi="STC"][data-d="1"]');
+    const g2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); return [t.querySelector(".gnav .gt").textContent, (t.querySelector(".note") || {}).textContent]; });
+    check(W + "Game: ◀ goes to the older game; no play-by-play says so", /\(2 of 7\)/.test(g2[0]) && /No play-by-play for this game/.test(g2[1] || ""), JSON.stringify(g2));
+    await pg.click('[data-vw="STC"] [data-v="player"]');
+    const pv1 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); const rows = [...t.querySelectorAll(".tlt tbody tr")];
+      return { sel: t.querySelector("[data-pp]").selectedOptions[0].textContent, n: rows.length, nopbp: rows.filter(r => /no play-by-play/.test(r.textContent)).length, tl: t.querySelectorAll(".tlt .tl").length }; });
+    check(W + "Player: his last 7 games, the no play-by-play game said, the rest timelines", pv1.sel === "Jake Ensminger" && pv1.n === 7 && pv1.nopbp === 1 && pv1.tl === 6, JSON.stringify(pv1));
+    await pg.selectOption('[data-pp="STC"]', { label: "KJ Cochran" });
+    const pv2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); return [t.querySelector("[data-pp]").selectedOptions[0].textContent, [...t.querySelectorAll(".tlt tbody tr")].map(r => r.lastChild.textContent).join(",")]; });
+    check(W + "Player: the picker switches to KJ Cochran (28 in the newest game)", pv2[0] === "KJ Cochran" && pv2[1].split(",")[0] === "28", JSON.stringify(pv2));
+    const v1b = await pg.evaluate(() => [...document.querySelectorAll(".tonight input")].map(i => i.dataset.j + "=" + i.value).join(","));
+    check(W + "tonight's rows unchanged across the views", v1 === v1b && v1.length > 100);
+    const ovv = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(W + "no horizontal overflow in Player and Game views", ovv[0] <= ovv[1], ovv);
+    await pg.click('[data-vw="STC"] [data-v="bars"]');
     // bars: the selector, starters, DNP
     const nb = async n => { await pg.click('#nSeg button[data-n="' + n + '"]'); return pg.evaluate(() => document.querySelector('.team[data-team="STC"] .bars thead th.g') && document.querySelectorAll('.team[data-team="STC"] .bars thead th.g').length); };
     const n5 = await nb(5), n10 = await nb(10), n7 = await nb(7);
