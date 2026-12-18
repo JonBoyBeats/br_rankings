@@ -597,6 +597,11 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
       const ov = await pg.evaluate(t => { const tb = document.querySelector(t + " table.tlt"); return [document.documentElement.scrollWidth <= innerWidth, tb.getBoundingClientRect().right <= innerWidth, Math.round(tb.querySelector("tbody tr .tl").getBoundingClientRect().width)]; }, T);
       check("columns: no overflow at " + w + " px (timeline " + ov[2] + " px)", ov[0] && ov[1] && ov[2] >= 80, JSON.stringify(ov));
     }
+    // every chip on the page, every team tab and view, is G, F or C (the hub, 21:09Z: a chip read as "6" on Jon's phone)
+    const chips = [], tabsAll = await pg.evaluate(() => [...document.querySelectorAll("[data-tab]")].map(b => b.dataset.tab));
+    for (const tb of tabsAll) { await tab(pg, tb); for (const v of ["bars", "game", "player"]) { await pg.click('.team[data-team="' + tb + '"] [data-v="' + v + '"]');
+      chips.push(...await pg.evaluate(() => [...document.querySelectorAll("[data-pos]")].map(c => c.textContent))); } }
+    check("position: every chip on every tab and view is G, F or C (" + chips.length + " chips, " + tabsAll.length + " teams)", chips.length > 50 && chips.every(c => /^[GFC]$/.test(c)), JSON.stringify(chips.filter(c => !/^[GFC]$/.test(c))));
     check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
     await K.ctx.close();
   }
