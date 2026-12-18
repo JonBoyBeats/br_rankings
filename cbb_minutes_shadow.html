@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBB Shadow minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* The shadow minutes page (Jon via the hub, 2026-12-18). Jon's own minutes before lock, saved and graded after against ours
+     and Gajewski's. It never feeds the board: dk.html reads nothing from it. Ours is the final minutes at load, the DK page's
+     way (his Mark outs from this browser's DK page state or his synced marks, refit by DKSim through DKFinalMin, the same
+     function scripts/dk_minutes_card.py uses); GJ is the Gajewski file the DK page stored in this browser. Each team's last
+     games are box-score minutes per game (analysis/cbb/dk/team_games/<slate>.json, scripts/dk_team_games.py): no in-game
+     stints. Save writes shadow_minutes/<date>_<draft group>.csv to the sync repo (the DK page's sync token); after the
+     slate's start a save is marked late (graded only on time, by the sync repo's commit time). */
+  :root { color-scheme: dark; --bg: #080b11; --card: #0f141d; --line: #1c212c; --line2: #2a3140; --mut: #8b94a4; --fg: #fff;
+          --green: #46b36b; --red: #e66767; --amber: #e0a43a; --blue: #5b8def; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 16px 40px; }
+  h1 { font-size: 20px; margin: 10px 0 2px; }
+  .mut { color: var(--mut); } .sm { font-size: 12px; } .note { font-size: 12px; color: var(--mut); margin: 4px 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  select, button, input { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line2); border-radius: 6px; padding: 5px 8px; }
+  button { cursor: pointer; } button.pri { background: var(--blue); border-color: var(--blue); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .seg button { border-radius: 0; margin-left: -1px; } .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; }
+  .seg button.on { background: var(--line2); font-weight: 600; }
+  .game { margin-top: 18px; }
+  .team { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .thd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .tot { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 600; }
+  .tot.ok { color: var(--green); } .tot.bad { color: var(--red); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 6px; }
+  th, td { padding: 3px 2px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  th { color: var(--mut); font-weight: 600; font-size: 11px; text-align: right; }
+  th.l, td.l { text-align: left; } td.n { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; }
+  .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .pl:hover { text-decoration: underline; }
+  .tag { display: inline-block; font-size: 9px; font-weight: 700; color: var(--bg); background: var(--mut); border-radius: 3px; padding: 0 3px; margin-right: 4px; vertical-align: 1px; }
+  .tag.o { background: var(--red); } .tag.q { background: var(--amber); } .tag.j { background: var(--amber); }
+  /* the bars: one cell per game, oldest left; height = minutes / 40 (24 px at 40), the minutes above it */
+  .bars td.g { padding: 12px 1px 1px; height: 38px; vertical-align: bottom; text-align: center; }
+  .bars th.g { text-align: center; font-size: 9px; line-height: 1.1; padding: 2px 0; }
+  .b { position: relative; margin: 0 auto; width: 80%; background: #3d5a8c; border-radius: 2px 2px 0 0; min-height: 1px; }
+  .b.s { background: var(--blue); }
+  .b span { position: absolute; left: 0; right: 0; top: -11px; font-size: 8.5px; color: var(--mut); font-family: "IBM Plex Mono", monospace; }
+  .dnp { font-size: 8px; color: var(--mut); }
+  .tonight input { width: 100%; text-align: right; padding: 3px 4px; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+  .tonight input.ch { border-color: var(--amber); color: var(--amber); }
+  tr.out td { color: var(--mut); }
+  .why { font-size: 11px; color: var(--mut); padding: 2px 2px 6px; }
+  .pv { padding: 4px 2px 8px; }
+  .pv .row { display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: "IBM Plex Mono", monospace; margin: 2px 0; }
+  .pv .row .d { width: 120px; flex: none; color: var(--mut); white-space: nowrap; overflow: hidden; }
+  .pv .row .h { height: 10px; background: #3d5a8c; border-radius: 0 2px 2px 0; } .pv .row .h.s { background: var(--blue); }
+  #saveLine.ok { color: var(--green); } #saveLine.bad { color: var(--red); }
+  @media (max-width: 520px) { main { padding: 6px 16px 40px; } h1 { font-size: 18px; } }
+</style>
+</head>
+<body>
+<nav id="sitenav" data-sport="cbb" data-page="shadow"></nav><script src="sitenav.js"></script>
+<main>
+  <h1>Shadow minutes</h1>
+  <div class="note">Your minutes before lock, graded after against ours and Gajewski's. Nothing here feeds the board.
+    Bars are box-score minutes per game (darker: off the bench), not in-game stints; "DNP": not in that game's box (Out or a coach's decision).</div>
+  <div class="bar">
+    <label class="sm mut">Slate <select id="slate"></select></label>
+    <span class="seg" id="nSeg"><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
+    <span class="sm mut" id="lockLine"></span>
+  </div>
+  <div class="note" id="srcLine"></div>
+  <div class="bar">
+    <button class="pri" id="save">Save my minutes</button>
+    <button id="dl">Download CSV</button>
+    <span class="sm" id="saveLine"></span>
+  </div>
+  <div id="games"></div>
+</main>
+<script src="dk_sim.js"></script>
+<script src="dk_blend.js"></script>
+<script src="scripts/dk_final_minutes.js"></script>
+<script>
+var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
+var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
+var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, n: 7, open: {} };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function r1(x) { return Math.round(x * 10) / 10; }
+function f1(x) { return x == null ? "–" : (Math.abs(x - Math.round(x)) < 0.05 ? String(Math.round(x)) : x.toFixed(1)); }
+function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function syncCfg() { return ls("dkcbb:sync") || { repo: "JonBoyBeats/dk-sync", token: "" }; }
+function ptDay(d) { return new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }
+function slateName() { return S.slate.day + "_" + S.slate.draft_group_id; }
+function locked() { return Date.now() >= new Date(S.slate.start).getTime(); }
+
+// the DK page's stored source files (IndexedDB "dkcbb" / kv, else localStorage): its Gajewski file for this slate
+function idbGet(k) {
+  return new Promise(function (res) {
+    try {
+      var r = indexedDB.open("dkcbb", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+      r.onerror = function () { res(undefined); };
+      r.onsuccess = function () {
+        try { var q = r.result.transaction("kv", "readonly").objectStore("kv").get(k); q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(undefined); }; }
+        catch (e) { res(undefined); }
+      };
+    } catch (e) { res(undefined); }
+  });
+}
+async function srcFiles(dg) { var v = await idbGet("dkcbb-src:" + dg); return v || ls("dkcbb-src:" + dg) || []; }
+
+// Jon's Mark outs: this browser's DK page state, else his synced marks (the sync repo's cbb/<dg>/marks.json)
+async function marks(dg) {
+  var st = ls("dkcbb:" + dg);
+  if (st && st.outs) return { outs: st.outs, from: "this browser's DK page" };
+  try {
+    var r = await fetch("https://raw.githubusercontent.com/" + syncCfg().repo + "/main/cbb/" + dg + "/marks.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { var j = await r.json(); return { outs: j.outs || {}, from: "your synced marks" }; }
+  } catch (e) {}
+  return { outs: {}, from: "" };
+}
+
+// ours, final: Out (the pipeline's or Jon's mark) at 0; a team with a mark refit the page's way (DKFinalMin.team); from
+// RULES_FROM a mark on a player Gajewski has under 6 refits no teammate (Rule 7). The same as dk_minutes_card.final_minutes.
+function computeFinal() {
+  var fin = {}, by = {}, flipped = {};
+  S.rows.forEach(function (r) {
+    by[r.id] = r.status0 === "Out" ? "pipeline" : S.outs[r.id] ? "jon" : "none";
+    fin[r.id] = by[r.id] === "none" ? (r.min || 0) : 0;
+    if (by[r.id] === "jon" && !(S.slate.day >= RULES_FROM && S.gjOff[r.id])) (flipped[r.team] = flipped[r.team] || []).push(r.id);
+  });
+  Object.keys(flipped).forEach(function (t) {
+    var cards = S.rows.filter(function (r) { return r.team === t; }).map(function (r) {
+      return { id: r.id, min: r.min, min_pre: r.min_pre, min_ctx: r.min_ctx, min_f1_from: r.min_f1_from, p_play: r.p_play, roster: r.roster || "", out: by[r.id] !== "none" };
+    });
+    var res = DKFinalMin.team({ cards: cards, flipped: flipped[t] });
+    Object.keys(res.min).forEach(function (i) { if (by[i] === "none") fin[i] = res.min[i]; });
+  });
+  S.final = fin; S.outBy = by;
+}
+
+async function pick(dg) {
+  S.slate = S.doc.slates.find(function (s) { return String(s.draft_group_id) === String(dg); });
+  var pl = S.slate.players;
+  S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
+  S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
+  S.tg = null;
+  try { var t = await fetch("analysis/cbb/dk/team_games/" + slateName() + ".json?t=" + Date.now(), { cache: "no-store" }); if (t.ok) S.tg = await t.json(); } catch (e) {}
+  var m = await marks(dg); S.outs = m.outs; S.marksFrom = m.from;
+  S.gj = {}; S.rule = {}; S.gjOff = {};
+  var files = await srcFiles(dg);
+  if (files.length && typeof DKBlend !== "undefined") {
+    var rs = S.rows.map(function (r) { return { id: r.id, name: r.name, team: r.team, salary: r.salary, min: r.min, fp_dk: r.fp_dk, status: r.status0, gp: r.gp }; });
+    var b = DKBlend.build(rs, files, { rules: S.slate.day >= RULES_FROM });
+    Object.keys(b.per || {}).forEach(function (i) { if (b.per[i].gajewski) S.gj[i] = b.per[i].gajewski.min; });
+    S.rule = b.rule || {}; S.gjOff = b.gjOff || {};
+  }
+  computeFinal();
+  var saved = ls("dkshadow:" + dg) || {};
+  S.jon = saved.jon || {};
+  S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = r1(S.final[r.id]); });
+  var nGj = Object.keys(S.gj).length, nOut = Object.keys(S.outBy).filter(function (i) { return S.outBy[i] === "jon"; }).length;
+  $("srcLine").textContent = "Ours: final at load" + (nOut ? ", with your " + nOut + " Mark out" + (nOut > 1 ? "s" : "") + " (" + S.marksFrom + ")" : ", no Mark outs found") +
+    " · GJ: " + (nGj ? nGj + " players from the Gajewski file on this browser" : "no Gajewski file on this browser (load it on the DK page)") +
+    " · last games: " + (S.tg ? "box scores through " + lastGame() : "not built for this slate yet");
+  lockText(); render();
+}
+function lastGame() { var d = ""; Object.keys(S.tg.teams).forEach(function (t) { S.tg.teams[t].games.forEach(function (g) { if (g.date > d) d = g.date; }); }); return d || "–"; }
+function lockText() {
+  var ms = new Date(S.slate.start).getTime() - Date.now();
+  $("lockLine").textContent = ms > 0 ? "lock in " + Math.floor(ms / 36e5) + "h " + Math.floor(ms % 36e5 / 6e4) + "m" : "locked: a save now is marked late";
+}
+
+function teamTotal(t) { return S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0); }
+function changed(r) { return Math.abs((+S.jon[r.id] || 0) - r1(S.final[r.id])) >= 0.05; }
+function shown(r) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game
+  if (S.final[r.id] >= 1 || (S.gj[r.id] || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
+  return games(r.team).some(function (g) { return (g.p[r.id] || [0])[0] >= 5; });
+}
+function games(t) { var x = S.tg && S.tg.teams[t]; return x ? x.games.slice(0, S.n).reverse() : []; }
+function whyLine(r) {
+  var p = r.min_parts || {}, bits = [];
+  if (S.outBy[r.id] === "pipeline") bits.push("Out in our pipeline");
+  if (S.outBy[r.id] === "jon") bits.push("your Mark out" + (S.slate.day >= RULES_FROM && S.gjOff[r.id] ? " (Rule 7: GJ under 6, no teammate refit)" : ""));
+  if (p.qmin != null) bits.push("quality time " + f1(p.qmin) + " · form " + f1(p.form) + " → blend " + f1(p.pre) + " → fit to 200 " + f1(p.final));
+  if (Math.abs((S.final[r.id] || 0) - (r.min || 0)) >= 0.5 && S.outBy[r.id] === "none") bits.push("refit for a Mark out: " + f1(r.min) + " → " + f1(S.final[r.id]));
+  if (r.p_play != null && r.p_play < 1) bits.push("chance to play " + Math.round(r.p_play * 100) + "%" + (r.p_play_why ? " (" + r.p_play_why + ")" : ""));
+  if (S.rule[r.id]) bits.push("source rule: " + ({ dkout: "DK Out", out: "Out (ours 8- and GJ 0)", q0: "Q and GJ 0", x: "X (GJ under 6)", gjmin: "GJ minutes", median: "median (GJ 15+)", nogj: "GJ doesn't list him" }[S.rule[r.id]] || S.rule[r.id]));
+  if (r.gp != null) bits.push(r.gp + " games played");
+  return bits.join(" · ") || "no stored minutes parts";
+}
+function playerView(r) {
+  var gs = (S.tg && S.tg.teams[r.team] ? S.tg.teams[r.team].games.slice(0, S.n) : []);
+  var rows = gs.map(function (g) {
+    var x = g.p[r.id], m = x ? x[0] : 0, mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
+    return '<div class="row"><span class="d">' + g.date.slice(5) + " " + (g.home ? "vs " : "@ ") + esc(g.opp) + (mg == null ? "" : " " + (mg > 0 ? "W+" : "L") + mg) + '</span>' +
+      (x ? '<span class="h' + (x[1] ? " s" : "") + '" style="width:' + Math.max(2, m / 40 * 140) + 'px"></span><span>' + f1(m) + (x[1] ? " S" : "") + "</span>" : '<span class="dnp">DNP</span>') + "</div>";
+  }).join("");
+  return '<div class="pv">' + (rows || '<span class="sm mut">no games on file</span>') +
+    '<div class="sm" style="margin-top:4px">Tonight: ours ' + f1(S.final[r.id]) + " · GJ " + f1(S.gj[r.id]) + " · you " + f1(+S.jon[r.id]) + "</div></div>";
+}
+function teamBlock(t, opp, home) {
+  var rs = S.rows.filter(function (r) { return r.team === t && shown(r); }).sort(function (a, b) { return (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0); });
+  var gs = games(t), tot = teamTotal(t), ok = Math.abs(tot - TEAM_MIN) <= TOL;
+  var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>Last " + gs.length + "</th>" +
+    gs.map(function (g) { return '<th class="g">' + (g.home ? "" : "@") + esc(g.opp).slice(0, 5) + "<br>" + g.date.slice(5).replace("-", "/") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    rs.map(function (r) {
+      return '<tr><td class="l pl" data-p="' + r.id + '">' + esc(r.name) + "</td>" + gs.map(function (g) {
+        var x = g.p[r.id];
+        return '<td class="g">' + (x ? '<div class="b' + (x[1] ? " s" : "") + '" style="height:' + Math.max(1, x[0] / 40 * 24) + 'px"><span>' + f1(x[0]) + "</span></div>" : '<span class="dnp">DNP</span>') + "</td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody></table>" : '<div class="note">No recent games on file for this team.</div>';
+  var tonight = '<table class="tonight"><colgroup><col><col style="width:44px"><col style="width:44px"><col style="width:40px"><col style="width:60px"></colgroup>' +
+    '<thead><tr><th class="l">Tonight</th><th>Sal</th><th>Ours</th><th>GJ</th><th>You</th></tr></thead><tbody>' +
+    rs.map(function (r) {
+      var last = gs.length ? gs[gs.length - 1].p[r.id] : null, ob = S.outBy[r.id];
+      var tag = (last && last[1] ? '<span class="tag" title="started his last game">S</span>' : "") + (ob === "jon" ? '<span class="tag j">J</span>' : "") +
+        (r.status0 === "Out" ? '<span class="tag o">Out</span>' : r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
+      return '<tr class="' + (ob !== "none" ? "out" : "") + '"><td class="l pl" data-p="' + r.id + '">' + tag + esc(r.name) + '</td><td class="n">' + (r.salary / 1000).toFixed(1) +
+        '</td><td class="n">' + f1(S.final[r.id]) + '</td><td class="n">' + f1(S.gj[r.id]) + '</td><td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' +
+        (changed(r) ? ' class="ch"' : "") + "></td></tr>" +
+        (S.open[r.id] ? '<tr><td colspan="5">' + playerView(r) + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></td></tr>" : "");
+    }).join("") + "</tbody></table>";
+  var hidden = S.rows.filter(function (r) { return r.team === t && !shown(r); }).length;
+  return '<div class="team" data-team="' + t + '"><div class="thd"><b>' + t + ' <span class="mut sm">' + (home ? "vs " : "@ ") + opp + '</span></b>' +
+    '<span><span class="tot ' + (ok ? "ok" : "bad") + '" data-tot="' + t + '">' + f1(r1(tot)) + " / " + TEAM_MIN + "</span> " +
+    '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></span></div>' +
+    bars + tonight + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
+}
+function render() {
+  var gm = {};
+  S.rows.forEach(function (r) { if (!gm[r.game]) gm[r.game] = r.game_start || ""; });
+  $("games").innerHTML = Object.keys(gm).sort(function (a, b) { return gm[a] < gm[b] ? -1 : gm[a] > gm[b] ? 1 : a < b ? -1 : 1; }).map(function (g) {
+    var ab = g.split("@"), when = gm[g] ? new Date(gm[g]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
+    return '<div class="game"><div class="sm mut">' + esc(g) + (when ? " · " + when : "") + "</div>" + teamBlock(ab[0], ab[1], false) + teamBlock(ab[1], ab[0], true) + "</div>";
+  }).join("");
+  document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", +b.dataset.n === S.n); });
+  saveState();
+}
+function saveState() { ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, at: new Date().toISOString() }); }
+function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
+function fitRest(t) {
+  var rs = S.rows.filter(function (r) { return r.team === t; }), fixed = rs.filter(changed), rest = rs.filter(function (r) { return !changed(r) && (+S.jon[r.id] || 0) > 0; });
+  var left = TEAM_MIN - fixed.reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0);
+  if (!rest.length || left <= 0) return;
+  var fit = DKSim.fitMinutes(rest.map(function (r) { return +S.jon[r.id]; }), left);
+  rest.forEach(function (r, i) { S.jon[r.id] = r1(fit[i]); });
+  var gap = r1(TEAM_MIN - teamTotal(t));          // the rounding left over, on the biggest
+  if (Math.abs(gap) >= 0.05) { var big = rest.slice().sort(function (a, b) { return S.jon[b.id] - S.jon[a.id]; })[0]; S.jon[big.id] = r1(S.jon[big.id] + gap); }
+}
+function csv() {
+  var at = new Date().toISOString(), late = locked() ? 1 : 0;
+  var head = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at";
+  var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return head + "\n" + S.rows.filter(shown).map(function (r) {
+    return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].map(q).join(",");
+  }).join("\n") + "\n";
+}
+async function save() {
+  var off = offTeams();
+  if (off.length) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "Not saved: " + off.join(", ") + " don't add up to 200 (Fit rest, or edit)."; return; }
+  var c = syncCfg(), path = "shadow_minutes/" + slateName() + ".csv", text = csv();
+  if (!c.token) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "No sync token on this browser (set it on the DK page's Sync): use Download CSV."; return; }
+  $("saveLine").className = "sm"; $("saveLine").textContent = "Saving…";
+  var h = { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token }, url = "https://api.github.com/repos/" + c.repo + "/contents/" + path;
+  try {
+    var sha; var g = await fetch(url, { cache: "no-store", headers: h }); if (g.ok) sha = (await g.json()).sha;
+    var r = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: "shadow minutes: " + slateName() + (locked() ? " (late)" : ""), content: btoa(unescape(encodeURIComponent(text))), sha: sha }) });
+    if (!r.ok) throw new Error("save failed (" + r.status + ")");
+    var n = S.rows.filter(function (x) { return shown(x) && changed(x); }).length;
+    $("saveLine").className = "sm " + (locked() ? "bad" : "ok");
+    $("saveLine").textContent = (locked() ? "Saved LATE (after lock: not graded) " : "Saved ") + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " · " + n + " changed from ours";
+  } catch (e) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "Not saved: " + e.message + ". Use Download CSV."; }
+}
+
+$("games").addEventListener("input", function (e) {
+  var id = e.target.dataset.j; if (!id) return;
+  var v = parseFloat(e.target.value); S.jon[id] = isFinite(v) ? Math.max(0, Math.min(40, v)) : 0;
+  var r = S.byId[id]; e.target.classList.toggle("ch", changed(r));
+  var tot = teamTotal(r.team), el = document.querySelector('[data-tot="' + r.team + '"]');
+  el.textContent = f1(r1(tot)) + " / " + TEAM_MIN; el.className = "tot " + (Math.abs(tot - TEAM_MIN) <= TOL ? "ok" : "bad");
+  saveState();
+});
+$("games").addEventListener("click", function (e) {
+  var p = e.target.closest("[data-p]"), f = e.target.closest("[data-fit]");
+  if (p) { S.open[p.dataset.p] = !S.open[p.dataset.p]; render(); }
+  if (f) { fitRest(f.dataset.fit); render(); }
+});
+$("nSeg").addEventListener("click", function (e) { if (e.target.dataset.n) { S.n = +e.target.dataset.n; ls("dkshadow:n", S.n); render(); } });
+$("slate").addEventListener("change", function () { pick(this.value); });
+$("save").addEventListener("click", save);
+$("dl").addEventListener("click", function () {
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "shadow_minutes_" + slateName() + ".csv"; a.click();
+});
+setInterval(function () { if (S.slate) lockText(); }, 30000);
+
+(async function () {
+  S.n = ls("dkshadow:n") || 7;
+  try {
+    var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
+    S.doc = await r.json();
+  } catch (e) { $("games").innerHTML = '<div class="note">Couldn\'t read the slates (' + esc(e.message) + ").</div>"; return; }
+  var sl = S.doc.slates.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }), today = ptDay(Date.now());
+  $("slate").innerHTML = sl.map(function (s) { return '<option value="' + s.draft_group_id + '">' + s.day + " · " + s.games + " games · " + s.draft_group_id + "</option>"; }).join("");
+  var want = new URLSearchParams(location.search).get("slate");
+  var def = sl.find(function (s) { return String(s.draft_group_id) === want; }) || sl.find(function (s) { return s.day === today && new Date(s.start) > Date.now(); }) ||
+            sl.find(function (s) { return s.day === today; }) || sl.find(function (s) { return new Date(s.start) > Date.now(); }) || sl[sl.length - 1];
+  $("slate").value = def.draft_group_id;
+  pick(def.draft_group_id);
+})();
+</script>
+</body>
+</html>

@@ -11,7 +11,8 @@
     { key: "nba", label: "NBA", pages: [{ key: "board", label: "Board", href: B + "nba.html" }, { key: "results", label: "Results", href: B + "nba_results.html" },
                                         { key: "dkbr", label: "DK BR", href: B + "nba_dk.html" }] },
     { key: "cbb", label: "CBB", pages: [{ key: "board", label: "Board", href: B + "cbb.html" }, { key: "dk", label: "DK", href: B + "dk.html" },
-                                        { key: "results", label: "Results", href: B + "cbb_results.html" }] },
+                                        { key: "results", label: "Results", href: B + "cbb_results.html" },
+                                        { key: "shadow", label: "Minutes", href: B + "cbb_minutes_shadow.html" }] },
     { key: "cfb", label: "CFB", pages: [{ key: "cfp", label: "CFP", href: B + "cfp.html" }, { key: "board", label: "Board", href: B + "?league=cfb" }] }   // CFP first (2026-12-08): no CFB board slate until next season, and the board falls back to NFL without one
   ];
   var LIVE = B + "nba_live.html";
