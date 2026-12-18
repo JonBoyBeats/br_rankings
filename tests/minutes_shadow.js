@@ -539,8 +539,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click(T + ' [data-v="player"]');
     const gsA = ST.teams.ASU.games.slice(0, 7), lineOf = g => (LN.ASU || []).find(x => x[0] === g.date);
     const want7 = gsA.map(g => { const l = lineOf(g), mg = g.score - g.opp_score; return [fmt(l ? l[2] : null), l ? (mg + l[2] > 0 ? "cv" : mg + l[2] < 0 ? "nc" : "push") : "", (mg > 0 ? "W +" : "L −") + Math.abs(mg)]; });
-    const got7 = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tlt tbody tr td.nm")].map(td => { const r = td.querySelector(".res"), tx = td.lastElementChild.textContent;
-      return [(/ ([+−]\d+(?:\.\d)?|PK|–) · /.exec(tx) || [])[1], r ? r.className.replace("res", "").trim() : null, r ? r.textContent : null]; }), T);
+    const got7 = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tlt tbody tr")].map(tr => { const r = tr.querySelector("td.fin .res");
+      return [tr.querySelector("td.sp").textContent, r ? r.className.replace("res", "").trim() : null, r ? r.textContent : null]; }), T);
     check("lines: each past game row in Player view: its spread (" + want7.filter(w => w[0] !== "–").length + " of " + want7.length + " on file, the rest –), the result coloured by the cover",
       JSON.stringify(got7) === JSON.stringify(want7) && want7.some(w => w[1] === "cv" || w[1] === "nc") && want7.some(w => w[0] === "–"), JSON.stringify([got7, want7]));
     await pg.click(T + ' [data-v="game"]');
@@ -549,8 +549,54 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const gh = await pg.evaluate(t => { const e = document.querySelector(t + " .gnav .gt"); return [e.textContent, (e.querySelector(".res") || {}).className]; }, T);
     const lg = lineOf(gsA[gi1]), mg1 = gsA[gi1].score - gsA[gi1].opp_score;
     check("lines: the Game view's game header shows the spread and the coloured result (" + gh[0].split(" (")[0] + ")", gh[0].includes(" " + fmt(lg[2]) + " · ") && gh[1] === "res " + (mg1 + lg[2] > 0 ? "cv" : mg1 + lg[2] < 0 ? "nc" : "push"), JSON.stringify(gh));
-    const sk = await pg.evaluate(() => [...document.querySelectorAll(".selp td.nm")].map(td => td.textContent));
-    check("lines: the stacked log rows carry the spreads too", sk.length >= 1 && sk.some(x => / [+−]\d/.test(x) && / · [WL] /.test(x)), JSON.stringify(sk.slice(0, 3)));
+    const sk = await pg.evaluate(() => [...document.querySelectorAll(".selp tbody tr")].map(tr => [tr.querySelector("td.sp").textContent, tr.querySelector("td.fin").textContent]));
+    check("lines: the stacked log rows carry the spreads too", sk.length >= 1 && sk.some(x => /^[+−]\d/.test(x[0]) && /^[WL] /.test(x[1])), JSON.stringify(sk.slice(0, 3)));
+    // columns, hidden games, average (Jon via the hub, 21:04Z)
+    await pg.click(T + ' [data-v="player"]');
+    const cols = await pg.evaluate(t => { const tb = document.querySelector(t + " table.tlt"), rows = [...tb.querySelectorAll("tbody tr")];
+      const rt = sel => rows.map(r => Math.round(r.querySelector(sel).getBoundingClientRect().right));
+      return { th: [...tb.querySelectorAll("thead th")].map(x => x.textContent), td: rows.map(r => r.children.length), sp: rt("td.sp"), fin: rt("td.fin"), min: rows.map(r => Math.round(r.lastChild.getBoundingClientRect().right)),
+        al: ["td.sp", "td.fin"].map(s => getComputedStyle(rows[0].querySelector(s)).textAlign).concat(getComputedStyle(rows[0].lastChild).textAlign) }; }, T);
+    const same = a => a.every(x => x === a[0]);
+    check("columns: Player view's past games under the headers Date | Opp | Spread | Final | (timeline) | Min, every row 7 cells, Spread / Final / Min right-aligned on one edge",
+      JSON.stringify(cols.th) === JSON.stringify(["", "Date", "Opp", "Spread", "Final", "", "Min"]) && cols.td.every(n => n === 7) && same(cols.sp) && same(cols.fin) && same(cols.min) && cols.al.every(a => a === "right"), JSON.stringify(cols));
+    const pid = await pg.evaluate(t => document.querySelector(t + " [data-pp]").value, T);
+    const f1 = x => Math.abs(x - Math.round(x)) < 0.05 ? String(Math.round(x)) : x.toFixed(1);
+    const avgWant = hid => { const all = TG.teams.ASU.games.slice(0, 7), vis = all.filter(g => !hid.includes(g.event)), pl = vis.filter(g => g.p[pid] && g.p[pid][0] > 0);
+      const m = pl.reduce((a, g) => a + g.p[pid][0], 0), s = pl.filter(g => g.p[pid][1]).length;
+      return (pl.length ? "avg " + f1(m / pl.length) + " min · S " + s + "/" + pl.length + " · " : "") + pl.length + " game" + (pl.length === 1 ? "" : "s") + (all.length - vis.length ? " (" + (all.length - vis.length) + " hidden)" : ""); };
+    const av0 = await pg.evaluate(t => document.querySelector(t + " [data-avg]").textContent, T);
+    check("average: under the name, his average over the games he played, his starts among them (" + av0 + ")", av0 === avgWant([]) && /^avg \d+\.\d min · S \d+\/\d+ · \d+ games$/.test(av0), JSON.stringify([av0, avgWant([])]));
+    const ev1 = await pg.evaluate(t => document.querySelector(t + " table.tlt tbody [data-hide]").dataset.ev, T);
+    const csvNow = () => pg.evaluate(() => csv().replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "")), csv0 = await csvNow();
+    const nBars = async () => { await pg.click(T + ' [data-v="bars"]'); const n = await pg.evaluate(t => document.querySelectorAll(t + " table.bars thead th.g").length, T); await pg.click(T + ' [data-v="player"]'); return n; };
+    const b0 = await nBars();
+    await pg.click(T + ' table.tlt tbody [data-hide][data-ev="' + ev1 + '"]');
+    const hd1 = await pg.evaluate(([t, ev]) => ({ n: document.querySelectorAll(t + " table.tlt tbody tr").length, there: !!document.querySelector(t + ' table.tlt [data-ev="' + ev + '"]'), ls: localStorage.getItem("dkshadow:hide:ASU"),
+      avg: document.querySelector(t + " [data-avg]").textContent, btn: (document.querySelector(t + " [data-showhid]") || {}).textContent }), [T, ev1]);
+    check("hide: × drops that game from Player view (7 → 6 rows), stored per team and game, the average redone without it (" + hd1.avg + "), Show hidden (1)",
+      hd1.n === 6 && !hd1.there && hd1.ls === JSON.stringify({ [ev1]: 1 }) && hd1.avg === avgWant([ev1]) && / \(1 hidden\)$/.test(hd1.avg) && hd1.btn === "Show hidden (1)", JSON.stringify([hd1, avgWant([ev1])]));
+    const b1 = await nBars();
+    await pg.click(T + ' [data-v="game"]');
+    const gv1 = await pg.evaluate(t => document.querySelector(t + " .gnav .gt").textContent, T);
+    const sk1 = await pg.evaluate(ev => [...document.querySelectorAll(".selp")].map(d => [d.querySelectorAll("tbody tr").length, !!d.querySelector('[data-ev="' + ev + '"]'), / \(1 hidden\)/.test(d.querySelector(".selh [data-avg]").textContent)]), ev1);
+    check("hide: gone from Bars (" + b0 + " → " + b1 + " columns), the Game view's list (of 6) and the stacked logs, whose headers carry the average",
+      b0 === 7 && b1 === 6 && /of 6\)/.test(gv1) && sk1.length >= 1 && sk1.every(x => x[0] === 6 && !x[1] && x[2]), JSON.stringify([b0, b1, gv1, sk1]));
+    check("hide: no effect on the CSV (its save time aside)", (await csvNow()) === csv0 && csv0.split("\n").length > 10);
+    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU"); await pg.click(T + ' [data-v="player"]');
+    check("hide: remembered after a reload", (await pg.evaluate(t => document.querySelectorAll(t + " table.tlt tbody tr").length, T)) === 6);
+    await pg.click(T + " [data-showhid]");
+    const sh = await pg.evaluate(([t, ev]) => { const r = document.querySelector(t + ' table.tlt [data-ev="' + ev + '"]'); return { n: document.querySelectorAll(t + " table.tlt tbody tr").length, hid: r && r.closest("tr").classList.contains("hid"), op: r && getComputedStyle(r.closest("tr").querySelector("td")).opacity, b: r && r.textContent, btn: document.querySelector(t + " [data-showhid]").textContent, avg: document.querySelector(t + " [data-avg]").textContent }; }, [T, ev1]);
+    const b2 = await nBars();
+    check("hide: Show hidden brings it back greyed with unhide (↺); the average still leaves it out", sh.n === 7 && sh.hid && +sh.op < 1 && sh.b === "↺" && sh.btn === "Showing hidden (1)" && sh.avg === avgWant([ev1]) && b2 === 7, JSON.stringify([sh, b2]));
+    await pg.click(T + ' table.tlt [data-ev="' + ev1 + '"]');
+    const un = await pg.evaluate(t => ({ btn: !!document.querySelector(t + " [data-showhid]"), ls: localStorage.getItem("dkshadow:hide:ASU"), avg: document.querySelector(t + " [data-avg]").textContent, hid: document.querySelectorAll(t + " tr.hid").length }), T);
+    check("hide: unhide restores it (no hidden left, the toggle gone, the average back)", !un.btn && un.ls === "{}" && un.avg === avgWant([]) && !un.hid, JSON.stringify(un));
+    for (const w of [390, 1280]) {
+      await pg.setViewportSize({ width: w, height: 900 });
+      const ov = await pg.evaluate(t => { const tb = document.querySelector(t + " table.tlt"); return [document.documentElement.scrollWidth <= innerWidth, tb.getBoundingClientRect().right <= innerWidth, Math.round(tb.querySelector("tbody tr .tl").getBoundingClientRect().width)]; }, T);
+      check("columns: no overflow at " + w + " px (timeline " + ov[2] + " px)", ov[0] && ov[1] && ov[2] >= 80, JSON.stringify(ov));
+    }
     check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
     await K.ctx.close();
   }

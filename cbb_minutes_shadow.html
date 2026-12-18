@@ -81,6 +81,11 @@
   .tl.ln i { font: 10px/18px "IBM Plex Sans", sans-serif; color: #fff; padding-left: 2px; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer;
     box-shadow: inset -1px 0 0 #151b26; } .tl.ln i.alt { background: #3d5a8c; } .tl.ln i.amb { background: #5b6478; } .tl.ln i.on { outline: 2px solid var(--amber); outline-offset: -2px; }
   table.tlt td.lc { font: 600 11px "IBM Plex Mono", monospace; color: var(--mut); }
+  /* past-game columns and hidden games (Jon via the hub, 21:04Z) */
+  table.tlt th { font: 600 9.5px "IBM Plex Mono", monospace; color: var(--mut); text-align: left; padding: 2px; white-space: nowrap; } table.tlt th.n { text-align: right; }
+  table.tlt td.dt, table.tlt td.op, table.tlt td.fin { font: 10.5px "IBM Plex Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } table.tlt td.sp, table.tlt td.fin { text-align: right; font-size: 10.5px; }
+  table.tlt td.op .tag { margin-right: 2px; } tr.hid td, .bars .hid { opacity: .4; } .hx { padding: 0; width: 16px; line-height: 15px; font-size: 11px; }
+  .pavg { font-size: 11px; margin: 0 0 4px; } .shh { margin: 0 0 6px; } .shh.on { background: var(--line2); }
   /* V3 (Jon via the hub, 2026-12-18): team tabs; Game > Players the main view, its rows in lane order with tonight's inputs */
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 4px; }
   .tabs button { font-size: 12px; padding: 3px 7px; } .tabs button.on { background: var(--line2); border-color: var(--mut); font-weight: 600; }
@@ -156,7 +161,7 @@
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
-var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [], dr: {}, pk: {}, locks: {}, lmsg: {}, sort: { k: "ours", d: -1 }, edOn: {} };
+var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [], dr: {}, pk: {}, locks: {}, lmsg: {}, sort: { k: "ours", d: -1 }, edOn: {}, hid: {}, showHid: {} };
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -284,7 +289,7 @@ function startsChip(id, t) {
   var q = starts(id, t);
   return q.m ? '<span class="tag sn' + (q.n ? "" : " z") + '" data-starts="' + id + '" title="started ' + q.n + " of his last " + q.m + ' games">S ' + q.n + "/" + q.m + "</span>" : "";
 }
-function games(t) { var x = S.tg && S.tg.teams[t]; return x ? x.games.slice(0, S.n).reverse() : []; }
+function games(t) { var x = S.tg && S.tg.teams[t]; return x ? x.games.slice(0, S.n).filter(keepG(t)).reverse() : []; }
 function whyLine(r) {
   var p = r.min_parts || {}, bits = [];
   if (S.outBy[r.id] === "pipeline") bits.push("Out in our pipeline");
@@ -297,7 +302,7 @@ function whyLine(r) {
   return bits.join(" · ") || "no stored minutes parts";
 }
 function playerView(r) {
-  var gs = (S.tg && S.tg.teams[r.team] ? S.tg.teams[r.team].games.slice(0, S.n) : []);
+  var gs = (S.tg && S.tg.teams[r.team] ? S.tg.teams[r.team].games.slice(0, S.n).filter(keepG(r.team)) : []);
   var rows = gs.map(function (g) {
     var x = g.p[r.id], m = x ? x[0] : 0, mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
     return '<div class="row"><span class="d">' + g.date.slice(5) + " " + (g.home ? "vs " : "@ ") + esc(g.opp) + (mg == null ? "" : " " + (mg > 0 ? "W+" : "L") + mg) + '</span>' +
@@ -340,7 +345,21 @@ function tlCell(x, nOT, Tsc) {      // x: [st, box min, recon, stints] or undefi
   if (Math.abs(x[2]) > RECON_MAX) return '<td><span class="tlx" title="the play-by-play rebuilds ' + f1(x[1] + x[2]) + ' min against the box\'s ' + f1(x[1]) + '">≈ play-by-play off by ' + f1(Math.abs(x[2])) + ' min</span></td><td class="n">≈' + f1(x[1]) + "</td>";
   return "<td>" + timeline(x[3], nOT, x[6], null, Tsc) + '</td><td class="n">' + f1(x[1]) + "</td>";
 }
-function stGames(t) { var x = S.st && S.st.teams[t]; return x ? x.games.slice(0, S.n) : []; }
+function stGames(t) { var x = S.st && S.st.teams[t]; return x ? x.games.slice(0, S.n).filter(keepG(t)) : []; }
+// hidden games (Jon via the hub, 21:04Z): per team and game, in this browser (dkshadow:hide:<TEAM>, {event: 1}); a hidden
+// game drops out of the Player view, the stacked logs, Bars and the Game view's list; "Show hidden (n)" brings them back
+// greyed with unhide. Display only: no effect on saves, the CSV or grading
+function hidOf(t) { if (!S.hid[t]) { var h = ls("dkshadow:hide:" + t); S.hid[t] = h && typeof h === "object" ? h : {}; } return S.hid[t]; }
+function isHid(t, g) { return !!hidOf(t)[g.event]; }
+function keepG(t) { return function (g) { return S.showHid[t] || !isHid(t, g); }; }
+function nHid(t) { var x = S.st && S.st.teams[t]; return (x ? x.games.slice(0, S.n) : []).filter(function (g) { return isHid(t, g); }).length; }
+// his average over the non-hidden games he played (the box scores), his starts among them: "avg 27.4 min · S 7/8 · 8 games (2 hidden)"
+function avgTxt(id, t) {
+  var x = S.tg && S.tg.teams[t], all = x ? x.games.slice(0, S.n) : [], vis = all.filter(function (g) { return !isHid(t, g); }), nh = all.length - vis.length;
+  var pl = vis.filter(function (g) { var p = g.p[id]; return p && p[0] > 0; }), m = pl.reduce(function (a, g) { return a + g.p[id][0]; }, 0), st = pl.filter(function (g) { return g.p[id][1]; }).length;
+  return (pl.length ? "avg " + f1(m / pl.length) + " min · S " + st + "/" + pl.length + " · " : "") + pl.length + " game" + (pl.length === 1 ? "" : "s") + (nh ? " (" + nh + " hidden)" : "");
+}
+function avgEl(id, t, tag) { return "<" + tag + ' class="pavg mut" data-avg="' + id + '" title="over the games he played, hidden games left out">' + avgTxt(id, t) + "</" + tag + ">"; }
 // lines (Jon via the hub, 2026-12-18): a past game's pregame spread from the team's side (the DK slate's line, matched by
 // team and date: scripts/dk_team_lines.py), "–" when it wasn't on a slate; the result green covered, red not, grey a push
 function fmtSp(x) { return x == null ? "–" : x === 0 ? "PK" : (x > 0 ? "+" : "−") + Math.abs(x); }
@@ -364,7 +383,7 @@ function gameView(t, rs) {
   var gs = stGames(t);
   if (!gs.length) return '<div class="note">No play-by-play on file for this team.</div>' + integTable(t, null, rs);
   var i = Math.min(S.gi[t] || 0, gs.length - 1), g = gs[i];
-  var nav = '<div class="gnav"><button data-gi="' + t + '" data-d="1"' + (i >= gs.length - 1 ? " disabled" : "") + '>◀</button><span class="gt">' + gameHead(g, t) + ' <span class="mut">(' + (i + 1) + " of " + gs.length + ')</span></span><button data-gi="' + t + '" data-d="-1"' + (i <= 0 ? " disabled" : "") + ">▶</button></div>";
+  var nav = '<div class="gnav"><button data-gi="' + t + '" data-d="1"' + (i >= gs.length - 1 ? " disabled" : "") + '>◀</button><span class="gt">' + gameHead(g, t) + (isHid(t, g) ? ' <span class="mut">hidden</span>' : "") + ' <span class="mut">(' + (i + 1) + " of " + gs.length + ')</span></span><button data-gi="' + t + '" data-d="-1"' + (i <= 0 ? " disabled" : "") + ">▶</button></div>";
   if (!g.pbp) return nav + '<div class="note">No play-by-play for this game.</div>' + integTable(t, null, rs);
   var lanesOk = lanesClean(g), mode = gameMode(t), ef = effGame(t, g);
   g = ef.g;
@@ -580,14 +599,18 @@ function playerTl(t, rs) {
   var gs = stGames(t);
   if (!gs.length) return '<div class="note">No play-by-play on file for this team.</div>';
   var id = S.pp[t] && rs.some(function (r) { return r.id === S.pp[t]; }) ? S.pp[t] : rs[0] && rs[0].id;
-  var sel = '<div class="gnav"><select data-pp="' + t + '">' + rs.map(function (r) { return '<option value="' + r.id + '"' + (r.id === id ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" + (id ? startsChip(id, t) + posChip(id, t) : "") + "</div>";
+  var sel = '<div class="gnav"><select data-pp="' + t + '">' + rs.map(function (r) { return '<option value="' + r.id + '"' + (r.id === id ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</select>" + (id ? startsChip(id, t) + posChip(id, t) : "") + "</div>" + (id ? avgEl(id, t, "div") : "");
   return sel + playerLog(id, gs, t);
 }
-function playerLog(id, gs, t) {
+function playerLog(id, gs, t) {        // rigid columns (Jon via the hub, 21:04Z): × | Date | Opp | Spread | Final | timeline | Min
   var Tsc = Math.max.apply(null, gs.map(function (g) { return g.pbp ? 2400 + 300 * (g.nOT || 0) : 2400; }));
-  return '<table class="tlt"><colgroup><col style="width:38%"><col><col style="width:38px"></colgroup><tbody>' + gs.map(function (g) {
-    var x = g.p[id];
-    return '<tr><td class="nm">' + (x && x[0] ? '<span class="tag">S</span>' : "") + '<span title="' + gameHead(g, t, true) + '">' + gameShort(g, t) + "</span></td>" + (g.pbp ? tlCell(x, g.nOT, Tsc) : '<td><span class="tlx">no play-by-play</span></td><td class="n">–</td>') + "</tr>";
+  return '<table class="tlt"><colgroup><col style="width:18px"><col style="width:36px"><col style="width:52px"><col style="width:38px"><col style="width:58px"><col><col style="width:34px"></colgroup>' +
+    '<thead><tr><th></th><th>Date</th><th>Opp</th><th class="n">Spread</th><th class="n">Final</th><th></th><th class="n">Min</th></tr></thead><tbody>' + gs.map(function (g) {
+    var x = g.p[id], h = isHid(t, g), l = pastLine(g, t), mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
+    return '<tr' + (h ? ' class="hid"' : "") + ' title="' + gameHead(g, t, true) + '"><td><button class="hx" data-hide="' + t + '" data-ev="' + g.event + '" title="' + (h ? "unhide this game" : "hide this game for " + t) + '">' + (h ? "↺" : "×") + "</button></td>" +
+      '<td class="dt">' + g.date.slice(5).replace("-", "/") + '</td><td class="op">' + (x && x[0] ? '<span class="tag">S</span>' : "") + (g.home ? "" : "@") + esc(g.opp) + "</td>" +
+      '<td class="sp">' + fmtSp(l && l.sp) + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</td>" +
+      (g.pbp ? tlCell(x, g.nOT, Tsc) : '<td><span class="tlx">no play-by-play</span></td><td class="n">–</td>') + "</tr>";
   }).join("") + "</tbody></table>";
 }
 // V3 (Jon via the hub, 2026-12-18): the players he taps in the Game view, stacked under it in tap order, each his last
@@ -598,7 +621,7 @@ function selStack(t) {
   return '<div class="sels">' + ids.map(function (id) {
     var r = S.byId[id];
     return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + posChip(id, t) +
-      '<span class="mut sm">ours ' + f1(S.final[id]) + " · GJ " + f1(S.gj[id]) + " · you " + f1(+S.jon[id]) + '</span><button class="x" data-unsel="' + id + '" title="remove">×</button></div>' +
+      avgEl(id, t, "span") + '<span class="mut sm">ours ' + f1(S.final[id]) + " · GJ " + f1(S.gj[id]) + " · you " + f1(+S.jon[id]) + '</span><button class="x" data-unsel="' + id + '" title="remove">×</button></div>' +
       (gs.length ? playerLog(id, gs, t) : '<div class="note">No play-by-play on file for this team.</div>') + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></div>";
   }).join("") + "</div>";
 }
@@ -606,11 +629,11 @@ function teamBlock(t, opp, home) {
   var rs = S.rows.filter(function (r) { return r.team === t && shown(r); }).sort(function (a, b) { return (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0); });
   var gs = games(t), tot = teamTotal(t), ok = Math.abs(tot - TEAM_MIN) <= TOL;
   var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>Last " + gs.length + "</th>" +
-    gs.map(function (g) { return '<th class="g">' + (g.home ? "" : "@") + esc(g.opp).slice(0, 5) + "<br>" + g.date.slice(5).replace("-", "/") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    gs.map(function (g) { return '<th class="g' + (isHid(t, g) ? " hid" : "") + '">' + (g.home ? "" : "@") + esc(g.opp).slice(0, 5) + "<br>" + g.date.slice(5).replace("-", "/") + "</th>"; }).join("") + "</tr></thead><tbody>" +
     rs.map(function (r) {
       return '<tr><td class="l pl" data-p="' + r.id + '">' + esc(r.name) + "</td>" + gs.map(function (g) {
         var x = g.p[r.id];
-        return '<td class="g">' + (x ? '<div class="b' + (x[1] ? " s" : "") + '" style="height:' + Math.max(1, x[0] / 40 * 24) + 'px"><span>' + f1(x[0]) + "</span></div>" : '<span class="dnp">DNP</span>') + "</td>";
+        return '<td class="g' + (isHid(t, g) ? " hid" : "") + '">' + (x ? '<div class="b' + (x[1] ? " s" : "") + '" style="height:' + Math.max(1, x[0] / 40 * 24) + 'px"><span>' + f1(x[0]) + "</span></div>" : '<span class="dnp">DNP</span>') + "</td>";
       }).join("") + "</tr>";
     }).join("") + "</tbody></table>" : '<div class="note">No recent games on file for this team.</div>';
   var so = S.sort, rt = rs.slice().sort(function (a, b) {        // the tonight table: Ours or GJ, desc / asc; Out at the bottom
@@ -642,6 +665,7 @@ function teamBlock(t, opp, home) {
     '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></span></div>' +
     '<div class="seg vw" data-vw="' + t + '">' + [["bars", "Bars"], ["game", "Game"], ["player", "Player"]].map(function (v) {
       return '<button data-v="' + v[0] + '"' + (view === v[0] ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
+    (nHid(t) ? '<button class="sm shh' + (S.showHid[t] ? " on" : "") + '" data-showhid="' + t + '">' + (S.showHid[t] ? "Showing hidden" : "Show hidden") + " (" + nHid(t) + ")</button>" : "") +
     (view === "game" ? gameView(t, rs) + (gameMode(t) === "lanes" ? tonight + selStack(t) : "") : view === "player" ? playerTl(t, rs) + tonight : bars + tonight) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
 }
 function render() {
@@ -756,6 +780,10 @@ $("games").addEventListener("input", function (e) {
 });
 $("games").addEventListener("click", function (e) {
   var sb = e.target.closest("[data-sort]");
+  var hb = e.target.closest("[data-hide]");
+  if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev]) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); return render(); }
+  var shb = e.target.closest("[data-showhid]");
+  if (shb) { S.showHid[shb.dataset.showhid] = !S.showHid[shb.dataset.showhid]; return render(); }
   if (sb) { var k0 = sb.dataset.sort; S.sort = S.sort.k === k0 ? { k: k0, d: -S.sort.d } : { k: k0, d: -1 }; ls("dkshadow:sort", S.sort); return render(); }
   var tb = e.target.closest("[data-tab]");
   if (tb) { if (S.team !== tb.dataset.tab) S.sel = []; S.team = tb.dataset.tab; return render(); }
