@@ -9,6 +9,10 @@ derived from the Substitution plays (starters from the box, athlete ids, period 
   {"id", "nOT", "pbp": true | false, "players": {athlete id: {"team", "st", "min" (box), "stints": [[in, out] s], "recon"
    (rebuilt minutes - box minutes)}}}
 pbp false: ESPN has no plays, or not five starters a side (no stints for that game).
+V2.1 (Jon via the hub, 2026-12-18): the record also keeps "v": 2, the subs as applied ("subs": [[s, athlete id, 1 in | 0
+out], ...] in ESPN's order) and per player "pos" (ESPN's G / F / C), "sn" (short name), "fouls" ([H1, H2 + OT]: personal
+fouls and his own technicals; a bench / team technical has no athlete and isn't counted), "fl" (each foul: [s, period]) and "ft" (foul-trouble sub-outs, foul_trouble()). A cached record without "v": 2 is fetched once
+more. Per game the public file adds "lanes" (lanes()), "five_ok", "sub_mix" and per player [.., pos, fouls, ft].
 Then the public per-slate file analysis/cbb/dk/team_stints/<date>_<draft group>.json: per team, per game (newest first)
 the date, opponent, home, scores, nOT, pbp, and tonight's players on it {dk id: [st, box min, recon, [[in, out], ...]]}.
 
@@ -23,6 +27,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "analysis", "cbb", "dk", "team_stints")
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event="
 SEASON, PACE = "2026-27", 1.0
+FT_GAP = 30          # s of game clock: a sub-out this soon after his foul is at the same stoppage
+F4_LEFT = 240        # s left in the 2nd half: a 4th foul with more than this left flags F4
+POS_RANK = {"G": 0, "F": 1, "C": 2}
 
 
 def elapsed(per, clock):
@@ -41,29 +48,36 @@ def derive(d, eid):
         for a in s0.get("athletes", []):
             v = dict(zip(names, a.get("stats") or []))
             mn = v.get("MIN")
-            box[a["athlete"]["id"]] = {"team": t, "st": bool(a.get("starter")), "min": float(mn) if mn not in (None, "--", "") else 0.0}
+            ath = a["athlete"]
+            box[ath["id"]] = {"team": t, "st": bool(a.get("starter")), "min": float(mn) if mn not in (None, "--", "") else 0.0,
+                              "pos": ((ath.get("position") or {}).get("abbreviation") or "").upper()[:1], "sn": ath.get("shortName") or ath.get("displayName") or ""}
             if a.get("starter"):
                 st[t].add(a["athlete"]["id"])
     plays = sorted(d.get("plays") or [], key=lambda p: int(p.get("sequenceNumber") or 0))
     if not plays or len(st) != 2 or any(len(v) != 5 for v in st.values()):
-        return {"id": str(eid), "nOT": 0, "pbp": False, "players": {}}
+        return {"id": str(eid), "v": 2, "nOT": 0, "pbp": False, "players": {}}
     nper = max(p["period"]["number"] for p in plays)
     end = 2400 + 300 * max(0, nper - 2)
-    on, stints = {a: 0.0 for v in st.values() for a in v}, defaultdict(list)
+    on, stints, subs, fouls = {a: 0.0 for v in st.values() for a in v}, defaultdict(list), [], defaultdict(list)
     for p in plays:
-        if (p.get("type") or {}).get("text") != "Substitution":
-            continue
+        typ = (p.get("type") or {}).get("text") or ""
         part = [x["athlete"]["id"] for x in p.get("participants") or [] if x.get("athlete")]
         if not part:
             continue
-        a, txt = part[0], p.get("text") or ""
-        t = min(end, max(0.0, elapsed(p["period"]["number"], (p.get("clock") or {}).get("displayValue"))))
+        a, txt, per = part[0], p.get("text") or "", p["period"]["number"]
+        t = min(end, max(0.0, elapsed(per, (p.get("clock") or {}).get("displayValue"))))
+        if "Foul" in typ:          # a player's technical counts toward his five (NCAA men's); a bench / team one has no athlete
+            fouls[a].append([round(t), per])
+        if typ != "Substitution":
+            continue
         if "subbing in" in txt and a not in on:
             on[a] = t
+            subs.append([round(t), a, 1])
         elif "subbing out" in txt and a in on:
             if t > on[a]:
                 stints[a].append([round(on[a]), round(t)])
             del on[a]
+            subs.append([round(t), a, 0])
     for a, t0 in on.items():
         if end > t0:
             stints[a].append([round(t0), round(end)])
@@ -73,15 +87,109 @@ def derive(d, eid):
         if b["min"] <= 0 and not stints.get(a):
             continue
         sec = sum(o - i for i, o in stints.get(a, []))
-        players[a] = {"team": b["team"], "st": b["st"], "min": b["min"], "stints": stints.get(a, []), "recon": round(sec / 60.0 - b["min"], 1)}
-    return {"id": str(eid), "nOT": max(0, nper - 2), "pbp": True, "players": players}
+        players[a] = {"team": b["team"], "st": b["st"], "min": b["min"], "stints": stints.get(a, []), "recon": round(sec / 60.0 - b["min"], 1),
+                      "pos": b.get("pos") or "", "sn": b.get("sn") or "", "fouls": [sum(1 for f in fouls.get(a, []) if f[1] == 1), sum(1 for f in fouls.get(a, []) if f[1] >= 2)],
+                      "ft": foul_trouble(fouls.get(a, []), stints.get(a, []), end), "fl": sorted(fouls.get(a, []))}
+    return {"id": str(eid), "v": 2, "nOT": max(0, nper - 2), "pbp": True, "subs": subs, "players": players, "end": end}
+
+
+def foul_trouble(fl, stints, end):
+    """His foul-trouble sub-outs (Jon via the hub, 2026-12-18): a foul taking him to 2 or 3 in the 1st half (F2 / F3), to 4
+    in the 2nd half with more than F4_LEFT s left (F4), or to 5 anywhere (F5, fouled out), then his sub-out at the same
+    stoppage (a stint ending at most FT_GAP s of game clock after the foul). [{"t" (s, the sub-out), "n", "kind",
+    "sat" (s on the bench after: to his next stint, or the end)}]. F5 is kept even with no sub-out logged (t = the foul)."""
+    out = []
+    for n, (t, per) in enumerate(sorted(fl), 1):
+        kind = "F5" if n >= 5 else "F%d" % n if per == 1 and n in (2, 3) else "F4" if per == 2 and n == 4 and t < 2400 - F4_LEFT else None
+        if not kind or (out and out[-1]["kind"] == "F5"):
+            continue
+        so = [o for i, o in stints if t <= o <= t + FT_GAP and o < end]
+        if not so and kind != "F5":
+            continue
+        tout = so[0] if so else t
+        nxt = [i for i, o in stints if i >= tout and i > t]
+        out.append({"t": tout, "n": n, "kind": kind, "sat": (min(nxt) if nxt else end) - tout})
+    return out
+
+
+def lanes(rec, team):
+    """The team's game as 5 court lanes (Jon via the hub, 2026-12-18): each lane starts with a starter, G, G, F, F, C by
+    ESPN's position, and is the chain of who replaced whom. At each second with subs, the outs leave their lanes and the
+    ins fill them: 1-for-1 is exact (whatever the positions); k-for-k pairs by position (in = the one going out), then by
+    the lane's starting position, then in ESPN's order. A segment is marked amb when k >= 3, when a pair of a k-for-k (k >= 2)
+    crosses positions, or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
+    x 5], mix {"one": 1-for-1, "clean": k-for-k by position, "amb": the rest} in sub moments, five_ok: 5 on court at every
+    second and each player's lane time = his stint time)."""
+    P = {a: r for a, r in rec["players"].items() if r["team"] == team}
+    st = sorted([a for a, r in P.items() if r["st"]], key=lambda a: (POS_RANK.get(P[a]["pos"], 1), a))
+    end = rec.get("end") or 2400 + 300 * rec["nOT"]
+    if len(st) != 5:
+        return [], {"one": 0, "clean": 0, "amb": 0}, False
+    slot = [P[a]["pos"] or "F" for a in st]
+    L = [[[a, 0, None, False]] for a in st]
+    occ = {a: i for i, a in enumerate(st)}
+    by_t = defaultdict(list)
+    for t, a, inn in rec.get("subs", []):
+        if a in P:
+            by_t[t].append((a, inn))
+    mix = {"one": 0, "clean": 0, "amb": 0}
+    pend_in, pend_lane = [], []
+    for t in sorted(by_t):
+        ev = by_t[t]
+        ins = [a for a, i in ev if i]
+        outs = [a for a, i in ev if not i]
+        both = set(ins) & set(outs)
+        ins, outs = [a for a in ins if a not in both], [a for a in outs if a not in both]
+        empty = []
+        for a in outs:
+            if a in occ:
+                i = occ.pop(a)
+                L[i][-1][2] = t
+                empty.append((i, P[a]["pos"]))
+        carried = bool(pend_in or pend_lane)
+        ins, empty = pend_in + ins, pend_lane + empty
+        if not ins and not empty:
+            continue
+        k = len(ins)
+        all_amb = carried or k != len(empty) or k >= 3
+        pairs, li, la = [], list(empty), list(ins)
+        for test in (lambda a, e: P[a]["pos"] == e[1], lambda a, e: P[a]["pos"] == slot[e[0]], lambda a, e: True):
+            for a in list(la):
+                e = next((e for e in li if test(a, e)), None)
+                if e is not None:
+                    pairs.append((a, e[0], all_amb or (k >= 2 and P[a]["pos"] != e[1])))
+                    la.remove(a)
+                    li.remove(e)
+        for a, i, amb in pairs:
+            L[i].append([a, t, None, amb])
+            occ[a] = i
+        pend_in, pend_lane = la, li
+        amb = all_amb or any(x[2] for x in pairs)
+        mix["one" if k == 1 and len(empty) == 1 and not amb else "amb" if amb else "clean"] += 1
+    for i, a in [(i, a) for a, i in occ.items()]:
+        L[i][-1][2] = end
+    lanes_ = [[s for s in lane if s[2] is not None and s[2] > s[1]] for lane in L]
+    ok = not pend_in and not pend_lane
+    lt = defaultdict(int)
+    for lane in lanes_:
+        ok = ok and abs(sum(s[2] - s[1] for s in lane) - end) == 0 and all(lane[j][2] == lane[j + 1][1] for j in range(len(lane) - 1)) and bool(lane) and lane[0][1] == 0
+        for a, i, o, _ in lane:
+            lt[a] += o - i
+    ok = ok and all(lt.get(a, 0) == sum(o - i for i, o in r["stints"]) for a, r in P.items())
+    return lanes_, mix, ok
 
 
 def cached(brr, eid, stats):
     p = os.path.join(brr, "data", "cbb", "stints", SEASON, eid + ".json")
     if os.path.exists(p):
-        stats["cached"] += 1
-        return json.load(open(p, encoding="utf-8"))
+        rec = json.load(open(p, encoding="utf-8"))
+        if rec.get("v") == 2:
+            stats["cached"] += 1
+            return rec
+        stats["upgraded"] += 1
+        old = rec
+    else:
+        old = None
     if stats["fetched"] or stats["errors"]:
         time.sleep(PACE)
     try:
@@ -89,7 +197,7 @@ def cached(brr, eid, stats):
     except Exception as e:
         stats["errors"] += 1
         print("[stints %s] unreadable (%r): left for the next run" % (eid, e))
-        return None
+        return old
     stats["fetched"] += 1
     rec = derive(d, eid)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -120,9 +228,13 @@ def main():
                 rec = cached(a.brr, g["event"], stats)
                 if rec is None:
                     continue
-                pl = {espn_dk[x]: [r["st"], r["min"], r["recon"], r["stints"]] for x, r in rec["players"].items()
-                      if x in espn_dk and r["team"] == v["espn_team"]}
-                games.append({k: g[k] for k in ("date", "event", "opp", "home", "score", "opp_score")} | {"nOT": rec["nOT"], "pbp": rec["pbp"], "p": pl})
+                pl = {espn_dk[x]: [r["st"], r["min"], r["recon"], r["stints"], r.get("pos", ""), r.get("fouls", [0, 0]), r.get("ft", [])]
+                      for x, r in rec["players"].items() if x in espn_dk and r["team"] == v["espn_team"]}
+                ln, mix, ok = lanes(rec, v["espn_team"]) if rec["pbp"] else ([], {"one": 0, "clean": 0, "amb": 0}, False)
+                names = {x: r.get("sn", "") for x, r in rec["players"].items() if r["team"] == v["espn_team"]}
+                ln = [[[espn_dk.get(a) or "", "" if espn_dk.get(a) else names.get(a, ""), i, o, int(m)] for a, i, o, m in lane] for lane in ln]
+                games.append({k: g[k] for k in ("date", "event", "opp", "home", "score", "opp_score")} |
+                             {"nOT": rec["nOT"], "pbp": rec["pbp"], "p": pl, "lanes": ln, "five_ok": ok, "sub_mix": mix})
             teams[t] = {"espn_team": v["espn_team"], "games": games}
         doc = {"kind": "dk-cbb-team-stints", "slate": name, "start": s["start"], "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                "teams": teams}
@@ -131,9 +243,20 @@ def main():
             json.dump(doc, fh, separators=(",", ":"))
         pg = [g for v in teams.values() for g in v["games"]]
         rc = [x[2] for g in pg for x in g["p"].values()]
-        print("%s: %d teams, %d games (%d with play-by-play); fetched %d, cached %d, errors %d; tonight's player-games %d, "
-              "within 1 min of the box %d; %d bytes" % (name, len(teams), len(pg), sum(g["pbp"] for g in pg), stats["fetched"], stats["cached"],
-                                                        stats["errors"], len(rc), sum(abs(x) <= 1 for x in rc), os.path.getsize(p)))
+        print("%s: %d teams, %d games (%d with play-by-play); fetched %d (%d of them cached before V2.1), cached %d, errors %d; "
+              "tonight's player-games %d, within 1 min of the box %d; %d bytes" % (name, len(teams), len(pg), sum(g["pbp"] for g in pg),
+              stats["fetched"], stats["upgraded"], stats["cached"], stats["errors"], len(rc), sum(abs(x) <= 1 for x in rc), os.path.getsize(p)))
+        mx = defaultdict(int)
+        for g in pg:
+            for k2, n in g["sub_mix"].items():
+                mx[k2] += n
+        ft = [f for g in pg for x in g["p"].values() for f in x[6]]
+        tr = [f for f in ft if f["kind"] != "F5"]
+        print("  lanes: %d of %d play-by-play games clean (5 on court, lane time = stint time); sub moments %s; foul-trouble "
+              "sub-outs %d (%s) on tonight's players, %.2f a game; of the F2-F4, %d of %d sat 3+ min"
+              % (sum(g["five_ok"] for g in pg), sum(g["pbp"] for g in pg), dict(mx), len(ft),
+                 dict(sorted(defaultdict(int, {k2: sum(1 for f in ft if f["kind"] == k2) for k2 in ("F2", "F3", "F4", "F5")}).items())),
+                 len(ft) / max(1, len(pg)), sum(f["sat"] >= 180 for f in tr), len(tr)))
 
 
 if __name__ == "__main__":

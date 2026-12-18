@@ -13,6 +13,10 @@
 //   each team toggles Bars | Game | Player; Game shows a game's players, starters first, on 40-minute timelines, an
 //   off-by-more-than-1-minute player-game as "≈" with no timeline, the arrows move between games and a game with no
 //   play-by-play says so; Player shows his last N games and follows the picker; tonight's rows are unchanged in every view.
+// V2.1 (Jon via the hub, 2026-12-18; ASU's games): Game view toggles Lanes | Players, Lanes the default where the game's
+//   lanes are clean: 5 lanes, each filled end to end (5 on court), the first chain as the file has it, the ≈ segments marked,
+//   a tap shows the player's full name and time; a game whose lanes aren't clean (STC's latest) shows Players and says so;
+//   an F2 (red marker, bench gap tinted) and an F5 (marker, the rest hatched) in Players and Player views; no overflow.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -102,6 +106,47 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "tonight's rows unchanged across the views", v1 === v1b && v1.length > 100);
     const ovv = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     check(W + "no horizontal overflow in Player and Game views", ovv[0] <= ovv[1], ovv);
+    // V2.1 lanes and fouls (ASU's games in the fixture)
+    const SD = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json"))), A0 = SD.teams.ASU.games[0];
+    await pg.click('[data-vw="STC"] [data-v="game"]');
+    await pg.evaluate(() => { S.gi.STC = 0; render(); });            // back to STC's latest (the arrows above moved it)
+    check(W + "STC's latest (lanes not clean): Players, with the note", await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]');
+      return /Lanes unavailable/.test(t.textContent) && t.querySelector('[data-gm="lanes"]').disabled && t.querySelector('[data-gm="players"]').classList.contains("on"); }));
+    await pg.click('[data-vw="ASU"] [data-v="game"]');
+    const ln = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'), L = [...t.querySelectorAll(".tl.ln")];
+      return { on: t.querySelector('[data-gm="lanes"]').classList.contains("on"), n: L.length, pos: [...t.querySelectorAll("td.lc")].map(x => x.textContent),
+        fill: L.map(l => [...l.querySelectorAll("i")].reduce((a, i) => a + parseFloat(i.style.width), 0)),
+        first: [...L[0].querySelectorAll("i")].slice(0, 2).map(i => i.textContent), amb: [...t.querySelectorAll(".tl.ln i.amb")].map(i => i.textContent) }; });
+    const stPos = A0.lanes.map(l => (A0.p[l[0][0]] || [])[4] || "").join("");
+    check(W + "ASU's latest: Lanes by default, 5 lanes, starters G before F before C (" + stPos + ": three guards started)",
+      ln.on && ln.n === 5 && ln.pos.join("") === stPos && ln.pos.join("") === ln.pos.slice().sort((a, b) => "GFC".indexOf(a) - "GFC".indexOf(b)).join(""), JSON.stringify(ln.pos));
+    check(W + "every lane filled end to end (5 on court at every second)", ln.fill.every(f => Math.abs(f - 100) < 0.1), JSON.stringify(ln.fill));
+    const ambN = A0.lanes.reduce((a, l) => a + l.filter(x => x[4]).length, 0);
+    check(W + "the ≈ segments marked as the file has them (" + ambN + "), each labelled ≈", ln.amb.length === ambN && ambN > 0 && ln.amb.every(x => /^≈/.test(x)), JSON.stringify(ln.amb.slice(0, 4)));
+    const ch0 = A0.lanes[0].slice(0, 2).map(x => !!x[4]);
+    check(W + "the G lane's first chain is the file's (" + A0.lanes[0].slice(0, 2).map(x => x[0] || x[1]).join(" -> ") + ")",
+      ln.first.length === 2 && ln.first.every((x, i) => ch0[i] ? /^≈/.test(x) : !/^≈/.test(x)) && ln.first[0] !== ln.first[1], JSON.stringify(ln.first));
+    await pg.click('.team[data-team="ASU"] .tl.ln i[data-k="0:1"]');
+    const sl = await pg.textContent('[data-segline="ASU"]'), x01 = A0.lanes[0][1];
+    check(W + "a tap on a segment: full name, its time and minutes", /→/.test(sl) && sl.includes(((x01[3] - x01[2]) / 60).toFixed(1).replace(/\.0$/, "") + " min") && !/Tap a segment/.test(sl), sl);
+    const ovl = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(W + "no horizontal overflow in Lanes", ovl[0] <= ovl[1], ovl);
+    // fouls in Players: ASU's latest has an F2; ASU's 4th game an F5
+    await pg.click('.team[data-team="ASU"] [data-gm="players"]');
+    const f2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]');
+      return { lanesOff: !t.querySelector(".tl.ln"), k: [...t.querySelectorAll(".tlt em.fk")].map(e => e.textContent), fb: t.querySelectorAll(".tlt u.fb").length }; });
+    const kinds0 = Object.values(A0.p).flatMap(x => x[6].map(f => f.kind)).sort();
+    check(W + "Players: the F2 (and the file's other flags) as red markers, bench gaps tinted", f2.lanesOff && f2.k.includes("F2") && f2.k.slice().sort().join() === kinds0.join() && f2.fb === kinds0.length, JSON.stringify([f2, kinds0]));
+    for (let i = 0; i < 3; i++) await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="1"]');
+    const f5 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'); const e = [...t.querySelectorAll(".tlt em.fk")].find(e => e.textContent === "F5");
+      return { k: !!e, fo: t.querySelectorAll(".tlt u.fo").length, w: t.querySelector(".tlt u.fo") && t.querySelector(".tlt u.fo").style }; });
+    const g3 = SD.teams.ASU.games[3], f5x = Object.values(g3.p).flatMap(x => x[6]).find(f => f.kind === "F5"), T3 = 2400 + 300 * g3.nOT;
+    check(W + "Players, 4th game: the F5 marker and the rest of his game hatched", f5.k && f5.fo === 1 && Math.abs(parseFloat(f5.w.left) + parseFloat(f5.w.width) - 100) < 0.05 &&
+      Math.abs(parseFloat(f5.w.left) - 100 * f5x.t / T3) < 0.05, JSON.stringify([f5, f5x]));
+    for (let i = 0; i < 3; i++) await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="-1"]');
+    await pg.click('.team[data-team="ASU"] [data-gm="lanes"]');
+    check(W + "the toggle goes back to Lanes", await pg.evaluate(() => document.querySelectorAll('.team[data-team="ASU"] .tl.ln').length === 5));
+    await pg.click('[data-vw="ASU"] [data-v="bars"]');
     await pg.click('[data-vw="STC"] [data-v="bars"]');
     // bars: the selector, starters, DNP
     const nb = async n => { await pg.click('#nSeg button[data-n="' + n + '"]'); return pg.evaluate(() => document.querySelector('.team[data-team="STC"] .bars thead th.g') && document.querySelectorAll('.team[data-team="STC"] .bars thead th.g').length); };

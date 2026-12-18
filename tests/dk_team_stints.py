@@ -1,0 +1,92 @@
+"""scripts/dk_team_stints.py's V2.1 lanes and foul trouble on hand-built games (Jon via the hub, 2026-12-18). No network.
+  python3 tests/dk_team_stints.py"""
+import os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+import dk_team_stints as T  # noqa: E402
+
+ok = bad = 0
+
+
+def check(name, cond, info=""):
+    global ok, bad
+    print(("PASS " if cond else "FAIL ") + name + ("" if cond or not info else "  " + str(info)))
+    ok += bool(cond)
+    bad += not cond
+
+
+def play(seq, per, clock, typ, aid, text=""):
+    return {"sequenceNumber": seq, "period": {"number": per}, "clock": {"displayValue": clock}, "type": {"text": typ},
+            "participants": [{"athlete": {"id": aid}}], "text": text}
+
+
+def summary(plays, team_a, team_b):
+    def side(tid, ps):
+        return {"team": {"id": tid}, "statistics": [{"names": ["MIN"], "athletes": [
+            {"athlete": {"id": a, "shortName": a.upper(), "position": {"abbreviation": pos}}, "starter": st, "stats": [str(mn)]} for a, pos, st, mn in ps]}]}
+    return {"boxscore": {"players": [side("1", team_a), side("2", team_b)]}, "plays": plays}
+
+
+B = [("b%d" % i, "G" if i < 2 else "F" if i < 4 else "C", True, 40) for i in range(5)]   # the other side: 40 min each, no subs
+
+# team 1: starters g1 g2 (G) f1 f2 (F) c1 (C); bench g3 (G) f3 (F) c2 (C)
+A = [("g1", "G", True, 30), ("g2", "G", True, 40), ("f1", "F", True, 40), ("f2", "F", True, 30), ("c1", "C", True, 20),
+     ("g3", "G", False, 10), ("f3", "F", False, 10), ("c2", "C", False, 20)]
+S = "Substitution"
+plays = [
+    play(1, 1, "20:00", "Jump Ball", "c1"),
+    play(2, 1, "15:00", "PersonalFoul", "c1"), play(3, 1, "12:00", "PersonalFoul", "c1"),            # c1's 2nd foul at 8:00 elapsed
+    play(4, 1, "12:00", S, "c1", "c1 subbing out"), play(5, 1, "12:00", S, "c2", "c2 subbing in"),  # 1-for-1, F2
+    play(6, 1, "10:00", S, "g1", "g1 subbing out"), play(7, 1, "10:00", S, "g3", "g3 subbing in"),  # 1-for-1
+    # a 3-for-3 at 1H 5:00: g3 f2 c2 out, g1 f3 c1 in (mass: ≈)
+    play(8, 1, "5:00", S, "g3", "g3 subbing out"), play(9, 1, "5:00", S, "f2", "f2 subbing out"), play(10, 1, "5:00", S, "c2", "c2 subbing out"),
+    play(11, 1, "5:00", S, "c1", "c1 subbing in"), play(12, 1, "5:00", S, "g1", "g1 subbing in"), play(13, 1, "5:00", S, "f3", "f3 subbing in"),
+    # 2H: c1 fouls 3, 4 (at 2H 10:00, more than 4:00 left: F4, out 20 s later), back at 2H 6:00, 5th foul at 2H 3:00 (F5)
+    play(14, 2, "15:00", "PersonalFoul", "c1"), play(15, 2, "10:00", "PersonalFoul", "c1"),
+    play(16, 2, "9:40", S, "c1", "c1 subbing out"), play(17, 2, "9:40", S, "c2", "c2 subbing in"),
+    play(18, 2, "6:00", S, "c2", "c2 subbing out"), play(19, 2, "6:00", S, "c1", "c1 subbing in"),
+    play(20, 2, "3:00", "PersonalFoul", "c1"), play(21, 2, "3:00", "Technical Foul", "g2"),
+    {"sequenceNumber": 21.5, "period": {"number": 2}, "clock": {"displayValue": "3:00"}, "type": {"text": "Technical Foul"}, "participants": [], "text": "Technical Foul on Team."},
+    play(22, 2, "3:00", S, "c1", "c1 subbing out"), play(23, 2, "3:00", S, "f2", "f2 subbing in"),   # 1-for-1 across positions: exact
+]
+rec = T.derive(summary(plays, A, B), "1")
+P = rec["players"]
+ln, mix, five = T.lanes(rec, "1")
+check("five on court every second and each player's lane time = his stint time", five, ln)
+check("5 lanes, starters G G F F C", len(ln) == 5 and [l[0][0] for l in ln] == ["g1", "g2", "f1", "f2", "c1"], [l[0][0] for l in ln])
+check("the C lane's 1-for-1 chain: c1 -> c2 at 8:00, exact", ln[4][0][:3] == ["c1", 0, 480] and ln[4][1][:3] == ["c2", 480, 900] and not ln[4][1][3], ln[4])
+check("the G lane's 1-for-1: g1 -> g3 at 10:00, exact", ln[0][1][:3] == ["g3", 600, 900] and not ln[0][1][3], ln[0])
+check("the 3-for-3 at 1H 5:00 pairs by position (g1 to the G lane, f3 to the F lane, c1 to the C lane), each ≈",
+      ln[0][2][:2] == ["g1", 900] and ln[3][1][:2] == ["f3", 900] and ln[4][2][:2] == ["c1", 900] and ln[0][2][3] and ln[3][1][3] and ln[4][2][3], ln)
+check("a 1-for-1 across positions (c1 out, f2 in, 2H 3:00) is exact, not ≈", ln[4][-1][:3] == ["f2", 2220, 2400] and not ln[4][-1][3], ln[4])
+check("sub moments: 5 one-for-one, 0 by position, 1 ≈", mix == {"one": 5, "clean": 0, "amb": 1}, mix)
+check("fouls by half: c1 [2, 3]; g2's own technical counts [0, 1]; the team technical (no athlete) is nobody's", P["c1"]["fouls"] == [2, 3] and P["g2"]["fouls"] == [0, 1] and sum(sum(r["fouls"]) for r in P.values()) == 6, (P["c1"]["fouls"], P["g2"]["fouls"]))
+ft = P["c1"]["ft"]
+check("c1's F2: out at 8:00 on his 2nd 1H foul, sat 7:00 (back at 15:00)", ft[0] == {"t": 480, "n": 2, "kind": "F2", "sat": 420}, ft)
+check("c1's F4: 4th foul at 2H 10:00, out 20 s later (same stoppage), sat 3:40", ft[1] == {"t": 1820, "n": 4, "kind": "F4", "sat": 220}, ft)
+check("c1's F5: fouled out at 2H 3:00, sat the rest", ft[2] == {"t": 2220, "n": 5, "kind": "F5", "sat": 180} and len(ft) == 3, ft)
+check("his 3rd foul (in the 2nd half) is no flag", all(f["n"] != 3 for f in ft), ft)
+
+# a 4th foul with 4:00 or less left is not F4; a 2nd 1H foul with no sub-out within 30 s is not F2
+late = T.derive(summary([play(1, 1, "10:00", "PersonalFoul", "f1"), play(2, 1, "9:00", "PersonalFoul", "f1"),
+                         play(3, 1, "8:00", S, "f1", "f1 subbing out"), play(4, 1, "8:00", S, "f3", "f3 subbing in"),
+                         play(5, 2, "15:00", S, "f3", "f3 subbing out"), play(6, 2, "15:00", S, "f1", "f1 subbing in"),
+                         play(7, 2, "8:00", "PersonalFoul", "f1"), play(8, 2, "3:30", "PersonalFoul", "f1"),
+                         play(9, 2, "3:30", S, "f1", "f1 subbing out"), play(10, 2, "3:30", S, "f3", "f3 subbing in")], A, B), "2")
+check("a 2nd foul with his sub-out 60 s later: no F2; a 4th with 3:30 left: no F4", late["players"]["f1"]["ft"] == [], late["players"]["f1"]["ft"])
+
+# a player's technical is his foul (F2 here); a bench technical (no athlete) counts for nobody
+tech = T.derive(summary([play(1, 1, "15:00", "PersonalFoul", "g1"), play(2, 1, "12:00", "Technical Foul", "g1"),
+                         play(3, 1, "12:00", S, "g1", "g1 subbing out"), play(4, 1, "12:00", S, "g3", "g3 subbing in"),
+                         {"sequenceNumber": 5, "period": {"number": 1}, "clock": {"displayValue": "11:00"}, "type": {"text": "Technical Foul"},
+                          "participants": [], "text": "Technical Foul on Bench."}], A, B), "4")
+check("a personal foul then his own technical: F2 at 8:00; the bench technical adds to nobody", tech["players"]["g1"]["ft"][:1] == [{"t": 480, "n": 2, "kind": "F2", "sat": 1920}] and
+      sum(sum(r["fouls"]) for r in tech["players"].values()) == 2, (tech["players"]["g1"]["ft"], tech["players"]["g1"]["fouls"]))
+
+# ins and outs at a second that don't match: carried, ≈, and five_ok false while a lane is empty
+odd = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 1, "9:50", S, "g3", "g3 subbing in")], A, B), "3")
+lo, mo, fo = T.lanes(odd, "1")
+check("an out at 10:00 and its in at 9:50: carried, ≈ (both moments), not five on court", lo[0][1][:3] == ["g3", 610, 2400] and lo[0][1][3] and not fo and mo["amb"] == 2, (lo[0], mo, fo))
+
+print("%d passed, %d failed" % (ok, bad))
+sys.exit(1 if bad else 0)
