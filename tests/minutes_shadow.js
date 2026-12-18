@@ -187,6 +187,10 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click('.team[data-team="ASU"] .it .pl[data-sel="' + nms[0][0] + '"]');
     const st1 = await pg.evaluate(() => [...document.querySelectorAll(".selp")].map(d => [d.querySelector(".selh b").textContent, d.querySelectorAll(".tlt tbody tr").length, /Why ours/.test(d.textContent)]));
     check(W + "V3: two taps stack two logs in tap order, each his last 7 games and Why ours", JSON.stringify(st1.map(x => x[0])) === JSON.stringify([nms[1][1], nms[0][1]]) && st1.every(x => x[1] === 7 && x[2]), JSON.stringify(st1));
+    const pin = await pg.evaluate(() => { const T = document.querySelector('.team[data-team="ASU"]'), its = [...T.querySelectorAll("table.it")], st = T.querySelector(".sels"), r = st.getBoundingClientRect();
+      return [its.length, !!(its[0].compareDocumentPosition(st) & 4), its[1] ? !!(st.compareDocumentPosition(its[1]) & 4) && /not in this game/.test(its[1].textContent) : false,
+        getComputedStyle(st).position, r.top < innerHeight && r.bottom <= innerHeight + 1 && r.height > 60]; });
+    check(W + "V3.2: the stack sits right under the game's lanes, above tonight's others, docked on screen on the first tap (no scrolling)", pin[0] === 2 && pin[1] && pin[2] && pin[3] === "sticky" && pin[4], JSON.stringify(pin));
     await pg.click('[data-unsel="' + nms[1][0] + '"]');
     const st2 = await pg.evaluate(() => [...document.querySelectorAll(".selp .selh b")].map(b => b.textContent));
     check(W + "V3: × removes one", JSON.stringify(st2) === JSON.stringify([nms[0][1]]), JSON.stringify(st2));

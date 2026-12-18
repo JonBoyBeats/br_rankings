@@ -104,6 +104,8 @@
   .tot.under { color: var(--amber); } .dev { font: 600 12px "IBM Plex Mono", monospace; } .dev.ok { color: var(--green); } .dev.under { color: var(--amber); } .dev.bad { color: var(--red); }
   .team .thd { position: sticky; top: 0; z-index: 5; background: var(--card); padding: 4px 0; }
   .selp { margin-top: 8px; border-top: 1px solid var(--line2); padding-top: 4px; } .selh { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .sels { position: sticky; bottom: 0; z-index: 4; max-height: 46vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--line2); padding-bottom: 4px; }
+  @media (min-width: 700px) { .sels { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); column-gap: 10px; } }
   .selh .x { margin-left: auto; padding: 0 8px; font-size: 14px; line-height: 20px; }
   @media (min-width: 640px) { table.it .nt { display: flex; align-items: center; gap: 6px; } table.it .nmw { width: 190px; flex: none; margin: 0; } table.it .nt .tl, table.it .nt .tlx { flex: 1; } }
   .segline { font-size: 11.5px; margin: 4px 0 2px; min-height: 16px; } .gm { margin: 4px 0; } .gm button { font-size: 11px; padding: 2px 7px; }
@@ -391,9 +393,12 @@ function integTable(t, g, rs) {
     }).join("");
   }).join("");
   var rest = (rs || []).filter(function (r) { return !done[r.id]; });
-  if (rest.length) body += '<tr class="hd"><td colspan="8">' + (g && g.pbp ? "Tonight, not in this game" : "Tonight") + "</td></tr>" + rest.map(function (r) { return row(r.id, ""); }).join("");
-  return '<table class="it"><colgroup><col><col style="width:31px"><col style="width:28px"><col style="width:30px"><col style="width:28px"><col style="width:42px"><col style="width:32px"><col style="width:32px"></colgroup>' +
-    '<thead><tr><th class="l">' + (outline ? "Lanes: who played each of the 5 spots" : "Players") + "</th><th>Min</th><th>Sal</th><th>Ours</th><th>GJ</th><th>You</th><th>Lo</th><th>Hi</th></tr></thead><tbody>" + body + "</tbody></table>";
+  var restRows = rest.length ? '<tr class="hd"><td colspan="8">' + (g && g.pbp ? "Tonight, not in this game" : "Tonight") + "</td></tr>" + rest.map(function (r) { return row(r.id, ""); }).join("") : "";
+  var cg = '<table class="it"><colgroup><col><col style="width:31px"><col style="width:28px"><col style="width:30px"><col style="width:28px"><col style="width:42px"><col style="width:32px"><col style="width:32px"></colgroup>';
+  var head = '<thead><tr><th class="l">' + (outline ? "Lanes: who played each of the 5 spots" : "Players") + "</th><th>Min</th><th>Sal</th><th>Ours</th><th>GJ</th><th>You</th><th>Lo</th><th>Hi</th></tr></thead>";
+  // V3.2 (Jon via the hub, 2026-12-18): the tapped players' logs sit right under the game's rows, above tonight's others
+  if (!body) return cg + head + "<tbody>" + restRows + "</tbody></table>" + selStack(t);
+  return cg + head + "<tbody>" + body + "</tbody></table>" + selStack(t) + (restRows ? cg + "<tbody>" + restRows + "</tbody></table>" : "");
 }
 // V2.1 lanes (Jon via the hub, 2026-12-18): the game as 5 court lanes, each the chain of who replaced whom (built in
 // scripts/dk_team_stints.py lanes()); ≈ marks a segment whose lane is a guess (a mass sub, a position crossed, a sub split)
@@ -485,7 +490,7 @@ function teamBlock(t, opp, home) {
     '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></span></div>' +
     '<div class="seg vw" data-vw="' + t + '">' + [["bars", "Bars"], ["game", "Game"], ["player", "Player"]].map(function (v) {
       return '<button data-v="' + v[0] + '"' + (view === v[0] ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
-    (view === "game" ? gameView(t, rs) + (gameMode(t) === "lanes" ? tonight : "") + selStack(t) : view === "player" ? playerTl(t, rs) + tonight : bars + tonight) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
+    (view === "game" ? gameView(t, rs) + (gameMode(t) === "lanes" ? tonight + selStack(t) : "") : view === "player" ? playerTl(t, rs) + tonight : bars + tonight) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
 }
 function render() {
   var gm = {};
