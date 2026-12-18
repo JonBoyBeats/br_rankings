@@ -125,7 +125,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
                seg: t.querySelectorAll(".it .tl i").length, approx: rows.filter(r => /≈ play-by-play/.test(r.textContent)).map(r => r.querySelector(".pl").textContent),
                bars: !!t.querySelector(".bars"), players: t.querySelector('[data-gm="players"]').classList.contains("on") }; });
     const sFirst = gv.s.indexOf(false) < 0 || gv.s.slice(gv.s.indexOf(false)).every(x => !x);
-    check(W + "Game: the newest game (12/12 @ MUR), Players on, starters first, timelines with stints, no bars", /12-12 @ MUR L -18 \(1 of 7\)/.test(gv.head) && gv.players && gv.n >= 12 && gv.s.filter(Boolean).length === 5 && sFirst && gv.tl >= 10 && gv.seg > 20 && !gv.bars, JSON.stringify(gv));
+    check(W + "Game: the newest game (12/12 @ MUR, its line +4.5 and the result), Players on, starters first, timelines with stints, no bars", /12-12 @ MUR \+4\.5 · L -18 \(1 of 7\)/.test(gv.head) && gv.players && gv.n >= 12 && gv.s.filter(Boolean).length === 5 && sFirst && gv.tl >= 10 && gv.seg > 20 && !gv.bars, JSON.stringify(gv));
     check(W + "Game: Tadjo's player-game off by 7.5 min is ≈ with no timeline", gv.approx.length === 1 && /Chris Tadjo/.test(gv.approx[0]) && gv.tl === gv.n - 1, JSON.stringify(gv.approx));
     await pg.click('[data-gi="STC"][data-d="1"]');
     const g2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); return [t.querySelector(".gnav .gt").textContent, (t.querySelector(".note") || {}).textContent]; });
@@ -527,6 +527,30 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click(T + ' [data-v="game"]');
     const sp = await pg.evaluate(() => [...document.querySelectorAll(".selp")].map(d => [d.dataset.selp, (d.querySelector(".selh [data-pos]") || {}).textContent]));
     check("position: each stacked log's header shows his chip", sp.length >= 1 && sp.every(([id, p]) => p === wantPos(id)), JSON.stringify(sp));
+    // lines (Jon via the hub, 21:00Z): tonight's line in the team header (the slate file's spread / total); each past game row
+    // with its pregame spread from the team's side (analysis/cbb/dk/team_lines.json, the minutes card's source), the result
+    // green / red / grey by the cover, "–" with no line
+    const LN = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cbb/dk/team_lines.json"))).teams;
+    const fmt = x => x == null ? "–" : x === 0 ? "PK" : (x > 0 ? "+" : "−") + Math.abs(x);
+    const h0 = await pg.evaluate(t => (document.querySelector(t + " .thd [data-line]") || {}).textContent || "", T);
+    await pg.evaluate(() => { S.rows.forEach(r => { if (r.team === "ASU") { r.spread = -3.5; r.ou = 150.5; } }); render(); });
+    const h1 = await pg.evaluate(t => (document.querySelector(t + " .thd [data-line]") || {}).textContent || "", T);
+    check("lines: the team header shows tonight's line from the slate file (" + h1 + "), nothing when the file has none", h0 === "" && h1 === "· ASU −3.5 · O/U 150.5 · implied 77", JSON.stringify([h0, h1]));
+    await pg.click(T + ' [data-v="player"]');
+    const gsA = ST.teams.ASU.games.slice(0, 7), lineOf = g => (LN.ASU || []).find(x => x[0] === g.date);
+    const want7 = gsA.map(g => { const l = lineOf(g), mg = g.score - g.opp_score; return [fmt(l ? l[2] : null), l ? (mg + l[2] > 0 ? "cv" : mg + l[2] < 0 ? "nc" : "push") : "", (mg > 0 ? "W +" : "L −") + Math.abs(mg)]; });
+    const got7 = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tlt tbody tr td.nm")].map(td => { const r = td.querySelector(".res"), tx = td.lastElementChild.textContent;
+      return [(/ ([+−]\d+(?:\.\d)?|PK|–) · /.exec(tx) || [])[1], r ? r.className.replace("res", "").trim() : null, r ? r.textContent : null]; }), T);
+    check("lines: each past game row in Player view: its spread (" + want7.filter(w => w[0] !== "–").length + " of " + want7.length + " on file, the rest –), the result coloured by the cover",
+      JSON.stringify(got7) === JSON.stringify(want7) && want7.some(w => w[1] === "cv" || w[1] === "nc") && want7.some(w => w[0] === "–"), JSON.stringify([got7, want7]));
+    await pg.click(T + ' [data-v="game"]');
+    const gi1 = gsA.findIndex(g => lineOf(g));
+    await pg.evaluate(([t, i]) => { S.gi[t] = i; render(); }, ["ASU", gi1]);
+    const gh = await pg.evaluate(t => { const e = document.querySelector(t + " .gnav .gt"); return [e.textContent, (e.querySelector(".res") || {}).className]; }, T);
+    const lg = lineOf(gsA[gi1]), mg1 = gsA[gi1].score - gsA[gi1].opp_score;
+    check("lines: the Game view's game header shows the spread and the coloured result (" + gh[0].split(" (")[0] + ")", gh[0].includes(" " + fmt(lg[2]) + " · ") && gh[1] === "res " + (mg1 + lg[2] > 0 ? "cv" : mg1 + lg[2] < 0 ? "nc" : "push"), JSON.stringify(gh));
+    const sk = await pg.evaluate(() => [...document.querySelectorAll(".selp td.nm")].map(td => td.textContent));
+    check("lines: the stacked log rows carry the spreads too", sk.length >= 1 && sk.some(x => / [+−]\d/.test(x) && / · [WL] /.test(x)), JSON.stringify(sk.slice(0, 3)));
     check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
     await K.ctx.close();
   }
