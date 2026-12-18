@@ -84,7 +84,7 @@
   /* past-game columns and hidden games (Jon via the hub, 21:04Z) */
   table.tlt th { font: 600 9.5px "IBM Plex Mono", monospace; color: var(--mut); text-align: left; padding: 2px; white-space: nowrap; } table.tlt th.n { text-align: right; }
   table.tlt td.dt, table.tlt td.op, table.tlt td.fin { font: 10.5px "IBM Plex Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } table.tlt td.sp, table.tlt td.fin { text-align: right; font-size: 10.5px; }
-  table.tlt td.op .tag { margin-right: 2px; } tr.hid td, .bars .hid { opacity: .4; } .hx { padding: 0; width: 16px; line-height: 15px; font-size: 11px; }
+  table.tlt td.op .tag { margin-right: 2px; } sup.e { font: 600 8px "IBM Plex Mono", monospace; color: var(--mut); margin-left: 1px; vertical-align: 4px; } sup.e.o { visibility: hidden; } tr.hid td, .bars .hid { opacity: .4; } .hx { padding: 0; width: 16px; line-height: 15px; font-size: 11px; }
   .pavg { font-size: 11px; margin: 0 0 4px; } .shh { margin: 0 0 6px; } .shh.on { background: var(--line2); }
   /* V3 (Jon via the hub, 2026-12-18): team tabs; Game > Players the main view, its rows in lane order with tonight's inputs */
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 4px; }
@@ -363,7 +363,9 @@ function avgEl(id, t, tag) { return "<" + tag + ' class="pavg mut" data-avg="' +
 // lines (Jon via the hub, 2026-12-18): a past game's pregame spread from the team's side (the DK slate's line, matched by
 // team and date: scripts/dk_team_lines.py), "–" when it wasn't on a slate; the result green covered, red not, grey a push
 function fmtSp(x) { return x == null ? "–" : x === 0 ? "PK" : (x > 0 ? "+" : "−") + Math.abs(x); }
-function pastLine(g, t) { var L = t && S.lines && S.lines[t] || []; for (var i = 0; i < L.length; i++) if (L[i][0] === g.date) return { sp: L[i][2], ou: L[i][3] }; return null; }
+function pastLine(g, t) { var L = t && S.lines && S.lines[t] || []; for (var i = 0; i < L.length; i++) if (L[i][0] === g.date) return { sp: L[i][2], ou: L[i][3], src: L[i][4] || "dk" }; return null; }
+// a past game's spread; ESPN's (DraftKings via ESPN's pickcenter, for a game on none of our slates) carries a small "e"
+function spTxt(l, plain) { return fmtSp(l && l.sp) + (l && l.src === "espn" ? (plain ? " (ESPN)" : '<sup class="e" title="DraftKings line via ESPN: this game wasn\'t on one of our DK slates">e</sup>') : ""); }
 function resHtml(g, t, txt) {
   var mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null, l = pastLine(g, t);
   if (mg == null) return "";
@@ -372,7 +374,7 @@ function resHtml(g, t, txt) {
 }
 function gameHead(g, t, plain) {
   var l = pastLine(g, t), mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
-  var s0 = g.date.slice(5) + " " + (g.home ? "vs " : "@ ") + esc(g.opp) + (t ? " " + fmtSp(l && l.sp) : "");
+  var s0 = g.date.slice(5) + " " + (g.home ? "vs " : "@ ") + esc(g.opp) + (t ? " " + spTxt(l, plain) : "");
   var r = function (m) { return (m > 0 ? "W +" : "L ") + m; };
   return s0 + (mg == null ? "" : " · " + (plain ? r(mg) : resHtml(g, t, r))) + (g.nOT ? " · " + g.nOT + "OT" : "");
 }
@@ -592,7 +594,7 @@ function laneView(t, g) {
 }
 function gameShort(g, t) {
   var l = pastLine(g, t), mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
-  return g.date.slice(5).replace("-", "/") + " " + (g.home ? "" : "@") + esc(g.opp) + (t ? " " + fmtSp(l && l.sp) : "") +
+  return g.date.slice(5).replace("-", "/") + " " + (g.home ? "" : "@") + esc(g.opp) + (t ? " " + spTxt(l) : "") +
     (mg == null ? "" : (t ? " · " : " ") + resHtml(g, t, function (m) { return (t ? (m > 0 ? "W +" : "L −") : (m > 0 ? "+" : "−")) + Math.abs(m); })) + (g.nOT ? " OT" : "");
 }
 function playerTl(t, rs) {
@@ -609,7 +611,7 @@ function playerLog(id, gs, t) {        // rigid columns (Jon via the hub, 21:04Z
     var x = g.p[id], h = isHid(t, g), l = pastLine(g, t), mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
     return '<tr' + (h ? ' class="hid"' : "") + ' title="' + gameHead(g, t, true) + '"><td><button class="hx" data-hide="' + t + '" data-ev="' + g.event + '" title="' + (h ? "unhide this game" : "hide this game for " + t) + '">' + (h ? "↺" : "×") + "</button></td>" +
       '<td class="dt">' + g.date.slice(5).replace("-", "/") + '</td><td class="op">' + (x && x[0] ? '<span class="tag">S</span>' : "") + (g.home ? "" : "@") + esc(g.opp) + "</td>" +
-      '<td class="sp">' + fmtSp(l && l.sp) + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</td>" +
+      '<td class="sp">' + spTxt(l) + (l && l.src === "espn" ? "" : '<sup class="e o">e</sup>') + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</td>" +
       (g.pbp ? tlCell(x, g.nOT, Tsc) : '<td><span class="tlx">no play-by-play</span></td><td class="n">–</td>') + "</tr>";
   }).join("") + "</tbody></table>";
 }

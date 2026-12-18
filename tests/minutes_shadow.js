@@ -540,7 +540,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const gsA = ST.teams.ASU.games.slice(0, 7), lineOf = g => (LN.ASU || []).find(x => x[0] === g.date);
     const want7 = gsA.map(g => { const l = lineOf(g), mg = g.score - g.opp_score; return [fmt(l ? l[2] : null), l ? (mg + l[2] > 0 ? "cv" : mg + l[2] < 0 ? "nc" : "push") : "", (mg > 0 ? "W +" : "L −") + Math.abs(mg)]; });
     const got7 = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tlt tbody tr")].map(tr => { const r = tr.querySelector("td.fin .res");
-      return [tr.querySelector("td.sp").textContent, r ? r.className.replace("res", "").trim() : null, r ? r.textContent : null]; }), T);
+      return [tr.querySelector("td.sp").firstChild.textContent, r ? r.className.replace("res", "").trim() : null, r ? r.textContent : null]; }), T);
     check("lines: each past game row in Player view: its spread (" + want7.filter(w => w[0] !== "–").length + " of " + want7.length + " on file, the rest –), the result coloured by the cover",
       JSON.stringify(got7) === JSON.stringify(want7) && want7.some(w => w[1] === "cv" || w[1] === "nc") && want7.some(w => w[0] === "–"), JSON.stringify([got7, want7]));
     await pg.click(T + ' [data-v="game"]');
@@ -551,6 +551,15 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("lines: the Game view's game header shows the spread and the coloured result (" + gh[0].split(" (")[0] + ")", gh[0].includes(" " + fmt(lg[2]) + " · ") && gh[1] === "res " + (mg1 + lg[2] > 0 ? "cv" : mg1 + lg[2] < 0 ? "nc" : "push"), JSON.stringify(gh));
     const sk = await pg.evaluate(() => [...document.querySelectorAll(".selp tbody tr")].map(tr => [tr.querySelector("td.sp").textContent, tr.querySelector("td.fin").textContent]));
     check("lines: the stacked log rows carry the spreads too", sk.length >= 1 && sk.some(x => /^[+−]\d/.test(x[0]) && /^[WL] /.test(x[1])), JSON.stringify(sk.slice(0, 3)));
+    // ESPN lines (the hub, 22:40Z): a game on none of our slates takes ESPN's DraftKings line, marked with a small "e"
+    const gE = gsA.find(g => !lineOf(g)), mgE = gE.score - gE.opp_score;
+    await pg.click(T + ' [data-v="player"]');
+    await pg.evaluate(([d]) => { S.lines0 = S.lines.ASU; S.lines.ASU = (S.lines.ASU || []).concat([[d, "x", -2.5, 150.5, "espn"]]); render(); }, [gE.date]);
+    const e1 = await pg.evaluate(([t, ev]) => { const tr = document.querySelector(t + ' table.tlt [data-ev="' + ev + '"]').closest("tr"), sp = tr.querySelector("td.sp");
+      return [sp.textContent, !!sp.querySelector("sup.e"), (tr.querySelector("td.fin .res") || {}).className, tr.title, document.querySelectorAll(t + " table.tlt sup.e:not(.o)").length, [...document.querySelectorAll(t + " table.tlt tbody td.sp")].map(c => Math.round(c.firstChild.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(c.firstChild); return r.getBoundingClientRect().right; })() : 0))]; }, [T, gE.event]);
+    check("lines: an ESPN line shows its spread with the small e (" + e1[0] + "), the cover from it, (ESPN) in the row's title; DK lines carry no e and their numbers end on the same edge",
+      e1[0] === "−2.5e" && e1[1] && e1[2] === "res " + (mgE - 2.5 > 0 ? "cv" : mgE - 2.5 < 0 ? "nc" : "push") && / −2\.5 \(ESPN\)/.test(e1[3]) && e1[4] === 1 && e1[5].every(x => x === e1[5][0]), JSON.stringify(e1));
+    await pg.evaluate(() => { S.lines.ASU = S.lines0; render(); });
     // columns, hidden games, average (Jon via the hub, 21:04Z)
     await pg.click(T + ' [data-v="player"]');
     const cols = await pg.evaluate(t => { const tb = document.querySelector(t + " table.tlt"), rows = [...tb.querySelectorAll("tbody tr")];
