@@ -96,10 +96,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   const browser = await chromium.launch();
   for (const width of [390, 1280]) {
     const W = width + " px: ";
-    // ASU's latest game opens on a complete draft equal to the file's lanes (the manual editor's start is starters + bench;
-    // this block checks how a built game reads)
-    const A0f = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json"))).teams.ASU.games[0], LEf = require(path.join(ROOT, "scripts/dk_lane_edit.js"));
-    const { ctx, pg, errors, puts } = await open(browser, width, { local: true, time: "2026-12-14T20:00:00Z", drafts: { ["dkshadow:lanes:ASU:" + A0f.event]: LEf.pack(A0f.lanes.concat([[]])) } });
+    const { ctx, pg, errors, puts } = await open(browser, width, { local: true, time: "2026-12-14T20:00:00Z" });
     const rows = await rowsOf(pg), by = Object.fromEntries(rows.map(r => [r.name, r]));
     const card = {}; CARD.teams.forEach(t => t.players.forEach(p => { card[p.name] = p.ours; }));
     const diff = rows.filter(r => card[r.name] != null && Math.abs(parseFloat(r.ours) - card[r.name]) > 0.051).map(r => r.name + " " + r.ours + " vs " + card[r.name]);
@@ -189,7 +186,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "V3.2: 5 lane headers, each " + G.toFixed(1) + " and none red", lh.length === 5 && lh.every(x => x[0] === G.toFixed(1) && !x[1]), JSON.stringify(lh));
     const sumBy = [0, 1, 2, 3, 4].map(li => got3.filter(r => r[1] === li).reduce((a, r) => a + r[5], 0));
     check(W + "V3.2: each lane's rows add up to the game length (row rounding)", sumBy.every(v => Math.abs(v - G) <= 0.051 * got3.length / 5 + 0.001), JSON.stringify(sumBy));
-    check(W + "manual lanes: no ≈ on a built game (his lanes are his, not a guess)", it.amb.length === 0, JSON.stringify(it.amb));
+    const ambWant = wantRows.filter(([n, li]) => A0.lanes[li].some(x => (x[0] ? MOR[x[0]].name : x[1]) === n && x[4])).map(r => r[0]).sort();
+    check(W + "V3: ≈ on each lane row whose pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
     check(W + "V3: a G / F / C chip on every row of the game, ESPN's position", it.pos.every(p => /^[GFC]$/.test(p)) && it.pos.length === it.names.length, JSON.stringify(it.pos));
     // the counter: Ours and You against 200, the over / under explicit
     const hdr = await pg.evaluate(() => document.querySelector('.team[data-team="ASU"] .thd').textContent);
@@ -344,22 +342,23 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   const SD2 = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
   const all = await open(browser, 1280, {}), seen = [];
   for (const t of Object.keys(SD2.teams)) {
-    await tab(all.pg, t); await all.pg.waitForFunction(t => S.locks[t] && !S.locks[t].loading, t);
+    await tab(all.pg, t);
     for (let gi = 0; gi < 40; gi++) {
       seen.push(await all.pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
         const ids = [...T.querySelectorAll(".it [data-j]")].map(i => i.dataset.j);
-        return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh:not(.bench)")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad"), r.classList.contains("amb")]),
-          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent), T.querySelectorAll(".it .ax").length,
-          [0, 1, 2, 3, 4].map(li => T.querySelectorAll('tr[data-drag][data-drop="' + li + '"]').length), !!T.querySelector("tr.lh.bench")]; }, t));
+        return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]),
+          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent), T.querySelectorAll(".it .ax").length]; }, t));
       const nx = '.team[data-team="' + t + '"] [data-gi][data-d="1"]';
       if (await all.pg.evaluate(s => !document.querySelector(s) || document.querySelector(s).disabled, nx)) break;
       await all.pg.click(nx);
     }
   }
-  const okG = ([, lh, one, fb, ax, per, bench]) => one && (fb ? !lh.length : lh.length === 5 && bench && ax === 0 && per.every(n => n === 1) && lh.every(x => !x[1] && (x[2] || ["40.0", "45.0", "50.0", "55.0"].includes(x[0]))));
+  const okG = ([, lh, one, fb]) => one && (fb ? !lh.length : lh.length === 5 && lh.every(x => x[0] === lh[0][0] && !x[1] && ["40.0", "45.0", "50.0", "55.0"].includes(x[0])));
   const cl = seen.filter(x => !x[3]);
-  check("manual lanes: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes) opens fresh: 5 lanes, each just its starter, open (amber unless he played it all; none red), a Bench group, no ≈, one input row per player; the rest no lanes",
+  check("V3.2: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes): 5 lane headers at the game length (" + [...new Set(cl.map(x => x[1][0][0]))].join(", ") + "), none red, one input row per player; the rest no lanes",
     cl.length > 20 && seen.every(okG), JSON.stringify(seen.filter(x => !okG(x)).slice(0, 3)));
+  const axN = cl.reduce((a, x) => a + x[4], 0), axF = Object.values(SD2.teams).reduce((a, v) => a + v.games.filter(g => g.five_ok).reduce((b, g) => b + g.lanes.flat().filter(x => x[4]).length, 0), 0);
+  check("V3.3: the guessed pairings still show: " + axN + " ≈ rows over the clean games paged (the file has " + axF + " ≈ segments)", axN > 0 && axF > 0, [axN, axF]);
   check("no page errors (all games)", !all.errors.length, all.errors.join(" | "));
   await all.ctx.close();
   // The lane editor (Jon via the hub, 2026-12-18; manual build), ASU's latest fixture game
@@ -376,11 +375,16 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const laneRows = p => p.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.classList.contains("lg"))
       .map(r => r.classList.contains("lh") ? "|" + r.dataset.lane : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","));
     const perLane = p => p.evaluate(() => [0, 1, 2, 3, 4, 5].map(li => document.querySelectorAll('.team[data-team="ASU"] tr[data-drag][data-drop="' + li + '"]').length));
-    await tab(pg, "ASU"); await pg.waitForSelector(T + " .edbar.on");
+    await tab(pg, "ASU");
+    // 0. the editor is off by default: Game > Players shows the automatic lanes (≈ and all), "Edit lanes" opens the builder
+    const off = await st(pg);
+    check("lane editor: off by default: the automatic lanes (5 at the game length, no bench, no game statuses), an Edit lanes button",
+      !off.on && off.editBtn && off.bench === null && !off.gst.length && off.amb === 0 && off.red === 0 && off.drag === 0, JSON.stringify(off));
+    await pg.click('[data-edit="ASU"]'); await pg.waitForSelector(T + " .edbar.on");
     // 1. a fresh game: starters in lanes 1-5, the rest on the bench, always in edit, Lock off
     const s0 = await st(pg), pl0 = await perLane(pg);
-    check("lane editor: a fresh game opens in edit (no Edit toggle): the 5 starters, one per lane, everyone else on Bench, unassigned (" + benchKeys.size + "), no chip",
-      s0.on && !s0.editBtn && pl0.slice(0, 5).every(n => n === 1) && pl0[5] === benchKeys.size && new RegExp("Bench, unassigned · " + benchKeys.size + " players").test(s0.bench) && s0.chip === "", JSON.stringify([s0, pl0]));
+    check("lane editor: opened, a fresh game: the 5 starters, one per lane, everyone else on Bench, unassigned (" + benchKeys.size + "), no chip",
+      s0.on && s0.editBtn && pl0.slice(0, 5).every(n => n === 1) && pl0[5] === benchKeys.size && new RegExp("Bench, unassigned · " + benchKeys.size + " players").test(s0.bench) && s0.chip === "", JSON.stringify([s0, pl0]));
     check("lane editor: fresh, every lane amber (time open), none red, Lock disabled; the game nav marks it blank", s0.amb === 5 && s0.red === 0 && s0.lock === false && /lane 1: [\d.]+ min open/.test(await pg.textContent(T + " tr.lh[data-lane='0']")) && /blank on/.test(s0.gst[0]), JSON.stringify(s0));
     // 2. build by hand: tap each bench segment, then its lane (the file's lanes are one complete build)
     let cur = seed, steps = 0;
@@ -407,7 +411,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("lane editor: another game opens fresh (its own blank build), the first still marked draft in the nav", /blank on/.test(s4.gst[1]) && /draft/.test(s4.gst[0]) && s4.chip === "", JSON.stringify(s4.gst));
     await pg.click(T + ' .gst [data-i="0"]');
     check("lane editor: back to the first game: the half build as he left it", (await laneRows(pg)) === half);
-    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU"); await pg.waitForSelector(T + " .edbar.on");
+    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU"); await pg.click('[data-edit="ASU"]'); await pg.waitForSelector(T + " .edbar.on");
     check("lane editor: after a reload: the same half build, still a draft", (await laneRows(pg)) === half && /draft/.test((await st(pg)).chip));
     // 4. finish, then Lock
     await place(cur[5].length);
@@ -425,7 +429,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("lane editor: locking wrote nothing else (no minutes save, the save line untouched)", E.puts.length === 0 && (await pg.textContent("#saveLine")) === "");
     // 5. a new page on the same sync repo: the lock reads back; Unlock brings it back as the draft
     const E2 = await open(browser, 1280, { store });
-    await tab(E2.pg, "ASU"); await E2.pg.waitForSelector(T + " .gnav .lk");
+    await tab(E2.pg, "ASU"); await E2.pg.click('[data-edit="ASU"]'); await E2.pg.waitForSelector(T + " .gnav .lk");
     const r2 = await st(E2.pg);
     check("lane editor: reopened, the locked game reads back read-only with his lanes", /locked/.test(r2.chip) && r2.drag === 0 && r2.unlock, JSON.stringify(r2));
     const nx = await E2.pg.evaluate(() => (document.querySelector('.team[data-team="ASU"] [data-enext]') || {}).dataset);
@@ -443,7 +447,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const C = await open(browser, 1280, {});
     await C.pg.click("#save"); await C.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
     const F = await open(browser, 1280, { lanePutStatus: 500, drafts: { [DK]: LE.pack(G0.lanes.concat([[]])) } });
-    await tab(F.pg, "ASU"); await F.pg.click('[data-elock="ASU"]');
+    await tab(F.pg, "ASU"); await F.pg.click('[data-edit="ASU"]'); await F.pg.click('[data-elock="ASU"]');
     await F.pg.waitForFunction(() => /not saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
     const fm = await F.pg.textContent('[data-lanesave="ASU"]'), stillEd = await F.pg.evaluate(() => !!document.querySelector('.team[data-team="ASU"] .edbar.on'));
     await F.pg.click("#save"); await F.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
@@ -453,11 +457,65 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await C.ctx.close(); await F.ctx.close();
     for (const w of [390, 1280]) {
       const O = await open(browser, w, {});
-      await tab(O.pg, "ASU"); await O.pg.click(T + ' [data-stint="5:0"]');
+      await tab(O.pg, "ASU"); await O.pg.click('[data-edit="ASU"]'); await O.pg.click(T + ' [data-stint="5:0"]');
       const o = await O.pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth, !!document.querySelector(".pick"), !!document.querySelector(".gst")]);
       check(w + " px: lane editor (bar, game statuses, bench, stint picker open): no horizontal overflow", o[0] <= o[1] && o[2] && o[3], o);
       await O.ctx.close();
     }
+  }
+  // Jon via the hub, 2026-12-18 evening: starts in the last 10, the tonight table sorted by Ours / GJ, halftime and OT dividers
+  {
+    const TG = JSON.parse(fs.readFileSync(path.join(FIX, "team_games.json"))), ST = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
+    const want = id => { let n = 0, m = 0; TG.teams.ASU.games.slice(0, 10).forEach(g => { const p = g.p[id]; if (p && p[0] > 0) { m++; if (p[1]) n++; } }); return m ? n + "/" + m : ""; };
+    const K = await open(browser, 1280, { local: true }), pg = K.pg, T = '.team[data-team="ASU"]';
+    await tab(pg, "ASU");
+    // starts: every S chip in Game > Players carries his N/M; the tonight table (Player view) has the chip on every name; the picked player's once
+    const gs = await pg.evaluate(t => [...document.querySelectorAll(t + ' .it .tag[title="started this game"]')].map(x => { const r = x.closest("tr"), id = (r.querySelector("[data-sel]") || {}).dataset; return [id ? id.sel : null, (x.nextElementSibling || {}).textContent || ""]; }), T);
+    check("starts: every S chip in Game > Players shows his starts in the last 10 (" + gs.length + " chips, e.g. " + (gs[0] || [])[1] + ")", gs.length >= 5 && gs.every(([id, tx]) => !id || tx === want(id)), JSON.stringify(gs));
+    await pg.click(T + ' [data-v="player"]');
+    const tn = await pg.evaluate(t => [...document.querySelectorAll(t + " table.tonight tbody tr")].filter(r => r.querySelector("[data-j]")).map(r => { const c = r.querySelector("[data-starts]");
+      return [r.querySelector("[data-j]").dataset.j, c ? c.textContent : "", r.classList.contains("out"), +r.querySelector(".ours").textContent || 0, +r.querySelector(".gj").textContent || 0]; }), T);
+    check("starts: the tonight table shows S N/M on every name he has games for (" + tn.filter(r => r[1]).length + " of " + tn.length + "; N/M when under 10 games)",
+      tn.length >= 8 && tn.every(([id, tx]) => tx === (want(id) ? "S " + want(id) : "")) && tn.some(r => /\/(\d)$/.test(r[1])) && tn.some(r => /\/10$/.test(r[1])), JSON.stringify(tn.map(r => r.slice(0, 2))));
+    const pk = await pg.evaluate(t => [document.querySelector(t + " [data-pp]").value, document.querySelectorAll(t + " .gnav [data-starts]").length, (document.querySelector(t + " .gnav [data-starts]") || {}).textContent], T);
+    check("starts: once beside the picked player's name in Player view (" + pk[2] + ")", pk[1] === 1 && pk[2] === "S " + want(pk[0]), JSON.stringify(pk));
+    // sort: Ours desc by default, Out at the bottom; Ours again = asc; GJ = GJ desc; remembered after a reload
+    const ord = rows => { const live = rows.filter(r => !r[2]), out = rows.filter(r => r[2]); return { live, outLast: rows.slice(live.length).every(r => r[2]) && out.length === rows.length - live.length }; };
+    const tnow = () => pg.evaluate(t => [...document.querySelectorAll(t + " table.tonight tbody tr")].filter(r => r.querySelector("[data-j]")).map(r =>
+      [r.querySelector("[data-j]").dataset.j, "", r.classList.contains("out"), +r.querySelector(".ours").textContent || 0, +(r.querySelector(".gj").textContent) || 0]), T);
+    const mono = (a, i, d) => a.every((r, j) => !j || (r[i] - a[j - 1][i]) * d >= 0);
+    const o0 = ord(await tnow()), hdr0 = await pg.textContent(T + " table.tonight thead");
+    check("sort: default Ours ▼ (high to low), Out rows at the bottom", mono(o0.live, 3, -1) && o0.outLast && /Ours▼/.test(hdr0) && (await tnow()).some(r => r[2]), hdr0);
+    await pg.click(T + ' th[data-sort="ours"]');
+    const o1 = ord(await tnow());
+    check("sort: Ours again flips it to ▲ (low to high), Out still at the bottom", mono(o1.live, 3, 1) && o1.outLast && /Ours▲/.test(await pg.textContent(T + " table.tonight thead")));
+    // GJ: give the fixture's players a GJ number so the order is visible (the page reads GJ from his stored source file)
+    await pg.evaluate(() => { S.rows.forEach((r, i) => { S.gj[r.id] = (i * 7) % 23; }); render(); });
+    await pg.click(T + ' th[data-sort="gj"]');
+    const o2 = ord(await tnow());
+    check("sort: GJ ▼ orders by GJ, high to low; Out still at the bottom", mono(o2.live, 4, -1) && o2.outLast && /GJ▼/.test(await pg.textContent(T + " table.tonight thead")) && new Set(o2.live.map(r => r[4])).size > 3, JSON.stringify(o2.live.map(r => r[4])));
+    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU"); await pg.click(T + ' [data-v="player"]');
+    check("sort: remembered in this browser after a reload (GJ ▼)", /GJ▼/.test(await pg.textContent(T + " table.tonight thead")) && (await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("dkshadow:sort"))))) === '{"k":"gj","d":-1}');
+    // dividers: Player view rows share one scale (halftime at one x), OT starts marked, labels on the first timeline only
+    const nOTs = ST.teams.ASU.games.slice(0, 7).filter(g => g.pbp).map(g => g.nOT || 0), Tsc = Math.max(...nOTs.map(n => 2400 + 300 * n));
+    const dv = await pg.evaluate(t => { const tb = document.querySelector(t + " table.tlt"), tls = [...tb.querySelectorAll(".tl")];
+      return { h: tls.map(x => (x.querySelector("b.h") || {}).style ? x.querySelector("b.h").style.left : null), ot: tb.querySelectorAll("b.ot").length, lab: tls.map(x => x.classList.contains("lab")),
+        l1: [...tls[0].querySelectorAll("b")].map(b => b.dataset.l), w: getComputedStyle(tls[0].querySelector("b.h")).width, after: getComputedStyle(tls[0].querySelector("b.h"), "::after").content }; }, T);
+    const hx = (1200 / Tsc * 100);
+    check("dividers: Player view: a halftime line on every row at one x (" + hx.toFixed(2) + "%, the longest game's scale), " + nOTs.reduce((a, n) => a + n, 0) + " OT line(s), 2 px",
+      dv.h.length === nOTs.length && dv.h.every(x => Math.abs(parseFloat(x) - hx) < 0.01) && dv.ot === nOTs.reduce((a, n) => a + n, 0) && dv.w === "2px", JSON.stringify(dv));
+    check("dividers: the H / OT labels on the first row only", dv.lab[0] && dv.lab.slice(1).every(x => !x) && dv.l1[0] === "H" && /"H"/.test(dv.after), JSON.stringify(dv));
+    await pg.click(T + ' [data-v="game"]');
+    const otG = ST.teams.ASU.games.findIndex(g => g.nOT && g.five_ok);
+    await pg.evaluate(([t, i]) => { S.gi[t] = i; render(); }, ["ASU", otG]);
+    const dg = await pg.evaluate(t => { const tb = document.querySelector(t + " table.it"), tls = [...tb.querySelectorAll(".tl")]; return [tls.length, tls.every(x => x.querySelector("b.h") && x.querySelector("b.ot")), tls[0].classList.contains("lab"), tls.filter(x => x.classList.contains("lab")).length]; }, T);
+    check("dividers: Game > Players (an OT game): every row has the halftime and OT lines, labels on the first", dg[0] > 5 && dg[1] && dg[2] && dg[3] === 1, JSON.stringify(dg));
+    const sel1 = await pg.evaluate(t => document.querySelector(t + " .it .pl[data-sel]").dataset.sel, T);
+    await pg.click(T + ' .it .pl[data-sel="' + sel1 + '"]');
+    const ds = await pg.evaluate(() => { const p = document.querySelector(".selp"), tls = [...p.querySelectorAll(".tl")]; return [tls.length, tls.every(x => x.querySelector("b.h")), tls[0].classList.contains("lab"), !!p.querySelector(".selh [data-starts]")]; });
+    check("dividers: the stacked log too (halftime on every row, labels on its first); its header shows his starts", ds[0] > 3 && ds[1] && ds[2] && ds[3], JSON.stringify(ds));
+    check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
+    await K.ctx.close();
   }
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
     if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }
