@@ -30,7 +30,7 @@ SEASON, PACE = "2026-27", 1.0
 FT_GAP = 30          # s of game clock: a sub-out this soon after his foul is at the same stoppage
 F4_LEFT = 240        # s left in the 2nd half: a 4th foul with more than this left flags F4
 POS_RANK = {"G": 0, "F": 1, "C": 2}
-DECISIVE = 60      # s: a k-for-k's best matching must beat the next by this much to drop the ≈
+DECISIVE = 60      # s: placing 2+ bench players at once, the best matching must beat every other by this much to drop the ≈
 
 
 def elapsed(per, clock):
@@ -113,80 +113,93 @@ def foul_trouble(fl, stints, end):
     return out
 
 
+def rank(a):
+    """The last tie-break in lanes(): athlete id, as a number. The public file carries it per game ("lp") for the page."""
+    return int(a) if str(a).isdigit() else 0
+
+
 def lanes(rec, team):
-    """The team's game as 5 court lanes (Jon via the hub, 2026-12-18): each lane starts with a starter, G, G, F, F, C by
-    ESPN's position, and is the chain of who replaced whom. At each second with subs, the outs leave their lanes and the
-    ins fill them: 1-for-1 is exact (whatever the positions); a k-for-k takes the out -> in matching that sends the most
-    returning players back to a lane they've played in (rule 2a), then the best whole-game complement (Jon via the hub,
-    2026-12-18: seconds the in is on while the out is off, minus seconds both are on), then by position (in = the one going
-    out), then the lane's starting position, then ESPN's order. A segment is marked amb when a k-for-k's best matching beats the next by under DECISIVE s,
-    or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
-    x 5], mix {"one": 1-for-1, "clean": k-for-k decided, "amb": the rest} in sub moments, five_ok: 5 on court at every
-    second and each player's lane time = his stint time)."""
+    """The team's game as 5 court lanes (Jon via the hub, 2026-12-18). Each starter owns his lane: lane i is starter i's
+    (G, G, F, F, C by ESPN's position), and all his stints are in it. When starters are off, the bench players on court
+    fill their lanes: a bench player stays in his lane until its starter comes back; then he moves to a lane free at that
+    moment (his stint splits there). At each second with subs, the bench players needing a lane (coming in, or displaced
+    by a returning starter) take the free lanes by the matching that sends the most of them back to a lane they've played
+    in, then the best whole-game complement with the lane's starter (seconds he is on while the starter is off, minus
+    seconds both are on), then his position = the lane's, then athlete id. A segment is marked amb when two or
+    more bench players are placed at once and the best matching beats every other by under DECISIVE s of complement, or
+    when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in,
+    out, amb], ..] x 5], mix {"one": no choice, "clean": a choice the complement decides, "amb": the rest} in sub moments,
+    five_ok: 5 on court at every second and each player's lane time = his stint time)."""
     P = {a: r for a, r in rec["players"].items() if r["team"] == team}
     st = sorted([a for a, r in P.items() if r["st"]], key=lambda a: (POS_RANK.get(P[a]["pos"], 1), a))
     end = rec.get("end") or 2400 + 300 * rec["nOT"]
     if len(st) != 5:
         return [], {"one": 0, "clean": 0, "amb": 0}, False
+    own = {a: i for i, a in enumerate(st)}
     slot = [P[a]["pos"] or "F" for a in st]
     L = [[[a, 0, None, False]] for a in st]
     occ = {a: i for i, a in enumerate(st)}
     seen = defaultdict(set, {a: {i} for i, a in enumerate(st)})
     on = {a: r["stints"] for a, r in P.items()}
+    tot = {a: sum(q[1] - q[0] for q in on[a]) for a in P}
 
     def comp(a, o):        # whole game: seconds a is on while o is off, minus seconds both are on
         both = sum(max(0, min(q[1], w[1]) - max(q[0], w[0])) for q in on[a] for w in on[o])
-        return sum(q[1] - q[0] for q in on[a]) - 2 * both
+        return tot[a] - 2 * both
     by_t = defaultdict(list)
     for t, a, inn in rec.get("subs", []):
         if a in P:
             by_t[t].append((a, inn))
     mix = {"one": 0, "clean": 0, "amb": 0}
-    pend_in, pend_lane = [], []
+    pend = []
     for t in sorted(by_t):
         ev = by_t[t]
-        ins = [a for a, i in ev if i]
+        ins = sorted((a for a, i in ev if i), key=rank)      # ties go by athlete id (the page gets this rank in "lp")
         outs = [a for a, i in ev if not i]
         both = set(ins) & set(outs)
         ins, outs = [a for a in ins if a not in both], [a for a in outs if a not in both]
-        empty = []
+        if not ins and not outs:
+            continue
         for a in outs:
             if a in occ:
-                i = occ.pop(a)
-                L[i][-1][2] = t
-                empty.append((i, P[a]["pos"], a))
-        carried = bool(pend_in or pend_lane)
-        ins, empty = pend_in + ins, pend_lane + empty
-        if not ins and not empty:
-            continue
-        k = len(ins)
-        all_amb = carried or k != len(empty)
-        m = min(k, len(empty))
+                L[occ.pop(a)][-1][2] = t
+        pend = [a for a in pend if a not in outs]
+        need = []
+        for a in ins:                     # a returning starter takes his own lane; a bench player in it moves
+            if a in own:
+                i = own[a]
+                b = next((x for x, j in occ.items() if j == i), None)
+                if b is not None:
+                    L[occ.pop(b)][-1][2] = t
+                    need.append(b)
+                L[i].append([a, t, None, False])
+                occ[a] = i
+        carried = bool(pend)
+        need = pend + need + [a for a in ins if a not in own]
+        free = [i for i in range(5) if i not in occ.values()]
+        k, m = len(need), min(len(need), len(free))
         cands = []
-        for ai in (itertools.permutations(ins, m) if k > len(empty) else [tuple(ins)]):
-            for ei in itertools.permutations(empty, m):
+        for ai in (itertools.permutations(need, m) if k > len(free) else [tuple(need)]):
+            for ei in itertools.permutations(free, m):
                 pr = list(zip(ai, ei))
-                cs = sum(comp(a, e[2]) for a, e in pr)
-                back = sum(e[0] in seen[a] for a, e in pr)
-                cands.append((-back, -cs, -sum(P[a]["pos"] == e[1] for a, e in pr), -sum(P[a]["pos"] == slot[e[0]] for a, e in pr), len(cands), pr, cs))
-        cands.sort(key=lambda c: c[:5])
+                cs = sum(comp(a, st[i]) for a, i in pr)
+                back = sum(i in seen[a] for a, i in pr)
+                cands.append((-back, -cs, -sum(P[a]["pos"] == slot[i] for a, i in pr), len(cands), pr, cs))
+        cands.sort(key=lambda c: c[:4])
         best = cands[0]
-        # decisive: on the complement alone (no credit), the chosen matching beats every other by DECISIVE+ s (Jon via the hub, 2026-12-18)
-        decisive = m < 2 or all(best[6] - c[6] >= DECISIVE for c in cands[1:])
-        pairs = [(a, e[0], all_amb or not decisive) for a, e in best[5]]
-        la = [a for a in ins if a not in {x[0] for x in pairs}]
-        li = [e for e in empty if e[0] not in {x[1] for x in pairs}]
-        for a, i, amb in pairs:
+        # decisive: on the complement alone, the chosen matching beats every other by DECISIVE+ s (Jon via the hub, 2026-12-18)
+        decisive = m < 2 or all(best[5] - c[5] >= DECISIVE for c in cands[1:])
+        amb = carried or k != len(free) or not decisive
+        for a, i in best[4]:
             L[i].append([a, t, None, amb])
             occ[a] = i
             seen[a].add(i)
-        pend_in, pend_lane = la, li
-        amb = any(x[2] for x in pairs) or bool(la or li)
-        mix["one" if k == 1 and len(empty) == 1 and not amb else "amb" if amb else "clean"] += 1
-    for i, a in [(i, a) for a, i in occ.items()]:
+        pend = [a for a in need if a not in occ]
+        mix["amb" if amb else "clean" if m >= 2 else "one"] += 1
+    for a, i in occ.items():
         L[i][-1][2] = end
     lanes_ = [[s for s in lane if s[2] is not None and s[2] > s[1]] for lane in L]
-    ok = not pend_in and not pend_lane
+    ok = not pend and len(occ) == 5
     lt = defaultdict(int)
     for lane in lanes_:
         ok = ok and abs(sum(s[2] - s[1] for s in lane) - end) == 0 and all(lane[j][2] == lane[j + 1][1] for j in range(len(lane) - 1)) and bool(lane) and lane[0][1] == 0
@@ -249,9 +262,11 @@ def main():
                       for x, r in rec["players"].items() if x in espn_dk and r["team"] == v["espn_team"]}
                 ln, mix, ok = lanes(rec, v["espn_team"]) if rec["pbp"] else ([], {"one": 0, "clean": 0, "amb": 0}, False)
                 names = {x: r.get("sn", "") for x, r in rec["players"].items() if r["team"] == v["espn_team"]}
+                key = lambda a: espn_dk.get(a) or "n:" + names.get(a, "")
+                lp = {key(a): [rec["players"][a].get("pos", ""), n] for n, a in enumerate(sorted({x[0] for lane in ln for x in lane}, key=rank))}
                 ln = [[[espn_dk.get(a) or "", "" if espn_dk.get(a) else names.get(a, ""), i, o, int(m)] for a, i, o, m in lane] for lane in ln]
                 games.append({k: g[k] for k in ("date", "event", "opp", "home", "score", "opp_score")} |
-                             {"nOT": rec["nOT"], "pbp": rec["pbp"], "p": pl, "lanes": ln, "five_ok": ok, "sub_mix": mix})
+                             {"nOT": rec["nOT"], "pbp": rec["pbp"], "p": pl, "lanes": ln, "five_ok": ok, "sub_mix": mix, "lp": lp})
             teams[t] = {"espn_team": v["espn_team"], "games": games}
         doc = {"kind": "dk-cbb-team-stints", "slate": name, "start": s["start"], "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                "teams": teams}

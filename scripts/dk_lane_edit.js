@@ -5,10 +5,8 @@
 //   else "n:" + his ESPN short name.
 //   check(): each lane must add up to the game length with no overlap and no gap (the partition Jon reads).
 //   movePlayer() / moveStint(): his whole game, or one stint, to another lane; nothing else moves.
-//   learn(): from his locked games, bench player -> the starter whose lane he was set in, weighted by seconds.
-//   repair(): an unlocked game's lanes rebuilt from its own segments, pairing at each sub moment by the learned map
-//   first, then the V3.3 rules (back to a lane he played in, whole-game complement, position, order). The ≈ marks are
-//   the file's (they say the play-by-play can't tell, whichever way he pairs it).
+//   repair(): the auto lanes rebuilt from a game's own segments (starters own their lanes; the bench fills the gaps),
+//   in parity with scripts/dk_team_stints.py lanes(). A lock is that one game's lanes only (Jon, 2026-12-18: no carry-over).
 (function (root, f) { if (typeof module === "object" && module.exports) module.exports = f(); else root.DKLanes = f(); })(this, function () {
   function key(x) { return x[0] || "n:" + x[1]; }
   function len(nOT) { return 2400 + 300 * (nOT || 0); }
@@ -44,21 +42,6 @@
     return out;
   }
 
-  // locks: { event: { lanes (packed) } } -> { w: { bench key: { starter key: seconds } }, n: locked games used }
-  function learn(locks, except) {
-    var w = {}, n = 0;
-    Object.keys(locks || {}).forEach(function (ev) {
-      if (ev === String(except)) return;
-      var L = locks[ev].lanes; if (!L || L.length !== 5) return;
-      n++;
-      L.forEach(function (l) {        // the lock file's segments: [key, in, out]
-        var st = l.filter(function (x) { return x[1] === 0; })[0]; if (!st) return;
-        l.forEach(function (x) { if (x[0] === st[0]) return; (w[x[0]] = w[x[0]] || {})[st[0]] = (w[x[0]][st[0]] || 0) + x[2] - x[1]; });
-      });
-    });
-    return { w: w, n: n };
-  }
-
   function better(a, b) { for (var z = 0; z < a.length; z++) if (a[z] !== b[z]) return a[z] > b[z]; return false; }
   function perms(a, m) {
     if (!m) return [[]];
@@ -67,44 +50,64 @@
     return out;
   }
 
-  // g: { lanes, nOT }; pos: key -> "G" | "F" | "C" | ""; L: learn() result. Returns new lanes, or null when the game's
-  // segments don't make a clean partition to start from.
-  function repair(g, pos, L) {
-    var T = len(g.nOT), lanes = g.lanes;
+  // The auto lanes rebuilt from a clean game's own segments, the rule scripts/dk_team_stints.py lanes() applies to the
+  // play-by-play (kept in parity, tests/dk_lane_edit.js): each starter owns his lane; bench players fill the lanes of
+  // starters who are off, stay put until that starter is back, then move to a lane free at that second; bench players
+  // placed at a second go by the matching with the most back in a lane they've played in, then the whole-game complement
+  // with the lane's starter, then position, then athlete id. g: { lanes, nOT, lp: key -> [ESPN position, athlete-id rank] } (the file's).
+  // Returns new lanes, or null when the game's segments aren't a clean partition to start from.
+  var DECISIVE = 60;
+  function repair(g) {
+    var T = len(g.nOT), lanes = g.lanes, lp = g.lp || {};
+    function rk(k) { return lp[k] ? lp[k][1] : 1e9; }
+    var pos = {}; Object.keys(lp).forEach(function (k) { pos[k] = lp[k][0]; });
     if (!lanes || lanes.length !== 5 || !check(lanes, T).ok) return null;
-    var segs = [], on = {}, starters = [];
-    lanes.forEach(function (l, li) { l.forEach(function (x) { segs.push(x); (on[key(x)] = on[key(x)] || []).push([x[2], x[3]]); if (x[2] === 0) starters[li] = x; }); });
-    if (starters.filter(Boolean).length !== 5) return null;
+    var st = [], who = {}, raw = {};
+    lanes.forEach(function (l, li) { l.forEach(function (x) { var k = key(x); who[k] = [x[0], x[1]]; (raw[k] = raw[k] || []).push([x[2], x[3]]); if (x[2] === 0) st[li] = k; }); });
+    if (st.filter(Boolean).length !== 5) return null;
+    var on = {}, times = {};
+    Object.keys(raw).forEach(function (k) {        // his stints: his segments, joined where one ends as the next starts
+      var m = [];
+      raw[k].sort(function (a, b) { return a[0] - b[0]; }).forEach(function (q) { if (m.length && m[m.length - 1][1] === q[0]) m[m.length - 1][1] = q[1]; else m.push(q.slice()); });
+      on[k] = m;
+      m.forEach(function (q) {
+        if (q[0] > 0) (times[q[0]] = times[q[0]] || { ins: [], outs: [] }).ins.push(k);
+        if (q[1] < T) (times[q[1]] = times[q[1]] || { ins: [], outs: [] }).outs.push(k);
+      });
+    });
     function comp(a, o) {
       var both = 0, mine = 0;
       on[a].forEach(function (q) { mine += q[1] - q[0]; on[o].forEach(function (r) { both += Math.max(0, Math.min(q[1], r[1]) - Math.max(q[0], r[0])); }); });
       return mine - 2 * both;
     }
-    var stKey = starters.map(key), occ = stKey.slice(), seen = {}, outL = starters.map(function (x) { return [x.slice()]; });
-    stKey.forEach(function (k, i) { seen[k] = {}; seen[k][i] = 1; });
-    var times = {};
-    segs.forEach(function (x) { if (x[2] > 0) (times[x[2]] = times[x[2]] || { ins: [], outs: [] }).ins.push(x); if (x[3] < T) (times[x[3]] = times[x[3]] || { ins: [], outs: [] }).outs.push(x); });
-    var ts = Object.keys(times).map(Number).sort(function (a, b) { return a - b; });
-    for (var q = 0; q < ts.length; q++) {
-      var ev = times[ts[q]], empty = [];
-      ev.outs.forEach(function (x) { var i = occ.indexOf(key(x)); if (i >= 0) { occ[i] = null; empty.push({ i: i, out: key(x) }); } });
-      if (ev.ins.length !== empty.length) return null;
-      var ins = ev.ins.slice().sort(function (a, b) { return segs.indexOf(a) - segs.indexOf(b); }), best = null;
-      perms(empty, empty.length).forEach(function (pe, ord) {
-        var lw = 0, back = 0, cs = 0, ps = 0;
-        ins.forEach(function (x, j) {
-          var k = key(x), e = pe[j];
-          lw += ((L.w[k] || {})[stKey[e.i]] || 0);
-          back += seen[k] && seen[k][e.i] ? 1 : 0;
-          cs += comp(k, e.out);
-          ps += pos[k] && pos[k] === pos[e.out] ? 1 : 0;
-        });
-        var sc = [lw, back, cs, ps, -ord];
-        if (!best || better(sc, best.sc)) best = { sc: sc, pe: pe };
+    var own = {}, occ = {}, seen = {}, out = st.map(function (k) { return [[who[k][0], who[k][1], 0, null, 0]]; });
+    st.forEach(function (k, i) { own[k] = i; occ[k] = i; seen[k] = {}; seen[k][i] = 1; });
+    function close(k, t) { var l = out[occ[k]]; l[l.length - 1][3] = t; delete occ[k]; }
+    Object.keys(times).map(Number).sort(function (a, b) { return a - b; }).forEach(function (t) {
+      var ev = times[t], need = [];
+      ev.ins.sort(function (a, b) { return rk(a) - rk(b); });      // as the script: by athlete id
+      ev.outs.forEach(function (k) { if (k in occ) close(k, t); });
+      ev.ins.forEach(function (k) {
+        if (!(k in own)) return;
+        var i = own[k], b = Object.keys(occ).filter(function (x) { return occ[x] === i; })[0];
+        if (b != null) { close(b, t); need.push(b); }
+        out[i].push([who[k][0], who[k][1], t, null, 0]); occ[k] = i;
       });
-      ins.forEach(function (x, j) { var i = best.pe[j].i, k = key(x); occ[i] = k; (seen[k] = seen[k] || {})[i] = 1; outL[i].push(x.slice()); });
-    }
-    return outL.map(sortLane);
+      need = need.concat(ev.ins.filter(function (k) { return !(k in own); }));
+      var taken = {}; Object.keys(occ).forEach(function (k) { taken[occ[k]] = 1; });
+      var free = [0, 1, 2, 3, 4].filter(function (i) { return !taken[i]; }), best = null, all = [];
+      if (need.length !== free.length) throw new Error("repair: " + need.length + " to place, " + free.length + " free at " + t);
+      perms(free, free.length).forEach(function (pf, ord) {
+        var back = 0, cs = 0, ps = 0;
+        need.forEach(function (k, j) { var i = pf[j]; back += seen[k] && seen[k][i] ? 1 : 0; cs += comp(k, st[i]); ps += pos[k] === (pos[st[i]] || "F") ? 1 : 0; });
+        var c = { sc: [back, cs, ps, -ord], cs: cs, pf: pf }; all.push(c);
+        if (!best || better(c.sc, best.sc)) best = c;
+      });
+      var amb = need.length >= 2 && all.some(function (c) { return c !== best && best.cs - c.cs < DECISIVE; }) ? 1 : 0;
+      need.forEach(function (k, j) { var i = best.pf[j]; out[i].push([who[k][0], who[k][1], t, null, amb]); occ[k] = i; (seen[k] = seen[k] || {})[i] = 1; });
+    });
+    Object.keys(occ).forEach(function (k) { close(k, T); });
+    return out.map(function (l) { return sortLane(l.filter(function (x) { return x[3] > x[2]; })); });
   }
 
   function same(a, b) { return JSON.stringify(a.map(function (l) { return l.map(function (x) { return [key(x), x[2], x[3]]; }); })) === JSON.stringify(b.map(function (l) { return l.map(function (x) { return [key(x), x[2], x[3]]; }); })); }
@@ -115,5 +118,5 @@
     (auto || []).forEach(function (l) { l.forEach(function (x) { amb[key(x) + ":" + x[2]] = x[4]; }); });
     return saved.map(function (l) { return l.map(function (s) { var nd = s[0].indexOf("n:") === 0; return [nd ? "" : s[0], nd ? s[0].slice(2) : "", s[1], s[2], amb[s[0] + ":" + s[1]] || 0]; }); });
   }
-  return { key: key, len: len, check: check, movePlayer: movePlayer, moveStint: moveStint, learn: learn, repair: repair, same: same, pack: pack, unpack: unpack };
+  return { key: key, len: len, check: check, movePlayer: movePlayer, moveStint: moveStint, repair: repair, same: same, pack: pack, unpack: unpack };
 });

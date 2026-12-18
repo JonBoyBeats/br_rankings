@@ -1,4 +1,4 @@
-"""scripts/dk_team_stints.py's lanes (V2.1, rule 2a, whole-game complement) and foul trouble on hand-built games (Jon via the hub, 2026-12-18). No network.
+"""scripts/dk_team_stints.py's lanes (starters own their lanes; rule 2a, whole-game complement for the bench) and foul trouble on hand-built games (Jon via the hub, 2026-12-18). No network.
   python3 tests/dk_team_stints.py"""
 import os, sys
 
@@ -58,8 +58,10 @@ check("the C lane's 1-for-1 chain: c1 -> c2 at 8:00, exact", ln[4][0][:3] == ["c
 check("the G lane's 1-for-1: g1 -> g3 at 10:00, exact", ln[0][1][:3] == ["g3", 600, 900] and not ln[0][1][3], ln[0])
 check("the 3-for-3 at 1H 5:00 pairs by whole-game complement (g1 for g3, f3 for f2, c1 for c2), decisive so no ≈",
       ln[0][2][:2] == ["g1", 900] and ln[3][1][:2] == ["f3", 900] and ln[4][2][:2] == ["c1", 900] and not (ln[0][2][3] or ln[3][1][3] or ln[4][2][3]), ln)
-check("a 1-for-1 across positions (c1 out, f2 in, 2H 3:00) is exact, not ≈", ln[4][-1][:3] == ["f2", 2220, 2400] and not ln[4][-1][3], ln[4])
-check("sub moments: 5 one-for-one, 1 decided, 0 ≈", mix == {"one": 5, "clean": 1, "amb": 0}, mix)
+check("starters own their lanes: f2 back at 2H 3:00 takes his own lane, f3 (still on) moves to c1's free lane, no ≈",
+      ln[3][-1][:3] == ["f2", 2220, 2400] and ln[3][-2][:3] == ["f3", 900, 2220] and ln[4][-1][:3] == ["f3", 2220, 2400] and not ln[4][-1][3], (ln[3], ln[4]))
+check("every starter has all his minutes in his own lane", all(all(x[0] == st or x[0] not in ("g1", "g2", "f1", "f2", "c1") for x in ln[i]) for i, st in enumerate(["g1", "g2", "f1", "f2", "c1"])), ln)
+check("sub moments: 6 with no choice (starters back in their lanes leave one free lane each time)", mix == {"one": 6, "clean": 0, "amb": 0}, mix)
 check("fouls by half: c1 [2, 3]; g2's own technical counts [0, 1]; the team technical (no athlete) is nobody's", P["c1"]["fouls"] == [2, 3] and P["g2"]["fouls"] == [0, 1] and sum(sum(r["fouls"]) for r in P.values()) == 6, (P["c1"]["fouls"], P["g2"]["fouls"]))
 ft = P["c1"]["ft"]
 check("c1's F2: out at 8:00 on his 2nd 1H foul, sat 7:00 (back at 15:00)", ft[0] == {"t": 480, "n": 2, "kind": "F2", "sat": 420}, ft)
@@ -86,7 +88,7 @@ check("a personal foul then his own technical: F2 at 8:00; the bench technical a
 # ins and outs at a second that don't match: carried, ≈, and five_ok false while a lane is empty
 odd = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 1, "9:50", S, "g3", "g3 subbing in")], A, B), "3")
 lo, mo, fo = T.lanes(odd, "1")
-check("an out at 10:00 and its in at 9:50: carried, ≈ (both moments), not five on court", lo[0][1][:3] == ["g3", 610, 2400] and lo[0][1][3] and not fo and mo["amb"] == 2, (lo[0], mo, fo))
+check("an out at 10:00 and its in at 9:50: the lane sits empty 10 s (that moment ≈), not five on court", lo[0][1][:3] == ["g3", 610, 2400] and not fo and mo == {"one": 1, "clean": 0, "amb": 1}, (lo[0], mo, fo))
 
 # rule 2a (Jon, 2026-12-18): a returning player takes a vacated lane he has played in before, ahead of the position match
 ret = T.derive(summary([play(1, 1, "15:00", S, "f2", "f2 subbing out"), play(2, 1, "15:00", S, "g3", "g3 subbing in"),
@@ -112,9 +114,18 @@ tie = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 
                         play(5, 1, "5:00", S, "f3", "f3 subbing out"), play(6, 1, "5:00", S, "g3", "g3 subbing out"),
                         play(7, 1, "5:00", S, "g1", "g1 subbing in"), play(8, 1, "5:00", S, "g2", "g2 subbing in")], A, B), "7")
 lt_, mt, ft_ = T.lanes(tie, "1")
-check("a tie on complement is ≈ at both moments: ESPN order at 10:00 (f3, g3 to the two G lanes), each starter back in his own lane at 5:00 (rule 2a)",
-      ft_ and lt_[0][1][:2] == ["f3", 600] and lt_[1][1][:2] == ["g3", 600] and lt_[0][2][:2] == ["g1", 900] and lt_[1][2][:2] == ["g2", 900] and
-      all(x[3] for x in lt_[0][1:] + lt_[1][1:]) and mt == {"one": 0, "clean": 0, "amb": 2}, (lt_[0], lt_[1], mt))
+check("a tie on complement is ≈ at 10:00 (the order they came: f3, g3 to the two G lanes); the starters back in their own lanes at 5:00 is no guess",
+      ft_ and lt_[0][1][:2] == ["f3", 600] and lt_[1][1][:2] == ["g3", 600] and lt_[0][1][3] and lt_[1][1][3] and lt_[0][2][:2] == ["g1", 900] and lt_[1][2][:2] == ["g2", 900] and
+      not lt_[0][2][3] and mt == {"one": 1, "clean": 0, "amb": 1}, (lt_[0], lt_[1], mt))
+# a returning starter displaces the bench player in his lane: g1 out at 10:00 (g3 in), g2 out at 5:00 (f3 in); at 2H 15:00
+# g1 is back and f3 goes out: g3, still on, moves from g1's lane to g2's free one and splits there
+dp = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 1, "10:00", S, "g3", "g3 subbing in"),
+                       play(3, 1, "5:00", S, "g2", "g2 subbing out"), play(4, 1, "5:00", S, "f3", "f3 subbing in"),
+                       play(5, 2, "15:00", S, "f3", "f3 subbing out"), play(6, 2, "15:00", S, "g1", "g1 subbing in")], A, B), "8")
+ld, md, fd = T.lanes(dp, "1")
+check("a returning starter (g1, 2H 15:00) takes his lane back; g3, still on, moves to the lane f3 left (g2's): 2 lanes, no ≈",
+      fd and ld[0][1][:3] == ["g3", 600, 1500] and ld[0][2][:3] == ["g1", 1500, 2400] and ld[1][2][:3] == ["g3", 1500, 2400] and not ld[1][2][3] and
+      [x[0] for x in ld[1]] == ["g2", "f3", "g3"], (ld[0], ld[1]))
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

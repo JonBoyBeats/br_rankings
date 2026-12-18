@@ -400,6 +400,13 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const s4 = await st();
     check("lane editor: dragging a row onto a lane moves him there (red until fixed)", s4.red >= 1 && !s4.lock, JSON.stringify(s4));
     await pg.click('[data-ereset="ASU"]');
+    // drag one stint bar onto another lane's header: that stretch only moves, and he shows a lanes chip there
+    await pg.dragAndDrop('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]', '.team[data-team="ASU"] tr.lh[data-lane="' + sw[2] + '"]');
+    const s4b = await st(), kS = LE.key(G0.lanes[sw[0]][sw[1]]);
+    const chipS = await pg.evaluate(k => [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drag]')].filter(r => r.dataset.drag === k).map(r => r.dataset.drop + ":" + ((r.querySelector(".lc2") || {}).textContent || "")), kS);
+    check("lane editor: dragging one stint bar onto a lane moves just that stint (its 2 lanes red, the rest clean; he now has a row in lane " + (sw[2] + 1) + " with a lanes chip)",
+      s4b.red === 2 && !s4b.lock && chipS.some(c => c.split(":")[0] === String(sw[2]) && /\dL/.test(c)), JSON.stringify([s4b, chipS]));
+    await pg.click('[data-ereset="ASU"]');
     // the swap, then Lock it in
     await pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[2] + '"]');
     await pg.click('.team[data-team="ASU"] [data-stint="' + sw[2] + ":" + j2 + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[0] + '"]');
@@ -413,9 +420,9 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
       JSON.stringify(lp.doc.games[ev].lanes) === JSON.stringify(LE.pack(want)) && /^shadow lanes: ASU lock/.test(lp.body.message), lp && JSON.stringify(lp.doc).slice(0, 300));
     check("lane editor: the game shows a locked chip and the locked lanes; the edit bar closes", /locked/.test(s6.chip) && !s6.on && (await laneRows()) === swapped, JSON.stringify(s6));
     check("lane editor: locking wrote nothing else (no minutes save, the save line untouched)", E.puts.length === 0 && (await pg.textContent("#saveLine")) === "");
-    // the next game starts from the lock
+    // no carry-over: his next game of the team shows its auto lanes, no chip
     await pg.click('.team[data-team="ASU"] [data-gi][data-d="1"]');
-    check("lane editor: his next game of the team reads \"pre-set from your locks (1 game)\"", /pre-set from your locks \(1 game\)/.test((await st()).chip), (await st()).chip);
+    check("lane editor: his next game of the team has no lock chip (auto lanes; a lock is that one game only)", (await st()).chip === "", (await st()).chip);
     // a new page with the same sync repo: the lock round-trips
     const E2 = await open(browser, 1280, { store });
     await tab(E2.pg, "ASU"); await E2.pg.waitForSelector('.team[data-team="ASU"] .gnav .lk');

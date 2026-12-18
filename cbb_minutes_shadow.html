@@ -108,7 +108,7 @@
   @media (min-width: 700px) { .sels { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); column-gap: 10px; } }
   .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; } .edbar button { font-size: 11.5px; padding: 2px 8px; }
   .lk { font: 600 10px/15px "IBM Plex Mono", monospace; border: 1px solid #3d5a8c; color: #a9c1f2; border-radius: 3px; padding: 0 4px; margin-left: 6px; }
-  .lk.ed { border-color: var(--amber); color: var(--amber); } .lk.pre { border-color: var(--line2); color: var(--mut); }
+  .lk.ed { border-color: var(--amber); color: var(--amber); }
   .pick { font-size: 12px; margin: 4px 0; } .pick button { padding: 1px 8px; margin-left: 3px; }
   .tl.ed i { cursor: pointer; } .tl i.pk { outline: 2px solid var(--amber); } .tl s.ov { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--red) 0 3px, transparent 3px 6px); opacity: .85; z-index: 1; pointer-events: none; }
   table.it .mvp { flex: none; font-size: 10.5px; padding: 0 2px; margin-left: 2px; } table.it tr[draggable] { cursor: grab; } table.it tr.dropto td { background: rgba(91,141,239,.12); }
@@ -297,7 +297,7 @@ function timeline(stints, nOT, ft, ed) {        // ed (the lane editor): {t, li,
   var T = 2400 + 300 * (nOT || 0), lines = [1200].concat(Array.apply(null, Array(nOT || 0)).map(function (_, i) { return 2400 + 300 * i; }));
   return '<div class="tl' + (ed ? " ed" : "") + '">' + stints.map(function (x) {
     var pk = ed && S.pk[ed.t] && S.pk[ed.t].li === ed.li && S.pk[ed.t].idx === x[2];
-    return '<i' + (ed ? ' data-stint="' + ed.li + ":" + x[2] + '" data-stt="' + ed.t + '" title="' + clock(x[0]) + " → " + clock(x[1]) + ': tap to move this stint"' + (pk ? ' class="pk"' : "") : "") + ' style="left:' + pct(x[0], T) + ";width:" + pct(x[1] - x[0], T) + '"></i>'; }).join("") +
+    return '<i' + (ed ? ' data-stint="' + ed.li + ":" + x[2] + '" data-stt="' + ed.t + '" draggable="true" title="' + clock(x[0]) + " → " + clock(x[1]) + ': drag to a lane, or tap, to move this stint"' + (pk ? ' class="pk"' : "") : "") + ' style="left:' + pct(x[0], T) + ";width:" + pct(x[1] - x[0], T) + '"></i>'; }).join("") +
     (ed ? ed.ov.filter(function (q) { return stints.some(function (x) { return x[0] < q[1] && x[1] > q[0]; }); }).map(function (q) { return '<s class="ov" title="overlap ' + clock(q[0]) + " → " + clock(q[1]) + '" style="left:' + pct(q[0], T) + ";width:" + pct(q[1] - q[0], T) + '"></s>'; }).join("") : "") +
     lines.map(function (l) { return '<b style="left:' + pct(l, T) + '"></b>'; }).join("") + foulMarks(ft, T) + "</div>";
 }
@@ -332,25 +332,16 @@ function gameView(t, rs) {
   return nav + seg + (lanesOk ? edBar(t, g, ef) : "") + integTable(t, g, rs);
 }
 // The lane editor (Jon via the hub, 2026-12-18). Game > Players, per game: move a player (the lane picker on his row, or
-// drag the row onto a lane) or one stint (tap its bar, then a lane); each lane is checked live (red: not the game length,
+// drag the row onto a lane) or one stint (drag its bar onto a lane, or tap it, then a lane); each lane is checked live (red: not the game length,
 // an overlap, a gap); Undo, Reset to auto; "Lock it in" (only with every lane clean) saves that game's lanes to the sync
-// repo's shadow_lanes/<TEAM>.json, apart from the minutes save. A locked game shows his lanes; his other games of that team
-// start from what his locks taught (DKLanes.learn / repair). The lanes are a reading aid: nothing here touches the minutes.
-function posMap(g) { var m = {}; g.lanes.forEach(function (l) { l.forEach(function (x) { var k = DKLanes.key(x); m[k] = posOf(k, g.p[k]); }); }); return m; }
+// repo's shadow_lanes/<TEAM>.json, apart from the minutes save. A locked game shows his lanes; every other game shows the
+// auto lanes (no carry-over). The lanes are a reading aid: nothing here touches the minutes.
 function effGame(t, g) {
   if (!lanesClean(g)) return { g: g, tag: "" };
   var e = S.ed[t], L = S.locks[t] && S.locks[t].games || {}, lk = L[g.event];
   if (e && e.ev === g.event) return { g: Object.assign({}, g, { lanes: e.lanes, edit: true }), tag: '<span class="lk ed">editing</span>', edit: true, locked: !!lk };
   if (lk) return { g: Object.assign({}, g, { lanes: DKLanes.unpack(lk.lanes, g.lanes) }), tag: '<span class="lk" title="your lanes, locked ' + esc((lk.locked_at || "").slice(0, 10)) + '">locked</span>', locked: true };
-  var pre = autoLanes(t, g);
-  if (pre.n) return { g: Object.assign({}, g, { lanes: pre.lanes }), tag: '<span class="lk pre" data-preset="' + pre.n + '">pre-set from your locks (' + pre.n + (pre.n === 1 ? " game" : " games") + ")</span>", preset: pre.n };
   return { g: g, tag: "" };
-}
-function autoLanes(t, g) {        // the auto lanes: the file's, or pre-set from his other locked games of this team
-  var L = DKLanes.learn(S.locks[t] && S.locks[t].games, g.event);
-  if (!L.n) return { lanes: g.lanes, n: 0 };
-  var r = DKLanes.repair(g, posMap(g), L);
-  return r ? { lanes: r, n: L.n } : { lanes: g.lanes, n: 0 };
 }
 function edBar(t, g, ef) {
   var m = S.lmsg[t], msg = '<span class="sm ' + (m ? m.cls : "") + '" data-lanesave="' + t + '">' + (m ? esc(m.text) : "") + "</span>";
@@ -364,7 +355,7 @@ function edBar(t, g, ef) {
   return '<div class="edbar on"><button data-eundo="' + t + '"' + (e.hist.length ? "" : " disabled") + '>Undo</button><button data-ereset="' + t + '">Reset to auto</button>' +
     '<button class="pri" data-elock="' + t + '"' + (ck.ok ? "" : ' disabled title="every lane must be the game length, with no overlap or gap"') + ">Lock it in</button>" +
     '<button data-edit="' + t + '">Exit</button>' + (ck.ok ? "" : '<span class="sm bad">' + ck.lanes.filter(function (q) { return !q.ok; }).length + " lane(s) red</span>") + msg + "</div>" + pick +
-    '<div class="note">Pick a lane on a row (or drag the row onto a lane) to move his whole game; tap one of his bars to move that stint.</div>';
+    '<div class="note">Pick a lane on a row (or drag the row onto a lane) to move his whole game; drag one of his bars onto a lane (or tap it) to move that stint.</div>';
 }
 // V3 (Jon via the hub, 2026-12-18): Game > Players as the main view. The game's 5 lanes (V3.2: a row per player per lane he
 // played in, that lane's stints only, by first stint; each lane's total in its header, red unless it is the game length; an outline
@@ -683,7 +674,7 @@ function laneClick(e) {
   var ef = effGame(t, g);
   if (d.edit) { if (S.ed[t] && S.ed[t].ev === g.event) delete S.ed[t]; else S.ed[t] = { ev: g.event, lanes: ef.g.lanes.map(function (l) { return l.map(function (x) { return x.slice(); }); }), hist: [] }; S.pk[t] = null; render(); }
   else if (d.eundo) { var x = S.ed[t]; if (x && x.hist.length) { x.lanes = x.hist.pop(); S.pk[t] = null; render(); } }
-  else if (d.ereset) edMove(t, function () { return autoLanes(t, g).lanes.map(function (l) { return l.map(function (y) { return y.slice(); }); }); });
+  else if (d.ereset) edMove(t, function () { return g.lanes.map(function (l) { return l.map(function (y) { return y.slice(); }); }); });
   else if (d.stint) { var q = d.stint.split(":"); S.pk[t] = S.pk[t] && S.pk[t].li === +q[0] && S.pk[t].idx === +q[1] ? null : { li: +q[0], idx: +q[1] }; render(); }
   else if (d.mvs) { var p = S.pk[t]; if (p) edMove(t, function (L) { return DKLanes.moveStint(L, p.li, p.idx, +d.mvs); }); }
   else if (d.mvx) { S.pk[t] = null; render(); }
@@ -695,12 +686,18 @@ function laneClick(e) {
   else if (d.eunlock) saveLanes(t, function (doc) { delete doc.games[g.event]; }, "Unlock " + gameShort(g).replace(/<[^>]*>/g, ""));
   return true;
 }
-$("games").addEventListener("dragstart", function (e) { var r = e.target.closest && e.target.closest("[data-drag]"); if (r) { e.dataTransfer.setData("text/plain", r.dataset.drag); e.dataTransfer.effectAllowed = "move"; } });
+$("games").addEventListener("dragstart", function (e) {        // a stint bar drags that stint; anywhere else on the row, the player
+  var b = e.target.closest && e.target.closest("[data-stint]"), r = !b && e.target.closest && e.target.closest("[data-drag]");
+  if (b) { e.dataTransfer.setData("text/plain", "stint:" + b.dataset.stint); e.dataTransfer.effectAllowed = "move"; }
+  else if (r) { e.dataTransfer.setData("text/plain", r.dataset.drag); e.dataTransfer.effectAllowed = "move"; }
+});
 $("games").addEventListener("dragover", function (e) { var r = e.target.closest && e.target.closest("[data-drop]"); if (r) { e.preventDefault(); document.querySelectorAll(".dropto").forEach(function (x) { x.classList.remove("dropto"); }); r.classList.add("dropto"); } });
 $("games").addEventListener("drop", function (e) {
   var r = e.target.closest && e.target.closest("[data-drop]"), k = e.dataTransfer.getData("text/plain"), t = S.team;
   if (!r || !k || !S.ed[t]) return;
-  e.preventDefault(); edMove(t, function (L) { return DKLanes.movePlayer(L, k, +r.dataset.drop); });
+  e.preventDefault(); document.querySelectorAll(".dropto").forEach(function (x) { x.classList.remove("dropto"); });
+  var st = /^stint:(\d+):(\d+)$/.exec(k);
+  edMove(t, function (L) { return st ? DKLanes.moveStint(L, +st[1], +st[2], +r.dataset.drop) : DKLanes.movePlayer(L, k, +r.dataset.drop); });
 });
 $("nSeg").addEventListener("click", function (e) { if (e.target.dataset.n) { S.n = +e.target.dataset.n; ls("dkshadow:n", S.n); render(); } });
 $("slate").addEventListener("change", function () { pick(this.value); });
