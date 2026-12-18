@@ -55,8 +55,18 @@ async function open(browser, width, opts) {
     return r.fulfill({ body: JSON.stringify(d), contentType: "application/json" });
   });
   await pg.route(/dk-sync\/main\/cbb\/158001\/marks\.json/, r => opts.synced ? r.fulfill({ body: JSON.stringify(MARKS), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" }));
+  // the sync repo: minutes PUTs land in puts (as before); shadow_lanes/ is a small stateful store (opts.store), its PUTs in
+  // lanePuts; opts.lanePutStatus makes every lane PUT fail with that status
+  const store = opts.store || {}, lanePuts = [];
   await pg.route(/api\.github\.com/, r => {
-    if (r.request().method() === "PUT") { puts.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 201, body: JSON.stringify({ content: { sha: "x" } }) }); }
+    const q = r.request(), m = q.url().match(/contents\/(shadow_lanes\/[^?]+)/);
+    if (m && q.method() === "PUT") {
+      const b = JSON.parse(q.postData()); lanePuts.push({ path: m[1], body: b, doc: JSON.parse(Buffer.from(b.content, "base64").toString("utf8")) });
+      if (opts.lanePutStatus) return r.fulfill({ status: opts.lanePutStatus, body: "{}" });
+      store[m[1]] = b.content; return r.fulfill({ status: 200, body: JSON.stringify({ content: { sha: "s" + lanePuts.length } }) });
+    }
+    if (m) return store[m[1]] ? r.fulfill({ status: 200, body: JSON.stringify({ content: store[m[1]], sha: "s0" }) }) : r.fulfill({ status: 404, body: "{}" });
+    if (q.method() === "PUT") { puts.push(JSON.parse(q.postData())); return r.fulfill({ status: 201, body: JSON.stringify({ content: { sha: "x" } }) }); }
     return r.fulfill({ status: 404, body: "{}" });
   });
   await pg.addInitScript(o => {
@@ -65,7 +75,7 @@ async function open(browser, width, opts) {
   }, { local: !!opts.local, outs: MARKS.outs });
   await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
   await pg.waitForSelector(".team [data-j]");
-  return { ctx, pg, errors, puts };
+  return { ctx, pg, errors, puts, lanePuts, store };
 }
 const rowsHere = pg => pg.evaluate(() => [...document.querySelectorAll(".team tr")].filter(tr => tr.querySelector("[data-j]")).map(tr => ({
   team: tr.closest(".team").dataset.team, name: tr.querySelector(".pl").lastChild.textContent,
@@ -350,6 +360,93 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   check("V3.3: the guessed pairings still show: " + axN + " ≈ rows over the clean games paged (the file has " + axF + " ≈ segments)", axN > 0 && axF > 0, [axN, axF]);
   check("no page errors (all games)", !all.errors.length, all.errors.join(" | "));
   await all.ctx.close();
+  // The lane editor (Jon via the hub, 2026-12-18), ASU's latest fixture game
+  {
+    const LE = require(path.join(ROOT, "scripts/dk_lane_edit.js")), G0 = SD2.teams.ASU.games[0], TT = LE.len(G0.nOT), ev = G0.event;
+    // a stint swap that keeps the partition: two segments in different lanes with the same seconds
+    let sw = null;
+    G0.lanes.forEach((l, li) => l.forEach((x, i) => { if (sw || x[2] === 0) return; G0.lanes.forEach((m, lj) => { if (sw || lj === li) return; const j = m.findIndex(y => y[2] === x[2] && y[3] === x[3] && y[2] > 0); if (j >= 0) sw = [li, i, lj, j]; }); }));
+    const mv1 = sw && LE.moveStint(G0.lanes, sw[0], sw[1], sw[2]), j2 = sw && mv1[sw[2]].findIndex(y => LE.key(y) === LE.key(G0.lanes[sw[2]][sw[3]]) && y[2] === G0.lanes[sw[2]][sw[3]][2]);
+    const want = sw && LE.moveStint(mv1, sw[2], j2, sw[0]);
+    check("lane editor: the fixture has a one-stint swap to lock (" + JSON.stringify(sw) + ")", !!sw && LE.check(want, TT).ok && !LE.same(want, G0.lanes));
+    const store = {}, E = await open(browser, 1280, { store });
+    const pg = E.pg, laneRows = () => pg.evaluate(() => { let li = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.dataset.drag || r.classList.contains("lg")).map(r => r.classList.contains("lh") ? "|" : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","); });
+    const st = () => pg.evaluate(() => { const T = document.querySelector('.team[data-team="ASU"]'), lk = T.querySelector("[data-elock]");
+      return { on: !!T.querySelector(".edbar.on"), red: T.querySelectorAll("tr.lh.bad").length, lock: lk ? !lk.disabled : null, ov: T.querySelectorAll(".tl s.ov").length, why: [...T.querySelectorAll("tr.lh .lw")].map(e => e.textContent).join(" | "),
+        pick: !!T.querySelector(".pick"), chip: [...T.querySelectorAll(".gnav .lk")].map(e => e.textContent).join(","), msg: (T.querySelector("[data-lanesave]") || {}).textContent || "" }; });
+    await tab(pg, "ASU");
+    const before = await laneRows();
+    await pg.click('[data-edit="ASU"]');
+    let s0 = await st();
+    check("lane editor: Edit lanes opens the bar (Undo, Reset to auto, Lock it in, Exit), every lane clean, Lock enabled, an editing chip", s0.on && s0.red === 0 && s0.lock && /editing/.test(s0.chip), JSON.stringify(s0));
+    // move a whole player (the lane picker): a bench player of lane 1 into lane 2
+    const mvp = await pg.evaluate(() => { const r = [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drop="0"][data-drag]')][1]; return r ? r.dataset.drag : null; });
+    await pg.selectOption('.team[data-team="ASU"] select[data-mvp="' + mvp + '"][data-mvt="ASU"] >> nth=0', "1");
+    const s1 = await st();
+    check("lane editor: his whole game into another lane turns lanes red (overlap hatched, the header says where), Lock disabled", s1.red >= 1 && !s1.lock && s1.ov > 0 && /overlap/.test(s1.why), JSON.stringify(s1));
+    await pg.click('[data-eundo="ASU"]');
+    check("lane editor: Undo puts it back, all clean", (await st()).red === 0 && (await laneRows()) === before);
+    // one stint: tap a bar, pick a lane
+    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]');
+    const s2 = await st();
+    await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[2] + '"]');
+    const s3 = await st();
+    check("lane editor: a tapped bar opens the lane picker; moving that one stint makes its lanes red", s2.pick && s3.red === 2 && !s3.lock && !s3.pick, JSON.stringify([s2, s3]));
+    await pg.click('[data-ereset="ASU"]');
+    check("lane editor: Reset to auto gives back the auto lanes", (await st()).red === 0 && (await laneRows()) === before);
+    // drag a row onto another lane's header
+    const dragK = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drop="3"][data-drag]')].slice(-1)[0].dataset.drag);
+    await pg.dragAndDrop('.team[data-team="ASU"] tr[data-drag="' + dragK + '"][data-drop="3"]', '.team[data-team="ASU"] tr.lh[data-lane="1"]');
+    const s4 = await st();
+    check("lane editor: dragging a row onto a lane moves him there (red until fixed)", s4.red >= 1 && !s4.lock, JSON.stringify(s4));
+    await pg.click('[data-ereset="ASU"]');
+    // the swap, then Lock it in
+    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[2] + '"]');
+    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[2] + ":" + j2 + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[0] + '"]');
+    const s5 = await st();
+    check("lane editor: the one-stint swap is clean, so Lock is enabled", s5.red === 0 && s5.lock, JSON.stringify(s5));
+    const swapped = await laneRows();
+    await pg.click('[data-elock="ASU"]');
+    await pg.waitForFunction(() => /saved|not saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
+    const s6 = await st(), lp = E.lanePuts[0];
+    check("lane editor: Lock it in writes shadow_lanes/ASU.json: that game's lanes as edited", E.lanePuts.length === 1 && lp.path === "shadow_lanes/ASU.json" && lp.doc.team === "ASU" &&
+      JSON.stringify(lp.doc.games[ev].lanes) === JSON.stringify(LE.pack(want)) && /^shadow lanes: ASU lock/.test(lp.body.message), lp && JSON.stringify(lp.doc).slice(0, 300));
+    check("lane editor: the game shows a locked chip and the locked lanes; the edit bar closes", /locked/.test(s6.chip) && !s6.on && (await laneRows()) === swapped, JSON.stringify(s6));
+    check("lane editor: locking wrote nothing else (no minutes save, the save line untouched)", E.puts.length === 0 && (await pg.textContent("#saveLine")) === "");
+    // the next game starts from the lock
+    await pg.click('.team[data-team="ASU"] [data-gi][data-d="1"]');
+    check("lane editor: his next game of the team reads \"pre-set from your locks (1 game)\"", /pre-set from your locks \(1 game\)/.test((await st()).chip), (await st()).chip);
+    // a new page with the same sync repo: the lock round-trips
+    const E2 = await open(browser, 1280, { store });
+    await tab(E2.pg, "ASU"); await E2.pg.waitForSelector('.team[data-team="ASU"] .gnav .lk');
+    const back = await E2.pg.evaluate(() => { let li = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.classList.contains("lg")).map(r => r.classList.contains("lh") ? "|" : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","); });
+    check("lane editor: reopened, the locked game reads back from the sync repo with his lanes", back === swapped && /locked/.test(await E2.pg.textContent('.team[data-team="ASU"] .gnav .lk')), back.slice(0, 200));
+    await E2.pg.click('[data-eunlock="ASU"]');
+    await E2.pg.waitForFunction(() => /saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
+    check("lane editor: Unlock writes the file without that game, and the auto lanes are back", E2.lanePuts.length === 1 && !(ev in E2.lanePuts[0].doc.games) && (await E2.pg.evaluate(() => !document.querySelector('.team[data-team="ASU"] .gnav .lk'))));
+    check("no page errors (lane editor)", !E.errors.length && !E2.errors.length, E.errors.concat(E2.errors).join(" | "));
+    await E.ctx.close(); await E2.ctx.close();
+    // a failed lane save never touches the minutes save
+    const csvOf = p => Buffer.from(p.content, "base64").toString("utf8").trim().split("\n").map(l => l.split(",").filter((_, i) => i !== 10).join(","));
+    const C = await open(browser, 1280, {});
+    await C.pg.click("#save"); await C.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
+    const F = await open(browser, 1280, { lanePutStatus: 500 });
+    await tab(F.pg, "ASU"); await F.pg.click('[data-edit="ASU"]'); await F.pg.click('[data-elock="ASU"]');
+    await F.pg.waitForFunction(() => /not saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
+    const fm = await F.pg.textContent('[data-lanesave="ASU"]'), stillEd = await F.pg.evaluate(() => !!document.querySelector('.team[data-team="ASU"] .edbar.on'));
+    await F.pg.click("#save"); await F.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
+    check("lane editor: a lane save that fails says so (minutes unaffected) and keeps his edits open", /not saved: save failed \(500\)\. Your minutes are unaffected/.test(fm) && stillEd, fm);
+    check("... and the minutes save after it goes through, the same CSV as a page that never touched the lanes", F.puts.length === 1 && C.puts.length === 1 && /^Saved /.test(await F.pg.textContent("#saveLine")) &&
+      JSON.stringify(csvOf(F.puts[0])) === JSON.stringify(csvOf(C.puts[0])) && F.puts[0].message === C.puts[0].message, [F.puts.length, await F.pg.textContent("#saveLine")]);
+    await C.ctx.close(); await F.ctx.close();
+    for (const w of [390, 1280]) {
+      const O = await open(browser, w, {});
+      await tab(O.pg, "ASU"); await O.pg.click('[data-edit="ASU"]'); await O.pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]');
+      const o = await O.pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth, !!document.querySelector(".pick")]);
+      check(w + " px: lane editor (bar, pickers, stint picker open): no horizontal overflow", o[0] <= o[1] && o[2], o);
+      await O.ctx.close();
+    }
+  }
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
     if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }
     const D = JSON.parse(fs.readFileSync(f)), bad = { sum: [], overlap: [], player: [], box: [] };

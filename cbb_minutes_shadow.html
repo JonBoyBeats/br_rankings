@@ -106,6 +106,13 @@
   .selp { margin-top: 8px; border-top: 1px solid var(--line2); padding-top: 4px; } .selh { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
   .sels { position: sticky; bottom: 0; z-index: 4; max-height: 46vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--line2); padding-bottom: 4px; }
   @media (min-width: 700px) { .sels { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); column-gap: 10px; } }
+  .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; } .edbar button { font-size: 11.5px; padding: 2px 8px; }
+  .lk { font: 600 10px/15px "IBM Plex Mono", monospace; border: 1px solid #3d5a8c; color: #a9c1f2; border-radius: 3px; padding: 0 4px; margin-left: 6px; }
+  .lk.ed { border-color: var(--amber); color: var(--amber); } .lk.pre { border-color: var(--line2); color: var(--mut); }
+  .pick { font-size: 12px; margin: 4px 0; } .pick button { padding: 1px 8px; margin-left: 3px; }
+  .tl.ed i { cursor: pointer; } .tl i.pk { outline: 2px solid var(--amber); } .tl s.ov { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--red) 0 3px, transparent 3px 6px); opacity: .85; z-index: 1; pointer-events: none; }
+  table.it .mvp { flex: none; font-size: 10.5px; padding: 0 2px; margin-left: 2px; } table.it tr[draggable] { cursor: grab; } table.it tr.dropto td { background: rgba(91,141,239,.12); }
+  table.it tr.lh .lw { color: var(--red); font-weight: 400; }
   .selh .x { margin-left: auto; padding: 0 8px; font-size: 14px; line-height: 20px; }
   @media (min-width: 640px) { table.it .nt { display: flex; align-items: center; gap: 6px; } table.it .nmw { width: 190px; flex: none; margin: 0; } table.it .nt .tl, table.it .nt .tlx { flex: 1; } }
   .segline { font-size: 11.5px; margin: 4px 0 2px; min-height: 16px; } .gm { margin: 4px 0; } .gm button { font-size: 11px; padding: 2px 7px; }
@@ -134,10 +141,11 @@
 <script src="dk_sim.js"></script>
 <script src="dk_blend.js"></script>
 <script src="scripts/dk_final_minutes.js"></script>
+<script src="scripts/dk_lane_edit.js"></script>
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
-var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [] };
+var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [], ed: {}, pk: {}, locks: {}, lmsg: {} };
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -285,9 +293,12 @@ function foulMarks(ft, T) {
       '<em class="fk" title="' + f.kind + ": foul " + f.n + ", out at " + clock(f.t) + (f.kind === "F5" ? "" : ", sat " + f1(f.sat / 60) + " min") + '" style="left:min(' + pct(f.t, T) + ', calc(100% - 16px))">' + f.kind + "</em>";
   }).join("");
 }
-function timeline(stints, nOT, ft) {
+function timeline(stints, nOT, ft, ed) {        // ed (the lane editor): {t, li, ov: overlap intervals in this lane}
   var T = 2400 + 300 * (nOT || 0), lines = [1200].concat(Array.apply(null, Array(nOT || 0)).map(function (_, i) { return 2400 + 300 * i; }));
-  return '<div class="tl">' + stints.map(function (x) { return '<i style="left:' + pct(x[0], T) + ";width:" + pct(x[1] - x[0], T) + '"></i>'; }).join("") +
+  return '<div class="tl' + (ed ? " ed" : "") + '">' + stints.map(function (x) {
+    var pk = ed && S.pk[ed.t] && S.pk[ed.t].li === ed.li && S.pk[ed.t].idx === x[2];
+    return '<i' + (ed ? ' data-stint="' + ed.li + ":" + x[2] + '" data-stt="' + ed.t + '" title="' + clock(x[0]) + " → " + clock(x[1]) + ': tap to move this stint"' + (pk ? ' class="pk"' : "") : "") + ' style="left:' + pct(x[0], T) + ";width:" + pct(x[1] - x[0], T) + '"></i>'; }).join("") +
+    (ed ? ed.ov.filter(function (q) { return stints.some(function (x) { return x[0] < q[1] && x[1] > q[0]; }); }).map(function (q) { return '<s class="ov" title="overlap ' + clock(q[0]) + " → " + clock(q[1]) + '" style="left:' + pct(q[0], T) + ";width:" + pct(q[1] - q[0], T) + '"></s>'; }).join("") : "") +
     lines.map(function (l) { return '<b style="left:' + pct(l, T) + '"></b>'; }).join("") + foulMarks(ft, T) + "</div>";
 }
 function clock(s) {             // seconds from tip -> "1H 12:30" (time left in the period)
@@ -311,12 +322,49 @@ function gameView(t, rs) {
   var i = Math.min(S.gi[t] || 0, gs.length - 1), g = gs[i];
   var nav = '<div class="gnav"><button data-gi="' + t + '" data-d="1"' + (i >= gs.length - 1 ? " disabled" : "") + '>◀</button><span class="gt">' + gameHead(g) + ' <span class="mut">(' + (i + 1) + " of " + gs.length + ')</span></span><button data-gi="' + t + '" data-d="-1"' + (i <= 0 ? " disabled" : "") + ">▶</button></div>";
   if (!g.pbp) return nav + '<div class="note">No play-by-play for this game.</div>' + integTable(t, null, rs);
-  var lanesOk = lanesClean(g), mode = gameMode(t);
+  var lanesOk = lanesClean(g), mode = gameMode(t), ef = effGame(t, g);
+  g = ef.g;
+  if (ef.tag) nav = nav.replace('</span></span><button', '</span>' + ef.tag + '</span><button');
   var seg = '<div class="seg gm" data-gmt="' + t + '">' + [["lanes", "Lanes"], ["players", "Players"]].map(function (v) {
     return '<button data-gm="' + v[0] + '"' + (mode === v[0] ? ' class="on"' : "") + (v[0] === "lanes" && !lanesOk ? " disabled" : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
     (lanesOk ? "" : '<div class="note">Lanes unavailable for this game: its play-by-play doesn\'t keep 5 on court.</div>');
   if (mode === "lanes") return nav + seg + laneView(t, g);
-  return nav + seg + integTable(t, g, rs);
+  return nav + seg + (lanesOk ? edBar(t, g, ef) : "") + integTable(t, g, rs);
+}
+// The lane editor (Jon via the hub, 2026-12-18). Game > Players, per game: move a player (the lane picker on his row, or
+// drag the row onto a lane) or one stint (tap its bar, then a lane); each lane is checked live (red: not the game length,
+// an overlap, a gap); Undo, Reset to auto; "Lock it in" (only with every lane clean) saves that game's lanes to the sync
+// repo's shadow_lanes/<TEAM>.json, apart from the minutes save. A locked game shows his lanes; his other games of that team
+// start from what his locks taught (DKLanes.learn / repair). The lanes are a reading aid: nothing here touches the minutes.
+function posMap(g) { var m = {}; g.lanes.forEach(function (l) { l.forEach(function (x) { var k = DKLanes.key(x); m[k] = posOf(k, g.p[k]); }); }); return m; }
+function effGame(t, g) {
+  if (!lanesClean(g)) return { g: g, tag: "" };
+  var e = S.ed[t], L = S.locks[t] && S.locks[t].games || {}, lk = L[g.event];
+  if (e && e.ev === g.event) return { g: Object.assign({}, g, { lanes: e.lanes, edit: true }), tag: '<span class="lk ed">editing</span>', edit: true, locked: !!lk };
+  if (lk) return { g: Object.assign({}, g, { lanes: DKLanes.unpack(lk.lanes, g.lanes) }), tag: '<span class="lk" title="your lanes, locked ' + esc((lk.locked_at || "").slice(0, 10)) + '">locked</span>', locked: true };
+  var pre = autoLanes(t, g);
+  if (pre.n) return { g: Object.assign({}, g, { lanes: pre.lanes }), tag: '<span class="lk pre" data-preset="' + pre.n + '">pre-set from your locks (' + pre.n + (pre.n === 1 ? " game" : " games") + ")</span>", preset: pre.n };
+  return { g: g, tag: "" };
+}
+function autoLanes(t, g) {        // the auto lanes: the file's, or pre-set from his other locked games of this team
+  var L = DKLanes.learn(S.locks[t] && S.locks[t].games, g.event);
+  if (!L.n) return { lanes: g.lanes, n: 0 };
+  var r = DKLanes.repair(g, posMap(g), L);
+  return r ? { lanes: r, n: L.n } : { lanes: g.lanes, n: 0 };
+}
+function edBar(t, g, ef) {
+  var m = S.lmsg[t], msg = '<span class="sm ' + (m ? m.cls : "") + '" data-lanesave="' + t + '">' + (m ? esc(m.text) : "") + "</span>";
+  if (!ef.edit) return '<div class="edbar"><button data-edit="' + t + '">Edit lanes</button>' + (ef.locked ? '<button data-eunlock="' + t + '">Unlock</button>' : "") + msg + "</div>";
+  var e = S.ed[t], ck = DKLanes.check(e.lanes, DKLanes.len(g.nOT)), pk = S.pk[t], pick = "";
+  if (pk && e.lanes[pk.li] && e.lanes[pk.li][pk.idx]) {
+    var x = e.lanes[pk.li][pk.idx], r = x[0] && S.byId[x[0]];
+    pick = '<div class="pick">Move <b>' + esc(r ? r.name : x[1]) + "</b> " + clock(x[2]) + " → " + clock(x[3]) + " (" + f1((x[3] - x[2]) / 60) + " min) to lane " +
+      [0, 1, 2, 3, 4].map(function (li) { return '<button data-mvs="' + li + '" data-mvt="' + t + '"' + (li === pk.li ? " disabled" : "") + ">" + (li + 1) + "</button>"; }).join("") + ' <button data-mvx="' + t + '">×</button></div>';
+  }
+  return '<div class="edbar on"><button data-eundo="' + t + '"' + (e.hist.length ? "" : " disabled") + '>Undo</button><button data-ereset="' + t + '">Reset to auto</button>' +
+    '<button class="pri" data-elock="' + t + '"' + (ck.ok ? "" : ' disabled title="every lane must be the game length, with no overlap or gap"') + ">Lock it in</button>" +
+    '<button data-edit="' + t + '">Exit</button>' + (ck.ok ? "" : '<span class="sm bad">' + ck.lanes.filter(function (q) { return !q.ok; }).length + " lane(s) red</span>") + msg + "</div>" + pick +
+    '<div class="note">Pick a lane on a row (or drag the row onto a lane) to move his whole game; tap one of his bars to move that stint.</div>';
 }
 // V3 (Jon via the hub, 2026-12-18): Game > Players as the main view. The game's 5 lanes (V3.2: a row per player per lane he
 // played in, that lane's stints only, by first stint; each lane's total in its header, red unless it is the game length; an outline
@@ -330,17 +378,18 @@ function integTable(t, g, rs) {
     // V3.2 (Jon via the hub, 2026-12-18): one row per (lane, player), his stints and minutes in that lane only; a lane adds
     // up to the game length. Rows in a lane by first stint; his inputs on his most-minutes lane, other rows greyed.
     var mins = {}, lane = {};
+    var ck = DKLanes.check(g.lanes, T), lseg_i;
     g.lanes.forEach(function (ln, li) {
-      lsum[li] = 0;
+      lsum[li] = 0; lseg_i = 0;
       ln.forEach(function (x) {
         var k = x[0] || "n:" + x[1];
         (mins[k] = mins[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2];
         lsum[li] += x[3] - x[2];
         if (x[4]) (amb[k] = amb[k] || {})[li] = 1;
-        ((lseg[k] = lseg[k] || {})[li] = lseg[k][li] || []).push([x[2], x[3]]);
+        ((lseg[k] = lseg[k] || {})[li] = lseg[k][li] || []).push([x[2], x[3], lseg_i++]);
       });
     });
-    var slot = g.lanes.map(function (ln) { return posOf(ln[0][0], P[ln[0][0]]) || "?"; });
+    var slot = g.lanes.map(function (ln) { var k0 = (ln[0] || [])[0]; return posOf(k0, P[k0]) || "?"; });
     Object.keys(mins).forEach(function (k) {
       var m = mins[k], b = 0; for (var i = 1; i < 5; i++) if (m[i] > m[b]) b = i; lane[k] = b;
       var ls = [0, 1, 2, 3, 4].filter(function (li) { return m[li] > 0; });
@@ -368,7 +417,7 @@ function integTable(t, g, rs) {
     if (o && o.li != null) {        // a lane row: his stints and minutes in this lane only (his foul marks where they fall in it)
       var ss = lseg[k][o.li];
       var fts = (x && x[6] || []).filter(function (f) { return ss.some(function (q) { return f.t >= q[0] && f.t <= q[1]; }); });
-      tl = timeline(ss, nOT, fts); mn = f1(ss.reduce(function (s2, q) { return s2 + q[1] - q[0]; }, 0) / 60);
+      tl = timeline(ss, nOT, fts, g.edit ? { t: t, li: o.li, ov: ck.lanes[o.li].ov } : null); mn = f1(ss.reduce(function (s2, q) { return s2 + q[1] - q[0]; }, 0) / 60);
     } else if (x) {
       if (Math.abs(x[2]) > RECON_MAX) { tl = '<span class="tlx" title="the play-by-play rebuilds ' + f1(x[1] + x[2]) + ' min against the box\'s ' + f1(x[1]) + '">≈ play-by-play off by ' + f1(Math.abs(x[2])) + " min</span>"; mn = "≈" + f1(x[1]); }
       else { tl = timeline(x[3], nOT, x[6]); mn = f1(x[1]); }
@@ -376,18 +425,21 @@ function integTable(t, g, rs) {
     var name_ = '<div class="nmw"><span class="pl' + (r && S.sel.indexOf(k) >= 0 ? " on" : "") + '"' + (r ? ' data-sel="' + k + '"' : "") + ">" + tags + esc(name) + "</span>" +
       (a ? '<span class="ax" title="this lane\'s pairing is a guess">≈</span>' : "") +
       (sp ? '<span class="lc2" title="played in ' + sp.n + " lanes: " + esc(sp.tip) + ' min">' + sp.n + "L</span>" : "") +
-      (posOf(k, x) ? '<span class="pc">' + esc(posOf(k, x)) + "</span>" : "") + "</div>";
+      (posOf(k, x) ? '<span class="pc">' + esc(posOf(k, x)) + "</span>" : "") +
+      (g && g.edit && o && o.li != null ? '<select class="mvp" data-mvp="' + esc(k) + '" data-mvt="' + t + '" title="move his whole game to lane">' + [0, 1, 2, 3, 4].map(function (li) { return '<option value="' + li + '"' + (li === o.li ? " selected" : "") + ">L" + (li + 1) + "</option>"; }).join("") + "</select>" : "") + "</div>";
     var inputs = cp ? '<td colspan="6" class="n sm" title="his inputs are on his main lane\'s row">input on his main lane</td>' : r ? '<td class="n sal">' + (r.salary / 1000).toFixed(1) + '</td><td class="n ours">' + f1(S.final[k]) + '</td><td class="n gj">' + f1(S.gj[k]) + "</td>" +
       '<td class="in"><input inputmode="decimal" data-j="' + k + '" value="' + f1(+S.jon[k]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
       '<td class="in"><input inputmode="decimal" data-lo="' + k + '" placeholder="lo" value="' + (S.lo[k] == null ? "" : f1(S.lo[k])) + '"></td>' +
       '<td class="in"><input inputmode="decimal" data-hi="' + k + '" placeholder="hi" value="' + (S.hi[k] == null ? "" : f1(S.hi[k])) + '"></td>'
       : '<td colspan="6" class="n sm" title="not on tonight\'s slate">–</td>';
-    return '<tr class="' + [cls, nd ? "nd" : "", ob !== "none" ? "out" : "", sp ? "split" : "", cp ? "cp" : ""].join(" ").replace(/ +/g, " ").trim() + '"><td class="nt">' + name_ + tl +
+    var dd = g && g.edit && o && o.li != null ? ' draggable="true" data-drag="' + esc(k) + '" data-drop="' + o.li + '"' : "";
+    return '<tr class="' + [cls, nd ? "nd" : "", ob !== "none" ? "out" : "", sp ? "split" : "", cp ? "cp" : ""].join(" ").replace(/ +/g, " ").trim() + '"' + dd + '><td class="nt">' + name_ + tl +
       '</td><td class="n mn">' + mn + "</td>" + inputs + "</tr>";
   }
-  var body = groups.filter(function (gr) { return gr.length; }).map(function (gr, gi) {
-    var hd = gr.li == null ? "" : '<tr class="lh' + (lsum[gr.li] === T ? "" : " bad") + '" data-lane="' + gr.li + '"><td colspan="8">Lane ' + (gr.li + 1) + " · " + esc(posOf(g.lanes[gr.li][0][0], P[g.lanes[gr.li][0][0]]) || "?") +
-      ' <span class="lt" title="this lane\'s stints add up to ' + f1(lsum[gr.li] / 60) + " of the game's " + f1(T / 60) + ' min">' + (lsum[gr.li] / 60).toFixed(1) + "</span></td></tr>";
+  var body = groups.filter(function (gr) { return gr.length || (gr.li != null && g.edit); }).map(function (gr, gi) {
+    var c = gr.li == null ? null : ck.lanes[gr.li], why = c && !c.ok ? c.ov.map(function (q) { return "overlap " + clock(q[0]) + "–" + clock(q[1]); }).concat(c.gaps.map(function (q) { return "gap " + clock(q[0]) + "–" + clock(q[1]); })).join(" · ") : "";
+    var hd = gr.li == null ? "" : '<tr class="lh' + (c.ok ? "" : " bad") + '" data-lane="' + gr.li + '"' + (g.edit ? ' data-drop="' + gr.li + '"' : "") + '><td colspan="8">Lane ' + (gr.li + 1) + " · " + esc(posOf((g.lanes[gr.li][0] || [])[0], P[(g.lanes[gr.li][0] || [])[0]]) || "?") +
+      ' <span class="lt" title="this lane\'s stints add up to ' + f1(lsum[gr.li] / 60) + " of the game's " + f1(T / 60) + ' min">' + (lsum[gr.li] / 60).toFixed(1) + "</span>" + (why ? ' <span class="lw">' + esc(why) + "</span>" : "") + "</td></tr>";
     return (gi && !hd ? '<tr class="sp"><td colspan="8"></td></tr>' : "") + hd + gr.map(function (o, j) {
       return row(o.k, outline ? "lg" + (j === 0 ? " gt" : "") + (j === gr.length - 1 ? " gb" : "") : "", o.amb, o);
     }).join("");
@@ -410,7 +462,7 @@ function laneView(t, g) {
   var T = 2400 + 300 * (g.nOT || 0), sel = S.seg[t], ft = {};
   Object.keys(g.p).forEach(function (id) { (g.p[id][6] || []).forEach(function (f) { ft[id + ":" + f.t] = f; }); });
   var rows = g.lanes.map(function (lane, li) {
-    var pos = (g.p[lane[0][0]] || [])[4] || "";
+    var pos = (g.p[(lane[0] || [])[0]] || [])[4] || "";
     var segs = lane.map(function (x, si) {
       var key = li + ":" + si, f = ft[x[0] + ":" + x[3]];
       return '<i data-seg="' + t + '" data-k="' + key + '"' + (x[0] ? ' data-id="' + x[0] + '"' : "") + ' class="' + (x[4] ? "amb" : si % 2 ? "alt" : "") + (sel === key ? " on" : "") + '" style="left:' + pct(x[2], T) + ";width:" + pct(x[3] - x[2], T) + '">' +
@@ -502,6 +554,7 @@ function render() {
   if (!teams.length) { $("games").innerHTML = ""; return saveState(); }
   var cur = teams.find(function (x) { return x[0] === S.team; }) || teams[0]; S.team = cur[0];
   var when = gm[cur[3]] ? new Date(gm[cur[3]]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
+  ensureLocks(cur[0]);
   $("games").innerHTML = '<div class="tabs">' + teams.map(function (x) {
     var tot = teamTotal(x[0]), ok = Math.abs(tot - TEAM_MIN) <= TOL;
     return '<button data-tab="' + x[0] + '"' + (x[0] === S.team ? ' class="on"' : "") + ">" + esc(x[0]) + '<span class="tot ' + totCls(tot) + '" data-tot="' + x[0] + '">' + f1(r1(tot)) + "</span></button>";
@@ -527,6 +580,46 @@ function csv() {
   return head + "\n" + S.rows.filter(shown).map(function (r) {
     return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].concat(range(r.id) || ["", ""]).map(q).join(",");
   }).join("\n") + "\n";
+}
+// The lane locks: shadow_lanes/<TEAM>.json in the sync repo, { team, games: { <ESPN event>: { date, opp, locked_at, lanes } } }.
+// Read once per team (the API with his token, else the public raw file); written only by Lock it in / Unlock, never by Save.
+function lanePath(t) { return "shadow_lanes/" + t + ".json"; }
+function decode64(c) { return decodeURIComponent(escape(atob(String(c).replace(/\n/g, "")))); }
+async function readLocks(t) {
+  var c = syncCfg();
+  try {
+    if (c.token) {
+      var g = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + lanePath(t), { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token } });
+      if (g.status === 404) return { doc: { team: t, games: {} } };
+      if (g.ok) { var j = await g.json(); return { doc: JSON.parse(decode64(j.content)), sha: j.sha }; }
+      throw new Error("read failed (" + g.status + ")");
+    }
+    var r = await fetch("https://raw.githubusercontent.com/" + c.repo + "/main/" + lanePath(t) + "?t=" + Date.now(), { cache: "no-store" });
+    return { doc: r.ok ? await r.json() : { team: t, games: {} } };
+  } catch (e) { return { doc: { team: t, games: {} }, err: e.message }; }
+}
+function ensureLocks(t) {
+  if (S.locks[t]) return;
+  S.locks[t] = { team: t, games: {}, loading: true };
+  readLocks(t).then(function (x) { S.locks[t] = x.doc; if (x.err) S.lmsg[t] = { cls: "bad", text: "Couldn't read your locked lanes: " + x.err }; if (S.team === t) render(); });
+}
+async function saveLanes(t, mutate, what) {
+  var c = syncCfg();
+  S.lmsg[t] = { cls: "", text: what + "…" }; render();
+  try {
+    if (!c.token) throw new Error("no sync token on this browser (set it on the DK page's Sync)");
+    var cur = await readLocks(t);
+    if (cur.err) throw new Error(cur.err);
+    var doc = cur.doc; doc.team = t; doc.games = doc.games || {};
+    mutate(doc);
+    var r = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + lanePath(t), { method: "PUT", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token },
+      body: JSON.stringify({ message: "shadow lanes: " + t + " " + what.toLowerCase(), content: btoa(unescape(encodeURIComponent(JSON.stringify(doc, null, 1)))), sha: cur.sha }) });
+    if (!r.ok) throw new Error("save failed (" + r.status + ")");
+    S.locks[t] = doc;
+    S.lmsg[t] = { cls: "ok", text: what + " · saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) };
+    return true;
+  } catch (e) { S.lmsg[t] = { cls: "bad", text: what + " not saved: " + e.message + ". Your minutes are unaffected." }; return false; }
+  finally { render(); }
 }
 async function save() {
   var off = offTeams();
@@ -563,6 +656,7 @@ $("games").addEventListener("input", function (e) {
 $("games").addEventListener("click", function (e) {
   var tb = e.target.closest("[data-tab]");
   if (tb) { if (S.team !== tb.dataset.tab) S.sel = []; S.team = tb.dataset.tab; return render(); }
+  if (laneClick(e)) return;
   var sl = e.target.closest("[data-sel]"), us = e.target.closest("[data-unsel]");
   if (sl || us) { var id0 = (sl || us).dataset.sel || us.dataset.unsel, at = S.sel.indexOf(id0); if (at >= 0) S.sel.splice(at, 1); else if (sl) S.sel.push(id0); return render(); }
   var p = e.target.closest("[data-p]"), f = e.target.closest("[data-fit]");
@@ -575,7 +669,39 @@ $("games").addEventListener("click", function (e) {
   if (p) { S.open[p.dataset.p] = !S.open[p.dataset.p]; render(); }
   if (f) { fitRest(f.dataset.fit); render(); }
 });
-$("games").addEventListener("change", function (e) { var t = e.target.dataset.pp; if (t) { S.pp[t] = e.target.value; render(); } });
+$("games").addEventListener("change", function (e) {
+  var mv = e.target.dataset.mvp; if (mv != null) { edMove(e.target.dataset.mvt, function (L) { return DKLanes.movePlayer(L, mv, +e.target.value); }); return; }
+  var t = e.target.dataset.pp; if (t) { S.pp[t] = e.target.value; render(); }
+});
+// the lane editor's clicks and drags (one game per team at a time)
+function edMove(t, f) { var e = S.ed[t]; if (!e) return; e.hist.push(e.lanes); e.lanes = f(e.lanes); S.pk[t] = null; render(); }
+function laneClick(e) {
+  var b = e.target.closest("[data-edit],[data-eundo],[data-ereset],[data-elock],[data-eunlock],[data-stint],[data-mvs],[data-mvx]");
+  if (!b || b.disabled) return !!b;
+  var d = b.dataset, t = d.edit || d.eundo || d.ereset || d.elock || d.eunlock || d.stt || d.mvt || d.mvx, g = curGame(t);
+  if (!g) return true;
+  var ef = effGame(t, g);
+  if (d.edit) { if (S.ed[t] && S.ed[t].ev === g.event) delete S.ed[t]; else S.ed[t] = { ev: g.event, lanes: ef.g.lanes.map(function (l) { return l.map(function (x) { return x.slice(); }); }), hist: [] }; S.pk[t] = null; render(); }
+  else if (d.eundo) { var x = S.ed[t]; if (x && x.hist.length) { x.lanes = x.hist.pop(); S.pk[t] = null; render(); } }
+  else if (d.ereset) edMove(t, function () { return autoLanes(t, g).lanes.map(function (l) { return l.map(function (y) { return y.slice(); }); }); });
+  else if (d.stint) { var q = d.stint.split(":"); S.pk[t] = S.pk[t] && S.pk[t].li === +q[0] && S.pk[t].idx === +q[1] ? null : { li: +q[0], idx: +q[1] }; render(); }
+  else if (d.mvs) { var p = S.pk[t]; if (p) edMove(t, function (L) { return DKLanes.moveStint(L, p.li, p.idx, +d.mvs); }); }
+  else if (d.mvx) { S.pk[t] = null; render(); }
+  else if (d.elock) {
+    var E = S.ed[t]; if (!E || !DKLanes.check(E.lanes, DKLanes.len(g.nOT)).ok) return true;
+    saveLanes(t, function (doc) { doc.games[g.event] = { date: g.date, opp: g.opp, locked_at: new Date().toISOString(), lanes: DKLanes.pack(E.lanes) }; }, "Lock " + gameShort(g).replace(/<[^>]*>/g, ""))
+      .then(function (ok) { if (ok) { delete S.ed[t]; render(); } });
+  }
+  else if (d.eunlock) saveLanes(t, function (doc) { delete doc.games[g.event]; }, "Unlock " + gameShort(g).replace(/<[^>]*>/g, ""));
+  return true;
+}
+$("games").addEventListener("dragstart", function (e) { var r = e.target.closest && e.target.closest("[data-drag]"); if (r) { e.dataTransfer.setData("text/plain", r.dataset.drag); e.dataTransfer.effectAllowed = "move"; } });
+$("games").addEventListener("dragover", function (e) { var r = e.target.closest && e.target.closest("[data-drop]"); if (r) { e.preventDefault(); document.querySelectorAll(".dropto").forEach(function (x) { x.classList.remove("dropto"); }); r.classList.add("dropto"); } });
+$("games").addEventListener("drop", function (e) {
+  var r = e.target.closest && e.target.closest("[data-drop]"), k = e.dataTransfer.getData("text/plain"), t = S.team;
+  if (!r || !k || !S.ed[t]) return;
+  e.preventDefault(); edMove(t, function (L) { return DKLanes.movePlayer(L, k, +r.dataset.drop); });
+});
 $("nSeg").addEventListener("click", function (e) { if (e.target.dataset.n) { S.n = +e.target.dataset.n; ls("dkshadow:n", S.n); render(); } });
 $("slate").addEventListener("change", function () { pick(this.value); });
 $("save").addEventListener("click", save);
