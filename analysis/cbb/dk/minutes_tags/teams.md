@@ -2,6 +2,8 @@
 
 Built by scripts/dk_minutes_tags.py from the Minutes card (Ours = final minutes at lock). Insulated: on our number (within 5) in 75%+ of 4+ games. Swingy: on it in 40% or fewer of 3+ games, off by 6+ on average. Only games where the player mattered before and after count.
 
+Descriptive only: insulated and swingy rest on 3 to 7 games per player. Read them as what happened so far, not as a rule for projecting minutes.
+
 ## BAMA (7 games, avg miss 49)
 Shapes: ONE-OFF 2, ROTATION 2, TEAM-MISS 1, CLEAN 1, SWAP 1
 Games: 11-24 BAY@BAMA TIGHT ONE-OFF; 11-26 BAMA@KSU ONE-OFF; 11-27 MIA@BAMA TIGHT ROTATION; 12-02 BAMA@MIA TEAM-MISS; 12-08 UH@BAMA CLEAN; 12-12 STJN@BAMA ROTATION; 12-16 BAMA@USF SWAP
