@@ -21,6 +21,8 @@
 //   the game's players in its lanes (each starter heading the lane he started in, an outline per lane, ≈ on a guessed lane,
 //   a G / F / C chip), each row with Sal, Ours, GJ, You, Lo, Hi inline; tonight's players not in that game at the bottom;
 //   what he types stays when he pages games and is the same in every view; the old checks run through the tabs.
+//   A player with 4+ min in another lane shows there too (that lane's stints, greyed, no input, an "nL" chip); a tapped name
+//   stacks his last games under the view (× removes, a new tab clears); "Ours · You x / 200 (±d)", amber under, red over.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -146,8 +148,28 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "V3: Game > Players by default, 5 outlined lane groups, each headed by its starter in lane order", it.players && it.groups === 5 && it.ends === 5 &&
       JSON.stringify(it.heads.map(h => h[0])) === JSON.stringify(heads) && it.heads.every(h => h[1]), JSON.stringify([it.heads, heads]));
     const inGame = Object.keys(A0.p).map(k => MOR[k].name), nonDk = [...new Set(A0.lanes.flat().filter(x => !x[0]).map(x => x[1]))];
-    check(W + "V3: every player in that game once (" + inGame.length + " on tonight's slate + " + nonDk.length + " not)", it.names.length === inGame.length + nonDk.length &&
-      new Set(it.names).size === it.names.length && inGame.every(n => it.names.includes(n)), JSON.stringify([it.names.length, inGame.length, nonDk]));
+    // the fixture's lane minutes: main lane (a starter's own, else the most), plus each other lane with 240+ s
+    const lm = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (lm[k] = lm[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
+    const mainL = {}; Object.keys(lm).forEach(k => { mainL[k] = lm[k].indexOf(Math.max(...lm[k])); }); A0.lanes.forEach((l, li) => { mainL[l[0][0] || "n:" + l[0][1]] = li; });
+    const nm2 = k => k.startsWith("n:") ? k.slice(2) : MOR[k].name;
+    const wantRows = Object.keys(lm).flatMap(k => lm[k].map((m, li) => [k, li, m]).filter(([, li, m]) => li === mainL[k] || m >= 240).map(([, li]) => [nm2(k), li, li !== mainL[k], lm[k].filter((m, l2) => l2 === mainL[k] || m >= 240).length]));
+    const got3 = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => {
+      if (r.classList.contains("gt")) g++; const c = r.querySelector(".lc2");
+      return [r.querySelector(".pl").lastChild.textContent, g, r.classList.contains("cp"), c ? +c.textContent.replace("L", "") : 1, !!r.querySelector("[data-j]"), parseFloat(r.querySelector(".mn").textContent) || 0]; }); });
+    const key = r => r.slice(0, 4).join("|");
+    check(W + "V3: a row per player per lane with 4+ min (his main lane plus copies: " + wantRows.filter(r => r[2]).length + "), every copy greyed with no input and an nL chip",
+      JSON.stringify(got3.map(key).sort()) === JSON.stringify(wantRows.map(r => r.join("|")).sort()) && got3.every(r => r[2] ? !r[4] : (MOR[Object.keys(MOR).find(k => MOR[k].name === r[0])] ? r[4] : true)),
+      JSON.stringify([got3.filter(r => !wantRows.some(w => w.join("|") === key(r))).slice(0, 4), wantRows.filter(w => !got3.some(r => key(r) === w.join("|"))).slice(0, 4)]));
+    check(W + "V3: one input row per player (" + inGame.length + "), so the total and the save are unchanged",
+      await pg.evaluate(() => { const ids = [...document.querySelectorAll('.team[data-team="ASU"] .it [data-j]')].map(i => i.dataset.j); return new Set(ids).size === ids.length; }) && got3.filter(r => r[4]).length + it.rest.length === new Set(got3.filter(r => r[4]).map(r => r[0]).concat(it.rest)).size);
+    // a copy row is exactly his time in that lane; each player's rows add up to his game (a main row without copies shows the box's minutes);
+    // all the rows together are the team's 200 (the box's rounding)
+    const keyOf = n => Object.keys(lm).find(k => nm2(k) === n);
+    check(W + "V3: each copy row shows his minutes in that lane only", got3.filter(r => r[2]).every(r => Math.abs(r[5] - lm[keyOf(r[0])][r[1]] / 60) <= 0.051), JSON.stringify(got3.filter(r => r[2])));
+    const perP = {}; got3.forEach(r => { perP[r[0]] = (perP[r[0]] || 0) + r[5]; });
+    check(W + "V3: each player's rows add up to his minutes in that game", Object.keys(lm).every(k => Math.abs(perP[nm2(k)] - lm[k].reduce((a, b) => a + b, 0) / 60) <= 1), JSON.stringify(perP));
+    const all5 = got3.reduce((a, r) => a + r[5], 0);
+    check(W + "V3: all the rows add up to the team's 200 min (box rounding)", Math.abs(all5 - 200) <= 1.5, all5);
     // the lane each bench player lands in: the most minutes there (the fixture's lanes)
     const home = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (home[k] = home[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
     A0.lanes.forEach((l, li) => { home[l[0][0] || "n:" + l[0][1]] = li; });
@@ -155,9 +177,26 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const grp = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => { if (r.classList.contains("gt")) g++; return [r.querySelector(".pl").lastChild.textContent, g]; }); });
     const want = Object.entries(home).map(([k, li]) => [k.startsWith("n:") ? k.slice(2) : MOR[k].name, li]);
     check(W + "V3: each player in the lane where he played the most (starters in their own)", want.every(([n, li]) => grp.some(([m, g]) => m === n && g === li)), JSON.stringify(want.filter(([n, li]) => !grp.some(([m, g]) => m === n && g === li))));
-    const ambWant = Object.keys(home).filter(k => A0.lanes[home[k]].some(x => (x[0] || "n:" + x[1]) === k && x[4])).map(k => k.startsWith("n:") ? k.slice(2) : MOR[k].name).sort();
-    check(W + "V3: ≈ on the players whose lane pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
+    const ambWant = wantRows.filter(([n, li]) => A0.lanes[li].some(x => (x[0] ? MOR[x[0]].name : x[1]) === n && x[4])).map(r => r[0]).sort();
+    check(W + "V3: ≈ on each lane row whose pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
     check(W + "V3: a G / F / C chip on every row of the game, ESPN's position", it.pos.every(p => /^[GFC]$/.test(p)) && it.pos.length === it.names.length, JSON.stringify(it.pos));
+    // the counter: Ours and You against 200, the over / under explicit
+    const hdr = await pg.evaluate(() => document.querySelector('.team[data-team="ASU"] .thd').textContent);
+    check(W + "V3: the header reads Ours … · You x / 200 (±d)", /Ours [\d.]+ · You [\d.]+ \/ 200 \((0|[+−][\d.]+)\)/.test(hdr), hdr);
+    check(W + "V3: the header stays on screen (sticky)", await pg.evaluate(() => getComputedStyle(document.querySelector(".team .thd")).position === "sticky"));
+    // the stack: two taps, in order; × removes; a new tab clears it
+    const nms = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it .pl[data-sel]')].slice(0, 2).map(e => [e.dataset.sel, e.lastChild.textContent]));
+    await pg.click('.team[data-team="ASU"] .it .pl[data-sel="' + nms[1][0] + '"]');
+    await pg.click('.team[data-team="ASU"] .it .pl[data-sel="' + nms[0][0] + '"]');
+    const st1 = await pg.evaluate(() => [...document.querySelectorAll(".selp")].map(d => [d.querySelector(".selh b").textContent, d.querySelectorAll(".tlt tbody tr").length, /Why ours/.test(d.textContent)]));
+    check(W + "V3: two taps stack two logs in tap order, each his last 7 games and Why ours", JSON.stringify(st1.map(x => x[0])) === JSON.stringify([nms[1][1], nms[0][1]]) && st1.every(x => x[1] === 7 && x[2]), JSON.stringify(st1));
+    await pg.click('[data-unsel="' + nms[1][0] + '"]');
+    const st2 = await pg.evaluate(() => [...document.querySelectorAll(".selp .selh b")].map(b => b.textContent));
+    check(W + "V3: × removes one", JSON.stringify(st2) === JSON.stringify([nms[0][1]]), JSON.stringify(st2));
+    const ovs = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(W + "V3: no horizontal overflow with the stack", ovs[0] <= ovs[1], ovs);
+    await tab(pg, "ORST"); await tab(pg, "ASU");
+    check(W + "V3: another tab clears the stack", await pg.evaluate(() => !document.querySelector(".selp")));
     check(W + "V3: Sal, Ours, GJ, You, Lo, Hi inline on each row (no expanding row)", it.inline);
     const restWant = (await rowsHere(pg)).filter(r => !inGame.includes(r.name)).map(r => r.name);
     check(W + "V3: tonight's players not in that game at the bottom (" + restWant.join(", ") + ")", /not in this game/.test(it.restNote) && JSON.stringify(it.rest) === JSON.stringify(restWant) && restWant.length > 0, JSON.stringify([it.rest, restWant]));
@@ -167,7 +206,10 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.fill(first, "31");
     await pg.fill('.team[data-team="ASU"] .it input[data-lo="' + firstId + '"]', "27");
     const t1 = await totals(pg), tabTot = await pg.textContent('[data-tab="ASU"] .tot');
-    check(W + "V3: an edit moves the team total and the tab's total", /bad/.test(t1.ASU[1]) && tabTot !== "200" && tabTot === t1.ASU[0].split(" ")[0], JSON.stringify([t1.ASU, tabTot]));
+    const dev = await pg.evaluate(() => [document.querySelector('[data-dev="ASU"]').textContent, document.querySelector('[data-dev="ASU"]').className]);
+    const over = parseFloat(t1.ASU[0]) > 200;
+    check(W + "V3: an edit moves the team total, the tab's total and the over / under (red over, amber under)", (over ? /bad/ : /under/).test(t1.ASU[1]) && tabTot !== "200" &&
+      tabTot === t1.ASU[0].split(" ")[0] && (over ? /^\(\+/ : /^\(−/).test(dev[0]) && dev[1].includes(over ? "bad" : "under"), JSON.stringify([t1.ASU, tabTot, dev]));
     await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="1"]');
     const kept2 = await pg.evaluate(id => [document.querySelector('[data-j="' + id + '"]').value, document.querySelector('[data-lo="' + id + '"]').value, document.querySelector(".gnav .gt").textContent], firstId);
     check(W + "V3: paging to the older game keeps his 31 and low 27", kept2[0] === "31" && kept2[1] === "27" && /\(2 of 7\)/.test(kept2[2]), JSON.stringify(kept2));
