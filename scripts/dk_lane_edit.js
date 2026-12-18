@@ -4,7 +4,8 @@
 //   analysis/cbb/dk/team_stints/<slate>.json has them (scripts/dk_team_stints.py lanes()). A player's key is his DK id,
 //   else "n:" + his ESPN short name.
 //   check(): each lane must add up to the game length with no overlap and no gap (the partition Jon reads).
-//   movePlayer() / moveStint(): his whole game, or one stint, to another lane; nothing else moves.
+//   movePlayer() / moveStint(): his whole game, or one stint, to another lane (or the bench, list 6); nothing else moves.
+//   seed() / ready(): Jon's manual start (starters in lanes 1-5, the rest on the bench) and whether a build can be locked.
 //   repair(): the auto lanes rebuilt from a game's own segments (starters own their lanes; the bench fills the gaps),
 //   in parity with scripts/dk_team_stints.py lanes(). A lock is that one game's lanes only (Jon, 2026-12-18: no carry-over).
 (function (root, f) { if (typeof module === "object" && module.exports) module.exports = f(); else root.DKLanes = f(); })(this, function () {
@@ -118,5 +119,17 @@
     (auto || []).forEach(function (l) { l.forEach(function (x) { amb[key(x) + ":" + x[2]] = x[4]; }); });
     return saved.map(function (l) { return l.map(function (s) { var nd = s[0].indexOf("n:") === 0; return [nd ? "" : s[0], nd ? s[0].slice(2) : "", s[1], s[2], amb[s[0] + ":" + s[1]] || 0]; }); });
   }
-  return { key: key, len: len, check: check, movePlayer: movePlayer, moveStint: moveStint, repair: repair, same: same, pack: pack, unpack: unpack };
+  // Jon's manual start (via the hub, 2026-12-18): the 5 starters in lanes 1-5 with all their segments, everyone else's
+  // segments in a 6th list, the bench (unassigned). Segments are the file's (cut where the auto lanes switch a player's
+  // lane, so a valid build always exists); no ≈. Returns 6 lists, or null for a game without clean lanes.
+  function seed(g) {
+    if (!g.lanes || g.lanes.length !== 5) return null;
+    var out = [[], [], [], [], [], []], own = {};
+    g.lanes.forEach(function (l, li) { l.forEach(function (x) { if (x[2] === 0) own[key(x)] = li; }); });
+    g.lanes.forEach(function (l) { l.forEach(function (x) { var li = own[key(x)]; out[li == null ? 5 : li].push([x[0], x[1], x[2], x[3], 0]); }); });
+    return out.map(sortLane);
+  }
+  // a build Jon can lock: lanes 1-5 each the game length with no overlap or gap, and nobody left on the bench
+  function ready(lanes, T) { return check(lanes.slice(0, 5), T).ok && !(lanes[5] || []).length; }
+  return { key: key, len: len, check: check, movePlayer: movePlayer, moveStint: moveStint, repair: repair, same: same, pack: pack, unpack: unpack, seed: seed, ready: ready };
 });

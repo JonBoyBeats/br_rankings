@@ -24,6 +24,26 @@ for (const [lab, f] of files) {
   check(lab + ": every starter's minutes are all in his starting lane (" + st1 + " of " + st + ")", st1 === st && st > 0);
 }
 
+// 1b. Jon's manual start: seed() puts each starter's minutes in his lane and the rest on the bench; placing each bench
+// segment where the file has it is a complete build (ready()), so a valid build always exists
+for (const [lab, f] of files) {
+  if (!fs.existsSync(f)) continue;
+  const D = JSON.parse(fs.readFileSync(f)); let n = 0, okSeed = 0, okBuild = 0, notReady = 0;
+  for (const v of Object.values(D.teams)) for (const g of v.games) {
+    if (!g.five_ok) continue; n++;
+    const s0 = L.seed(g), T = L.len(g.nOT);
+    if (s0.length === 6 && s0.slice(0, 5).every((l, li) => new Set(l.map(L.key)).size === 1 && L.key(l[0]) === L.key(g.lanes[li][0])) && s0[5].every(x => !s0.slice(0, 5).some(l => L.key(l[0]) === L.key(x))) && s0.flat().every(x => !x[4])) okSeed++;
+    if (!L.ready(s0, T)) notReady++;
+    let cur = s0;
+    while (cur[5].length) { const x = cur[5][0]; cur = L.moveStint(cur, 5, 0, g.lanes.findIndex(l => l.some(y => L.key(y) === L.key(x) && y[2] === x[2] && y[3] === x[3]))); }
+    if (L.ready(cur, T) && L.same(cur.slice(0, 5), g.lanes)) okBuild++;
+  }
+  check(lab + ": seed(): the 5 starters alone in lanes 1-5, everyone else on the bench, no ≈ (" + okSeed + " of " + n + "); not ready to lock (" + notReady + ")", okSeed === n && notReady === n);
+  check(lab + ": placing every bench segment where the file has it is a complete build: ready() and the file's lanes (" + okBuild + " of " + n + ")", okBuild === n);
+}
+check("ready() is false with anyone left on the bench, even with 5 clean lanes", !L.ready(MZfile().lanes.concat([[["x", "", 0, 10, 0]]]), L.len(MZfile().nOT)) && L.ready(MZfile().lanes.concat([[]]), L.len(MZfile().nOT)));
+function MZfile() { return JSON.parse(fs.readFileSync(files[1][1])).teams.MIZZ.games[0]; }
+
 // 2. moves: MIZZ 12-12 @ NEB (lane 3 is Crowe + Rowe)
 const D18 = JSON.parse(fs.readFileSync(files[1][1])), MZ = D18.teams.MIZZ.games[0], T = L.len(MZ.nOT);
 const rowe = MZ.lanes[2].find(x => x[0] && x[2] > 0)[0];

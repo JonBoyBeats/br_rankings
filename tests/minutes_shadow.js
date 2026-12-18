@@ -72,7 +72,8 @@ async function open(browser, width, opts) {
   await pg.addInitScript(o => {
     if (o.local) localStorage.setItem("dkcbb:158001", JSON.stringify({ outs: o.outs }));
     localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "JonBoyBeats/dk-sync", token: "test" }));
-  }, { local: !!opts.local, outs: MARKS.outs });
+    if (o.drafts && !sessionStorage.getItem("seeded")) { Object.keys(o.drafts).forEach(k => localStorage.setItem(k, JSON.stringify(o.drafts[k]))); sessionStorage.setItem("seeded", "1"); }
+  }, { local: !!opts.local, outs: MARKS.outs, drafts: opts.drafts || null });
   await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
   await pg.waitForSelector(".team [data-j]");
   return { ctx, pg, errors, puts, lanePuts, store };
@@ -95,7 +96,10 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   const browser = await chromium.launch();
   for (const width of [390, 1280]) {
     const W = width + " px: ";
-    const { ctx, pg, errors, puts } = await open(browser, width, { local: true, time: "2026-12-14T20:00:00Z" });
+    // ASU's latest game opens on a complete draft equal to the file's lanes (the manual editor's start is starters + bench;
+    // this block checks how a built game reads)
+    const A0f = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json"))).teams.ASU.games[0], LEf = require(path.join(ROOT, "scripts/dk_lane_edit.js"));
+    const { ctx, pg, errors, puts } = await open(browser, width, { local: true, time: "2026-12-14T20:00:00Z", drafts: { ["dkshadow:lanes:ASU:" + A0f.event]: LEf.pack(A0f.lanes.concat([[]])) } });
     const rows = await rowsOf(pg), by = Object.fromEntries(rows.map(r => [r.name, r]));
     const card = {}; CARD.teams.forEach(t => t.players.forEach(p => { card[p.name] = p.ours; }));
     const diff = rows.filter(r => card[r.name] != null && Math.abs(parseFloat(r.ours) - card[r.name]) > 0.051).map(r => r.name + " " + r.ours + " vs " + card[r.name]);
@@ -181,12 +185,11 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const perP = {}; got3.forEach(r => { perP[r[0]] = (perP[r[0]] || 0) + r[5]; });
     check(W + "V3.2: each player's lane rows add up to his minutes in that game", Object.keys(lm).every(k => Math.abs(perP[nm2(k)] - lm[k].reduce((a, b) => a + b, 0) / 60) <= 0.051 * nL(k)) &&
       Object.keys(A0.p).every(k => Math.abs(perP[MOR[k].name] - A0.p[k][1]) <= 1), JSON.stringify(perP));
-    const G = (2400 + 300 * (A0.nOT || 0)) / 60, lh = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it tr.lh')].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]));
+    const G = (2400 + 300 * (A0.nOT || 0)) / 60, lh = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it tr.lh:not(.bench)')].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]));
     check(W + "V3.2: 5 lane headers, each " + G.toFixed(1) + " and none red", lh.length === 5 && lh.every(x => x[0] === G.toFixed(1) && !x[1]), JSON.stringify(lh));
     const sumBy = [0, 1, 2, 3, 4].map(li => got3.filter(r => r[1] === li).reduce((a, r) => a + r[5], 0));
     check(W + "V3.2: each lane's rows add up to the game length (row rounding)", sumBy.every(v => Math.abs(v - G) <= 0.051 * got3.length / 5 + 0.001), JSON.stringify(sumBy));
-    const ambWant = wantRows.filter(([n, li]) => A0.lanes[li].some(x => (x[0] ? MOR[x[0]].name : x[1]) === n && x[4])).map(r => r[0]).sort();
-    check(W + "V3: ≈ on each lane row whose pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
+    check(W + "manual lanes: no ≈ on a built game (his lanes are his, not a guess)", it.amb.length === 0, JSON.stringify(it.amb));
     check(W + "V3: a G / F / C chip on every row of the game, ESPN's position", it.pos.every(p => /^[GFC]$/.test(p)) && it.pos.length === it.names.length, JSON.stringify(it.pos));
     // the counter: Ours and You against 200, the over / under explicit
     const hdr = await pg.evaluate(() => document.querySelector('.team[data-team="ASU"] .thd').textContent);
@@ -341,104 +344,106 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   const SD2 = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
   const all = await open(browser, 1280, {}), seen = [];
   for (const t of Object.keys(SD2.teams)) {
-    await tab(all.pg, t);
+    await tab(all.pg, t); await all.pg.waitForFunction(t => S.locks[t] && !S.locks[t].loading, t);
     for (let gi = 0; gi < 40; gi++) {
       seen.push(await all.pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
         const ids = [...T.querySelectorAll(".it [data-j]")].map(i => i.dataset.j);
-        return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]),
-          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent), T.querySelectorAll(".it .ax").length]; }, t));
+        return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh:not(.bench)")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad"), r.classList.contains("amb")]),
+          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent), T.querySelectorAll(".it .ax").length,
+          [0, 1, 2, 3, 4].map(li => T.querySelectorAll('tr[data-drag][data-drop="' + li + '"]').length), !!T.querySelector("tr.lh.bench")]; }, t));
       const nx = '.team[data-team="' + t + '"] [data-gi][data-d="1"]';
       if (await all.pg.evaluate(s => !document.querySelector(s) || document.querySelector(s).disabled, nx)) break;
       await all.pg.click(nx);
     }
   }
-  const okG = ([, lh, one, fb]) => one && (fb ? !lh.length : lh.length === 5 && lh.every(x => x[0] === lh[0][0] && !x[1] && ["40.0", "45.0", "50.0", "55.0"].includes(x[0])));
+  const okG = ([, lh, one, fb, ax, per, bench]) => one && (fb ? !lh.length : lh.length === 5 && bench && ax === 0 && per.every(n => n === 1) && lh.every(x => !x[1] && (x[2] || ["40.0", "45.0", "50.0", "55.0"].includes(x[0]))));
   const cl = seen.filter(x => !x[3]);
-  check("V3.2: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes): 5 lane headers at the game length (" + [...new Set(cl.map(x => x[1][0][0]))].join(", ") + "), none red, one input row per player; the rest no lanes",
+  check("manual lanes: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes) opens fresh: 5 lanes, each just its starter, open (amber unless he played it all; none red), a Bench group, no ≈, one input row per player; the rest no lanes",
     cl.length > 20 && seen.every(okG), JSON.stringify(seen.filter(x => !okG(x)).slice(0, 3)));
-  const axN = cl.reduce((a, x) => a + x[4], 0), axF = Object.values(SD2.teams).reduce((a, v) => a + v.games.filter(g => g.five_ok).reduce((b, g) => b + g.lanes.flat().filter(x => x[4]).length, 0), 0);
-  check("V3.3: the guessed pairings still show: " + axN + " ≈ rows over the clean games paged (the file has " + axF + " ≈ segments)", axN > 0 && axF > 0, [axN, axF]);
   check("no page errors (all games)", !all.errors.length, all.errors.join(" | "));
   await all.ctx.close();
-  // The lane editor (Jon via the hub, 2026-12-18), ASU's latest fixture game
+  // The lane editor (Jon via the hub, 2026-12-18; manual build), ASU's latest fixture game
   {
-    const LE = require(path.join(ROOT, "scripts/dk_lane_edit.js")), G0 = SD2.teams.ASU.games[0], TT = LE.len(G0.nOT), ev = G0.event;
-    // a stint swap that keeps the partition: two segments in different lanes with the same seconds
-    let sw = null;
-    G0.lanes.forEach((l, li) => l.forEach((x, i) => { if (sw || x[2] === 0) return; G0.lanes.forEach((m, lj) => { if (sw || lj === li) return; const j = m.findIndex(y => y[2] === x[2] && y[3] === x[3] && y[2] > 0); if (j >= 0) sw = [li, i, lj, j]; }); }));
-    const mv1 = sw && LE.moveStint(G0.lanes, sw[0], sw[1], sw[2]), j2 = sw && mv1[sw[2]].findIndex(y => LE.key(y) === LE.key(G0.lanes[sw[2]][sw[3]]) && y[2] === G0.lanes[sw[2]][sw[3]][2]);
-    const want = sw && LE.moveStint(mv1, sw[2], j2, sw[0]);
-    check("lane editor: the fixture has a one-stint swap to lock (" + JSON.stringify(sw) + ")", !!sw && LE.check(want, TT).ok && !LE.same(want, G0.lanes));
-    const store = {}, E = await open(browser, 1280, { store });
-    const pg = E.pg, laneRows = () => pg.evaluate(() => { let li = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.dataset.drag || r.classList.contains("lg")).map(r => r.classList.contains("lh") ? "|" : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","); });
-    const st = () => pg.evaluate(() => { const T = document.querySelector('.team[data-team="ASU"]'), lk = T.querySelector("[data-elock]");
-      return { on: !!T.querySelector(".edbar.on"), red: T.querySelectorAll("tr.lh.bad").length, lock: lk ? !lk.disabled : null, ov: T.querySelectorAll(".tl s.ov").length, why: [...T.querySelectorAll("tr.lh .lw")].map(e => e.textContent).join(" | "),
-        pick: !!T.querySelector(".pick"), chip: [...T.querySelectorAll(".gnav .lk")].map(e => e.textContent).join(","), msg: (T.querySelector("[data-lanesave]") || {}).textContent || "" }; });
-    await tab(pg, "ASU");
-    const before = await laneRows();
-    await pg.click('[data-edit="ASU"]');
-    let s0 = await st();
-    check("lane editor: Edit lanes opens the bar (Undo, Reset to auto, Lock it in, Exit), every lane clean, Lock enabled, an editing chip", s0.on && s0.red === 0 && s0.lock && /editing/.test(s0.chip), JSON.stringify(s0));
-    // move a whole player (the lane picker): a bench player of lane 1 into lane 2
-    const mvp = await pg.evaluate(() => { const r = [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drop="0"][data-drag]')][1]; return r ? r.dataset.drag : null; });
-    await pg.selectOption('.team[data-team="ASU"] select[data-mvp="' + mvp + '"][data-mvt="ASU"] >> nth=0', "1");
-    const s1 = await st();
-    check("lane editor: his whole game into another lane turns lanes red (overlap hatched, the header says where), Lock disabled", s1.red >= 1 && !s1.lock && s1.ov > 0 && /overlap/.test(s1.why), JSON.stringify(s1));
+    const LE = require(path.join(ROOT, "scripts/dk_lane_edit.js")), G0 = SD2.teams.ASU.games[0], TT = LE.len(G0.nOT), ev = G0.event, DK = "dkshadow:lanes:ASU:" + ev;
+    const T = '.team[data-team="ASU"]', seed = LE.seed(G0), benchKeys = new Set(seed[5].map(LE.key));
+    const laneOf = x => G0.lanes.findIndex(l => l.some(y => LE.key(y) === LE.key(x) && y[2] === x[2] && y[3] === x[3]));
+    const store = {}, E = await open(browser, 1280, { store }), pg = E.pg;
+    const st = p => p.evaluate(() => { const T = document.querySelector('.team[data-team="ASU"]'), lk = T.querySelector("[data-elock]"), bh = T.querySelector("tr.lh.bench");
+      return { on: !!T.querySelector(".edbar.on"), editBtn: !!T.querySelector("[data-edit]"), lock: lk ? !lk.disabled : null, amb: T.querySelectorAll("tr.lh.amb").length, red: T.querySelectorAll("tr.lh.bad").length,
+        ov: T.querySelectorAll(".tl s.ov").length, bench: bh ? bh.textContent : null, drag: T.querySelectorAll("tr[data-drag]").length, unlock: !!T.querySelector("[data-eunlock]"),
+        chip: [...T.querySelectorAll(".gnav .lk")].map(e => e.textContent).join(","), gst: [...T.querySelectorAll(".gst button")].map(e => e.className + "|" + e.textContent),
+        why: (T.querySelector(".edbar") || {}).textContent || "", pick: !!T.querySelector(".pick"), msg: (T.querySelector("[data-lanesave]") || {}).textContent || "" }; });
+    const laneRows = p => p.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.classList.contains("lg"))
+      .map(r => r.classList.contains("lh") ? "|" + r.dataset.lane : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","));
+    const perLane = p => p.evaluate(() => [0, 1, 2, 3, 4, 5].map(li => document.querySelectorAll('.team[data-team="ASU"] tr[data-drag][data-drop="' + li + '"]').length));
+    await tab(pg, "ASU"); await pg.waitForSelector(T + " .edbar.on");
+    // 1. a fresh game: starters in lanes 1-5, the rest on the bench, always in edit, Lock off
+    const s0 = await st(pg), pl0 = await perLane(pg);
+    check("lane editor: a fresh game opens in edit (no Edit toggle): the 5 starters, one per lane, everyone else on Bench, unassigned (" + benchKeys.size + "), no chip",
+      s0.on && !s0.editBtn && pl0.slice(0, 5).every(n => n === 1) && pl0[5] === benchKeys.size && new RegExp("Bench, unassigned · " + benchKeys.size + " players").test(s0.bench) && s0.chip === "", JSON.stringify([s0, pl0]));
+    check("lane editor: fresh, every lane amber (time open), none red, Lock disabled; the game nav marks it blank", s0.amb === 5 && s0.red === 0 && s0.lock === false && /lane 1: [\d.]+ min open/.test(await pg.textContent(T + " tr.lh[data-lane='0']")) && /blank on/.test(s0.gst[0]), JSON.stringify(s0));
+    // 2. build by hand: tap each bench segment, then its lane (the file's lanes are one complete build)
+    let cur = seed, steps = 0;
+    const place = async (n) => { for (let i = 0; i < n && cur[5].length; i++) { const li = laneOf(cur[5][0]); await pg.click(T + ' [data-stint="5:0"]'); await pg.click(T + ' .pick [data-mvs="' + li + '"]'); cur = LE.moveStint(cur, 5, 0, li); steps++; } };
+    await place(Math.floor(seed[5].length / 2));
+    const s1 = await st(pg);
+    check("lane editor: half built (" + steps + " stints placed): Lock still disabled, a draft chip, the nav marks it draft, saved in this browser", s1.lock === false && /draft/.test(s1.chip) && /draft on/.test(s1.gst[0]) && (await pg.evaluate(k => localStorage.getItem(k) != null, DK)), JSON.stringify(s1));
+    // drag: a bench row (his whole remaining game) into lane 1 overlaps; Undo; one placed bar dragged back to Bench
+    const bk = await pg.evaluate(() => (document.querySelector('.team[data-team="ASU"] tr[data-drag][data-drop="5"]') || {}).dataset.drag);
+    const half = await laneRows(pg);
+    await pg.dragAndDrop(T + ' tr[data-drag="' + bk + '"][data-drop="5"]', T + ' tr.lh[data-lane="0"]');
+    const s2 = await st(pg);
+    check("lane editor: dragging a bench row into a lane moves his whole bench game there (that lane red, overlap hatched)", s2.red >= 1 && s2.ov > 0 && !(await pg.$(T + ' tr[data-drag="' + bk + '"][data-drop="5"]')), JSON.stringify(s2));
     await pg.click('[data-eundo="ASU"]');
-    check("lane editor: Undo puts it back, all clean", (await st()).red === 0 && (await laneRows()) === before);
-    // one stint: tap a bar, pick a lane
-    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]');
-    const s2 = await st();
-    await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[2] + '"]');
-    const s3 = await st();
-    check("lane editor: a tapped bar opens the lane picker; moving that one stint makes its lanes red", s2.pick && s3.red === 2 && !s3.lock && !s3.pick, JSON.stringify([s2, s3]));
-    await pg.click('[data-ereset="ASU"]');
-    check("lane editor: Reset to auto gives back the auto lanes", (await st()).red === 0 && (await laneRows()) === before);
-    // drag a row onto another lane's header
-    const dragK = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drop="3"][data-drag]')].slice(-1)[0].dataset.drag);
-    await pg.dragAndDrop('.team[data-team="ASU"] tr[data-drag="' + dragK + '"][data-drop="3"]', '.team[data-team="ASU"] tr.lh[data-lane="1"]');
-    const s4 = await st();
-    check("lane editor: dragging a row onto a lane moves him there (red until fixed)", s4.red >= 1 && !s4.lock, JSON.stringify(s4));
-    await pg.click('[data-ereset="ASU"]');
-    // drag one stint bar onto another lane's header: that stretch only moves, and he shows a lanes chip there
-    await pg.dragAndDrop('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]', '.team[data-team="ASU"] tr.lh[data-lane="' + sw[2] + '"]');
-    const s4b = await st(), kS = LE.key(G0.lanes[sw[0]][sw[1]]);
-    const chipS = await pg.evaluate(k => [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drag]')].filter(r => r.dataset.drag === k).map(r => r.dataset.drop + ":" + ((r.querySelector(".lc2") || {}).textContent || "")), kS);
-    check("lane editor: dragging one stint bar onto a lane moves just that stint (its 2 lanes red, the rest clean; he now has a row in lane " + (sw[2] + 1) + " with a lanes chip)",
-      s4b.red === 2 && !s4b.lock && chipS.some(c => c.split(":")[0] === String(sw[2]) && /\dL/.test(c)), JSON.stringify([s4b, chipS]));
-    await pg.click('[data-ereset="ASU"]');
-    // the swap, then Lock it in
-    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[2] + '"]');
-    await pg.click('.team[data-team="ASU"] [data-stint="' + sw[2] + ":" + j2 + '"]'); await pg.click('.team[data-team="ASU"] .pick [data-mvs="' + sw[0] + '"]');
-    const s5 = await st();
-    check("lane editor: the one-stint swap is clean, so Lock is enabled", s5.red === 0 && s5.lock, JSON.stringify(s5));
-    const swapped = await laneRows();
+    check("lane editor: Undo puts it back", (await laneRows(pg)) === half);
+    const placed = await pg.evaluate(() => { const b = [...document.querySelectorAll('.team[data-team="ASU"] tr[data-drag]:not([data-drop="5"]) [data-stint]')].find(i => !i.closest("tr").querySelector(".tag")); return b ? b.dataset.stint : null; });
+    await pg.dragAndDrop(T + ' [data-stint="' + placed + '"]', T + ' tr.lh.bench');
+    const s3 = await st(pg);
+    check("lane editor: dragging one placed bar back to Bench takes just that stint out (its lane open again)", s3.amb >= s1.amb && (await laneRows(pg)) !== half, JSON.stringify(s3));
+    await pg.click('[data-eundo="ASU"]');
+    // 3. the draft survives switching games and a reload
+    await pg.click(T + ' .gst [data-i="1"]');
+    const s4 = await st(pg);
+    check("lane editor: another game opens fresh (its own blank build), the first still marked draft in the nav", /blank on/.test(s4.gst[1]) && /draft/.test(s4.gst[0]) && s4.chip === "", JSON.stringify(s4.gst));
+    await pg.click(T + ' .gst [data-i="0"]');
+    check("lane editor: back to the first game: the half build as he left it", (await laneRows(pg)) === half);
+    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU"); await pg.waitForSelector(T + " .edbar.on");
+    check("lane editor: after a reload: the same half build, still a draft", (await laneRows(pg)) === half && /draft/.test((await st(pg)).chip));
+    // 4. finish, then Lock
+    await place(cur[5].length);
+    const s5 = await st(pg);
+    check("lane editor: the full manual build (" + steps + " stints): every lane the game length, nothing red or amber, bench empty, Lock enabled",
+      s5.lock === true && s5.red === 0 && s5.amb === 0 && /Bench, unassigned · empty/.test(s5.bench) && /ready to lock/.test(s5.why) && LE.ready(cur, TT) && LE.check(cur.slice(0, 5), TT).ok, JSON.stringify(s5));
+    const built = await laneRows(pg);
     await pg.click('[data-elock="ASU"]');
     await pg.waitForFunction(() => /saved|not saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
-    const s6 = await st(), lp = E.lanePuts[0];
-    check("lane editor: Lock it in writes shadow_lanes/ASU.json: that game's lanes as edited", E.lanePuts.length === 1 && lp.path === "shadow_lanes/ASU.json" && lp.doc.team === "ASU" &&
-      JSON.stringify(lp.doc.games[ev].lanes) === JSON.stringify(LE.pack(want)) && /^shadow lanes: ASU lock/.test(lp.body.message), lp && JSON.stringify(lp.doc).slice(0, 300));
-    check("lane editor: the game shows a locked chip and the locked lanes; the edit bar closes", /locked/.test(s6.chip) && !s6.on && (await laneRows()) === swapped, JSON.stringify(s6));
+    const s6 = await st(pg), lp = E.lanePuts[0];
+    check("lane editor: Lock it in writes shadow_lanes/ASU.json with that game's lanes as built (5 lanes, the invariant holds)", E.lanePuts.length === 1 && lp.path === "shadow_lanes/ASU.json" && lp.doc.team === "ASU" &&
+      lp.doc.games[ev].lanes.length === 5 && LE.check(LE.unpack(lp.doc.games[ev].lanes), TT).ok && LE.same(LE.unpack(lp.doc.games[ev].lanes), cur.slice(0, 5)) && /^shadow lanes: ASU lock/.test(lp.body.message), lp && JSON.stringify(lp.doc).slice(0, 300));
+    check("lane editor: locked: read-only (no drag, no edit bar, Unlock only), a locked chip, the nav marks it locked, the draft cleared",
+      /locked/.test(s6.chip) && !s6.on && s6.drag === 0 && s6.unlock && /locked/.test(s6.gst[0]) && (await pg.evaluate(k => localStorage.getItem(k) == null, DK)), JSON.stringify(s6));
     check("lane editor: locking wrote nothing else (no minutes save, the save line untouched)", E.puts.length === 0 && (await pg.textContent("#saveLine")) === "");
-    // no carry-over: his next game of the team shows its auto lanes, no chip
-    await pg.click('.team[data-team="ASU"] [data-gi][data-d="1"]');
-    check("lane editor: his next game of the team has no lock chip (auto lanes; a lock is that one game only)", (await st()).chip === "", (await st()).chip);
-    // a new page with the same sync repo: the lock round-trips
+    // 5. a new page on the same sync repo: the lock reads back; Unlock brings it back as the draft
     const E2 = await open(browser, 1280, { store });
-    await tab(E2.pg, "ASU"); await E2.pg.waitForSelector('.team[data-team="ASU"] .gnav .lk');
-    const back = await E2.pg.evaluate(() => { let li = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tr')].filter(r => r.classList.contains("lh") || r.classList.contains("lg")).map(r => r.classList.contains("lh") ? "|" : r.querySelector(".pl").lastChild.textContent + " " + r.querySelector(".mn").textContent).join(","); });
-    check("lane editor: reopened, the locked game reads back from the sync repo with his lanes", back === swapped && /locked/.test(await E2.pg.textContent('.team[data-team="ASU"] .gnav .lk')), back.slice(0, 200));
+    await tab(E2.pg, "ASU"); await E2.pg.waitForSelector(T + " .gnav .lk");
+    const r2 = await st(E2.pg);
+    check("lane editor: reopened, the locked game reads back read-only with his lanes", /locked/.test(r2.chip) && r2.drag === 0 && r2.unlock, JSON.stringify(r2));
+    const nx = await E2.pg.evaluate(() => (document.querySelector('.team[data-team="ASU"] [data-enext]') || {}).dataset);
     await E2.pg.click('[data-eunlock="ASU"]');
     await E2.pg.waitForFunction(() => /saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
-    check("lane editor: Unlock writes the file without that game, and the auto lanes are back", E2.lanePuts.length === 1 && !(ev in E2.lanePuts[0].doc.games) && (await E2.pg.evaluate(() => !document.querySelector('.team[data-team="ASU"] .gnav .lk'))));
+    const r3 = await st(E2.pg);
+    check("lane editor: Unlock writes the file without that game and brings his build back as the draft (editable, complete, Lock enabled)",
+      E2.lanePuts.length === 1 && !(ev in E2.lanePuts[0].doc.games) && r3.on && r3.lock === true && /draft/.test(r3.chip) && (await laneRows(E2.pg)) === built, JSON.stringify(r3));
+    await E2.pg.click('[data-enext="ASU"]');
+    check("lane editor: Next unlocked game jumps to the next game with lanes and no lock", /on/.test((await st(E2.pg)).gst[1] || ""), (await st(E2.pg)).gst);
     check("no page errors (lane editor)", !E.errors.length && !E2.errors.length, E.errors.concat(E2.errors).join(" | "));
     await E.ctx.close(); await E2.ctx.close();
-    // a failed lane save never touches the minutes save
+    // a failed lane save never touches the minutes save (a complete draft in this browser, so Lock is on)
     const csvOf = p => Buffer.from(p.content, "base64").toString("utf8").trim().split("\n").map(l => l.split(",").filter((_, i) => i !== 10).join(","));
     const C = await open(browser, 1280, {});
     await C.pg.click("#save"); await C.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
-    const F = await open(browser, 1280, { lanePutStatus: 500 });
-    await tab(F.pg, "ASU"); await F.pg.click('[data-edit="ASU"]'); await F.pg.click('[data-elock="ASU"]');
+    const F = await open(browser, 1280, { lanePutStatus: 500, drafts: { [DK]: LE.pack(G0.lanes.concat([[]])) } });
+    await tab(F.pg, "ASU"); await F.pg.click('[data-elock="ASU"]');
     await F.pg.waitForFunction(() => /not saved/.test((document.querySelector('[data-lanesave="ASU"]') || {}).textContent || ""));
     const fm = await F.pg.textContent('[data-lanesave="ASU"]'), stillEd = await F.pg.evaluate(() => !!document.querySelector('.team[data-team="ASU"] .edbar.on'));
     await F.pg.click("#save"); await F.pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
@@ -448,9 +453,9 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await C.ctx.close(); await F.ctx.close();
     for (const w of [390, 1280]) {
       const O = await open(browser, w, {});
-      await tab(O.pg, "ASU"); await O.pg.click('[data-edit="ASU"]'); await O.pg.click('.team[data-team="ASU"] [data-stint="' + sw[0] + ":" + sw[1] + '"]');
-      const o = await O.pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth, !!document.querySelector(".pick")]);
-      check(w + " px: lane editor (bar, pickers, stint picker open): no horizontal overflow", o[0] <= o[1] && o[2], o);
+      await tab(O.pg, "ASU"); await O.pg.click(T + ' [data-stint="5:0"]');
+      const o = await O.pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth, !!document.querySelector(".pick"), !!document.querySelector(".gst")]);
+      check(w + " px: lane editor (bar, game statuses, bench, stint picker open): no horizontal overflow", o[0] <= o[1] && o[2] && o[3], o);
       await O.ctx.close();
     }
   }
