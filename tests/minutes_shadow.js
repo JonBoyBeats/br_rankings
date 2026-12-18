@@ -7,6 +7,8 @@
 //   tapping a player opens his games and the Why ours line; marks come from this browser or, if none, the synced marks;
 //   Save before lock writes the CSV (slate, player, dk_id, team, ours, gj, jon, changed, out_by, late, saved_at) with
 //   changed = 1 on the edited row and late = 0; after lock it's marked late; no horizontal overflow; no page errors.
+// Range (Jon via the hub, 2026-12-18): the tapped row shows low / high inputs; one side alone mirrors around his number;
+//   the compact "lo–hi" shows under his number; the team total doesn't move; Save appends jon_lo, jon_hi (blank when none).
 // V2 (play-by-play timelines; tests/shadow_fixture/team_stints.json, STC's second game turned to no play-by-play here):
 //   each team toggles Bars | Game | Player; Game shows a game's players, starters first, on 40-minute timelines, an
 //   off-by-more-than-1-minute player-game as "≈" with no timeline, the arrows move between games and a game with no
@@ -125,6 +127,19 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "Fit rest brings STC back to 200", tot.STC[0] === "200 / 200" && /ok/.test(tot.STC[1]), JSON.stringify(tot.STC));
     const kept = await pg.evaluate(s => document.querySelector(s).value, inp);
     check(W + "Fit rest keeps the edited player's 30", kept === "30", kept);
+    // range: low only mirrors around 30, then both; the total stays 200; the compact text follows
+    const rgOf = () => pg.evaluate(() => { const i = document.querySelector('.team[data-team="STC"] input[data-j]'); return i.parentElement.querySelector(".rg").textContent; });
+    check(W + "the tapped row shows the range inputs, blank by default", await pg.evaluate(() => { const lo = document.querySelector('.team[data-team="STC"] [data-lo]'), hi = document.querySelector('.team[data-team="STC"] [data-hi]');
+      return !!lo && !!hi && lo.value === "" && hi.value === ""; }) && (await rgOf()) === "");
+    await pg.fill('.team[data-team="STC"] [data-lo]', "24");
+    const mir = await rgOf();
+    await pg.fill('.team[data-team="STC"] [data-hi]', "34");
+    const both = await rgOf();
+    tot = await totals(pg);
+    check(W + "low only mirrors around his 30 (24–36), then both (24–34)", mir === "24–36" && both === "24–34", [mir, both]);
+    check(W + "the range doesn't move the team total", tot.STC[0] === "200 / 200", tot.STC[0]);
+    const ovr = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(W + "no horizontal overflow with the range open", ovr[0] <= ovr[1], ovr);
     // save before lock
     await pg.click("#save");
     await pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
@@ -132,9 +147,11 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const csv = put ? Buffer.from(put.content, "base64").toString("utf8").trim().split("\n") : [];
     const head = (csv[0] || "").split(","), rec = csv.slice(1).map(l => Object.fromEntries(l.split(",").map((v, i) => [head[i], v])));
     const ch = rec.filter(r => r.changed === "1");
-    check(W + "Save writes the CSV before lock", /^Saved /.test(line) && head.join(",") === "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at" && rec.length > 40, line + " | " + csv[0]);
+    check(W + "Save writes the CSV before lock", /^Saved /.test(line) && head.join(",") === "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi" && rec.length > 40, line + " | " + csv[0]);
     check(W + "... the edited player changed = 1 with jon 30, ours snapshotted, late 0", ch.some(r => r.jon === "30" && r.team === "STC") && rec.every(r => r.late === "0") && rec.find(r => r.player === "Sash Gavalyugov").out_by === "jon" &&
           rec.find(r => r.player === "Elijah Mahi").ours === "23.9", JSON.stringify(ch.slice(0, 3)));
+    const withR = rec.filter(r => r.jon_lo !== "" || r.jon_hi !== "");
+    check(W + "... jon_lo 24, jon_hi 34 on the edited row, blank on every other", withR.length === 1 && withR[0].jon === "30" && withR[0].jon_lo === "24" && withR[0].jon_hi === "34", JSON.stringify(withR));
     check(W + "... to shadow_minutes/2026-12-14_158001 in the sync repo", put && /shadow minutes: 2026-12-14_158001$/.test(put.message), put && put.message);
     const ov = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     check(W + "no horizontal overflow", ov[0] <= ov[1], ov);

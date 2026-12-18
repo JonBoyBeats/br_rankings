@@ -55,6 +55,9 @@
   .dnp { font-size: 8px; color: var(--mut); }
   .tonight input { width: 100%; text-align: right; padding: 3px 4px; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
   .tonight input.ch { border-color: var(--amber); color: var(--amber); }
+  .rg { display: block; font-size: 10px; line-height: 1.1; color: var(--mut); text-align: right; font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+  .rng { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; font-size: 12px; }
+  .rng input { width: 56px; text-align: right; padding: 3px 4px; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
   tr.out td { color: var(--mut); }
   .why { font-size: 11px; color: var(--mut); padding: 2px 2px 6px; }
   .pv { padding: 4px 2px 8px; }
@@ -97,7 +100,7 @@
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
-var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {} };
+var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {} };
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -174,7 +177,7 @@ async function pick(dg) {
   }
   computeFinal();
   var saved = ls("dkshadow:" + dg) || {};
-  S.jon = saved.jon || {};
+  S.jon = saved.jon || {}; S.lo = saved.lo || {}; S.hi = saved.hi || {};
   S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = r1(S.final[r.id]); });
   var nGj = Object.keys(S.gj).length, nOut = Object.keys(S.outBy).filter(function (i) { return S.outBy[i] === "jon"; }).length;
   $("srcLine").textContent = "Ours: final at load" + (nOut ? ", with your " + nOut + " Mark out" + (nOut > 1 ? "s" : "") + " (" + S.marksFrom + ")" : ", no Mark outs found") +
@@ -190,6 +193,16 @@ function lockText() {
 }
 
 function teamTotal(t) { return S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0); }
+// Jon's optional range (via the hub, 2026-12-18): low and high, blank by default; one side only is mirrored around his
+// number (low 14 on 18 -> 14-22); it doesn't touch the 200 total. [lo, hi] or null
+function range(id) {
+  var j = +S.jon[id] || 0, lo = S.lo[id], hi = S.hi[id];
+  if (lo == null && hi == null) return null;
+  if (lo == null) lo = 2 * j - hi; if (hi == null) hi = 2 * j - lo;
+  lo = Math.max(0, Math.min(lo, hi)); hi = Math.max(lo, hi, 0);
+  return [r1(lo), r1(hi)];
+}
+function rgText(id) { var g = range(id); return g ? f1(g[0]) + "–" + f1(g[1]) : ""; }
 function changed(r) { return Math.abs((+S.jon[r.id] || 0) - r1(S.final[r.id])) >= 0.05; }
 function shown(r) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game
   if (S.final[r.id] >= 1 || (S.gj[r.id] || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
@@ -271,8 +284,10 @@ function teamBlock(t, opp, home) {
         (r.status0 === "Out" ? '<span class="tag o">Out</span>' : r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
       return '<tr class="' + (ob !== "none" ? "out" : "") + '"><td class="l pl" data-p="' + r.id + '">' + tag + esc(r.name) + '</td><td class="n">' + (r.salary / 1000).toFixed(1) +
         '</td><td class="n">' + f1(S.final[r.id]) + '</td><td class="n">' + f1(S.gj[r.id]) + '</td><td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' +
-        (changed(r) ? ' class="ch"' : "") + "></td></tr>" +
-        (S.open[r.id] ? '<tr><td colspan="5">' + playerView(r) + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></td></tr>" : "");
+        (changed(r) ? ' class="ch"' : "") + '><span class="rg" data-rg="' + r.id + '">' + rgText(r.id) + "</span></td></tr>" +
+        (S.open[r.id] ? '<tr><td colspan="5"><div class="rng">Range <input inputmode="decimal" data-lo="' + r.id + '" placeholder="low" value="' + (S.lo[r.id] == null ? "" : f1(S.lo[r.id])) +
+          '"> – <input inputmode="decimal" data-hi="' + r.id + '" placeholder="high" value="' + (S.hi[r.id] == null ? "" : f1(S.hi[r.id])) +
+          '"><span class="sm mut">optional · one side mirrors around yours · not in the 200</span></div>' + playerView(r) + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></td></tr>" : "");
     }).join("") + "</tbody></table>";
   var hidden = S.rows.filter(function (r) { return r.team === t && !shown(r); }).length;
   return '<div class="team" data-team="' + t + '"><div class="thd"><b>' + t + ' <span class="mut sm">' + (home ? "vs " : "@ ") + opp + '</span></b>' +
@@ -292,7 +307,7 @@ function render() {
   document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", +b.dataset.n === S.n); });
   saveState();
 }
-function saveState() { ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, at: new Date().toISOString() }); }
+function saveState() { ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, at: new Date().toISOString() }); }
 function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
 function fitRest(t) {
   var rs = S.rows.filter(function (r) { return r.team === t; }), fixed = rs.filter(changed), rest = rs.filter(function (r) { return !changed(r) && (+S.jon[r.id] || 0) > 0; });
@@ -305,10 +320,10 @@ function fitRest(t) {
 }
 function csv() {
   var at = new Date().toISOString(), late = locked() ? 1 : 0;
-  var head = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at";
+  var head = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi";
   var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   return head + "\n" + S.rows.filter(shown).map(function (r) {
-    return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].map(q).join(",");
+    return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].concat(range(r.id) || ["", ""]).map(q).join(",");
   }).join("\n") + "\n";
 }
 async function save() {
@@ -329,9 +344,17 @@ async function save() {
 }
 
 $("games").addEventListener("input", function (e) {
+  var rid = e.target.dataset.lo || e.target.dataset.hi;
+  if (rid) {
+    var k = e.target.dataset.lo ? "lo" : "hi", x = parseFloat(e.target.value);
+    if (isFinite(x)) S[k][rid] = Math.max(0, Math.min(40, x)); else delete S[k][rid];
+    document.querySelector('[data-rg="' + rid + '"]').textContent = rgText(rid);
+    return saveState();
+  }
   var id = e.target.dataset.j; if (!id) return;
   var v = parseFloat(e.target.value); S.jon[id] = isFinite(v) ? Math.max(0, Math.min(40, v)) : 0;
   var r = S.byId[id]; e.target.classList.toggle("ch", changed(r));
+  document.querySelector('[data-rg="' + id + '"]').textContent = rgText(id);
   var tot = teamTotal(r.team), el = document.querySelector('[data-tot="' + r.team + '"]');
   el.textContent = f1(r1(tot)) + " / " + TEAM_MIN; el.className = "tot " + (Math.abs(tot - TEAM_MIN) <= TOL ? "ok" : "bad");
   saveState();
