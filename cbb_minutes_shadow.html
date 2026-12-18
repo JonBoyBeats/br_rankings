@@ -135,7 +135,7 @@
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [] };
-var SPLIT_MIN = 240;     // s: a player with this much in a second lane shows a row in it too (Jon via the hub, 2026-12-18)
+var SPLIT_MIN = 480;     // s: a player with this much in a second lane shows a row in it too (Jon via the hub, 2026-12-18: 8 min, "clearly")
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -362,7 +362,7 @@ function integTable(t, g, rs) {
       (r && r.status0 === "Out" ? '<span class="tag o">Out</span>' : r && r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
     var tl, mn;
     if (sp) {        // a split player: this lane's stints and minutes only (his foul marks where they fall in it)
-      var ss = (o.copy ? lseg[k][o.li] : Object.keys(lseg[k]).filter(function (l) { return +l === o.li || sp.lanes.indexOf(+l) < 0; })   // his main row also has his under-4-min bits elsewhere
+      var ss = (o.copy ? lseg[k][o.li] : Object.keys(lseg[k]).filter(function (l) { return +l === o.li || sp.lanes.indexOf(+l) < 0; })   // his main row also has his under-8-min bits elsewhere
         .reduce(function (a, l) { return a.concat(lseg[k][l]); }, [])).slice().sort(function (p, q) { return p[0] - q[0]; });
       var fts = (x && x[6] || []).filter(function (f) { return ss.some(function (q) { return f.t >= q[0] && f.t <= q[1]; }); });
       tl = timeline(ss, nOT, fts); mn = f1(ss.reduce(function (s2, q) { return s2 + q[1] - q[0]; }, 0) / 60);

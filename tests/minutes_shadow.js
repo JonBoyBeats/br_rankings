@@ -21,7 +21,7 @@
 //   the game's players in its lanes (each starter heading the lane he started in, an outline per lane, ≈ on a guessed lane,
 //   a G / F / C chip), each row with Sal, Ours, GJ, You, Lo, Hi inline; tonight's players not in that game at the bottom;
 //   what he types stays when he pages games and is the same in every view; the old checks run through the tabs.
-//   A player with 4+ min in another lane shows there too (that lane's stints, greyed, no input, an "nL" chip); a tapped name
+//   A player with 8+ min in another lane shows there too (that lane's stints, greyed, no input, an "nL" chip); a tapped name
 //   stacks his last games under the view (× removes, a new tab clears); "Ours · You x / 200 (±d)", amber under, red over.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
@@ -148,16 +148,17 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "V3: Game > Players by default, 5 outlined lane groups, each headed by its starter in lane order", it.players && it.groups === 5 && it.ends === 5 &&
       JSON.stringify(it.heads.map(h => h[0])) === JSON.stringify(heads) && it.heads.every(h => h[1]), JSON.stringify([it.heads, heads]));
     const inGame = Object.keys(A0.p).map(k => MOR[k].name), nonDk = [...new Set(A0.lanes.flat().filter(x => !x[0]).map(x => x[1]))];
-    // the fixture's lane minutes: main lane (a starter's own, else the most), plus each other lane with 240+ s
+    // the fixture's lane minutes: main lane (a starter's own, else the most), plus each other lane with 480+ s (8 min)
     const lm = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (lm[k] = lm[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
     const mainL = {}; Object.keys(lm).forEach(k => { mainL[k] = lm[k].indexOf(Math.max(...lm[k])); }); A0.lanes.forEach((l, li) => { mainL[l[0][0] || "n:" + l[0][1]] = li; });
     const nm2 = k => k.startsWith("n:") ? k.slice(2) : MOR[k].name;
-    const wantRows = Object.keys(lm).flatMap(k => lm[k].map((m, li) => [k, li, m]).filter(([, li, m]) => li === mainL[k] || m >= 240).map(([, li]) => [nm2(k), li, li !== mainL[k], lm[k].filter((m, l2) => l2 === mainL[k] || m >= 240).length]));
+    const SPLIT = 480;
+    const wantRows = Object.keys(lm).flatMap(k => lm[k].map((m, li) => [k, li, m]).filter(([, li, m]) => li === mainL[k] || m >= SPLIT).map(([, li]) => [nm2(k), li, li !== mainL[k], lm[k].filter((m, l2) => l2 === mainL[k] || m >= SPLIT).length]));
     const got3 = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => {
       if (r.classList.contains("gt")) g++; const c = r.querySelector(".lc2");
       return [r.querySelector(".pl").lastChild.textContent, g, r.classList.contains("cp"), c ? +c.textContent.replace("L", "") : 1, !!r.querySelector("[data-j]"), parseFloat(r.querySelector(".mn").textContent) || 0]; }); });
     const key = r => r.slice(0, 4).join("|");
-    check(W + "V3: a row per player per lane with 4+ min (his main lane plus copies: " + wantRows.filter(r => r[2]).length + "), every copy greyed with no input and an nL chip",
+    check(W + "V3: a row per player per lane with 8+ min (his main lane plus copies: " + wantRows.filter(r => r[2]).length + "), every copy greyed with no input and an nL chip",
       JSON.stringify(got3.map(key).sort()) === JSON.stringify(wantRows.map(r => r.join("|")).sort()) && got3.every(r => r[2] ? !r[4] : (MOR[Object.keys(MOR).find(k => MOR[k].name === r[0])] ? r[4] : true)),
       JSON.stringify([got3.filter(r => !wantRows.some(w => w.join("|") === key(r))).slice(0, 4), wantRows.filter(w => !got3.some(r => key(r) === w.join("|"))).slice(0, 4)]));
     check(W + "V3: one input row per player (" + inGame.length + "), so the total and the save are unchanged",
