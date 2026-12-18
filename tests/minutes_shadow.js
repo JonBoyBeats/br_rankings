@@ -17,6 +17,10 @@
 //   lanes are clean: 5 lanes, each filled end to end (5 on court), the first chain as the file has it, the ≈ segments marked,
 //   a tap shows the player's full name and time; a game whose lanes aren't clean (STC's latest) shows Players and says so;
 //   an F2 (red marker, bench gap tinted) and an F5 (marker, the rest hatched) in Players and Player views; no overflow.
+// V3 (Jon via the hub, 2026-12-18): one team at a time behind team tabs (each with its total); Game > Players the default:
+//   the game's players in its lanes (each starter heading the lane he started in, an outline per lane, ≈ on a guessed lane,
+//   a G / F / C chip), each row with Sal, Ours, GJ, You, Lo, Hi inline; tonight's players not in that game at the bottom;
+//   what he types stays when he pages games and is the same in every view; the old checks run through the tabs.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -55,12 +59,20 @@ async function open(browser, width, opts) {
     localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "JonBoyBeats/dk-sync", token: "test" }));
   }, { local: !!opts.local, outs: MARKS.outs });
   await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
-  await pg.waitForSelector(".team .tonight tbody tr");
+  await pg.waitForSelector(".team [data-j]");
   return { ctx, pg, errors, puts };
 }
-const rowsOf = pg => pg.evaluate(() => [...document.querySelectorAll(".tonight tbody tr")].filter(tr => tr.querySelector("[data-j]")).map(tr => ({
+const rowsHere = pg => pg.evaluate(() => [...document.querySelectorAll(".team tr")].filter(tr => tr.querySelector("[data-j]")).map(tr => ({
   team: tr.closest(".team").dataset.team, name: tr.querySelector(".pl").lastChild.textContent,
-  tags: [...tr.querySelectorAll(".tag")].map(t => t.textContent), ours: tr.children[2].textContent, jon: tr.querySelector("input").value })));
+  tags: [...tr.querySelectorAll(".tag")].map(t => t.textContent), ours: tr.querySelector(".ours").textContent, jon: tr.querySelector("[data-j]").value })));
+const tab = (pg, t) => pg.click('[data-tab="' + t + '"]');
+async function rowsOf(pg) {        // V3: one team at a time; every tab's rows, then back to the tab that was on
+  const tabs = await pg.evaluate(() => [...document.querySelectorAll("[data-tab]")].map(b => [b.dataset.tab, b.classList.contains("on")]));
+  let out = [];
+  for (const [t] of tabs) { await tab(pg, t); out = out.concat(await rowsHere(pg)); }
+  await tab(pg, (tabs.find(x => x[1]) || tabs[0])[0]);
+  return out;
+}
 const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySelectorAll("[data-tot]")].map(e => [e.dataset.tot, [e.textContent, e.className]])));
 
 (async () => {
@@ -80,17 +92,24 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "every team starts at 200 (+-0.5: rounding to 0.1)", Object.values(tot).every(([t, c]) => Math.abs(parseFloat(t) - 200) <= 0.5 && /ok/.test(c)), JSON.stringify(tot));
     const src = await pg.textContent("#srcLine");
     check(W + "the source line names the marks' source and the missing GJ file", /this browser's DK page/.test(src) && /no Gajewski file/.test(src), src);
+    // V3: team tabs, one team shown, Game > Players by default
+    const tb = await pg.evaluate(() => ({ tabs: [...document.querySelectorAll("[data-tab]")].map(b => b.dataset.tab), teams: document.querySelectorAll(".team").length }));
+    check(W + "every slate team is a tab (6), one team shown", tb.tabs.length === 6 && tb.teams === 1 && new Set(tb.tabs).size === 6, JSON.stringify(tb));
+    await tab(pg, "STC");
+    check(W + "a tab shows its team", await pg.evaluate(() => document.querySelector(".team").dataset.team === "STC" && document.querySelector('[data-tab="STC"]').classList.contains("on")));
     // V2: the view toggle
-    const v1 = await pg.evaluate(() => [...document.querySelectorAll(".tonight input")].map(i => i.dataset.j + "=" + i.value).join(","));
+    const vals = () => pg.evaluate(() => Object.fromEntries([...document.querySelectorAll("[data-j]")].map(i => [i.dataset.j, i.value])));
+    const v1 = await vals();
     const vw = await pg.evaluate(() => [...document.querySelectorAll('[data-vw="STC"] button')].map(b => b.textContent + (b.classList.contains("on") ? "*" : "")).join("|"));
-    check(W + "each team has Bars | Game | Player, Bars on", vw === "Bars*|Game|Player" && await pg.evaluate(() => document.querySelectorAll("[data-vw]").length === 6), vw);
+    check(W + "the team has Bars | Game | Player, Game on (V3)", vw === "Bars|Game*|Player", vw);
     await pg.click('[data-vw="STC"] [data-v="game"]');
-    const gv = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); const rows = [...t.querySelectorAll(".tlt tbody tr")];
-      return { head: t.querySelector(".gnav .gt").textContent, n: rows.length, s: rows.map(r => !!r.querySelector(".tag")), tl: t.querySelectorAll(".tlt .tl").length,
-               seg: t.querySelectorAll(".tlt .tl i").length, approx: rows.filter(r => /≈/.test(r.textContent)).map(r => r.querySelector(".nm").textContent),
-               bars: !!t.querySelector(".bars") }; });
+    const gv = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'), all = [...t.querySelectorAll(".it tbody tr")];
+      const hd = all.findIndex(r => r.classList.contains("hd")), rows = (hd < 0 ? all : all.slice(0, hd)).filter(r => r.querySelector(".nt"));
+      return { head: t.querySelector(".gnav .gt").textContent, n: rows.length, s: rows.map(r => !!r.querySelector('.tag[title="started this game"]')), tl: t.querySelectorAll(".it .tl").length,
+               seg: t.querySelectorAll(".it .tl i").length, approx: rows.filter(r => /≈ play-by-play/.test(r.textContent)).map(r => r.querySelector(".pl").textContent),
+               bars: !!t.querySelector(".bars"), players: t.querySelector('[data-gm="players"]').classList.contains("on") }; });
     const sFirst = gv.s.indexOf(false) < 0 || gv.s.slice(gv.s.indexOf(false)).every(x => !x);
-    check(W + "Game: the newest game (12/12 @ MUR), starters first, timelines with stints, no bars", /12-12 @ MUR L -18 \(1 of 7\)/.test(gv.head) && gv.n >= 12 && gv.s.filter(Boolean).length === 5 && sFirst && gv.tl >= 10 && gv.seg > 20 && !gv.bars, JSON.stringify(gv));
+    check(W + "Game: the newest game (12/12 @ MUR), Players on, starters first, timelines with stints, no bars", /12-12 @ MUR L -18 \(1 of 7\)/.test(gv.head) && gv.players && gv.n >= 12 && gv.s.filter(Boolean).length === 5 && sFirst && gv.tl >= 10 && gv.seg > 20 && !gv.bars, JSON.stringify(gv));
     check(W + "Game: Tadjo's player-game off by 7.5 min is ≈ with no timeline", gv.approx.length === 1 && /Chris Tadjo/.test(gv.approx[0]) && gv.tl === gv.n - 1, JSON.stringify(gv.approx));
     await pg.click('[data-gi="STC"][data-d="1"]');
     const g2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); return [t.querySelector(".gnav .gt").textContent, (t.querySelector(".note") || {}).textContent]; });
@@ -102,8 +121,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.selectOption('[data-pp="STC"]', { label: "KJ Cochran" });
     const pv2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]'); return [t.querySelector("[data-pp]").selectedOptions[0].textContent, [...t.querySelectorAll(".tlt tbody tr")].map(r => r.lastChild.textContent).join(",")]; });
     check(W + "Player: the picker switches to KJ Cochran (28 in the newest game)", pv2[0] === "KJ Cochran" && pv2[1].split(",")[0] === "28", JSON.stringify(pv2));
-    const v1b = await pg.evaluate(() => [...document.querySelectorAll(".tonight input")].map(i => i.dataset.j + "=" + i.value).join(","));
-    check(W + "tonight's rows unchanged across the views", v1 === v1b && v1.length > 100);
+    const v1b = await vals(), inBoth = Object.keys(v1).filter(k => k in v1b);
+    check(W + "tonight's values the same in every view", inBoth.length >= 10 && inBoth.every(k => v1[k] === v1b[k]), JSON.stringify([inBoth.length]));
     const ovv = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     check(W + "no horizontal overflow in Player and Game views", ovv[0] <= ovv[1], ovv);
     // V2.1 lanes and fouls (ASU's games in the fixture)
@@ -112,13 +131,59 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.evaluate(() => { S.gi.STC = 0; render(); });            // back to STC's latest (the arrows above moved it)
     check(W + "STC's latest (lanes not clean): Players, with the note", await pg.evaluate(() => { const t = document.querySelector('.team[data-team="STC"]');
       return /Lanes unavailable/.test(t.textContent) && t.querySelector('[data-gm="lanes"]').disabled && t.querySelector('[data-gm="players"]').classList.contains("on"); }));
-    await pg.click('[data-vw="ASU"] [data-v="game"]');
+    // V3: ASU's latest (lanes clean) in Game > Players: lane groups, chips, inline inputs, the rest at the bottom
+    await tab(pg, "ASU");
+    const it = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'), all = [...t.querySelectorAll(".it tbody tr")];
+      const hd = all.findIndex(r => r.classList.contains("hd")), game = all.slice(0, hd < 0 ? all.length : hd).filter(r => r.querySelector(".nt"));
+      const name = r => r.querySelector(".pl").lastChild.textContent;
+      return { players: t.querySelector('[data-gm="players"]').classList.contains("on"), groups: t.querySelectorAll("tr.lg.gt").length, ends: t.querySelectorAll("tr.lg.gb").length,
+        heads: [...t.querySelectorAll("tr.lg.gt")].map(r => [name(r), !!r.querySelector('.tag[title="started this game"]')]), names: game.map(name),
+        pos: game.map(r => (r.querySelector(".pc") || {}).textContent || ""), amb: game.filter(r => r.querySelector(".ax")).map(name),
+        inline: game.filter(r => r.querySelector("[data-j]")).every(r => r.querySelector("[data-lo]") && r.querySelector("[data-hi]") && r.querySelector(".sal") && r.querySelector(".gj")),
+        rest: hd < 0 ? [] : all.slice(hd + 1).map(name), restNote: hd < 0 ? "" : all[hd].textContent }; });
+    const MOR = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_morning.json"))).slates.find(x => String(x.draft_group_id) === "158001").players;
+    const heads = A0.lanes.map(l => l[0][0] ? MOR[l[0][0]].name : l[0][1]);
+    check(W + "V3: Game > Players by default, 5 outlined lane groups, each headed by its starter in lane order", it.players && it.groups === 5 && it.ends === 5 &&
+      JSON.stringify(it.heads.map(h => h[0])) === JSON.stringify(heads) && it.heads.every(h => h[1]), JSON.stringify([it.heads, heads]));
+    const inGame = Object.keys(A0.p).map(k => MOR[k].name), nonDk = [...new Set(A0.lanes.flat().filter(x => !x[0]).map(x => x[1]))];
+    check(W + "V3: every player in that game once (" + inGame.length + " on tonight's slate + " + nonDk.length + " not)", it.names.length === inGame.length + nonDk.length &&
+      new Set(it.names).size === it.names.length && inGame.every(n => it.names.includes(n)), JSON.stringify([it.names.length, inGame.length, nonDk]));
+    // the lane each bench player lands in: the most minutes there (the fixture's lanes)
+    const home = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (home[k] = home[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
+    A0.lanes.forEach((l, li) => { home[l[0][0] || "n:" + l[0][1]] = li; });
+    Object.keys(home).forEach(k => { if (Array.isArray(home[k])) home[k] = home[k].indexOf(Math.max(...home[k])); });
+    const grp = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => { if (r.classList.contains("gt")) g++; return [r.querySelector(".pl").lastChild.textContent, g]; }); });
+    const want = Object.entries(home).map(([k, li]) => [k.startsWith("n:") ? k.slice(2) : MOR[k].name, li]);
+    check(W + "V3: each player in the lane where he played the most (starters in their own)", want.every(([n, li]) => grp.some(([m, g]) => m === n && g === li)), JSON.stringify(want.filter(([n, li]) => !grp.some(([m, g]) => m === n && g === li))));
+    const ambWant = Object.keys(home).filter(k => A0.lanes[home[k]].some(x => (x[0] || "n:" + x[1]) === k && x[4])).map(k => k.startsWith("n:") ? k.slice(2) : MOR[k].name).sort();
+    check(W + "V3: ≈ on the players whose lane pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
+    check(W + "V3: a G / F / C chip on every row of the game, ESPN's position", it.pos.every(p => /^[GFC]$/.test(p)) && it.pos.length === it.names.length, JSON.stringify(it.pos));
+    check(W + "V3: Sal, Ours, GJ, You, Lo, Hi inline on each row (no expanding row)", it.inline);
+    const restWant = (await rowsHere(pg)).filter(r => !inGame.includes(r.name)).map(r => r.name);
+    check(W + "V3: tonight's players not in that game at the bottom (" + restWant.join(", ") + ")", /not in this game/.test(it.restNote) && JSON.stringify(it.rest) === JSON.stringify(restWant) && restWant.length > 0, JSON.stringify([it.rest, restWant]));
+    // typing: the total, the tab's total, and the values stay when he pages games
+    const first = '.team[data-team="ASU"] .it input[data-j]', firstId = await pg.evaluate(s => document.querySelector(s).dataset.j, first);
+    const was = await pg.evaluate(s => document.querySelector(s).value, first);
+    await pg.fill(first, "31");
+    await pg.fill('.team[data-team="ASU"] .it input[data-lo="' + firstId + '"]', "27");
+    const t1 = await totals(pg), tabTot = await pg.textContent('[data-tab="ASU"] .tot');
+    check(W + "V3: an edit moves the team total and the tab's total", /bad/.test(t1.ASU[1]) && tabTot !== "200" && tabTot === t1.ASU[0].split(" ")[0], JSON.stringify([t1.ASU, tabTot]));
+    await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="1"]');
+    const kept2 = await pg.evaluate(id => [document.querySelector('[data-j="' + id + '"]').value, document.querySelector('[data-lo="' + id + '"]').value, document.querySelector(".gnav .gt").textContent], firstId);
+    check(W + "V3: paging to the older game keeps his 31 and low 27", kept2[0] === "31" && kept2[1] === "27" && /\(2 of 7\)/.test(kept2[2]), JSON.stringify(kept2));
+    await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="-1"]');
+    await pg.fill('.team[data-team="ASU"] .it input[data-j="' + firstId + '"]', was);
+    await pg.fill('.team[data-team="ASU"] .it input[data-lo="' + firstId + '"]', "");
+    check(W + "V3: back to 200 after the undo", (await totals(pg)).ASU[1].includes("ok"));
+    const ov3 = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(W + "V3: no horizontal overflow in Game > Players", ov3[0] <= ov3[1], ov3);
+    await pg.click('.team[data-team="ASU"] [data-gm="lanes"]');
     const ln = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'), L = [...t.querySelectorAll(".tl.ln")];
       return { on: t.querySelector('[data-gm="lanes"]').classList.contains("on"), n: L.length, pos: [...t.querySelectorAll("td.lc")].map(x => x.textContent),
         fill: L.map(l => [...l.querySelectorAll("i")].reduce((a, i) => a + parseFloat(i.style.width), 0)),
         first: [...L[0].querySelectorAll("i")].slice(0, 2).map(i => i.textContent), amb: [...t.querySelectorAll(".tl.ln i.amb")].map(i => i.textContent) }; });
     const stPos = A0.lanes.map(l => (A0.p[l[0][0]] || [])[4] || "").join("");
-    check(W + "ASU's latest: Lanes by default, 5 lanes, starters G before F before C (" + stPos + ": three guards started)",
+    check(W + "ASU's latest: Lanes on the toggle, 5 lanes, starters G before F before C (" + stPos + ": three guards started)",
       ln.on && ln.n === 5 && ln.pos.join("") === stPos && ln.pos.join("") === ln.pos.slice().sort((a, b) => "GFC".indexOf(a) - "GFC".indexOf(b)).join(""), JSON.stringify(ln.pos));
     check(W + "every lane filled end to end (5 on court at every second)", ln.fill.every(f => Math.abs(f - 100) < 0.1), JSON.stringify(ln.fill));
     const ambN = A0.lanes.reduce((a, l) => a + l.filter(x => x[4]).length, 0);
@@ -134,12 +199,12 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     // fouls in Players: ASU's latest has an F2; ASU's 4th game an F5
     await pg.click('.team[data-team="ASU"] [data-gm="players"]');
     const f2 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]');
-      return { lanesOff: !t.querySelector(".tl.ln"), k: [...t.querySelectorAll(".tlt em.fk")].map(e => e.textContent), fb: t.querySelectorAll(".tlt u.fb").length }; });
+      return { lanesOff: !t.querySelector(".tl.ln"), k: [...t.querySelectorAll(".it em.fk")].map(e => e.textContent), fb: t.querySelectorAll(".it u.fb").length }; });
     const kinds0 = Object.values(A0.p).flatMap(x => x[6].map(f => f.kind)).sort();
     check(W + "Players: the F2 (and the file's other flags) as red markers, bench gaps tinted", f2.lanesOff && f2.k.includes("F2") && f2.k.slice().sort().join() === kinds0.join() && f2.fb === kinds0.length, JSON.stringify([f2, kinds0]));
     for (let i = 0; i < 3; i++) await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="1"]');
-    const f5 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'); const e = [...t.querySelectorAll(".tlt em.fk")].find(e => e.textContent === "F5");
-      return { k: !!e, fo: t.querySelectorAll(".tlt u.fo").length, w: t.querySelector(".tlt u.fo") && t.querySelector(".tlt u.fo").style }; });
+    const f5 = await pg.evaluate(() => { const t = document.querySelector('.team[data-team="ASU"]'); const e = [...t.querySelectorAll(".it em.fk")].find(e => e.textContent === "F5");
+      return { k: !!e, fo: t.querySelectorAll(".it u.fo").length, w: t.querySelector(".it u.fo") && t.querySelector(".it u.fo").style }; });
     const g3 = SD.teams.ASU.games[3], f5x = Object.values(g3.p).flatMap(x => x[6]).find(f => f.kind === "F5"), T3 = 2400 + 300 * g3.nOT;
     check(W + "Players, 4th game: the F5 marker and the rest of his game hatched", f5.k && f5.fo === 1 && Math.abs(parseFloat(f5.w.left) + parseFloat(f5.w.width) - 100) < 0.05 &&
       Math.abs(parseFloat(f5.w.left) - 100 * f5x.t / T3) < 0.05, JSON.stringify([f5, f5x]));
@@ -147,13 +212,14 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click('.team[data-team="ASU"] [data-gm="lanes"]');
     check(W + "the toggle goes back to Lanes", await pg.evaluate(() => document.querySelectorAll('.team[data-team="ASU"] .tl.ln').length === 5));
     await pg.click('[data-vw="ASU"] [data-v="bars"]');
+    await tab(pg, "STC");
     await pg.click('[data-vw="STC"] [data-v="bars"]');
     // bars: the selector, starters, DNP
     const nb = async n => { await pg.click('#nSeg button[data-n="' + n + '"]'); return pg.evaluate(() => document.querySelector('.team[data-team="STC"] .bars thead th.g') && document.querySelectorAll('.team[data-team="STC"] .bars thead th.g').length); };
     const n5 = await nb(5), n10 = await nb(10), n7 = await nb(7);
     check(W + "5 / 7 / 10 games", n5 === 5 && n10 === 10 && n7 === 7, [n5, n7, n10]);
     const bars = await pg.evaluate(() => ({ s: document.querySelectorAll(".bars .b.s").length, dnp: document.querySelectorAll(".bars .dnp").length, b: document.querySelectorAll(".bars .b").length }));
-    check(W + "bars with starters marked and DNP cells", bars.b > 100 && bars.s > 20 && bars.dnp > 0, JSON.stringify(bars));
+    check(W + "bars with starters marked and DNP cells", bars.b > 50 && bars.s > 20 && bars.dnp > 0, JSON.stringify(bars));
     // player view and why
     await pg.click('.team[data-team="STC"] .tonight .pl[data-p]');
     const pv = await pg.evaluate(() => { const v = document.querySelector(".pv"); return v && { rows: v.querySelectorAll(".row").length, why: v.parentElement.querySelector(".why").textContent }; });
