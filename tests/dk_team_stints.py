@@ -88,5 +88,14 @@ odd = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 
 lo, mo, fo = T.lanes(odd, "1")
 check("an out at 10:00 and its in at 9:50: carried, ≈ (both moments), not five on court", lo[0][1][:3] == ["g3", 610, 2400] and lo[0][1][3] and not fo and mo["amb"] == 2, (lo[0], mo, fo))
 
+# rule 2a (Jon, 2026-12-18): a returning player takes a vacated lane he has played in before, ahead of the position match
+ret = T.derive(summary([play(1, 1, "15:00", S, "f2", "f2 subbing out"), play(2, 1, "15:00", S, "g3", "g3 subbing in"),
+                        play(3, 1, "10:00", S, "g3", "g3 subbing out"), play(4, 1, "10:00", S, "f2", "f2 subbing in"),
+                        play(5, 1, "5:00", S, "f2", "f2 subbing out"), play(6, 1, "5:00", S, "g2", "g2 subbing out"),
+                        play(7, 1, "5:00", S, "g3", "g3 subbing in"), play(8, 1, "5:00", S, "f3", "f3 subbing in")], A, B), "5")
+lr, mr, fr = T.lanes(ret, "1")
+check("2-for-2 at 1H 5:00: g3 (G) returns to the F lane he played at 15:00, not g2's G lane; f3 takes the G lane",
+      fr and lr[3][-1][:3] == ["g3", 900, 2400] and lr[1][-1][:3] == ["f3", 900, 2400], (lr[1], lr[3]))
+
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

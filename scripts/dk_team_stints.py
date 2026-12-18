@@ -115,7 +115,8 @@ def foul_trouble(fl, stints, end):
 def lanes(rec, team):
     """The team's game as 5 court lanes (Jon via the hub, 2026-12-18): each lane starts with a starter, G, G, F, F, C by
     ESPN's position, and is the chain of who replaced whom. At each second with subs, the outs leave their lanes and the
-    ins fill them: 1-for-1 is exact (whatever the positions); k-for-k pairs by position (in = the one going out), then by
+    ins fill them: 1-for-1 is exact (whatever the positions); k-for-k pairs a returning player to a vacated lane he has
+    played in before (Jon, 2026-12-18, rule 2a), then by position (in = the one going out), then by
     the lane's starting position, then in ESPN's order. A segment is marked amb when k >= 3, when a pair of a k-for-k (k >= 2)
     crosses positions, or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
     x 5], mix {"one": 1-for-1, "clean": k-for-k by position, "amb": the rest} in sub moments, five_ok: 5 on court at every
@@ -128,6 +129,7 @@ def lanes(rec, team):
     slot = [P[a]["pos"] or "F" for a in st]
     L = [[[a, 0, None, False]] for a in st]
     occ = {a: i for i, a in enumerate(st)}
+    seen = defaultdict(set, {a: {i} for i, a in enumerate(st)})
     by_t = defaultdict(list)
     for t, a, inn in rec.get("subs", []):
         if a in P:
@@ -153,7 +155,7 @@ def lanes(rec, team):
         k = len(ins)
         all_amb = carried or k != len(empty) or k >= 3
         pairs, li, la = [], list(empty), list(ins)
-        for test in (lambda a, e: P[a]["pos"] == e[1], lambda a, e: P[a]["pos"] == slot[e[0]], lambda a, e: True):
+        for test in (lambda a, e: e[0] in seen[a], lambda a, e: P[a]["pos"] == e[1], lambda a, e: P[a]["pos"] == slot[e[0]], lambda a, e: True):
             for a in list(la):
                 e = next((e for e in li if test(a, e)), None)
                 if e is not None:
@@ -163,6 +165,7 @@ def lanes(rec, team):
         for a, i, amb in pairs:
             L[i].append([a, t, None, amb])
             occ[a] = i
+            seen[a].add(i)
         pend_in, pend_lane = la, li
         amb = all_amb or any(x[2] for x in pairs)
         mix["one" if k == 1 and len(empty) == 1 and not amb else "amb" if amb else "clean"] += 1

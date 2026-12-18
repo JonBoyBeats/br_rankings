@@ -21,7 +21,9 @@
 //   the game's players in its lanes (each starter heading the lane he started in, an outline per lane, ≈ on a guessed lane,
 //   a G / F / C chip), each row with Sal, Ours, GJ, You, Lo, Hi inline; tonight's players not in that game at the bottom;
 //   what he types stays when he pages games and is the same in every view; the old checks run through the tabs.
-//   A player with 8+ min in another lane shows there too (that lane's stints, greyed, no input, an "nL" chip); a tapped name
+// V3.2 (Jon via the hub, 2026-12-18): a row per (lane, player) with that lane's stints and minutes only, by first stint;
+//   each lane's header shows its total (red unless the game length); his inputs on his most-minutes lane, other rows greyed
+//   with an "nL" chip; every fixture game's lanes checked in the page, and tonight's file checked offline; a tapped name
 //   stacks his last games under the view (× removes, a new tab clears); "Ours · You x / 200 (±d)", amber under, red over.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
@@ -148,36 +150,30 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check(W + "V3: Game > Players by default, 5 outlined lane groups, each headed by its starter in lane order", it.players && it.groups === 5 && it.ends === 5 &&
       JSON.stringify(it.heads.map(h => h[0])) === JSON.stringify(heads) && it.heads.every(h => h[1]), JSON.stringify([it.heads, heads]));
     const inGame = Object.keys(A0.p).map(k => MOR[k].name), nonDk = [...new Set(A0.lanes.flat().filter(x => !x[0]).map(x => x[1]))];
-    // the fixture's lane minutes: main lane (a starter's own, else the most), plus each other lane with 480+ s (8 min)
+    // V3.2: a row per (lane, player), that lane's minutes only, by first stint; inputs on his most-minutes lane; an nL chip on every row of a 2+ lane player
     const lm = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (lm[k] = lm[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
-    const mainL = {}; Object.keys(lm).forEach(k => { mainL[k] = lm[k].indexOf(Math.max(...lm[k])); }); A0.lanes.forEach((l, li) => { mainL[l[0][0] || "n:" + l[0][1]] = li; });
+    const mainL = {}; Object.keys(lm).forEach(k => { mainL[k] = lm[k].indexOf(Math.max(...lm[k])); });
     const nm2 = k => k.startsWith("n:") ? k.slice(2) : MOR[k].name;
-    const SPLIT = 480;
-    const wantRows = Object.keys(lm).flatMap(k => lm[k].map((m, li) => [k, li, m]).filter(([, li, m]) => li === mainL[k] || m >= SPLIT).map(([, li]) => [nm2(k), li, li !== mainL[k], lm[k].filter((m, l2) => l2 === mainL[k] || m >= SPLIT).length]));
+    const nL = k => lm[k].filter(m => m > 0).length;
+    const wantRows = A0.lanes.flatMap((l, li) => [...new Set(l.map(x => x[0] || "n:" + x[1]))].map(k => [nm2(k), li, li !== mainL[k], nL(k)]));
     const got3 = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => {
       if (r.classList.contains("gt")) g++; const c = r.querySelector(".lc2");
       return [r.querySelector(".pl").lastChild.textContent, g, r.classList.contains("cp"), c ? +c.textContent.replace("L", "") : 1, !!r.querySelector("[data-j]"), parseFloat(r.querySelector(".mn").textContent) || 0]; }); });
     const key = r => r.slice(0, 4).join("|");
-    check(W + "V3: a row per player per lane with 8+ min (his main lane plus copies: " + wantRows.filter(r => r[2]).length + "), every copy greyed with no input and an nL chip",
-      JSON.stringify(got3.map(key).sort()) === JSON.stringify(wantRows.map(r => r.join("|")).sort()) && got3.every(r => r[2] ? !r[4] : (MOR[Object.keys(MOR).find(k => MOR[k].name === r[0])] ? r[4] : true)),
-      JSON.stringify([got3.filter(r => !wantRows.some(w => w.join("|") === key(r))).slice(0, 4), wantRows.filter(w => !got3.some(r => key(r) === w.join("|"))).slice(0, 4)]));
-    check(W + "V3: one input row per player (" + inGame.length + "), so the total and the save are unchanged",
+    check(W + "V3.2: a row per player per lane he played in, in first-stint order (" + wantRows.length + " rows, " + wantRows.filter(r => r[2]).length + " greyed), the nL chip on every row of a split player",
+      JSON.stringify(got3.map(key)) === JSON.stringify(wantRows.map(r => r.join("|"))) && got3.every(r => r[2] ? !r[4] : (MOR[Object.keys(MOR).find(k => MOR[k].name === r[0])] ? r[4] : true)),
+      JSON.stringify([got3.map(key), wantRows.map(r => r.join("|"))]));
+    check(W + "V3.2: one input row per player (" + inGame.length + "), so the total and the save are unchanged",
       await pg.evaluate(() => { const ids = [...document.querySelectorAll('.team[data-team="ASU"] .it [data-j]')].map(i => i.dataset.j); return new Set(ids).size === ids.length; }) && got3.filter(r => r[4]).length + it.rest.length === new Set(got3.filter(r => r[4]).map(r => r[0]).concat(it.rest)).size);
-    // a copy row is exactly his time in that lane; each player's rows add up to his game (a main row without copies shows the box's minutes);
-    // all the rows together are the team's 200 (the box's rounding)
     const keyOf = n => Object.keys(lm).find(k => nm2(k) === n);
-    check(W + "V3: each copy row shows his minutes in that lane only", got3.filter(r => r[2]).every(r => Math.abs(r[5] - lm[keyOf(r[0])][r[1]] / 60) <= 0.051), JSON.stringify(got3.filter(r => r[2])));
+    check(W + "V3.2: each row shows his minutes in that lane only", got3.every(r => Math.abs(r[5] - lm[keyOf(r[0])][r[1]] / 60) <= 0.051), JSON.stringify(got3));
     const perP = {}; got3.forEach(r => { perP[r[0]] = (perP[r[0]] || 0) + r[5]; });
-    check(W + "V3: each player's rows add up to his minutes in that game", Object.keys(lm).every(k => Math.abs(perP[nm2(k)] - lm[k].reduce((a, b) => a + b, 0) / 60) <= 1), JSON.stringify(perP));
-    const all5 = got3.reduce((a, r) => a + r[5], 0);
-    check(W + "V3: all the rows add up to the team's 200 min (box rounding)", Math.abs(all5 - 200) <= 1.5, all5);
-    // the lane each bench player lands in: the most minutes there (the fixture's lanes)
-    const home = {}; A0.lanes.forEach((l, li) => l.forEach(x => { const k = x[0] || "n:" + x[1]; (home[k] = home[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; }));
-    A0.lanes.forEach((l, li) => { home[l[0][0] || "n:" + l[0][1]] = li; });
-    Object.keys(home).forEach(k => { if (Array.isArray(home[k])) home[k] = home[k].indexOf(Math.max(...home[k])); });
-    const grp = await pg.evaluate(() => { let g = -1; return [...document.querySelectorAll('.team[data-team="ASU"] .it tbody tr')].filter(r => r.classList.contains("lg")).map(r => { if (r.classList.contains("gt")) g++; return [r.querySelector(".pl").lastChild.textContent, g]; }); });
-    const want = Object.entries(home).map(([k, li]) => [k.startsWith("n:") ? k.slice(2) : MOR[k].name, li]);
-    check(W + "V3: each player in the lane where he played the most (starters in their own)", want.every(([n, li]) => grp.some(([m, g]) => m === n && g === li)), JSON.stringify(want.filter(([n, li]) => !grp.some(([m, g]) => m === n && g === li))));
+    check(W + "V3.2: each player's lane rows add up to his minutes in that game", Object.keys(lm).every(k => Math.abs(perP[nm2(k)] - lm[k].reduce((a, b) => a + b, 0) / 60) <= 0.051 * nL(k)) &&
+      Object.keys(A0.p).every(k => Math.abs(perP[MOR[k].name] - A0.p[k][1]) <= 1), JSON.stringify(perP));
+    const G = (2400 + 300 * (A0.nOT || 0)) / 60, lh = await pg.evaluate(() => [...document.querySelectorAll('.team[data-team="ASU"] .it tr.lh')].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]));
+    check(W + "V3.2: 5 lane headers, each " + G.toFixed(1) + " and none red", lh.length === 5 && lh.every(x => x[0] === G.toFixed(1) && !x[1]), JSON.stringify(lh));
+    const sumBy = [0, 1, 2, 3, 4].map(li => got3.filter(r => r[1] === li).reduce((a, r) => a + r[5], 0));
+    check(W + "V3.2: each lane's rows add up to the game length (row rounding)", sumBy.every(v => Math.abs(v - G) <= 0.051 * got3.length / 5 + 0.001), JSON.stringify(sumBy));
     const ambWant = wantRows.filter(([n, li]) => A0.lanes[li].some(x => (x[0] ? MOR[x[0]].name : x[1]) === n && x[4])).map(r => r[0]).sort();
     check(W + "V3: ≈ on each lane row whose pairing is a guess (" + ambWant.length + ")", JSON.stringify(it.amb.slice().sort()) === JSON.stringify(ambWant), JSON.stringify([it.amb, ambWant]));
     check(W + "V3: a G / F / C chip on every row of the game, ESPN's position", it.pos.every(p => /^[GFC]$/.test(p)) && it.pos.length === it.names.length, JSON.stringify(it.pos));
@@ -325,6 +321,54 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   check("a save after lock is marked late (late = 1, the message says not graded)", /LATE/.test(ll) && lcsv.length > 1 && lcsv.slice(1).every(l => l.split(",")[9] === "1") && /\(late\)$/.test(lp.message), ll);
   check("no page errors (late)", !late.errors.length, late.errors.join(" | "));
   await late.ctx.close();
+  // V3.2: every fixture game's lanes in the page (Game > Players, every tab, every game): 5 headers at the game length,
+  // none red, one input per player; then the lane invariants offline on the fixture and on tonight's file
+  const SD2 = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
+  const all = await open(browser, 1280, {}), seen = [];
+  for (const t of Object.keys(SD2.teams)) {
+    await tab(all.pg, t);
+    for (let gi = 0; gi < 40; gi++) {
+      seen.push(await all.pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
+        const ids = [...T.querySelectorAll(".it [data-j]")].map(i => i.dataset.j);
+        return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]),
+          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent)]; }, t));
+      const nx = '.team[data-team="' + t + '"] [data-gi][data-d="1"]';
+      if (await all.pg.evaluate(s => !document.querySelector(s) || document.querySelector(s).disabled, nx)) break;
+      await all.pg.click(nx);
+    }
+  }
+  const okG = ([, lh, one, fb]) => one && (fb ? !lh.length : lh.length === 5 && lh.every(x => x[0] === lh[0][0] && !x[1] && ["40.0", "45.0", "50.0", "55.0"].includes(x[0])));
+  const cl = seen.filter(x => !x[3]);
+  check("V3.2: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes): 5 lane headers at the game length (" + [...new Set(cl.map(x => x[1][0][0]))].join(", ") + "), none red, one input row per player; the rest no lanes",
+    cl.length > 20 && seen.every(okG), JSON.stringify(seen.filter(x => !okG(x)).slice(0, 3)));
+  check("no page errors (all games)", !all.errors.length, all.errors.join(" | "));
+  await all.ctx.close();
+  for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
+    if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }
+    const D = JSON.parse(fs.readFileSync(f)), bad = { sum: [], overlap: [], player: [], box: [] };
+    let games = 0, rows = 0, pl = 0, split = 0, over1 = 0;
+    for (const [t, v] of Object.entries(D.teams)) v.games.forEach((g, gi) => {
+      if (!(g.pbp && g.five_ok && g.lanes && g.lanes.length === 5)) return;
+      games++; const T = 2400 + 300 * (g.nOT || 0), lm = {}, id = t + " " + gi;
+      g.lanes.forEach((l, li) => {
+        const sg = l.map(x => [x[2], x[3]]).sort((a, b) => a[0] - b[0]);
+        if (sg.reduce((a, q) => a + q[1] - q[0], 0) !== T) bad.sum.push(id);
+        if (sg.some((q, j) => j && q[0] < sg[j - 1][1]) || sg[0][0] !== 0 || sg[sg.length - 1][1] !== T || sg.some((q, j) => j && q[0] !== sg[j - 1][1])) bad.overlap.push(id);
+        l.forEach(x => { const k = x[0] || "n:" + x[1]; (lm[k] = lm[k] || [0, 0, 0, 0, 0])[li] += x[3] - x[2]; });
+      });
+      Object.entries(lm).forEach(([k, m]) => {
+        const n = m.filter(v => v > 0).length; pl++; rows += n; split += n > 1;
+        const x = g.p[k]; if (!x) return;
+        if (m.reduce((a, b) => a + b, 0) !== x[3].reduce((a, q) => a + q[1] - q[0], 0)) bad.player.push(id + " " + k);
+        const off = Math.abs(m.reduce((a, b) => a + b, 0) / 60 - x[1]); if (off > 2) bad.box.push(id + " " + k); if (off > 1) over1++;
+      });
+    });
+    check(lab + ": every clean game's 5 lanes add up to the game length (" + games + " games)", !bad.sum.length, bad.sum.slice(0, 5));
+    check(lab + ": no overlap or gap inside a lane, 0 to the end", !bad.overlap.length, bad.overlap.slice(0, 5));
+    check(lab + ": each player's lane rows add up to his stints", !bad.player.length, bad.player.slice(0, 5));
+    check(lab + ": ... and to his box minutes within 2, the box being whole minutes (" + over1 + " more than 1 off)", !bad.box.length, bad.box.slice(0, 5));
+    console.log("REPORT " + lab + ": " + games + " clean games, split " + split + " of " + pl + " player-games (" + (100 * split / pl).toFixed(0) + "%), " + (rows / games).toFixed(1) + " rows a game, " + (pl / games).toFixed(1) + " players a game");
+  }
   await browser.close(); srv.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
   console.log(passes.length + " passed, " + fails.length + " failed");
