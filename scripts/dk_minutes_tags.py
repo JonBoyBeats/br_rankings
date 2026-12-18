@@ -177,7 +177,9 @@ def main():
         pr[p["team"]].append(p)
     md = ["# Team minutes profiles", "", "Built by scripts/dk_minutes_tags.py from the Minutes card (Ours = final minutes at lock). "
           "Insulated: on our number (within 5) in 75%+ of 4+ games. Swingy: on it in 40% or fewer of 3+ games, off by 6+ on average. "
-          "Only games where the player mattered before and after count.", ""]
+          "Only games where the player mattered before and after count.", "",
+          "Descriptive only: insulated and swingy rest on as few as 3 to 4 games per player (7 at most). Read them as what happened so far, "
+          "not as a rule for projecting minutes.", ""]
     for team in sorted(tgs, key=lambda k: (-len(tgs[k]), k)):
         gs = tgs[team]
         if len(gs) < 3:
