@@ -18,7 +18,7 @@ the date, opponent, home, scores, nOT, pbp, and tonight's players on it {dk id: 
 
   python3 scripts/dk_team_stints.py --brr ../battle-royale-research --mirror ../br-adp-mirror [--slate 2026-12-18_158507]
 """
-import argparse, datetime as dt, json, os, time, urllib.request
+import argparse, datetime as dt, itertools, json, os, time, urllib.request
 from collections import defaultdict
 
 import dk_team_games as TG
@@ -30,6 +30,8 @@ SEASON, PACE = "2026-27", 1.0
 FT_GAP = 30          # s of game clock: a sub-out this soon after his foul is at the same stoppage
 F4_LEFT = 240        # s left in the 2nd half: a 4th foul with more than this left flags F4
 POS_RANK = {"G": 0, "F": 1, "C": 2}
+CREDIT = 60        # s of complement score a returning player's old lane is worth (rule 2a, now a tie-breaker)
+DECISIVE = 60      # s: a k-for-k's best matching must beat the next by this much to drop the ≈
 
 
 def elapsed(per, clock):
@@ -115,11 +117,12 @@ def foul_trouble(fl, stints, end):
 def lanes(rec, team):
     """The team's game as 5 court lanes (Jon via the hub, 2026-12-18): each lane starts with a starter, G, G, F, F, C by
     ESPN's position, and is the chain of who replaced whom. At each second with subs, the outs leave their lanes and the
-    ins fill them: 1-for-1 is exact (whatever the positions); k-for-k pairs a returning player to a vacated lane he has
-    played in before (Jon, 2026-12-18, rule 2a), then by position (in = the one going out), then by
-    the lane's starting position, then in ESPN's order. A segment is marked amb when k >= 3, when a pair of a k-for-k (k >= 2)
-    crosses positions, or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
-    x 5], mix {"one": 1-for-1, "clean": k-for-k by position, "amb": the rest} in sub moments, five_ok: 5 on court at every
+    ins fill them: 1-for-1 is exact (whatever the positions); a k-for-k takes the out -> in matching with the best whole-game
+    complement (Jon via the hub, 2026-12-18: seconds the in is on while the out is off, minus seconds both are on), a
+    returning player's old lane worth CREDIT s (rule 2a), then by position (in = the one going out), then the lane's starting
+    position, then ESPN's order. A segment is marked amb when a k-for-k's best matching beats the next by under DECISIVE s,
+    or when ins and outs at a second don't match (carried to the next second with subs). Returns (lanes [[[athlete id, in, out, amb], ..]
+    x 5], mix {"one": 1-for-1, "clean": k-for-k decided, "amb": the rest} in sub moments, five_ok: 5 on court at every
     second and each player's lane time = his stint time)."""
     P = {a: r for a, r in rec["players"].items() if r["team"] == team}
     st = sorted([a for a, r in P.items() if r["st"]], key=lambda a: (POS_RANK.get(P[a]["pos"], 1), a))
@@ -130,6 +133,11 @@ def lanes(rec, team):
     L = [[[a, 0, None, False]] for a in st]
     occ = {a: i for i, a in enumerate(st)}
     seen = defaultdict(set, {a: {i} for i, a in enumerate(st)})
+    on = {a: r["stints"] for a, r in P.items()}
+
+    def comp(a, o):        # whole game: seconds a is on while o is off, minus seconds both are on
+        both = sum(max(0, min(q[1], w[1]) - max(q[0], w[0])) for q in on[a] for w in on[o])
+        return sum(q[1] - q[0] for q in on[a]) - 2 * both
     by_t = defaultdict(list)
     for t, a, inn in rec.get("subs", []):
         if a in P:
@@ -147,27 +155,34 @@ def lanes(rec, team):
             if a in occ:
                 i = occ.pop(a)
                 L[i][-1][2] = t
-                empty.append((i, P[a]["pos"]))
+                empty.append((i, P[a]["pos"], a))
         carried = bool(pend_in or pend_lane)
         ins, empty = pend_in + ins, pend_lane + empty
         if not ins and not empty:
             continue
         k = len(ins)
-        all_amb = carried or k != len(empty) or k >= 3
-        pairs, li, la = [], list(empty), list(ins)
-        for test in (lambda a, e: e[0] in seen[a], lambda a, e: P[a]["pos"] == e[1], lambda a, e: P[a]["pos"] == slot[e[0]], lambda a, e: True):
-            for a in list(la):
-                e = next((e for e in li if test(a, e)), None)
-                if e is not None:
-                    pairs.append((a, e[0], all_amb or (k >= 2 and P[a]["pos"] != e[1])))
-                    la.remove(a)
-                    li.remove(e)
+        all_amb = carried or k != len(empty)
+        m = min(k, len(empty))
+        cands = []
+        for ai in (itertools.permutations(ins, m) if k > len(empty) else [tuple(ins)]):
+            for ei in itertools.permutations(empty, m):
+                pr = list(zip(ai, ei))
+                cs = sum(comp(a, e[2]) for a, e in pr)
+                score = cs + sum(CREDIT for a, e in pr if e[0] in seen[a])
+                cands.append((-score, -sum(P[a]["pos"] == e[1] for a, e in pr), -sum(P[a]["pos"] == slot[e[0]] for a, e in pr), len(cands), pr, cs))
+        cands.sort(key=lambda c: c[:4])
+        best = cands[0]
+        # decisive: on the complement alone (no credit), the chosen matching beats every other by DECISIVE+ s (Jon via the hub, 2026-12-18)
+        decisive = m < 2 or all(best[5] - c[5] >= DECISIVE for c in cands[1:])
+        pairs = [(a, e[0], all_amb or not decisive) for a, e in best[4]]
+        la = [a for a in ins if a not in {x[0] for x in pairs}]
+        li = [e for e in empty if e[0] not in {x[1] for x in pairs}]
         for a, i, amb in pairs:
             L[i].append([a, t, None, amb])
             occ[a] = i
             seen[a].add(i)
         pend_in, pend_lane = la, li
-        amb = all_amb or any(x[2] for x in pairs)
+        amb = any(x[2] for x in pairs) or bool(la or li)
         mix["one" if k == 1 and len(empty) == 1 and not amb else "amb" if amb else "clean"] += 1
     for i, a in [(i, a) for a, i in occ.items()]:
         L[i][-1][2] = end

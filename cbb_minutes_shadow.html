@@ -425,13 +425,13 @@ function laneView(t, g) {
     if (x) {
       var r = x[0] && S.byId[x[0]], f = ft[x[0] + ":" + x[3]];
       line = "<b>" + esc(r ? r.name : x[1]) + "</b> · " + clock(x[2]) + " → " + clock(x[3]) + " · " + f1((x[3] - x[2]) / 60) + " min" +
-        (x[4] ? " · ≈ lane is a guess (mass sub or position crossed)" : "") + (f ? ' · <span style="color:var(--red)">' + f.kind + "</span> out on foul " + f.n : "");
+        (x[4] ? " · ≈ lane is a guess (a group sub whose minutes don't say who replaced whom)" : "") + (f ? ' · <span style="color:var(--red)">' + f.kind + "</span> out on foul " + f.n : "");
     }
   }
   var m = g.sub_mix || {}, nm = (m.one || 0) + (m.clean || 0) + (m.amb || 0);
   return '<table class="tlt"><colgroup><col style="width:22px"><col></colgroup><tbody>' + rows + "</tbody></table>" +
     '<div class="segline" data-segline="' + t + '">' + line + "</div>" +
-    '<div class="note">Subs: ' + (m.one || 0) + " one-for-one, " + (m.clean || 0) + " paired by position, " + (m.amb || 0) + " ≈ of " + nm + "</div>";
+    '<div class="note">Subs: ' + (m.one || 0) + " one-for-one, " + (m.clean || 0) + " paired by who plays whose minutes, " + (m.amb || 0) + " ≈ of " + nm + "</div>";
 }
 function gameShort(g) { var mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null; return g.date.slice(5).replace("-", "/") + " " + (g.home ? "" : "@") + esc(g.opp) + (mg == null ? "" : " " + (mg > 0 ? "+" : "−") + Math.abs(mg)) + (g.nOT ? " OT" : ""); }
 function playerTl(t, rs) {

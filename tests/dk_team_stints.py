@@ -1,4 +1,4 @@
-"""scripts/dk_team_stints.py's V2.1 lanes and foul trouble on hand-built games (Jon via the hub, 2026-12-18). No network.
+"""scripts/dk_team_stints.py's lanes (V2.1, rule 2a, whole-game complement) and foul trouble on hand-built games (Jon via the hub, 2026-12-18). No network.
   python3 tests/dk_team_stints.py"""
 import os, sys
 
@@ -56,10 +56,10 @@ check("five on court every second and each player's lane time = his stint time",
 check("5 lanes, starters G G F F C", len(ln) == 5 and [l[0][0] for l in ln] == ["g1", "g2", "f1", "f2", "c1"], [l[0][0] for l in ln])
 check("the C lane's 1-for-1 chain: c1 -> c2 at 8:00, exact", ln[4][0][:3] == ["c1", 0, 480] and ln[4][1][:3] == ["c2", 480, 900] and not ln[4][1][3], ln[4])
 check("the G lane's 1-for-1: g1 -> g3 at 10:00, exact", ln[0][1][:3] == ["g3", 600, 900] and not ln[0][1][3], ln[0])
-check("the 3-for-3 at 1H 5:00 pairs by position (g1 to the G lane, f3 to the F lane, c1 to the C lane), each ≈",
-      ln[0][2][:2] == ["g1", 900] and ln[3][1][:2] == ["f3", 900] and ln[4][2][:2] == ["c1", 900] and ln[0][2][3] and ln[3][1][3] and ln[4][2][3], ln)
+check("the 3-for-3 at 1H 5:00 pairs by whole-game complement (g1 for g3, f3 for f2, c1 for c2), decisive so no ≈",
+      ln[0][2][:2] == ["g1", 900] and ln[3][1][:2] == ["f3", 900] and ln[4][2][:2] == ["c1", 900] and not (ln[0][2][3] or ln[3][1][3] or ln[4][2][3]), ln)
 check("a 1-for-1 across positions (c1 out, f2 in, 2H 3:00) is exact, not ≈", ln[4][-1][:3] == ["f2", 2220, 2400] and not ln[4][-1][3], ln[4])
-check("sub moments: 5 one-for-one, 0 by position, 1 ≈", mix == {"one": 5, "clean": 0, "amb": 1}, mix)
+check("sub moments: 5 one-for-one, 1 decided, 0 ≈", mix == {"one": 5, "clean": 1, "amb": 0}, mix)
 check("fouls by half: c1 [2, 3]; g2's own technical counts [0, 1]; the team technical (no athlete) is nobody's", P["c1"]["fouls"] == [2, 3] and P["g2"]["fouls"] == [0, 1] and sum(sum(r["fouls"]) for r in P.values()) == 6, (P["c1"]["fouls"], P["g2"]["fouls"]))
 ft = P["c1"]["ft"]
 check("c1's F2: out at 8:00 on his 2nd 1H foul, sat 7:00 (back at 15:00)", ft[0] == {"t": 480, "n": 2, "kind": "F2", "sat": 420}, ft)
@@ -96,6 +96,25 @@ ret = T.derive(summary([play(1, 1, "15:00", S, "f2", "f2 subbing out"), play(2, 
 lr, mr, fr = T.lanes(ret, "1")
 check("2-for-2 at 1H 5:00: g3 (G) returns to the F lane he played at 15:00, not g2's G lane; f3 takes the G lane",
       fr and lr[3][-1][:3] == ["g3", 900, 2400] and lr[1][-1][:3] == ["f3", 900, 2400], (lr[1], lr[3]))
+
+# complement (Jon via the hub, 2026-12-18): g3 (G) plays exactly f2's gaps, f3 (F) exactly g2's, so the complement beats position
+cm = T.derive(summary([play(1, 1, "15:00", S, "g2", "g2 subbing out"), play(2, 1, "15:00", S, "f2", "f2 subbing out"),
+                       play(3, 1, "15:00", S, "f3", "f3 subbing in"), play(4, 1, "15:00", S, "g3", "g3 subbing in"),
+                       play(5, 1, "10:00", S, "f3", "f3 subbing out"), play(6, 1, "10:00", S, "g2", "g2 subbing in"),
+                       play(7, 2, "15:00", S, "g3", "g3 subbing out"), play(8, 2, "15:00", S, "f2", "f2 subbing in"),
+                       play(9, 2, "10:00", S, "f2", "f2 subbing out"), play(10, 2, "10:00", S, "g3", "g3 subbing in")], A, B), "6")
+lc, mc, fc = T.lanes(cm, "1")
+check("2-for-2: the guard g3 takes the F lane of f2 (whose gaps he fills), f3 takes g2's G lane; decisive, no ≈",
+      fc and lc[1][1][:2] == ["f3", 300] and not lc[1][1][3] and lc[3][1][:2] == ["g3", 300] and not lc[3][1][3], (lc[1], lc[3]))
+# a tie: g1 and g2 both out at 10:00 and both back at 5:00, g3 and f3 the other way: the complement can't tell, so ≈ and by position
+tie = T.derive(summary([play(1, 1, "10:00", S, "g1", "g1 subbing out"), play(2, 1, "10:00", S, "g2", "g2 subbing out"),
+                        play(3, 1, "10:00", S, "f3", "f3 subbing in"), play(4, 1, "10:00", S, "g3", "g3 subbing in"),
+                        play(5, 1, "5:00", S, "f3", "f3 subbing out"), play(6, 1, "5:00", S, "g3", "g3 subbing out"),
+                        play(7, 1, "5:00", S, "g1", "g1 subbing in"), play(8, 1, "5:00", S, "g2", "g2 subbing in")], A, B), "7")
+lt_, mt, ft_ = T.lanes(tie, "1")
+check("a tie on complement is ≈ at both moments: ESPN order at 10:00 (f3, g3 to the two G lanes), each starter back in his own lane at 5:00 (rule 2a)",
+      ft_ and lt_[0][1][:2] == ["f3", 600] and lt_[1][1][:2] == ["g3", 600] and lt_[0][2][:2] == ["g1", 900] and lt_[1][2][:2] == ["g2", 900] and
+      all(x[3] for x in lt_[0][1:] + lt_[1][1:]) and mt == {"one": 0, "clean": 0, "amb": 2}, (lt_[0], lt_[1], mt))
 
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

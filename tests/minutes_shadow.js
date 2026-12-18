@@ -23,7 +23,8 @@
 //   what he types stays when he pages games and is the same in every view; the old checks run through the tabs.
 // V3.2 (Jon via the hub, 2026-12-18): a row per (lane, player) with that lane's stints and minutes only, by first stint;
 //   each lane's header shows its total (red unless the game length); his inputs on his most-minutes lane, other rows greyed
-//   with an "nL" chip; every fixture game's lanes checked in the page, and tonight's file checked offline; a tapped name
+//   with an "nL" chip; every fixture game's lanes checked in the page, and tonight's file checked offline (V3.3: a k-for-k
+//   pairs by whole-game complement, ≈ only where that isn't decisive; some ≈ still show over the fixture); a tapped name
 //   stacks his last games under the view (× removes, a new tab clears); "Ours · You x / 200 (±d)", amber under, red over.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
@@ -230,7 +231,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
       ln.on && ln.n === 5 && ln.pos.join("") === stPos && ln.pos.join("") === ln.pos.slice().sort((a, b) => "GFC".indexOf(a) - "GFC".indexOf(b)).join(""), JSON.stringify(ln.pos));
     check(W + "every lane filled end to end (5 on court at every second)", ln.fill.every(f => Math.abs(f - 100) < 0.1), JSON.stringify(ln.fill));
     const ambN = A0.lanes.reduce((a, l) => a + l.filter(x => x[4]).length, 0);
-    check(W + "the ≈ segments marked as the file has them (" + ambN + "), each labelled ≈", ln.amb.length === ambN && ambN > 0 && ln.amb.every(x => /^≈/.test(x)), JSON.stringify(ln.amb.slice(0, 4)));
+    check(W + "the ≈ segments marked as the file has them (" + ambN + "), each labelled ≈", ln.amb.length === ambN && ln.amb.every(x => /^≈/.test(x)), JSON.stringify(ln.amb.slice(0, 4)));
     const ch0 = A0.lanes[0].slice(0, 2).map(x => !!x[4]);
     check(W + "the G lane's first chain is the file's (" + A0.lanes[0].slice(0, 2).map(x => x[0] || x[1]).join(" -> ") + ")",
       ln.first.length === 2 && ln.first.every((x, i) => ch0[i] ? /^≈/.test(x) : !/^≈/.test(x)) && ln.first[0] !== ln.first[1], JSON.stringify(ln.first));
@@ -335,7 +336,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
       seen.push(await all.pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
         const ids = [...T.querySelectorAll(".it [data-j]")].map(i => i.dataset.j);
         return [t + " " + (T.querySelector(".gnav .gt") || {}).textContent, [...T.querySelectorAll(".it tr.lh")].map(r => [r.querySelector(".lt").textContent, r.classList.contains("bad")]),
-          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent)]; }, t));
+          new Set(ids).size === ids.length, /Lanes unavailable|No play-by-play/.test(T.textContent), T.querySelectorAll(".it .ax").length]; }, t));
       const nx = '.team[data-team="' + t + '"] [data-gi][data-d="1"]';
       if (await all.pg.evaluate(s => !document.querySelector(s) || document.querySelector(s).disabled, nx)) break;
       await all.pg.click(nx);
@@ -345,6 +346,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
   const cl = seen.filter(x => !x[3]);
   check("V3.2: every fixture game in the page (" + seen.length + ", " + cl.length + " with clean lanes): 5 lane headers at the game length (" + [...new Set(cl.map(x => x[1][0][0]))].join(", ") + "), none red, one input row per player; the rest no lanes",
     cl.length > 20 && seen.every(okG), JSON.stringify(seen.filter(x => !okG(x)).slice(0, 3)));
+  const axN = cl.reduce((a, x) => a + x[4], 0), axF = Object.values(SD2.teams).reduce((a, v) => a + v.games.filter(g => g.five_ok).reduce((b, g) => b + g.lanes.flat().filter(x => x[4]).length, 0), 0);
+  check("V3.3: the guessed pairings still show: " + axN + " ≈ rows over the clean games paged (the file has " + axF + " ≈ segments)", axN > 0 && axF > 0, [axN, axF]);
   check("no page errors (all games)", !all.errors.length, all.errors.join(" | "));
   await all.ctx.close();
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
