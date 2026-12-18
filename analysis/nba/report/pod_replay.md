@@ -1,22 +1,22 @@
 # Pod replay: my NBA rankings graded by team outcomes
 
-Results only. Generated 2026-12-17 15:59 from 47 nights (2026-10-21 to 2026-12-16).
+Results only. Generated 2026-12-18 15:29 from 48 nights (2026-10-21 to 2026-12-17).
 
 ## Plain English
 
-- **Which ETR version for the PM** (since 2026-11-17): (f) the button on ETR tiers (PM) minus (e) ETR (PM) -2.00 top-10% (-5.27 to +1.26), +0.39 top-1%, 21 nights; (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) +1.53 top-10% (-1.92 to +5.11), -0.25 top-1%, 21 nights; (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) -0.47 top-10% (-1.52 to +0.43), +0.14 top-1%, 21 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) +0.07 top-10% (+0.02 to +0.12), +0.01 top-1%, 21 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) -1.93 top-10% (-5.23 to +1.34), +0.40 top-1%, 21 nights.
-- **My locked list, replayed through every real seat** (47 nights, 788008 seats): top 1% 1.41%, top 10% 12.5%, mean finish percentile 46.7 (an average team: 1%, 10%, 50).
-- **Against the button's list** (29 nights): my list -0.60 pts top-10% (80% range -2.37 to +1.05), -0.44 pts top-1%, mean finish -1.3.
-- **Against ADP** (47 nights): my list +2.09 pts top-10% (80% range +1.14 to +3.05), +0.28 pts top-1%, mean finish -3.5.
-- **Against ETR's order (PM)** (46 nights, PM): my list -4.39 pts top-10% (80% range -6.79 to -1.86), -0.79 pts top-1%, mean finish +2.1.
-- **My manual moves, tier by tier** (top-10% points my moves added, 80% range): T1 -0.08 (-0.37 to +0.19); T2 +0.44 (-0.32 to +1.22); T3 -0.48 (-1.80 to +0.74); T4 -0.29 (-0.89 to +0.31); T5 -0.37 (-0.94 to +0.18).
-- **ETR's T4 PRICEY kept in T4 (PM, season)**, top-10% points (80% range), top-1% points (80% range): (f-nodrop) minus (f) +0.05 (+0.03 to +0.08), +0.01 (+0.00 to +0.02); (f-nodrop) minus (e) -1.24 (-3.15 to +0.70), +0.33 (-0.18 to +0.84).
-- **Each tier head to head** (your tier in each order, the rest of your list as it is; top-10% points, 80% range, then top-1% points): T1 PM, ETR minus ADP +0.67 (+0.10 to +1.25), +0.06, 43 nights; T1 AM, Proj minus ADP +0.67 (-0.59 to +2.06), +0.12, 32 nights; T2 PM, ETR minus ADP +0.07 (-1.29 to +1.38), -0.14, 44 nights; T2 AM, Proj minus ADP -0.35 (-1.76 to +1.09), -0.14, 33 nights; T3 PM, ETR minus ADP +1.33 (-0.01 to +2.66), +0.36, 44 nights; T3 AM, Proj minus ADP +0.44 (-0.32 to +1.17), -0.00, 33 nights; T4 PM, ETR minus ADP +0.31 (-0.26 to +0.90), +0.03, 44 nights; T4 AM, Proj minus ADP -0.94 (-1.39 to -0.49), -0.19, 33 nights; T5 PM, ETR minus ADP +0.49 (-0.22 to +1.16), +0.02, 44 nights; T5 AM, Proj minus ADP +1.05 (+0.33 to +1.82), +0.19, 32 nights.
-- **ETR by tier (PM):** my list minus my list with one tier in ETR's order, top-10% points (80% range; below zero, ETR's order beat mine in that tier): T1 -0.03 (-0.22 to +0.19); T2 -0.56 (-1.29 to +0.17); T3 -1.02 (-2.02 to -0.02); T4 -0.61 (-1.31 to -0.01); T5 -0.75 (-1.28 to -0.27).
-- **ETR-based button variants (PM)**, top-10% points (80% range), top-1% points: (a) minus (f) the button on ETR tiers -3.10 (-5.74 to -0.47), -1.11; (a) minus (g) ETR with the button's T5 rule -4.05 (-6.55 to -1.41), -0.84; (g) minus (e) pure ETR: what the T5 rule adds -0.34 (-0.85 to +0.12), +0.04; (b') minus (f): ADP tiers against ETR tiers in the button -1.52 (-3.75 to +0.57), -0.55.
+- **Which ETR version for the PM** (since 2026-11-17): (f) the button on ETR tiers (PM) minus (e) ETR (PM) -3.34 top-10% (-6.69 to -0.04), +0.25 top-1%, 22 nights; (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) +2.90 top-10% (-0.69 to +6.63), -0.12 top-1%, 22 nights; (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) -0.44 top-10% (-1.40 to +0.43), +0.13 top-1%, 22 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) +0.06 top-10% (+0.02 to +0.11), +0.01 top-1%, 22 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) -3.28 top-10% (-6.65 to +0.06), +0.26 top-1%, 22 nights.
+- **My locked list, replayed through every real seat** (48 nights, 804876 seats): top 1% 1.42%, top 10% 12.6%, mean finish percentile 46.6 (an average team: 1%, 10%, 50).
+- **Against the button's list** (30 nights): my list -0.58 pts top-10% (80% range -2.19 to +0.97), -0.42 pts top-1%, mean finish -1.3.
+- **Against ADP** (48 nights): my list +2.02 pts top-10% (80% range +1.09 to +2.95), +0.28 pts top-1%, mean finish -3.6.
+- **Against ETR's order (PM)** (47 nights, PM): my list -4.58 pts top-10% (80% range -7.14 to -2.18), -0.79 pts top-1%, mean finish +2.4.
+- **My manual moves, tier by tier** (top-10% points my moves added, 80% range): T1 -0.08 (-0.36 to +0.18); T2 +0.43 (-0.31 to +1.17); T3 -0.47 (-1.73 to +0.72); T4 -0.28 (-0.85 to +0.33); T5 -0.35 (-0.91 to +0.16).
+- **ETR's T4 PRICEY kept in T4 (PM, season)**, top-10% points (80% range), top-1% points (80% range): (f-nodrop) minus (f) +0.05 (+0.02 to +0.08), +0.01 (+0.00 to +0.01); (f-nodrop) minus (e) -1.91 (-3.93 to +0.12), +0.26 (-0.24 to +0.78).
+- **Each tier head to head** (your tier in each order, the rest of your list as it is; top-10% points, 80% range, then top-1% points): T1 PM, ETR minus ADP +0.65 (+0.09 to +1.23), +0.06, 44 nights; T1 AM, Proj minus ADP +0.67 (-0.59 to +2.06), +0.12, 32 nights; T2 PM, ETR minus ADP +0.60 (-0.83 to +2.02), -0.08, 45 nights; T2 AM, Proj minus ADP -0.35 (-1.76 to +1.09), -0.14, 33 nights; T3 PM, ETR minus ADP +1.19 (-0.06 to +2.45), +0.33, 45 nights; T3 AM, Proj minus ADP +0.44 (-0.32 to +1.17), -0.00, 33 nights; T4 PM, ETR minus ADP +0.31 (-0.24 to +0.89), +0.03, 45 nights; T4 AM, Proj minus ADP -0.94 (-1.39 to -0.49), -0.19, 33 nights; T5 PM, ETR minus ADP +0.43 (-0.24 to +1.07), +0.02, 45 nights; T5 AM, Proj minus ADP +1.05 (+0.33 to +1.82), +0.19, 32 nights.
+- **ETR by tier (PM):** my list minus my list with one tier in ETR's order, top-10% points (80% range; below zero, ETR's order beat mine in that tier): T1 -0.03 (-0.21 to +0.20); T2 -1.07 (-1.99 to -0.13); T3 -0.99 (-1.94 to -0.07); T4 -0.50 (-1.15 to +0.12); T5 -0.73 (-1.24 to -0.26).
+- **ETR-based button variants (PM)**, top-10% points (80% range), top-1% points: (a) minus (f) the button on ETR tiers -2.62 (-5.23 to +0.01), -1.04; (a) minus (g) ETR with the button's T5 rule -4.25 (-6.81 to -1.68), -0.83; (g) minus (e) pure ETR: what the T5 rule adds -0.33 (-0.83 to +0.13), +0.04; (b') minus (f): ADP tiers against ETR tiers in the button -1.14 (-3.21 to +0.96), -0.51.
 - **Top 1% at my seats:** my real teams 23, my locked list at the same seats 33 (round-6 redraws 29-39, a count this size swings 27-42 by luck); real minus list -10, nights resampled -22 to +2.
-- **Round 6 fidelity:** 32% of my real round-6 picks were (a)'s #1 still available, 82% were in its top 6 (the replay's weighted draw: 38% and 100%).
-- **My real teams** (2781): top 10% 11.9% against 13.0% for (a) replayed at the same seats; they beat 50% of (a)'s replayed teams on average (50% = in line with the list).
+- **Round 6 fidelity:** 33% of my real round-6 picks were (a)'s #1 still available, 82% were in its top 6 (the replay's weighted draw: 38% and 100%).
+- **My real teams** (2801): top 10% 11.9% against 12.9% for (a) replayed at the same seats; they beat 50% of (a)'s replayed teams on average (50% = in line with the list).
 
 ## How it was run
 
@@ -36,32 +36,32 @@ Results only. Generated 2026-12-17 15:59 from 47 nights (2026-10-21 to 2026-12-1
 
 | List | Nights | Seats | Top 1% | Top 10% | Mean finish pct | Cash | ROI |
 |---|---|---|---|---|---|---|---|
-| (a) my locked list | 47 | 788008 | 1.41% | 12.5% | 46.7 | 23% | +41% |
-| (b) the button's list | 29 | 488354 | 1.91% | 13.3% | 47.9 | 24% | +56% |
-| (c1) mine, T1's moves undone | 29 | 488354 | 1.51% | 12.8% | 46.1 | 25% | +46% |
-| (c2) mine, T2's moves undone | 29 | 488354 | 1.41% | 12.3% | 47.8 | 23% | +35% |
-| (c3) mine, T3's moves undone | 29 | 488354 | 1.69% | 13.2% | 47.2 | 25% | +46% |
-| (c4) mine, T4's moves undone | 29 | 488354 | 1.52% | 13.0% | 47.0 | 24% | +42% |
-| (c5) mine, T5's moves undone | 29 | 488354 | 1.57% | 13.1% | 46.5 | 25% | +49% |
-| (d) ADP | 47 | 788008 | 1.13% | 10.4% | 50.2 | 20% | +5% |
-| (e) ETR (PM) | 46 | 558342 | 2.17% | 16.8% | 44.5 | 28% | +70% |
-| (r) ETR rounded to whole points, ADP within ties (PM) | 46 | 558342 | 1.98% | 15.4% | 44.8 | 27% | +64% |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 46 | 558342 | 1.60% | 14.0% | 45.4 | 25% | +51% |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 46 | 558342 | 1.72% | 14.3% | 44.8 | 26% | +57% |
-| (f1) mine (PM), T1 in ETR's order | 43 | 512632 | 1.40% | 12.5% | 46.5 | 24% | +37% |
-| (f2) mine (PM), T2 in ETR's order | 44 | 526348 | 1.38% | 12.9% | 46.6 | 24% | +40% |
-| (f3) mine (PM), T3 in ETR's order | 44 | 526348 | 1.68% | 13.4% | 47.0 | 24% | +39% |
-| (f4) mine (PM), T4 in ETR's order | 44 | 526348 | 1.47% | 12.9% | 46.1 | 24% | +39% |
-| (f5) mine (PM), T5 in ETR's order | 44 | 526348 | 1.48% | 13.1% | 45.9 | 24% | +42% |
-| (b') the button rebuilt here (PM) | 46 | 558342 | 1.94% | 14.0% | 46.0 | 25% | +86% |
-| (f) the button on ETR tiers (PM) | 46 | 558342 | 2.49% | 15.5% | 44.2 | 27% | +98% |
-| (g) ETR order, the button's T5 rule (PM) | 46 | 558342 | 2.22% | 16.5% | 45.3 | 28% | +69% |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 46 | 558342 | 2.50% | 15.6% | 44.1 | 28% | +99% |
-| (d1) mine, T1 in ADP's order | 44 | 725442 | 1.38% | 11.9% | 47.9 | 22% | +37% |
-| (d2) mine, T2 in ADP's order | 45 | 745934 | 1.54% | 12.9% | 47.2 | 24% | +46% |
-| (d3) mine, T3 in ADP's order | 45 | 745934 | 1.41% | 12.4% | 47.4 | 23% | +29% |
-| (d4) mine, T4 in ADP's order | 45 | 745934 | 1.47% | 12.8% | 46.7 | 24% | +42% |
-| (d5) mine, T5 in ADP's order | 45 | 741226 | 1.41% | 12.3% | 47.0 | 23% | +34% |
+| (a) my locked list | 48 | 804876 | 1.42% | 12.6% | 46.6 | 23% | +41% |
+| (b) the button's list | 30 | 505222 | 1.89% | 13.4% | 47.6 | 24% | +55% |
+| (c1) mine, T1's moves undone | 30 | 505222 | 1.51% | 12.9% | 45.9 | 25% | +45% |
+| (c2) mine, T2's moves undone | 30 | 505222 | 1.41% | 12.4% | 47.5 | 23% | +35% |
+| (c3) mine, T3's moves undone | 30 | 505222 | 1.68% | 13.2% | 46.9 | 25% | +45% |
+| (c4) mine, T4's moves undone | 30 | 505222 | 1.52% | 13.1% | 46.8 | 24% | +42% |
+| (c5) mine, T5's moves undone | 30 | 505222 | 1.56% | 13.1% | 46.3 | 25% | +49% |
+| (d) ADP | 48 | 804876 | 1.14% | 10.5% | 50.2 | 20% | +5% |
+| (e) ETR (PM) | 47 | 575210 | 2.17% | 17.1% | 43.9 | 29% | +70% |
+| (r) ETR rounded to whole points, ADP within ties (PM) | 47 | 575210 | 2.00% | 15.5% | 44.4 | 27% | +65% |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 47 | 575210 | 1.61% | 14.2% | 45.3 | 25% | +52% |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 47 | 575210 | 1.71% | 14.3% | 44.6 | 26% | +56% |
+| (f1) mine (PM), T1 in ETR's order | 44 | 529500 | 1.41% | 12.5% | 46.2 | 24% | +36% |
+| (f2) mine (PM), T2 in ETR's order | 45 | 543216 | 1.43% | 13.5% | 45.9 | 25% | +43% |
+| (f3) mine (PM), T3 in ETR's order | 45 | 543216 | 1.67% | 13.4% | 46.7 | 24% | +38% |
+| (f4) mine (PM), T4 in ETR's order | 45 | 543216 | 1.45% | 12.9% | 45.9 | 24% | +38% |
+| (f5) mine (PM), T5 in ETR's order | 45 | 543216 | 1.48% | 13.1% | 45.7 | 24% | +42% |
+| (b') the button rebuilt here (PM) | 47 | 575210 | 1.91% | 14.0% | 45.8 | 25% | +83% |
+| (f) the button on ETR tiers (PM) | 47 | 575210 | 2.42% | 15.1% | 45.0 | 27% | +93% |
+| (g) ETR order, the button's T5 rule (PM) | 47 | 575210 | 2.21% | 16.7% | 44.8 | 28% | +70% |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 47 | 575210 | 2.43% | 15.2% | 44.9 | 27% | +93% |
+| (d1) mine, T1 in ADP's order | 45 | 742310 | 1.39% | 12.0% | 47.7 | 23% | +37% |
+| (d2) mine, T2 in ADP's order | 46 | 762802 | 1.53% | 12.9% | 47.0 | 24% | +45% |
+| (d3) mine, T3 in ADP's order | 46 | 762802 | 1.43% | 12.5% | 47.2 | 23% | +30% |
+| (d4) mine, T4 in ADP's order | 46 | 762802 | 1.46% | 12.8% | 46.8 | 24% | +41% |
+| (d5) mine, T5 in ADP's order | 46 | 758094 | 1.41% | 12.4% | 46.8 | 23% | +34% |
 | (p1) mine (AM), T1 in our Proj's order | 32 | 206024 | 1.61% | 13.0% | 47.5 | 24% | +63% |
 | (p2) mine (AM), T2 in our Proj's order | 33 | 212800 | 1.45% | 12.7% | 48.0 | 23% | +51% |
 | (p3) mine (AM), T3 in our Proj's order | 33 | 212800 | 1.64% | 13.6% | 47.2 | 25% | +57% |
@@ -73,62 +73,62 @@ Paired: (a) minus each list, same pods and seats, nights resampled for the 80% r
 
 | (a) minus, or the pair named | Nights | Top 1% (pts) | 80% range | Top 10% (pts) | 80% range | Mean finish pct (lower is better) | 80% range |
 |---|---|---|---|---|---|---|---|
-| (b) the button's list | 29 | -0.44 | -0.92 to +0.00 | -0.60 | -2.37 to +1.05 | -1.31 | -3.64 to +0.82 |
-| (c1) mine, T1's moves undone | 29 | -0.04 | -0.10 to +0.02 | -0.08 | -0.37 to +0.19 | +0.50 | -0.19 to +1.35 |
-| (c2) mine, T2's moves undone | 29 | +0.06 | -0.04 to +0.15 | +0.44 | -0.32 to +1.22 | -1.13 | -2.33 to +0.13 |
-| (c3) mine, T3's moves undone | 29 | -0.22 | -0.62 to +0.14 | -0.48 | -1.80 to +0.74 | -0.58 | -1.65 to +0.62 |
-| (c4) mine, T4's moves undone | 29 | -0.04 | -0.11 to +0.03 | -0.29 | -0.89 to +0.31 | -0.42 | -1.49 to +0.56 |
-| (c5) mine, T5's moves undone | 29 | -0.09 | -0.17 to -0.01 | -0.37 | -0.94 to +0.18 | +0.09 | -0.65 to +0.81 |
-| (d) ADP | 47 | +0.28 | +0.07 to +0.51 | +2.09 | +1.14 to +3.05 | -3.53 | -5.05 to -2.12 |
-| (e) ETR (PM) | 46 | -0.79 | -1.30 to -0.29 | -4.39 | -6.79 to -1.86 | +2.09 | -0.60 to +4.71 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.60 | -1.02 to -0.19 | -2.94 | -4.78 to -1.20 | +1.79 | -0.40 to +3.99 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 46 | -0.22 | -0.53 to +0.10 | -1.62 | -3.06 to -0.29 | +1.14 | -0.48 to +2.81 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 46 | -0.34 | -0.64 to -0.06 | -1.85 | -3.19 to -0.54 | +1.77 | -0.11 to +3.63 |
-| (f1) mine (PM), T1 in ETR's order | 43 | +0.02 | -0.01 to +0.07 | -0.03 | -0.22 to +0.19 | +0.34 | +0.04 to +0.66 |
-| (f2) mine (PM), T2 in ETR's order | 44 | +0.02 | -0.10 to +0.15 | -0.56 | -1.29 to +0.17 | +0.24 | -0.81 to +1.19 |
-| (f3) mine (PM), T3 in ETR's order | 44 | -0.28 | -0.53 to -0.07 | -1.02 | -2.02 to -0.02 | -0.10 | -1.17 to +0.95 |
-| (f4) mine (PM), T4 in ETR's order | 44 | -0.07 | -0.17 to +0.02 | -0.61 | -1.31 to -0.01 | +0.77 | +0.05 to +1.68 |
-| (f5) mine (PM), T5 in ETR's order | 44 | -0.08 | -0.15 to -0.02 | -0.75 | -1.28 to -0.27 | +0.92 | +0.22 to +1.68 |
-| (b') the button rebuilt here (PM) | 46 | -0.56 | -1.07 to -0.02 | -1.57 | -3.38 to +0.27 | +0.57 | -1.49 to +2.49 |
-| (f) the button on ETR tiers (PM) | 46 | -1.11 | -1.88 to -0.36 | -3.10 | -5.74 to -0.47 | +2.35 | -0.19 to +4.81 |
-| (g) ETR order, the button's T5 rule (PM) | 46 | -0.84 | -1.43 to -0.25 | -4.05 | -6.55 to -1.41 | +1.23 | -1.53 to +3.95 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 46 | -1.12 | -1.89 to -0.38 | -3.15 | -5.79 to -0.50 | +2.45 | -0.08 to +4.91 |
-| (d1) mine, T1 in ADP's order | 44 | +0.09 | +0.03 to +0.16 | +0.72 | +0.27 to +1.18 | -0.98 | -1.51 to -0.46 |
-| (d2) mine, T2 in ADP's order | 45 | -0.09 | -0.30 to +0.09 | -0.31 | -1.09 to +0.48 | -0.26 | -1.11 to +0.54 |
-| (d3) mine, T3 in ADP's order | 45 | +0.03 | -0.11 to +0.19 | +0.21 | -0.41 to +0.80 | -0.50 | -1.35 to +0.38 |
-| (d4) mine, T4 in ADP's order | 45 | -0.03 | -0.11 to +0.06 | -0.28 | -0.72 to +0.13 | +0.19 | -0.25 to +0.67 |
-| (d5) mine, T5 in ADP's order | 45 | +0.03 | -0.08 to +0.15 | +0.25 | -0.22 to +0.71 | +0.01 | -0.59 to +0.63 |
+| (b) the button's list | 30 | -0.42 | -0.87 to -0.01 | -0.58 | -2.19 to +0.97 | -1.27 | -3.46 to +0.74 |
+| (c1) mine, T1's moves undone | 30 | -0.04 | -0.10 to +0.02 | -0.08 | -0.36 to +0.18 | +0.49 | -0.18 to +1.29 |
+| (c2) mine, T2's moves undone | 30 | +0.06 | -0.03 to +0.15 | +0.43 | -0.31 to +1.17 | -1.09 | -2.27 to +0.08 |
+| (c3) mine, T3's moves undone | 30 | -0.21 | -0.59 to +0.14 | -0.47 | -1.73 to +0.72 | -0.56 | -1.61 to +0.58 |
+| (c4) mine, T4's moves undone | 30 | -0.04 | -0.11 to +0.03 | -0.28 | -0.85 to +0.33 | -0.41 | -1.43 to +0.55 |
+| (c5) mine, T5's moves undone | 30 | -0.09 | -0.17 to -0.02 | -0.35 | -0.91 to +0.16 | +0.09 | -0.61 to +0.79 |
+| (d) ADP | 48 | +0.28 | +0.07 to +0.51 | +2.02 | +1.09 to +2.95 | -3.60 | -5.13 to -2.16 |
+| (e) ETR (PM) | 47 | -0.79 | -1.30 to -0.29 | -4.58 | -7.14 to -2.18 | +2.41 | -0.34 to +5.15 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.61 | -1.04 to -0.21 | -3.05 | -4.83 to -1.25 | +1.93 | -0.27 to +4.16 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 47 | -0.23 | -0.54 to +0.08 | -1.69 | -3.04 to -0.33 | +1.03 | -0.55 to +2.72 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 47 | -0.33 | -0.61 to -0.07 | -1.80 | -3.15 to -0.48 | +1.76 | -0.15 to +3.58 |
+| (f1) mine (PM), T1 in ETR's order | 44 | +0.02 | -0.01 to +0.07 | -0.03 | -0.21 to +0.20 | +0.33 | +0.05 to +0.66 |
+| (f2) mine (PM), T2 in ETR's order | 45 | -0.03 | -0.16 to +0.10 | -1.07 | -1.99 to -0.13 | +0.70 | -0.44 to +1.84 |
+| (f3) mine (PM), T3 in ETR's order | 45 | -0.27 | -0.49 to -0.08 | -0.99 | -1.94 to -0.07 | -0.09 | -1.11 to +0.92 |
+| (f4) mine (PM), T4 in ETR's order | 45 | -0.06 | -0.15 to +0.03 | -0.50 | -1.15 to +0.12 | +0.67 | -0.04 to +1.47 |
+| (f5) mine (PM), T5 in ETR's order | 45 | -0.08 | -0.15 to -0.02 | -0.73 | -1.24 to -0.26 | +0.89 | +0.25 to +1.63 |
+| (b') the button rebuilt here (PM) | 47 | -0.53 | -1.04 to +0.01 | -1.48 | -3.25 to +0.39 | +0.54 | -1.45 to +2.33 |
+| (f) the button on ETR tiers (PM) | 47 | -1.04 | -1.82 to -0.29 | -2.62 | -5.23 to +0.01 | +1.38 | -1.48 to +4.12 |
+| (g) ETR order, the button's T5 rule (PM) | 47 | -0.83 | -1.41 to -0.25 | -4.25 | -6.81 to -1.68 | +1.59 | -1.19 to +4.35 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 47 | -1.05 | -1.82 to -0.30 | -2.67 | -5.27 to -0.04 | +1.48 | -1.41 to +4.22 |
+| (d1) mine, T1 in ADP's order | 45 | +0.09 | +0.03 to +0.16 | +0.71 | +0.24 to +1.17 | -0.96 | -1.51 to -0.43 |
+| (d2) mine, T2 in ADP's order | 46 | -0.09 | -0.29 to +0.10 | -0.31 | -1.09 to +0.47 | -0.26 | -1.06 to +0.51 |
+| (d3) mine, T3 in ADP's order | 46 | +0.02 | -0.11 to +0.16 | +0.13 | -0.45 to +0.72 | -0.44 | -1.29 to +0.40 |
+| (d4) mine, T4 in ADP's order | 46 | -0.02 | -0.10 to +0.07 | -0.19 | -0.62 to +0.23 | -0.06 | -0.63 to +0.51 |
+| (d5) mine, T5 in ADP's order | 46 | +0.03 | -0.08 to +0.15 | +0.22 | -0.25 to +0.70 | +0.04 | -0.55 to +0.68 |
 | (p1) mine (AM), T1 in our Proj's order | 32 | +0.00 | -0.14 to +0.12 | +0.27 | -0.67 to +1.14 | -0.27 | -1.17 to +0.61 |
 | (p2) mine (AM), T2 in our Proj's order | 33 | +0.12 | -0.11 to +0.33 | +0.48 | -0.53 to +1.56 | -0.81 | -2.23 to +0.48 |
 | (p3) mine (AM), T3 in our Proj's order | 33 | -0.06 | -0.26 to +0.12 | -0.44 | -1.29 to +0.37 | +0.01 | -1.09 to +1.09 |
 | (p4) mine (AM), T4 in our Proj's order | 33 | +0.18 | +0.04 to +0.34 | +0.64 | +0.21 to +1.07 | -1.05 | -1.66 to -0.42 |
 | (p5) mine (AM), T5 in our Proj's order | 32 | +0.08 | -0.05 to +0.22 | +0.51 | +0.02 to +1.03 | -0.72 | -1.52 to +0.02 |
 | (pj) our Proj's order (AM) | 35 | +0.35 | +0.00 to +0.67 | +1.98 | +0.02 to +3.80 | -5.07 | -8.63 to -1.34 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | 46 | -0.20 | -0.42 to +0.01 | -1.45 | -2.58 to -0.33 | +0.30 | -0.87 to +1.44 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.51 | -0.98 to -0.05 | -0.16 | -1.90 to +1.58 | +0.57 | -1.12 to +2.14 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.77 | -1.43 to -0.11 | -1.25 | -3.48 to +0.91 | +0.58 | -1.58 to +2.72 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.26 | -0.67 to +0.13 | -1.09 | -2.75 to +0.68 | +0.02 | -2.03 to +1.90 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | 46 | -0.46 | -0.96 to +0.02 | -2.54 | -4.92 to -0.14 | +0.31 | -2.25 to +2.67 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 46 | +0.04 | -0.10 to +0.18 | -0.34 | -0.85 to +0.12 | +0.85 | +0.30 to +1.43 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.55 | -1.34 to +0.16 | -1.52 | -3.75 to +0.57 | +1.78 | -0.30 to +3.88 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 46 | +0.32 | -0.19 to +0.84 | -1.29 | -3.20 to +0.65 | -0.27 | -1.88 to +1.39 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.27 | -0.82 to +0.29 | +0.95 | -1.14 to +2.98 | +1.12 | -0.55 to +2.77 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 46 | +0.01 | +0.00 to +0.02 | +0.05 | +0.03 to +0.08 | -0.10 | -0.15 to -0.04 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 46 | +0.33 | -0.18 to +0.84 | -1.24 | -3.15 to +0.70 | -0.36 | -2.00 to +1.28 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.89 | -1.54 to -0.28 | -1.48 | -3.65 to +0.62 | +1.21 | -0.88 to +3.23 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.38 | -0.73 to -0.06 | -1.32 | -2.62 to -0.06 | +0.64 | -0.95 to +2.08 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | 46 | -0.57 | -1.01 to -0.19 | -2.77 | -4.55 to -0.95 | +0.94 | -0.96 to +2.86 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | 46 | +0.47 | +0.13 to +0.80 | +3.64 | +2.15 to +5.10 | -4.57 | -6.40 to -2.75 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | 46 | +0.85 | +0.36 to +1.32 | +4.96 | +2.83 to +7.05 | -5.22 | -7.90 to -2.55 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | 43 | +0.06 | -0.03 to +0.15 | +0.67 | +0.10 to +1.25 | -1.37 | -2.13 to -0.63 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | 47 | -0.17 | -0.38 to +0.03 | -1.54 | -2.63 to -0.47 | +0.48 | -0.66 to +1.59 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.42 | -0.90 to +0.03 | +0.43 | -1.45 to +2.24 | -0.55 | -2.75 to +1.66 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.71 | -1.39 to -0.06 | -0.82 | -3.15 to +1.42 | -0.37 | -2.90 to +2.00 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.29 | -0.67 to +0.10 | -1.24 | -2.88 to +0.34 | +0.18 | -1.76 to +2.12 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | 47 | -0.46 | -0.95 to +0.00 | -2.78 | -5.13 to -0.47 | +0.66 | -1.84 to +3.09 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 47 | +0.04 | -0.10 to +0.18 | -0.33 | -0.83 to +0.13 | +0.83 | +0.29 to +1.39 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.51 | -1.29 to +0.17 | -1.14 | -3.21 to +0.96 | +0.84 | -1.49 to +3.24 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 47 | +0.25 | -0.26 to +0.77 | -1.96 | -3.98 to +0.06 | +1.03 | -1.13 to +3.39 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.21 | -0.76 to +0.34 | +1.63 | -0.51 to +3.78 | -0.21 | -2.76 to +2.05 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 47 | +0.01 | +0.00 to +0.01 | +0.05 | +0.02 to +0.08 | -0.09 | -0.15 to -0.04 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 47 | +0.26 | -0.24 to +0.78 | -1.91 | -3.93 to +0.12 | +0.94 | -1.25 to +3.32 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.81 | -1.44 to -0.19 | -0.93 | -3.13 to +1.30 | +0.35 | -1.95 to +2.62 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.38 | -0.71 to -0.09 | -1.36 | -2.62 to -0.14 | +0.90 | -0.70 to +2.45 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | 47 | -0.56 | -0.98 to -0.17 | -2.90 | -4.63 to -1.13 | +1.38 | -0.57 to +3.26 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | 47 | +0.47 | +0.13 to +0.82 | +3.61 | +2.12 to +5.10 | -4.57 | -6.30 to -2.70 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | 47 | +0.86 | +0.39 to +1.35 | +4.97 | +2.94 to +7.04 | -5.47 | -8.10 to -2.70 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | 44 | +0.06 | -0.03 to +0.15 | +0.65 | +0.09 to +1.23 | -1.32 | -2.04 to -0.62 |
 | (p1) mine (AM), T1 in our Proj's order minus (d1) mine, T1 in ADP's order | 32 | +0.12 | -0.01 to +0.28 | +0.67 | -0.59 to +2.06 | -0.63 | -1.76 to +0.44 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | 44 | -0.14 | -0.43 to +0.15 | +0.07 | -1.29 to +1.38 | -0.46 | -1.81 to +0.96 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | 45 | -0.08 | -0.37 to +0.21 | +0.60 | -0.83 to +2.02 | -0.91 | -2.33 to +0.58 |
 | (p2) mine (AM), T2 in our Proj's order minus (d2) mine, T2 in ADP's order | 33 | -0.14 | -0.42 to +0.16 | -0.35 | -1.76 to +1.09 | +0.39 | -1.45 to +2.22 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | 44 | +0.36 | +0.07 to +0.65 | +1.33 | -0.01 to +2.66 | -0.55 | -2.27 to +1.18 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | 45 | +0.33 | +0.07 to +0.61 | +1.19 | -0.06 to +2.45 | -0.46 | -2.16 to +1.17 |
 | (p3) mine (AM), T3 in our Proj's order minus (d3) mine, T3 in ADP's order | 33 | -0.00 | -0.18 to +0.17 | +0.44 | -0.32 to +1.17 | -0.27 | -1.30 to +0.78 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | 44 | +0.03 | -0.10 to +0.18 | +0.31 | -0.26 to +0.90 | -0.50 | -1.21 to +0.12 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | 45 | +0.03 | -0.09 to +0.17 | +0.31 | -0.24 to +0.89 | -0.76 | -1.43 to -0.09 |
 | (p4) mine (AM), T4 in our Proj's order minus (d4) mine, T4 in ADP's order | 33 | -0.19 | -0.31 to -0.07 | -0.94 | -1.39 to -0.49 | +1.19 | +0.51 to +1.81 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | 44 | +0.02 | -0.10 to +0.15 | +0.49 | -0.22 to +1.16 | -0.39 | -1.26 to +0.46 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | 45 | +0.02 | -0.10 to +0.13 | +0.43 | -0.24 to +1.07 | -0.32 | -1.17 to +0.50 |
 | (p5) mine (AM), T5 in our Proj's order minus (d5) mine, T5 in ADP's order | 32 | +0.19 | -0.08 to +0.48 | +1.05 | +0.33 to +1.82 | -0.59 | -1.54 to +0.36 |
 
 ## Season: AM
@@ -187,94 +187,94 @@ Paired: (a) minus each list, same pods and seats, nights resampled for the 80% r
 
 | List | Nights | Seats | Top 1% | Top 10% | Mean finish pct | Cash | ROI |
 |---|---|---|---|---|---|---|---|
-| (a) my locked list | 47 | 565128 | 1.38% | 12.4% | 46.5 | 23% | +37% |
-| (b) the button's list | 29 | 359312 | 1.98% | 13.6% | 47.5 | 25% | +55% |
-| (c1) mine, T1's moves undone | 29 | 359312 | 1.33% | 12.2% | 46.6 | 24% | +29% |
-| (c2) mine, T2's moves undone | 29 | 359312 | 1.28% | 11.8% | 48.2 | 23% | +21% |
-| (c3) mine, T3's moves undone | 29 | 359312 | 1.71% | 13.1% | 47.4 | 24% | +40% |
-| (c4) mine, T4's moves undone | 29 | 359312 | 1.38% | 12.5% | 47.3 | 24% | +27% |
-| (c5) mine, T5's moves undone | 29 | 359312 | 1.43% | 12.7% | 46.7 | 24% | +35% |
-| (d) ADP | 47 | 565128 | 1.13% | 10.4% | 50.0 | 20% | +6% |
-| (e) ETR (PM) | 46 | 558342 | 2.17% | 16.8% | 44.5 | 28% | +70% |
-| (r) ETR rounded to whole points, ADP within ties (PM) | 46 | 558342 | 1.98% | 15.4% | 44.8 | 27% | +64% |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 46 | 558342 | 1.60% | 14.0% | 45.4 | 25% | +51% |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 46 | 558342 | 1.72% | 14.3% | 44.8 | 26% | +57% |
-| (f1) mine (PM), T1 in ETR's order | 43 | 512632 | 1.40% | 12.5% | 46.5 | 24% | +37% |
-| (f2) mine (PM), T2 in ETR's order | 44 | 526348 | 1.38% | 12.9% | 46.6 | 24% | +40% |
-| (f3) mine (PM), T3 in ETR's order | 44 | 526348 | 1.68% | 13.4% | 47.0 | 24% | +39% |
-| (f4) mine (PM), T4 in ETR's order | 44 | 526348 | 1.47% | 12.9% | 46.1 | 24% | +39% |
-| (f5) mine (PM), T5 in ETR's order | 44 | 526348 | 1.48% | 13.1% | 45.9 | 24% | +42% |
-| (b') the button rebuilt here (PM) | 46 | 558342 | 1.94% | 14.0% | 46.0 | 25% | +86% |
-| (f) the button on ETR tiers (PM) | 46 | 558342 | 2.49% | 15.5% | 44.2 | 27% | +98% |
-| (g) ETR order, the button's T5 rule (PM) | 46 | 558342 | 2.22% | 16.5% | 45.3 | 28% | +69% |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 46 | 558342 | 2.50% | 15.6% | 44.1 | 28% | +99% |
-| (d1) mine, T1 in ADP's order | 44 | 519418 | 1.34% | 11.8% | 47.8 | 22% | +31% |
-| (d2) mine, T2 in ADP's order | 45 | 533134 | 1.51% | 12.8% | 47.0 | 24% | +41% |
-| (d3) mine, T3 in ADP's order | 45 | 533134 | 1.32% | 12.0% | 47.4 | 23% | +16% |
-| (d4) mine, T4 in ADP's order | 45 | 533134 | 1.43% | 12.6% | 46.6 | 24% | +35% |
-| (d5) mine, T5 in ADP's order | 45 | 533134 | 1.45% | 12.6% | 46.3 | 24% | +40% |
+| (a) my locked list | 48 | 581996 | 1.38% | 12.5% | 46.3 | 23% | +36% |
+| (b) the button's list | 30 | 376180 | 1.95% | 13.6% | 47.1 | 25% | +54% |
+| (c1) mine, T1's moves undone | 30 | 376180 | 1.34% | 12.3% | 46.2 | 24% | +29% |
+| (c2) mine, T2's moves undone | 30 | 376180 | 1.29% | 11.9% | 47.8 | 23% | +21% |
+| (c3) mine, T3's moves undone | 30 | 376180 | 1.70% | 13.2% | 47.0 | 25% | +40% |
+| (c4) mine, T4's moves undone | 30 | 376180 | 1.39% | 12.6% | 46.9 | 24% | +27% |
+| (c5) mine, T5's moves undone | 30 | 376180 | 1.43% | 12.8% | 46.3 | 24% | +35% |
+| (d) ADP | 48 | 581996 | 1.14% | 10.6% | 49.9 | 20% | +6% |
+| (e) ETR (PM) | 47 | 575210 | 2.17% | 17.1% | 43.9 | 29% | +70% |
+| (r) ETR rounded to whole points, ADP within ties (PM) | 47 | 575210 | 2.00% | 15.5% | 44.4 | 27% | +65% |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 47 | 575210 | 1.61% | 14.2% | 45.3 | 25% | +52% |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 47 | 575210 | 1.71% | 14.3% | 44.6 | 26% | +56% |
+| (f1) mine (PM), T1 in ETR's order | 44 | 529500 | 1.41% | 12.5% | 46.2 | 24% | +36% |
+| (f2) mine (PM), T2 in ETR's order | 45 | 543216 | 1.43% | 13.5% | 45.9 | 25% | +43% |
+| (f3) mine (PM), T3 in ETR's order | 45 | 543216 | 1.67% | 13.4% | 46.7 | 24% | +38% |
+| (f4) mine (PM), T4 in ETR's order | 45 | 543216 | 1.45% | 12.9% | 45.9 | 24% | +38% |
+| (f5) mine (PM), T5 in ETR's order | 45 | 543216 | 1.48% | 13.1% | 45.7 | 24% | +42% |
+| (b') the button rebuilt here (PM) | 47 | 575210 | 1.91% | 14.0% | 45.8 | 25% | +83% |
+| (f) the button on ETR tiers (PM) | 47 | 575210 | 2.42% | 15.1% | 45.0 | 27% | +93% |
+| (g) ETR order, the button's T5 rule (PM) | 47 | 575210 | 2.21% | 16.7% | 44.8 | 28% | +70% |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 47 | 575210 | 2.43% | 15.2% | 44.9 | 27% | +93% |
+| (d1) mine, T1 in ADP's order | 45 | 536286 | 1.35% | 11.9% | 47.5 | 22% | +30% |
+| (d2) mine, T2 in ADP's order | 46 | 550002 | 1.51% | 12.9% | 46.7 | 24% | +41% |
+| (d3) mine, T3 in ADP's order | 46 | 550002 | 1.34% | 12.2% | 47.1 | 23% | +17% |
+| (d4) mine, T4 in ADP's order | 46 | 550002 | 1.42% | 12.6% | 46.7 | 24% | +34% |
+| (d5) mine, T5 in ADP's order | 46 | 550002 | 1.45% | 12.7% | 46.0 | 24% | +40% |
 
 Paired: (a) minus each list, same pods and seats, nights resampled for the 80% ranges.
 
 | (a) minus, or the pair named | Nights | Top 1% (pts) | 80% range | Top 10% (pts) | 80% range | Mean finish pct (lower is better) | 80% range |
 |---|---|---|---|---|---|---|---|
-| (b) the button's list | 29 | -0.63 | -1.30 to -0.03 | -1.34 | -3.70 to +0.91 | -0.54 | -3.37 to +1.98 |
-| (c1) mine, T1's moves undone | 29 | +0.01 | -0.02 to +0.05 | +0.02 | -0.20 to +0.21 | +0.38 | -0.34 to +1.17 |
-| (c2) mine, T2's moves undone | 29 | +0.06 | -0.04 to +0.16 | +0.44 | -0.48 to +1.34 | -1.22 | -2.58 to +0.17 |
-| (c3) mine, T3's moves undone | 29 | -0.37 | -0.90 to +0.10 | -0.88 | -2.65 to +0.77 | -0.39 | -1.81 to +1.20 |
-| (c4) mine, T4's moves undone | 29 | -0.04 | -0.14 to +0.05 | -0.28 | -1.02 to +0.43 | -0.34 | -1.54 to +0.82 |
-| (c5) mine, T5's moves undone | 29 | -0.09 | -0.16 to -0.02 | -0.51 | -1.12 to +0.09 | +0.28 | -0.50 to +1.01 |
-| (d) ADP | 47 | +0.25 | -0.03 to +0.53 | +2.01 | +0.88 to +3.16 | -3.47 | -5.12 to -1.79 |
-| (e) ETR (PM) | 46 | -0.79 | -1.30 to -0.29 | -4.39 | -6.79 to -1.86 | +2.09 | -0.60 to +4.71 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.60 | -1.02 to -0.19 | -2.94 | -4.78 to -1.20 | +1.79 | -0.40 to +3.99 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 46 | -0.22 | -0.53 to +0.10 | -1.62 | -3.06 to -0.29 | +1.14 | -0.48 to +2.81 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 46 | -0.34 | -0.64 to -0.06 | -1.85 | -3.19 to -0.54 | +1.77 | -0.11 to +3.63 |
-| (f1) mine (PM), T1 in ETR's order | 43 | +0.02 | -0.01 to +0.07 | -0.03 | -0.22 to +0.19 | +0.34 | +0.04 to +0.66 |
-| (f2) mine (PM), T2 in ETR's order | 44 | +0.02 | -0.10 to +0.15 | -0.56 | -1.29 to +0.17 | +0.24 | -0.81 to +1.19 |
-| (f3) mine (PM), T3 in ETR's order | 44 | -0.28 | -0.53 to -0.07 | -1.02 | -2.02 to -0.02 | -0.10 | -1.17 to +0.95 |
-| (f4) mine (PM), T4 in ETR's order | 44 | -0.07 | -0.17 to +0.02 | -0.61 | -1.31 to -0.01 | +0.77 | +0.05 to +1.68 |
-| (f5) mine (PM), T5 in ETR's order | 44 | -0.08 | -0.15 to -0.02 | -0.75 | -1.28 to -0.27 | +0.92 | +0.22 to +1.68 |
-| (b') the button rebuilt here (PM) | 46 | -0.56 | -1.07 to -0.02 | -1.57 | -3.38 to +0.27 | +0.57 | -1.49 to +2.49 |
-| (f) the button on ETR tiers (PM) | 46 | -1.11 | -1.88 to -0.36 | -3.10 | -5.74 to -0.47 | +2.35 | -0.19 to +4.81 |
-| (g) ETR order, the button's T5 rule (PM) | 46 | -0.84 | -1.43 to -0.25 | -4.05 | -6.55 to -1.41 | +1.23 | -1.53 to +3.95 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 46 | -1.12 | -1.89 to -0.38 | -3.15 | -5.79 to -0.50 | +2.45 | -0.08 to +4.91 |
-| (d1) mine, T1 in ADP's order | 44 | +0.08 | +0.00 to +0.16 | +0.64 | +0.11 to +1.18 | -1.02 | -1.68 to -0.37 |
-| (d2) mine, T2 in ADP's order | 45 | -0.12 | -0.38 to +0.13 | -0.49 | -1.50 to +0.51 | -0.20 | -1.14 to +0.71 |
-| (d3) mine, T3 in ADP's order | 45 | +0.07 | -0.10 to +0.27 | +0.29 | -0.49 to +1.03 | -0.60 | -1.66 to +0.47 |
-| (d4) mine, T4 in ADP's order | 45 | -0.03 | -0.14 to +0.08 | -0.27 | -0.84 to +0.26 | +0.21 | -0.40 to +0.88 |
-| (d5) mine, T5 in ADP's order | 45 | -0.06 | -0.18 to +0.05 | -0.26 | -0.90 to +0.31 | +0.52 | -0.22 to +1.33 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | 46 | -0.20 | -0.42 to +0.01 | -1.45 | -2.58 to -0.33 | +0.30 | -0.87 to +1.44 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.51 | -0.98 to -0.05 | -0.16 | -1.90 to +1.58 | +0.57 | -1.12 to +2.14 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.77 | -1.43 to -0.11 | -1.25 | -3.48 to +0.91 | +0.58 | -1.58 to +2.72 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.26 | -0.67 to +0.13 | -1.09 | -2.75 to +0.68 | +0.02 | -2.03 to +1.90 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | 46 | -0.46 | -0.96 to +0.02 | -2.54 | -4.92 to -0.14 | +0.31 | -2.25 to +2.67 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 46 | +0.04 | -0.10 to +0.18 | -0.34 | -0.85 to +0.12 | +0.85 | +0.30 to +1.43 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.55 | -1.34 to +0.16 | -1.52 | -3.75 to +0.57 | +1.78 | -0.30 to +3.88 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 46 | +0.32 | -0.19 to +0.84 | -1.29 | -3.20 to +0.65 | -0.27 | -1.88 to +1.39 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.27 | -0.82 to +0.29 | +0.95 | -1.14 to +2.98 | +1.12 | -0.55 to +2.77 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 46 | +0.01 | +0.00 to +0.02 | +0.05 | +0.03 to +0.08 | -0.10 | -0.15 to -0.04 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 46 | +0.33 | -0.18 to +0.84 | -1.24 | -3.15 to +0.70 | -0.36 | -2.00 to +1.28 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 46 | -0.89 | -1.54 to -0.28 | -1.48 | -3.65 to +0.62 | +1.21 | -0.88 to +3.23 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 46 | -0.38 | -0.73 to -0.06 | -1.32 | -2.62 to -0.06 | +0.64 | -0.95 to +2.08 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | 46 | -0.57 | -1.01 to -0.19 | -2.77 | -4.55 to -0.95 | +0.94 | -0.96 to +2.86 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | 46 | +0.47 | +0.13 to +0.80 | +3.64 | +2.15 to +5.10 | -4.57 | -6.40 to -2.75 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | 46 | +0.85 | +0.36 to +1.32 | +4.96 | +2.83 to +7.05 | -5.22 | -7.90 to -2.55 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | 43 | +0.06 | -0.03 to +0.15 | +0.67 | +0.10 to +1.25 | -1.37 | -2.13 to -0.63 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | 44 | -0.14 | -0.43 to +0.15 | +0.07 | -1.29 to +1.38 | -0.46 | -1.81 to +0.96 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | 44 | +0.36 | +0.07 to +0.65 | +1.33 | -0.01 to +2.66 | -0.55 | -2.27 to +1.18 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | 44 | +0.03 | -0.10 to +0.18 | +0.31 | -0.26 to +0.90 | -0.50 | -1.21 to +0.12 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | 44 | +0.02 | -0.10 to +0.15 | +0.49 | -0.22 to +1.16 | -0.39 | -1.26 to +0.46 |
+| (b) the button's list | 30 | -0.61 | -1.20 to -0.03 | -1.28 | -3.33 to +0.76 | -0.51 | -3.03 to +1.82 |
+| (c1) mine, T1's moves undone | 30 | +0.01 | -0.02 to +0.04 | +0.02 | -0.19 to +0.20 | +0.36 | -0.29 to +1.08 |
+| (c2) mine, T2's moves undone | 30 | +0.06 | -0.04 to +0.15 | +0.42 | -0.45 to +1.30 | -1.17 | -2.46 to +0.13 |
+| (c3) mine, T3's moves undone | 30 | -0.35 | -0.86 to +0.10 | -0.84 | -2.47 to +0.69 | -0.37 | -1.77 to +1.12 |
+| (c4) mine, T4's moves undone | 30 | -0.04 | -0.13 to +0.05 | -0.27 | -0.93 to +0.41 | -0.32 | -1.44 to +0.69 |
+| (c5) mine, T5's moves undone | 30 | -0.09 | -0.15 to -0.02 | -0.49 | -1.05 to +0.03 | +0.28 | -0.42 to +0.95 |
+| (d) ADP | 48 | +0.24 | -0.02 to +0.54 | +1.92 | +0.80 to +3.00 | -3.57 | -5.20 to -1.86 |
+| (e) ETR (PM) | 47 | -0.79 | -1.30 to -0.29 | -4.58 | -7.14 to -2.18 | +2.41 | -0.34 to +5.15 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.61 | -1.04 to -0.21 | -3.05 | -4.83 to -1.25 | +1.93 | -0.27 to +4.16 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 47 | -0.23 | -0.54 to +0.08 | -1.69 | -3.04 to -0.33 | +1.03 | -0.55 to +2.72 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | 47 | -0.33 | -0.61 to -0.07 | -1.80 | -3.15 to -0.48 | +1.76 | -0.15 to +3.58 |
+| (f1) mine (PM), T1 in ETR's order | 44 | +0.02 | -0.01 to +0.07 | -0.03 | -0.21 to +0.20 | +0.33 | +0.05 to +0.66 |
+| (f2) mine (PM), T2 in ETR's order | 45 | -0.03 | -0.16 to +0.10 | -1.07 | -1.99 to -0.13 | +0.70 | -0.44 to +1.84 |
+| (f3) mine (PM), T3 in ETR's order | 45 | -0.27 | -0.49 to -0.08 | -0.99 | -1.94 to -0.07 | -0.09 | -1.11 to +0.92 |
+| (f4) mine (PM), T4 in ETR's order | 45 | -0.06 | -0.15 to +0.03 | -0.50 | -1.15 to +0.12 | +0.67 | -0.04 to +1.47 |
+| (f5) mine (PM), T5 in ETR's order | 45 | -0.08 | -0.15 to -0.02 | -0.73 | -1.24 to -0.26 | +0.89 | +0.25 to +1.63 |
+| (b') the button rebuilt here (PM) | 47 | -0.53 | -1.04 to +0.01 | -1.48 | -3.25 to +0.39 | +0.54 | -1.45 to +2.33 |
+| (f) the button on ETR tiers (PM) | 47 | -1.04 | -1.82 to -0.29 | -2.62 | -5.23 to +0.01 | +1.38 | -1.48 to +4.12 |
+| (g) ETR order, the button's T5 rule (PM) | 47 | -0.83 | -1.41 to -0.25 | -4.25 | -6.81 to -1.68 | +1.59 | -1.19 to +4.35 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | 47 | -1.05 | -1.82 to -0.30 | -2.67 | -5.27 to -0.04 | +1.48 | -1.41 to +4.22 |
+| (d1) mine, T1 in ADP's order | 45 | +0.08 | +0.00 to +0.16 | +0.62 | +0.09 to +1.19 | -0.98 | -1.69 to -0.35 |
+| (d2) mine, T2 in ADP's order | 46 | -0.12 | -0.38 to +0.12 | -0.48 | -1.46 to +0.48 | -0.19 | -1.11 to +0.67 |
+| (d3) mine, T3 in ADP's order | 46 | +0.05 | -0.11 to +0.23 | +0.18 | -0.54 to +0.90 | -0.51 | -1.55 to +0.51 |
+| (d4) mine, T4 in ADP's order | 46 | -0.02 | -0.13 to +0.09 | -0.15 | -0.69 to +0.38 | -0.14 | -0.90 to +0.65 |
+| (d5) mine, T5 in ADP's order | 46 | -0.06 | -0.17 to +0.05 | -0.29 | -0.89 to +0.27 | +0.55 | -0.18 to +1.29 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | 47 | -0.17 | -0.38 to +0.03 | -1.54 | -2.63 to -0.47 | +0.48 | -0.66 to +1.59 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.42 | -0.90 to +0.03 | +0.43 | -1.45 to +2.24 | -0.55 | -2.75 to +1.66 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.71 | -1.39 to -0.06 | -0.82 | -3.15 to +1.42 | -0.37 | -2.90 to +2.00 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.29 | -0.67 to +0.10 | -1.24 | -2.88 to +0.34 | +0.18 | -1.76 to +2.12 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | 47 | -0.46 | -0.95 to +0.00 | -2.78 | -5.13 to -0.47 | +0.66 | -1.84 to +3.09 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 47 | +0.04 | -0.10 to +0.18 | -0.33 | -0.83 to +0.13 | +0.83 | +0.29 to +1.39 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.51 | -1.29 to +0.17 | -1.14 | -3.21 to +0.96 | +0.84 | -1.49 to +3.24 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 47 | +0.25 | -0.26 to +0.77 | -1.96 | -3.98 to +0.06 | +1.03 | -1.13 to +3.39 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.21 | -0.76 to +0.34 | +1.63 | -0.51 to +3.78 | -0.21 | -2.76 to +2.05 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 47 | +0.01 | +0.00 to +0.01 | +0.05 | +0.02 to +0.08 | -0.09 | -0.15 to -0.04 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 47 | +0.26 | -0.24 to +0.78 | -1.91 | -3.93 to +0.12 | +0.94 | -1.25 to +3.32 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | 47 | -0.81 | -1.44 to -0.19 | -0.93 | -3.13 to +1.30 | +0.35 | -1.95 to +2.62 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | 47 | -0.38 | -0.71 to -0.09 | -1.36 | -2.62 to -0.14 | +0.90 | -0.70 to +2.45 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | 47 | -0.56 | -0.98 to -0.17 | -2.90 | -4.63 to -1.13 | +1.38 | -0.57 to +3.26 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | 47 | +0.47 | +0.13 to +0.82 | +3.61 | +2.12 to +5.10 | -4.57 | -6.30 to -2.70 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | 47 | +0.86 | +0.39 to +1.35 | +4.97 | +2.94 to +7.04 | -5.47 | -8.10 to -2.70 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | 44 | +0.06 | -0.03 to +0.15 | +0.65 | +0.09 to +1.23 | -1.32 | -2.04 to -0.62 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | 45 | -0.08 | -0.37 to +0.21 | +0.60 | -0.83 to +2.02 | -0.91 | -2.33 to +0.58 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | 45 | +0.33 | +0.07 to +0.61 | +1.19 | -0.06 to +2.45 | -0.46 | -2.16 to +1.17 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | 45 | +0.03 | -0.09 to +0.17 | +0.31 | -0.24 to +0.89 | -0.76 | -1.43 to -0.09 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | 45 | +0.02 | -0.10 to +0.13 | +0.43 | -0.24 to +1.07 | -0.32 | -1.17 to +0.50 |
 
 ## Top 1% at my seats: luck or list
 
-My locked list (a) replayed at my real seats and pods only (2781 teams, 44 nights), against my real teams.
+My locked list (a) replayed at my real seats and pods only (2801 teams, 45 nights), against my real teams.
 
 | | Top-1% finishes |
 |---|---|
 | My real teams | 23 |
 | (a) at the same seats, the replay's draw | 33 |
 | (a), 200 round-6 redraws: median (10%-90%) | 34 (29-39) |
-| (a), nights resampled: 80% range | 24-42 |
+| (a), nights resampled: 80% range | 24-43 |
 | (a), Poisson spread around its redraw mean (34.0): 80% range | 27-42 |
 | Real minus (a), nights resampled: 80% range | -10 (-22 to +2) |
 
@@ -286,13 +286,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | Pair | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | 80% range |
 |---|---|---|---|---|---|
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 21 | -2.00 | -5.27 to +1.26 | +0.39 | -0.56 to +1.30 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 21 | +1.53 | -1.92 to +5.11 | -0.25 | -1.27 to +0.86 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 21 | -0.47 | -1.52 to +0.43 | +0.14 | -0.12 to +0.40 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 21 | +0.07 | +0.02 to +0.12 | +0.01 | -0.00 to +0.02 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 21 | -1.94 | -5.23 to +1.34 | +0.40 | -0.54 to +1.30 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | 22 | -3.34 | -6.69 to -0.04 | +0.25 | -0.61 to +1.07 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | 22 | +2.90 | -0.69 to +6.63 | -0.12 | -1.03 to +0.86 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | 22 | -0.44 | -1.40 to +0.43 | +0.13 | -0.10 to +0.38 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | 22 | +0.06 | +0.02 to +0.11 | +0.01 | -0.00 to +0.02 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | 22 | -3.28 | -6.66 to +0.06 | +0.26 | -0.59 to +1.08 |
 
-(f-nodrop) differs from (f) on 71 players on 34 of 46 PM nights (ETR's T4 flagged PRICEY, market T3: kept at the bottom of T4 instead of dropped into T5).
+(f-nodrop) differs from (f) on 71 players on 34 of 47 PM nights (ETR's T4 flagged PRICEY, market T3: kept at the bottom of T4 instead of dropped into T5).
 
 (f) rebuilt here against the board's own PM order (the ETR-tier button from 2026-11-17), places of the top 36 that agree: 2026-11-17 31.
 
@@ -304,248 +304,248 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 25 | -1.25 | -3.13 to +0.35 | -0.57 | -0.19 |
-| (c1) mine, T1's moves undone | BOTH | 25 | -0.17 | -0.48 to +0.12 | -0.05 | +0.40 |
-| (c2) mine, T2's moves undone | BOTH | 25 | +0.04 | -0.71 to +0.79 | +0.01 | -0.60 |
-| (c3) mine, T3's moves undone | BOTH | 25 | -0.74 | -2.32 to +0.66 | -0.30 | -0.47 |
-| (c4) mine, T4's moves undone | BOTH | 25 | -0.47 | -1.04 to +0.07 | -0.04 | +0.15 |
-| (c5) mine, T5's moves undone | BOTH | 25 | -0.33 | -0.86 to +0.21 | -0.07 | +0.29 |
-| (d) ADP | BOTH | 25 | +2.78 | +1.48 to +4.09 | +0.36 | -5.10 |
-| (e) ETR (PM) | BOTH | 24 | -6.07 | -9.76 to -2.82 | -1.05 | +4.18 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.66 | -6.44 to -1.34 | -0.74 | +2.91 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 24 | -3.43 | -5.58 to -1.45 | -0.64 | +2.87 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 24 | -0.21 | -1.81 to +1.29 | +0.06 | +0.30 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 24 | +0.03 | -0.01 to +0.08 | +0.01 | -0.02 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 24 | -0.86 | -1.87 to +0.09 | -0.02 | +0.02 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 24 | -1.92 | -3.24 to -0.62 | -0.40 | +1.10 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 24 | -0.57 | -1.52 to +0.31 | -0.05 | +1.07 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 24 | -1.06 | -1.54 to -0.63 | -0.12 | +1.19 |
-| (b') the button rebuilt here (PM) | BOTH | 24 | -0.95 | -3.12 to +1.11 | -0.41 | -0.00 |
-| (f) the button on ETR tiers (PM) | BOTH | 24 | -3.21 | -6.83 to -0.10 | -1.13 | +3.26 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 24 | -5.48 | -9.51 to -1.87 | -1.15 | +2.87 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 24 | -3.27 | -6.92 to -0.16 | -1.14 | +3.39 |
-| (d1) mine, T1 in ADP's order | BOTH | 25 | +0.85 | +0.31 to +1.49 | +0.11 | -0.98 |
-| (d2) mine, T2 in ADP's order | BOTH | 25 | -0.43 | -1.60 to +0.68 | -0.14 | -0.45 |
-| (d3) mine, T3 in ADP's order | BOTH | 25 | +0.82 | +0.21 to +1.52 | +0.06 | -1.51 |
-| (d4) mine, T4 in ADP's order | BOTH | 25 | -0.41 | -0.92 to +0.07 | -0.03 | +0.56 |
-| (d5) mine, T5 in ADP's order | BOTH | 25 | +0.59 | +0.11 to +1.03 | +0.12 | -0.46 |
+| (b) the button's list | BOTH | 26 | -1.20 | -2.96 to +0.36 | -0.55 | -0.18 |
+| (c1) mine, T1's moves undone | BOTH | 26 | -0.16 | -0.46 to +0.10 | -0.05 | +0.39 |
+| (c2) mine, T2's moves undone | BOTH | 26 | +0.04 | -0.66 to +0.74 | +0.01 | -0.57 |
+| (c3) mine, T3's moves undone | BOTH | 26 | -0.71 | -2.12 to +0.66 | -0.29 | -0.46 |
+| (c4) mine, T4's moves undone | BOTH | 26 | -0.45 | -1.03 to +0.12 | -0.04 | +0.15 |
+| (c5) mine, T5's moves undone | BOTH | 26 | -0.32 | -0.80 to +0.21 | -0.07 | +0.29 |
+| (d) ADP | BOTH | 26 | +2.64 | +1.46 to +3.87 | +0.34 | -5.17 |
+| (e) ETR (PM) | BOTH | 25 | -6.32 | -10.09 to -3.15 | -1.03 | +4.65 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -3.82 | -6.46 to -1.46 | -0.76 | +3.11 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 25 | -3.45 | -5.57 to -1.54 | -0.64 | +2.57 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 25 | -0.21 | -1.65 to +1.29 | +0.06 | +0.35 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 25 | +0.03 | -0.01 to +0.08 | +0.01 | -0.02 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 25 | -1.70 | -3.10 to -0.26 | -0.11 | +0.81 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 25 | -1.81 | -3.09 to -0.57 | -0.38 | +1.05 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 25 | -0.39 | -1.36 to +0.44 | -0.03 | +0.87 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 25 | -1.00 | -1.47 to -0.59 | -0.11 | +1.12 |
+| (b') the button rebuilt here (PM) | BOTH | 25 | -0.82 | -2.95 to +1.11 | -0.36 | -0.03 |
+| (f) the button on ETR tiers (PM) | BOTH | 25 | -2.35 | -6.02 to +0.66 | -1.00 | +1.48 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 25 | -5.77 | -9.79 to -2.32 | -1.12 | +3.42 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 25 | -2.41 | -6.11 to +0.57 | -1.01 | +1.59 |
+| (d1) mine, T1 in ADP's order | BOTH | 26 | +0.82 | +0.29 to +1.42 | +0.11 | -0.95 |
+| (d2) mine, T2 in ADP's order | BOTH | 26 | -0.41 | -1.54 to +0.69 | -0.14 | -0.43 |
+| (d3) mine, T3 in ADP's order | BOTH | 26 | +0.66 | +0.06 to +1.34 | +0.04 | -1.36 |
+| (d4) mine, T4 in ADP's order | BOTH | 26 | -0.27 | -0.81 to +0.27 | -0.01 | +0.11 |
+| (d5) mine, T5 in ADP's order | BOTH | 26 | +0.52 | +0.06 to +0.97 | +0.11 | -0.38 |
 | (p1) mine (AM), T1 in our Proj's order | BOTH | 17 | +0.49 | -0.35 to +1.31 | -0.04 | -0.70 |
 | (p2) mine (AM), T2 in our Proj's order | BOTH | 17 | -0.34 | -1.43 to +0.69 | -0.15 | +0.18 |
 | (p3) mine (AM), T3 in our Proj's order | BOTH | 17 | +0.31 | -0.35 to +0.98 | +0.15 | -0.54 |
 | (p4) mine (AM), T4 in our Proj's order | BOTH | 17 | +0.99 | +0.40 to +1.58 | +0.33 | -1.73 |
 | (p5) mine (AM), T5 in our Proj's order | BOTH | 17 | +0.18 | -0.26 to +0.66 | -0.05 | +0.11 |
 | (pj) our Proj's order (AM) | BOTH | 17 | +1.80 | -0.34 to +3.91 | +0.28 | -4.95 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.40 | -4.25 to -0.67 | -0.31 | +1.26 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.45 | -1.78 to +2.86 | -0.39 | +0.35 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -2.99 | -6.25 to +0.14 | -1.19 | +2.96 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.45 | -6.22 to -0.90 | -0.80 | +2.61 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 24 | -5.85 | -9.61 to -2.21 | -1.11 | +3.87 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 24 | -0.59 | -1.40 to +0.24 | +0.10 | +1.30 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -2.26 | -5.66 to +0.83 | -0.72 | +3.26 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 24 | -2.86 | -6.07 to +0.06 | +0.08 | +0.91 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +2.27 | -0.72 to +5.67 | +0.02 | +0.39 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.07 | +0.02 to +0.11 | +0.01 | -0.12 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 24 | -2.79 | -6.00 to +0.13 | +0.09 | +0.79 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.22 | -2.41 to +2.69 | -0.49 | +0.40 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -0.23 | -1.84 to +1.19 | -0.10 | +0.05 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.64 | -5.26 to -0.21 | -0.41 | +1.31 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +6.16 | +4.24 to +8.24 | +0.92 | -7.94 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +6.39 | +3.90 to +9.13 | +1.02 | -7.99 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 24 | +1.00 | +0.24 to +1.80 | +0.13 | -1.10 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 25 | -2.51 | -4.23 to -0.92 | -0.27 | +1.55 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +1.47 | -1.10 to +4.06 | -0.24 | -1.63 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | -2.14 | -5.53 to +0.78 | -1.06 | +1.13 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -3.61 | -6.20 to -1.14 | -0.82 | +2.76 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 25 | -6.11 | -9.87 to -2.84 | -1.09 | +4.30 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 25 | -0.56 | -1.34 to +0.19 | +0.09 | +1.24 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | -1.53 | -4.77 to +1.58 | -0.64 | +1.51 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 25 | -3.97 | -7.26 to -0.78 | -0.03 | +3.17 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +3.42 | +0.03 to +6.90 | +0.12 | -1.94 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +0.06 | +0.03 to +0.11 | +0.01 | -0.12 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 25 | -3.91 | -7.18 to -0.71 | -0.02 | +3.06 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +1.10 | -1.58 to +3.70 | -0.36 | -1.09 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -0.36 | -1.97 to +0.97 | -0.13 | +0.53 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 25 | -2.87 | -5.25 to -0.61 | -0.39 | +2.08 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 25 | +5.99 | +4.16 to +8.06 | +0.90 | -7.75 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 25 | +6.35 | +3.99 to +9.02 | +1.03 | -8.29 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 25 | +0.95 | +0.22 to +1.75 | +0.12 | -1.04 |
 | (p1) mine (AM), T1 in our Proj's order minus (d1) mine, T1 in ADP's order | BOTH | 17 | -0.08 | -0.87 to +0.64 | +0.09 | +0.03 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 24 | +0.02 | -1.93 to +2.09 | -0.20 | -0.33 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 25 | +0.90 | -1.40 to +3.05 | -0.10 | -1.11 |
 | (p2) mine (AM), T2 in our Proj's order minus (d2) mine, T2 in ADP's order | BOTH | 17 | +1.08 | -0.17 to +2.43 | +0.23 | -1.11 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 24 | +2.89 | +1.21 to +4.66 | +0.48 | -2.86 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 25 | +2.57 | +0.86 to +4.38 | +0.42 | -2.58 |
 | (p3) mine (AM), T3 in our Proj's order minus (d3) mine, T3 in ADP's order | BOTH | 17 | +0.23 | -0.35 to +0.76 | -0.12 | -0.55 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 24 | +0.11 | -0.60 to +0.89 | +0.00 | -0.35 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 25 | +0.13 | -0.56 to +0.87 | -0.00 | -0.78 |
 | (p4) mine (AM), T4 in our Proj's order minus (d4) mine, T4 in ADP's order | BOTH | 17 | -1.47 | -2.26 to -0.73 | -0.30 | +2.17 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 24 | +1.25 | +0.79 to +1.71 | +0.13 | -1.26 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 25 | +1.11 | +0.69 to +1.55 | +0.12 | -1.10 |
 | (p5) mine (AM), T5 in our Proj's order minus (d5) mine, T5 in ADP's order | BOTH | 17 | +1.56 | +0.41 to +2.87 | +0.47 | -1.63 |
 
 ### since 2026-11-14 AM / since 2026-11-13 PM: elite-cut, q-adp-fall, q-keeps-tier, q-t1-to-t2, q-t5-follows-t5, q-teammate-tiebreak, t2-am-adp, t2-pm-elite-break, t3-pricey-over-t4-value, t34-am-adp-groups, t34-pm-etr-groups, t4-borrow-t3, t4-ends-round6, t4-pricey-to-t5, t4-value-from-a5, t5-4drafter-no-line, t5-drafted-60, t5-ends-at-cut, t5-minutes-floor
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 25 | -1.32 | -3.26 to +0.33 | -0.58 | -0.23 |
-| (c1) mine, T1's moves undone | BOTH | 25 | -0.17 | -0.49 to +0.13 | -0.05 | +0.41 |
-| (c2) mine, T2's moves undone | BOTH | 25 | +0.03 | -0.74 to +0.78 | +0.01 | -0.67 |
-| (c3) mine, T3's moves undone | BOTH | 25 | -0.74 | -2.34 to +0.66 | -0.31 | -0.49 |
-| (c4) mine, T4's moves undone | BOTH | 25 | -0.51 | -1.07 to +0.04 | -0.05 | +0.18 |
-| (c5) mine, T5's moves undone | BOTH | 25 | -0.36 | -0.90 to +0.18 | -0.08 | +0.33 |
-| (d) ADP | BOTH | 25 | +2.75 | +1.44 to +4.08 | +0.36 | -5.07 |
-| (e) ETR (PM) | BOTH | 24 | -6.07 | -9.76 to -2.82 | -1.05 | +4.18 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.66 | -6.44 to -1.34 | -0.74 | +2.91 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 24 | -3.43 | -5.58 to -1.45 | -0.64 | +2.87 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 24 | -0.21 | -1.81 to +1.29 | +0.06 | +0.30 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 24 | +0.03 | -0.01 to +0.08 | +0.01 | -0.02 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 24 | -0.86 | -1.87 to +0.09 | -0.02 | +0.02 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 24 | -1.92 | -3.24 to -0.62 | -0.40 | +1.10 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 24 | -0.57 | -1.52 to +0.31 | -0.05 | +1.07 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 24 | -1.06 | -1.54 to -0.63 | -0.12 | +1.19 |
-| (b') the button rebuilt here (PM) | BOTH | 24 | -0.95 | -3.12 to +1.11 | -0.41 | -0.00 |
-| (f) the button on ETR tiers (PM) | BOTH | 24 | -3.21 | -6.83 to -0.10 | -1.13 | +3.26 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 24 | -5.48 | -9.51 to -1.87 | -1.15 | +2.87 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 24 | -3.27 | -6.92 to -0.16 | -1.14 | +3.39 |
-| (d1) mine, T1 in ADP's order | BOTH | 25 | +0.87 | +0.31 to +1.51 | +0.11 | -1.00 |
-| (d2) mine, T2 in ADP's order | BOTH | 25 | -0.44 | -1.61 to +0.69 | -0.15 | -0.52 |
-| (d3) mine, T3 in ADP's order | BOTH | 25 | +0.79 | +0.19 to +1.50 | +0.06 | -1.42 |
-| (d4) mine, T4 in ADP's order | BOTH | 25 | -0.40 | -0.91 to +0.11 | -0.02 | +0.54 |
-| (d5) mine, T5 in ADP's order | BOTH | 25 | +0.52 | +0.06 to +0.97 | +0.12 | -0.37 |
+| (b) the button's list | BOTH | 26 | -1.26 | -3.10 to +0.35 | -0.56 | -0.21 |
+| (c1) mine, T1's moves undone | BOTH | 26 | -0.16 | -0.46 to +0.10 | -0.05 | +0.39 |
+| (c2) mine, T2's moves undone | BOTH | 26 | +0.03 | -0.69 to +0.73 | +0.01 | -0.64 |
+| (c3) mine, T3's moves undone | BOTH | 26 | -0.71 | -2.16 to +0.67 | -0.29 | -0.47 |
+| (c4) mine, T4's moves undone | BOTH | 26 | -0.49 | -1.06 to +0.06 | -0.05 | +0.18 |
+| (c5) mine, T5's moves undone | BOTH | 26 | -0.35 | -0.84 to +0.19 | -0.07 | +0.32 |
+| (d) ADP | BOTH | 26 | +2.60 | +1.40 to +3.86 | +0.35 | -5.14 |
+| (e) ETR (PM) | BOTH | 25 | -6.32 | -10.09 to -3.15 | -1.03 | +4.65 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -3.82 | -6.46 to -1.46 | -0.76 | +3.11 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 25 | -3.45 | -5.57 to -1.54 | -0.64 | +2.57 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 25 | -0.21 | -1.65 to +1.29 | +0.06 | +0.35 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 25 | +0.03 | -0.01 to +0.08 | +0.01 | -0.02 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 25 | -1.70 | -3.10 to -0.26 | -0.11 | +0.81 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 25 | -1.81 | -3.09 to -0.57 | -0.38 | +1.05 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 25 | -0.39 | -1.36 to +0.44 | -0.03 | +0.87 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 25 | -1.00 | -1.47 to -0.59 | -0.11 | +1.12 |
+| (b') the button rebuilt here (PM) | BOTH | 25 | -0.82 | -2.95 to +1.11 | -0.36 | -0.03 |
+| (f) the button on ETR tiers (PM) | BOTH | 25 | -2.35 | -6.02 to +0.66 | -1.00 | +1.48 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 25 | -5.77 | -9.79 to -2.32 | -1.12 | +3.42 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 25 | -2.41 | -6.11 to +0.57 | -1.01 | +1.59 |
+| (d1) mine, T1 in ADP's order | BOTH | 26 | +0.83 | +0.29 to +1.45 | +0.11 | -0.96 |
+| (d2) mine, T2 in ADP's order | BOTH | 26 | -0.42 | -1.55 to +0.70 | -0.14 | -0.50 |
+| (d3) mine, T3 in ADP's order | BOTH | 26 | +0.63 | +0.05 to +1.31 | +0.04 | -1.26 |
+| (d4) mine, T4 in ADP's order | BOTH | 26 | -0.24 | -0.79 to +0.29 | -0.01 | +0.08 |
+| (d5) mine, T5 in ADP's order | BOTH | 26 | +0.46 | +0.01 to +0.91 | +0.11 | -0.30 |
 | (p1) mine (AM), T1 in our Proj's order | BOTH | 16 | +0.52 | -0.35 to +1.44 | -0.04 | -0.74 |
 | (p2) mine (AM), T2 in our Proj's order | BOTH | 16 | -0.44 | -1.47 to +0.70 | -0.17 | +0.24 |
 | (p3) mine (AM), T3 in our Proj's order | BOTH | 16 | +0.29 | -0.41 to +0.99 | +0.15 | -0.49 |
 | (p4) mine (AM), T4 in our Proj's order | BOTH | 16 | +1.02 | +0.41 to +1.63 | +0.34 | -1.69 |
 | (p5) mine (AM), T5 in our Proj's order | BOTH | 16 | +0.09 | -0.38 to +0.55 | -0.05 | +0.23 |
 | (pj) our Proj's order (AM) | BOTH | 16 | +1.73 | -0.66 to +4.13 | +0.32 | -4.79 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.40 | -4.25 to -0.67 | -0.31 | +1.26 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.45 | -1.78 to +2.86 | -0.39 | +0.35 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -2.99 | -6.25 to +0.14 | -1.19 | +2.96 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.45 | -6.22 to -0.90 | -0.80 | +2.61 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 24 | -5.85 | -9.61 to -2.21 | -1.11 | +3.87 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 24 | -0.59 | -1.40 to +0.24 | +0.10 | +1.30 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -2.26 | -5.66 to +0.83 | -0.72 | +3.26 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 24 | -2.86 | -6.07 to +0.06 | +0.08 | +0.91 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +2.27 | -0.72 to +5.67 | +0.02 | +0.39 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.07 | +0.02 to +0.11 | +0.01 | -0.12 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 24 | -2.79 | -6.00 to +0.13 | +0.09 | +0.79 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.22 | -2.41 to +2.69 | -0.49 | +0.40 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -0.23 | -1.84 to +1.19 | -0.10 | +0.05 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.64 | -5.26 to -0.21 | -0.41 | +1.31 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +6.16 | +4.24 to +8.24 | +0.92 | -7.94 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +6.39 | +3.90 to +9.13 | +1.02 | -7.99 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 24 | +1.00 | +0.24 to +1.80 | +0.13 | -1.10 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 25 | -2.51 | -4.23 to -0.92 | -0.27 | +1.55 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +1.47 | -1.10 to +4.06 | -0.24 | -1.63 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | -2.14 | -5.53 to +0.78 | -1.06 | +1.13 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -3.61 | -6.20 to -1.14 | -0.82 | +2.76 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 25 | -6.11 | -9.87 to -2.84 | -1.09 | +4.30 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 25 | -0.56 | -1.34 to +0.19 | +0.09 | +1.24 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | -1.53 | -4.77 to +1.58 | -0.64 | +1.51 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 25 | -3.97 | -7.26 to -0.78 | -0.03 | +3.17 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +3.42 | +0.03 to +6.90 | +0.12 | -1.94 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +0.06 | +0.03 to +0.11 | +0.01 | -0.12 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 25 | -3.91 | -7.18 to -0.71 | -0.02 | +3.06 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 25 | +1.10 | -1.58 to +3.70 | -0.36 | -1.09 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 25 | -0.36 | -1.97 to +0.97 | -0.13 | +0.53 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 25 | -2.87 | -5.25 to -0.61 | -0.39 | +2.08 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 25 | +5.99 | +4.16 to +8.06 | +0.90 | -7.75 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 25 | +6.35 | +3.99 to +9.02 | +1.03 | -8.29 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 25 | +0.95 | +0.22 to +1.75 | +0.12 | -1.04 |
 | (p1) mine (AM), T1 in our Proj's order minus (d1) mine, T1 in ADP's order | BOTH | 16 | -0.09 | -0.92 to +0.69 | +0.09 | +0.04 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 24 | +0.02 | -1.93 to +2.09 | -0.20 | -0.33 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 25 | +0.90 | -1.40 to +3.05 | -0.10 | -1.11 |
 | (p2) mine (AM), T2 in our Proj's order minus (d2) mine, T2 in ADP's order | BOTH | 16 | +1.21 | -0.11 to +2.45 | +0.23 | -1.46 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 24 | +2.89 | +1.21 to +4.66 | +0.48 | -2.86 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 25 | +2.57 | +0.86 to +4.38 | +0.42 | -2.58 |
 | (p3) mine (AM), T3 in our Proj's order minus (d3) mine, T3 in ADP's order | BOTH | 16 | +0.14 | -0.43 to +0.74 | -0.12 | -0.19 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 24 | +0.11 | -0.60 to +0.89 | +0.00 | -0.35 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 25 | +0.13 | -0.56 to +0.87 | -0.00 | -0.78 |
 | (p4) mine (AM), T4 in our Proj's order minus (d4) mine, T4 in ADP's order | BOTH | 16 | -1.42 | -2.23 to -0.62 | -0.30 | +2.04 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 24 | +1.25 | +0.79 to +1.71 | +0.13 | -1.26 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 25 | +1.11 | +0.69 to +1.55 | +0.12 | -1.10 |
 | (p5) mine (AM), T5 in our Proj's order minus (d5) mine, T5 in ADP's order | BOTH | 16 | +1.45 | +0.20 to +2.69 | +0.48 | -1.48 |
 
 ### since 2026-11-14 AM / since 2026-11-14 PM: proj-box-3-days, proj-fresh-absence
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 24 | -0.74 | -2.43 to +0.93 | -0.24 | -0.58 |
-| (c1) mine, T1's moves undone | BOTH | 24 | -0.17 | -0.47 to +0.12 | -0.05 | +0.42 |
-| (c2) mine, T2's moves undone | BOTH | 24 | +0.03 | -0.76 to +0.76 | +0.01 | -0.69 |
-| (c3) mine, T3's moves undone | BOTH | 24 | -0.09 | -1.41 to +1.10 | +0.05 | -0.90 |
-| (c4) mine, T4's moves undone | BOTH | 24 | -0.56 | -1.12 to +0.10 | -0.05 | +0.23 |
-| (c5) mine, T5's moves undone | BOTH | 24 | -0.41 | -0.97 to +0.14 | -0.08 | +0.35 |
-| (d) ADP | BOTH | 24 | +2.56 | +1.34 to +3.90 | +0.39 | -4.48 |
-| (e) ETR (PM) | BOTH | 23 | -5.96 | -9.50 to -2.24 | -0.87 | +4.01 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 23 | -3.37 | -6.04 to -0.89 | -0.55 | +2.67 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 23 | -3.54 | -5.68 to -1.60 | -0.64 | +3.10 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 23 | -0.38 | -1.97 to +1.29 | +0.07 | +0.70 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 23 | +0.03 | -0.01 to +0.09 | +0.01 | -0.02 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 23 | -0.96 | -2.06 to +0.04 | -0.02 | +0.03 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 23 | -1.54 | -2.83 to -0.29 | -0.20 | +0.83 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 23 | -0.60 | -1.49 to +0.38 | -0.05 | +1.12 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 23 | -1.08 | -1.59 to -0.66 | -0.12 | +1.22 |
-| (b') the button rebuilt here (PM) | BOTH | 23 | -0.33 | -2.25 to +1.76 | -0.10 | -0.33 |
-| (f) the button on ETR tiers (PM) | BOTH | 23 | -2.91 | -6.13 to +0.35 | -0.96 | +3.10 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 23 | -5.35 | -9.39 to -1.34 | -0.97 | +2.66 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 23 | -2.98 | -6.21 to +0.28 | -0.97 | +3.23 |
-| (d1) mine, T1 in ADP's order | BOTH | 24 | +0.90 | +0.32 to +1.61 | +0.12 | -1.03 |
-| (d2) mine, T2 in ADP's order | BOTH | 24 | -0.35 | -1.48 to +0.79 | -0.15 | -0.54 |
-| (d3) mine, T3 in ADP's order | BOTH | 24 | +0.61 | +0.01 to +1.25 | +0.06 | -0.93 |
-| (d4) mine, T4 in ADP's order | BOTH | 24 | -0.47 | -0.96 to +0.03 | -0.02 | +0.70 |
-| (d5) mine, T5 in ADP's order | BOTH | 24 | +0.52 | +0.07 to +1.02 | +0.15 | -0.30 |
+| (b) the button's list | BOTH | 25 | -0.70 | -2.25 to +0.88 | -0.23 | -0.56 |
+| (c1) mine, T1's moves undone | BOTH | 25 | -0.17 | -0.45 to +0.12 | -0.05 | +0.41 |
+| (c2) mine, T2's moves undone | BOTH | 25 | +0.03 | -0.69 to +0.74 | +0.01 | -0.66 |
+| (c3) mine, T3's moves undone | BOTH | 25 | -0.09 | -1.32 to +1.02 | +0.05 | -0.87 |
+| (c4) mine, T4's moves undone | BOTH | 25 | -0.53 | -1.07 to +0.09 | -0.05 | +0.22 |
+| (c5) mine, T5's moves undone | BOTH | 25 | -0.39 | -0.97 to +0.13 | -0.08 | +0.34 |
+| (d) ADP | BOTH | 25 | +2.42 | +1.32 to +3.70 | +0.37 | -4.59 |
+| (e) ETR (PM) | BOTH | 24 | -6.24 | -9.71 to -2.77 | -0.85 | +4.52 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.55 | -6.08 to -1.17 | -0.58 | +2.88 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 24 | -3.56 | -5.58 to -1.69 | -0.64 | +2.78 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 24 | -0.37 | -1.90 to +1.31 | +0.07 | +0.72 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 24 | +0.03 | -0.01 to +0.08 | +0.01 | -0.02 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 24 | -1.83 | -3.31 to -0.37 | -0.11 | +0.86 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 24 | -1.45 | -2.71 to -0.20 | -0.19 | +0.79 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 24 | -0.40 | -1.34 to +0.62 | -0.03 | +0.92 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 24 | -1.02 | -1.50 to -0.61 | -0.11 | +1.14 |
+| (b') the button rebuilt here (PM) | BOTH | 24 | -0.23 | -2.22 to +1.83 | -0.06 | -0.34 |
+| (f) the button on ETR tiers (PM) | BOTH | 24 | -2.03 | -5.38 to +1.35 | -0.83 | +1.24 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 24 | -5.66 | -9.40 to -1.90 | -0.95 | +3.24 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 24 | -2.09 | -5.46 to +1.29 | -0.84 | +1.36 |
+| (d1) mine, T1 in ADP's order | BOTH | 25 | +0.86 | +0.31 to +1.54 | +0.11 | -0.99 |
+| (d2) mine, T2 in ADP's order | BOTH | 25 | -0.34 | -1.52 to +0.78 | -0.15 | -0.52 |
+| (d3) mine, T3 in ADP's order | BOTH | 25 | +0.46 | -0.15 to +1.12 | +0.04 | -0.80 |
+| (d4) mine, T4 in ADP's order | BOTH | 25 | -0.31 | -0.82 to +0.20 | -0.01 | +0.22 |
+| (d5) mine, T5 in ADP's order | BOTH | 25 | +0.45 | +0.03 to +0.91 | +0.14 | -0.23 |
 | (p1) mine (AM), T1 in our Proj's order | BOTH | 16 | +0.52 | -0.35 to +1.44 | -0.04 | -0.74 |
 | (p2) mine (AM), T2 in our Proj's order | BOTH | 16 | -0.44 | -1.47 to +0.70 | -0.17 | +0.24 |
 | (p3) mine (AM), T3 in our Proj's order | BOTH | 16 | +0.29 | -0.41 to +0.99 | +0.15 | -0.49 |
 | (p4) mine (AM), T4 in our Proj's order | BOTH | 16 | +1.02 | +0.41 to +1.63 | +0.34 | -1.69 |
 | (p5) mine (AM), T5 in our Proj's order | BOTH | 16 | +0.09 | -0.38 to +0.55 | -0.05 | +0.23 |
 | (pj) our Proj's order (AM) | BOTH | 16 | +1.73 | -0.66 to +4.13 | +0.32 | -4.79 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 23 | -2.59 | -4.42 to -0.84 | -0.32 | +1.34 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | +0.46 | -1.82 to +3.01 | -0.41 | +0.43 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | -2.53 | -5.65 to +0.69 | -1.03 | +2.40 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 23 | -2.99 | -5.70 to -0.37 | -0.61 | +1.97 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 23 | -5.58 | -9.20 to -1.88 | -0.93 | +3.31 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 23 | -0.61 | -1.53 to +0.29 | +0.10 | +1.35 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | -2.58 | -5.87 to +0.48 | -0.87 | +3.43 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 23 | -3.05 | -6.30 to +0.01 | +0.10 | +0.91 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | +2.44 | -0.70 to +6.00 | +0.01 | +0.44 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | +0.07 | +0.03 to +0.12 | +0.01 | -0.13 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 23 | -2.98 | -6.26 to +0.06 | +0.10 | +0.78 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 23 | +0.63 | -2.08 to +3.45 | -0.32 | +0.00 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 23 | +0.17 | -1.44 to +1.71 | +0.09 | -0.43 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 23 | -2.42 | -5.10 to +0.10 | -0.23 | +0.91 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 23 | +6.01 | +4.10 to +7.99 | +0.96 | -7.37 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 23 | +5.84 | +3.28 to +8.53 | +0.87 | -6.94 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 23 | +1.05 | +0.26 to +2.01 | +0.14 | -1.15 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.69 | -4.42 to -1.01 | -0.27 | +1.64 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +1.52 | -1.00 to +4.21 | -0.25 | -1.65 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -1.66 | -4.94 to +1.60 | -0.90 | +0.51 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -3.18 | -5.74 to -0.78 | -0.65 | +2.16 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 24 | -5.87 | -9.54 to -2.45 | -0.92 | +3.79 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 24 | -0.57 | -1.49 to +0.21 | +0.10 | +1.28 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | -1.80 | -5.10 to +1.38 | -0.78 | +1.58 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 24 | -4.21 | -7.72 to -1.04 | -0.02 | +3.28 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +3.63 | +0.29 to +7.39 | +0.11 | -2.00 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +0.07 | +0.03 to +0.11 | +0.01 | -0.12 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 24 | -4.14 | -7.67 to -0.95 | -0.01 | +3.16 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 24 | +1.53 | -1.17 to +4.52 | -0.20 | -1.54 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | +0.01 | -1.54 to +1.49 | +0.06 | +0.11 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 24 | -2.67 | -5.16 to -0.20 | -0.21 | +1.74 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +5.84 | +4.00 to +7.64 | +0.94 | -7.20 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 24 | +5.83 | +3.36 to +8.37 | +0.88 | -7.31 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 24 | +0.99 | +0.22 to +1.87 | +0.13 | -1.09 |
 | (p1) mine (AM), T1 in our Proj's order minus (d1) mine, T1 in ADP's order | BOTH | 16 | -0.09 | -0.92 to +0.69 | +0.09 | +0.04 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 23 | +0.22 | -1.74 to +2.43 | -0.20 | -0.36 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 24 | +1.14 | -1.04 to +3.45 | -0.10 | -1.18 |
 | (p2) mine (AM), T2 in our Proj's order minus (d2) mine, T2 in ADP's order | BOTH | 16 | +1.21 | -0.11 to +2.45 | +0.23 | -1.46 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 23 | +2.27 | +0.63 to +3.78 | +0.28 | -1.94 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 24 | +1.97 | +0.43 to +3.42 | +0.24 | -1.70 |
 | (p3) mine (AM), T3 in our Proj's order minus (d3) mine, T3 in ADP's order | BOTH | 16 | +0.14 | -0.43 to +0.74 | -0.12 | -0.19 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 23 | +0.03 | -0.79 to +0.80 | +0.00 | -0.18 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 24 | +0.05 | -0.70 to +0.77 | -0.00 | -0.64 |
 | (p4) mine (AM), T4 in our Proj's order minus (d4) mine, T4 in ADP's order | BOTH | 16 | -1.42 | -2.23 to -0.62 | -0.30 | +2.04 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 23 | +1.24 | +0.78 to +1.72 | +0.16 | -1.17 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 24 | +1.10 | +0.67 to +1.59 | +0.15 | -1.02 |
 | (p5) mine (AM), T5 in our Proj's order minus (d5) mine, T5 in ADP's order | BOTH | 16 | +1.45 | +0.20 to +2.69 | +0.48 | -1.48 |
 
 ### since 2026-11-18 AM / since 2026-11-18 PM: tiers-v3
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 21 | -0.81 | -2.92 to +1.10 | -0.28 | -0.69 |
-| (c1) mine, T1's moves undone | BOTH | 21 | -0.20 | -0.55 to +0.14 | -0.06 | +0.49 |
-| (c2) mine, T2's moves undone | BOTH | 21 | -0.25 | -1.07 to +0.61 | -0.02 | -0.26 |
-| (c3) mine, T3's moves undone | BOTH | 21 | -0.14 | -1.72 to +1.26 | +0.06 | -1.05 |
-| (c4) mine, T4's moves undone | BOTH | 21 | -0.37 | -1.08 to +0.34 | -0.02 | -0.01 |
-| (c5) mine, T5's moves undone | BOTH | 21 | -0.24 | -0.88 to +0.39 | -0.09 | +0.16 |
-| (d) ADP | BOTH | 21 | +2.56 | +1.08 to +4.03 | +0.43 | -3.86 |
-| (e) ETR (PM) | BOTH | 20 | -4.47 | -8.73 to -0.86 | -0.55 | +2.62 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | -2.30 | -5.04 to +0.21 | -0.34 | +1.75 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 20 | -2.34 | -4.79 to -0.11 | -0.47 | +1.86 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 20 | +0.32 | -1.53 to +2.25 | +0.20 | +0.07 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 20 | +0.04 | -0.02 to +0.10 | +0.01 | -0.03 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 20 | -1.26 | -2.54 to -0.11 | -0.03 | +0.72 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 20 | -1.50 | -3.01 to -0.08 | -0.23 | +0.50 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 20 | -0.73 | -1.92 to +0.35 | -0.06 | +1.36 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 20 | -0.62 | -0.89 to -0.38 | -0.08 | +0.67 |
-| (b') the button rebuilt here (PM) | BOTH | 20 | -0.60 | -2.85 to +1.83 | -0.12 | +0.45 |
-| (f) the button on ETR tiers (PM) | BOTH | 20 | -2.90 | -7.36 to +0.93 | -1.02 | +2.81 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 20 | -4.23 | -8.71 to -0.11 | -0.74 | +1.79 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 20 | -2.97 | -7.41 to +0.83 | -1.03 | +2.94 |
-| (d1) mine, T1 in ADP's order | BOTH | 21 | +0.97 | +0.32 to +1.77 | +0.13 | -1.12 |
-| (d2) mine, T2 in ADP's order | BOTH | 21 | -0.66 | -2.10 to +0.64 | -0.21 | +0.10 |
-| (d3) mine, T3 in ADP's order | BOTH | 21 | +0.52 | -0.16 to +1.29 | +0.06 | -0.71 |
-| (d4) mine, T4 in ADP's order | BOTH | 21 | -0.57 | -1.15 to -0.01 | -0.03 | +0.71 |
-| (d5) mine, T5 in ADP's order | BOTH | 21 | +0.60 | +0.09 to +1.16 | +0.17 | -0.36 |
+| (b) the button's list | BOTH | 22 | -0.77 | -2.85 to +1.06 | -0.27 | -0.65 |
+| (c1) mine, T1's moves undone | BOTH | 22 | -0.19 | -0.52 to +0.14 | -0.06 | +0.47 |
+| (c2) mine, T2's moves undone | BOTH | 22 | -0.24 | -1.06 to +0.59 | -0.02 | -0.25 |
+| (c3) mine, T3's moves undone | BOTH | 22 | -0.14 | -1.68 to +1.17 | +0.05 | -1.00 |
+| (c4) mine, T4's moves undone | BOTH | 22 | -0.35 | -1.07 to +0.32 | -0.02 | -0.00 |
+| (c5) mine, T5's moves undone | BOTH | 22 | -0.23 | -0.82 to +0.34 | -0.08 | +0.15 |
+| (d) ADP | BOTH | 22 | +2.39 | +1.02 to +3.84 | +0.41 | -4.01 |
+| (e) ETR (PM) | BOTH | 21 | -4.89 | -8.81 to -1.24 | -0.55 | +3.30 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.58 | -5.29 to -0.14 | -0.39 | +2.06 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 21 | -2.44 | -4.74 to -0.28 | -0.47 | +1.57 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 21 | +0.29 | -1.44 to +2.05 | +0.19 | +0.14 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 21 | +0.04 | -0.02 to +0.10 | +0.01 | -0.03 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 21 | -2.25 | -3.90 to -0.69 | -0.13 | +1.64 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 21 | -1.40 | -2.89 to -0.07 | -0.21 | +0.47 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 21 | -0.50 | -1.72 to +0.64 | -0.03 | +1.10 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 21 | -0.58 | -0.82 to -0.35 | -0.07 | +0.62 |
+| (b') the button rebuilt here (PM) | BOTH | 21 | -0.46 | -2.75 to +1.86 | -0.08 | +0.39 |
+| (f) the button on ETR tiers (PM) | BOTH | 21 | -1.88 | -6.32 to +2.13 | -0.87 | +0.67 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 21 | -4.66 | -8.94 to -0.61 | -0.73 | +2.52 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 21 | -1.94 | -6.37 to +2.07 | -0.88 | +0.78 |
+| (d1) mine, T1 in ADP's order | BOTH | 22 | +0.92 | +0.30 to +1.74 | +0.12 | -1.07 |
+| (d2) mine, T2 in ADP's order | BOTH | 22 | -0.63 | -1.93 to +0.67 | -0.20 | +0.10 |
+| (d3) mine, T3 in ADP's order | BOTH | 22 | +0.35 | -0.34 to +1.09 | +0.03 | -0.56 |
+| (d4) mine, T4 in ADP's order | BOTH | 22 | -0.38 | -0.97 to +0.17 | -0.01 | +0.15 |
+| (d5) mine, T5 in ADP's order | BOTH | 22 | +0.52 | +0.04 to +1.04 | +0.15 | -0.27 |
 | (p1) mine (AM), T1 in our Proj's order | BOTH | 14 | +0.59 | -0.48 to +1.54 | -0.05 | -0.85 |
 | (p2) mine (AM), T2 in our Proj's order | BOTH | 14 | -0.77 | -1.95 to +0.40 | -0.24 | +0.39 |
 | (p3) mine (AM), T3 in our Proj's order | BOTH | 14 | +0.17 | -0.67 to +0.92 | +0.13 | -0.50 |
 | (p4) mine (AM), T4 in our Proj's order | BOTH | 14 | +1.17 | +0.46 to +1.82 | +0.40 | -1.85 |
 | (p5) mine (AM), T5 in our Proj's order | BOTH | 14 | -0.19 | -0.64 to +0.25 | -0.08 | +0.57 |
 | (pj) our Proj's order (AM) | BOTH | 14 | +2.30 | +0.10 to +4.36 | +0.48 | -5.06 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 20 | -2.17 | -4.32 to -0.10 | -0.21 | +0.88 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -0.60 | -3.39 to +1.92 | -0.68 | +1.07 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -3.23 | -7.33 to +0.20 | -1.22 | +2.75 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | -2.62 | -5.52 to -0.00 | -0.54 | +1.68 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 20 | -4.79 | -9.15 to -0.83 | -0.75 | +2.56 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 20 | -0.24 | -1.28 to +0.68 | +0.20 | +0.84 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -2.30 | -6.24 to +1.30 | -0.89 | +2.36 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 20 | -1.57 | -5.10 to +1.82 | +0.47 | -0.19 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | +1.33 | -2.28 to +5.15 | -0.27 | +1.02 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | +0.07 | +0.03 to +0.12 | +0.01 | -0.12 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 20 | -1.50 | -5.03 to +1.87 | +0.48 | -0.31 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -0.57 | -3.65 to +2.41 | -0.55 | +0.95 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | +0.04 | -1.10 to +1.21 | +0.13 | -0.12 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 20 | -2.13 | -4.81 to +0.37 | -0.08 | +0.76 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 20 | +5.01 | +2.86 to +7.38 | +0.85 | -5.67 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 20 | +4.98 | +2.29 to +7.64 | +0.72 | -5.55 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 20 | +1.13 | +0.16 to +2.26 | +0.15 | -1.24 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -2.31 | -4.30 to -0.30 | -0.16 | +1.25 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.70 | -2.32 to +3.61 | -0.48 | -1.39 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -2.17 | -6.14 to +1.40 | -1.06 | +0.53 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.87 | -5.35 to -0.37 | -0.58 | +1.92 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 21 | -5.18 | -9.26 to -1.49 | -0.74 | +3.17 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 21 | -0.23 | -1.18 to +0.62 | +0.18 | +0.78 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -1.41 | -5.53 to +2.15 | -0.79 | +0.28 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 21 | -3.01 | -6.49 to +0.64 | +0.32 | +2.64 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +2.78 | -1.06 to +6.54 | -0.13 | -1.85 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.07 | +0.02 to +0.12 | +0.01 | -0.12 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 21 | -2.94 | -6.41 to +0.73 | +0.32 | +2.52 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.56 | -2.72 to +3.59 | -0.39 | -0.90 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -0.14 | -1.21 to +1.03 | +0.09 | +0.49 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -2.45 | -5.06 to +0.09 | -0.08 | +1.74 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +4.88 | +2.82 to +7.09 | +0.83 | -5.58 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +5.02 | +2.52 to +7.58 | +0.74 | -6.07 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 21 | +1.05 | +0.17 to +2.06 | +0.14 | -1.16 |
 | (p1) mine (AM), T1 in our Proj's order minus (d1) mine, T1 in ADP's order | BOTH | 14 | -0.09 | -1.03 to +0.88 | +0.11 | +0.03 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 20 | +0.29 | -1.97 to +2.81 | -0.25 | -0.50 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 21 | +1.34 | -1.27 to +3.99 | -0.13 | -1.44 |
 | (p2) mine (AM), T2 in our Proj's order minus (d2) mine, T2 in ADP's order | BOTH | 14 | +0.98 | -0.46 to +2.38 | +0.21 | -0.65 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 20 | +2.15 | +0.23 to +4.11 | +0.31 | -1.32 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 21 | +1.80 | +0.01 to +3.63 | +0.26 | -1.08 |
 | (p3) mine (AM), T3 in our Proj's order minus (d3) mine, T3 in ADP's order | BOTH | 14 | +0.16 | -0.43 to +0.81 | -0.12 | -0.13 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 20 | +0.05 | -0.91 to +1.03 | +0.01 | -0.39 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 21 | +0.08 | -0.76 to +0.97 | +0.00 | -0.91 |
 | (p4) mine (AM), T4 in our Proj's order minus (d4) mine, T4 in ADP's order | BOTH | 14 | -1.69 | -2.53 to -0.83 | -0.35 | +2.25 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 20 | +1.07 | +0.59 to +1.57 | +0.17 | -0.86 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 21 | +0.92 | +0.45 to +1.41 | +0.15 | -0.70 |
 | (p5) mine (AM), T5 in our Proj's order minus (d5) mine, T5 in ADP's order | BOTH | 14 | +1.28 | -0.02 to +2.65 | +0.47 | -1.38 |
 
 ### since 2026-11-18 AM / not in the PM: v3-t1-am, v3-t2-am, v3-t3-am, v3-t4-am, v3-t5-am
@@ -608,205 +608,205 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 22 | -1.21 | -3.66 to +1.12 | -0.31 | -0.13 |
-| (c1) mine, T1's moves undone | BOTH | 22 | +0.04 | -0.24 to +0.28 | +0.01 | +0.14 |
-| (c2) mine, T2's moves undone | BOTH | 22 | +0.11 | -0.96 to +1.05 | +0.03 | -0.91 |
-| (c3) mine, T3's moves undone | BOTH | 22 | -0.41 | -2.21 to +1.32 | +0.02 | -0.97 |
-| (c4) mine, T4's moves undone | BOTH | 22 | -0.49 | -1.43 to +0.46 | -0.04 | +0.30 |
-| (c5) mine, T5's moves undone | BOTH | 22 | -0.48 | -1.17 to +0.17 | -0.06 | +0.47 |
-| (d) ADP | BOTH | 22 | +2.50 | +1.02 to +4.02 | +0.33 | -4.13 |
-| (e) ETR (PM) | BOTH | 21 | -4.74 | -8.12 to -1.16 | -0.57 | +2.96 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.30 | -4.76 to +0.23 | -0.34 | +1.65 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 21 | -3.00 | -5.33 to -0.64 | -0.59 | +2.46 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 21 | -0.08 | -1.90 to +1.62 | +0.12 | +0.33 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 21 | +0.04 | -0.02 to +0.10 | +0.01 | -0.03 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 21 | -1.06 | -2.18 to +0.13 | -0.02 | +0.43 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 21 | -1.73 | -3.11 to -0.25 | -0.23 | +0.92 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 21 | -0.67 | -1.72 to +0.36 | -0.06 | +1.25 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 21 | -0.77 | -1.06 to -0.50 | -0.08 | +0.88 |
-| (b') the button rebuilt here (PM) | BOTH | 21 | -0.56 | -2.90 to +1.74 | -0.12 | +0.17 |
-| (f) the button on ETR tiers (PM) | BOTH | 21 | -2.74 | -6.26 to +0.87 | -0.96 | +2.71 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 21 | -4.28 | -8.01 to -0.40 | -0.71 | +2.15 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 21 | -2.81 | -6.31 to +0.80 | -0.97 | +2.82 |
-| (d1) mine, T1 in ADP's order | BOTH | 22 | +1.08 | +0.18 to +2.04 | +0.14 | -1.16 |
-| (d2) mine, T2 in ADP's order | BOTH | 22 | -1.03 | -2.63 to +0.49 | -0.27 | +0.28 |
-| (d3) mine, T3 in ADP's order | BOTH | 22 | +0.58 | -0.29 to +1.51 | +0.07 | -0.93 |
-| (d4) mine, T4 in ADP's order | BOTH | 22 | -0.62 | -1.37 to +0.03 | -0.05 | +0.98 |
-| (d5) mine, T5 in ADP's order | BOTH | 22 | +0.45 | +0.08 to +0.85 | +0.09 | -0.24 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -2.44 | -4.44 to -0.46 | -0.23 | +1.30 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -0.44 | -3.05 to +2.12 | -0.62 | +1.06 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -2.67 | -5.98 to +0.71 | -1.08 | +2.38 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.23 | -4.72 to +0.40 | -0.47 | +1.33 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 21 | -4.67 | -8.31 to -0.81 | -0.69 | +2.63 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 21 | -0.47 | -1.52 to +0.43 | +0.14 | +0.81 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -2.18 | -5.88 to +1.23 | -0.85 | +2.54 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 21 | -2.00 | -5.27 to +1.26 | +0.39 | +0.25 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +1.53 | -1.92 to +5.11 | -0.25 | +0.56 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.07 | +0.02 to +0.12 | +0.01 | -0.12 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 21 | -1.94 | -5.23 to +1.34 | +0.40 | +0.13 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.26 | -2.68 to +3.10 | -0.38 | +0.25 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | +0.70 | -0.61 to +2.15 | +0.24 | -0.81 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -1.74 | -4.14 to +0.82 | +0.01 | +0.50 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +5.54 | +3.24 to +7.71 | +0.93 | -6.52 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +4.83 | +2.31 to +7.10 | +0.69 | -5.72 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 21 | +1.07 | +0.14 to +2.07 | +0.14 | -1.16 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 21 | +0.03 | -2.27 to +2.19 | -0.25 | -0.17 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 21 | +2.37 | +0.47 to +4.09 | +0.30 | -1.94 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 21 | -0.04 | -0.90 to +0.81 | +0.00 | -0.12 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 21 | +1.24 | +0.74 to +1.77 | +0.17 | -1.12 |
+| (b) the button's list | BOTH | 23 | -1.13 | -3.48 to +0.98 | -0.29 | -0.12 |
+| (c1) mine, T1's moves undone | BOTH | 23 | +0.04 | -0.21 to +0.27 | +0.01 | +0.13 |
+| (c2) mine, T2's moves undone | BOTH | 23 | +0.10 | -0.87 to +0.98 | +0.03 | -0.86 |
+| (c3) mine, T3's moves undone | BOTH | 23 | -0.38 | -2.12 to +1.20 | +0.02 | -0.92 |
+| (c4) mine, T4's moves undone | BOTH | 23 | -0.46 | -1.35 to +0.35 | -0.03 | +0.29 |
+| (c5) mine, T5's moves undone | BOTH | 23 | -0.45 | -1.10 to +0.14 | -0.06 | +0.45 |
+| (d) ADP | BOTH | 23 | +2.29 | +0.75 to +3.83 | +0.31 | -4.30 |
+| (e) ETR (PM) | BOTH | 22 | -5.12 | -8.47 to -1.66 | -0.58 | +3.58 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 22 | -2.56 | -4.89 to -0.04 | -0.39 | +1.95 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 22 | -3.06 | -5.28 to -0.88 | -0.59 | +2.14 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 22 | -0.08 | -1.87 to +1.59 | +0.12 | +0.38 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 22 | +0.04 | -0.02 to +0.09 | +0.01 | -0.02 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 22 | -2.02 | -3.63 to -0.39 | -0.12 | +1.33 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 22 | -1.62 | -2.94 to -0.28 | -0.22 | +0.86 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 22 | -0.45 | -1.46 to +0.55 | -0.03 | +1.01 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 22 | -0.72 | -1.02 to -0.45 | -0.07 | +0.82 |
+| (b') the button rebuilt here (PM) | BOTH | 22 | -0.43 | -2.56 to +1.70 | -0.08 | +0.12 |
+| (f) the button on ETR tiers (PM) | BOTH | 22 | -1.78 | -5.32 to +1.84 | -0.82 | +0.68 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 22 | -4.68 | -8.32 to -0.88 | -0.71 | +2.83 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 22 | -1.84 | -5.38 to +1.78 | -0.83 | +0.79 |
+| (d1) mine, T1 in ADP's order | BOTH | 23 | +1.01 | +0.17 to +1.94 | +0.14 | -1.09 |
+| (d2) mine, T2 in ADP's order | BOTH | 23 | -0.97 | -2.54 to +0.47 | -0.26 | +0.26 |
+| (d3) mine, T3 in ADP's order | BOTH | 23 | +0.36 | -0.49 to +1.31 | +0.03 | -0.73 |
+| (d4) mine, T4 in ADP's order | BOTH | 23 | -0.38 | -1.13 to +0.30 | -0.03 | +0.26 |
+| (d5) mine, T5 in ADP's order | BOTH | 23 | +0.36 | -0.02 to +0.75 | +0.08 | -0.13 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 22 | -2.56 | -4.55 to -0.67 | -0.18 | +1.63 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | +0.79 | -2.05 to +3.56 | -0.43 | -1.27 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | -1.70 | -5.18 to +1.75 | -0.94 | +0.30 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 22 | -2.48 | -4.91 to +0.09 | -0.51 | +1.58 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 22 | -5.04 | -8.48 to -1.21 | -0.69 | +3.21 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 22 | -0.44 | -1.40 to +0.43 | +0.13 | +0.76 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | -1.34 | -4.93 to +2.06 | -0.75 | +0.56 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 22 | -3.34 | -6.69 to -0.04 | +0.25 | +2.90 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | +2.90 | -0.69 to +6.63 | -0.12 | -2.15 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | +0.06 | +0.02 to +0.11 | +0.01 | -0.11 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 22 | -3.28 | -6.66 to +0.06 | +0.26 | +2.80 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 22 | +1.28 | -1.79 to +4.26 | -0.24 | -1.47 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 22 | +0.50 | -0.80 to +1.89 | +0.19 | -0.19 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 22 | -2.06 | -4.41 to +0.42 | +0.01 | +1.44 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 22 | +5.38 | +3.21 to +7.38 | +0.91 | -6.39 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 22 | +4.88 | +2.27 to +7.16 | +0.71 | -6.20 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 22 | +1.00 | +0.14 to +1.97 | +0.13 | -1.09 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 22 | +1.05 | -1.36 to +3.46 | -0.13 | -1.08 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 22 | +2.03 | +0.33 to +3.72 | +0.25 | -1.68 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 22 | -0.00 | -0.80 to +0.80 | -0.00 | -0.64 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 22 | +1.09 | +0.56 to +1.65 | +0.15 | -0.95 |
 
 ### not in the AM / since 2026-11-18 PM: v3-t1-pm, v3-t2-pm, v3-t3-pm, v3-t4-pm, v3-t5-pm
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 21 | -1.09 | -4.03 to +1.34 | -0.31 | -0.46 |
-| (c1) mine, T1's moves undone | BOTH | 21 | +0.04 | -0.21 to +0.32 | +0.02 | +0.15 |
-| (c2) mine, T2's moves undone | BOTH | 21 | -0.01 | -0.99 to +0.95 | +0.03 | -0.75 |
-| (c3) mine, T3's moves undone | BOTH | 21 | -0.44 | -2.56 to +1.33 | +0.02 | -1.04 |
-| (c4) mine, T4's moves undone | BOTH | 21 | -0.40 | -1.32 to +0.56 | -0.03 | +0.15 |
-| (c5) mine, T5's moves undone | BOTH | 21 | -0.21 | -0.83 to +0.41 | -0.05 | +0.16 |
-| (d) ADP | BOTH | 21 | +2.64 | +1.02 to +4.33 | +0.37 | -3.88 |
-| (e) ETR (PM) | BOTH | 20 | -4.47 | -8.73 to -0.86 | -0.55 | +2.62 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | -2.30 | -5.04 to +0.21 | -0.34 | +1.75 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 20 | -2.34 | -4.79 to -0.11 | -0.47 | +1.86 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 20 | +0.32 | -1.53 to +2.25 | +0.20 | +0.07 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 20 | +0.04 | -0.02 to +0.10 | +0.01 | -0.03 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 20 | -1.26 | -2.54 to -0.11 | -0.03 | +0.72 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 20 | -1.50 | -3.01 to -0.08 | -0.23 | +0.50 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 20 | -0.73 | -1.92 to +0.35 | -0.06 | +1.36 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 20 | -0.62 | -0.89 to -0.38 | -0.08 | +0.67 |
-| (b') the button rebuilt here (PM) | BOTH | 20 | -0.60 | -2.85 to +1.83 | -0.12 | +0.45 |
-| (f) the button on ETR tiers (PM) | BOTH | 20 | -2.90 | -7.36 to +0.93 | -1.02 | +2.81 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 20 | -4.23 | -8.71 to -0.11 | -0.74 | +1.79 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 20 | -2.97 | -7.41 to +0.83 | -1.03 | +2.94 |
-| (d1) mine, T1 in ADP's order | BOTH | 21 | +1.14 | +0.21 to +2.16 | +0.15 | -1.23 |
-| (d2) mine, T2 in ADP's order | BOTH | 21 | -0.97 | -2.73 to +0.69 | -0.27 | +0.24 |
-| (d3) mine, T3 in ADP's order | BOTH | 21 | +0.59 | -0.34 to +1.60 | +0.07 | -0.73 |
-| (d4) mine, T4 in ADP's order | BOTH | 21 | -0.59 | -1.36 to +0.14 | -0.05 | +0.82 |
-| (d5) mine, T5 in ADP's order | BOTH | 21 | +0.43 | +0.01 to +0.87 | +0.09 | -0.20 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 20 | -2.17 | -4.32 to -0.10 | -0.21 | +0.88 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -0.60 | -3.39 to +1.92 | -0.68 | +1.07 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -3.23 | -7.33 to +0.20 | -1.22 | +2.75 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | -2.62 | -5.52 to -0.00 | -0.54 | +1.68 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 20 | -4.79 | -9.15 to -0.83 | -0.75 | +2.56 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 20 | -0.24 | -1.28 to +0.68 | +0.20 | +0.84 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -2.30 | -6.24 to +1.30 | -0.89 | +2.36 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 20 | -1.57 | -5.10 to +1.82 | +0.47 | -0.19 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | +1.33 | -2.28 to +5.15 | -0.27 | +1.02 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | +0.07 | +0.03 to +0.12 | +0.01 | -0.12 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 20 | -1.50 | -5.03 to +1.87 | +0.48 | -0.31 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 20 | -0.57 | -3.65 to +2.41 | -0.55 | +0.95 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 20 | +0.04 | -1.10 to +1.21 | +0.13 | -0.12 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 20 | -2.13 | -4.81 to +0.37 | -0.08 | +0.76 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 20 | +5.01 | +2.86 to +7.38 | +0.85 | -5.67 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 20 | +4.98 | +2.29 to +7.64 | +0.72 | -5.55 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 20 | +1.13 | +0.16 to +2.26 | +0.15 | -1.24 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 20 | +0.29 | -1.97 to +2.81 | -0.25 | -0.50 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 20 | +2.15 | +0.23 to +4.11 | +0.31 | -1.32 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 20 | +0.05 | -0.91 to +1.03 | +0.01 | -0.39 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 20 | +1.07 | +0.59 to +1.57 | +0.17 | -0.86 |
+| (b) the button's list | BOTH | 22 | -1.02 | -3.75 to +1.36 | -0.29 | -0.42 |
+| (c1) mine, T1's moves undone | BOTH | 22 | +0.04 | -0.20 to +0.31 | +0.01 | +0.14 |
+| (c2) mine, T2's moves undone | BOTH | 22 | -0.01 | -0.96 to +0.89 | +0.03 | -0.70 |
+| (c3) mine, T3's moves undone | BOTH | 22 | -0.41 | -2.40 to +1.23 | +0.02 | -0.97 |
+| (c4) mine, T4's moves undone | BOTH | 22 | -0.38 | -1.21 to +0.50 | -0.03 | +0.14 |
+| (c5) mine, T5's moves undone | BOTH | 22 | -0.19 | -0.78 to +0.33 | -0.05 | +0.16 |
+| (d) ADP | BOTH | 22 | +2.41 | +0.82 to +4.02 | +0.34 | -4.08 |
+| (e) ETR (PM) | BOTH | 21 | -4.89 | -8.81 to -1.24 | -0.55 | +3.30 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.58 | -5.29 to -0.14 | -0.39 | +2.06 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 21 | -2.44 | -4.74 to -0.28 | -0.47 | +1.57 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 21 | +0.29 | -1.44 to +2.05 | +0.19 | +0.14 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 21 | +0.04 | -0.02 to +0.10 | +0.01 | -0.03 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 21 | -2.25 | -3.90 to -0.69 | -0.13 | +1.64 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 21 | -1.40 | -2.89 to -0.07 | -0.21 | +0.47 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 21 | -0.50 | -1.72 to +0.64 | -0.03 | +1.10 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 21 | -0.58 | -0.82 to -0.35 | -0.07 | +0.62 |
+| (b') the button rebuilt here (PM) | BOTH | 21 | -0.46 | -2.75 to +1.86 | -0.08 | +0.39 |
+| (f) the button on ETR tiers (PM) | BOTH | 21 | -1.88 | -6.32 to +2.13 | -0.87 | +0.67 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 21 | -4.66 | -8.94 to -0.61 | -0.73 | +2.52 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 21 | -1.94 | -6.37 to +2.07 | -0.88 | +0.78 |
+| (d1) mine, T1 in ADP's order | BOTH | 22 | +1.06 | +0.19 to +2.11 | +0.14 | -1.16 |
+| (d2) mine, T2 in ADP's order | BOTH | 22 | -0.91 | -2.53 to +0.70 | -0.26 | +0.22 |
+| (d3) mine, T3 in ADP's order | BOTH | 22 | +0.35 | -0.57 to +1.31 | +0.04 | -0.54 |
+| (d4) mine, T4 in ADP's order | BOTH | 22 | -0.34 | -1.14 to +0.38 | -0.03 | +0.07 |
+| (d5) mine, T5 in ADP's order | BOTH | 22 | +0.33 | -0.10 to +0.75 | +0.08 | -0.09 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -2.31 | -4.30 to -0.30 | -0.16 | +1.25 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.70 | -2.32 to +3.61 | -0.48 | -1.39 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -2.17 | -6.14 to +1.40 | -1.06 | +0.53 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -2.87 | -5.35 to -0.37 | -0.58 | +1.92 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 21 | -5.18 | -9.26 to -1.49 | -0.74 | +3.17 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 21 | -0.23 | -1.18 to +0.62 | +0.18 | +0.78 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | -1.41 | -5.53 to +2.15 | -0.79 | +0.28 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 21 | -3.01 | -6.49 to +0.64 | +0.32 | +2.64 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +2.78 | -1.06 to +6.54 | -0.13 | -1.85 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.07 | +0.02 to +0.12 | +0.01 | -0.12 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 21 | -2.94 | -6.41 to +0.73 | +0.32 | +2.52 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 21 | +0.56 | -2.72 to +3.59 | -0.39 | -0.90 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 21 | -0.14 | -1.21 to +1.03 | +0.09 | +0.49 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 21 | -2.45 | -5.06 to +0.09 | -0.08 | +1.74 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +4.88 | +2.82 to +7.09 | +0.83 | -5.58 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 21 | +5.02 | +2.52 to +7.58 | +0.74 | -6.07 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 21 | +1.05 | +0.17 to +2.06 | +0.14 | -1.16 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 21 | +1.34 | -1.27 to +3.99 | -0.13 | -1.44 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 21 | +1.80 | +0.01 to +3.63 | +0.26 | -1.08 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 21 | +0.08 | -0.76 to +0.97 | +0.00 | -0.91 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 21 | +0.92 | +0.45 to +1.41 | +0.15 | -0.70 |
 
 ### not in the AM / since 2026-12-02 PM: pm-etr-f
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 11 | +2.03 | -0.23 to +4.19 | +0.30 | -5.06 |
-| (c1) mine, T1's moves undone | BOTH | 11 | +0.17 | +0.00 to +0.35 | +0.06 | -0.15 |
-| (c2) mine, T2's moves undone | BOTH | 11 | +0.41 | -1.53 to +2.10 | +0.15 | -2.18 |
-| (c3) mine, T3's moves undone | BOTH | 11 | +1.96 | +0.88 to +3.08 | +0.28 | -4.11 |
-| (c4) mine, T4's moves undone | BOTH | 11 | -0.63 | -2.33 to +1.23 | -0.06 | -0.35 |
-| (c5) mine, T5's moves undone | BOTH | 11 | -0.67 | -1.72 to +0.24 | -0.08 | +0.65 |
-| (d) ADP | BOTH | 11 | +2.29 | +0.73 to +3.73 | -0.06 | -5.69 |
-| (e) ETR (PM) | BOTH | 10 | +0.03 | -4.10 to +3.66 | +0.08 | -2.73 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | +1.59 | -0.82 to +3.93 | +0.28 | -3.48 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 10 | +0.92 | -0.81 to +2.51 | +0.06 | -2.94 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 10 | +1.06 | -1.85 to +3.63 | +0.14 | -3.25 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 10 | +0.10 | +0.00 to +0.23 | +0.01 | -0.21 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 10 | +0.54 | -0.59 to +1.65 | +0.18 | -1.33 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 10 | -2.12 | -4.88 to +0.69 | -0.36 | -0.07 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 10 | -0.10 | -1.80 to +1.46 | +0.07 | +0.59 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 10 | -0.56 | -0.88 to -0.21 | +0.02 | +0.47 |
-| (b') the button rebuilt here (PM) | BOTH | 10 | -3.06 | -6.97 to +0.34 | -0.56 | +1.98 |
-| (f) the button on ETR tiers (PM) | BOTH | 10 | +2.67 | -0.41 to +5.46 | +0.44 | -3.44 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 10 | +1.53 | -3.03 to +5.78 | +0.18 | -4.44 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 10 | +2.57 | -0.47 to +5.33 | +0.42 | -3.24 |
-| (d1) mine, T1 in ADP's order | BOTH | 11 | +0.41 | +0.00 to +0.85 | +0.03 | -0.37 |
-| (d2) mine, T2 in ADP's order | BOTH | 11 | -2.57 | -5.48 to +0.47 | -0.79 | +1.01 |
-| (d3) mine, T3 in ADP's order | BOTH | 11 | +1.30 | -0.41 to +2.92 | +0.14 | -1.41 |
-| (d4) mine, T4 in ADP's order | BOTH | 11 | -1.03 | -2.30 to +0.11 | -0.17 | +1.06 |
-| (d5) mine, T5 in ADP's order | BOTH | 11 | +0.87 | +0.24 to +1.58 | +0.13 | -1.07 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 10 | -1.56 | -4.46 to +1.09 | -0.20 | +0.76 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +1.08 | -1.56 to +3.96 | +0.16 | +0.04 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +1.62 | -0.76 to +4.26 | +0.29 | -0.19 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | +0.53 | -1.74 to +3.39 | +0.14 | -0.23 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 10 | -1.03 | -4.67 to +2.48 | -0.07 | +0.52 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 10 | -1.50 | -3.25 to -0.03 | -0.10 | +1.71 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +5.74 | +3.56 to +8.12 | +1.00 | -5.42 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 10 | -2.65 | -5.34 to -0.08 | -0.36 | +0.71 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +1.14 | -1.05 to +3.51 | +0.26 | +1.00 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +0.10 | +0.01 to +0.21 | +0.02 | -0.20 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 10 | -2.54 | -5.19 to -0.05 | -0.34 | +0.52 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +1.75 | -1.15 to +4.48 | +0.38 | -0.51 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | +0.67 | -1.15 to +2.52 | +0.23 | -0.55 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 10 | -0.89 | -4.49 to +2.40 | +0.02 | +0.21 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 10 | +1.43 | +0.24 to +2.66 | -0.11 | -2.70 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 10 | +0.76 | -1.51 to +3.06 | -0.33 | -2.15 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 10 | +0.33 | -0.12 to +0.85 | +0.01 | -0.17 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 10 | -3.19 | -6.38 to +0.36 | -1.00 | +2.34 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 10 | +3.59 | +0.28 to +6.55 | +0.52 | -1.57 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 10 | -1.14 | -2.08 to -0.29 | -0.26 | +0.78 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 10 | +1.48 | +0.65 to +2.34 | +0.12 | -1.58 |
+| (b) the button's list | BOTH | 12 | +1.79 | -0.25 to +3.83 | +0.27 | -4.44 |
+| (c1) mine, T1's moves undone | BOTH | 12 | +0.15 | +0.00 to +0.32 | +0.06 | -0.13 |
+| (c2) mine, T2's moves undone | BOTH | 12 | +0.36 | -1.32 to +1.84 | +0.13 | -1.92 |
+| (c3) mine, T3's moves undone | BOTH | 12 | +1.72 | +0.72 to +2.75 | +0.24 | -3.62 |
+| (c4) mine, T4's moves undone | BOTH | 12 | -0.55 | -2.09 to +0.99 | -0.06 | -0.29 |
+| (c5) mine, T5's moves undone | BOTH | 12 | -0.58 | -1.50 to +0.23 | -0.07 | +0.59 |
+| (d) ADP | BOTH | 12 | +1.90 | +0.47 to +3.36 | -0.06 | -5.85 |
+| (e) ETR (PM) | BOTH | 11 | -1.34 | -5.30 to +2.58 | -0.00 | -0.73 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 11 | +0.57 | -1.84 to +2.97 | +0.10 | -2.23 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 11 | +0.32 | -1.30 to +1.97 | -0.03 | -2.91 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 11 | +0.91 | -1.87 to +3.23 | +0.13 | -2.70 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 11 | +0.09 | +0.00 to +0.20 | +0.01 | -0.19 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 11 | -1.62 | -4.51 to +0.97 | -0.04 | +0.72 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 11 | -1.86 | -4.40 to +0.61 | -0.31 | -0.06 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 11 | +0.28 | -1.24 to +1.65 | +0.10 | +0.19 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 11 | -0.48 | -0.79 to -0.16 | +0.02 | +0.40 |
+| (b') the button rebuilt here (PM) | BOTH | 11 | -2.49 | -6.14 to +0.52 | -0.42 | +1.67 |
+| (f) the button on ETR tiers (PM) | BOTH | 11 | +3.98 | +0.80 to +6.82 | +0.55 | -6.84 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 11 | -0.03 | -4.32 to +4.35 | +0.08 | -2.23 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 11 | +3.89 | +0.68 to +6.70 | +0.54 | -6.67 |
+| (d1) mine, T1 in ADP's order | BOTH | 12 | +0.36 | +0.00 to +0.76 | +0.02 | -0.32 |
+| (d2) mine, T2 in ADP's order | BOTH | 12 | -2.26 | -4.82 to +0.50 | -0.69 | +0.90 |
+| (d3) mine, T3 in ADP's order | BOTH | 12 | +0.76 | -0.84 to +2.44 | +0.06 | -0.95 |
+| (d4) mine, T4 in ADP's order | BOTH | 12 | -0.50 | -1.88 to +0.65 | -0.11 | -0.40 |
+| (d5) mine, T5 in ADP's order | BOTH | 12 | +0.63 | +0.06 to +1.32 | +0.10 | -0.76 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 11 | -1.91 | -4.53 to +0.48 | -0.11 | +1.49 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +3.41 | -0.29 to +6.91 | +0.45 | -4.62 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +3.07 | +0.29 to +5.91 | +0.42 | -4.14 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 11 | -0.34 | -2.51 to +2.61 | -0.03 | +0.47 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 11 | -2.25 | -5.43 to +1.52 | -0.14 | +1.97 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 11 | -1.32 | -3.01 to -0.04 | -0.09 | +1.50 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +6.47 | +4.23 to +8.67 | +0.97 | -8.51 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 11 | -5.32 | -9.22 to -1.37 | -0.55 | +6.11 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +4.00 | +0.08 to +7.99 | +0.47 | -4.61 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +0.09 | +0.01 to +0.18 | +0.02 | -0.17 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 11 | -5.23 | -9.10 to -1.26 | -0.54 | +5.94 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 11 | +3.66 | +0.16 to +6.94 | +0.58 | -3.93 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 11 | +0.24 | -1.38 to +2.01 | +0.13 | +0.68 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 11 | -1.67 | -5.21 to +1.57 | +0.02 | +2.18 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 11 | +1.61 | +0.59 to +2.75 | -0.03 | -2.90 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 11 | +1.37 | -0.74 to +3.50 | -0.15 | -3.59 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 11 | +0.29 | -0.11 to +0.76 | +0.01 | -0.15 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 11 | -0.70 | -4.88 to +3.43 | -0.67 | +0.16 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 11 | +2.75 | -0.32 to +5.81 | +0.39 | -1.07 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 11 | -0.93 | -1.87 to -0.13 | -0.23 | -0.38 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 11 | +1.14 | +0.33 to +2.04 | +0.09 | -1.18 |
 
 ### not in the AM / since 2026-12-03 PM: pm-etr-round
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 10 | +1.88 | -0.25 to +4.24 | +0.31 | -4.34 |
-| (c1) mine, T1's moves undone | BOTH | 10 | +0.18 | +0.03 to +0.39 | +0.07 | -0.17 |
-| (c2) mine, T2's moves undone | BOTH | 10 | +0.09 | -2.14 to +1.89 | +0.14 | -1.57 |
-| (c3) mine, T3's moves undone | BOTH | 10 | +2.05 | +0.92 to +3.46 | +0.29 | -4.20 |
-| (c4) mine, T4's moves undone | BOTH | 10 | -0.79 | -2.54 to +1.34 | -0.08 | -0.15 |
-| (c5) mine, T5's moves undone | BOTH | 10 | -0.73 | -1.88 to +0.29 | -0.08 | +0.71 |
-| (d) ADP | BOTH | 10 | +2.24 | +0.52 to +3.97 | -0.08 | -5.57 |
-| (e) ETR (PM) | BOTH | 9 | +0.34 | -4.19 to +4.58 | +0.12 | -3.75 |
-| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 9 | +1.88 | -0.61 to +4.44 | +0.33 | -4.17 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 9 | +0.72 | -1.13 to +2.47 | +0.04 | -2.62 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 9 | +1.40 | -1.69 to +4.26 | +0.19 | -4.12 |
-| (f1) mine (PM), T1 in ETR's order | BOTH | 9 | +0.12 | +0.00 to +0.26 | +0.01 | -0.24 |
-| (f2) mine (PM), T2 in ETR's order | BOTH | 9 | +1.10 | -0.02 to +2.13 | +0.28 | -2.38 |
-| (f3) mine (PM), T3 in ETR's order | BOTH | 9 | -2.42 | -5.42 to +1.00 | -0.41 | -0.01 |
-| (f4) mine (PM), T4 in ETR's order | BOTH | 9 | -0.15 | -1.97 to +1.62 | +0.07 | +0.80 |
-| (f5) mine (PM), T5 in ETR's order | BOTH | 9 | -0.61 | -0.99 to -0.25 | +0.02 | +0.50 |
-| (b') the button rebuilt here (PM) | BOTH | 9 | -3.30 | -7.99 to +0.47 | -0.62 | +1.77 |
-| (f) the button on ETR tiers (PM) | BOTH | 9 | +2.85 | -0.70 to +6.15 | +0.47 | -3.53 |
-| (g) ETR order, the button's T5 rule (PM) | BOTH | 9 | +2.02 | -3.35 to +6.75 | +0.23 | -5.63 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 9 | +2.74 | -0.80 to +5.95 | +0.45 | -3.31 |
-| (d1) mine, T1 in ADP's order | BOTH | 10 | +0.46 | +0.00 to +0.95 | +0.03 | -0.41 |
-| (d2) mine, T2 in ADP's order | BOTH | 10 | -3.11 | -6.45 to +0.20 | -0.89 | +1.63 |
-| (d3) mine, T3 in ADP's order | BOTH | 10 | +1.43 | -0.45 to +3.25 | +0.16 | -1.49 |
-| (d4) mine, T4 in ADP's order | BOTH | 10 | -1.13 | -2.57 to +0.14 | -0.19 | +1.14 |
-| (d5) mine, T5 in ADP's order | BOTH | 10 | +0.95 | +0.26 to +1.76 | +0.14 | -1.15 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 9 | -1.53 | -4.95 to +1.36 | -0.21 | +0.42 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +0.98 | -2.29 to +4.04 | +0.14 | +0.64 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +1.46 | -1.30 to +4.41 | +0.29 | +0.59 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 9 | +0.48 | -2.15 to +3.59 | +0.15 | -0.05 |
-| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 9 | -1.05 | -5.16 to +3.07 | -0.07 | +0.37 |
-| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 9 | -1.68 | -3.58 to -0.01 | -0.11 | +1.88 |
-| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +6.16 | +3.89 to +8.61 | +1.09 | -5.31 |
-| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 9 | -2.51 | -5.27 to +0.15 | -0.35 | -0.22 |
-| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +0.84 | -1.63 to +3.42 | +0.25 | +2.10 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +0.12 | +0.02 to +0.23 | +0.02 | -0.22 |
-| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 9 | -2.40 | -5.12 to +0.29 | -0.33 | -0.44 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 9 | +2.13 | -1.10 to +5.08 | +0.43 | -0.91 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 9 | +1.15 | -0.63 to +3.30 | +0.29 | -1.55 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 9 | -0.38 | -4.54 to +3.42 | +0.08 | -1.14 |
-| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 9 | +1.58 | +0.25 to +2.91 | -0.12 | -2.88 |
-| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 9 | +0.43 | -2.37 to +3.05 | -0.41 | -1.33 |
-| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 9 | +0.37 | -0.24 to +0.94 | +0.02 | -0.19 |
-| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 9 | -4.34 | -8.06 to -0.64 | -1.21 | +4.04 |
-| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 9 | +4.05 | +0.23 to +7.52 | +0.59 | -1.75 |
-| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 9 | -1.23 | -2.29 to -0.32 | -0.29 | +0.70 |
-| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 9 | +1.63 | +0.69 to +2.72 | +0.13 | -1.70 |
+| (b) the button's list | BOTH | 11 | +1.64 | -0.28 to +3.76 | +0.27 | -3.76 |
+| (c1) mine, T1's moves undone | BOTH | 11 | +0.16 | +0.00 to +0.34 | +0.06 | -0.14 |
+| (c2) mine, T2's moves undone | BOTH | 11 | +0.08 | -1.84 to +1.73 | +0.12 | -1.36 |
+| (c3) mine, T3's moves undone | BOTH | 11 | +1.79 | +0.78 to +3.05 | +0.25 | -3.66 |
+| (c4) mine, T4's moves undone | BOTH | 11 | -0.68 | -2.26 to +1.04 | -0.07 | -0.11 |
+| (c5) mine, T5's moves undone | BOTH | 11 | -0.63 | -1.60 to +0.28 | -0.07 | +0.63 |
+| (d) ADP | BOTH | 11 | +1.82 | +0.21 to +3.42 | -0.08 | -5.76 |
+| (e) ETR (PM) | BOTH | 10 | -1.21 | -5.61 to +3.00 | +0.02 | -1.42 |
+| (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | +0.71 | -1.64 to +3.37 | +0.13 | -2.70 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 10 | +0.09 | -1.73 to +1.86 | -0.05 | -2.64 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) | BOTH | 10 | +1.18 | -1.63 to +3.74 | +0.17 | -3.40 |
+| (f1) mine (PM), T1 in ETR's order | BOTH | 10 | +0.10 | +0.00 to +0.23 | +0.01 | -0.21 |
+| (f2) mine (PM), T2 in ETR's order | BOTH | 10 | -1.36 | -4.58 to +1.54 | +0.02 | +0.02 |
+| (f3) mine (PM), T3 in ETR's order | BOTH | 10 | -2.09 | -4.88 to +0.78 | -0.36 | -0.01 |
+| (f4) mine (PM), T4 in ETR's order | BOTH | 10 | +0.28 | -1.28 to +1.75 | +0.12 | +0.32 |
+| (f5) mine (PM), T5 in ETR's order | BOTH | 10 | -0.52 | -0.88 to -0.20 | +0.02 | +0.41 |
+| (b') the button rebuilt here (PM) | BOTH | 10 | -2.64 | -6.79 to +0.75 | -0.46 | +1.46 |
+| (f) the button on ETR tiers (PM) | BOTH | 10 | +4.26 | +0.82 to +7.42 | +0.59 | -7.26 |
+| (g) ETR order, the button's T5 rule (PM) | BOTH | 10 | +0.24 | -4.82 to +5.10 | +0.12 | -3.04 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) | BOTH | 10 | +4.17 | +0.73 to +7.32 | +0.57 | -7.07 |
+| (d1) mine, T1 in ADP's order | BOTH | 11 | +0.40 | +0.00 to +0.83 | +0.03 | -0.35 |
+| (d2) mine, T2 in ADP's order | BOTH | 11 | -2.71 | -5.63 to +0.22 | -0.78 | +1.42 |
+| (d3) mine, T3 in ADP's order | BOTH | 11 | +0.83 | -0.87 to +2.77 | +0.07 | -0.98 |
+| (d4) mine, T4 in ADP's order | BOTH | 11 | -0.54 | -1.98 to +0.79 | -0.12 | -0.46 |
+| (d5) mine, T5 in ADP's order | BOTH | 11 | +0.67 | +0.01 to +1.50 | +0.11 | -0.80 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 10 | -1.92 | -4.97 to +0.71 | -0.11 | +1.27 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +3.55 | -0.66 to +7.37 | +0.46 | -4.57 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +3.08 | +0.02 to +6.17 | +0.43 | -3.86 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | -0.47 | -2.77 to +2.52 | -0.04 | +0.70 |
+| (v) the 11-18 button's ADP tiers, ETR rounded (ADP ties) inside all five (PM) minus (e) ETR (PM) | BOTH | 10 | -2.39 | -6.07 to +1.55 | -0.14 | +1.98 |
+| (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) | BOTH | 10 | -1.45 | -3.04 to -0.04 | -0.09 | +1.62 |
+| (b') the button rebuilt here (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +6.91 | +4.63 to +9.17 | +1.05 | -8.72 |
+| (f) the button on ETR tiers (PM) minus (e) ETR (PM) | BOTH | 10 | -5.47 | -9.57 to -1.10 | -0.57 | +5.84 |
+| (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +4.03 | -0.43 to +8.29 | +0.48 | -4.22 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +0.10 | +0.01 to +0.20 | +0.02 | -0.19 |
+| (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) | BOTH | 10 | -5.37 | -9.54 to -1.02 | -0.55 | +5.65 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (f) the button on ETR tiers (PM) | BOTH | 10 | +4.17 | +0.30 to +7.46 | +0.64 | -4.63 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 10 | +0.62 | -1.07 to +2.64 | +0.18 | -0.06 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (e) ETR (PM) | BOTH | 10 | -1.30 | -5.10 to +2.33 | +0.07 | +1.21 |
+| (m2) the average of ETR rank and ADP rank, ADP within ties (PM) minus (d) ADP | BOTH | 10 | +1.76 | +0.55 to +2.95 | -0.03 | -3.08 |
+| (r) ETR rounded to whole points, ADP within ties (PM) minus (d) ADP | BOTH | 10 | +1.14 | -1.36 to +3.45 | -0.20 | -3.02 |
+| (f1) mine (PM), T1 in ETR's order minus (d1) mine, T1 in ADP's order | BOTH | 10 | +0.32 | -0.20 to +0.82 | +0.01 | -0.17 |
+| (f2) mine (PM), T2 in ETR's order minus (d2) mine, T2 in ADP's order | BOTH | 10 | -1.44 | -6.02 to +3.04 | -0.82 | +1.42 |
+| (f3) mine (PM), T3 in ETR's order minus (d3) mine, T3 in ADP's order | BOTH | 10 | +3.06 | -0.48 to +6.32 | +0.43 | -1.18 |
+| (f4) mine (PM), T4 in ETR's order minus (d4) mine, T4 in ADP's order | BOTH | 10 | -0.99 | -1.99 to -0.12 | -0.26 | -0.57 |
+| (f5) mine (PM), T5 in ETR's order minus (d5) mine, T5 in ADP's order | BOTH | 10 | +1.23 | +0.36 to +2.32 | +0.10 | -1.24 |
 
 ## Round 6 fidelity
 
@@ -814,9 +814,9 @@ My real round-6 pick (each of my real teams' sixth by ADP-at-draft), placed amon
 
 | Window | Teams | #1 | #2 | #3 | #4 | #5 | #6 | 7-15 | not in top 15 |
 |---|---|---|---|---|---|---|---|---|---|
-| BOTH | 2781 | 32% | 23% | 11% | 7% | 4% | 4% | 9% | 10% |
+| BOTH | 2801 | 33% | 23% | 11% | 7% | 4% | 4% | 9% | 10% |
 | AM | 770 | 36% | 20% | 12% | 8% | 4% | 3% | 3% | 14% |
-| PM | 2011 | 31% | 25% | 10% | 7% | 5% | 4% | 11% | 8% |
+| PM | 2031 | 31% | 24% | 10% | 7% | 5% | 4% | 11% | 8% |
 
 By night (both windows): the share of my real round-6 picks that were (a)'s #1 available, #1-3, #1-6.
 
@@ -866,6 +866,7 @@ By night (both windows): the share of my real round-6 picks that were (a)'s #1 a
 | 2026-12-10 | 48 | 42% | 56% | 60% |
 | 2026-12-15 | 20 | 30% | 100% | 100% |
 | 2026-12-16 | 30 | 20% | 73% | 77% |
+| 2026-12-17 | 20 | 100% | 100% | 100% |
 
 ## My real teams against (a)
 
@@ -873,9 +874,9 @@ My real teams beside (a) replayed at the same seats, and where they land in (a)'
 
 | Window | Teams | Real top 1% | (a) top 1% | Real top 10% | (a) top 10% | Real mean finish | (a) mean finish | Real beat this share of (a)'s replays |
 |---|---|---|---|---|---|---|---|---|
-| BOTH | 2781 | 0.83% | 1.19% | 11.9% | 13.0% | 45.2 | 44.5 | 50% |
+| BOTH | 2801 | 0.82% | 1.18% | 11.9% | 12.9% | 45.2 | 44.5 | 50% |
 | AM | 770 | 0.65% | 1.30% | 12.7% | 13.6% | 45.0 | 43.2 | 50% |
-| PM | 2011 | 0.90% | 1.14% | 11.6% | 12.7% | 45.2 | 45.0 | 50% |
+| PM | 2031 | 0.89% | 1.13% | 11.5% | 12.7% | 45.3 | 45.0 | 50% |
 
 ## By night
 
@@ -965,4 +966,5 @@ Top 10% / mean finish percentile for each list; seats are every seat in that win
 | 2026-12-15 | PM | 10648 | 5.9% / 67 | 3.3% / 77 | 5.9% / 67 | 3.5% / 76 | 5.6% / 68 | 5.7% / 68 | 6.2% / 67 | 5.6% / 68 | 2.2% / 80 | 4.7% / 74 | 5.1% / 71 | 5.0% / 72 | 5.9% / 67 | 4.9% / 72 | 4.3% / 70 | 5.6% / 68 | 5.9% / 67 | 4.8% / 62 | 2.3% / 77 | 2.2% / 78 | 2.3% / 77 | 5.9% / 67 | 6.5% / 66 | 5.9% / 67 | 6.6% / 65 | 6.0% / 68 | - | - | - | - | - | - |
 | 2026-12-16 | AM | 7110 | 8.0% / 49 | 9.1% / 53 | 8.0% / 49 | 12.0% / 47 | 9.2% / 48 | 7.3% / 51 | 6.5% / 53 | 9.8% / 49 | - | - | - | - | - | - | - | - | - | - | - | - | - | 8.0% / 49 | 12.0% / 47 | 9.5% / 47 | 8.8% / 47 | 8.0% / 49 | 8.0% / 49 | 6.5% / 48 | 11.1% / 43 | 8.3% / 48 | 8.0% / 49 | 4.5% / 55 |
 | 2026-12-16 | PM | 11934 | 15.4% / 40 | 18.6% / 38 | 15.4% / 40 | 14.7% / 42 | 16.6% / 42 | 20.5% / 36 | 15.5% / 40 | 8.5% / 48 | 39.3% / 21 | 18.6% / 38 | 14.8% / 42 | 17.7% / 38 | 15.4% / 40 | 16.2% / 39 | 29.2% / 27 | 17.3% / 37 | 17.0% / 39 | 43.6% / 19 | 27.0% / 29 | 41.2% / 20 | 27.0% / 29 | 15.4% / 40 | 17.9% / 38 | 17.4% / 37 | 14.9% / 42 | 12.6% / 43 | - | - | - | - | - | - |
+| 2026-12-17 | PM | 16868 | 14.9% / 39 | 14.9% / 39 | 14.9% / 39 | 14.9% / 39 | 14.9% / 39 | 14.9% / 39 | 14.9% / 39 | 15.9% / 46 | 25.9% / 26 | 21.5% / 32 | 18.8% / 42 | 15.0% / 38 | 14.9% / 39 | 31.8% / 24 | 14.9% / 39 | 11.9% / 42 | 14.8% / 39 | 13.4% / 40 | 1.7% / 70 | 25.9% / 26 | 1.7% / 70 | 14.9% / 39 | 14.9% / 39 | 18.1% / 37 | 11.4% / 50 | 16.1% / 37 | - | - | - | - | - | - |
 

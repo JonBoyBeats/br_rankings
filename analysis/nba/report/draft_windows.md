@@ -2,7 +2,7 @@
 
 Pre-registered in [prereg_draft_windows.md](../review/review_2026-12-01/prereg_draft_windows.md). Windows by hours before lock from inferred draft times: early 8h+, mid 3-8h, late under 3h. Target mix 45 / 15 / 40; PREVIOUS 19.9 / 8.5 / 71.6. From scripts/nba_draft_windows.py.
 
-Forward slates so far: 11 of 10 for the review.
+Forward slates so far: 12 of 10 for the review.
 
 ## Ours − field, PREVIOUS vs forward (per-slate means ± SE)
 
@@ -13,9 +13,9 @@ Forward slates so far: 11 of 10 for the review.
 | mid | PREVIOUS | 16 | -0.003 ± 0.022 | 10 of 16 | -0.33 ± 0.66 pts | -1.82 ± 0.33 | 53.5% | 34.3% |
 | mid | forward | 4 | -0.202 ± 0.090 | 4 of 4 | +25.17 ± 21.34 pts | +251.69 ± 219.69 | 40.2% | 26.9% |
 | late | PREVIOUS | 34 | -0.051 ± 0.016 | 24 of 34 | -0.04 ± 0.34 pts | +3.61 ± 4.52 | 8.0% | 6.9% |
-| late | forward | 10 | -0.045 ± 0.038 | 6 of 10 | +0.05 ± 0.63 pts | -1.29 ± 0.70 | 15.1% | 10.9% |
+| late | forward | 11 | -0.035 ± 0.036 | 6 of 11 | -0.01 ± 0.58 pts | -1.35 ± 0.64 | 13.7% | 9.9% |
 | all | PREVIOUS | 34 | -0.045 ± 0.014 | 26 of 34 | -0.11 ± 0.32 pts | +3.50 ± 4.53 | 19.7% | 24.3% |
-| all | forward | 11 | -0.074 ± 0.031 | 8 of 11 | +0.05 ± 0.57 pts | +1.80 ± 2.62 | 24.4% | 23.8% |
+| all | forward | 12 | -0.061 ± 0.031 | 8 of 12 | -0.04 ± 0.53 pts | +1.37 ± 2.43 | 22.3% | 23.4% |
 
 ## Our mix by night
 
@@ -68,6 +68,7 @@ PM = ETR adherence (prereg_pm_etr.md): the share of PM decision pairs where your
 | 2026-12-10 | 40 | 50% | 50% | 0% | **yes** | 18 / 0 / 2 | 98% | 3 / 0 | outside 60-80 (pulled contests only) |
 | 2026-12-15 | 20 | 50% | 0% | 50% | no | 0 / 0 / 0 | 84% **off rule** | 38 / 1 | outside 60-80 (pulled contests only) |
 | 2026-12-16 | 29 | 7% | 24% | 69% | **yes** | 0 / 0 / 7 | 98% **off rule** | 7 / 1 | outside 60-80 (pulled contests only) |
+| 2026-12-17 | 20 | 0% | 0% | 100% | **yes** | 0 / 0 / 0 | 100% | 0 / 0 | outside 60-80 (pulled contests only) |
 
 ## CLV per pick by band, forward (ours / field)
 
@@ -75,7 +76,7 @@ PM = ETR adherence (prereg_pm_etr.md): the share of PM decision pairs where your
 |---|---|---|---|---|
 | early | +0.07 / +0.14 | +0.19 / +0.16 | +0.19 / +0.15 | +0.19 / +0.15 |
 | mid | +0.12 / +0.08 | +0.28 / +0.15 | +0.27 / +0.14 | +0.27 / +0.14 |
-| late | +0.01 / +0.01 | +0.04 / +0.03 | +0.04 / +0.03 | +0.04 / +0.03 |
-| all | +0.05 / +0.07 | +0.09 / +0.11 | +0.08 / +0.10 | +0.08 / +0.10 |
+| late | +0.01 / +0.01 | +0.03 / +0.03 | +0.03 / +0.03 | +0.03 / +0.03 |
+| all | +0.05 / +0.06 | +0.08 / +0.11 | +0.08 / +0.11 | +0.08 / +0.11 |
 
 DK Battle Royale: the DK exports have no draft times or at-pick ADP, so no by-window split from them (all late by plan).

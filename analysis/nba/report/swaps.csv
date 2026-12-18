@@ -2534,3 +2534,21 @@ date,out_id,out,out_team,out_adp,out_tier_am,out_tier_pm,tag_am,tag_pm,tag_lock,
 2026-12-16,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,Stephen Curry,GS,15.1,2,2,Questionable,Questionable,Questionable,6feb1f03-50b0-4d21-a30e-832a8aec443e,Peyton Watson,CLE,0,,18.3,2,
 2026-12-16,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,Stephen Curry,GS,15.1,2,2,Questionable,Questionable,Questionable,031f23d1-62d2-43ab-a702-243991bb07fc,Ryan Rollins,MIL,0,,26.6,1,
 2026-12-16,44a3785f-97ae-46c4-ab1e-3b9f8fb253c7,Stephen Curry,GS,15.1,2,2,Questionable,Questionable,Questionable,63be7a78-f998-47aa-9b66-df01aaae845e,Steven Adams,HOU,0,,10.5,1,
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,527ee0d2-a334-431a-ba8d-a413e1b5604e,Aaron Nesmith,IND,0,23.6,27.9,203,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,5a6d9324-cc0e-432b-8b40-44457bbc818c,Kelly Oubre,IND,0,20.5,17.6,43,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,046c78d0-6297-436a-92ab-e50ef6fb2aeb,Aaron Wiggins,ATL,0,21.5,4.5,58,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,fede9247-aa66-4a0d-81c6-48be5de3e3d9,Andrew Nembhard,IND,0,19.3,30.5,19,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,b9cd2968-7ad3-4798-b7b3-c64ce5eee152,Toumani Camara,POR,0,21.6,23.2,78,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,0ba32eee-bd42-4efd-8e6f-14d3251932d8,Christian Braun,DEN,0,22.8,15.1,195,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,9edfb9d5-186c-4222-b6f4-3b476ad7a4b8,Cam Johnson,DEN,0,23.8,22.1,6,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,235bb6c3-12bf-46b4-a0ce-e36bdceea4f7,Morez Johnson Jr.,DAL,1,23.7,6.9,49,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,41d36b6a-7ce5-4c05-9138-780e49d97fb2,Lu Dort,ATL,0,24.0,27.0,2,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,23f98978-87d4-4eff-acf2-bc9896ea8bb5,Jaylen Brown,PHI,0,17.5,11.6,3,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,fc154c93-c140-469e-be8e-06930c2f261f,DeMar DeRozan,DEN,0,23.9,24.8,2,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,02d76150-27cc-4c8e-9266-1c6da840c3ec,Trevon Brazile,DEN,0,23.9,27.8,7,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,b8220299-ab5f-4eae-85ac-5ea41a032a29,Zaccharie Risacher,DAL,1,24.0,20.1,11,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,7938f8ac-780c-4be9-b85f-8bbe5562a165,Naji Marshall,DAL,1,23.9,22.3,34,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,18d8989e-69e7-4d30-be67-1e559a65421a,Kingston Flemings,ATL,0,18.4,30.7,5,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,cc019af6-d9b8-4af8-832a-4a6e71c31c85,Julian Strawther,DEN,0,24.0,15.2,2,120
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,39933cb9-ca1a-40cf-9d3a-86c15f586449,VJ Edgecombe,PHI,0,17.4,40.0,1,0
+2026-12-17,035ea519-23f8-4d07-80ab-75a3af09ef14,Kyrie Irving,DAL,17.0,3,-,Questionable,,Questionable,7e61640c-d3cb-4a20-9e91-849ca68d6b26,Obi Toppin,IND,0,24.0,11.2,1,0

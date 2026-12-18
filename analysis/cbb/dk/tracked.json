@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-17T15:52Z",
-  "through": "2026-12-14",
+  "generated": "2026-12-18T15:23Z",
+  "through": "2026-12-16",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-17T14:25:16Z"
+  "source_grades_at": "2026-12-18T14:25:33Z"
  },
  "sections": [
   {
@@ -14,9 +14,9 @@
     {
      "id": "1a",
      "name": "Our PPM bias vs actual, by salary band",
-     "value": "-0.1% (all bands, mean)",
+     "value": "-0.9% (all bands, mean)",
      "verdict": "Keep (corrected downstream)",
-     "n": 706,
+     "n": 712,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "0%",
@@ -33,35 +33,35 @@
      "rows": [
       [
        "<4.5k",
-       2.3,
+       -0.3,
        7,
+       2,
        3,
-       3,
-       317
+       318
       ],
       [
        "4.5-6k",
-       -2.2,
+       -0.5,
        7,
-       1,
        2,
-       179
+       2,
+       185
       ],
       [
        "6-7.5k",
-       -0.8,
+       -2.1,
        7,
        2,
-       2,
-       116
+       3,
+       121
       ],
       [
        "7.5k+",
-       0.2,
+       -0.9,
        7,
        1,
-       2,
-       94
+       3,
+       88
       ]
      ],
      "note": null
@@ -69,9 +69,9 @@
     {
      "id": "1b",
      "name": "Our minutes miss vs Gajewski",
-     "value": "ours 4.84 vs GJ 3.62 min (MAE)",
-     "verdict": "Keep (corrected downstream)",
-     "n": 1096,
+     "value": "ours 4.88 vs GJ 3.63 min (MAE)",
+     "verdict": "Test it",
+     "n": 1092,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "Gajewski",
@@ -87,15 +87,6 @@
       "SE"
      ],
      "rows": [
-      [
-       "2026-12-11_157993",
-       121,
-       4.76,
-       3.77,
-       -0.96,
-       1.0,
-       0.33
-      ],
       [
        "2026-12-12_157995",
        298,
@@ -149,6 +140,15 @@
        1.21,
        1.87,
        0.49
+      ],
+      [
+       "2026-12-17_158431",
+       117,
+       5.03,
+       3.86,
+       0.14,
+       1.16,
+       0.39
       ]
      ],
      "note": null
@@ -162,9 +162,9 @@
     {
      "id": "2a",
      "name": "GJ 15+: median",
-     "value": "MAE 7.54, bias -0.16 (live)",
+     "value": "MAE 7.39, bias +0.05 (live)",
      "verdict": "Keep",
-     "n": 588,
+     "n": 578,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "live",
@@ -181,35 +181,35 @@
      "rows": [
       [
        "live",
-       7.54,
-       -0.16,
+       7.39,
+       0.05,
        null,
        null,
        null
       ],
       [
        "ours",
-       7.77,
-       -1.71,
-       2,
-       0.23,
-       0.07
+       7.56,
+       -1.52,
+       3,
+       0.17,
+       0.08
       ],
       [
        "GJ",
-       7.62,
-       2.24,
+       7.51,
+       2.35,
        2,
-       0.08,
-       0.12
+       0.12,
+       0.13
       ],
       [
        "GJ min x our PPM",
-       7.55,
-       -1.26,
+       7.38,
+       -1.09,
        5,
-       0.01,
-       0.08
+       -0.01,
+       0.07
       ]
      ],
      "note": null
@@ -217,9 +217,9 @@
     {
      "id": "2b",
      "name": "GJ 6-15: GJ minutes x our PPM",
-     "value": "MAE 5.65, bias +0.02 (live)",
+     "value": "MAE 5.82, bias -0.16 (live)",
      "verdict": "Keep",
-     "n": 214,
+     "n": 210,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "live",
@@ -236,34 +236,34 @@
      "rows": [
       [
        "live",
-       5.65,
-       0.02,
+       5.82,
+       -0.16,
        null,
        null,
        null
       ],
       [
        "ours",
-       5.88,
-       -0.68,
+       6.14,
+       -0.83,
        2,
-       0.24,
-       0.17
+       0.32,
+       0.2
       ],
       [
        "GJ",
-       5.82,
-       1.11,
+       5.99,
+       0.81,
        3,
        0.17,
        0.08
       ],
       [
        "median",
-       5.62,
-       0.46,
+       5.81,
+       0.27,
        6,
-       -0.03,
+       -0.01,
        0.07
       ]
      ],
@@ -272,9 +272,9 @@
     {
      "id": "2c",
      "name": "News check: flagged vs really out",
-     "value": "5 of 7 flagged really out (71%)",
+     "value": "7 of 9 flagged really out (78%)",
      "verdict": "Working",
-     "n": 7,
+     "n": 9,
      "nights": 9,
      "window": "last 9 nights, pooled",
      "baseline": "20% really out",
@@ -287,9 +287,9 @@
     {
      "id": "2d",
      "name": "X: GJ under 6 who scored 15+",
-     "value": "2 of 92 scored 15+ DK (2%)",
+     "value": "2 of 98 scored 15+ DK (2%)",
      "verdict": "Keep",
-     "n": 92,
+     "n": 98,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "0 (out of the pool)",
@@ -302,12 +302,6 @@
       "Error of 0 - error of ours"
      ],
      "rows": [
-      [
-       "2026-12-09_157973",
-       6,
-       0,
-       -0.27
-      ],
       [
        "2026-12-10_157975",
        8,
@@ -355,6 +349,12 @@
        12,
        1,
        -1.92
+      ],
+      [
+       "2026-12-17_158431",
+       12,
+       0,
+       -2.21
       ]
      ],
      "note": null
@@ -365,7 +365,7 @@
      "value": "MAE 5.14, bias +3.40 on 26 played",
      "verdict": "Keep",
      "n": 26,
-     "nights": 23,
+     "nights": 24,
      "window": "season",
      "baseline": "ours, RotoWire",
      "method": "The page's play-back value (rule 6, 12-15) for a player Gajewski has at 0 whom we play over 8 minutes and not Out, on the ones who played: mean of ours and RotoWire (ours alone without RotoWire) against ours and RotoWire, season MAE and bias. \"Test it\" if an alternative's season MAE is lower by more than 2 x SE (paired, 10+ players).",
@@ -401,9 +401,9 @@
     {
      "id": "2f",
      "name": "Out: Outs who played 10+ minutes",
-     "value": "8 of 439 played 10+ min (2%)",
+     "value": "10 of 416 played 10+ min (2%)",
      "verdict": "Keep",
-     "n": 439,
+     "n": 416,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "0 (Out)",
@@ -416,12 +416,6 @@
       "Error of 0 - error of ours"
      ],
      "rows": [
-      [
-       "2026-12-09_157973",
-       50,
-       0,
-       -1.64
-      ],
       [
        "2026-12-10_157975",
        27,
@@ -469,6 +463,12 @@
        34,
        0,
        -3.4
+      ],
+      [
+       "2026-12-17_158431",
+       27,
+       2,
+       -1.49
       ]
      ],
      "note": null
@@ -677,12 +677,12 @@
     {
      "id": "3a",
      "name": "Ownership miss vs real",
-     "value": "2.84 (mean of nights)",
-     "verdict": "Reading: 0 of 7 nights",
-     "n": 1099,
+     "value": "2.78 (mean of nights)",
+     "verdict": "Reading: 2 of 7 nights",
+     "n": 1095,
      "nights": 7,
      "window": "rolling 7",
-     "baseline": "set from the first 7 nights from 2026-12-15 (0 so far); reference 2.12 (research rebuild, different measure)",
+     "baseline": "set from the first 7 nights from 2026-12-15 (2 so far); reference 2.12 (research rebuild, different measure)",
      "method": "Each slate's largest And-One contest: the mean over every player in the lock pool of |our ownership at lock - real|, overall and by real ownership band. \"Test it: <x>\" if the overall is worse than the baseline by more than 2 x the night's SE on 5 of 7 nights; or a ladder step hurts on 5 of 7; or a leftover variable leans the same way on 6 of 7 by more than 2 x SE. The verdict reads the overall, the ladder and the leftover, never the bands. Until the baseline's 7 nights exist: \"Reading\".",
      "feeds": "1a/1b (raw) + Gajewski; 2c/2f only through the Out set.",
      "columns": [
@@ -698,30 +698,6 @@
       "Worse > 2 SE"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       1783,
-       148,
-       2.83,
-       0.4,
-       10.29,
-       4.85,
-       1.12,
-       ""
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       1189,
-       89,
-       3.25,
-       0.63,
-       10.38,
-       5.31,
-       0.74,
-       ""
-      ],
       [
        "2026-12-11",
        "157993",
@@ -781,6 +757,30 @@
        4.84,
        0.45,
        ""
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       1486,
+       113,
+       2.83,
+       0.48,
+       8.84,
+       6.63,
+       0.55,
+       ""
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       1486,
+       120,
+       2.78,
+       0.49,
+       11.33,
+       6.76,
+       0.43,
+       ""
       ]
      ],
      "note": null,
@@ -796,22 +796,6 @@
         "+ 6b"
        ],
        "rows": [
-        [
-         "2026-12-09_157973",
-         2.54,
-         2.38,
-         2.43,
-         2.28,
-         2.28
-        ],
-        [
-         "2026-12-10_157975",
-         3.35,
-         3.33,
-         3.22,
-         3.14,
-         3.14
-        ],
         [
          "2026-12-11_157993",
          2.86,
@@ -853,20 +837,36 @@
          2.74
         ],
         [
-         "mean",
+         "2026-12-15_158003",
+         3.18,
+         2.69,
          2.64,
-         2.6,
-         2.53,
-         2.43,
-         2.43
+         2.54,
+         2.72
+        ],
+        [
+         "2026-12-16_158423",
+         2.07,
+         1.93,
+         1.93,
+         1.92,
+         1.92
+        ],
+        [
+         "mean",
+         2.55,
+         2.44,
+         2.37,
+         2.29,
+         2.32
         ],
         [
          "nights worse than the step before",
          null,
          1,
-         3,
+         2,
          0,
-         3
+         4
         ]
        ]
       },
@@ -879,18 +879,6 @@
         "Gap"
        ],
        "rows": [
-        [
-         "2026-12-09_157973",
-         2.83,
-         2.28,
-         -0.55
-        ],
-        [
-         "2026-12-10_157975",
-         3.25,
-         3.14,
-         -0.11
-        ],
         [
          "2026-12-11_157993",
          3.15,
@@ -920,6 +908,18 @@
          2.56,
          2.74,
          0.18
+        ],
+        [
+         "2026-12-15_158003",
+         2.83,
+         2.72,
+         -0.11
+        ],
+        [
+         "2026-12-16_158423",
+         2.78,
+         1.92,
+         -0.86
         ]
        ]
       },
@@ -934,22 +934,6 @@
         "Q/unlisted"
        ],
        "rows": [
-        [
-         "2026-12-09_157973",
-         2.01,
-         -0.98,
-         -1.12,
-         -3.52,
-         null
-        ],
-        [
-         "2026-12-10_157975",
-         1.27,
-         -0.61,
-         -0.11,
-         0.74,
-         null
-        ],
         [
          "2026-12-11_157993",
          1.26,
@@ -989,6 +973,22 @@
          -1.56,
          1.11,
          1.36
+        ],
+        [
+         "2026-12-15_158003",
+         -0.25,
+         -0.23,
+         -1.76,
+         -2.38,
+         null
+        ],
+        [
+         "2026-12-16_158423",
+         -0.9,
+         0.93,
+         0.02,
+         0.73,
+         null
         ]
        ]
       }
@@ -1003,10 +1003,10 @@
     {
      "id": "4a",
      "name": "Pay-line miss by contest type",
-     "value": "5.31 pooled (our-entries weighted)",
+     "value": "6.13 pooled (our-entries weighted)",
      "verdict": "Reading: 0 of 7 nights",
-     "n": 36,
-     "nights": 4,
+     "n": 55,
+     "nights": 6,
      "window": "rolling 7",
      "baseline": "set from the first 7 nights from 2026-12-17 (0 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
      "method": "The page's own P+D field for each contest's type (the nightly headless save: mains -> main, flagship, sharp -> small_sharp, small) against the contest's real standings without our entries, both scored on the night's DK points. 50 draws of min(N', field) lineups; a paying place maps by rank share. Places: flat payouts -> last paid, 5th, 10th; top-heavy -> 1st, last paid. Contest MAE = mean |sim - real| over its places; a night = the contests we entered, weighted by our entries.",
@@ -1023,38 +1023,38 @@
      "rows": [
       [
        "mains",
-       18,
-       260,
-       5.3,
-       -3.58,
-       4,
+       26,
+       384,
+       5.92,
+       -0.9,
+       6,
        6.895
       ],
       [
        "flagship",
-       4,
-       34,
-       8.57,
-       -8.46,
-       4,
+       6,
+       60,
+       9.27,
+       -1.93,
+       6,
        10.223
       ],
       [
        "sharp",
-       10,
-       19,
-       11.12,
-       -6.95,
-       4,
+       15,
+       25,
+       10.67,
+       -3.65,
+       6,
        10.272
       ],
       [
        "small",
-       4,
-       6,
-       12.69,
-       -10.9,
-       3,
+       8,
+       14,
+       10.89,
+       -1.58,
+       5,
        10.559
       ]
      ],
@@ -1073,33 +1073,33 @@
        "rows": [
         [
          "dead",
-         0.14,
-         1.37,
-         -1.23,
-         0,
+         0.2,
+         0.96,
+         -0.76,
+         1,
          3
         ],
         [
          "unspent",
-         232.34,
-         139.22,
-         93.12,
-         4,
+         222.94,
+         141.79,
+         81.16,
+         5,
          0
         ],
         [
          "dup_rate",
-         15.61,
-         18.77,
-         -3.16,
+         15.94,
+         18.22,
+         -2.29,
          0,
          1
         ],
         [
          "top5",
-         229.83,
-         248.75,
-         -18.92,
+         237.92,
+         254.91,
+         -16.99,
          1,
          1
         ]
@@ -1127,6 +1127,14 @@
         [
          "2026-12-14_158001",
          4.7
+        ],
+        [
+         "2026-12-15_158003",
+         11.27
+        ],
+        [
+         "2026-12-16_158423",
+         4.25
         ]
        ]
       }
@@ -1141,9 +1149,9 @@
     {
      "id": "5a",
      "name": "Bank coverage: real top 100 within 2",
-     "value": "70.3%",
+     "value": "71.5%",
      "verdict": "Holding",
-     "n": 3400,
+     "n": 3300,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "59.6%",
@@ -1157,23 +1165,23 @@
      "rows": [
       [
        "AP2 base",
-       65.3,
-       3400
+       69.2,
+       3300
       ],
       [
        "AP2 bust",
-       48.6,
-       3400
+       42.8,
+       3300
       ],
       [
        "AP2 shock",
-       41.1,
-       3400
+       33.0,
+       3300
       ],
       [
        "variant",
-       26.2,
-       3400
+       21.5,
+       3300
       ]
      ],
      "note": null
@@ -1181,9 +1189,9 @@
     {
      "id": "6a",
      "name": "Cut coverage: kept 2,000 vs real top 100 within 2",
-     "value": "58.8%",
+     "value": "55.4%",
      "verdict": "Keep",
-     "n": 2920,
+     "n": 2820,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "49.3% (flagship: real top 20)",
@@ -1198,22 +1206,6 @@
       "6a / 5a"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       70.6,
-       36.9,
-       5.0,
-       0.52
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       97.2,
-       93.8,
-       38.0,
-       0.97
-      ],
       [
        "2026-12-11",
        "157993",
@@ -1253,6 +1245,22 @@
        97.6,
        59.0,
        0.98
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       86.4,
+       54.3,
+       5.2,
+       0.63
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       94.2,
+       52.2,
+       6.2,
+       0.55
       ]
      ],
      "note": null
@@ -1260,9 +1268,9 @@
     {
      "id": "7a",
      "name": "Entered coverage: entered vs real top 100 within 2",
-     "value": "23.0%",
+     "value": "18.8%",
      "verdict": "Holding",
-     "n": 3400,
+     "n": 3300,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "14.0%",
@@ -1278,17 +1286,17 @@
      "rows": [
       [
        "flagship",
-       71.5,
-       70.8,
-       25.0,
-       0.35
+       74.7,
+       58.3,
+       18.5,
+       0.32
       ],
       [
        "main",
-       70.1,
-       58.3,
-       22.6,
-       0.39
+       70.9,
+       55.3,
+       18.8,
+       0.34
       ]
      ],
      "note": null
@@ -1302,7 +1310,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "+$997.31 on $1893.95 fees (season -$184.27)",
+     "value": "-$112.90 on $2116.55 fees (season -$653.72)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -1320,24 +1328,6 @@
       "Night"
      ],
      "rows": [
-      [
-       "2026-12-09",
-       "157973",
-       430.0,
-       121.51,
-       null,
-       33.0,
-       584.51
-      ],
-      [
-       "2026-12-10",
-       "157975",
-       90.0,
-       -0.75,
-       null,
-       -33.0,
-       56.25
-      ],
       [
        "2026-12-11",
        "157993",
@@ -1382,6 +1372,24 @@
        10.0,
        56.0,
        191.7
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       -240.0,
+       -27.45,
+       84.0,
+       20.0,
+       -163.45
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       -150.0,
+       -26.0,
+       -110.0,
+       -20.0,
+       -306.0
       ]
      ],
      "note": null
@@ -1418,9 +1426,9 @@
     {
      "id": "8a",
      "name": "Swap money: swapped vs unswapped",
-     "value": "+$217.28 last 7 (season +$225.18)",
+     "value": "+$292.41 last 7 (season +$301.73)",
      "verdict": "Keep",
-     "n": 321,
+     "n": 364,
      "nights": 7,
      "window": "rolling 7 plus season",
      "baseline": "$0 (no swap)",
@@ -1436,24 +1444,6 @@
       "Below -2 SE"
      ],
      "rows": [
-      [
-       "2026-12-05",
-       "157591",
-       2,
-       -5.75,
-       5.25,
-       -37.0,
-       ""
-      ],
-      [
-       "2026-12-06",
-       "157593",
-       28,
-       7.17,
-       4.79,
-       188.0,
-       ""
-      ],
       [
        "2026-12-07",
        "157595",
@@ -1497,6 +1487,24 @@
        169.57,
        84.61,
        551.8,
+       ""
+      ],
+      [
+       "2026-12-15",
+       "158003",
+       67,
+       76.55,
+       139.26,
+       -378.8,
+       ""
+      ],
+      [
+       "2026-12-16",
+       "158423",
+       6,
+       0.0,
+       0.0,
+       20.8,
        ""
       ]
      ],

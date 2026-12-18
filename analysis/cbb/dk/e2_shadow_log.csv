@@ -39,3 +39,4 @@ at,date,draft_group,status,why
 2026-12-15T13:45Z,2026-12-14,158001,ok,"contest 198717134; kept live 2000, e2 2000; src_after_lock 0, coverage 100.0%"
 2026-12-17T13:47Z,2026-12-15,158003,skipped,private sources (gajewski+rotowire); run by hand in the morning report
 2026-12-17T13:47Z,2026-12-16,158423,skipped,private sources (gajewski+rotowire); run by hand in the morning report
+2026-12-18T15:20Z,2026-12-17,158431,skipped,private sources (gajewski+rotowire); run by hand in the morning report
