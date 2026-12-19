@@ -7545,13 +7545,13 @@ function swapFlagFirst(list, cidOf) {
 // assumption keeps the one fixed seed, 20261121)
 function swapSeed(cid) { return (20261121 ^ (Number(cid) || 0)) >>> 0; }
 function swapRnd(cid) { return DKSim.seeded(swapSeed(cid)); }
-/* The NBA late swap's speed (2026-12-19, the hub: a 147-entry, 8-contest night took ~20 minutes on one thread). Each contest's
-   field is sampled to SWAP_SAMPLE other entries (DKSwap.run's o.sample: the board counts each for others / SWAP_SAMPLE; ours all
-   kept; the same expected-payout objective, the same 2 swaps at most); the contest runs (main and other field assumption) go to
-   Web Workers side by side; and after SWAP_BUDGET_MS an entry not yet searched is kept as entered (said so). A progress bar
-   counts the entries searched. College is unchanged: no sampling, no budget, run in place in order (its exposure caps carry
-   from one contest to the next). */
-var SWAP_SAMPLE = 2000, SWAP_BUDGET_MS = 4 * 60000;
+/* The NBA late swap's speed (2026-12-19, the hub: a 147-entry, 8-contest night took ~20 minutes on one thread; the exact
+   speed-ups and the workers bring it to ~2 minutes on 4 cores). The contest runs (main and other field assumption) go to Web
+   Workers side by side; after SWAP_BUDGET_MS an entry not yet searched is kept as entered (said so); a progress bar counts the
+   entries searched. SWAP_SAMPLE (0: off, the hub's order: the exact steps first) would sample each contest's field to that many
+   other entries (DKSwap.run's o.sample: each counts for others / SWAP_SAMPLE on the board; ours all kept). College is unchanged:
+   no budget, run in place in order (its exposure caps carry from one contest to the next). */
+var SWAP_SAMPLE = 0, SWAP_BUDGET_MS = 4 * 60000;
 function swapSampledTxt(st) { return st.sampled ? ", the field sampled to " + st.sampled.toLocaleString() + " of " + st.others.toLocaleString() + " other entries" : ""; }
 // a contest's runs (o: DKSwap.run's options with seed for random): college now, in order; NBA queued for swapJobsRun
 function swapJob(jobs, os, fin, name) {
