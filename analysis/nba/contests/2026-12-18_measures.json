@@ -143,14 +143,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Brandon Miller",
-     "adp": 25.5,
-     "drafted": 100.0
-    },
-    {
      "player": "Immanuel Quickley",
      "adp": 25.5,
      "drafted": 99.9
+    },
+    {
+     "player": "Brandon Miller",
+     "adp": 25.5,
+     "drafted": 100.0
     },
     {
      "player": "Kevin Durant",
@@ -188,14 +188,14 @@
      "drafted": 75.8
     },
     {
-     "player": "Brandon Ingram",
-     "adp": 34.1,
-     "drafted": 69.9
-    },
-    {
      "player": "Paul George",
      "adp": 34.1,
      "drafted": 62.9
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 34.1,
+     "drafted": 69.9
     },
     {
      "player": "Amen Thompson",
@@ -248,14 +248,14 @@
      "drafted": 6.5
     },
     {
-     "player": "Neemias Queta",
-     "adp": 35.9,
-     "drafted": 6.3
-    },
-    {
      "player": "AJ Dybantsa",
      "adp": 35.9,
      "drafted": 26.7
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 35.9,
+     "drafted": 6.3
     },
     {
      "player": "Kyshawn George",
@@ -263,24 +263,24 @@
      "drafted": 8.7
     },
     {
-     "player": "Brayden Burries",
-     "adp": 35.9,
-     "drafted": 2.0
-    },
-    {
      "player": "Anthony Black",
      "adp": 35.9,
      "drafted": 12.9
     },
     {
-     "player": "OG Anunoby",
+     "player": "Brayden Burries",
      "adp": 35.9,
-     "drafted": 4.6
+     "drafted": 2.0
     },
     {
      "player": "Derrick White",
      "adp": 35.9,
      "drafted": 2.1
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 35.9,
+     "drafted": 4.6
     },
     {
      "player": "Jakob Poeltl",
@@ -468,12 +468,12 @@
      "drafted": 0.1
     },
     {
-     "player": "John Collins",
+     "player": "Max Strus",
      "adp": null,
      "drafted": 0.0
     },
     {
-     "player": "Max Strus",
+     "player": "John Collins",
      "adp": null,
      "drafted": 0.0
     },
@@ -1497,12 +1497,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Brandon Miller",
+     "player": "Immanuel Quickley",
      "adp": 25.5,
      "drafted": 100.0
     },
     {
-     "player": "Immanuel Quickley",
+     "player": "Brandon Miller",
      "adp": 25.5,
      "drafted": 100.0
     },
@@ -1542,14 +1542,14 @@
      "drafted": 87.4
     },
     {
-     "player": "Brandon Ingram",
-     "adp": 34.1,
-     "drafted": 77.2
-    },
-    {
      "player": "Paul George",
      "adp": 34.1,
      "drafted": 72.1
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 34.1,
+     "drafted": 77.2
     },
     {
      "player": "Amen Thompson",
@@ -1672,12 +1672,12 @@
      "drafted": 1.2
     },
     {
-     "player": "Jeremiah Fears",
+     "player": "Bones Hyland",
      "adp": 36.0,
      "drafted": 0.8
     },
     {
-     "player": "Bones Hyland",
+     "player": "Jeremiah Fears",
      "adp": 36.0,
      "drafted": 0.8
     },
@@ -2383,12 +2383,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Brandon Miller",
+     "player": "Immanuel Quickley",
      "adp": 25.5,
      "drafted": 100.0
     },
     {
-     "player": "Immanuel Quickley",
+     "player": "Brandon Miller",
      "adp": 25.5,
      "drafted": 100.0
     },
@@ -2428,14 +2428,14 @@
      "drafted": 81.9
     },
     {
-     "player": "Brandon Ingram",
-     "adp": 34.1,
-     "drafted": 79.0
-    },
-    {
      "player": "Paul George",
      "adp": 34.1,
      "drafted": 63.8
+    },
+    {
+     "player": "Brandon Ingram",
+     "adp": 34.1,
+     "drafted": 79.0
     },
     {
      "player": "Amen Thompson",
@@ -2443,14 +2443,14 @@
      "drafted": 55.2
     },
     {
-     "player": "Ayo Dosunmu",
-     "adp": 35.1,
-     "drafted": 35.2
-    },
-    {
      "player": "Kel'el Ware",
      "adp": 35.1,
      "drafted": 21.9
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 35.1,
+     "drafted": 35.2
     },
     {
      "player": "Michael Porter Jr.",
@@ -3203,12 +3203,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Brandon Miller",
+     "player": "Immanuel Quickley",
      "adp": 25.5,
      "drafted": 100.0
     },
     {
-     "player": "Immanuel Quickley",
+     "player": "Brandon Miller",
      "adp": 25.5,
      "drafted": 100.0
     },
@@ -3988,12 +3988,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Brandon Miller",
+     "player": "Immanuel Quickley",
      "adp": 25.5,
      "drafted": 100.0
     },
     {
-     "player": "Immanuel Quickley",
+     "player": "Brandon Miller",
      "adp": 25.5,
      "drafted": 100.0
     },
@@ -4053,22 +4053,22 @@
      "drafted": 50.0
     },
     {
-     "player": "Keyonte George",
-     "adp": 35.5,
-     "drafted": 25.0
-    },
-    {
      "player": "Trae Young",
      "adp": 35.5,
      "drafted": 25.0
     },
     {
-     "player": "Desmond Bane",
-     "adp": 35.7,
+     "player": "Keyonte George",
+     "adp": 35.5,
      "drafted": 25.0
     },
     {
      "player": "Naz Reid",
+     "adp": 35.7,
+     "drafted": 25.0
+    },
+    {
+     "player": "Desmond Bane",
      "adp": 35.7,
      "drafted": 25.0
     },

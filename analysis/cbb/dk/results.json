@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-19T15:09:42+00:00",
+  "generated": "2026-12-19T16:24:09+00:00",
   "through": "2026-12-18",
   "nights": 33,
   "note": "33 nights (43 slates), 2026-11-16 to 2026-12-18. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -2778,7 +2778,7 @@
   },
   {
    "title": "Tier A per night (display only)",
-   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-11_157993: 1 lineup from 1 idea - 2026-12-12_157995: 6 lineups from 3 ideas - 2026-12-12_157997: 7 lineups from 3 ideas - 2026-12-13_157999: 5 lineups from 2 ideas - 2026-12-14_158001: 10 lineups from 3 ideas - 2026-12-15_158003: 16 lineups from 3 ideas - 2026-12-16_158423: 1 lineup from 1 idea - 2026-12-17_158431: 2 lineups from 2 ideas - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 2 lineups from 1 idea"
+   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-11_157993: 1 lineup from 1 idea - 2026-12-12_157995: 6 lineups from 3 ideas - 2026-12-12_157997: 7 lineups from 3 ideas - 2026-12-13_157999: 5 lineups from 2 ideas - 2026-12-14_158001: 10 lineups from 3 ideas - 2026-12-15_158003: 16 lineups from 3 ideas - 2026-12-16_158423: 1 lineup from 1 idea - 2026-12-17_158431: 2 lineups from 2 ideas - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 3 lineups from 1 idea"
   },
   {
    "title": "Teammates sharing points in the sim (F8)",
@@ -4340,7 +4340,7 @@
      "- 2026-12-16_158423: 1 lineup from 1 idea",
      "- 2026-12-17_158431: 2 lineups from 2 ideas",
      "- 2026-12-18_158507: 12 lineups from 3 ideas",
-     "- 2026-12-19_158509: 2 lineups from 1 idea",
+     "- 2026-12-19_158509: 3 lineups from 1 idea",
      ""
     ],
     "headline": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",
