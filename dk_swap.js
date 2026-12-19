@@ -341,22 +341,33 @@
   /* One real entry's hidden slots: ids in open-slot order, or null when even the fallback can't fill them. open: slot
      labels; left: 50k less the revealed salaries; pool: the hidden players' cards; w: {id: weight} (hiddenOwn);
      stats: {draws, fallback} counted. */
+  /* Each slot's candidates (the pool's players who fit it, in pool order) and their weights, worked out once per pool and
+     weights instead of on every slot of every draw (2026-12-19, the late-swap speed-up: fieldDraw was 71% of an NBA
+     contest's time). The same candidates in the same order, the same weights and the same random draws: the same field. */
+  var drawCache = typeof WeakMap === "function" ? new WeakMap() : null;
+  function slotList(pool, w, slot) {
+    var c = drawCache && drawCache.get(pool);
+    if (!c || c.w !== w) { c = { w: w, by: {} }; if (drawCache) drawCache.set(pool, c); }
+    var L = c.by[slot];
+    if (!L) {
+      L = c.by[slot] = { rs: [], wt: [] };
+      pool.forEach(function (r) { if (fits(slot, r)) { L.rs.push(r); L.wt.push(Math.max(w[r.id] || 0, 1e-6)); } });
+    }
+    return L;
+  }
   function fieldDraw(random, open, left, pool, w, stats, keep) {
     keep = keep == null ? LEFT_KEEP : keep;
     var order = open.map(function (s, k) { return { s: s, k: k }; }).sort(NBA ? function (a, b) { return SLOT_N[a.s] - SLOT_N[b.s] || a.k - b.k; } : function (a, b) { return (a.s === "UTIL") - (b.s === "UTIL"); });
-    var pick = function (cands) {
-      var tot = 0; cands.forEach(function (r) { tot += Math.max(w[r.id] || 0, 1e-6); });
-      var x = random() * tot;
-      for (var i = 0; i < cands.length; i++) { x -= Math.max(w[cands[i].id] || 0, 1e-6); if (x <= 0) return cands[i]; }
-      return cands[cands.length - 1];
-    };
+    var lists = order.map(function (x) { return slotList(pool, w, x.s); });
     var once = function (capped) {
       var used = {}, sal = 0, out = new Array(open.length);
       for (var n = 0; n < order.length; n++) {
-        var reserve = MIN_SAL * (order.length - n - 1);
-        var c = pool.filter(function (r) { return !used[r.id] && fits(order[n].s, r) && (!capped || r.salary + sal + reserve <= left); });
-        if (!c.length) return null;
-        var r = pick(c); used[r.id] = 1; sal += r.salary; out[order[n].k] = r.id;
+        var reserve = MIN_SAL * (order.length - n - 1), L = lists[n], rs = L.rs, wt = L.wt, tot = 0, last = -1, i, q;
+        for (i = 0; i < rs.length; i++) { q = rs[i]; if ((!capped || q.salary + sal + reserve <= left) && !used[q.id]) { tot += wt[i]; last = i; } }
+        if (last < 0) return null;
+        var x = random() * tot, r = rs[last];
+        for (i = 0; i < rs.length; i++) { q = rs[i]; if ((!capped || q.salary + sal + reserve <= left) && !used[q.id]) { x -= wt[i]; if (x <= 0) { r = q; break; } } }
+        used[r.id] = 1; sal += r.salary; out[order[n].k] = r.id;
       }
       return { ids: out, sal: sal };
     };
@@ -392,12 +403,19 @@
       var hid = lu.filter(function (x) { return !o.started[x[1]]; }).map(function (x) { return x[1]; });
       var b = st.reduce(function (t, id) { return t + (o.base[id] || 0); }, 0);
       var opts = mineSet[e] || !(o.draws[e] && o.draws[e].length) ? [hid] : o.draws[e];
+      /* the columns and multipliers once per lineup, not per night (2026-12-19, the late-swap speed-up; the same sums in
+         the same order) */
+      var lf = function (id) { return o.left[id] != null ? o.left[id] : 1; }, sj = st.map(function (id) { return col[id]; }), sm = st.map(lf);
+      var oj = opts.map(function (h) { return h.map(function (id) { return col[id]; }); });
+      var ob = opts.map(function (h) { return h.map(function (id) { return o.started[id] && !mineSet[e] ? [o.base[id] || 0, lf(id)] : null; }); });
+      var cell = function (NS, j) { return j == null ? 0 : NS[j]; };
       for (var s = 0; s < S; s++) {
-        var v = b; st.forEach(function (id) { v += at(s, id) * (o.left[id] != null ? o.left[id] : 1); });
+        var NS = NT[s], v = b, k;
+        for (k = 0; k < sj.length; k++) v += cell(NS, sj[k]) * sm[k];
         if (o.hc && mineSet[e]) v -= o.hc;       // the display haircut's board only (restate below); choices use o.hc unset
         START[s][e] = v;
-        var h = opts[s % opts.length], hv = 0;
-        h.forEach(function (id) { hv += o.started[id] && !mineSet[e] ? (o.base[id] || 0) + at(s, id) * (o.left[id] != null ? o.left[id] : 1) : at(s, id); });
+        var u = s % opts.length, hj = oj[u], hb = ob[u], hv = 0;
+        for (k = 0; k < hj.length; k++) hv += hb[k] ? hb[k][0] + cell(NS, hj[k]) * hb[k][1] : cell(NS, hj[k]);
         F[s][e] = v + hv;
       }
     });
@@ -406,8 +424,9 @@
     var paid = places.length ? Math.max.apply(null, places) : Math.max(1, Math.floor(0.2 * N));
     function score(e, lineupIds, keep) {   // keep: also each night's payout (the night's P&L range, 2026-11-24)
       var hid = lineupIds.filter(function (id) { return !o.started[id]; }), a = 0, c = 0, pay = 0, pays = keep ? new Float32Array(S) : null;
+      var hj = hid.map(function (id) { return col[id]; }), nh = hj.length, k;      // the columns once (the speed-up; the same sums)
       for (var s = 0; s < S; s++) {
-        var x = START[s][e]; hid.forEach(function (id) { x += at(s, id); });
+        var x = START[s][e], NS = NT[s]; for (k = 0; k < nh; k++) x += hj[k] == null ? 0 : NS[hj[k]];
         var row = sorted[s], lo = 0, hi = N;                 // entries scoring at most x
         while (lo < hi) { var mid = (lo + hi) >> 1; if (row[mid] <= x) lo = mid + 1; else hi = mid; }
         var place = 1 + (N - lo) - (F[s][e] > x ? 1 : 0);
