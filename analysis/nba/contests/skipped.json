@@ -67,6 +67,10 @@
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_tue_main"
  },
+ "5f5901ca-a245-4a84-a5ba-d9dd3a3af13b": {
+  "reason": "leaderboard not public (HTTP 401)",
+  "slate": "nba_fri_main"
+ },
  "689d9b01-b020-4106-81ed-b10951569585": {
   "reason": "leaderboard not public (HTTP 401)",
   "slate": "nba_tue_main"
