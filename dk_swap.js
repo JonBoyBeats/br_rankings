@@ -29,7 +29,7 @@
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.DKSwap = factory();
+  else { root.DKSwap = factory(); root.DKSwap.SRC = String(factory); }     // SRC: the late swap's workers build their own copy
 })(this, function () {
   var CAP = 50000, SLOTS = ["G", "G", "G", "F", "F", "F", "UTIL", "UTIL"];
 
@@ -419,14 +419,33 @@
         F[s][e] = v + hv;
       }
     });
-    var sorted = F.map(function (row) { return Float64Array.from(row).sort(); });   // ascending
-    var T1 = Math.max(1, Math.ceil(0.01 * N)), places = Object.keys(o.table || {}).map(Number);
-    var paid = places.length ? Math.max.apply(null, places) : Math.max(1, Math.floor(0.2 * N));
+    /* a sampled field (o.scale, 2026-12-19, the NBA late-swap speed-up; run's o.sample): each other entry stands for o.scale
+       entries, ours for one. An entry's place is then a band (1 + ours above + others above x scale, o.scale places wide),
+       and its payout, top 1% and cash are their averages over the band. Without o.scale, as before. */
+    var R = o.scale || 0, mineL = Object.keys(mineSet).map(Number), sortedM = null, Nf = N;
+    if (R) {
+      Nf = mineL.length + (N - mineL.length) * R;
+      sortedM = F.map(function (row) { return Float64Array.from(mineL.map(function (e) { return row[e]; })).sort(); });
+    }
+    var sorted = F.map(function (row) { return R ? Float64Array.from(row.filter(function (v, e) { return !mineSet[e]; })).sort() : Float64Array.from(row).sort(); });   // ascending
+    var T1 = Math.max(1, Math.ceil(0.01 * Nf)), places = Object.keys(o.table || {}).map(Number);
+    var paid = places.length ? Math.max.apply(null, places) : Math.max(1, Math.floor(0.2 * Nf));
+    var CU = [0, 0];       // CU[k]: the payouts of places 1 .. k-1 (the band's average, a sampled field only)
+    if (R) for (var k0 = 1; k0 <= paid; k0++) CU.push(CU[k0] + ((o.table && o.table[k0]) || 0));
+    var cum = function (p) { var f = Math.floor(p); if (f >= CU.length - 1) return CU[CU.length - 1]; return CU[f] + (p - f) * ((o.table && o.table[f]) || 0); };
+    var cnt = function (row, x) { var lo = 0, hi = row.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (row[mid] <= x) lo = mid + 1; else hi = mid; } return row.length - lo; };
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
     function score(e, lineupIds, keep) {   // keep: also each night's payout (the night's P&L range, 2026-11-24)
       var hid = lineupIds.filter(function (id) { return !o.started[id]; }), a = 0, c = 0, pay = 0, pays = keep ? new Float32Array(S) : null;
       var hj = hid.map(function (id) { return col[id]; }), nh = hj.length, k;      // the columns once (the speed-up; the same sums)
       for (var s = 0; s < S; s++) {
         var x = START[s][e], NS = NT[s]; for (k = 0; k < nh; k++) x += hj[k] == null ? 0 : NS[hj[k]];
+        if (R) {        // others above (each R entries) and ours above (each one, e itself out)
+          var p0 = 1 + cnt(sortedM[s], x) - (F[s][e] > x ? 1 : 0) + cnt(sorted[s], x) * R;
+          a += clamp((T1 + 1 - p0) / R); c += clamp((paid + 1 - p0) / R);
+          var wR = (cum(p0 + R) - cum(p0)) / R; pay += wR; if (pays) pays[s] = wR;
+          continue;
+        }
         var row = sorted[s], lo = 0, hi = N;                 // entries scoring at most x
         while (lo < hi) { var mid = (lo + hi) >> 1; if (row[mid] <= x) lo = mid + 1; else hi = mid; }
         var place = 1 + (N - lo) - (F[s][e] > x ? 1 : 0);
@@ -600,6 +619,18 @@
       open.push(e.slots.filter(function (x) { return !x.name; }).map(function (x) { return x.slot; }));
       lefts.push(CAP - lu.reduce(function (t, x) { return t + (x[1] ? by[x[1]].salary || 0 : 0); }, 0));
     });
+    /* the field sampled (2026-12-19, the hub, the NBA late-swap speed-up): with more than o.sample other entries, o.sample of
+       them (drawn with o.random, before the field's draws) stand in for the rest on the board (its o.scale: each counts for
+       others / o.sample entries); ours are all kept. With o.sample or fewer others (or no o.sample), nothing changes. */
+    var others = lineups.length - mine.length, scale = 0;
+    if (o.sample && others > o.sample) {
+      var oi = [], keepE = {};
+      lineups.forEach(function (lu, e) { if (open[e] !== null) oi.push(e); else keepE[e] = 1; });
+      for (var a = 0; a < o.sample; a++) { var b = a + Math.floor(o.random() * (oi.length - a)), t = oi[a]; oi[a] = oi[b]; oi[b] = t; keepE[oi[a]] = 1; }
+      var L2 = [], O2 = [], F2 = [], M2 = [], R2 = {};
+      lineups.forEach(function (lu, e) { if (!keepE[e]) return; if (open[e] === null) { R2[L2.length] = rowOf[e]; M2.push(L2.length); } L2.push(lu); O2.push(open[e]); F2.push(lefts[e]); });
+      lineups = L2; open = O2; lefts = F2; mine = M2; rowOf = R2; scale = others / o.sample;
+    }
     /* the standings file is the field's ownership only (2026-11-23, the owner): the live score is the button's moment.
        A field entry's hidden slots are drawn from the games the file hasn't revealed (no revealed player in them), so a
        game that tipped after the download is still in the draw, at its live points; ours swap only among the players
@@ -615,7 +646,7 @@
       for (var m = 0; m < (o.M || 6); m++) { var x = fieldDraw(o.random, open[e], lefts[e], fieldPool, w, stats); if (x) d.push(x); }
       draws[e] = d;
     });
-    var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table };
+    var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table, scale: scale };
     var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
     var pool = hidden.map(function (r) { return r.id; });
     /* no two of our entries in the contest the same lineup (2026-12-12, Jon via the hub, the late swap audit): the entries are
@@ -633,7 +664,9 @@
         if (w != null) return { kind: "dup", with: w };
         return o.check ? o.check(r.entryId, ids, r.ids) : null;
       };
-      var p = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
+      /* the time budget (o.deadline, ms; 2026-12-19, the hub): an entry reached after it is kept as entered, scored, unsearched */
+      var late = !!o.deadline && Date.now() > o.deadline, f0 = late ? B.score(e, lineups[e].map(function (x) { return x[1]; }), true) : null;
+      var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
       if (Bh) restate(Bh, e, lineups[e], p);
       var next = p.steps.length ? applySwaps(r.ids, p.steps.map(function (x) { return x.swap; }), by, started) : r.ids.slice();
       now_[e] = p.steps.length ? p.steps[p.steps.length - 1].ids : r.ids;
@@ -642,10 +675,12 @@
       var q = { entryId: r.entryId, ids: r.ids, cur: p.cur, steps: p.steps, next: next, now: Math.round(now * 100) / 100, paysNow: p.paysNow, paysAfter: p.paysAfter };
       if (p.raw) q.raw = p.raw;
       if (p.skipped && p.skipped.length) q.skipped = p.skipped;
+      if (late) q.late = true;
+      if (o.onEntry) o.onEntry();
       return q;
     });
     return { proposals: proposals, stats: { entries: o.standings.entries.length, field: lineups.length, unmatched: unmatched, unknownGames: live.unknown, fptsGames: live.fpts, nolive: live.nolive,
-             draws: stats.draws, fallback: stats.fallback, hiddenMass: mass, chalk: o.chalk || 1,
+             draws: stats.draws, fallback: stats.fallback, hiddenMass: mass, chalk: o.chalk || 1, sampled: scale ? lineups.length - mine.length : 0, others: others,
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 

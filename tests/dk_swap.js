@@ -361,6 +361,29 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
         u.stats.unknownGames.join() === "401911232" && u.stats.fptsGames.length === 0 && f.stats.fptsGames.join() === "401911232" && f.stats.unknownGames.length === 0 &&
         f.proposals.length === u.proposals.length && f.proposals.length > 0, JSON.stringify([u.stats.unknownGames, f.stats.fptsGames, f.stats.unknownGames, f.proposals.length])); }
 
+// the sampled field (2026-12-19, the NBA late-swap speed-up): a board at scale 1 scores exactly as without one; a run sampling the
+// field keeps every one of ours, reports the sample, and spends the time budget by keeping entries as entered
+{ const seedR = () => { let x = 21; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const base = { by, own: C.own, field: 120, plays: { "401920515": PL }, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 1, ours: OURS.rows };
+  const u = W.run(Object.assign({ random: seedR() }, base)), big = W.run(Object.assign({ random: seedR(), sample: 500 }, base));
+  check("sample: at or above the field's size nothing changes (the same proposals, no sample reported)",
+        JSON.stringify(big.proposals) === JSON.stringify(u.proposals) && big.stats.sampled === 0, JSON.stringify(big.stats));
+  const sm = W.run(Object.assign({ random: seedR(), sample: 40 }, base));
+  check("sample: 40 of the other entries stand in for the rest; every one of ours proposed",
+        sm.stats.sampled === 40 && sm.stats.others === u.stats.field - OURS.rows.length && sm.proposals.length === u.proposals.length &&
+        sm.proposals.every((p, i) => p.entryId === u.proposals[i].entryId), JSON.stringify([sm.stats.sampled, sm.stats.others, u.stats.field]));
+  const late = W.run(Object.assign({ random: seedR(), deadline: 1 }, base));
+  check("deadline: past it, each entry kept as entered (late, no steps), scored as the unhurried run scores it",
+        late.proposals.every((p, i) => p.late && !p.steps.length && p.cur.ev === u.proposals[i].cur.ev && p.next.join() === p.ids.join()), JSON.stringify(late.proposals.map(p => [p.late, p.steps.length])));
+  // a board at scale 1: the band is one place wide, so the same places, payouts, top 1% and cash
+  const lus = [], S = nights7.length, pick = ids7.filter(id => by[id] && !(Date.parse(by[id].game_start || "") < AT));
+  for (let e = 0; e < 30; e++) lus.push(W.SLOTS.map((sl, k) => [sl, pick[(e * 3 + k * 7) % pick.length]]));
+  const bo = { ids: ids7, nights: nights7, started: {}, base: {}, left: {}, lineups: lus, mine: [0, 1, 2], draws: {}, table: tableE };
+  const B0 = W.board(bo), B1 = W.board(Object.assign({ scale: 1 }, bo));
+  const sc = [0, 1, 2].map(e => [B0.score(e, lus[e].map(x => x[1]), true), B1.score(e, lus[e].map(x => x[1]), true)]);
+  check("board: scale 1 scores exactly as the plain board (" + S + " nights; some payout)", sc.some(([a]) => a.ev > 0) && sc.every(([a, b]) => a.ev === b.ev && a.top1 === b.top1 && a.cash === b.cash && a.pays.join() === b.pays.join()),
+        JSON.stringify(sc.map(([a, b]) => [a.ev, b.ev, a.top1, b.top1, a.cash, b.cash]))); }
+
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
 console.log(`${passes.length} passed, ${fails.length} failed`);

@@ -49,8 +49,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const f = $("swapField"); f.value = "own"; f.dispatchEvent(new Event("change"));
     const ui2 = { b5: swapB5(), standHidden: $("swapStandF").hidden, chalkHidden: $("swapChalkF").hidden, note: $("swapNote").textContent };
     $("swapAt").value = "2026-12-11T03:10"; $("swapNights").value = 200; $("swapOnly").value = "";
-    const hcs = [], run0 = DKSwap.run; DKSwap.run = function (o) { hcs.push(o.hc); return run0(o); };
-    const msg = await swapRun(); DKSwap.run = run0;
+    const hcs = [], run0 = swapJobsRun; swapJobsRun = function (jobs) { jobs.forEach(j => j.os.forEach(o => hcs.push(o.hc))); return run0(jobs); };   // NBA's runs go to workers (2026-12-19)
+    const msg = await swapRun(); swapJobsRun = run0;
     return { ui2, msg, n: SWAP.res.length, Ns: SWAP.res.map(p => [p.cid, p.N]), sizes: cs.map(c => [String(c.id), c.size]), hcs, withSwap: SWAP.res.filter(p => p.steps.length).length };
   });
   check("Projected ownership: the standings box and the chalk choice hidden, the morning note", own.ui2.b5 && own.ui2.standHidden && own.ui2.chalkHidden && /entries file in the morning/.test(own.ui2.note), JSON.stringify(own.ui2));
@@ -102,6 +102,19 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("NBA: alone, each of 3 entries' best swap lands on the same lineup; together, no two end the same, the first takes it, the others' swaps passed over (dup)",
         !dup.none && dup.n === 2 && dup.conv && new Set(dup.fin).size === 3 && dup.fin[0] === dup.first &&
         dup.skip[0].length === 0 && dup.skip.slice(1).every((s, j) => s.length === 1 && s[0][0] === "dup" && s[0][1] === "90000101" && s[0][2] === dup.soloSw[j + 1][0]), JSON.stringify(dup));
+  /* the speed-up (2026-12-19, the hub): the contests' runs in Web Workers give the same proposals as run in place (no workers);
+     the progress bar ends full; with the time budget spent, every entry is kept as entered and the note says so */
+  const sp = await pg.evaluate(async () => {
+    const key = () => SWAP.res.map(p => p.entryId + ":" + p.steps.map(x => x.swap.join(">")).join(",") + ":" + p.cur.ev.toFixed(6)).join("|");
+    const W0 = window.Worker; let made = 0; window.Worker = function (u) { made++; return new W0(u); };
+    await swapRun(); const a = key(), pr = $("swapProg"), bar = pr ? [pr.value, pr.max] : null, workers = made;
+    window.Worker = undefined; await swapRun(); const b = key();
+    window.Worker = W0; const B0 = SWAP_BUDGET_MS; SWAP_BUDGET_MS = -1; const msg = await swapRun(); SWAP_BUDGET_MS = B0;
+    return { workers, same: a === b, n: SWAP.res.length, a, b, bar, late: SWAP.res.every(p => p.late && !p.steps.length), msg };
+  });
+  check("NBA speed-up: the runs in workers propose exactly what the runs in place do; the progress bar ends full (one run per contest and entry here: Projected ownership)", sp.workers > 0 && sp.same && sp.a.length > 0 &&
+        sp.bar && sp.bar[0] === sp.bar[1] && sp.bar[1] === sp.n, JSON.stringify(sp));
+  check("NBA speed-up: the time budget spent, every entry kept as entered, the note says so", sp.late && /4 entries kept as entered: the \d+-minute time budget ran out/.test(sp.msg), JSON.stringify(sp.msg));
   check("no page errors", errors.length === 0, JSON.stringify(errors));
   await ctx.close();
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));

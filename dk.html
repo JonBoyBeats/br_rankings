@@ -7097,7 +7097,7 @@ async function swapRun() {
   var sr = rows.map(function (r) { return { id: r.id, team: r.team, game: r.game, status: r.status || "", miss_dk: r.miss_dk, proj: r.status === "Out" ? 0 : proj(r) }; });
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
   for (var k = 0; k < S; k++) { var pp = DKSim.nightPoints(cx, fieldDoc.z, 1); nights.push(ids.map(function (id) { return pp[id] || 0; })); }
-  var own = swapOwn(at), out = [], notes = [], rnd = DKSim.seeded(20261121), EX = swapExpoState(), noPay = [];
+  var own = swapOwn(at), out = [], notes = [], EX = swapExpoState(), noPay = [], jobs = [];
   SWAP.ent.rows.forEach(function (r) {       // the contests we hold entries in (the Contest picker's one if set), whichever field runs
     var c = (slate.contests || []).find(function (y) { return String(y.id) === r.contestId; });
     if (c && !(c.payouts && c.payouts.length) && (!$("swapOnly").value || r.contestId === $("swapOnly").value) && noPay.indexOf(c.name || r.contestId) < 0) noPay.push(c.name || r.contestId); });
@@ -7113,10 +7113,12 @@ async function swapRun() {
       (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
       $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
       var g5 = CBB_ONLY ? typeFieldGamma(c5) : 1;
-      var res5 = DKSwap.run(Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, random: CBB_ONLY ? swapRnd(cid5) : rnd, maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
+      swapJob(jobs, [Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX))],
+        (function (c5, cid5, g5, ours5) { return function (res5) {
       res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; if (CBB_ONLY) p.gamma = g5; swapRuleMark(p, c5, { src: "page", f: null }); out.push(p); });
       notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" + (g5 !== 1 ? " ^ " + g5.toFixed(2) + " (" + CTYPES[contestType(c5)] + ")" : "") +
-        (res5.stats.unknownGames.length ? ", " + res5.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
+        swapSampledTxt(res5.stats) + (res5.stats.unknownGames.length ? ", " + res5.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
+        }; })(c5, cid5, g5, ours5), c5.name || cid5);
     }
   }
   var standO = swapB5() ? [] : swapFlagFirst(SWAP.stand, function (f) { return swapCid(f.name); });     // the flagship's standings first
@@ -7133,8 +7135,9 @@ async function swapRun() {
     $("swapStatus").textContent = "Contest " + (i + 1) + " of " + SWAP.stand.length + ": " + (c.name || cid) + "…"; await tick();
     var mode = $("swapChalk").value, fit = swapChalkFit(st, own), chalk = mode === "auto" ? fit.p : +mode || 1, alt = chalk === 1 ? 2 : 1;
     var EXa = swapExpoCopy(EX);       // the other chalk assumption's proposals: the same cap from the state before this contest
-    var res = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : rnd, maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)));
-    var resAlt = DKSwap.run(Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, random: CBB_ONLY ? swapRnd(cid) : DKSim.seeded(20261121), maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EXa)));
+    swapJob(jobs, [Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)),
+      Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EXa))],
+      (function (f, st, c, cid, mode, fit, chalk, alt) { return function (res, resAlt) {
     var altBy = {}; resAlt.proposals.forEach(function (p) { altBy[p.entryId] = p; });
     res.proposals.forEach(function (p) { var a = altBy[p.entryId], k = function (x) { return x.steps.map(function (y) { return y.swap.join(">"); }).join(","); };
       p.chalk = chalk; p.fit = { mode: mode, n: fit.n }; if (a && k(a) !== k(p)) { p.alt = a; p.alt.chalk = alt; } });
@@ -7144,9 +7147,13 @@ async function swapRun() {
     notes.push((c.name || cid) + ": " + (fit.n ? "field so far fits " + (fit.p === 2 ? "on the chalk (x2)" : "as projected") + " (share error " + fit.e1.toFixed(2) +
       " as projected vs " + fit.e2.toFixed(2) + " on the chalk, " + fit.n + " players revealed)" + (mode === "auto" ? ", used" : ", you set " + mode) + "; " : "") +
       res.stats.field + " entries (" + res.stats.unmatched + " unmatched), field draws " + res.stats.draws + " (" + res.stats.fallback + " without the salary limit)" +
-      (res.stats.tippedSince ? ", " + res.stats.tippedSince + " game(s) tipped since the standings were downloaded (in the field's draws at their live points)" : "") +
+      (res.stats.tippedSince ? ", " + res.stats.tippedSince + " game(s) tipped since the standings were downloaded (in the field's draws at their live points)" : "") + swapSampledTxt(res.stats) +
       (res.stats.unknownGames.length ? ", " + res.stats.unknownGames.length + " started game(s) without play-by-play, simulated in full" : ""));
+    }; })(f, st, c, cid, mode, fit, chalk, alt), c.name || cid);
   }
+  await swapJobsRun(jobs);
+  var nLate = out.filter(function (p) { return p.late; }).length;
+  if (nLate) notes.unshift(nLate + " entr" + (nLate === 1 ? "y" : "ies") + " kept as entered: the " + Math.round(SWAP_BUDGET_MS / 60000) + "-minute time budget ran out before " + (nLate === 1 ? "it was" : "they were") + " searched");
   /* a started player no live score finds (no ESPN id, and no single box-score name matches him: 2026-11-24, the late-swap
      calibration) counts 0 so far: named here, not silently */
   var ls = DKSwap.liveState(by, plays, at, roster, fb), nl = ls.nolive;
@@ -7534,8 +7541,59 @@ function swapFlagFirst(list, cidOf) {
   return list.map(function (x, i) { return [flag(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || (CBB_ONLY ? byId(a, b) : 0) || a[1] - b[1]; }).map(function (t) { return t[2]; });
 }
 // the swap search's random stream per contest (college, 2026-12-12, S4): seeded from the contest id, so a contest's proposals
-// don't depend on which contests ran before it; NBA keeps the one stream shared across contests (rnd in swapRun)
-function swapRnd(cid) { return DKSim.seeded((20261121 ^ (Number(cid) || 0)) >>> 0); }
+// don't depend on which contests ran before it; NBA too since 2026-12-19 (the contests run side by side in workers; its other field
+// assumption keeps the one fixed seed, 20261121)
+function swapSeed(cid) { return (20261121 ^ (Number(cid) || 0)) >>> 0; }
+function swapRnd(cid) { return DKSim.seeded(swapSeed(cid)); }
+/* The NBA late swap's speed (2026-12-19, the hub: a 147-entry, 8-contest night took ~20 minutes on one thread). Each contest's
+   field is sampled to SWAP_SAMPLE other entries (DKSwap.run's o.sample: the board counts each for others / SWAP_SAMPLE; ours all
+   kept; the same expected-payout objective, the same 2 swaps at most); the contest runs (main and other field assumption) go to
+   Web Workers side by side; and after SWAP_BUDGET_MS an entry not yet searched is kept as entered (said so). A progress bar
+   counts the entries searched. College is unchanged: no sampling, no budget, run in place in order (its exposure caps carry
+   from one contest to the next). */
+var SWAP_SAMPLE = 2000, SWAP_BUDGET_MS = 4 * 60000;
+function swapSampledTxt(st) { return st.sampled ? ", the field sampled to " + st.sampled.toLocaleString() + " of " + st.others.toLocaleString() + " other entries" : ""; }
+// a contest's runs (o: DKSwap.run's options with seed for random): college now, in order; NBA queued for swapJobsRun
+function swapJob(jobs, os, fin, name) {
+  if (CBB_ONLY) return fin.apply(null, os.map(function (o) { return DKSwap.run(Object.assign({ random: DKSim.seeded(o.seed) }, o)); }));
+  jobs.push({ os: os.map(function (o) { return Object.assign({ sample: SWAP_SAMPLE }, o); }), fin: fin, name: name });
+}
+var SWAP_WORKER_SRC = null;
+function swapWorkerSrc() {
+  return SWAP_WORKER_SRC || (SWAP_WORKER_SRC = "var DKSwap = (" + DKSwap.SRC + ")(); var seeded = " + String(DKSim.seeded) + ";\n" +
+    "onmessage = function (e) { var d = e.data, o = d.o; DKSwap.setRoster(d.roster); o.random = seeded(o.seed); o.deadline = Date.now() + d.left; o.onEntry = function () { postMessage({ tick: 1 }); };\n" +
+    "  try { postMessage({ res: DKSwap.run(o) }); } catch (x) { postMessage({ error: String(x && x.message || x) }); } };");
+}
+async function swapJobsRun(jobs) {
+  if (!jobs.length) return;
+  var runs = [], deadline = Date.now() + SWAP_BUDGET_MS, total = 0, done = 0, cdone = 0;
+  jobs.forEach(function (jb, j) { jb.res = []; jb.left = jb.os.length; jb.os.forEach(function (o, k) { o.deadline = deadline; total += o.ours.length; runs.push({ j: j, k: k, o: o }); }); });
+  var show = function () { $("swapStatus").innerHTML = '<progress id="swapProg" max="' + total + '" value="' + done + '" style="width:160px;vertical-align:middle"></progress> ' +
+    esc(done + " of " + total + " entry runs searched · " + cdone + " of " + jobs.length + " contests done"); };
+  var finish = function (r, res) { var jb = jobs[r.j]; jb.res[r.k] = res; if (!--jb.left) cdone++; show(); };
+  var local = function (r) { finish(r, DKSwap.run(Object.assign({}, r.o, { random: DKSim.seeded(r.o.seed), onEntry: function () { done++; } }))); };
+  show(); await tick();
+  var W = [], n = Math.max(1, Math.min(runs.length, (navigator.hardwareConcurrency || 2) - 1)), next = 0;
+  try { var url = URL.createObjectURL(new Blob([swapWorkerSrc()], { type: "text/javascript" })); for (var i = 0; i < n; i++) W.push(new Worker(url)); }
+  catch (x) { W.forEach(function (w) { w.terminate(); }); W = []; }
+  if (W.length) await new Promise(function (res) {
+    var live = W.length;
+    var feed = function (w) {
+      if (next >= runs.length) { w.terminate(); if (!--live) res(); return; }
+      var r = runs[next++], got = 0;
+      var fail = function () { w.onmessage = w.onerror = null; w.terminate(); done -= got; local(r); if (!--live) res(); };   // this run here instead; the worker retired
+      w.onmessage = function (e) { var d = e.data;
+        if (d.tick) { got++; done++; show(); return; }
+        if (!d.res) return fail();
+        finish(r, d.res); feed(w); };
+      w.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); fail(); };
+      try { w.postMessage({ roster: "nba", o: r.o, left: deadline - Date.now() }); } catch (x) { fail(); }     // left: the budget, on the worker's own clock
+    };
+    W.slice().forEach(feed);
+  });
+  for (; next < runs.length; next++) { local(runs[next]); await tick(); }     // no workers here (or none left): one after another
+  jobs.forEach(function (jb) { jb.fin.apply(null, jb.res); });
+}
 function swapOnlyFill() {        // the Contest picker: the contests with standings loaded
   var sel = $("swapOnly"), keep = sel.value;
   var src = !swapB5() ? SWAP.stand : (SWAP.ent ? SWAP.ent.rows : []).map(function (r) { return r.contestId; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return { name: x }; });
