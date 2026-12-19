@@ -110,7 +110,8 @@
   table.it tr.cp td { color: var(--mut); } table.it tr.split .pl { color: #a9c1f2; } table.it tr.cp .pl { color: #7f93bd; }
   table.it .lc2 { flex: none; font: 600 9px/13px "IBM Plex Mono", monospace; color: #a9c1f2; border: 1px solid #3d5a8c; border-radius: 3px; padding: 0 3px; cursor: help; }
   table.it .pl[data-sel] { cursor: pointer; } table.it .pl.on { text-decoration: underline; text-decoration-color: var(--amber); }
-  .tot.under { color: var(--amber); } .dev { font: 600 12px "IBM Plex Mono", monospace; } .dev.ok { color: var(--green); } .dev.under { color: var(--amber); } .dev.bad { color: var(--red); }
+  .dev { font: 600 12px "IBM Plex Mono", monospace; } .dev.ok { color: var(--green); } .dev.bad { color: var(--red); }
+  .tag.b0 { background: var(--line2); color: var(--mut); } .fl { color: var(--amber); font-weight: 700; } .like { margin: 4px 0; } .tsv { margin-left: 4px; }
   .team .thd { position: sticky; top: 0; z-index: 5; background: var(--card); padding: 4px 0; }
   .selp { margin-top: 8px; border-top: 1px solid var(--line2); padding-top: 4px; } .selh { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
   .sels { position: sticky; bottom: 0; z-index: 4; max-height: 46vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--line2); padding-bottom: 4px; }
@@ -140,10 +141,11 @@
 <main>
   <h1>Shadow minutes</h1>
   <div class="note">Your minutes before lock, graded after against ours and Gajewski's. Nothing here feeds the board.
-    Bars are box-score minutes per game (darker: off the bench), not in-game stints; "DNP": not in that game's box (Out or a coach's decision).</div>
+    Bars are box-score minutes per game (darker: off the bench), not in-game stints; "DNP": not in that game's box (Out or a coach's decision: ESPN's college box gives no reason).
+    Like tonight: this season's games where everyone Out tonight also missed; a ! marks a player active tonight who missed that game.</div>
   <div class="bar">
     <label class="sm mut">Slate <select id="slate"></select></label>
-    <span class="seg" id="nSeg"><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
+    <span class="seg" id="nSeg"><button data-n="like" title="this season's games where everyone Out tonight also missed">Like tonight</button><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
     <span class="sm mut" id="lockLine"></span>
   </div>
   <div class="note" id="srcLine"></div>
@@ -161,7 +163,7 @@
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
-var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [], dr: {}, pk: {}, locks: {}, lmsg: {}, sort: { k: "ours", d: -1 }, edOn: {}, hid: {}, showHid: {} };
+var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, rule: {}, gjOff: {}, final: {}, outBy: {}, jon: {}, lo: {}, hi: {}, n: 7, like: true, open: {}, st: null, view: {}, gi: {}, pp: {}, gm: {}, seg: {}, team: null, sel: [], dr: {}, pk: {}, locks: {}, lmsg: {}, sort: { k: "ours", d: -1 }, edOn: {}, hid: {}, showHid: {} };
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -255,7 +257,7 @@ function lockText() {
   $("lockLine").textContent = ms > 0 ? "lock in " + Math.floor(ms / 36e5) + "h " + Math.floor(ms % 36e5 / 6e4) + "m" : "locked: a save now is marked late";
 }
 
-function totCls(tot) { return Math.abs(tot - TEAM_MIN) <= TOL ? "ok" : tot < TEAM_MIN ? "under" : "bad"; }    // V3: amber under, red over
+function totCls(tot) { return Math.abs(tot - TEAM_MIN) <= TOL ? "ok" : "bad"; }    // green at 200, red otherwise (Jon via the hub, 2026-12-19)
 function devText(tot) { var d = r1(tot - TEAM_MIN); return "(" + (Math.abs(d) < 0.05 ? "0" : (d > 0 ? "+" : "−") + f1(Math.abs(d))) + ")"; }
 function updTot(t) {
   var tot = teamTotal(t), c = totCls(tot);
@@ -289,7 +291,17 @@ function startsChip(id, t) {
   var q = starts(id, t);
   return q.m ? '<span class="tag sn' + (q.n ? "" : " z") + '" data-starts="' + id + '" title="started ' + q.n + " of his last " + q.m + ' games">S ' + q.n + "/" + q.m + "</span>" : "";
 }
-function games(t) { var x = S.tg && S.tg.teams[t]; return x ? x.games.slice(0, S.n).filter(keepG(t)).reverse() : []; }
+// Like tonight (Jon via the hub, 2026-12-19; on by default): this season's games where every player Out tonight (ours or
+// his Mark) also missed. Off: the last N. Hidden games drop out after either.
+function missed(g, id) { var p = g.p[id]; return !p || !(p[0] > 0); }
+function outTonight(t) { return S.rows.filter(function (r) { return r.team === t && S.outBy[r.id] !== "none"; }).map(function (r) { return r.id; }); }
+function likeG(t, g) { return outTonight(t).every(function (id) { return missed(g, id); }); }
+function baseGames(t) { var x = S.tg && S.tg.teams[t]; return !x ? [] : S.like ? x.games.filter(function (g) { return likeG(t, g); }) : x.games.slice(0, S.n); }
+function likeCount(t) { var x = S.tg && S.tg.teams[t]; return x ? x.games.filter(function (g) { return likeG(t, g); }).length + " of " + x.games.length + " games match tonight" : ""; }
+// a player active tonight who missed a game shown under Like tonight
+function flagged(g, id) { return S.like && S.outBy[id] === "none" && missed(g, id); }
+function dnpHtml(g, id, cls) { return '<span class="' + cls + '">DNP' + (flagged(g, id) ? '<b class="fl" title="active tonight, missed this game">!</b>' : "") + "</span>"; }
+function games(t) { return baseGames(t).filter(keepG(t)).reverse(); }
 function whyLine(r) {
   var p = r.min_parts || {}, bits = [];
   if (S.outBy[r.id] === "pipeline") bits.push("Out in our pipeline");
@@ -302,11 +314,11 @@ function whyLine(r) {
   return bits.join(" · ") || "no stored minutes parts";
 }
 function playerView(r) {
-  var gs = (S.tg && S.tg.teams[r.team] ? S.tg.teams[r.team].games.slice(0, S.n).filter(keepG(r.team)) : []);
+  var gs = baseGames(r.team).filter(keepG(r.team));
   var rows = gs.map(function (g) {
     var x = g.p[r.id], m = x ? x[0] : 0, mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
     return '<div class="row"><span class="d">' + g.date.slice(5) + " " + (g.home ? "vs " : "@ ") + esc(g.opp) + (mg == null ? "" : " " + (mg > 0 ? "W+" : "L") + mg) + '</span>' +
-      (x ? '<span class="h' + (x[1] ? " s" : "") + '" style="width:' + Math.max(2, m / 40 * 140) + 'px"></span><span>' + f1(m) + (x[1] ? " S" : "") + "</span>" : '<span class="dnp">DNP</span>') + "</div>";
+      (x ? '<span class="h' + (x[1] ? " s" : "") + '" style="width:' + Math.max(2, m / 40 * 140) + 'px"></span><span>' + f1(m) + (x[1] ? " S" : "") + "</span>" : dnpHtml(g, r.id, "dnp")) + "</div>";
   }).join("");
   return '<div class="pv">' + (rows || '<span class="sm mut">no games on file</span>') +
     '<div class="sm" style="margin-top:4px">Tonight: ours ' + f1(S.final[r.id]) + " · GJ " + f1(S.gj[r.id]) + " · you " + f1(+S.jon[r.id]) + "</div></div>";
@@ -345,17 +357,28 @@ function tlCell(x, nOT, Tsc) {      // x: [st, box min, recon, stints] or undefi
   if (Math.abs(x[2]) > RECON_MAX) return '<td><span class="tlx" title="the play-by-play rebuilds ' + f1(x[1] + x[2]) + ' min against the box\'s ' + f1(x[1]) + '">≈ play-by-play off by ' + f1(Math.abs(x[2])) + ' min</span></td><td class="n">≈' + f1(x[1]) + "</td>";
   return "<td>" + timeline(x[3], nOT, x[6], null, Tsc) + '</td><td class="n">' + f1(x[1]) + "</td>";
 }
-function stGames(t) { var x = S.st && S.st.teams[t]; return x ? x.games.slice(0, S.n).filter(keepG(t)) : []; }
+// the play-by-play games for the listed box-score games, by event; a game with none (stints cover the last 10, and not every
+// game has play-by-play) is a stub with the box minutes: [st, min]
+function stGames(t) {
+  var x = S.st && S.st.teams[t], by = {};
+  if (!S.tg || !S.tg.teams[t]) return x ? x.games.slice(0, S.n).filter(keepG(t)) : [];
+  (x ? x.games : []).forEach(function (g) { by[g.event] = g; });
+  return baseGames(t).map(function (g) {
+    if (by[g.event] && by[g.event].pbp) return by[g.event];
+    var p = {}; Object.keys(g.p).forEach(function (id) { if (g.p[id][0] > 0) p[id] = [g.p[id][1], g.p[id][0]]; });
+    return { event: g.event, date: g.date, opp: g.opp, home: g.home, score: g.score, opp_score: g.opp_score, pbp: false, p: p };
+  }).filter(keepG(t));
+}
 // hidden games (Jon via the hub, 21:04Z): per team and game, in this browser (dkshadow:hide:<TEAM>, {event: 1}); a hidden
 // game drops out of the Player view, the stacked logs, Bars and the Game view's list; "Show hidden (n)" brings them back
 // greyed with unhide. Display only: no effect on saves, the CSV or grading
 function hidOf(t) { if (!S.hid[t]) { var h = ls("dkshadow:hide:" + t); S.hid[t] = h && typeof h === "object" ? h : {}; } return S.hid[t]; }
 function isHid(t, g) { return !!hidOf(t)[g.event]; }
 function keepG(t) { return function (g) { return S.showHid[t] || !isHid(t, g); }; }
-function nHid(t) { var x = S.st && S.st.teams[t]; return (x ? x.games.slice(0, S.n) : []).filter(function (g) { return isHid(t, g); }).length; }
+function nHid(t) { return baseGames(t).filter(function (g) { return isHid(t, g); }).length; }
 // his average over the non-hidden games he played (the box scores), his starts among them: "avg 27.4 min · S 7/8 · 8 games (2 hidden)"
 function avgTxt(id, t) {
-  var x = S.tg && S.tg.teams[t], all = x ? x.games.slice(0, S.n) : [], vis = all.filter(function (g) { return !isHid(t, g); }), nh = all.length - vis.length;
+  var all = baseGames(t), vis = all.filter(function (g) { return !isHid(t, g); }), nh = all.length - vis.length;
   var pl = vis.filter(function (g) { var p = g.p[id]; return p && p[0] > 0; }), m = pl.reduce(function (a, g) { return a + g.p[id][0]; }, 0), st = pl.filter(function (g) { return g.p[id][1]; }).length;
   return (pl.length ? "avg " + f1(m / pl.length) + " min · S " + st + "/" + pl.length + " · " : "") + pl.length + " game" + (pl.length === 1 ? "" : "s") + (nh ? " (" + nh + " hidden)" : "");
 }
@@ -513,8 +536,7 @@ function integTable(t, g, rs) {
   function row(k, cls, a, o) {
     var r = S.byId[k], x = P[k], nd = !r, name = r ? r.name : k.slice(2), ob = r ? S.outBy[k] : "none", sp = o && split[k], cp = !!(o && o.copy);
     done[k] = 1;
-    var tags = (x && x[0] ? '<span class="tag" title="started this game">S</span>' + (r ? '<span class="snr" title="starts in his last 10">' + startsTxt(k, r.team) + "</span>" : "") : "") + (ob === "jon" ? '<span class="tag j">J</span>' : "") +
-      (r && r.status0 === "Out" ? '<span class="tag o">Out</span>' : r && r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
+    var tags = (x && x[0] ? '<span class="tag" title="started this game">S</span>' + (r ? '<span class="snr" title="starts in his last 10">' + startsTxt(k, r.team) + "</span>" : "") : "") + (ob === "jon" ? '<span class="tag j">J</span>' : "") + (r ? outTags(r) : "");
     var tl, mn;
     if (o && o.li != null) {        // a lane row: his stints and minutes in this lane only (his foul marks where they fall in it)
       var ss = lseg[k][o.li];
@@ -612,7 +634,7 @@ function playerLog(id, gs, t) {        // rigid columns (Jon via the hub, 21:04Z
     return '<tr' + (h ? ' class="hid"' : "") + ' title="' + gameHead(g, t, true) + '"><td><button class="hx" data-hide="' + t + '" data-ev="' + g.event + '" title="' + (h ? "unhide this game" : "hide this game for " + t) + '">' + (h ? "↺" : "×") + "</button></td>" +
       '<td class="dt">' + g.date.slice(5).replace("-", "/") + '</td><td class="op">' + (x && x[0] ? '<span class="tag">S</span>' : "") + (g.home ? "" : "@") + esc(g.opp) + "</td>" +
       '<td class="sp">' + spTxt(l) + (l && l.src === "espn" ? "" : '<sup class="e o">e</sup>') + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</td>" +
-      (g.pbp ? tlCell(x, g.nOT, Tsc) : '<td><span class="tlx">no play-by-play</span></td><td class="n">–</td>') + "</tr>";
+      (g.pbp && x ? tlCell(x, g.nOT, Tsc) : !x ? "<td>" + dnpHtml(g, id, "tlx") + '</td><td class="n">–</td>' : '<td><span class="tlx">no play-by-play</span></td><td class="n">' + f1(x[1]) + "</td>") + "</tr>";
   }).join("") + "</tbody></table>";
 }
 // V3 (Jon via the hub, 2026-12-18): the players he taps in the Game view, stacked under it in tap order, each his last
@@ -627,15 +649,21 @@ function selStack(t) {
       (gs.length ? playerLog(id, gs, t) : '<div class="note">No play-by-play on file for this team.</div>') + '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></div>";
   }).join("") + "</div>";
 }
+// tonight (Jon via the hub, 2026-12-19): OUT for a player Out tonight (ours or his Mark); "bench 0" for one active at 0
+// projected minutes; Q as before
+function outTags(r) {
+  if (S.outBy[r.id] !== "none") return '<span class="tag o" title="' + (S.outBy[r.id] === "jon" ? "your Mark out" : "Out in our pipeline") + '">OUT</span>';
+  return (r1(S.final[r.id] || 0) === 0 ? '<span class="tag b0" title="active, 0 projected minutes">bench 0</span>' : "") + (r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
+}
 function teamBlock(t, opp, home) {
   var rs = S.rows.filter(function (r) { return r.team === t && shown(r); }).sort(function (a, b) { return (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0); });
   var gs = games(t), tot = teamTotal(t), ok = Math.abs(tot - TEAM_MIN) <= TOL;
-  var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>Last " + gs.length + "</th>" +
+  var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>" + (S.like ? "Like tonight " : "Last ") + gs.length + "</th>" +
     gs.map(function (g) { return '<th class="g' + (isHid(t, g) ? " hid" : "") + '">' + (g.home ? "" : "@") + esc(g.opp).slice(0, 5) + "<br>" + g.date.slice(5).replace("-", "/") + "</th>"; }).join("") + "</tr></thead><tbody>" +
     rs.map(function (r) {
       return '<tr><td class="l pl" data-p="' + r.id + '">' + esc(r.name) + "</td>" + gs.map(function (g) {
         var x = g.p[r.id];
-        return '<td class="g' + (isHid(t, g) ? " hid" : "") + '">' + (x ? '<div class="b' + (x[1] ? " s" : "") + '" style="height:' + Math.max(1, x[0] / 40 * 24) + 'px"><span>' + f1(x[0]) + "</span></div>" : '<span class="dnp">DNP</span>') + "</td>";
+        return '<td class="g' + (isHid(t, g) ? " hid" : "") + '">' + (x ? '<div class="b' + (x[1] ? " s" : "") + '" style="height:' + Math.max(1, x[0] / 40 * 24) + 'px"><span>' + f1(x[0]) + "</span></div>" : dnpHtml(g, r.id, "dnp")) + "</td>";
       }).join("") + "</tr>";
     }).join("") + "</tbody></table>" : '<div class="note">No recent games on file for this team.</div>';
   var so = S.sort, rt = rs.slice().sort(function (a, b) {        // the tonight table: Ours or GJ, desc / asc; Out at the bottom
@@ -649,8 +677,7 @@ function teamBlock(t, opp, home) {
     '<thead><tr><th class="l">Tonight</th><th>Sal</th>' + sh("ours", "Ours") + sh("gj", "GJ") + "<th>You</th></tr></thead><tbody>" +
     rt.map(function (r) {
       var ob = S.outBy[r.id];
-      var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") +
-        (r.status0 === "Out" ? '<span class="tag o">Out</span>' : r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
+      var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
       return '<tr class="' + (ob !== "none" ? "out" : "") + '"><td class="l pl" data-p="' + r.id + '">' + tag + esc(r.name) + posChip(r.id, t) + '</td><td class="n">' + (r.salary / 1000).toFixed(1) +
         '</td><td class="n ours">' + f1(S.final[r.id]) + '</td><td class="n gj">' + f1(S.gj[r.id]) + '</td><td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' +
         (changed(r) ? ' class="ch"' : "") + '><span class="rg" data-rg="' + r.id + '">' + rgText(r.id) + "</span></td></tr>" +
@@ -664,7 +691,9 @@ function teamBlock(t, opp, home) {
   return '<div class="team" data-team="' + t + '"><div class="thd"><b>' + t + ' <span class="mut sm">' + (home ? "vs " : "@ ") + opp + "</span>" + ln + "</b>" +
     '<span><span class="mut sm">Ours ' + f1(r1(S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (S.final[r.id] || 0); }, 0))) + ' · You </span><span class="tot ' + totCls(tot) + '" data-tot="' + t + '">' + f1(r1(tot)) + " / " + TEAM_MIN + "</span> " +
     '<span class="dev ' + totCls(tot) + '" data-dev="' + t + '">' + devText(tot) + "</span> " +
-    '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></span></div>' +
+    '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button>' +
+    '<button class="sm pri tsv" data-tsave="' + t + '" title="Save your minutes (every team\'s, one file for the slate); ' + t + ' must add up to 200">Save ' + t + '</button></span></div>' +
+    (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (outTonight(t).length ? "" : " (no one Out tonight)") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
     '<div class="seg vw" data-vw="' + t + '">' + [["bars", "Bars"], ["game", "Game"], ["player", "Player"]].map(function (v) {
       return '<button data-v="' + v[0] + '"' + (view === v[0] ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
     (nHid(t) ? '<button class="sm shh' + (S.showHid[t] ? " on" : "") + '" data-showhid="' + t + '">' + (S.showHid[t] ? "Showing hidden" : "Show hidden") + " (" + nHid(t) + ")</button>" : "") +
@@ -685,7 +714,7 @@ function render() {
     var tot = teamTotal(x[0]), ok = Math.abs(tot - TEAM_MIN) <= TOL;
     return '<button data-tab="' + x[0] + '"' + (x[0] === S.team ? ' class="on"' : "") + ">" + esc(x[0]) + '<span class="tot ' + totCls(tot) + '" data-tot="' + x[0] + '">' + f1(r1(tot)) + "</span></button>";
   }).join("") + "</div>" + '<div class="game"><div class="sm mut">' + esc(cur[3]) + (when ? " · " + when : "") + "</div>" + teamBlock(cur[0], cur[1], cur[2]) + "</div>";
-  document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", +b.dataset.n === S.n); });
+  document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.n === "like" ? S.like : !S.like && +b.dataset.n === S.n); });
   document.querySelectorAll("#games table").forEach(function (tb) { var x = tb.querySelector(".tl"); if (x) x.classList.add("lab"); });
   saveState();
 }
@@ -748,21 +777,24 @@ async function saveLanes(t, mutate, what) {
   } catch (e) { S.lmsg[t] = { cls: "bad", text: what + " not saved: " + e.message + ". Your minutes are unaffected." }; return false; }
   finally { render(); }
 }
-async function save() {
-  var off = offTeams();
-  if (off.length) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "Not saved: " + off.join(", ") + " don't add up to 200 (Fit rest, or edit)."; return; }
+async function save(only) {        // only: a team's Save checks that team's 200; the file is still the whole slate's
+  function say(cls, txt) {        // the top line, and under the team's Save when that's the button
+    $("saveLine").className = "sm " + cls; $("saveLine").textContent = txt;
+    var el = only && document.querySelector('[data-tsl="' + only + '"]'); if (el) { el.className = "sm " + cls; el.textContent = txt; }
+  }
+  var off = only ? offTeams().filter(function (x) { return x === only; }) : offTeams();
+  if (off.length) { say("bad", "Not saved: " + off.join(", ") + " don't add up to 200 (Fit rest, or edit)."); return; }
   var c = syncCfg(), path = "shadow_minutes/" + slateName() + ".csv", text = csv();
-  if (!c.token) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "No sync token on this browser (set it on the DK page's Sync): use Download CSV."; return; }
-  $("saveLine").className = "sm"; $("saveLine").textContent = "Saving…";
+  if (!c.token) { say("bad", "No sync token on this browser (set it on the DK page's Sync): use Download CSV."); return; }
+  say("", "Saving…");
   var h = { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token }, url = "https://api.github.com/repos/" + c.repo + "/contents/" + path;
   try {
     var sha; var g = await fetch(url, { cache: "no-store", headers: h }); if (g.ok) sha = (await g.json()).sha;
     var r = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: "shadow minutes: " + slateName() + (locked() ? " (late)" : ""), content: btoa(unescape(encodeURIComponent(text))), sha: sha }) });
     if (!r.ok) throw new Error("save failed (" + r.status + ")");
     var n = S.rows.filter(function (x) { return shown(x) && changed(x); }).length;
-    $("saveLine").className = "sm " + (locked() ? "bad" : "ok");
-    $("saveLine").textContent = (locked() ? "Saved LATE (after lock: not graded) " : "Saved ") + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " · " + n + " changed from ours";
-  } catch (e) { $("saveLine").className = "sm bad"; $("saveLine").textContent = "Not saved: " + e.message + ". Use Download CSV."; }
+    say(locked() ? "bad" : "ok", (locked() ? "Saved LATE (after lock: not graded) " : "Saved ") + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " · " + n + " changed from ours" + (only ? " (the whole slate's file)" : ""));
+  } catch (e) { say("bad", "Not saved: " + e.message + ". Use Download CSV."); }
 }
 
 $("games").addEventListener("input", function (e) {
@@ -782,7 +814,8 @@ $("games").addEventListener("input", function (e) {
 });
 $("games").addEventListener("click", function (e) {
   var sb = e.target.closest("[data-sort]");
-  var hb = e.target.closest("[data-hide]");
+  var hb = e.target.closest("[data-hide]"), tsv = e.target.closest("[data-tsave]");
+  if (tsv) return save(tsv.dataset.tsave);
   if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev]) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); return render(); }
   var shb = e.target.closest("[data-showhid]");
   if (shb) { S.showHid[shb.dataset.showhid] = !S.showHid[shb.dataset.showhid]; return render(); }
@@ -849,16 +882,21 @@ $("games").addEventListener("drop", function (e) {
   var st = /^stint:(\d+):(\d+)$/.exec(k);
   edMove(t, function (L) { return st ? DKLanes.moveStint(L, +st[1], +st[2], +r.dataset.drop) : DKLanes.movePlayer(L, k, +r.dataset.drop); });
 });
-$("nSeg").addEventListener("click", function (e) { if (e.target.dataset.n) { S.n = +e.target.dataset.n; ls("dkshadow:n", S.n); render(); } });
+$("nSeg").addEventListener("click", function (e) {
+  var n = e.target.dataset.n; if (!n) return;
+  S.like = n === "like"; ls("dkshadow:like", S.like);
+  if (!S.like) { S.n = +n; ls("dkshadow:n", S.n); }
+  render();
+});
 $("slate").addEventListener("change", function () { pick(this.value); });
-$("save").addEventListener("click", save);
+$("save").addEventListener("click", function () { save(); });
 $("dl").addEventListener("click", function () {
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "shadow_minutes_" + slateName() + ".csv"; a.click();
 });
 setInterval(function () { if (S.slate) lockText(); }, 30000);
 
 (async function () {
-  S.n = ls("dkshadow:n") || 7;
+  S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
   var so0 = ls("dkshadow:sort"); if (so0 && (so0.k === "ours" || so0.k === "gj") && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });

@@ -26,6 +26,11 @@
 //   with an "nL" chip; every fixture game's lanes checked in the page, and tonight's file checked offline (V3.3: a k-for-k
 //   pairs by whole-game complement, ≈ only where that isn't decisive; some ≈ still show over the fixture); a tapped name
 //   stacks his last games under the view (× removes, a new tab clears); "Ours · You x / 200 (±d)", amber under, red over.
+// 2026-12-19 (Jon via the hub): Like tonight, on by default: this season's games where everyone Out tonight (ours or his
+//   Mark) also missed, "k of n games match tonight" per team, a ! on the DNP of a player active tonight; hide and the
+//   average still work on it; 5 / 7 / 10 turn it off. Tonight's tags: OUT (ours or his Mark), "bench 0" (active, 0
+//   projected). The total green at 200, red otherwise (no amber). A per-team Save: that team must add up to 200, and it
+//   writes the slate's whole file to the grader's path. The older checks run with Like tonight off.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -66,14 +71,15 @@ async function open(browser, width, opts) {
       store[m[1]] = b.content; return r.fulfill({ status: 200, body: JSON.stringify({ content: { sha: "s" + lanePuts.length } }) });
     }
     if (m) return store[m[1]] ? r.fulfill({ status: 200, body: JSON.stringify({ content: store[m[1]], sha: "s0" }) }) : r.fulfill({ status: 404, body: "{}" });
-    if (q.method() === "PUT") { puts.push(JSON.parse(q.postData())); return r.fulfill({ status: 201, body: JSON.stringify({ content: { sha: "x" } }) }); }
+    if (q.method() === "PUT") { puts.push(Object.assign(JSON.parse(q.postData()), { _url: q.url() })); return r.fulfill({ status: 201, body: JSON.stringify({ content: { sha: "x" } }) }); }
     return r.fulfill({ status: 404, body: "{}" });
   });
   await pg.addInitScript(o => {
     if (o.local) localStorage.setItem("dkcbb:158001", JSON.stringify({ outs: o.outs }));
     localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "JonBoyBeats/dk-sync", token: "test" }));
+    if (!o.like) localStorage.setItem("dkshadow:like", "false");        // the checks before Like tonight run on the last N
     if (o.drafts && !sessionStorage.getItem("seeded")) { Object.keys(o.drafts).forEach(k => localStorage.setItem(k, JSON.stringify(o.drafts[k]))); sessionStorage.setItem("seeded", "1"); }
-  }, { local: !!opts.local, outs: MARKS.outs, drafts: opts.drafts || null });
+  }, { local: !!opts.local, outs: MARKS.outs, drafts: opts.drafts || null, like: !!opts.like });
   await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
   await pg.waitForSelector(".team [data-j]");
   return { ctx, pg, errors, puts, lanePuts, store };
@@ -101,7 +107,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const card = {}; CARD.teams.forEach(t => t.players.forEach(p => { card[p.name] = p.ours; }));
     const diff = rows.filter(r => card[r.name] != null && Math.abs(parseFloat(r.ours) - card[r.name]) > 0.051).map(r => r.name + " " + r.ours + " vs " + card[r.name]);
     check(W + "Ours = the minutes card's final for every player on both (" + rows.filter(r => card[r.name] != null).length + ")", !diff.length, diff.join("; "));
-    check(W + "Gavalyugov 0 with the J tag; Ellis 0 Out", by["Sash Gavalyugov"].ours === "0" && by["Sash Gavalyugov"].tags.includes("J") && by["Eli Ellis"].ours === "0" && by["Eli Ellis"].tags.includes("Out"),
+    check(W + "Gavalyugov 0 with the J tag; Ellis 0 Out", by["Sash Gavalyugov"].ours === "0" && by["Sash Gavalyugov"].tags.includes("J") && by["Eli Ellis"].ours === "0" && by["Eli Ellis"].tags.includes("OUT"),
           JSON.stringify([by["Sash Gavalyugov"], by["Eli Ellis"]]));
     check(W + "STC refit: Mahi 23.9", by["Elijah Mahi"].ours === "23.9", by["Elijah Mahi"].ours);
     let tot = await totals(pg);
@@ -221,8 +227,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const t1 = await totals(pg), tabTot = await pg.textContent('[data-tab="ASU"] .tot');
     const dev = await pg.evaluate(() => [document.querySelector('[data-dev="ASU"]').textContent, document.querySelector('[data-dev="ASU"]').className]);
     const over = parseFloat(t1.ASU[0]) > 200;
-    check(W + "V3: an edit moves the team total, the tab's total and the over / under (red over, amber under)", (over ? /bad/ : /under/).test(t1.ASU[1]) && tabTot !== "200" &&
-      tabTot === t1.ASU[0].split(" ")[0] && (over ? /^\(\+/ : /^\(−/).test(dev[0]) && dev[1].includes(over ? "bad" : "under"), JSON.stringify([t1.ASU, tabTot, dev]));
+    check(W + "an edit moves the team total, the tab's total and the over / under, red off 200 (2026-12-19: no amber)", /bad/.test(t1.ASU[1]) && tabTot !== "200" &&
+      tabTot === t1.ASU[0].split(" ")[0] && (over ? /^\(\+/ : /^\(−/).test(dev[0]) && dev[1].includes("bad"), JSON.stringify([t1.ASU, tabTot, dev]));
     await pg.click('.team[data-team="ASU"] [data-gi="ASU"][data-d="1"]');
     const kept2 = await pg.evaluate(id => [document.querySelector('[data-j="' + id + '"]').value, document.querySelector('[data-lo="' + id + '"]').value, document.querySelector(".gnav .gt").textContent], firstId);
     check(W + "V3: paging to the older game keeps his 31 and low 27", kept2[0] === "31" && kept2[1] === "27" && /\(2 of 7\)/.test(kept2[2]), JSON.stringify(kept2));
@@ -613,6 +619,95 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("position: every chip on every tab and view is G, F or C (" + chips.length + " chips, " + tabsAll.length + " teams)", chips.length > 50 && chips.every(c => /^[GFC]$/.test(c)), JSON.stringify(chips.filter(c => !/^[GFC]$/.test(c))));
     check("no page errors (starts / sort / dividers)", !K.errors.length, K.errors.join(" | "));
     await K.ctx.close();
+  }
+  // Like tonight, tags, the 200 total, per-team Save (Jon via the hub, 2026-12-19)
+  {
+    const L = await open(browser, 1280, { local: true, like: true, time: "2026-12-14T20:00:00Z" }), pg = L.pg;
+    const TG = JSON.parse(fs.readFileSync(path.join(FIX, "team_games.json")));
+    const st = await pg.evaluate(() => ({ outBy: S.outBy, final: S.final, team: Object.fromEntries(S.rows.map(r => [r.id, r.team])) }));
+    const outs = t => Object.keys(st.outBy).filter(i => st.team[i] === t && st.outBy[i] !== "none");
+    const missed = (g, i) => !(g.p[i] && g.p[i][0] > 0);
+    const like = t => TG.teams[t].games.filter(g => outs(t).every(i => missed(g, i)));
+    check("like: on by default (the selector's Like tonight on, 5 / 7 / 10 off)", await pg.evaluate(() => [...document.querySelectorAll("#nSeg button")].map(b => b.dataset.n + (b.classList.contains("on") ? "*" : "")).join(" ")) === "like* 5 7 10");
+    const teams = Object.keys(TG.teams), seen = [];
+    for (const t of teams) {
+      await tab(pg, t); await pg.click('.team[data-team="' + t + '"] [data-v="bars"]');
+      const k = like(t), want = k.length + " of " + TG.teams[t].games.length + " games match tonight" + (outs(t).length ? "" : " (no one Out tonight)");
+      const got = await pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
+        const rows = [...T.querySelectorAll(".bars tbody tr")].map(tr => [tr.querySelector("[data-p]").dataset.p, [...tr.querySelectorAll("td.g")].map(td => !!td.querySelector(".dnp"), ), [...tr.querySelectorAll("td.g")].map(td => !!td.querySelector(".fl"))]);
+        return { line: (T.querySelector("[data-like]") || {}).textContent, head: (T.querySelector(".bars thead th.l") || {}).textContent, cols: T.querySelectorAll(".bars thead th.g").length, rows }; }, t);
+      const games = k.slice().reverse();        // the bars run oldest to newest
+      const flagWant = got.rows.map(([id]) => games.map(g => st.outBy[id] === "none" && missed(g, id)));
+      const dnpWant = got.rows.map(([id]) => games.map(g => missed(g, id)));
+      seen.push([t, outs(t).length, k.length, TG.teams[t].games.length, flagWant.flat().filter(Boolean).length]);
+      check("like " + t + ": \"" + want + "\", the bars those games (\"Like tonight " + k.length + "\")", got.line === want && got.head === "Like tonight " + k.length && got.cols === k.length, JSON.stringify([got.line, got.head, got.cols, want]));
+      check("like " + t + ": every DNP where he missed, a ! exactly on a player active tonight (" + flagWant.flat().filter(Boolean).length + " flags)",
+        JSON.stringify(got.rows.map(r => r[1])) === JSON.stringify(dnpWant) && JSON.stringify(got.rows.map(r => r[2])) === JSON.stringify(flagWant), JSON.stringify([got.rows.slice(0, 3), flagWant.slice(0, 3)]));
+    }
+    console.log("REPORT like tonight on the fixture [team, outs, matching games, games, flags]: " + JSON.stringify(seen));
+    check("like: on the fixture the Outs cut games (every team has an Out; none keeps all 10)", seen.some(x => x[1] && x[2] < x[3]), JSON.stringify(seen));
+    // the Player view and the average on the matching games; a hidden game leaves both
+    const T0 = seen.find(x => x[1] && x[2] < x[3])[0], TS = '.team[data-team="' + T0 + '"]';
+    await tab(pg, T0); await pg.click(TS + ' [data-v="player"]');
+    const pid = await pg.evaluate(t => document.querySelector(t + " [data-pp]").value, TS);
+    const f1 = x => Math.abs(x - Math.round(x)) < 0.05 ? String(Math.round(x)) : x.toFixed(1);
+    const avgWant = hid => { const all = like(T0), vis = all.filter(g => !hid.includes(g.event)), pl = vis.filter(g => g.p[pid] && g.p[pid][0] > 0);
+      const m = pl.reduce((a, g) => a + g.p[pid][0], 0), s = pl.filter(g => g.p[pid][1]).length;
+      return (pl.length ? "avg " + f1(m / pl.length) + " min · S " + s + "/" + pl.length + " · " : "") + pl.length + " game" + (pl.length === 1 ? "" : "s") + (all.length - vis.length ? " (" + (all.length - vis.length) + " hidden)" : ""); };
+    const pv = () => pg.evaluate(t => ({ n: document.querySelectorAll(t + " table.tlt tbody tr").length, dates: [...document.querySelectorAll(t + " table.tlt tbody td.dt")].map(x => x.textContent), avg: document.querySelector(t + " [data-avg]").textContent }), TS);
+    const p0 = await pv(), dWant = like(T0).map(g => g.date.slice(5).replace("-", "/"));
+    check("like " + T0 + ": Player view lists the matching games newest first, the average over them (" + p0.avg + ")", p0.n === like(T0).length && JSON.stringify(p0.dates) === JSON.stringify(dWant) && p0.avg === avgWant([]), JSON.stringify([p0, dWant, avgWant([])]));
+    const ev = like(T0)[0].event;
+    await pg.click(TS + ' table.tlt [data-hide][data-ev="' + ev + '"]');
+    const p1 = await pv();
+    check("like " + T0 + ": hiding one leaves the list and the average (" + p1.avg + ")", p1.n === like(T0).length - 1 && p1.avg === avgWant([ev]), JSON.stringify([p1, avgWant([ev])]));
+    await pg.click(TS + ' table.tlt [data-showhid], ' + TS + ' [data-showhid]'); await pg.click(TS + ' table.tlt [data-hide][data-ev="' + ev + '"]'); await pg.click(TS + ' [data-showhid]').catch(() => {});
+    // 5 / 7 / 10 turn it off, remembered; Like tonight turns it back on
+    await pg.click('#nSeg button[data-n="7"]');
+    const off = await pg.evaluate(t => ({ like: !!document.querySelector(t + " [data-like]"), fl: document.querySelectorAll("#games .fl").length, ls: localStorage.getItem("dkshadow:like"), n: document.querySelectorAll(t + " table.tlt tbody tr").length }), TS);
+    check("like: 7 turns it off (no count line, no flags, the last 7, stored)", !off.like && off.fl === 0 && off.ls === "false" && off.n === Math.min(7, TG.teams[T0].games.length), JSON.stringify(off));
+    await pg.reload(); await pg.waitForSelector(".team [data-j]");
+    const rl = await pg.evaluate(() => [...document.querySelectorAll("#nSeg button.on")].map(b => b.dataset.n).join());
+    await pg.click('#nSeg button[data-n="like"]');
+    const on2 = await pg.evaluate(() => [localStorage.getItem("dkshadow:like"), [...document.querySelectorAll("#nSeg button.on")].map(b => b.dataset.n).join()]);
+    check("like: off is remembered after a reload; Like tonight turns it back on", rl === "7" && on2[0] === "true" && on2[1] === "like", JSON.stringify([rl, on2]));
+    // tonight's tags: OUT exactly on Out tonight, bench 0 exactly on an active player at 0 projected
+    const rows = await rowsOf(pg), idOf = await pg.evaluate(() => Object.fromEntries(S.rows.map(r => [r.team + "|" + r.name, r.id])));
+    const tagBad = rows.filter(r => { const i = idOf[r.team + "|" + r.name], out = st.outBy[i] !== "none";
+      return r.tags.includes("OUT") !== out || r.tags.includes("bench 0") !== (!out && Math.round(10 * (st.final[i] || 0)) === 0) || r.tags.includes("Out"); });
+    const nOut = rows.filter(r => r.tags.includes("OUT")).length, nB0 = rows.filter(r => r.tags.includes("bench 0")).length;
+    check("tags: OUT on every player Out tonight (ours or his Mark: " + nOut + "), bench 0 on every active one at 0 projected (" + nB0 + "), nowhere else", !tagBad.length && nOut >= 2, JSON.stringify(tagBad.slice(0, 4)));
+    // bench 0 and "no one Out" on a staged case: an active ASU player set to 0 projected, ASU's Outs cleared
+    const stg = await pg.evaluate(() => { const rs = S.rows.filter(r => r.team === "ASU"), a = rs.find(r => S.outBy[r.id] === "none" && S.final[r.id] > 5);
+      const keep = [S.final[a.id], Object.fromEntries(rs.map(r => [r.id, S.outBy[r.id]]))]; S.final[a.id] = 0; rs.forEach(r => { S.outBy[r.id] = "none"; }); S.team = "ASU"; S.view.ASU = "bars"; render();
+      const tr = document.querySelector('.team[data-team="ASU"] .tonight [data-p="' + a.id + '"]'), out = [tr ? [...tr.querySelectorAll(".tag")].map(t => t.textContent) : null, document.querySelector('[data-like="ASU"]').textContent, document.querySelectorAll('.team[data-team="ASU"] .bars thead th.g').length];
+      S.final[a.id] = keep[0]; Object.assign(S.outBy, keep[1]); render(); return out; });
+    check("tags: an active player at 0 projected shows bench 0, not OUT; a team with no one Out keeps every game (" + stg[1] + ")",
+      stg[0] && stg[0].includes("bench 0") && !stg[0].includes("OUT") && stg[1] === TG.teams.ASU.games.length + " of " + TG.teams.ASU.games.length + " games match tonight (no one Out tonight)" && stg[2] === TG.teams.ASU.games.length, JSON.stringify(stg));
+    // the total: green at 200, red under and over
+    await tab(pg, "ASU"); await pg.click('.team[data-team="ASU"] [data-v="bars"]');
+    const inp = '.team[data-team="ASU"] .tonight input[data-j]', v0 = await pg.inputValue(inp), cls = () => pg.evaluate(() => [document.querySelector('.thd [data-tot="ASU"]').className, document.querySelector('[data-tab="ASU"] .tot').className, document.querySelector('[data-dev="ASU"]').className]);
+    const c200 = await cls(); await pg.fill(inp, String(+v0 - 3)); const cU = await cls(); await pg.fill(inp, String(+v0 + 3)); const cO = await cls(); await pg.fill(inp, v0);
+    check("total: green at 200, red under, red over, the tab and the (±d) the same", c200.every(c => / ok$/.test(c)) && cU.every(c => / bad$/.test(c)) && cO.every(c => / bad$/.test(c)) && !(await pg.evaluate(() => document.querySelector(".under"))), JSON.stringify([c200, cU, cO]));
+    // per-team Save: ASU at 200 saves the slate's whole file to the grader's path while STC is off; STC's own Save refuses
+    await tab(pg, "STC"); await pg.click('.team[data-team="STC"] [data-v="bars"]');
+    const sIn = '.team[data-team="STC"] .tonight input[data-j]', s0 = await pg.inputValue(sIn); await pg.fill(sIn, String(+s0 + 4));
+    await pg.click('[data-tsave="STC"]');
+    const ref = await pg.textContent('[data-tsl="STC"]');
+    await tab(pg, "ASU");
+    const btn = await pg.evaluate(() => { const b = document.querySelector('[data-tsave="ASU"]'), r = b.getBoundingClientRect(); return [b.textContent, r.right <= innerWidth]; });
+    await pg.click('[data-tsave="ASU"]');
+    await pg.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('[data-tsl="ASU"]').textContent));
+    const put = L.puts[0], text = put ? Buffer.from(put.content, "base64").toString("utf8") : "", teamsIn = new Set(text.trim().split("\n").slice(1).map(l => l.split(",")[3]));
+    check("save: STC's Save refuses STC off 200 and writes nothing (" + ref + ")", /^Not saved: STC don't add up to 200/.test(ref) && L.puts.length <= 1, ref);
+    check("save: \"Save ASU\" in ASU's header writes shadow_minutes/2026-12-14_158001.csv, every team's rows (" + teamsIn.size + "), the line under it says Saved",
+      btn[0] === "Save ASU" && btn[1] && L.puts.length === 1 && /\/contents\/shadow_minutes\/2026-12-14_158001\.csv$/.test(put._url) && teamsIn.size === teams.length &&
+      /^Saved .*\(the whole slate's file\)$/.test(await pg.textContent('[data-tsl="ASU"]')) && /^Saved /.test(await pg.textContent("#saveLine")), JSON.stringify([btn, put && put._url, [...teamsIn]]));
+    await pg.click("#save");
+    check("save: the global Save still checks every team (STC off)", /^Not saved: STC don't add up to 200/.test(await pg.textContent("#saveLine")) && L.puts.length === 1, await pg.textContent("#saveLine"));
+    for (const w of [390, 1280]) { await pg.setViewportSize({ width: w, height: 900 }); check("like: no overflow at " + w + " px", await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+    check("like: no page errors", !L.errors.length, L.errors.join(" | "));
+    await L.ctx.close();
   }
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
     if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }
