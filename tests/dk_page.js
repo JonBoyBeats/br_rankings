@@ -267,6 +267,25 @@ function audit(name, L, o) {
         "his team at 200; Undo out again; a doubtful news item: out, his team refit to 200",
         db.s1 === "Out" && db.refit1 === 0 && db.tag && db.s2 === "Questionable" && Math.abs(db.t2 - 200) < 1e-6 && db.ins && db.s3 === "Out" &&
         db.s4 === "Out" && Math.abs(db.t4 - 200) < 1e-6 && db.s5 === undefined, JSON.stringify(db));
+  // feed Out, ruled in (2026-12-19, Jon via the hub, Skyy Clark): DraftKings' Out has a "play" that makes him active (state.ins),
+  // a projection, his team refit to 200, usable by the draw and the late swap's pool, not greyed in the checks; "undo" back to Out
+  const fo = await pg.evaluate(() => {
+    const d = rows.find(r => r.status !== "Out" && r._status0 !== "Questionable" && !isDoubtful(r) && r.min > 10 && rows.filter(x => x.team === r.team && x.min > 0 && x.status !== "Out").length >= 6);
+    const team = () => rows.filter(r => r.team === d.team && r.status !== "Out" && r.min > 0).reduce((t, r) => t + r.min * (minScale[r.id] || 1), 0);
+    d._status0 = "Out"; applyOuts(); view.panel = null; renderTiles(); renderPlayers();
+    const btn = () => document.querySelector(`#players .row[data-id="${d.id}"] .qout`);
+    const out = { s1: d.status, use1: usable(d), b1: btn() && btn().textContent };
+    btn().click();
+    Object.assign(out, { s2: d.status, ins: !!state.ins[d.id], proj: proj(d), use2: usable(d), t2: team(), b2: btn() && btn().textContent,
+      swapPool: d.status !== "Out", grey: d.status === "Out" ? "Out" : "" });
+    btn().click();
+    Object.assign(out, { s3: d.status, ins3: !!state.ins[d.id], use3: usable(d) });
+    d._status0 = undefined; applyOuts(); renderPlayers(); out.s4 = d.status;
+    return out;
+  });
+  check("feed Out ruled in: play makes him active with a projection, his team at 200, in the pool and the late swap's, not greyed; undo back to Out",
+        fo.s1 === "Out" && !fo.use1 && fo.b1 === "play" && fo.s2 === "" && fo.ins && fo.proj > 0 && fo.use2 && Math.abs(fo.t2 - 200) < 1e-6 && fo.b2 === "undo" &&
+        fo.swapPool && fo.grey === "" && fo.s3 === "Out" && !fo.ins3 && !fo.use3 && fo.s4 === undefined, JSON.stringify(fo));
   // the team card's deep bench no longer leaves the pool (2026-12-11, pool-2026-12-11-no-writeups: the pool comes from the
   // projections alone): a deep-bench player projected PUNT_MIN+ minutes is in, for the page and the sim, not shown excluded
   const dp = await pg.evaluate(() => {

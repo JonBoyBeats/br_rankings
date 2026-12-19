@@ -1571,6 +1571,11 @@ async function storeLine() {
    the news says doubtful; "Play him" (state.ins) puts him back as Questionable. (The deep bench, the team card's, was out
    of the pool by default until 2026-12-11: the pool now comes from the projections alone.) */
 var minScale = {};
+/* Feed Out, ruled in (2026-12-19, Jon via the hub: Skyy Clark was ruled in late, DraftKings' feed still had him Out and the
+   page had no way back): "play" (state.ins, synced and saved like the Doubtful one) makes him active; his team refits
+   to 200 the way a flipped player's does (applyOuts), and his projection runs through the usual rules. "undo" puts him
+   back Out. */
+function feedOutIn(r) { return r._status0 === "Out" && !isDoubtful(r) && !!state.ins[r.id]; }
 function isDoubtful(r) { return !!r.doubtful || (newsOf(r.id) || {}).kind === "doubtful"; }
 /* No punts without news (2026-11-19, the backtest in versions.csv): a player projected under PUNT_MIN minutes is out of
    the pool by default too, unless his minutes rose on news (a teammate Out, by tag or by you, and his projection, after
@@ -1607,7 +1612,7 @@ function minStatus(r) { return r.status === "Out" && state.outs[r.id] && BLEND &
 function applyOuts() {
   minScale = {};
   rows.forEach(function (r) {
-    r.status = isDoubtful(r) ? (state.ins[r.id] ? "Questionable" : "Out") : state.outs[r.id] ? "Out" : r._status0;
+    r.status = isDoubtful(r) ? (state.ins[r.id] ? "Questionable" : "Out") : state.outs[r.id] ? "Out" : feedOutIn(r) ? "" : r._status0;
   });
   var teams = {};
   rows.forEach(function (r) { if (minStatus(r) !== r._status0) teams[r.team] = 1; });
@@ -2603,6 +2608,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     // the actions (Mark out / Play him, use / drop the deep bench or a punt) in the fixed L / X group, never clipped
     var act = r.zero_gp ? '<button type="button" class="zback act" data-id="' + esc(r.id) + '" title="Undo 0 games: his projection back to the unadjusted number">back</button>' :
       isDoubtful(r) ? '<button type="button" class="qout act" title="' + (state.ins[r.id] ? "Back to out (Doubtful)" : "Play him: back as Questionable, his teammates refit to 200") +
+        '">' + (state.ins[r.id] ? "undo" : "play") + "</button>" :
+      r._status0 === "Out" && !state.outs[r.id] ? '<button type="button" class="qout act" title="' + (state.ins[r.id] ? "Back to Out (DraftKings' status)" : "Play him: DraftKings has him Out but he's in; active, his teammates refit to 200") +
         '">' + (state.ins[r.id] ? "undo" : "play") + "</button>" :
       qPlaying(r) && !state.outs[r.id] ? '<span class="tag qp" title="Questionable, confirmed playing by you (Play): full projection and field ownership, counted in the checks">Q \u00b7 playing</span>' +
         '<button type="button" class="qplay act" title="Undo playing: back to plain Questionable (greyed in the checks)">undo</button>' :
@@ -9124,7 +9131,7 @@ function rowClick(e) {
   if (dp) { togglePool(dp.dataset.id); return; }
   if (q || dp) {
     var qid = q ? (q.dataset.id || q.closest(".row").dataset.id) : dp.dataset.id, qr = byId(qid);
-    var m = dp ? state.deepIn : qr && isDoubtful(qr) ? state.ins : state.outs;
+    var m = dp ? state.deepIn : qr && (isDoubtful(qr) || (qr._status0 === "Out" && !state.outs[qid])) ? state.ins : state.outs;
     if (m[qid]) delete m[qid]; else { m[qid] = 1; if (m === state.outs) delete state.qplay[qid]; }      // marked out: no longer playing
     save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel();
     return;
