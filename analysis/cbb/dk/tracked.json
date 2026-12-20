@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-19T16:25Z",
+  "generated": "2026-12-20T15:22Z",
   "through": "2026-12-16",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-19T14:30:20Z"
+  "source_grades_at": "2026-12-20T14:26:51Z"
  },
  "sections": [
   {
@@ -14,9 +14,9 @@
     {
      "id": "1a",
      "name": "Our PPM bias vs actual, by salary band",
-     "value": "-2.1% (all bands, mean)",
+     "value": "-2.7% (all bands, mean)",
      "verdict": "Keep (corrected downstream)",
-     "n": 640,
+     "n": 754,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "0%",
@@ -33,35 +33,35 @@
      "rows": [
       [
        "<4.5k",
-       -1.8,
+       -2.7,
        7,
        2,
        4,
-       286
+       345
       ],
       [
        "4.5-6k",
-       -1.1,
+       -1.5,
        7,
-       2,
+       1,
        3,
-       169
+       200
       ],
       [
        "6-7.5k",
-       -4.4,
+       -2.6,
        7,
-       1,
+       2,
        4,
-       107
+       120
       ],
       [
        "7.5k+",
-       -0.9,
+       -4.0,
        7,
-       1,
-       3,
-       78
+       0,
+       4,
+       89
       ]
      ],
      "note": null
@@ -69,9 +69,9 @@
     {
      "id": "1b",
      "name": "Our minutes miss vs Gajewski",
-     "value": "ours 4.71 vs GJ 3.56 min (MAE)",
+     "value": "ours 4.75 vs GJ 3.77 min (MAE)",
      "verdict": "Test it",
-     "n": 974,
+     "n": 1149,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "Gajewski",
@@ -87,24 +87,6 @@
       "SE"
      ],
      "rows": [
-      [
-       "2026-12-12_157997",
-       273,
-       4.81,
-       3.46,
-       0.34,
-       1.35,
-       0.29
-      ],
-      [
-       "2026-12-13_157999",
-       86,
-       4.97,
-       3.35,
-       0.97,
-       1.63,
-       0.61
-      ],
       [
        "2026-12-14_158001",
        85,
@@ -149,6 +131,24 @@
        0.5,
        1.07,
        0.35
+      ],
+      [
+       "2026-12-19_158509",
+       291,
+       5.23,
+       4.23,
+       0.67,
+       1.0,
+       0.3
+      ],
+      [
+       "2026-12-19_158512",
+       243,
+       4.81,
+       4.09,
+       1.27,
+       0.72,
+       0.38
       ]
      ],
      "note": null
@@ -162,9 +162,9 @@
     {
      "id": "2a",
      "name": "GJ 15+: median",
-     "value": "MAE 7.58, bias -0.12 (live)",
+     "value": "MAE 7.47, bias +0.22 (live)",
      "verdict": "Keep",
-     "n": 615,
+     "n": 682,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "live",
@@ -181,34 +181,34 @@
      "rows": [
       [
        "live",
-       7.58,
-       -0.12,
+       7.47,
+       0.22,
        null,
        null,
        null
       ],
       [
        "ours",
-       7.78,
-       -1.7,
+       7.64,
+       -1.34,
        2,
-       0.2,
+       0.17,
        0.08
       ],
       [
        "GJ",
-       7.66,
-       2.25,
-       2,
-       0.08,
-       0.11
+       7.73,
+       2.51,
+       1,
+       0.26,
+       0.09
       ],
       [
        "GJ min x our PPM",
-       7.58,
-       -1.29,
-       4,
-       0.01,
+       7.5,
+       -0.99,
+       3,
+       0.03,
        0.08
       ]
      ],
@@ -217,9 +217,9 @@
     {
      "id": "2b",
      "name": "GJ 6-15: GJ minutes x our PPM",
-     "value": "MAE 5.65, bias +0.18 (live)",
+     "value": "MAE 5.63, bias +0.35 (live)",
      "verdict": "Keep",
-     "n": 225,
+     "n": 232,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "live",
@@ -236,35 +236,35 @@
      "rows": [
       [
        "live",
-       5.65,
-       0.18,
+       5.63,
+       0.35,
        null,
        null,
        null
       ],
       [
        "ours",
-       5.86,
-       -0.55,
-       3,
-       0.21,
-       0.2
+       5.76,
+       -0.37,
+       4,
+       0.13,
+       0.21
       ],
       [
        "GJ",
        5.89,
-       1.2,
+       1.42,
        2,
-       0.23,
-       0.08
+       0.27,
+       0.09
       ],
       [
        "median",
        5.65,
-       0.57,
-       6,
-       -0.0,
-       0.07
+       0.79,
+       5,
+       0.03,
+       0.08
       ]
      ],
      "note": null
@@ -272,9 +272,9 @@
     {
      "id": "2c",
      "name": "News check: flagged vs really out",
-     "value": "8 of 10 flagged really out (80%)",
+     "value": "7 of 9 flagged really out (78%)",
      "verdict": "Working",
-     "n": 10,
+     "n": 9,
      "nights": 9,
      "window": "last 9 nights, pooled",
      "baseline": "20% really out",
@@ -287,9 +287,9 @@
     {
      "id": "2d",
      "name": "X: GJ under 6 who scored 15+",
-     "value": "2 of 96 scored 15+ DK (2%)",
+     "value": "4 of 102 scored 15+ DK (4%)",
      "verdict": "Keep",
-     "n": 96,
+     "n": 102,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "0 (out of the pool)",
@@ -302,18 +302,6 @@
       "Error of 0 - error of ours"
      ],
      "rows": [
-      [
-       "2026-12-11_157993",
-       12,
-       0,
-       -0.18
-      ],
-      [
-       "2026-12-12_157995",
-       17,
-       0,
-       -0.88
-      ],
       [
        "2026-12-12_157997",
        17,
@@ -355,6 +343,18 @@
        6,
        0,
        -2.57
+      ],
+      [
+       "2026-12-19_158509",
+       11,
+       1,
+       -0.61
+      ],
+      [
+       "2026-12-19_158512",
+       24,
+       1,
+       0.11
       ]
      ],
      "note": null
@@ -362,10 +362,10 @@
     {
      "id": "2e",
      "name": "Play on GJ 0: mean of ours / RotoWire",
-     "value": "MAE 5.14, bias +3.40 on 26 played",
+     "value": "MAE 5.30, bias +2.92 on 32 played",
      "verdict": "Keep",
-     "n": 26,
-     "nights": 25,
+     "n": 32,
+     "nights": 27,
      "window": "season",
      "baseline": "ours, RotoWire",
      "method": "The page's play-back value (rule 6, 12-15) for a player Gajewski has at 0 whom we play over 8 minutes and not Out, on the ones who played: mean of ours and RotoWire (ours alone without RotoWire) against ours and RotoWire, season MAE and bias. \"Test it\" if an alternative's season MAE is lower by more than 2 x SE (paired, 10+ players).",
@@ -379,21 +379,21 @@
      "rows": [
       [
        "live: mean(ours, RW)",
-       26,
-       5.14,
-       3.4
+       32,
+       5.3,
+       2.92
       ],
       [
        "ours",
-       26,
-       4.93,
-       2.52
+       32,
+       5.05,
+       2.08
       ],
       [
        "RW",
-       11,
-       8.02,
-       5.49
+       15,
+       7.32,
+       4.93
       ]
      ],
      "note": null
@@ -401,9 +401,9 @@
     {
      "id": "2f",
      "name": "Out: Outs who played 10+ minutes",
-     "value": "11 of 457 played 10+ min (2%)",
+     "value": "15 of 492 played 10+ min (3%)",
      "verdict": "Keep",
-     "n": 457,
+     "n": 492,
      "nights": 9,
      "window": "last 9 nights",
      "baseline": "0 (Out)",
@@ -416,18 +416,6 @@
       "Error of 0 - error of ours"
      ],
      "rows": [
-      [
-       "2026-12-11_157993",
-       39,
-       0,
-       -1.08
-      ],
-      [
-       "2026-12-12_157995",
-       102,
-       3,
-       -3.09
-      ],
       [
        "2026-12-12_157997",
        97,
@@ -469,6 +457,18 @@
        68,
        2,
        -0.94
+      ],
+      [
+       "2026-12-19_158509",
+       100,
+       3,
+       -1.82
+      ],
+      [
+       "2026-12-19_158512",
+       76,
+       4,
+       -2.23
       ]
      ],
      "note": null

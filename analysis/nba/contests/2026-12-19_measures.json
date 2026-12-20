@@ -1,0 +1,3488 @@
+{
+ "date": "2026-12-19",
+ "slate": "nba_sat_main",
+ "contests": [
+  {
+   "contest": "Saturday Slam",
+   "contest_id": "ea13b855-ef35-4d2c-9997-ebe301151314",
+   "entries": 8652,
+   "pods": 2163,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 8652,
+    "win": 271.2,
+    "median": 182.6,
+    "top1": 243.1,
+    "top1_over_median": 60.5,
+    "top5": 226.9,
+    "top5_over_median": 44.3,
+    "top10": 219.1,
+    "top10_over_median": 36.5,
+    "top20": 207.7,
+    "top20_over_median": 25.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 4.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 7.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 9.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 11.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kingston Flemings",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 18.5,
+     "drafted": 99.9
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 18.7,
+     "drafted": 99.2
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 21.0,
+     "drafted": 99.5
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 21.8,
+     "drafted": 92.4
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 22.8,
+     "drafted": 75.7
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 22.8,
+     "drafted": 86.8
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 23.3,
+     "drafted": 66.2
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 23.5,
+     "drafted": 38.4
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 23.6,
+     "drafted": 36.3
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 23.6,
+     "drafted": 20.2
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "adp": 23.7,
+     "drafted": 16.0
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 23.8,
+     "drafted": 12.8
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 23.8,
+     "drafted": 10.8
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 23.8,
+     "drafted": 12.7
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 9.6
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 23.9,
+     "drafted": 5.8
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 23.9,
+     "drafted": 7.1
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.9,
+     "drafted": 3.2
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 24.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Corey Kispert",
+     "adp": 24.0,
+     "drafted": 2.3
+    },
+    {
+     "player": "Sandro Mamukelashvili",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Nikola Vucevic",
+     "adp": 24.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Jock Landale",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Ziaire Williams",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Zuby Ejiofor",
+     "adp": 24.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Patrick Williams",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Luka Doncic",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Norman Powell",
+    "adp": 18.7,
+    "drafted": 99.2
+   },
+   "drafted_bands": {
+    "99.5+": 18,
+    "60-99.5": 5,
+    "10-60": 7,
+    "<10": 16
+   },
+   "value": {
+    "field_fpoe": -21.4,
+    "top1_fpoe": 30.4,
+    "field_breakers": 2.6,
+    "top1_breakers": 3.49
+   },
+   "pairs": [
+    {
+     "pair": "Jamal Murray + Austin Reaves",
+     "rounds": "1/1",
+     "share": 14.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Jamal Murray + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 13.2,
+     "lift": 2.43
+    },
+    {
+     "pair": "Austin Reaves + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 12.9,
+     "lift": 2.38
+    },
+    {
+     "pair": "Cooper Flagg + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 12.8,
+     "lift": 2.35
+    },
+    {
+     "pair": "Jamal Murray + Desmond Bane",
+     "rounds": "1/3",
+     "share": 12.8,
+     "lift": 2.35
+    },
+    {
+     "pair": "Cooper Flagg + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 12.7,
+     "lift": 2.33
+    },
+    {
+     "pair": "Dyson Daniels + Anthony Black",
+     "rounds": "2/4",
+     "share": 12.2,
+     "lift": 2.25
+    },
+    {
+     "pair": "Cooper Flagg + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 12.1,
+     "lift": 2.22
+    },
+    {
+     "pair": "Austin Reaves + Desmond Bane",
+     "rounds": "1/3",
+     "share": 11.8,
+     "lift": 2.16
+    },
+    {
+     "pair": "Cooper Flagg + Josh Giddey",
+     "rounds": "1/2",
+     "share": 11.0,
+     "lift": 2.02
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 10.4,
+     "lift": 1.92
+    },
+    {
+     "pair": "Walker Kessler + Kingston Flemings",
+     "rounds": "2/4",
+     "share": 9.9,
+     "lift": 1.81
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Nikola Jokic + Walker Kessler",
+     "rounds": "1/2",
+     "share": 9.4,
+     "lift": 1.72
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.4,
+     "lift": 1.72
+    },
+    {
+     "pair": "Jamal Murray + Anthony Black",
+     "rounds": "1/4",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Nikola Jokic + Kingston Flemings",
+     "rounds": "1/4",
+     "share": 8.9,
+     "lift": 1.65
+    },
+    {
+     "pair": "Josh Giddey + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 8.9,
+     "lift": 1.65
+    },
+    {
+     "pair": "Dyson Daniels + Desmond Bane",
+     "rounds": "2/3",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Kingston Flemings",
+     "rounds": "2/4",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Austin Reaves + Anthony Black",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 1.52
+    },
+    {
+     "pair": "Nikola Jokic + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 8.2,
+     "lift": 1.5
+    },
+    {
+     "pair": "Cooper Flagg + Jalen Suggs",
+     "rounds": "1/3",
+     "share": 8.1,
+     "lift": 1.5
+    },
+    {
+     "pair": "Walker Kessler + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 8.0,
+     "lift": 1.48
+    },
+    {
+     "pair": "Cooper Flagg + Kingston Flemings",
+     "rounds": "1/4",
+     "share": 8.0,
+     "lift": 1.47
+    }
+   ],
+   "cores": [
+    {
+     "core": "Desmond Bane + Jamal Murray + Austin Reaves",
+     "share": 6.2
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Cooper Flagg + Josh Giddey",
+     "share": 3.9
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Dyson Daniels",
+     "share": 2.8
+    },
+    {
+     "core": "Jamal Murray + Daniel Gafford + Austin Reaves",
+     "share": 2.8
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Jalen Suggs + Cooper Flagg",
+     "share": 2.8
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Cooper Flagg",
+     "share": 2.6
+    },
+    {
+     "core": "Nikola Jokic + Walker Kessler + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Jalen Suggs + Cooper Flagg + Josh Giddey",
+     "share": 2.2
+    },
+    {
+     "core": "Onyeka Okongwu + Nikola Jokic + Walker Kessler",
+     "share": 2.0
+    },
+    {
+     "core": "Walker Kessler + Cooper Flagg + Josh Giddey",
+     "share": 2.0
+    },
+    {
+     "core": "Jalen Suggs + Jamal Murray + Austin Reaves",
+     "share": 1.9
+    },
+    {
+     "core": "Onyeka Okongwu + Cooper Flagg + Josh Giddey",
+     "share": 1.9
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Walker Kessler + Cooper Flagg",
+     "share": 1.8
+    },
+    {
+     "core": "Nikola Jokic + Jalen Suggs + Walker Kessler",
+     "share": 1.8
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Jalen Suggs",
+     "share": 1.7
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (3) + Austin Reaves (4)",
+      "share": 14.2,
+      "lift": 2.62,
+      "top1": 0,
+      "avg_points": 198.1
+     },
+     {
+      "pair": "Jamal Murray (3) + Dyson Daniels (5)",
+      "share": 6.6,
+      "lift": 1.22,
+      "top1": 0,
+      "avg_points": 191.0
+     },
+     {
+      "pair": "Austin Reaves (4) + Dyson Daniels (5)",
+      "share": 3.4,
+      "lift": 0.62,
+      "top1": 0,
+      "avg_points": 181.7
+     },
+     {
+      "pair": "Austin Reaves (4) + Walker Kessler (6)",
+      "share": 3.3,
+      "lift": 0.61,
+      "top1": 0,
+      "avg_points": 177.0
+     },
+     {
+      "pair": "Jamal Murray (3) + Walker Kessler (6)",
+      "share": 1.6,
+      "lift": 0.3,
+      "top1": 0,
+      "avg_points": 188.0
+     },
+     {
+      "pair": "Dyson Daniels (5) + Walker Kessler (6)",
+      "share": 0.9,
+      "lift": 0.16,
+      "top1": 2,
+      "avg_points": 186.4
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 2163,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 15.7,
+        "share": 3.9,
+        "top1": 0,
+        "avg_points": 211.2
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 11.2,
+        "share": 2.8,
+        "top1": 25,
+        "avg_points": 226.2
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 10.3,
+        "share": 2.6,
+        "top1": 3,
+        "avg_points": 217.3
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Jalen Suggs (10)",
+        "of_anchor": 9.1,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 195.7
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 202.8
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 7.8,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 186.3
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Nickeil Alexander-Walker (7)",
+        "of_anchor": 7.1,
+        "share": 1.8,
+        "top1": 39,
+        "avg_points": 234.4
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Onyeka Okongwu (9)",
+        "of_anchor": 5.5,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 212.2
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 2163,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 9.1,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 155.3
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Onyeka Okongwu (9)",
+        "of_anchor": 8.2,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 165.1
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Jalen Suggs (10)",
+        "of_anchor": 7.4,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 174.1
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 7.1,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 179.2
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Jalen Suggs (10)",
+        "of_anchor": 7.0,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 178.8
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Nickeil Alexander-Walker (7)",
+        "of_anchor": 6.6,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 185.6
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 160.2
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 6.3,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 169.0
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 2163,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Daniel Gafford (11) + Desmond Bane (12)",
+        "of_anchor": 23.9,
+        "share": 6.0,
+        "top1": 0,
+        "avg_points": 195.8
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 13.2,
+        "share": 3.3,
+        "top1": 0,
+        "avg_points": 196.3
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 9.8,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 183.5
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Daniel Gafford (11)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 198.7
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Desmond Bane (12)",
+        "of_anchor": 4.5,
+        "share": 1.1,
+        "top1": 1,
+        "avg_points": 213.0
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Daniel Gafford (11)",
+        "of_anchor": 3.9,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 180.1
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Desmond Bane (12)",
+        "of_anchor": 3.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 200.2
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Onyeka Okongwu (9)",
+        "of_anchor": 3.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 191.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 8650,
+    "am_share": 48.6,
+    "by_hour_pt": {
+     "03": 619,
+     "06": 475,
+     "07": 429,
+     "08": 592,
+     "09": 356,
+     "10": 778,
+     "11": 953,
+     "12": 1275,
+     "13": 1098,
+     "14": 13,
+     "15": 13,
+     "17": 48,
+     "18": 141,
+     "19": 784,
+     "23": 1076
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "999868ae-5800-42ac-a427-526ba5539ec3",
+   "entries": 3008,
+   "pods": 752,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 3008,
+    "win": 262.2,
+    "median": 182.2,
+    "top1": 241.1,
+    "top1_over_median": 58.9,
+    "top5": 225.3,
+    "top5_over_median": 43.1,
+    "top10": 216.1,
+    "top10_over_median": 33.9,
+    "top20": 205.4,
+    "top20_over_median": 23.2
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 4.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 7.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 9.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 11.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kingston Flemings",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 16.3,
+     "drafted": 99.9
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 18.5,
+     "drafted": 99.9
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 18.7,
+     "drafted": 98.3
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 21.0,
+     "drafted": 97.9
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 21.8,
+     "drafted": 94.9
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 22.8,
+     "drafted": 88.6
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 22.8,
+     "drafted": 82.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 23.3,
+     "drafted": 64.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 23.5,
+     "drafted": 33.8
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 23.6,
+     "drafted": 23.8
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 23.6,
+     "drafted": 23.1
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "adp": 23.7,
+     "drafted": 19.4
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 23.8,
+     "drafted": 13.8
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 23.8,
+     "drafted": 10.0
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 23.8,
+     "drafted": 11.2
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 23.9,
+     "drafted": 8.5
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 23.9,
+     "drafted": 9.0
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.9,
+     "drafted": 2.9
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 9.8
+    },
+    {
+     "player": "Moussa Cisse",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Corey Kispert",
+     "adp": 24.0,
+     "drafted": 2.7
+    },
+    {
+     "player": "Nikola Vucevic",
+     "adp": 24.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 24.0,
+     "drafted": 2.4
+    },
+    {
+     "player": "Zuby Ejiofor",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Walter Clayton Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Sandro Mamukelashvili",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Luka Doncic",
+     "adp": null,
+     "drafted": 0.4
+    }
+   ],
+   "first_below_100": {
+    "player": "Norman Powell",
+    "adp": 18.7,
+    "drafted": 98.3
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 7,
+    "<10": 15
+   },
+   "value": {
+    "field_fpoe": -21.8,
+    "top1_fpoe": 28.7,
+    "field_breakers": 2.59,
+    "top1_breakers": 3.45
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 13.4,
+     "lift": 2.47
+    },
+    {
+     "pair": "Jamal Murray + Desmond Bane",
+     "rounds": "1/3",
+     "share": 12.7,
+     "lift": 2.33
+    },
+    {
+     "pair": "Cooper Flagg + Josh Giddey",
+     "rounds": "1/2",
+     "share": 11.8,
+     "lift": 2.17
+    },
+    {
+     "pair": "Dyson Daniels + Anthony Black",
+     "rounds": "2/4",
+     "share": 11.7,
+     "lift": 2.15
+    },
+    {
+     "pair": "Cooper Flagg + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 11.6,
+     "lift": 2.14
+    },
+    {
+     "pair": "Cooper Flagg + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 11.3,
+     "lift": 2.08
+    },
+    {
+     "pair": "Jamal Murray + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 10.9,
+     "lift": 2.0
+    },
+    {
+     "pair": "Austin Reaves + Desmond Bane",
+     "rounds": "1/3",
+     "share": 10.8,
+     "lift": 1.99
+    },
+    {
+     "pair": "Jamal Murray + Austin Reaves",
+     "rounds": "1/1",
+     "share": 10.5,
+     "lift": 1.94
+    },
+    {
+     "pair": "Austin Reaves + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 10.4,
+     "lift": 1.91
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 10.0,
+     "lift": 1.84
+    },
+    {
+     "pair": "Jamal Murray + Anthony Black",
+     "rounds": "1/4",
+     "share": 9.9,
+     "lift": 1.82
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Dyson Daniels + Desmond Bane",
+     "rounds": "2/3",
+     "share": 9.1,
+     "lift": 1.68
+    },
+    {
+     "pair": "Walker Kessler + Kingston Flemings",
+     "rounds": "2/4",
+     "share": 9.0,
+     "lift": 1.66
+    },
+    {
+     "pair": "Josh Giddey + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 9.0,
+     "lift": 1.65
+    },
+    {
+     "pair": "Cooper Flagg + Onyeka Okongwu",
+     "rounds": "1/3",
+     "share": 8.8,
+     "lift": 1.63
+    },
+    {
+     "pair": "Onyeka Okongwu + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.63
+    },
+    {
+     "pair": "Austin Reaves + Anthony Black",
+     "rounds": "1/4",
+     "share": 8.7,
+     "lift": 1.6
+    },
+    {
+     "pair": "Nikola Jokic + Norman Powell",
+     "rounds": "1/5",
+     "share": 8.4,
+     "lift": 1.57
+    },
+    {
+     "pair": "Jamal Murray + Naji Marshall",
+     "rounds": "1/6",
+     "share": 8.4,
+     "lift": 1.62
+    },
+    {
+     "pair": "Nikola Jokic + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Nikola Jokic + Onyeka Okongwu",
+     "rounds": "1/3",
+     "share": 8.0,
+     "lift": 1.48
+    },
+    {
+     "pair": "Dyson Daniels + Santi Aldama",
+     "rounds": "2/5",
+     "share": 8.0,
+     "lift": 1.5
+    }
+   ],
+   "cores": [
+    {
+     "core": "Desmond Bane + Jamal Murray + Austin Reaves",
+     "share": 4.4
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Cooper Flagg + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Dyson Daniels",
+     "share": 3.2
+    },
+    {
+     "core": "Jalen Suggs + Cooper Flagg + Josh Giddey",
+     "share": 2.5
+    },
+    {
+     "core": "Onyeka Okongwu + Cooper Flagg + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Cooper Flagg",
+     "share": 2.3
+    },
+    {
+     "core": "Onyeka Okongwu + Nikola Jokic + Walker Kessler",
+     "share": 2.2
+    },
+    {
+     "core": "Jamal Murray + Daniel Gafford + Dyson Daniels",
+     "share": 2.1
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Jalen Suggs + Cooper Flagg",
+     "share": 2.1
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Nikola Jokic",
+     "share": 1.9
+    },
+    {
+     "core": "Jamal Murray + Daniel Gafford + Austin Reaves",
+     "share": 1.9
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Josh Giddey",
+     "share": 1.8
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Jalen Suggs",
+     "share": 1.7
+    },
+    {
+     "core": "Jalen Suggs + Jamal Murray + Austin Reaves",
+     "share": 1.7
+    },
+    {
+     "core": "Desmond Bane + Austin Reaves + Dyson Daniels",
+     "share": 1.7
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (3) + Austin Reaves (4)",
+      "share": 10.5,
+      "lift": 1.94,
+      "top1": 1,
+      "avg_points": 200.4
+     },
+     {
+      "pair": "Jamal Murray (3) + Dyson Daniels (5)",
+      "share": 7.5,
+      "lift": 1.39,
+      "top1": 0,
+      "avg_points": 188.1
+     },
+     {
+      "pair": "Austin Reaves (4) + Dyson Daniels (5)",
+      "share": 5.3,
+      "lift": 0.97,
+      "top1": 0,
+      "avg_points": 179.7
+     },
+     {
+      "pair": "Austin Reaves (4) + Walker Kessler (6)",
+      "share": 4.4,
+      "lift": 0.81,
+      "top1": 0,
+      "avg_points": 173.1
+     },
+     {
+      "pair": "Jamal Murray (3) + Walker Kessler (6)",
+      "share": 4.1,
+      "lift": 0.75,
+      "top1": 0,
+      "avg_points": 183.7
+     },
+     {
+      "pair": "Dyson Daniels (5) + Walker Kessler (6)",
+      "share": 0.8,
+      "lift": 0.14,
+      "top1": 0,
+      "avg_points": 184.5
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 752,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 16.9,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 208.5
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Jalen Suggs (10)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 0,
+        "avg_points": 199.4
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 9.4,
+        "share": 2.4,
+        "top1": 4,
+        "avg_points": 217.3
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 189.4
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 8.2,
+        "share": 2.1,
+        "top1": 12,
+        "avg_points": 228.5
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 201.3
+       },
+       {
+        "combo": "Cooper Flagg + Onyeka Okongwu (9) + Jalen Suggs (10)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 205.4
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Onyeka Okongwu (9)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 211.0
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 752,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Onyeka Okongwu (9)",
+        "of_anchor": 8.8,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 163.2
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 169.4
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 7.2,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 158.3
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 7.0,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 173.6
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Jalen Suggs (10)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 177.7
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Jalen Suggs (10)",
+        "of_anchor": 6.2,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 169.9
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 153.0
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Onyeka Okongwu (9)",
+        "of_anchor": 5.7,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 171.4
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 752,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Daniel Gafford (11) + Desmond Bane (12)",
+        "of_anchor": 18.9,
+        "share": 4.7,
+        "top1": 0,
+        "avg_points": 196.9
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 16.4,
+        "share": 4.1,
+        "top1": 0,
+        "avg_points": 192.0
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 10.9,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 183.1
+       },
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Desmond Bane (12)",
+        "of_anchor": 7.3,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 189.6
+       },
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Daniel Gafford (11)",
+        "of_anchor": 4.9,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 171.8
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Desmond Bane (12)",
+        "of_anchor": 3.9,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 212.4
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Desmond Bane (12)",
+        "of_anchor": 3.9,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Daniel Gafford (11)",
+        "of_anchor": 3.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 196.1
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 3008,
+    "am_share": 34.2,
+    "by_hour_pt": {
+     "03": 151,
+     "06": 78,
+     "07": 145,
+     "08": 154,
+     "09": 75,
+     "10": 178,
+     "11": 248,
+     "12": 259,
+     "13": 473,
+     "14": 674,
+     "17": 3,
+     "18": 45,
+     "19": 173,
+     "23": 352
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "31603406-e6a9-4171-a040-c6c81862a7bc",
+   "entries": 672,
+   "pods": 168,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 672,
+    "win": 257.1,
+    "median": 181.3,
+    "top1": 240.6,
+    "top1_over_median": 59.3,
+    "top5": 225.9,
+    "top5_over_median": 44.6,
+    "top10": 214.5,
+    "top10_over_median": 33.2,
+    "top20": 204.5,
+    "top20_over_median": 23.2
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 4.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 7.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 9.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 11.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kingston Flemings",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 18.7,
+     "drafted": 99.4
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 21.0,
+     "drafted": 98.8
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 21.8,
+     "drafted": 97.0
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 22.8,
+     "drafted": 82.1
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 22.8,
+     "drafted": 82.1
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 23.3,
+     "drafted": 72.0
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 23.5,
+     "drafted": 32.7
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 23.6,
+     "drafted": 16.7
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 23.6,
+     "drafted": 10.7
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "adp": 23.7,
+     "drafted": 16.7
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 23.8,
+     "drafted": 19.0
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 23.8,
+     "drafted": 13.7
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 23.8,
+     "drafted": 17.3
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.9,
+     "drafted": 6.0
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 23.9,
+     "drafted": 13.1
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 11.3
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 23.9,
+     "drafted": 4.8
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Nikola Vucevic",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Ziaire Williams",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Corey Kispert",
+     "adp": 24.0,
+     "drafted": 3.0
+    },
+    {
+     "player": "Patrick Williams",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Zuby Ejiofor",
+     "adp": 24.0,
+     "drafted": 0.6
+    }
+   ],
+   "first_below_100": {
+    "player": "Norman Powell",
+    "adp": 18.7,
+    "drafted": 99.4
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 9,
+    "<10": 8
+   },
+   "value": {
+    "field_fpoe": -21.9,
+    "top1_fpoe": 25.5,
+    "field_breakers": 2.59,
+    "top1_breakers": 3.71
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 13.1,
+     "lift": 2.41
+    },
+    {
+     "pair": "Cooper Flagg + Josh Giddey",
+     "rounds": "1/2",
+     "share": 12.9,
+     "lift": 2.38
+    },
+    {
+     "pair": "Jamal Murray + Desmond Bane",
+     "rounds": "1/3",
+     "share": 12.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Cooper Flagg + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 12.1,
+     "lift": 2.22
+    },
+    {
+     "pair": "Cooper Flagg + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 11.6,
+     "lift": 2.14
+    },
+    {
+     "pair": "Jamal Murray + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 11.6,
+     "lift": 2.14
+    },
+    {
+     "pair": "Austin Reaves + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 11.5,
+     "lift": 2.11
+    },
+    {
+     "pair": "Dyson Daniels + Desmond Bane",
+     "rounds": "2/3",
+     "share": 11.3,
+     "lift": 2.08
+    },
+    {
+     "pair": "Dyson Daniels + Anthony Black",
+     "rounds": "2/4",
+     "share": 10.9,
+     "lift": 2.0
+    },
+    {
+     "pair": "Jamal Murray + Anthony Black",
+     "rounds": "1/4",
+     "share": 10.4,
+     "lift": 1.92
+    },
+    {
+     "pair": "Austin Reaves + Desmond Bane",
+     "rounds": "1/3",
+     "share": 10.4,
+     "lift": 1.92
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 10.0,
+     "lift": 1.83
+    },
+    {
+     "pair": "Josh Giddey + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 10.0,
+     "lift": 1.83
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Onyeka Okongwu + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Nikola Jokic + Norman Powell",
+     "rounds": "1/5",
+     "share": 9.1,
+     "lift": 1.68
+    },
+    {
+     "pair": "Nikola Jokic + Kingston Flemings",
+     "rounds": "1/4",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Jamal Murray + Austin Reaves",
+     "rounds": "1/1",
+     "share": 8.9,
+     "lift": 1.64
+    },
+    {
+     "pair": "Dyson Daniels + Daniel Gafford",
+     "rounds": "2/3",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Desmond Bane + Santi Aldama",
+     "rounds": "3/5",
+     "share": 8.8,
+     "lift": 1.63
+    },
+    {
+     "pair": "Walker Kessler + Kingston Flemings",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Austin Reaves + Santi Aldama",
+     "rounds": "1/5",
+     "share": 8.5,
+     "lift": 1.58
+    },
+    {
+     "pair": "Nikola Jokic + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Anthony Black + Naji Marshall",
+     "rounds": "4/6",
+     "share": 8.3,
+     "lift": 1.58
+    }
+   ],
+   "cores": [
+    {
+     "core": "Nickeil Alexander-Walker + Cooper Flagg + Josh Giddey",
+     "share": 5.2
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Dyson Daniels",
+     "share": 4.3
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Austin Reaves",
+     "share": 3.6
+    },
+    {
+     "core": "Jalen Suggs + Cooper Flagg + Josh Giddey",
+     "share": 2.7
+    },
+    {
+     "core": "Onyeka Okongwu + Cooper Flagg + Josh Giddey",
+     "share": 2.7
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Jalen Suggs + Cooper Flagg",
+     "share": 2.4
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Jalen Suggs",
+     "share": 2.2
+    },
+    {
+     "core": "Jamal Murray + Daniel Gafford + Dyson Daniels",
+     "share": 2.2
+    },
+    {
+     "core": "Onyeka Okongwu + Nikola Jokic + Walker Kessler",
+     "share": 2.1
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Josh Giddey",
+     "share": 2.1
+    },
+    {
+     "core": "Walker Kessler + Daniel Gafford + Austin Reaves",
+     "share": 1.9
+    },
+    {
+     "core": "Jalen Suggs + Jamal Murray + Austin Reaves",
+     "share": 1.8
+    },
+    {
+     "core": "Daniel Gafford + Austin Reaves + Dyson Daniels",
+     "share": 1.8
+    },
+    {
+     "core": "Desmond Bane + Austin Reaves + Dyson Daniels",
+     "share": 1.8
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Nikola Jokic",
+     "share": 1.6
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (3) + Austin Reaves (4)",
+      "share": 8.9,
+      "lift": 1.64,
+      "top1": 0,
+      "avg_points": 198.6
+     },
+     {
+      "pair": "Jamal Murray (3) + Dyson Daniels (5)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 189.1
+     },
+     {
+      "pair": "Austin Reaves (4) + Dyson Daniels (5)",
+      "share": 5.7,
+      "lift": 1.04,
+      "top1": 0,
+      "avg_points": 179.1
+     },
+     {
+      "pair": "Austin Reaves (4) + Walker Kessler (6)",
+      "share": 5.5,
+      "lift": 1.01,
+      "top1": 0,
+      "avg_points": 173.8
+     },
+     {
+      "pair": "Jamal Murray (3) + Walker Kessler (6)",
+      "share": 4.0,
+      "lift": 0.74,
+      "top1": 0,
+      "avg_points": 183.2
+     },
+     {
+      "pair": "Dyson Daniels (5) + Walker Kessler (6)",
+      "share": 0.7,
+      "lift": 0.14,
+      "top1": 0,
+      "avg_points": 179.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 20.8,
+        "share": 5.2,
+        "top1": 0,
+        "avg_points": 208.2
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Jalen Suggs (10)",
+        "of_anchor": 11.3,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 197.1
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 178.4
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 2,
+        "avg_points": 222.7
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 207.8
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 223.7
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Nickeil Alexander-Walker (7)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 4,
+        "avg_points": 237.2
+       },
+       {
+        "combo": "Cooper Flagg + Onyeka Okongwu (9) + Jalen Suggs (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 199.0
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Onyeka Okongwu (9)",
+        "of_anchor": 9.5,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 164.6
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 186.1
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 164.9
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 170.8
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Jalen Suggs (10)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 182.8
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 155.7
+       },
+       {
+        "combo": "Nikola Jokic + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 130.7
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Onyeka Okongwu (9)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 168.1
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 20.8,
+        "share": 5.2,
+        "top1": 0,
+        "avg_points": 191.3
+       },
+       {
+        "combo": "Jamal Murray + Daniel Gafford (11) + Desmond Bane (12)",
+        "of_anchor": 18.5,
+        "share": 4.6,
+        "top1": 0,
+        "avg_points": 194.6
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 13.7,
+        "share": 3.4,
+        "top1": 0,
+        "avg_points": 185.4
+       },
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Daniel Gafford (11)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 178.8
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Daniel Gafford (11)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 190.0
+       },
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Desmond Bane (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 191.3
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Daniel Gafford (11)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 175.4
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Desmond Bane (12)",
+        "of_anchor": 4.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 204.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 664,
+    "am_share": 30.3,
+    "by_hour_pt": {
+     "03": 23,
+     "06": 19,
+     "07": 12,
+     "08": 21,
+     "09": 27,
+     "10": 49,
+     "11": 50,
+     "12": 32,
+     "13": 127,
+     "14": 187,
+     "15": 2,
+     "16": 24,
+     "17": 16,
+     "19": 38,
+     "23": 37
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "05d8fbcf-2ee8-4fc4-9d8c-ae6bb0e22e64",
+   "entries": 216,
+   "pods": 54,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 216,
+    "win": 243.8,
+    "median": 181.4,
+    "top1": 233.9,
+    "top1_over_median": 52.5,
+    "top5": 225.9,
+    "top5_over_median": 44.5,
+    "top10": 217.2,
+    "top10_over_median": 35.8,
+    "top20": 203.9,
+    "top20_over_median": 22.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 4.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 7.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 9.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 11.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kingston Flemings",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 18.7,
+     "drafted": 98.1
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 21.0,
+     "drafted": 98.1
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 21.8,
+     "drafted": 94.4
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 22.8,
+     "drafted": 81.5
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 22.8,
+     "drafted": 77.8
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 23.3,
+     "drafted": 64.8
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 23.5,
+     "drafted": 20.4
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 23.6,
+     "drafted": 29.6
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 23.6,
+     "drafted": 40.7
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "adp": 23.7,
+     "drafted": 11.1
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 23.8,
+     "drafted": 14.8
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 23.8,
+     "drafted": 20.4
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 23.8,
+     "drafted": 9.3
+    },
+    {
+     "player": "Buddy Hield",
+     "adp": 23.9,
+     "drafted": 11.1
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 16.7
+    },
+    {
+     "player": "DeMar DeRozan",
+     "adp": 23.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 23.9,
+     "drafted": 3.7
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 1.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Norman Powell",
+    "adp": 18.7,
+    "drafted": 98.1
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 8,
+    "<10": 4
+   },
+   "value": {
+    "field_fpoe": -22.2,
+    "top1_fpoe": 21.4,
+    "field_breakers": 2.56,
+    "top1_breakers": 2.67
+   },
+   "pairs": [
+    {
+     "pair": "Dyson Daniels + Anthony Black",
+     "rounds": "2/4",
+     "share": 16.2,
+     "lift": 2.98
+    },
+    {
+     "pair": "Cooper Flagg + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 15.3,
+     "lift": 2.81
+    },
+    {
+     "pair": "Jamal Murray + Dyson Daniels",
+     "rounds": "1/2",
+     "share": 15.3,
+     "lift": 2.81
+    },
+    {
+     "pair": "Cooper Flagg + Josh Giddey",
+     "rounds": "1/2",
+     "share": 13.9,
+     "lift": 2.56
+    },
+    {
+     "pair": "Jamal Murray + Anthony Black",
+     "rounds": "1/4",
+     "share": 13.4,
+     "lift": 2.47
+    },
+    {
+     "pair": "Jamal Murray + Desmond Bane",
+     "rounds": "1/3",
+     "share": 13.4,
+     "lift": 2.47
+    },
+    {
+     "pair": "Austin Reaves + Desmond Bane",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Cooper Flagg + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Kingston Flemings",
+     "rounds": "2/4",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Nikola Jokic + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Josh Giddey + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Cooper Flagg + Jalen Suggs",
+     "rounds": "1/3",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Austin Reaves + Walker Kessler",
+     "rounds": "1/2",
+     "share": 10.2,
+     "lift": 1.87
+    },
+    {
+     "pair": "Jamal Murray + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Onyeka Okongwu + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Cooper Flagg + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Nikola Jokic + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Austin Reaves + Daniel Gafford",
+     "rounds": "1/3",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Desmond Bane + Naji Marshall",
+     "rounds": "3/6",
+     "share": 9.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Jalen Suggs + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Nikola Jokic + Onyeka Okongwu",
+     "rounds": "1/3",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Jalen Suggs + Kingston Flemings",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Daniel Gafford + Santi Aldama",
+     "rounds": "3/5",
+     "share": 8.8,
+     "lift": 1.65
+    }
+   ],
+   "cores": [
+    {
+     "core": "Jamal Murray + Daniel Gafford + Dyson Daniels",
+     "share": 5.1
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Dyson Daniels",
+     "share": 5.1
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Nikola Jokic",
+     "share": 4.6
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Jalen Suggs + Cooper Flagg",
+     "share": 4.2
+    },
+    {
+     "core": "Onyeka Okongwu + Cooper Flagg + Josh Giddey",
+     "share": 3.7
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Austin Reaves",
+     "share": 3.7
+    },
+    {
+     "core": "Walker Kessler + Daniel Gafford + Austin Reaves",
+     "share": 3.2
+    },
+    {
+     "core": "Anthony Black + Jamal Murray + Dyson Daniels",
+     "share": 3.2
+    },
+    {
+     "core": "Jalen Suggs + Cooper Flagg + Josh Giddey",
+     "share": 2.8
+    },
+    {
+     "core": "Onyeka Okongwu + Nikola Jokic + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Jalen Suggs",
+     "share": 2.3
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Cooper Flagg + Josh Giddey",
+     "share": 2.3
+    },
+    {
+     "core": "Onyeka Okongwu + Walker Kessler + Austin Reaves",
+     "share": 2.3
+    },
+    {
+     "core": "Desmond Bane + Walker Kessler + Austin Reaves",
+     "share": 2.3
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Cooper Flagg",
+     "share": 2.3
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jamal Murray (3) + Dyson Daniels (5)",
+      "share": 15.3,
+      "lift": 2.81,
+      "top1": 0,
+      "avg_points": 188.2
+     },
+     {
+      "pair": "Austin Reaves (4) + Walker Kessler (6)",
+      "share": 10.2,
+      "lift": 1.87,
+      "top1": 0,
+      "avg_points": 175.2
+     },
+     {
+      "pair": "Jamal Murray (3) + Austin Reaves (4)",
+      "share": 6.5,
+      "lift": 1.19,
+      "top1": 0,
+      "avg_points": 206.4
+     },
+     {
+      "pair": "Jamal Murray (3) + Walker Kessler (6)",
+      "share": 3.2,
+      "lift": 0.6,
+      "top1": 0,
+      "avg_points": 179.4
+     },
+     {
+      "pair": "Austin Reaves (4) + Dyson Daniels (5)",
+      "share": 2.8,
+      "lift": 0.51,
+      "top1": 0,
+      "avg_points": 185.7
+     },
+     {
+      "pair": "Dyson Daniels (5) + Walker Kessler (6)",
+      "share": 0.5,
+      "lift": 0.09,
+      "top1": 0,
+      "avg_points": 170.3
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 1,
+        "avg_points": 229.5
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 14.8,
+        "share": 3.7,
+        "top1": 0,
+        "avg_points": 192.4
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Jalen Suggs (10)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 200.8
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 207.4
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 216.4
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Jalen Suggs (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 220.2
+       },
+       {
+        "combo": "Cooper Flagg + Walker Kessler (6) + Josh Giddey (8)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 194.5
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Daniel Gafford (11)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 193.2
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 18.5,
+        "share": 4.6,
+        "top1": 0,
+        "avg_points": 168.6
+       },
+       {
+        "combo": "Nikola Jokic + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 126.4
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 177.4
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Daniel Gafford (11)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 152.4
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Daniel Gafford (11)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 156.8
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Jalen Suggs (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 166.1
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Josh Giddey (8)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 160.0
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Suggs (10) + Daniel Gafford (11)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 162.3
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 25.9,
+        "share": 6.5,
+        "top1": 0,
+        "avg_points": 193.0
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 22.2,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 180.2
+       },
+       {
+        "combo": "Jamal Murray + Daniel Gafford (11) + Desmond Bane (12)",
+        "of_anchor": 14.8,
+        "share": 3.7,
+        "top1": 0,
+        "avg_points": 196.9
+       },
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Desmond Bane (12)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 186.2
+       },
+       {
+        "combo": "Jamal Murray + Jalen Suggs (10) + Desmond Bane (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 214.3
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Daniel Gafford (11)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.7
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Desmond Bane (12)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 210.2
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Jalen Suggs (10)",
+        "of_anchor": 1.9,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 201.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 20.8,
+    "by_hour_pt": {
+     "03": 4,
+     "06": 9,
+     "07": 6,
+     "08": 4,
+     "09": 8,
+     "10": 6,
+     "11": 8,
+     "12": 20,
+     "13": 27,
+     "14": 77,
+     "15": 31,
+     "19": 11,
+     "23": 5
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "339ac4b0-b351-489f-8a40-90b4f8ae6032",
+   "entries": 24,
+   "pods": 6,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 24,
+    "win": 234.3,
+    "median": 173.7,
+    "top1": 234.3,
+    "top1_over_median": 60.6,
+    "top5": 221.8,
+    "top5_over_median": 48.1,
+    "top10": 213.6,
+    "top10_over_median": 39.9,
+    "top20": 203.6,
+    "top20_over_median": 29.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 4.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dyson Daniels",
+     "adp": 5.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 7.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nickeil Alexander-Walker",
+     "adp": 7.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Onyeka Okongwu",
+     "adp": 9.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Suggs",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 11.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Desmond Bane",
+     "adp": 12.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Black",
+     "adp": 13.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kingston Flemings",
+     "adp": 15.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Goga Bitadze",
+     "adp": 16.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 16.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 18.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 21.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 21.8,
+     "drafted": 66.7
+    },
+    {
+     "player": "Isaac Okoro",
+     "adp": 22.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 22.8,
+     "drafted": 66.7
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 23.3,
+     "drafted": 66.7
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 23.5,
+     "drafted": 16.7
+    },
+    {
+     "player": "Rui Hachimura",
+     "adp": 23.6,
+     "drafted": 33.3
+    },
+    {
+     "player": "Wendell Carter Jr.",
+     "adp": 23.6,
+     "drafted": 66.7
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 23.8,
+     "drafted": 16.7
+    },
+    {
+     "player": "Lu Dort",
+     "adp": 23.8,
+     "drafted": 50.0
+    },
+    {
+     "player": "Tristan da Silva",
+     "adp": 23.8,
+     "drafted": 16.7
+    }
+   ],
+   "first_below_100": {
+    "player": "Naji Marshall",
+    "adp": 21.8,
+    "drafted": 66.7
+   },
+   "drafted_bands": {
+    "99.5+": 20,
+    "60-99.5": 4,
+    "10-60": 5,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": -23.6,
+    "top1_fpoe": 19.3,
+    "field_breakers": 2.54,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Matas Buzelis",
+     "rounds": "1/4",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Anthony Black + Isaac Okoro",
+     "rounds": "4/6",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Daniel Gafford + Quentin Grimes",
+     "rounds": "3/5",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Walker Kessler + Desmond Bane",
+     "rounds": "2/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Dyson Daniels + Isaac Okoro",
+     "rounds": "2/6",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Nikola Jokic + Onyeka Okongwu",
+     "rounds": "1/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Goga Bitadze",
+     "rounds": "2/4",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Jalen Suggs",
+     "rounds": "2/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Cooper Flagg + Nickeil Alexander-Walker",
+     "rounds": "1/2",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Josh Giddey + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Josh Giddey + Quentin Grimes",
+     "rounds": "2/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Daniel Gafford + Norman Powell",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Desmond Bane + Santi Aldama",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Jamal Murray + Santi Aldama",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Walker Kessler + Santi Aldama",
+     "rounds": "2/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Jamal Murray + Desmond Bane",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Dyson Daniels + Anthony Black",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Austin Reaves + Isaac Okoro",
+     "rounds": "1/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Onyeka Okongwu + Kingston Flemings",
+     "rounds": "3/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Nikola Jokic + Kingston Flemings",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Nic Claxton",
+     "rounds": "2/6",
+     "share": 12.5,
+     "lift": 3.45
+    },
+    {
+     "pair": "Nikola Jokic + Goga Bitadze",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Nickeil Alexander-Walker + Matas Buzelis",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Jalen Suggs + Matas Buzelis",
+     "rounds": "3/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Cooper Flagg + Jalen Suggs",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    }
+   ],
+   "cores": [
+    {
+     "core": "Nickeil Alexander-Walker + Jalen Suggs + Cooper Flagg",
+     "share": 12.5
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Walker Kessler",
+     "share": 8.3
+    },
+    {
+     "core": "Onyeka Okongwu + Nikola Jokic + Josh Giddey",
+     "share": 8.3
+    },
+    {
+     "core": "Walker Kessler + Daniel Gafford + Austin Reaves",
+     "share": 8.3
+    },
+    {
+     "core": "Cooper Flagg + Daniel Gafford + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "Jalen Suggs + Austin Reaves + Dyson Daniels",
+     "share": 4.2
+    },
+    {
+     "core": "Onyeka Okongwu + Nickeil Alexander-Walker + Nikola Jokic",
+     "share": 4.2
+    },
+    {
+     "core": "Jamal Murray + Daniel Gafford + Dyson Daniels",
+     "share": 4.2
+    },
+    {
+     "core": "Desmond Bane + Walker Kessler + Austin Reaves",
+     "share": 4.2
+    },
+    {
+     "core": "Onyeka Okongwu + Cooper Flagg + Josh Giddey",
+     "share": 4.2
+    },
+    {
+     "core": "Desmond Bane + Jamal Murray + Dyson Daniels",
+     "share": 4.2
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Nikola Jokic + Jalen Suggs",
+     "share": 4.2
+    },
+    {
+     "core": "Nickeil Alexander-Walker + Cooper Flagg + Daniel Gafford",
+     "share": 4.2
+    },
+    {
+     "core": "Onyeka Okongwu + Jamal Murray + Austin Reaves",
+     "share": 4.2
+    },
+    {
+     "core": "Nikola Jokic + Desmond Bane + Walker Kessler",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Austin Reaves (4) + Walker Kessler (6)",
+      "share": 12.5,
+      "lift": 2.3,
+      "top1": 0,
+      "avg_points": 171.8
+     },
+     {
+      "pair": "Jamal Murray (3) + Walker Kessler (6)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 194.2
+     },
+     {
+      "pair": "Austin Reaves (4) + Dyson Daniels (5)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 158.9
+     },
+     {
+      "pair": "Jamal Murray (3) + Dyson Daniels (5)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 181.7
+     },
+     {
+      "pair": "Jamal Murray (3) + Austin Reaves (4)",
+      "share": 4.2,
+      "lift": 0.77,
+      "top1": 0,
+      "avg_points": 203.6
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 50.0,
+        "share": 12.5,
+        "top1": 1,
+        "avg_points": 222.2
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Daniel Gafford (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 202.7
+       },
+       {
+        "combo": "Cooper Flagg + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 190.3
+       },
+       {
+        "combo": "Cooper Flagg + Nickeil Alexander-Walker (7) + Daniel Gafford (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 213.6
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 2,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Josh Giddey (8) + Onyeka Okongwu (9)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 143.8
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Onyeka Okongwu (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 151.4
+       },
+       {
+        "combo": "Nikola Jokic + Nickeil Alexander-Walker (7) + Jalen Suggs (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 161.2
+       },
+       {
+        "combo": "Nikola Jokic + Walker Kessler (6) + Desmond Bane (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 172.5
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Onyeka Okongwu (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 177.7
+       },
+       {
+        "combo": "Nikola Jokic + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 177.7
+       },
+       {
+        "combo": "Nikola Jokic + Onyeka Okongwu (9) + Desmond Bane (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 177.7
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Walker Kessler (6) + Desmond Bane (12)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 194.2
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Daniel Gafford (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 189.7
+       },
+       {
+        "combo": "Jamal Murray + Dyson Daniels (5) + Desmond Bane (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 173.7
+       },
+       {
+        "combo": "Jamal Murray + Onyeka Okongwu (9) + Jalen Suggs (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 203.6
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 16.7,
+    "by_hour_pt": {
+     "08": 1,
+     "09": 3,
+     "12": 4,
+     "14": 8,
+     "15": 8
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
