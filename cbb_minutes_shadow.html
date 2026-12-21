@@ -236,16 +236,27 @@ function computeFinal() {
   S.final = fin; S.outBy = by;
 }
 
+// the page's data: this site's hand build first (analysis/cbb/dk/), else the mirror's cbb_shadow/, built the evening
+// before by battle-royale-research's nba_adp_poll (2026-12-21, Jon via the hub). PREVIOUS: this site's only.
+// both: team_lines, one file for every slate: the mirror's too, a team the site's lacks taken from it
+async function shadowData(path, both) {
+  var a = null, b = null;
+  try { var r = await fetch("analysis/cbb/dk/" + path + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) a = await r.json(); } catch (e) {}
+  if (a && !both) return a;
+  try { var m = await fetch(MIRROR + "cbb_shadow/" + path + "?t=" + Date.now(), { cache: "no-store" }); if (m.ok) b = await m.json(); } catch (e) {}
+  if (a && b && both) { Object.keys(b.teams || {}).forEach(function (t) { if (!(a.teams || {})[t]) (a.teams = a.teams || {})[t] = b.teams[t]; }); return a; }
+  return a || b;
+}
 async function pick(dg) {
   S.slate = S.doc.slates.find(function (s) { return String(s.draft_group_id) === String(dg); });
   var pl = S.slate.players;
   S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
   S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
   S.tg = null; S.st = null;
-  try { var u = await fetch("analysis/cbb/dk/team_stints/" + slateName() + ".json?t=" + Date.now(), { cache: "no-store" }); if (u.ok) S.st = await u.json(); } catch (e) {}
-  try { var t = await fetch("analysis/cbb/dk/team_games/" + slateName() + ".json?t=" + Date.now(), { cache: "no-store" }); if (t.ok) S.tg = await t.json(); } catch (e) {}
+  S.st = await shadowData("team_stints/" + slateName() + ".json");
+  S.tg = await shadowData("team_games/" + slateName() + ".json");
   S.lines = {};        // each team's pregame lines (scripts/dk_team_lines.py; the minutes card's source)
-  try { var tl = await fetch("analysis/cbb/dk/team_lines.json?t=" + Date.now(), { cache: "no-store" }); if (tl.ok) S.lines = (await tl.json()).teams || {}; } catch (e) {}
+  var tl = await shadowData("team_lines.json", true); if (tl) S.lines = tl.teams || {};
   var m = await marks(dg); S.outs = m.outs; S.marksFrom = m.from;
   S.gj = {}; S.rule = {}; S.gjOff = {};
   var files = await srcFiles(dg);
@@ -956,8 +967,10 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
   var sl = S.doc.slates.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }), today = ptDay(Date.now());
   $("slate").innerHTML = sl.map(function (s) { return '<option value="' + s.draft_group_id + '">' + s.day + " · " + s.games + " games · " + s.draft_group_id + "</option>"; }).join("");
   var want = new URLSearchParams(location.search).get("slate");
+  // today's not started, then the next not started (the evening before: tomorrow's once today's locks; 2026-12-21, Jon
+  // via the hub), then today's, then the last. PREVIOUS: today's not started, today's, any future, the last
   var def = sl.find(function (s) { return String(s.draft_group_id) === want; }) || sl.find(function (s) { return s.day === today && new Date(s.start) > Date.now(); }) ||
-            sl.find(function (s) { return s.day === today; }) || sl.find(function (s) { return new Date(s.start) > Date.now(); }) || sl[sl.length - 1];
+            sl.find(function (s) { return new Date(s.start) > Date.now(); }) || sl.find(function (s) { return s.day === today; }) || sl[sl.length - 1];
   $("slate").value = def.draft_group_id;
   pick(def.draft_group_id);
 })();
