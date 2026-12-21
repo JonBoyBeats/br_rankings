@@ -1720,6 +1720,12 @@ var VA_PD = { main: { r: 0.10, q: 0.10, K: 5 }, flagship: { r: 0.00, q: 0.14, K:
 // PREVIOUS (the shown ownership, gamma 1) is the nightly shadow; review at 10 Pull Up Jumper slates from 12-08 (revert if
 // PREVIOUS is closer on the lineup-ownership KS on 7+). A class left out keeps the shown ownership.
 var OWN_GAMMA = { flagship: 1.05 };
+/* 1.05 -> 1.10 from the 2026-12-22 slate (Jon, 2026-12-21): the Pull Up Jumper's real field runs chalkier than the mains' (summed
+   real ownership 54 vs 46 since 12-15; our flagship entries sat in its two least-owned fifths 54% of the time), so the target
+   moves toward the chalk. A guess at the size, in the measured direction; slates before OWN_GAMMA_STEP.from keep 1.05, so
+   every replay and guard of an earlier slate is unchanged. PREVIOUS: OWN_GAMMA_STEP.flagship = 1.05 (or from a later date). */
+var OWN_GAMMA_STEP = { from: "2026-12-22", flagship: 1.10 };
+function ownGamma(t) { var g = OWN_GAMMA[t]; return g != null && OWN_GAMMA_STEP[t] != null && !!slate && String(slate.day || "") >= OWN_GAMMA_STEP.from ? OWN_GAMMA_STEP[t] : g; }
 // T3's live arm redefined (2026-12-10; the owner via the hub, 12-09, option A; battle-royale-research
 // reports/2026/cbb/own_study/2026-12-09_puj_gamma.md): from the 2026-12-10 slate a gamma'd class draws toward the ownership
 // shown (the 12-10 stack and its 80 cap) ^ OWN_GAMMA (1.05). PREVIOUS (slates before PUJ_GAMMA.from, or Pull Up Jumper field
@@ -1775,11 +1781,11 @@ function vaField(F0) {
   var types = null, fld, pujNew = pujNewLive(), puj = null;
   if (F0.field_pool && F0.field_pool.length && F0.field && F0.field.length) {
     types = {}; Object.keys(VA_PD).forEach(function (t) {
-      var tgt = OWN_GAMMA[t] == null ? own : pujNew ? ownTarget(own, OWN_GAMMA[t])                // T3 from 12-10: the shown own
+      var tgt = OWN_GAMMA[t] == null ? own : pujNew ? ownTarget(own, ownGamma(t))                // T3 from 12-10: the shown own
               : F0.own ? ownTarget(F0.own, OWN_GAMMA_PREV[t]) : own;                                  // T3 before: the field file's
       types[t] = DKSim.vaFieldPD(F0.field_pool, tgt, VA_PD[t], F0.field.length, 11); });
     if (!types.flagship) types.flagship = vaReweight(F0.field, own);      // a flagship without its own P+D keeps PREVIOUS
-    if (OWN_GAMMA.flagship != null) puj = pujNew ? { gamma: OWN_GAMMA.flagship, base: imp ? "stack" : "shown" } : { gamma: OWN_GAMMA_PREV.flagship, base: "field" };
+    if (OWN_GAMMA.flagship != null) puj = pujNew ? { gamma: ownGamma("flagship"), base: imp ? "stack" : "shown" } : { gamma: OWN_GAMMA_PREV.flagship, base: "field" };
     else puj = { gamma: 1, base: imp ? "stack" : "shown" };
     fld = types.main;
   } else fld = vaReweight(F0.field || [], own);
@@ -6925,6 +6931,14 @@ var SWAP_FIT_MIN = 5;
    nights: 7.17 seed 11, 7.21 seed 12; scripts/dk_ls_hc_live.py). Display only: the swaps are chosen as before
    (DKSwap.restate). CBB only; 0 turns it off. */
 var SWAP_HC = 7.17;
+/* The two holds (2026-12-21, Jon; college only, NBA as before): late swap leaves a lineup alone when its stated chance of a top-1%
+   finish is under SWAP_HOLD.top1 (0.5%: swing with the lineups that have a shot, leave the rest), and never makes a swap that
+   lowers the lineup's summed projected ownership by more than SWAP_HOLD.drop (20%) of what it had as entered. Such a proposal is
+   not made at all (DKSwap.run's o.hold): its card reads Held with the reason, and the log keeps it. PREVIOUS: SWAP_HOLD.on false
+   (every proposal made and accepted by default). Measured on the 15 logged slates (742 swaps): top 10% 10.8% -> 11.9%, top 25%
+   32.5% -> 34.5%, top 1% unchanged at 1.35%; better on 6 slates, worse on none; a 15% to 25% drop limit gives the same result. */
+var SWAP_HOLD = { on: true, top1: 0.005, drop: 0.20 };
+function swapHold(own) { return CBB_ONLY && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own } : null; }
 function swapChalkFit(st, own) {
   var cnt = {}, tot = 0;
   st.entries.forEach(function (e) { e.slots.forEach(function (x) { if (x.name) { cnt[x.name] = (cnt[x.name] || 0) + 1; tot++; } }); });
@@ -7067,12 +7081,12 @@ function swapNoLiveHtml() {     // the started players no live score found, in r
    and a swap bringing in a player already at the limit is passed over for the next best (DKSwap.run's o.check / o.commit; the
    card's Skipped line). A player already over it as entered stays; he is only never added. (2) The Projected ownership field
    (no standings) draws toward the contest type's field gamma, as its fill field does (fieldFor: ownTarget(the ownership, gamma),
-   Mains 1.00 = the ownership as is, Flagship OWN_GAMMA.flagship 1.05, Small / Sharp smallGamma 1.10 / 1.20). Contest standings
+   Mains 1.00 = the ownership as is, Flagship ownGamma: 1.05, 1.10 from the 2026-12-22 slate, Small / Sharp smallGamma 1.10 / 1.20). Contest standings
    (the default field) is unchanged. */
 function typeFieldGamma(c) {
   var t = contestType(c);
   if (t === "small" || t === "sharp") { var g = smallGamma(c); if (g != null) return g; t = "flagship"; }      // smallShape "flag": the Pull Up Jumper's
-  return t === "flagship" && OWN_GAMMA.flagship != null ? OWN_GAMMA.flagship : 1;
+  return t === "flagship" && OWN_GAMMA.flagship != null ? ownGamma("flagship") : 1;
 }
 function swapTypeOwn(own, c) { if (!CBB_ONLY || !c) return own; var g = typeFieldGamma(c); return g === 1 ? own : ownTarget(own, g); }
 // {type: {cap, n, lim, cnt: {id: entries}}, _type: {entryId: type}} over the entries file, or null (NBA, no entries file)
@@ -7107,6 +7121,12 @@ function swapExpoHooks(T) {
    for Flagship, its tracked flags (flagshipFlags: 8K<25, <2 mid). Ownership: with a contest's standings loaded, the real
    %Drafted from them (st.own; a standings file listing only started players' ownership gives the real figure for those and the
    page's for the rest, said so); without standings, the page's ownership (projected). */
+// a held proposal's reason and the swaps it would have made (the two holds, SWAP_HOLD)
+function swapHeldTxt(h, nm) {
+  var why = h.kind === "dead" ? "this lineup's top-1% chance is " + (100 * h.top1).toFixed(1) + "% (under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%), so it is left alone"
+                              : "the swap would lower the lineup's ownership by " + Math.round(-100 * h.drop) + "% (over " + Math.round(100 * SWAP_HOLD.drop) + "%)";
+  return why + ". Not made: " + (h.steps || []).map(function (x) { return nm(x[0]) + " \u2192 " + nm(x[1]); }).join(", ");
+}
 var SWAP_RULE_TXT = { a: "(a) a $8K+ player under 25% owned", b: "(b) 2+ players under 10%", c: "(c) $300+ salary left", d: "(d) under 2 players at 10-20%" };
 function swapRuleOwn(st, at) {
   if (!st || !st.own || !Object.keys(st.own).length) return { src: "page", f: null };
@@ -7168,7 +7188,7 @@ async function swapRun() {
       (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
       $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
       var g5 = CBB_ONLY ? typeFieldGamma(c5) : 1;
-      swapJob(jobs, [Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX))],
+      swapJob(jobs, [Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EX))],
         (function (c5, cid5, g5, ours5) { return function (res5) {
       res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; if (CBB_ONLY) p.gamma = g5; swapRuleMark(p, c5, { src: "page", f: null }); out.push(p); });
       notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" + (g5 !== 1 ? " ^ " + g5.toFixed(2) + " (" + CTYPES[contestType(c5)] + ")" : "") +
@@ -7190,8 +7210,8 @@ async function swapRun() {
     $("swapStatus").textContent = "Contest " + (i + 1) + " of " + SWAP.stand.length + ": " + (c.name || cid) + "…"; await tick();
     var mode = $("swapChalk").value, fit = swapChalkFit(st, own), chalk = mode === "auto" ? fit.p : +mode || 1, alt = chalk === 1 ? 2 : 1;
     var EXa = swapExpoCopy(EX);       // the other chalk assumption's proposals: the same cap from the state before this contest
-    swapJob(jobs, [Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EX)),
-      Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0 }, swapExpoHooks(EXa))],
+    swapJob(jobs, [Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EX)),
+      Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EXa))],
       (function (f, st, c, cid, mode, fit, chalk, alt) { return function (res, resAlt) {
     var altBy = {}; resAlt.proposals.forEach(function (p) { altBy[p.entryId] = p; });
     res.proposals.forEach(function (p) { var a = altBy[p.entryId], k = function (x) { return x.steps.map(function (y) { return y.swap.join(">"); }).join(","); };
@@ -7222,6 +7242,8 @@ async function swapRun() {
   var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
   var incTxt = Object.keys(inc).sort(function (a, b) { return inc[b] - inc[a]; }).map(function (id) { var r = byId(id); return (r ? shortName(r.name) : id) + " \u00d7" + inc[id]; }).join(", ");
   if (incTxt) notes.unshift("Swaps bring in: " + incTxt);
+  var nDead = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "dead"; }).length, nDrop = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "drop"; }).length;
+  if (nDead || nDrop) notes.unshift("Held by your rules: " + nDead + " lineup(s) with a top-1% chance under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%, " + nDrop + " swap(s) lowering ownership over " + Math.round(100 * SWAP_HOLD.drop) + "%");
   var nDup = out.filter(function (p) { return (p.skipped || []).some(function (k) { return k.why.kind === "dup"; }); }).length;
   var nRule = out.filter(function (p) { var q = swapPick(p); return q.steps.length && q.rules && (q.rules.after.fails || (q.rules.after.flags && q.rules.after.flags.length)); }).length;
   if (nRule) notes.push(nRule + " swapped lineup" + (nRule === 1 ? " breaks its" : "s break their") + " contest type's rules or carr" + (nRule === 1 ? "ies" : "y") + " a flagship flag (a warning on the card; still proposed)");
@@ -7281,7 +7303,7 @@ function renderSwap() {
       (p0.now != null ? p0.now + " pts now" : "") + (p0.rank ? ' <span class="muted" title="His place in the standings file, as downloaded">\u00b7 #' + p0.rank + " of " + p0.N + " in the file</span>" : "") + "</span></div>" +
       (p.steps.length ? p.steps.map(function (x) { var g = x.score.ev - prev.ev; prev = x.score;
         return '<div class="sw">' + esc(nm(x.swap[0])) + " \u2192 <b>" + esc(nm(x.swap[1])) + "</b> (+$" + g.toFixed(2) + ")</div>"; }).join("") :
-        (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? '<div class="sw bad swapNoPayCard">No swap proposed: this contest has no payouts, so no swap can be valued</div>' : '<div class="sw">Keep it: no swap adds expected payout</div>') +
+        (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? '<div class="sw bad swapNoPayCard">No swap proposed: this contest has no payouts, so no swap can be valued</div>' : (p.held ? '<div class="sw swapHeld">Held: ' + esc(swapHeldTxt(p.held, nm)) + "</div>" : '<div class="sw">Keep it: no swap adds expected payout</div>')) +
       swapSkipHtml(p, nm) + swapRuleHtml(p) +
       '<div class="mut">EV $' + p.cur.ev.toFixed(2) + " \u2192 $" + last.ev.toFixed(2) + " \u00b7 cash " + Math.round(100 * p.cur.cash) + "% \u2192 " + Math.round(100 * last.cash) + "% \u00b7 top 1% " +
       (100 * p.cur.top1).toFixed(1) + "% \u2192 " + (100 * last.top1).toFixed(1) + "%</div>" +
@@ -7342,7 +7364,9 @@ function swapLog(edits) {
      the hub, the late swap audit; college only, swapRuleMark's): type, rules {set, own, before: {fails, flags}, after: {fails, flags}} */
   if (CBB_ONLY) entry.entries.forEach(function (e, k) { var p0 = SWAP.res[k], p = swapPick(p0), c = e.contest ? contestOf(e.contest) : null;
     e.type = c ? contestType(c) : null;
-    if (p.rules) e.rules = { set: p.rules.set, own: p.rules.own, before: p.rules.before, after: p.rules.after }; });
+    if (p.rules) e.rules = { set: p.rules.set, own: p.rules.own, before: p.rules.before, after: p.rules.after };
+    if (p.held) e.held = { kind: p.held.kind, top1: p.held.top1, drop: p.held.drop, steps: p.held.steps, ev: p.held.ev, own: p.held.own }; });     // the two holds (2026-12-21)
+  if (CBB_ONLY && SWAP_HOLD.on) entry.hold = { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop };
   if (CBB_ONLY && SWAP_HC) entry.hc = SWAP_HC;      // the stated figures were the display haircut's (2026-12-04)
   // the small group's late swap, measured (the owner via the hub, 2026-12-07; logging only): the field the swaps were drawn
   // against (own: projected ownership; stand: standings) and the contests whose real lineups (standings) were loaded

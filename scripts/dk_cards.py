@@ -616,10 +616,13 @@ def own_rows():
 OWN_GAMMA = {"flagship": 1.05}
 OWN_GAMMA_PREV = {"flagship": 1.25}
 OWN_GAMMA_FROM = "2026-12-10"
+OWN_GAMMA_STEP = {"from": "2026-12-22", "flagship": 1.10}      # dk.html OWN_GAMMA_STEP (Jon, 2026-12-21): 1.05 -> 1.10 from the 12-22 slate
 
 
 def own_gamma(cls, date):
     """The flagship-class gamma the page drew toward on that night (None for a class with no gamma)."""
+    if (date or "") >= OWN_GAMMA_STEP["from"] and cls in OWN_GAMMA_STEP and cls in OWN_GAMMA:
+        return OWN_GAMMA_STEP[cls]
     return (OWN_GAMMA if (date or "") >= OWN_GAMMA_FROM else OWN_GAMMA_PREV).get(cls)
 MAIN_NAMES = ("and-one", "quarter jukebox", "dime time", "high five")
 

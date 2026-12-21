@@ -384,6 +384,25 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   check("board: scale 1 scores exactly as the plain board (" + S + " nights; some payout)", sc.some(([a]) => a.ev > 0) && sc.every(([a, b]) => a.ev === b.ev && a.top1 === b.top1 && a.cash === b.cash && a.pays.join() === b.pays.join()),
         JSON.stringify(sc.map(([a, b]) => [a.ev, b.ev, a.top1, b.top1, a.cash, b.cash]))); }
 
+// the two holds (2026-12-21, Jon): a lineup with almost no shot at the top is left alone; a swap lowering the lineup's summed
+// ownership by more than the limit is not made; limits nothing reaches change nothing
+{ const seedR = () => { let x = 21; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+  const base = { by, own: C.own, field: 120, plays: { "401920515": PL }, at: AT, nights: nights7, ids: ids7, table: tableE, M: 6, maxSwaps: 2, ours: OURS.rows };
+  const u = W.run(Object.assign({ random: seedR() }, base));
+  const off = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 10 } }, base));
+  check("hold: limits nothing reaches leave every proposal as without them", u.proposals.some(p => p.steps.length) && JSON.stringify(off.proposals) === JSON.stringify(u.proposals));
+  const dead = W.run(Object.assign({ random: seedR(), hold: { top1: 2, drop: null } }, base));
+  check("hold: under hold.top1 every proposal is dropped: the entry kept as entered, held 'dead' with the swaps not made",
+        dead.proposals.every(p => !p.steps.length && p.next.join() === p.ids.join() && (!p.held || (p.held.kind === "dead" && p.held.steps.length > 0 && p.held.top1 === p.cur.top1))) &&
+        dead.proposals.filter(p => p.held).length > 0, JSON.stringify(dead.proposals.map(p => [p.steps.length, p.held && p.held.kind])));
+  const ins = {}; u.proposals.forEach(p => p.steps.forEach(x => { ins[x.swap[1]] = 1; }));
+  const own2 = {}; ids7.forEach(id => { own2[id] = ins[id] ? 0 : 1; });
+  const sum = ids => ids.reduce((t, id) => t + (own2[id] || 0), 0);
+  const dr = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 0.10, own: own2 } }, base));
+  check("hold: a swap lowering the lineup's summed ownership by more than hold.drop is not made (held 'drop'); the ones made stay within it",
+        dr.proposals.filter(p => p.held).length > 0 && dr.proposals.every(p => p.held ? (p.held.kind === "drop" && p.held.drop < -0.10 && !p.steps.length && p.next.join() === p.ids.join())
+          : (!p.steps.length || (sum(p.steps[p.steps.length - 1].ids) - sum(p.ids)) / sum(p.ids) >= -0.10)), JSON.stringify(dr.proposals.map(p => [p.steps.length, p.held && [p.held.kind, p.held.drop]]))); }
+
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
 console.log(`${passes.length} passed, ${fails.length} failed`);

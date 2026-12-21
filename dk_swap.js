@@ -588,7 +588,9 @@
      nights: S rows aligned with ids (the full-game simulated points), ids, table: {place: payout}, M, random, maxSwaps,
      chalk: the field's lean to the chalk in its hidden slots, the ownership weights raised to it (1 as projected, 2
      chalk-heavy: small top-heavy contests turn on it, 2026-11-21's winner-take-all flipped between the two), hc (optional,
-     2026-12-04: the display haircut in points, restate; the swaps chosen as without it)}.
+     2026-12-04: the display haircut in points, restate; the swaps chosen as without it), hold (optional, 2026-12-21: {top1, drop,
+     own}, the two holds below: a proposal on a lineup under hold.top1 to reach the top 1%, or lowering its summed ownership by
+     more than hold.drop, is dropped and reported as held)}.
      -> {proposals: [{entryId, ids, cur, steps, next}], stats: {entries, field, unmatched, unknownGames, nolive (started
      players with no live score), draws, fallback, hiddenMass}} */
   function run(o) {
@@ -668,6 +670,23 @@
       var late = !!o.deadline && Date.now() > o.deadline, f0 = late ? B.score(e, lineups[e].map(function (x) { return x[1]; }), true) : null;
       var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
       if (Bh) restate(Bh, e, lineups[e], p);
+      /* the two holds (2026-12-21, Jon; o.hold {top1, drop, own}, the page's, college): a lineup with almost no shot at the top
+         is left alone (its stated top-1% chance as entered, p.cur.top1, under hold.top1), and so is a swap that would lower the
+         lineup's summed projected ownership (hold.own, the page's ownership before any type gamma) by more than hold.drop of
+         what it had as entered. The whole proposal is dropped (the entry kept as entered, nothing claimed from the exposure
+         cap); q.held keeps why and the swaps it would have made. No o.hold: as before. On the 15 logged slates (742 swaps):
+         top 10% 10.8% as played -> 11.9%, better on 6 slates, worse on none; 15% to 25% gives the same result. */
+      var held = null;
+      if (o.hold && p.steps.length) {
+        var HO = o.hold.own || o.own || {}, sumOwn = function (ids) { return ids.reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
+        var ob = sumOwn(r.ids), oa = sumOwn(p.steps[p.steps.length - 1].ids), rel = ob > 0 ? (oa - ob) / ob : 0;
+        if (o.hold.top1 != null && p.cur.top1 < o.hold.top1) held = { kind: "dead", top1: p.cur.top1 };
+        else if (o.hold.drop != null && rel < -o.hold.drop) held = { kind: "drop", drop: rel };
+        if (held) {
+          held.steps = p.steps.map(function (x) { return x.swap; }); held.ev = p.steps[p.steps.length - 1].score.ev; held.own = [ob, oa];
+          p.steps = []; p.paysAfter = p.paysNow; if (p.raw) p.raw.steps = [];
+        }
+      }
       var next = p.steps.length ? applySwaps(r.ids, p.steps.map(function (x) { return x.swap; }), by, started) : r.ids.slice();
       now_[e] = p.steps.length ? p.steps[p.steps.length - 1].ids : r.ids;
       if (o.commit) o.commit(r.entryId, r.ids, now_[e]);
@@ -676,6 +695,7 @@
       if (p.raw) q.raw = p.raw;
       if (p.skipped && p.skipped.length) q.skipped = p.skipped;
       if (late) q.late = true;
+      if (held) q.held = held;
       if (o.onEntry) o.onEntry();
       return q;
     });
