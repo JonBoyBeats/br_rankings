@@ -662,6 +662,45 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const p1 = await pv();
     check("like " + T0 + ": hiding one leaves the list and the average (" + p1.avg + ")", p1.n === like(T0).length - 1 && p1.avg === avgWant([ev]), JSON.stringify([p1, avgWant([ev])]));
     await pg.click(TS + ' table.tlt [data-showhid], ' + TS + ' [data-showhid]'); await pg.click(TS + ' table.tlt [data-hide][data-ev="' + ev + '"]'); await pg.click(TS + ' [data-showhid]').catch(() => {});
+    // filtered games (Jon via the hub, 2026-12-21): out by default like hidden ones; Show hidden brings them back dimmed with a
+    // "filtered" tag and a +; + adds one (stored "in" with the hide state), the average and the count line take it; − undoes it
+    const nf = TG.teams[T0].games.length - like(T0).length;
+    const sh0 = await pg.evaluate(t => (document.querySelector(t + " [data-showhid]") || {}).textContent, TS);
+    check("filtered: out of the list by default; the toggle counts them (" + sh0 + ")", sh0 === "Show hidden (0) · filtered (" + nf + ")", sh0);
+    await pg.click(TS + " [data-showhid]");
+    const fv = await pg.evaluate(t => { const rows = [...document.querySelectorAll(t + " table.tlt tbody tr")];
+      return { n: rows.length, flt: rows.filter(r => r.classList.contains("flt")).length, tag: rows.filter(r => r.classList.contains("flt") && /filtered/.test(r.querySelector("td.op").textContent) && r.querySelector("[data-incl]")).length,
+        op: rows.filter(r => r.classList.contains("flt")).map(r => getComputedStyle(r.querySelector("td")).opacity)[0], hid: rows.filter(r => r.classList.contains("hid")).length, avg: document.querySelector(t + " [data-avg]").textContent }; }, TS);
+    check("filtered: Show hidden lists the whole season, the " + nf + " filtered dimmed with the tag and a +; the average still leaves them out",
+      fv.n === TG.teams[T0].games.length && fv.flt === nf && fv.tag === nf && +fv.op < 1 && fv.hid === 0 && fv.avg === avgWant([]), JSON.stringify(fv));
+    const addG = TG.teams[T0].games.find(g => !like(T0).includes(g) && g.p[pid] && g.p[pid][0] > 0);
+    await pg.click(TS + ' [data-incl][data-ev="' + addG.event + '"]');
+    const avgAdd = (() => { const all = like(T0).concat([addG]), pl = all.filter(g => g.p[pid] && g.p[pid][0] > 0), m = pl.reduce((x, g) => x + g.p[pid][0], 0), st = pl.filter(g => g.p[pid][1]).length;
+      return "avg " + f1(m / pl.length) + " min · S " + st + "/" + pl.length + " · " + pl.length + " games"; })();
+    const ad = await pg.evaluate(([t, tm, ev]) => ({ avg: document.querySelector(t + " [data-avg]").textContent, line: document.querySelector("[data-like]").textContent, ls: JSON.parse(localStorage.getItem("dkshadow:hide:" + tm))[ev],
+      row: (() => { const b = document.querySelector(t + ' [data-unincl][data-ev="' + ev + '"]'), r = b && b.closest("tr"); return r ? [r.className, r.querySelector("td.op .tag.ad") ? 1 : 0] : null; })(), sh: document.querySelector(t + " [data-showhid]").textContent }), [TS, T0, addG.event]);
+    check("filtered: + adds the " + addG.date + " game: the average takes it (" + ad.avg + "), the line says +1 added, stored \"in\", the row undimmed with − to undo",
+      ad.avg === avgAdd && ad.line === like(T0).length + " of " + TG.teams[T0].games.length + " games match tonight +1 added" && ad.ls === "in" && ad.row && ad.row[0] === "" && ad.row[1] === 1 && /filtered \(/.test(ad.sh) && ad.sh.includes("(" + (nf - 1) + ")"), JSON.stringify([ad, avgAdd]));
+    await pg.click(TS + " [data-showhid]");
+    const ad2 = await pg.evaluate(t => [document.querySelectorAll(t + " table.tlt tbody tr").length, document.querySelector(t + " [data-avg]").textContent], TS);
+    check("filtered: with Show hidden off the added game stays in the list (" + ad2[0] + " rows)", ad2[0] === like(T0).length + 1 && ad2[1] === avgAdd, JSON.stringify(ad2));
+    await pg.click(TS + " [data-showhid]"); await pg.click(TS + ' [data-unincl][data-ev="' + addG.event + '"]'); await pg.click(TS + " [data-showhid]");
+    const ad3 = await pg.evaluate(([t, tm]) => [document.querySelector(t + " [data-avg]").textContent, document.querySelector("[data-like]").textContent, localStorage.getItem("dkshadow:hide:" + tm)], [TS, T0]);
+    check("filtered: − takes it out again (average, line and the stored state back)", ad3[0] === avgWant([]) && !/added/.test(ad3[1]) && ad3[2] === "{}", JSON.stringify(ad3));
+    // Clear (Jon via the hub, 2026-12-21): a confirm; cancel does nothing; OK sets every player on the team to 0, red, others untouched
+    const before = await pg.evaluate(() => JSON.stringify(S.jon));
+    pg.once("dialog", d => d.dismiss()); await pg.click('[data-clear="' + T0 + '"]');
+    const cl0 = await pg.evaluate(() => JSON.stringify(S.jon));
+    pg.once("dialog", d => d.accept()); await pg.click('[data-clear="' + T0 + '"]');
+    const cl = await pg.evaluate(t => { const ids = S.rows.filter(r => r.team === t).map(r => r.id), others = S.rows.filter(r => r.team !== t);
+      return { zero: ids.every(i => S.jon[i] === 0), inputs: [...document.querySelectorAll('.team[data-team="' + t + '"] input[data-j]')].map(x => x.value), tot: document.querySelector('.thd [data-tot="' + t + '"]').textContent,
+        cls: document.querySelector('.thd [data-tot="' + t + '"]').className, tab: document.querySelector('[data-tab="' + t + '"] .tot').className, others: others.map(r => S.jon[r.id]), stored: JSON.parse(localStorage.getItem("dkshadow:" + S.slate.draft_group_id)).jon[ids[0]] }; }, T0);
+    const othersBefore = JSON.parse(before), othersWant = await pg.evaluate(t => S.rows.filter(r => r.team !== t).map(r => r.id), T0);
+    check("clear: cancel leaves every number as it was", cl0 === before);
+    check("clear: OK sets every " + T0 + " player to 0 (" + cl.inputs.length + " inputs), the total 0 / 200 in red on the header and the tab, stored; other teams untouched",
+      cl.zero && cl.inputs.length > 0 && cl.inputs.every(v => v === "0") && cl.tot === "0 / 200" && / bad$/.test(cl.cls) && / bad$/.test(cl.tab) && cl.stored === 0 &&
+      JSON.stringify(cl.others) === JSON.stringify(othersWant.map(i => othersBefore[i])), JSON.stringify(cl).slice(0, 400));
+    await pg.evaluate(o => { S.jon = o; render(); }, othersBefore);
     // 5 / 7 / 10 turn it off, remembered; Like tonight turns it back on
     await pg.click('#nSeg button[data-n="7"]');
     const off = await pg.evaluate(t => ({ like: !!document.querySelector(t + " [data-like]"), fl: document.querySelectorAll("#games .fl").length, ls: localStorage.getItem("dkshadow:like"), n: document.querySelectorAll(t + " table.tlt tbody tr").length }), TS);
