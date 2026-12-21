@@ -28,6 +28,8 @@ from collections import defaultdict
 import dk_minutes_card as C
 
 SH = os.path.join(C.DK, "shadow_minutes")
+# slates whose jon_blind isn't blind: 158516 (12-21) was worked with GJ visible before the reveal existed (the hub, 2026-12-21)
+NOT_BLIND = {"2026-12-21_158516"}
 
 
 def r1(v):
@@ -83,7 +85,7 @@ def main():
         g.append({"dk_id": i, "team": r["team"], "game": r["game"], "act": C.f(r["min"]) or 0.0, "ours": final.get(i, 0.0),
                   "snap": C.f(s["ours"]) if s else None, "jon": C.f(s["jon"]) if s else None, "gj": gj.get(i),
                   "changed": bool(s and s.get("changed") == "1"), "lo": C.f(s.get("jon_lo")) if s else None,
-                  "hi": C.f(s.get("jon_hi")) if s else None, "blind": C.f(s.get("jon_blind")) if s else None})
+                  "hi": C.f(s.get("jon_hi")) if s else None, "blind": C.f(s.get("jon_blind")) if s and a.slate not in NOT_BLIND else None})
     touched = sorted({r["team"] for r in g if r["changed"]})
     for r in g:
         r["touched"] = r["team"] in touched
@@ -91,7 +93,7 @@ def main():
     for r in g:
         teams[r["team"]].append(r)
     doc = {"kind": "dk-cbb-shadow-minutes-grade", "slate": a.slate, "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-           "save": bool(sv), "saved_at": (sv[0].get("saved_at") if sv else None), "late_rows": late, "touched_teams": touched, "gj_rows": sum(r["gj"] is not None for r in g),
+           "save": bool(sv), "blind_excluded": a.slate in NOT_BLIND, "saved_at": (sv[0].get("saved_at") if sv else None), "late_rows": late, "touched_teams": touched, "gj_rows": sum(r["gj"] is not None for r in g),
            "approx_teams": sorted(t for t, v in approx.items() if v), "overall": block(g),
            "teams": {t: {"game": rs[0]["game"], **block(rs)} for t, rs in sorted(teams.items())}}
     p = os.path.join(SH, "grade_%s.json" % a.slate)

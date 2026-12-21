@@ -74,5 +74,8 @@ o = d["overall"]
 check("jon_blind: blind |miss| 4 + 5 + 3 = 12 on the touched team, 9 on the 2 changed, + %.1f on all; jon still 8 touched" % q1m,
       o["touched"]["blind"]["sum"] == 12 and o["touched"]["blind"]["n"] == 3 and o["changed"]["blind"]["sum"] == 9 and o["all"]["blind"]["sum"] == round(12 + q1m, 1) and o["touched"]["jon"]["sum"] == 8, o)
 check("jon_blind: per team too", d["teams"][t0]["all"]["blind"]["sum"] == 12, d["teams"][t0]["all"]["blind"])
+G.NOT_BLIND = {SL}        # a slate listed as not blind: the blind side reads none, flagged in the output
+rc, d = run(["--sync", sync])
+check("NOT_BLIND: a listed slate's blind side reads none, blind_excluded true; jon unchanged", d["overall"]["all"]["blind"]["n"] == 0 and d["blind_excluded"] and d["overall"]["touched"]["jon"]["sum"] == 8, d["overall"]["all"]["blind"])
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)
