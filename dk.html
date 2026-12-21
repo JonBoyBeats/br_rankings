@@ -253,6 +253,7 @@
   #players.fillcols .head, #players.fillcols .row { grid-template-columns: 128px minmax(170px, 230px) 44px 46px 54px 38px 36px 38px 28px 34px 32px 40px 70px 36px 40px 40px 26px 42px 42px; }
   /* no player scan for the slate yet (2026-11-20): its six columns hidden, their width to the name */
   #players.noscan .col-scan { display: none; }
+  #players.nomax .col-max { display: none; }
   #players.noscan .head, #players.noscan .row { grid-template-columns: 128px minmax(170px, 230px) 30px 44px 48px 44px 56px 38px 36px 38px 28px 34px 32px 40px 36px 42px 42px; }
   #players.noscan.fillcols .head, #players.noscan.fillcols .row { grid-template-columns: 128px minmax(170px, 230px) 44px 46px 54px 38px 36px 38px 28px 34px 32px 40px 36px 40px 34px 42px 42px; }
   #players.fillcols .col-pos, #players.fillcols .col-opp, #players.fillcols .col-avg, #players.fillcols .col-cash { display: none; }
@@ -680,6 +681,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" data-pos="G" aria-pressed="false">G</button>
     <button type="button" data-pos="F" aria-pressed="false">F</button>
     <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
+    <button type="button" id="maxTog" aria-pressed="false" title="Show the Min% / Max% columns. Hidden or shown, your floors and caps still apply to the builds">Min/Max %</button>
     <label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label>
     <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
     <input type="search" id="search" placeholder="Search players">
@@ -2352,23 +2354,66 @@ function tonightCells(r, tn) {
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
   if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
-  return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["rw", "RW", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon)
+  return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon); RW -> his minutes and his - GJ (2026-12-21)
+}
+/* His minutes (2026-12-21, Jon via the hub; display only): his hand minutes from the shadow minutes page in RW's place (RW
+   stays loaded, not shown) and his minus GJ's. The newer of his saved file (the sync repo's shadow_minutes/<day>_<dg>.csv)
+   and this browser's shadow page state (dkshadow:<dg>). They feed no projection, ownership, build or late swap.
+   PREVIOUS: the RW column. */
+var JONMIN = { key: "", by: null, from: "", at: "" };
+function csvParse(t) {
+  var out = [], row = [], f = "", q = false;
+  for (var i = 0; i < t.length; i++) {
+    var ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (ch === '"') q = false; else f += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(f); f = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; if (row.length > 1 || row[0] !== "") out.push(row); row = []; }
+    else f += ch;
+  }
+  if (f !== "" || row.length) { row.push(f); out.push(row); }
+  return out;
+}
+async function jonMinLoad(force) {
+  if (!CBB_ONLY || !slate) return;
+  var dg = String(slate.draft_group_id), key = slate.day + "_" + dg;
+  if (!force && JONMIN.key === key) return;
+  JONMIN = { key: key, by: null, from: "", at: "" };
+  var loc = null; try { loc = JSON.parse(localStorage.getItem("dkshadow:" + dg) || "null"); } catch (e) {}
+  var file = null, g = await syncGet("shadow_minutes/" + key + ".csv");
+  if (g) { var rs = csvParse(g.text), h = rs[0] || [], ji = h.indexOf("jon"), ii = h.indexOf("dk_id"), ai = h.indexOf("saved_at");
+    if (ji >= 0 && ii >= 0) { file = { by: {}, at: ai >= 0 && rs[1] ? rs[1][ai] : "" }; rs.slice(1).forEach(function (r) { if (r[ii] && r[ji] !== "" && r[ji] != null) file.by[r[ii]] = +r[ji]; }); } }
+  if (JONMIN.key !== key) return;        // the slate changed while it loaded
+  var useLoc = loc && loc.jon && (!file || String(loc.at || "") > String(file.at || ""));
+  if (useLoc) JONMIN = { key: key, by: loc.jon, from: "this browser's shadow page", at: loc.at || "" };
+  else if (file) JONMIN = { key: key, by: file.by, from: "your saved file (shadow_minutes/" + key + ".csv)", at: file.at };
+  renderPlayers();
+}
+function jonMinTip() {
+  return (JONMIN.by ? "Your minutes from the shadow page: " + JONMIN.from + (JONMIN.at ? ", " + new Date(JONMIN.at).toLocaleString() : "") : "Your minutes from the shadow page: none for this slate yet") +
+    ". Display only: they feed no projection, ownership, build or late swap.";
 }
 function srcLoaded(k) { return !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === k; })); }
 function minSrc(r, key) {           // a minutes source's number for the player: undefined = the source isn't loaded, null = not in its file
   if (key === "us") return r.min != null ? r.min : null;
   if (key === "gjd") { var g = minSrc(r, "gj"); return g === undefined ? undefined : g == null || r.min == null ? null : g - r.min; }   // Gajewski minutes minus ours
+  if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" ? null : +j; }
+  if (key === "jgd") { var jm = minSrc(r, "jon"), gm = minSrc(r, "gj"); return jm == null || gm == null ? undefined : jm - gm; }       // his minutes minus Gajewski's
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
   var per = BLEND.per && BLEND.per[r.id]; return per && per[k] && per[k].min != null ? per[k].min : null;
 }
 function minSrcCells(r, cols) {
-  return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v);
+  return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
+    if (c[0] === "jon" || c[0] === "jgd") {        // his: blank where he has no number (or GJ none, for the delta); the delta coloured
+      var tip = ' title="' + esc(c[0] === "jgd" ? "Your minutes minus Gajewski's. " + jonMinTip() : jonMinTip()) + '"';
+      if (v == null) return '<span class="m r col-msrc"' + tip + "></span>";
+      return '<span class="m r col-msrc' + (d ? "" : " mut") + '"' + tip + (d && n ? ' style="color:var(' + (n > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (d ? (n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") : n) + "</span>";
+    }
     return '<span class="m r mut col-msrc">' + (v === undefined ? "" : v == null ? "–" : c[0] !== "gjd" ? n : n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") + "</span>"; }).join("");
 }
 // the grid from the columns the table shows (one template for every step; the CSS ones were per layout)
 var PT_W = { lx: "112px", name: "minmax(170px, 230px)", pos: "30px", team: "44px", opp: "48px", salary: "44px", proj: "56px", value: "38px", own: "36px", bank: "44px",
-             tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", gjd: "34px", rw: "30px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
+             tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", gjd: "34px", rw: "30px", jon: "30px", jgd: "34px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
              scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px" };
 function ptGrid(box) {
   box = box || $("players"); var hd = box && box.querySelector(".head"); if (!hd) return;
@@ -2406,6 +2451,10 @@ function renderPlayers() {
     return true;
   });
   $("qOnly").textContent = "Q (" + rows.filter(isQ).length + ")";
+  if (CBB_ONLY) jonMinLoad();
+  var mxOn = maxColsOn(), nMx = mxOn ? 0 : rows.filter(function (r) { return (state.floor[r.id] != null && state.floor[r.id] !== "") || capOf(r.id) != null; }).length;
+  $("players").classList.toggle("nomax", !mxOn); $("maxTog").setAttribute("aria-pressed", String(mxOn));
+  $("maxTog").textContent = "Min/Max %" + (nMx ? " (" + nMx + " set)" : "");
   if ($("sfClear") && typeof scanFloorsOn === "function") $("sfClear").hidden = !scanFloorsOn();
   var cv = cutView();
   $("players").classList.remove("fillcols");
@@ -2447,7 +2496,8 @@ function sortList(list) {
               tdel: function (r) { var t = tonightShare(); return t ? 100 * (t.c[r.id] || 0) / t.n - own(r) : -999; },
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
               gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
-              rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
+              rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
+              jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? -999 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
               fcut: function (r) { return cutKeptShare()[r.id] || 0; },
@@ -2573,9 +2623,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
   var head = '<div class="head"><span data-w="lx">L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
 ].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
-      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
+      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
-                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
+                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : c[0] === "jon" || c[0] === "jgd" ? ' data-w="' + c[0] + '" title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
     '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
@@ -8993,6 +9043,10 @@ $("news").addEventListener("click", function (e) { var t = e.target.closest(".tx
 $("search").addEventListener("input", function (e) { view.q = e.target.value.trim().toLowerCase(); renderPlayers(); });
 $("team").addEventListener("change", function (e) { view.team = e.target.value; renderPlayers(); });
 $("poolShow").addEventListener("change", function () { view.pool = this.value; renderPlayers(); });
+// Min% / Max% columns hidden by default (2026-12-21, Jon via the hub); the toggle remembered in this browser. PREVIOUS: always shown
+function maxColsOn() { try { return localStorage.getItem("dk:maxcols") === "1"; } catch (e) { return false; } }
+$("maxTog").addEventListener("click", function () { try { localStorage.setItem("dk:maxcols", maxColsOn() ? "0" : "1"); } catch (e) {} renderPlayers(); });
+window.addEventListener("storage", function (e) { if (slate && e.key === "dkshadow:" + slate.draft_group_id) jonMinLoad(true); });      // the shadow page saved in another tab
 $("qOnly").addEventListener("click", function () { view.qOnly = !view.qOnly; this.setAttribute("aria-pressed", String(view.qOnly)); renderPlayers(); });
 function starFilterToggle() { view.starOnly = !view.starOnly; renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 document.querySelectorAll(".filters [data-pos]").forEach(function (b) {

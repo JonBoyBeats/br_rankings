@@ -45,8 +45,8 @@ const RW = [",,,,Projected Stats,,,,,,,", "Name,Team,Opp,Pos,MIN,PTS,REB,AST,STL
   check("the fixture fills this browser's localStorage to the quota", !!filled.err, JSON.stringify(filled));
   await pg.evaluate(t => srcIngest([{ name: "rotowire.csv", text: t }]), RW);
   const c = await look();
-  check("localStorage full: RotoWire loads and saves all the same (the blend has both, his RW minutes 27; both files stored); no red line",
-        c.srcs.join() === "gajewski,rotowire" && c.rwMin === 27 && c.cells.indexOf("27") >= 0 && c.stored.length === 2 && c.line === "", JSON.stringify(c));
+  check("localStorage full: RotoWire loads and saves all the same (the blend has both, his RW minutes 27, loaded though no longer a column; both files stored); no red line",
+        c.srcs.join() === "gajewski,rotowire" && c.rwMin === 27 && c.stored.length === 2 && c.line === "", JSON.stringify(c));
   check("localStorage full: the storage line says so, in red (100%)", /^Storage: [\d.]+ of 5\.0 MB \((99|100)%\)/.test(c.meter) && c.meterBad, JSON.stringify(c));
   await pg.reload(); await pg.waitForSelector(".row");
   await pg.waitForFunction(() => BLEND && BLEND.sources.length === 2, null, { timeout: 15000 }).catch(() => {});

@@ -33,7 +33,7 @@ const GJ = ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tPTs\tTov\tBLK\tSTL\tTRB\tA
       return { ks, title: g ? g.title : null, w, me: cell(r.id), other: cell(o.id), min: r.min,
                fits: row ? row.scrollWidth <= row.parentElement.scrollWidth + 1 : null }; });
     const a = await look();
-    check(tag + "columns: Min, GJ, Δ, RW (no Us)", a.ks.join().includes("min,gj,gjd,rw") && !a.ks.includes("us"), JSON.stringify(a.ks));
+    check(tag + "columns: Min, GJ, Δ, then You, Δ in RW's place (2026-12-21; no Us)", a.ks.join().includes("min,gj,gjd,jon,jgd") && !a.ks.includes("us") && !a.ks.includes("rw"), JSON.stringify(a.ks));
     check(tag + "no Gajewski file: Δ blank", a.me && a.me[1] === "", JSON.stringify(a.me));
     check(tag + "Δ's header title", a.title === "Gajewski minutes minus ours; sorted by size of the gap", a.title);
     await pg.evaluate(t => srcIngest([{ name: "gj.tsv", text: t }]), GJ);
