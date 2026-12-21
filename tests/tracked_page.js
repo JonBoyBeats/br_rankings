@@ -6,7 +6,7 @@ const path = require("path"), fs = require("fs");
 const ROOT = path.join(__dirname, "..");
 let ok = 0, bad = 0;
 const check = (name, cond, info) => { console.log((cond ? "PASS " : "FAIL ") + name + (cond || info === undefined ? "" : "  " + JSON.stringify(info).slice(0, 300))); cond ? ok++ : bad++; };
-const ORDER = ["1a", "1b", "2a", "2b", "2c", "2d", "2e", "2f", "2g", "3a", "4a", "5a", "6a", "7a", "7b", "7c", "8a"];
+const ORDER = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/cbb/dk/tracked.json"))).sections.flatMap(s => s.lines.map(l => l.id));   // sections 1-2 come from BRR (2026-12-21)
 
 (async () => {
   const b = await chromium.launch();
@@ -41,7 +41,7 @@ const ORDER = ["1a", "1b", "2a", "2b", "2c", "2d", "2e", "2f", "2g", "3a", "4a",
       scrollX: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     const tag = w + "px: ";
     check(tag + "no page errors", !errors.length, errors);
-    check(tag + "the 17 lines, in process order", o.ids.join() === ORDER.join(), o.ids);
+    check(tag + "every tracked line, in process order", o.ids.join() === ORDER.join(), o.ids);
     check(tag + "every line shows a value, a verdict or 'No data tonight' before a tap", o.sums.every(s => !/–\s*$/.test(s) || /No data tonight/.test(s)), o.sums);
     check(tag + "the funnel 5a -> 6a -> 7a at the top of sections 5-7", o.funnelSec === "sec-5-7" && o.funnelFirst && o.funnel.map(x => x.slice(0, 2)).join() === "5a,6a,7a", [o.funnelSec, o.funnel]);
     check(tag + "review tools folded, closed, at the bottom", o.folded && o.last);
