@@ -9085,7 +9085,11 @@ document.querySelectorAll(".filters [data-pos]").forEach(function (b) {
     renderPlayers();
   });
 });
-$("resetProj").addEventListener("click", function () { state.proj = {}; save(); renderPlayers(); });
+$("resetProj").addEventListener("click", function () {
+  var was = Object.keys(state.proj).map(function (id) { var r = rows.find(function (x) { return x.id === id; }); return r ? [r, proj(r)] : null; }).filter(Boolean);
+  state.proj = {}; was.forEach(function (x) { if (Math.abs(proj(x[0]) - x[1]) >= 0.005) nudgeLog(x[0], x[1], "reset"); });      // the nudge log: each one undone
+  save(); renderPlayers();
+});
 $("srcFiles").addEventListener("change", function (e) {
   var fs = Array.from(e.target.files || []); if (!fs.length || !slate) return;
   Promise.all(fs.map(function (f) { return f.text().then(function (t) { return { name: f.name, text: t }; }); })).then(function (files) {
@@ -9285,12 +9289,32 @@ function rowClick(e) {
   save(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 $("players").addEventListener("change", rowChange);
+/* The nudge log (2026-12-21, Jon via the hub; analysis only): each hand Proj change on a college slate, with what the
+   page had before and after and the sources then, kept per slate in this browser (dknudge:<dg>) and written to the sync
+   repo's nudges/<day>_<dg>.json ({slate, latest: {dk_id: entry}, history: [entry]}); scripts/dk_nudge_grade.py grades
+   it against the box. Nothing reads it back: a nudge acts on the builds through state.proj as before. */
+function nudgeSrc(r, k) { var x = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id][k]; return x ? { fp: x.fp == null ? null : +x.fp, min: x.min == null ? null : +x.min } : null; }
+function nudgeLog(r, before, kind) {
+  if (!CBB_ONLY || !slate) return;
+  var dg = String(slate.draft_group_id), k = "dknudge:" + dg, d = null;
+  try { d = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {}
+  d = d || { slate: slate.day + "_" + dg, latest: {}, history: [] };
+  var g = nudgeSrc(r, "gajewski"), w = nudgeSrc(r, "rotowire"), j = minSrc(r, "jon");
+  var o = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), rd = function (x) { return x == null ? null : Math.round(100 * x) / 100; };
+  var en = { at: new Date().toISOString(), kind: kind, player: r.name, dk_id: r.id, team: r.team, proj_before: rd(before), proj_after: rd(proj(r)),
+             ours: rd(o), ours_min: r.min == null ? null : +r.min, gj: g ? rd(g.fp) : null, gj_min: g ? g.min : null, rw: w ? rd(w.fp) : null, rw_min: w ? w.min : null,
+             jon_min: j == null ? null : j };
+  d.latest[r.id] = en; d.history.push(en);
+  try { localStorage.setItem(k, JSON.stringify(d)); } catch (e) {}
+  syncLater("nudges", function () { syncPut("nudges/" + d.slate + ".json", JSON.stringify(d, null, 1)); });
+}
 function rowChange(e) {
   var row = e.target.closest(".row"); if (!row) return;
   var id = row.dataset.id, r = rows.find(function (x) { return x.id === id; });
   if (e.target.classList.contains("proj")) {
-    var v = parseFloat(e.target.value);
+    var v = parseFloat(e.target.value), b0 = proj(r);
     if (isNaN(v) || Math.abs(v - r.fp_dk) < 0.05) delete state.proj[id]; else state.proj[id] = v;
+    if (Math.abs(proj(r) - b0) >= 0.005) nudgeLog(r, b0, state.proj[id] != null ? "edit" : "clear");
   } else if (e.target.classList.contains("cap") || e.target.classList.contains("floor")) {
     var m = e.target.classList.contains("cap") ? state.cap : state.floor;
     if (state.scanSet) delete state.scanSet[e.target.classList.contains("cap") ? "cap" : "floor"][id];     // a hand entry now
