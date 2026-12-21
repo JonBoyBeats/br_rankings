@@ -515,11 +515,25 @@ def build(mirror=None):
     L["7b"] = line_7b(types())
     L["7c"] = line_7c()
     L["8a"] = line_8a()
+    # Sections 1 and 2 as redesigned with Jon (2026-12-21): "Raw sources" and "What we did with them", ready-made lines from
+    # battle-royale-research scripts/dk_tracked_s12.py (the lineup test, the players-who-mattered lens, last 7 against the season).
+    # PREVIOUS (1a, 1b, 2a-2g above) is drawn only on a night the mirror carries no s12.
+    order, sections = list(ORDER), list(SECTIONS)
+    s12 = src.get("s12") or {}
+    if s12.get("sections"):
+        keep = ("value", "verdict", "n", "nights", "window", "baseline", "method", "feeds", "columns", "rows", "note", "extra")
+        new = []
+        for sec in s12["sections"]:
+            for d in sec["lines"]:
+                L[d["id"]] = line(d["id"], d["name"], **{k: v for k, v in d.items() if k in keep})
+            new.append((sec["id"], sec["title"], [d["id"] for d in sec["lines"]]))
+        sections = new + [x for x in SECTIONS if x[0] not in ("1", "2")]
+        order = [i for _, _, ids in sections for i in ids]
     nights = sorted({r["date"] for r in rows(os.path.join(DK, "eval.csv")) if r.get("who") == "mine"})
     return {"meta": {"title": "CBB results: what we track", "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                      "through": nights[-1] if nights else None, "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
                      "source_grades_at": sg.get("generated_at")},
-            "sections": [{"id": s, "title": t, "lines": [L[i] for i in ids]} for s, t, ids in SECTIONS],
+            "sections": [{"id": s, "title": t, "lines": [L[i] for i in ids]} for s, t, ids in sections], "order": order,
             "funnel": ["5a", "6a", "7a"]}
 
 

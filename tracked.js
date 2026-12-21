@@ -15,7 +15,8 @@
   function fmt(v) { return v == null || v === "" ? "–" : String(v); }
   function tone(v) {
     if (!v) return "";
-    if (/^Test it|^Below|^Upstream/.test(v)) return " decide";
+    if (/^Changed/.test(v)) return " due";                    // sections 1-2 (2026-12-21): Clean / Watch / Changed
+    if (/^Test it|^Below|^Upstream|^Watch/.test(v)) return " decide";
     if (/^Reading|^Read:/.test(v)) return " shadow";
     return " adopted";
   }
