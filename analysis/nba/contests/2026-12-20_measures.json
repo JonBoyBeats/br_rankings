@@ -148,12 +148,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Darius Garland",
+     "player": "Paul George",
      "adp": 27.0,
      "drafted": 100.0
     },
     {
-     "player": "Paul George",
+     "player": "Darius Garland",
      "adp": 27.0,
      "drafted": 100.0
     },
@@ -273,14 +273,14 @@
      "drafted": 0.3
     },
     {
-     "player": "Charles Bassey",
-     "adp": 36.0,
-     "drafted": 1.6
-    },
-    {
      "player": "Payton Pritchard",
      "adp": 36.0,
      "drafted": 0.9
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 1.6
     },
     {
      "player": "Derik Queen",
@@ -298,14 +298,14 @@
      "drafted": 2.6
     },
     {
-     "player": "Keaton Wagler",
-     "adp": 36.0,
-     "drafted": 0.3
-    },
-    {
      "player": "Saddiq Bey",
      "adp": 36.0,
      "drafted": 0.1
+    },
+    {
+     "player": "Keaton Wagler",
+     "adp": 36.0,
+     "drafted": 0.3
     },
     {
      "player": "Jaren Jackson Jr.",
@@ -348,12 +348,12 @@
      "drafted": 0.1
     },
     {
-     "player": "64725f3d",
+     "player": "2f183644",
      "adp": null,
      "drafted": 0.1
     },
     {
-     "player": "2f183644",
+     "player": "64725f3d",
      "adp": null,
      "drafted": 0.1
     }
@@ -999,12 +999,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Darius Garland",
+     "player": "Paul George",
      "adp": 27.0,
      "drafted": 100.0
     },
     {
-     "player": "Paul George",
+     "player": "Darius Garland",
      "adp": 27.0,
      "drafted": 100.0
     },
@@ -1084,14 +1084,14 @@
      "drafted": 10.0
     },
     {
-     "player": "Jeremiah Fears",
-     "adp": 35.9,
-     "drafted": 1.8
-    },
-    {
      "player": "Precious Achiuwa",
      "adp": 35.9,
      "drafted": 6.4
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 35.9,
+     "drafted": 1.8
     },
     {
      "player": "Aaron Nesmith",

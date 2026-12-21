@@ -138,7 +138,7 @@ Entered (top-half random) against each shadow from the same build: fill_prev_off
 - **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** fill shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** fill shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
-- **RED** fill shadow missing for 2026-12-20_158514 (standings in for 3 contests): pending: no night record yet
+- **RED** fill shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - Nights with all four arms: 15 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585, 2026-12-04_157825, 2026-12-05_157589, 2026-12-05_157591, 2026-12-06_157593, 2026-12-07_157595, 2026-12-08_157597, 2026-12-09_157973, 2026-12-10_157975, 2026-12-13_157999, 2026-12-14_158001)
 - entered − fill_prev_off: $ -7.58 ± 6.11 (15), ahead 5; top-100 -2.19 ± 2.12 (15), ahead 6; finish pct -1.17 ± 1.66 (15), ahead 7
 - entered − fill_shadow_bf: $ -1.46 ± 2.09 (15), ahead 8; top-100 -2.87 ± 2.10 (15), ahead 7; finish pct -1.53 ± 1.15 (15), ahead 7
@@ -177,7 +177,7 @@ The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS)
 - **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** cut shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** cut shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
-- **RED** cut shadow missing for 2026-12-20_158514 (standings in for 3 contests): pending: no night record yet
+- **RED** cut shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - Slates: 10 of 10 (2026-12-04_157825 +1.2 / +3.5, 2026-12-05_157589 +0.7 / +0.0, 2026-12-05_157591 +3.0 / +1.2, 2026-12-06_157593 +6.3 / +0.3, 2026-12-07_157595 +1.6 / +1.4, 2026-12-08_157597 +0.0 / +0.0, 2026-12-09_157973 +1.0 / -1.0, 2026-12-10_157975 +0.6 / +5.0, 2026-12-13_157999 +1.7 / +0.7, 2026-12-14_158001 +1.0 / +4.0)
 - Within 2, live minus shadow: +1.7 ± 0.6 over 10, ahead 9, behind 0; verdict KEEP
 
@@ -193,7 +193,7 @@ The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep
 - **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** keep shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** keep shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
-- **RED** keep shadow missing for 2026-12-20_158514 (standings in for 3 contests): pending: no night record yet
+- **RED** keep shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - Slates: 10 of 10 (2026-12-04_157825 +9.2 / +3.2, 2026-12-05_157589 +5.3 / +0.3, 2026-12-05_157591 +3.0 / +1.0, 2026-12-06_157593 +7.3 / +0.3, 2026-12-07_157595 -0.6 / +2.6, 2026-12-08_157597 +1.6 / +0.0, 2026-12-09_157973 +7.4 / -0.8, 2026-12-10_157975 +5.2 / +15.4, 2026-12-13_157999 +7.7 / +2.7, 2026-12-14_158001 +2.0 / +6.6)
 - Within 2, live minus shadow: +4.8 ± 1.0 over 10, ahead 9, behind 1; verdict KEEP
 
