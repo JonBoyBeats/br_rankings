@@ -2508,14 +2508,14 @@ function sortList(list) {
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
               gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
-              jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? -999 : v; }, etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
+              jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : Math.abs(v); },     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
               fcut: function (r) { return cutKeptShare()[r.id] || 0; },
               read: function (r) { var x = scanRowOf(r.id); return x ? ["core", "leverage", "lean core", "lean leverage", "even", "fade", "skip"].indexOf(x.read) : 9; } }[view.sort] || value;
   return list.sort(function (a, b) {
     var x = get(a), y = get(b);
-    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" ? (x == null) - (y == null) : 0) ||
+    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" || view.sort === "jgd" ? (x == null) - (y == null) : 0) ||
       (x < y ? -1 : x > y ? 1 : 0) * view.dir || b.salary - a.salary;   // Out last; on GJ - ours, no number last in both directions
   });
 }
