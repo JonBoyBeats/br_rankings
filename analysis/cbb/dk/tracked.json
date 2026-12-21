@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-21T18:59Z",
+  "generated": "2026-12-21T19:05Z",
   "through": "2026-12-20",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
   "source_grades_at": "2026-12-21T16:26:30Z"
@@ -226,15 +226,15 @@
     },
     {
      "id": "1d",
-     "name": "Projection bias by salary band: the final number",
-     "value": "<4.5k -5.7%, 4.5-6k -1.4%, 6-7.5k +2.9%, 7.5k+ +0.1% (last 7; 0 is right, minus = too low)",
-     "verdict": "Clean",
+     "name": "Our scoring-rate bias by salary band",
+     "value": "<4.5k -8.4%, 4.5-6k -7.8%, 6-7.5k -5.1%, 7.5k+ -9.4% (last 7; 0 is right, minus = we were low)",
+     "verdict": "Changed: 7.5k+",
      "n": 26,
      "nights": 26,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
-     "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Per slate and band, on the players Gajewski lists: sum of projected points / sum of actual points - 1, for the final number the page uses (the source rules from 2026-12-15, the median blend before; rebuilt from the banked files). Only the final is graded: red here means the number we play with is off. Ours and Gajewski's raw numbers sit underneath as context (ours runs a little low all season and his well high; the final lands between them). A bias across every band at once barely moves a lineup; one band drifting does.",
-     "feeds": "The final projection (2a); ours and Gajewski from 1a.",
+     "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Per slate and band: our points a minute (sum of our points / sum of our minutes) against the real one, ours / real - 1. A bias across every band at once barely moves a lineup; one band drifting does.",
+     "feeds": "1a through our projection.",
      "columns": [
       "",
       "Last 7",
@@ -245,106 +245,34 @@
      "rows": [
       [
        "<4.5k",
-       "-5.7%",
-       "+0.9% (26)",
-       "-11.4% to +13.7%",
+       "-8.4%",
+       "-1.7% (26)",
+       "-12.4% to +9.2%",
        "Clean"
       ],
       [
        "4.5-6k",
-       "-1.4%",
-       "+3.8% (26)",
-       "-4.0% to +11.9%",
-       "Clean"
+       "-7.8%",
+       "-3.0% (26)",
+       "-9.2% to +4.7%",
+       "Watch"
       ],
       [
        "6-7.5k",
-       "+2.9%",
-       "+1.2% (26)",
-       "-5.2% to +7.2%",
+       "-5.1%",
+       "-3.5% (26)",
+       "-8.5% to +1.7%",
        "Clean"
       ],
       [
        "7.5k+",
-       "+0.1%",
-       "+2.9% (26)",
-       "-2.9% to +9.2%",
-       "Clean"
+       "-9.4%",
+       "-2.2% (26)",
+       "-8.3% to +4.8%",
+       "Changed"
       ]
      ],
-     "note": null,
-     "extra": [
-      {
-       "title": "Context, not graded: ours (raw)",
-       "columns": [
-        "",
-        "Last 7",
-        "Season (slates)",
-        "Normal range"
-       ],
-       "rows": [
-        [
-         "<4.5k",
-         "-12.2%",
-         "-4.6% (26)",
-         "-16.4% to +7.6%"
-        ],
-        [
-         "4.5-6k",
-         "-8.0%",
-         "-1.9% (26)",
-         "-9.5% to +6.6%"
-        ],
-        [
-         "6-7.5k",
-         "-1.8%",
-         "-3.3% (26)",
-         "-9.6% to +2.9%"
-        ],
-        [
-         "7.5k+",
-         "-4.1%",
-         "-0.9% (26)",
-         "-7.5% to +6.4%"
-        ]
-       ]
-      },
-      {
-       "title": "Context, not graded: Gajewski",
-       "columns": [
-        "",
-        "Last 7",
-        "Season (slates)",
-        "Normal range"
-       ],
-       "rows": [
-        [
-         "<4.5k",
-         "+2.3%",
-         "+8.4% (26)",
-         "-5.4% to +24.2%"
-        ],
-        [
-         "4.5-6k",
-         "+9.7%",
-         "+14.9% (26)",
-         "+6.2% to +23.8%"
-        ],
-        [
-         "6-7.5k",
-         "+13.8%",
-         "+12.1% (26)",
-         "+4.5% to +19.4%"
-        ],
-        [
-         "7.5k+",
-         "+12.8%",
-         "+14.4% (26)",
-         "+9.1% to +20.0%"
-        ]
-       ]
-      }
-     ]
+     "note": null
     },
     {
      "id": "1e",

@@ -73,12 +73,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Pascal Siakam",
+     "player": "Evan Mobley",
      "adp": 11.6,
      "drafted": 100.0
     },
     {
-     "player": "Evan Mobley",
+     "player": "Pascal Siakam",
      "adp": 11.6,
      "drafted": 100.0
     },
@@ -198,14 +198,14 @@
      "drafted": 48.5
     },
     {
-     "player": "Jared McCain",
-     "adp": 35.4,
-     "drafted": 24.8
-    },
-    {
      "player": "Jusuf Nurkic",
      "adp": 35.4,
      "drafted": 25.8
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.4,
+     "drafted": 24.8
     },
     {
      "player": "Andrew Nembhard",
@@ -273,14 +273,14 @@
      "drafted": 0.3
     },
     {
-     "player": "Payton Pritchard",
-     "adp": 36.0,
-     "drafted": 0.9
-    },
-    {
      "player": "Charles Bassey",
      "adp": 36.0,
      "drafted": 1.6
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 36.0,
+     "drafted": 0.9
     },
     {
      "player": "Derik Queen",
@@ -298,14 +298,14 @@
      "drafted": 2.6
     },
     {
-     "player": "Saddiq Bey",
-     "adp": 36.0,
-     "drafted": 0.1
-    },
-    {
      "player": "Keaton Wagler",
      "adp": 36.0,
      "drafted": 0.3
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 36.0,
+     "drafted": 0.1
     },
     {
      "player": "Jaren Jackson Jr.",
@@ -924,12 +924,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Pascal Siakam",
+     "player": "Evan Mobley",
      "adp": 11.6,
      "drafted": 100.0
     },
     {
-     "player": "Evan Mobley",
+     "player": "Pascal Siakam",
      "adp": 11.6,
      "drafted": 100.0
     },
