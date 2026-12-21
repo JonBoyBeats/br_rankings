@@ -52,13 +52,19 @@ async function open(browser, width, opts) {
   pg.on("pageerror", e => errors.push(e.message));
   if (opts.time) await pg.clock.install({ time: new Date(opts.time) });
   await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
-  await pg.route(/br-adp-mirror\/main\/dk_cbb_morning/, r => r.fulfill({ path: path.join(FIX, "dk_cbb_morning.json"), contentType: "application/json" }));
-  await pg.route(/team_games\/2026-12-14_158001\.json/, r => r.fulfill({ path: path.join(FIX, "team_games.json"), contentType: "application/json" }));
-  await pg.route(/team_stints\/2026-12-14_158001\.json/, r => {
+  await pg.route(/br-adp-mirror\/main\/dk_cbb_morning/, r => opts.morning ? r.fulfill({ body: JSON.stringify(opts.morning), contentType: "application/json" }) : r.fulfill({ path: path.join(FIX, "dk_cbb_morning.json"), contentType: "application/json" }));
+  // the mirror's cbb_shadow/ (2026-12-21): nothing there unless opts.mirror, which serves the fixture's games and stints
+  // only from the mirror (this site's 404), every fetch logged in shadowGets
+  const shadowGets = [];
+  await pg.route(/br-adp-mirror\/main\/cbb_shadow\//, r => { shadowGets.push(r.request().url());
+    return opts.mirrorLines && /team_lines\.json/.test(r.request().url()) ? r.fulfill({ body: JSON.stringify(opts.mirrorLines), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" }); });
+  const mirrorOnly = (r, f) => { const m = /br-adp-mirror/.test(r.request().url()); if (m) shadowGets.push(r.request().url()); return !!opts.mirror !== m ? r.fulfill({ status: 404, body: "" }) : f(); };
+  await pg.route(/team_games\/2026-12-14_158001\.json/, r => mirrorOnly(r, () => r.fulfill({ path: path.join(FIX, "team_games.json"), contentType: "application/json" })));
+  await pg.route(/team_stints\/2026-12-14_158001\.json/, r => mirrorOnly(r, () => {
     const d = JSON.parse(fs.readFileSync(path.join(FIX, "team_stints.json")));
     Object.assign(d.teams.STC.games[1], { pbp: false, p: {} });
     return r.fulfill({ body: JSON.stringify(d), contentType: "application/json" });
-  });
+  }));
   await pg.route(/dk-sync\/main\/cbb\/158001\/marks\.json/, r => opts.synced ? r.fulfill({ body: JSON.stringify(MARKS), contentType: "application/json" }) : r.fulfill({ status: 404, body: "" }));
   // the sync repo: minutes PUTs land in puts (as before); shadow_lanes/ is a small stateful store (opts.store), its PUTs in
   // lanePuts; opts.lanePutStatus makes every lane PUT fail with that status
@@ -82,9 +88,9 @@ async function open(browser, width, opts) {
       localStorage.setItem("dkshadow:showhid", JSON.stringify({ ASU: false, BEL: false, COFC: false, MCNE: false, ORST: false, STC: false }));
     if (o.drafts && !sessionStorage.getItem("seeded")) { Object.keys(o.drafts).forEach(k => localStorage.setItem(k, JSON.stringify(o.drafts[k]))); sessionStorage.setItem("seeded", "1"); }
   }, { local: !!opts.local, outs: MARKS.outs, drafts: opts.drafts || null, like: !!opts.like });
-  await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
+  await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html" + (opts.noSlate ? "" : "?slate=158001"));
   await pg.waitForSelector(".team [data-j]");
-  return { ctx, pg, errors, puts, lanePuts, store };
+  return { ctx, pg, errors, puts, lanePuts, store, shadowGets };
 }
 const rowsHere = pg => pg.evaluate(() => [...document.querySelectorAll(".team tr")].filter(tr => tr.querySelector("[data-j]")).map(tr => ({
   team: tr.closest(".team").dataset.team, name: tr.querySelector(".pl").lastChild.textContent,
@@ -822,6 +828,30 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("reload: STC stays revealed, ASU stays blind", z2.gjCells > 5 && !z2.btn && asu2, JSON.stringify(z2).slice(0, 200));
     check("GJ blind: no page errors", !B.errors.length, B.errors.join(" | "));
     await B.ctx.close();
+  }
+  // the night before (2026-12-21, Jon via the hub): the games and stints from the mirror's cbb_shadow/ when this site has
+  // none; the default slate: today's not started, then the next not started, then today's
+  {
+    const ML = { teams: { ZZZ: { games: [] }, ASU: { mirror: true } } };
+    const M = await open(browser, 1280, { local: true, mirror: true, mirrorLines: ML, time: "2026-12-14T20:00:00Z" }), pg = M.pg;
+    const m = await pg.evaluate(() => ({ tg: !!S.tg && Object.keys(S.tg.teams).length, st: !!S.st && Object.keys(S.st.teams).length, src: $("srcLine").textContent }));
+    check("mirror fallback: this site 404, the games and stints from the mirror's cbb_shadow/ (" + m.tg + " / " + m.st + " teams)",
+      m.tg >= 6 && m.st >= 6 && M.shadowGets.some(u => /cbb_shadow\/team_games\/2026-12-14_158001\.json/.test(u)) && M.shadowGets.some(u => /cbb_shadow\/team_stints\/2026-12-14_158001\.json/.test(u)) && /box scores through/.test(m.src) && /play-by-play: on file/.test(m.src), JSON.stringify([m, M.shadowGets]));
+    const ln = await pg.evaluate(() => ({ zzz: !!S.lines.ZZZ, asu: S.lines.ASU && !S.lines.ASU.mirror, n: Object.keys(S.lines).length }));
+    check("lines: this site's file, plus a team only the mirror's has (ZZZ); this site's wins where both have one (ASU)", ln.zzz && ln.asu && ln.n > 2, JSON.stringify(ln));
+    check("mirror fallback: no page errors", !M.errors.length, M.errors.join(" | "));
+    await M.ctx.close();
+    const H = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z" });
+    check("this site's own build first: no games or stints fetch from the mirror", !H.shadowGets.some(u => /team_(games|stints)/.test(u)) && await H.pg.evaluate(() => !!S.tg && !!S.st), JSON.stringify(H.shadowGets));
+    await H.ctx.close();
+    const F = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_morning.json"))), s1 = F.slates[0];
+    const two = Object.assign({}, F, { slates: [s1, Object.assign({}, s1, { draft_group_id: 158002, day: "2026-12-15", start: "2026-12-16T00:30:00+00:00" })] });
+    for (const [t, want, lab] of [["2026-12-14T20:00:00Z", "158001", "before today's lock: today's"], ["2026-12-15T01:00:00Z", "158002", "after today's lock (17:00 PT the same day): tomorrow's"]]) {
+      const D = await open(browser, 1280, { local: true, noSlate: true, morning: two, time: t });
+      const dg = await D.pg.evaluate(() => String(S.slate.draft_group_id));
+      check("default slate " + lab + " (" + want + ")", dg === want, dg);
+      await D.ctx.close();
+    }
   }
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
     if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }
