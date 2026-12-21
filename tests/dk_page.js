@@ -882,7 +882,7 @@ function audit(name, L, o) {
   const hot = Object.keys(freq).sort((a, b) => freq[b] - freq[a])[0];
   const cold = Object.keys(P).filter(id => !freq[id] && P[id].status !== "Out" && P[id].fp_dk >= 12).sort((a, b) => P[b].fp_dk - P[a].fp_dk)[0];
   const setPct = async (id, cls, v) => {
-    await pg.evaluate(() => { view.panel = null; renderTiles(); renderPlayers(); });
+    await pg.evaluate(() => { view.panel = null; localStorage.setItem("dk:maxcols", "1"); renderTiles(); renderPlayers(); });      // the columns shown (hidden by default from 2026-12-21)
     await pg.fill(`#players .row[data-id="${id}"] input.${cls}`, String(v));
     await pg.dispatchEvent(`#players .row[data-id="${id}"] input.${cls}`, "change");
   };
@@ -2342,9 +2342,9 @@ function audit(name, L, o) {
     const row = document.querySelector("#players .row");
     return { heads, gone: !["mpg", "qmin", "obpr", "avg", "scan", "sroi"].some(k => heads.includes(k)) && !row.querySelector(".col-mpg, .col-qmin, .col-obpr, .col-avg, .starb, .setadd") && !document.getElementById("starOnly") && !document.getElementById("sfSet"),
              order: heads.indexOf("bank") === heads.indexOf("own") + 1 && heads.indexOf("tnt") === heads.indexOf("bank") + 1 && heads.indexOf("tdel") === heads.indexOf("tnt") + 1 &&
-               heads.indexOf("min") === heads.indexOf("tdel") + 1 && heads.slice(heads.indexOf("min") + 1, heads.indexOf("min") + 4).join() === "gj,gjd,rw", cash: heads.includes("scash") };
+               heads.indexOf("min") === heads.indexOf("tdel") + 1 && heads.slice(heads.indexOf("min") + 1, heads.indexOf("min") + 5).join() === "gj,gjd,jon,jgd", cash: heads.includes("scash") };
   });
-  check("Players list (2026-12-11): MPG, QMIN, OBPR, DK avg, the star, +set, the star filter and Set floors from scan gone; Bank, Tonight %, its delta, Min, then GJ / GJ - ours / RW (Us dropped 2026-12-14); Cash kept",
+  check("Players list (2026-12-11): MPG, QMIN, OBPR, DK avg, the star, +set, the star filter and Set floors from scan gone; Bank, Tonight %, its delta, Min, then GJ / GJ - ours / You / You - GJ (Us dropped 2026-12-14, RW 2026-12-21); Cash kept",
         mpg.gone && mpg.order && mpg.cash, JSON.stringify(mpg));
   check("player table: with a scan the scan columns show (no-scan layout off)", await pg.evaluate(() => { renderPlayers(); const c = document.querySelector("#players .row .rdc");
     return !$("players").classList.contains("noscan") && !!c && getComputedStyle(c).display !== "none"; }));
