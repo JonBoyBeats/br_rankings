@@ -274,3 +274,30 @@ date,draft_group,contest_id,contest,fee,seats,max_per_user,type,class,rule
 2026-12-15,158003,198846065,CBB $50 Quarter Jukebox [Just $0.25!],0.25,237,7,mains,main,fee
 2026-12-15,158003,198846123,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
 2026-12-15,158003,198849799,CBB $150 And-One,1,178,5,mains,main,fee
+2026-12-17,158431,198916539,CBB $265 Fadeaway [Single Entry],50,6,1,sharp,small,fee
+2026-12-17,158431,198916540,CBB $600 Full Court Press [2 Entry Max],33,21,2,sharp,small,fee
+2026-12-17,158431,198916541,CBB $4K Pull Up Jumper [$1K to 1st],15,313,9,flagship,flagship,fee
+2026-12-17,158431,198916542,CBB $200 Big Five,5,47,3,sharp,small,fee
+2026-12-17,158431,198916543,CBB $1K And-One,1,1189,20,mains,main,fee
+2026-12-17,158431,198916544,CBB $200 Quarter Jukebox,0.25,951,20,mains,main,fee
+2026-12-17,158431,198916546,CBB $500 High Five [Single Entry],5,118,1,small,small,fee
+2026-12-17,158431,198916592,CBB $50 Dime Time [Just $0.10!],0.1,594,17,mains,main,fee
+2026-12-17,158431,198916595,CBB $30 King of the Bracket Qualifier Satellite,5,7,1,sharp,small,fee
+2026-12-18,158507,198940217,CBB $750 Full Court Press [2 Entry Max],33,26,2,sharp,small,fee
+2026-12-18,158507,198940218,CBB $4K Pull Up Jumper [$1K to 1st],15,313,9,flagship,flagship,fee
+2026-12-18,158507,198940219,CBB $300 Big Five [3 Entry Max],5,71,3,sharp,small,fee
+2026-12-18,158507,198940220,CBB $1.25K And-One,1,1486,20,mains,main,fee
+2026-12-18,158507,198940221,CBB $200 Quarter Jukebox,0.25,951,20,mains,main,fee
+2026-12-18,158507,198940223,CBB $750 High Five [Single Entry],5,178,1,small,small,fee
+2026-12-18,158507,198940531,CBB $100 Dime Time [Just $0.10!],0.1,1189,20,mains,main,fee
+2026-12-19,158509,198966178,CBB $3K Pull Up Jumper [$1K to 1st],15,235,7,flagship,flagship,fee
+2026-12-19,158509,198966179,CBB $100 Buzzer Beater,3,39,3,sharp,small,fee
+2026-12-19,158509,198966180,CBB $750 And-One,1,891,20,mains,main,fee
+2026-12-19,158509,198966181,CBB $150 Quarter Jukebox [Just $0.25!] ,0.25,713,20,mains,main,fee
+2026-12-19,158512,198966201,CBB $500 And-One (Night),1,594,17,mains,main,fee
+2026-12-19,158512,198966202,CBB $100 Quarter Jukebox [Just $0.25!] (Night),0.25,475,14,mains,main,fee
+2026-12-20,158514,198966214,CBB $600 And-One,1,713,20,mains,main,fee
+2026-12-20,158514,198966215,CBB $100 Quarter Jukebox [Just $0.25!],0.25,475,14,mains,main,fee
+2026-12-19,158509,198966326,CBB $100 Dime Time [Just $0.10!],0.1,1189,20,mains,main,fee
+2026-12-19,158512,198966349,CBB $50 Dime Time [Just $0.10!] (Night),0.1,594,17,mains,main,fee
+2026-12-20,158514,198984213,CBB $50 Dime Time [Just $0.10!],0.1,594,17,mains,main,fee
