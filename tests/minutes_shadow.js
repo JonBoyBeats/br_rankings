@@ -321,7 +321,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const csv = put ? Buffer.from(put.content, "base64").toString("utf8").trim().split("\n") : [];
     const head = (csv[0] || "").split(","), rec = csv.slice(1).map(l => Object.fromEntries(l.split(",").map((v, i) => [head[i], v])));
     const ch = rec.filter(r => r.changed === "1");
-    check(W + "Save writes the CSV before lock", /^Saved /.test(line) && head.join(",") === "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi" && rec.length > 40, line + " | " + csv[0]);
+    check(W + "Save writes the CSV before lock", /^Saved /.test(line) && head.join(",") === "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind" && rec.length > 40, line + " | " + csv[0]);
     check(W + "... the edited player changed = 1 with jon 30, ours snapshotted, late 0", ch.some(r => r.jon === "30" && r.team === "STC") && rec.every(r => r.late === "0") && rec.find(r => r.player === "Sash Gavalyugov").out_by === "jon" &&
           rec.find(r => r.player === "Elijah Mahi").ours === "23.9", JSON.stringify(ch.slice(0, 3)));
     const withR = rec.filter(r => r.jon_lo !== "" || r.jon_hi !== "");
@@ -499,6 +499,7 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     check("sort: Ours again flips it to ▲ (low to high), Out still at the bottom", mono(o1.live, 3, 1) && o1.outLast && /Ours▲/.test(await pg.textContent(T + " table.tonight thead")));
     // GJ: give the fixture's players a GJ number so the order is visible (the page reads GJ from his stored source file)
     await pg.evaluate(() => { S.rows.forEach((r, i) => { S.gj[r.id] = (i * 7) % 23; }); render(); });
+    await pg.click(T + ' [data-reveal="ASU"]');        // GJ blind (2026-12-21): the GJ column shows after the reveal
     await pg.click(T + ' th[data-sort="gj"]');
     const o2 = ord(await tnow());
     check("sort: GJ ▼ orders by GJ, high to low; Out still at the bottom", mono(o2.live, 4, -1) && o2.outLast && /GJ▼/.test(await pg.textContent(T + " table.tonight thead")) && new Set(o2.live.map(r => r[4])).size > 3, JSON.stringify(o2.live.map(r => r[4])));
@@ -758,6 +759,69 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     for (const w of [390, 1280]) { await pg.setViewportSize({ width: w, height: 900 }); check("like: no overflow at " + w + " px", await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
     check("like: no page errors", !L.errors.length, L.errors.join(" | "));
     await L.ctx.close();
+  }
+  // GJ blind (Jon via the hub, 2026-12-21): with GJ loaded, each team's GJ hidden until Reveal GJ, ours without GJ (Rule 7
+  // off) until then, his minutes at the reveal kept as jon_blind. GJ is injected the way pick() sets it (S.gj, S.gjOff) on a
+  // rules day, so Rule 7 is live: his two STC Marks (Sash Gavalyugov, 24.8 ours, and Brayde Kuykendall) with GJ under 6.
+  {
+    const B = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z" }), pg = B.pg, T = '.team[data-team="STC"]';
+    const inject = () => pg.evaluate(() => {
+      S.slate.day = "2026-12-21";
+      S.rows.forEach((r, i) => { S.gj[r.id] = 10 + (i % 9); });
+      S.gjOff = {}; S.rule = {};        // both his STC Marks with GJ under 6, so Rule 7 leaves STC unrefit
+      S.rows.filter(r => r.team === "STC" && S.outs[r.id]).forEach(r => { S.gj[r.id] = 3; S.gjOff[r.id] = 1; S.rule[r.id] = "x"; });
+      const ghost = S.rows.find(r => r.team === "STC" && !shown(r)); if (ghost) S.gj[ghost.id] = 25;
+      computeFinal(); render(); return ghost ? ghost.name : null;
+    });
+    await tab(pg, "STC");
+    const stc = () => pg.evaluate(t => Object.fromEntries([...document.querySelectorAll(t + " tr")].filter(r => r.querySelector("[data-j]")).map(r => [r.querySelector("[data-j]").dataset.j, r.querySelector(".ours").textContent])), T);
+    const before = await stc();        // no GJ: the refit for his Mark (the page as it was)
+    const ghost = await inject();
+    await pg.evaluate(() => { localStorage.setItem("dkshadow:sort", JSON.stringify({ k: "gj", d: -1 })); S.sort = { k: "gj", d: -1 }; render(); });
+    const seen = async () => pg.evaluate(t => { const el = document.querySelector(t), txt = el.innerText.replace(/Reveal GJ/g, "");
+      return { gjCells: el.querySelectorAll(".gj").length, gjHead: el.querySelectorAll('th[data-sort="gj"]').length + [...el.querySelectorAll("th")].filter(h => h.textContent === "GJ").length,
+        gjText: /GJ/.test(txt), rule7: /Rule 7|source rule/.test(txt), btn: !!el.querySelector('[data-reveal="STC"]'), names: [...el.querySelectorAll(".pl")].map(x => x.textContent) }; }, T);
+    for (const v of ["game", "player", "bars"]) {
+      await pg.click(T + ' [data-v="' + v + '"]');
+      await pg.evaluate(t => document.querySelectorAll(t + " table.tonight [data-p]").forEach(x => S.open[x.dataset.p] = true), T); await pg.evaluate(() => render());
+      const z = await seen();
+      check("GJ blind (" + v + " view): no GJ column, number, sort, Rule 7 or source-rule note before the reveal; Reveal GJ shows", z.gjCells === 0 && z.gjHead === 0 && !z.gjText && !z.rule7 && z.btn, JSON.stringify(z).slice(0, 300));
+      if (ghost) check("GJ blind (" + v + " view): a player only GJ lists stays off the rows (" + ghost + ")", !z.names.some(n => n.indexOf(ghost) >= 0));
+    }
+    await pg.click(T + ' [data-v="game"]');
+    const blind = await stc();
+    check("GJ blind: ours before the reveal is ours without GJ (his Mark's refit, as with no GJ file)", JSON.stringify(blind) === JSON.stringify(before) && Object.keys(blind).length > 5, JSON.stringify([before, blind]));
+    const asuBtn = await pg.evaluate(() => { S.team = "ASU"; render(); const b = !!document.querySelector('[data-reveal="ASU"]'); S.team = "STC"; render(); return b; });
+    // the reveal: his minutes then kept; GJ, the sort and Rule 7 back; ours the blended (Rule 7: no teammate refit)
+    const jon0 = await pg.evaluate(() => Object.fromEntries(S.rows.filter(r => r.team === "STC").map(r => [r.id, r1(+S.jon[r.id] || 0)])));
+    await pg.click(T + ' [data-reveal="STC"]');
+    const z1 = await seen(), after = await stc(), rv = await pg.evaluate(() => JSON.parse(localStorage.getItem("dkshadow:gjrev:158001")));
+    const want = await pg.evaluate(() => Object.fromEntries(S.rows.filter(r => r.team === "STC" && S.outBy[r.id] === "none").map(r => [r.id, f1(r.min || 0)])));
+    check("Reveal GJ: the GJ column and numbers show, the button goes", z1.gjCells > 5 && z1.gjHead > 0 && /GJ \d|GJ/.test(await pg.innerText(T)) && !z1.btn, JSON.stringify(z1).slice(0, 200));
+    check("Reveal GJ: ours now the blended (Rule 7: GJ under 6, no teammate refit, so each active STC player at his own minutes)", Object.keys(want).every(i => after[i] == null || after[i] === want[i]) && JSON.stringify(after) !== JSON.stringify(blind), JSON.stringify([want, after]));
+    await pg.click(T + ' [data-v="player"]');
+    check("Reveal GJ: the sort by GJ works again (GJ▼)", /GJ▼/.test(await pg.textContent(T + " table.tonight thead")));
+    if (ghost) check("Reveal GJ: the GJ-only player shows", (await seen()).names.some(n => n.indexOf(ghost) >= 0));
+    check("Reveal GJ: per team, ASU still blind (its button there)", asuBtn && rv && rv.STC && !rv.ASU);
+    check("Reveal GJ: his minutes at the reveal stored as jon_blind (" + Object.keys(rv.STC.jon).length + " players)", JSON.stringify(rv.STC.jon) === JSON.stringify(jon0) && /^\d{4}-/.test(rv.STC.at), JSON.stringify(rv));
+    // after the reveal he moves two players (+2 / −2: still 200); Save STC; jon_blind is the reveal-time number on STC, his minutes now elsewhere
+    const ids = await pg.evaluate(() => S.rows.filter(r => r.team === "STC" && (+S.jon[r.id] || 0) >= 10).slice(0, 2).map(r => r.id));
+    await pg.evaluate(ids => { S.jon[ids[0]] = r1(+S.jon[ids[0]] + 2); S.jon[ids[1]] = r1(+S.jon[ids[1]] - 2); render(); }, ids);
+    await pg.click('[data-tsave="STC"]');
+    await pg.waitForFunction(() => document.querySelector('[data-tsl="STC"]') && /Saved|Not saved/.test(document.querySelector('[data-tsl="STC"]').textContent) || /Saved|Not saved/.test(document.querySelector("#saveLine").textContent));
+    const put = B.puts[B.puts.length - 1], csv = put ? Buffer.from(put.content, "base64").toString("utf8").trim().split("\n") : [];
+    const head = (csv[0] || "").split(","), rec = csv.slice(1).map(l => Object.fromEntries(l.split(",").map((v, i) => [head[i], v])));
+    const st = rec.filter(r => r.team === "STC"), oth = rec.filter(r => r.team !== "STC");
+    check("Save: jon_blind on every row; STC's the reveal-time minutes (" + st.length + " rows, the 2 moved differ from jon)",
+      head[head.length - 1] === "jon_blind" && st.length > 5 && st.every(r => +r.jon_blind === jon0[r.dk_id]) && st.filter(r => r.jon !== r.jon_blind).map(r => r.dk_id).sort().join() === ids.slice().sort().join(), JSON.stringify(st.slice(0, 4)));
+    check("Save: a team still blind writes jon_blind = jon (" + oth.length + " rows)", oth.length > 20 && oth.every(r => r.jon_blind === r.jon), JSON.stringify(oth.slice(0, 2)));
+    check("Save: the GJ-only player is in the file even while blind elsewhere (GJ on every GJ row)", !ghost || rec.some(r => r.player === ghost));
+    // a reload: the reveal remembered for STC (GJ shown), ASU blind
+    await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "STC"); await inject();
+    const z2 = await seen(), asu2 = await pg.evaluate(() => { S.team = "ASU"; render(); const b = !!document.querySelector('[data-reveal="ASU"]') && !document.querySelector('.team[data-team="ASU"] .gj'); S.team = "STC"; render(); return b; });
+    check("reload: STC stays revealed, ASU stays blind", z2.gjCells > 5 && !z2.btn && asu2, JSON.stringify(z2).slice(0, 200));
+    check("GJ blind: no page errors", !B.errors.length, B.errors.join(" | "));
+    await B.ctx.close();
   }
   for (const [lab, f] of [["fixture 12-14", path.join(FIX, "team_stints.json")], ["tonight 12-18", path.join(ROOT, "analysis/cbb/dk/team_stints/2026-12-18_158507.json")]]) {
     if (!fs.existsSync(f)) { check(lab + ": file present", false, f); continue; }

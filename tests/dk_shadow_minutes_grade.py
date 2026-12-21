@@ -58,5 +58,21 @@ check("save: Jon's |miss| 0 + 5 + 3 = 8 on the touched team's rows (%s), + %.1f 
       d["touched_teams"] == [t0] and o["touched"]["n"] == 3 and o["touched"]["jon"]["sum"] == 8 and o["all"]["jon"]["sum"] == round(8 + q1m, 1) and o["changed"]["n"] == 2 and o["changed"]["n"] == 2 and o["changed"]["jon"]["sum"] == 5, o)
 check("save: the snapshot graded from the save's ours (20 each)", o["touched"]["snap"]["sum"] == round(sum(abs(act[r["dk_id"]] - 20) for r in (a, b, c)), 1), o["all"]["snap"])
 check("save: ranges 1 inside of 2, width 6.0 avg, 1 row without on the touched team", o["touched"]["range"] == {"n": 2, "no_range": 1, "inside": 1, "share": 50.0, "width": 6.0}, o["all"]["range"])
+check("save before jon_blind: the blind side reads none", o["all"]["blind"]["n"] == 0, o["all"]["blind"])
+# jon_blind (Jon via the hub, 2026-12-21): the same save with his blind minutes; a 4 off where he later went exact
+with open(os.path.join(sync, "shadow_minutes", SL + ".csv"), "w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow("slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind".split(","))
+    at = "2026-12-17T23:00:00Z"
+    w.writerow([SL, a["name"], a["dk_id"], t0, 20, "", act[a["dk_id"]], 1, "none", 0, at, "", "", act[a["dk_id"]] + 4])
+    w.writerow([SL, b["name"], b["dk_id"], t0, 20, "", act[b["dk_id"]] + 5, 1, "none", 0, at, "", "", act[b["dk_id"]] + 5])
+    w.writerow([SL, c["name"], c["dk_id"], t0, 20, "", act[c["dk_id"]] - 3, 0, "none", 0, at, "", "", act[c["dk_id"]] - 3])
+    w.writerow([SL, e["name"], e["dk_id"], t0, 20, "", 0, 1, "none", 1, at, "", "", 0])
+    w.writerow([SL, q1["name"], q1["dk_id"], t1, 20, "", 20, 0, "none", 0, at, "", "", 20])
+rc, d = run(["--sync", sync])
+o = d["overall"]
+check("jon_blind: blind |miss| 4 + 5 + 3 = 12 on the touched team, 9 on the 2 changed, + %.1f on all; jon still 8 touched" % q1m,
+      o["touched"]["blind"]["sum"] == 12 and o["touched"]["blind"]["n"] == 3 and o["changed"]["blind"]["sum"] == 9 and o["all"]["blind"]["sum"] == round(12 + q1m, 1) and o["touched"]["jon"]["sum"] == 8, o)
+check("jon_blind: per team too", d["teams"][t0]["all"]["blind"]["sum"] == 12, d["teams"][t0]["all"]["blind"])
 print("%d passed, %d failed" % (ok, bad))
 sys.exit(1 if bad else 0)

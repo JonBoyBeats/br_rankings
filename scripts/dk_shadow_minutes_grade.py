@@ -4,7 +4,7 @@ Gajewski's, by the box. Review only: nothing here touches a projection or a pick
 Inputs, for one slate:
   the save   dk-sync shadow_minutes/<slate>.csv (the page's Save; --sync <dk-sync checkout> copies it to
              analysis/cbb/dk/shadow_minutes/<slate>.csv, which is what's read): player, dk_id, team, ours (the page's
-             snapshot), gj, jon, changed, late, jon_lo, jon_hi. Rows saved late (after lock) are counted, not graded.
+             snapshot), gj, jon, changed, late, jon_lo, jon_hi, jon_blind. Rows saved late (after lock) are counted, not graded.
   actual     the night file analysis/cbb/dk/<slate>.csv's min (no min yet: "not graded yet", nothing written).
   ours       the final minutes at lock, scripts/dk_minutes_card.py final_minutes() (pipeline Outs and Jon's marks at 0,
              his teams refit): the same "Ours" the minutes card shows. The snapshot (the save's ours) is graded too.
@@ -15,6 +15,9 @@ Per team-game and overall: n and sum |actual - x| for x = jon, ours (final), our
 rows Jon changed, and on the touched teams (any on-time row Jon changed: a per-team Save writes the whole slate, so
 an untouched team's rows save as ours and would inflate Jon = ours; the hub, 2026-12-19); GJ and ours side by side on the rows GJ has. Ranges (jon_lo..jon_hi): the share of actuals inside and
 the average width, overall and on changed rows; rows without a range are left out and counted.
+Blind (Jon via the hub, 2026-12-21): jon_blind, his minutes before he revealed GJ for the team (his minutes at save for a
+team he never revealed), graded as its own side on the same row sets (all, changed, touched); a save before the column
+reads none.
 
   python3 scripts/dk_shadow_minutes_grade.py --brr ../battle-royale-research --mirror ../br-adp-mirror --slate 2026-12-18_158507 [--sync ../dk-sync]
       -> analysis/cbb/dk/shadow_minutes/grade_<slate>.json
@@ -39,7 +42,7 @@ def block(rows):
     out = {}
     for lab, rs in (("all", rows), ("changed", [r for r in rows if r["changed"]]), ("touched", [r for r in rows if r["touched"]])):
         g = [r for r in rs if r["gj"] is not None]
-        out[lab] = {"n": len(rs), "jon": side("jon", rs), "ours": side("ours", rs), "snap": side("snap", rs),
+        out[lab] = {"n": len(rs), "jon": side("jon", rs), "blind": side("blind", rs), "ours": side("ours", rs), "snap": side("snap", rs),
                     "gj": side("gj", g), "ours_on_gj_rows": side("ours", g)}
         rg = [r for r in rs if r["lo"] is not None and r["hi"] is not None]
         out[lab]["range"] = {"n": len(rg), "no_range": len(rs) - len(rg),
@@ -80,7 +83,7 @@ def main():
         g.append({"dk_id": i, "team": r["team"], "game": r["game"], "act": C.f(r["min"]) or 0.0, "ours": final.get(i, 0.0),
                   "snap": C.f(s["ours"]) if s else None, "jon": C.f(s["jon"]) if s else None, "gj": gj.get(i),
                   "changed": bool(s and s.get("changed") == "1"), "lo": C.f(s.get("jon_lo")) if s else None,
-                  "hi": C.f(s.get("jon_hi")) if s else None})
+                  "hi": C.f(s.get("jon_hi")) if s else None, "blind": C.f(s.get("jon_blind")) if s else None})
     touched = sorted({r["team"] for r in g if r["changed"]})
     for r in g:
         r["touched"] = r["team"] in touched
@@ -100,11 +103,11 @@ def main():
         a.slate, "yes, " + str(doc["saved_at"]) if sv else "none", late, o["all"]["n"], o["changed"]["n"], doc["gj_rows"], doc["approx_teams"]))
     for lab in ("all", "changed", "touched"):
         x = o[lab]
-        print("  %-7s jon [%s] | ours final [%s] | ours snapshot [%s] | GJ [%s] vs ours on those rows [%s] | range %d in %d (%s%%, avg width %s; %d without)" % (
-            lab, fmt(x["jon"]), fmt(x["ours"]), fmt(x["snap"]), fmt(x["gj"]), fmt(x["ours_on_gj_rows"]),
+        print("  %-7s jon [%s] | blind [%s] | ours final [%s] | ours snapshot [%s] | GJ [%s] vs ours on those rows [%s] | range %d in %d (%s%%, avg width %s; %d without)" % (
+            lab, fmt(x["jon"]), fmt(x["blind"]), fmt(x["ours"]), fmt(x["snap"]), fmt(x["gj"]), fmt(x["ours_on_gj_rows"]),
             x["range"]["inside"], x["range"]["n"], x["range"]["share"], x["range"]["width"], x["range"]["no_range"]))
     for t, v in doc["teams"].items():
-        print("  %-6s %-12s n %2d  |miss| jon %s  ours %s  GJ %s (ours on GJ rows %s)" % (t, v["game"], v["all"]["n"], v["all"]["jon"]["sum"],
+        print("  %-6s %-12s n %2d  |miss| jon %s  blind %s  ours %s  GJ %s (ours on GJ rows %s)" % (t, v["game"], v["all"]["n"], v["all"]["jon"]["sum"], v["all"]["blind"]["sum"],
               v["all"]["ours"]["sum"], v["all"]["gj"]["sum"], v["all"]["ours_on_gj_rows"]["sum"]))
     print("-> %s (%d bytes)" % (os.path.relpath(p), os.path.getsize(p)))
     return 0
