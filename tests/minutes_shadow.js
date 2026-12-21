@@ -78,6 +78,8 @@ async function open(browser, width, opts) {
     if (o.local) localStorage.setItem("dkcbb:158001", JSON.stringify({ outs: o.outs }));
     localStorage.setItem("dkcbb:sync", JSON.stringify({ repo: "JonBoyBeats/dk-sync", token: "test" }));
     if (!o.like) localStorage.setItem("dkshadow:like", "false");        // the checks before Like tonight run on the last N
+    if (!o.like && !localStorage.getItem("dkshadow:showhid"))        // ... and with Show hidden off, as they were written
+      localStorage.setItem("dkshadow:showhid", JSON.stringify({ ASU: false, BEL: false, COFC: false, MCNE: false, ORST: false, STC: false }));
     if (o.drafts && !sessionStorage.getItem("seeded")) { Object.keys(o.drafts).forEach(k => localStorage.setItem(k, JSON.stringify(o.drafts[k]))); sessionStorage.setItem("seeded", "1"); }
   }, { local: !!opts.local, outs: MARKS.outs, drafts: opts.drafts || null, like: !!opts.like });
   await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html?slate=158001");
@@ -632,6 +634,13 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     const teams = Object.keys(TG.teams), seen = [];
     for (const t of teams) {
       await tab(pg, t); await pg.click('.team[data-team="' + t + '"] [data-v="bars"]');
+      // Show hidden is on by default (2026-12-21): the season's games all in the bars, the filtered dimmed; off for the checks below
+      const on0 = await pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]'), b = T.querySelector("[data-showhid]");
+        return { b: b && b.textContent, on: b && b.classList.contains("on"), cols: T.querySelectorAll(".bars thead th.g").length, flt: T.querySelectorAll(".bars thead th.g.flt").length, head: T.querySelector(".bars thead th.l").textContent }; }, t);
+      const nf0 = TG.teams[t].games.length - like(t).length;
+      check("show hidden " + t + ": on by default (" + on0.b + "): all " + TG.teams[t].games.length + " games in the bars, the " + nf0 + " filtered dimmed, the header counting " + like(t).length,
+        nf0 === 0 ? !on0.b : (on0.on && /^Showing hidden \(0\) · filtered \(\d+\)$/.test(on0.b) && on0.cols === TG.teams[t].games.length && on0.flt === nf0 && on0.head === "Like tonight " + like(t).length), JSON.stringify(on0));
+      if (on0.b) await pg.click('.team[data-team="' + t + '"] [data-showhid]');
       const k = like(t), want = k.length + " of " + TG.teams[t].games.length + " games match tonight" + (outs(t).length ? "" : " (no one Out tonight)");
       const got = await pg.evaluate(t => { const T = document.querySelector('.team[data-team="' + t + '"]');
         const rows = [...T.querySelectorAll(".bars tbody tr")].map(tr => [tr.querySelector("[data-p]").dataset.p, [...tr.querySelectorAll("td.g")].map(td => !!td.querySelector(".dnp"), ), [...tr.querySelectorAll("td.g")].map(td => !!td.querySelector(".fl"))]);
@@ -710,6 +719,8 @@ const totals = pg => pg.evaluate(() => Object.fromEntries([...document.querySele
     await pg.click('#nSeg button[data-n="like"]');
     const on2 = await pg.evaluate(() => [localStorage.getItem("dkshadow:like"), [...document.querySelectorAll("#nSeg button.on")].map(b => b.dataset.n).join()]);
     check("like: off is remembered after a reload; Like tonight turns it back on", rl === "7" && on2[0] === "true" && on2[1] === "like", JSON.stringify([rl, on2]));
+    const shr = await pg.evaluate(() => JSON.parse(localStorage.getItem("dkshadow:showhid") || "{}"));
+    check("show hidden: turned off per team and remembered across the reload (" + JSON.stringify(shr) + ")", seen.filter(x => x[2] < x[3]).every(x => shr[x[0]] === false), JSON.stringify(shr));
     // tonight's tags: OUT exactly on Out tonight, bench 0 exactly on an active player at 0 projected
     const rows = await rowsOf(pg), idOf = await pg.evaluate(() => Object.fromEntries(S.rows.map(r => [r.team + "|" + r.name, r.id])));
     const tagBad = rows.filter(r => { const i = idOf[r.team + "|" + r.name], out = st.outBy[i] !== "none";

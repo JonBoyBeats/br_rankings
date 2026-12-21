@@ -385,7 +385,9 @@ function stGames(t) {
 // greyed with unhide. Display only: no effect on saves, the CSV or grading
 function hidOf(t) { if (!S.hid[t]) { var h = ls("dkshadow:hide:" + t); S.hid[t] = h && typeof h === "object" ? h : {}; } return S.hid[t]; }
 function isHid(t, g) { return hidOf(t)[g.event] === 1; }
-function keepG(t) { return function (g) { return S.showHid[t] || !isHid(t, g) && !isFlt(t, g); }; }
+// Show hidden is on unless he turned it off for the team (Jon via the hub, 2026-12-21; remembered: dkshadow:showhid)
+function shOn(t) { return S.showHid[t] !== false; }
+function keepG(t) { return function (g) { return shOn(t) || !isHid(t, g) && !isFlt(t, g); }; }
 function nHid(t) { return baseGames(t).filter(function (g) { return isHid(t, g); }).length; }
 function nFlt(t) { return baseGames(t).filter(function (g) { return isFlt(t, g); }).length; }
 // his average over the non-hidden games he played (the box scores), his starts among them: "avg 27.4 min · S 7/8 · 8 games (2 hidden)"
@@ -673,7 +675,7 @@ function outTags(r) {
 function teamBlock(t, opp, home) {
   var rs = S.rows.filter(function (r) { return r.team === t && shown(r); }).sort(function (a, b) { return (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0); });
   var gs = games(t), tot = teamTotal(t), ok = Math.abs(tot - TEAM_MIN) <= TOL;
-  var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>" + (S.like ? "Like tonight " : "Last ") + gs.length + "</th>" +
+  var bars = gs.length ? '<table class="bars"><colgroup><col style="width:30%">' + gs.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th class=l>" + (S.like ? "Like tonight " : "Last ") + gs.filter(function (g) { return !isHid(t, g) && !isFlt(t, g); }).length + "</th>" +
     gs.map(function (g) { return '<th class="g' + (isHid(t, g) ? " hid" : isFlt(t, g) ? " flt" : "") + '"' + (isFlt(t, g) ? ' title="filtered: doesn\'t match tonight"' : "") + ">" + (g.home ? "" : "@") + esc(g.opp).slice(0, 5) + "<br>" + g.date.slice(5).replace("-", "/") + "</th>"; }).join("") + "</tr></thead><tbody>" +
     rs.map(function (r) {
       return '<tr><td class="l pl" data-p="' + r.id + '">' + esc(r.name) + "</td>" + gs.map(function (g) {
@@ -712,7 +714,7 @@ function teamBlock(t, opp, home) {
     (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (outTonight(t).length ? "" : " (no one Out tonight)") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
     '<div class="seg vw" data-vw="' + t + '">' + [["bars", "Bars"], ["game", "Game"], ["player", "Player"]].map(function (v) {
       return '<button data-v="' + v[0] + '"' + (view === v[0] ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
-    (nHid(t) || nFlt(t) ? '<button class="sm shh' + (S.showHid[t] ? " on" : "") + '" data-showhid="' + t + '">' + (S.showHid[t] ? "Showing hidden" : "Show hidden") + " (" + nHid(t) + ")" + (nFlt(t) ? " · filtered (" + nFlt(t) + ")" : "") + "</button>" : "") +
+    (nHid(t) || nFlt(t) ? '<button class="sm shh' + (shOn(t) ? " on" : "") + '" data-showhid="' + t + '">' + (shOn(t) ? "Showing hidden" : "Show hidden") + " (" + nHid(t) + ")" + (nFlt(t) ? " · filtered (" + nFlt(t) + ")" : "") + "</button>" : "") +
     (view === "game" ? gameView(t, rs) + (gameMode(t) === "lanes" ? tonight + selStack(t) : "") : view === "player" ? playerTl(t, rs) + tonight : bars + tonight) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
 }
 function render() {
@@ -842,7 +844,7 @@ $("games").addEventListener("click", function (e) {
   }
   if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev] === 1) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); return render(); }
   var shb = e.target.closest("[data-showhid]");
-  if (shb) { S.showHid[shb.dataset.showhid] = !S.showHid[shb.dataset.showhid]; return render(); }
+  if (shb) { S.showHid[shb.dataset.showhid] = !shOn(shb.dataset.showhid); ls("dkshadow:showhid", S.showHid); return render(); }
   if (sb) { var k0 = sb.dataset.sort; S.sort = S.sort.k === k0 ? { k: k0, d: -S.sort.d } : { k: k0, d: -1 }; ls("dkshadow:sort", S.sort); return render(); }
   var tb = e.target.closest("[data-tab]");
   if (tb) { if (S.team !== tb.dataset.tab) S.sel = []; S.team = tb.dataset.tab; return render(); }
@@ -921,6 +923,7 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
 
 (async function () {
   S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
+  var sh0 = ls("dkshadow:showhid"); S.showHid = sh0 && typeof sh0 === "object" ? sh0 : {};
   var so0 = ls("dkshadow:sort"); if (so0 && (so0.k === "ours" || so0.k === "gj") && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
