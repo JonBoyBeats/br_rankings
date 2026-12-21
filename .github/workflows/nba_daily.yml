@@ -131,6 +131,10 @@ jobs:
           # analysis/cbb/dk/standings, then the projection gate the DK page and the shadow portfolios read
           # the CBB freeze (2026-12-16 -> the week of 2027-01-04, Jon via the hub; br_rankings analysis/cbb/dk/versions.csv
           # shadow-2026-12-16-freeze-stops): the side tests not on the Results tab are off ("# freeze:" lines; PREVIOUS: uncommented)
+          # the CBB final standings first (2026-12-21, Jon via the hub): the DK puller's Morning files, which
+          # battle-royale-research's nba_adp_poll copies to the mirror's data/dk_contests/cbb, into analysis/cbb/dk/standings
+          # when missing (never overwritten; one line per file). PREVIOUS: the hand run of the same script against that repo
+          python3 scripts/dk_standings_intake.py --brr ../br-adp-mirror || true
           python3 scripts/dk_eval.py nightly --mirror ../br-adp-mirror || true
           # the late-swap standings the DK page synced (JonBoyBeats/dk-sync) into own_eval.csv, each contest once every
           # game is revealed and not already logged, so every slate feeds the chalk-band ownership grade
