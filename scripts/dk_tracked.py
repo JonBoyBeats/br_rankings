@@ -520,6 +520,20 @@ def build(mirror=None):
     # PREVIOUS (1a, 1b, 2a-2g above) is drawn only on a night the mirror carries no s12.
     order, sections = list(ORDER), list(SECTIONS)
     s12 = src.get("s12") or {}
+    if not s12.get("sections") and os.path.exists(OUT):
+        # The mirror was read before battle-royale-research published tonight's s12 (or it failed): carry the last good
+        # sections 1 and 2 forward from the tracked.json in place, marked as carried, instead of falling back to PREVIOUS.
+        try:
+            prev = json.load(open(OUT))
+            old = [x for x in prev.get("sections") or [] if x.get("id") in ("1", "2") and x.get("title") in ("Raw sources", "What we did with them")]
+            if len(old) == 2:
+                for x in old:
+                    for d in x["lines"]:
+                        if not (d.get("note") or "").startswith("carried"):
+                            d["note"] = "carried from the build of %s: tonight's lines were not on the mirror yet" % (prev.get("meta") or {}).get("generated")
+                s12 = {"sections": old}
+        except Exception:
+            pass
     if s12.get("sections"):
         keep = ("value", "verdict", "n", "nights", "window", "baseline", "method", "feeds", "columns", "rows", "note", "extra")
         new = []
