@@ -2360,7 +2360,7 @@ function minSrcCols() {
    stays loaded, not shown) and his minus GJ's. The newer of his saved file (the sync repo's shadow_minutes/<day>_<dg>.csv)
    and this browser's shadow page state (dkshadow:<dg>). They feed no projection, ownership, build or late swap.
    PREVIOUS: the RW column. */
-var JONMIN = { key: "", by: null, from: "", at: "" };
+var JONMIN = { key: "", by: null, from: "", at: "", teams: {} };        // teams: the teams he changed from ours (only those show)
 function csvParse(t) {
   var out = [], row = [], f = "", q = false;
   for (var i = 0; i < t.length; i++) {
@@ -2377,15 +2377,20 @@ async function jonMinLoad(force) {
   if (!CBB_ONLY || !slate) return;
   var dg = String(slate.draft_group_id), key = slate.day + "_" + dg;
   if (!force && JONMIN.key === key) return;
-  JONMIN = { key: key, by: null, from: "", at: "" };
+  JONMIN = { key: key, by: null, from: "", at: "", teams: {} };
   var loc = null; try { loc = JSON.parse(localStorage.getItem("dkshadow:" + dg) || "null"); } catch (e) {}
   var file = null, g = await syncGet("shadow_minutes/" + key + ".csv");
   if (g) { var rs = csvParse(g.text), h = rs[0] || [], ji = h.indexOf("jon"), ii = h.indexOf("dk_id"), ai = h.indexOf("saved_at");
-    if (ji >= 0 && ii >= 0) { file = { by: {}, at: ai >= 0 && rs[1] ? rs[1][ai] : "" }; rs.slice(1).forEach(function (r) { if (r[ii] && r[ji] !== "" && r[ji] != null) file.by[r[ii]] = +r[ji]; }); } }
+    var ti = h.indexOf("team"), ci = h.indexOf("changed");
+    if (ji >= 0 && ii >= 0) { file = { by: {}, teams: {}, at: ai >= 0 && rs[1] ? rs[1][ai] : "" };
+      rs.slice(1).forEach(function (r) { if (r[ii] && r[ji] !== "" && r[ji] != null) file.by[r[ii]] = +r[ji]; if (ti >= 0 && ci >= 0 && r[ci] === "1") file.teams[r[ti]] = 1; }); } }
   if (JONMIN.key !== key) return;        // the slate changed while it loaded
   var useLoc = loc && loc.jon && (!file || String(loc.at || "") > String(file.at || ""));
-  if (useLoc) JONMIN = { key: key, by: loc.jon, from: "this browser's shadow page", at: loc.at || "" };
-  else if (file) JONMIN = { key: key, by: file.by, from: "your saved file (shadow_minutes/" + key + ".csv)", at: file.at };
+  if (useLoc) {        // a team he changed: any player off the shadow page's ours (stored with his state; an older state without it: our Min)
+    var tm = {}; Object.keys(loc.jon).forEach(function (id) { var r = rows.find(function (x) { return x.id === id; }); if (!r) return;
+      var o = loc.ours && loc.ours[id] != null ? +loc.ours[id] : Math.round(10 * (r.min || 0)) / 10; if (Math.abs((+loc.jon[id] || 0) - o) >= 0.05) tm[r.team] = 1; });
+    JONMIN = { key: key, by: loc.jon, from: "this browser's shadow page", at: loc.at || "", teams: tm };
+  } else if (file) JONMIN = { key: key, by: file.by, from: "your saved file (shadow_minutes/" + key + ".csv)", at: file.at, teams: file.teams };
   renderPlayers();
 }
 function jonMinTip() {
@@ -2396,7 +2401,7 @@ function srcLoaded(k) { return !!(BLEND && BLEND.sources && BLEND.sources.some(f
 function minSrc(r, key) {           // a minutes source's number for the player: undefined = the source isn't loaded, null = not in its file
   if (key === "us") return r.min != null ? r.min : null;
   if (key === "gjd") { var g = minSrc(r, "gj"); return g === undefined ? undefined : g == null || r.min == null ? null : g - r.min; }   // Gajewski minutes minus ours
-  if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" ? null : +j; }
+  if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" || !JONMIN.teams[r.team] ? null : +j; }      // a team he left at ours: not his
   if (key === "jgd") { var jm = minSrc(r, "jon"), gm = minSrc(r, "gj"); return jm == null || gm == null ? undefined : jm - gm; }       // his minutes minus Gajewski's
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
@@ -2405,7 +2410,7 @@ function minSrc(r, key) {           // a minutes source's number for the player:
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
     if (c[0] === "jon" || c[0] === "jgd") {        // his: blank where he has no number (or GJ none, for the delta); the delta coloured
-      var tip = ' title="' + esc(c[0] === "jgd" ? "Your minutes minus Gajewski's. " + jonMinTip() : jonMinTip()) + '"';
+      var tip = ' title="' + esc(JONMIN.by && !JONMIN.teams[r.team] ? "Not set by you: you haven't changed " + r.team + " from ours on the shadow page" : c[0] === "jgd" ? "Your minutes minus Gajewski's. " + jonMinTip() : jonMinTip()) + '"';
       if (v == null) return '<span class="m r col-msrc"' + tip + "></span>";
       return '<span class="m r col-msrc' + (d ? "" : " mut") + '"' + tip + (d && n ? ' style="color:var(' + (n > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (d ? (n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") : n) + "</span>";
     }

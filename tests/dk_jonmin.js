@@ -13,11 +13,12 @@ const GJ = ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tPTs\tTov\tBLK\tSTL\tTRB\tA
   "Milan Momcilovic\tUK\tF\t8600\tGRAM\t40\t12\t1\t0\t0\t5\t1\t2\t31.8\t37\t18\t1.06",
   "Amani Hansberry\tVT\tF\t8500\tX\t5\t2\t0\t0\t0\t1\t0\t0\t4.0\t5\t3\t0.80"].join("\n") + "\n";
 const RW = [",,,,Projected Stats,,,,,,,", "Name,Team,Opp,Pos,MIN,PTS,REB,AST,STL,BLK,3PM,TO", "Milan Momcilovic,Kentucky,vs Grambling,F,27.0,15.0,6.0,1.0,0.5,0.5,2.0,1.0"].join("\n") + "\n";
-const MOM = "44942812", HAN = "44942814", BEY = "44943185", KEY = "2026-11-16_156660";
+const MOM = "44942812", HAN = "44942814", BEY = "44943185", GRI = "44943182", KEY = "2026-11-16_156660";
 const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind",
   [KEY, "Milan Momcilovic", MOM, "UK", 25.6, 40, 33, 1, "none", 0, "2026-11-16T20:00:00.000Z", "", "", 33].join(","),
   [KEY, '"Hansberry, Amani"', HAN, "VT", 31.5, 5, 9, 1, "none", 0, "2026-11-16T20:00:00.000Z", "", "", 9].join(","),
-  [KEY, "Tyler Bey", BEY, "GRAM", 13.2, "", 14, 1, "none", 0, "2026-11-16T20:00:00.000Z", "", "", 14].join(",")].join("\n") + "\n";
+  [KEY, "Tyler Bey", BEY, "GRAM", 13.2, "", 14, 1, "none", 0, "2026-11-16T20:00:00.000Z", "", "", 14].join(","),
+  [KEY, "Gunars Grinvalds", GRI, "UCLA", 6.7, "", 6.7, 0, "none", 0, "2026-11-16T20:00:00.000Z", "", "", 6.7].join(",")].join("\n") + "\n";      // UCLA: saved as ours, untouched
 
 (async () => {
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
@@ -40,7 +41,7 @@ const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,
     const h = k => hd.find(x => x.dataset.sort === k);
     return { ks, by: Object.fromEntries(ids.map(i => [i, cell(i)])), tip: h("jon") ? h("jon").title : null, dtip: h("jgd") ? h("jgd").title : null,
              rw: BLEND && BLEND.per && BLEND.per[ids[0]] && BLEND.per[ids[0]].rotowire ? BLEND.per[ids[0]].rotowire.min : null,
-             other: cell(rows.find(r => ids.indexOf(r.id) < 0 && r.status !== "Out").id) }; }, [MOM, HAN, BEY]);
+             other: cell(rows.find(r => ids.indexOf(r.id) < 0 && r.status !== "Out").id) }; }, [MOM, HAN, BEY, GRI]);
   const a = await look();
   check("columns: Min, GJ, Δ, You, Δ (RW not shown)", a.ks.join().includes("min,gj,gjd,jon,jgd") && !a.ks.includes("rw"), JSON.stringify(a.ks));
   check("RW stays loaded (his RW minutes 27 in the blend), just not shown", a.rw === 27, a.rw);
@@ -48,6 +49,7 @@ const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,
   check("Δ = his − GJ's: −7 in red (33 − 40), +4 in green (9 − 5)", a.by[MOM][3][0] === "\u22127" && /--bad/.test(a.by[MOM][3][1]) && a.by[HAN][3][0] === "+4" && /--live/.test(a.by[HAN][3][1]), JSON.stringify([a.by[MOM][3], a.by[HAN][3]]));
   check("Δ blank where GJ has no row (Bey)", a.by[BEY][3][0] === "", JSON.stringify(a.by[BEY]));
   check("a player with no number from him: You and Δ blank", a.other[2][0] === "" && a.other[3][0] === "", JSON.stringify(a.other));
+  check("touched teams only: Grinvalds (UCLA, every row saved as ours) blank, the tooltip \"Not set by you\"", a.by[GRI][2][0] === "" && a.by[GRI][3][0] === "" && /^Not set by you/.test(a.by[GRI][2][2]), JSON.stringify(a.by[GRI]));
   check("the tooltip names the source (the saved file) and says display only", /your saved file \(shadow_minutes\/2026-11-16_156660\.csv\)/.test(a.tip) && /Display only: they feed no projection, ownership, build or late swap/.test(a.tip) && /minus Gajewski/.test(a.dtip), a.tip);
   // this browser's shadow page state, newer than the file: it wins; older: the file wins
   await pg.evaluate(m => localStorage.setItem("dkshadow:156660", JSON.stringify({ jon: { [m]: 35 }, at: "2026-11-16T21:00:00.000Z" })), MOM);
@@ -56,6 +58,11 @@ const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,
   await pg.evaluate(m => localStorage.setItem("dkshadow:156660", JSON.stringify({ jon: { [m]: 35 }, at: "2026-11-16T19:00:00.000Z" })), MOM);
   const d = await look();
   check("this browser's state older than the file: the file's (You 33)", d.by[MOM][2][0] === "33" && /saved file/.test(d.tip), JSON.stringify(d.by[MOM]));
+  // this browser's state with the page's ours stored: UCLA left at ours blank, UK changed shown
+  await pg.evaluate(([m, g]) => localStorage.setItem("dkshadow:156660", JSON.stringify({ jon: { [m]: 35, [g]: 6.7 }, ours: { [m]: 25.6, [g]: 6.7 }, at: "2026-11-16T21:00:00.000Z" })), [MOM, GRI]);
+  const t = await look();
+  check("this browser's state: a team left at the page's ours blank (Grinvalds), one changed shown (Momcilovic 35)", t.by[MOM][2][0] === "35" && t.by[GRI][2][0] === "" && /^Not set by you/.test(t.by[GRI][2][2]), JSON.stringify([t.by[MOM], t.by[GRI]]));
+  await pg.evaluate(m => localStorage.setItem("dkshadow:156660", JSON.stringify({ jon: { [m]: 35 }, at: "2026-11-16T19:00:00.000Z" })), MOM);
   fileOn = false;
   const e = await look();
   check("no saved file: this browser's state alone (You 35)", e.by[MOM][2][0] === "35", JSON.stringify(e.by[MOM]));

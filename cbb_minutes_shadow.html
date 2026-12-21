@@ -755,7 +755,10 @@ function render() {
   document.querySelectorAll("#games table").forEach(function (tb) { var x = tb.querySelector(".tl"); if (x) x.classList.add("lab"); });
   saveState();
 }
-function saveState() { ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, at: new Date().toISOString() }); }
+function saveState() {        // ours too (2026-12-21): the DK list shows his minutes only on teams he changed from it
+  var ours = {}; S.rows.forEach(function (r) { ours[r.id] = r1(S.final[r.id]); });
+  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, ours: ours, at: new Date().toISOString() });
+}
 function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
 function fitRest(t) {
   var rs = S.rows.filter(function (r) { return r.team === t; }), fixed = rs.filter(changed), rest = rs.filter(function (r) { return !changed(r) && (+S.jon[r.id] || 0) > 0; });
