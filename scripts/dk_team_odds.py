@@ -2,7 +2,8 @@
 our night files have no line for (a team's game that wasn't on one of our DK slates). Review only: nothing here
 touches a projection or a pick. Read-only on ESPN's public summary, paced PACE s a request.
 
-For each game in a slate's public team_stints file (analysis/cbb/dk/team_stints/<slate>.json), the summary's pickcenter
+For each game in a slate's public team_stints and team_games files (analysis/cbb/dk/team_{stints,games}/<slate>.json: the
+season's games, Jon via the hub, 2026-12-21), the summary's pickcenter
 entry from DraftKings is cached once in battle-royale-research data/cbb/odds/<season>/<event>.json (its own folder, apart
 from the stints cache) and never fetched again:
   {"id", "home", "away" (ESPN abbreviations), "home_spread" (the home side's: ESPN's "spread" is the home side's, checked
@@ -17,6 +18,7 @@ from collections import defaultdict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 STINTS = os.path.join(ROOT, "analysis", "cbb", "dk", "team_stints")
+GAMES = os.path.join(ROOT, "analysis", "cbb", "dk", "team_games")
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event="
 SEASON, PACE = "2026-27", 1.0
 
@@ -69,8 +71,12 @@ def main():
     a.add_argument("--brr", required=True)
     a.add_argument("--slate", required=True)
     a = a.parse_args()
-    s = json.load(open(os.path.join(STINTS, a.slate + ".json"), encoding="utf-8"))
-    stats, ev = defaultdict(int), sorted({g["event"] for v in s["teams"].values() for g in v["games"]})
+    ev = set()
+    for d in (STINTS, GAMES):
+        p = os.path.join(d, a.slate + ".json")
+        if os.path.exists(p):
+            ev |= {g["event"] for v in json.load(open(p, encoding="utf-8"))["teams"].values() for g in v["games"]}
+    stats, ev = defaultdict(int), sorted(ev)
     recs = [r for r in (cached(a.brr, e, stats) for e in ev) if r]
     print("%s: %d games; fetched %d, cached %d, errors %d; DraftKings line on ESPN %d, none %d; spread side %s" % (
         a.slate, len(ev), stats["fetched"], stats["cached"], stats["errors"], sum(r["home_spread"] is not None for r in recs),

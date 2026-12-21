@@ -4,7 +4,8 @@ cbb_daily.py copied them from the mirror's dk_cbb_morning.json just before the f
 same pick as scripts/dk_minutes_card.py game_line(): the team's first row with both a spread and a total. A game on
 more than one slate keeps the first slate's line (sorted by name).
 
-With --brr (Jon via the hub, 2026-12-18, ESPN odds): a team's game in a public team_stints file with no night-file line
+With --brr (Jon via the hub, 2026-12-18, ESPN odds): a team's game in a public team_stints or team_games file (2026-12-21)
+with no night-file line
 takes ESPN's DraftKings line from battle-royale-research data/cbb/odds/<season>/<event>.json (scripts/dk_team_odds.py),
 turned to the team's side. The night files' line always wins (matched by team and date); each line says its source.
 
@@ -19,9 +20,10 @@ SEASON = "2026-27"
 
 
 def espn(brr, lines):
-    """Add ESPN's line for each team-game in the team_stints files that has no night-file line; returns the count added."""
+    """Add ESPN's line for each team-game in the team_stints / team_games files that has no night-file line; returns the
+    count added."""
     have, n = {(t, v[0]) for t, L in lines.items() for v in L}, 0
-    for p in sorted(glob.glob(os.path.join(DK, "team_stints", "*.json"))):
+    for p in sorted(glob.glob(os.path.join(DK, "team_stints", "*.json"))) + sorted(glob.glob(os.path.join(DK, "team_games", "*.json"))):
         for t, v in json.load(open(p, encoding="utf-8"))["teams"].items():
             for g in v["games"]:
                 q = os.path.join(brr, "data", "cbb", "odds", SEASON, g["event"] + ".json")
