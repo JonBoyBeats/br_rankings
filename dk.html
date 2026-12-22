@@ -557,6 +557,8 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="Across the whole night's entries: no two players together in more than this % of them (at least one entry; blank: off)"><span class="field-label">Max pair % (night)</span><input class="num" id="maxPair" type="number" min="1" max="100" placeholder="off"></label>
     <label class="field" title="Main contests (2026-12-04, the operator; backtest FILL F3 / C4): Best first takes the kept lineups in order of their board value (sim mean payout across your contests), highest first, under the same caps and relax steps. Top-half random (previous): a random draw from the kept pool's top half, the main fill from 2026-11-28 to 2026-12-04, re-run nightly as a shadow. The flagship stays top-half random either way"><span class="field-label">Main fill</span><select id="mainFill"><option value="best" selected>Best first (default)</option><option value="random">Top-half random (previous)</option></select></label>
     <label class="field" title="Flagship-profile contests (the Pull Up Jumper, and the small group on its own draw; 2026-12-07, the owner via the hub, PROVISIONAL): Best first takes the kept lineups in order of their simulated mean payout in THAT contest alone (the cut's idea board, the same nights and that contest's field and payouts), highest first, under the same caps and relax steps. Top-half random (previous): a random draw from the kept pool's top half by the blended board value, re-run nightly as a shadow. From 2026-12-12 (Jon's decision) the slate's main Pull Up Jumper fills best first from its own top (by projection order) under the flagship rule (at most one player under 10% owned, never relaxed); the 6 And-One + 4 split (2026-12-09 to 12-11) is no longer a setting: it runs nightly as the shadow fill_shadow_pujsplit, and reverting it is a code change (PUJ_SPLIT, versions.csv fill-2026-12-12-flagship-rule)"><span class="field-label">Flagship fill</span><select id="flagFill"><option value="best" selected>Best first (default)</option><option value="random">Top-half random (previous)</option></select></label>
+    <label class="field" id="alistField" title="A-list fill (from the 2026-12-22 slate, Jon; college only): the Pull Up Jumper and every main are filled as one. The A-list: the best lineups by projection in which each of your starred (★) core players is in at least 60% of them, entered in the Pull Up Jumper and in every main. The rest of each main's seats: the spread, the next lineups in projection order that differ by at least 3 players from the A-list and from each other, each used once, with each core player in at least 30% of them. No ownership rule; a player you X'd or who is Out is in none of them. Per type (previous): the fill before it (each type on its own: its rule, the mains dealt over contest pairs)"><span class="field-label">Fill</span><select id="alistMode"><option value="alist" selected>A-list + spread (default)</option><option value="types">Per type (previous)</option></select></label>
+    <label class="field" id="alistNField" title="How many lineups are on the A-list (entered in the Pull Up Jumper and every main)"><span class="field-label">A-list size</span><input class="num" id="alistN" type="number" min="1" max="20" step="1" value="10"></label>
     <label class="field" id="fillRankField" title="Fill order (from the 2026-12-10 slate, the owner via the hub, option A; college only): the order in which the mains (And-One, Quarter Jukebox, Dime Time, the High Five) and the Pull Up Jumper take the kept lineups. Projection order (the default): best first by the lineup's projected points (the sum of its players' Proj as the page shows it at the fill, Out = 0), in place of sim value. Every cap, the relax steps, Auto top-up, the PUJ's 6 And-One + 4 split and the small group are unchanged; only the order changes. Sim value (previous): the mains by board value, the PUJ by its own simulated payout, the fill before 12-10, re-run nightly as a shadow. Slates before 2026-12-10 always use sim value"><span class="field-label">Fill order</span><select id="fillRank"><option value="proj" selected>Projection order (default)</option><option value="value">Sim value (previous)</option></select></label>
     <label class="field"><span class="field-label">Nights for the pick</span><input class="num" id="nSims" type="number" min="500" max="10000" step="500" value="3000"></label>
     <label class="field" title="For contests on the Standard profile (Contest profiles): a starting portfolio to edit by hand: Max ROI adds by expected value, Max coverage by the rise in nights one of yours reaches the top 1%, Balanced weighs the two equally"><span class="field-label">Start from</span><select id="pfObj" style="width:auto">
@@ -4300,10 +4302,42 @@ async function pickPortfolios(into, objective, opt) {
     });
     return key;
   };
+  /* the A-list fill (2026-12-22, Jon; ALIST above): the Pull Up Jumper and the mains as one group, before any other pass */
+  if (into === PF && !(opt && opt.pass === 2)) LAST_ALIST = null;
+  if (alistLive() && !prevFill) {
+    var aCs = cs.filter(function (c) { var t = contestType(c); return t === "mains" || t === "flagship"; });
+    if (aCs.length) {
+      var pOfA = {}, okP = {}; rows.forEach(function (r) { pOfA[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); okP[r.id] = usable(r); });
+      var keyA = {}; all.forEach(function (bi) { keyA[bi] = BANK.lineups[bi].ids.reduce(function (t, id) { return t + (pOfA[id] || 0); }, 0); });
+      var capA = capsAll(), sizesA = aCs.map(nOf), NA = sizesA.reduce(function (a, b) { return a + b; }, 0), xpA = typeExpo("mains");
+      var candsA = all.filter(function (bi) { return !isTest(bi) && BANK.lineups[bi].ids.every(function (id) { return okP[id] !== false; }); })
+        .sort(function (a, b) { return keyA[b] - keyA[a] || a - b; }).map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids }; });
+      var coresA = Object.keys(state.stars || {}).filter(function (id) { return okP[id]; });
+      var planA = alistPlan(candsA, sizesA, { n: alistSize(), cores: coresA, core: ALIST.core, share: ALIST.share, spreadCore: ALIST.spreadCore, look: ALIST.look, aLook: ALIST.aLook, maxShare: xpA == null ? null : xpA / 100,
+        capShareOf: function (id) { return capA[id] == null || capA[id] === "" ? null : +capA[id] / 100; }, aSeats: aCs.map(function (c) { return contestType(c) === "mains"; }) });
+      aCs.forEach(function (c, ci) {
+        var cid = String(c.id), L = planA.into[ci], n = sizesA[ci], tC = tOf(c);
+        into[cid] = L; ufDone[cid] = 1;
+        L.forEach(function (bi) { taken[bi] = (taken[bi] || 0) + 1; tBump(bi, tC, 1); BANK.lineups[bi].ids.forEach(function (id) { nightCount[id] = (nightCount[id] || 0) + 1; }); });
+        var nA = L.filter(function (bi) { return planA.alist.indexOf(bi) >= 0; }).length;
+        msgs.push(c.name + " [A-list + spread]: " + L.length + " of " + n + " (" + nA + " A-list" + (L.length > nA ? ", " + (L.length - nA) + " spread" : "") + ")" +
+          (L.length < n ? "; short by " + (n - L.length) + ": the kept pool has too few lineups left that differ enough; Auto top-up fills the rest" : ""));
+      });
+      var nmA = function (id) { var r = byId(id); return r ? shortName(r.name) : id; };
+      var coreTxt = coresA.length ? coresA.map(function (id) { return nmA(id) + " " + planA.cores[id] + "/" + planA.n + (planA.cores[id] < planA.need ? " (short: too few kept lineups hold him)" : ""); }).join(", ") : "none starred: the A-list is the top " + planA.n + " by projection";
+      msgs.push("A-list (" + planA.n + " lineups, in " + aCs.length + " contest" + (aCs.length === 1 ? "" : "s") + "): core " + coreTxt + ". Spread: " + planA.spread + " lineups, each sharing at most " + planA.loosened + " players with any other" +
+        (coresA.length && planA.spread ? ", core " + coresA.map(function (id) { return nmA(id) + " " + planA.spreadCores[id] + "/" + planA.spread + (planA.spreadCores[id] < planA.spreadNeed ? " (short)" : ""); }).join(", ") : "") +
+        (planA.loosened > ALIST.share ? " (loosened from " + ALIST.share + ": the pool ran short)" : "") +
+        (planA.expoLoosened[0] || planA.expoLoosened[1] ? "; Max exposure loosened to fill (A-list +" + planA.expoLoosened[0] + ", spread +" + planA.expoLoosened[1] + " lineups a player): the kept pool is too alike" : "") + "; max exposure " + Math.round(100 * planA.maxExpo) + "% (" + (planA.maxId ? nmA(planA.maxId) : "–") + ")");
+      if (into === PF) LAST_ALIST = { n: planA.n, alist: planA.alist, cores: planA.cores, need: planA.need, core: ALIST.core, share: ALIST.share, spread_core: ALIST.spreadCore, spread_cores: planA.spreadCores, spread_need: planA.spreadNeed, loosened: planA.loosened, spread: planA.spread, short: planA.short, entries: NA,
+        contests: aCs.map(function (c) { return String(c.id); }), max_expo: Math.round(1000 * planA.maxExpo) / 10, max_player: planA.maxId };
+      flagCs = flagCs.filter(function (c) { return !ufDone[String(c.id)]; });
+    }
+  }
   if (typeFillOn() && !prevFill && smallOn) {
     var lkU = fillLock(), capU = capsAll(), muU = pickRules(1).minUnique, cvOn = fillCVLive();
     ["flagship", "mains", "small", "sharp"].forEach(function (t) {
-      var tcs = cs.filter(function (c) { return smallR(c) && contestType(c) === t; });
+      var tcs = cs.filter(function (c) { return smallR(c) && contestType(c) === t && !ufDone[String(c.id)]; });
       if (!tcs.length) return;
       var set = smallR(tcs[0]), sizes = tcs.map(nOf), N = sizes.reduce(function (a, b) { return a + b; }, 0), U = typeU(t, sizes), xp = typeExpo(t), tC = tOf(tcs[0]);
       var passN = all.filter(function (bi) { return ruleOk[set][bi]; }).length;
@@ -5001,6 +5035,115 @@ function typeExpoLimit(xp, N) { return xp == null ? Infinity : Math.max(1, DKSim
 // a player's hand Max% (v, "" / null: none) as a count of a type's N entries: never below 1 while Max% > 0 (2026-12-16, the hub:
 // a 1-seat Sharp type floored every Max% under 100 to 0 and left the seat empty); Max% 0 still means excluded
 function typeCapCount(v, N) { return v == null || v === "" ? Infinity : +v > 0 ? Math.max(1, Math.floor(+v / 100 * N + 1e-9)) : 0; }
+/* The A-list fill (2026-12-22, Jon; college only; versions.csv fill-2026-12-22-alist). The Pull Up Jumper and every main are one
+   group ("every contest a main for now"). The A-list: ALIST.n lineups (Fill settings: A-list size) taken best first by
+   projection in which every core player (his ★ on the player list) is in at least ALIST.core of them where the kept pool allows,
+   entered in every contest of the group (a contest with fewer seats takes the top of the list). The spread: each main's remaining
+   seats take the next lineups in projection order that share at most ALIST.share players with the A-list and with each other
+   (at least 3 different), each used once; where the pool runs out the limit loosens by one player at a time and the fill line
+   says so. No ownership rule in either part. A lineup holding a player who is Out or left out (X) is never used: a fade is an X.
+   A non-core player is held to the Mains Max exposure (and his own Max%) within the A-list and within the spread, each on its own
+   (the A-list is repeated in every contest on purpose, so its entries are not counted against the spread); a core player is not. Why: the best comparable
+   players enter the same lineups in the flagship and the mains (10 of 17, the two best included) and build on a core of about
+   six players at 60%+ with three or four popular players at zero; the top 10 by projection alone reached a top 1% on 1 of 22
+   saved builds, so the A-list's worth is the core; Jon's wider lineups cashed more often than his concentrated ones (15.4% vs
+   10.4%), so the rest stays wide. The bank: a core player is in at least ALIST.bankMin% of every draw (drawBank), so star the
+   core before BANK. PREVIOUS: Fill -> Per type (previous), or ALIST.on false. */
+/* The spread's core (2026-12-22, Jon, the same afternoon: "the same concept, loosened"): each core player is also in at least
+   ALIST.spreadCore (30%) of the spread lineups where the pool allows. The spread still walks down the projection order and keeps
+   its differences; at each seat it looks at the next ALIST.look lineups that pass and takes the one holding the most core players
+   who are behind their pace (ties to the higher rank), so the core is paced through the spread and not left to the end. */
+var ALIST = { on: true, from: "2026-12-22", n: 10, core: 0.6, share: 5, spreadCore: 0.3, look: 60, aLook: 200, bankMin: 40 };
+function alistLive() { return CBB_ONLY && ALIST.on && !!slate && String(slate.day || "") >= ALIST.from && !($("alistMode") && $("alistMode").value === "types"); }
+function alistSize() { var e = $("alistN"), v = e ? Math.round(+e.value) : 0; return v > 0 ? Math.min(20, v) : ALIST.n; }
+var LAST_ALIST = null;
+/* The plan, pure (tests call it with made-up lineups). cands: ranked best first, each {bi, ids}; sizes: the group's contests'
+   entries; o {n, cores: [ids], core (share), share (most players two chosen lineups may share in the spread), limit (a
+   non-core player's most share of each part, null: none), capShareOf(id) (his own Max% as a share), aSeats: [contest
+   index -> may it take spread lineups] (all when absent), spreadCore (each core player's share of the spread), look}. -> {alist:
+   [bi], into: [[bi] per contest], cores: {id: count on the A-list}, need (the count asked), spread (lineups), spreadCores /
+   spreadNeed (the same for the spread), loosened (the share limit reached), short (seats left empty)}. */
+function alistPlan(cands, sizes, o) {
+  o = o || {};
+  var n = Math.max(0, Math.min(o.n || 0, Math.max.apply(null, sizes.concat([0])), cands.length)), cores = (o.cores || []).slice(), need = Math.ceil((o.core || 0) * n - 1e-9);
+  var isCore = {}; cores.forEach(function (id) { isCore[id] = 1; });
+  // a non-core player's most lineups in a part of `size` lineups: the Max exposure share and his own Max%, whichever is lower
+  var partLim = function (id, size) {
+    if (isCore[id]) return Infinity;
+    var a = o.maxShare == null ? Infinity : Math.max(1, Math.floor(o.maxShare * size + 1e-9)), c = o.capShareOf ? o.capShareOf(id) : null;
+    return c == null ? a : c > 0 ? Math.min(a, Math.max(1, Math.floor(c * size + 1e-9))) : 0;
+  };
+  var have = {}, chosen = [], inA = {}, aCnt = {};
+  cores.forEach(function (id) { have[id] = 0; });
+  // the A-list: at each pick the best lineup by rank that still lets every core player reach his count in the picks left; when no
+  // lineup holds every player who must come now, the one holding the most of them (the pool is short of him: said in cores)
+  // where the exposure limit leaves a part short of lineups it loosens by one lineup at a time (aRelax / sRelax), said on the fill line
+  /* The A-list, paced (2026-12-22): at each pick, among the next o.aLook lineups in rank order that pass, the one holding the most
+     core players who are behind their pace (need x picks so far / n), ties to the higher rank: the core is built in from the first
+     pick on lineups near the top of the order. (Taking the top by rank and forcing the core into the last picks reached for
+     lineups ranked in the thousands on real builds.) A core player who must be in every pick left is searched for through the
+     whole list; when no lineup holds every such player, the one holding the most of them (the pool is short: said in cores). */
+  var aRelax = 0, sRelax = 0, aLook = Math.max(1, o.aLook || 200);
+  for (var k = 0; k < n; k++) {
+    var left = n - k, must = cores.filter(function (id) { return need - have[id] >= left; });
+    var behindA = cores.filter(function (id) { return have[id] < need && have[id] < need * (k + 1) / n; });
+    var best = -1, bestHit = -1, bestMust = -1, seenA = 0;
+    for (var j = 0; j < cands.length; j++) {
+      var x = cands[j]; if (inA[x.bi]) continue;
+      if (x.ids.some(function (id) { return (aCnt[id] || 0) + 1 > partLim(id, n) + aRelax; })) continue;
+      var mh = 0; for (var m = 0; m < must.length; m++) if (x.ids.indexOf(must[m]) >= 0) mh++;
+      var hit = 0; for (var m3 = 0; m3 < behindA.length; m3++) if (x.ids.indexOf(behindA[m3]) >= 0) hit++;
+      seenA++;
+      if (mh > bestMust || (mh === bestMust && seenA <= aLook && hit > bestHit)) { best = j; bestMust = mh; bestHit = hit; }
+      if (seenA >= aLook && bestMust === must.length) break;      // past the window only while a must-have player is still missing
+    }
+    if (best < 0) { if (aRelax < n && cands.length > chosen.length) { aRelax++; k--; continue; } break; }
+    var p = cands[best]; chosen.push(p); inA[p.bi] = 1;
+    p.ids.forEach(function (id) { if (isCore[id]) have[id]++; aCnt[id] = (aCnt[id] || 0) + 1; });
+  }
+  chosen.sort(function (a, b) { return cands.indexOf(a) - cands.indexOf(b); });
+  var into = sizes.map(function () { return []; }), cnt = {}, sCnt = {};
+  var bump = function (x) { x.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); };
+  sizes.forEach(function (sz, i) { chosen.slice(0, sz).forEach(function (x) { into[i].push(x.bi); bump(x); }); });
+  // the spread: one seat a lineup, the contest with the most seats left first
+  var room = sizes.map(function (sz, i) { return (o.aSeats && !o.aSeats[i]) ? 0 : sz - into[i].length; }), picked = chosen.slice(), spread = 0, loosened = o.share == null ? 8 : o.share;
+  var seatsLeft = function () { return room.reduce(function (a, b) { return a + Math.max(0, b); }, 0); };
+  var T = seatsLeft(), sNeed = Math.ceil((o.spreadCore || 0) * T - 1e-9), sHave = {}, look = Math.max(1, o.look || 1);
+  cores.forEach(function (id) { sHave[id] = 0; });
+  var passes = function (y, sh) {
+    if (y._used || inA[y.bi]) return false;
+    if (y.ids.some(function (id) { return (sCnt[id] || 0) + 1 > partLim(id, T) + sRelax; })) return false;
+    for (var q = 0; q < picked.length; q++) { var c2 = 0, pi = picked[q].ids; for (var z = 0; z < 8; z++) if (pi.indexOf(y.ids[z]) >= 0) c2++; if (c2 > sh) return false; }
+    return true;
+  };
+  var sh0 = loosened, sStep = Math.max(1, Math.ceil(T * 0.05));
+  for (; seatsLeft() > 0 && sRelax <= T; sRelax += sStep)
+  for (var sh = sh0; sh <= 7 && seatsLeft() > 0; sh++) {
+    if (sh > loosened) loosened = sh;
+    for (var from = 0; seatsLeft() > 0;) {
+      // the next `look` lineups that pass, in rank order; the one holding the most core players behind their pace, ties to the rank
+      var done = T - seatsLeft(), behind = sNeed ? cores.filter(function (id) { return sHave[id] < sNeed && sHave[id] < sNeed * (done + 1) / T; }) : [];
+      var win = -1, winHit = -1, seen = 0, first = -1;
+      for (var j2 = from; j2 < cands.length && seen < look; j2++) {
+        var y = cands[j2]; if (!passes(y, sh)) continue;
+        if (first < 0) first = j2;
+        seen++;
+        var hit = 0; for (var m2 = 0; m2 < behind.length; m2++) if (y.ids.indexOf(behind[m2]) >= 0) hit++;
+        if (hit > winHit) { win = j2; winHit = hit; }
+        if (!behind.length) break;
+      }
+      if (win < 0) break;
+      var w = cands[win], bi2 = -1; for (var i2 = 0; i2 < room.length; i2++) if (room[i2] > 0 && (bi2 < 0 || room[i2] > room[bi2])) bi2 = i2;
+      if (bi2 < 0) break;
+      into[bi2].push(w.bi); room[bi2]--; w._used = 1; picked.push(w); bump(w); spread++;
+      w.ids.forEach(function (id) { if (isCore[id]) sHave[id]++; sCnt[id] = (sCnt[id] || 0) + 1; });
+    }
+  }
+  cands.forEach(function (x) { delete x._used; });
+  var N = sizes.reduce(function (a, b) { return a + b; }, 0), maxId = null, maxC = 0;
+  Object.keys(cnt).forEach(function (id) { if (cnt[id] > maxC) { maxC = cnt[id]; maxId = id; } });
+  return { alist: chosen.map(function (x) { return x.bi; }), into: into, cores: have, need: need, n: n, spread: spread, spreadCores: sHave, spreadNeed: sNeed, loosened: loosened, expoLoosened: [aRelax, seatsLeft() > 0 ? sRelax : Math.max(0, sRelax - sStep)], short: seatsLeft(), N: N, maxExpo: N ? maxC / N : 0, maxId: maxId };
+}
 /* The plan, pure (tests call it with made-up lineups): cands ranked best first, each {bi, ids, room (its contests left under Max
    contests and its type's cap)}; sizes the contests' entries; U the uniques; o {limit: player -> max entries (a number for all,
    or per id via capOf), locked, minUnique}. Picks the U, each at its expected multiplicity under the exposure limit, then the
@@ -5302,6 +5445,7 @@ function pujPick() {
   if (CBB_ONLY) {
     out.rules = Object.assign(out.rules || {}, { flagship: !!FILL_RULES.flagship.live, main: !!FILL_RULES.main.live });
     // the per-type fill (2026-12-12): on, each type's settings (U blank: auto) and the last fill's record per type
+    if (alistLive() && LAST_ALIST) out.alist = LAST_ALIST;      // the A-list fill's record (2026-12-22)
     if (typeFillOn()) out.type_fill = { on: true, deal: !!TYPE_DEAL.on, sharp_umax: typeUMax("sharp"), settings: ["mains", "flagship", "small", "sharp"].reduce(function (o, t) { o[t] = { u: typeSetting(t, "U"), expo: typeExpo(t) }; return o; }, {}), types: LAST_TYPE_FILL };
     var ffl = {}; Object.keys(PF).forEach(function (cid) { var f = flagFlagsOf(cid); if (f && f.length) ffl[cid] = f; });
     if (Object.keys(ffl).length) out.flagship_flags = ffl;
@@ -8017,6 +8161,8 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var fl = {}, sp = o.spread || {};
   Object.keys(state.floor || {}).forEach(function (id) { if (state.floor[id] != null && state.floor[id] !== "") fl[id] = +state.floor[id]; });
   Object.keys(sp).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, sp[id]); });
+  // a core player (★) is in at least ALIST.bankMin% of every bank draw, so the A-list has lineups to choose from (2026-12-22, Jon)
+  if (alistLive()) Object.keys(state.stars || {}).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, ALIST.bankMin); });
   var mins = live(fl), maxs = live(capsAll()).filter(function (id) { return !state.lock[id]; });
   // Max share in bank: every unlocked player in at most that share of the bank once this draw joins it
   var gb = opt && opt.noBank ? 0 : +$("bankMax").value || 0, inBank = {}, B = gb ? BANK.lineups.length : 0, global = [];
@@ -8608,6 +8754,7 @@ function fillSetText() {
     " · locks: " + (v("lockFill") === "fill" ? "draws and fill" : "draws only") + " · " + $("pfObj").selectedOptions[0].textContent + " · " + v("nSims") + " nights" + (topUpOn() ? "" : " · fill short off") + " · mains " + (v("mainFill") === "random" ? "top-half random" : "best first") + " · flagships " + (v("flagFill") === "random" ? "top-half random" : "best first (own payout)") + (CBB_ONLY && PUJ_SPLIT.on ? " · PUJ 60% And-One draw" : "") + (CBB_ONLY && FILL_RULES.flagship.live ? " · flagship rule" : "") + (CBB_ONLY && FILL_RULES.main.live ? " · mains rule" : "") + (typeFillOn() ? " · per-type U" : "") + (CBB_ONLY && smallFillMode() === "andone" ? " · FCP 1 And-One draw" : "") + (CBB_ONLY ? " · small " + (smallFillMode() === "rules" ? "rules" : "pick") + (smallCutRule() === "prev" ? " (small: previous rule)" : "") : "") +
     (CBB_ONLY && slate && String(slate.day || "") >= FILL_PROJ.from ? " · order " + (fillCVLive() ? "contest value" : fillProjLive() ? "projection" : "sim value (previous)") : "");
   if ($("fillRankField")) $("fillRankField").hidden = !CBB_ONLY;
+  if ($("alistField")) { $("alistField").hidden = !CBB_ONLY; $("alistNField").hidden = !CBB_ONLY; }
   ["maxUseSmallField", "typeFillSet"].forEach(function (id) { if ($(id)) $(id).hidden = !CBB_ONLY; });
   // the per-type fill (2026-12-12): Max core and Max mains per lineup leave the college UI (code paths behind the shadows only)
   ["maxCore", "maxUseMain"].forEach(function (id) { var l = $(id) && $(id).closest("label"); if (l) l.hidden = CBB_ONLY; });      // the small group is college only (isSmallC)
