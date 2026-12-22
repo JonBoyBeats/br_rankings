@@ -8563,7 +8563,10 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   }
   if (!N || (!mins.length && !maxs.length)) return res;
   var key = function (x) { return x.ids.slice().sort().join(","); }, has = function (x, id) { return x.ids.indexOf(id) >= 0; };
-  var cnt = function (id) { return L.filter(function (x) { return has(x, id); }).length; };
+  // each player's count in L, kept as lineups come and go (2026-12-22: counting by a scan of L made a bank with several 40% cores stall)
+  var CN = {}, cAdd = function (x, d) { x.ids.forEach(function (id) { CN[id] = (CN[id] || 0) + d; }); };
+  L.forEach(function (x) { cAdd(x, 1); });
+  var cnt = function (id) { return CN[id] || 0; };
   var need = {}, cap = {};
   mins.forEach(function (id) { need[id] = Math.ceil(fl[id] / 100 * N - 1e-9); });
   maxs.forEach(function (id) {
@@ -8577,7 +8580,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   spIds.forEach(function (id) { c0[id] = cnt(id); });
   var drop = function (ok) {        // the last lineup passing ok that no Min player needs, else the last passing ok
     for (var pass = 0; pass < 2; pass++)
-      for (var j = L.length - 1; j >= 0; j--) if (ok(L[j]) && (pass || !needed(L[j]))) { L.splice(j, 1); return true; }
+      for (var j = L.length - 1; j >= 0; j--) if (ok(L[j]) && (pass || !needed(L[j]))) { cAdd(L[j], -1); L.splice(j, 1); return true; }
     return false;
   };
   for (var round = 0; round < 8; round++) {
@@ -8592,15 +8595,15 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
       more.lineups.forEach(function (x) {
         if (seen[key(x)] || cnt(id) >= need[id]) return;
         if (L.length >= N && !drop(function (y) { return !has(y, id) && !needed(y); })) return;
-        seen[key(x)] = 1; L.push(x);
+        seen[key(x)] = 1; L.push(x); cAdd(x, 1);
       });
     }
     if (L.length < N) {
       var fill = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid) }), N - L.length);
-      fill.lineups.forEach(function (x) { if (!seen[key(x)] && L.length < N) { seen[key(x)] = 1; L.push(x); } });
+      fill.lineups.forEach(function (x) { if (!seen[key(x)] && L.length < N) { seen[key(x)] = 1; L.push(x); cAdd(x, 1); } });
       if (L.length < N && o.nightS != null && o.nightS < 1) {     // near the projection the replacements run out: the full noise
         fill = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid), nightS: 1 }), N - L.length);
-        fill.lineups.forEach(function (x) { if (!seen[key(x)] && L.length < N) { seen[key(x)] = 1; L.push(x); } });
+        fill.lineups.forEach(function (x) { if (!seen[key(x)] && L.length < N) { seen[key(x)] = 1; L.push(x); cAdd(x, 1); } });
       }
     }
   }
