@@ -222,6 +222,7 @@
   .lx button { height: 24px; width: 26px; padding: 0; font-family: var(--mono); font-size: 11px; font-weight: 700; }
   .lx button.lock[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.excl[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #1a0500; }
+  .lx button.excl.dflt { opacity: .45; border-style: dashed; }
   .lx button.cbc[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
   .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
@@ -714,6 +715,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button></div>
   <div class="note bad" id="gjHoldLine" hidden></div>
   <div class="note" id="sheetLine" hidden></div>
+  <div class="note" id="cfLine" hidden></div>
   <div class="note" id="leanLine" hidden></div>
   <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
   <div class="note mut" id="ownLine" hidden></div>
@@ -2695,7 +2697,23 @@ function panelKeep(r) {
   if (view.pboth ? gameOf(r.team) !== g : r.team !== view.panel) return false;
   return view.showAll || r.status !== "Out" && value(r) >= PANEL_MIN_VALUE || !!state.lock[r.id] || !!state.excl[r.id];
 }
+/* Your marks in one line (college, Gajewski mode; Jon, 2026-12-22: Out and F are different things, and the default
+   exclusions made the fade list look long): Core = C, Fade = F (playing, in the field, in none of your lineups), Out =
+   not playing (out of your pool and the field: DraftKings, your out tap, or Gajewski at 0 minutes), and the players left out
+   by default (Gajewski under 6 minutes, or not in his file), which are neither. */
+function cfLinePaint() {
+  var el = $("cfLine"); if (!el) return;
+  el.hidden = !gjModeOn(); if (el.hidden) return;
+  var nm = function (a) { return a.length ? a.map(function (r) { return esc(initialLast(r.name)); }).join(", ") : "none"; };
+  var live = rows.filter(function (r) { return r.status !== "Out"; });
+  var cores = live.filter(function (r) { return starOn(r.id); }), fades = live.filter(function (r) { return state.excl[r.id]; });
+  var dflt = live.filter(function (r) { return !state.excl[r.id] && r.deepOut; }), outs = rows.filter(function (r) { return r.status === "Out"; });
+  el.innerHTML = "<b>Core (" + cores.length + "):</b> " + nm(cores) + " \u00b7 <b>Fade (" + fades.length + "):</b> " + nm(fades) +
+    ' \u00b7 <span class="mut" title="Not playing: out of your pool and out of the field">Out: ' + outs.length +
+    '</span> \u00b7 <span class="mut" title="Left out of your pool by default, still in the field: Gajewski has them under 6 minutes or does not list them. Their F button shows a dim dash; tap it to use one.">low minutes, left out by default: ' + dflt.length + "</span>";
+}
 function renderPlayers() {
+  cfLinePaint();
   fieldBuildPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -2947,8 +2965,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
             '<button type="button" class="fde' + (px ? " outp" : "") + '" aria-pressed="' + (fo || px) + '" data-lv="' + (px ? 2 : fo ? 1 : 0) + '" title="' + esc(px ? "Out of your pool: in no lineup. Tap to bring him back" : fo ? "Lean out: at most " + Math.round(nbaLeanCap(r)) + "% of your lineups (" + NBA_LEAN.lo + "x his " + Math.round(own(r)) + "% ownership). He stays in the pool. Tap again to take him out of the pool" : "Tap: lean out (at most " + NBA_LEAN.lo + "x his ownership; he stays in the pool). Twice: out of the pool") + '">' + (px ? "X" : "F") + "</button>"; })() :
         (CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list, 30%+ of the spread and at least ' + ALIST.bankMin + '% of the bank. Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
         '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>') +
-      '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
-        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CBF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CBF ? "F" : "X") + "</button>") +
+      '<button type="button" class="excl' + (CBF && !state.excl[r.id] && poolOut(r) ? " dflt" : "") + '" aria-pressed="' + (CBF ? !!state.excl[r.id] : poolOut(r)) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
+        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CBF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CBF ? (!state.excl[r.id] && poolOut(r) ? "\u2013" : "F") : "X") + "</button>") +
       act + "</span>" +
       '<span class="who"><div class="name">' + (PT_FILL && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (PT_FILL && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" data-short="' + esc(initialLast(r.name)) + '" title="' + esc(r.name + "\n" + whoTip(r)) + (PT_FILL ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
