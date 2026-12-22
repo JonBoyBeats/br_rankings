@@ -1216,7 +1216,8 @@ function audit(name, L, o) {
       const srt = finalIdx().slice().sort((a, b) => (tv[b] || 0) - (tv[a] || 0) || a - b), th = {}; srt.slice(0, Math.ceil(srt.length / 2)).forEach(bi => { th[bi] = 1; });
       const into = {}; await pickPortfolios(into);
       // the top half first: a contest's picks reach beyond it only once it holds no top-half lineup the caps still allow
-      out.half = Object.keys(into).filter(cid => ["flagship", "main"].indexOf(profileOf(slate.contests.find(x => String(x.id) === cid))) >= 0)
+      // the small group draws on its own (2026-12-07: the small-field rules, projection order), never the top half (2026-12-21)
+      out.half = Object.keys(into).filter(cid => { const c = slate.contests.find(x => String(x.id) === cid); return ["flagship", "main"].indexOf(profileOf(c)) >= 0 && !isSmallC(c); })
         .every(cid => into[cid].length && th[into[cid][0]]);
       const pv = {}; const m = await pickPortfolios(pv, undefined, { prev: true }); out.prev = typeof m === "string" && Object.keys(pv).length > 0;
     }
@@ -1960,7 +1961,8 @@ function audit(name, L, o) {
       const before = Object.keys(PF).filter(k => k !== "197873654" && !isSmallC(slate.contests.find(c => String(c.id) === k) || {}));
       const cnt = {}, u = {};
       before.forEach(k => PF[k].forEach(bi => { u[bi] = (u[bi] || 0) + 1; BANK.lineups[bi].ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }); }));
-      const free = finalIdx().filter(bi => (u[bi] || 0) < maxUses() && !BANK.lineups[bi].ids.some(id => !lk[id] && (cnt[id] || 0) >= lim1)).length;
+      // a test idea's lineups go in no contest (2026-12-12, the page's own filter), so they're never Dime Time's (2026-12-21)
+      const free = finalIdx().filter(bi => (u[bi] || 0) < maxUses() && !isTest(bi) && !BANK.lineups[bi].ids.some(id => !lk[id] && (cnt[id] || 0) >= lim1)).length;
       return { free, night: /Dime Time \[Just \$0\.10!\] \[Main \(best first\)\]: 0 of 3, short: [^;]*\bnight\b/.test(st) };
     }
   }, blk0.g);
