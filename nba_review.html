@@ -71,6 +71,7 @@ function f1(x) { return x == null ? "–" : (Math.round(x * 10) / 10).toFixed(1)
 function sgn(d) { return d == null ? "–" : Math.abs(d) < 0.05 ? "0.0" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1); }
 function dCls(d) { return d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg"; }
 function decode64(b) { return decodeURIComponent(escape(atob(String(b).replace(/\s/g, "")))); }
+var MIRROR_RV = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/nba_shadow/review/";
 async function getJSON(u) { try { var r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 
 function userMark(u, r) {        // {x, n, mark} or null: the college rule (core at core_at%+ of his distinct lineups; fade: the field at fade_field%+, he at fade_user% or less)
@@ -185,7 +186,7 @@ async function saveNote(espn, text) {
 }
 async function openSlate(name) {
   $("msg").textContent = "loading…";
-  var d = await getJSON(DATA + name + ".json");
+  var d = (await getJSON(MIRROR_RV + name + ".json")) || (await getJSON(DATA + name + ".json"));        // the mirror's is rebuilt every evening; this site's is the hand build
   if (!d) { $("msg").textContent = "no review file for " + name; return; }
   S.doc = d; S.game = null; $("msg").textContent = ""; render();
 }
@@ -196,7 +197,10 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.dataset && t.dataset.note != null) { var cur = notesOf(t.dataset.note).filter(function (n) { return n.slate === S.doc.slate; })[0]; if ((cur ? cur.note : "") !== t.value.trim()) saveNote(t.dataset.note, t.value); } });
 (async function () {
-  var idx = await getJSON(DATA + "index.json"), L = (idx && idx.slates) || [];
+  var idx = await getJSON(DATA + "index.json"), mx = await getJSON(MIRROR_RV + "index.json"), L = ((idx && idx.slates) || []).slice();
+  var keyOf = function (x) { return typeof x === "string" ? x : x.slate || x.name || JSON.stringify(x); }, have = {}; L.forEach(function (x) { have[keyOf(x)] = 1; });
+  ((mx && mx.slates) || []).forEach(function (x) { if (!have[keyOf(x)]) L.push(x); });
+  L.sort(function (a, b) { return a.slate < b.slate ? -1 : a.slate > b.slate ? 1 : 0; });
   if (!L.length) { $("msg").textContent = "No review files yet."; return; }
   S.idx = L;
   $("slate").innerHTML = L.slice().reverse().map(function (s) { return '<option value="' + s.slate + '">' + s.day + " · " + s.games + " game" + (s.games === 1 ? "" : "s") + " · " + s.draft_group + "</option>"; }).join("");
