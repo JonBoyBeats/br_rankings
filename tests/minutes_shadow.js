@@ -14,6 +14,10 @@
 //   Review cores and fades lists every mark across the slate, a click takes one off, no counter;
 //   Save: the grader's CSV (its 14 columns as before, then jon_ppm, jon_floor, mark, gj_bump) and cbb/<dg>/sheet.json
 //   (the contract's shape; merged across teams: one team's save never drops another's rows); late after lock.
+//   Review (Jon, 2026-12-22; tests/shadow_fixture/review.json and notes.json, both MADE UP on the fixture's ASU and ORST
+//   players): a slate with a review file opens in Review, one without in the sheet; that night's game lists starters then
+//   the bench, each by minutes; the table's before / after columns and differences; the four marks; a note saves to
+//   cbb_notes.json merged with the file there and shows on the working sheet for the same ESPN id on another slate.
 //   node tests/minutes_shadow.js [root dir]
 const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
@@ -62,6 +66,9 @@ async function open(browser, width, opts) {
   await pg.route(/analysis\/cbb\/dk\/team_games\/2026-12-14_158001\.json/, r => opts.mirror ? none(r) : json(r, games()));
   await pg.route(/analysis\/cbb\/dk\/team_stints\/2026-12-14_158001\.json/, r => opts.mirror ? none(r) : r.fulfill({ path: path.join(FIX, "team_stints.json"), contentType: "application/json" }));
   await pg.route(/analysis\/cbb\/dk\/team_lines\.json/, r => none(r));
+  await pg.route(/dk-sync\/main\//, r => none(r));
+  await pg.route(/analysis\/cbb\/dk\/review\//, r => { const u = r.request().url(), m = u.match(/review\/([^?]+)\.json/), k = m && m[1];
+    return k === "index" ? json(r, { slates: opts.index || [] }) : opts.review && opts.review[k] ? json(r, opts.review[k]) : none(r); });
   await pg.route(/dk-sync\/main\/cbb\/158001\/marks\.json/, r => opts.synced ? json(r, MARKS) : none(r));
   // the sync repo: a small stateful store (GET gives what was PUT, with a sha); every PUT kept in puts
   const store = opts.store || {};
@@ -80,8 +87,8 @@ async function open(browser, width, opts) {
     if (!o.like) localStorage.setItem("dkshadow:like", "false");
     if (o.gj) localStorage.setItem("dkcbb-src:158001", JSON.stringify([{ name: "gajewski_2026-12-14.csv", text: o.gj }]));
   }, { local: !!opts.local, outs: MARKS.outs, like: !!opts.like, gj: opts.gj === false ? null : GJCSV, noToken: !!opts.noToken });
-  await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html" + (opts.noSlate ? "" : "?slate=158001"));
-  await pg.waitForSelector(".team [data-j]");
+  await pg.goto("http://127.0.0.1:" + srv.address().port + "/cbb_minutes_shadow.html" + (opts.noSlate ? "" : "?slate=" + (opts.slate || "158001")));
+  await pg.waitForSelector(opts.wait || ".team [data-j]");
   return { ctx, pg, errors, puts, store, shadowGets };
 }
 const tab = (pg, t) => pg.click('[data-tab="' + t + '"]');
@@ -361,6 +368,118 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
   { const { ctx, pg, errors } = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z", own: "shown", noSlate: true });
     check("without ?slate= the page opens on today's slate", await pg.evaluate(() => String(S.slate.draft_group_id)) === "158001" && !errors.length, errors.join(" | "));
     await ctx.close(); }
+
+
+  // ---------- Review ----------
+  { const REVIEW = JSON.parse(fs.readFileSync(path.join(FIX, "review.json"))), NOTES = JSON.parse(fs.readFileSync(path.join(FIX, "notes.json")));
+    const b64 = o => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64");
+    const ASU = Object.keys(PL).filter(i => PL[i].team === "ASU").sort((a, b) => (PL[b].min || 0) - (PL[a].min || 0)), A = ASU[0], B = ASU[1], C = ASU[2], EA = String(PL[A].espn);
+    const RA = REVIEW.teams.ASU.players.find(r => r.id === A);
+    const SHEET = { kind: "sheet", slate: "2026-12-14_158001", saved_at: "2026-12-14T20:00:00Z", gj_scale: 0.9, teams: { ASU: "2026-12-14T20:00:00Z" }, players: {
+      [A]: { team: "ASU", min: 30, min_blind: 30, ppm: 1.1, floor: 24, mark: null, bump: 1.5, gj_min: 33, gj_fp: 35 }, [B]: { team: "ASU", min: 31, min_blind: 31, ppm: null, floor: null, mark: "fade", bump: null, gj_min: 32, gj_fp: null } } };
+    const CSV = CSVHEAD + "\n2026-12-14_158001," + PL[C].name + "," + C + ",ASU,35.4,31,29,1,none,0,2026-12-14T20:00:00Z,,,29\n";
+    const store0 = () => ({ "cbb_notes.json": b64(NOTES), "cbb/158001/sheet.json": b64(SHEET), "shadow_minutes/2026-12-14_158001.csv": b64(CSV) });
+    const rv = { review: { "2026-12-14_158001": REVIEW }, wait: "[data-rvteam]", local: true, own: "shown", gj: false };        // no Gajewski file on this browser: his numbers from the saved sheet only
+    for (const width of [1280, 390]) {
+      const { ctx, pg, errors, puts, store } = await open(browser, width, Object.assign({ time: "2026-12-15T12:00:00Z", store: store0() }, rv));
+      const tag = " (" + width + ")";
+      const o = await pg.evaluate(() => ({ mode: S.mode, rv: document.body.classList.contains("rvmode"), seg: !document.getElementById("modeSeg").hidden, on: document.querySelector("#modeSeg .on").dataset.mode,
+        save: getComputedStyle(document.getElementById("save").parentElement).display, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+        users: Object.fromEntries([...document.querySelectorAll("[data-user]")].map(e => [e.dataset.user, e.textContent])), field: document.querySelector("[data-rvusers]").textContent }));
+      check("a finished slate with a review file opens in Review, the working bar hidden, the Review | Sheet toggle shown" + tag, o.mode === "review" && o.rv && o.seg && o.on === "review" && o.save === "none" && !errors.length, JSON.stringify(o) + errors.join("|"));
+      check("Review: no horizontal page scroll" + tag, o.sw <= o.cw, o.sw + " > " + o.cw);
+      check("Review: a line a benchmark user: entries, distinct lineups, top-10% rate; one with no entries says so" + tag,
+            /40 entries · 20 distinct lineups · top 10% with 5% of them/.test(o.users.jonboyjackson) && /20 entries · 5 distinct lineups · top 10% with 40%/.test(o.users.dbaggot3) && /30 entries · 1 distinct lineup ·/.test(o.users.zachj7) &&
+            /no entries in the mains that night/.test(o.users.bulldog0202) && /2 contests, 1,000 entries/.test(o.field), JSON.stringify(o.users));
+      await tab(pg, "ASU");
+      const pop = await pg.evaluate(() => ({ rows: [...document.querySelectorAll("table.pop tbody tr")].map(tr => tr.classList.contains("sep") ? tr.dataset.sep : [+tr.dataset.st, +tr.children[2].textContent, tr.children[3].textContent, tr.querySelectorAll(".tl i").length]),
+        head: document.querySelector("[data-rvteam] .thd").textContent, nopbp: !!document.querySelector("[data-nopbp]") }));
+      const st = pop.rows.slice(1, 6), bn = pop.rows.slice(7);
+      check("Review: that night's game lists the starters first by minutes, then the bench by minutes, with minutes and DK points" + tag,
+            pop.rows[0] === "Starters" && pop.rows[6] === "Bench" && st.map(r => r[1]).join() === "34,30,28,25,22" && st.every(r => r[0] === 1) && bn.map(r => r[1]).join() === "18,12,6,3" && bn.every(r => r[0] === 0) &&
+            st[2][2] === "25.2" && st.every(r => r[3] === 2) && !pop.nopbp, JSON.stringify(pop.rows));
+      check("Review: the team's header carries the final score, the result and the pregame line" + tag, /ASU 78,.*ORST.*70.*W \+8/.test(pop.head) && /line ASU −4\.5 · O\/U 141\.5/.test(pop.head), pop.head);
+      const cells = id => pg.evaluate(id => { const tr = document.querySelector('[data-rrow="' + id + '"]'); return Object.assign(Object.fromEntries([...tr.querySelectorAll("[data-c]")].map(td => [td.dataset.c, td.textContent])),
+        Object.fromEntries([...tr.querySelectorAll("[data-d]")].map(td => ["d_" + td.dataset.d, td.textContent])), { cls: tr.querySelector('[data-d="you"]').className }); }, id);
+      const ca = await cells(A), cb = await cells(B), cc = await cells(C);
+      check("Review: before (ours, Gajewski's from the saved sheet, his minutes, rate, floor, hand projection, ownership, bump), after (minutes, points, real ownership) and the differences" + tag,
+            ca.ours === f1(RA.ours) && ca.gjm === "33" && ca.you === "30" && ca.rate === "1.10" && ca.floor === "24" && ca.hand === "33.0" && ca.gjp === "35.0" && ca.ownp === "20.0" && ca.bump === "+1.5" &&
+            ca.min === "28" && ca.dk === "25.2" && ca.own === "30.0" && ca.d_you === "−2.0" && ca.d_gj === "−5.0" && ca.d_ours === sgn(28 - RA.ours) && ca.d_pts === "−6.3" && /neg/.test(ca.cls), JSON.stringify(ca));
+      check("Review: what isn't saved reads a dash; a player only in his minutes file takes his and Gajewski's minutes from it" + tag,
+            cb.rate === "–" && cb.hand === "–" && cb.gjp === "–" && cb.d_pts === "–" && cb.you === "31" && cb.d_you === "+3.0" && cc.you === "29" && cc.gjm === "31" && cc.d_gj === "−9.0", JSON.stringify([cb, cc]));
+      const chips = id => pg.evaluate(id => Object.fromEntries([...document.querySelectorAll('[data-rrow="' + id + '"] [data-chip]')].map(e => [e.dataset.chip, [e.textContent, e.dataset.mk || "", e.classList.contains("lu"), e.title]])), id);
+      const ka = await chips(A), kb = await chips(B), kc = await chips(C);
+      check("Review: four marks a player: C at 50%+ of the user's lineups, F when the field has 20%+ and he 5% or less, his share otherwise; exposure on hover" + tag,
+            ka.dbaggot3[0] === "C" && /in 80% of his 5 distinct lineups · the field 30%/.test(ka.dbaggot3[3]) && ka.zachj7[0] === "40" && !ka.zachj7[1] && kb.dbaggot3[0] === "F" && kb.zachj7[0] === "C" &&
+            kc.dbaggot3[0] === "20" && /no entries/.test(ka.bulldog0202[3]) && ka.bulldog0202[0] === "·", JSON.stringify([ka, kb, kc]));
+      check("Review: his own mark is the sheet's (solid); with none, the one his lineups show (outlined)" + tag,
+            ka.me[0] === "C" && ka.me[2] === true && /in 60% of your 20 distinct lineups/.test(ka.me[3]) && kb.me[0] === "F" && kb.me[2] === false && /your fade mark/.test(kb.me[3]), JSON.stringify([ka.me, kb.me]));
+      if (width === 1280) {
+        await tab(pg, "ORST");
+        const np = await pg.evaluate(() => ({ nopbp: (document.querySelector("[data-nopbp]") || {}).textContent, bars: document.querySelectorAll("table.pop .tl.nb").length, rows: document.querySelectorAll("table.pop tr[data-pop]").length }));
+        check("Review: a game with no play-by-play shows minutes-only rows and says so", /no play-by-play for this game: minutes only/.test(np.nopbp) && np.bars === np.rows && np.rows === 9, JSON.stringify(np));
+        await tab(pg, "ASU");
+        // notes: the row is open for a player with a note (the older one listed); a new line saves merged
+        const n0 = await pg.evaluate(e => ({ open: !!document.querySelector('[data-nrow="' + e + '"]'), old: (document.querySelector('[data-nrow="' + e + '"] .old') || {}).textContent, rows: document.querySelectorAll("tr.nr").length }), EA);
+        check("Review notes: a player with a note has his row open with the older note; the others open on the pencil", n0.open && /12\/10.*sat the last 6 minutes/.test(n0.old) && n0.rows === 1, JSON.stringify(n0));
+        await pg.fill('[data-note="' + EA + '"]', "made-up: closes games now"); await pg.locator('[data-note="' + EA + '"]').blur();
+        await pg.waitForFunction(e => /Saved/.test((document.querySelector('[data-nsl="' + e + '"]') || {}).textContent || ""), EA);
+        const p1 = puts.filter(p => p.path === "cbb_notes.json"), d1 = JSON.parse(p1[0].text), mine = d1.players[EA].find(n => n.slate === "2026-12-14_158001"), other = Object.keys(NOTES.players).find(k => k !== EA);
+        check("a note saves on blur to cbb_notes.json by ESPN id, merged with the file there (his older note and the other players' kept), with the file's sha",
+              p1.length === 1 && d1.kind === "cbb_notes" && d1.players[EA].length === 2 && mine.note === "made-up: closes games now" && mine.by === "jon" && /^2026-12-15T12:/.test(mine.at) &&
+              JSON.stringify(d1.players[other]) === JSON.stringify(NOTES.players[other]) && p1[0].body.sha === "s0" && !Object.keys(mine).some(k => ["at", "slate", "note", "by"].indexOf(k) < 0), p1.length && p1[0].text);
+        await pg.fill('[data-note="' + EA + '"]', "made-up: closes games, 30+ in close ones"); await pg.locator('[data-note="' + EA + '"]').blur();
+        await pg.waitForFunction(() => S.notes.players && Object.keys(S.notes.players).length && document.querySelectorAll("tr.nr").length === 1);
+        await pg.waitForFunction(n => n === 2, puts.filter(p => p.path === "cbb_notes.json").length).catch(() => {});
+        await pg.waitForTimeout(200);
+        const p2 = puts.filter(p => p.path === "cbb_notes.json"), d2 = JSON.parse(p2[p2.length - 1].text);
+        check("editing the slate's note replaces it (one note a slate), never a second copy", p2.length === 2 && d2.players[EA].length === 2 && d2.players[EA].filter(n => n.slate === "2026-12-14_158001")[0].note === "made-up: closes games, 30+ in close ones", p2.length + " " + JSON.stringify(d2.players[EA]));
+        // a pencil opens another player's note line
+        await pg.click('[data-rrow="' + B + '"] [data-nbtn]');
+        check("the pencil opens a note line for a player with none", await pg.evaluate(e => !!document.querySelector('[data-note="' + e + '"]'), String(PL[B].espn)));
+        // the toggle: the sheet he saved, and back
+        await pg.click('#modeSeg [data-mode="sheet"]'); await pg.waitForSelector(".team [data-j]");
+        const sh = await pg.evaluate(() => ({ mode: S.mode, rv: document.body.classList.contains("rvmode"), save: getComputedStyle(document.getElementById("save").parentElement).display }));
+        await pg.click('#modeSeg [data-mode="review"]'); await pg.waitForSelector("[data-rvteam]");
+        check("the toggle flips to the working sheet and back", sh.mode === "sheet" && !sh.rv && sh.save !== "none" && await pg.evaluate(() => S.mode) === "review" && !errors.length, JSON.stringify(sh) + errors.join("|"));
+        void store;
+      }
+      await ctx.close();
+    }
+
+    // a slate off the mirror (the review index): Review only; its note shows on the working sheet of another slate for the same ESPN id
+    { const OLD = JSON.parse(JSON.stringify(REVIEW)); OLD.slate = "2026-12-12_157900"; OLD.start = "2026-12-13T00:30Z";
+      const idx = [{ slate: "2026-12-12_157900", start: "2026-12-13T00:30Z", games: 1, standings: true }], store = { "cbb_notes.json": b64(NOTES) };
+      const a = await open(browser, 1280, { time: "2026-12-14T20:00:00Z", store, index: idx, review: { "2026-12-12_157900": OLD }, slate: "157900", wait: "[data-rvteam]", local: true, own: "shown" });
+      const o = await a.pg.evaluate(() => ({ mode: S.mode, dis: document.querySelector('#modeSeg [data-mode="sheet"]').disabled, opts: [...document.querySelectorAll("#slate option")].map(x => x.textContent), val: document.getElementById("slate").value }));
+      check("a slate off the mirror is listed from the review index and opens in Review only (Sheet disabled)", o.mode === "review" && o.dis && o.val === "157900" && /2026-12-12 · 1 games · 157900 · review/.test(o.opts[0]) && o.opts.length === 2 && !a.errors.length, JSON.stringify(o) + a.errors.join("|"));
+      await tab(a.pg, "ASU");
+      await a.pg.fill('[data-note="' + EA + '"]', "made-up: minutes capped near 28"); await a.pg.locator('[data-note="' + EA + '"]').blur();
+      await a.pg.waitForFunction(e => /Saved/.test((document.querySelector('[data-nsl="' + e + '"]') || {}).textContent || ""), EA);
+      await a.ctx.close();
+      const b = await open(browser, 1280, { time: "2026-12-14T20:00:00Z", store, index: idx, local: true, own: "shown" });
+      await tab(b.pg, "ASU"); await b.pg.click('[data-pp="' + A + '"]');
+      const w = await b.pg.evaluate(([e, a2, b2]) => ({ mode: S.mode, seg: document.getElementById("modeSeg").hidden, note: (document.querySelector('.selp [data-pnote="' + e + '"]') || {}).textContent,
+        older: [...document.querySelectorAll('.selp [data-pnote] details div')].map(x => x.textContent), dot: (document.querySelector('[data-row="' + a2 + '"] [data-ndot]') || {}).title,
+        dots: document.querySelectorAll("table.sheet [data-ndot]").length, noDot: !document.querySelector('[data-row="' + b2 + '"] [data-ndot]') }), [EA, A, B]);
+      check("a slate still to play opens as the working sheet (no Review toggle)", w.mode === "sheet" && w.seg === true && !b.errors.length, JSON.stringify(w) + b.errors.join("|"));
+      check("the working sheet shows the player's latest note (date and text) under his name, the older ones behind the expander, for the same ESPN id on another slate",
+            /^Note 12\/12: made-up: minutes capped near 28/.test(w.note) && w.older.length === 1 && /12\/10: made-up: sat the last 6/.test(w.older[0]), JSON.stringify(w));
+      check("the team's table carries a dot on a player with notes (all of them on hover) and nothing on one without", /12\/12: made-up: minutes capped/.test(w.dot) && /12\/10:/.test(w.dot) && w.dots === 1 && w.noDot, JSON.stringify(w));
+      await b.pg.click('[data-pp="' + B + '"]');
+      check("a player with no note shows nothing in the games panel", await b.pg.evaluate(() => !document.querySelector(".selp [data-pnote]")));
+      await b.ctx.close(); }
+
+    // no standings yet, and no sync token
+    { const NS = JSON.parse(JSON.stringify(REVIEW)); NS.field = null; NS.users = {}; Object.values(NS.teams).forEach(t => t.players.forEach(r => { delete r.own; }));
+      const { ctx, pg, errors } = await open(browser, 1280, Object.assign({ time: "2026-12-15T12:00:00Z", noToken: true }, rv, { review: { "2026-12-14_158001": NS } }));
+      await tab(pg, "ASU"); await pg.click('[data-rrow="' + A + '"] [data-nbtn]');
+      await pg.fill('[data-note="' + EA + '"]', "x"); await pg.locator('[data-note="' + EA + '"]').blur();
+      await pg.waitForFunction(e => /Not saved/.test((document.querySelector('[data-nsl="' + e + '"]') || {}).textContent || ""), EA);
+      const o = await pg.evaluate(a2 => ({ ns: (document.querySelector("[data-nostand]") || {}).textContent, own: document.querySelector('[data-rrow="' + a2 + '"] [data-c="own"]').textContent, min: document.querySelector('[data-rrow="' + a2 + '"] [data-c="min"]').textContent }), A);
+      check("no standings yet: Review still opens with the game and minutes, ownership a dash, and says so; no sync token: the note says it wasn't saved", /No contest standings for this slate yet/.test(o.ns) && o.own === "–" && o.min === "28" && !errors.length, JSON.stringify(o) + errors.join("|"));
+      await ctx.close(); }
+  }
 
   await browser.close(); srv.close();
   passes.forEach(p => console.log("PASS " + p));

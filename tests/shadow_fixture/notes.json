@@ -1,0 +1,21 @@
+{
+ "kind": "cbb_notes",
+ "players": {
+  "5174955": [
+   {
+    "at": "2026-12-10T05:00:00.000Z",
+    "slate": "2026-12-10_157000",
+    "note": "made-up: sat the last 6 minutes of a blowout",
+    "by": "jon"
+   }
+  ],
+  "5315579": [
+   {
+    "at": "2026-12-08T05:00:00.000Z",
+    "slate": "2026-12-08_156900",
+    "note": "made-up: foul trouble again",
+    "by": "jon"
+   }
+  ]
+ }
+}

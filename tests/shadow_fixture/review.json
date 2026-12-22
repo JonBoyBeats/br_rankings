@@ -1,0 +1,461 @@
+{
+ "kind": "dk-cbb-review",
+ "slate": "2026-12-14_158001",
+ "start": "2026-12-15T00:30Z",
+ "generated_at": "2026-12-15T12:00Z",
+ "me": "jonboyjackson",
+ "bench": [
+  "dbaggot3",
+  "zachj7",
+  "bulldog0202"
+ ],
+ "field": {
+  "contests": [
+   "1",
+   "2"
+  ],
+  "entries": 1000
+ },
+ "users": {
+  "jonboyjackson": {
+   "entries": 40,
+   "lineups": 20,
+   "top10": 5.0,
+   "x": {
+    "45320150": 60.0,
+    "45320222": 10.0,
+    "45320316": 0.0
+   }
+  },
+  "dbaggot3": {
+   "entries": 20,
+   "lineups": 5,
+   "top10": 40.0,
+   "x": {
+    "45320150": 80.0,
+    "45320316": 20.0
+   }
+  },
+  "zachj7": {
+   "entries": 30,
+   "lineups": 1,
+   "top10": 0.0,
+   "x": {
+    "45320150": 40.0,
+    "45320222": 100.0
+   }
+  }
+ },
+ "teams": {
+  "ORST": {
+   "opp": "ASU",
+   "home": true,
+   "game": "ASU@ORST",
+   "game_start": "2026-12-15T03:00Z",
+   "event": "401900001",
+   "score": 70.0,
+   "opp_score": 78.0,
+   "spread": 4.5,
+   "ou": 141.5,
+   "nOT": 0,
+   "pbp": false,
+   "players": [
+    {
+     "id": "45320234",
+     "espn": "5101799",
+     "name": "Legend Smiley",
+     "pos": "G",
+     "st": true,
+     "min": 30.0,
+     "dk": 30.0,
+     "sal": 6800,
+     "ours": 25.9,
+     "fp": 20.8,
+     "ownp": 14,
+     "status": null,
+     "own": 4.0
+    },
+    {
+     "id": "45320162",
+     "espn": "5143304",
+     "name": "Xavion Staton",
+     "pos": "F",
+     "st": true,
+     "min": 25.0,
+     "dk": 26.5,
+     "sal": 5600,
+     "ours": 24.2,
+     "fp": 17.0,
+     "ownp": 12,
+     "status": null,
+     "own": 0.5
+    },
+    {
+     "id": "45320254",
+     "espn": "5175069",
+     "name": "Chris Johnson",
+     "pos": "G",
+     "st": false,
+     "min": 12.0,
+     "dk": 15.8,
+     "sal": 5200,
+     "ours": 21.2,
+     "fp": 16.4,
+     "ownp": 10,
+     "status": null,
+     "own": 8.0
+    },
+    {
+     "id": "45320188",
+     "espn": "4872744",
+     "name": "Dennis Evans",
+     "pos": "F",
+     "st": false,
+     "min": 18.0,
+     "dk": 22.2,
+     "sal": 3400,
+     "ours": 11.7,
+     "fp": 9.7,
+     "ownp": 8,
+     "status": null,
+     "own": 1.0
+    },
+    {
+     "id": "45320190",
+     "espn": "5311993",
+     "name": "Peteris Pinnis",
+     "pos": "F",
+     "st": false,
+     "min": 6.0,
+     "dk": 12.4,
+     "sal": 3300,
+     "ours": 11.1,
+     "fp": 7.6,
+     "ownp": 6,
+     "status": null,
+     "own": 0.0
+    },
+    {
+     "id": "45320272",
+     "espn": "5460816",
+     "name": "Jemai Lake",
+     "pos": "G",
+     "st": false,
+     "min": 0.0,
+     "dk": 0,
+     "sal": 3700,
+     "ours": 10.8,
+     "fp": 6.6,
+     "ownp": 4,
+     "status": null,
+     "own": 2.0
+    },
+    {
+     "id": null,
+     "espn": "9990O",
+     "name": "W. Alkon",
+     "pos": "G",
+     "st": false,
+     "min": 3.0,
+     "dk": 1.5
+    },
+    {
+     "id": "45320152",
+     "espn": "5315579",
+     "name": "DeShawn Gory",
+     "pos": "F",
+     "st": true,
+     "min": 28.0,
+     "dk": 25.2,
+     "sal": 8500,
+     "ours": 30.7,
+     "fp": 25.8,
+     "ownp": 20,
+     "status": null,
+     "own": 30.0
+    },
+    {
+     "id": "45320230",
+     "espn": "5101672",
+     "name": "Daniel Freitag",
+     "pos": "G",
+     "st": true,
+     "min": 34.0,
+     "dk": 31.6,
+     "sal": 7400,
+     "ours": 29.1,
+     "fp": 27.7,
+     "ownp": 18,
+     "status": null,
+     "own": 25.0
+    },
+    {
+     "id": "45320224",
+     "espn": "5175011",
+     "name": "Josiah Lake II",
+     "pos": "G",
+     "st": true,
+     "min": 22.0,
+     "dk": 21.8,
+     "sal": 8100,
+     "ours": 28.6,
+     "fp": 26.6,
+     "ownp": 16,
+     "status": null,
+     "own": 12.5
+    }
+   ]
+  },
+  "ASU": {
+   "opp": "ORST",
+   "home": false,
+   "game": "ASU@ORST",
+   "game_start": "2026-12-15T03:00Z",
+   "event": "401900001",
+   "score": 78.0,
+   "opp_score": 70.0,
+   "spread": -4.5,
+   "ou": 141.5,
+   "nOT": 0,
+   "pbp": true,
+   "players": [
+    {
+     "id": "45320322",
+     "espn": "5176787",
+     "name": "Emmanuel Innocenti",
+     "pos": "G",
+     "st": true,
+     "min": 30.0,
+     "dk": 30.0,
+     "sal": 4000,
+     "ours": 25.6,
+     "fp": 13.3,
+     "ownp": 14,
+     "status": null,
+     "own": 4.0,
+     "stints": [
+      [
+       0,
+       900
+      ],
+      [
+       1200,
+       2100
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320164",
+     "espn": "5242765",
+     "name": "Ben Defty",
+     "pos": "F",
+     "st": true,
+     "min": 25.0,
+     "dk": 26.5,
+     "sal": 5400,
+     "ours": 20.8,
+     "fp": 13.7,
+     "ownp": 12,
+     "status": null,
+     "own": 0.5,
+     "stints": [
+      [
+       0,
+       750
+      ],
+      [
+       1200,
+       1950
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320182",
+     "espn": "5178211",
+     "name": "Jonathan Griman",
+     "pos": "F",
+     "st": false,
+     "min": 12.0,
+     "dk": 15.8,
+     "sal": 3800,
+     "ours": 16.3,
+     "fp": 12.0,
+     "ownp": 10,
+     "status": null,
+     "own": 8.0,
+     "stints": [
+      [
+       600,
+       1320
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320270",
+     "espn": "5329576",
+     "name": "JRob Croy",
+     "pos": "G",
+     "st": false,
+     "min": 18.0,
+     "dk": 22.2,
+     "sal": 3700,
+     "ours": 16.1,
+     "fp": 9.8,
+     "ownp": 8,
+     "status": null,
+     "own": 1.0,
+     "stints": [
+      [
+       600,
+       1680
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320284",
+     "espn": "5176231",
+     "name": "Bryce Ford",
+     "pos": "G",
+     "st": false,
+     "min": 6.0,
+     "dk": 12.4,
+     "sal": 3200,
+     "ours": 7.7,
+     "fp": 5.1,
+     "ownp": 6,
+     "status": null,
+     "own": 0.0,
+     "stints": [
+      [
+       600,
+       960
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320192",
+     "espn": "5351291",
+     "name": "Filip Malesevic",
+     "pos": "F",
+     "st": false,
+     "min": 0.0,
+     "dk": 0,
+     "sal": 3200,
+     "ours": 3.2,
+     "fp": 2.4,
+     "ownp": 4,
+     "status": null,
+     "own": 2.0
+    },
+    {
+     "id": null,
+     "espn": "9990A",
+     "name": "W. Alkon",
+     "pos": "G",
+     "st": false,
+     "min": 3.0,
+     "dk": 1.5,
+     "stints": [
+      [
+       2220,
+       2400
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320150",
+     "espn": "5174955",
+     "name": "Paulius Murauskas",
+     "pos": "F",
+     "st": true,
+     "min": 28.0,
+     "dk": 25.2,
+     "sal": 10500,
+     "ours": 37.8,
+     "fp": 38.4,
+     "ownp": 20,
+     "status": null,
+     "own": 30.0,
+     "stints": [
+      [
+       0,
+       840
+      ],
+      [
+       1200,
+       2040
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320222",
+     "espn": "5314722",
+     "name": "Joel Foxwell",
+     "pos": "G",
+     "st": true,
+     "min": 34.0,
+     "dk": 31.6,
+     "sal": 8800,
+     "ours": 35.9,
+     "fp": 29.4,
+     "ownp": 18,
+     "status": null,
+     "own": 25.0,
+     "stints": [
+      [
+       0,
+       1020
+      ],
+      [
+       1200,
+       2220
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    },
+    {
+     "id": "45320316",
+     "espn": "5313031",
+     "name": "Dillan Shaw",
+     "pos": "G",
+     "st": true,
+     "min": 22.0,
+     "dk": 21.8,
+     "sal": 9300,
+     "ours": 35.4,
+     "fp": 29.1,
+     "ownp": 16,
+     "status": null,
+     "own": 12.5,
+     "stints": [
+      [
+       0,
+       660
+      ],
+      [
+       1200,
+       1860
+      ]
+     ],
+     "recon": 0.0,
+     "ft": []
+    }
+   ]
+  }
+ }
+}

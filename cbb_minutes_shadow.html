@@ -19,7 +19,14 @@
      shadow_minutes/<date>_<draft group>.csv, the grader's file (scripts/dk_shadow_minutes_grade.py; its columns as before,
      jon_ppm, jon_floor, mark, gj_bump appended), and cbb/<draft group>/sheet.json, the sheet the board reads (merged
      with the file there: saving one team never drops another's rows). After the slate's start a save is marked late.
-     PREVIOUS (git history, br_rankings 08296b5c): the Bars | Game | Player views, lanes and the manual lane builder. */
+     PREVIOUS (git history, br_rankings 08296b5c): the Bars | Game | Player views, lanes and the manual lane builder.
+     Review (Jon, 2026-12-22): a finished slate with a review file (scripts/dk_review.py: analysis/cbb/dk/review/, else the
+     mirror's cbb_shadow/review/) opens in Review; Review | Sheet flips to the sheet he saved. Per team: that night's game
+     as a timeline a player (starters first, then the bench, each by minutes), then the table: what we had before (ours,
+     Gajewski's from his saved sheet or this browser, his hand numbers), what happened (minutes, DraftKings points, real
+     ownership) and the differences; a mark a player for him and the benchmark users (C: in CORE_AT%+ of the user's distinct
+     mains lineups; F: the field FADE_FIELD%+ and the user FADE_USER% or less). Notes: one line a player, saved to the sync
+     repo's cbb_notes.json by ESPN athlete id; the working sheet shows a player's latest note the next time he's on a slate. */
   :root { color-scheme: dark; --bg: #080b11; --card: #0f141d; --line: #1c212c; --line2: #2a3140; --mut: #8b94a4; --fg: #fff;
           --green: #46b36b; --red: #e66767; --amber: #e0a43a; --blue: #5b8def; }
   * { box-sizing: border-box; }
@@ -159,28 +166,50 @@
   .hx { padding: 0 5px; font-size: 11px; line-height: 16px; }
   table.sheet .pc, .selh .pc { font: 700 10.5px/14px Archivo, sans-serif; color: #c9d1dd; border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
   #rev.on { background: var(--line2); }
+  /* Review (Jon, 2026-12-22) */
+  .rvmode .wk { display: none !important; } @media (min-width: 1000px) { .rvmode main { max-width: 1200px; } }
+  table.pop .pc { font: 700 10.5px/14px Archivo, sans-serif; color: #c9d1dd; border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
+  .rvu { font-size: 12px; margin: 2px 0; } .rvu b { display: inline-block; min-width: 26px; }
+  .rvh { font-size: 12.5px; margin: 8px 0 2px; font-weight: 600; } .rvh .mut { font-weight: 400; }
+  table.tlt tr.sep td { font: 600 10px "IBM Plex Mono", monospace; color: var(--mut); padding-top: 7px; border-bottom-color: var(--line2); text-transform: uppercase; letter-spacing: .04em; }
+  .tl.nb i { background: #3d5a8c; border-radius: 0 2px 2px 0; }
+  table.rvt { min-width: 1010px; margin-top: 0; } table.rvt th, table.rvt td { padding: 3px 3px; font-size: 11.5px; }
+  table.rvt th.grp { text-align: center; color: var(--fg); border-left: 1px solid var(--line2); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+  table.rvt .gl { border-left: 1px solid var(--line2); }
+  table.rvt th:first-child, table.rvt td:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
+  table.rvt td.l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.rvt tr.np td { color: var(--mut); } table.rvt td.ck { text-align: center; padding: 3px 0; }
+  table.rvt .mk { cursor: help; display: inline-block; margin: 0; padding: 0 5px; } .mk.lu { background: transparent !important; } .mk.c.lu { color: var(--green) !important; } .mk.f.lu { color: var(--red) !important; }
+  .xp { font: 10px "IBM Plex Mono", monospace; color: var(--mut); cursor: help; }
+  .nb2 { padding: 0 4px; font-size: 10.5px; line-height: 15px; margin-left: 4px; color: var(--mut); } .nb2.has { color: var(--amber); border-color: var(--amber); }
+  table.rvt tr.nr td { padding: 2px 3px 6px; position: static; } tr.nr .nw { display: flex; gap: 6px; align-items: center; position: sticky; left: 3px; max-width: min(900px, calc(100vw - 60px)); }
+  tr.nr input { flex: 1; min-width: 0; font-size: 12px; padding: 3px 6px; } tr.nr .old { font-size: 11px; color: var(--mut); margin-top: 2px; position: sticky; left: 3px; max-width: min(900px, calc(100vw - 60px)); white-space: normal; }
+  .pnote { font-size: 12px; margin: 3px 0 4px; padding: 3px 6px; border-left: 2px solid var(--amber); background: rgba(224, 164, 58, .07); }
+  .pnote details { margin-top: 2px; color: var(--mut); font-size: 11.5px; } .pnote summary { cursor: pointer; }
+  .nd { color: var(--amber); font-size: 9px; margin-left: 4px; vertical-align: 1px; cursor: help; }
 </style>
 </head>
 <body>
 <nav id="sitenav" data-sport="cbb" data-page="shadow"></nav><script src="sitenav.js"></script>
 <main>
   <h1>Minutes sheet</h1>
-  <div class="note">One team at a time: click a player to see his games, click a game off to leave it out, set your minutes (200 a team), your points a minute and a floor.
+  <div class="note wk">One team at a time: click a player to see his games, click a game off to leave it out, set your minutes (200 a team), your points a minute and a floor.
     Reveal Gajewski when you're done with the team, then bump, mark Core / Fade if you have a view, and Save. "DNP": not in that game's box.
     Like tonight: this season's games where everyone Out tonight also missed; a ! marks a player active tonight who missed that game.</div>
   <div class="bar">
     <label class="sm mut">Slate <select id="slate"></select></label>
-    <span class="seg" id="nSeg"><button data-n="like" title="this season's games where everyone Out tonight also missed">Like tonight</button><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
-    <span class="sm mut" id="lockLine"></span>
+    <span class="seg" id="modeSeg" hidden><button data-mode="review" title="the finished slate: who played, what we had, what happened">Review</button><button data-mode="sheet" title="the sheet you saved for this slate">Sheet</button></span>
+    <span class="seg wk" id="nSeg"><button data-n="like" title="this season's games where everyone Out tonight also missed">Like tonight</button><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
+    <span class="sm mut wk" id="lockLine"></span>
   </div>
-  <div class="note" id="srcLine"></div>
-  <div class="bar">
+  <div class="note wk" id="srcLine"></div>
+  <div class="bar wk">
     <button class="pri" id="save">Save every team</button>
     <button id="rev">Review cores and fades</button>
     <button id="dl">Download CSV</button>
     <span class="sm" id="saveLine"></span>
   </div>
-  <div id="review" hidden></div>
+  <div id="review" class="wk" hidden></div>
   <div id="games"></div>
 </main>
 <script src="dk_sim.js"></script>
@@ -192,7 +221,9 @@ var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs-Gajewski difference only; his number is shown untouched
 var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
           jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
-          sort: { k: "ours", d: -1 }, review: false, pk: {} };
+          sort: { k: "ours", d: -1 }, review: false, pk: {},
+          ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {} };
+var CORE_AT = 50, FADE_FIELD = 20, FADE_USER = 5;        // Review's marks for a user: C in CORE_AT%+ of his distinct mains lineups; F the field FADE_FIELD%+ and him FADE_USER% or less
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -289,6 +320,10 @@ async function ownShown(dg) {
 }
 async function pick(dg) {
   S.slate = S.doc.slates.find(function (s) { return String(s.draft_group_id) === String(dg); });
+  if (!S.slate) {        // a slate no longer on the mirror: Review only (the review index)
+    var ix = S.ridx.find(function (x) { return x.slate.split("_")[1] === String(dg); });
+    S.slate = { day: ix.slate.split("_")[0], draft_group_id: dg, start: ix.start, players: {}, stub: true };
+  }
   var pl = S.slate.players;
   S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
   S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
@@ -308,6 +343,7 @@ async function pick(dg) {
   }
   S.own = await ownShown(dg);
   S.rev = ls("dkshadow:gjrev:" + dg) || {};
+  await loadReview(dg);
   computeFinal();
   var saved = ls("dkshadow:" + dg) || {};
   S.jon = saved.jon || {}; S.lo = saved.lo || {}; S.hi = saved.hi || {};
@@ -527,7 +563,7 @@ function selPanel(t, rs) {
   var id = selId(t, rs); if (!id) return "";
   var r = S.byId[id], gs = stGames(t);
   return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + posChip(id, t) +
-    '<span class="mut sm">$' + (r.salary / 1000).toFixed(1) + "k · ours " + f1(S.final[id]) + " · you " + '<span data-selyou="' + id + '">' + f1(+S.jon[id]) + "</span></span></div>" + avgEl(id, t) +
+    '<span class="mut sm">$' + (r.salary / 1000).toFixed(1) + "k · ours " + f1(S.final[id]) + " · you " + '<span data-selyou="' + id + '">' + f1(+S.jon[id]) + "</span></span></div>" + pnoteHtml(r.espn) + avgEl(id, t) +
     (gs.length ? playerLog(id, gs, t) : '<div class="note">No games on file for this team yet.</div>') +
     '<div class="rng">Range <input inputmode="decimal" data-lo="' + id + '" placeholder="low" value="' + (S.lo[id] == null ? "" : f1(S.lo[id])) +
     '"> – <input inputmode="decimal" data-hi="' + id + '" placeholder="high" value="' + (S.hi[id] == null ? "" : f1(S.hi[id])) +
@@ -563,7 +599,7 @@ function teamTable(t, rs) {
   return '<div class="tw"><table class="sheet' + (RV ? " rv" : "") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
     var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), rf = rateF(r.id, t), mk = S.mark[r.id];
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
-    return '<tr data-row="' + r.id + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + "</td>" +
+    return '<tr data-row="' + r.id + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
       '<td class="n">' + (r.salary / 1000).toFixed(1) + '</td><td class="n ours">' + f1(S.final[r.id]) + "</td>" +
       '<td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
       '<td><input inputmode="decimal" data-ppm="' + r.id + '" value="' + (S.ppm[r.id] == null ? "" : f2(S.ppm[r.id])) + '" placeholder="' + (rf ? f2(rf.r) : "") + '"></td>' +
@@ -619,7 +655,188 @@ function reviewHtml() {
     }).join("") + "</tbody></table>";
 }
 function renderReview() { var el = $("review"); el.hidden = !S.review; el.innerHTML = S.review ? reviewHtml() : ""; $("rev").classList.toggle("on", S.review); }
+// ---------- Review (Jon, 2026-12-22): a finished slate ----------
+// the sync repo's file: with the sync token through the API (fresh), else the public raw file; null when it isn't there
+async function syncGet(path, asText) {
+  var c = syncCfg();
+  try {
+    if (c.token) {
+      var g = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + path, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token } });
+      if (g.ok) { var t = decode64((await g.json()).content); return asText ? t : JSON.parse(t); }
+      if (g.status === 404) return null;
+    }
+    var r = await fetch("https://raw.githubusercontent.com/" + c.repo + "/main/" + path + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) return asText ? await r.text() : await r.json();
+  } catch (e) {}
+  return null;
+}
+// every slate with a review file: this site's index and the mirror's, either one's slates
+async function reviewIndex() {
+  var out = {}, get = async function (u) { try { var r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) ((await r.json()).slates || []).forEach(function (x) { if (!out[x.slate]) out[x.slate] = x; }); } catch (e) {} };
+  await Promise.all([get("analysis/cbb/dk/review/index.json"), get(MIRROR + "cbb_shadow/review/index.json")]);
+  return Object.keys(out).map(function (k) { return out[k]; });
+}
+function parseCsv(text) {        // rows as objects by the header; quoted cells
+  var rows = [], row = [], cell = "", q = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; } else if (ch !== "\r") cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  var h = rows.shift() || [];
+  return rows.filter(function (r) { return r.length > 1; }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = r[j]; }); return o; });
+}
+// the slate's review file, and with one what he saved for the slate: the sheet (cbb/<dg>/sheet.json) and his minutes file
+// (shadow_minutes/<slate>.csv). His own mark is the sheet's Core / Fade; with none, the mark his lineups show (outlined).
+// The board's marks.json (lock / excl) is not read: on 2026-12-21 it disagreed with the lineups he entered.
+async function loadReview(dg) {
+  S.rdoc = await shadowData("review/" + slateName() + ".json"); S.sheet = null; S.jcsv = {}; S.nopen = {};
+  S.mode = S.rdoc ? "review" : "sheet";
+  if (!S.rdoc) return;
+  var got = await Promise.all([syncGet("cbb/" + dg + "/sheet.json"), syncGet("shadow_minutes/" + slateName() + ".csv", true)]);
+  if (got[0] && got[0].kind === "sheet" && got[0].slate === slateName()) S.sheet = got[0];
+  if (got[1]) parseCsv(got[1]).forEach(function (r) { if (r.dk_id) S.jcsv[r.dk_id] = r; });
+}
+// what he had for a player before the slate: the saved sheet, else his minutes file; Gajewski's from the sheet, else the
+// file on this browser, else (minutes only) his minutes file. A dash for what isn't there.
+function jv(id) {
+  var s = S.sheet && S.sheet.players && S.sheet.players[id] || null, c = S.jcsv[id] || {};
+  var pick1 = function (a, b) { return a != null ? a : num(b); };
+  return { min: s ? num(s.min) : num(c.jon), ppm: pick1(s && s.ppm, c.jon_ppm), floor: pick1(s && s.floor, c.jon_floor), bump: pick1(s && s.bump, c.gj_bump),
+           mark: s && s.mark || c.mark || null,
+           gjm: s && s.gj_min != null ? s.gj_min : S.gj[id] != null ? num(S.gj[id]) : num(c.gj), gjp: s && s.gj_fp != null ? s.gj_fp : S.gjfp[id] != null ? S.gjfp[id] : null };
+}
+var RV_USERS = [["dbaggot3", "DB"], ["zachj7", "ZJ"], ["bulldog0202", "BD"]];
+function userMark(u, r) {        // {x: % of the user's distinct lineups, mark} or null (no entries that night, or a player not on the slate)
+  var U = S.rdoc.users && S.rdoc.users[u]; if (!U || r.id == null) return null;
+  var x = U.x[r.id] || 0;
+  return { x: x, n: U.lineups, mark: x >= CORE_AT ? "core" : r.own != null && r.own >= FADE_FIELD && x <= FADE_USER ? "fade" : null };
+}
+function chip(u, r, mine) {
+  var m = userMark(u, r), j = mine ? jv(r.id).mark : null, mk = j || (m && m.mark), who = mine ? "you" : u;
+  var tip = (j ? "your " + j + " mark" + (m ? " · " : "") : "") + (m ? (mine ? "in " : u + ": in ") + f1(m.x) + "% of " + (mine ? "your " : "his ") + m.n + " distinct lineup" + (m.n === 1 ? "" : "s") + (r.own != null ? " · the field " + f1(r.own) + "%" : "") : j ? "" : who + ": no entries in the mains that night");
+  if (mk) return '<span class="mk ' + (mk === "core" ? "c" : "f") + " on" + (mine && !j ? " lu" : "") + '" data-chip="' + (mine ? "me" : u) + '" data-mk="' + mk + '" title="' + esc(tip) + '">' + (mk === "core" ? "C" : "F") + "</span>";
+  return '<span class="xp" data-chip="' + (mine ? "me" : u) + '" title="' + esc(tip) + '">' + (m && m.x > 0 ? Math.round(m.x) : "·") + "</span>";
+}
+function rvOrder(a, b) {        // starters by minutes, then the bench by minutes, then who didn't play by our minutes
+  var pa = (a.min || 0) > 0 ? (a.st ? 0 : 1) : 2, pb = (b.min || 0) > 0 ? (b.st ? 0 : 1) : 2;
+  return pa - pb || (b.min || 0) - (a.min || 0) || (b.ours || 0) - (a.ours || 0);
+}
+function rvTeams() {
+  var T = S.rdoc.teams;
+  return Object.keys(T).sort(function (a, b) { var x = T[a], y = T[b]; return (x.game_start || "") < (y.game_start || "") ? -1 : (x.game_start || "") > (y.game_start || "") ? 1 : (x.game || "") < (y.game || "") ? -1 : (x.game || "") > (y.game || "") ? 1 : (x.home ? 1 : 0) - (y.home ? 1 : 0); });
+}
+// that night's game: a row a player who played, his stints on the game's clock, his minutes and DraftKings points
+function popcorn(t, g) {
+  var T = 2400 + 300 * (g.nOT || 0), pl = g.players.filter(function (r) { return (r.min || 0) > 0; }).sort(rvOrder), seen = {};
+  var row = function (r) {
+    var sep = "", k = r.st ? "Starters" : "Bench";
+    if (!seen[k]) { seen[k] = 1; sep = '<tr class="sep" data-sep="' + k + '"><td colspan="4">' + k + "</td></tr>"; }
+    var cells = r.stints ? tlCell([r.st, r.min, r.recon || 0, r.stints, r.pos, null, r.ft || []], g.nOT, T) :
+      '<td><div class="tl nb" title="no play-by-play: his minutes only"><i style="left:0;width:' + pct(Math.min(T, r.min * 60), T) + '"></i></div></td><td class="n">' + f1(r.min) + "</td>";
+    return sep + '<tr data-pop="' + esc(r.espn || r.id) + '" data-st="' + (r.st ? 1 : 0) + '"><td class="nm">' + esc(r.name) + (r.pos ? '<span class="pc">' + esc(r.pos) + "</span>" : "") + "</td>" + cells + '<td class="dkp">' + f1(r.dk) + "</td></tr>";
+  };
+  return '<div class="rvh">That night\'s game <span class="mut sm">· who played and when: starters first, then the bench, each by minutes' + (g.pbp ? "" : ' · <span data-nopbp>no play-by-play for this game: minutes only</span>') + "</span></div>" +
+    '<table class="tlt pop"><colgroup><col style="width:' + (window.innerWidth < 520 ? 112 : 170) + 'px"><col><col style="width:34px"><col style="width:40px"></colgroup><thead><tr><th>Player</th><th></th><th class="n">Min</th><th class="n">DK</th></tr></thead><tbody>' +
+    pl.map(row).join("") + "</tbody></table>";
+}
+function dCell(a, b, k, first) {        // a difference cell: green over, red under
+  var d = a == null || b == null ? null : a - b;
+  return '<td class="n' + (first ? " gl" : "") + (d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg") + '" data-d="' + k + '">' + sgn(d) + "</td>";
+}
+function mmdd(slate) { return slate.slice(5, 10).replace("-", "/"); }
+function notesOf(espn) { return espn && S.notes.players[espn] ? S.notes.players[espn].slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; }) : []; }
+function noteOpen(espn) { return S.nopen[espn] != null ? S.nopen[espn] : notesOf(espn).length > 0; }
+function rvTable(t, g) {
+  var all = g.players.filter(function (r) { return r.id != null || (r.min || 0) > 0; });
+  var rs = all.filter(function (r) { var v = r.id == null ? {} : jv(r.id); return (r.min || 0) > 0 || (r.ours || 0) >= 1 || (r.ownp || 0) >= 0.5 || (r.own || 0) >= 0.5 || (v.min || 0) > 0 || v.mark; }).sort(rvOrder);
+  var nc = 21, n1 = function (x) { return x == null ? "–" : f1(x); }, p1 = function (x) { return x == null ? "–" : (+x).toFixed(1); };
+  var cols = '<col style="width:176px"><col style="width:36px">' + '<col style="width:30px">'.repeat(4) + '<col style="width:42px">'.repeat(9) + '<col style="width:40px">'.repeat(3) + '<col style="width:46px">'.repeat(4);
+  var head = '<tr><th></th><th></th><th class="grp" colspan="4" title="C: in ' + CORE_AT + "%+ of the user's distinct mains lineups that night. F: the field at " + FADE_FIELD + "%+ and the user at " + FADE_USER + '% or less. A number: his share of lineups. Yours: your own mark; outlined: from your lineups.">Marks</th>' +
+    '<th class="grp" colspan="9">Before</th><th class="grp" colspan="3">After</th><th class="grp" colspan="4">Difference</th></tr>' +
+    '<tr><th class="l">' + esc(t) + '</th><th>Sal</th><th class="gl" title="you">You</th>' + RV_USERS.map(function (u) { return '<th title="' + u[0] + '">' + u[1] + "</th>"; }).join("") +
+    '<th class="gl" title="our minutes at lock">Ours</th><th title="Gajewski\'s minutes (your saved sheet, or his file on this browser)">GJ</th><th title="your hand minutes">You</th><th title="your points a minute">Rate</th><th title="your floor minutes">Floor</th>' +
+    '<th title="your minutes x your rate">Hand</th><th title="Gajewski\'s projection, as he had it (your saved sheet, or his file on this browser)">GJ proj</th><th title="our projected ownership">Own</th><th title="your + / − on Gajewski\'s projection">Bump</th>' +
+    '<th class="gl" title="minutes played">Min</th><th title="DraftKings points">DK</th><th title="real ownership in the mains (your entries left out)">Own</th>' +
+    '<th class="gl" title="minutes played minus your minutes">− You</th><th title="minutes played minus Gajewski\'s">− GJ</th><th title="minutes played minus ours">− Ours</th><th title="DraftKings points minus Gajewski\'s projection x ' + GJ_SCALE.toFixed(2) + '">Pts − GJ</th></tr>';
+  return '<div class="rvh">Before and after</div><div class="tw"><table class="rvt"><colgroup>' + cols + "</colgroup><thead>" + head + "</thead><tbody>" + rs.map(function (r) {
+    var v = r.id == null ? {} : jv(r.id), hand = v.min != null && v.ppm != null ? v.min * v.ppm : null, played = (r.min || 0) > 0, ns = notesOf(r.espn), cur = ns.find(function (n) { return n.slate === slateName(); });
+    var tag = (r.st ? '<span class="tag">S</span>' : "") + (r.status === "Out" ? '<span class="tag o">OUT</span>' : r.status === "Questionable" ? '<span class="tag q">Q</span>' : "");
+    var main = '<tr data-rrow="' + esc(r.id || "e" + r.espn) + '"' + (played ? "" : ' class="np"') + '><td class="l" title="' + esc(r.name) + '">' + tag + esc(r.name) +
+      (r.espn ? '<button class="nb2' + (ns.length ? " has" : "") + '" data-nbtn="' + r.espn + '" title="' + (ns.length ? ns.length + " note" + (ns.length > 1 ? "s" : "") + ": show or hide" : "add a note") + '">✎</button>' : "") + "</td>" +
+      '<td class="n">' + (r.sal ? (r.sal / 1000).toFixed(1) : "–") + '</td><td class="ck gl">' + chip(S.rdoc.me, r, true) + "</td>" + RV_USERS.map(function (u) { return '<td class="ck">' + chip(u[0], r) + "</td>"; }).join("") +
+      '<td class="n gl" data-c="ours">' + n1(r.ours) + '</td><td class="n" data-c="gjm">' + n1(v.gjm) + '</td><td class="n" data-c="you">' + n1(v.min) + '</td><td class="n" data-c="rate">' + (v.ppm == null ? "–" : f2(v.ppm)) + '</td><td class="n" data-c="floor">' + n1(v.floor) + "</td>" +
+      '<td class="n" data-c="hand">' + p1(hand) + '</td><td class="n" data-c="gjp">' + p1(v.gjp) + '</td><td class="n" data-c="ownp">' + p1(r.ownp) + '</td><td class="n" data-c="bump">' + (v.bump == null ? "–" : sgn(v.bump)) + "</td>" +
+      '<td class="n gl" data-c="min">' + n1(r.min) + '</td><td class="n" data-c="dk">' + (r.dk == null ? "–" : p1(r.dk)) + '</td><td class="n" data-c="own">' + p1(r.own) + "</td>" +
+      dCell(r.min, v.min, "you", true) + dCell(r.min, v.gjm, "gj") + dCell(r.min, r.ours, "ours") + dCell(r.dk, v.gjp == null ? null : v.gjp * GJ_SCALE, "pts") + "</tr>";
+    if (!r.espn || !noteOpen(r.espn)) return main;
+    var old = ns.filter(function (n) { return n !== cur; });
+    return main + '<tr class="nr" data-nrow="' + r.espn + '"><td colspan="' + nc + '"><div class="nw"><input data-note="' + r.espn + '" maxlength="240" placeholder="a note on ' + esc(r.name) + ': it shows the next time he\'s on your sheet" value="' + esc(cur ? cur.note : "") + '"><span class="sm" data-nsl="' + r.espn + '"></span></div>' +
+      (old.length ? '<div class="old">' + old.map(function (n) { return "<b>" + mmdd(n.slate) + "</b> " + esc(n.note); }).join(" · ") + "</div>" : "") + "</td></tr>";
+  }).join("") + "</tbody></table></div>" + (all.length > rs.length ? '<div class="note">+' + (all.length - rs.length) + " who didn't play and weren't in anyone's plans</div>" : "");
+}
+function rvUsers() {
+  var f = S.rdoc.field, U = S.rdoc.users || {};
+  if (!f) return '<div class="note" data-nostand>No contest standings for this slate yet: real ownership and the users\' marks are blank until they land.</div>';
+  var line = function (u, lab) { var x = U[u];
+    return '<div class="rvu" data-user="' + u + '"><b>' + lab + "</b> " + esc(u) + ' <span class="mut">· ' + (x ? x.entries + " entries · " + x.lineups + " distinct lineup" + (x.lineups === 1 ? "" : "s") + " · top 10% with " + f1(x.top10) + "% of them" : "no entries in the mains that night") + "</span></div>"; };
+  return '<div class="team" data-rvusers><div class="rvu mut">The mains that night: ' + f.contests.length + " contest" + (f.contests.length === 1 ? "" : "s") + ", " + f.entries.toLocaleString("en-US") + " entries (yours left out of the field's ownership)</div>" +
+    line(S.rdoc.me, "You") + RV_USERS.map(function (u) { return line(u[0], u[1]); }).join("") + "</div>";
+}
+function renderRv() {
+  var teams = rvTeams(), T = S.rdoc.teams;
+  if (!T[S.team]) S.team = teams[0];
+  var g = T[S.team], mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null, cv = mg == null || g.spread == null ? "" : mg + g.spread > 0 ? "cv" : mg + g.spread < 0 ? "nc" : "push";
+  $("games").innerHTML = rvUsers() + '<div class="tabs">' + teams.map(function (t) { return '<button data-tab="' + t + '"' + (t === S.team ? ' class="on"' : "") + ">" + esc(t) + "</button>"; }).join("") + "</div>" +
+    '<div class="team" data-team="' + esc(S.team) + '" data-rvteam><div class="thd"><b>' + esc(S.team) + " " + f1(g.score) + ', <span class="mut">' + (g.home ? "vs " : "@ ") + esc(g.opp) + "</span> " + f1(g.opp_score) +
+    (mg == null ? "" : ' <span class="res ' + cv + '"' + (cv ? ' title="' + (cv === "cv" ? "covered" : cv === "nc" ? "didn't cover" : "push") + '"' : "") + ">" + (mg > 0 ? "W +" : "L −") + Math.abs(mg) + "</span>") + (g.nOT ? " · " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</b>" +
+    '<span class="mut sm" data-rvline>' + (g.spread == null ? "no line on file" : "line " + esc(S.team) + " " + fmtSp(g.spread) + (g.ou == null ? "" : " · O/U " + f1(g.ou))) + "</span></div>" +
+    popcorn(S.team, g) + rvTable(S.team, g) + "</div>";
+  document.querySelectorAll("#games table.pop").forEach(function (tb) { var x = tb.querySelector(".tl:not(.nb)"); if (x) x.classList.add("lab"); });
+}
+// a note on a player (the sync repo's cbb_notes.json, by ESPN athlete id): one a slate, read-merge-write with the file's
+// sha; an empty line takes this slate's note off
+function notesDoc(prev, espn, text, at) {
+  var d = prev && prev.players ? prev : { kind: "cbb_notes", players: {} };
+  d.kind = "cbb_notes";
+  var a = (d.players[espn] || []).filter(function (n) { return n.slate !== slateName(); });
+  if (text) a.push({ at: at, slate: slateName(), note: text, by: "jon" });
+  if (a.length) d.players[espn] = a; else delete d.players[espn];
+  return d;
+}
+async function saveNote(espn, text) {
+  text = String(text || "").trim();
+  var say = function (cls, t) { var el = document.querySelector('[data-nsl="' + espn + '"]'); if (el) { el.className = "sm " + cls; el.textContent = t; } };
+  var cur = notesOf(espn).find(function (n) { return n.slate === slateName(); });
+  if ((cur ? cur.note : "") === text) return;
+  var c = syncCfg();
+  if (!c.token) return say("bad", "Not saved: no sync token on this browser (set it on the DK page's Sync).");
+  say("mut", "Saving…");
+  var at = new Date().toISOString(), out = null;
+  try {
+    await putFile(c, "cbb_notes.json", function (prev) { out = notesDoc(prev, espn, text, at); return JSON.stringify(out, null, 1) + "\n"; }, "cbb note: " + slateName() + " " + espn, true);
+    S.notes = out; S.nopen[espn] = true; say("ok", text ? "Saved" : "Note taken off");
+  } catch (e) { say("bad", "Not saved: " + e.message); }
+}
+// the working sheet: a player's latest note under his name in the games panel (older ones behind the expander), a dot
+// by his name in the team's table; no note, nothing
+function pnoteHtml(espn) {
+  var ns = notesOf(espn); if (!ns.length) return "";
+  return '<div class="pnote" data-pnote="' + espn + '"><b>Note ' + mmdd(ns[0].slate) + ":</b> " + esc(ns[0].note) +
+    (ns.length > 1 ? "<details><summary>" + (ns.length - 1) + " older</summary>" + ns.slice(1).map(function (n) { return "<div><b>" + mmdd(n.slate) + ":</b> " + esc(n.note) + "</div>"; }).join("") + "</details>" : "") + "</div>";
+}
+function noteDot(espn) {
+  var ns = notesOf(espn); if (!ns.length) return "";
+  return '<span class="nd" data-ndot="' + espn + '" title="' + esc(ns.map(function (n) { return mmdd(n.slate) + ": " + n.note; }).join("\n")) + '">●</span>';
+}
+
 function render() {
+  document.body.classList.toggle("rvmode", S.mode === "review");
+  $("modeSeg").hidden = !S.rdoc;
+  document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === S.mode); b.disabled = b.dataset.mode === "sheet" && !!S.slate.stub; });
+  if (S.mode === "review") return renderRv();
   var teams = teamList();
   if (!teams.length) { $("games").innerHTML = ""; renderReview(); return saveState(); }
   var cur = teams.find(function (x) { return x[0] === S.team; }) || teams[0]; S.team = cur[0];
@@ -726,6 +943,7 @@ $("games").addEventListener("input", function (e) {
 });
 $("games").addEventListener("click", function (e) {
   var c = function (k) { return e.target.closest("[data-" + k + "]"); };
+  var nb = c("nbtn"); if (nb) { S.nopen[nb.dataset.nbtn] = !noteOpen(nb.dataset.nbtn); return render(); }
   var tsv = c("tsave"); if (tsv) return save(tsv.dataset.tsave);
   var ib = c("incl") || c("unincl");
   if (ib) { var t9 = ib.dataset.incl || ib.dataset.unincl, h9 = hidOf(t9); if (ib.dataset.incl) h9[ib.dataset.ev] = "in"; else delete h9[ib.dataset.ev]; ls("dkshadow:hide:" + t9, h9); return render(); }
@@ -744,6 +962,8 @@ $("games").addEventListener("click", function (e) {
   var f = c("fit"); if (f) { fitRest(f.dataset.fit); return render(); }
   var p = c("pp"); if (p && e.target.tagName !== "INPUT") { S.pp[S.byId[p.dataset.pp].team] = p.dataset.pp; return render(); }
 });
+$("games").addEventListener("change", function (e) { if (e.target.dataset.note) saveNote(e.target.dataset.note, e.target.value); });
+$("modeSeg").addEventListener("click", function (e) { var m = e.target.dataset.mode; if (!m || e.target.disabled) return; S.mode = m; render(); });
 $("review").addEventListener("click", function (e) {
   var um = e.target.closest("[data-unmark]"); if (um) { delete S.mark[um.dataset.unmark]; return render(); }
   var go = e.target.closest("[data-go]"); if (go) { var r = S.byId[go.dataset.go]; S.team = r.team; S.pp[r.team] = r.id; return render(); }
@@ -771,12 +991,18 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
     S.doc = await r.json();
   } catch (e) { $("games").innerHTML = '<div class="note">Couldn\'t read the slates (' + esc(e.message) + ").</div>"; return; }
   var sl = S.doc.slates.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }), today = ptDay(Date.now());
-  $("slate").innerHTML = sl.map(function (s) { return '<option value="' + s.draft_group_id + '">' + s.day + " · " + s.games + " games · " + s.draft_group_id + "</option>"; }).join("");
+  var nt = syncGet("cbb_notes.json"), ri = await reviewIndex();
+  var n0 = await nt; if (n0 && n0.players) S.notes = n0;
+  S.ridx = ri;
+  var old = ri.filter(function (x) { return !sl.some(function (s) { return s.day + "_" + s.draft_group_id === x.slate; }); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  $("slate").innerHTML = old.map(function (x) { var q = x.slate.split("_"); return '<option value="' + q[1] + '">' + q[0] + " · " + x.games + " games · " + q[1] + " · review</option>"; }).join("") +
+    sl.map(function (s) { return '<option value="' + s.draft_group_id + '">' + s.day + " · " + s.games + " games · " + s.draft_group_id + "</option>"; }).join("");
+  sl = sl.concat(old.map(function (x) { var q = x.slate.split("_"); return { day: q[0], draft_group_id: q[1], start: "0" }; }));
   var want = new URLSearchParams(location.search).get("slate");
   // today's not started, then the next not started (the evening before: tomorrow's once today's locks; 2026-12-21, Jon
   // via the hub), then today's, then the last
   var def = sl.find(function (s) { return String(s.draft_group_id) === want; }) || sl.find(function (s) { return s.day === today && new Date(s.start) > Date.now(); }) ||
-            sl.find(function (s) { return new Date(s.start) > Date.now(); }) || sl.find(function (s) { return s.day === today; }) || sl[sl.length - 1];
+            sl.find(function (s) { return new Date(s.start) > Date.now(); }) || sl.find(function (s) { return s.day === today; }) || S.doc.slates.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }).pop() || sl[sl.length - 1];
   $("slate").value = def.draft_group_id;
   pick(def.draft_group_id);
 })();
