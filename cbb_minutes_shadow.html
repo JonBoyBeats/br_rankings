@@ -151,7 +151,7 @@
 
   /* the working sheet (Jon, 2026-12-22): the player's games on top, the team's table under it, the Gajewski card on Reveal */
   .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 6px; }
-  table.sheet { min-width: 540px; margin-top: 0; } table.sheet.rv { min-width: 920px; }
+  table.sheet { min-width: 540px; margin-top: 0; } table.sheet.rv { min-width: 920px; } table.sheet td.ph { color: var(--mut); } table.sheet.pre th.gjh, table.sheet.pre th.gjh ~ th { color: var(--mut); }
   table.sheet .gl { border-left: 1px solid var(--line2); } .tbar { display: flex; gap: 6px; align-items: center; margin: 8px 0 0; } .tbar button { font-size: 12px; padding: 3px 9px; }
   table.sheet th, table.sheet td { padding: 3px 3px; font-size: 11.5px; }
   table.sheet input { width: 100%; text-align: right; padding: 2px 3px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; border-radius: 4px; }
@@ -322,12 +322,18 @@ async function shadowData(path, both) {
 // our projected ownership as the DK page shows it (the mirror's dk_cbb_own_shown.json, slates[<slate>].players[id].own), else the
 // field file's (dk_cbb_field.json, slates[<dg>].own); neither: none (a dash)
 async function ownShown(dg) {
+  // the main page's own save after Build field (dk-sync cbb/<dg>/own.json, 2026-12-22): used when it is newer than the mirror's
+  var pg = null; try { pg = await syncGet("cbb/" + dg + "/own.json"); } catch (e) {}
+  if (!(pg && pg.kind === "own" && pg.slate === slateName() && pg.players && Object.keys(pg.players).length)) pg = null;
+  var pgUse = function () { var t = new Date(pg.at); S.ownFrom = "your Build field on the main page" + (isNaN(t) ? "" : " at " + t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + (pg.gj ? " (with Gajewski's file)" : " (no Gajewski file)"); return pg.players; };
   try { var r = await fetch(MIRROR + "dk_cbb_own_shown.json?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) { var d = await r.json(), s = (d.slates || {})[slateName()], o = {};
+      if (pg && !(s && s.as_of && s.gj_file && s.as_of > pg.at)) return pgUse();
       if (s && s.players) { Object.keys(s.players).forEach(function (i) { if (s.players[i].own != null) o[i] = +s.players[i].own; }); if (Object.keys(o).length) { S.ownFrom = "the ownership the DK page shows"; return o; } } } } catch (e) {}
   try { var r2 = await fetch(MIRROR + "dk_cbb_field.json?t=" + Date.now(), { cache: "no-store" });
     if (r2.ok) { var d2 = await r2.json(), s2 = (d2.slates || {})[String(dg)];
       if (s2 && s2.own && Object.keys(s2.own).length) { S.ownFrom = "the field file's ownership"; return s2.own; } } } catch (e) {}
+  if (pg) return pgUse();
   S.ownFrom = ""; return {};
 }
 async function pick(dg) {
@@ -640,14 +646,14 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
   var sk = sortKey(t);
   function sh(k, lab, cls, tip) { var on = sk === k; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="' + tip + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
   var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:46px"><col style="width:50px"><col style="width:42px"><col style="width:36px">' +
-    (RV ? '<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:48px"><col style="width:46px"><col style="width:58px">' : "");
+    ('<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:48px"><col style="width:46px"><col style="width:58px">');
   var head = sh("avg", esc(t), "l", "season average minutes") + sh("sal", "Sal", "", "salary") + sh("own", "Own", "", "our projected ownership") +
     sh("min", "Mins", "gl", "your minutes: the team adds up to 200 (they start at our minutes)") + sh("floor", "Floor", "", "his low-end minutes; suggested: his fewest in a game left in") +
     sh("rate", "Rate", "", "your points a minute: it starts at the rate over the games left in and follows them until you type one; clear the box to go back") + sh("proj", "Proj", "", "your minutes x your rate") + sh("val", "Val", "", "your projection per $1k") +
-    (RV ? sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
+    (sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
       sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") + sh("dproj", "Δ proj", "", "your projection minus Gajewski's x " + GJ_SCALE.toFixed(2) + " (he runs about 12% high)") +
-      sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade") : "");
-  return '<div class="tw"><table class="sheet' + (RV ? " rv" : "") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
+      sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade"));
+  return '<div class="tw"><table class="sheet rv' + (RV ? "" : " pre") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
     var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), mk = S.mark[r.id], auto = S.ppm[r.id] == null, pv = ppmOf(r.id), gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id);
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
     return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
@@ -659,7 +665,7 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
       (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjr">' + (gr == null ? "–" : f2(gr)) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n gjv">' + (gv == null ? "–" : gv.toFixed(1)) + "</td>" +
         '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + '</td><td class="n' + c.dcls + '" data-dl="' + r.id + '">' + c.dl + "</td>" +
         '<td><input inputmode="text" data-bump="' + r.id + '" value="' + (S.bump[r.id] == null ? "" : sgn(S.bump[r.id]).replace("−", "-")) + '" placeholder="±"></td>' +
-        '<td class="n"><button class="mk c' + (mk === "core" ? " on" : "") + '" data-mark="core" data-id="' + r.id + '" title="Core">C</button><button class="mk f' + (mk === "fade" ? " on" : "") + '" data-mark="fade" data-id="' + r.id + '" title="Fade">F</button></td>' : "") + "</tr>";
+        '<td class="n"><button class="mk c' + (mk === "core" ? " on" : "") + '" data-mark="core" data-id="' + r.id + '" title="Core">C</button><button class="mk f' + (mk === "fade" ? " on" : "") + '" data-mark="fade" data-id="' + r.id + '" title="Fade">F</button></td>' : '<td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n gl ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td>') + "</tr>";
   }).join("") + "</tbody></table></div>";
 }
 function updRow(id) {

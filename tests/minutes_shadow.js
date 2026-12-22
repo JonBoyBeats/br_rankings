@@ -182,8 +182,9 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
       ours: document.querySelectorAll("table.sheet .ours").length, selh: document.querySelector(".selh").textContent, thd: document.querySelector(".team .thd").textContent, sal: tr.querySelector(".sal").textContent, own: tr.querySelector(".own").textContent,
       bar: [...bar.querySelectorAll("button")].map(b => b.textContent).join(), above: !!bar.nextElementSibling.querySelector("table.sheet"), inHead: document.querySelectorAll(".team .thd [data-clear], .team .thd [data-fit]").length,
       save: !!document.querySelector('.team .thd [data-tsave="ASU"]') }; }, P);
-    check(W + "blind: the table is Sal, Own, Mins, Floor, Rate, Proj, Val; Gajewski's columns, the deltas, bump and marks wait for Reveal Gajewski",
-          h0.join("|") === "ASU|Sal|Own|Mins|Floor|Rate|Proj|Val" && blind.gj === 0 && blind.rev === "Reveal Gajewski", JSON.stringify([h0, blind]));
+    const phN = await pg.evaluate(() => { const tr = document.querySelector("table.sheet tbody tr:not(.out)"); return [tr.querySelectorAll("td.ph").length, [...tr.querySelectorAll("td.ph")].every(td => td.textContent === "–"), tr.querySelectorAll("[data-bump], [data-mark]").length]; });
+    check(W + "blind: Gajewski's columns, the deltas, bump and marks hold their place as dashes (no numbers, no inputs) until Reveal Gajewski, so the table doesn't shift",
+          h0.join("|") === "ASU|Sal|Own|Mins|Floor|Rate|Proj|Val|GJ min|GJ rate|GJ proj|GJ val|Δ min|Δ proj|Bump|Mark" && blind.gj === 0 && blind.rev === "Reveal Gajewski" && phN[0] === 8 && phN[1] && phN[2] === 0, JSON.stringify([h0, blind, phN]));
     check(W + "salary with a dollar sign and our ownership with a percent sign, shown before the reveal", blind.sal === "$" + (PL[P].salary / 1000).toFixed(1) + "k" && blind.own === OWN[P].toFixed(1) + "%", JSON.stringify(blind));
     check(W + "no Ours column, and no 'ours' in the player's header line or the team's", blind.ours === 0 && !/ours/i.test(blind.selh) && !/ours/i.test(blind.thd) && /mins/.test(blind.selh), JSON.stringify([blind.selh, blind.thd]));
     check(W + "Clear and Fit rest sit directly above the table, not in the team's header; Save stays there", blind.bar === "Clear,Fit rest" && blind.above && blind.inHead === 0 && blind.save, JSON.stringify(blind));
@@ -357,6 +358,15 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
 
   // a sheet file already there for another slate is not merged into this one's
   { const other = { kind: "sheet", slate: "2026-12-13_157999", players: { "1": { team: "XXX", min: 5 } }, teams: { XXX: "x" } };
+    {   // the main page's Build field ownership (dk-sync cbb/<dg>/own.json) beats the mirror's copy
+      const ownDoc = { kind: "own", slate: "2026-12-14_158001", at: "2026-12-14T19:59:00Z", gj: true, browser: true, players: {} };
+      const o0 = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z", own: "shown" });
+      const anyId = await o0.pg.evaluate(() => document.querySelector("table.sheet tbody tr").dataset.row); await o0.ctx.close();
+      ownDoc.players[anyId] = 77.7;
+      const o1 = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z", own: "shown", store: { "cbb/158001/own.json": Buffer.from(JSON.stringify(ownDoc)).toString("base64") } });
+      const got = await o1.pg.evaluate(id => [document.querySelector('table.sheet tr[data-row="' + id + '"] .own').textContent, document.body.textContent.includes("your Build field on the main page")], anyId);
+      check("ownership: the main page's Build field save is used when it is newer than the mirror's", got[0] === "77.7%" && got[1] === true, JSON.stringify(got)); await o1.ctx.close();
+    }
     const { ctx, pg, puts } = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z", own: "shown", store: { "cbb/158001/sheet.json": Buffer.from(JSON.stringify(other)).toString("base64") } });
     await tab(pg, "ASU"); await pg.click('[data-tsave="ASU"]');
     await pg.waitForFunction(() => /board's sheet: ASU/.test(document.getElementById("saveLine").textContent));
