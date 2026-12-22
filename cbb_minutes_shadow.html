@@ -591,13 +591,39 @@ function projCells(id) {
 }
 // a player's average minutes over the games he played this season (the team_games file): the table's order
 function seasonAvg(id, t) { var x = S.tg && S.tg.teams[t], m = 0, n = 0; (x ? x.games : []).forEach(function (g) { var p = g.p[id]; if (p && p[0] > 0) { m += p[0]; n++; } }); return n ? m / n : 0; }
-function sortRows(t, rs) {        // season average minutes (or Gajewski's minutes once revealed), most first by default; Out at the bottom
-  var so = S.sort, bg = so.k === "gj" && gjShown(t);
+// every column sorts (Jon, 2026-12-22): click a header, click again to flip. Gajewski's columns only once the team is revealed
+// (else the season average). Out at the bottom; a blank value last.
+var SORT_GJ = { gj: 1, gjr: 1, gjp: 1, gjv: 1, dmin: 1, dproj: 1, bump: 1, mark: 1 };
+function sortKey(t) { return SORT_GJ[S.sort.k] && !gjShown(t) ? "avg" : S.sort.k; }
+function sortVal(k, r, t) {
+  var id = r.id;
+  switch (k) {
+    case "sal": return +r.salary || 0;
+    case "own": return S.own[id] == null ? null : +S.own[id];
+    case "min": return +S.jon[id] || 0;
+    case "floor": return S.floor[id] != null ? +S.floor[id] : floorSug(id, t);
+    case "rate": return ppmOf(id);
+    case "proj": return handProj(id);
+    case "val": return handVal(id);
+    case "gj": return S.gj[id] == null ? null : +S.gj[id];
+    case "gjr": return gjRate(id);
+    case "gjp": return S.gjfp[id] == null ? null : +S.gjfp[id];
+    case "gjv": return gjVal(id);
+    case "dmin": return dMin(id);
+    case "dproj": return deltaOf(id);
+    case "bump": return S.bump[id] == null ? null : +S.bump[id];
+    case "mark": return S.mark[id] === "core" ? 2 : S.mark[id] === "fade" ? 1 : null;
+    default: return seasonAvg(id, t);
+  }
+}
+function sortRows(t, rs) {
+  var k = sortKey(t), d = S.sort.d;
   return rs.slice().sort(function (a, b) {
     var oa = S.outBy[a.id] !== "none" ? 1 : 0, ob2 = S.outBy[b.id] !== "none" ? 1 : 0;
     if (oa !== ob2) return oa - ob2;
-    var va = bg ? S.gj[a.id] || 0 : seasonAvg(a.id, t), vb = bg ? S.gj[b.id] || 0 : seasonAvg(b.id, t);
-    return (va - vb) * so.d || (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0);
+    var va = sortVal(k, a, t), vb = sortVal(k, b, t), na = va == null || isNaN(va), nb = vb == null || isNaN(vb);
+    if (na !== nb) return na ? 1 : -1;
+    return (na ? 0 : (va - vb) * d) || (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0);
   });
 }
 function gjRate(id) { var m = +S.gj[id] || 0, f = S.gjfp[id]; return m > 0 && f != null ? f / m : null; }
@@ -606,15 +632,16 @@ function dMin(id) { var g = S.gj[id]; return g == null ? null : (+S.jon[id] || 0
 function dCls(d) { return d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg"; }
 function teamTable(t, rt) {        // rt: the team's rows in the table's order (sortRows)
   var RV = gjShown(t), so = S.sort, sel = selId(t, rt);
-  function sh(k, lab, cls, tip) { var on = so.k === k && (k !== "gj" || RV) || k === "avg" && so.k === "gj" && !RV; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="sort by ' + tip + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
+  var sk = sortKey(t);
+  function sh(k, lab, cls, tip) { var on = sk === k; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="' + tip + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
   var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:46px"><col style="width:50px"><col style="width:42px"><col style="width:36px">' +
     (RV ? '<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:48px"><col style="width:46px"><col style="width:58px">' : "");
-  var head = sh("avg", esc(t), "l", "season average minutes") + '<th title="salary">Sal</th><th title="our projected ownership">Own</th>' +
-    '<th class="gl" title="your minutes: the team adds up to 200 (they start at our minutes)">Mins</th><th title="his low-end minutes; suggested: his fewest in a game left in">Floor</th>' +
-    '<th title="your points a minute: it starts at the rate over the games left in and follows them until you type one; clear the box to go back">Rate</th><th title="your minutes x your rate">Proj</th><th title="your projection per $1k">Val</th>' +
-    (RV ? sh("gj", "GJ min", "gjh", "Gajewski's minutes") + '<th title="Gajewski\'s points a minute: his projection / his minutes">GJ rate</th><th title="Gajewski\'s projection, as he has it">GJ proj</th><th title="Gajewski\'s projection per $1k">GJ val</th>' +
-      '<th class="gl" title="your minutes minus Gajewski\'s">Δ min</th><th title="your projection minus Gajewski\'s x ' + GJ_SCALE.toFixed(2) + ' (he runs about 12% high)">Δ proj</th>' +
-      '<th title="Points you add to or take off Gajewski\'s projection for this player on the main board">Bump</th><th title="Core / Fade">Mark</th>' : "");
+  var head = sh("avg", esc(t), "l", "season average minutes") + sh("sal", "Sal", "", "salary") + sh("own", "Own", "", "our projected ownership") +
+    sh("min", "Mins", "gl", "your minutes: the team adds up to 200 (they start at our minutes)") + sh("floor", "Floor", "", "his low-end minutes; suggested: his fewest in a game left in") +
+    sh("rate", "Rate", "", "your points a minute: it starts at the rate over the games left in and follows them until you type one; clear the box to go back") + sh("proj", "Proj", "", "your minutes x your rate") + sh("val", "Val", "", "your projection per $1k") +
+    (RV ? sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
+      sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") + sh("dproj", "Δ proj", "", "your projection minus Gajewski's x " + GJ_SCALE.toFixed(2) + " (he runs about 12% high)") +
+      sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade") : "");
   return '<div class="tw"><table class="sheet' + (RV ? " rv" : "") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
     var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), mk = S.mark[r.id], auto = S.ppm[r.id] == null, pv = ppmOf(r.id), gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id);
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
@@ -1009,7 +1036,7 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
 (async function () {
   S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
   var sh0 = ls("dkshadow:showhid"); S.showHid = sh0 && typeof sh0 === "object" ? sh0 : {};
-  var so0 = ls("dkshadow:sort"); if (so0 && (so0.k === "avg" || so0.k === "gj") && (so0.d === 1 || so0.d === -1)) S.sort = so0;
+  var so0 = ls("dkshadow:sort"); if (so0 && (/^(avg|sal|own|min|floor|rate|proj|val|gj|gjr|gjp|gjv|dmin|dproj|bump|mark)$/.test(so0.k)) && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
     S.doc = await r.json();

@@ -231,6 +231,13 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     // the sort toggle: Gajewski's minutes after the reveal, and back to the season average
     await pg.click('table.sheet th[data-sort="gj"]');
     const og = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => +tr.querySelector(".gj").textContent));
+    // every column sorts: salary most first, then least first on a second click; Δ min most first
+    const colv = sel => pg.evaluate(q => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => parseFloat(tr.querySelector(q).textContent.replace("$", "").replace("−", "-"))), sel);
+    await pg.click('table.sheet th[data-sort="sal"]'); const srt1 = await colv(".sal");
+    await pg.click('table.sheet th[data-sort="sal"]'); const srt2 = await colv(".sal");
+    await pg.click('table.sheet th[data-sort="dmin"]'); const srt3 = await colv("[data-dm]");
+    const nHead = await pg.evaluate(() => [document.querySelectorAll("table.sheet thead th").length, document.querySelectorAll("table.sheet thead th.so").length]);
+    check(W + "every column header sorts: salary most first, least first on a second click, Δ min most first", srt1.every((v, i) => !i || v <= srt1[i - 1]) && srt2.every((v, i) => !i || v >= srt2[i - 1]) && srt3.every((v, i) => !i || v <= srt3[i - 1]) && nHead[0] === nHead[1] && nHead[0] === 16, JSON.stringify([srt1, srt2, srt3, nHead]));
     await pg.click('table.sheet th[data-sort="avg"]');
     const oa = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => tr.dataset.row));
     check(W + "the sort toggle: Gajewski's minutes (most first) after the reveal, the season average again on the team's header", og.every((v, i) => !i || v <= og[i - 1]) && oa.map(savg).every((v, i, a) => !i || v <= a[i - 1] + 1e-9), JSON.stringify([og, oa.map(savg)]));
