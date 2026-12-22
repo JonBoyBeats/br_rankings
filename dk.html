@@ -3857,8 +3857,16 @@ function bankAdd(lineups, tag) {
    kept lineups or an F player over his ceiling, the lowest-projection kept lineup that no floor needs gives its place to the
    best-projection banked lineup that fixes it (never one that breaks another target). Kept lineups that stay keep their order and
    cut values; the swapped-in ones join the end with none (as variants do). {keep, orig: the cut's own that stayed, rec}. */
+// college cores in the cut (2026-12-22, Jon's first A-list night: the cut keeps by projection, so a core Gajewski values low, Sellers at 8% of the
+// bank, had too few kept lineups for the fill to reach 60% / 30%): the same repair as the NBA leans, each core in at least ALIST.cutMin% of the kept
+function cbbCoreTargets() {
+  if (!CBB_ONLY || !gjModeOn() || !alistLive() || !state || !state.stars) return null;
+  var T = { min: {}, max: {}, cores: [], list: [] };
+  Object.keys(state.stars).forEach(function (id) { var r = byId(id); if (r && usable(r)) { T.min[id] = (ALIST.cutMin || 30) / 100; T.cores.push(id); } });
+  return T.cores.length ? T : null;
+}
 function nbaLeanCut(keep) {
-  var T = nbaLeanTargets(), minIds = T ? Object.keys(T.min) : [], maxIds = T ? Object.keys(T.max) : [];
+  var T = nbaLeanTargets() || cbbCoreTargets(), minIds = T ? Object.keys(T.min) : [], maxIds = T ? Object.keys(T.max) : [];
   if (!T || (!minIds.length && !maxIds.length)) return { keep: keep, orig: keep, rec: null };
   var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
   var val = {}, ok = {}, has = function (bi, id) { return BANK.lineups[bi].ids.indexOf(id) >= 0; };
@@ -5411,7 +5419,7 @@ function typeCapCount(v, N) { return v == null || v === "" ? Infinity : +v > 0 ?
    ALIST.spreadCore (30%) of the spread lineups where the pool allows. The spread still walks down the projection order and keeps
    its differences; at each seat it looks at the next ALIST.look lineups that pass and takes the one holding the most core players
    who are behind their pace (ties to the higher rank), so the core is paced through the spread and not left to the end. */
-var ALIST = { on: true, from: "2026-12-22", n: 10, core: 0.6, share: 5, spreadCore: 0.3, look: 60, aLook: 200, bankMin: 40 };
+var ALIST = { on: true, from: "2026-12-22", n: 10, core: 0.6, share: 5, spreadCore: 0.3, look: 60, aLook: 200, bankMin: 40, cutMin: 30 };
 function alistLive() { return (CBB_ONLY ? !!slate && String(slate.day || "") >= ALIST.from : nbaParOn()) && ALIST.on && !($("alistMode") && $("alistMode").value === "types"); }
 function alistSize() { var e = $("alistN"), v = e ? Math.round(+e.value) : 0; return v > 0 ? Math.min(20, v) : ALIST.n; }
 var LAST_ALIST = null;
