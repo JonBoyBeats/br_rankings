@@ -443,20 +443,20 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
             st[2][2] === "25.2" && st.every(r => r[3] === 2) && !pop.nopbp, JSON.stringify(pop.rows));
       check("Review: the team's header carries the final score, the result and the pregame line" + tag, /ASU 78,.*ORST.*70.*W \+8/.test(pop.head) && /line ASU −4\.5 · O\/U 141\.5/.test(pop.head), pop.head);
       const cells = id => pg.evaluate(id => { const tr = document.querySelector('[data-rrow="' + id + '"]'); return Object.assign(Object.fromEntries([...tr.querySelectorAll("[data-c]")].map(td => [td.dataset.c, td.textContent])),
-        Object.fromEntries([...tr.querySelectorAll("[data-d]")].map(td => ["d_" + td.dataset.d, td.textContent])), { cls: tr.querySelector('[data-d="you"]').className }); }, id);
+        Object.fromEntries([...tr.querySelectorAll("[data-d]")].map(td => ["d_" + td.dataset.d, td.textContent])), { cls: tr.querySelector('[data-d="gj"]').className, uf: tr.querySelector('[data-c="min"]').classList.contains("uf"), bok: (tr.querySelector("[data-bok]") || { dataset: {} }).dataset.bok || "" }); }, id);
       const ca = await cells(A), cb = await cells(B), cc = await cells(C);
       check("Review: before (ours, Gajewski's from the saved sheet, his minutes, rate, floor, hand projection, ownership, bump), after (minutes, points, real ownership) and the differences" + tag,
-            ca.ours === f1(RA.ours) && ca.gjm === "33" && ca.you === "30" && ca.rate === "1.10" && ca.floor === "24" && ca.hand === "33.0" && ca.gjp === "35.0" && ca.ownp === "20.0" && ca.bump === "+1.5" &&
-            ca.min === "28" && ca.dk === "25.2" && ca.own === "30.0" && ca.d_you === "−2.0" && ca.d_gj === "−5.0" && ca.d_ours === sgn(28 - RA.ours) && ca.d_pts === "−6.3" && /neg/.test(ca.cls), JSON.stringify(ca));
+            ca.gjm === "33" && ca.you === "30" && ca.floor === "24" && ca.hand === "33.0" && ca.gjp === "35.0" && ca.ownp === "20.0%" && /^\+1\.5 ✗$/.test(ca.bump) && ca.bok === "0" && !ca.uf &&
+            ca.min === "28" && ca.dk === "25.2" && ca.own === "30.0%" && ca.d_own === "+10.0" && ca.d_gj === "−5.0" && ca.d_pts === "−6.3" && /neg/.test(ca.cls), JSON.stringify(ca));
       check("Review: what isn't saved reads a dash; a player only in his minutes file takes his and Gajewski's minutes from it" + tag,
-            cb.rate === "–" && cb.hand === "–" && cb.gjp === "–" && cb.d_pts === "–" && cb.you === "31" && cb.d_you === "+3.0" && cc.you === "29" && cc.gjm === "31" && cc.d_gj === "−9.0", JSON.stringify([cb, cc]));
+            cb.hand === "–" && cb.gjp === "–" && cb.d_pts === "–" && cb.you === "31" && cc.you === "29" && cc.gjm === "31" && cc.d_gj === "−9.0", JSON.stringify([cb, cc]));
       const chips = id => pg.evaluate(id => Object.fromEntries([...document.querySelectorAll('[data-rrow="' + id + '"] [data-chip]')].map(e => [e.dataset.chip, [e.textContent, e.dataset.mk || "", e.classList.contains("lu"), e.title]])), id);
       const ka = await chips(A), kb = await chips(B), kc = await chips(C);
       check("Review: four marks a player: C at 50%+ of the user's lineups, F when the field has 20%+ and he 5% or less, his share otherwise; exposure on hover" + tag,
-            ka.dbaggot3[0] === "C" && /in 80% of his 5 distinct lineups · the field 30%/.test(ka.dbaggot3[3]) && ka.zachj7[0] === "40" && !ka.zachj7[1] && kb.dbaggot3[0] === "F" && kb.zachj7[0] === "C" &&
+            ka.dbaggot3[1] === "core" && ka.dbaggot3[0] === "80" && /in 80% of his 5 distinct lineups · the field 30%/.test(ka.dbaggot3[3]) && ka.zachj7[0] === "40" && !ka.zachj7[1] && kb.dbaggot3[1] === "fade" && kb.zachj7[1] === "core" &&
             kc.dbaggot3[0] === "20" && /no entries/.test(ka.bulldog0202[3]) && ka.bulldog0202[0] === "·", JSON.stringify([ka, kb, kc]));
       check("Review: his own mark is the sheet's (solid); with none, the one his lineups show (outlined)" + tag,
-            ka.me[0] === "C" && ka.me[2] === true && /in 60% of your 20 distinct lineups/.test(ka.me[3]) && kb.me[0] === "F" && kb.me[2] === false && /your fade mark/.test(kb.me[3]), JSON.stringify([ka.me, kb.me]));
+            ka.me[1] === "core" && ka.me[0] === "60" && ka.me[2] === true && /in 60% of your 20 distinct lineups/.test(ka.me[3]) && kb.me[1] === "fade" && kb.me[2] === false && /your fade mark/.test(kb.me[3]), JSON.stringify([ka.me, kb.me]));
       if (width === 1280) {
         await tab(pg, "ORST");
         const np = await pg.evaluate(() => ({ nopbp: (document.querySelector("[data-nopbp]") || {}).textContent, bars: document.querySelectorAll("table.pop .tl.nb").length, rows: document.querySelectorAll("table.pop tr[data-pop]").length }));
