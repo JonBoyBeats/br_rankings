@@ -4,7 +4,9 @@ nothing here touches a projection or a pick.
 For each team on a DraftKings college slate in the mirror's dk_cbb_morning.json: its last GAMES games before the slate's
 start, from the battle-royale-research box cache (data/cbb/box/<season>/<event>.json, ESPN's box scores): the date (Pacific), the
 opponent (ESPN's abbreviation; "?" for a team ESPN's list doesn't have), home or away, both scores, and for each of
-tonight's players on the team his minutes and whether he started ([min, st]); a player of tonight's not in a game's box
+tonight's players on the team his minutes, whether he started and his DraftKings points ([min, st, dk]; dk from the box
+line, dk_points, added 2026-12-22 for the minutes sheet's points a minute: a file from before is [min, st] and the page
+reads both); a player of tonight's not in a game's box
 did not play in it (DNP: the box can't tell Out from a coach's decision; ESPN's college summaries mark didNotPlay with no
 reason, 412 of 412 DNPs in 40 of this slate's games, checked 2026-12-19). Box-score minutes only: no in-game stints.
 Every game of the season so far (2026-12-19, Jon via the hub: the page's "Like tonight" filter reads the whole season);
@@ -46,6 +48,16 @@ def boxes(brr):
     return by
 
 
+def dk_points(x):
+    """A box-score line's DraftKings points, as battle-royale-research scripts/dk_source.py dk_actual: points, 0.5 a three,
+    1.25 a rebound, 1.5 an assist, 2 a steal, 2 a block, -0.5 a turnover, +1.5 for a double-double, +3 more for a
+    triple-double (10+ in points, rebounds, assists, steals, blocks). Rounded to 2 places."""
+    g = lambda k: x.get(k) or 0
+    tens = sum(g(k) >= 10 for k in ("pts", "reb", "ast", "stl", "blk"))
+    return round(g("pts") + 0.5 * g("tpm") + 1.25 * g("reb") + 1.5 * g("ast") + 2 * g("stl") + 2 * g("blk") - 0.5 * g("to")
+                 + (1.5 if tens >= 2 else 0) + (3 if tens >= 3 else 0), 2)
+
+
 def season_from(day):
     """The season's first day for a slate day (a season runs August to July)."""
     y, m = int(day[:4]), int(day[5:7])
@@ -71,7 +83,7 @@ def team_games(slate, by, abbr, n=GAMES):
             if d["date"][:10] < s0:
                 break
             opp = next((o for o in d["teams"] if o != tid), None)
-            pl = {espn[a]: [x.get("min") or 0, bool(x.get("st"))] for a, x in d["p"].items() if a in espn and x.get("t") == tid}
+            pl = {espn[a]: [x.get("min") or 0, bool(x.get("st")), dk_points(x)] for a, x in d["p"].items() if a in espn and x.get("t") == tid}
             day = dt.datetime.strptime(d["date"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc).astimezone(PT).date().isoformat()
             games.append({"date": day, "event": d["id"], "opp": abbr.get(opp, "?"), "home": bool(d["teams"][tid].get("home")),
                           "score": d["teams"][tid].get("score"), "opp_score": (d["teams"].get(opp) or {}).get("score"), "p": pl})
