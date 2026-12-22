@@ -1013,6 +1013,8 @@ async function save(only) {        // only: a team's Save checks that team's 200
   } catch (e) { say("bad", done + " · but the board's sheet was NOT saved: " + e.message + ". Press Save again."); }
 }
 
+// a number box on the sheet selects its contents when clicked or tabbed into, so typing replaces it (Jon, 2026-12-22)
+$("games").addEventListener("focusin", function (e) { var t = e.target; if (t && t.tagName === "INPUT" && t.closest("table.sheet")) setTimeout(function () { try { t.select(); } catch (x) {} }, 0); });
 $("games").addEventListener("input", function (e) {
   var ds = e.target.dataset, rid = ds.lo || ds.hi;
   if (rid) {

@@ -231,6 +231,9 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     // the sort toggle: Gajewski's minutes after the reveal, and back to the season average
     await pg.click('table.sheet th[data-sort="gj"]');
     const og = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => +tr.querySelector(".gj").textContent));
+    await pg.click('table.sheet tbody tr:not(.out) input[data-j]'); await pg.waitForTimeout(50);
+    const selAll = await pg.evaluate(() => { const a = document.activeElement; return a.tagName === "INPUT" && a.value.length > 0 && a.selectionStart === 0 && a.selectionEnd === a.value.length; });
+    check(W + "clicking a number box selects what is in it, so typing replaces it", selAll);
     // every column sorts: salary most first, then least first on a second click; Δ min most first
     const colv = sel => pg.evaluate(q => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => parseFloat(tr.querySelector(q).textContent.replace("$", "").replace("−", "-"))), sel);
     await pg.click('table.sheet th[data-sort="sal"]'); const srt1 = await colv(".sal");
