@@ -7463,7 +7463,10 @@ function swapRows(k) { return rows.map(function (r) { return { id: r.id, team: r
    (every proposal made and accepted by default). Measured on the 15 logged slates (742 swaps): top 10% 10.8% -> 11.9%, top 25%
    32.5% -> 34.5%, top 1% unchanged at 1.35%; better on 6 slates, worse on none; a 15% to 25% drop limit gives the same result. */
 var SWAP_HOLD = { on: true, top1: 0.005, drop: 0.20 };
-function swapHold(own) { return (CBB_ONLY || nbaParOn()) && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own } : null; }
+// keep (2026-12-22, Jon: "late swap never removes a core player whose game hasn't started"): the core players (college C; NBA C+),
+// a proposal that swaps one out is held. A started player can't be swapped anyway.
+function swapKeep() { var k = {}, n = 0; if ((CBB_ONLY ? gjModeOn() : nbaParOn()) && state.stars) Object.keys(state.stars).forEach(function (id) { if (state.stars[id]) { k[id] = 1; n++; } }); return n ? k : null; }
+function swapHold(own) { return (CBB_ONLY || nbaParOn()) && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own, keep: swapKeep() } : null; }
 function swapChalkFit(st, own) {
   var cnt = {}, tot = 0;
   st.entries.forEach(function (e) { e.slots.forEach(function (x) { if (x.name) { cnt[x.name] = (cnt[x.name] || 0) + 1; tot++; } }); });
@@ -7648,7 +7651,8 @@ function swapExpoHooks(T) {
    page's for the rest, said so); without standings, the page's ownership (projected). */
 // a held proposal's reason and the swaps it would have made (the two holds, SWAP_HOLD)
 function swapHeldTxt(h, nm) {
-  var why = h.kind === "dead" ? "this lineup's top-1% chance is " + (100 * h.top1).toFixed(1) + "% (under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%), so it is left alone"
+  var why = h.kind === "core" ? "it would take a core player out (" + (h.ids || []).map(nm).join(", ") + "), and late swap leaves your cores in"
+          : h.kind === "dead" ? "this lineup's top-1% chance is " + (100 * h.top1).toFixed(1) + "% (under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%), so it is left alone"
                               : "the swap would lower the lineup's ownership by " + Math.round(-100 * h.drop) + "% (over " + Math.round(100 * SWAP_HOLD.drop) + "%)";
   return why + ". Not made: " + (h.steps || []).map(function (x) { return nm(x[0]) + " \u2192 " + nm(x[1]); }).join(", ");
 }
@@ -7770,7 +7774,8 @@ async function swapRun() {
   if (incTxt) notes.unshift("Swaps bring in: " + incTxt);
   if (swK !== 1) notes.unshift("points still to come x " + swK.toFixed(2) + " (Gajewski runs high)");
   var nDead = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "dead"; }).length, nDrop = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "drop"; }).length;
-  if (nDead || nDrop) notes.unshift("Held by your rules: " + nDead + " lineup(s) with a top-1% chance under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%, " + nDrop + " swap(s) lowering ownership over " + Math.round(100 * SWAP_HOLD.drop) + "%");
+  var nCore = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "core"; }).length;
+  if (nDead || nDrop || nCore) notes.unshift("Held by your rules: " + nDead + " lineup(s) with a top-1% chance under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%, " + nDrop + " swap(s) lowering ownership over " + Math.round(100 * SWAP_HOLD.drop) + "%" + (nCore ? ", " + nCore + " that would take a core player out" : ""));
   var nDup = out.filter(function (p) { return (p.skipped || []).some(function (k) { return k.why.kind === "dup"; }); }).length;
   var nRule = out.filter(function (p) { var q = swapPick(p); return q.steps.length && q.rules && (q.rules.after.fails || (q.rules.after.flags && q.rules.after.flags.length)); }).length;
   if (nRule) notes.push(nRule + " swapped lineup" + (nRule === 1 ? " breaks its" : "s break their") + " contest type's rules or carr" + (nRule === 1 ? "ies" : "y") + " a flagship flag (a warning on the card; still proposed)");
