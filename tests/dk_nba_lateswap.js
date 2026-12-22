@@ -66,10 +66,10 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     SWAP.acc = {}; SWAP.acc[p.entryId] = 1;
     const before = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join(), msg = swapExport();
     const log = (store("dkcbb-swaplog:" + slate.draft_group_id) || []).slice(-1)[0] || {};
-    const o = { msg, pend: !!SWAP.pend, shown: !$("swapUp").hidden, btn: !!$("swapUploaded"), same: SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === before,
+    const o = { msg, pend: !!SWAP.pend, shown: !$("swapUp").hidden, btn: !$("swapUploaded").hidden, same: SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === before,
                 logField: log.field, logHc: "hc" in log, logStand: log.stand };
     $("swapUploaded").click();
-    o.moved = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === p.next.join() && !SWAP.pend && !$("swapUploaded") && /^Uploaded \u2713 /.test($("swapUp").textContent);        // 2026-12-22: the button gives way to a plain status at the top
+    o.moved = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === p.next.join() && !SWAP.pend && $("swapUploaded").hidden && /^Uploaded \u2713 /.test($("swapUp").textContent);        // 2026-12-22: the button gives way to a plain status at the top
     return o;
   });
   check("an export waits for Uploaded ✓ (the state as it was), the tap moves it to the export", !up.none && up.pend && up.shown && up.btn && up.same && up.moved &&

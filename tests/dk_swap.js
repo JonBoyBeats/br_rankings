@@ -401,7 +401,14 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   const dr = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 0.10, own: own2 } }, base));
   check("hold: a swap lowering the lineup's summed ownership by more than hold.drop is not made (held 'drop'); the ones made stay within it",
         dr.proposals.filter(p => p.held).length > 0 && dr.proposals.every(p => p.held ? (p.held.kind === "drop" && p.held.drop < -0.10 && !p.steps.length && p.next.join() === p.ids.join())
-          : (!p.steps.length || (sum(p.steps[p.steps.length - 1].ids) - sum(p.ids)) / sum(p.ids) >= -0.10)), JSON.stringify(dr.proposals.map(p => [p.steps.length, p.held && [p.held.kind, p.held.drop]]))); }
+          : (!p.steps.length || (sum(p.steps[p.steps.length - 1].ids) - sum(p.ids)) / sum(p.ids) >= -0.10)), JSON.stringify(dr.proposals.map(p => [p.steps.length, p.held && [p.held.kind, p.held.drop]])));
+  // a core player is never swapped out (2026-12-22, Jon): hold.keep
+  const outId = u.proposals.find(p => p.steps.length).steps[0].swap[0], keep = {}; keep[outId] = 1;
+  const kp = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 10, keep } }, base));
+  check("hold: a proposal that would swap a core player out is held 'core' (the entry kept as entered); no proposal made removes him; the rest as without the rule",
+        kp.proposals.some(p => p.held && p.held.kind === "core" && p.held.ids.includes(outId) && !p.steps.length && p.next.join() === p.ids.join()) &&
+        kp.proposals.every(p => p.steps.every(x => x.swap[0] !== outId)) &&
+        kp.proposals.every((p, i) => p.held || JSON.stringify(p) === JSON.stringify(u.proposals[i])), JSON.stringify(kp.proposals.map(p => [p.steps.length, p.held && p.held.kind]))); }
 
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));

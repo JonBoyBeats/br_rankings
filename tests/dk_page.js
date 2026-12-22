@@ -3250,7 +3250,7 @@ function audit(name, L, o) {
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp();
     const up = { shown: !document.getElementById("swapUp").hidden, btn: !!document.getElementById("swapUploaded"), first: (document.getElementById("swapUpFirst") || {}).textContent || "", entSame: SWAP.ent.rows[0].ids.join() === before };
     document.getElementById("swapUploaded").click();
-    up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && !document.getElementById("swapUploaded") && /^Uploaded \u2713 /.test(document.getElementById("swapUp").textContent);        // 2026-12-22: a plain status in the button's place
+    up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && document.getElementById("swapUploaded").hidden && /^Uploaded \u2713 /.test(document.getElementById("swapUp").textContent);        // 2026-12-22: a plain status in the button's place
     up.day = localStorage.getItem("dkcbb:swapUpDay") === slate.day; up.msg = document.getElementById("swapStatus").textContent;
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp(); up.firstSameDay = !!document.getElementById("swapUpFirst");
     localStorage.setItem("dkcbb:swapUpDay", "2000-01-01"); renderSwapUp(); up.laterNight = !document.getElementById("swapUpFirst") && !!document.getElementById("swapUploaded");

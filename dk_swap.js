@@ -681,6 +681,7 @@
         var HO = o.hold.own || o.own || {}, sumOwn = function (ids) { return ids.reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
         var ob = sumOwn(r.ids), oa = sumOwn(p.steps[p.steps.length - 1].ids), rel = ob > 0 ? (oa - ob) / ob : 0;
         if (o.hold.top1 != null && p.cur.top1 < o.hold.top1) held = { kind: "dead", top1: p.cur.top1 };
+        else if (o.hold.keep && p.steps.some(function (x) { return o.hold.keep[x.swap[0]]; })) held = { kind: "core", ids: p.steps.map(function (x) { return x.swap[0]; }).filter(function (id) { return o.hold.keep[id]; }) };      // a core player (2026-12-22, Jon): never swapped out
         else if (o.hold.drop != null && rel < -o.hold.drop) held = { kind: "drop", drop: rel };
         if (held) {
           held.steps = p.steps.map(function (x) { return x.swap; }); held.ev = p.steps[p.steps.length - 1].score.ev; held.own = [ob, oa];
