@@ -20,6 +20,12 @@
      jon_ppm, jon_floor, mark, gj_bump appended), and cbb/<draft group>/sheet.json, the sheet the board reads (merged
      with the file there: saving one team never drops another's rows). After the slate's start a save is marked late.
      PREVIOUS (git history, br_rankings 08296b5c): the Bars | Game | Player views, lanes and the manual lane builder.
+     The team's table (Jon, 2026-12-22, second pass): Player | Sal ($) | Own (%) set apart, then Mins | Floor | Rate | Proj |
+     Val; no Ours column (Mins still starts at our minutes; the saved file's "ours" is unchanged); sorted by season average
+     minutes (or Gajewski's after Reveal); the rate box starts at the rate over the games left in and follows the filter
+     until he types one (sheet.json ppm + ppm_auto); Clear and Fit rest sit right above the table; Reveal adds GJ min |
+     GJ rate | GJ proj | GJ val | Δ min | Δ proj | Bump | Mark. PREVIOUS: Sal | Ours | You | Rate | Floor | Proj | Val, then
+     GJ min | GJ proj | Own | vs GJ | Bump | Mark; a blank rate with the filtered rate as its placeholder.
      Review (Jon, 2026-12-22): a finished slate with a review file (scripts/dk_review.py: analysis/cbb/dk/review/, else the
      mirror's cbb_shadow/review/) opens in Review; Review | Sheet flips to the sheet he saved. Per team: that night's game
      as a timeline a player (starters first, then the bench, each by minutes), then the table: what we had before (ours,
@@ -145,7 +151,8 @@
 
   /* the working sheet (Jon, 2026-12-22): the player's games on top, the team's table under it, the Gajewski card on Reveal */
   .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 6px; }
-  table.sheet { min-width: 520px; margin-top: 0; } table.sheet.rv { min-width: 900px; }
+  table.sheet { min-width: 540px; margin-top: 0; } table.sheet.rv { min-width: 920px; }
+  table.sheet .gl { border-left: 1px solid var(--line2); } .tbar { display: flex; gap: 6px; align-items: center; margin: 8px 0 0; } .tbar button { font-size: 12px; padding: 3px 9px; }
   table.sheet th, table.sheet td { padding: 3px 3px; font-size: 11.5px; }
   table.sheet input { width: 100%; text-align: right; padding: 2px 3px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; border-radius: 4px; }
   table.sheet input.ch { border-color: var(--amber); color: var(--amber); } table.sheet input::placeholder { color: #5b6478; }
@@ -221,7 +228,7 @@ var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs-Gajewski difference only; his number is shown untouched
 var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
           jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
-          sort: { k: "ours", d: -1 }, review: false, pk: {},
+          sort: { k: "avg", d: -1 }, review: false, pk: {},
           ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {} };
 var CORE_AT = 50, FADE_FIELD = 20, FADE_USER = 5;        // Review's marks for a user: C in CORE_AT%+ of his distinct mains lineups; F the field FADE_FIELD%+ and him FADE_USER% or less
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
@@ -563,7 +570,7 @@ function selPanel(t, rs) {
   var id = selId(t, rs); if (!id) return "";
   var r = S.byId[id], gs = stGames(t);
   return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + posChip(id, t) +
-    '<span class="mut sm">$' + (r.salary / 1000).toFixed(1) + "k · ours " + f1(S.final[id]) + " · you " + '<span data-selyou="' + id + '">' + f1(+S.jon[id]) + "</span></span></div>" + pnoteHtml(r.espn) + avgEl(id, t) +
+    '<span class="mut sm">$' + (r.salary / 1000).toFixed(1) + "k · mins " + '<span data-selyou="' + id + '">' + f1(+S.jon[id]) + "</span></span></div>" + pnoteHtml(r.espn) + avgEl(id, t) +
     (gs.length ? playerLog(id, gs, t) : '<div class="note">No games on file for this team yet.</div>') +
     '<div class="rng">Range <input inputmode="decimal" data-lo="' + id + '" placeholder="low" value="' + (S.lo[id] == null ? "" : f1(S.lo[id])) +
     '"> – <input inputmode="decimal" data-hi="' + id + '" placeholder="high" value="' + (S.hi[id] == null ? "" : f1(S.hi[id])) +
@@ -582,31 +589,43 @@ function projCells(id) {
   var h = handProj(id), v = handVal(id), d = deltaOf(id), dflt = S.ppm[id] == null;
   return { pj: h == null ? "–" : h.toFixed(1), vl: v == null ? "–" : v.toFixed(1), dl: sgn(d), dcls: d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg", dflt: dflt && h != null };
 }
-function teamTable(t, rs) {
-  var RV = gjShown(t), so = S.sort, sel = selId(t, rs), rt = rs.slice().sort(function (a, b) {        // Ours or GJ, desc / asc; Out at the bottom
+// a player's average minutes over the games he played this season (the team_games file): the table's order
+function seasonAvg(id, t) { var x = S.tg && S.tg.teams[t], m = 0, n = 0; (x ? x.games : []).forEach(function (g) { var p = g.p[id]; if (p && p[0] > 0) { m += p[0]; n++; } }); return n ? m / n : 0; }
+function sortRows(t, rs) {        // season average minutes (or Gajewski's minutes once revealed), most first by default; Out at the bottom
+  var so = S.sort, bg = so.k === "gj" && gjShown(t);
+  return rs.slice().sort(function (a, b) {
     var oa = S.outBy[a.id] !== "none" ? 1 : 0, ob2 = S.outBy[b.id] !== "none" ? 1 : 0;
     if (oa !== ob2) return oa - ob2;
-    var bg = so.k === "gj" && RV, va = (bg ? S.gj[a.id] : S.final[a.id]) || 0, vb = (bg ? S.gj[b.id] : S.final[b.id]) || 0;
+    var va = bg ? S.gj[a.id] || 0 : seasonAvg(a.id, t), vb = bg ? S.gj[b.id] || 0 : seasonAvg(b.id, t);
     return (va - vb) * so.d || (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0);
   });
-  function sh(k, lab, cls) { var on = so.k === k && (k !== "gj" || RV); return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="sort by ' + lab + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
-  var cols = '<col><col style="width:38px"><col style="width:40px"><col style="width:50px"><col style="width:50px"><col style="width:46px"><col style="width:42px"><col style="width:36px">' +
-    (RV ? '<col style="width:42px"><col style="width:46px"><col style="width:40px"><col style="width:46px"><col style="width:46px"><col style="width:58px">' : "");
-  var head = '<th class="l">' + esc(t) + "</th><th>Sal</th>" + sh("ours", "Ours") + '<th title="your minutes: the team adds up to 200">You</th><th title="your points a minute; blank: the rate over the games left in">Rate</th>' +
-    '<th title="his low-end minutes; suggested: his fewest in a game left in">Floor</th><th title="your minutes x your rate">Proj</th><th title="your projection per $1k">Val</th>' +
-    (RV ? sh("gj", "GJ min", "gjh") + '<th title="Gajewski\'s projection, as he has it">GJ proj</th><th title="our projected ownership">Own</th><th title="your projection minus Gajewski\'s x ' + GJ_SCALE.toFixed(2) + ' (he runs about 12% high)">vs GJ</th>' +
-      '<th title="your + / − points on Gajewski\'s projection">Bump</th><th title="Core / Fade">Mark</th>' : "");
+}
+function gjRate(id) { var m = +S.gj[id] || 0, f = S.gjfp[id]; return m > 0 && f != null ? f / m : null; }
+function gjVal(id) { var f = S.gjfp[id], sl = +S.byId[id].salary || 0; return f == null || !sl ? null : f / (sl / 1000); }
+function dMin(id) { var g = S.gj[id]; return g == null ? null : (+S.jon[id] || 0) - g; }
+function dCls(d) { return d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg"; }
+function teamTable(t, rt) {        // rt: the team's rows in the table's order (sortRows)
+  var RV = gjShown(t), so = S.sort, sel = selId(t, rt);
+  function sh(k, lab, cls, tip) { var on = so.k === k && (k !== "gj" || RV) || k === "avg" && so.k === "gj" && !RV; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="sort by ' + tip + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
+  var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:46px"><col style="width:50px"><col style="width:42px"><col style="width:36px">' +
+    (RV ? '<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:48px"><col style="width:46px"><col style="width:58px">' : "");
+  var head = sh("avg", esc(t), "l", "season average minutes") + '<th title="salary">Sal</th><th title="our projected ownership">Own</th>' +
+    '<th class="gl" title="your minutes: the team adds up to 200 (they start at our minutes)">Mins</th><th title="his low-end minutes; suggested: his fewest in a game left in">Floor</th>' +
+    '<th title="your points a minute: it starts at the rate over the games left in and follows them until you type one; clear the box to go back">Rate</th><th title="your minutes x your rate">Proj</th><th title="your projection per $1k">Val</th>' +
+    (RV ? sh("gj", "GJ min", "gjh", "Gajewski's minutes") + '<th title="Gajewski\'s points a minute: his projection / his minutes">GJ rate</th><th title="Gajewski\'s projection, as he has it">GJ proj</th><th title="Gajewski\'s projection per $1k">GJ val</th>' +
+      '<th class="gl" title="your minutes minus Gajewski\'s">Δ min</th><th title="your projection minus Gajewski\'s x ' + GJ_SCALE.toFixed(2) + ' (he runs about 12% high)">Δ proj</th>' +
+      '<th title="Points you add to or take off Gajewski\'s projection for this player on the main board">Bump</th><th title="Core / Fade">Mark</th>' : "");
   return '<div class="tw"><table class="sheet' + (RV ? " rv" : "") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
-    var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), rf = rateF(r.id, t), mk = S.mark[r.id];
+    var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), mk = S.mark[r.id], auto = S.ppm[r.id] == null, pv = ppmOf(r.id), gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id);
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
-    return '<tr data-row="' + r.id + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
-      '<td class="n">' + (r.salary / 1000).toFixed(1) + '</td><td class="n ours">' + f1(S.final[r.id]) + "</td>" +
-      '<td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
-      '<td><input inputmode="decimal" data-ppm="' + r.id + '" value="' + (S.ppm[r.id] == null ? "" : f2(S.ppm[r.id])) + '" placeholder="' + (rf ? f2(rf.r) : "") + '"></td>' +
+    return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
+      '<td class="n sal">$' + (r.salary / 1000).toFixed(1) + 'k</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1) + "%") + "</td>" +
+      '<td class="gl"><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
       '<td><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : fs == null ? "" : f1(fs)) + '"' + (S.floor[r.id] == null ? ' class="sg" title="suggested: his fewest minutes in a game left in"' : "") + "></td>" +
+      '<td><input inputmode="decimal" data-ppm="' + r.id + '" value="' + (pv == null ? "" : f2(pv)) + '"' + (auto ? ' class="sg" title="the rate over the games left in: type your own to hold it"' : "") + "></td>" +
       '<td class="n' + (c.dflt ? " dflt" : "") + '" data-pj="' + r.id + '">' + c.pj + '</td><td class="n' + (c.dflt ? " dflt" : "") + '" data-vl="' + r.id + '">' + c.vl + "</td>" +
-      (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1)) + "</td>" +
-        '<td class="n' + c.dcls + '" data-dl="' + r.id + '">' + c.dl + "</td>" +
+      (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjr">' + (gr == null ? "–" : f2(gr)) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n gjv">' + (gv == null ? "–" : gv.toFixed(1)) + "</td>" +
+        '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + '</td><td class="n' + c.dcls + '" data-dl="' + r.id + '">' + c.dl + "</td>" +
         '<td><input inputmode="text" data-bump="' + r.id + '" value="' + (S.bump[r.id] == null ? "" : sgn(S.bump[r.id]).replace("−", "-")) + '" placeholder="±"></td>' +
         '<td class="n"><button class="mk c' + (mk === "core" ? " on" : "") + '" data-mark="core" data-id="' + r.id + '" title="Core">C</button><button class="mk f' + (mk === "fade" ? " on" : "") + '" data-mark="fade" data-id="' + r.id + '" title="Fade">F</button></td>' : "") + "</tr>";
   }).join("") + "</tbody></table></div>";
@@ -616,24 +635,24 @@ function updRow(id) {
   var a = q("pj"), b = q("vl"), d = q("dl");
   if (a) { a.textContent = c.pj; a.className = "n" + (c.dflt ? " dflt" : ""); } if (b) { b.textContent = c.vl; b.className = "n" + (c.dflt ? " dflt" : ""); }
   if (d) { d.textContent = c.dl; d.className = "n" + c.dcls; }
+  var m = q("dm"); if (m) { var dm = dMin(id); m.textContent = sgn(dm); m.className = "n gl" + dCls(dm); }
   var y = q("selyou"); if (y) y.textContent = f1(+S.jon[id]);
 }
 function teamBlock(t, opp, home) {
-  var rs = S.rows.filter(function (r) { return r.team === t && shown(r); }).sort(function (a, b) { return (S.final[b.id] || 0) - (S.final[a.id] || 0) || (b.min || 0) - (a.min || 0); });
+  var rs = sortRows(t, S.rows.filter(function (r) { return r.team === t && shown(r); }));
   var tot = teamTotal(t), RV = gjShown(t);
   var hidden = S.rows.filter(function (r) { return r.team === t && !shown(r); }).length;
   var me = S.rows.find(function (r) { return r.team === t && r.spread != null && r.spread !== "" && r.ou != null && r.ou !== ""; }), ln = "";        // tonight's line: the slate file's, the DK page's
   if (me) ln = ' <span class="mut sm tline" data-line="' + t + '">· ' + t + " " + fmtSp(+me.spread) + " · O/U " + f1(+me.ou) + " · implied " + f1(+me.ou / 2 - +me.spread / 2) + "</span>";
   return '<div class="team" data-team="' + t + '"><div class="thd"><b>' + t + ' <span class="mut sm">' + (home ? "vs " : "@ ") + opp + "</span>" + ln + "</b>" +
-    '<span><span class="mut sm">Ours ' + f1(r1(S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (S.final[r.id] || 0); }, 0))) + ' · You </span><span class="tot ' + totCls(tot) + '" data-tot="' + t + '">' + f1(r1(tot)) + " / " + TEAM_MIN + "</span> " +
+    '<span><span class="mut sm">Mins </span><span class="tot ' + totCls(tot) + '" data-tot="' + t + '">' + f1(r1(tot)) + " / " + TEAM_MIN + "</span> " +
     '<span class="dev ' + totCls(tot) + '" data-dev="' + t + '">' + devText(tot) + "</span> " +
-    '<button class="sm" data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button>' +
     (RV ? "" : '<button class="sm rev" data-reveal="' + t + '" title="Show Gajewski\'s minutes and projection and our ownership for ' + t + ' (your minutes now are kept as your blind minutes)">Reveal Gajewski</button>') +
-    '<button class="sm" data-clear="' + t + '" title="Set every ' + t + ' player to 0, to build up to 200">Clear</button>' +
     '<button class="sm pri tsv" data-tsave="' + t + '" title="Save ' + t + ' (must add up to 200): your minutes file for the slate, and this team\'s rows on the sheet the board reads">Save ' + t + '</button></span></div>' +
     (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (outTonight(t).length ? "" : " (no one Out tonight)") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
     (nHid(t) || nFlt(t) ? '<button class="sm shh' + (shOn(t) ? " on" : "") + '" data-showhid="' + t + '">' + (shOn(t) ? "Showing games left out" : "Show games left out") + " (" + nHid(t) + ")" + (nFlt(t) ? " · filtered (" + nFlt(t) + ")" : "") + "</button>" : "") +
-    selPanel(t, rs) + teamTable(t, rs) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
+    selPanel(t, rs) + '<div class="tbar" data-tbar="' + t + '"><button data-clear="' + t + '" title="Set every ' + t + ' player to 0, to build up to 200">Clear</button>' +
+    '<button data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></div>' + teamTable(t, rs) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
 }
 function teamList() {
   var gm = {}; S.rows.forEach(function (r) { if (!gm[r.game]) gm[r.game] = r.game_start || ""; });
@@ -873,11 +892,12 @@ function csv() {
   return head + "\n" + S.rows.filter(function (r) { return shown(r, true); }).map(function (r) {
     var fl = floorOf(r.id);
     return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].concat(range(r.id) || ["", ""],
-      [blindOf(r), S.ppm[r.id] == null ? "" : S.ppm[r.id], fl == null ? "" : r1(fl), S.mark[r.id] || "", S.bump[r.id] == null ? "" : S.bump[r.id]]).map(q).join(",");
+      [blindOf(r), boxPpm(r.id) == null ? "" : boxPpm(r.id), fl == null ? "" : r1(fl), S.mark[r.id] || "", S.bump[r.id] == null ? "" : S.bump[r.id]]).map(q).join(",");
   }).join("\n") + "\n";
 }
 // the sheet the board reads (cbb/<draft group>/sheet.json): the saved teams' rows written over the file already there, the
 // other teams' rows kept. teams: the teams this save covers; prev: the file there (null: none, or another slate's)
+function boxPpm(id) { var p = ppmOf(id); return p == null ? null : Math.round(p * 100) / 100; }        // the rate in his box: typed, else the filtered rate
 function num(x) { return x == null || x === "" || !isFinite(+x) ? null : +x; }
 function sheetDoc(prev, teams, at) {
   var d = prev && prev.kind === "sheet" && prev.slate === slateName() ? prev : { kind: "sheet", slate: slateName(), players: {}, teams: {} };
@@ -886,8 +906,8 @@ function sheetDoc(prev, teams, at) {
   teams.forEach(function (t) { d.teams[t] = at; });
   S.rows.filter(function (r) { return teams.indexOf(r.team) >= 0 && shown(r, true); }).forEach(function (r) {
     var fl = floorOf(r.id);
-    d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: num(S.ppm[r.id]), floor: fl == null ? null : r1(fl),
-                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]) };
+    d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), floor: fl == null ? null : r1(fl),
+                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: S.ppm[r.id] == null };
   });
   return d;
 }
@@ -931,7 +951,7 @@ $("games").addEventListener("input", function (e) {
     var rg0 = document.querySelector('[data-rg="' + rid + '"]'); if (rg0) rg0.textContent = rgText(rid);
     return saveState();
   }
-  if (ds.ppm) { var p = parseFloat(e.target.value); if (isFinite(p) && p >= 0) S.ppm[ds.ppm] = Math.min(3, Math.round(p * 100) / 100); else delete S.ppm[ds.ppm]; updRow(ds.ppm); return saveState(); }
+  if (ds.ppm) { var p = parseFloat(e.target.value); if (isFinite(p) && p >= 0) S.ppm[ds.ppm] = Math.min(3, Math.round(p * 100) / 100); else delete S.ppm[ds.ppm]; e.target.classList.toggle("sg", S.ppm[ds.ppm] == null); updRow(ds.ppm); return saveState(); }
   if (ds.fl) { var fl = parseFloat(e.target.value); if (isFinite(fl)) S.floor[ds.fl] = Math.max(0, Math.min(40, fl)); else delete S.floor[ds.fl]; e.target.classList.toggle("sg", S.floor[ds.fl] == null); return saveState(); }
   if (ds.bump) { var bp = parseFloat(String(e.target.value).replace("−", "-")); if (isFinite(bp) && bp !== 0) S.bump[ds.bump] = Math.max(-15, Math.min(15, Math.round(bp * 10) / 10)); else delete S.bump[ds.bump]; return saveState(); }
   var id = ds.j; if (!id) return;
@@ -962,7 +982,11 @@ $("games").addEventListener("click", function (e) {
   var f = c("fit"); if (f) { fitRest(f.dataset.fit); return render(); }
   var p = c("pp"); if (p && e.target.tagName !== "INPUT") { S.pp[S.byId[p.dataset.pp].team] = p.dataset.pp; return render(); }
 });
-$("games").addEventListener("change", function (e) { if (e.target.dataset.note) saveNote(e.target.dataset.note, e.target.value); });
+$("games").addEventListener("change", function (e) {
+  if (e.target.dataset.note) return saveNote(e.target.dataset.note, e.target.value);
+  var pid = e.target.dataset.ppm;        // a cleared rate box goes back to the rate over the games left in
+  if (pid && S.ppm[pid] == null) { var pv = ppmOf(pid); e.target.value = pv == null ? "" : f2(pv); e.target.classList.add("sg"); }
+});
 $("modeSeg").addEventListener("click", function (e) { var m = e.target.dataset.mode; if (!m || e.target.disabled) return; S.mode = m; render(); });
 $("review").addEventListener("click", function (e) {
   var um = e.target.closest("[data-unmark]"); if (um) { delete S.mark[um.dataset.unmark]; return render(); }
@@ -985,7 +1009,7 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
 (async function () {
   S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
   var sh0 = ls("dkshadow:showhid"); S.showHid = sh0 && typeof sh0 === "object" ? sh0 : {};
-  var so0 = ls("dkshadow:sort"); if (so0 && (so0.k === "ours" || so0.k === "gj") && (so0.d === 1 || so0.d === -1)) S.sort = so0;
+  var so0 = ls("dkshadow:sort"); if (so0 && (so0.k === "avg" || so0.k === "gj") && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
     S.doc = await r.json();

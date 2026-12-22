@@ -9,8 +9,10 @@
 //   player's name shows his games (no dropdown); each game row carries DK points and points a minute;
 //   the summary rate = total points / total minutes over the games left in (not a mean of the games' rates), the season's
 //   beside it; hiding a game changes the summary, the rate's placeholder and the floor suggestion;
-//   the table: Sal, Ours, You, Rate, Floor, Proj (minutes x rate), Val (per $1k); a blank rate uses the filtered rate;
-//   Reveal Gajewski: his minutes and projection (raw), our ownership, hand minus Gajewski x 0.90, a bump, Core / Fade;
+//   the table (second pass, 2026-12-22): Sal ($) and Own (%) set apart, then Mins, Floor, Rate, Proj (minutes x rate), Val
+//   (per $1k); no Ours column; sorted by season average minutes; the rate box starts at the filtered rate and follows the
+//   filter until he types one; Clear and Fit rest right above the table;
+//   Reveal Gajewski: GJ min, GJ rate, GJ proj (raw), GJ val, Δ min, Δ proj (hand minus Gajewski x 0.90), a bump, Core / Fade;
 //   Review cores and fades lists every mark across the slate, a click takes one off, no counter;
 //   Save: the grader's CSV (its 14 columns as before, then jon_ppm, jon_floor, mark, gj_bump) and cbb/<dg>/sheet.json
 //   (the contract's shape; merged across teams: one team's save never drops another's rows); late after lock.
@@ -94,7 +96,7 @@ async function open(browser, width, opts) {
 const tab = (pg, t) => pg.click('[data-tab="' + t + '"]');
 const rowsHere = pg => pg.evaluate(() => [...document.querySelectorAll("table.sheet tr[data-row]")].map(tr => ({
   id: tr.dataset.row, team: tr.closest(".team").dataset.team, name: tr.querySelector(".pl").childNodes.length ? [...tr.querySelector(".pl").childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("") : "",
-  tags: [...tr.querySelectorAll(".tag")].map(t => t.textContent), ours: tr.querySelector(".ours").textContent, jon: tr.querySelector("[data-j]").value })));
+  tags: [...tr.querySelectorAll(".tag")].map(t => t.textContent), ours: tr.dataset.ours, jon: tr.querySelector("[data-j]").value })));
 async function rowsOf(pg) {
   const tabs = await pg.evaluate(() => [...document.querySelectorAll("[data-tab]")].map(b => [b.dataset.tab, b.classList.contains("on")]));
   let out = [];
@@ -159,31 +161,54 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     const s1 = await sum(), r7 = rate(P, gs7), rS = rate(P, TG.teams[T].games), mr = meanOfRates(P, gs7);
     check(W + "summary: the rate is total points / total minutes over the games left in (" + r7.r.toFixed(2) + "), not the mean of the games' rates (" + mr.toFixed(4) + "); the season's beside it",
           s1.rate === r7.r.toFixed(2) && s1.avg === f1(r7.m / r7.n) && s1.season === "(season " + rS.r.toFixed(2) + ")" && Math.abs(mr - r7.r) > 1e-4, JSON.stringify([s1, r7, rS.r, mr]));
-    const cells = id => pg.evaluate(id => { const q = k => document.querySelector("[data-" + k + '="' + id + '"]'); return { j: q("j").value, ppm: q("ppm").value, ph: q("ppm").placeholder, fl: q("fl").value, sg: q("fl").classList.contains("sg"),
+    const cells = id => pg.evaluate(id => { const q = k => document.querySelector("[data-" + k + '="' + id + '"]'); return { j: q("j").value, ppm: q("ppm").value, pa: q("ppm").classList.contains("sg"), fl: q("fl").value, sg: q("fl").classList.contains("sg"),
       pj: q("pj").textContent, vl: q("vl").textContent, dflt: q("pj").classList.contains("dflt"), dl: q("dl") ? q("dl").textContent : null, dlc: q("dl") ? q("dl").className : null }; }, id);
     const c0 = await cells(P);
-    check(W + "the table: a blank rate with the filtered rate as its placeholder, the floor prefilled with his fewest minutes in a game left in (suggested)",
-          c0.ppm === "" && c0.ph === r7.r.toFixed(2) && c0.fl === f1(floorOf(P, gs7)) && c0.sg, JSON.stringify(c0));
+    check(W + "the table: the rate box starts filled with the filtered rate (his until he types one), the floor prefilled with his fewest minutes in a game left in (suggested)",
+          c0.ppm === r7.r.toFixed(2) && c0.pa && c0.fl === f1(floorOf(P, gs7)) && c0.sg, JSON.stringify(c0));
     // hide a game: out of the summary, the placeholder and the floor suggestion
     const played = gs7.filter(g => g.p[P] && g.p[P][0] > 0), low = played.slice().sort((a, b) => a.p[P][0] - b.p[P][0])[0];
     await pg.click('.selp [data-hide="' + T + '"][data-ev="' + low.event + '"]');
     const gsH = gs7.filter(g => g.event !== low.event), rH = rate(P, gsH), s2 = await sum(), c1 = await cells(P);
     const hidRow = await pg.evaluate(ev => { const tr = document.querySelector('.selp tr[data-gev="' + ev + '"]'); return tr && tr.classList.contains("hid"); }, low.event);
-    check(W + "hide a game: greyed, and the summary, the rate's placeholder and the floor suggestion leave it out",
-          hidRow && s2.rate === rH.r.toFixed(2) && s2.avg === f1(rH.m / rH.n) && /\(1 hidden\)/.test(s2.text) && s2.season === s1.season && c1.ph === rH.r.toFixed(2) && c1.fl === f1(floorOf(P, gsH)) && (s2.rate !== s1.rate || s2.avg !== s1.avg),
+    check(W + "hide a game: greyed, and the summary, the rate in his box (not typed: it follows the filter) and the floor suggestion leave it out",
+          hidRow && s2.rate === rH.r.toFixed(2) && s2.avg === f1(rH.m / rH.n) && /\(1 hidden\)/.test(s2.text) && s2.season === s1.season && c1.ppm === rH.r.toFixed(2) && c1.pa && c1.fl === f1(floorOf(P, gsH)) && (s2.rate !== s1.rate || s2.avg !== s1.avg),
           JSON.stringify([s2, c1, rH]));
 
-    // blind: Sal, Ours, You, Rate, Floor, Proj, Val; no Gajewski column, no bump, no marks
+    // blind: Sal, Own | Mins, Floor, Rate, Proj, Val; no Ours column, no Gajewski column, no deltas, no bump, no marks
     const h0 = await heads(pg);
-    const blind = await pg.evaluate(() => ({ gj: document.querySelectorAll("table.sheet .gj, table.sheet .gjp, table.sheet .own, [data-bump], [data-mark]").length, rev: (document.querySelector("[data-reveal]") || {}).textContent }));
-    check(W + "blind: the table is Sal, Ours, You, Rate, Floor, Proj, Val; Gajewski, ownership, bump and marks wait for Reveal Gajewski",
-          h0.join("|") === "ASU|Sal|Ours|You|Rate|Floor|Proj|Val" && blind.gj === 0 && blind.rev === "Reveal Gajewski", JSON.stringify([h0, blind]));
+    const blind = await pg.evaluate(id => { const tr = document.querySelector('tr[data-row="' + id + '"]'), bar = document.querySelector('[data-tbar="ASU"]'); return {
+      gj: document.querySelectorAll("table.sheet .gj, table.sheet .gjr, table.sheet .gjp, table.sheet .gjv, [data-dm], [data-dl], [data-bump], [data-mark]").length, rev: (document.querySelector("[data-reveal]") || {}).textContent,
+      ours: document.querySelectorAll("table.sheet .ours").length, selh: document.querySelector(".selh").textContent, thd: document.querySelector(".team .thd").textContent, sal: tr.querySelector(".sal").textContent, own: tr.querySelector(".own").textContent,
+      bar: [...bar.querySelectorAll("button")].map(b => b.textContent).join(), above: !!bar.nextElementSibling.querySelector("table.sheet"), inHead: document.querySelectorAll(".team .thd [data-clear], .team .thd [data-fit]").length,
+      save: !!document.querySelector('.team .thd [data-tsave="ASU"]') }; }, P);
+    check(W + "blind: the table is Sal, Own, Mins, Floor, Rate, Proj, Val; Gajewski's columns, the deltas, bump and marks wait for Reveal Gajewski",
+          h0.join("|") === "ASU|Sal|Own|Mins|Floor|Rate|Proj|Val" && blind.gj === 0 && blind.rev === "Reveal Gajewski", JSON.stringify([h0, blind]));
+    check(W + "salary with a dollar sign and our ownership with a percent sign, shown before the reveal", blind.sal === "$" + (PL[P].salary / 1000).toFixed(1) + "k" && blind.own === OWN[P].toFixed(1) + "%", JSON.stringify(blind));
+    check(W + "no Ours column, and no 'ours' in the player's header line or the team's", blind.ours === 0 && !/ours/i.test(blind.selh) && !/ours/i.test(blind.thd) && /mins/.test(blind.selh), JSON.stringify([blind.selh, blind.thd]));
+    check(W + "Clear and Fit rest sit directly above the table, not in the team's header; Save stays there", blind.bar === "Clear,Fit rest" && blind.above && blind.inHead === 0 && blind.save, JSON.stringify(blind));
+    // the order: season average minutes (the games he played this season on file), most first, Out last
+    const savg = id => { let m = 0, n = 0; TG.teams[T].games.forEach(g => { const e = g.p[id]; if (e && e[0] > 0) { m += e[0]; n++; } }); return n ? m / n : 0; };
+    const ord = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr")].map(tr => [tr.dataset.row, tr.classList.contains("out")]));
+    const act = ord.filter(x => !x[1]).map(x => savg(x[0])), firstOut = ord.findIndex(x => x[1]);
+    check(W + "the table's order: season average minutes, most first, Out players last", act.length > 5 && act.every((v, i) => !i || v <= act[i - 1] + 1e-9) && (firstOut < 0 || ord.slice(firstOut).every(x => x[1])) && new Set(act.map(v => v.toFixed(3))).size > 3 &&
+          await pg.evaluate(() => /on/.test(document.querySelector('table.sheet th[data-sort="avg"]').className)), JSON.stringify(act));
     // hand projection = minutes x rate; value per $1k; a blank rate uses the filtered rate (shown as a default)
     check(W + "a blank rate: the projection is his minutes x the filtered rate, marked as a default", c1.dflt && c1.pj === (parseFloat(c1.j) * rH.r).toFixed(1) && c1.vl === (parseFloat(c1.j) * rH.r / (PL[P].salary / 1000)).toFixed(1), JSON.stringify(c1));
     await pg.fill('[data-j="' + P + '"]', "30"); await pg.fill('[data-ppm="' + P + '"]', "1.1");
     const c2 = await cells(P), tot1 = (await totals(pg)).ASU;
     check(W + "hand projection = minutes x rate (30 x 1.10 = 33.0), value = projection per $1k; the row is marked and the team's total moves (red off 200)",
           c2.pj === "33.0" && c2.vl === (33 / (PL[P].salary / 1000)).toFixed(1) && !c2.dflt && /bad/.test(tot1[1]) && await pg.evaluate(id => document.querySelector('[data-j="' + id + '"]').classList.contains("ch"), P), JSON.stringify([c2, tot1]));
+    // a typed rate is his: it holds when the games change; another player's untyped rate follows; a cleared box goes back to the filtered rate
+    const Q2 = asu.find(r => r.id !== P && rate(r.id, gsH)).id, other2 = played.find(g => g.event !== low.event);
+    await pg.fill('[data-ppm="' + Q2 + '"]', "0.5");
+    await pg.click('.selp [data-hide="' + T + '"][data-ev="' + other2.event + '"]');
+    const gsH2 = gsH.filter(g => g.event !== other2.event), h2 = await cells(P), q2 = await cells(Q2);
+    await pg.fill('[data-ppm="' + Q2 + '"]', ""); await pg.locator('[data-ppm="' + Q2 + '"]').blur();
+    const q3 = await cells(Q2), q3s = await pg.evaluate(id => S.ppm[id] === undefined, Q2);
+    check(W + "a typed rate stays his when games are clicked off (1.10, 0.50); clearing the box brings back the rate over the games left in",
+          h2.ppm === "1.10" && !h2.pa && h2.pj === "33.0" && q2.ppm === "0.50" && !q2.pa && q3.ppm === rate(Q2, gsH2).r.toFixed(2) && q3.pa && q3s, JSON.stringify([h2, q2, q3, rate(Q2, gsH2)]));
+    await pg.click('.selp [data-hide="' + T + '"][data-ev="' + other2.event + '"]');
     await pg.fill('[data-fl="' + P + '"]', "12");
     const c3 = await cells(P);
     check(W + "the floor is his to edit (12, no longer a suggestion)", c3.fl === "12" && !c3.sg && await pg.evaluate(id => S.floor[id], P) === 12, JSON.stringify(c3));
@@ -195,11 +220,21 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     await pg.click('[data-reveal="ASU"]');
     const h1 = await heads(pg);
     const rv = await pg.evaluate(id => { const tr = document.querySelector('tr[data-row="' + id + '"]'); return { gj: tr.querySelector(".gj").textContent, gjp: tr.querySelector(".gjp").textContent, own: tr.querySelector(".own").textContent,
-      scale: GJ_SCALE, rev: JSON.parse(localStorage.getItem("dkshadow:gjrev:158001")), btn: !!document.querySelector('[data-reveal="ASU"]'), marks: tr.querySelectorAll("[data-mark]").length, bump: !!tr.querySelector("[data-bump]") }; }, P);
+      gjr: tr.querySelector(".gjr").textContent, gjv: tr.querySelector(".gjv").textContent, dm: tr.querySelector("[data-dm]").textContent, dmc: tr.querySelector("[data-dm]").className,
+      bumpTip: [...document.querySelectorAll("table.sheet thead th")].find(th => th.textContent === "Bump").title, scale: GJ_SCALE, rev: JSON.parse(localStorage.getItem("dkshadow:gjrev:158001")), btn: !!document.querySelector('[data-reveal="ASU"]'), marks: tr.querySelectorAll("[data-mark]").length, bump: !!tr.querySelector("[data-bump]") }; }, P);
     const c4 = await cells(P), dExp = 33 - GJFP[P] * 0.9;
-    check(W + "Reveal Gajewski: the table adds GJ min, GJ proj, Own, vs GJ, Bump, Mark", h1.join("|") === "ASU|Sal|Ours|You|Rate|Floor|Proj|Val|GJ min|GJ proj|Own|vs GJ|Bump|Mark" && !rv.btn && rv.marks === 2 && rv.bump, JSON.stringify([h1, rv]));
-    check(W + "Gajewski's minutes and projection as his file has them (untouched), our ownership beside them", rv.gj === f1(GJMIN[P]) && rv.gjp === GJFP[P].toFixed(1) && rv.own === OWN[P].toFixed(1), JSON.stringify([rv, GJMIN[P], GJFP[P], OWN[P]]));
-    check(W + "vs GJ = his hand projection minus Gajewski's x 0.90 (" + sgn(dExp) + "), green above, red below", rv.scale === 0.9 && c4.dl === sgn(dExp) && new RegExp(dExp > 0 ? "pos" : "neg").test(c4.dlc), JSON.stringify([c4, dExp]));
+    check(W + "Reveal Gajewski: the table adds GJ min, GJ rate, GJ proj, GJ val, Δ min, Δ proj, Bump, Mark", h1.join("|") === "ASU|Sal|Own|Mins|Floor|Rate|Proj|Val|GJ min|GJ rate|GJ proj|GJ val|Δ min|Δ proj|Bump|Mark" && !rv.btn && rv.marks === 2 && rv.bump, JSON.stringify([h1, rv]));
+    check(W + "Gajewski's minutes and projection as his file has them (untouched); his rate = his projection / his minutes, his value = his projection per $1k",
+          rv.gj === f1(GJMIN[P]) && rv.gjp === GJFP[P].toFixed(1) && rv.own === OWN[P].toFixed(1) + "%" && rv.gjr === (GJFP[P] / GJMIN[P]).toFixed(2) && rv.gjv === (GJFP[P] / (PL[P].salary / 1000)).toFixed(1), JSON.stringify([rv, GJMIN[P], GJFP[P], OWN[P]]));
+    check(W + "Δ min = his minutes minus Gajewski's (" + sgn(30 - GJMIN[P]) + "), green above, red below; the Bump header says what it does",
+          rv.dm === sgn(30 - GJMIN[P]) && new RegExp(30 - GJMIN[P] > 0 ? "pos" : 30 - GJMIN[P] < 0 ? "neg" : "gl$").test(rv.dmc) && rv.bumpTip === "Points you add to or take off Gajewski's projection for this player on the main board", JSON.stringify(rv));
+    // the sort toggle: Gajewski's minutes after the reveal, and back to the season average
+    await pg.click('table.sheet th[data-sort="gj"]');
+    const og = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => +tr.querySelector(".gj").textContent));
+    await pg.click('table.sheet th[data-sort="avg"]');
+    const oa = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => tr.dataset.row));
+    check(W + "the sort toggle: Gajewski's minutes (most first) after the reveal, the season average again on the team's header", og.every((v, i) => !i || v <= og[i - 1]) && oa.map(savg).every((v, i, a) => !i || v <= a[i - 1] + 1e-9), JSON.stringify([og, oa.map(savg)]));
+    check(W + "Δ proj = his hand projection minus Gajewski's x 0.90 (" + sgn(dExp) + "), green above, red below", rv.scale === 0.9 && c4.dl === sgn(dExp) && new RegExp(dExp > 0 ? "pos" : "neg").test(c4.dlc), JSON.stringify([c4, dExp]));
     check(W + "his minutes at the reveal are kept as his blind minutes", rv.rev && rv.rev.ASU && JSON.stringify(rv.rev.ASU.jon) === JSON.stringify(jonAtReveal) && rv.rev.ASU.jon[P] === 30, JSON.stringify(rv.rev).slice(0, 300));
     // the bump
     await pg.fill('[data-bump="' + P + '"]', "+1.5");
@@ -233,9 +268,10 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     check(W + "sheet.json: kind, slate, saved_at, gj_scale 0.9, teams {ASU: when}, players = ASU's rows only", doc.kind === "sheet" && doc.slate === "2026-12-14_158001" && doc.gj_scale === 0.9 && /^\d{4}-\d\d-\d\dT/.test(doc.saved_at) &&
           Object.keys(doc.teams).join() === "ASU" && doc.teams.ASU === doc.saved_at && Object.values(doc.players).every(p => p.team === "ASU") && asuIds.every(i => doc.players[i]), JSON.stringify([Object.keys(doc), doc.teams, Object.keys(doc.players).length]));
     const un = doc.players[asu[4].id];
-    check(W + "sheet.json player: {team, min, min_blind, ppm, floor, mark, bump, gj_min, gj_fp}, null where he set nothing",
-          Object.keys(dp).join() === "team,min,min_blind,ppm,floor,mark,bump,gj_min,gj_fp" && dp.min === 30 && dp.min_blind === 30 && dp.ppm === 1.1 && dp.floor === 12 && dp.mark === "core" && dp.bump === 1.5 && dp.gj_min === GJMIN[P] && dp.gj_fp === GJFP[P] &&
-          un.ppm === null && un.mark === null && un.bump === null && typeof un.floor === "number" && un.gj_fp === GJFP[asu[4].id], JSON.stringify([dp, un]));
+    check(W + "sheet.json player: {team, min, min_blind, ppm, floor, mark, bump, gj_min, gj_fp, ppm_auto}; ppm is the rate in his box either way, ppm_auto says whether he typed it",
+          Object.keys(dp).join() === "team,min,min_blind,ppm,floor,mark,bump,gj_min,gj_fp,ppm_auto" && dp.ppm_auto === false && un.ppm_auto === true && un.ppm === Math.round(rate(asu[4].id, gsH).r * 100) / 100 &&
+          rec.find(r => r[2] === asu[4].id)[14] === String(un.ppm) && dp.min === 30 && dp.min_blind === 30 && dp.ppm === 1.1 && dp.floor === 12 && dp.mark === "core" && dp.bump === 1.5 && dp.gj_min === GJMIN[P] && dp.gj_fp === GJFP[P] &&
+          un.mark === null && un.bump === null && typeof un.floor === "number" && un.gj_fp === GJFP[asu[4].id], JSON.stringify([dp, un]));
 
     // a second team: marks, save; the sheet keeps ASU's rows (merged with the file there)
     await tab(pg, "STC");
@@ -330,7 +366,7 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
     await tab(pg, "ASU");
     const o = await pg.evaluate(() => { const id = document.querySelector("table.sheet tbody tr").dataset.row; return { src: document.getElementById("srcLine").textContent, sum: document.querySelector(".sumr").textContent,
       dk: [...document.querySelectorAll(".selp .dkp")].map(x => x.textContent), mins: [...document.querySelectorAll(".selp table.tlt tbody tr td.n")].map(x => x.textContent),
-      pj: document.querySelector('[data-pj="' + id + '"]').textContent, ph: document.querySelector('[data-ppm="' + id + '"]').placeholder, fl: document.querySelector('[data-fl="' + id + '"]').value }; });
+      pj: document.querySelector('[data-pj="' + id + '"]').textContent, ph: document.querySelector('[data-ppm="' + id + '"]').value, fl: document.querySelector('[data-fl="' + id + '"]').value }; });
     check("an old team_games file ([min, started]) still reads: the games and minutes show, DK and the rates are blank, the floor still suggested",
           /no fantasy points in this file yet/.test(o.src) && /no fantasy points on file/.test(o.sum) && /avg/.test(o.sum) && o.dk.length === 7 && o.dk.every(x => x === "–") && o.mins.some(x => /^\d/.test(x)) && o.pj === "–" && o.ph === "" && /^\d/.test(o.fl) && !errors.length,
           JSON.stringify(o) + errors.join(" | "));
@@ -339,11 +375,11 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
   // ownership: the field file's when the shown-ownership file has no slate; a dash when neither has it
   { const a = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z", own: "field" });
     await tab(a.pg, "ASU"); await a.pg.click('[data-reveal="ASU"]');
-    const id = (await rowsHere(a.pg))[0].id, o1 = await a.pg.evaluate(id => [document.getElementById("srcLine").textContent, document.querySelector('tr[data-row="' + id + '"] .own').textContent], id);
+    const id = (await rowsHere(a.pg))[0].id, o1 = await a.pg.evaluate(id => [document.getElementById("srcLine").textContent, document.querySelector('tr[data-row="' + id + '"] .own').textContent.replace("%", "")], id);
     await a.ctx.close();
     const b = await open(browser, 1280, { local: true, time: "2026-12-14T20:00:00Z" });
     await tab(b.pg, "ASU"); await b.pg.click('[data-reveal="ASU"]');
-    const o2 = await b.pg.evaluate(id => [document.getElementById("srcLine").textContent, document.querySelector('tr[data-row="' + id + '"] .own').textContent], id);
+    const o2 = await b.pg.evaluate(id => [document.getElementById("srcLine").textContent, document.querySelector('tr[data-row="' + id + '"] .own').textContent.replace("%", "")], id);
     check("ownership: the field file's when the shown ownership has none; a dash and 'none for this slate yet' when neither does",
           /field file's ownership/.test(o1[0]) && o1[1] === OWN[id].toFixed(1) && /ownership: none for this slate yet/.test(o2[0]) && o2[1] === "–" && !b.errors.length, JSON.stringify([o1, o2]));
     await b.ctx.close(); }
