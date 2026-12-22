@@ -106,6 +106,7 @@
   .tag.q { background: var(--warn); color: #1a1400; }
   .tag.o { background: var(--bad); color: #1a0500; }
   .tag.new { border: 1px solid var(--line-strong); color: var(--muted); }
+  .pbumped { position: relative; } .pbumped::after { content: attr(data-bump); position: absolute; right: 1px; top: -9px; font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--live); pointer-events: none; }
   .tag.sit { border: 1px solid var(--warn); color: var(--warn); white-space: nowrap; }
   .tag.zero { background: var(--bad); color: #1a0500; white-space: nowrap; opacity: .85; } .tag.zero.off { background: none; border: 1px dashed var(--line-strong); color: var(--muted); cursor: pointer; }
   .tag.frag { border: 1px solid var(--warn); color: var(--warn); font-weight: 600; }
@@ -704,6 +705,10 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
   <div class="note" id="srcLine" hidden></div>
+  <div class="opts" id="projSrcBox" hidden style="padding:2px 0"><label class="field" title="Projection source (from the 2026-12-23 slate, Jon; college only). Gajewski (the default): every listed player's Proj is Gajewski's FPTs exactly as his file has them (no DraftKings average, no Questionable discount, no blend with ours, RotoWire ignored), plus your bump from the minutes sheet; the minutes shown are his. A player he has at 0 or doesn't list is out of your pool; tapped back in, he takes your hand minutes x your hand rate from the sheet, or nothing until you set Proj or tap 'use ours'. No Gajewski file: BANK, CUT and FILL are held. The field and the ownership are built as before. Source rules (previous): the page before it (the 12-15 source rules, or the blend)"><span class="field-label">Projection source</span><select id="projSrc"><option value="gj" selected>Gajewski (default)</option><option value="rules">Source rules (previous)</option></select></label>
+    <button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button></div>
+  <div class="note bad" id="gjHoldLine" hidden></div>
+  <div class="note" id="sheetLine" hidden></div>
   <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
   <div class="note mut" id="ownLine" hidden></div>
   <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Field build (from the 2026-12-16 slate, Jon; college only). Build field button (the default): the field builds only when you tap Build field, after your Outs and X's; BANK, CUT and FILL are held while it is older than your marks or projections. Before the slate's first lock only: from the first game on, it runs as Automatic and nothing is held (Late swap). Automatic (previous): the field builds itself when the files load and rebuilds on each Mark out"><span class="field-label">Field build</span><select id="fieldBuild"><option value="button" selected>Build field button (default)</option><option value="auto">Automatic (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
@@ -1128,7 +1133,7 @@ function save() {
   // the marks' own time: they changed now. X / L / punt-in sync too from 2026-12-12 (_mk2 carries them): a state saved before keeps
   // its time until a mark really changes (its old _mk compared), and a device with no marks yet never claims to be newer
   var mk = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars]);
-  var mk2 = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars, state.excl, state.lock, state.deepIn]);
+  var mk2 = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars, state.excl, state.lock, state.deepIn].concat(state.gjOurs || state.sheetSet || state.sheetOver ? [state.gjOurs || {}, state.sheetSet || {}, state.sheetOver || {}] : []));      // Gajewski mode's marks (2026-12-23), only once there are any
   if (state._mk2 != null ? mk2 !== state._mk2 : state._mk != null && mk !== state._mk) state.syncAt = Date.now();
   state._mk = mk; state._mk2 = mk2;
   store(key(), state); if (typeof syncMarks === "function") syncMarks();
@@ -1151,6 +1156,104 @@ function blendKey() { return "dkcbb-src:" + slate.draft_group_id; }
    Gajewski has him at 0 minutes, Proj is ours (rule 6: "Play him: ours overrides"). */
 var SRC_RULES = { from: "2026-12-15", version: "proj-2026-12-15-src-rules", prev: "proj-2026-11-30-blend" };
 function rulesOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= SRC_RULES.from && !($("srcRules") && $("srcRules").value === "blend"); }
+/* Gajewski mode (2026-12-23, Jon, 2026-12-22: "Gajewski's projections and minutes are the starting point that land in every single
+   cell"; versions.csv proj-2026-12-23-gajewski). From GJ_MODE.from, college only, Projection source: Gajewski (the default):
+   a player his file lists with minutes above 0: Proj = his FPTs as the file has them (no DraftKings-average gate, no
+   Questionable factor, no Mark-out minutes scale, no RotoWire, no blend with ours) plus the sheet's bump; his minutes are the
+   minutes shown (apMin). A player he has at 0 or doesn't list is out of the pool by default and flagged; tapped back in, Proj
+   is the sheet's hand minutes x hand rate when it has both, ours only on the explicit "use ours" tap (state.gjOurs), else 0
+   with a red note. Gajewski under 6 minutes stays X by default (the source rules' X), his own number when tapped back.
+   No Gajewski file: gjHold() holds BANK / CUT / FILL / LATE SWAP. Your own Proj edit (state.proj) wins over all of it.
+   The field and the ownership are untouched: they read the slate's raw numbers and the Gajewski file as before.
+   PREVIOUS: Projection source: Source rules (previous). */
+var GJ_MODE = { from: "2026-12-23", version: "proj-2026-12-23-gajewski", prev: "proj-2026-12-15-src-rules", scale: 0.90 };
+function gjModeOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= GJ_MODE.from && !($("projSrc") && $("projSrc").value === "rules"); }
+function gjPer(r) { return (BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski) || null; }
+function gjFileOn() { return !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === "gajewski"; })); }
+function gjListed(r) { var g = gjPer(r); return !!(g && g.min > 0 && g.fp != null && isFinite(+g.fp)); }
+function gjDefOut(r) { return !gjListed(r) || !!(BLEND && BLEND.x && BLEND.x[r.id]); }       // out of the pool by default in Gajewski mode
+function gjHold() { return gjModeOn() && !gjFileOn() ? "No Gajewski file loaded for this slate: load it, or pick Projection source: Source rules (previous)" : null; }
+function gjNoNumber(r) { return gjModeOn() && !gjListed(r) && r.status !== "Out" && state.proj[r.id] == null && !(state.gjOurs && state.gjOurs[r.id]) && sheetHand(r.id) == null; }
+function gjProj(r) {
+  if (gjListed(r)) return +gjPer(r).fp + sheetBump(r.id);
+  if (state.gjOurs && state.gjOurs[r.id]) return DKSim.gatedProj(r, gate) * (minScale[r.id] || 1);       // ours, only on his tap
+  var h = state.deepIn[r.id] ? sheetHand(r.id) : null;
+  return h != null ? h : 0;
+}
+function gjUseOurs(id) { if (!state.gjOurs) state.gjOurs = {}; if (state.gjOurs[id]) delete state.gjOurs[id]; else state.gjOurs[id] = 1; save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); }
+function gjModePaint() {
+  var bx = $("projSrcBox"); if (!bx) return;
+  bx.hidden = !(CBB_ONLY && !!slate && String(slate.day || "") >= GJ_MODE.from);
+  var why = bx.hidden ? null : gjHold(), ln = $("gjHoldLine");
+  ln.hidden = !why; ln.textContent = why ? why + ". BANK, CUT, FILL and LATE SWAP are held." : "";
+}
+/* The minutes sheet on the board (2026-12-23, Jon, 2026-12-22: "everything from that sheet would then feed the board"). The sheet
+   (cbb_minutes_shadow.html) saves the sync repo's cbb/<draft group>/sheet.json: {slate, saved_at, teams, players: {id: {min,
+   ppm, floor, mark: "core" | "fade" | null, bump, ...}}}. Read when a slate opens, on Sync now and on Load my sheet. Before
+   the slate's first lock: a core gets his star, a fade an X (his lock off); a mark the sheet set earlier and no longer holds is
+   cleared. state.sheetSet records the stars / X's the sheet set, so a star or X you tapped yourself is never touched, and
+   once you tap a sheet-set star or X on the board the sheet leaves that player alone (state.sheetOver). At any time: the bump is
+   added to Gajewski's number in Gajewski mode (never written into state.proj), and the hand minutes x hand rate feed the
+   tap-back rule and the Hand / vs GJ columns (vs GJ: Hand minus his number x GJ_MODE.scale; he runs about 12% high). */
+// the sheet's marks (cores to stars, fades to X) are read from the 2026-12-22 slate (Jon: "finish the sheet feeding the main page
+// today"); its bumps and hand numbers act only in Gajewski mode (GJ_MODE.from)
+var SHEET_FROM = "2026-12-22";
+var SHEET = { key: "", doc: null, why: "" };
+function sheetP(id) { return (SHEET.doc && SHEET.doc.players && SHEET.doc.players[id]) || null; }
+function sheetBump(id) { var p = sheetP(id); return p && p.bump != null && isFinite(+p.bump) ? +p.bump : 0; }
+function sheetHand(id) { var p = sheetP(id); return p && p.min != null && p.ppm != null && isFinite(+p.min) && isFinite(+p.ppm) ? +p.min * +p.ppm : null; }
+function sheetCounts() {
+  var P = (SHEET.doc && SHEET.doc.players) || {}, ids = Object.keys(P).filter(function (id) { return rows.some(function (r) { return r.id === id; }); });
+  return { teams: Object.keys((SHEET.doc && SHEET.doc.teams) || {}).length, cores: ids.filter(function (id) { return P[id].mark === "core"; }), fades: ids.filter(function (id) { return P[id].mark === "fade"; }),
+           bumps: ids.filter(function (id) { return sheetBump(id) !== 0; }).length };
+}
+function sheetPaint() {
+  var ln = $("sheetLine"); if (!ln) return;
+  ln.hidden = !(CBB_ONLY && !!slate && String(slate.day || "") >= SHEET_FROM); if (ln.hidden) return;
+  if (!SHEET.doc) { ln.textContent = "Sheet: " + (SHEET.why || "no sheet saved for this slate"); return; }
+  var c = sheetCounts(), t = new Date(SHEET.doc.saved_at);
+  ln.textContent = "Sheet: saved " + (isNaN(t) ? "?" : t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + ", " + c.teams + " team" + (c.teams === 1 ? "" : "s") + ", " + c.cores.length + " core" + (c.cores.length === 1 ? "" : "s") +
+    ", " + c.fades.length + " fade" + (c.fades.length === 1 ? "" : "s") + ", " + c.bumps + " bump" + (c.bumps === 1 ? "" : "s") + (fieldStarted() ? " (after lock: the stars and X's are left as they are)" : "");
+}
+function sheetApply() {       // the sheet's marks onto the board (before lock); true when a mark changed
+  if (!SHEET.doc || fieldStarted()) return false;
+  var P = SHEET.doc.players || {}, set = state.sheetSet = state.sheetSet || { stars: {}, excl: {} }, over = state.sheetOver = state.sheetOver || {}, ch = false;
+  set.stars = set.stars || {}; set.excl = set.excl || {}; state.stars = state.stars || {};
+  Object.keys(set.stars).forEach(function (id) { if (!(P[id] && P[id].mark === "core")) { if (state.stars[id]) { delete state.stars[id]; ch = true; } delete set.stars[id]; } });
+  Object.keys(set.excl).forEach(function (id) { if (!(P[id] && P[id].mark === "fade")) { if (state.excl[id]) { delete state.excl[id]; ch = true; } delete set.excl[id]; } });
+  Object.keys(P).forEach(function (id) {
+    if (over[id] || !rows.some(function (r) { return r.id === id; })) return;
+    if (P[id].mark === "core" && !state.stars[id]) { state.stars[id] = 1; set.stars[id] = 1; ch = true; }
+    if (P[id].mark === "fade" && !state.excl[id]) { state.excl[id] = 1; delete state.lock[id]; set.excl[id] = 1; ch = true; }
+  });
+  return ch;
+}
+// a star or X tapped by hand on the board: the sheet no longer owns that mark, and leaves the player alone from here on
+function sheetHandTap(id) {
+  var set = state.sheetSet; if (!SHEET.doc && !(set && (set.stars[id] || set.excl[id]))) return;
+  if (set) { delete set.stars[id]; delete set.excl[id]; }
+  if (sheetP(id) && sheetP(id).mark) { state.sheetOver = state.sheetOver || {}; state.sheetOver[id] = 1; }
+}
+async function sheetLoad(force) {
+  if (!CBB_ONLY || !slate || String(slate.day || "") < SHEET_FROM) return;
+  var dg = String(slate.draft_group_id), key = slate.day + "_" + dg;
+  if (!force && SHEET.key === key) return;
+  SHEET = { key: key, doc: SHEET.key === key ? SHEET.doc : null, why: SHEET.key === key ? SHEET.why : "" };
+  var doc = null, why = "";
+  if (!syncOn()) why = "sync is off on this device (no token): nothing read";
+  else { var g = await syncGet("cbb/" + dg + "/sheet.json");
+    if (g) { try { var d = JSON.parse(g.text); if (d && d.kind === "sheet" && d.slate === key && d.players) doc = d; else why = "the saved sheet is for another slate"; } catch (e) { why = "the saved sheet could not be read"; } } }
+  if (SHEET.key !== key) return;       // the slate changed while it loaded
+  SHEET = { key: key, doc: doc, why: why };
+  if (sheetApply()) save();
+  applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); sheetPaint(); blendLine();
+}
+function sheetSummary() {       // the build's record: what the sheet held and what it set (ids and counts; never a Gajewski number)
+  if (!SHEET.doc) return null;
+  var c = sheetCounts(), set = state.sheetSet || { stars: {}, excl: {} };
+  return { saved_at: SHEET.doc.saved_at || null, teams: c.teams, cores: c.cores, fades: c.fades, bumps: c.bumps, set_stars: Object.keys(set.stars || {}), set_x: Object.keys(set.excl || {}),
+           hand: Object.keys(SHEET.doc.players || {}).filter(function (id) { return sheetHand(id) != null; }).length };
+}
 function srcOff(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BLEND.out[r.id] || BLEND.x[r.id])); }
 // played back in on a source 0 (rule 6): the pool's one tap back, or Play on a Questionable (2026-12-15, Jon: "a guy in play while
 // the others don't have him, I want our stuff to override"; Smiley 12-14, Questionable with GJ 0)
@@ -1170,6 +1273,7 @@ function srcIn(r) { return !!(BLEND && BLEND.rules && r.status !== "Out" && (BLE
 function srcZero(r) { var g = BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski; return !!(g && g.min === 0); }
 function proj(r) {
   var o = state.proj[r.id]; if (o != null) return o;
+  if (gjModeOn()) return gjProj(r);       // Gajewski mode (2026-12-23): his number as it is
   var p = DKSim.gatedProj(r, gate) * (minScale[r.id] || 1), b = BLEND && BLEND.blend && BLEND.blend[r.id];
   if (b != null && BLEND.rules && srcPlayed(r) && srcOff(r) && srcZero(r)) return srcPlayProj(r, p);      // rule 6: played on a source 0
   return b != null && r.fp_dk > 0 ? p * b / r.fp_dk : p;
@@ -1295,7 +1399,22 @@ function minTip(r) {
   if (r.min_last5 && r.min_last5.length) ex.push("last " + r.min_last5.length + ": " + r.min_last5.map(function (m) { return Math.round(m); }).join(", "));
   return srcTip(r, "min", r.min, ex);
 }
+// Gajewski mode's row marks: the bump beside Proj, "no Gajewski number", and for a player tapped back in with no number the red
+// note and the "use ours" tap
+function gjBumpTxt(r) { if (!gjModeOn() || state.proj[r.id] != null || !gjListed(r)) return ""; var b = sheetBump(r.id); return b ? (b > 0 ? "+" : "\u2212") + Math.abs(b).toFixed(1) : ""; }
+function gjRowTags(r) {
+  if (!gjModeOn() || !gjFileOn() || r.status === "Out" || gjListed(r)) return "";
+  var ours = !!(state.gjOurs && state.gjOurs[r.id]), inP = !!state.deepIn[r.id], hand = sheetHand(r.id), g = gjPer(r);
+  var t = '<span class="tag sit gjnone" title="' + esc((g ? "Gajewski has him at 0 minutes" : "Gajewski doesn\u2019t list him") + ": out of your pool by default, and nothing fills his number in for you") + '">no Gajewski number</span>';
+  if (inP || ours) t += (state.proj[r.id] != null ? "" : ours ? '<span class="tag gjours" title="Our own number, because you tapped use ours">ours</span>' : hand != null ? '<span class="tag gjhand" title="Your hand minutes x your hand rate from the minutes sheet">your hand number</span>' :
+      '<span class="tag o gjnonum" title="He is back in your pool with no projection">no number: set Proj by hand or use ours</span>') +
+    '<button type="button" class="gjours act" title="' + (ours ? "Undo: stop using our number for him" : "Use our own number for this player (never done for you)") + '">' + (ours ? "undo ours" : "use ours") + "</button>";
+  return t;
+}
 function projTip(r) {
+  if (gjModeOn()) { var gg = gjPer(r), bb = sheetBump(r.id);
+    return state.proj[r.id] != null ? "Your own Proj (typed here); it wins over Gajewski\u2019s number" : gjListed(r) ? "Gajewski " + (+gg.fp).toFixed(1) + (bb ? ", your bump " + (bb > 0 ? "+" : "") + bb.toFixed(1) + " (the minutes sheet)" : "") + ". His number as his file has it"
+      : state.gjOurs && state.gjOurs[r.id] ? "Our own number (you tapped use ours)" : sheetHand(r.id) != null && state.deepIn[r.id] ? "Your hand minutes x your hand rate (the minutes sheet)" : "No Gajewski number: 0 until you set Proj or tap use ours"; }
   var b = BLEND && BLEND.blend ? BLEND.blend[r.id] : null;
   return srcTip(r, "fp", r.fp_dk, b != null ? ["Blend " + b.toFixed(1)] : []);
 }
@@ -1303,7 +1422,7 @@ function projTip(r) {
 // a muted "mixed" for the other groups the sources disagree on (G2-G4); in/out splits keep their own tag
 var AGREE_TIP = "Ours, Gajewski and RotoWire agree on minutes (\u00b115%) and points per minute (\u00b110%)";
 function agreeTag(id, mixed) {
-  if (!BLEND || !BLEND.agree) return "";
+  if (!BLEND || !BLEND.agree || gjModeOn()) return "";       // Gajewski mode: one source, no agreement tags
   if (BLEND.agree[id]) return '<span class="tag agree3" title="' + AGREE_TIP + '">3\u2713</span>';
   var g = BLEND.group && BLEND.group[id];
   return mixed && (g === "G2" || g === "G3" || g === "G4") ? '<span class="tag srcmix" title="The sources disagree: ' + (g === "G2" ? "minutes" : g === "G3" ? "points per minute" : "minutes and points per minute") + '">mixed</span>' : "";
@@ -1312,8 +1431,17 @@ function blendLine() {
   if (typeof valLine === "function") valLine();
   var on = !!(BLEND && BLEND.sources && BLEND.sources.length);
   $("srcClear").hidden = !on; $("srcLine").hidden = !on;
+  gjModePaint(); sheetPaint();
   if (!on) { $("srcLine").textContent = ""; return; }
   var nm = { gajewski: "Gajewski", rotowire: "RotoWire" };
+  if (gjModeOn()) {       // Gajewski mode (2026-12-23): his numbers as they are
+    var live = rows.filter(function (r) { return r.status !== "Out"; }), nL = live.filter(gjListed).length, nX = live.filter(function (r) { return gjListed(r) && BLEND.x && BLEND.x[r.id]; }).length, nO = live.filter(function (r) { return state.gjOurs && state.gjOurs[r.id] && !gjListed(r); }).length;
+    $("srcLine").textContent = "Sources loaded (this browser only): " + BLEND.sources.map(function (x) { return (nm[x.source] || x.source) + " " + x.matched + " of " + x.rows + " matched"; }).join(", ") +
+      " · Projection source: Gajewski. " + (gjFileOn() ? nL + " players carry his number as his file has it (" + nX + " of them under 6 minutes: X by default), " + (live.length - nL) + " have no Gajewski number (out of your pool" + (nO ? "; " + nO + " on ours by your tap" : "") + ")." : "No Gajewski file among them.") +
+      (BLEND.sources.some(function (x) { return x.source === "rotowire"; }) ? " RotoWire is loaded and ignored." : "") + " The field and the ownership are built as before." +
+      (SRCDIFF ? " " + SRCDIFF.res.filter(function (c) { return !c.first; }).map(function (c) { return srcDiffHead(c, srcExpo()) + "."; }).join(" ") : "");
+    return;
+  }
   $("srcLine").textContent = "Sources loaded (this browser only): " + BLEND.sources.map(function (x) { return (nm[x.source] || x.source) + " " + x.matched + " of " + x.rows + " matched"; }).join(", ") +
     " · blend on: " + BLEND.changed + " Proj changed (median of ours and theirs), " + BLEND.splits + " split (sources decide: all play = their median, none = 0, split = half; check news)" + (BLEND.agrees ? ", " + BLEND.agrees + " 3\u2713 (all three agree)" : "") + "." +
     (BLEND.rules ? " Source rules: " + Object.keys(BLEND.out).length + " out, " + Object.keys(BLEND.x).length + " X (GJ under 6), " + Object.keys(BLEND.flag).length + " news check." : "") +
@@ -1322,6 +1450,14 @@ function blendLine() {
 function blendSummary() {
   return BLEND && BLEND.sources && BLEND.sources.length ? { loaded: true, sources: BLEND.sources.map(function (x) { return { source: x.source, rows: x.rows, matched: x.matched }; }),
     changed: BLEND.changed, splits: BLEND.splits, at: BLEND.at } : { loaded: false };
+}
+function projSourceSummary() {
+  if (!CBB_ONLY || !slate || String(slate.day || "") < GJ_MODE.from) return null;
+  if (!gjModeOn()) return { mode: "rules", version: GJ_MODE.prev };
+  var live = rows.filter(function (r) { return r.status !== "Out"; });
+  return { mode: "gajewski", version: GJ_MODE.version, file: gjFileOn(), listed: live.filter(gjListed).length, no_number: live.filter(function (r) { return !gjListed(r); }).length,
+           x_under6: live.filter(function (r) { return gjListed(r) && BLEND && BLEND.x && BLEND.x[r.id]; }).length, tapped_in: live.filter(function (r) { return !gjListed(r) && state.deepIn[r.id]; }).map(function (r) { return r.id; }),
+           use_ours: Object.keys(state.gjOurs || {}), rotowire_ignored: !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === "rotowire"; })), swap_scale: SWAP_SCALE.on ? SWAP_SCALE.k : 1 };
 }
 // the source rules in the build (2026-12-15): which ran, and counts only (never a per-player source value: the build is public)
 function srcRulesSummary() {
@@ -1649,7 +1785,7 @@ function applyOuts() {
     v.forEach(function (r, i) { minScale[r.id] = fit[i] / r.min; });
   });
   rows.forEach(function (r) {
-    var defOut = isPunt(r) || srcOff(r);      // the source rules' out / X (2026-12-15) join the punts: out by default, one tap back
+    var defOut = gjModeOn() ? gjDefOut(r) : isPunt(r) || srcOff(r);      // the source rules' out / X (2026-12-15) join the punts: out by default, one tap back; Gajewski mode (2026-12-23): his file decides
     r.punt = defOut;
     // state.deepIn only ever brings a default-out player in: a flip saved under an older default (he's in by default
     // now) is dropped rather than turning him out (2026-11-23, Friedrichsen)
@@ -1937,6 +2073,7 @@ function usable(r) { return r.status !== "Out" && !state.excl[r.id] && !r.deepOu
 function poolOut(r) { return !!(r && (state.excl[r.id] || r.deepOut)); }
 function togglePool(id) {
   var r = byId(id); if (!r) return;
+  sheetHandTap(id);       // his own tap: the sheet no longer owns this player's X
   // state.deepIn flips a player's default (applyOuts: deepOut = default out XOR deepIn), so flip it, never just set it:
   // a flip saved under an older default (Friedrichsen, in by default now) otherwise keeps him out
   var flip = function () { if (state.deepIn[id]) delete state.deepIn[id]; else state.deepIn[id] = 1; applyOuts(); };
@@ -2362,6 +2499,7 @@ function tonightCells(r, tn) {
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
   if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
+  if (gjModeOn()) return [["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"], ["hand", "Hand", "r col-msrc"], ["hvg", "vs GJ", "r col-msrc"]];      // Gajewski mode (2026-12-23): Min is his; your sheet's projection beside it
   return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon); RW -> his minutes and his - GJ (2026-12-21)
 }
 /* His minutes (2026-12-21, Jon via the hub; display only): his hand minutes from the shadow minutes page in RW's place (RW
@@ -2412,11 +2550,18 @@ function minSrc(r, key) {           // a minutes source's number for the player:
   if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" || !JONMIN.teams[r.team] ? null : +j; }      // a team he left at ours: not his
   if (key === "jgd") { var jm = minSrc(r, "jon"), gm = minSrc(r, "gj"); return jm == null || gm == null ? undefined : jm - gm; }       // his minutes minus Gajewski's
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
+  if (key === "hand") { if (!SHEET.doc) return undefined; return sheetHand(r.id); }      // your hand minutes x hand rate (the minutes sheet)
+  if (key === "hvg") { var hh = SHEET.doc ? sheetHand(r.id) : null; return hh == null || !gjListed(r) ? undefined : hh - GJ_MODE.scale * +gjPer(r).fp; }      // Hand minus his number x 0.90
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
   var per = BLEND.per && BLEND.per[r.id]; return per && per[k] && per[k].min != null ? per[k].min : null;
 }
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
+    if (c[0] === "hand" || c[0] === "hvg") {       // the sheet's hand projection and its gap to Gajewski's scaled number (one decimal)
+      var ht = ' title="' + esc(c[0] === "hand" ? "Your hand minutes x your hand rate (the minutes sheet). Display, and the number a player Gajewski doesn't list takes when you tap him back in" : "Hand minus Gajewski's number x " + GJ_MODE.scale.toFixed(2) + " (he runs about 12% high across the board)") + '"';
+      if (v == null) return '<span class="m r col-msrc"' + ht + "></span>";
+      return '<span class="m r col-msrc' + (c[0] === "hand" ? " mut" : "") + '"' + ht + (c[0] === "hvg" && Math.abs(v) >= 0.05 ? ' style="color:var(' + (v > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (c[0] === "hvg" ? (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) : v.toFixed(1)) + "</span>";
+    }
     if (c[0] === "jon" || c[0] === "jgd") {        // his: blank where he has no number (or GJ none, for the delta); the delta coloured
       var tip = ' title="' + esc(JONMIN.by && !JONMIN.teams[r.team] ? "Not set by you: you haven't changed " + r.team + " from ours on the shadow page" : c[0] === "jgd" ? "Your minutes minus Gajewski's. " + jonMinTip() : jonMinTip()) + '"';
       if (v == null) return '<span class="m r col-msrc"' + tip + "></span>";
@@ -2510,6 +2655,7 @@ function sortList(list) {
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
               gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
+              hand: function (r) { var v = minSrc(r, "hand"); return v == null ? -1 : v; }, hvg: function (r) { var v = minSrc(r, "hvg"); return v == null ? -999 : v; },
               jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : Math.abs(v); },     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
@@ -2631,7 +2777,7 @@ function starOn(id) { return !!(state && state.stars && state.stars[id]); }
 function starN() { return state && state.stars ? Object.keys(state.stars).filter(function (id) { return rows.some(function (r) { return r.id === id; }); }).length : 0; }
 function starBtn(id) { var on = starOn(id); return '<button type="button" class="starb" data-id="' + esc(id) + '" aria-pressed="' + on + '" title="Star (your shortlist; display only)">' + (on ? "\u2605" : "\u2606") + "</button>"; }
 function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">\u2605</span>' : ""; }
-function starToggle(id) { if (!state.stars) state.stars = {}; if (state.stars[id]) delete state.stars[id]; else state.stars[id] = 1; save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
+function starToggle(id) { if (!state.stars) state.stars = {}; sheetHandTap(id); if (state.stars[id]) delete state.stars[id]; else state.stars[id] = 1; save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
   var head = '<div class="head"><span data-w="lx">L / X</span>' +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
@@ -2657,6 +2803,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         "0 games: back to his unadjusted projection. Tap to scale him again (\u00d7" + (+r._zero.meta.f).toFixed(2) + ").") + '">0 games</span>' : "") +
       agreeTag(r.id, true) +
       (BLEND && BLEND.split && BLEND.split[r.id] ? '<span class="tag sit srcsplit" title="news: sources split on whether he plays (one has him out, another playing): Proj from the sources only, all play = their median, none = 0, they split = half the median of those that play">split</span>' : "") +
+      gjRowTags(r) +
       (BLEND && BLEND.rules && BLEND.flag[r.id] ? '<span class="tag sit srcflag" title="News check (source rules, 2026-12-15): untagged, ours 15+ minutes, Gajewski 0. Out of the pool by default (GJ under 6); if he plays, bring him back: Proj is then ours">news?</span>' : "") +
       (BLEND && BLEND.rules && r.status !== "Out" && BLEND.out[r.id] ? '<span class="tag sit srcout" title="Out by the source rules (2026-12-15): ' + (BLEND.rule[r.id] === "q0" ? "Questionable and Gajewski 0" : "Gajewski 0 and ours 8 or under") + '. Proj 0; one tap brings him back (Proj ours)">src out</span>' : "") +
       (sitRisk(r) ? '<span class="tag sit" title="' + esc("Sit risk: " + Math.round(100 * r.p_play) + "% to play" + (r.p_play_why ? " \u2014 " + r.p_play_why : "") + ". Check news before lock.") + '">sit risk</span>' : "");
@@ -2690,14 +2837,14 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     return '<div class="' + cls + '" data-id="' + esc(r.id) + '"' + (gapTip ? ' title="' + esc(gapTip) + '"' : "") + ">" +
       '<span class="lx"><button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>' +
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
-        (r.punt ? " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>' +
+        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>' +
       act + "</span>" +
       '<span class="who"><div class="name">' + (PT_FILL && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (PT_FILL && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" data-short="' + esc(initialLast(r.name)) + '" title="' + esc(r.name + "\n" + whoTip(r)) + (PT_FILL ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
       '<span class="m r">' + (r.salary / 1000).toFixed(1) + "k</span>" +
-      '<span title="' + esc(projTip(r)) + '"><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.1" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
+      '<span title="' + esc(projTip(r)) + '"' + (gjBumpTxt(r) ? ' class="pbumped" data-bump="' + esc(gjBumpTxt(r)) + '"' : "") + '><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.1" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
       '<span class="m r val"' + greenBg(value(r), 2, 4.5) + ">" + value(r).toFixed(2) + "</span>" +
       '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>" +
       // Bank (back 2026-11-20, beside Own, whenever a bank exists): his share of the bank; the hover against the field, with the flag
@@ -2707,7 +2854,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         return '<span class="m r col-bank"' + (hasB ? ' title="' + esc((bb ? "In " + Math.round(100 * shown) + "% of the base bank (" + bb.n + " lineups)" : view.bankBase ? "No base yet: in " + Math.round(100 * bs) + "% of the whole bank" : "In " + Math.round(100 * bs) + "% of the bank") +
           " vs " + Math.round(own(r)) + "% field" + (gp2 ? " · " + gp2.tip : "")) + '"' : "") + ">" + (hasB ? Math.round(100 * shown) + "%" : "–") + "</span>"; })()) +
       tonightCells(r, tn) +
-      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(minTip(r)) + '">' + (r.min != null ? r.min.toFixed(0) : "–") + "</span>" + minSrcCells(r, msc)) +
+      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(gjModeOn() ? "Gajewski's minutes (Projection source: Gajewski). " + minTip(r) : minTip(r)) + '">' + (gjModeOn() ? (gjListed(r) ? (+gjPer(r).min).toFixed(0) : "–") : r.min != null ? r.min.toFixed(0) : "–") + "</span>" + minSrcCells(r, msc)) +
       '<span class="m r col-scan col-cash">' + (sc ? sgn(sc.g_cash, 1) : "–") + "</span>" +
       // Read (2026-11-20: Top 1%, ROI and Bank folded into its hover; the bank-gap stripe stays on the row)
       '<span class="col-scan rdc"' + (sc ? ' title="' + esc(readTip(r, sc, bshare)) + '"' : "") + ">" + (sc ? '<span class="' + readCls(sc.read) + '">' + sc.read + "</span>" + (gap ? '<span class="gapm ' + (gap.cls === "bankgap-in" ? "in" : "out") + '" title="' + esc(gap.tip) + '">\u25ae</span>' : "") : '<span class="mut">–</span>') + "</span>" +
@@ -2870,6 +3017,8 @@ function fvbPending() { if (!slate) return false; if (!fieldBtnOn()) fvbKick(); 
 // Build field (2026-12-16): a step held while the field is older than the marks (fieldStale); a build under way waits as above
 document.addEventListener("click", function (e) {
   var bt = e.target && e.target.closest && e.target.closest("button"); if (!bt || FVB_WAIT.indexOf(bt.id) < 0 || !slate) return;
+  var gh = gjHold();       // Gajewski mode with no Gajewski file (2026-12-23): nothing is filled in for him, so the steps wait
+  if (gh && bt.id !== "swinOpen") { e.preventDefault(); e.stopImmediatePropagation(); gjModePaint(); $("gjHoldLine").textContent = gh + " (" + bt.textContent.trim() + " held)"; return; }
   fieldLockCatchUp(); if (fvbPending()) return;
   var why = fieldStale(); if (!why) return;          // null after lock (fieldBtnOn): Late swap and every step run
   e.preventDefault(); e.stopImmediatePropagation(); fieldBuildPaint();
@@ -2997,7 +3146,7 @@ function nightsCtx(c) { return Object.assign(ctx(), { random: DKSim.seeded((nigh
    yours (your typed Proj holds in every world). Lineup value: Our sim (previous) values on the page's Proj, as before.
    It drives the board (ideaBoard: values, per contest, tiers, tier A), the contest builder (bpLoad) and the Variants
    step; never the cut's rank, the fill's own pick sims, the field, the caps or the And-One draws. */
-function mixLive() { return CBB_ONLY && !!$("valuation") && $("valuation").value !== "sim"; }
+function mixLive() { return CBB_ONLY && !!$("valuation") && $("valuation").value !== "sim" && !gjModeOn(); }      // Gajewski mode (2026-12-23): one source, so no mix of ours / Gajewski / RotoWire worlds; values on the page's Proj
 function srcProj(lab) {
   return function (r) {
     var p = projOurs(r);
@@ -5482,6 +5631,8 @@ function buildDoc() {
               slots: BANK.lineups.map(function (L) { return L.slots; }), cut_state: CUT && CUT.keep ? CUT : null, entries_n: entriesN(),
               // the source blend (2026-11-28): whether it was on and how many matched; never a per-player value (paid sources, public build)
               blend: blendSummary(), src_rules: srcRulesSummary(), own_model: Object.assign({}, VAINFO),
+              // Gajewski mode and the minutes sheet (2026-12-23): which source ran and counts; ids of the cores, fades and "use ours" taps; never his numbers
+              proj_source: projSourceSummary(), sheet: sheetSummary(),
               // Quick lineup hand builds (2026-11-29): per contest, the portfolio's bank indexes that came from the builder
               // (tag Hand build, source "hand"), so grading keeps them apart from the page's pick (dk_eval hand_entries)
               hand_entries: handEntries(),
@@ -7075,6 +7226,14 @@ var SWAP_FIT_MIN = 5;
    nights: 7.17 seed 11, 7.21 seed 12; scripts/dk_ls_hc_live.py). Display only: the swaps are chosen as before
    (DKSwap.restate). CBB only; 0 turns it off. */
 var SWAP_HC = 7.17;
+/* Late swap in Gajewski mode (2026-12-23, Jon, 2026-12-22: "a 10% cut off whatever the page shows"): the simulated nights use the
+   page's Proj x SWAP_SCALE.k for every player (the points still to come), because Gajewski's numbers run about 12% high across
+   the board (11-15% for everyone he has at 15+ minutes, 27 slates) while the points already scored are real: unscaled, a
+   lineup with more players left looks more alive than it is, which the dead-lineup hold reads. Points so far are untouched.
+   Source rules (previous): no cut. PREVIOUS: SWAP_SCALE.on false. */
+var SWAP_SCALE = { on: true, k: 0.90 };
+function swapScale() { return gjModeOn() && SWAP_SCALE.on ? SWAP_SCALE.k : 1; }
+function swapRows(k) { return rows.map(function (r) { return { id: r.id, team: r.team, game: r.game, status: r.status || "", miss_dk: r.miss_dk, proj: r.status === "Out" ? 0 : proj(r) * k }; }); }      // the nights' rows: Proj x the scale
 /* The two holds (2026-12-21, Jon; college only, NBA as before): late swap leaves a lineup alone when its stated chance of a top-1%
    finish is under SWAP_HOLD.top1 (0.5%: swing with the lineups that have a shot, leave the rest), and never makes a swap that
    lowers the lineup's summed projected ownership by more than SWAP_HOLD.drop (20%) of what it had as entered. Such a proposal is
@@ -7313,7 +7472,8 @@ async function swapRun() {
   }));
   var fb = { fpts: swapFpts(), gstat: gstat };     // a started game with no plays: the standings' FPTS and the header's clock (2026-12-12)
   $("swapStatus").textContent = "Simulating " + S.toLocaleString() + " nights…"; await tick();
-  var sr = rows.map(function (r) { return { id: r.id, team: r.team, game: r.game, status: r.status || "", miss_dk: r.miss_dk, proj: r.status === "Out" ? 0 : proj(r) }; });
+  var swK = swapScale(); SWAP.scale = swK;
+  var sr = swapRows(swK);
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
   for (var k = 0; k < S; k++) { var pp = DKSim.nightPoints(cx, fieldDoc.z, 1); nights.push(ids.map(function (id) { return pp[id] || 0; })); }
   var own = swapOwn(at), out = [], notes = [], EX = swapExpoState(), noPay = [], jobs = [];
@@ -7386,6 +7546,7 @@ async function swapRun() {
   var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
   var incTxt = Object.keys(inc).sort(function (a, b) { return inc[b] - inc[a]; }).map(function (id) { var r = byId(id); return (r ? shortName(r.name) : id) + " \u00d7" + inc[id]; }).join(", ");
   if (incTxt) notes.unshift("Swaps bring in: " + incTxt);
+  if (swK !== 1) notes.unshift("points still to come x " + swK.toFixed(2) + " (Gajewski runs high)");
   var nDead = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "dead"; }).length, nDrop = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "drop"; }).length;
   if (nDead || nDrop) notes.unshift("Held by your rules: " + nDead + " lineup(s) with a top-1% chance under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%, " + nDrop + " swap(s) lowering ownership over " + Math.round(100 * SWAP_HOLD.drop) + "%");
   var nDup = out.filter(function (p) { return (p.skipped || []).some(function (k) { return k.why.kind === "dup"; }); }).length;
@@ -7511,6 +7672,7 @@ function swapLog(edits) {
     if (p.rules) e.rules = { set: p.rules.set, own: p.rules.own, before: p.rules.before, after: p.rules.after };
     if (p.held) e.held = { kind: p.held.kind, top1: p.held.top1, drop: p.held.drop, steps: p.held.steps, ev: p.held.ev, own: p.held.own }; });     // the two holds (2026-12-21)
   if (CBB_ONLY && SWAP_HOLD.on) entry.hold = { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop };
+  if (CBB_ONLY && SWAP.scale && SWAP.scale !== 1) entry.scale = SWAP.scale;       // Gajewski mode: the points still to come x this (2026-12-23)
   if (CBB_ONLY && SWAP_HC) entry.hc = SWAP_HC;      // the stated figures were the display haircut's (2026-12-04)
   // the small group's late swap, measured (the owner via the hub, 2026-12-07; logging only): the field the swaps were drawn
   // against (own: projected ownership; stand: standings) and the contests whose real lineups (standings) were loaded
@@ -7570,7 +7732,9 @@ function syncDir() { return (CBB_ONLY ? "cbb/" : "nba/") + slate.draft_group_id 
 function syncMarks() { syncLater("marks", function () {
   // excl (X), lock (L) and deepIn (a punt brought in) since 2026-12-12: before, they reached another device only inside a saved build
   var mk = { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {},
-             excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} }, body = JSON.stringify(mk);
+             excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} };
+  if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
+  var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
   syncPut(syncDir() + "marks.json", JSON.stringify(Object.assign({ at: state.syncAt || Date.now() }, mk))); }); }
 function syncSwap() { syncLater("swap", function () {
@@ -7694,6 +7858,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
     if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; state.syncAt = mk.at;
+      if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
       if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
   var w = await syncGet(dir + "swap.json");
@@ -7703,6 +7868,7 @@ async function syncPull() {             // when a slate opens: the newer of each
       renderSwapList(); swapSave(true); swapMine(true); got.push("late swap files"); } } catch (e) {} }
   SYNC.at = Date.now(); syncSumText();
   if (got.length) { renderPlayers(); if (view.panel) renderTeamPanel(); $("status").textContent += " · synced: " + got.join(", "); }
+  if (slate && String(slate.draft_group_id) === dg) await sheetLoad(true);       // the minutes sheet (2026-12-23): after the marks, so its stars / X's land on the newest marks
   if (slate && String(slate.draft_group_id) === dg) await buildAutoPull();
 }
 $("syncSaveCfg").addEventListener("click", function () {
@@ -8350,6 +8516,7 @@ var AP_DEF = { ver: "v2", base: 600, stack: 300, greens: 300, sg: 300, sb: 300, 
 var AP2 = { nightS: 0.20, projK: 0.5, bustN: 8, bump: 12, shockMax: 20, small: { base: 3500, bust: 1000, shock: 500 }, big: { base: 8500, bust: 1000, shock: 500 } };
 function apV2In(r) {         // the clean pool: not Out, PUNT_MIN+ projected minutes (or brought in by hand), not excluded by hand
   if (!CBB_ONLY) return r.status !== "Out" && !state.excl[r.id] && proj(r) > 0;      // NBA: no minutes (prereg)
+  if (gjModeOn()) return r.status !== "Out" && !state.excl[r.id] && (!gjDefOut(r) || !!state.deepIn[r.id]);      // Gajewski mode (2026-12-23): listed above 0 (and not his under-6 X), or tapped back
   return r.status !== "Out" && !state.excl[r.id] && ((apMin(r) >= PUNT_MIN && !srcOff(r)) || srcIn(r) || !!state.deepIn[r.id]);      // the source rules' pool (2026-12-15)
 }
 function apV2Sizes() {
@@ -8385,7 +8552,7 @@ apPaint(); apV2Paint();
 Object.keys(AP_IN).forEach(function (k) { $(AP_IN[k]).addEventListener("change", apKeep); });
 Object.keys(AP_ST).forEach(function (k) { $(AP_ST[k]).addEventListener("change", apKeep); });
 $("apVer").addEventListener("change", function () { apKeep(); apV2Paint(); });
-function apMin(r) { return (r.min || 0) * (minScale[r.id] || 1); }
+function apMin(r) { if (gjModeOn() && gjListed(r)) return +gjPer(r).min; return (r.min || 0) * (minScale[r.id] || 1); }      // Gajewski mode: his minutes
 function apGames() {
   var g = {}; rows.forEach(function (r) { if (r.game && r.game.indexOf("@") > 0 && usable(r)) g[r.game] = 1; });
   return Object.keys(g).sort(function (a, b) { return (tipOf(a) || "~").localeCompare(tipOf(b) || "~") || a.localeCompare(b); });
@@ -8500,7 +8667,8 @@ function apV2Rules(st) {     // a v2 step's draw settings: the page's, at the v2
   // a player projected at 0 (e.g. the sources' in/out rule zeroed him) has no bottom tail to bust: not a target (2026-12-03)
   if (st.step === "bust") o.v2 = { type: "bust", ids: pool.filter(function (r) { return proj(r) > 0; }).sort(function (a, b) { return (own(b) || 0) - (own(a) || 0); }).slice(0, AP2.bustN).map(function (r) { return r.id; }) };
   if (st.step === "shock") {
-    var sh = pool.filter(function (r) { return (r.min || 0) >= PUNT_MIN && (r.min || 0) <= AP2.shockMax; }), mn = {};
+    var shM = function (r) { return gjModeOn() ? apMin(r) : (r.min || 0); };      // Gajewski mode (2026-12-23): his minutes pick the shock pool
+    var sh = pool.filter(function (r) { return shM(r) >= PUNT_MIN && shM(r) <= AP2.shockMax; }), mn = {};
     sh.forEach(function (r) { mn[r.id] = r.min; });
     o.v2 = { type: "minutes", ids: sh.map(function (r) { return r.id; }), bump: AP2.bump, min: mn };
   }
@@ -9358,6 +9526,7 @@ function srcSumParts() {
   if ($("ownModel").value !== "imp") A("Ownership: VA (previous)", "warn");
   if ($("pujModel").value !== "stack") A("Pull Up Jumper field (previous)", "warn");
   if ($("srcRules").value !== "rules") A("Source rules: blend (previous)", "warn");
+  if (CBB_ONLY && slate && String(slate.day || "") >= GJ_MODE.from) { if (!gjModeOn()) A("Projection source: Source rules (previous)", "warn"); else if (gjHold()) A("No Gajewski file", "bad", gjHold()); }
   if ($("fieldBuild").value !== "button") A("Field build: Automatic (previous)", "warn");
   if (BLEND && BLEND.rules && Object.keys(BLEND.flag).length) A("News check: " + Object.keys(BLEND.flag).length, "warn", "Untagged, ours 15+ minutes, Gajewski 0: " + rows.filter(function (r) { return BLEND.flag[r.id]; }).map(function (r) { return r.name; }).join(", "));
   if (VAINFO && VAINFO.model && VAINFO.model !== "VA" && BLEND && BLEND.sources && BLEND.sources.length) A("Ownership: " + VAINFO.why + ", ours", "warn");
@@ -9372,7 +9541,7 @@ function srcSumParts() {
    the swap contest list, the upload check) stay as they are: they are things to act on; the build line has its own Details. */
 var STEP_ROLLS = CBB_ONLY ? ["apStatus", "cutStatus", "cutBankLine", "bpStatus", "fillUnder", "swapStatus", "swapEV"].filter($).map(function (id) { return rollUp(id + "Roll", [$(id)]); }) : [];
 var SRC_ROLL = CBB_ONLY ? rollUp("srcRoll", ["srcLine", "ownLine", "ownModelBox", "srcBankLine", "srcSaveLine"].map($),
-  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"], [$("fieldBuild"), "change"], [$("srcRules"), "change"]] }) : null;
+  { parts: srcSumParts, always: true, watch: [$("storeBanner")], events: [[$("ownModel"), "change"], [$("pujModel"), "change"], [$("fieldSrc"), "change"], [$("fieldBuild"), "change"], [$("srcRules"), "change"], [$("projSrc"), "change"]] }) : null;
 $("valuation").addEventListener("change", valLine);
 $("ownModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("pujModel").addEventListener("change", function () { adjustField(); renderPlayers(); });
@@ -9380,6 +9549,8 @@ $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlay
 $("fieldBuild").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldBuildRun").addEventListener("click", fieldBuildRun);
 $("srcRules").addEventListener("change", function () { blendLoad(); renderPlayers(); });
+$("projSrc").addEventListener("change", function () { blendLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); });
+$("sheetLoad").addEventListener("click", function () { sheetLoad(true); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
@@ -9417,6 +9588,7 @@ function rowClick(e) {
     $("scanStatus").textContent = "Added at least 1 of " + pr.name + " to the rules: Draw & bank draws under it.";
     return;
   }
+  var go = e.target.closest(".gjours"); if (go && go.tagName === "BUTTON") { gjUseOurs(go.closest(".row").dataset.id); return; }
   var qp = e.target.closest(".qplay");
   if (qp) { var qpid = qp.closest(".row").dataset.id; if (state.qplay[qpid]) delete state.qplay[qpid]; else state.qplay[qpid] = 1; save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); return; }
   var q = e.target.closest(".qout"), dp = e.target.closest(".deepin");
