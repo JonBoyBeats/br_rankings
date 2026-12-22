@@ -27,14 +27,14 @@ for (let t = 0; t < 120; t++) {
 }
 check("best8 = brute force (optimum, 8 different, cap, 3 G, 3 F) on " + tried + " small slates", ok === tried, ok + " of " + tried);
 
-// the field's view by hand: m = median(4, -2, 6) = 4 over GJ > 15; w 0.75
+// the field's view by hand: m = median(4, -2, 6) = 4 over GJ > 15; w 1.0 (Gajewski only, 2026-12-22)
 const P = { a: { fp_dk: 20, salary: 7000 }, b: { fp_dk: 30, salary: 9000 }, c: { fp_dk: 10, salary: 5000 }, d: { fp_dk: 2, salary: 4000 }, e: { fp_dk: null, salary: 3000 }, f: { fp_dk: 8, salary: 3500 } };
 const gj = { a: 24, b: 28, c: 16, d: 0.5, e: 5 }, fv = D.fvPlayers(P, gj);
-check("fvPlayers: m 4, ours + 0.75 x (GJ - ours - 4), clipped at 0; no projection and not listed unchanged; players untouched",
-      fv.m === 4 && [fv.players.a.fp_dk, fv.players.b.fp_dk, fv.players.c.fp_dk, fv.players.d.fp_dk, fv.players.e.fp_dk, fv.players.f.fp_dk].join() === [20, 30 + 0.75 * -6, 10 + 0.75 * 2, 0, null, 8].join() && P.a.fp_dk === 20,
+check("fvPlayers: m 4, ours + 1.0 x (GJ - ours - 4), clipped at 0; no projection and not listed unchanged; players untouched",
+      fv.m === 4 && [fv.players.a.fp_dk, fv.players.b.fp_dk, fv.players.c.fp_dk, fv.players.d.fp_dk, fv.players.e.fp_dk, fv.players.f.fp_dk].join() === [20, 30 + 1.0 * -6, 10 + 1.0 * 2, 0, null, 8].join() && P.a.fp_dk === 20,
       JSON.stringify(fv));
-check("constants: w 0.75, GJ above 15; styles 0.2 DK average (noise .10) / 0.8 half ours (.25); 1,000 kept of 1,500, pool + 2,500",
-      D.FV.w === 0.75 && D.FV.medFp === 15 && JSON.stringify(D.STYLES) === JSON.stringify([{ share: 0.2, w: 0, noise: 0.1 }, { share: 0.8, w: 0.5, noise: 0.25 }]) && D.FIELD_N === 1000 && D.RAKE_POOL === 1.5 && D.POOL_EXTRA === 2500);
+check("constants: w 1.0 (Gajewski only), GJ above 15; styles 0.2 DK average (noise .10) / 0.8 half ours (.25); 1,000 kept of 1,500, pool + 2,500",
+      D.FV.w === 1.0 && D.FV.medFp === 15 && JSON.stringify(D.STYLES) === JSON.stringify([{ share: 0.2, w: 0, noise: 0.1 }, { share: 0.8, w: 0.5, noise: 0.25 }]) && D.FIELD_N === 1000 && D.RAKE_POOL === 1.5 && D.POOL_EXTRA === 2500);
 
 // own_fix by hand: x and y (team T) over 15 -> team_n 2; x 30 -> 30 + .53 - 2.54 = 27.99; y 20 -> 17.99 (+8.44 big: last game 45 vs avg 30)
 const PF = { x: { team: "T" }, y: { team: "T", dk_avg: 30, last5: [["d", 30, 45]] }, z: { team: "U" } };

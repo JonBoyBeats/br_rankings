@@ -11,7 +11,9 @@
   var FIELD_N = 1000, RAKE_POOL = 1.5, RAKE_DRAWS = 40, POOL_EXTRA = 2500;
   var STYLES = [{ share: 0.2, w: 0.0, noise: 0.10 }, { share: 0.8, w: 0.5, noise: 0.25 }];
   var OWN_FIX = { c0: 0.53, team: -1.27, big: 8.44, from: 10.0, chalk: 15.0 }, BIG_GAME_PTS = 10.0;
-  var FV = { w: 0.75, medFp: 15.0 };
+  // Gajewski only from 2026-12-22 (Jon; battle-royale-research dk_cbb_field.FV the same): w 1.0, so a player he lists is built on his
+  // number less the slate's median gap and ours is used only for a player he does not list. PREVIOUS: w 0.75 (2026-12-12).
+  var FV = { w: 1.0, medFp: 15.0 };
   // out by the source rules (2026-12-15, Jon; ownership only): GJ 0 minutes and ours (min) SRC_OUT_MAX or under, or GJ 0 and
   // Questionable, can't be played in the field; X, news check and everyone else stay. dk_cbb_field.src_out is the same rule.
   var SRC_OUT_MAX = 8;
