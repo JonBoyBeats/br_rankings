@@ -2012,7 +2012,27 @@ function vaField(F0) {
              puj_gamma: puj ? puj.gamma : null, puj_base: puj ? puj.base : null };      // the Pull Up Jumper field's target (T3; from 12-10, base stack, 1.05)
   return Object.assign({}, F0, { own: own, own_v0: F0.own, field: fld, va: true }, bands ? { bands: bands } : {}, types ? { types: types, small_src: { pool: F0.field_pool, n: F0.field.length } } : {});
 }
+/* The page's shown ownership to the sync repo (2026-12-22, Jon: the minutes sheet should show the ownership Build field made
+   with Gajewski's file, not the server's morning copy): cbb/<draft group>/own.json = {kind, slate, at, gj, browser, players:
+   {dk_id: own %}}. Our ownership only, no source's numbers. College, before lock, once Build field has run on the current
+   marks; written a few seconds after the ownership settles, and only when it changed. */
+var OWNPUB = { t: null, last: "" };
+function ownPublish() {
+  if (!CBB_ONLY || !slate || slate.locked || typeof syncOn !== "function" || !syncOn()) return;
+  clearTimeout(OWNPUB.t);
+  OWNPUB.t = setTimeout(function () {
+    try {
+      if (!slate || slate.locked || fieldStarted() || !fieldOf() || (fieldBtnOn() && fieldStale())) return;
+      var dg = String(slate.draft_group_id), F = fieldDoc && fieldDoc.slates && fieldDoc.slates[dg], P = {};
+      rows.forEach(function (r) { var o = own(r); if (o > 0) P[r.id] = Math.round(o * 10) / 10; });
+      var body = JSON.stringify(P); if (!Object.keys(P).length || OWNPUB.last === dg + body) return;
+      OWNPUB.last = dg + body;
+      syncPut("cbb/" + dg + "/own.json", JSON.stringify({ kind: "own", slate: slate.day + "_" + dg, at: new Date().toISOString(), gj: !!(typeof fvbGj === "function" && fvbGj()), browser: !!(F && F.fvb), players: P }));
+    } catch (e) {}
+  }, 4000);
+}
 function ownLine() {
+  ownPublish();
   var el = $("ownLine"); if (!el) return;
   el.hidden = !slate; if (!slate) return;
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
