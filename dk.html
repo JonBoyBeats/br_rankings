@@ -393,6 +393,15 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   .swapcard { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-size: 13px; }
   .swapcard .hd { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; }
   .swapcard .sw { font-family: var(--mono); font-size: 12.5px; margin: 3px 0; } .swapcard .sw b { color: var(--live); }
+  #swapActs[hidden] { display: none !important; }
+  .swtw { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; max-height: 72vh; overflow-y: auto; }
+  table.swt { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 12.5px; }
+  table.swt th { position: sticky; top: 0; z-index: 2; background: var(--bg, #0b0f17); text-align: left; padding: 5px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted, #8b95a7); cursor: pointer; user-select: none; white-space: nowrap; border-bottom: 1px solid var(--line-strong); }
+  table.swt th.on { color: inherit; } table.swt th.r, table.swt td.r { text-align: right; }
+  table.swt td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; } table.swt td.mono { font-family: var(--mono); }
+  table.swt tr.swr.keep td { opacity: .6; } table.swt td .st1 { white-space: nowrap; } table.swt td .st1 b { color: var(--live); }
+  table.swt td.held { color: var(--warn, #e0a030); } table.swt td .pos { color: var(--live); } table.swt td .neg { color: var(--bad); }
+  table.swt button.swx { height: 22px; min-width: 24px; padding: 0 4px; } table.swt tr.swd > td { padding: 0 6px 6px; border-top: 0; }
   .swapcard label { display: flex; align-items: center; gap: 6px; margin-top: 4px; } .swapcard.keep { opacity: .7; }
   table.qsim tbody tr { cursor: pointer; } table.qsim tbody tr.on td { background: rgba(77, 196, 141, .14); }
   table.quick th { font-size: 11px; color: var(--muted); font-weight: 500; } table.quick tfoot td { font-weight: 600; border-top: 1px solid var(--line, #2a3140); }
@@ -657,16 +666,16 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex-basis:100%">
     <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
     <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
-    <button type="button" class="primary" id="swapRun" title="Late swap">LATE SWAP</button></div>
+    <button type="button" class="primary" id="swapRun" title="Late swap">LATE SWAP</button>
+    <span id="swapActs" hidden style="display:contents"><button type="button" id="swapAll" title="Tick every proposed swap">Accept all</button><button type="button" id="swapNone" title="Untick every swap">Accept none</button>
+      <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></span></div>
   </div>
+  <div class="note" id="swapUp" hidden></div>
+  <div class="note" id="swapSum" hidden></div>
   <div class="note" id="swapList"></div>
   <div class="status" id="swapStatus"></div>
   <div class="note" id="swapEV" hidden></div>
-  <div class="opts" id="swapActsTop" hidden><button type="button" id="swapAllTop">Accept all</button><button type="button" id="swapExportTop" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
   <div id="swapBox"></div>
-  <div class="opts" id="swapActs" hidden><button type="button" id="swapAll">Accept all</button><button type="button" id="swapNone">Accept none</button>
-    <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
-  <div class="note" id="swapUp" hidden></div>
   <div id="swapOwn"></div>
   </section>
 
@@ -7511,8 +7520,8 @@ function swapFieldUi() {
 function swapFirstNight() { var d = null; try { d = localStorage.getItem("dkcbb:swapUpDay"); } catch (e) {} return !d || !!(slate && d === slate.day); }
 function renderSwapUp() {
   var el = $("swapUp"); if (!el) return;
-  el.hidden = !SWAP.pend;
-  el.innerHTML = !SWAP.pend ? "" : '<button type="button" id="swapUploaded">Uploaded \u2713</button> Tap once DraftKings has taken the file: the next Late swap starts from the swapped lineups.' +
+  el.hidden = !SWAP.pend && !SWAP.upAt;
+  el.innerHTML = !SWAP.pend ? (SWAP.upAt ? "Uploaded \u2713 " + new Date(SWAP.upAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ": the next Late swap starts from your swapped lineups. The swap log saved itself on export." : "") : '<button type="button" id="swapUploaded">Uploaded \u2713</button> Tap once DraftKings has taken the file: the next Late swap starts from the swapped lineups.' +
     (swapFirstNight() ? '<div class="bad" id="swapUpFirst"><b>First swap tonight: confirm DK accepted the upload</b> (Lineups \u2192 Edit Entries shows the new players). If DK rejected it, download a fresh Edit Entries file and add it as your entries file before the next tip.</div>' : "");
 }
 /* a fresh entries file against the state (and a pending export): {msg} naming what differs */
@@ -7699,6 +7708,7 @@ async function swapRun() {
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
   for (var k = 0; k < S; k++) { var pp = DKSim.nightPoints(cx, fieldDoc.z, 1); nights.push(ids.map(function (id) { return pp[id] || 0; })); }
   var own = swapOwn(at), out = [], notes = [], EX = swapExpoState(), noPay = [], jobs = [];
+  SWAP.holdOwn = own;        // the table's ownership-change column (display only)
   SWAP.ent.rows.forEach(function (r) {       // the contests we hold entries in (the Contest picker's one if set), whichever field runs
     var c = (slate.contests || []).find(function (y) { return String(y.id) === r.contestId; });
     if (c && !(c.payouts && c.payouts.length) && (!$("swapOnly").value || r.contestId === $("swapOnly").value) && noPay.indexOf(c.name || r.contestId) < 0) noPay.push(c.name || r.contestId); });
@@ -7762,7 +7772,7 @@ async function swapRun() {
   var evGame = {}; rows.forEach(function (r) { if (r.event && !evGame[r.event]) evGame[r.event] = r.game || r.event; });
   SWAP.nostats = ls.unknown.map(function (e) { return { game: evGame[e], fpts: false }; }).concat(ls.fpts.map(function (e) { return { game: evGame[e], fpts: true }; }));
   SWAP.live = gamesLive(ls, plays, at, gstat);         // the Games bar's live points and clocks (display only)
-  SWAP.res = out; SWAP.by = by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {};
+  SWAP.res = out; SWAP.by = by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null;
   out.forEach(function (p) { if (p.steps.length) SWAP.acc[p.entryId] = 1; });     // the main run's pick accepted by default
   renderSwap(); renderSteps();
   var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
@@ -7822,7 +7832,10 @@ function renderSwap() {
       (hist.length > 1 ? ' <span class="mut">· earlier: ' + hist.slice(-5, -1).map(function (h) { return t(h.at) + " $" + h.ev.toFixed(2) + (h.n !== R.length ? " (" + h.n + ")" : ""); }).join(", ") + "</span>" : "");
   })();
   renderGamesBar();
-  $("swapBox").innerHTML = R.map(function (p0) {
+  /* One compact table (2026-12-22, Jon: "a much more condensed version of late swap output ... maybe just a table"): a row an
+     entry with a proposal, a hold or an Out player left; the rest counted and behind Show all. The full card of before opens
+     under the row (the caret). Display only: the proposals, the export and the log are as before. */
+  var cardOf = function (p0) {
     var p = swapPick(p0), last = p.steps.length ? p.steps[p.steps.length - 1].score : p.cur, prev = p.cur;
     // an Out player still in the lineup after the swaps (2026-11-23, Wright): never silently kept
     var outLeft = (p.next || []).filter(function (id) { var r = byId(id); return r && r.status === "Out" && !(Date.parse(r.game_start || "") < SWAP.at); });
@@ -7840,8 +7853,52 @@ function renderSwap() {
         (SWAP.use[p.entryId] === "alt" ? " checked" : "") + "> " + chalkTxt(p0.alt.chalk) + "</label></div>" +
         '<div class="mut" style="font-size:12px">' + (SWAP.use[p.entryId] === "alt" ? chalkTxt(p0.chalk) : chalkTxt(p0.alt.chalk)) + ":</div>" + lines(SWAP.use[p.entryId] === "alt" ? p0 : p0.alt) : "") +
       (outLeft.length ? '<div class="bad"><b>Still holds ' + outLeft.map(function (id) { return esc(byId(id).name); }).join(", ") + " (Out)</b>: no legal swap found here; swap him by hand on DraftKings.</div>" : "") +
-      (p.steps.length ? '<label><input type="checkbox" class="swapAcc" data-id="' + esc(p.entryId) + '"' + (SWAP.acc[p.entryId] ? " checked" : "") + "> Accept</label>" : "") + "</div>";
-  }).join("");
+      "</div>";
+  };
+  var HO = SWAP.holdOwn || {}, sumOwn = function (ids) { return (ids || []).reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
+  var pjOf = function (id) { var r = byId(id); return r && r.status !== "Out" ? proj(r) || 0 : 0; };
+  var entIds = {}; ((SWAP.ent0 || SWAP.ent || {}).rows || []).concat((SWAP.ent || {}).rows || []).forEach(function (r) { entIds[r.entryId] = r.ids; });
+  var info = R.map(function (p0, i) {
+    var p = swapPick(p0), h = !p.steps.length && p.held ? p.held : null, pairs = p.steps.length ? p.steps.map(function (x) { return x.swap; }) : h ? h.steps || [] : [];
+    var last = p.steps.length ? p.steps[p.steps.length - 1].score : p.cur;
+    var outLeft = (p.next || []).filter(function (id) { var r = byId(id); return r && r.status === "Out" && !(Date.parse(r.game_start || "") < SWAP.at); });
+    var dp = pairs.length ? pairs.reduce(function (t, w) { return t + pjOf(w[1]) - pjOf(w[0]); }, 0) : null;
+    var ob = h && h.own ? h.own[0] : sumOwn(entIds[p.entryId]), oa = h && h.own ? h.own[1] : p.steps.length ? sumOwn(p.steps[p.steps.length - 1].ids) : ob;
+    var dOwn = !pairs.length ? null : h && h.kind === "drop" ? h.drop : ob > 0 ? (oa - ob) / ob : null;
+    return { p0: p0, p: p, i: i, h: h, pairs: pairs, last: last, outLeft: outLeft, dp: dp, dOwn: dOwn, act: !!(p.steps.length || h || outLeft.length),
+             status: p.steps.length ? (SWAP.acc[p.entryId] ? 0 : 1) : h ? 2 : outLeft.length ? 3 : 4 };
+  });
+  var ts = SWAP.tsort, tv = { contest: function (x) { return String(x.p0.contest || ""); }, entry: function (x) { return x.p0.rank || 1e9; }, swap: function (x) { return x.pairs.length; },
+    proj: function (x) { return x.dp; }, own: function (x) { return x.dOwn; }, top1: function (x) { return x.last.top1; }, status: function (x) { return -x.status; } };
+  if (ts && tv[ts.k]) info.sort(function (a, b) { var x = tv[ts.k](a), y = tv[ts.k](b), nx = x == null, ny = y == null; if (nx !== ny) return nx ? 1 : -1;
+    return (nx ? 0 : typeof x === "string" ? (x < y ? -1 : x > y ? 1 : 0) * -ts.d : (x - y) * ts.d) || a.i - b.i; });
+  var nAct = info.filter(function (x) { return x.act; }).length, nSw = info.filter(function (x) { return x.p.steps.length; }).length, nAcc = info.filter(function (x) { return x.p.steps.length && SWAP.acc[x.p.entryId]; }).length;
+  var nDead = info.filter(function (x) { return x.h && x.h.kind === "dead"; }).length, nDrop = info.filter(function (x) { return x.h && x.h.kind === "drop"; }).length;
+  var sum = $("swapSum");
+  if (sum) { sum.hidden = !R.length;
+    sum.innerHTML = !R.length ? "" : "<b>" + R.length + "</b> entr" + (R.length === 1 ? "y" : "ies") + " \u00b7 <b>" + nSw + "</b> with a swap \u00b7 held: <b>" + nDead + "</b> no real shot at the top, <b>" + nDrop + "</b> ownership drop \u00b7 accepted <b>" + nAcc + "</b> \u00b7 " + (R.length - nAct) + " with nothing to do " +
+      '<label style="display:inline-flex;gap:4px;align-items:center;margin-left:6px"><input type="checkbox" id="swapShowAll"' + (SWAP.showAll ? " checked" : "") + "> show all</label>"; }
+  var short = function (c) { return String(c || "").replace(/^(CBB|NBA)\s+/i, "").replace(/\s*\[.*$/, "").replace(/\s*\(.*$/, "").slice(0, 26); };
+  var sg = function (v, d) { return v == null ? "\u2013" : '<span class="' + (v > 0.0049 ? "pos" : v < -0.0049 ? "neg" : "") + '">' + (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "</span>"; };
+  var th = function (k, lab, cls, tip) { var on = ts && ts.k === k; return '<th data-ss="' + k + '" class="' + (cls || "") + (on ? " on" : "") + '" title="' + esc(tip) + '">' + lab + (on ? (ts.d < 0 ? " \u2193" : " \u2191") : "") + "</th>"; };
+  $("swapBox").innerHTML = !R.length ? "" : '<div class="swtw"><table class="swt" id="swapTbl"><thead><tr>' +
+    th("contest", "Contest", "", "The contest") + th("entry", "Entry", "", "Entry, its place in the standings file and its points now; sorts by place") +
+    th("swap", "Out \u2192 In", "", "Each swap, one a line (held swaps: the ones not made)") + th("proj", "Proj", "r", "The page's projection coming in minus going out") +
+    th("own", "Own", "r", "Change in the lineup's summed projected ownership: the number the " + Math.round(100 * SWAP_HOLD.drop) + "% hold reads") +
+    th("top1", "Top 1%", "r", "Chance of a top-1% finish: now \u2192 with the swaps; sorts by after") + th("status", "Status", "", "Accept, or why it is held") + '<th title="Open the full card"></th></tr></thead><tbody>' +
+    info.map(function (x) {
+      var p0 = x.p0, p = x.p, id = p.entryId, open = !!(SWAP.open && SWAP.open[id]);
+      var st = p.steps.length ? '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="swapAcc" data-id="' + esc(id) + '"' + (SWAP.acc[id] ? " checked" : "") + "> Accept</label>" :
+        x.h ? '<span title="' + esc(swapHeldTxt(x.h, nm)) + '">Held: ' + (x.h.kind === "dead" ? "top-1% chance " + (100 * x.h.top1).toFixed(1) + "%" : "ownership " + Math.round(100 * x.h.drop) + "%") + "</span>" :
+        x.outLeft.length ? '<span class="bad">Out player left: swap by hand</span>' : (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? "No payouts" : "Keep";
+      return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (x.act || SWAP.showAll ? "" : " hidden") + '><td title="' + esc(p0.contest) + '">' + esc(short(p0.contest)) + "</td>" +
+        '<td class="mono">\u2026' + esc(id.slice(-4)) + (p0.rank ? " \u00b7 #" + p0.rank : "") + (p0.now != null ? " \u00b7 " + p0.now : "") + "</td>" +
+        "<td>" + (x.pairs.length ? x.pairs.map(function (w) { return '<div class="st1">' + esc(initialLast(nm(w[0]))) + " \u2192 <b>" + esc(initialLast(nm(w[1]))) + "</b></div>"; }).join("") : "\u2013") + "</td>" +
+        '<td class="r mono" data-c="proj">' + sg(x.dp, 1) + '</td><td class="r mono" data-c="own">' + (x.dOwn == null ? "\u2013" : sg(100 * x.dOwn, 0) + "%") + "</td>" +
+        '<td class="r mono" data-c="top1">' + (100 * p.cur.top1).toFixed(1) + "% \u2192 " + (100 * x.last.top1).toFixed(1) + "%</td>" +
+        '<td class="' + (x.h ? "held" : "") + '" data-c="status">' + st + '</td><td><button type="button" class="swx" data-open="' + esc(id) + '" aria-expanded="' + open + '" title="The full card: payout, cash, skipped swaps, rule warnings, the field">' + (open ? "\u25be" : "\u25b8") + "</button></td></tr>" +
+        '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="8">' + cardOf(p0) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
 }
 /* A swap passed over (2026-12-12, Jon via the hub, the late swap audit): the entry's best swap would have made it the same lineup
    (player set) as another of your entries in the contest, or put a player past his contest type's Max exposure (swapExpoHooks),
@@ -7866,7 +7923,7 @@ function swapExport() {
   swapLog(edits); syncBuild();          // a late swap exported: the auto-save (2026-12-02)
   // what's entered now (once uploaded): the next run, the swap pack and the Live page start from the swapped lineups
   var pe = DKSwap.parseEntries(x.csv);
-  if (pe && !pe.error) { SWAP.pend = { ent: pe, text: x.csv }; renderSwapUp(); }      // the state moves on Uploaded ✓ (NBA too from 2026-12-11)
+  if (pe && !pe.error) { SWAP.pend = { ent: pe, text: x.csv }; SWAP.upAt = 0; renderSwapUp(); }      // the state moves on Uploaded ✓ (NBA too from 2026-12-11)
   return "Exported " + x.n + " edited entr" + (x.n === 1 ? "y" : "ies") + ". Upload it at Lineups → Edit Entries, then tap Uploaded \u2713.";
 }
 /* Your lineups as entered (2026-11-23, the owner: the Live page showed the build's exposure after late swaps): the entries
@@ -8487,7 +8544,7 @@ $("swapStand").addEventListener("change", function (e) { var inp = e.target, see
   $("swapStatus").textContent = ""; }, function (err) { inp.value = ""; $("swapStatus").innerHTML = '<span class="bad">' + esc(err.message) + "</span>"; }); });
 document.addEventListener("click", function (e) {
   if (e.target && e.target.id === "swapUploaded" && SWAP.pend) {     // the state moves to the uploaded file
-    SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = SWAP.pend.ent; SWAP.entText = SWAP.pend.text; SWAP.pend = null;
+    SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = SWAP.pend.ent; SWAP.entText = SWAP.pend.text; SWAP.pend = null; SWAP.upAt = Date.now();
     try { if (!localStorage.getItem("dkcbb:swapUpDay") && slate) localStorage.setItem("dkcbb:swapUpDay", slate.day); } catch (e2) {}
     swapSave(); swapMine(); renderSwapList(); renderSwapUp(); $("swapStatus").textContent = "Uploaded: the next Late swap starts from your swapped lineups.";
   }
@@ -8524,6 +8581,11 @@ $("swapPackLoad").addEventListener("change", function (e) { var inp = e.target, 
 $("swapRun").addEventListener("click", function () { $("swapRun").disabled = true;
   swapRun().then(function (m) { $("swapStatus").innerHTML = swapNoLiveHtml() + esc(m); }, function (e) { $("swapStatus").innerHTML = '<span class="bad">' + esc(e.message) + "</span>"; })
     .then(function () { $("swapRun").disabled = false; }); });
+$("swapBox").addEventListener("click", function (e) {
+  var h = e.target.closest("th[data-ss]"); if (h) { var k = h.dataset.ss; SWAP.tsort = SWAP.tsort && SWAP.tsort.k === k ? (SWAP.tsort.d < 0 ? { k: k, d: 1 } : null) : { k: k, d: -1 }; renderSwap(); return; }
+  var o = e.target.closest("button[data-open]"); if (o) { SWAP.open = SWAP.open || {}; if (SWAP.open[o.dataset.open]) delete SWAP.open[o.dataset.open]; else SWAP.open[o.dataset.open] = 1; renderSwap(); }
+});
+$("swapSum").addEventListener("change", function (e) { if (e.target && e.target.id === "swapShowAll") { SWAP.showAll = e.target.checked; renderSwap(); } });
 $("swapBox").addEventListener("change", function (e) {
   var u = e.target.closest(".swapUse"); if (u) { SWAP.use[u.dataset.id] = u.value; var p = (SWAP.res || []).find(function (x) { return x.entryId === u.dataset.id; });
     if (p && swapPick(p).steps.length) SWAP.acc[u.dataset.id] = 1; else delete SWAP.acc[u.dataset.id]; renderSwap(); return; }
@@ -9880,12 +9942,6 @@ function rowChange(e) {
   $(id).addEventListener("change", function () { if (slate) renderRules(); });
 });
 load();
-// Accept all and Export DK entries at the top of the proposed swaps too (2026-12-11, item 19; display only): each presses the bottom one
-$("swapAllTop").addEventListener("click", function () { $("swapAll").click(); });
-$("swapExportTop").addEventListener("click", function () { $("swapExport").click(); });
-function swapTopSync() { $("swapActsTop").hidden = $("swapActs").hidden; $("swapExportTop").disabled = $("swapExport").disabled; }
-if (typeof MutationObserver === "function") { var swapTopObs = new MutationObserver(swapTopSync); swapTopObs.observe($("swapActs"), { attributes: true }); swapTopObs.observe($("swapExport"), { attributes: true }); }
-swapTopSync();
 </script>
 </body>
 </html>

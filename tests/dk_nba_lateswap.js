@@ -69,7 +69,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const o = { msg, pend: !!SWAP.pend, shown: !$("swapUp").hidden, btn: !!$("swapUploaded"), same: SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === before,
                 logField: log.field, logHc: "hc" in log, logStand: log.stand };
     $("swapUploaded").click();
-    o.moved = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === p.next.join() && !SWAP.pend && $("swapUp").hidden;
+    o.moved = SWAP.ent.rows.find(r => r.entryId === p.entryId).ids.join() === p.next.join() && !SWAP.pend && !$("swapUploaded") && /^Uploaded \u2713 /.test($("swapUp").textContent);        // 2026-12-22: the button gives way to a plain status at the top
     return o;
   });
   check("an export waits for Uploaded ✓ (the state as it was), the tap moves it to the export", !up.none && up.pend && up.shown && up.btn && up.same && up.moved &&

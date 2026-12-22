@@ -2079,7 +2079,7 @@ function audit(name, L, o) {
     // 2026-12-11 (Jon's desktop batch): each step's top holds its inputs and buttons, the rest below the player list
     const low = { bank: ["apLow", "apV2Note", "apPrevGrid", "apReview", "levW", "stackN", "maxOwn", "lowN", "ruleList", "bankDraw", "bankDraw9", "ideaName", "labBox"], cut: ["cutMode", "cutRank", "cutKeep", "cutPct", "valLine", "varRun"],
                   fill: ["qbRow", "nbSum", "nbList", "nbDetails", "nbTabsNote"], swap: ["gamesBar", "swapNote", "swapAdv", "swapPackSave"] };
-    const top = { bank: ["minSal", "maxTeam", "apVer", "apRun", "apReplay", "apStatus"], cut: ["entriesFile", "cutNights", "cutRun", "varN", "cutHow"], fill: ["profBox", "fillSet", "pfRun", "pfExport"], swap: ["swapStand", "swapEnt", "swapOnly", "swapSort", "swapRun", "swapActsTop"] };
+    const top = { bank: ["minSal", "maxTeam", "apVer", "apRun", "apReplay", "apStatus"], cut: ["entriesFile", "cutNights", "cutRun", "varN", "cutHow"], fill: ["profBox", "fillSet", "pfRun", "pfExport"], swap: ["swapStand", "swapEnt", "swapOnly", "swapSort", "swapRun", "swapActs"] };
     // 2026-12-11 (Jon's follow-up, items 21-25): Bank's one line; CUT / FILL / LATE SWAP / BANK; Fill settings on top, green and closed
     const line = [...document.getElementById("bankMain").querySelectorAll("input, select, button:not([hidden])")].map(x => x.id).join();
     const names = ["apRun", "cutRun", "pfRun", "swapRun"].map(id => document.getElementById(id).textContent).join("|");
@@ -3091,6 +3091,54 @@ function audit(name, L, o) {
   check("Swap: standings + entries file -> one card for the entry with its proposal (or keep), the status naming the contest, field and draws; Export off; the step label counts",
         sw1.cards === 1 && sw1.res.length === 1 && /60 entries \(0 unmatched\)/.test(sw1.status) && sw1.exportOff && /Swap/.test(sw1.label) &&
         sw1.res[0].next.length === 8 && swIn.started.every(id => sw1.res[0].next[swIn.ours.indexOf(id)] === id), JSON.stringify(sw1));
+  // the Swap step's layout (2026-12-22, Jon): one bar at the top, one compact table, the full card behind the caret
+  const swLay = await pg.evaluate(() => {
+    const keep = { res: SWAP.res, acc: SWAP.acc, use: SWAP.use, open: SWAP.open, tsort: SWAP.tsort, showAll: SWAP.showAll }, p = SWAP.res[0];
+    const notStarted = id => !(Date.parse(byId(id).game_start || "") < SWAP.at);
+    const out = p.ids.find(id => id && notStarted(id)), ins = rows.filter(r => notStarted(r.id) && p.ids.indexOf(r.id) < 0 && r.status !== "Out").map(r => r.id);
+    const mk = (eid, o) => Object.assign({}, p, { entryId: eid, steps: [], next: p.ids.slice(), held: null, skipped: [] }, o);
+    const st = inn => [{ swap: [out, inn], ids: p.ids.map(id => id === out ? inn : id), score: Object.assign({}, p.cur, { top1: p.cur.top1 + 0.01 }) }];
+    SWAP.res = [mk("E0001", { steps: st(ins[0]) }), mk("E0002", { steps: st(ins[1]) }), mk("E0003", { held: { kind: "dead", top1: 0.001, steps: [[out, ins[2]]], own: [200, 190] } }),
+                mk("E0004", { held: { kind: "drop", drop: -0.31, steps: [[out, ins[3]]], own: [200, 138] } }), mk("E0005", {}), mk("E0006", {})];
+    SWAP.acc = { E0001: 1 }; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null; SWAP.showAll = false; renderSwap();
+    const q = s => [...document.querySelectorAll(s)], vis = e => !e.hidden && e.offsetParent !== null;
+    const bar = q("#stepSwap input[type=file], #stepSwap #swapOnly, #stepSwap #swapSort, #stepSwap #swapRun, #stepSwap #swapAll, #stepSwap #swapNone, #stepSwap #swapExport").map(e => e.id);
+    const o = { bar: bar.join(), dupes: q("#swapAllTop, #swapExportTop, #swapActsTop").length, above: !!(document.getElementById("swapExport").compareDocumentPosition(document.getElementById("swapBox")) & Node.DOCUMENT_POSITION_FOLLOWING),
+      head: q("#swapTbl thead th").map(e => e.textContent.trim()).join("|"), rows: q("#swapTbl tr.swr").length, shown: q("#swapTbl tr.swr").filter(vis).map(e => e.dataset.eid).join(),
+      cards: q("#swapBox .swapcard").length, cardsShown: q("#swapBox .swapcard").filter(vis).length, acc: q("#swapBox .swapAcc").length, accOn: q("#swapBox .swapAcc:checked").length,
+      sum: document.getElementById("swapSum").textContent.replace(/\s+/g, " ").trim(), exportOn: !document.getElementById("swapExport").disabled,
+      st: q("#swapTbl tr.swr").slice(0, 4).map(e => e.querySelector('[data-c="status"]').textContent.trim()), own4: document.querySelector('#swapTbl tr[data-eid="E0004"] [data-c="own"]').textContent,
+      proj1: document.querySelector('#swapTbl tr[data-eid="E0001"] [data-c="proj"]').textContent, projWant: proj(byId(ins[0])) - proj(byId(out)) };
+    document.querySelector('#swapTbl button[data-open="E0003"]').click();
+    o.open = q("#swapBox tr.swd").filter(vis).map(e => e.dataset.card).join(); o.openTxt = /Held: /.test(document.querySelector('#swapBox tr.swd[data-card="E0003"] .swapcard').textContent);
+    document.querySelector('#swapTbl button[data-open="E0003"]').click(); o.closed = q("#swapBox tr.swd").filter(vis).length;
+    const sa = document.getElementById("swapShowAll"); sa.checked = true; sa.dispatchEvent(new Event("change", { bubbles: true })); o.all = q("#swapTbl tr.swr").filter(vis).length;
+    const sa2 = document.getElementById("swapShowAll"); sa2.checked = false; sa2.dispatchEvent(new Event("change", { bubbles: true }));
+    const col = () => q("#swapTbl tr.swr").filter(vis).map(e => parseFloat(e.querySelector('[data-c="own"]').textContent.replace("\u2212", "-")));
+    document.querySelector('#swapTbl th[data-ss="own"]').click(); o.s1 = col(); document.querySelector('#swapTbl th[data-ss="own"]').click(); o.s2 = col();
+    document.querySelector('#swapTbl th[data-ss="own"]').click(); o.s3 = q("#swapTbl tr.swr").filter(vis).map(e => e.dataset.eid).join();
+    document.getElementById("swapNone").click(); o.none = q("#swapBox .swapAcc:checked").length; document.getElementById("swapAll").click(); o.allAcc = q("#swapBox .swapAcc:checked").length;
+    SWAP.res = keep.res; SWAP.acc = keep.acc; SWAP.use = keep.use; SWAP.open = keep.open; SWAP.tsort = keep.tsort; SWAP.showAll = keep.showAll; renderSwap();
+    return o;
+  });
+  check("Swap layout: one bar at the top in the order he presses (files, Contest, Order, LATE SWAP, Accept all, Accept none, Export), above the output, no second copy below",
+        swLay.bar === "swapStand,swapEnt,swapOnly,swapSort,swapRun,swapAll,swapNone,swapExport" && swLay.dupes === 0 && swLay.above, JSON.stringify([swLay.bar, swLay.dupes, swLay.above]));
+  check("Swap layout: one table (Contest, Entry, Out -> In, Proj, Own, Top 1%, Status); a row an entry with a swap or a hold, the rest counted and behind Show all; one Accept box a swap",
+        swLay.head === "Contest|Entry|Out \u2192 In|Proj|Own|Top 1%|Status|" && swLay.rows === 6 && swLay.shown === "E0001,E0002,E0003,E0004" && swLay.all === 6 && swLay.acc === 2 && swLay.accOn === 1 &&
+        /^6 entries \u00b7 2 with a swap \u00b7 held: 1 no real shot at the top, 1 ownership drop \u00b7 accepted 1 \u00b7 2 with nothing to do/.test(swLay.sum), JSON.stringify([swLay.head, swLay.rows, swLay.shown, swLay.all, swLay.acc, swLay.accOn, swLay.sum]));
+  check("Swap layout: Status says Accept or why it is held; the held row's ownership change is the hold's own number; Proj is in minus out",
+        /Accept/.test(swLay.st[0]) && /Held: top-1% chance 0\.1%/.test(swLay.st[2]) && /Held: ownership \u221231%|Held: ownership -31%/.test(swLay.st[3]) && /31%/.test(swLay.own4) &&
+        Math.abs(parseFloat(swLay.proj1.replace("\u2212", "-")) - swLay.projWant) < 0.051, JSON.stringify([swLay.st, swLay.own4, swLay.proj1, swLay.projWant]));
+  check("Swap layout: every entry's full card is still there, closed until its caret is tapped; Accept all / none work from the bar",
+        swLay.cards === 6 && swLay.cardsShown === 0 && swLay.open === "E0003" && swLay.openTxt && swLay.closed === 0 && swLay.none === 0 && swLay.allAcc === 2, JSON.stringify([swLay.cards, swLay.cardsShown, swLay.open, swLay.openTxt, swLay.closed, swLay.none, swLay.allAcc]));
+  check("Swap layout: a header sorts (most first, then least first, then back to the Order selector's order)",
+        swLay.s1.filter(v => !isNaN(v)).every((v, i, a) => !i || v <= a[i - 1]) && swLay.s2.filter(v => !isNaN(v)).every((v, i, a) => !i || v >= a[i - 1]) && swLay.s3 === swLay.shown, JSON.stringify([swLay.s1, swLay.s2, swLay.s3]));
+  {
+    const vp = pg.viewportSize(); await pg.setViewportSize({ width: 390, height: 800 });
+    const ph = await pg.evaluate(() => { const w = document.querySelector("#swapBox .swtw"), bar = document.getElementById("swapRun").closest(".opts"); return [document.documentElement.scrollWidth <= window.innerWidth + 1, !w || w.getBoundingClientRect().right <= window.innerWidth + 1, bar.getBoundingClientRect().right <= window.innerWidth + 1]; });
+    await pg.setViewportSize(vp);
+    check("Swap layout: at phone width the page does not scroll sideways (the table scrolls inside its own box)", ph.every(Boolean), JSON.stringify(ph));
+  }
   // kept in the browser: a reload (the slate loaded again) restores the standings and the entries file; the card shows
   // the live points at the button's moment
   const swKeep = await pg.evaluate(async () => {
@@ -3202,7 +3250,7 @@ function audit(name, L, o) {
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp();
     const up = { shown: !document.getElementById("swapUp").hidden, btn: !!document.getElementById("swapUploaded"), first: (document.getElementById("swapUpFirst") || {}).textContent || "", entSame: SWAP.ent.rows[0].ids.join() === before };
     document.getElementById("swapUploaded").click();
-    up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && document.getElementById("swapUp").hidden;
+    up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && !document.getElementById("swapUploaded") && /^Uploaded \u2713 /.test(document.getElementById("swapUp").textContent);        // 2026-12-22: a plain status in the button's place
     up.day = localStorage.getItem("dkcbb:swapUpDay") === slate.day; up.msg = document.getElementById("swapStatus").textContent;
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp(); up.firstSameDay = !!document.getElementById("swapUpFirst");
     localStorage.setItem("dkcbb:swapUpDay", "2000-01-01"); renderSwapUp(); up.laterNight = !document.getElementById("swapUpFirst") && !!document.getElementById("swapUploaded");
