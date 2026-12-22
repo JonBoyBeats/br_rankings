@@ -1137,3 +1137,27 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-20,158514,own team,FDU,FDU,-50.45,"summed 129% projected, 78% real",late news / scratch; blowout,
 2026-12-20,158514,own team,FSU,FSU,29.36,"summed 58% projected, 87% real",teammate out; Q status,
 2026-12-20,158514,own team,ASU,ASU,19.95,"summed 47% projected, 67% real",unexplained,
+2026-12-21,158516,minutes,Sash Gavalyugov,STC,-24.9,"25 projected, 0 played",late news / scratch,
+2026-12-21,158516,minutes,Patrick Ngongba II,DUKE,-23.9,"24 projected, 0 played",late news / scratch; blowout; Q status,
+2026-12-21,158516,minutes,Cameron Williams,DUKE,19.4,"10 projected, 29 played",teammate out; newcomer / few games; blowout,
+2026-12-21,158516,minutes,Trevor Polite,NIU,-17.8,"18 projected, 0 played",late news / scratch; minutes role change; newcomer / few games; blowout,
+2026-12-21,158516,minutes,Lamar Washington,BSU,17.5,"16 projected, 33 played",unexplained,
+2026-12-21,158516,shape,BAMA,BAMA,-15.18,top-2 share ours 35% vs real 50%,Q status,
+2026-12-21,158516,shape,TTU,TTU,-15.07,top-2 share ours 35% vs real 50%,blowout; Q status,
+2026-12-21,158516,shape,STC,STC,-11.15,top-2 share ours 26% vs real 37%,late news / scratch,
+2026-12-21,158516,Vegas,ORST,ORST,-41.35,"implied 82.0, ours 179, real 137",unexplained,
+2026-12-21,158516,Vegas,GW,GW,40.2,"implied 72.5, ours 143, real 183",unexplained,
+2026-12-21,158516,Vegas,TTU,TTU,-28.05,"implied 68.5, ours 129, real 101",blowout; Q status,
+2026-12-21,158516,salary,Patrick Ngongba II,DUKE,-21.6,"projection -13.5 off the salary line; 21.6 projected, 0.0 real; $9300; vs last 5 minutes -1.2, EvanMiya +0.0, rate -5.1",late news / scratch; blowout; Q status,price (DK avg) (below)
+2026-12-21,158516,salary,JJ Mandaquit,ARIZ,-0.5,"projection +8.7 off the salary line; 23.0 projected, 22.5 real; $5100; vs last 5 minutes +2.4, EvanMiya +0.0, rate -1.0",teammate out; minutes role change; blowout; salary-value spot,price (DK avg) (above)
+2026-12-21,158516,salary,Jerquarius Stanback,BSU,-0.2,"projection -8.6 off the salary line; 0.2 projected, 0.0 real; $4000; vs last 5 minutes -2.2, EvanMiya +0.0, rate +0.1",minutes role change; stale DK avg,price (DK avg) (below)
+2026-12-21,158516,salary,Spencer Ahrens,BSU,-3.7,"projection +8.0 off the salary line; 25.7 projected, 22.0 real; $5800; vs last 5 minutes +1.1, EvanMiya +0.0, rate -4.0",salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-21,158516,salary,Derek Dixon,ARIZ,-2.45,"projection +7.9 off the salary line; 21.2 projected, 18.8 real; $4900; vs last 5 minutes +3.6, EvanMiya +0.0, rate +0.2",teammate out; blowout; salary-value spot,price (DK avg) (above)
+2026-12-21,158516,ownership,Cameron Williams,DUKE,26.52,"0% projected, 27% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; newcomer / few games; blowout,
+2026-12-21,158516,ownership,David Douglas Jr.,NIU,-20.93,"62% projected, 41% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; blowout; salary-value spot; chalk concentration,
+2026-12-21,158516,ownership,Trevin Jirak,IOWA,20.77,"32% projected, 52% real (CBB $4K Pull Up Jumper [$1K to 1st])",minutes role change; salary-value spot; chalk concentration,
+2026-12-21,158516,ownership,Elijah Mahi,STC,15.35,"17% projected, 33% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; chalk concentration,
+2026-12-21,158516,ownership,Chris Tadjo,STC,-15.29,"20% projected, 5% real (CBB $4K Pull Up Jumper [$1K to 1st])",teammate out; newcomer / few games,
+2026-12-21,158516,own team,ARIZ,ARIZ,45.09,"summed 66% projected, 111% real",teammate out; blowout,
+2026-12-21,158516,own team,NIU,NIU,-39.89,"summed 139% projected, 99% real",late news / scratch; blowout,
+2026-12-21,158516,own team,UTST,UTST,-39.88,"summed 74% projected, 34% real",unexplained,

@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-21T19:05Z",
-  "through": "2026-12-20",
+  "generated": "2026-12-22T16:33Z",
+  "through": "2026-12-21",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-21T16:26:30Z"
+  "source_grades_at": "2026-12-22T14:26:22Z"
  },
  "sections": [
   {
@@ -226,15 +226,15 @@
     },
     {
      "id": "1d",
-     "name": "Our scoring-rate bias by salary band",
-     "value": "<4.5k -8.4%, 4.5-6k -7.8%, 6-7.5k -5.1%, 7.5k+ -9.4% (last 7; 0 is right, minus = we were low)",
-     "verdict": "Changed: 7.5k+",
+     "name": "Projection bias by salary band: the final number",
+     "value": "<4.5k -5.7%, 4.5-6k -1.4%, 6-7.5k +2.9%, 7.5k+ +0.1% (last 7; 0 is right, minus = too low)",
+     "verdict": "Clean",
      "n": 26,
      "nights": 26,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
-     "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Per slate and band: our points a minute (sum of our points / sum of our minutes) against the real one, ours / real - 1. A bias across every band at once barely moves a lineup; one band drifting does.",
-     "feeds": "1a through our projection.",
+     "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Per slate and band, on the players Gajewski lists: sum of projected points / sum of actual points - 1, for the final number the page uses (the source rules from 2026-12-15, the median blend before; rebuilt from the banked files). Only the final is graded: red here means the number we play with is off. Ours and Gajewski's raw numbers sit underneath as context (ours runs a little low all season and his well high; the final lands between them). A bias across every band at once barely moves a lineup; one band drifting does.",
+     "feeds": "The final projection (2a); ours and Gajewski from 1a.",
      "columns": [
       "",
       "Last 7",
@@ -245,34 +245,106 @@
      "rows": [
       [
        "<4.5k",
-       "-8.4%",
-       "-1.7% (26)",
-       "-12.4% to +9.2%",
+       "-5.7%",
+       "+0.9% (26)",
+       "-11.4% to +13.7%",
        "Clean"
       ],
       [
        "4.5-6k",
-       "-7.8%",
-       "-3.0% (26)",
-       "-9.2% to +4.7%",
-       "Watch"
+       "-1.4%",
+       "+3.8% (26)",
+       "-4.0% to +11.9%",
+       "Clean"
       ],
       [
        "6-7.5k",
-       "-5.1%",
-       "-3.5% (26)",
-       "-8.5% to +1.7%",
+       "+2.9%",
+       "+1.2% (26)",
+       "-5.2% to +7.2%",
        "Clean"
       ],
       [
        "7.5k+",
-       "-9.4%",
-       "-2.2% (26)",
-       "-8.3% to +4.8%",
-       "Changed"
+       "+0.1%",
+       "+2.9% (26)",
+       "-2.9% to +9.2%",
+       "Clean"
       ]
      ],
-     "note": null
+     "note": null,
+     "extra": [
+      {
+       "title": "Context, not graded: ours (raw)",
+       "columns": [
+        "",
+        "Last 7",
+        "Season (slates)",
+        "Normal range"
+       ],
+       "rows": [
+        [
+         "<4.5k",
+         "-12.2%",
+         "-4.6% (26)",
+         "-16.4% to +7.6%"
+        ],
+        [
+         "4.5-6k",
+         "-8.0%",
+         "-1.9% (26)",
+         "-9.5% to +6.6%"
+        ],
+        [
+         "6-7.5k",
+         "-1.8%",
+         "-3.3% (26)",
+         "-9.6% to +2.9%"
+        ],
+        [
+         "7.5k+",
+         "-4.1%",
+         "-0.9% (26)",
+         "-7.5% to +6.4%"
+        ]
+       ]
+      },
+      {
+       "title": "Context, not graded: Gajewski",
+       "columns": [
+        "",
+        "Last 7",
+        "Season (slates)",
+        "Normal range"
+       ],
+       "rows": [
+        [
+         "<4.5k",
+         "+2.3%",
+         "+8.4% (26)",
+         "-5.4% to +24.2%"
+        ],
+        [
+         "4.5-6k",
+         "+9.7%",
+         "+14.9% (26)",
+         "+6.2% to +23.8%"
+        ],
+        [
+         "6-7.5k",
+         "+13.8%",
+         "+12.1% (26)",
+         "+4.5% to +19.4%"
+        ],
+        [
+         "7.5k+",
+         "+12.8%",
+         "+14.4% (26)",
+         "+9.1% to +20.0%"
+        ]
+       ]
+      }
+     ]
     },
     {
      "id": "1e",
@@ -561,9 +633,9 @@
     {
      "id": "3a",
      "name": "Ownership miss vs real",
-     "value": "2.28 (mean of nights)",
+     "value": "2.18 (mean of nights)",
      "verdict": "Keep",
-     "n": 1246,
+     "n": 1306,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "2.28 (the first 7 nights from 2026-12-15); reference 2.12 (research rebuild, different measure)",
@@ -582,18 +654,6 @@
       "Worse > 2 SE"
      ],
      "rows": [
-      [
-       "2026-12-15",
-       "158003",
-       1486,
-       113,
-       2.83,
-       0.48,
-       8.84,
-       6.63,
-       0.55,
-       ""
-      ],
       [
        "2026-12-16",
        "158423",
@@ -663,6 +723,18 @@
        0.36,
        13.38,
        5.11,
+       0.78,
+       ""
+      ],
+      [
+       "2026-12-21",
+       "158516",
+       1189,
+       173,
+       2.11,
+       0.28,
+       10.04,
+       5.01,
        0.78,
        ""
       ]
@@ -771,9 +843,9 @@
         ],
         [
          "2026-12-15_158003",
-         2.83,
+         null,
          2.72,
-         -0.11
+         null
         ],
         [
          "2026-12-16_158423",
@@ -887,12 +959,12 @@
     {
      "id": "4a",
      "name": "Pay-line miss by contest type",
-     "value": "4.94 pooled (our-entries weighted)",
-     "verdict": "Reading: 2 of 7 nights",
-     "n": 55,
+     "value": "5.25 pooled (our-entries weighted)",
+     "verdict": "Reading: 3 of 7 nights",
+     "n": 52,
      "nights": 7,
      "window": "rolling 7",
-     "baseline": "set from the first 7 nights from 2026-12-17 (2 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
+     "baseline": "set from the first 7 nights from 2026-12-17 (3 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
      "method": "The page's own P+D field for each contest's type (the nightly headless save: mains -> main, flagship, sharp -> small_sharp, small) against the contest's real standings without our entries, both scored on the night's DK points. 50 draws of min(N', field) lineups; a paying place maps by rank share. Places: flat payouts -> last paid, 5th, 10th; top-heavy -> 1st, last paid. Contest MAE = mean |sim - real| over its places; a night = the contests we entered, weighted by our entries.",
      "feeds": "3a (the ownership the field is drawn toward), plus Jon's Outs / X through Build field.",
      "columns": [
@@ -909,36 +981,36 @@
        "mains",
        25,
        420,
-       4.62,
-       0.68,
+       4.91,
+       0.53,
        7,
        6.895
       ],
       [
        "flagship",
-       7,
-       63,
-       6.94,
-       0.06,
-       7,
+       6,
+       56,
+       7.72,
+       0.08,
+       6,
        10.223
       ],
       [
        "sharp",
-       15,
-       26,
-       8.57,
-       -1.06,
-       7,
+       14,
+       23,
+       8.58,
+       -2.31,
+       6,
        10.272
       ],
       [
        "small",
-       8,
-       12,
-       7.74,
-       3.24,
-       6,
+       7,
+       11,
+       8.12,
+       3.22,
+       5,
        10.559
       ]
      ],
@@ -957,34 +1029,34 @@
        "rows": [
         [
          "dead",
-         0.36,
-         1.05,
-         -0.69,
+         0.37,
+         0.89,
+         -0.53,
          1,
          3
         ],
         [
          "unspent",
-         256.12,
-         162.82,
-         93.3,
-         6,
+         260.34,
+         166.82,
+         93.52,
+         5,
          0
         ],
         [
          "dup_rate",
-         17.88,
-         21.34,
-         -3.47,
+         18.21,
+         21.91,
+         -3.7,
          0,
          2
         ],
         [
          "top5",
-         277.48,
-         279.49,
-         -2.0,
-         1,
+         285.03,
+         284.55,
+         0.47,
+         2,
          0
         ]
        ]
@@ -996,10 +1068,6 @@
         "MAE"
        ],
        "rows": [
-        [
-         "2026-12-12_157997",
-         2.28
-        ],
         [
          "2026-12-13_157999",
          2.94
@@ -1023,6 +1091,10 @@
         [
          "2026-12-18_158507",
          2.53
+        ],
+        [
+         "2026-12-20_158514",
+         4.46
         ]
        ]
       }
@@ -1037,9 +1109,9 @@
     {
      "id": "5a",
      "name": "Bank coverage: real top 100 within 2",
-     "value": "74.6%",
+     "value": "73.5%",
      "verdict": "Holding",
-     "n": 2700,
+     "n": 2600,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "59.6%",
@@ -1053,23 +1125,23 @@
      "rows": [
       [
        "AP2 base",
-       70.1,
-       2700
+       68.9,
+       2600
       ],
       [
        "AP2 bust",
        34.6,
-       2700
+       2600
       ],
       [
        "AP2 shock",
-       25.0,
-       2700
+       26.7,
+       2600
       ],
       [
        "variant",
-       23.1,
-       2700
+       25.8,
+       2600
       ]
      ],
      "note": null
@@ -1077,9 +1149,9 @@
     {
      "id": "6a",
      "name": "Cut coverage: kept 2,000 vs real top 100 within 2",
-     "value": "55.5%",
+     "value": "57.4%",
      "verdict": "Keep",
-     "n": 2300,
+     "n": 2200,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "49.3% (flagship: real top 20)",
@@ -1094,14 +1166,6 @@
       "6a / 5a"
      ],
      "rows": [
-      [
-       "2026-12-15",
-       "158003",
-       86.4,
-       54.3,
-       5.2,
-       0.63
-      ],
       [
        "2026-12-16",
        "158423",
@@ -1149,6 +1213,14 @@
        17.3,
        1.0,
        0.5
+      ],
+      [
+       "2026-12-21",
+       "158516",
+       82.0,
+       66.9,
+       null,
+       0.82
       ]
      ],
      "note": null
@@ -1156,9 +1228,9 @@
     {
      "id": "7a",
      "name": "Entered coverage: entered vs real top 100 within 2",
-     "value": "19.3%",
+     "value": "23.2%",
      "verdict": "Holding",
-     "n": 2300,
+     "n": 1800,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "14.0%",
@@ -1174,17 +1246,17 @@
      "rows": [
       [
        "flagship",
-       86.0,
-       66.0,
-       30.5,
-       0.46
+       83.6,
+       67.0,
+       39.7,
+       0.59
       ],
       [
        "main",
-       72.0,
-       55.0,
-       16.9,
-       0.31
+       71.0,
+       57.0,
+       19.9,
+       0.35
       ]
      ],
      "note": null
@@ -1198,7 +1270,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "-$962.74 on $1378.85 fees (season -$1147.02)",
+     "value": "-$904.63 on $1084.10 fees (season -$1252.35)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -1216,15 +1288,6 @@
       "Night"
      ],
      "rows": [
-      [
-       "2026-12-15",
-       "158003",
-       -240.0,
-       -27.45,
-       84.0,
-       20.0,
-       -163.45
-      ],
       [
        "2026-12-16",
        "158423",
@@ -1278,6 +1341,15 @@
        null,
        null,
        -11.24
+      ],
+      [
+       "2026-12-21",
+       "158516",
+       -90.0,
+       -15.33,
+       null,
+       null,
+       -105.33
       ]
      ],
      "note": null
@@ -1314,9 +1386,9 @@
     {
      "id": "8a",
      "name": "Swap money: swapped vs unswapped",
-     "value": "+$185.85 last 7 (season +$241.46)",
+     "value": "+$16.28 last 7 (season +$241.46)",
      "verdict": "Keep",
-     "n": 388,
+     "n": 308,
      "nights": 7,
      "window": "rolling 7 plus season",
      "baseline": "$0 (no swap)",
@@ -1332,15 +1404,6 @@
       "Below -2 SE"
      ],
      "rows": [
-      [
-       "2026-12-12",
-       "157995",
-       97,
-       169.57,
-       84.61,
-       551.8,
-       ""
-      ],
       [
        "2026-12-15",
        "158003",
@@ -1393,6 +1456,15 @@
        1.86,
        1.86,
        116.2,
+       ""
+      ],
+      [
+       "2026-12-21",
+       "158516",
+       17,
+       0.0,
+       0.0,
+       -37.5,
        ""
       ]
      ],
