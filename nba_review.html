@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA DK review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* The NBA DraftKings slate review (Jon, 2026-12-22: "the bones for reviewing the slate similar to CBB ... only comparing
+     mins, ownership and proj to ETR"). Data: analysis/nba/dk/review/<slate>.json (scripts/dk_review_nba.py), index.json.
+     Per game, each team's table in the college review's order: Salary | Minutes (season average before the slate, played,
+     the difference: ETR's file carries no minutes) | Ownership (ETR's projection, real, the difference) | Projection (ETR,
+     ETR per $1k, scored, scored per $1k, scored minus ETR) | Exposure (Jon and the provisional cohort: the share of each
+     user's distinct lineups, green box a core, red box a fade; distinct lineups above each name). Every column sorts.
+     A note per player saves to the sync repo's nba_notes.json (the DK page's sync token), keyed by ESPN athlete id. */
+  :root { color-scheme: dark; --bg: #080b11; --card: #0f141d; --line: #1c212c; --line2: #2a3140; --mut: #8b94a4; --fg: #fff;
+          --green: #46b36b; --red: #e66767; --amber: #e0a43a; --blue: #5b8def; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 8px 16px 40px; }
+  h1 { font-size: 20px; margin: 10px 0 2px; }
+  .mut { color: var(--mut); } .sm { font-size: 12px; } .bad { color: var(--red); } .ok { color: var(--green); }
+  select, button, input { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line2); border-radius: 6px; padding: 5px 8px; }
+  button { cursor: pointer; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; } .tabs button.on { background: #1b2433; border-color: var(--fg); }
+  .team { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .thd { font-weight: 600; margin: 2px 0 6px; } .rvu b { display: inline-block; width: 30px; }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; table-layout: fixed; }
+  th, td { padding: 3px 4px; font-size: 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { font-family: "IBM Plex Mono", ui-monospace, monospace; } td.l { font-family: inherit; font-size: 13px; }
+  th { color: var(--mut); font-weight: 500; } th.l, td.l { text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  th.so { cursor: pointer; user-select: none; } th.so.on { color: var(--fg); }
+  th.grp { text-align: center; color: var(--fg); border-left: 1px solid var(--line2); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .gl { border-left: 1px solid var(--line2); } .pos { color: var(--green); } .neg { color: var(--red); }
+  tr.np td { color: var(--mut); } td.ck, th.ck { text-align: center; }
+  tr.ul th { padding: 0 3px; font-size: 10.5px; border: 0; text-align: center; }
+  .tag { display: inline-block; font-size: 9.5px; font-weight: 700; border-radius: 3px; padding: 0 3px; margin-right: 4px; background: #334; color: #cfd6e4; }
+  .tag.o { background: var(--red); color: #fff; } .tag.q { background: var(--amber); color: #111; }
+  .mk { display: inline-block; min-width: 24px; padding: 0 4px; border-radius: 4px; font-weight: 600; cursor: help; }
+  .mk.c { background: var(--green); color: #06130a; } .mk.f { background: var(--red); color: #1a0606; }
+  .mk.lu { background: transparent; border: 1px solid currentColor; } .mk.c.lu { color: var(--green); } .mk.f.lu { color: var(--red); }
+  .xp { color: var(--mut); cursor: help; }
+  .nb2 { border: 0; background: none; color: var(--mut); padding: 0 4px; font-size: 11px; } .nb2.has { color: var(--amber); }
+  tr.nr td { text-align: left; padding: 2px 3px 6px; } tr.nr input { width: min(680px, 70vw); } tr.nr .old { color: var(--mut); font-size: 11.5px; margin-top: 2px; font-family: Archivo, sans-serif; }
+  .bar { display: inline-block; height: 6px; background: var(--blue); border-radius: 2px; vertical-align: middle; margin-right: 5px; opacity: .8; }
+</style>
+</head>
+<body>
+<nav id="sitenav" data-sport="nba" data-page="dkreview"></nav><script src="sitenav.js"></script>
+<main>
+  <h1>NBA DK review</h1>
+  <div class="mut sm">A finished slate: what ETR had before lock beside what happened, and who the regulars built around. Click a header to sort; the pencil adds a note on a player.</div>
+  <div style="margin-top:10px"><span class="mut">Slate</span> <select id="slate"></select> <span id="msg" class="sm mut"></span></div>
+  <div id="users"></div>
+  <div class="tabs" id="gtabs"></div>
+  <div id="game"></div>
+</main>
+<script>
+"use strict";
+var S = { idx: null, doc: null, game: null, sort: { k: "etr", d: -1 }, notes: { kind: "nba_notes", players: {} }, nopen: {} };
+var DATA = window.NBA_REVIEW_DATA || "analysis/nba/dk/review/";
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function syncCfg() { return ls("dkcbb:sync") || { repo: "JonBoyBeats/dk-sync", token: "" }; }        // the DK page's sync settings (one token for both sports)
+function f1(x) { return x == null ? "–" : (Math.round(x * 10) / 10).toFixed(1); }
+function sgn(d) { return d == null ? "–" : Math.abs(d) < 0.05 ? "0.0" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1); }
+function dCls(d) { return d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg"; }
+function decode64(b) { return decodeURIComponent(escape(atob(String(b).replace(/\s/g, "")))); }
+async function getJSON(u) { try { var r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+
+function userMark(u, r) {        // {x, n, mark} or null: the college rule (core at core_at%+ of his distinct lineups; fade: the field at fade_field%+, he at fade_user% or less)
+  var U = S.doc.users && S.doc.users[u]; if (!U) return null;
+  var R = S.doc.rule, x = U.x[r.id] || 0;
+  return { x: x, n: U.lineups, mark: x >= R.core_at ? "core" : r.own != null && r.own >= R.fade_field && x <= R.fade_user ? "fade" : null };
+}
+function myMark(r) { var m = S.doc.marks; return !m ? null : (m.core || []).indexOf(r.id) >= 0 ? "core" : (m.fade || []).indexOf(r.id) >= 0 ? "fade" : null; }
+function chip(u, r, mine) {
+  var m = userMark(u, r), j = mine ? myMark(r) : null, mk = j || (m && m.mark), who = mine ? "me" : u;
+  var tip = (j ? "your " + j + " mark" + (m ? " · " : "") : "") + (m ? (mine ? "in " : u + ": in ") + f1(m.x) + "% of " + (mine ? "your " : "his ") + m.n + " distinct lineup" + (m.n === 1 ? "" : "s") + (r.own != null ? " · the field " + f1(r.own) + "%" : "") : j ? "" : u + ": no entries that night");
+  var txt = m ? String(Math.round(m.x)) : "·";
+  if (mk) return '<span class="mk ' + (mk === "core" ? "c" : "f") + (mine && !j ? " lu" : "") + '" data-chip="' + who + '" data-mk="' + mk + '" title="' + esc(tip) + '">' + txt + "</span>";
+  return '<span class="xp" data-chip="' + who + '" title="' + esc(tip) + '">' + (m && m.x > 0 ? txt : "·") + "</span>";
+}
+var COLS = [        // key, label, tip, value(r), group start
+  ["sal", "Sal", "salary", function (r) { return r.sal; }],
+  ["avg", "Avg", "his average minutes in the games he played before this slate (ETR's file carries no minutes)", function (r) { return r.avg_min; }, 1],
+  ["min", "Actual", "minutes played", function (r) { return r.min; }],
+  ["dmin", "Δ", "minutes played minus his average", function (r) { return r.avg_min == null ? null : r.min - r.avg_min; }],
+  ["eown", "ETR", "ETR's projected ownership (the page's Own)", function (r) { return r.etr_own; }, 1],
+  ["own", "Actual", "real ownership: every contest on file for this slate pooled, your entries left out", function (r) { return r.own; }],
+  ["down", "Δ", "real minus ETR's", function (r) { return r.own == null || r.etr_own == null ? null : r.own - r.etr_own; }],
+  ["etr", "ETR", "ETR's projection", function (r) { return r.etr; }, 1],
+  ["eval", "ETR val", "ETR's projection per $1k", function (r) { return r.etr == null || !r.sal ? null : r.etr / (r.sal / 1000); }],
+  ["dk", "Actual", "DraftKings points scored", function (r) { return r.dk; }],
+  ["val", "Val", "points scored per $1k", function (r) { return !r.sal ? null : r.dk / (r.sal / 1000); }],
+  ["dpts", "Δ", "points scored minus ETR's projection", function (r) { return r.etr == null ? null : r.dk - r.etr; }]
+];
+function users() { return [[S.doc.me, "You"]].concat(S.doc.cohort); }
+function sortVal(k, r) {
+  for (var i = 0; i < COLS.length; i++) if (COLS[i][0] === k) return COLS[i][3](r);
+  if (k === "name") return null;
+  var u = users().filter(function (x) { return "x:" + x[0] === k; })[0], U = u && S.doc.users[u[0]]; return U ? U.x[r.id] || 0 : null;
+}
+function ordered(rs) {
+  var k = S.sort.k, d = S.sort.d;
+  return rs.slice().sort(function (a, b) {
+    if (k === "name") return a.name < b.name ? d : a.name > b.name ? -d : 0;
+    var va = sortVal(k, a), vb = sortVal(k, b), na = va == null, nb = vb == null;
+    if (na !== nb) return na ? 1 : -1;
+    return (na ? 0 : (va - vb) * d) || (b.etr || 0) - (a.etr || 0);
+  });
+}
+function notesOf(e) { return e && S.notes.players[e] ? S.notes.players[e].slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; }) : []; }
+function teamTable(t) {
+  var T = S.doc.teams[t], U = S.doc.users, us = users();
+  var all = T.players, rs = ordered(all.filter(function (r) { return r.min > 0 || r.etr != null || (r.own || 0) >= 0.5; }));
+  function sh(k, lab, tip, cls) { var on = S.sort.k === k; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="' + esc(tip) + '">' + lab + (on ? (S.sort.d < 0 ? "▼" : "▲") : "") + "</th>"; }
+  var cols = '<col style="width:190px">' + COLS.map(function () { return '<col style="width:52px">'; }).join("") + us.map(function () { return '<col style="width:40px">'; }).join("");
+  var head = '<tr><th></th><th></th><th class="grp" colspan="3">Minutes</th><th class="grp" colspan="3">Ownership</th><th class="grp" colspan="5">Projection</th>' +
+    '<th class="grp" colspan="' + us.length + '" title="Each number: the share of that user\'s distinct lineups the player was in. Green box: a core (' + S.doc.rule.core_at + "%+, or your Core mark). Red box: a fade (the field at " + S.doc.rule.fade_field + "%+ and the user at " + S.doc.rule.fade_user + '% or less, or your Fade mark).">Exposure</th></tr>' +
+    '<tr class="ul"><th colspan="' + (COLS.length + 1) + '"></th>' + us.map(function (u, i) { return '<th class="mut' + (i ? "" : " gl") + '" data-uln="' + (i ? u[0] : "me") + '" title="distinct lineups that night">' + (U[u[0]] ? U[u[0]].lineups : "–") + "</th>"; }).join("") + "</tr>" +
+    "<tr>" + sh("name", esc(t), "player", "l") + COLS.map(function (c) { return sh(c[0], c[1], c[2], c[4] ? "gl" : ""); }).join("") +
+    us.map(function (u, i) { return sh("x:" + u[0], u[1], u[0], "ck" + (i ? "" : " gl")); }).join("") + "</tr>";
+  var nc = COLS.length + 1 + us.length;
+  return '<div class="tw"><table data-team="' + t + '"><colgroup>' + cols + "</colgroup><thead>" + head + "</thead><tbody>" + rs.map(function (r) {
+    var ns = notesOf(r.espn), cur = ns.filter(function (n) { return n.slate === S.doc.slate; })[0], dm = sortVal("dmin", r), dow = sortVal("down", r), dp = sortVal("dpts", r), ev = sortVal("eval", r), vl = sortVal("val", r);
+    var tag = (r.st ? '<span class="tag">S</span>' : "") + (r.status === "O" || r.status === "OUT" ? '<span class="tag o">OUT</span>' : r.status ? '<span class="tag q">' + esc(r.status) + "</span>" : "");
+    var main = '<tr data-row="' + r.id + '"' + (r.min > 0 ? "" : ' class="np"') + '><td class="l" title="' + esc(r.name) + '">' + tag + esc(r.name) +
+      (r.espn ? '<button class="nb2' + (ns.length ? " has" : "") + '" data-nbtn="' + r.espn + '" title="' + (ns.length ? "notes: show or hide" : "add a note") + '">✎</button>' : "") + "</td>" +
+      '<td data-c="sal">$' + (r.sal / 1000).toFixed(1) + "k</td>" +
+      '<td class="gl" data-c="avg">' + f1(r.avg_min) + '</td><td data-c="min"><i class="bar" style="width:' + Math.round(Math.min(48, r.min) / 48 * 18) + 'px"></i>' + f1(r.min) + '</td><td class="' + dCls(dm).trim() + '" data-c="dmin">' + sgn(dm) + "</td>" +
+      '<td class="gl" data-c="eown">' + (r.etr_own == null ? "–" : f1(r.etr_own) + "%") + '</td><td data-c="own">' + (r.own == null ? "–" : f1(r.own) + "%") + '</td><td class="' + dCls(dow).trim() + '" data-c="down">' + sgn(dow) + "</td>" +
+      '<td class="gl" data-c="etr">' + f1(r.etr) + '</td><td data-c="eval">' + f1(ev) + '</td><td data-c="dk">' + f1(r.dk) + '</td><td data-c="val">' + f1(vl) + '</td><td class="' + dCls(dp).trim() + '" data-c="dpts">' + sgn(dp) + "</td>" +
+      us.map(function (u, i) { return '<td class="ck' + (i ? "" : " gl") + '">' + chip(u[0], r, !i) + "</td>"; }).join("") + "</tr>";
+    var open = r.espn && (S.nopen[r.espn] != null ? S.nopen[r.espn] : ns.length > 0);
+    if (!open) return main;
+    var old = ns.filter(function (n) { return n !== cur; });
+    return main + '<tr class="nr" data-nrow="' + r.espn + '"><td colspan="' + nc + '"><input data-note="' + r.espn + '" maxlength="240" placeholder="a note on ' + esc(r.name) + '" value="' + esc(cur ? cur.note : "") + '"> <span class="sm" data-nsl="' + r.espn + '"></span>' +
+      (old.length ? '<div class="old">' + old.map(function (n) { return "<b>" + n.slate.slice(5, 10).replace("-", "/") + "</b> " + esc(n.note); }).join(" · ") + "</div>" : "") + "</td></tr>";
+  }).join("") + "</tbody></table></div>" + (all.length > rs.length ? '<div class="sm mut">+' + (all.length - rs.length) + " not in ETR's file who didn't play</div>" : "");
+}
+function games() { var g = {}; Object.keys(S.doc.teams).forEach(function (t) { (g[S.doc.teams[t].game] = g[S.doc.teams[t].game] || []).push(t); }); return g; }
+function render() {
+  var d = S.doc, G = games(), keys = Object.keys(G).sort(), U = d.users;
+  if (!G[S.game]) S.game = keys[0];
+  $("users").innerHTML = '<div class="team" data-users><div class="mut sm">The field that night: ' + d.field.contests.length + " contests on this slate, " + d.field.entries.toLocaleString("en-US") + " entries (yours left out of the ownership)</div>" +
+    users().map(function (u) { var x = U[u[0]]; return '<div class="rvu sm" data-user="' + u[0] + '"><b>' + u[1] + "</b> " + esc(u[0]) + ' <span class="mut">· ' + (x ? x.entries + " entries · " + x.lineups + " distinct lineup" + (x.lineups === 1 ? "" : "s") + " · top 10% with " + f1(x.top10) + "% of them" : "no entries that night") + "</span></div>"; }).join("") + "</div>";
+  $("gtabs").innerHTML = keys.map(function (k) { return '<button data-game="' + esc(k) + '"' + (k === S.game ? ' class="on"' : "") + ">" + esc(k) + "</button>"; }).join("");
+  var ts = G[S.game].slice().sort(function (a, b) { return S.game.indexOf(a) - S.game.indexOf(b); });
+  $("game").innerHTML = ts.map(function (t) { return '<div class="team" data-rvteam="' + t + '"><div class="thd">' + esc(t) + "</div>" + teamTable(t) + "</div>"; }).join("");
+}
+async function loadNotes() {
+  var c = syncCfg(); S.notes = { kind: "nba_notes", players: {} };
+  try {
+    if (c.token) { var g = await fetch("https://api.github.com/repos/" + c.repo + "/contents/nba_notes.json", { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token } });
+      if (g.ok) { var j = JSON.parse(decode64((await g.json()).content)); if (j && j.players) S.notes = j; } }
+    else { var r = await fetch("https://raw.githubusercontent.com/" + c.repo + "/main/nba_notes.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { var k = await r.json(); if (k && k.players) S.notes = k; } }
+  } catch (e) {}
+}
+function mergeNote(prev, espn, text, at) {        // one note per slate per player: editing replaces it, emptying removes it
+  var d = prev && prev.players ? prev : { kind: "nba_notes", players: {} }; d.kind = "nba_notes";
+  var L = (d.players[espn] || []).filter(function (n) { return n.slate !== S.doc.slate; });
+  if (text) L.push({ at: at, slate: S.doc.slate, note: text, by: "jon" });
+  if (L.length) d.players[espn] = L; else delete d.players[espn];
+  return d;
+}
+async function saveNote(espn, text) {
+  var el = document.querySelector('[data-nsl="' + espn + '"]'), say = function (c, t) { if (el) { el.className = "sm " + c; el.textContent = t; } };
+  var c = syncCfg(); if (!c.token) return say("bad", "No sync token on this browser (set it on the DK page's Sync).");
+  say("", "Saving…");
+  try {
+    var h = { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token }, url = "https://api.github.com/repos/" + c.repo + "/contents/nba_notes.json", sha, prev = null;
+    var g = await fetch(url, { cache: "no-store", headers: h });
+    if (g.ok) { var j = await g.json(); sha = j.sha; try { prev = JSON.parse(decode64(j.content)); } catch (e) {} } else if (g.status !== 404) throw new Error("read failed (" + g.status + ")");
+    var d = mergeNote(prev, espn, text.trim(), new Date().toISOString());
+    var r = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: "nba note " + S.doc.slate, content: btoa(unescape(encodeURIComponent(JSON.stringify(d, null, 1)))), sha: sha }) });
+    if (!r.ok) throw new Error("save failed (" + r.status + ")");
+    S.notes = d; say("ok", "Saved");
+  } catch (e) { say("bad", String(e.message || e)); }
+}
+async function openSlate(name) {
+  $("msg").textContent = "loading…";
+  var d = await getJSON(DATA + name + ".json");
+  if (!d) { $("msg").textContent = "no review file for " + name; return; }
+  S.doc = d; S.game = null; $("msg").textContent = ""; render();
+}
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("[data-sort]"); if (a) { var k = a.dataset.sort; S.sort = S.sort.k === k ? { k: k, d: -S.sort.d } : { k: k, d: k === "name" ? 1 : -1 }; return render(); }
+  var g = e.target.closest("[data-game]"); if (g) { S.game = g.dataset.game; return render(); }
+  var n = e.target.closest("[data-nbtn]"); if (n) { var id = n.dataset.nbtn, open = S.nopen[id] != null ? S.nopen[id] : notesOf(id).length > 0; S.nopen[id] = !open; return render(); }
+});
+document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.dataset && t.dataset.note != null) { var cur = notesOf(t.dataset.note).filter(function (n) { return n.slate === S.doc.slate; })[0]; if ((cur ? cur.note : "") !== t.value.trim()) saveNote(t.dataset.note, t.value); } });
+(async function () {
+  var idx = await getJSON(DATA + "index.json"), L = (idx && idx.slates) || [];
+  if (!L.length) { $("msg").textContent = "No review files yet."; return; }
+  S.idx = L;
+  $("slate").innerHTML = L.slice().reverse().map(function (s) { return '<option value="' + s.slate + '">' + s.day + " · " + s.games + " game" + (s.games === 1 ? "" : "s") + " · " + s.draft_group + "</option>"; }).join("");
+  $("slate").onchange = function () { openSlate(this.value); };
+  var q = new URLSearchParams(location.search).get("slate"), first = q && L.some(function (s) { return s.slate === q; }) ? q : L[L.length - 1].slate;
+  $("slate").value = first; await loadNotes(); await openSlate(first);
+})();
+</script>
+</body>
+</html>
