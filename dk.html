@@ -222,6 +222,7 @@
   .lx button { height: 24px; width: 26px; padding: 0; font-family: var(--mono); font-size: 11px; font-weight: 700; }
   .lx button.lock[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.excl[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #1a0500; }
+  .lx button.cbc[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
   .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
   @media (max-width: 620px) { .lx.cf { flex-wrap: wrap; row-gap: 2px; } }
@@ -1243,13 +1244,15 @@ function gjModeOn() { return CBB_ONLY && !!slate && String(slate.day || "") >= G
 function gjPer(r) { return (BLEND && BLEND.per && BLEND.per[r.id] && BLEND.per[r.id].gajewski) || null; }
 function gjFileOn() { return !!(BLEND && BLEND.sources && BLEND.sources.some(function (x) { return x.source === "gajewski"; })); }
 function gjListed(r) { var g = gjPer(r); return !!(g && g.min > 0 && g.fp != null && isFinite(+g.fp)); }
-function gjDefOut(r) { return !gjListed(r) || !!(BLEND && BLEND.x && BLEND.x[r.id]); }       // out of the pool by default in Gajewski mode
+function gjDefOut(r) { if (gjZeroOut(r)) return !state.ins[r.id]; return !gjListed(r) || !!(BLEND && BLEND.x && BLEND.x[r.id]); }       // out of the pool by default in Gajewski mode
+// Gajewski lists him at 0 minutes: ruled Out by default (Jon, 2026-12-22: "not X, he is ruled out"); Play (state.ins) brings him back
+function gjZeroOut(r) { var g = gjModeOn() && gjFileOn() ? gjPer(r) : null; return !!(g && g.min != null && +g.min === 0); }
 function gjHold() { return gjModeOn() && !gjFileOn() ? "No Gajewski file loaded for this slate: load it, or pick Projection source: Source rules (previous)" : null; }
 function gjNoNumber(r) { return gjModeOn() && !gjListed(r) && r.status !== "Out" && state.proj[r.id] == null && !(state.gjOurs && state.gjOurs[r.id]) && sheetHand(r.id) == null; }
 function gjProj(r) {
   if (gjListed(r)) return +gjPer(r).fp + sheetBump(r.id);
   if (state.gjOurs && state.gjOurs[r.id]) return DKSim.gatedProj(r, gate) * (minScale[r.id] || 1);       // ours, only on his tap
-  var h = state.deepIn[r.id] ? sheetHand(r.id) : null;
+  var h = state.deepIn[r.id] || (gjZeroOut(r) && state.ins[r.id]) ? sheetHand(r.id) : null;
   return h != null ? h : 0;
 }
 function gjUseOurs(id) { if (!state.gjOurs) state.gjOurs = {}; if (state.gjOurs[id]) delete state.gjOurs[id]; else state.gjOurs[id] = 1; save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); }
@@ -1476,7 +1479,7 @@ function minTip(r) {
 function gjBumpTxt(r) { if (!gjModeOn() || state.proj[r.id] != null || !gjListed(r)) return ""; var b = sheetBump(r.id); return b ? (b > 0 ? "+" : "\u2212") + Math.abs(b).toFixed(1) : ""; }
 function gjRowTags(r) {
   if (!gjModeOn() || !gjFileOn() || r.status === "Out" || gjListed(r)) return "";
-  var ours = !!(state.gjOurs && state.gjOurs[r.id]), inP = !!state.deepIn[r.id], hand = sheetHand(r.id), g = gjPer(r);
+  var ours = !!(state.gjOurs && state.gjOurs[r.id]), inP = !!state.deepIn[r.id] || (gjZeroOut(r) && !!state.ins[r.id]), hand = sheetHand(r.id), g = gjPer(r);
   var t = '<span class="tag sit gjnone" title="' + esc((g ? "Gajewski has him at 0 minutes" : "Gajewski doesn\u2019t list him") + ": out of your pool by default, and nothing fills his number in for you") + '">no Gajewski number</span>';
   if (inP || ours) t += (state.proj[r.id] != null ? "" : ours ? '<span class="tag gjours" title="Our own number, because you tapped use ours">ours</span>' : hand != null ? '<span class="tag gjhand" title="Your hand minutes x your hand rate from the minutes sheet">your hand number</span>' :
       '<span class="tag o gjnonum" title="He is back in your pool with no projection">no number: set Proj by hand or use ours</span>') +
@@ -1826,7 +1829,7 @@ function minStatus(r) { return r.status === "Out" && state.outs[r.id] && BLEND &
 function applyOuts() {
   minScale = {};
   rows.forEach(function (r) {
-    r.status = isDoubtful(r) ? (state.ins[r.id] ? "Questionable" : "Out") : state.outs[r.id] ? "Out" : feedOutIn(r) ? "" : r._status0;
+    r.status = isDoubtful(r) ? (state.ins[r.id] ? "Questionable" : "Out") : state.outs[r.id] ? "Out" : feedOutIn(r) ? "" : gjZeroOut(r) && !state.ins[r.id] ? "Out" : r._status0;
   });
   var teams = {};
   rows.forEach(function (r) { if (minStatus(r) !== r._status0) teams[r.team] = 1; });
@@ -2733,7 +2736,7 @@ function renderPlayers() {
 var ckSort = {};
 function sortList(list) {
   if (view.sort === "checks") ckSort = checksMap();
-  var get = { value: value, proj: proj, salary: function (r) { return r.salary; }, min: function (r) { return r.min || 0; },
+  var get = { value: value, proj: proj, salary: function (r) { return r.salary; }, min: function (r) { return gjModeOn() ? (gjListed(r) ? +gjPer(r).min : -1) : r.min || 0; },
               avg: function (r) { return r.dk_avg || 0; }, name: function (r) { return r.name; }, mpg: function (r) { return r.min_avg != null ? r.min_avg : -1; }, qmin: function (r) { return r.qmin != null ? r.qmin : -1; }, obpr: function (r) { return r.obpr != null ? r.obpr : -99; },
               own: own, pos: function (r) { return r.position || ""; }, team: function (r) { return r.team || ""; }, opp: function (r) { return r.opp || ""; },
               scan: function (r) { var x = scanRowOf(r.id); return x ? x.g_t1 : -Infinity; },
@@ -2880,7 +2883,8 @@ function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">
 function starToggle(id) { if (!state.stars) state.stars = {}; sheetHandTap(id); if (state.stars[id]) delete state.stars[id]; else { state.stars[id] = 1; if (nbaParOn() && state.excl[id]) delete state.excl[id]; } save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
   var CF = nbaParOn();        // NBA from NBA_PAR.from: C (core) and F (fade) in place of L and X
-  var head = '<div class="head"><span data-w="lx">' + (CF ? "C / F" : "L / X") + "</span>" +
+  var CBF = gjModeOn();        // college, Gajewski mode: C (core: his star) and F (fade: out of your pool), as on the minutes sheet (Jon, 2026-12-22)
+  var head = '<div class="head"><span data-w="lx">' + (CF || CBF ? "C / F" : "L / X") + "</span>" +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
 ].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
       .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
@@ -2920,6 +2924,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     var act = r.zero_gp ? '<button type="button" class="zback act" data-id="' + esc(r.id) + '" title="Undo 0 games: his projection back to the unadjusted number">back</button>' :
       isDoubtful(r) ? '<button type="button" class="qout act" title="' + (state.ins[r.id] ? "Back to out (Doubtful)" : "Play him: back as Questionable, his teammates refit to 200") +
         '">' + (state.ins[r.id] ? "undo" : "play") + "</button>" :
+      gjZeroOut(r) && r._status0 !== "Out" && !isDoubtful(r) && !state.outs[r.id] ? '<span class="tag" title="Gajewski has him at 0 minutes: ruled out">GJ 0</span><button type="button" class="qout act" title="' + (state.ins[r.id] ? "Back to out (Gajewski has him at 0 minutes)" : "Play him: Gajewski has him at 0 minutes, so he needs a projection from you") +
+        '">' + (state.ins[r.id] ? "undo" : "play") + "</button>" :
       r._status0 === "Out" && !state.outs[r.id] ? '<button type="button" class="qout act" title="' + (state.ins[r.id] ? "Back to Out (DraftKings' status)" : "Play him: DraftKings has him Out but he's in; active, his teammates refit to 200") +
         '">' + (state.ins[r.id] ? "undo" : "play") + "</button>" :
       qPlaying(r) && !state.outs[r.id] ? '<span class="tag qp" title="Questionable, confirmed playing by you (Play): full projection and field ownership, counted in the checks">Q \u00b7 playing</span>' +
@@ -2939,9 +2945,10 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="lx' + (CF ? " cf" : "") + '">' + (CF ? (function () { var lv = starOn(r.id) ? 2 : nbaLeanOf(r.id) === "c" ? 1 : 0, fo = nbaLeanOf(r.id) === "f", px = poolOut(r) && r.status !== "Out", ot = r.status === "Out" ? " disabled" : "";
           return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list, 30%+ of the spread and at least " + Math.round(Math.max(ALIST.bankMin, nbaLeanFloor(r))) + "% of the bank. Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
             '<button type="button" class="fde' + (px ? " outp" : "") + '" aria-pressed="' + (fo || px) + '" data-lv="' + (px ? 2 : fo ? 1 : 0) + '" title="' + esc(px ? "Out of your pool: in no lineup. Tap to bring him back" : fo ? "Lean out: at most " + Math.round(nbaLeanCap(r)) + "% of your lineups (" + NBA_LEAN.lo + "x his " + Math.round(own(r)) + "% ownership). He stays in the pool. Tap again to take him out of the pool" : "Tap: lean out (at most " + NBA_LEAN.lo + "x his ownership; he stays in the pool). Twice: out of the pool") + '">' + (px ? "X" : "F") + "</button>"; })() :
-        '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>' +
+        (CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list, 30%+ of the spread and at least ' + ALIST.bankMin + '% of the bank. Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
+        '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>') +
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
-        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>') +
+        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CBF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CBF ? "F" : "X") + "</button>") +
       act + "</span>" +
       '<span class="who"><div class="name">' + (PT_FILL && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (PT_FILL && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" data-short="' + esc(initialLast(r.name)) + '" title="' + esc(r.name + "\n" + whoTip(r)) + (PT_FILL ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
@@ -9749,7 +9756,7 @@ $("fieldSrc").addEventListener("change", function () { adjustField(); renderPlay
 $("fieldBuild").addEventListener("change", function () { adjustField(); renderPlayers(); });
 $("fieldBuildRun").addEventListener("click", fieldBuildRun);
 $("srcRules").addEventListener("change", function () { blendLoad(); renderPlayers(); });
-$("projSrc").addEventListener("change", function () { blendLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); });
+$("projSrc").addEventListener("change", function () { applyOuts(); /* first: Gajewski mode's 0-minute Outs are undone before the source rules are read */ blendLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); });
 $("sheetLoad").addEventListener("click", function () { sheetLoad(true); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
@@ -9795,16 +9802,17 @@ function rowClick(e) {
   if (dp) { togglePool(dp.dataset.id); return; }
   if (q || dp) {
     var qid = q ? (q.dataset.id || q.closest(".row").dataset.id) : dp.dataset.id, qr = byId(qid);
-    var m = dp ? state.deepIn : qr && (isDoubtful(qr) || (qr._status0 === "Out" && !state.outs[qid])) ? state.ins : state.outs;
+    var m = dp ? state.deepIn : qr && (isDoubtful(qr) || ((qr._status0 === "Out" || gjZeroOut(qr)) && !state.outs[qid])) ? state.ins : state.outs;
     if (m[qid]) delete m[qid]; else { m[qid] = 1; if (m === state.outs) delete state.qplay[qid]; }      // marked out: no longer playing
     save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel();
     return;
   }
   var b = e.target.closest(".lx button"); if (!b) return;
+  if (b.classList.contains("cbc")) { var cid = b.closest(".row").dataset.id; if (!starOn(cid) && state.excl[cid]) { sheetHandTap(cid); delete state.excl[cid]; } starToggle(cid); return; }      // college C: his star (a core); it clears a fade
   if (b.classList.contains("cfc")) { nbaCycle(b.closest(".row").dataset.id); return; }      // NBA (NBA_PAR): off -> C lean -> C+ core -> off
   if (b.classList.contains("fde")) { nbaFade(b.closest(".row").dataset.id); return; }       // a lean out
   var id = b.closest(".row").dataset.id, which = b.classList.contains("lock") ? "lock" : "excl", other = which === "lock" ? "excl" : "lock";
-  if (which === "excl") { togglePool(id); return; }
+  if (which === "excl") { if (gjModeOn() && state.stars && state.stars[id] && !poolOut(byId(id))) { sheetHandTap(id); delete state.stars[id]; } togglePool(id); return; }      // a fade clears a core (college C / F)
   if (state.lock[id]) delete state.lock[id];
   else { state.lock[id] = 1; delete state.excl[id]; var lr = byId(id); if (lr && lr.deepOut) { if (state.deepIn[id]) delete state.deepIn[id]; else state.deepIn[id] = 1; applyOuts(); } }   // a lock brings him into the pool
   save(); renderPlayers(); if (view.panel) renderTeamPanel();

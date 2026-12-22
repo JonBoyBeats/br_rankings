@@ -104,7 +104,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("Gajewski mode: a Questionable player carries his number undiscounted", !gj.q || gj.q[0] === gj.q[1], JSON.stringify(gj.q));
   check("Gajewski mode: the minutes used and shown are his", gj.badMin === 0 && gj.minCell === gj.minWant, JSON.stringify([gj.badMin, gj.minCell, gj.minWant]));
   check("a player he doesn't list: out of the pool, Proj 0, flagged", gj.unl[0] === true && gj.unl[1] === 0 && gj.unl[2] === false && /no Gajewski number/.test(gj.unlTag) && gj.poolIn[1] === false, JSON.stringify([gj.unl, gj.unlTag]));
-  check("a player he has at 0 minutes: out of the pool, Proj 0, flagged", gj.zero[0] === true && gj.zero[1] === 0 && /no Gajewski number/.test(gj.zeroTag), JSON.stringify([gj.zero, gj.zeroTag]));
+  check("a player he has at 0 minutes: ruled Out (not X), Proj 0, tagged GJ 0 with a play button", gj.zero[1] === 0 && /GJ 0play/.test(gj.zeroTag) && /OUT/.test(gj.zeroTag), JSON.stringify([gj.zero, gj.zeroTag]));
   check("a player he has under 6 minutes: X by default; tapped back, his own number", gj.low[0] === true && gj.poolIn[2] === false && gj.lowBack[0] === false && gj.lowBack[1] === gj.lowBack[2], JSON.stringify([gj.low, gj.lowBack]));
   check("tapped back in with no sheet number: Proj stays 0 with the red note and a use ours tap", gj.back[0] === false && gj.back[1] === 0 && gj.back[2] && gj.back[3], JSON.stringify(gj.back));
   check("use ours: our number, only on the tap; undone, back to 0", gj.ours[0] === gj.ours[1] && gj.ours[1] > 0 && gj.ours[2] === false && gj.ours[3].length === 1 && gj.oursOff === 0, JSON.stringify([gj.ours, gj.oursOff]));
@@ -136,9 +136,12 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("the status line: saved time, teams, cores, fades, bumps (a player not on the slate is not counted)", /^Sheet: saved .*, 2 teams, 3 cores, 1 fade, 1 bump$/.test(s1.line), s1.line);
   check("Hand and vs GJ columns: hand minutes x rate, and that minus his number x 0.90",
         s1.hand && s1.hand[2] === (33).toFixed(1) && s1.hand[3] === ((33 - 0.9 * s1.handWant[1]) > 0 ? "+" : "\u2212") + Math.abs(33 - 0.9 * s1.handWant[1]).toFixed(1), JSON.stringify([s1.hand, s1.handWant]));
-  const tap = await pg.evaluate(() => { const p = window.__pick, by = id => rows.find(r => r.id === id); const a = [by(p.zero).deepOut, proj(by(p.zero))]; togglePool(p.zero);
-    const b = [by(p.zero).deepOut, proj(by(p.zero)), /your hand number/.test(document.querySelector('#players .row[data-id="' + p.zero + '"]').textContent)]; return { a, b }; });
-  check("a zero-minute player with hand minutes and a rate on the sheet: still out by default; tapped back, Proj = hand minutes x rate",
+  const tap = await pg.evaluate(() => { const p = window.__pick, by = id => rows.find(r => r.id === id); const a = [by(p.zero).status === "Out", proj(by(p.zero))]; document.querySelector('#players .row[data-id="' + p.zero + '"] .qout').click();
+    const b = [by(p.zero).status === "Out" || poolOut(by(p.zero)), proj(by(p.zero)), /your hand number/.test(document.querySelector('#players .row[data-id="' + p.zero + '"]').textContent)];
+    const cf = [...document.querySelectorAll('#players .row[data-id="' + p.zero + '"] .lx button')].map(x => x.textContent).slice(0, 2).join("");
+    delete state.ins[p.zero]; applyOuts(); renderPlayers(); return { a, b, cf }; });
+  check("the college board shows C and F in Gajewski mode", tap.cf === "CF", tap.cf);
+  check("a zero-minute player with hand minutes and a rate on the sheet: ruled Out by default; Play brings him back, Proj = hand minutes x rate",
         tap.a[0] === true && tap.a[1] === 0 && tap.b[0] === false && Math.abs(tap.b[1] - 16) < 1e-9 && tap.b[2], JSON.stringify(tap));
   check("the build's record: the mode, counts and ids; no Gajewski number in it",
         /"mode":"gajewski"/.test(s1.src) && /"swap_scale":0.9/.test(s1.src) && /"cores":\[/.test(s1.sum) && !/gj_fp|gj_min|"fp"/.test(s1.sum + s1.src) && JSON.parse(s1.sum).cores.length === 3 && JSON.parse(s1.sum).fades.length === 1, s1.sum + s1.src);
