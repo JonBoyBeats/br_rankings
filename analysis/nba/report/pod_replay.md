@@ -1,6 +1,6 @@
 # Pod replay: my NBA rankings graded by team outcomes
 
-Results only. Generated 2026-12-22 16:41 from 50 nights (2026-10-21 to 2026-12-21).
+Results only. Generated 2026-12-22 17:11 from 50 nights (2026-10-21 to 2026-12-21).
 
 ## Plain English
 
