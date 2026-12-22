@@ -663,6 +663,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   <div class="status" id="swapStatus"></div>
   <div class="note" id="swapEV" hidden></div>
   <div class="opts" id="swapActsTop" hidden><button type="button" id="swapAllTop">Accept all</button><button type="button" id="swapExportTop" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
+  <div class="opts" id="swapUpTop" hidden><button type="button" id="swapUploadedTop" title="Tap once DraftKings has taken the exported file: the next Late swap starts from the swapped lineups, and the Live tab shows them">Uploaded ✓</button><span class="mut">Tap once DraftKings has taken the file: your swapped lineups become the ones here and on the Live tab.</span></div>
   <div id="swapBox"></div>
   <div class="opts" id="swapActs" hidden><button type="button" id="swapAll">Accept all</button><button type="button" id="swapNone">Accept none</button>
     <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></div>
@@ -7514,6 +7515,7 @@ function swapFieldUi() {
 function swapFirstNight() { var d = null; try { d = localStorage.getItem("dkcbb:swapUpDay"); } catch (e) {} return !d || !!(slate && d === slate.day); }
 function renderSwapUp() {
   var el = $("swapUp"); if (!el) return;
+  if ($("swapUpTop")) $("swapUpTop").hidden = !SWAP.pend;        // the same button at the top (2026-12-22, Jon: everything he presses up there)
   el.hidden = !SWAP.pend;
   el.innerHTML = !SWAP.pend ? "" : '<button type="button" id="swapUploaded">Uploaded \u2713</button> Tap once DraftKings has taken the file: the next Late swap starts from the swapped lineups.' +
     (swapFirstNight() ? '<div class="bad" id="swapUpFirst"><b>First swap tonight: confirm DK accepted the upload</b> (Lineups \u2192 Edit Entries shows the new players). If DK rejected it, download a fresh Edit Entries file and add it as your entries file before the next tip.</div>' : "");
@@ -9887,6 +9889,7 @@ function rowChange(e) {
 load();
 // Accept all and Export DK entries at the top of the proposed swaps too (2026-12-11, item 19; display only): each presses the bottom one
 $("swapAllTop").addEventListener("click", function () { $("swapAll").click(); });
+$("swapUploadedTop").addEventListener("click", function () { var b = $("swapUploaded"); if (b) b.click(); });
 $("swapExportTop").addEventListener("click", function () { $("swapExport").click(); });
 function swapTopSync() { $("swapActsTop").hidden = $("swapActs").hidden; $("swapExportTop").disabled = $("swapExport").disabled; }
 if (typeof MutationObserver === "function") { var swapTopObs = new MutationObserver(swapTopSync); swapTopObs.observe($("swapActs"), { attributes: true }); swapTopObs.observe($("swapExport"), { attributes: true }); }
