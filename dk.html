@@ -7902,7 +7902,7 @@ function renderSwap() {
       return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (x.act || SWAP.showAll ? "" : " hidden") + '><td title="' + esc(p0.contest) + '">' + esc(short(p0.contest)) + "</td>" +
         '<td class="mono">\u2026' + esc(id.slice(-4)) + (p0.rank ? " \u00b7 #" + p0.rank : "") + (p0.now != null ? " \u00b7 " + p0.now : "") + "</td>" +
         "<td>" + (x.pairs.length ? x.pairs.map(function (w) { return '<div class="st1">' + esc(initialLast(nm(w[0]))) + " \u2192 <b>" + esc(initialLast(nm(w[1]))) + "</b></div>"; }).join("") : "\u2013") + "</td>" +
-        '<td class="r mono" data-c="proj">' + sg(x.dp, 1) + '</td><td class="r mono" data-c="own">' + (x.dOwn == null ? "\u2013" : sg(100 * x.dOwn, 0) + "%") + "</td>" +
+        '<td class="r mono" data-c="proj">' + sg(x.dp, 1) + '</td><td class="r mono" data-c="own">' + (x.dOwn == null ? "\u2013" : sg(Math.round(100 * x.dOwn) || 0, 0) + "%") + "</td>" +
         '<td class="r mono" data-c="top1">' + (100 * p.cur.top1).toFixed(1) + "% \u2192 " + (100 * x.last.top1).toFixed(1) + "%</td>" +
         '<td class="' + (x.h ? "held" : "") + '" data-c="status">' + st + '</td><td><button type="button" class="swx" data-open="' + esc(id) + '" aria-expanded="' + open + '" title="The full card: payout, cash, skipped swaps, rule warnings, the field">' + (open ? "\u25be" : "\u25b8") + "</button></td></tr>" +
         '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="8">' + cardOf(p0) + "</td></tr>";

@@ -3099,15 +3099,15 @@ function audit(name, L, o) {
     const mk = (eid, o) => Object.assign({}, p, { entryId: eid, steps: [], next: p.ids.slice(), held: null, skipped: [] }, o);
     const st = inn => [{ swap: [out, inn], ids: p.ids.map(id => id === out ? inn : id), score: Object.assign({}, p.cur, { top1: p.cur.top1 + 0.01 }) }];
     SWAP.res = [mk("E0001", { steps: st(ins[0]) }), mk("E0002", { steps: st(ins[1]) }), mk("E0003", { held: { kind: "dead", top1: 0.001, steps: [[out, ins[2]]], own: [200, 190] } }),
-                mk("E0004", { held: { kind: "drop", drop: -0.31, steps: [[out, ins[3]]], own: [200, 138] } }), mk("E0005", {}), mk("E0006", {})];
+                mk("E0004", { held: { kind: "drop", drop: -0.31, steps: [[out, ins[3]]], own: [200, 138] } }), mk("E0005", {}), mk("E0006", {}), mk("E0007", { held: { kind: "core", ids: [out], steps: [[out, ins[4]]] } })];
     SWAP.acc = { E0001: 1 }; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null; SWAP.showAll = false; renderSwap();
     const q = s => [...document.querySelectorAll(s)], vis = e => !e.hidden && e.offsetParent !== null;
-    const bar = q("#stepSwap input[type=file], #stepSwap #swapOnly, #stepSwap #swapSort, #stepSwap #swapRun, #stepSwap #swapAll, #stepSwap #swapNone, #stepSwap #swapExport").map(e => e.id);
-    const o = { bar: bar.join(), dupes: q("#swapAllTop, #swapExportTop, #swapActsTop").length, above: !!(document.getElementById("swapExport").compareDocumentPosition(document.getElementById("swapBox")) & Node.DOCUMENT_POSITION_FOLLOWING),
+    const bar = q("#stepSwap input[type=file], #stepSwap #swapOnly, #stepSwap #swapSort, #stepSwap #swapRun, #stepSwap #swapAll, #stepSwap #swapNone, #stepSwap #swapExport, #stepSwap #swapUploaded").map(e => e.id);
+    const o = { bar: bar.join(), dupes: q("#swapAllTop, #swapExportTop, #swapActsTop, #swapUpTop, #swapUploadedTop").length + q("#swapUploaded").length - 1, above: !!(document.getElementById("swapExport").compareDocumentPosition(document.getElementById("swapBox")) & Node.DOCUMENT_POSITION_FOLLOWING),
       head: q("#swapTbl thead th").map(e => e.textContent.trim()).join("|"), rows: q("#swapTbl tr.swr").length, shown: q("#swapTbl tr.swr").filter(vis).map(e => e.dataset.eid).join(),
       cards: q("#swapBox .swapcard").length, cardsShown: q("#swapBox .swapcard").filter(vis).length, acc: q("#swapBox .swapAcc").length, accOn: q("#swapBox .swapAcc:checked").length,
       sum: document.getElementById("swapSum").textContent.replace(/\s+/g, " ").trim(), exportOn: !document.getElementById("swapExport").disabled,
-      st: q("#swapTbl tr.swr").slice(0, 4).map(e => e.querySelector('[data-c="status"]').textContent.trim()), own4: document.querySelector('#swapTbl tr[data-eid="E0004"] [data-c="own"]').textContent,
+      st7: (document.querySelector('#swapTbl tr[data-eid="E0007"] [data-c="status"]') || {}).textContent, st: q("#swapTbl tr.swr").slice(0, 4).map(e => e.querySelector('[data-c="status"]').textContent.trim()), own4: document.querySelector('#swapTbl tr[data-eid="E0004"] [data-c="own"]').textContent,
       proj1: document.querySelector('#swapTbl tr[data-eid="E0001"] [data-c="proj"]').textContent, projWant: proj(byId(ins[0])) - proj(byId(out)) };
     document.querySelector('#swapTbl button[data-open="E0003"]').click();
     o.open = q("#swapBox tr.swd").filter(vis).map(e => e.dataset.card).join(); o.openTxt = /Held: /.test(document.querySelector('#swapBox tr.swd[data-card="E0003"] .swapcard').textContent);
@@ -3121,16 +3121,16 @@ function audit(name, L, o) {
     SWAP.res = keep.res; SWAP.acc = keep.acc; SWAP.use = keep.use; SWAP.open = keep.open; SWAP.tsort = keep.tsort; SWAP.showAll = keep.showAll; renderSwap();
     return o;
   });
-  check("Swap layout: one bar at the top in the order he presses (files, Contest, Order, LATE SWAP, Accept all, Accept none, Export), above the output, no second copy below",
-        swLay.bar === "swapStand,swapEnt,swapOnly,swapSort,swapRun,swapAll,swapNone,swapExport" && swLay.dupes === 0 && swLay.above, JSON.stringify([swLay.bar, swLay.dupes, swLay.above]));
+  check("Swap layout: one bar at the top in the order he presses (files, Contest, Order, LATE SWAP, Accept all, Accept none, Export, Uploaded), above the output, no second copy of any",
+        swLay.bar === "swapStand,swapEnt,swapOnly,swapSort,swapRun,swapAll,swapNone,swapExport,swapUploaded" && swLay.dupes === 0 && swLay.above, JSON.stringify([swLay.bar, swLay.dupes, swLay.above]));
   check("Swap layout: one table (Contest, Entry, Out -> In, Proj, Own, Top 1%, Status); a row an entry with a swap or a hold, the rest counted and behind Show all; one Accept box a swap",
-        swLay.head === "Contest|Entry|Out \u2192 In|Proj|Own|Top 1%|Status|" && swLay.rows === 6 && swLay.shown === "E0001,E0002,E0003,E0004" && swLay.all === 6 && swLay.acc === 2 && swLay.accOn === 1 &&
-        /^6 entries \u00b7 2 with a swap \u00b7 held: 1 no real shot at the top, 1 ownership drop \u00b7 accepted 1 \u00b7 2 with nothing to do/.test(swLay.sum), JSON.stringify([swLay.head, swLay.rows, swLay.shown, swLay.all, swLay.acc, swLay.accOn, swLay.sum]));
+        swLay.head === "Contest|Entry|Out \u2192 In|Proj|Own|Top 1%|Status|" && swLay.rows === 7 && swLay.shown === "E0001,E0002,E0003,E0004,E0007" && swLay.all === 7 && swLay.acc === 2 && swLay.accOn === 1 &&
+        /^7 entries \u00b7 2 with a swap \u00b7 held: 1 no real shot at the top, 1 ownership drop, 1 would take a core out \u00b7 accepted 1 \u00b7 2 with nothing to do/.test(swLay.sum), JSON.stringify([swLay.head, swLay.rows, swLay.shown, swLay.all, swLay.acc, swLay.accOn, swLay.sum]));
   check("Swap layout: Status says Accept or why it is held; the held row's ownership change is the hold's own number; Proj is in minus out",
-        /Accept/.test(swLay.st[0]) && /Held: top-1% chance 0\.1%/.test(swLay.st[2]) && /Held: ownership \u221231%|Held: ownership -31%/.test(swLay.st[3]) && /31%/.test(swLay.own4) &&
+        /Accept/.test(swLay.st[0]) && /Held: top-1% chance 0\.1%/.test(swLay.st[2]) && /Held: ownership \u221231%|Held: ownership -31%/.test(swLay.st[3]) && /31%/.test(swLay.own4) && /Held: would take a core out/.test(swLay.st7) &&
         Math.abs(parseFloat(swLay.proj1.replace("\u2212", "-")) - swLay.projWant) < 0.051, JSON.stringify([swLay.st, swLay.own4, swLay.proj1, swLay.projWant]));
   check("Swap layout: every entry's full card is still there, closed until its caret is tapped; Accept all / none work from the bar",
-        swLay.cards === 6 && swLay.cardsShown === 0 && swLay.open === "E0003" && swLay.openTxt && swLay.closed === 0 && swLay.none === 0 && swLay.allAcc === 2, JSON.stringify([swLay.cards, swLay.cardsShown, swLay.open, swLay.openTxt, swLay.closed, swLay.none, swLay.allAcc]));
+        swLay.cards === 7 && swLay.cardsShown === 0 && swLay.open === "E0003" && swLay.openTxt && swLay.closed === 0 && swLay.none === 0 && swLay.allAcc === 2, JSON.stringify([swLay.cards, swLay.cardsShown, swLay.open, swLay.openTxt, swLay.closed, swLay.none, swLay.allAcc]));
   check("Swap layout: a header sorts (most first, then least first, then back to the Order selector's order)",
         swLay.s1.filter(v => !isNaN(v)).every((v, i, a) => !i || v <= a[i - 1]) && swLay.s2.filter(v => !isNaN(v)).every((v, i, a) => !i || v >= a[i - 1]) && swLay.s3 === swLay.shown, JSON.stringify([swLay.s1, swLay.s2, swLay.s3]));
   {
@@ -3248,12 +3248,12 @@ function audit(name, L, o) {
     const pool = rows.filter(r => !st(r.id) && r.status !== "Out").map(r => r.id), c = DKSwap.swaps(r0.ids.map((id, k) => [DKSwap.SLOTS[k], id]), stm, pool, SWAP.by)[0];
     const x = DKSwap.exportEntries(SWAP.ent, { [r0.entryId]: DKSwap.applySwaps(r0.ids, [c.swap], SWAP.by, st) }, SWAP.by, st).csv, before = r0.ids.join();
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp();
-    const up = { shown: !document.getElementById("swapUp").hidden, btn: !!document.getElementById("swapUploaded"), first: (document.getElementById("swapUpFirst") || {}).textContent || "", entSame: SWAP.ent.rows[0].ids.join() === before };
+    const up = { shown: !document.getElementById("swapUp").hidden, btn: !document.getElementById("swapUploaded").hidden, first: (document.getElementById("swapUpFirst") || {}).textContent || "", entSame: SWAP.ent.rows[0].ids.join() === before };
     document.getElementById("swapUploaded").click();
     up.moved = DKSwap.parseEntries(x).rows[0].ids.join() === SWAP.ent.rows[0].ids.join() && SWAP.ent.rows[0].ids.join() !== before; up.pendGone = !SWAP.pend && document.getElementById("swapUploaded").hidden && /^Uploaded \u2713 /.test(document.getElementById("swapUp").textContent);        // 2026-12-22: a plain status in the button's place
     up.day = localStorage.getItem("dkcbb:swapUpDay") === slate.day; up.msg = document.getElementById("swapStatus").textContent;
     SWAP.pend = { ent: DKSwap.parseEntries(x), text: x }; renderSwapUp(); up.firstSameDay = !!document.getElementById("swapUpFirst");
-    localStorage.setItem("dkcbb:swapUpDay", "2000-01-01"); renderSwapUp(); up.laterNight = !document.getElementById("swapUpFirst") && !!document.getElementById("swapUploaded");
+    localStorage.setItem("dkcbb:swapUpDay", "2000-01-01"); renderSwapUp(); up.laterNight = !document.getElementById("swapUpFirst") && !document.getElementById("swapUploaded").hidden;
     SWAP.pend = null; renderSwapUp();
     return { up, x };
   });
