@@ -24,6 +24,7 @@ OUT = os.path.join(ROOT, "analysis", "cbb", "dk", "team_games")
 GAMES = 10
 PT = ZoneInfo("America/Los_Angeles")
 TEAMS = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?limit=2000"
+SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event="
 
 
 def espn_abbr():
@@ -62,6 +63,47 @@ def season_from(day):
     """The season's first day for a slate day (a season runs August to July)."""
     y, m = int(day[:4]), int(day[5:7])
     return "%d-08-01" % (y if m >= 8 else y - 1)
+
+
+def _nm(x):
+    import re, unicodedata
+    x = unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", "", re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", x))).strip()
+
+
+def fill_espn(slate, by):
+    """A slate player with no ESPN id (one our projection file doesn't carry: Jakub Szumert, SMU, 2026-12-22) gets his from
+    the box scores of his team's last games by name (ESPN's game summary; its roster page can lack a player), so his games
+    show. In place; ESPN unreachable or no single match: left as he is. by: boxes()."""
+    P, team_tid, got = slate["players"], defaultdict(lambda: defaultdict(int)), []
+    for p in P.values():
+        if p.get("espn_team"):
+            team_tid[p["team"]][str(p["espn_team"])] += 1
+    names = {}
+    for k, p in P.items():
+        if p.get("espn") or not team_tid.get(p.get("team")):
+            continue
+        tid = max(team_tid[p["team"]], key=team_tid[p["team"]].get)
+        if tid not in names:
+            names[tid] = {}
+            for d in by.get(tid, [])[:4]:
+                try:
+                    req = urllib.request.Request(SUMMARY_URL + str(d["id"]), headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(req, timeout=30) as r:
+                        for tb in (json.load(r).get("boxscore") or {}).get("players") or []:
+                            if str((tb.get("team") or {}).get("id")) != tid:
+                                continue
+                            for st in tb.get("statistics") or []:
+                                for x in st.get("athletes") or []:
+                                    names[tid][str(x["athlete"]["id"])] = _nm(x["athlete"].get("displayName"))
+                except Exception:
+                    pass
+        used = {str(q.get("espn")) for q in P.values() if q.get("espn")}
+        c = [i for i, n in names[tid].items() if n == _nm(p.get("name")) and i not in used]
+        if len(c) == 1:
+            p["espn"], p["espn_team"] = c[0], p.get("espn_team") or tid
+            got.append(p.get("name"))
+    return got
 
 
 def team_games(slate, by, abbr, n=GAMES):
@@ -106,6 +148,9 @@ def main():
         name = "%s_%s" % (s["day"], s["draft_group_id"])
         if a.slate and name != a.slate:
             continue
+        got = fill_espn(s, by)
+        if got:
+            print("ESPN ids found by name:", ", ".join(got))
         tg = team_games(s, by, abbr, n=None)
         doc = {"kind": "dk-cbb-team-games", "slate": name, "start": s["start"], "games": "season",
                "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "teams": tg}

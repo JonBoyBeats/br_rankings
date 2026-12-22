@@ -249,6 +249,7 @@ def main():
         name = "%s_%s" % (s["day"], s["draft_group_id"])
         if a.slate and name != a.slate:
             continue
+        TG.fill_espn(s, by)
         stats = defaultdict(int)
         espn_dk = {str(p.get("espn")): k for k, p in s["players"].items() if p.get("espn")}
         teams = {}
