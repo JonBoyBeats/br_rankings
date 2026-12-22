@@ -447,7 +447,7 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
       const ca = await cells(A), cb = await cells(B), cc = await cells(C);
       check("Review: before (ours, Gajewski's from the saved sheet, his minutes, rate, floor, hand projection, ownership, bump), after (minutes, points, real ownership) and the differences" + tag,
             ca.gjm === "33" && ca.you === "30" && ca.floor === "24" && ca.hand === "33.0" && ca.gjp === "35.0" && ca.ownp === "20.0%" && /^\+1\.5 ✗$/.test(ca.bump) && ca.bok === "0" && !ca.uf &&
-            ca.min === "28" && ca.dk === "25.2" && ca.own === "30.0%" && ca.d_own === "+10.0" && ca.d_gj === "−5.0" && ca.d_pts === "−6.3" && /neg/.test(ca.cls), JSON.stringify(ca));
+            ca.min === "28" && ca.dk === "25.2" && ca.own === "30.0%" && ca.d_own === "+10.0" && ca.d_gj === "−5.0" && ca.d_you === "−2.0" && ca.d_pts === "−6.3" && /neg/.test(ca.cls), JSON.stringify(ca));
       check("Review: what isn't saved reads a dash; a player only in his minutes file takes his and Gajewski's minutes from it" + tag,
             cb.hand === "–" && cb.gjp === "–" && cb.d_pts === "–" && cb.you === "31" && cc.you === "29" && cc.gjm === "31" && cc.d_gj === "−9.0", JSON.stringify([cb, cc]));
       const chips = id => pg.evaluate(id => Object.fromEntries([...document.querySelectorAll('[data-rrow="' + id + '"] [data-chip]')].map(e => [e.dataset.chip, [e.textContent, e.dataset.mk || "", e.classList.contains("lu"), e.title]])), id);
@@ -458,6 +458,13 @@ const floorOf = (id, gs) => Math.min(...gs.map(g => g.p[id]).filter(p => p && p[
       check("Review: his own mark is the sheet's (solid); with none, the one his lineups show (outlined)" + tag,
             ka.me[1] === "core" && ka.me[0] === "60" && ka.me[2] === true && /in 60% of your 20 distinct lineups/.test(ka.me[3]) && kb.me[1] === "fade" && kb.me[2] === false && /your fade mark/.test(kb.me[3]), JSON.stringify([ka.me, kb.me]));
       if (width === 1280) {
+        // every review column sorts: actual points most first, least first on a second click; the team's name puts the order back
+        const rcol = () => pg.evaluate(() => [...document.querySelectorAll("table.rvt tbody tr[data-rrow]")].map(tr => parseFloat(tr.querySelector('[data-c="dk"]').textContent)).filter(x => !isNaN(x)));
+        const r0 = await pg.evaluate(() => [...document.querySelectorAll("table.rvt tbody tr[data-rrow]")].map(tr => tr.dataset.rrow).join());
+        await pg.click('table.rvt th[data-rsort="dk"]'); const rs1 = await rcol(); await pg.click('table.rvt th[data-rsort="dk"]'); const rs2 = await rcol();
+        await pg.click('table.rvt th[data-rsort=""]'); const r1 = await pg.evaluate(() => [...document.querySelectorAll("table.rvt tbody tr[data-rrow]")].map(tr => tr.dataset.rrow).join());
+        check("Review: every column sorts (points most first, then least first), and the team's name puts starters-then-bench back", rs1.every((v, i) => !i || v <= rs1[i - 1]) && rs2.every((v, i) => !i || v >= rs2[i - 1]) && r0 === r1 &&
+              await pg.evaluate(() => document.querySelectorAll("table.rvt thead tr:last-child th.so").length) === 22, JSON.stringify([rs1, rs2]));
         await tab(pg, "ORST");
         const np = await pg.evaluate(() => ({ nopbp: (document.querySelector("[data-nopbp]") || {}).textContent, bars: document.querySelectorAll("table.pop .tl.nb").length, rows: document.querySelectorAll("table.pop tr[data-pop]").length }));
         check("Review: a game with no play-by-play shows minutes-only rows and says so", /no play-by-play for this game: minutes only/.test(np.nopbp) && np.bars === np.rows && np.rows === 9, JSON.stringify(np));

@@ -231,7 +231,7 @@ var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs
 var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
           jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
           sort: { k: "avg", d: -1 }, review: false, pk: {},
-          ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {} };
+          ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {}, rsort: null };
 var CORE_AT = 50, FADE_FIELD = 20, FADE_USER = 5;        // Review's marks for a user: C in CORE_AT%+ of his distinct mains lineups; F the field FADE_FIELD%+ and him FADE_USER% or less
 var RECON_MAX = 1;      // minutes: a rebuilt player-game further off the box than this shows "≈", not a timeline
 function $(id) { return document.getElementById(id); }
@@ -804,18 +804,47 @@ function noteOpen(espn) { return S.nopen[espn] != null ? S.nopen[espn] : notesOf
 function rvTable(t, g) {
   var all = g.players.filter(function (r) { return r.id != null || (r.min || 0) > 0; });
   var rs = all.filter(function (r) { var v = r.id == null ? {} : jv(r.id); return (r.min || 0) > 0 || (r.ours || 0) >= 1 || (r.ownp || 0) >= 0.5 || (r.own || 0) >= 0.5 || (v.min || 0) > 0 || v.mark; }).sort(rvOrder);
-  var nc = 21, n1 = function (x) { return x == null ? "–" : f1(x); }, p1 = function (x) { return x == null ? "–" : (+x).toFixed(1); };
-  var cols = '<col style="width:176px"><col style="width:44px">' + '<col style="width:40px">'.repeat(5) + '<col style="width:44px">'.repeat(3) + '<col style="width:44px">'.repeat(7) + '<col style="width:36px">'.repeat(4);
+  if (S.rsort) {        // every review column sorts (Jon, 2026-12-22); the team's name puts back starters-then-bench by minutes
+    var rk = S.rsort.k, rd = S.rsort.d, rval = function (r) {
+      var v = r.id == null ? {} : jv(r.id), k = r.sal ? r.sal / 1000 : null, um = function (u) { var m = userMark(u, r); return m ? m.x : null; };
+      switch (rk) {
+        case "sal": return r.sal || null; case "gjm": return v.gjm; case "you": return v.min; case "floor": return v.floor; case "min": return r.min;
+        case "dgj": return r.min == null || v.gjm == null ? null : r.min - v.gjm; case "dhand": return r.min == null || v.min == null ? null : r.min - v.min;
+        case "ownp": return r.ownp; case "own": return r.own; case "down": return r.own == null || r.ownp == null ? null : r.own - r.ownp;
+        case "gjp": return v.gjp; case "gjv": return v.gjp == null || !k ? null : v.gjp / k; case "hand": return v.min != null && v.ppm != null ? v.min * v.ppm : null;
+        case "bump": return v.bump == null || !v.bump ? null : v.bump; case "dk": return r.dk; case "val": return r.dk == null || !k ? null : r.dk / k;
+        case "dpts": return r.dk == null || v.gjp == null ? null : r.dk - v.gjp * GJ_SCALE;
+        case "me": return um(S.rdoc.me); default: return um(rk.slice(2));
+      }
+    };
+    rs.sort(function (a, b) { var x = rval(a), y = rval(b), nx = x == null || isNaN(x), ny = y == null || isNaN(y); if (nx !== ny) return nx ? 1 : -1; return (nx ? 0 : (x - y) * rd) || rvOrder(a, b); });
+  }
+  var rh = function (k, lab, tip, cls) { var on = S.rsort && S.rsort.k === k; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-rsort="' + k + '" title="' + tip + '">' + lab + (on ? (S.rsort.d < 0 ? "▼" : "▲") : "") + "</th>"; };
+  var nc = 22, n1 = function (x) { return x == null ? "–" : f1(x); }, p1 = function (x) { return x == null ? "–" : (+x).toFixed(1); };
+  var cols = '<col style="width:176px"><col style="width:44px">' + '<col style="width:40px">'.repeat(6) + '<col style="width:44px">'.repeat(3) + '<col style="width:44px">'.repeat(7) + '<col style="width:36px">'.repeat(4);
   var U = S.rdoc.users || {}, nl = function (u) { return U[u] ? U[u].lineups : "–"; };
-  var head = '<tr><th></th><th></th><th class="grp" colspan="5">Minutes</th><th class="grp" colspan="3">Ownership</th><th class="grp" colspan="7">Projection</th>' +
+  var head = '<tr><th></th><th></th><th class="grp" colspan="6">Minutes</th><th class="grp" colspan="3">Ownership</th><th class="grp" colspan="7">Projection</th>' +
     '<th class="grp" colspan="4" title="Each number: the share of that user\'s distinct mains lineups the player was in. Green box: a core (' + CORE_AT + "%+, or your Core mark). Red box: a fade (the field at " + FADE_FIELD + "%+ and the user at " + FADE_USER + '% or less, or your Fade mark).">Exposure</th></tr>' +
-    '<tr class="ul"><th></th><th></th><th colspan="15"></th>' + [S.rdoc.me].concat(RV_USERS.map(function (u) { return u[0]; })).map(function (u, i) { return '<th class="uln' + (i ? "" : " gl") + '" data-uln="' + (i ? u : "me") + '" title="distinct lineups in the mains that night">' + nl(u) + "</th>"; }).join("") + "</tr>" +
-    '<tr><th class="l">' + esc(t) + '</th><th>Sal</th>' +
-    '<th class="gl" title="Gajewski\'s minutes (your saved sheet, or his file on this browser)">GJ</th><th title="your hand minutes">Hand</th><th title="your floor minutes">Floor</th><th title="minutes played; boxed red: under your floor">Actual</th><th title="minutes played minus Gajewski\'s">Δ GJ</th>' +
-    '<th class="gl" title="our projected ownership">Ours</th><th title="real ownership in the mains (your entries left out)">Actual</th><th title="real minus ours">Δ</th>' +
-    '<th class="gl" title="Gajewski\'s projection, as he had it (your saved sheet, or his file on this browser)">GJ</th><th title="Gajewski\'s projection per $1k">GJ val</th><th title="your hand minutes x your rate">Hand</th>' +
-    '<th title="your + / − on Gajewski\'s projection. ✓: the player landed on that side of his number x ' + GJ_SCALE.toFixed(2) + '; ✗: the other side">Bump</th><th title="DraftKings points scored">Actual</th><th title="points scored per $1k">Val</th><th title="points scored minus Gajewski\'s projection x ' + GJ_SCALE.toFixed(2) + ' (he runs about 12% high)">Δ GJ</th>' +
-    '<th class="gl" title="you">You</th>' + RV_USERS.map(function (u) { return '<th title="' + u[0] + '">' + u[1] + "</th>"; }).join("") + "</tr>";
+    '<tr class="ul"><th></th><th></th><th colspan="16"></th>' + [S.rdoc.me].concat(RV_USERS.map(function (u) { return u[0]; })).map(function (u, i) { return '<th class="uln' + (i ? "" : " gl") + '" data-uln="' + (i ? u : "me") + '" title="distinct lineups in the mains that night">' + nl(u) + "</th>"; }).join("") + "</tr>" +
+    '<tr><th class="l so' + (S.rsort ? "" : " on") + '" data-rsort="" title="starters by minutes, then the bench">' + esc(t) + '</th>' + rh("sal", "Sal", "salary") +
+    rh("gjm", "GJ", 'Gajewski\'s minutes (your saved sheet, or his file on this browser)', "gl") +
+    rh("you", "Hand", 'your hand minutes') +
+    rh("floor", "Floor", 'your floor minutes') +
+    rh("min", "Actual", 'minutes played; boxed red: under your floor') +
+    rh("dgj", "Δ GJ", 'minutes played minus Gajewski\'s') +
+    rh("dhand", "Δ Hand", 'minutes played minus your hand minutes') +
+    rh("ownp", "Ours", 'our projected ownership', "gl") +
+    rh("own", "Actual", 'real ownership in the mains (your entries left out)') +
+    rh("down", "Δ", 'real minus ours') +
+    rh("gjp", "GJ", 'Gajewski\'s projection, as he had it (your saved sheet, or his file on this browser)', "gl") +
+    rh("gjv", "GJ val", 'Gajewski\'s projection per $1k') +
+    rh("hand", "Hand", 'your hand minutes x your rate') +
+    rh("bump", "Bump", 'your + / − on Gajewski\'s projection. ✓: the player landed on that side of his number x 0.90; ✗: the other side') +
+    rh("dk", "Actual", 'DraftKings points scored') +
+    rh("val", "Val", 'points scored per $1k') +
+    rh("dpts", "Δ GJ", 'points scored minus Gajewski\'s projection x 0.90 (he runs about 12% high)') +
+    rh("me", "You", 'you', "gl") +
+    RV_USERS.map(function (u) { return rh("u:" + u[0], u[1], u[0]); }).join("") + "</tr>";
   return '<div class="rvh">Before and after</div><div class="tw"><table class="rvt"><colgroup>' + cols + "</colgroup><thead>" + head + "</thead><tbody>" + rs.map(function (r) {
     var v = r.id == null ? {} : jv(r.id), hand = v.min != null && v.ppm != null ? v.min * v.ppm : null, played = (r.min || 0) > 0, ns = notesOf(r.espn), cur = ns.find(function (n) { return n.slate === slateName(); });
     var tag = (r.st ? '<span class="tag">S</span>' : "") + (r.status === "Out" ? '<span class="tag o">OUT</span>' : r.status === "Questionable" ? '<span class="tag q">Q</span>' : "");
@@ -825,7 +854,7 @@ function rvTable(t, g) {
       (r.espn ? '<button class="nb2' + (ns.length ? " has" : "") + '" data-nbtn="' + r.espn + '" title="' + (ns.length ? ns.length + " note" + (ns.length > 1 ? "s" : "") + ": show or hide" : "add a note") + '">✎</button>' : "") + "</td>" +
       '<td class="n">' + (k ? "$" + k.toFixed(1) + "k" : "–") + "</td>" +
       '<td class="n gl" data-c="gjm">' + n1(v.gjm) + '</td><td class="n" data-c="you">' + n1(v.min) + '</td><td class="n" data-c="floor">' + n1(v.floor) + '</td>' +
-      '<td class="n' + (under ? " uf" : "") + '" data-c="min"' + (under ? ' title="under your floor of ' + f1(v.floor) + '"' : "") + ">" + n1(r.min) + "</td>" + dCell(r.min, v.gjm, "gj") +
+      '<td class="n' + (under ? " uf" : "") + '" data-c="min"' + (under ? ' title="under your floor of ' + f1(v.floor) + '"' : "") + ">" + n1(r.min) + "</td>" + dCell(r.min, v.gjm, "gj") + dCell(r.min, v.min, "you") +
       '<td class="n gl" data-c="ownp">' + (r.ownp == null ? "–" : p1(r.ownp) + "%") + '</td><td class="n" data-c="own">' + (r.own == null ? "–" : p1(r.own) + "%") + "</td>" + dCell(r.own, r.ownp, "own") +
       '<td class="n gl" data-c="gjp">' + p1(v.gjp) + '</td><td class="n" data-c="gjv">' + (v.gjp == null || !k ? "–" : (v.gjp / k).toFixed(1)) + '</td><td class="n" data-c="hand">' + p1(hand) + "</td>" +
       '<td class="n" data-c="bump">' + (v.bump == null || !v.bump ? "–" : sgn(v.bump) + (bok == null ? "" : bok ? ' <b class="pos" data-bok="1">✓</b>' : ' <b class="neg" data-bok="0">✗</b>')) + "</td>" +
@@ -1017,6 +1046,7 @@ $("games").addEventListener("click", function (e) {
   }
   var hb = c("hide"); if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev] === 1) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); return render(); }
   var shb = c("showhid"); if (shb) { S.showHid[shb.dataset.showhid] = !shOn(shb.dataset.showhid); ls("dkshadow:showhid", S.showHid); return render(); }
+  var rb = c("rsort"); if (rb) { var rk0 = rb.dataset.rsort; S.rsort = !rk0 ? null : S.rsort && S.rsort.k === rk0 ? { k: rk0, d: -S.rsort.d } : { k: rk0, d: -1 }; return render(); }
   var sb = c("sort"); if (sb) { var k0 = sb.dataset.sort; S.sort = S.sort.k === k0 ? { k: k0, d: -S.sort.d } : { k: k0, d: -1 }; ls("dkshadow:sort", S.sort); return render(); }
   var tb = c("tab"); if (tb) { S.team = tb.dataset.tab; return render(); }
   var mk = c("mark"); if (mk) { var mi = mk.dataset.id; if (S.mark[mi] === mk.dataset.mark) delete S.mark[mi]; else S.mark[mi] = mk.dataset.mark; return render(); }
