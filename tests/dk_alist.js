@@ -100,6 +100,24 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("fill: spread lineups differ from the A-list and each other by the limit said, each used once", F.worst <= F.loosened && F.spreadOnce, JSON.stringify([F.worst, F.loosened]));
   check("fill: the fill line names the A-list, the core counts and the spread", /A-list \(10 lineups/.test(F.msg) && /core /.test(F.msg) && /Spread: /.test(F.msg), F.msg.slice(0, 600));
   check("fill: Per type (previous) gives the fill as before, and the A-list fill differs from it", F.backSame && F.prevDiffers);
+  // ---- per-player targets (o.min / o.max; the NBA leans, 2026-12-22): absent they change nothing (the checks above) ----
+  const M = await pg.evaluate(() => {
+    let a = 11; const rnd = () => { a = (a * 1103515245 + 12345) % 2147483648; return a / 2147483648; };
+    const mk = (n, hot) => Array.from({ length: n }, (_, k) => { const s = new Set(); (hot || []).forEach(([id, p]) => { if (rnd() < p) s.add(id); }); while (s.size < 8) s.add("p" + Math.floor(rnd() * 45)); return { bi: k, ids: [...s] }; });
+    const C = mk(800, [["A", 0.35], ["M", 0.4], ["X", 0.45], ["Y", 0.3]]), by = {}; C.forEach(x => { by[x.bi] = x.ids; });
+    const sizes = [20, 20, 20], base = { n: 10, cores: ["A"], core: 0.6, share: 5, spreadCore: 0.3, look: 60 };
+    const p = alistPlan(C, sizes, Object.assign({ min: { M: 0.5, A: 0.8 }, max: { X: 0.1, Y: 0.02 } }, base)), q = alistPlan(C, sizes, base), q2 = alistPlan(C, sizes, Object.assign({ min: {}, max: {} }, base));
+    const inA = new Set(p.alist), spread = [].concat(...p.into.map(L => L.filter(bi => !inA.has(bi)))), cA = id => p.alist.filter(bi => by[bi].indexOf(id) >= 0).length, cS = id => spread.filter(bi => by[bi].indexOf(id) >= 0).length;
+    const hard = alistPlan(mk(60, [["X", 0.97]]), [20, 20], { n: 10, cores: [], core: 0.6, share: 5, max: { X: 0.1 } });
+    return { a: { A: cA("A"), M: cA("M"), X: cA("X"), Y: cA("Y") }, s: { A: cS("A"), M: cS("M"), X: cS("X"), Y: cS("Y") }, seats: p.seats, sp: spread.length, needs: p.needs, sneeds: p.spreadNeeds, over: p.over, lens: p.into.map(L => L.length),
+             same: JSON.stringify(q.into) === JSON.stringify(q2.into), keys: [q.need, q.spreadNeed, Object.keys(q.cores).join()], hard: [hard.over, hard.short, hard.into.map(L => L.length), hard.expoLoosened] };
+  });
+  check("targets: a min player is paced to ceil(share x size) in the A-list and in the spread; a core with a min takes the larger",
+        M.needs.M === 5 && M.a.M >= 5 && M.sneeds.M === Math.ceil(0.5 * M.seats) && M.s.M >= M.sneeds.M && M.needs.A === 8 && M.a.A >= 8 && M.s.A >= Math.ceil(0.8 * M.seats), JSON.stringify(M));
+  check("targets: a max player stays at or under ceil(share x size) in each part, and at 0 when that is under half a lineup",
+        M.a.X <= 1 && M.s.X <= Math.ceil(0.1 * M.seats) && M.a.Y === 0 && M.s.Y <= Math.ceil(0.02 * M.seats) && M.over.length === 0 && M.lens.join() === "20,20,20", JSON.stringify([M.a, M.s, M.over, M.lens]));
+  check("targets: empty min / max is the plan as before", M.same && M.keys[0] === 6 && M.keys[2] === "A", JSON.stringify(M.keys));
+  check("targets: a ceiling the pool cannot hold is loosened to fill the seats, and said (over, expoLoosened)", M.hard[0].join() === "X" && M.hard[1] === 0 && M.hard[2].join() === "20,20" && (M.hard[3][0] > 0 || M.hard[3][1] > 0), JSON.stringify(M.hard));
   check("no page errors", !errors.length, JSON.stringify(errors));
   passes.forEach(p => console.log("PASS " + p)); fails.forEach(f => console.log("FAIL " + f));
   console.log(`${passes.length} passed, ${fails.length} failed`);

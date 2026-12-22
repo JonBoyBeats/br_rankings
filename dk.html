@@ -222,7 +222,9 @@
   .lx button { height: 24px; width: 26px; padding: 0; font-family: var(--mono); font-size: 11px; font-weight: 700; }
   .lx button.lock[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
   .lx button.excl[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #1a0500; }
-  .lx button.cfc[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
+  .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
+  .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
+  @media (max-width: 620px) { .lx.cf { flex-wrap: wrap; row-gap: 2px; } }
   .row input { height: 26px; font-family: var(--mono); font-size: 13px; padding: 2px 5px; width: 100%; text-align: right; }
   .row input.edited { border-color: var(--warn); color: var(--warn); }
   .val { font-weight: 600; }
@@ -697,7 +699,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
     </div>
     <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
-    <label class="field" id="nbaParBox" hidden title="NBA process (from the 2026-12-23 slate, Jon). Core / Fade (the default): C and F on every player in place of L and X, team and game chips above the player list, the A-list fill (the same 10 in every main, your cores in 60%+, a spread on the rest) and late swap's two holds. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched either way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="cf">Core / Fade (default)</option><option value="prev">Previous</option></select></label>
+    <label class="field" id="nbaParBox" hidden title="NBA process (from the 2026-12-22 slate, Jon). Lean / Core (the default): C (lean in: at least 2x his ownership, up to 50%, in the bank, the cut and the fill), C again (a core: 60%+ of the A-list), F (lean out: at most half his ownership; he stays in the pool) and F again (out of the pool) on every player, team and game chips above the player list, the A-list fill (the same 10 in every main, a spread on the rest) and late swap's two holds. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched either way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="cf">Lean / Core (default)</option><option value="prev">Previous</option></select></label>
     <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
     <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
       <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
@@ -711,6 +713,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button></div>
   <div class="note bad" id="gjHoldLine" hidden></div>
   <div class="note" id="sheetLine" hidden></div>
+  <div class="note" id="leanLine" hidden></div>
   <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
   <div class="note mut" id="ownLine" hidden></div>
   <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Field build (from the 2026-12-16 slate, Jon; college only). Build field button (the default): the field builds only when you tap Build field, after your Outs and X's; BANK, CUT and FILL are held while it is older than your marks or projections. Before the slate's first lock only: from the first game on, it runs as Automatic and nothing is held (Late swap). Automatic (previous): the field builds itself when the files load and rebuilds on each Mark out"><span class="field-label">Field build</span><select id="fieldBuild"><option value="button" selected>Build field button (default)</option><option value="auto">Automatic (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
@@ -882,14 +885,65 @@ function nbaDoc(d) {
    and the sim read it as they read ours in CBB; 0 FPTS is Out. ProjOwn (percent) is the field's ownership. */
 var NBA_Z = [-2.51, -2.17, -2.01, -1.88, -1.77, -1.7, -1.63, -1.57, -1.51, -1.47, -1.42, -1.37, -1.33, -1.29, -1.25, -1.21, -1.18, -1.14, -1.11, -1.08, -1.05, -1.02, -0.99, -0.96, -0.93, -0.9, -0.87, -0.85, -0.82, -0.79, -0.77, -0.74, -0.71, -0.68, -0.65, -0.63, -0.6, -0.57, -0.55, -0.52, -0.49, -0.47, -0.44, -0.41, -0.38, -0.35, -0.32, -0.3, -0.27, -0.24, -0.21, -0.19, -0.16, -0.13, -0.1, -0.07, -0.04, -0.0, 0.03, 0.06, 0.1, 0.13, 0.17, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.45, 0.49, 0.53, 0.58, 0.62, 0.67, 0.71, 0.76, 0.81, 0.86, 0.91, 0.97, 1.02, 1.09, 1.15, 1.22, 1.28, 1.35, 1.43, 1.52, 1.61, 1.71, 1.81, 1.92, 2.05, 2.21, 2.4, 2.64, 2.93, 3.34, 4.34];   // provisional: CBB's outcome shape (dk_cbb_field SIM_Z) until NBA's is fitted (prereg D)
 var ETR = null;
-/* NBA on the college process (2026-12-23, Jon, 2026-12-22: "a core and fade list for the NBA slates ... click the C or F on the main
-   board page (take the place of L and X) ... make sure the field, bank, cut, fill and late swap are all similar"; versions.csv
-   nba-2026-12-23-core-fade). From NBA_PAR.from, NBA only, Process: Core / Fade (the default): C and F on every player row in place
-   of L and X (C = a star, the A-list's cores; F = an X, out of the pool), the team / game chips above the player list, the A-list +
-   spread fill over the NBA mains (ALIST) with the cores' bank minimum, and late swap's two holds (SWAP_HOLD). Projections were
-   already ETR's FPTS untouched and the field ETR's Own (etrApply): nothing changes there, and no x 0.90 on late swap (ETR ran 2-3%
-   high over 9 slates, not Gajewski's 12%). PREVIOUS: Process: Previous (L / X, the per-contest fill, no holds). */
-var NBA_PAR = { from: "2026-12-23", version: "nba-2026-12-23-core-fade" };
+/* NBA on the college process (2026-12-22, Jon: "make sure the field, bank, cut, fill and late swap are all similar"; versions.csv
+   nba-2026-12-22-lean-core). From NBA_PAR.from, NBA only, Process: Lean / Core (the default): the lean / core marks in place of L
+   and X (NBA_LEAN below), the team / game chips above the player list, the A-list + spread fill over the NBA mains (ALIST) and
+   late swap's two holds (SWAP_HOLD). Projections were already ETR's FPTS untouched and the field ETR's Own (etrApply): nothing
+   changes there, and no x 0.90 on late swap (ETR ran 2-3% high over 9 slates, not Gajewski's 12%). PREVIOUS: Process: Previous
+   (L / X, the per-contest fill, no holds). */
+var NBA_PAR = { from: "2026-12-22", version: "nba-2026-12-22-lean-core" };
+/* Leans (2026-12-22, Jon: "C and F could be used more as a lean ... C would be minimum 2x ownership in every step, F would be maximum
+   0.5x ownership in every step ... double click C and it would be treated more like a legit core player and forced in during the
+   fill"). C button cycles off -> C (lean in: state.leans[id] "c") -> C+ (a core: state.stars) -> off; F cycles off -> F (a lean out:
+   state.leans[id] "f"; he stays in the pool) -> X (out of the pool: state.excl, the old X) -> off. Targets on the page's projected
+   ownership (own, %): C and C+ at least min(hi x own, capHi) of the lineups, F at most lo x own; a core also the A-list's 60% / 30% and the bank's
+   ALIST.bankMin. Enforced in the bank (drawBank's floors and Max%), the cut (nbaLeanCut, a repair after it) and the fill (alistPlan
+   o.min / o.max). Late swap does not chase them. */
+var NBA_LEAN = { hi: 2.0, lo: 0.5, capHi: 0.50 };      // the three numbers in one place: a lean in = hi x own, at most capHi of the lineups (under a core's 60%); a lean out = lo x own
+function nbaLeanOf(id) { return nbaParOn() && state && state.leans ? state.leans[id] || null : null; }
+function nbaLeanFloor(r) { return Math.min(NBA_LEAN.hi * own(r), 100 * NBA_LEAN.capHi); }      // %, for a C or a core
+function nbaLeanCap(r) { return NBA_LEAN.lo * own(r); }                                  // %, for an F
+function nbaLeanTargets() {        // {min: {id: share}, max: {id: share}, cores: [ids], list: [{id, kind, own, t}]} over the pool, or null
+  if (!nbaParOn() || !state) return null;
+  var T = { min: {}, max: {}, cores: [], list: [] }, L = state.leans || {}, S = state.stars || {};
+  rows.forEach(function (r) {
+    if (!usable(r)) return;
+    if (S[r.id]) { T.cores.push(r.id); T.min[r.id] = nbaLeanFloor(r) / 100; T.list.push({ id: r.id, kind: "core", own: own(r), t: nbaLeanFloor(r) }); }
+    else if (L[r.id] === "c") { T.min[r.id] = nbaLeanFloor(r) / 100; T.list.push({ id: r.id, kind: "c", own: own(r), t: nbaLeanFloor(r) }); }
+    else if (L[r.id] === "f") { T.max[r.id] = nbaLeanCap(r) / 100; T.list.push({ id: r.id, kind: "f", own: own(r), t: nbaLeanCap(r) }); }
+  });
+  return T;
+}
+function nbaCycle(id) {            // the C button: off -> C -> C+ (core) -> off
+  if (!state.leans) state.leans = {}; if (!state.stars) state.stars = {};
+  if (state.stars[id]) delete state.stars[id];
+  else if (state.leans[id] === "c") { delete state.leans[id]; state.stars[id] = 1; }
+  else { state.leans[id] = "c"; delete state.excl[id]; }
+  save(); renderPlayers(); nbaLeanPaint();
+}
+function nbaFade(id) {             // the F button: off -> F (a lean out) -> X (out of the pool) -> off
+  if (!state.leans) state.leans = {};
+  var r = byId(id);
+  if (r && poolOut(r)) togglePool(id);                                             // X -> off
+  else if (state.leans[id] === "f") { delete state.leans[id]; togglePool(id); }    // F -> X
+  else { state.leans[id] = "f"; if (state.stars) delete state.stars[id]; }         // off (or a C / core) -> F
+  save(); renderPlayers(); nbaLeanPaint();
+}
+// what each marked player got across tonight's entered lineups: {id: share}, null before a fill
+function nbaLeanGot() { var tn = typeof tonightShare === "function" ? tonightShare() : null; if (!tn) return null; var o = {}; Object.keys(tn.c).forEach(function (id) { o[id] = tn.c[id] / tn.n; }); o._n = tn.n; return o; }
+function nbaLeanPaint() {
+  var ln = $("leanLine"); if (!ln) return;
+  var T = nbaLeanTargets(); ln.hidden = !T; if (!T) return;
+  ln.title = "C: at least " + NBA_LEAN.hi + "x his projected ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "% of the lineups, in the bank, the cut and the fill. C again: a core (60%+ of the A-list, 30%+ of the spread). F: at most " + NBA_LEAN.lo + "x his ownership. F again: out of the pool.";
+  if (!T.list.length) { ln.textContent = "Leans: none marked. C = at least " + NBA_LEAN.hi + "x his ownership (up to " + Math.round(100 * NBA_LEAN.capHi) + "%), C again = a core, F = at most " + NBA_LEAN.lo + "x, F again = out of the pool."; return; }
+  var got = nbaLeanGot(), nm = function (id) { var r = byId(id); return r ? shortName(r.name) : id; };
+  var one = function (x) {
+    var g = got ? 100 * (got[x.id] || 0) : null, miss = g != null && (x.kind === "f" ? g > x.t + 100 / alistSize() : g < x.t - 0.5);      // an F's ceiling rounds up to a whole lineup of the A-list
+    return esc(nm(x.id)) + " " + Math.round(x.own) + "% \u2192 " + Math.round(x.t) + (x.kind === "f" ? "% max" : "%+") + (g == null ? "" : ' <b style="color:var(' + (miss ? "--bad" : "--live") + ')" data-lean="' + esc(x.id) + '" data-miss="' + (miss ? 1 : 0) + '">got ' + Math.round(g) + "%</b>");
+  };
+  var grp = function (k, lab) { var a = T.list.filter(function (x) { return x.kind === k; }); return a.length ? "<b>" + lab + "</b> " + a.map(one).join(", ") : ""; };
+  ln.innerHTML = [grp("core", "Core:"), grp("c", "C"), grp("f", "F")].filter(Boolean).join(" \u00b7 ") + (got ? " (across tonight's " + got._n + " entries)" : "");
+}
 function nbaParDate() { return !CBB_ONLY && !!slate && String(slate.day || "") >= NBA_PAR.from; }
 function nbaParOn() { return nbaParDate() && !($("nbaPar") && $("nbaPar").value === "prev"); }
 function nbaTeams() {        // the team / game chips' teams, from the slate's own rows (college's come from the team tiles file)
@@ -1755,12 +1809,14 @@ function newsUp(r) {
    bench are gone. One tap (state.deepIn) brings a punt back. capOf / capsAll are the one read of a player's Max% (the
    bank, the cut / fill, Bank Autopilot, the sim): your hand Max% only. */
 function capOf(id) {          // his Max% (a number) or null: your hand Max%
-  var c = state.cap[id];
-  return c != null && c !== "" ? +c : null;
+  var c = state.cap[id], v = c != null && c !== "" ? +c : null;
+  if (nbaLeanOf(id) === "f") { var r = byId(id); if (r) v = v == null ? nbaLeanCap(r) : Math.min(v, nbaLeanCap(r)); }      // NBA F lean: at most half his ownership
+  return v;
 }
 function capsAll() {          // every Max% in force: your hand ones
   var o = {};
   Object.keys(state.cap || {}).forEach(function (id) { if (state.cap[id] != null && state.cap[id] !== "") o[id] = state.cap[id]; });
+  if (nbaParOn() && state.leans) Object.keys(state.leans).forEach(function (id) { if (state.leans[id] === "f" && byId(id)) o[id] = capOf(id); });
   return o;
 }
 /* Rule 7 (2026-12-15, Jon): a Mark out on a player the sources already had out (Gajewski under 6 minutes: BLEND.gjOff)
@@ -2097,7 +2153,7 @@ function togglePool(id) {
   var flip = function () { if (state.deepIn[id]) delete state.deepIn[id]; else state.deepIn[id] = 1; applyOuts(); };
   if (poolOut(r)) { delete state.excl[id]; applyOuts(); if (r.deepOut) flip(); }
   else if (state.deepIn[id]) flip();
-  else { state.excl[id] = 1; delete state.lock[id]; if (nbaParOn() && state.stars) delete state.stars[id]; }
+  else { state.excl[id] = 1; delete state.lock[id]; if (nbaParOn()) { if (state.stars) delete state.stars[id]; if (state.leans) delete state.leans[id]; } }
   save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 /* Zero-games players (2026-11-21, adopted from scripts/dk_zero_gp_study.py, A2 pass): the card scales a player with 0
@@ -2273,7 +2329,7 @@ function pick(keepMem) {
   if (SCAN && SCAN.players) SCAN.players.forEach(function (r) { if (r.read === "fade" && !(r.fown >= SCAN_FADE_OWN)) r.read = "skip"; });
   renderScan();
   if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); apV2Paint(); }     // the Bank autopilot: this slate's review and stored plan
-  nbaParPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
+  nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
   if (!CBB_ONLY && ETR) nbaFieldBuild();
 }
 // NBA's Process switch (NBA_PAR): shown from its start date, remembered in this browser
@@ -2860,10 +2916,12 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     // C1: the bank against the scan's floor / cap for him (bankGap): a marker after his Read
     var gap = sc && BANK && BANK.lineups && BANK.lineups.length && r.status !== "Out" ? bankGap(r, bshare[r.id] || 0, sc) : null, gapTip = "";
     return '<div class="' + cls + '" data-id="' + esc(r.id) + '"' + (gapTip ? ' title="' + esc(gapTip) + '"' : "") + ">" +
-      '<span class="lx">' + (CF ? '<button type="button" class="cfc" aria-pressed="' + starOn(r.id) + '" title="Core: a player you want. The A-list holds each core in 60%+ of its lineups, the spread in 30%+, and the bank draws him in at least ' + ALIST.bankMin + '%"' + (r.status === "Out" ? " disabled" : "") + '>C</button>' :
-        '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>') +
+      '<span class="lx' + (CF ? " cf" : "") + '">' + (CF ? (function () { var lv = starOn(r.id) ? 2 : nbaLeanOf(r.id) === "c" ? 1 : 0, fo = nbaLeanOf(r.id) === "f", px = poolOut(r) && r.status !== "Out", ot = r.status === "Out" ? " disabled" : "";
+          return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list, 30%+ of the spread and at least " + Math.round(Math.max(ALIST.bankMin, nbaLeanFloor(r))) + "% of the bank. Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
+            '<button type="button" class="fde' + (px ? " outp" : "") + '" aria-pressed="' + (fo || px) + '" data-lv="' + (px ? 2 : fo ? 1 : 0) + '" title="' + esc(px ? "Out of your pool: in no lineup. Tap to bring him back" : fo ? "Lean out: at most " + Math.round(nbaLeanCap(r)) + "% of your lineups (" + NBA_LEAN.lo + "x his " + Math.round(own(r)) + "% ownership). He stays in the pool. Tap again to take him out of the pool" : "Tap: lean out (at most " + NBA_LEAN.lo + "x his ownership; he stays in the pool). Twice: out of the pool") + '">' + (px ? "X" : "F") + "</button>"; })() :
+        '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>' +
       '<button type="button" class="excl" aria-pressed="' + poolOut(r) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
-        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CF ? "F" : "X") + "</button>" +
+        (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : "In your pool: tap to leave him out") + '">X</button>') +
       act + "</span>" +
       '<span class="who"><div class="name">' + (PT_FILL && r.status !== "Out" ? '<button type="button" class="qbadd" title="Into the quick lineup builder (the first open slot he fits; a selected slot first)">+</button>' : "") + (ck ? ckBadge(ck) : "") + '<span class="nm' + (PT_FILL && bpFilt.p[r.id] ? (bpFilt.p[r.id] === "with" ? " w" : " wo") : "") + '" data-short="' + esc(initialLast(r.name)) + '" title="' + esc(r.name + "\n" + whoTip(r)) + (PT_FILL ? "\nTap: with, again without, again off (filters the lineups)" : "") + '">' + esc(r.name) + "</span>" + tags + "</div></span>" +
       '<span class="m mut col-pos">' + esc(r.position || "") + "</span>" +
@@ -3666,7 +3724,7 @@ function bankSaveState(intent) {
     if (typeof syncBuild === "function") syncBuild();     // the checkpoint in the sync repo (Restore from sync)
   });
 }
-function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function") syncBuild();
+function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof nbaLeanPaint === "function") nbaLeanPaint(); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function") syncBuild();
   // the Live page's copy of your entered lineups as player ids (the bank itself is in IndexedDB, out of its reach)
   try { var lu = {}; Object.keys(PF).forEach(function (cid) { lu[cid] = PF[cid].map(function (bi) { return BANK.lineups[bi] ? BANK.lineups[bi].ids : null; }).filter(Boolean); }); store("dkcbb-pflu:" + slate.draft_group_id, lu); } catch (e) {} renderNight(); renderSteps(); renderUnder(); renderStrand(); renderProfiles(); }   // the Live page reads it for your exposures
 /* The idea name (2026-11-23, the owner: name the idea before drawing instead of grouping tags after): typed above the
@@ -3739,6 +3797,64 @@ function bankAdd(lineups, tag) {
                                                          bankMax: +$("bankMax").value || null });
   CUT = null; cutSave(); PF = {}; pfSave(); bankSaveState(); renderBank();
   return added;
+}
+/* NBA leans at the cut (NBA_LEAN): the cut itself is unchanged; after it, while a C / core player is under his floor share of the
+   kept lineups or an F player over his ceiling, the lowest-projection kept lineup that no floor needs gives its place to the
+   best-projection banked lineup that fixes it (never one that breaks another target). Kept lineups that stay keep their order and
+   cut values; the swapped-in ones join the end with none (as variants do). {keep, orig: the cut's own that stayed, rec}. */
+function nbaLeanCut(keep) {
+  var T = nbaLeanTargets(), minIds = T ? Object.keys(T.min) : [], maxIds = T ? Object.keys(T.max) : [];
+  if (!T || (!minIds.length && !maxIds.length)) return { keep: keep, orig: keep, rec: null };
+  var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
+  var val = {}, ok = {}, has = function (bi, id) { return BANK.lineups[bi].ids.indexOf(id) >= 0; };
+  BANK.lineups.forEach(function (L, bi) { val[bi] = L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0); ok[bi] = !isTest(bi) && L.ids.every(function (id) { var r = byId(id); return r && usable(r); }); });
+  var N = keep.length, inK = {}, c = {}, need = {}, cap = {};
+  keep.forEach(function (bi) { inK[bi] = 1; });
+  minIds.concat(maxIds).forEach(function (id) { c[id] = keep.filter(function (bi) { return has(bi, id); }).length; });
+  minIds.forEach(function (id) { need[id] = Math.ceil(T.min[id] * N - 1e-9); }); maxIds.forEach(function (id) { cap[id] = Math.floor(T.max[id] * N + 1e-9); });
+  var before = Object.assign({}, c);
+  var outs = BANK.lineups.map(function (L, bi) { return bi; }).filter(function (bi) { return !inK[bi] && ok[bi]; }).sort(function (a, b) { return val[b] - val[a] || a - b; });
+  var ins = keep.slice().sort(function (a, b) { return val[a] - val[b] || b - a; });      // the weakest kept first
+  var gone = {}, added = [], usedOut = {};
+  var needed = function (bi) { return minIds.some(function (id) { return has(bi, id) && c[id] <= need[id]; }); };
+  var breaks = function (bi) { return maxIds.some(function (id) { return has(bi, id) && c[id] >= cap[id]; }); };
+  var swap = function (victim, inc) {
+    gone[victim] = 1; usedOut[inc] = 1; added.push(inc);
+    minIds.concat(maxIds).forEach(function (id) { if (has(victim, id)) c[id]--; if (has(inc, id)) c[id]++; });
+  };
+  for (var guard = 0; guard < N; guard++) {
+    var low = minIds.filter(function (id) { return c[id] < need[id]; })[0], high = low ? null : maxIds.filter(function (id) { return c[id] > cap[id]; })[0];
+    if (!low && !high) break;
+    var inc = -1, vic = -1, j;
+    if (low) {
+      for (j = 0; j < outs.length; j++) if (!usedOut[outs[j]] && has(outs[j], low) && !breaks(outs[j])) { inc = outs[j]; break; }
+      for (var pass = 0; pass < 2 && vic < 0; pass++)        // first a lineup holding an F player over his ceiling, else the weakest no floor needs
+        for (j = 0; j < ins.length; j++) { var v = ins[j]; if (gone[v] || has(v, low) || needed(v)) continue; if (pass || maxIds.some(function (id) { return has(v, id) && c[id] > cap[id]; })) { vic = v; break; } }
+    } else {
+      for (j = 0; j < ins.length; j++) { var v2 = ins[j]; if (!gone[v2] && has(v2, high) && !needed(v2)) { vic = v2; break; } }
+      for (j = 0; j < outs.length; j++) if (!usedOut[outs[j]] && !has(outs[j], high) && !breaks(outs[j])) { inc = outs[j]; break; }
+    }
+    if (inc < 0 || vic < 0) { if (low) need[low] = c[low]; else cap[high] = c[high]; continue; }      // the bank cannot fix this one: left as it is (said in rec.short)
+    swap(vic, inc);
+  }
+  var orig = keep.filter(function (bi) { return !gone[bi]; }), rec = { swapped: added.length, players: {} };
+  minIds.forEach(function (id) { rec.players[id] = { kind: "min", before: before[id] / N, after: c[id] / N, target: T.min[id], short: c[id] < Math.ceil(T.min[id] * N - 1e-9) }; });
+  maxIds.forEach(function (id) { rec.players[id] = { kind: "max", before: before[id] / N, after: c[id] / N, target: T.max[id], short: c[id] > Math.floor(T.max[id] * N + 1e-9) }; });
+  return { keep: orig.concat(added), orig: orig, rec: rec };
+}
+// the repair on the final kept set (after Variants of the top): the cut values stay with the lineups that keep their place
+function nbaLeanRecut() {
+  if (!CUT || !CUT.keep) return "";
+  var lc = nbaLeanCut(CUT.keep); if (!lc.rec) return "";
+  var first = CUT.lean_cut ? CUT.lean_cut.swapped : 0;
+  if (lc.rec.swapped) {
+    var eOf = {}, nOf = {}; (CUT.est || []).forEach(function (e, i) { eOf[CUT.keep[i]] = e; nOf[CUT.keep[i]] = (CUT.estNights || [])[i]; });
+    var withE = lc.orig.filter(function (bi) { return eOf[bi] != null; }), noE = lc.orig.filter(function (bi) { return eOf[bi] == null; }), add = lc.keep.slice(lc.orig.length);
+    CUT.keep = withE.concat(noE, add); CUT.est = withE.map(function (bi) { return eOf[bi]; }); CUT.estNights = withE.map(function (bi) { return nOf[bi]; });
+  }
+  lc.rec.swapped += first; CUT.lean_cut = lc.rec; cutSave(); renderBank();
+  var sh = Object.keys(lc.rec.players).filter(function (id) { return lc.rec.players[id].short; }).map(function (id) { var r = byId(id); return r ? shortName(r.name) : id; });
+  return "Leans: " + lc.rec.swapped + " kept lineup" + (lc.rec.swapped === 1 ? "" : "s") + " swapped to hold your C / F targets" + (sh.length ? "; NOT met (the bank has too few lineups): " + sh.join(", ") : "") + ".";
 }
 // The night-level ownership view, after the pick: across every contest's entries, each player's exposure against his
 // projected ownership, and the top 10 pairs and cores (a lineup's three highest salaries) by our exposure against the
@@ -4114,13 +4230,14 @@ async function runCut() {
   cset.keep_prev = 1000;                           // 2026-12-04: Keep 2,000 adopted; PREVIOUS = 1,000 (the nightly keep-1,000 shadow)
   if (CBB_ONLY) cset.valuation = mixLive() ? "mix" : "sim";   // 2026-12-09: the equal mix live; sim = PREVIOUS (absent before 12-09: sim)
   if (cash) cset.rank = "cash";                    // the build's cut.rank (absent: board value, every build before 2026-12-04)
-  CUT = { keep: res.keep, rounds: res.rounds, contests: cs.map(function (c) { return String(c.id); }),
+  var lc = nbaLeanCut(res.keep);      // NBA leans: the kept set still holds each C at his floor and each F under his ceiling
+  CUT = { keep: lc.keep, lean_cut: lc.rec, rounds: res.rounds, contests: cs.map(function (c) { return String(c.id); }),
           settings: cset, bankN: BANK.lineups.length,
           // each kept lineup's cut value (its mean payout alone in each contest, CUT.contests' order) and the nights behind
           // it, aligned with keep's first est.length (variants join keep's end later, with none; 2026-11-21: grades score
           // what the cut saw, not a rebuild)
-          est: res.keep.map(function (i) { return res.est(i).map(function (x) { return Math.round(100 * x) / 100; }); }),
-          estNights: res.keep.map(function (i) { return res.nights[i]; }) };
+          est: lc.orig.map(function (i) { return res.est(i).map(function (x) { return Math.round(100 * x) / 100; }); }),
+          estNights: lc.orig.map(function (i) { return res.nights[i]; }) };
   if (cash) CUT.bankAt = BANK.lineups.length;     // the bank as cut (bankN grows with later variants / hand / chalk lineups): the nightly board-value cut shadow re-cuts these
   $("cutStatus").textContent = "Scoring the kept lineups for the idea scoreboard…"; await tick();
   CUT.board = ideaBoard(cs, ns, +$("nSims").value || 3000);
@@ -4489,8 +4606,8 @@ async function pickPortfolios(into, objective, opt) {
       var capA = capsAll(), sizesA = aCs.map(nOf), NA = sizesA.reduce(function (a, b) { return a + b; }, 0), xpA = CBB_ONLY ? typeExpo("mains") : null;
       var candsA = all.filter(function (bi) { return !isTest(bi) && BANK.lineups[bi].ids.every(function (id) { return okP[id] !== false; }); })
         .sort(function (a, b) { return keyA[b] - keyA[a] || a - b; }).map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids }; });
-      var coresA = Object.keys(state.stars || {}).filter(function (id) { return okP[id]; });
-      var planA = alistPlan(candsA, sizesA, { n: alistSize(), cores: coresA, core: ALIST.core, share: ALIST.share, spreadCore: ALIST.spreadCore, look: ALIST.look, aLook: ALIST.aLook, maxShare: xpA == null ? null : xpA / 100,
+      var coresA = Object.keys(state.stars || {}).filter(function (id) { return okP[id]; }), lnA = nbaLeanTargets();
+      var planA = alistPlan(candsA, sizesA, { n: alistSize(), cores: coresA, core: ALIST.core, share: ALIST.share, spreadCore: ALIST.spreadCore, look: ALIST.look, aLook: ALIST.aLook, min: lnA ? lnA.min : null, max: lnA ? lnA.max : null, maxShare: xpA == null ? null : xpA / 100,
         capShareOf: function (id) { return capA[id] == null || capA[id] === "" ? null : +capA[id] / 100; }, aSeats: aCs.map(function (c) { return !CBB_ONLY || contestType(c) === "mains"; }) });
       aCs.forEach(function (c, ci) {
         var cid = String(c.id), L = planA.into[ci], n = sizesA[ci], tC = tOf(c);
@@ -4508,6 +4625,15 @@ async function pickPortfolios(into, objective, opt) {
         (planA.expoLoosened[0] || planA.expoLoosened[1] ? "; Max exposure loosened to fill (A-list +" + planA.expoLoosened[0] + ", spread +" + planA.expoLoosened[1] + " lineups a player): the kept pool is too alike" : "") + "; max exposure " + Math.round(100 * planA.maxExpo) + "% (" + (planA.maxId ? nmA(planA.maxId) : "–") + ")");
       if (into === PF) LAST_ALIST = { n: planA.n, alist: planA.alist, cores: planA.cores, need: planA.need, core: ALIST.core, share: ALIST.share, spread_core: ALIST.spreadCore, spread_cores: planA.spreadCores, spread_need: planA.spreadNeed, loosened: planA.loosened, spread: planA.spread, short: planA.short, entries: NA,
         contests: aCs.map(function (c) { return String(c.id); }), max_expo: Math.round(1000 * planA.maxExpo) / 10, max_player: planA.maxId };
+      if (lnA && lnA.list.length) {        // NBA leans: each marked player's A-list and spread count against his need / ceiling (shares and ids only)
+        var lnRec = {}, lnMiss = [];
+        lnA.list.forEach(function (x) { var a = planA.aCount[x.id] || 0, sp2 = planA.sCount[x.id] || 0, isF = x.kind === "f";
+          var na = isF ? null : planA.needs[x.id], ns2 = isF ? null : planA.spreadNeeds[x.id], miss = isF ? planA.over.indexOf(x.id) >= 0 : a < na || sp2 < ns2;
+          lnRec[x.id] = { kind: x.kind, own: Math.round(10 * x.own) / 10, target: Math.round(10 * x.t) / 10, alist: a, alist_n: planA.n, spread: sp2, spread_n: planA.seats, missed: miss };
+          if (miss) lnMiss.push(nmA(x.id) + (isF ? " over his ceiling" : " short of his floor") + " (A-list " + a + "/" + planA.n + ", spread " + sp2 + "/" + planA.seats + ")"); });
+        if (into === PF && LAST_ALIST) LAST_ALIST.leans = lnRec;
+        msgs.push("Leans: " + lnA.list.length + " marked" + (lnMiss.length ? "; MISSED: " + lnMiss.join("; ") + " (the kept pool could not do it: loosened)" : ", every target met in the A-list and the spread"));
+      }
       flagCs = flagCs.filter(function (c) { return !ufDone[String(c.id)]; });
     }
   }
@@ -5242,10 +5368,20 @@ var LAST_ALIST = null;
    spreadNeed (the same for the spread), loosened (the share limit reached), short (seats left empty)}. */
 function alistPlan(cands, sizes, o) {
   o = o || {};
-  var n = Math.max(0, Math.min(o.n || 0, Math.max.apply(null, sizes.concat([0])), cands.length)), cores = (o.cores || []).slice(), need = Math.ceil((o.core || 0) * n - 1e-9);
+  var n = Math.max(0, Math.min(o.n || 0, Math.max.apply(null, sizes.concat([0])), cands.length)), cores0 = (o.cores || []).slice(), need = Math.ceil((o.core || 0) * n - 1e-9);
+  /* per-player targets (2026-12-22, NBA leans; absent: nothing below differs): o.min {id: share} is paced like a core toward
+     ceil(share x the part's size) in each part (a core who also has a min takes the larger); o.max {id: share} is his ceiling in
+     each part: ceil(share x size), 0 under half a lineup. A seat that cannot be filled loosens the spread's shared-players rule
+     first, then the ceilings with the exposure limit (aRelax / sRelax), and the mins never block a pick (said in mins / over). */
+  var oMin = o.min || {}, oMax = o.max || {}, isC0 = {}; cores0.forEach(function (id) { isC0[id] = 1; });
+  var cores = cores0.concat(Object.keys(oMin).filter(function (id) { return !isC0[id]; }));
+  var needOf = function (id, size, share) { return Math.max(isC0[id] ? Math.ceil((share || 0) * size - 1e-9) : 0, oMin[id] != null ? Math.ceil(oMin[id] * size - 1e-9) : 0); };
+  var maxLim = function (id, size) { var v = oMax[id] * size; return v < 0.5 ? 0 : Math.ceil(v - 1e-9); };
   var isCore = {}; cores.forEach(function (id) { isCore[id] = 1; });
+  var needA = {}; cores.forEach(function (id) { needA[id] = needOf(id, n, o.core); });
   // a non-core player's most lineups in a part of `size` lineups: the Max exposure share and his own Max%, whichever is lower
   var partLim = function (id, size) {
+    if (oMax[id] != null) return maxLim(id, size);
     if (isCore[id]) return Infinity;
     var a = o.maxShare == null ? Infinity : Math.max(1, Math.floor(o.maxShare * size + 1e-9)), c = o.capShareOf ? o.capShareOf(id) : null;
     return c == null ? a : c > 0 ? Math.min(a, Math.max(1, Math.floor(c * size + 1e-9))) : 0;
@@ -5262,8 +5398,8 @@ function alistPlan(cands, sizes, o) {
      whole list; when no lineup holds every such player, the one holding the most of them (the pool is short: said in cores). */
   var aRelax = 0, sRelax = 0, aLook = Math.max(1, o.aLook || 200);
   for (var k = 0; k < n; k++) {
-    var left = n - k, must = cores.filter(function (id) { return need - have[id] >= left; });
-    var behindA = cores.filter(function (id) { return have[id] < need && have[id] < need * (k + 1) / n; });
+    var left = n - k, must = cores.filter(function (id) { return needA[id] - have[id] >= left; });
+    var behindA = cores.filter(function (id) { return have[id] < needA[id] && have[id] < needA[id] * (k + 1) / n; });
     var best = -1, bestHit = -1, bestMust = -1, seenA = 0;
     for (var j = 0; j < cands.length; j++) {
       var x = cands[j]; if (inA[x.bi]) continue;
@@ -5287,6 +5423,7 @@ function alistPlan(cands, sizes, o) {
   var seatsLeft = function () { return room.reduce(function (a, b) { return a + Math.max(0, b); }, 0); };
   var T = seatsLeft(), sNeed = Math.ceil((o.spreadCore || 0) * T - 1e-9), sHave = {}, look = Math.max(1, o.look || 1);
   cores.forEach(function (id) { sHave[id] = 0; });
+  var needS = {}, anyS = 0; cores.forEach(function (id) { needS[id] = needOf(id, T, o.spreadCore); if (needS[id] > 0) anyS = 1; });
   var passes = function (y, sh) {
     if (y._used || inA[y.bi]) return false;
     if (y.ids.some(function (id) { return (sCnt[id] || 0) + 1 > partLim(id, T) + sRelax; })) return false;
@@ -5299,7 +5436,7 @@ function alistPlan(cands, sizes, o) {
     if (sh > loosened) loosened = sh;
     for (var from = 0; seatsLeft() > 0;) {
       // the next `look` lineups that pass, in rank order; the one holding the most core players behind their pace, ties to the rank
-      var done = T - seatsLeft(), behind = sNeed ? cores.filter(function (id) { return sHave[id] < sNeed && sHave[id] < sNeed * (done + 1) / T; }) : [];
+      var done = T - seatsLeft(), behind = anyS ? cores.filter(function (id) { return sHave[id] < needS[id] && sHave[id] < needS[id] * (done + 1) / T; }) : [];
       var win = -1, winHit = -1, seen = 0, first = -1;
       for (var j2 = from; j2 < cands.length && seen < look; j2++) {
         var y = cands[j2]; if (!passes(y, sh)) continue;
@@ -5319,7 +5456,9 @@ function alistPlan(cands, sizes, o) {
   cands.forEach(function (x) { delete x._used; });
   var N = sizes.reduce(function (a, b) { return a + b; }, 0), maxId = null, maxC = 0;
   Object.keys(cnt).forEach(function (id) { if (cnt[id] > maxC) { maxC = cnt[id]; maxId = id; } });
-  return { alist: chosen.map(function (x) { return x.bi; }), into: into, cores: have, need: need, n: n, spread: spread, spreadCores: sHave, spreadNeed: sNeed, loosened: loosened, expoLoosened: [aRelax, seatsLeft() > 0 ? sRelax : Math.max(0, sRelax - sStep)], short: seatsLeft(), N: N, maxExpo: N ? maxC / N : 0, maxId: maxId };
+  return { alist: chosen.map(function (x) { return x.bi; }), into: into, cores: have, need: need, n: n, spread: spread, spreadCores: sHave, spreadNeed: sNeed, loosened: loosened, expoLoosened: [aRelax, seatsLeft() > 0 ? sRelax : Math.max(0, sRelax - sStep)], short: seatsLeft(), N: N, maxExpo: N ? maxC / N : 0, maxId: maxId,
+    needs: needA, spreadNeeds: needS, seats: T, aCount: aCnt, sCount: sCnt,      // per player: his A-list / spread need and count (the leans' record)
+    over: Object.keys(oMax).filter(function (id) { return (aCnt[id] || 0) > maxLim(id, n) || (sCnt[id] || 0) > maxLim(id, T); }) };
 }
 /* The plan, pure (tests call it with made-up lineups): cands ranked best first, each {bi, ids, room (its contests left under Max
    contests and its type's cap)}; sizes the contests' entries; U the uniques; o {limit: player -> max entries (a number for all,
@@ -5671,9 +5810,16 @@ function buildDoc() {
   // the noise the bank was drawn at. field_own left the build on 2026-12-10 (option 3) and is back from 2026-12-11 (the
   // owner's override: ETR-derived numbers may be public; NBA builds save like CBB's); the private field file keeps it too
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
-  if (nbaParOn()) doc.fades = Object.keys(state.excl || {}).filter(function (id) { return !!byId(id); });      // his F taps, ids only (state.excl is hand-set on NBA; ETR's 0 is a status, not an X); the review page reads stars + fades
-  if (nbaParDate()) doc.nba_process = { mode: nbaParOn() ? "core-fade" : "previous", version: NBA_PAR.version,      // NBA_PAR: the cores and fades by id (no ETR number)
-      cores: Object.keys(state.stars || {}).filter(function (id) { return !!byId(id); }), fades: Object.keys(state.excl || {}).filter(function (id) { return !!byId(id); }), alist: alistLive() ? LAST_ALIST : null };
+  if (nbaParDate()) {        // NBA_PAR / NBA_LEAN: stars = the cores (C+) as before; leans {id: "c"}; fades = the F leans; ids and shares only
+    var lnD = nbaLeanTargets(), gotD = nbaLeanGot();
+    if (nbaParOn()) { doc.leans = {}; doc.fades = [];
+      Object.keys(state.leans || {}).forEach(function (id) { if (!byId(id)) return; if (state.leans[id] === "c") doc.leans[id] = "c"; else if (state.leans[id] === "f") doc.fades.push(id); }); }
+    doc.nba_process = { mode: nbaParOn() ? "lean-core" : "previous", version: NBA_PAR.version, lean: NBA_LEAN,
+      cores: lnD ? lnD.cores : [], leans: doc.leans || {}, fades: doc.fades || [],
+      targets: lnD ? lnD.list.reduce(function (o, x) { o[x.id] = { kind: x.kind, own: Math.round(10 * x.own) / 10, target: Math.round(10 * x.t) / 10 }; return o; }, {}) : {},
+      got: lnD && gotD ? lnD.list.reduce(function (o, x) { o[x.id] = Math.round(1000 * (gotD[x.id] || 0)) / 10; return o; }, {}) : null,
+      cut: CUT && CUT.lean_cut || null, alist: alistLive() ? LAST_ALIST : null };
+  }
   if (NF && NF.field) doc.nba = { etr_at: ETR && ETR.at, field_n: NF.field.length, pool_n: NF.field_pool.length, noise: apNoise(), field_own: nbaFieldOwn(NF) };
   // NBA's ownership model (2026-12-10, record only): ETR's Own pushed through the P+D field, in place of CBB's VA note
   // (VAINFO's "no Gajewski file" means nothing in NBA). Settings and counts only; no per-player number (the build is public)
@@ -7764,6 +7910,7 @@ function syncMarks() { syncLater("marks", function () {
   // excl (X), lock (L) and deepIn (a punt brought in) since 2026-12-12: before, they reached another device only inside a saved build
   var mk = { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {},
              excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} };
+  if (!CBB_ONLY && state.leans) mk.leans = state.leans;      // NBA leans (2026-12-22): a phone and the desktop agree
   if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
   var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
@@ -7888,7 +8035,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   var dg = String(slate.draft_group_id), dir = syncDir(), got = [];
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
-    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; state.syncAt = mk.at;
+    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; state.syncAt = mk.at;
       if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
       if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
@@ -8360,6 +8507,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   Object.keys(sp).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, sp[id]); });
   // a core player (★) is in at least ALIST.bankMin% of every bank draw, so the A-list has lineups to choose from (2026-12-22, Jon)
   if (alistLive()) Object.keys(state.stars || {}).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, ALIST.bankMin); });
+  var lnT = nbaLeanTargets(); if (lnT) Object.keys(lnT.min).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, 100 * lnT.min[id]); });      // NBA leans: a C or a core at his floor
   var mins = live(fl), maxs = live(capsAll()).filter(function (id) { return !state.lock[id]; });
   // Max share in bank: every unlocked player in at most that share of the bank once this draw joins it
   var gb = opt && opt.noBank ? 0 : +$("bankMax").value || 0, inBank = {}, B = gb ? BANK.lineups.length : 0, global = [];
@@ -8939,7 +9087,8 @@ async function cutAndVariants() {
   if (!CUT || !CUT.keep) return m;
   var v;
   try { v = await runVariants(); } catch (e) { return m + " Variants failed: " + e.message; }
-  return m + " Then: " + v;
+  var lr = nbaLeanRecut();      // NBA leans: the variants joined the kept set after the cut's repair, so it runs once more on the final set
+  return m + " Then: " + v + (lr ? " " + lr : "");
 }
 $("cutRun").addEventListener("click", function () {
   cutAndVariants().then(function (m) { $("cutStatus").textContent = m; if (NB.on) { BP = null; nbOpen(); } }, function (e) { CUT = null; cutSave(); renderBank(); $("cutStatus").innerHTML = '<span class="bad">Cut failed: ' + esc(e.message) + "</span>"; });
@@ -9632,7 +9781,8 @@ function rowClick(e) {
     return;
   }
   var b = e.target.closest(".lx button"); if (!b) return;
-  if (b.classList.contains("cfc")) { starToggle(b.closest(".row").dataset.id); return; }      // NBA (NBA_PAR): C = a core (a star)
+  if (b.classList.contains("cfc")) { nbaCycle(b.closest(".row").dataset.id); return; }      // NBA (NBA_PAR): off -> C lean -> C+ core -> off
+  if (b.classList.contains("fde")) { nbaFade(b.closest(".row").dataset.id); return; }       // a lean out
   var id = b.closest(".row").dataset.id, which = b.classList.contains("lock") ? "lock" : "excl", other = which === "lock" ? "excl" : "lock";
   if (which === "excl") { togglePool(id); return; }
   if (state.lock[id]) delete state.lock[id];
@@ -9640,7 +9790,7 @@ function rowClick(e) {
   save(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 $("players").addEventListener("change", rowChange);
-if ($("nbaPar")) $("nbaPar").addEventListener("change", function () { try { localStorage.setItem("dknba:par", $("nbaPar").value); } catch (e) {} view.panel = null; renderTiles(); renderPlayers(); if (typeof fillEditor === "function") fillEditor(); });
+if ($("nbaPar")) $("nbaPar").addEventListener("change", function () { try { localStorage.setItem("dknba:par", $("nbaPar").value); } catch (e) {} view.panel = null; renderTiles(); renderPlayers(); nbaLeanPaint(); if (typeof fillEditor === "function") fillEditor(); });
 /* The nudge log (2026-12-21, Jon via the hub; analysis only): each hand Proj change on a college slate, with what the
    page had before and after and the sources then, kept per slate in this browser (dknudge:<dg>) and written to the sync
    repo's nudges/<day>_<dg>.json ({slate, latest: {dk_id: entry}, history: [entry]}); scripts/dk_nudge_grade.py grades

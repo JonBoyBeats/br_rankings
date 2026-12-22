@@ -1,5 +1,5 @@
 // NBA on the college process (dk.html NBA_PAR, versions.csv nba-2026-12-23-core-fade): on the NBA guard's fixture slate
-// (158098, 2026-12-10; a MADE-UP "ETR" file, no paid number), before the start date the page is as it was (L / X, no team
+// (158098, 2026-12-10, with the start date moved back in the test; a MADE-UP "ETR" file, no paid number), before the start date the page is as it was (L / X, no team
 // chips, the per-contest fill, no late-swap holds); from it: C / F in place of L / X (C a star, F an X, each clearing the
 // other), the team / game chips filter the player list, the A-list + spread fill runs over the NBA mains with the cores at
 // 60%+, late swap carries the two holds and no x 0.90, the saved build records the cores and fades, and Process: Previous
@@ -30,7 +30,7 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
   });
   await pg.waitForFunction(() => { const F = fieldDoc.slates[String(slate.draft_group_id)]; return F && F.field && F.field.length; }, null, { timeout: 300000 });
   const snap = () => pg.evaluate(() => ({ head: document.querySelector('#players .head [data-w="lx"]').textContent, cfc: document.querySelectorAll("#players .lx button.cfc").length,
-    lock: document.querySelectorAll("#players .lx button.lock").length, x: [...new Set([...document.querySelectorAll("#players .lx button.excl")].map(b => b.textContent))].join(),
+    lock: document.querySelectorAll("#players .lx button.lock").length, x: [...new Set([...document.querySelectorAll("#players .lx button.excl, #players .lx button.fde")].map(b => b.textContent))].join(),
     chips: document.querySelectorAll("#teamBar button[data-team]").length, games: document.querySelectorAll("#teamBar .gchip").length, alist: alistLive(), hold: swapHold({}), box: $("nbaParBox").hidden,
     gj: gjModeOn(), rowsN: document.querySelectorAll("#players .row").length }));
   const b0 = await snap();
@@ -44,17 +44,22 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
   check("from the start date: C / F on every row in place of L / X, the Process switch shown, the A-list live, the two holds on, no Gajewski mode (no x 0.90)",
         b1.head === "C / F" && b1.cfc === b1.rowsN && b1.lock === 0 && b1.x === "F" && b1.alist === true && b1.hold && b1.hold.top1 === 0.005 && b1.hold.drop === 0.2 && b1.box === false && b1.gj === false, JSON.stringify(b1));
   check("team chips: every team, grouped by game", b1.chips === 8 && b1.games === 4, JSON.stringify([b1.chips, b1.games]));
-  // C and F
+  // C (lean in) -> C+ (core) -> off; F a lean out that keeps him in the pool; x the old X
   const cf = await pg.evaluate(() => {
     const live = rows.filter(r => usable(r)).sort((a, b) => proj(b) - proj(a)), A = live[0].id, o = {};
     const btn = (id, c) => document.querySelector('#players .row[data-id="' + id + '"] .lx button.' + c);
-    btn(A, "cfc").click(); o.c1 = [!!state.stars[A], !!state.excl[A], btn(A, "cfc").getAttribute("aria-pressed")];
-    btn(A, "excl").click(); o.f1 = [!!state.stars[A], !!state.excl[A], usable(byId(A))];
-    btn(A, "cfc").click(); o.c2 = [!!state.stars[A], !!state.excl[A], usable(byId(A))];
-    btn(A, "cfc").click(); o.c3 = [!!state.stars[A], !!state.excl[A]];
+    const st = () => [state.leans && state.leans[A] || "", !!state.stars[A], !!state.excl[A], usable(byId(A)), btn(A, "cfc").textContent, btn(A, "cfc").dataset.lv, btn(A, "fde").textContent, btn(A, "fde").dataset.lv].join();
+    o.s0 = st(); btn(A, "cfc").click(); o.s1 = st(); btn(A, "cfc").click(); o.s2 = st(); btn(A, "cfc").click(); o.s3 = st();
+    btn(A, "cfc").click(); btn(A, "cfc").click(); btn(A, "fde").click(); o.f1 = st(); o.cap1 = [capOf(A), NBA_LEAN.lo * own(byId(A)), capsAll()[A]];
+    btn(A, "fde").click(); o.f2 = st(); btn(A, "fde").click(); o.f3 = st(); o.cap = capOf(A);
+    btn(A, "fde").click(); btn(A, "fde").click(); btn(A, "cfc").click(); o.c1 = st(); btn(A, "cfc").click(); btn(A, "cfc").click();
+    o.lean = [NBA_LEAN.hi, NBA_LEAN.lo, NBA_LEAN.capHi, $("leanLine").title];
     return o; });
-  check("C stars a player (a core), F leaves him out and clears the core, C again brings him back in as a core, a second tap clears it",
-        cf.c1.join() === "true,false,true" && cf.f1.join() === "false,true,false" && cf.c2.join() === "true,false,true" && cf.c3.join() === "false,false", JSON.stringify(cf));
+  check("the C button cycles off, C (lean in), C+ (a core), off; the F button cycles off, F (a lean out, still in the pool, clearing a core), X (out of the pool), off; a C on an X brings him back as a lean",
+        cf.s0 === ",false,false,true,C,0,F,0" && cf.s1 === "c,false,false,true,C,1,F,0" && cf.s2 === ",true,false,true,C+,2,F,0" && cf.s3 === cf.s0 &&
+        cf.f1 === "f,false,false,true,C,0,F,1" && cf.f2 === ",false,true,false,C,0,X,2" && cf.f3 === cf.s0 && cf.c1 === "c,false,false,true,C,1,F,0", JSON.stringify(cf));
+  check("an F lean is a Max% of 0.5x his ownership for the bank and the fills; no lean, no Max%; the three numbers are one constant (2, 0.5, cap 50%) and the line's hover says them",
+        cf.cap === null && Math.abs(cf.cap1[0] - cf.cap1[1]) < 1e-9 && cf.cap1[2] === cf.cap1[0] && cf.lean[0] === 2 && cf.lean[1] === 0.5 && cf.lean[2] === 0.5 && /at least 2x.*up to 50%.*at most 0\.5x/.test(cf.lean[3]), JSON.stringify([cf.cap, cf.cap1, cf.lean]));
   // the team / game filter
   const tf = await pg.evaluate(() => { const o = {}, teams = () => [...new Set([...document.querySelectorAll("#players .row .col-team")].map(e => e.textContent))].sort().join();
     const all = document.querySelectorAll("#players .row").length; view.showAll = true;
@@ -66,28 +71,51 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
   const cids = await pg.evaluate(E => { const set = (id, v) => { const i = document.querySelector('#entriesBox input[data-cid="' + id + '"]'); i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); };
     return E.map(([re, v]) => { const c = slate.contests.find(c => new RegExp(re).test(c.name) && document.querySelector('#entriesBox input[data-cid="' + c.id + '"]')); if (c) set(c.id, v); return c ? String(c.id) : null; }); },
     [["And-One", 20], ["Fadeaway", 10], ["Four Point Play", 10]]);
-  const marks = await pg.evaluate(() => { const live = rows.filter(r => usable(r)).sort((a, b) => proj(b) / b.salary - proj(a) / a.salary);
-    const cores = [live[2].id, live[6].id], fade = live[0].id; state.stars = {}; cores.forEach(id => { state.stars[id] = 1; }); state.excl[fade] = 1; save(); renderPlayers(); return { cores, fade }; });
+  const marks = await pg.evaluate(() => { const live = rows.filter(r => usable(r) && own(r) > 0).sort((a, b) => own(b) - own(a));
+    const mid = live.filter(r => own(r) >= 8 && own(r) <= 25);
+    const core = mid[0].id, lean = mid[2].id, fade = live[1].id, out = live[4].id; state.stars = {}; state.leans = {}; state.stars[core] = 1; state.leans[lean] = "c"; state.leans[fade] = "f"; state.excl[out] = 1; save(); renderPlayers(); nbaLeanPaint();
+    const T = nbaLeanTargets(); return { core, lean, fade, out, own: { core: own(byId(core)), lean: own(byId(lean)), fade: own(byId(fade)) }, T, line: $("leanLine").textContent }; });
+  check("targets on projected ownership: a C and a core at least min(2x, 50%), an F at most half; the status line lists them",
+        Math.abs(marks.T.min[marks.lean] - Math.min(2 * marks.own.lean, 50) / 100) < 1e-9 && Math.abs(marks.T.min[marks.core] - Math.min(2 * marks.own.core, 50) / 100) < 1e-9 && Math.abs(marks.T.max[marks.fade] - marks.own.fade / 200) < 1e-9 &&
+        marks.T.cores.join() === marks.core && /Core:.*%\+/.test(marks.line) && /C .*%\+/.test(marks.line) && /F .*% max/.test(marks.line), JSON.stringify(marks));
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(() => { $("apBox").open = true; AP2.small = { base: 60, bust: 15, shock: 15 }; AP2.big = { base: 60, bust: 15, shock: 15 }; });
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 600000 });
   const fill = await pg.evaluate(async ([cids, marks]) => {
-    $("cutKeep").value = 60; $("cutNights").value = 300; await cutAndVariants();
-    const msg = await pickPortfolios(PF); const A = LAST_ALIST, o = { msg: typeof msg === "string" ? msg : "", alist: A && A.alist.length, n: A && A.n, contests: A && A.contests.slice().sort().join() };
-    const n = BANK.lineups.length, sh = id => BANK.lineups.filter(L => L.ids.indexOf(id) >= 0).length / n;
-    o.bankCore = marks.cores.map(sh); o.bankFade = sh(marks.fade);
-    o.per = cids.map(cid => { const L = PF[cid] || []; return { n: L.length, a: A ? A.alist.filter(bi => L.indexOf(bi) >= 0).length : 0, fade: L.some(bi => BANK.lineups[bi].ids.indexOf(marks.fade) >= 0) }; });
-    o.coreA = A ? marks.cores.map(id => A.alist.filter(bi => BANK.lineups[bi].ids.indexOf(id) >= 0).length) : null; o.need = A && A.need;
-    const d = buildDoc(); o.rec = d.nba_process; o.top = [d.stars, d.fades]; o.docAlist = !!(d.nba_process && d.nba_process.alist); o.types = cids.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid)));
+    const o = {}, sh = (list, id) => list.filter(bi => BANK.lineups[bi].ids.indexOf(id) >= 0).length / (list.length || 1), allB = BANK.lineups.map((L, i) => i);
+    o.bank = { core: sh(allB, marks.core), lean: sh(allB, marks.lean), fade: sh(allB, marks.fade), out: sh(allB, marks.out), n: allB.length };
+    // the cut's repair alone, on a made-up kept set that breaks the targets: the 60 banked lineups with the fade first, then without the lean
+    const bad = allB.filter(bi => BANK.lineups[bi].ids.indexOf(marks.fade) >= 0).concat(allB.filter(bi => BANK.lineups[bi].ids.indexOf(marks.fade) < 0 && BANK.lineups[bi].ids.indexOf(marks.lean) < 0)).slice(0, 60);
+    const rp = nbaLeanCut(bad); o.rep = { n0: bad.length, n: rp.keep.length, uniq: new Set(rp.keep).size, before: [sh(bad, marks.lean), sh(bad, marks.fade), sh(bad, marks.core)], after: [sh(rp.keep, marks.lean), sh(rp.keep, marks.fade), sh(rp.keep, marks.core)], swapped: rp.rec.swapped,
+      short: Object.keys(rp.rec.players).filter(id => rp.rec.players[id].short), origOk: rp.orig.every(bi => bad.indexOf(bi) >= 0) && rp.keep.slice(0, rp.orig.length).join() === rp.orig.join() };
+    $("cutKeep").value = 60; $("cutNights").value = 300; await runCut(); o.recut = nbaLeanRecut();      // the cut alone (Variants of the top would keep nearly this whole small bank)
+    o.cut = { n: CUT.keep.length, core: sh(CUT.keep, marks.core), lean: sh(CUT.keep, marks.lean), fade: sh(CUT.keep, marks.fade), rec: CUT.lean_cut, est: CUT.est.length <= CUT.keep.length && CUT.est.length === CUT.estNights.length, recut: o.recut };
+    const msg = await pickPortfolios(PF); pfSave(); const A = LAST_ALIST; o.msg = typeof msg === "string" ? msg : ""; o.alist = A && A.alist.length; o.n = A && A.n; o.contests = A && A.contests.slice().sort().join(); o.leans = A && A.leans;
+    o.per = cids.map(cid => { const L = PF[cid] || []; return { n: L.length, a: A ? A.alist.filter(bi => L.indexOf(bi) >= 0).length : 0, out: L.some(bi => BANK.lineups[bi].ids.indexOf(marks.out) >= 0) }; });
+    const ent = [].concat(...cids.map(cid => PF[cid] || [])); o.got = { core: sh(ent, marks.core), lean: sh(ent, marks.lean), fade: sh(ent, marks.fade), n: ent.length };
+    o.line = [...document.querySelectorAll("#leanLine [data-lean]")].map(e => [e.dataset.lean, e.dataset.miss, e.textContent]);
+    const d = buildDoc(); o.rec = d.nba_process; o.top = [d.stars, d.leans, d.fades]; o.types = cids.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid)));
     return o; }, [cids, marks]);
-  check("the bank: each core in at least " + 40 + "% of it, the fade in none", fill.bankCore.every(x => x >= 0.4 - 1e-9) && fill.bankFade === 0, JSON.stringify([fill.bankCore, fill.bankFade]));
-  check("the fill: one A-list of 10 over every NBA main, the same 10 in each contest that has the seats, the rest a spread, no fade anywhere",
-        fill.n === 10 && fill.alist === 10 && fill.contests === cids.slice().sort().join() && fill.types.every(t => t === "main") && fill.per.every(p => p.a === Math.min(10, p.n) && !p.fade) && fill.per[0].n === 20 && /A-list \(10 lineups, in 3 contests\)/.test(fill.msg), JSON.stringify(fill).slice(0, 900));
-  check("the A-list holds each core in 60%+ of its lineups (or says it ran short)", fill.need === 6 && (fill.coreA.every(x => x >= 6) || /short/.test(fill.msg)), JSON.stringify([fill.coreA, fill.need]));
-  check("the saved build records the process, the cores and the fades by id, and the A-list", fill.rec && fill.rec.mode === "core-fade" && fill.rec.version === "nba-2026-12-23-core-fade" && marks.cores.every(id => fill.rec.cores.indexOf(id) >= 0) && fill.rec.fades.indexOf(marks.fade) >= 0 && fill.docAlist && marks.cores.every(id => fill.top[0].indexOf(id) >= 0) && fill.top[1].join() === marks.fade, JSON.stringify(fill.rec));
+  const fl = Math.min(2 * marks.own.lean, 50) / 100, flc = Math.min(2 * marks.own.core, 50) / 100, cp = marks.own.fade / 200;
+  check("the bank: the C at his floor, the core at the larger of 40% and his floor, the F at or under his ceiling, the x in none",
+        fill.bank.lean >= fl - 1e-9 && fill.bank.core >= Math.max(0.4, flc) - 1e-9 && fill.bank.fade <= cp + 1e-9 && fill.bank.out === 0, JSON.stringify([fill.bank, fl, flc, cp]));
+  check("the cut's repair: a kept set over the F's ceiling and under the C's floor is brought inside both by swapping its weakest lineups for the best banked ones, same size, no repeats, the cut's own kept in order",
+        fill.rep.n === fill.rep.n0 && fill.rep.uniq === fill.rep.n0 && fill.rep.before[1] > cp && fill.rep.before[0] < fl && fill.rep.after[0] >= fl - 1e-9 && fill.rep.after[1] <= cp + 1e-9 && fill.rep.swapped > 0 && fill.rep.short.length === 0 && fill.rep.origOk, JSON.stringify(fill.rep));
+  check("the cut as run: the kept lineups hold the C and the core at their floors and the F under his ceiling; the record is on the cut",
+        fill.cut.n === 60 && /^Leans: \d+ kept lineups? swapped/.test(fill.cut.recut) && !/NOT met/.test(fill.cut.recut) && fill.cut.lean >= fl - 1e-9 && fill.cut.core >= flc - 1e-9 && fill.cut.fade <= cp + 1e-9 && fill.cut.rec && fill.cut.est, JSON.stringify(fill.cut));
+  check("the fill: one A-list of 10 over every NBA main, the same 10 in each contest, the rest a spread, the x nowhere",
+        fill.n === 10 && fill.alist === 10 && fill.contests === cids.slice().sort().join() && fill.types.every(t => t === "main") && fill.per.every(p => p.a === Math.min(10, p.n) && !p.out) && fill.per[0].n === 20 && /A-list \(10 lineups, in 3 contests\)/.test(fill.msg), JSON.stringify(fill).slice(0, 900));
+  const L = fill.leans || {}, lc = L[marks.core] || {}, ll = L[marks.lean] || {}, lf = L[marks.fade] || {};
+  check("the fill hits the targets in both parts: the core 60%+ of the A-list and 30%+ of the spread (or his floor if higher), the C his floor in each, the F at or under his ceiling in each; none missed",
+        lc.alist >= Math.max(6, Math.ceil(flc * 10 - 1e-9)) && lc.spread >= Math.ceil(Math.max(0.3, flc) * lc.spread_n - 1e-9) && ll.alist >= Math.ceil(fl * 10 - 1e-9) && ll.spread >= Math.ceil(fl * ll.spread_n - 1e-9) &&
+        lf.alist <= Math.ceil(cp * 10 - 1e-9) && lf.spread <= Math.ceil(cp * lf.spread_n - 1e-9) && !lc.missed && !ll.missed && !lf.missed && /every target met/.test(fill.msg), JSON.stringify([L, fl, flc, cp]));
+  check("after Fill the status line shows what each marked player got across the entries, none flagged", fill.line.length === 3 && fill.line.every(x => x[1] === "0" && /got \d+%/.test(x[2])) && fill.got.lean >= fl - 0.011 && fill.got.fade <= cp + 0.1 + 1e-9, JSON.stringify([fill.line, fill.got]));
+  check("the saved build: stars = the core only, leans = {id: c}, fades = the F leans (not the x), and the process record with targets, what he got, the cut's repair and the A-list",
+        fill.top[0].join() === marks.core && JSON.stringify(fill.top[1]) === JSON.stringify({ [marks.lean]: "c" }) && fill.top[2].join() === marks.fade && fill.rec.mode === "lean-core" && fill.rec.version === "nba-2026-12-22-lean-core" &&
+        fill.rec.targets[marks.fade].kind === "f" && fill.rec.got && fill.rec.got[marks.lean] != null && fill.rec.alist && fill.rec.alist.leans && "cut" in fill.rec, JSON.stringify([fill.top, fill.rec]).slice(0, 900));
   // Process: Previous
   await pg.selectOption("#nbaPar", "prev");
-  const b2 = await snap(), rec2 = await pg.evaluate(() => buildDoc().nba_process.mode);
+  const b2 = await snap(), rec2 = await pg.evaluate(() => { const d = buildDoc(); return d.nba_process.mode + (d.leans || d.fades ? "!" : ""); });
   check("Process: Previous puts the old page back: L / X, no team chips, the per-contest fill, no holds; the build says so",
         b2.head === "L / X" && b2.cfc === 0 && b2.lock > 0 && b2.x === "X" && b2.chips === 0 && !b2.alist && b2.hold === null && rec2 === "previous", JSON.stringify([b2, rec2]));
   await pg.reload(); await pg.waitForFunction(() => typeof rows !== "undefined" && rows && rows.length > 0 && document.querySelector("#players .row"), null, { timeout: 60000 });
