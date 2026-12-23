@@ -4,8 +4,8 @@
 slate file and the board's synced files; writes nothing but its own state file. Fails quietly: a read that fails sends
 nothing and is tried again on the next pass.
 
-Env: NTFY_TOPIC (secret; unset = dry run, messages printed), STATE (state file path), RUN_MINUTES (how long to loop;
-0 = one pass), TEST=1 (send one test message and stop)."""
+Env: NTFY_TOPIC (secret; unset = dry run, messages printed), STATE (state file path), RUN_MINUTES (how long to loop,
+with or without a slate on; 0 = one pass), TEST=1 (send one test message and stop)."""
 import datetime, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -14,7 +14,8 @@ MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/"
 SYNC = "https://raw.githubusercontent.com/JonBoyBeats/dk-sync/main/cbb/%s/%s"
 STARTERS = "https://www.statbroadcast.com/events/index.php"
 PT = ZoneInfo("America/Los_Angeles")
-EVERY = 120            # seconds between passes
+EVERY = 120            # seconds between passes while a slate has a game to tip
+IDLE = 600             # and between looks for a new slate when none has
 MIN_MINUTES = 15       # a player "matters" from this many projected minutes
 REMIND = (20, 6)       # the starters reminder goes out between 20 and 6 minutes before a tip
 HOME_HOUR = 17         # from 5 PM Pacific the alert names swaps instead of pointing at the late swap screen
@@ -218,9 +219,10 @@ def main():
             live = True
         with open(STATE, "w") as f:
             json.dump(state, f)
-        if not live or time.time() + EVERY > end:
+        wait = EVERY if live else IDLE
+        if time.time() + wait > end:
             break
-        time.sleep(EVERY)
+        time.sleep(wait)
 
 
 if __name__ == "__main__":
