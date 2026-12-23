@@ -484,11 +484,12 @@
   }
   /* The single swaps for a lineup ([[slot, id] x 8]): one unstarted player out, one unstarted player of pool in, the
      salary within the cap and the open slots still fillable (the study's candidates). [{swap: [out, in], ids}] */
-  function swaps(lu, started, pool, by) {
+  function swaps(lu, started, pool, by, keep) {        // keep {id: 1} (2026-12-22, Jon): a core player is never the one swapped out
     var ids = lu.map(function (x) { return x[1]; }), open = lu.filter(function (x) { return !started[x[1]]; });
     var hid = open.map(function (x) { return x[1]; }), slots = open.map(function (x) { return x[0]; });
     var sal = ids.reduce(function (t, id) { return t + ((by[id] || {}).salary || 0); }, 0), out = [];
     hid.forEach(function (o_) {
+      if (keep && keep[o_]) return;
       pool.forEach(function (i_) {
         if (ids.indexOf(i_) >= 0 || started[i_] || sal - by[o_].salary + by[i_].salary > CAP) return;
         var nh = hid.filter(function (x) { return x !== o_; }).concat([i_]);
@@ -504,12 +505,12 @@
   /* check (optional, 2026-12-12, the late swap audit): check(ids) -> null (allowed) or why a candidate lineup may not be
      proposed ({kind: "dup" | "expo", ...}); a refused candidate is passed over for the next best, and each step where the
      best candidate was refused (and would have been proposed) is kept in skipped [{swap, ev, why}]. No check: as before. */
-  function propose(B, e, lu, started, pool, by, maxSwaps, check) {
+  function propose(B, e, lu, started, pool, by, maxSwaps, check, keep) {
     var full = B.score(e, lu.map(function (x) { return x[1]; }), true), cur = { top1: full.top1, cash: full.cash, ev: full.ev }, best = cur, steps = [], L = lu, skipped = [];
     var better = function (sc, t) { return !t || sc.ev > t.score.ev || (sc.ev === t.score.ev && sc.top1 > t.score.top1); };
     for (var k = 0; k < (maxSwaps || 2); k++) {
       var top = null, topAll = null;
-      swaps(L, started, pool, by).forEach(function (c) {
+      swaps(L, started, pool, by, keep).forEach(function (c) {
         var sc = B.score(e, c.ids), why = check ? check(c.ids) : null;
         if (check && better(sc, topAll)) topAll = { swap: c.swap, score: sc, why: why };
         if (why) return;
@@ -668,7 +669,7 @@
       };
       /* the time budget (o.deadline, ms; 2026-12-19, the hub): an entry reached after it is kept as entered, scored, unsearched */
       var late = !!o.deadline && Date.now() > o.deadline, f0 = late ? B.score(e, lineups[e].map(function (x) { return x[1]; }), true) : null;
-      var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
+      var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check, o.hold && o.hold.keep);
       if (Bh) restate(Bh, e, lineups[e], p);
       /* the two holds (2026-12-21, Jon; o.hold {top1, drop, own}, the page's, college): a lineup with almost no shot at the top
          is left alone (its stated top-1% chance as entered, p.cur.top1, under hold.top1), and so is a swap that would lower the

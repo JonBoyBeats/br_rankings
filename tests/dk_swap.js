@@ -405,10 +405,10 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   // a core player is never swapped out (2026-12-22, Jon): hold.keep
   const outId = u.proposals.find(p => p.steps.length).steps[0].swap[0], keep = {}; keep[outId] = 1;
   const kp = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 10, keep } }, base));
-  check("hold: a proposal that would swap a core player out is held 'core' (the entry kept as entered); no proposal made removes him; the rest as without the rule",
-        kp.proposals.some(p => p.held && p.held.kind === "core" && p.held.ids.includes(outId) && !p.steps.length && p.next.join() === p.ids.join()) &&
-        kp.proposals.every(p => p.steps.every(x => x.swap[0] !== outId)) &&
-        kp.proposals.every((p, i) => p.held || JSON.stringify(p) === JSON.stringify(u.proposals[i])), JSON.stringify(kp.proposals.map(p => [p.steps.length, p.held && p.held.kind]))); }
+  check("keep: a core player is never the one swapped out, and the entries holding him still get their other swaps (the search skips him; nothing is held for it)",
+        kp.proposals.every(p => p.steps.every(x => x.swap[0] !== outId)) && !kp.proposals.some(p => p.held && p.held.kind === "core") &&
+        kp.proposals.some(p => p.ids.includes(outId) && p.steps.length) && kp.proposals.every((p, i) => p.ids.includes(outId) || JSON.stringify(p) === JSON.stringify(u.proposals[i])),
+        JSON.stringify(kp.proposals.map(p => [p.ids.includes(outId), p.steps.length, p.held && p.held.kind]))); }
 
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));
