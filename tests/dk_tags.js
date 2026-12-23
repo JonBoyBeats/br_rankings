@@ -95,6 +95,30 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("cost table: shown after the bank, a row per tagged player with his share without help and his cost against the typical lineup", !B.hidden && B.cost && B.cost.rows.length === NC + NP && B.tbl >= 1 + NC + NP &&
         B.cost.rows.every(r => r[1] != null && r[4] > 0 && typeof r[3] === "number"), JSON.stringify(B.cost));
   check("cost table: a capped player's rows cost projection (zero or less)", B.cost.caps.every(r => r[0] > 0.4 && (r[2] == null || r[2] <= 1e-9)), JSON.stringify(B.cost.caps));
+  // ---- the Cost view: every pool player, the minutes edge from the sheet, the sort, the two draws ----
+  const V = await pg.evaluate(async () => {
+    const C0 = tagCost(), pool = rows.filter(usable).length, r1 = rows.filter(usable)[3];
+    const pj0 = proj(r1), noSheet = C0.all.every(x => x.edge === null && x.up === null && x.down === null);
+    SHEET.doc = { players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 20, high: 34 }, [rows.filter(usable)[4].id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 21 } } };
+    const C1 = tagCost(), x1 = C1.all.find(x => x.id === r1.id), x2 = C1.all.find(x => x.id === rows.filter(usable)[4].id);
+    tagCostPaint();
+    const th = k => document.querySelector('#tagCostTbl th[data-tsort="' + k + '"]'), first = () => document.querySelector("#tagCostTbl tr[data-cost-row]").dataset.costRow;
+    th("edge").click(); const byEdge = first(); th("c10").click(); th("c10").click(); const worst = first();
+    const c10s = C1.all.filter(x => x.c10 != null).sort((a, b) => a.c10 - b.c10);
+    const n0 = BANK.lineups.length, thin0 = C1.all.filter(x => x.tag !== "fade" && x.thin10).map(x => [x.id, x.have]);
+    await tagDraw("scout"); const C2 = tagCost(), n1 = BANK.lineups.length, scoutMsg = TAGVIEW.busy;
+    const grew = thin0.filter(([id, h]) => C2.all.find(x => x.id === id).have > h).length;
+    await tagDraw("top"); const n2 = BANK.lineups.length, topMsg = TAGVIEW.busy;
+    const T = tagTargets(), cnt = {}; BANK.lineups.forEach(L => L.ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
+    return { rows: C0.all.length, pool, fades: TG.fades.length, noSheet, x1: [x1.edge, x1.up, x1.down], x2: [x2.edge, x2.up, x2.down], projSame: proj(r1) === pj0, byEdge: byEdge === r1.id, worst: worst === c10s[0].id,
+             fadeRows: C0.all.filter(x => x.tag === "fade").length, trs: document.querySelectorAll("#tagCostTbl tr[data-cost-row]").length, n0, n1, n2, thin: thin0.length, grew, scoutMsg, topMsg,
+             btns: !!$("tagScout") && !!$("tagTop") };
+  });
+  check("cost view: a row for every pool player and every fade, with his piece cost and core cost", V.rows === V.pool + V.fades && V.trs === V.rows && V.fadeRows === V.fades && V.btns, JSON.stringify([V.rows, V.pool, V.fades, V.trs]));
+  check("cost view: the minutes edge from the saved sheet ((hand - GJ minutes) x GJ points a minute; high and low the same way; floor stands in for low; a missing high is blank), none without a sheet, and it never moves the projection",
+        V.noSheet && JSON.stringify(V.x1) === JSON.stringify([2, 6, 10]) && Math.abs(V.x2[0] + 0.5) < 1e-9 && V.x2[1] === null && Math.abs(V.x2[2] - 2) < 1e-9 && V.projSame, JSON.stringify([V.noSheet, V.x1, V.x2, V.projSame]));
+  check("cost view: a click on a header sorts by it (the best edge first; a second click turns it: the worst piece cost first)", V.byEdge && V.worst, JSON.stringify([V.byEdge, V.worst]));
+  check("cost view: Scout thin players adds lineups holding them to the bank you have; Top up for my tags adds only what the tags are short of", V.n1 >= V.n0 && (V.thin === 0 || (V.n1 > V.n0 && V.grew > 0)) && V.n2 >= V.n1 && /Scouted|Nobody is thin/.test(V.scoutMsg) && /Topped up|Nothing to top up/.test(V.topMsg), JSON.stringify([V.n0, V.n1, V.n2, V.thin, V.grew, V.scoutMsg, V.topMsg]));
   const F = await pg.evaluate(async FULL => {
     $("cutNights").value = 300; const tc = Date.now(); if (FULL) await cutAndVariants(); else await runCut(); const cutMs = Date.now() - tc;      // the small run: the cut and its repair alone (Variants of the top would triple a 260 keep)
     const T = tagTargets(), keep = finalIdx(), kc = {}; keep.forEach(bi => BANK.lineups[bi].ids.forEach(id => { kc[id] = (kc[id] || 0) + 1; }));
