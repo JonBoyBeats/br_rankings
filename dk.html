@@ -2686,7 +2686,7 @@ function minSrc(r, key) {           // a minutes source's number for the player:
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
     if (c[0] === "nat") return '<span class="m r mut col-msrc' + (tagDim(TAGROW && TAGROW[r.id]) ? " tagdim" : "") + '" title="Natural share: how often he comes up in the Cost run\'s free draw, no tags and no caps">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
-    if (c[0] === "flg") return '<span class="m r col-msrc">' + (v & 1 ? '<span style="color:#e0a030" title="Risk: your Low is a third or more under your minutes. Piece, not Core">\u25bc</span>' : "") + (v & 2 ? '<span style="color:var(--live)" title="Upside: your High is a quarter or more over your minutes. Worth a Piece on a small edge">\u25b2</span>' : "") + "</span>";
+    if (c[0] === "flg") return '<span class="m r col-msrc">' + (v & 1 ? '<span style="color:#e0a030" title="Risk: your Low is 40% or more under your minutes. Piece, not Core">\u25bc</span>' : "") + (v & 2 ? '<span style="color:var(--live)" title="Upside: your High is a third or more over your minutes. Worth a Piece on a small edge">\u25b2</span>' : "") + "</span>";
     if (c[0] === "pnet" || c[0] === "cnet" || c[0] === "fnet") { var tc = TAGROW && TAGROW[r.id], cst = tc ? (c[0] === "pnet" ? tc.pc : c[0] === "cnet" ? tc.cc : tc.fcst) : null, wh = c[0] === "pnet" ? "a 10% position" : c[0] === "cnet" ? "a 60% position" : "leaving him out";
       var tt = ' title="' + esc(!tc ? "Press COST" : tc.edge == null ? "No edge: no saved sheet row or no Gajewski minutes" + (cst != null ? ". Cost of " + wh + " " + cst.toFixed(1) : "") : (c[0] === "fnet" ? "Minus your edge " : "Your edge ") + (tc.edge > 0 ? "+" : "") + tc.edge.toFixed(1) + (cst == null ? ", not costed" : " less the cost of " + wh + " " + cst.toFixed(1))) + '"';
       return '<span class="m r col-msrc' + (c[0] !== "fnet" && tagDim(tc) ? " tagdim" : "") + '"' + tt + (v != null && Math.abs(v) >= 0.5 ? ' style="color:var(' + (v > 0 ? "--live" : "--bad") + ');font-weight:600"' : "") + ">" + (v == null ? "" : (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1)) + "</span>"; }
@@ -2858,7 +2858,7 @@ function tagCostPaint() {
     ["pnet", "Piece Net", "Your minutes edge minus what a 10% position costs: the best " + (V ? V.nP : "few") + " free lineups against his best " + (V ? V.nP : "few") + ". Above 0: your edge is worth more than he costs"],
     ["cnet", "Core Net", "Your minutes edge minus what a 60% position costs: the best " + (V ? V.nC : "many") + " free lineups against his best " + (V ? V.nC : "many") + ". One player forced in alone: several cores together cost more (the line after the fill says what the tags cost)"],
     ["fnet", "Fade Net", "Minus your minutes edge, minus what leaving him out costs: the best " + (V ? V.E : "") + " free lineups against the best without him (0 for a player under " + Math.round(100 * TAGS.costOutMin) + "% of the free draw). Above 0: you are lower on him than Gajewski by more than fading costs"],
-    ["risk", "Risk", "Your Low is a third or more under your minutes: Piece, not Core"], ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"]];
+    ["risk", "Risk", "Your Low is 40% or more under your minutes: Piece, not Core"], ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"]];
   var k = TAGVIEW.k, dir = TAGVIEW.dir, ord = { core: 3, piece: 2, "": 1, fade: 0 };
   var val = function (x) { return k === "tag" ? ord[x.tag] : x[k]; };
   var list = C.all.slice().sort(function (a, b) {
@@ -2880,7 +2880,7 @@ function tagCostPaint() {
     list.map(function (x) {
       return '<tr data-cost-row="' + esc(x.id) + '" data-tag="' + x.tag + '"' + (tagDim(x) ? ' class="tagdim"' : "") + '><td>' + esc(x.name) + "</td><td>" + esc(x.team || "") + '</td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + Math.round(x.own) + '%</td><td class="r">' + pc(x.share) + "</td>" +
         cell(x, x.pnet, x.pc, "piece", false) + cell(x, x.cnet, x.cc, "core", x.thin) + cell(x, x.fnet, x.fcst, "fade", false) +
-        '<td class="r">' + (x.risk ? '<span data-risk="1" style="color:#e0a030" title="Your Low is a third or more under your minutes. Piece, not Core">\u25b2</span>' : "") + "</td>" +
+        '<td class="r">' + (x.risk ? '<span data-risk="1" style="color:#e0a030" title="Your Low is 40% or more under your minutes. Piece, not Core">\u25b2</span>' : "") + "</td>" +
         '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" data-tk="core" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : "") + '" title="Core (60%+). Tap again to clear">C</button> <button type="button" data-tcyc="' + esc(x.id) + '" data-tk="piece" style="height:24px;min-width:28px' + (x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Piece (10-40%). Tap again to clear">P</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td></tr>'; }).join("") +
     '</table></details><div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag here (or on the board), then BANK from scratch, CUT, FILL. Hover a Net for its two parts. A player faded before the run has no cost until the next run. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
 }
@@ -4034,7 +4034,7 @@ function bankAdd(lineups, tag) {
    players seated first: the cut seats every short core (to TAGS.cutCore of the kept: the fill's supply) and piece with the caps off (the one with the least spare supply first, his
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
    The Cost view (costRun, its own button before the bank): each pool player's Piece / Core / Fade Net. Late swap is unchanged. */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, riskLow: 1 / 3, upHigh: 0.25, dimShare: 0.03, version: "cbb-2026-12-23-tags" };
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, riskLow: 0.40, upHigh: 1 / 3, dimShare: 0.03, version: "cbb-2026-12-23-tags" };
 function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 function tagTargets() {        // the shape of nbaLeanTargets: {min, max, cores, pieces, list: [{id, kind: core | piece, own, t (%)}]}
