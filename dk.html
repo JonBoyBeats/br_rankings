@@ -3890,7 +3890,14 @@ function nbaLeanCut(keep) {
     if (!low && !high) break;
     var inc = -1, vic = -1, j;
     if (low) {
-      for (j = 0; j < outs.length; j++) if (!usedOut[outs[j]] && has(outs[j], low) && !breaks(outs[j])) { inc = outs[j]; break; }
+      // the best banked lineup with him that also holds the most other players still short (2026-12-23: with several marks a kept lineup has to
+      // seat more than one of them; the first by projection alone ran out of lineups to give up). One player short: the first by projection, as before.
+      var shortNow = minIds.filter(function (id) { return c[id] < need[id]; }), bestC = 0;
+      for (j = 0; j < outs.length; j++) {
+        var ob = outs[j]; if (usedOut[ob] || !has(ob, low) || breaks(ob)) continue;
+        var cv = 0; for (var si = 0; si < shortNow.length; si++) if (has(ob, shortNow[si])) cv++;
+        if (cv > bestC) { bestC = cv; inc = ob; if (cv >= Math.min(shortNow.length, 8)) break; }
+      }
       for (var pass = 0; pass < 2 && vic < 0; pass++)        // first a lineup holding an F player over his ceiling, else the weakest no floor needs
         for (j = 0; j < ins.length; j++) { var v = ins[j]; if (gone[v] || has(v, low) || needed(v)) continue; if (pass || maxIds.some(function (id) { return has(v, id) && c[id] > cap[id]; })) { vic = v; break; } }
     } else {
@@ -8682,6 +8689,8 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   /* the marks together, first (BANK_SUPPLY.joint): when the kept targets add up to more than one marked player a lineup (six cores at 30%: 1.8),
      lineups holding one of them each cannot fill the cut's kept set, so one draw of lineups holding at least m of the marked players at once
      (m: the targets' sum rounded up, at most BANK_SUPPLY.jointMax), this draw's share of BANK_SUPPLY.k x the kept lineups; then each player's own top-up */
+  // the supply lineups hold no F-leaned player: the cut's repair cannot seat a lineup that would put an F over his ceiling
+  var fIds = lnT ? live(lnT.max) : [], noF = fIds.length ? [{ type: "none", ids: fIds }] : [];
   var mkIds = mins.filter(function (id) { return mk[id] != null; }), tSum = mkIds.reduce(function (t, id) { return t + (mkT[id] || 0); }, 0), mJ = Math.min(BANK_SUPPLY.jointMax, mkIds.length, Math.ceil(tSum - 1e-9));
   if (markOnly && BANK_SUPPLY.joint && mJ >= 2) {
     var Kj = +($("cutKeep") && $("cutKeep").value) || 2000, Bj = Math.max(Kj, (apRun && apRun.on && apRun.bankN) || BANK_SUPPLY.bank), nJ = Math.min(N, Math.ceil(BANK_SUPPLY.k * Kj * N / Bj));
@@ -8689,7 +8698,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
     var haveJ = L.filter(function (x) { return inM(x) >= mJ; }).length;
     if (haveJ < nJ) {
       var seenJ = {}; L.forEach(function (x) { seenJ[key(x)] = 1; });
-      var moreJ = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat([{ type: "min", ids: mkIds, n: mJ }]) }), Math.ceil(OVER * (nJ - haveJ)));
+      var moreJ = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat([{ type: "min", ids: mkIds, n: mJ }], noF) }), Math.ceil(OVER * (nJ - haveJ)));
       moreJ.lineups.forEach(function (x) {
         if (seenJ[key(x)] || haveJ >= nJ) return;
         if (L.length >= N && !drop(function (y) { return inM(y) < mJ && !needed(y); })) return;
@@ -8705,7 +8714,9 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
     if (!short.length && L.length >= N) break;
     var seen = {}; L.forEach(function (x) { seen[key(x)] = 1; });
     for (var q = 0; q < short.length; q++) {
-      var id = short[q], more = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid, [{ type: "min", ids: [id], n: 1 }]) }), Math.ceil(OVER * (need[id] - cnt(id))));
+      // a mark's top-up lineups hold him and, when the targets need several marked players a lineup, mJ of them in all (so the cut's repair can seat them together)
+      var id = short[q], withJ = (markOnly && BANK_SUPPLY.joint && mJ >= 2 ? [{ type: "min", ids: mkIds, n: mJ }] : []).concat(markOnly ? noF : []);
+      var more = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid, [{ type: "min", ids: [id], n: 1 }], withJ) }), Math.ceil(OVER * (need[id] - cnt(id))));
       more.lineups.forEach(function (x) {
         if (seen[key(x)] || cnt(id) >= need[id]) return;
         if (L.length >= N && !drop(function (y) { return !has(y, id) && !needed(y); })) return;
