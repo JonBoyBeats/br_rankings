@@ -122,6 +122,21 @@
     .fp { font-size: 14px; }
   }
 /* The Games bar (2026-12-09): DraftKings college slates only, as on the DK page's live sheet */
+/* tonight's estimate (2026-12-23): the DraftKings college slate's card, for watching only */
+#liveEv { margin: 8px 0; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+#liveEv .ev-t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--ink); font-weight: 600; }
+#liveEv .ev-chip { font-weight: 500; font-size: 10.5px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0 7px; white-space: nowrap; }
+#liveEv .ev-chip.rough { color: #f0a64a; } #liveEv .ev-chip.firming { color: #7fb2e5; } #liveEv .ev-chip.close { color: var(--live); }
+#liveEv .ev-big { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); margin-top: 2px; }
+#liveEv .ev-big.up { color: var(--live); } #liveEv .ev-big.dn { color: var(--bad); }
+#liveEv .ev-big small { font-family: var(--mono); font-size: 11.5px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+#liveEv .ev-l { margin-top: 2px; } #liveEv .ev-l b { color: var(--ink); font-weight: 600; }
+#liveEv details { margin-top: 6px; } #liveEv summary { cursor: pointer; color: var(--ink); }
+#liveEv .ev-r { display: grid; grid-template-columns: minmax(0, 1fr) 30px 58px 42px 64px; gap: 4px; align-items: baseline; border-top: 1px solid var(--line); padding: 3px 0; }
+#liveEv .ev-r > span { text-align: right; white-space: nowrap; } #liveEv .ev-r > span:first-child { text-align: left; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+#liveEv .ev-r.h > span { color: var(--muted); font-size: 10px; } #liveEv .ev-r.h > span:first-child { color: var(--muted); }
+#liveEv .ev-e { grid-template-columns: minmax(0, 1fr) 58px 48px 64px; }
+#liveEv .ev-f { margin-top: 6px; font-size: 10.5px; line-height: 1.4; } #liveEv .ev-n { color: #f0a64a; }
 #gamesBar { margin: 8px 0; border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; font-family: var(--mono); font-size: 11.5px; }
 #gamesBar > summary { cursor: pointer; color: var(--ink); font-weight: 600; padding: 2px 0; }
 #gamesBar > summary .mut { font-weight: 400; color: var(--muted); }
@@ -146,7 +161,7 @@
     <div class="mast-row">
       <h1>Live</h1>
       <div class="sportbtns" id="sportBtns"></div>
-      <nav id="sitenav" data-sport="" data-page="live"></nav><script src="sitenav.js"></script><script src="dk_swap.js"></script><script src="dk_contest.js"></script><script src="dk_zip.js"></script>
+      <nav id="sitenav" data-sport="" data-page="live"></nav><script src="sitenav.js"></script><script src="dk_swap.js"></script><script src="dk_sim.js"></script><script src="dk_live_ev.js"></script><script src="dk_contest.js"></script><script src="dk_zip.js"></script>
     </div>
     <div class="controls">
       <label class="field grow">
@@ -195,6 +210,7 @@
     <div class="status"><button type="button" id="fold" class="fold" aria-expanded="true" title="Hide or show the controls and the colour key">Hide</button><span id="status">Loading&hellip;</span><span id="legend" class="legend"></span></div>
     <div class="status bad" id="dkPayNote" hidden>Payout fetch not started: the saved token needs Actions read and write on br_rankings</div>
   </div>
+  <div id="liveEv" hidden></div>
   <details id="gamesBar" hidden><summary>Games <span class="mut" id="gamesSum"></span></summary><div id="gamesBody"></div></details>
   <div class="list" id="list"></div>
 </div>
@@ -250,7 +266,7 @@ var EXTRA = { FG: "fg", "3PT": "fg3", FT: "ft",
               "freeThrowsMade-freeThrowsAttempted": "ft" };
 
 var state = { slates: [], slate: null, sort: load("brr:live:sort", "fp"), mine: false, open: {}, posted: {}, proj: {}, projBy: { nba: {}, cbb: {}, dk: {}, nbadk: {} }, cbbRows: {},
-              dkRows: {}, dkBuilds: {},
+              dkRows: {}, dkBuilds: {}, dkContests: {},
               games: {}, gamesById: {}, box: {}, finals: {}, nostats: {}, pulledAt: null, error: null, busy: false,
               field: {}, fieldBusy: {}, draftedOnly: load("brr:live:drafted", true), view: load("brr:live:view", "players"), sim: null };
 function sportOf(s) { return (s && s.sport) || "nba"; }
@@ -409,6 +425,7 @@ function dkSlate(d) {
   var players = Object.keys(d.players).map(function (id) {
     var r = d.players[id], sp = String(r.name).split(" ");
     state.dkRows[id] = r;
+    state.dkContests[String(d.draft_group_id)] = d.contests || [];      // the payout tables, for tonight's estimate
     if (r.status !== "Out" && typeof r.fp_dk === "number") state.projBy.dk[normName(r.name)] = r.fp_dk;
     return { player_id: id, first_name: sp[0], last_name: sp.slice(1).join(" "), team: r.team, adp: 0, salary: r.salary,
              injury: r.status && r.status !== "Active" ? r.status : null };
@@ -919,6 +936,127 @@ function dkActual(sl) {
     } catch (e) {}
   };
   return null;
+}
+/* ---- Tonight's estimate (2026-12-23, Jon): how the night is likely to end for your DraftKings college entries, for watching
+   only. DKLiveEV (dk_live_ev.js) is late swap's own scoring with no swap search: your entries as last uploaded, against the
+   field of the last standings loaded on the DK page's Swap step, each player at his live points plus the simulated rest of
+   his game. The standings and entries file: this device's DK page (IndexedDB dkswap) or the sync repo's cbb/<group>/swap.json,
+   the newer. The projection for points still to come: your minutes sheet's Gajewski number + your bump (the sync repo's
+   sheet.json) x 0.90, a Proj typed on the DK page over it (marks.json); with no sheet saved, our own number, unscaled, and the
+   card says so. Redone every LIVE_EV.every while the slate is on, a contest at a time so the page stays responsive.
+   LIVE_EV.cal: the replay on 16 past nights at their last standings (2026-12-23): the estimate summed 33% above what the
+   entries won (22% of fees), and the 10-90 range held the result on 13 of 16. */
+var LIVE_EV = { every: 3 * 60e3, S: 800, cur: null, busy: false, z: null, cal: { n: 16, high: 0.33, band: 13 } };
+function liveEvRec(dg) {
+  var sy = syncFile("cbb/" + dg + "/swap.json"), fromSync = sy && sy.ent ? { stand: sy.stand || [], ent: sy.ent, at: sy.at || 0, src: "the sync repo" } : null;
+  return new Promise(function (res) {
+    var done = false, fin = function (v) { if (!done) { done = true; res(v); } };
+    if (!window.indexedDB) return fin(fromSync);
+    setTimeout(function () { fin(fromSync); }, 3000);
+    try {
+      var q = indexedDB.open("dkswap", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("files", { keyPath: "slate" }); };
+      q.onerror = function () { fin(fromSync); };
+      q.onsuccess = function () {
+        try {
+          var g = q.result.transaction("files").objectStore("files").get(String(dg));
+          g.onerror = function () { fin(fromSync); };
+          g.onsuccess = function () {
+            var r = g.result, loc = r && r.ent ? { stand: r.stand || [], ent: r.ent, at: r.saved || 0, src: "this device's DK page" } : null;
+            fin(loc && (!fromSync || loc.at >= fromSync.at) ? loc : fromSync);
+          };
+        } catch (e) { fin(fromSync); }
+      };
+    } catch (e) { fin(fromSync); }
+  });
+}
+function liveEvZ() {
+  if (LIVE_EV.z) return Promise.resolve(LIVE_EV.z);
+  var c = load("dklive:z", null); if (c && c.length) { LIVE_EV.z = c; return Promise.resolve(c); }
+  return mirror("dk_cbb_field.json").then(function (d) { if (!d || !d.z || !d.z.length) throw new Error("no outcome shape"); LIVE_EV.z = d.z; save("dklive:z", d.z); return d.z; });
+}
+/* {proj: {id: points}, scale, outs, src}: see the note above */
+function liveEvProj(sl, cards) {
+  var dg = sl.dg, mk = load("dkcbb:" + dg, null) || syncFile("cbb/" + dg + "/marks.json") || {}, sh = syncFile("cbb/" + dg + "/sheet.json");
+  var sheet = sh && sh.kind === "sheet" && sh.players && Object.keys(sh.players).length ? sh : null, proj = {}, ours = 0, n = 0;
+  Object.keys(cards).forEach(function (id) {
+    var c = cards[id], p = sheet && sheet.players[id]; n++;
+    if (p) proj[id] = +p.gj_fp > 0 ? +p.gj_fp + (isFinite(+p.bump) ? +p.bump || 0 : 0) : 0;
+    else if (sheet && sheet.teams && sheet.teams[c.team]) proj[id] = 0;          // his team is on the sheet and he isn't: no minutes
+    else { proj[id] = typeof c.fp_dk === "number" ? c.fp_dk : 0; if (sheet) ours++; }
+  });
+  Object.keys(mk.proj || {}).forEach(function (id) { if (id in proj && isFinite(+mk.proj[id])) proj[id] = +mk.proj[id]; });
+  return { proj: proj, scale: sheet ? DKLiveEV.SCALE : 1, outs: mk.outs || {},
+           src: sheet ? "Gajewski's numbers from your sheet x " + DKLiveEV.SCALE.toFixed(2) + (ours ? " (" + ours + " players off the sheet at ours)" : "") : "our own projections (no minutes sheet saved for this slate)" };
+}
+async function liveEvRun(sl) {
+  var dg = sl.dg, rec = await liveEvRec(dg);
+  if (!rec) return { why: "Load your entries file (and each contest's standings) on the DK page's Swap step; after a late swap, press Uploaded \u2713 there. This fills in a few minutes later." };
+  var z = await liveEvZ(), cards = {}, at = Date.now(), evs = {};
+  sl.players.forEach(function (p) { var c = state.dkRows[p.player_id]; if (c) cards[p.player_id] = c; });
+  Object.keys(cards).forEach(function (id) { var c = cards[id]; if (c.event && Date.parse(c.game_start || "") < at) evs[c.event] = 1; });
+  var plays = {}, roster = {}, gstat = {};
+  await Promise.all(Object.keys(evs).map(function (ev) {
+    return fetch(ESPN.cbb + "/summary?event=" + ev, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      plays[ev] = d && d.plays && d.plays.length ? d.plays : null; roster[ev] = DKSwap.athletes(d);
+      var c = (((d || {}).header || {}).competitions || [])[0] || {}, st = c.status || {}, ty = st.type || {};
+      gstat[ev] = { period: st.period || 0, clock: st.displayClock || "", done: !!ty.completed, state: ty.state || "" };
+    }, function () { plays[ev] = null; });
+  }));
+  var pj = liveEvProj(sl, cards);
+  var o = { dg: dg, at: at, S: LIVE_EV.S, players: cards, outs: pj.outs, proj: pj.proj, scale: pj.scale, z: z, contests: state.dkContests[dg] || [],
+            stand: rec.stand, entText: rec.ent, own: dkProjOwn(sl) || {}, plays: plays, roster: roster, gstat: gstat };
+  LIVE_EV.last = o;        // the inputs of the estimate shown (the tests' check)
+  var job = DKLiveEV.start(o);
+  if (job.error) return { why: "No entries file on record for this slate yet: load it on the DK page's Swap step." };
+  LIVE_EV.prog = [0, job.total];
+  while (await new Promise(function (ok) { setTimeout(function () { var more = job.step(); LIVE_EV.prog = [job.total - job.left, job.total]; liveEvPaint(state.slate); ok(more); }, 30); })) { /* the next contest */ }
+  var res = job.result();
+  if (!res.entries) return { why: "None of your contests has a payout table and standings on file yet" + (res.notes.length ? " (" + res.notes.join("; ") + ")" : "") + "." };
+  return { res: res, src: { files: rec.src, filesAt: rec.at, proj: pj.src, games: Object.keys(evs).length } };
+}
+function liveEvKick(sl) {
+  var host = $("liveEv"); if (!host) return;
+  var on = !!(sl && sl.dk && !sl.dkbr && sportOf(sl) === "cbb" && typeof DKLiveEV !== "undefined" && typeof DKSim !== "undefined");
+  host.hidden = !on; if (!on) return;
+  var dg = sl.dg, sy = syncFile("cbb/" + dg + "/swap.json"), mk = syncFile("cbb/" + dg + "/marks.json"), sh = syncFile("cbb/" + dg + "/sheet.json");
+  var now = Date.now(), tips = sl.players.map(function (p) { return Date.parse((state.dkRows[p.player_id] || {}).game_start || ""); }).filter(isFinite);
+  var first = tips.length ? Math.min.apply(null, tips) : now, last = tips.length ? Math.max.apply(null, tips) : now;
+  var bucket = now > first - 12 * 3600e3 && now < last + 4 * 3600e3 ? Math.floor(now / LIVE_EV.every) : now >= last ? "after" : "before";
+  var key = [dg, sy ? sy.at : 0, mk ? mk.at : 0, sh ? sh.saved_at : "", bucket].join("|");
+  liveEvPaint(sl);
+  if (LIVE_EV.busy || (LIVE_EV.cur && LIVE_EV.cur.key === key)) return;
+  LIVE_EV.busy = true; LIVE_EV.prog = null;
+  liveEvRun(sl).catch(function (e) { return { why: "The estimate could not be worked out (" + String(e && e.message || e).slice(0, 80) + ")." }; }).then(function (out) {
+    LIVE_EV.cur = Object.assign({ key: key, dg: dg }, out); LIVE_EV.busy = false; LIVE_EV.prog = null; liveEvPaint(state.slate);
+  });
+}
+function liveEvPaint(sl) {
+  var host = $("liveEv"); if (!host || host.hidden || !sl) return;
+  var c = LIVE_EV.cur && LIVE_EV.cur.dg === sl.dg ? LIVE_EV.cur : null, esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
+  var prog = LIVE_EV.busy ? (LIVE_EV.prog ? "working: contest " + Math.min(LIVE_EV.prog[1], LIVE_EV.prog[0] + 1) + " of " + LIVE_EV.prog[1] : "working\u2026") : "";
+  if (!c || !c.res) { host.innerHTML = '<div class="ev-t"><span>Tonight\'s estimate</span></div><div class="ev-l" data-ev="why">' + esc(c && c.why ? c.why : prog || "Waiting for your entries.") + "</div>"; return; }
+  var r = c.res, $m = function (v, d) { return (v < 0 ? "\u2212" : "") + "$" + Math.abs(v).toFixed(d == null ? (Math.abs(v) >= 100 ? 0 : 2) : d); };
+  var tm = function (ms) { return ms ? new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "?"; };
+  var short = function (nm) { return String(nm || "").replace(/^CBB\s+/, "").replace(/\s*\[[^\]]*\]\s*$/, ""); };
+  var firmTip = "Of the points your entries' players are expected to end with, " + Math.round(100 * r.firm) + "% are already scored. Under 30%: rough. 30 to 70%: firming. Over 70%: close.";
+  var open = load("dklive:evOpen", true);
+  host.innerHTML =
+    '<div class="ev-t"><span>Tonight\'s estimate</span><span class="ev-chip ' + r.firmLabel + '" data-ev="firm" title="' + esc(firmTip) + '">' + r.firmLabel + " \u00b7 " + Math.round(100 * r.firm) + "% scored</span></div>" +
+    '<div class="ev-big ' + (r.profit >= 0 ? "up" : "dn") + '" data-ev="profit">' + (r.profit >= 0 ? "+" : "") + $m(r.profit) + "<small>expected profit</small></div>" +
+    '<div class="ev-l" data-ev="pay">expected payout <b>' + $m(r.ev) + "</b> on <b>" + $m(r.fees) + "</b> in fees \u00b7 " + r.entries + " entries</div>" +
+    '<div class="ev-l" data-ev="band" title="Of the simulated ways the night can end, 8 in 10 pay between these two">likely payout <b>' + $m(r.p10) + "</b> to <b>" + $m(r.p90) + "</b> (8 nights in 10) \u00b7 chance of a profit <b>" + Math.round(100 * r.pProfit) + "%</b></div>" +
+    '<details data-ev="more"' + (open ? " open" : "") + "><summary>By contest and best entries</summary>" +
+    '<div class="ev-r h"><span>Contest</span><span>n</span><span>Exp. pay</span><span>Cash</span><span>Best rank</span></div>' +
+    r.contests.map(function (x) { return '<div class="ev-r" data-evc="' + esc(x.cid) + '"><span title="' + esc(x.name) + '">' + esc(short(x.name)) + "</span><span>" + x.n + "</span><span>" + $m(x.ev) + "</span><span title=\"an entry's average chance to cash; at least one cashes " + Math.round(100 * x.anyCash) + '% of the time">' + Math.round(100 * x.cash) + "%</span><span title=\"your best rank in the standings file, of " + x.of + '">' + (x.bestRank ? "#" + x.bestRank + "/" + x.of : "\u2013") + "</span></div>"; }).join("") +
+    '<div class="ev-r ev-e h" style="margin-top:6px"><span>Best entries</span><span>Exp. pay</span><span>Top 1%</span><span>Rank</span></div>' +
+    r.top.map(function (e) { return '<div class="ev-r ev-e" data-eve="' + esc(e.entryId) + '"><span title="' + esc(e.contest) + '">\u2026' + esc(String(e.entryId).slice(-4)) + " " + esc(short(e.contest)) + "</span><span>" + $m(e.ev) + "</span><span>" + (100 * e.top1).toFixed(1) + "%</span><span>" + (e.rank ? "#" + e.rank + "/" + e.of : "\u2013") + "</span></div>"; }).join("") +
+    "</details>" +
+    '<div class="ev-f" data-ev="foot">' + (r.field === "standings" ? "field: the standings loaded " + tm(r.standAt) : "field: guessed from projected ownership (no standings loaded): weaker") +
+    " \u00b7 live scores " + tm(r.at) + " \u00b7 entries from " + esc(c.src.files) + " \u00b7 points still to come: " + esc(c.src.proj) + " \u00b7 " + r.S + " simulated nights" + (prog ? " \u00b7 " + esc(prog) : "") +
+    '<br><span data-ev="cal">Checked on ' + LIVE_EV.cal.n + " past nights: early estimates ran about " + Math.round(100 * LIVE_EV.cal.high) + "% above what the entries won, and the likely range held the result on " + LIVE_EV.cal.band + " of " + LIVE_EV.cal.n + ". For watching only.</span>" +
+    (r.notes.length ? '<br><span class="ev-n" data-ev="notes">' + esc(r.notes.join("; ")) + "</span>" : "") + "</div>";
+  var det = host.querySelector("details"); if (det) det.addEventListener("toggle", function () { save("dklive:evOpen", det.open); });
 }
 /** DraftKings' points for a box line: its scoring, +1.5 a double-double, +3 more a triple-double (cbb_daily.py dk_points). */
 function dkPoints(b) {
@@ -1572,6 +1710,7 @@ function render() {
   var sl = state.slate, host = $("list");
   host.innerHTML = "";
   $("gamesBar").hidden = true; $("dkPayNote").hidden = true;
+  liveEvKick(sl);       // tonight's estimate (the DraftKings college slate only; hidden elsewhere)
   if (!sl) { host.innerHTML = '<div class="empty">No NBA or college slate tonight in the mirror.</div>'; setStatus(""); return; }
   /* Exposure: a CSV uploaded on this device, or the app's numbers posted to
      analysis/nba/expo.json for this slate, whichever is newer; with neither, your lineups in the biggest
