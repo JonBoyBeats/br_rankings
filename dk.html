@@ -7796,6 +7796,10 @@ var SWAP_HOLD = { on: true, top1: 0.005, drop: 0.20, gain: 3 };
 // keep (2026-12-22, Jon: "late swap never removes a core player whose game hasn't started"): the core players (college C; NBA C+),
 // a proposal that swaps one out is held. A started player can't be swapped anyway.
 function swapKeep() { var k = {}, n = 0; if ((CBB_ONLY ? gjModeOn() : nbaParOn()) && state.stars) Object.keys(state.stars).forEach(function (id) { if (state.stars[id]) { k[id] = 1; n++; } }); return n ? k : null; }
+/* Fades never come in (2026-12-23, Jon's 12-23 slate: Prey x12, Tenette x3, Tadjo x1 proposed in, all three his fades). The swap's
+   pool was every unstarted player not Out: your F / X marks (state.excl) were never read. Now a player you faded or X'd is never
+   brought in by a swap (DKSwap.run's o.ban), college and NBA; one already in a lineup is not forced out. No fades: as before. */
+function swapFades() { var b = null; Object.keys(state.excl || {}).forEach(function (id) { if (state.excl[id]) { b = b || {}; b[id] = 1; } }); return b; }
 function swapHoldProj() { var m = {}; rows.forEach(function (r) { m[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); }); return m; }
 function swapHold(own) { return (CBB_ONLY || nbaParOn()) && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own, keep: swapKeep(), gain: SWAP_HOLD.gain, proj: swapHoldProj() } : null; }
 function swapChalkFit(st, own) {
@@ -8052,7 +8056,7 @@ async function swapRun() {
       (c5.payouts || []).forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) table5[q] = p[2]; });
       $("swapStatus").textContent = "Contest " + (j + 1) + " of " + cids.length + ": " + (c5.name || cid5) + "…"; await tick();
       var g5 = CBB_ONLY ? typeFieldGamma(c5) : 1;
-      swapJob(jobs, [Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EX))],
+      swapJob(jobs, [Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own), ban: swapFades() }, swapExpoHooks(EX))],
         (function (c5, cid5, g5, ours5) { return function (res5) {
       res5.proposals.forEach(function (p) { p.chalk = 1; p.contest = c5.name || cid5; p.cid = cid5; p.N = res5.stats.entries; if (CBB_ONLY) p.gamma = g5; swapRuleMark(p, c5, { src: "page", f: null }); out.push(p); });
       notes.push((c5.name || cid5) + ": " + res5.stats.entries.toLocaleString() + " entries (" + ours5.length + " yours), the field drawn from projected ownership" + (g5 !== 1 ? " ^ " + g5.toFixed(2) + " (" + CTYPES[contestType(c5)] + ")" : "") +
@@ -8074,8 +8078,8 @@ async function swapRun() {
     $("swapStatus").textContent = "Contest " + (i + 1) + " of " + SWAP.stand.length + ": " + (c.name || cid) + "…"; await tick();
     var mode = $("swapChalk").value, fit = swapChalkFit(st, own), chalk = mode === "auto" ? fit.p : +mode || 1, alt = chalk === 1 ? 2 : 1;
     var EXa = swapExpoCopy(EX);       // the other chalk assumption's proposals: the same cap from the state before this contest
-    swapJob(jobs, [Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EX)),
-      Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own) }, swapExpoHooks(EXa))],
+    swapJob(jobs, [Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own), ban: swapFades() }, swapExpoHooks(EX)),
+      Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own), ban: swapFades() }, swapExpoHooks(EXa))],
       (function (f, st, c, cid, mode, fit, chalk, alt) { return function (res, resAlt) {
     var altBy = {}; resAlt.proposals.forEach(function (p) { altBy[p.entryId] = p; });
     res.proposals.forEach(function (p) { var a = altBy[p.entryId], k = function (x) { return x.steps.map(function (y) { return y.swap.join(">"); }).join(","); };

@@ -651,7 +651,9 @@
     });
     var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table, scale: scale };
     var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
-    var pool = hidden.map(function (r) { return r.id; });
+    /* o.ban {id: 1} (2026-12-23, a live miss: Jon's fades Prey, Tenette and Tadjo were proposed in): a banned player is never the
+       one brought in. The pool was every unstarted player not Out; nothing read the page's fades. No o.ban: as before. */
+    var pool = hidden.filter(function (r) { return !(o.ban && o.ban[r.id]); }).map(function (r) { return r.id; });
     /* no two of our entries in the contest the same lineup (2026-12-12, Jon via the hub, the late swap audit): the entries are
        proposed in turn, each against the others' lineups as already proposed (the later ones as entered), and a swap making
        it the same player set as one of them is passed over for its next best (p.skipped). An entry kept as entered is never
