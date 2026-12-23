@@ -224,6 +224,7 @@
   .lx button.excl[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #1a0500; }
   .lx button.excl.dflt { opacity: .45; border-style: dashed; }
   .lx button.cbc[aria-pressed="true"] { background: var(--live); border-color: var(--live); color: #04140c; }
+  .lx button.cbc.piece[aria-pressed="true"] { background: #6aa9ff; border-color: #6aa9ff; color: #04101c; }
   .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
   .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
   @media (max-width: 620px) { .lx.cf { flex-wrap: wrap; row-gap: 2px; } }
@@ -721,11 +722,13 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
   <div class="note" id="srcLine" hidden></div>
-  <div class="opts" id="projSrcBox" hidden style="padding:2px 0"><label class="field" title="Projection source (from the 2026-12-22 slate, Jon; college only). Gajewski (the default): every listed player's Proj is Gajewski's FPTs exactly as his file has them (no DraftKings average, no Questionable discount, no blend with ours, RotoWire ignored), plus your bump from the minutes sheet; the minutes shown are his. A player he has at 0 or doesn't list is out of your pool; tapped back in, he takes your hand minutes x your hand rate from the sheet, or nothing until you set Proj or tap 'use ours'. No Gajewski file: BANK, CUT and FILL are held. The field and the ownership are built as before. Source rules (previous): the page before it (the 12-15 source rules, or the blend)"><span class="field-label">Projection source</span><select id="projSrc"><option value="gj" selected>Gajewski (default)</option><option value="rules">Source rules (previous)</option></select></label>
+  <div class="opts" id="projSrcBox" hidden style="padding:2px 0"><label class="field" title="Projection source (from the 2026-12-22 slate, Jon; college only). Gajewski (the default): every listed player's Proj is Gajewski's FPTs exactly as his file has them (no DraftKings average, no Questionable discount, no blend with ours, RotoWire ignored), plus your bump from the minutes sheet; the minutes shown are his. A player he has at 0 or doesn't list is out of your pool; tapped back in, he takes your hand minutes x your hand rate from the sheet, or nothing until you set Proj or tap 'use ours'. No Gajewski file: BANK, CUT and FILL are held. The field and the ownership are built as before. Source rules (previous): the page before it (the 12-15 source rules, or the blend)"><span class="field-label">Projection source</span><select id="projSrc"><option value="gj" selected>Gajewski (default)</option><option value="rules">Source rules (previous)</option></select></label><label class="field" id="cbbProcBox" title="Tags (2026-12-23, Jon; college, Gajewski mode, the A-list fill). Cores only (the default): the build as it was on 12-22. Tags: C = a core (in at least 60% of the lineups you enter), P = a piece (at least 10%, at most 40%), F = a fade (none), and every other player at most 40%. The bank keeps enough of each tagged player's lineups (no cap on anyone in the bank); the cut and the fill hold the bands, the tagged players seated first. After the bank a table shows what each tag costs in projection."><span class="field-label">Process</span><select id="cbbProc"><option value="cores" selected>Cores only (default)</option><option value="tags">Tags: core / piece / fade</option></select></label>
     <button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button></div>
   <div class="note bad" id="gjHoldLine" hidden></div>
   <div class="note" id="sheetLine" hidden></div>
   <div class="note" id="cfLine" hidden></div>
+  <div class="note" id="tagLine" hidden></div>
+  <div id="tagCost" hidden></div>
   <div class="note" id="leanLine" hidden></div>
   <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
   <div class="note mut" id="ownLine" hidden></div>
@@ -2364,7 +2367,7 @@ function pick(keepMem) {
   if (SCAN && SCAN.players) SCAN.players.forEach(function (r) { if (r.read === "fade" && !(r.fown >= SCAN_FADE_OWN)) r.read = "skip"; });
   renderScan();
   if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); apV2Paint(); }     // the Bank autopilot: this slate's review and stored plan
-  nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
+  tagNatLoad(); nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
   if (!CBB_ONLY && ETR) nbaFieldBuild();
 }
 // NBA's Process switch (NBA_PAR): shown from its start date, remembered in this browser
@@ -2722,8 +2725,87 @@ function cfLinePaint() {
     ' \u00b7 <span class="mut" title="Not playing: out of your pool and out of the field">Out: ' + outs.length +
     '</span> \u00b7 <span class="mut" title="Left out of your pool by default, still in the field: Gajewski has them under 6 minutes or does not list them. Their F button shows a dim dash; tap it to use one.">low minutes, left out by default: ' + dflt.length + "</span>";
 }
+/* Tags on the page: the line under the marks (the tags, the meter against 8 players a lineup, and after a fill what each tagged
+   player got), and the cost table after the bank (tagCostPaint). */
+var TAG_NAT = { n: 0, c: {} };        // each player's count over the bank's draws before any top-up (this browser, this bank)
+function tagNatKey() { return "dktags:nat:" + (slate ? slate.draft_group_id : ""); }
+function tagNatAdd(CN, N) {
+  if (!BANK || !BANK.lineups.length) TAG_NAT = { n: 0, c: {} };
+  TAG_NAT.n += N; Object.keys(CN).forEach(function (id) { TAG_NAT.c[id] = (TAG_NAT.c[id] || 0) + CN[id]; });
+  try { localStorage.setItem(tagNatKey(), JSON.stringify(TAG_NAT)); } catch (e) {}
+}
+function tagNatLoad() { try { var v = JSON.parse(localStorage.getItem(tagNatKey()) || "null"); TAG_NAT = v && v.c ? v : { n: 0, c: {} }; } catch (e) { TAG_NAT = { n: 0, c: {} }; } }
+function tagMeter(T) {        // the tags' least and most players a lineup (8 seats)
+  var pool = rows.filter(usable).length, lo = (60 * T.cores.length + 10 * T.pieces.length) / 100, hi = (100 * T.cores.length + 40 * (pool - T.cores.length)) / 100;
+  return { lo: lo, hi: hi, fits: lo <= 8 + 1e-9 && hi >= 8 - 1e-9 };
+}
+function tagLinePaint() {
+  var el = $("tagLine"); if (!el) return;
+  var bx = $("cbbProcBox"); if (bx) bx.hidden = !(CBB_ONLY && gjModeOn() && alistLive());
+  var T = tagTargets(); el.hidden = !T; if (!T) return;
+  var got = nbaLeanGot(), M = tagMeter(T), nm = function (id) { var r = byId(id); return r ? esc(initialLast(r.name)) : id; };
+  var one = function (id, lo, hi) {
+    if (!got) return nm(id);
+    var g = 100 * (got[id] || 0), miss = g < lo - 0.5 || (hi != null && g > hi + 0.5);
+    return nm(id) + ' <b style="color:var(' + (miss ? "--bad" : "--live") + ')" data-tag-got="' + esc(id) + '" data-miss="' + (miss ? 1 : 0) + '">' + Math.round(g) + "%</b>";
+  };
+  var over = got ? rows.filter(function (r) { return usable(r) && !starOn(r.id) && !pieceOn(r.id) && 100 * (got[r.id] || 0) > 100 * TAGS.cap + 0.5; }) : [];
+  el.innerHTML = "<b>Tags.</b> <b>Core " + Math.round(100 * TAGS.core) + "%+ (" + T.cores.length + "):</b> " + (T.cores.length ? T.cores.map(function (id) { return one(id, 100 * TAGS.core, null); }).join(", ") : "none") +
+    " \u00b7 <b>Piece " + Math.round(100 * TAGS.piece) + "\u2013" + Math.round(100 * TAGS.cap) + "% (" + T.pieces.length + "):</b> " + (T.pieces.length ? T.pieces.map(function (id) { return one(id, 100 * TAGS.piece, 100 * TAGS.cap); }).join(", ") : "none") +
+    " \u00b7 everyone else at most " + Math.round(100 * TAGS.cap) + "%" + (got ? (over.length ? ': <b style="color:var(--bad)" data-tag-over="' + over.length + '">over: ' + over.map(function (r) { return esc(initialLast(r.name)) + " " + Math.round(100 * got[r.id]) + "%"; }).join(", ") + "</b>" : ': <b style="color:var(--live)" data-tag-over="0">held</b>') + " (across tonight's " + got._n + " entries)" : "") +
+    ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% a piece) add up to the first number; the most your pool can supply (a core in every lineup, everyone else at 40%) is the second. 8 has to sit between them.">' +
+    "tags ask for " + M.lo.toFixed(1) + " to " + M.hi.toFixed(1) + " of a lineup's 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
+}
+/* The cost table: per tagged player, his share of the bank's own draws (before any top-up), his share of the bank now, and the
+   average projection of his best lineups (as many as his band needs of the kept) against the average of the best `kept` lineups by
+   projection ("your typical lineup"); per untagged player who would be over the cap in those, what holding him to it costs a kept
+   lineup (his weakest lineups over the cap give way to the next best without him). After the cut and the fill, what he got. */
+function tagCost() {
+  var T = tagTargets(); if (!T || !BANK || !BANK.lineups.length) return null;
+  var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
+  var BL = BANK.lineups, list = [];
+  BL.forEach(function (L, bi) { if (isTest(bi) || !L.ids.every(function (id) { var r = byId(id); return r && usable(r); })) return; list.push({ bi: bi, ids: L.ids, v: L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0) }); });
+  list.sort(function (a, b) { return b.v - a.v || a.bi - b.bi; });
+  var K = Math.min(list.length, +($("cutKeep") && $("cutKeep").value) || 2000); if (!K) return null;
+  var top = list.slice(0, K), base = top.reduce(function (t, x) { return t + x.v; }, 0) / K, cTop = {}, cAll = {};
+  top.forEach(function (x) { x.ids.forEach(function (id) { cTop[id] = (cTop[id] || 0) + 1; }); });
+  list.forEach(function (x) { x.ids.forEach(function (id) { cAll[id] = (cAll[id] || 0) + 1; }); });
+  var kept = null, kc = {}; if (CUT && CUT.keep && CUT.keep.length) { kept = CUT.keep.length; CUT.keep.forEach(function (bi) { BL[bi] && BL[bi].ids.forEach(function (id) { kc[id] = (kc[id] || 0) + 1; }); }); }
+  var got = nbaLeanGot(), out = { base: base, K: K, bank: list.length, rows: [], caps: [], kept: kept, entered: got ? got._n : null };
+  T.list.forEach(function (x) {
+    var needN = Math.ceil(T.cut[x.id] * K - 1e-9), mine = [], i;
+    for (i = 0; i < list.length && mine.length < needN; i++) if (list[i].ids.indexOf(x.id) >= 0) mine.push(list[i].v);
+    out.rows.push({ id: x.id, kind: x.kind, nat: TAG_NAT.n ? (TAG_NAT.c[x.id] || 0) / TAG_NAT.n : null, bank: (cAll[x.id] || 0) / list.length, natTop: (cTop[x.id] || 0) / K,
+      need: needN, have: mine.length, cost: mine.length ? mine.reduce(function (a, b) { return a + b; }, 0) / mine.length - base : null,
+      kept: kept ? (kc[x.id] || 0) / kept : null, got: got ? got[x.id] || 0 : null });
+  });
+  var capN = Math.floor(TAGS.cap * K + 1e-9);
+  Object.keys(T.max).forEach(function (id) {
+    if ((cTop[id] || 0) <= capN) return;
+    var ex = cTop[id] - capN, lost = 0, n = 0, i;
+    for (i = K - 1; i >= 0 && n < ex; i--) if (top[i].ids.indexOf(id) >= 0) { lost += top[i].v; n++; }
+    var gain = 0, m = 0; for (i = K; i < list.length && m < ex; i++) if (list[i].ids.indexOf(id) < 0) { gain += list[i].v; m++; }
+    out.caps.push({ id: id, piece: pieceOn(id), share: cTop[id] / K, cost: m === n ? (gain - lost) / K : null, per: m === n && n ? (gain - lost) / n : null, kept: kept ? (kc[id] || 0) / kept : null, got: got ? got[id] || 0 : null });
+  });
+  out.caps.sort(function (a, b) { return b.share - a.share; });
+  return out;
+}
+function tagCostPaint() {
+  var el = $("tagCost"); if (!el) return;
+  var C = tagCost(); el.hidden = !C; if (!C) return;
+  var nm = function (id) { var r = byId(id); return r ? esc(r.name) : id; }, pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; };
+  var pts = function (v) { return v == null ? "\u2013" : (v > 0 ? "+" : "") + v.toFixed(1); }, col = function (v) { return v == null ? "" : v <= -3 ? ' style="color:var(--bad);font-weight:600"' : v <= -1.5 ? ' style="color:var(--warn, #e0a030)"' : ""; };
+  var gotCell = function (g, lo, hi) { if (g == null) return '<td class="r">\u2013</td>'; var miss = 100 * g < lo - 0.5 || (hi != null && 100 * g > hi + 0.5); return '<td class="r" style="color:var(' + (miss ? "--bad" : "--live") + ')">' + pc(g) + "</td>"; };
+  el.innerHTML = '<details open id="tagCostBox"><summary><b>What your tags cost</b> <span class="mut">(typical lineup: the best ' + C.K + " of the " + C.bank + " banked by projection, " + C.base.toFixed(1) + " points)</span></summary>" +
+    '<table class="contests" id="tagCostTbl"><tr><th>Player</th><th>Tag</th><th class="r" title="His share of the bank\'s own draws, before the bank added lineups for him">Without help</th><th class="r" title="His share of the bank now">Bank now</th><th class="r" title="His share of the best lineups by projection, with no tags">In the typical</th><th class="r" title="The average projection of his best lineups (as many as his band needs of the kept) minus your typical lineup\'s. Near 0: he costs nothing. \u22123 or worse: every lineup with him gives up real projection">His lineups vs typical</th><th class="r" title="His share of the lineups kept by the cut (a core needs 45% there for the fill to reach 60%)">Kept</th><th class="r" title="His share of the lineups entered, against his band">Entered</th></tr>' +
+    C.rows.map(function (x) { var lo = x.kind === "core" ? 100 * TAGS.core : 100 * TAGS.piece, hi = x.kind === "core" ? null : 100 * TAGS.cap;
+      return '<tr data-tag-row="' + esc(x.id) + '"><td>' + nm(x.id) + "</td><td>" + (x.kind === "core" ? "Core 60%+" : "Piece 10\u201340%") + '</td><td class="r">' + pc(x.nat) + '</td><td class="r">' + pc(x.bank) + '</td><td class="r">' + pc(x.natTop) + '</td><td class="r"' + col(x.cost) + ">" + pts(x.cost) + (x.have < x.need ? ' <span class="mut" title="The bank holds ' + x.have + " of the " + x.need + ' lineups his band needs of the kept">(short)</span>' : "") + "</td>" + gotCell(x.kept, x.kind === "core" ? 100 * TAGS.cutCore : lo, hi) + gotCell(x.got, lo, hi) + "</tr>"; }).join("") +
+    (C.rows.length ? "" : '<tr><td colspan="8" class="mut">No core or piece tagged.</td></tr>') +
+    C.caps.map(function (x) { return '<tr data-cap-row="' + esc(x.id) + '"><td>' + nm(x.id) + "</td><td>" + (x.piece ? "Piece (cap)" : "40% cap") + '</td><td class="r">\u2013</td><td class="r">\u2013</td><td class="r">' + pc(x.share) + '</td><td class="r"' + col(x.per) + ' title="Each lineup of his over the cap gives up this much to the next best without him; over all the kept: ' + pts(x.cost) + ' a lineup">' + pts(x.per) + ' <span class="mut">(' + pts(x.cost) + " all)</span></td>" + gotCell(x.kept, 0, 100 * TAGS.cap) + gotCell(x.got, 0, 100 * TAGS.cap) + "</tr>"; }).join("") +
+    '</table><div class="note mut">A core or a piece: tap his C to change the tag, then clear the bank and run it again. A capped player: tag him a core to lift the cap. Fades are not costed (they are out of the bank).</div></details>';
+}
 function renderPlayers() {
-  cfLinePaint();
+  cfLinePaint(); tagLinePaint();
   fieldBuildPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -2973,7 +3055,8 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="lx' + (CF ? " cf" : "") + '">' + (CF ? (function () { var lv = starOn(r.id) ? 2 : nbaLeanOf(r.id) === "c" ? 1 : 0, fo = nbaLeanOf(r.id) === "f", px = poolOut(r) && r.status !== "Out", ot = r.status === "Out" ? " disabled" : "";
           return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
             '<button type="button" class="fde' + (px ? " outp" : "") + '" aria-pressed="' + (fo || px) + '" data-lv="' + (px ? 2 : fo ? 1 : 0) + '" title="' + esc(px ? "Out of your pool: in no lineup. Tap to bring him back" : fo ? "Lean out: at most " + Math.round(nbaLeanCap(r)) + "% of your lineups (" + NBA_LEAN.lo + "x his " + Math.round(own(r)) + "% ownership). He stays in the pool. Tap again to take him out of the pool" : "Tap: lean out (at most " + NBA_LEAN.lo + "x his ownership; he stays in the pool). Twice: out of the pool") + '">' + (px ? "X" : "F") + "</button>"; })() :
-        (CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
+        (CBF && tagsOn() ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : pieceOn(r.id) ? " piece" : "") + '" data-tag="' + (starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "") + '" aria-pressed="' + (starOn(r.id) || pieceOn(r.id)) + '" title="' + (starOn(r.id) ? "Core: in at least 60% of the lineups you enter. Tap again: a piece" : pieceOn(r.id) ? "Piece: in at least 10% of the lineups you enter, at most 40%. Tap to clear" : "No tag: at most 40% of the lineups you enter. Tap: a core (60%+). Twice: a piece (10%+)") + '"' + (r.status === "Out" ? " disabled" : "") + ">" + (pieceOn(r.id) ? "P" : "C") + "</button>" :
+        CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
         '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>') +
       '<button type="button" class="excl' + (CBF && !state.excl[r.id] && poolOut(r) ? " dflt" : "") + '" aria-pressed="' + (CBF ? !!state.excl[r.id] : poolOut(r)) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
         (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CBF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CBF ? (!state.excl[r.id] && poolOut(r) ? "\u2013" : "F") : "X") + "</button>") +
@@ -2983,7 +3066,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="m col-team' + (tipped(r) ? ' tipped" title="Tipped' : "") + '">' + esc(r.team || "") + "</span>" +
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
       '<span class="m r">' + (r.salary / 1000).toFixed(1) + "k</span>" +
-      '<span title="' + esc(projTip(r)) + '"' + (gjBumpTxt(r) ? ' class="pbumped" data-bump="' + esc(gjBumpTxt(r)) + '"' : "") + '><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.1" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
+      '<span title="' + esc(projTip(r)) + '"' + (gjBumpTxt(r) ? ' class="pbumped" data-bump="' + esc(gjBumpTxt(r)) + '"' : "") + '><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.5" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
       '<span class="m r val"' + greenBg(value(r), 2, 4.5) + ">" + value(r).toFixed(2) + "</span>" +
       '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>" +
       // Bank (back 2026-11-20, beside Own, whenever a bank exists): his share of the bank; the hover against the field, with the flag
@@ -3779,7 +3862,7 @@ function bankSaveState(intent) {
     if (typeof syncBuild === "function") syncBuild();     // the checkpoint in the sync repo (Restore from sync)
   });
 }
-function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof nbaLeanPaint === "function") nbaLeanPaint(); if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function") syncBuild();
+function pfSave() { store("dkcbb-pf:" + slate.draft_group_id, PF); if (typeof nbaLeanPaint === "function") nbaLeanPaint(); if (typeof tagLinePaint === "function") { tagLinePaint(); tagCostPaint(); } if (typeof fcRefresh === "function") fcRefresh(); if (typeof syncBuild === "function") syncBuild();
   // the Live page's copy of your entered lineups as player ids (the bank itself is in IndexedDB, out of its reach)
   try { var lu = {}; Object.keys(PF).forEach(function (cid) { lu[cid] = PF[cid].map(function (bi) { return BANK.lineups[bi] ? BANK.lineups[bi].ids : null; }).filter(Boolean); }); store("dkcbb-pflu:" + slate.draft_group_id, lu); } catch (e) {} renderNight(); renderSteps(); renderUnder(); renderStrand(); renderProfiles(); }   // the Live page reads it for your exposures
 /* The idea name (2026-11-23, the owner: name the idea before drawing instead of grouping tags after): typed above the
@@ -3857,6 +3940,113 @@ function bankAdd(lineups, tag) {
    kept lineups or an F player over his ceiling, the lowest-projection kept lineup that no floor needs gives its place to the
    best-projection banked lineup that fixes it (never one that breaks another target). Kept lineups that stay keep their order and
    cut values; the swapped-in ones join the end with none (as variants do). {keep, orig: the cut's own that stayed, rec}. */
+/* TAGS (2026-12-23, Jon: "Fade - zero, Piece - 10 min, Core - 60 min ... everybody else that's not a core or a fade is capped at 40%";
+   versions.csv cbb-2026-12-23-tags). College, Gajewski mode, the A-list fill, Process: Tags (off by default: Cores only is the 12-22
+   build, untouched). C = a core (state.stars): in at least TAGS.core of the lineups entered. P = a piece (state.pieces): at least
+   TAGS.piece, at most TAGS.cap. F = a fade (state.excl): none. Every other pool player: at most TAGS.cap. The bands are over the
+   whole entered portfolio (held in the A-list and in the spread each, so in their sum). THE BANK SUPPLIES (drawBank: each tagged
+   player's supply share, nobody capped); THE CUT (tagCut) AND THE FILL (alistPlan o.min / o.max, o.hard) HOLD THE BANDS, the tagged
+   players seated first: the cut seats every short core (to TAGS.cutCore of the kept: the fill's supply) and piece with the caps off (the one with the least spare supply first, his
+   best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
+   The cost table (tagCostPaint) after the bank: what each tag, and the cap, costs in projection. Late swap is unchanged. */
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, version: "cbb-2026-12-23-tags" };
+function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
+function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
+function tagTargets() {        // the shape of nbaLeanTargets: {min, max, cores, pieces, list: [{id, kind: core | piece, own, t (%)}]}
+  if (!tagsOn() || !state) return null;
+  var T = { min: {}, max: {}, cut: {}, cores: [], pieces: [], list: [] };      // cut: each tagged player's share of the KEPT lineups (a core TAGS.cutCore: supply for the fill's 60%, as ALIST.cutMin was for the 12-22 fill)
+  rows.forEach(function (r) {
+    if (!usable(r)) return;
+    if (starOn(r.id)) { T.min[r.id] = TAGS.core; T.cut[r.id] = TAGS.cutCore; T.cores.push(r.id); T.list.push({ id: r.id, kind: "core", own: own(r), t: 100 * TAGS.core }); }
+    else { T.max[r.id] = TAGS.cap; if (pieceOn(r.id)) { T.min[r.id] = TAGS.piece; T.cut[r.id] = TAGS.piece; T.pieces.push(r.id); T.list.push({ id: r.id, kind: "piece", own: own(r), t: 100 * TAGS.piece }); } }
+  });
+  return T;
+}
+function tagCycle(id) {        // the C button under Tags: off -> C (core) -> P (piece) -> off; either clears a fade
+  state.stars = state.stars || {}; state.pieces = state.pieces || {};
+  sheetHandTap(id);
+  if (state.stars[id]) { delete state.stars[id]; state.pieces[id] = 1; }
+  else if (state.pieces[id]) delete state.pieces[id];
+  else { state.stars[id] = 1; if (state.excl[id]) delete state.excl[id]; }
+  save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); if (typeof tagCostPaint === "function") tagCostPaint();
+}
+/* The cut under Tags. keep: the cut's own kept lineups. Phase 1, caps off: while a core or a piece is under his share of the kept,
+   the one with the least spare supply first takes, of his TAGS.win best-projected banked lineups not yet kept, the one holding the
+   most other short tagged players (ties to the projection), in place of the weakest kept lineup no tag needs (one holding a player
+   over the cap first). Phase 2: while a non-core player is over the cap, the weakest kept lineup holding him that no tag needs gives
+   its place to the best banked lineup holding nobody at the cap. A target the bank cannot reach is left where it got to (rec: short). */
+function tagCut(keep) {
+  var T = tagTargets(), t0 = Date.now(); if (!T) return { keep: keep, orig: keep, rec: null };
+  var minIds = Object.keys(T.cut), isMin = {}, isMax = {}; minIds.forEach(function (id) { isMin[id] = 1; }); Object.keys(T.max).forEach(function (id) { isMax[id] = 1; });
+  var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
+  var BL = BANK.lineups, val = {}, ok = {}, tg = {}, N = keep.length, inK = {}, c = {};
+  BL.forEach(function (L, bi) { val[bi] = L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0); ok[bi] = !isTest(bi) && L.ids.every(function (id) { var r = byId(id); return r && usable(r); }); tg[bi] = L.ids.filter(function (id) { return isMin[id]; }); });
+  keep.forEach(function (bi) { inK[bi] = 1; BL[bi].ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); });
+  var need = {}, capN = Math.floor(TAGS.cap * N + 1e-9), cap = {};
+  minIds.forEach(function (id) { need[id] = Math.ceil(T.cut[id] * N - 1e-9); });
+  var before = Object.assign({}, c), over0 = Object.keys(isMax).filter(function (id) { return (c[id] || 0) > capN; });
+  Object.keys(isMax).forEach(function (id) { cap[id] = capN; });
+  var outs = BL.map(function (L, bi) { return bi; }).filter(function (bi) { return !inK[bi] && ok[bi]; }).sort(function (a, b) { return val[b] - val[a] || a - b; });
+  var ins = keep.slice().sort(function (a, b) { return val[a] - val[b] || b - a; });
+  var outsBy = {}, supply = {}; minIds.forEach(function (id) { outsBy[id] = []; });
+  outs.forEach(function (bi) { tg[bi].forEach(function (id) { outsBy[id].push(bi); }); });
+  minIds.forEach(function (id) { supply[id] = outsBy[id].length; });
+  var gone = {}, used = {}, added = [], has = function (bi, id) { return BL[bi].ids.indexOf(id) >= 0; };
+  var cnt = function (id) { return c[id] || 0; };
+  var swap = function (vic, inc) { gone[vic] = 1; used[inc] = 1; added.push(inc); BL[vic].ids.forEach(function (id) { c[id]--; }); BL[inc].ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); tg[inc].forEach(function (id) { supply[id]--; }); };
+  var overCap = function (bi) { var a = BL[bi].ids; for (var i = 0; i < a.length; i++) if (isMax[a[i]] && cnt(a[i]) > cap[a[i]]) return true; return false; };
+  // a kept lineup may give its place to `inc` when every tagged player it holds who is at or under his need is in `inc` too (nobody short loses a lineup)
+  var covers = function (vic, inc) { var t = tg[vic]; for (var i = 0; i < t.length; i++) if (cnt(t[i]) <= need[t[i]] && BL[inc].ids.indexOf(t[i]) < 0) return false; return true; };
+  var guard, j, k;
+  for (guard = 0; guard < 4 * N; guard++) {
+    var short = minIds.filter(function (id) { return cnt(id) < need[id]; }); if (!short.length) break;
+    short.sort(function (a, b) { return (supply[a] - (need[a] - cnt(a))) - (supply[b] - (need[b] - cnt(b))); });
+    var low = short[0], ob = outsBy[low], cand = [];
+    for (j = 0; j < ob.length && cand.length < TAGS.win; j++) {
+      if (used[ob[j]]) continue;
+      var cv = 0, t2 = tg[ob[j]]; for (var q = 0; q < t2.length; q++) if (cnt(t2[q]) < need[t2[q]]) cv++;
+      cand.push([ob[j], cv, cand.length]);
+    }
+    cand.sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; });      // the most short tagged players seated at once, ties to the projection
+    // a swap has to cut the tags' total shortfall: the short players it seats (not already in the lineup going) less the players it takes a needed lineup from
+    var gain = function (v, ic) {
+      var g = 0, a = tg[ic], b = tg[v], i;
+      for (i = 0; i < a.length; i++) if (cnt(a[i]) < need[a[i]] && b.indexOf(a[i]) < 0) g++;
+      for (i = 0; i < b.length; i++) if (cnt(b[i]) <= need[b[i]] && a.indexOf(b[i]) < 0) g--;
+      return g;
+    };
+    var inc = -1, vic = -1;
+    for (k = 0; k < cand.length && vic < 0; k++)
+      for (var pass = 0; pass < 2 && vic < 0; pass++)        // first a lineup holding a player over the cap, else the weakest
+        for (j = 0; j < ins.length; j++) { var v = ins[j]; if (gone[v] || has(v, low) || gain(v, cand[k][0]) < 1) continue; if (pass || overCap(v)) { vic = v; inc = cand[k][0]; break; } }
+    if (inc < 0 || vic < 0) { need[low] = cnt(low); continue; }
+    swap(vic, inc);
+  }
+  var atCap = function (bi) { var a = BL[bi].ids; for (var i = 0; i < a.length; i++) if (isMax[a[i]] && cnt(a[i]) >= cap[a[i]]) return true; return false; };
+  for (guard = 0; guard < 4 * N; guard++) {
+    var high = null, hv = 0; Object.keys(isMax).forEach(function (id) { var d = cnt(id) - cap[id]; if (d > hv) { hv = d; high = id; } });
+    if (!high) break;
+    var vic2 = -1, inc2 = -1, tried = 0;
+    for (j = 0; j < ins.length && inc2 < 0 && tried < TAGS.win; j++) {
+      var v2 = ins[j]; if (gone[v2] || !has(v2, high)) continue;
+      // the tagged players this lineup holds who are at or under their need: its replacement has to hold them all (the rarest one's lineups are searched)
+      var nd = tg[v2].filter(function (id) { return cnt(id) <= need[id]; }), src = outs;
+      if (nd.length) { tried++; src = outsBy[nd.slice().sort(function (a, b) { return outsBy[a].length - outsBy[b].length; })[0]]; }
+      for (k = 0; k < src.length; k++) {
+        var o2 = src[k]; if (used[o2] || atCap(o2)) continue;
+        var all = true; for (var z = 0; z < nd.length; z++) if (BL[o2].ids.indexOf(nd[z]) < 0) { all = false; break; }
+        if (all) { vic2 = v2; inc2 = o2; break; }
+      }
+      if (!nd.length && inc2 < 0) break;      // no banked lineup is free of the capped players at all
+    }
+    if (vic2 < 0 || inc2 < 0) { cap[high] = cnt(high); continue; }
+    swap(vic2, inc2);
+  }
+  var orig = keep.filter(function (bi) { return !gone[bi]; }), rec = { swapped: added.length, tags: true, kept: N, ms: Date.now() - t0, players: {} };
+  minIds.forEach(function (id) { rec.players[id] = { kind: "min", tag: T.cores.indexOf(id) >= 0 ? "core" : "piece", before: (before[id] || 0) / N, after: cnt(id) / N, target: T.cut[id], short: cnt(id) < Math.ceil(T.cut[id] * N - 1e-9), over: !!isMax[id] && cnt(id) > capN }; });
+  Object.keys(isMax).forEach(function (id) { if (rec.players[id] || (over0.indexOf(id) < 0 && cnt(id) <= capN)) return; rec.players[id] = { kind: "max", tag: "cap", before: (before[id] || 0) / N, after: cnt(id) / N, target: TAGS.cap, short: cnt(id) > capN }; });
+  return { keep: orig.concat(added), orig: orig, rec: rec };
+}
 // college cores in the cut (2026-12-22, Jon's first A-list night: the cut keeps by projection, so a core Gajewski values low, Sellers at 8% of the
 // bank, had too few kept lineups for the fill to reach 60% / 30%): the same repair as the NBA leans, each core in at least ALIST.cutMin% of the kept
 function cbbCoreTargets() {
@@ -3866,6 +4056,7 @@ function cbbCoreTargets() {
   return T.cores.length ? T : null;
 }
 function nbaLeanCut(keep) {
+  if (tagsOn()) return tagCut(keep);
   var T = nbaLeanTargets() || cbbCoreTargets(), minIds = T ? Object.keys(T.min) : [], maxIds = T ? Object.keys(T.max) : [];
   if (!T || (!minIds.length && !maxIds.length)) return { keep: keep, orig: keep, rec: null };
   var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
@@ -4079,6 +4270,7 @@ function renderSteps() {
 }
 function renderBank() {
   if (!BANK) return;
+  tagLinePaint(); tagCostPaint();
   renderSteps();
   bankCheck();
   // by group: banked, each round of the cut (live while it runs), kept and share; each group's tags with a box to regroup
@@ -4676,8 +4868,8 @@ async function pickPortfolios(into, objective, opt) {
       var capA = capsAll(), sizesA = aCs.map(nOf), NA = sizesA.reduce(function (a, b) { return a + b; }, 0), xpA = CBB_ONLY ? typeExpo("mains") : null;
       var candsA = all.filter(function (bi) { return !isTest(bi) && BANK.lineups[bi].ids.every(function (id) { return okP[id] !== false; }); })
         .sort(function (a, b) { return keyA[b] - keyA[a] || a - b; }).map(function (bi) { return { bi: bi, ids: BANK.lineups[bi].ids }; });
-      var coresA = Object.keys(state.stars || {}).filter(function (id) { return okP[id]; }), lnA = nbaLeanTargets();
-      var planA = alistPlan(candsA, sizesA, { n: alistSize(), cores: coresA, core: ALIST.core, share: ALIST.share, spreadCore: ALIST.spreadCore, look: ALIST.look, aLook: ALIST.aLook, min: lnA ? lnA.min : null, max: lnA ? lnA.max : null, maxShare: xpA == null ? null : xpA / 100,
+      var coresA = Object.keys(state.stars || {}).filter(function (id) { return okP[id]; }), tgA = tagTargets(), lnA = tgA || nbaLeanTargets();
+      var planA = alistPlan(candsA, sizesA, { n: alistSize(), cores: coresA, core: tgA ? TAGS.core : ALIST.core, share: ALIST.share, spreadCore: tgA ? TAGS.core : ALIST.spreadCore, look: tgA ? TAGS.look : ALIST.look, aLook: tgA ? TAGS.aLook : ALIST.aLook, hard: !!tgA, maxFloor: !!tgA, min: lnA ? lnA.min : null, max: lnA ? lnA.max : null, maxShare: xpA == null ? null : xpA / 100,
         capShareOf: function (id) { return capA[id] == null || capA[id] === "" ? null : +capA[id] / 100; }, aSeats: aCs.map(function (c) { return !CBB_ONLY || contestType(c) === "mains"; }) });
       aCs.forEach(function (c, ci) {
         var cid = String(c.id), L = planA.into[ci], n = sizesA[ci], tC = tOf(c);
@@ -4702,7 +4894,7 @@ async function pickPortfolios(into, objective, opt) {
           lnRec[x.id] = { kind: x.kind, own: Math.round(10 * x.own) / 10, target: Math.round(10 * x.t) / 10, alist: a, alist_n: planA.n, spread: sp2, spread_n: planA.seats, missed: miss };
           if (miss) lnMiss.push(nmA(x.id) + (isF ? " over his ceiling" : " short of his floor") + " (A-list " + a + "/" + planA.n + ", spread " + sp2 + "/" + planA.seats + ")"); });
         if (into === PF && LAST_ALIST) LAST_ALIST.leans = lnRec;
-        msgs.push("Leans: " + lnA.list.length + " marked" + (lnMiss.length ? "; MISSED: " + lnMiss.join("; ") + " (the kept pool could not do it: loosened)" : ", every target met in the A-list and the spread"));
+        msgs.push((tgA ? "Tags: " : "Leans: ") + lnA.list.length + " marked" + (lnMiss.length ? "; MISSED: " + lnMiss.join("; ") + " (the kept pool could not do it: loosened)" : ", every target met in the A-list and the spread"));
       }
       flagCs = flagCs.filter(function (c) { return !ufDone[String(c.id)]; });
     }
@@ -5446,7 +5638,7 @@ function alistPlan(cands, sizes, o) {
   var oMin = o.min || {}, oMax = o.max || {}, isC0 = {}; cores0.forEach(function (id) { isC0[id] = 1; });
   var cores = cores0.concat(Object.keys(oMin).filter(function (id) { return !isC0[id]; }));
   var needOf = function (id, size, share) { return Math.max(isC0[id] ? Math.ceil((share || 0) * size - 1e-9) : 0, oMin[id] != null ? Math.ceil(oMin[id] * size - 1e-9) : 0); };
-  var maxLim = function (id, size) { var v = oMax[id] * size; return v < 0.5 ? 0 : Math.ceil(v - 1e-9); };
+  var maxLim = function (id, size) { var v = oMax[id] * size; if (o.maxFloor) return Math.floor(v + 1e-9); return v < 0.5 ? 0 : Math.ceil(v - 1e-9); };      // o.maxFloor (Tags): never over the share
   var isCore = {}; cores.forEach(function (id) { isCore[id] = 1; });
   var needA = {}; cores.forEach(function (id) { needA[id] = needOf(id, n, o.core); });
   // a non-core player's most lineups in a part of `size` lineups: the Max exposure share and his own Max%, whichever is lower
@@ -5507,14 +5699,17 @@ function alistPlan(cands, sizes, o) {
     for (var from = 0; seatsLeft() > 0;) {
       // the next `look` lineups that pass, in rank order; the one holding the most core players behind their pace, ties to the rank
       var done = T - seatsLeft(), behind = anyS ? cores.filter(function (id) { return sHave[id] < needS[id] && sHave[id] < needS[id] * (done + 1) / T; }) : [];
-      var win = -1, winHit = -1, seen = 0, first = -1;
-      for (var j2 = from; j2 < cands.length && seen < look; j2++) {
+      var win = -1, winHit = -1, seen = 0, first = -1, winMust = -1;
+      // o.hard (Tags): a tagged player who must be in every seat left is searched for through the whole list, as the A-list does
+      var leftS = seatsLeft(), mustS = o.hard && anyS ? cores.filter(function (id) { return needS[id] - sHave[id] >= leftS; }) : [];
+      for (var j2 = from; j2 < cands.length && (seen < look || (mustS.length && winMust < mustS.length)); j2++) {
         var y = cands[j2]; if (!passes(y, sh)) continue;
         if (first < 0) first = j2;
         seen++;
         var hit = 0; for (var m2 = 0; m2 < behind.length; m2++) if (y.ids.indexOf(behind[m2]) >= 0) hit++;
-        if (hit > winHit) { win = j2; winHit = hit; }
-        if (!behind.length) break;
+        var mhS = 0; for (var m4 = 0; m4 < mustS.length; m4++) if (y.ids.indexOf(mustS[m4]) >= 0) mhS++;
+        if (mhS > winMust || (mhS === winMust && seen <= look && hit > winHit)) { win = j2; winMust = mhS; winHit = hit; }
+        if (!behind.length && !mustS.length) break;
       }
       if (win < 0) break;
       var w = cands[win], bi2 = -1; for (var i2 = 0; i2 < room.length; i2++) if (room[i2] > 0 && (bi2 < 0 || room[i2] > room[bi2])) bi2 = i2;
@@ -5880,6 +6075,12 @@ function buildDoc() {
   // the noise the bank was drawn at. field_own left the build on 2026-12-10 (option 3) and is back from 2026-12-11 (the
   // owner's override: ETR-derived numbers may be public; NBA builds save like CBB's); the private field file keeps it too
   var NF = !CBB_ONLY && fieldDoc && fieldDoc.slates[String(slate.draft_group_id)];
+  if (tagsOn()) {            // Tags (2026-12-23): ids and shares only
+    var tgD = tagTargets(), gotT = nbaLeanGot(), gotO = null;
+    if (gotT) { gotO = {}; tgD.list.forEach(function (x) { gotO[x.id] = Math.round(1000 * (gotT[x.id] || 0)) / 1000; }); }
+    doc.tags = { version: TAGS.version, bands: { core: TAGS.core, piece: TAGS.piece, cap: TAGS.cap }, cores: tgD.cores, pieces: tgD.pieces,
+      fades: Object.keys(state.excl || {}).filter(function (id) { return state.excl[id]; }), cut: CUT && CUT.lean_cut || null, got: gotO, entries: gotT ? gotT._n : null };
+  }
   if (nbaParDate()) {        // NBA_PAR / NBA_LEAN: stars = the cores (C+) as before; leans {id: "c"}; fades = the F leans; ids and shares only
     var lnD = nbaLeanTargets(), gotD = nbaLeanGot();
     if (nbaParOn()) { doc.leans = {}; doc.fades = [];
@@ -8037,6 +8238,7 @@ function syncMarks() { syncLater("marks", function () {
   var mk = { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {},
              excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} };
   if (!CBB_ONLY && state.leans) mk.leans = state.leans;      // NBA leans (2026-12-22): a phone and the desktop agree
+  if (CBB_ONLY && state.pieces && Object.keys(state.pieces).length) mk.pieces = state.pieces;      // Tags (2026-12-23): the pieces
   if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
   var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
@@ -8161,7 +8363,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   var dg = String(slate.draft_group_id), dir = syncDir(), got = [];
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
-    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; state.syncAt = mk.at;
+    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; if (CBB_ONLY && mk.pieces) state.pieces = mk.pieces; state.syncAt = mk.at;
       if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
       if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
@@ -8653,6 +8855,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   // the marks' supply floors (BANK_SUPPLY): a college core against the cut's ALIST.cutMin, an NBA core or C lean against his lean floor
   var mk = {}, mkT = {}, lnT = nbaLeanTargets(), hand = Object.keys(fl).length > 0;
   if (lnT) Object.keys(lnT.min).forEach(function (id) { var old = lnT.cores.indexOf(id) >= 0 && alistLive() ? Math.max(ALIST.bankMin, 100 * lnT.min[id]) : 100 * lnT.min[id]; mk[id] = bankSupply(lnT.min[id], old); mkT[id] = lnT.min[id]; });
+  else if (tagsOn()) { var tgT = tagTargets(); Object.keys(tgT.cut).forEach(function (id) { mk[id] = bankSupply(tgT.cut[id], 100 * tgT.min[id]); mkT[id] = tgT.cut[id]; }); }      // Tags: a core's and a piece's supply; nobody capped
   else if (alistLive()) Object.keys(state.stars || {}).forEach(function (id) { mk[id] = bankSupply((ALIST.cutMin || 30) / 100, ALIST.bankMin); mkT[id] = (ALIST.cutMin || 30) / 100; });
   Object.keys(mk).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, mk[id]); });
   var hc = {}; Object.keys(state.cap || {}).forEach(function (id) { if (handCap(id) != null) hc[id] = 1; });      // your typed Max% only: no F-lean ceiling in the bank
@@ -8670,6 +8873,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var CN = {}, cAdd = function (x, d) { x.ids.forEach(function (id) { CN[id] = (CN[id] || 0) + d; }); };
   L.forEach(function (x) { cAdd(x, 1); });
   var cnt = function (id) { return CN[id] || 0; };
+  if (tagsOn() && !(opt && opt.noBank)) tagNatAdd(CN, N);      // each player's share of the draw before any top-up (the cost table's 'without help')
   var need = {}, cap = {};
   mins.forEach(function (id) { need[id] = Math.ceil(fl[id] / 100 * N - 1e-9); });
   maxs.forEach(function (id) {
@@ -9905,6 +10109,8 @@ $("fieldBuildRun").addEventListener("click", fieldBuildRun);
 $("srcRules").addEventListener("change", function () { blendLoad(); renderPlayers(); });
 $("projSrc").addEventListener("change", function () { applyOuts(); /* first: Gajewski mode's 0-minute Outs are undone before the source rules are read */ blendLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); });
 $("sheetLoad").addEventListener("click", function () { sheetLoad(true); });
+try { if (localStorage.getItem("dkcbb:proc") === "tags") $("cbbProc").value = "tags"; } catch (e) {}
+$("cbbProc").addEventListener("change", function () { try { localStorage.setItem("dkcbb:proc", $("cbbProc").value); } catch (e) {} tagNatLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); renderBank(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;
@@ -9955,6 +10161,7 @@ function rowClick(e) {
     return;
   }
   var b = e.target.closest(".lx button"); if (!b) return;
+  if (b.classList.contains("cbc") && tagsOn()) { tagCycle(b.closest(".row").dataset.id); return; }      // Tags: off -> C -> P -> off
   if (b.classList.contains("cbc")) { var cid = b.closest(".row").dataset.id; if (!starOn(cid) && state.excl[cid]) { sheetHandTap(cid); delete state.excl[cid]; } starToggle(cid); return; }      // college C: his star (a core); it clears a fade
   if (b.classList.contains("cfc")) { nbaCycle(b.closest(".row").dataset.id); return; }      // NBA (NBA_PAR): off -> C lean -> C+ core -> off
   if (b.classList.contains("fde")) { nbaFade(b.closest(".row").dataset.id); return; }       // a lean out
