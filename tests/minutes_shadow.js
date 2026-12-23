@@ -114,8 +114,8 @@ function rate(id, gs) { let m = 0, d = 0, n = 0; gs.forEach(g => { const p = g.p
 const meanOfRates = (id, gs) => { const v = gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[2] / p[0]); return v.reduce((a, b) => a + b, 0) / v.length; };
 const minsIn = (id, gs) => gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[0]);
 const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return v[a] + (v[b] - v[a]) * (i - a); };
-// Low / High as the page should prefill them: the 10th / 90th percentile of his minutes in the games left in (the season under 4), never inside his Mins
-const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.length < 4) { v = minsIn(id, TG.teams[t].games); season = true; } return { lo: Math.min(pctl(v, 0.1), j), hi: Math.max(pctl(v, 0.9), j), season, n: v.length }; };
+// Low / High as the page should prefill them: the lowest / highest of his minutes in the games left in (the season under 4), never inside his Mins
+const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.length < 4) { v = minsIn(id, TG.teams[t].games); season = true; } return { lo: Math.min(Math.min(...v), j), hi: Math.max(Math.min(40, Math.max(...v)), j), season, n: v.length }; };
 
 (async () => {
   await new Promise(res => srv.listen(0, "127.0.0.1", res));
@@ -168,7 +168,7 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
       ssn: q("fl").classList.contains("ssn") && q("hg").classList.contains("ssn"), tip: q("fl").title }; }, id);
     const c0 = await cells(P);
     const g0 = rng(P, gs7, parseFloat(c0.j), T);
-    check(W + "the table: Low and High start at the 10th / 90th percentile of his minutes in the games left in (suggested, never inside his Mins); no rate, projection or value boxes",
+    check(W + "the table: Low and High start at the lowest / highest of his minutes in the games left in (suggested, never inside his Mins); no rate, projection or value boxes",
           c0.fl === f1(g0.lo) && c0.hg === f1(g0.hi) && c0.sg && c0.hsg && !c0.ssn && !g0.season && g0.lo < g0.hi && await pg.evaluate(() => document.querySelectorAll("[data-ppm], [data-pj], [data-vl], [data-dl], [data-lo], [data-hi]").length) === 0, JSON.stringify([c0, g0]));
     // hide a game: out of the summary, the placeholder and the floor suggestion
     const played = gs7.filter(g => g.p[P] && g.p[P][0] > 0), low = played.slice().sort((a, b) => a.p[P][0] - b.p[P][0])[0];

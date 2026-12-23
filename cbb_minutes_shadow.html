@@ -28,7 +28,7 @@
      GJ min | GJ proj | Own | vs GJ | Bump | Mark; a blank rate with the filtered rate as its placeholder.
      Minutes only (Jon, 2026-12-23): Player | Sal | Own, then Low | Mins | High, then GJ min | GJ rate | GJ proj | GJ val |
      Δ min | Bump | Mark. No hand rate, projection, value or projection delta: his edge is his minutes against Gajewski's.
-     Low and High start at the 10th / 90th percentile of his minutes in the games left in (under 4 such games: the whole
+     Low and High start at the lowest / highest of his minutes in the games left in (under 4 such games: the whole
      season, shown dimmer) and follow the filter until he types one; never a Low above Mins or a High below. sheet.json
      gains low, high, low_auto, high_auto; floor = low; ppm = Gajewski's rate once the team is revealed, else the rate over
      the games left in (ppm_auto always true). The optional range under a player's games is gone (the table's pair replaces
@@ -518,7 +518,7 @@ function rateOver(id, gs) {
 function rateF(id, t) { return rateOver(id, countGames(t)); }                                         // the games left in
 function rateS(id, t) { var x = S.tg && S.tg.teams[t]; return x ? rateOver(id, x.games) : null; }      // the season on file
 function f2(x) { return x == null ? "–" : (+x).toFixed(2); }
-// Low and High (Jon, 2026-12-23): his minutes range. Each starts at the 10th / 90th percentile of his minutes in the games he
+// Low and High (Jon, 2026-12-23): his minutes range. Each starts at the lowest / highest of his minutes in the games he
 // played among the games left in (the same games as the filtered rate) and follows them until he types one; under RANGE_MIN_G
 // such games it falls back to the whole season on file (the cell says so). Never a Low above his Mins or a High below them.
 var RANGE_MIN_G = 4;
@@ -527,10 +527,10 @@ function pctl(v, q) { v = v.slice().sort(function (a, b) { return a - b; }); var
 function rangeSug(id, t) {        // {lo, hi, n, season} or null (no games)
   var v = minsIn(id, countGames(t)), season = false;
   if (v.length < RANGE_MIN_G) { var x = S.tg && S.tg.teams[t]; v = minsIn(id, x ? x.games : []); season = true; }
-  return v.length ? { lo: pctl(v, 0.1), hi: pctl(v, 0.9), n: v.length, season: season } : null;
+  return v.length ? { lo: Math.min.apply(null, v), hi: Math.min(40, Math.max.apply(null, v)), n: v.length, season: season } : null;
 }
-function lowOf(id) { var j = +S.jon[id] || 0, g = S.floor[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.floor[id] != null ? +S.floor[id] : g ? g.lo : null; return x == null ? null : Math.min(x, j); }
-function highOf(id) { var j = +S.jon[id] || 0, g = S.high[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.high[id] != null ? +S.high[id] : g ? g.hi : null; return x == null ? null : Math.max(x, j); }
+function lowOf(id) { var j = +S.jon[id] || 0, g = S.floor[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.floor[id] != null ? +S.floor[id] : g ? g.lo : null; return x == null ? null : j > 0 ? Math.min(x, j) : x; }   // no minutes typed yet: the suggestion shows as it is
+function highOf(id) { var j = +S.jon[id] || 0, g = S.high[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.high[id] != null ? +S.high[id] : g ? g.hi : null; return x == null ? null : j > 0 ? Math.max(x, j) : x; }
 function floorOf(id) { return lowOf(id); }
 function sugTitle(id, t, lab) { var g = rangeSug(id, t); return !g ? "" : g.season ? lab + ": whole season (" + g.n + " games); under " + RANGE_MIN_G + " games left in" : lab + ": over the " + g.n + " games left in; type your own to hold it"; }
 function sugCls(id, t) { var g = rangeSug(id, t); return "sg" + (g && g.season ? " ssn" : ""); }
@@ -651,9 +651,9 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
   var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:50px"><col style="width:50px">' +
     ('<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:46px"><col style="width:58px">');
   var head = sh("avg", esc(t), "l", "season average minutes") + sh("sal", "Sal", "", "salary") + sh("own", "Own", "", "our projected ownership") +
-    sh("floor", "Low", "gl", "his low-end minutes: starts at the 10th percentile of his minutes in the games left in and follows them until you type one; clear the box to go back") +
+    sh("floor", "Low", "gl", "his low-end minutes: starts at his lowest minutes in the games left in and follows them until you type one; clear the box to go back") +
     sh("min", "Mins", "", "your minutes: the team adds up to 200 (they start at our minutes)") +
-    sh("high", "High", "", "his high-end minutes: starts at the 90th percentile of his minutes in the games left in and follows them until you type one; clear the box to go back") +
+    sh("high", "High", "", "his high-end minutes: starts at his highest minutes in the games left in and follows them until you type one; clear the box to go back") +
     (sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
       sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") +
       sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade"));
@@ -662,9 +662,9 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
     return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
       '<td class="n sal">$' + (r.salary / 1000).toFixed(1) + 'k</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1) + "%") + "</td>" +
-      '<td class="gl"><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : lo == null ? "" : f1(lo)) + '"' + (S.floor[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "10th percentile of his minutes") + '"' : "") + "></td>" +
+      '<td class="gl"><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : lo == null ? "" : f1(lo)) + '"' + (S.floor[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "lowest of his minutes") + '"' : "") + "></td>" +
       '<td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
-      '<td><input inputmode="decimal" data-hg="' + r.id + '" value="' + (S.high[r.id] != null ? f1(S.high[r.id]) : hi == null ? "" : f1(hi)) + '"' + (S.high[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "90th percentile of his minutes") + '"' : "") + "></td>" +
+      '<td><input inputmode="decimal" data-hg="' + r.id + '" value="' + (S.high[r.id] != null ? f1(S.high[r.id]) : hi == null ? "" : f1(hi)) + '"' + (S.high[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "highest of his minutes") + '"' : "") + "></td>" +
       (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjr">' + (gr == null ? "–" : f2(gr)) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n gjv">' + (gv == null ? "–" : gv.toFixed(1)) + "</td>" +
         '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + "</td>" +
         '<td><input inputmode="text" data-bump="' + r.id + '" value="' + (S.bump[r.id] == null ? "" : sgn(S.bump[r.id]).replace("−", "-")) + '" placeholder="±"></td>' +
@@ -985,6 +985,7 @@ function sheetDoc(prev, teams, at) {
   teams.forEach(function (t) { d.teams[t] = at; });
   S.rows.filter(function (r) { return teams.indexOf(r.team) >= 0 && shown(r, true); }).forEach(function (r) {
     var fl = lowOf(r.id), hg = highOf(r.id);
+    if (!(+S.jon[r.id] > 0)) { if (S.floor[r.id] == null) fl = 0; if (S.high[r.id] == null) hg = 0; }   /* saved at 0 minutes: an untyped range is 0 too */
     d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), floor: fl == null ? null : r1(fl),
                         mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: true,
                         low: fl == null ? null : r1(fl), high: hg == null ? null : r1(hg), low_auto: S.floor[r.id] == null, high_auto: S.high[r.id] == null };
