@@ -1,0 +1,3434 @@
+{
+ "date": "2026-12-22",
+ "slate": "nba_tue_main",
+ "contests": [
+  {
+   "contest": "Tuesday Tip-Off",
+   "contest_id": "f1f3d8f3-49f7-4ac0-82d2-4eb62d89605d",
+   "entries": 12968,
+   "pods": 3242,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 12968,
+    "win": 302.4,
+    "median": 219.3,
+    "top1": 278.8,
+    "top1_over_median": 59.5,
+    "top5": 262.0,
+    "top5_over_median": 42.7,
+    "top10": 252.7,
+    "top10_over_median": 33.4,
+    "top20": 242.2,
+    "top20_over_median": 22.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 6.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 6.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 10.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 13.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 13.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 18.5,
+     "drafted": 99.5
+    },
+    {
+     "player": "John Collins",
+     "adp": 20.0,
+     "drafted": 85.8
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 20.2,
+     "drafted": 97.6
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 21.4,
+     "drafted": 88.4
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 21.7,
+     "drafted": 98.1
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 21.8,
+     "drafted": 89.8
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 23.1,
+     "drafted": 67.2
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 23.3,
+     "drafted": 41.9
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 23.6,
+     "drafted": 29.1
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 23.8,
+     "drafted": 21.1
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 23.9,
+     "drafted": 30.4
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 23.9,
+     "drafted": 9.3
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 23.9,
+     "drafted": 6.4
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 23.9,
+     "drafted": 6.7
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 24.0,
+     "drafted": 4.4
+    },
+    {
+     "player": "Walter Clayton Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 24.0,
+     "drafted": 13.1
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 24.0,
+     "drafted": 5.5
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 24.0,
+     "drafted": 2.4
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Ron Holland",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Will Riley",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Sergio de Larrea",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Tolu Smith",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Gary Payton II",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Jamison Battle",
+     "adp": 24.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tre Johnson",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Will Richard",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Nikola Topic",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "7383d137",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "John Collins",
+    "adp": 20.0,
+    "drafted": 85.8
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 5,
+    "<10": 21
+   },
+   "value": {
+    "field_fpoe": 13.1,
+    "top1_fpoe": 65.4,
+    "field_breakers": 3.13,
+    "top1_breakers": 5.48
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Daniss Jenkins",
+     "rounds": "1/4",
+     "share": 13.9,
+     "lift": 2.56
+    },
+    {
+     "pair": "Cooper Flagg + Immanuel Quickley",
+     "rounds": "1/2",
+     "share": 12.2,
+     "lift": 2.24
+    },
+    {
+     "pair": "Ausar Thompson + Kyshawn George",
+     "rounds": "1/3",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Immanuel Quickley + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 10.3,
+     "lift": 1.89
+    },
+    {
+     "pair": "Ausar Thompson + Aday Mara",
+     "rounds": "1/3",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Ausar Thompson + Jared McCain",
+     "rounds": "1/5",
+     "share": 9.4,
+     "lift": 1.78
+    },
+    {
+     "pair": "Cooper Flagg + Trae Young",
+     "rounds": "1/3",
+     "share": 9.2,
+     "lift": 1.7
+    },
+    {
+     "pair": "Immanuel Quickley + Daniel Gafford",
+     "rounds": "2/4",
+     "share": 9.0,
+     "lift": 1.66
+    },
+    {
+     "pair": "Ausar Thompson + Ja'Kobe Walter",
+     "rounds": "1/5",
+     "share": 8.7,
+     "lift": 1.81
+    },
+    {
+     "pair": "Kyshawn George + Jared McCain",
+     "rounds": "3/5",
+     "share": 8.6,
+     "lift": 1.63
+    },
+    {
+     "pair": "Yaxel Lendeborg + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Cooper Flagg + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 8.5,
+     "lift": 1.57
+    },
+    {
+     "pair": "RJ Barrett + Kyshawn George",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Cooper Flagg + Daniel Gafford",
+     "rounds": "1/4",
+     "share": 8.1,
+     "lift": 1.48
+    },
+    {
+     "pair": "Trae Young + Daniss Jenkins",
+     "rounds": "3/4",
+     "share": 8.0,
+     "lift": 1.48
+    },
+    {
+     "pair": "Collin Murray-Boyles + Alex Sarr",
+     "rounds": "2/5",
+     "share": 8.0,
+     "lift": 1.48
+    },
+    {
+     "pair": "RJ Barrett + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 8.0,
+     "lift": 1.47
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 7.9,
+     "lift": 1.45
+    },
+    {
+     "pair": "Aday Mara + Ja'Kobe Walter",
+     "rounds": "3/5",
+     "share": 7.9,
+     "lift": 1.63
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/3",
+     "share": 7.7,
+     "lift": 1.43
+    },
+    {
+     "pair": "Ausar Thompson + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 7.7,
+     "lift": 1.42
+    },
+    {
+     "pair": "AJ Dybantsa + Charles Bassey",
+     "rounds": "3/6",
+     "share": 7.6,
+     "lift": 1.42
+    },
+    {
+     "pair": "Trae Young + Alex Sarr",
+     "rounds": "3/5",
+     "share": 7.4,
+     "lift": 1.37
+    },
+    {
+     "pair": "Anthony Davis + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 7.3,
+     "lift": 1.35
+    },
+    {
+     "pair": "Anthony Davis + Alex Sarr",
+     "rounds": "1/5",
+     "share": 7.3,
+     "lift": 1.35
+    }
+   ],
+   "cores": [
+    {
+     "core": "Immanuel Quickley + Trae Young + Cooper Flagg",
+     "share": 3.2
+    },
+    {
+     "core": "Trae Young + Cooper Flagg + Collin Murray-Boyles",
+     "share": 2.3
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Collin Murray-Boyles",
+     "share": 2.3
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Yaxel Lendeborg",
+     "share": 2.1
+    },
+    {
+     "core": "Immanuel Quickley + AJ Dybantsa + Cooper Flagg",
+     "share": 2.1
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Ausar Thompson",
+     "share": 2.0
+    },
+    {
+     "core": "Trae Young + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 1.9
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 1.8
+    },
+    {
+     "core": "Kyshawn George + Ausar Thompson + Yaxel Lendeborg",
+     "share": 1.8
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Anthony Davis",
+     "share": 1.7
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Yaxel Lendeborg",
+     "share": 1.6
+    },
+    {
+     "core": "Immanuel Quickley + AJ Dybantsa + Shai Gilgeous-Alexander",
+     "share": 1.5
+    },
+    {
+     "core": "Kyshawn George + Aday Mara + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Trae Young + RJ Barrett + Anthony Davis",
+     "share": 1.3
+    },
+    {
+     "core": "Trae Young + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 1.3
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (3) + RJ Barrett (5)",
+      "share": 6.2,
+      "lift": 1.13,
+      "top1": 0,
+      "avg_points": 195.8
+     },
+     {
+      "pair": "Anthony Davis (3) + Ausar Thompson (4)",
+      "share": 5.2,
+      "lift": 0.95,
+      "top1": 0,
+      "avg_points": 217.5
+     },
+     {
+      "pair": "Anthony Davis (3) + Yaxel Lendeborg (6)",
+      "share": 4.7,
+      "lift": 0.86,
+      "top1": 0,
+      "avg_points": 211.3
+     },
+     {
+      "pair": "Ausar Thompson (4) + Yaxel Lendeborg (6)",
+      "share": 4.2,
+      "lift": 0.77,
+      "top1": 0,
+      "avg_points": 207.4
+     },
+     {
+      "pair": "Ausar Thompson (4) + RJ Barrett (5)",
+      "share": 4.1,
+      "lift": 0.76,
+      "top1": 0,
+      "avg_points": 188.9
+     },
+     {
+      "pair": "RJ Barrett (5) + Yaxel Lendeborg (6)",
+      "share": 3.6,
+      "lift": 0.67,
+      "top1": 0,
+      "avg_points": 185.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 3242,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 12.8,
+        "share": 3.2,
+        "top1": 0,
+        "avg_points": 237.9
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 238.3
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Immanuel Quickley (8)",
+        "of_anchor": 9.1,
+        "share": 2.3,
+        "top1": 106,
+        "avg_points": 272.1
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 8.5,
+        "share": 2.1,
+        "top1": 1,
+        "avg_points": 247.3
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Immanuel Quickley (8)",
+        "of_anchor": 8.4,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 248.3
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 5.8,
+        "share": 1.4,
+        "top1": 8,
+        "avg_points": 246.2
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Aday Mara (12)",
+        "of_anchor": 5.1,
+        "share": 1.3,
+        "top1": 7,
+        "avg_points": 247.7
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + AJ Dybantsa (10)",
+        "of_anchor": 5.0,
+        "share": 1.3,
+        "top1": 5,
+        "avg_points": 248.7
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 2,
+      "teams": 3242,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 7.6,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 7.4,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 204.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 7.1,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 240.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 226.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (9) + Aday Mara (12)",
+        "of_anchor": 6.2,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 214.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 246.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + Trae Young (9)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 213.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + AJ Dybantsa (10)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 3,
+        "avg_points": 242.4
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 3,
+      "teams": 3242,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 7.8,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 231.3
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 7.0,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 194.6
+       },
+       {
+        "combo": "Anthony Davis + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 210.8
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Kyshawn George (11)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 193.5
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 192.2
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 186.7
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 227.1
+       },
+       {
+        "combo": "Anthony Davis + Trae Young (9) + Aday Mara (12)",
+        "of_anchor": 5.1,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 203.3
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 12966,
+    "am_share": 36.6,
+    "by_hour_pt": {
+     "03": 708,
+     "06": 749,
+     "07": 532,
+     "08": 686,
+     "09": 383,
+     "10": 786,
+     "11": 900,
+     "12": 1221,
+     "13": 1222,
+     "14": 2441,
+     "15": 1797,
+     "17": 33,
+     "18": 118,
+     "19": 318,
+     "23": 1072
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "c4836091-53d0-4f8e-887c-654b4d9a2f6b",
+   "entries": 3004,
+   "pods": 751,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 3004,
+    "win": 302.4,
+    "median": 218.7,
+    "top1": 281.2,
+    "top1_over_median": 62.5,
+    "top5": 262.8,
+    "top5_over_median": 44.1,
+    "top10": 253.5,
+    "top10_over_median": 34.8,
+    "top20": 242.4,
+    "top20_over_median": 23.7
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 6.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 6.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 10.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 13.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 13.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 18.5,
+     "drafted": 99.7
+    },
+    {
+     "player": "John Collins",
+     "adp": 20.0,
+     "drafted": 91.1
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 20.2,
+     "drafted": 98.9
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 21.4,
+     "drafted": 95.2
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 21.7,
+     "drafted": 97.9
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 21.8,
+     "drafted": 94.3
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 23.1,
+     "drafted": 67.2
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 23.3,
+     "drafted": 36.2
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 23.6,
+     "drafted": 38.3
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 23.8,
+     "drafted": 23.4
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 23.9,
+     "drafted": 14.0
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 23.9,
+     "drafted": 12.9
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 23.9,
+     "drafted": 7.9
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 23.9,
+     "drafted": 7.6
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 24.0,
+     "drafted": 6.3
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 24.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 24.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 24.0,
+     "drafted": 3.7
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 24.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Tre Johnson",
+     "adp": 24.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Walter Clayton Jr.",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": null,
+     "drafted": 0.3
+    }
+   ],
+   "first_below_100": {
+    "player": "John Collins",
+    "adp": 20.0,
+    "drafted": 91.1
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 5,
+    "<10": 12
+   },
+   "value": {
+    "field_fpoe": 13.2,
+    "top1_fpoe": 67.3,
+    "field_breakers": 3.13,
+    "top1_breakers": 5.34
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Daniss Jenkins",
+     "rounds": "1/4",
+     "share": 14.2,
+     "lift": 2.62
+    },
+    {
+     "pair": "Cooper Flagg + Immanuel Quickley",
+     "rounds": "1/2",
+     "share": 13.1,
+     "lift": 2.41
+    },
+    {
+     "pair": "Ausar Thompson + Kyshawn George",
+     "rounds": "1/3",
+     "share": 11.4,
+     "lift": 2.09
+    },
+    {
+     "pair": "Ausar Thompson + Aday Mara",
+     "rounds": "1/3",
+     "share": 10.5,
+     "lift": 1.93
+    },
+    {
+     "pair": "Immanuel Quickley + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 10.3,
+     "lift": 1.89
+    },
+    {
+     "pair": "Ausar Thompson + Ja'Kobe Walter",
+     "rounds": "1/5",
+     "share": 10.0,
+     "lift": 1.93
+    },
+    {
+     "pair": "Cooper Flagg + Trae Young",
+     "rounds": "1/3",
+     "share": 9.3,
+     "lift": 1.71
+    },
+    {
+     "pair": "Ausar Thompson + Jared McCain",
+     "rounds": "1/5",
+     "share": 9.2,
+     "lift": 1.71
+    },
+    {
+     "pair": "Cooper Flagg + Daniel Gafford",
+     "rounds": "1/4",
+     "share": 9.2,
+     "lift": 1.68
+    },
+    {
+     "pair": "Yaxel Lendeborg + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 9.1,
+     "lift": 1.67
+    },
+    {
+     "pair": "Kyshawn George + Jared McCain",
+     "rounds": "3/5",
+     "share": 9.0,
+     "lift": 1.68
+    },
+    {
+     "pair": "Kyshawn George + Ja'Kobe Walter",
+     "rounds": "3/5",
+     "share": 9.0,
+     "lift": 1.74
+    },
+    {
+     "pair": "Ausar Thompson + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Immanuel Quickley + Daniel Gafford",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Trae Young + Daniss Jenkins",
+     "rounds": "3/4",
+     "share": 8.3,
+     "lift": 1.52
+    },
+    {
+     "pair": "Aday Mara + Ja'Kobe Walter",
+     "rounds": "3/5",
+     "share": 8.2,
+     "lift": 1.59
+    },
+    {
+     "pair": "Cooper Flagg + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 8.2,
+     "lift": 1.51
+    },
+    {
+     "pair": "Anthony Davis + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/3",
+     "share": 7.9,
+     "lift": 1.45
+    },
+    {
+     "pair": "Aday Mara + Jared McCain",
+     "rounds": "3/5",
+     "share": 7.8,
+     "lift": 1.44
+    },
+    {
+     "pair": "Collin Murray-Boyles + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 7.7,
+     "lift": 1.42
+    },
+    {
+     "pair": "RJ Barrett + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 7.7,
+     "lift": 1.42
+    },
+    {
+     "pair": "Anthony Davis + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 7.7,
+     "lift": 1.41
+    },
+    {
+     "pair": "RJ Barrett + Kyshawn George",
+     "rounds": "2/3",
+     "share": 7.5,
+     "lift": 1.38
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 7.5,
+     "lift": 1.37
+    }
+   ],
+   "cores": [
+    {
+     "core": "Immanuel Quickley + Trae Young + Cooper Flagg",
+     "share": 3.8
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Collin Murray-Boyles",
+     "share": 2.7
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Ausar Thompson",
+     "share": 2.2
+    },
+    {
+     "core": "Kyshawn George + Ausar Thompson + Yaxel Lendeborg",
+     "share": 2.1
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Yaxel Lendeborg",
+     "share": 2.1
+    },
+    {
+     "core": "Trae Young + Cooper Flagg + Collin Murray-Boyles",
+     "share": 1.9
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Anthony Davis",
+     "share": 1.9
+    },
+    {
+     "core": "Immanuel Quickley + AJ Dybantsa + Cooper Flagg",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "AJ Dybantsa + Collin Murray-Boyles + Shai Gilgeous-Alexander",
+     "share": 1.5
+    },
+    {
+     "core": "AJ Dybantsa + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 1.5
+    },
+    {
+     "core": "Kyshawn George + Aday Mara + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Immanuel Quickley + RJ Barrett + Cooper Flagg",
+     "share": 1.3
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Collin Murray-Boyles",
+     "share": 1.3
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (3) + RJ Barrett (5)",
+      "share": 6.7,
+      "lift": 1.23,
+      "top1": 0,
+      "avg_points": 195.9
+     },
+     {
+      "pair": "Ausar Thompson (4) + RJ Barrett (5)",
+      "share": 5.6,
+      "lift": 1.02,
+      "top1": 0,
+      "avg_points": 187.8
+     },
+     {
+      "pair": "Ausar Thompson (4) + Yaxel Lendeborg (6)",
+      "share": 4.8,
+      "lift": 0.88,
+      "top1": 0,
+      "avg_points": 209.5
+     },
+     {
+      "pair": "Anthony Davis (3) + Yaxel Lendeborg (6)",
+      "share": 4.5,
+      "lift": 0.83,
+      "top1": 0,
+      "avg_points": 212.1
+     },
+     {
+      "pair": "Anthony Davis (3) + Ausar Thompson (4)",
+      "share": 3.9,
+      "lift": 0.71,
+      "top1": 0,
+      "avg_points": 219.0
+     },
+     {
+      "pair": "RJ Barrett (5) + Yaxel Lendeborg (6)",
+      "share": 2.3,
+      "lift": 0.42,
+      "top1": 0,
+      "avg_points": 191.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 751,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 15.2,
+        "share": 3.8,
+        "top1": 0,
+        "avg_points": 239.3
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Immanuel Quickley (8)",
+        "of_anchor": 10.9,
+        "share": 2.7,
+        "top1": 25,
+        "avg_points": 272.9
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Immanuel Quickley (8)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 248.3
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 7.5,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 241.0
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 246.5
+       },
+       {
+        "combo": "Cooper Flagg + RJ Barrett (5) + Immanuel Quickley (8)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 233.0
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 3,
+        "avg_points": 250.0
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Collin Murray-Boyles (7)",
+        "of_anchor": 5.1,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 253.5
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 2,
+      "teams": 751,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + AJ Dybantsa (10)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 245.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + Trae Young (9)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 212.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 6.3,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 195.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (9) + Aday Mara (12)",
+        "of_anchor": 6.3,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 214.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + AJ Dybantsa (10)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 225.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 1,
+        "avg_points": 239.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 5.7,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 203.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 236.6
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 3,
+      "teams": 751,
+      "combos": [
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 193.9
+       },
+       {
+        "combo": "Anthony Davis + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 7.2,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 207.9
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Kyshawn George (11)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 191.6
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 6.4,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 230.9
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 188.7
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + AJ Dybantsa (10)",
+        "of_anchor": 5.5,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 231.0
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 228.1
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 5.2,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 190.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 3002,
+    "am_share": 42.0,
+    "by_hour_pt": {
+     "03": 167,
+     "06": 178,
+     "07": 156,
+     "08": 224,
+     "09": 123,
+     "10": 198,
+     "11": 215,
+     "12": 336,
+     "13": 357,
+     "14": 580,
+     "15": 59,
+     "18": 41,
+     "19": 91,
+     "23": 277
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "2fa4182f-206b-46c5-a773-1af793dae095",
+   "entries": 672,
+   "pods": 168,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 672,
+    "win": 285.2,
+    "median": 219.5,
+    "top1": 279.1,
+    "top1_over_median": 59.6,
+    "top5": 261.5,
+    "top5_over_median": 42.0,
+    "top10": 252.5,
+    "top10_over_median": 33.0,
+    "top20": 242.9,
+    "top20_over_median": 23.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 6.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 6.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 10.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 13.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 13.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 20.0,
+     "drafted": 84.5
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 20.2,
+     "drafted": 96.4
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 21.4,
+     "drafted": 85.7
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 21.7,
+     "drafted": 96.4
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 21.8,
+     "drafted": 89.9
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 23.1,
+     "drafted": 79.2
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 23.3,
+     "drafted": 33.9
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 23.6,
+     "drafted": 29.8
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 23.8,
+     "drafted": 27.4
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 23.9,
+     "drafted": 7.7
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 23.9,
+     "drafted": 23.2
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 23.9,
+     "drafted": 6.0
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 23.9,
+     "drafted": 17.9
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 24.0,
+     "drafted": 17.3
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 24.0,
+     "drafted": 2.4
+    },
+    {
+     "player": "Caleb Martin",
+     "adp": 24.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 24.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 24.0,
+     "drafted": 0.6
+    }
+   ],
+   "first_below_100": {
+    "player": "John Collins",
+    "adp": 20.0,
+    "drafted": 84.5
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 6,
+    "<10": 6
+   },
+   "value": {
+    "field_fpoe": 13.6,
+    "top1_fpoe": 60.0,
+    "field_breakers": 3.12,
+    "top1_breakers": 5.43
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Daniss Jenkins",
+     "rounds": "1/4",
+     "share": 15.6,
+     "lift": 2.88
+    },
+    {
+     "pair": "Cooper Flagg + Immanuel Quickley",
+     "rounds": "1/2",
+     "share": 12.8,
+     "lift": 2.35
+    },
+    {
+     "pair": "Ausar Thompson + Kyshawn George",
+     "rounds": "1/3",
+     "share": 11.6,
+     "lift": 2.14
+    },
+    {
+     "pair": "Ausar Thompson + Aday Mara",
+     "rounds": "1/3",
+     "share": 10.9,
+     "lift": 2.0
+    },
+    {
+     "pair": "Immanuel Quickley + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 10.3,
+     "lift": 1.89
+    },
+    {
+     "pair": "Ausar Thompson + Jared McCain",
+     "rounds": "1/5",
+     "share": 10.0,
+     "lift": 1.9
+    },
+    {
+     "pair": "Cooper Flagg + Trae Young",
+     "rounds": "1/3",
+     "share": 9.5,
+     "lift": 1.75
+    },
+    {
+     "pair": "Immanuel Quickley + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Yaxel Lendeborg + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 9.4,
+     "lift": 1.73
+    },
+    {
+     "pair": "Ausar Thompson + Ja'Kobe Walter",
+     "rounds": "1/5",
+     "share": 9.4,
+     "lift": 2.01
+    },
+    {
+     "pair": "Trae Young + Alex Sarr",
+     "rounds": "3/5",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Trae Young + Daniss Jenkins",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Kyshawn George + Jared McCain",
+     "rounds": "3/5",
+     "share": 8.6,
+     "lift": 1.65
+    },
+    {
+     "pair": "Yaxel Lendeborg + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 8.5,
+     "lift": 1.56
+    },
+    {
+     "pair": "Immanuel Quickley + Daniel Gafford",
+     "rounds": "2/4",
+     "share": 8.5,
+     "lift": 1.56
+    },
+    {
+     "pair": "Ausar Thompson + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Aday Mara + Ja'Kobe Walter",
+     "rounds": "3/5",
+     "share": 8.2,
+     "lift": 1.76
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + RJ Barrett",
+     "rounds": "1/2",
+     "share": 8.0,
+     "lift": 1.48
+    },
+    {
+     "pair": "Cooper Flagg + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 7.9,
+     "lift": 1.45
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/3",
+     "share": 7.9,
+     "lift": 1.45
+    },
+    {
+     "pair": "AJ Dybantsa + Charles Bassey",
+     "rounds": "3/6",
+     "share": 7.9,
+     "lift": 1.5
+    },
+    {
+     "pair": "Yaxel Lendeborg + Isaiah Joe",
+     "rounds": "2/6",
+     "share": 7.7,
+     "lift": 1.8
+    },
+    {
+     "pair": "Aday Mara + Alex Sarr",
+     "rounds": "3/5",
+     "share": 7.7,
+     "lift": 1.42
+    },
+    {
+     "pair": "Brandin Podziemski + Isaiah Joe",
+     "rounds": "4/6",
+     "share": 7.7,
+     "lift": 1.8
+    },
+    {
+     "pair": "Anthony Davis + Daniel Gafford",
+     "rounds": "1/4",
+     "share": 7.7,
+     "lift": 1.42
+    }
+   ],
+   "cores": [
+    {
+     "core": "Immanuel Quickley + Trae Young + Cooper Flagg",
+     "share": 3.4
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 2.7
+    },
+    {
+     "core": "Trae Young + Cooper Flagg + Collin Murray-Boyles",
+     "share": 2.7
+    },
+    {
+     "core": "Immanuel Quickley + AJ Dybantsa + Cooper Flagg",
+     "share": 2.5
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Collin Murray-Boyles",
+     "share": 2.2
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Ausar Thompson",
+     "share": 2.2
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Anthony Davis",
+     "share": 2.1
+    },
+    {
+     "core": "Trae Young + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 2.1
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Yaxel Lendeborg",
+     "share": 2.1
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Ausar Thompson",
+     "share": 1.8
+    },
+    {
+     "core": "Kyshawn George + Aday Mara + Ausar Thompson",
+     "share": 1.8
+    },
+    {
+     "core": "AJ Dybantsa + Cooper Flagg + Collin Murray-Boyles",
+     "share": 1.6
+    },
+    {
+     "core": "Trae Young + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 1.5
+    },
+    {
+     "core": "Immanuel Quickley + Kyshawn George + Yaxel Lendeborg",
+     "share": 1.5
+    },
+    {
+     "core": "Trae Young + AJ Dybantsa + Cooper Flagg",
+     "share": 1.5
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (3) + RJ Barrett (5)",
+      "share": 5.8,
+      "lift": 1.07,
+      "top1": 0,
+      "avg_points": 194.2
+     },
+     {
+      "pair": "Anthony Davis (3) + Ausar Thompson (4)",
+      "share": 4.6,
+      "lift": 0.85,
+      "top1": 0,
+      "avg_points": 217.2
+     },
+     {
+      "pair": "Ausar Thompson (4) + Yaxel Lendeborg (6)",
+      "share": 4.5,
+      "lift": 0.82,
+      "top1": 0,
+      "avg_points": 202.1
+     },
+     {
+      "pair": "Anthony Davis (3) + Yaxel Lendeborg (6)",
+      "share": 4.3,
+      "lift": 0.79,
+      "top1": 0,
+      "avg_points": 214.4
+     },
+     {
+      "pair": "Ausar Thompson (4) + RJ Barrett (5)",
+      "share": 3.9,
+      "lift": 0.71,
+      "top1": 0,
+      "avg_points": 185.7
+     },
+     {
+      "pair": "RJ Barrett (5) + Yaxel Lendeborg (6)",
+      "share": 2.8,
+      "lift": 0.52,
+      "top1": 0,
+      "avg_points": 187.2
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 14.3,
+        "share": 3.6,
+        "top1": 0,
+        "avg_points": 241.4
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 236.7
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 10.1,
+        "share": 2.5,
+        "top1": 1,
+        "avg_points": 251.7
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Immanuel Quickley (8)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 6,
+        "avg_points": 270.6
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Immanuel Quickley (8)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 250.3
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + AJ Dybantsa (10)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 246.4
+       },
+       {
+        "combo": "Cooper Flagg + Trae Young (9) + AJ Dybantsa (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 219.8
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 252.1
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 2,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 10.7,
+        "share": 2.7,
+        "top1": 0,
+        "avg_points": 212.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 8.9,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 207.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 193.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + Trae Young (9)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 207.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 215.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 229.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 231.7
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Collin Murray-Boyles (7)",
+        "of_anchor": 4.8,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 222.4
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 3,
+      "teams": 168,
+      "combos": [
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 8.3,
+        "share": 2.1,
+        "top1": 0,
+        "avg_points": 194.1
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 7.7,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 188.1
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 7.1,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 236.2
+       },
+       {
+        "combo": "Anthony Davis + Trae Young (9) + Aday Mara (12)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 213.2
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 232.7
+       },
+       {
+        "combo": "Anthony Davis + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 5.4,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 208.0
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 4.8,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 186.6
+       },
+       {
+        "combo": "Anthony Davis + Yaxel Lendeborg (6) + Aday Mara (12)",
+        "of_anchor": 4.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 211.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 663,
+    "am_share": 34.7,
+    "by_hour_pt": {
+     "03": 19,
+     "06": 28,
+     "07": 34,
+     "08": 19,
+     "09": 16,
+     "10": 65,
+     "11": 49,
+     "12": 64,
+     "13": 66,
+     "14": 87,
+     "15": 143,
+     "16": 17,
+     "17": 14,
+     "19": 6,
+     "23": 36
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "01fdd57f-a6aa-4a8b-b4de-a43796f86f00",
+   "entries": 216,
+   "pods": 54,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 216,
+    "win": 285.2,
+    "median": 219.0,
+    "top1": 279.1,
+    "top1_over_median": 60.1,
+    "top5": 265.4,
+    "top5_over_median": 46.4,
+    "top10": 254.5,
+    "top10_over_median": 35.5,
+    "top20": 243.5,
+    "top20_over_median": 24.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 6.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 6.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 10.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 13.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 13.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 20.0,
+     "drafted": 87.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 20.2,
+     "drafted": 96.3
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 21.4,
+     "drafted": 88.9
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 21.7,
+     "drafted": 94.4
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 21.8,
+     "drafted": 94.4
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 23.1,
+     "drafted": 79.6
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 23.3,
+     "drafted": 27.8
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 23.6,
+     "drafted": 25.9
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 23.8,
+     "drafted": 31.5
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 23.9,
+     "drafted": 9.3
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 23.9,
+     "drafted": 31.5
+    },
+    {
+     "player": "Santi Aldama",
+     "adp": 23.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 23.9,
+     "drafted": 1.9
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 24.0,
+     "drafted": 11.1
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 24.0,
+     "drafted": 9.3
+    },
+    {
+     "player": "Naji Marshall",
+     "adp": 24.0,
+     "drafted": 3.7
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 24.0,
+     "drafted": 1.9
+    }
+   ],
+   "first_below_100": {
+    "player": "John Collins",
+    "adp": 20.0,
+    "drafted": 87.0
+   },
+   "drafted_bands": {
+    "99.5+": 17,
+    "60-99.5": 6,
+    "10-60": 5,
+    "<10": 6
+   },
+   "value": {
+    "field_fpoe": 13.0,
+    "top1_fpoe": 60.2,
+    "field_breakers": 3.12,
+    "top1_breakers": 5.33
+   },
+   "pairs": [
+    {
+     "pair": "Cooper Flagg + Immanuel Quickley",
+     "rounds": "1/2",
+     "share": 18.1,
+     "lift": 3.32
+    },
+    {
+     "pair": "Cooper Flagg + Daniss Jenkins",
+     "rounds": "1/4",
+     "share": 17.6,
+     "lift": 3.24
+    },
+    {
+     "pair": "Immanuel Quickley + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 15.7,
+     "lift": 2.9
+    },
+    {
+     "pair": "RJ Barrett + Kyshawn George",
+     "rounds": "2/3",
+     "share": 12.0,
+     "lift": 2.21
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Trae Young",
+     "rounds": "1/3",
+     "share": 11.6,
+     "lift": 2.13
+    },
+    {
+     "pair": "Cooper Flagg + Daniel Gafford",
+     "rounds": "1/4",
+     "share": 11.1,
+     "lift": 2.04
+    },
+    {
+     "pair": "Ausar Thompson + Kyshawn George",
+     "rounds": "1/3",
+     "share": 10.6,
+     "lift": 1.96
+    },
+    {
+     "pair": "Aday Mara + Jared McCain",
+     "rounds": "3/5",
+     "share": 10.2,
+     "lift": 1.95
+    },
+    {
+     "pair": "Ausar Thompson + Ja'Kobe Walter",
+     "rounds": "1/5",
+     "share": 10.2,
+     "lift": 2.11
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Cooper Flagg + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Ausar Thompson + Aday Mara",
+     "rounds": "1/3",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Anthony Davis + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Yaxel Lendeborg + Kyshawn George",
+     "rounds": "2/3",
+     "share": 9.7,
+     "lift": 1.79
+    },
+    {
+     "pair": "Aday Mara + Morez Johnson Jr.",
+     "rounds": "3/6",
+     "share": 9.3,
+     "lift": 1.8
+    },
+    {
+     "pair": "Anthony Davis + Alex Sarr",
+     "rounds": "1/5",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Immanuel Quickley + Daniel Gafford",
+     "rounds": "2/4",
+     "share": 9.3,
+     "lift": 1.7
+    },
+    {
+     "pair": "Ausar Thompson + Jared McCain",
+     "rounds": "1/5",
+     "share": 9.3,
+     "lift": 1.77
+    },
+    {
+     "pair": "Trae Young + Daniel Gafford",
+     "rounds": "3/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "AJ Dybantsa + Jared McCain",
+     "rounds": "3/5",
+     "share": 8.8,
+     "lift": 1.68
+    },
+    {
+     "pair": "Ausar Thompson + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Yaxel Lendeborg + Alex Sarr",
+     "rounds": "2/5",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "RJ Barrett + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 1.62
+    },
+    {
+     "pair": "Daniel Gafford + Isaiah Joe",
+     "rounds": "4/6",
+     "share": 8.3,
+     "lift": 1.93
+    },
+    {
+     "pair": "Yaxel Lendeborg + Brandin Podziemski",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 1.53
+    }
+   ],
+   "cores": [
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Collin Murray-Boyles",
+     "share": 5.6
+    },
+    {
+     "core": "Immanuel Quickley + Trae Young + Cooper Flagg",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Ausar Thompson",
+     "share": 3.7
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Ausar Thompson",
+     "share": 3.2
+    },
+    {
+     "core": "Trae Young + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 3.2
+    },
+    {
+     "core": "Immanuel Quickley + AJ Dybantsa + Cooper Flagg",
+     "share": 2.8
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Yaxel Lendeborg",
+     "share": 2.8
+    },
+    {
+     "core": "Trae Young + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 2.8
+    },
+    {
+     "core": "Kyshawn George + Aday Mara + Ausar Thompson",
+     "share": 2.3
+    },
+    {
+     "core": "Trae Young + Cooper Flagg + Collin Murray-Boyles",
+     "share": 1.9
+    },
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Anthony Davis",
+     "share": 1.9
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Yaxel Lendeborg",
+     "share": 1.9
+    },
+    {
+     "core": "Trae Young + Collin Murray-Boyles + Shai Gilgeous-Alexander",
+     "share": 1.4
+    },
+    {
+     "core": "AJ Dybantsa + Collin Murray-Boyles + Ausar Thompson",
+     "share": 1.4
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Anthony Davis (3) + RJ Barrett (5)",
+      "share": 6.9,
+      "lift": 1.28,
+      "top1": 0,
+      "avg_points": 196.8
+     },
+     {
+      "pair": "Anthony Davis (3) + Ausar Thompson (4)",
+      "share": 6.0,
+      "lift": 1.11,
+      "top1": 0,
+      "avg_points": 216.9
+     },
+     {
+      "pair": "Ausar Thompson (4) + RJ Barrett (5)",
+      "share": 5.1,
+      "lift": 0.94,
+      "top1": 0,
+      "avg_points": 182.2
+     },
+     {
+      "pair": "Anthony Davis (3) + Yaxel Lendeborg (6)",
+      "share": 4.6,
+      "lift": 0.85,
+      "top1": 0,
+      "avg_points": 202.3
+     },
+     {
+      "pair": "RJ Barrett (5) + Yaxel Lendeborg (6)",
+      "share": 3.2,
+      "lift": 0.6,
+      "top1": 0,
+      "avg_points": 182.8
+     },
+     {
+      "pair": "Ausar Thompson (4) + Yaxel Lendeborg (6)",
+      "share": 2.8,
+      "lift": 0.51,
+      "top1": 0,
+      "avg_points": 202.8
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Immanuel Quickley (8)",
+        "of_anchor": 22.2,
+        "share": 5.6,
+        "top1": 3,
+        "avg_points": 269.0
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 239.0
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Immanuel Quickley (8)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 246.4
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 248.8
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 1,
+        "avg_points": 258.1
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 245.7
+       },
+       {
+        "combo": "Cooper Flagg + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 227.7
+       },
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Aday Mara (12)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 269.5
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 2,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 13.0,
+        "share": 3.2,
+        "top1": 0,
+        "avg_points": 197.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + Trae Young (9)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 207.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Trae Young (9) + Aday Mara (12)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 208.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 220.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 227.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + AJ Dybantsa (10)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 214.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Immanuel Quickley (8) + AJ Dybantsa (10)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 234.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + Collin Murray-Boyles (7)",
+        "of_anchor": 3.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 253.2
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 3,
+      "teams": 54,
+      "combos": [
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Kyshawn George (11)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 197.4
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 11.1,
+        "share": 2.8,
+        "top1": 0,
+        "avg_points": 226.2
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 9.3,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 190.2
+       },
+       {
+        "combo": "Anthony Davis + AJ Dybantsa (10) + Aday Mara (12)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 226.6
+       },
+       {
+        "combo": "Anthony Davis + Yaxel Lendeborg (6) + AJ Dybantsa (10)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 202.6
+       },
+       {
+        "combo": "Anthony Davis + Yaxel Lendeborg (6) + Kyshawn George (11)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 194.5
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 203.1
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Trae Young (9)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 171.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 52.3,
+    "by_hour_pt": {
+     "03": 15,
+     "06": 12,
+     "07": 6,
+     "08": 18,
+     "09": 15,
+     "10": 27,
+     "11": 20,
+     "12": 16,
+     "13": 28,
+     "14": 48,
+     "19": 4,
+     "23": 7
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "4ccf84bb-7b3b-468b-b6d9-9d692fc220df",
+   "entries": 24,
+   "pods": 6,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 24,
+    "win": 271.3,
+    "median": 222.7,
+    "top1": 271.3,
+    "top1_over_median": 48.6,
+    "top5": 254.4,
+    "top5_over_median": 31.7,
+    "top10": 252.5,
+    "top10_over_median": 29.8,
+    "top20": 247.7,
+    "top20_over_median": 25.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Cooper Flagg",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Anthony Davis",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 5.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 6.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 6.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 8.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 10.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": 12.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 13.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 13.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniel Gafford",
+     "adp": 15.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 18.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "John Collins",
+     "adp": 20.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 21.4,
+     "drafted": 66.7
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Morez Johnson Jr.",
+     "adp": 21.8,
+     "drafted": 83.3
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 23.1,
+     "drafted": 83.3
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 23.3,
+     "drafted": 66.7
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 23.6,
+     "drafted": 33.3
+    },
+    {
+     "player": "Zaccharie Risacher",
+     "adp": 23.8,
+     "drafted": 16.7
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 23.9,
+     "drafted": 16.7
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 23.9,
+     "drafted": 16.7
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 24.0,
+     "drafted": 16.7
+    }
+   ],
+   "first_below_100": {
+    "player": "Ja'Kobe Walter",
+    "adp": 21.4,
+    "drafted": 66.7
+   },
+   "drafted_bands": {
+    "99.5+": 20,
+    "60-99.5": 4,
+    "10-60": 5,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 14.2,
+    "top1_fpoe": 69.5,
+    "field_breakers": 3.17,
+    "top1_breakers": 5.0
+   },
+   "pairs": [
+    {
+     "pair": "RJ Barrett + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 20.8,
+     "lift": 3.83
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Morez Johnson Jr.",
+     "rounds": "1/6",
+     "share": 16.7,
+     "lift": 3.68
+    },
+    {
+     "pair": "Immanuel Quickley + Trae Young",
+     "rounds": "2/3",
+     "share": 16.7,
+     "lift": 3.07
+    },
+    {
+     "pair": "Anthony Davis + Aday Mara",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Anthony Davis + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Ausar Thompson + Aday Mara",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Ausar Thompson + Daniel Gafford",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Immanuel Quickley + Jared McCain",
+     "rounds": "2/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Daniss Jenkins + Charles Bassey",
+     "rounds": "4/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + RJ Barrett",
+     "rounds": "1/2",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Alex Sarr + John Collins",
+     "rounds": "5/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Cooper Flagg + Trae Young",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Brandin Podziemski + Morez Johnson Jr.",
+     "rounds": "4/6",
+     "share": 12.5,
+     "lift": 2.76
+    },
+    {
+     "pair": "Yaxel Lendeborg + AJ Dybantsa",
+     "rounds": "2/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Cooper Flagg + Immanuel Quickley",
+     "rounds": "1/2",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Trae Young + Jared McCain",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Anthony Davis + Alex Sarr",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Aday Mara + Alex Sarr",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Kyshawn George + Ja'Kobe Walter",
+     "rounds": "3/5",
+     "share": 12.5,
+     "lift": 3.45
+    },
+    {
+     "pair": "Ausar Thompson + Kyshawn George",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Immanuel Quickley + Charles Bassey",
+     "rounds": "2/6",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Cooper Flagg + Daniss Jenkins",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Yaxel Lendeborg + Daniss Jenkins",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "RJ Barrett + Aday Mara",
+     "rounds": "2/3",
+     "share": 12.5,
+     "lift": 2.3
+    }
+   ],
+   "cores": [
+    {
+     "core": "AJ Dybantsa + RJ Barrett + Shai Gilgeous-Alexander",
+     "share": 8.3
+    },
+    {
+     "core": "Immanuel Quickley + Trae Young + Cooper Flagg",
+     "share": 8.3
+    },
+    {
+     "core": "Anthony Davis + Collin Murray-Boyles + Ausar Thompson",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Isaiah Hartenstein + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Kyshawn George + Trae Young + Cooper Flagg",
+     "share": 4.2
+    },
+    {
+     "core": "AJ Dybantsa + Shai Gilgeous-Alexander + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Anthony Davis + Aday Mara + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Kyshawn George + RJ Barrett + Ausar Thompson",
+     "share": 4.2
+    },
+    {
+     "core": "Trae Young + Anthony Davis + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Cooper Flagg + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Kyshawn George + AJ Dybantsa + Ausar Thompson",
+     "share": 4.2
+    },
+    {
+     "core": "RJ Barrett + Aday Mara + Shai Gilgeous-Alexander",
+     "share": 4.2
+    },
+    {
+     "core": "Kyshawn George + Cooper Flagg + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Trae Young + Shai Gilgeous-Alexander",
+     "share": 4.2
+    },
+    {
+     "core": "AJ Dybantsa + Anthony Davis + Yaxel Lendeborg",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Ausar Thompson (4) + RJ Barrett (5)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 0,
+      "avg_points": 179.9
+     },
+     {
+      "pair": "Anthony Davis (3) + Ausar Thompson (4)",
+      "share": 4.2,
+      "lift": 0.77,
+      "top1": 0,
+      "avg_points": 252.5
+     },
+     {
+      "pair": "Anthony Davis (3) + Yaxel Lendeborg (6)",
+      "share": 4.2,
+      "lift": 0.77,
+      "top1": 0,
+      "avg_points": 206.8
+     },
+     {
+      "pair": "Anthony Davis (3) + RJ Barrett (5)",
+      "share": 4.2,
+      "lift": 0.77,
+      "top1": 0,
+      "avg_points": 179.5
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Cooper Flagg",
+      "adp_rank": 1,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Cooper Flagg + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 241.8
+       },
+       {
+        "combo": "Cooper Flagg + Trae Young (9) + Kyshawn George (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 186.8
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Immanuel Quickley (8)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 237.1
+       },
+       {
+        "combo": "Cooper Flagg + Collin Murray-Boyles (7) + Kyshawn George (11)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 1,
+        "avg_points": 271.3
+       },
+       {
+        "combo": "Cooper Flagg + Yaxel Lendeborg (6) + Collin Murray-Boyles (7)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 247.7
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 2,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + AJ Dybantsa (10)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 202.9
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Yaxel Lendeborg (6) + AJ Dybantsa (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 239.8
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 202.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 222.7
+       }
+      ]
+     },
+     {
+      "anchor": "Anthony Davis",
+      "adp_rank": 3,
+      "teams": 6,
+      "combos": [
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Aday Mara (12)",
+        "of_anchor": 33.3,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 241.9
+       },
+       {
+        "combo": "Anthony Davis + Collin Murray-Boyles (7) + Trae Young (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 247.7
+       },
+       {
+        "combo": "Anthony Davis + Yaxel Lendeborg (6) + AJ Dybantsa (10)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 206.8
+       },
+       {
+        "combo": "Anthony Davis + Immanuel Quickley (8) + Trae Young (9)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 245.0
+       },
+       {
+        "combo": "Anthony Davis + RJ Barrett (5) + Aday Mara (12)",
+        "of_anchor": 16.7,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 179.5
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 16.7,
+    "by_hour_pt": {
+     "08": 2,
+     "09": 2,
+     "12": 4,
+     "13": 4,
+     "14": 4,
+     "15": 8
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}

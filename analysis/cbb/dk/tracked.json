@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-22T17:01Z",
-  "through": "2026-12-21",
+  "generated": "2026-12-23T16:30Z",
+  "through": "2026-12-22",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-22T16:25:51Z"
+  "source_grades_at": "2026-12-23T14:25:50Z"
  },
  "sections": [
   {
@@ -14,10 +14,10 @@
     {
      "id": "1a",
      "name": "Lineup test: lineups built straight from each source",
-     "value": "ours 6.4%, Gajewski 5.9% (last 7; the field = 10%)",
+     "value": "ours 7.2%, Gajewski 6.0% (last 7; the field = 10%)",
      "verdict": "Clean \u00b7 par is low: hard slates for any projection",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "For each source, 500 lineups: each the best lineup under the salary cap after nudging every projection by a random 30% (the same nudges for every source). Pool: not Out at lock, Gajewski 6+ minutes. Scored on the box scores against the night's real main contests without our entries: the share good enough for a top 10%. 10% = no better than the field; a night every source is low was a hard slate for everyone, so the levels read Normal / Low / High and only the gap between our numbers and Gajewski's is graded. RotoWire is shown only on slates where it covers 85%+ of the pool. Settings frozen (par-2026-12-21).",
@@ -32,16 +32,16 @@
      "rows": [
       [
        "Ours",
-       "6.4%",
-       "7.6% (27)",
-       "4.5% to 11.1%",
+       "7.2%",
+       "7.6% (28)",
+       "4.6% to 11.0%",
        "Normal"
       ],
       [
        "Gajewski",
-       "5.9%",
-       "9.4% (27)",
-       "6.7% to 12.3%",
+       "6.0%",
+       "9.3% (28)",
+       "6.7% to 12.2%",
        "Low"
       ],
       [
@@ -53,9 +53,9 @@
       ],
       [
        "Ours minus Gajewski (the graded row)",
-       "+0.5 pt",
-       "-1.8 pt (27)",
-       "-5.0 pt to +1.7 pt",
+       "+1.2 pt",
+       "-1.7 pt (28)",
+       "-4.9 pt to +1.7 pt",
        "Clean"
       ]
      ],
@@ -73,16 +73,16 @@
        "rows": [
         [
          "Ours",
-         "1.06%",
-         "1.05% (27)",
-         "0.40% to 1.83%",
+         "1.20%",
+         "1.05% (28)",
+         "0.43% to 1.77%",
          "Normal"
         ],
         [
          "Gajewski",
-         "0.86%",
-         "1.32% (27)",
-         "0.74% to 1.97%",
+         "0.83%",
+         "1.29% (28)",
+         "0.71% to 1.94%",
          "Normal"
         ],
         [
@@ -99,10 +99,10 @@
     {
      "id": "1b",
      "name": "Ranking skill: did we have players in the right order by value",
-     "value": "ours 0.28, Gajewski 0.25, the field 0.32 (last 7; higher is better)",
+     "value": "ours 0.25, Gajewski 0.26, the field 0.28 (last 7; higher is better)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Rank correlation between projected points per dollar and actual points per dollar: 0 = random, 1 = perfect. The field's row uses real ownership as the field's ranking; it is context (a high number means the crowd was right that week), not graded.",
@@ -117,36 +117,36 @@
      "rows": [
       [
        "Ours, players who mattered",
-       "0.28",
-       "0.21 (27)",
+       "0.25",
+       "0.21 (28)",
        "0.11 to 0.32",
        "Clean"
       ],
       [
        "Gajewski, players who mattered",
-       "0.25",
-       "0.27 (27)",
+       "0.26",
+       "0.27 (28)",
        "0.18 to 0.36",
        "Clean"
       ],
       [
        "The field's real ownership, players who mattered",
-       "0.32",
-       "0.25 (27)",
+       "0.28",
+       "0.25 (28)",
        "0.16 to 0.35",
        "Clean"
       ],
       [
        "Ours, key players",
-       "0.17",
-       "0.14 (27)",
+       "0.12",
+       "0.14 (28)",
        "-0.03 to 0.31",
        "Clean"
       ],
       [
        "Gajewski, key players",
-       "0.20",
-       "0.23 (27)",
+       "0.14",
+       "0.22 (28)",
        "0.08 to 0.37",
        "Clean"
       ]
@@ -156,10 +156,10 @@
     {
      "id": "1c",
      "name": "Size of miss against Gajewski: key players' points, and minutes",
-     "value": "points -0.37, minutes +0.27 (ours minus Gajewski, last 7; 0 = a tie, minus = ours closer)",
+     "value": "points -0.44, minutes +0.26 (ours minus Gajewski, last 7; 0 = a tie, minus = ours closer)",
      "verdict": "Watch: key minutes",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Average absolute miss, on the players Gajewski lists. Points on the key players is the spacing check: the right order with the wrong gaps still overloads a player. Graded as the gap to Gajewski (he has been ahead on minutes all season, so the question is whether the gap is its usual size).",
@@ -174,51 +174,51 @@
      "rows": [
       [
        "Points miss, key players: ours minus Gajewski",
-       "-0.37",
-       "-0.55 (27)",
-       "-1.38 to +0.34",
+       "-0.44",
+       "-0.52 (28)",
+       "-1.35 to +0.35",
        "Clean"
       ],
       [
        "Minutes miss, players who mattered: ours minus Gajewski",
-       "+0.27",
-       "+0.14 (27)",
-       "-0.22 to +0.45",
+       "+0.26",
+       "+0.15 (28)",
+       "-0.21 to +0.45",
        "Clean"
       ],
       [
        "Minutes miss, key players: ours minus Gajewski",
-       "+0.59",
-       "+0.11 (27)",
-       "-0.52 to +0.60",
+       "+0.38",
+       "+0.09 (28)",
+       "-0.53 to +0.58",
        "Watch"
       ],
       [
        "Points miss, key players: ours",
-       "8.67",
-       "8.18 (27)",
-       "7.10 to 9.29",
+       "8.74",
+       "8.30 (28)",
+       "7.19 to 9.47",
        "Clean"
       ],
       [
        "Points miss, key players: Gajewski",
-       "9.04",
-       "8.73 (27)",
-       "7.89 to 9.53",
+       "9.18",
+       "8.82 (28)",
+       "7.94 to 9.64",
        "Clean"
       ],
       [
        "Minutes miss, players who mattered: ours",
-       "4.60",
-       "4.75 (27)",
-       "4.32 to 5.18",
+       "4.79",
+       "4.77 (28)",
+       "4.34 to 5.18",
        "Clean"
       ],
       [
        "Minutes miss, players who mattered: Gajewski",
-       "4.33",
-       "4.61 (27)",
-       "4.20 to 5.00",
+       "4.53",
+       "4.62 (28)",
+       "4.21 to 5.00",
        "Clean"
       ]
      ],
@@ -227,10 +227,10 @@
     {
      "id": "1d",
      "name": "Projection bias by salary band: the final number",
-     "value": "<4.5k -2.1%, 4.5-6k +1.1%, 6-7.5k +1.9%, 7.5k+ +2.5% (last 7; 0 is right, minus = too low)",
+     "value": "<4.5k -3.0%, 4.5-6k +3.3%, 6-7.5k +0.7%, 7.5k+ +5.9% (last 7; 0 is right, minus = too low)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "Graded on the players who looked like they mattered before lock (our projected ownership 3%+; key = 15%+), the ones who played. Per slate and band, on the players Gajewski lists: sum of projected points / sum of actual points - 1, for the final number the page uses (the source rules from 2026-12-15, the median blend before; rebuilt from the banked files). Only the final is graded: red here means the number we play with is off. Ours and Gajewski's raw numbers sit underneath as context (ours runs a little low all season and his well high; the final lands between them). A bias across every band at once barely moves a lineup; one band drifting does.",
@@ -245,30 +245,30 @@
      "rows": [
       [
        "<4.5k",
-       "-2.1%",
-       "+1.7% (27)",
-       "-11.0% to +14.8%",
+       "-3.0%",
+       "+0.7% (28)",
+       "-12.0% to +14.1%",
        "Clean"
       ],
       [
        "4.5-6k",
-       "+1.1%",
-       "+4.4% (27)",
-       "-3.7% to +12.4%",
+       "+3.3%",
+       "+4.2% (28)",
+       "-3.6% to +12.1%",
        "Clean"
       ],
       [
        "6-7.5k",
-       "+1.9%",
-       "+1.4% (27)",
-       "-4.9% to +7.4%",
+       "+0.7%",
+       "+0.9% (28)",
+       "-5.3% to +7.0%",
        "Clean"
       ],
       [
        "7.5k+",
-       "+2.5%",
-       "+3.2% (27)",
-       "-2.5% to +9.5%",
+       "+5.9%",
+       "+4.1% (28)",
+       "-2.1% to +10.9%",
        "Clean"
       ]
      ],
@@ -285,27 +285,27 @@
        "rows": [
         [
          "<4.5k",
-         "-10.5%",
-         "-4.3% (27)",
-         "-16.1% to +7.8%"
+         "-12.3%",
+         "-5.2% (28)",
+         "-17.2% to +7.3%"
         ],
         [
          "4.5-6k",
-         "-5.9%",
-         "-1.6% (27)",
-         "-9.3% to +6.9%"
+         "-4.3%",
+         "-1.9% (28)",
+         "-9.6% to +6.3%"
         ],
         [
          "6-7.5k",
-         "-3.8%",
-         "-3.4% (27)",
-         "-9.6% to +2.8%"
+         "-5.2%",
+         "-4.0% (28)",
+         "-10.3% to +2.4%"
         ],
         [
          "7.5k+",
-         "-2.0%",
-         "-0.7% (27)",
-         "-7.2% to +6.5%"
+         "+0.1%",
+         "-0.1% (28)",
+         "-6.8% to +7.0%"
         ]
        ]
       },
@@ -320,27 +320,27 @@
        "rows": [
         [
          "<4.5k",
-         "+8.4%",
-         "+9.7% (27)",
-         "-4.7% to +25.8%"
+         "+7.7%",
+         "+8.7% (28)",
+         "-5.5% to +25.0%"
         ],
         [
          "4.5-6k",
-         "+13.1%",
-         "+15.7% (27)",
-         "+6.5% to +24.7%"
+         "+15.6%",
+         "+15.5% (28)",
+         "+6.7% to +24.3%"
         ],
         [
          "6-7.5k",
-         "+12.8%",
-         "+12.4% (27)",
-         "+5.0% to +19.6%"
+         "+11.1%",
+         "+11.9% (28)",
+         "+4.5% to +19.2%"
         ],
         [
          "7.5k+",
-         "+14.7%",
-         "+14.8% (27)",
-         "+9.4% to +20.3%"
+         "+17.9%",
+         "+15.7% (28)",
+         "+9.8% to +21.9%"
         ]
        ]
       }
@@ -349,10 +349,10 @@
     {
      "id": "1e",
      "name": "Did we see the players who mattered",
-     "value": "65% of the key players were in our top group (last 7)",
+     "value": "61% of the key players were in our top group (last 7)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "After the slate, a key player is one in 20%+ of the main contests' real top-1% lineups (about 13 a slate; they hold about 80% of those lineups' roster spots). Where did we have each one before lock: our top group (15%+ projected ownership), the middle (3-15%), or nowhere. And the other way: how much of our top group ended up in under 5% of the top-1% lineups.",
@@ -367,15 +367,15 @@
      "rows": [
       [
        "Key players we had in our top group",
-       "65%",
-       "60% (27)",
+       "61%",
+       "60% (28)",
        "47% to 72%",
        "Clean"
       ],
       [
        "Our top group that did not matter at all",
-       "30%",
-       "32% (27)",
+       "31%",
+       "32% (28)",
        "25% to 39%",
        "Clean"
       ]
@@ -392,17 +392,17 @@
        "rows": [
         [
          "Key players after the slate",
-         "12.0",
-         "12.9"
+         "11.6",
+         "12.7"
         ],
         [
          "in our top group",
-         "7.7",
-         "7.6"
+         "7.0",
+         "7.5"
         ],
         [
          "in our middle group",
-         "3.7",
+         "4.0",
          "4.5"
         ],
         [
@@ -412,13 +412,13 @@
         ],
         [
          "Our top group before lock",
-         "15.9",
-         "16.8"
+         "15.7",
+         "16.9"
         ],
         [
          "of those, did not matter",
-         "4.7",
-         "5.3"
+         "4.9",
+         "5.4"
         ]
        ]
       }
@@ -433,10 +433,10 @@
     {
      "id": "2a",
      "name": "Did combining the sources add anything: the final number's lineup test",
-     "value": "final 5.8% against Gajewski 5.9%, ours 6.4% (last 7)",
+     "value": "final 6.7% against Gajewski 6.0%, ours 7.2% (last 7)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "The 1a lineup test on the final projection (the source rules from 2026-12-15, the median blend before; rebuilt here from the banked files, not read from the page). Clean = level with or ahead of each single source; behind a single source outside the normal range means the way we combine them is costing lineups. The first row compares to the night's better source (picked after the fact, so it is always at or below zero): context only.",
@@ -451,29 +451,29 @@
      "rows": [
       [
        "Final number",
-       "5.8%",
-       "8.8% (27)",
-       "6.1% to 11.8%",
-       "Low"
+       "6.7%",
+       "8.8% (28)",
+       "6.2% to 11.7%",
+       "Normal"
       ],
       [
        "Final minus the better of ours / Gajewski that night",
-       "-2.4 pt",
-       "-2.1 pt (27)",
-       "-4.0 pt to -0.3 pt",
+       "-1.9 pt",
+       "-2.0 pt (28)",
+       "-3.9 pt to -0.2 pt",
        "Clean"
       ],
       [
        "Final minus Gajewski",
-       "-0.1 pt",
-       "-0.6 pt (27)",
-       "-2.8 pt to +1.5 pt",
+       "+0.7 pt",
+       "-0.5 pt (28)",
+       "-2.7 pt to +1.6 pt",
        "Clean"
       ],
       [
        "Final minus ours",
-       "-0.6 pt",
-       "+1.2 pt (27)",
+       "-0.5 pt",
+       "+1.2 pt (28)",
        "-0.9 pt to +3.0 pt",
        "Clean"
       ]
@@ -483,10 +483,10 @@
     {
      "id": "2b",
      "name": "Wrongly kept out: players we had Out or X'd who ended up in winning lineups",
-     "value": "0.0 a slate, 0.0 of them key (last 7)",
+     "value": "0.1 a slate, 0.0 of them key (last 7)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
      "method": "Players out of our pool at lock (DraftKings Out, the out rule, or X'd by the rules; the rules from 2026-12-15) who were in 5%+ of the main contests' real top-1% lineups (key: 20%+). An excluded player who scored but was in no winning lineups does not count.",
@@ -501,15 +501,15 @@
      "rows": [
       [
        "Players a slate",
-       "0.0",
-       "0.0 (27)",
-       "0.0 to 0.0",
+       "0.1",
+       "0.0 (28)",
+       "0.0 to 0.1",
        "Clean"
       ],
       [
        "Key players a slate",
        "0.0",
-       "0.0 (27)",
+       "0.0 (28)",
        "0.0 to 0.0",
        "Clean"
       ]
@@ -524,8 +524,8 @@
        ],
        "rows": [
         [
-         "\u2013",
-         "none"
+         "12-22",
+         "BJ Davis (CRE) rule, in 6% of top-1% lineups"
         ]
        ]
       }
@@ -534,13 +534,13 @@
     {
      "id": "2c",
      "name": "Wrongly left in: players we were leaning on who sat",
-     "value": "1.1 a slate; 10% of our entries held one (last 7)",
+     "value": "1.6 a slate; 10% of our entries held one (last 7)",
      "verdict": "Clean",
-     "n": 27,
-     "nights": 27,
+     "n": 28,
+     "nights": 28,
      "window": "last 7 slates against the season",
      "baseline": "every graded slate since 2026-11-28 (never reset)",
-     "method": "Players in the pool at 3%+ projected ownership and 15+ of our minutes who played 8 or fewer. Bank and entries: the share of the saved build's lineups holding one (entries as built at lock, before late swap). Last 7: Gajewski also had 8 of the 8 playing 15+ minutes (news after his file, not a miss by either of us).",
+     "method": "Players in the pool at 3%+ projected ownership and 15+ of our minutes who played 8 or fewer. Bank and entries: the share of the saved build's lineups holding one (entries as built at lock, before late swap). Last 7: Gajewski also had 11 of the 11 playing 15+ minutes (news after his file, not a miss by either of us).",
      "feeds": "The news check before lock; late swap.",
      "columns": [
       "",
@@ -552,22 +552,22 @@
      "rows": [
       [
        "Players a slate",
-       "1.1",
-       "1.6 (27)",
+       "1.6",
+       "1.6 (28)",
        "0.9 to 2.3",
        "Clean"
       ],
       [
        "Key players a slate (15%+ owned)",
-       "0.4",
-       "0.7 (27)",
+       "0.6",
+       "0.7 (28)",
        "0.3 to 1.1",
        "Clean"
       ],
       [
        "Share of the bank holding one",
-       "16%",
-       "13% (26)",
+       "10%",
+       "13% (27)",
        "5% to 23%",
        "Clean"
       ],
@@ -619,6 +619,18 @@
         [
          "12-21",
          "Thierry Darlan (STC) ours 16 min, played 7, we had him 4% owned, field 2%; Gajewski had him playing: yes"
+        ],
+        [
+         "12-22",
+         "Alijah Arenas (USC) ours 29 min, played 0, we had him 31% owned, field 21%; Gajewski had him playing: yes"
+        ],
+        [
+         "12-22",
+         "Jovan Milicevic (XAV) ours 28 min, played 0, we had him 11% owned, field 11%; Gajewski had him playing: yes"
+        ],
+        [
+         "12-22",
+         "Jaeden Mustaf (IU) ours 29 min, played 5, we had him 8% owned, field 11%; Gajewski had him playing: yes"
         ]
        ]
       }
@@ -633,9 +645,9 @@
     {
      "id": "3a",
      "name": "Ownership miss vs real",
-     "value": "2.18 (mean of nights)",
+     "value": "2.12 (mean of nights)",
      "verdict": "Keep",
-     "n": 1306,
+     "n": 1336,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "2.28 (the first 7 nights from 2026-12-15); reference 2.12 (research rebuild, different measure)",
@@ -654,18 +666,6 @@
       "Worse > 2 SE"
      ],
      "rows": [
-      [
-       "2026-12-16",
-       "158423",
-       1486,
-       120,
-       2.78,
-       0.49,
-       11.33,
-       6.76,
-       0.43,
-       ""
-      ],
       [
        "2026-12-17",
        "158431",
@@ -736,6 +736,18 @@
        10.04,
        5.01,
        0.78,
+       ""
+      ],
+      [
+       "2026-12-22",
+       "158518",
+       1486,
+       150,
+       2.34,
+       0.33,
+       8.98,
+       5.4,
+       0.67,
        ""
       ]
      ],
@@ -849,9 +861,9 @@
         ],
         [
          "2026-12-16_158423",
-         2.78,
+         null,
          1.92,
-         -0.86
+         null
         ],
         [
          "2026-12-17_158431",
@@ -1109,7 +1121,7 @@
     {
      "id": "5a",
      "name": "Bank coverage: real top 100 within 2",
-     "value": "73.5%",
+     "value": "69.1%",
      "verdict": "Holding",
      "n": 2600,
      "nights": 7,
@@ -1125,22 +1137,22 @@
      "rows": [
       [
        "AP2 base",
-       68.9,
+       64.4,
        2600
       ],
       [
        "AP2 bust",
-       34.6,
+       31.2,
        2600
       ],
       [
        "AP2 shock",
-       26.7,
+       25.7,
        2600
       ],
       [
        "variant",
-       25.8,
+       27.7,
        2600
       ]
      ],
@@ -1149,7 +1161,7 @@
     {
      "id": "6a",
      "name": "Cut coverage: kept 2,000 vs real top 100 within 2",
-     "value": "57.4%",
+     "value": "57.7%",
      "verdict": "Keep",
      "n": 2200,
      "nights": 7,
@@ -1166,14 +1178,6 @@
       "6a / 5a"
      ],
      "rows": [
-      [
-       "2026-12-16",
-       "158423",
-       94.2,
-       52.2,
-       6.2,
-       0.55
-      ],
       [
        "2026-12-17",
        "158431",
@@ -1221,6 +1225,14 @@
        66.9,
        null,
        0.82
+      ],
+      [
+       "2026-12-22",
+       "158518",
+       65.8,
+       54.1,
+       null,
+       0.82
       ]
      ],
      "note": null
@@ -1228,9 +1240,9 @@
     {
      "id": "7a",
      "name": "Entered coverage: entered vs real top 100 within 2",
-     "value": "23.2%",
+     "value": "28.1%",
      "verdict": "Holding",
-     "n": 1800,
+     "n": 1400,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "14.0%",
@@ -1246,17 +1258,17 @@
      "rows": [
       [
        "flagship",
-       83.6,
-       67.0,
-       39.7,
-       0.59
+       77.6,
+       69.0,
+       57.5,
+       0.83
       ],
       [
        "main",
-       71.0,
-       57.0,
-       19.9,
-       0.35
+       67.0,
+       57.1,
+       23.2,
+       0.41
       ]
      ],
      "note": null
@@ -1270,7 +1282,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "-$904.63 on $1084.10 fees (season -$1252.35)",
+     "value": "-$767.83 on $952.10 fees (season -$1421.55)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -1288,15 +1300,6 @@
       "Night"
      ],
      "rows": [
-      [
-       "2026-12-16",
-       "158423",
-       -150.0,
-       -26.0,
-       -110.0,
-       -20.0,
-       -306.0
-      ],
       [
        "2026-12-17",
        "158431",
@@ -1350,6 +1353,15 @@
        null,
        null,
        -105.33
+      ],
+      [
+       "2026-12-22",
+       "158518",
+       -150.0,
+       -19.2,
+       null,
+       null,
+       -169.2
       ]
      ],
      "note": null
@@ -1386,9 +1398,9 @@
     {
      "id": "8a",
      "name": "Swap money: swapped vs unswapped",
-     "value": "+$16.28 last 7 (season +$241.46)",
+     "value": "-$110.27 last 7 (season +$191.46)",
      "verdict": "Keep",
-     "n": 308,
+     "n": 252,
      "nights": 7,
      "window": "rolling 7 plus season",
      "baseline": "$0 (no swap)",
@@ -1404,15 +1416,6 @@
       "Below -2 SE"
      ],
      "rows": [
-      [
-       "2026-12-15",
-       "158003",
-       67,
-       76.55,
-       139.26,
-       -378.8,
-       ""
-      ],
       [
        "2026-12-16",
        "158423",
@@ -1465,6 +1468,15 @@
        0.0,
        0.0,
        -37.5,
+       ""
+      ],
+      [
+       "2026-12-22",
+       "158518",
+       11,
+       -50.0,
+       50.0,
+       -43.5,
        ""
       ]
      ],

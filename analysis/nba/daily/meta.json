@@ -3272,5 +3272,34 @@
   "swap": null,
   "on": null,
   "orders": 3
+ },
+ "2026-12-22_tue_main.csv": {
+  "lock": "2026-12-22T23:52:00+00:00",
+  "adp_am_at": "2026-12-22T11:23:09+00:00",
+  "adp_etr_at": null,
+  "adp_close_at": "2026-12-22T23:23:03+00:00",
+  "morning_through": "2026-12-21",
+  "etr_first": null,
+  "etr_last": null,
+  "etr_pm": null,
+  "adp_pm_at": "2026-12-22T23:23:03+00:00",
+  "am": null,
+  "pm": null,
+  "gist": true,
+  "cuts": {
+   "am_by": "2026-12-22T12:00:00-08:00",
+   "am_by_from": "noon (no AM draft found)",
+   "close": "2026-12-22T23:52:00+00:00",
+   "swaps_at": "2026-12-23T00:00:00+00:00",
+   "seen": {
+    "am": [],
+    "pm": [],
+    "exp": [],
+    "swap": []
+   }
+  },
+  "swap": null,
+  "on": null,
+  "orders": 0
  }
 }
