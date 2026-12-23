@@ -26,6 +26,13 @@
      until he types one (sheet.json ppm + ppm_auto); Clear and Fit rest sit right above the table; Reveal adds GJ min |
      GJ rate | GJ proj | GJ val | Δ min | Δ proj | Bump | Mark. PREVIOUS: Sal | Ours | You | Rate | Floor | Proj | Val, then
      GJ min | GJ proj | Own | vs GJ | Bump | Mark; a blank rate with the filtered rate as its placeholder.
+     Minutes only (Jon, 2026-12-23): Player | Sal | Own, then Low | Mins | High, then GJ min | GJ rate | GJ proj | GJ val |
+     Δ min | Bump | Mark. No hand rate, projection, value or projection delta: his edge is his minutes against Gajewski's.
+     Low and High start at the 10th / 90th percentile of his minutes in the games left in (under 4 such games: the whole
+     season, shown dimmer) and follow the filter until he types one; never a Low above Mins or a High below. sheet.json
+     gains low, high, low_auto, high_auto; floor = low; ppm = Gajewski's rate once the team is revealed, else the rate over
+     the games left in (ppm_auto always true). The optional range under a player's games is gone (the table's pair replaces
+     it; the grader's jon_lo / jon_hi carry Low and High). PREVIOUS: Mins | Floor | Rate | Proj | Val and Δ proj.
      Review (Jon, 2026-12-22): a finished slate with a review file (scripts/dk_review.py: analysis/cbb/dk/review/, else the
      mirror's cbb_shadow/review/) opens in Review; Review | Sheet flips to the sheet he saved. Per team: that night's game
      as a timeline a player (starters first, then the bench, each by minutes), then the table: what we had before (ours,
@@ -157,6 +164,7 @@
   table.sheet input { width: 100%; text-align: right; padding: 2px 3px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; border-radius: 4px; }
   table.sheet input.ch { border-color: var(--amber); color: var(--amber); } table.sheet input::placeholder { color: #5b6478; }
   table.sheet input.sg { color: var(--mut); }
+  table.sheet input.sg.ssn { opacity: .55; font-style: italic; }
   table.sheet tr.sel td { background: rgba(91, 141, 239, .10); } table.sheet tr.sel .pl { text-decoration: underline; text-decoration-color: var(--blue); }
   table.sheet td.dflt { color: var(--mut); font-style: italic; }
   table.sheet th.gjh, table.sheet td.gjc { border-left: 1px solid var(--line2); }
@@ -202,7 +210,7 @@
 <nav id="sitenav" data-sport="cbb" data-page="shadow"></nav><script src="sitenav.js"></script>
 <main>
   <h1>Minutes sheet</h1>
-  <div class="note wk">One team at a time: click a player to see his games, click a game off to leave it out, set your minutes (200 a team), your points a minute and a floor.
+  <div class="note wk">One team at a time: click a player to see his games, click a game off to leave it out, set your minutes (200 a team) and, where you see a reason, a low and a high.
     Reveal Gajewski when you're done with the team, then bump, mark Core / Fade if you have a view, and Save. "DNP": not in that game's box.
     Like tonight: this season's games where everyone Out tonight also missed; a ! marks a player active tonight who missed that game.</div>
   <div class="bar">
@@ -229,7 +237,7 @@ var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/"
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs-Gajewski difference only; his number is shown untouched
 var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
-          jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
+          jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, high: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
           sort: { k: "avg", d: -1 }, review: false, pk: {},
           ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {}, rsort: null };
 var CORE_AT = 50, FADE_FIELD = 20, FADE_USER = 5;        // Review's marks for a user: C in CORE_AT%+ of his distinct mains lineups; F the field FADE_FIELD%+ and him FADE_USER% or less
@@ -365,7 +373,7 @@ async function pick(dg) {
   computeFinal();
   var saved = ls("dkshadow:" + dg) || {};
   S.jon = saved.jon || {}; S.lo = saved.lo || {}; S.hi = saved.hi || {};
-  S.ppm = saved.ppm || {}; S.floor = saved.floor || {}; S.mark = saved.mark || {}; S.bump = saved.bump || {};
+  S.ppm = {}; S.floor = saved.floor || {}; S.high = saved.high || {}; S.mark = saved.mark || {}; S.bump = saved.bump || {};
   S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = r1(S.final[r.id]); });
   var nGj = Object.keys(S.gj).length, nOut = Object.keys(S.outBy).filter(function (i) { return S.outBy[i] === "jon"; }).length;
   $("srcLine").textContent = "Ours: final at load" + (nOut ? ", with your " + nOut + " Mark out" + (nOut > 1 ? "s" : "") + " (" + S.marksFrom + ")" : ", no Mark outs found") +
@@ -390,14 +398,8 @@ function updTot(t) {
 function teamTotal(t) { return S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0); }
 // Jon's optional range (via the hub, 2026-12-18): low and high, blank by default; one side only is mirrored around his
 // number (low 14 on 18 -> 14-22); it doesn't touch the 200 total. [lo, hi] or null
-function range(id) {
-  var j = +S.jon[id] || 0, lo = S.lo[id], hi = S.hi[id];
-  if (lo == null && hi == null) return null;
-  if (lo == null) lo = 2 * j - hi; if (hi == null) hi = 2 * j - lo;
-  lo = Math.max(0, Math.min(lo, hi)); hi = Math.max(lo, hi, 0);
-  return [r1(lo), r1(hi)];
-}
-function rgText(id) { var g = range(id); return g ? f1(g[0]) + "–" + f1(g[1]) : ""; }
+// (2026-12-23: the range is the table's Low and High now, prefilled; the old optional pair under his games is gone.)
+function range(id) { var lo = lowOf(id), hi = highOf(id); return lo == null || hi == null ? null : [r1(lo), r1(hi)]; }
 function changed(r) { return Math.abs((+S.jon[r.id] || 0) - r1(S.final[r.id])) >= 0.05; }
 function shown(r, all) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game; all: GJ even blind (the save)
   if (S.final[r.id] >= 1 || ((all ? S.gj[r.id] : gjOf(r.id)) || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
@@ -516,14 +518,25 @@ function rateOver(id, gs) {
 function rateF(id, t) { return rateOver(id, countGames(t)); }                                         // the games left in
 function rateS(id, t) { var x = S.tg && S.tg.teams[t]; return x ? rateOver(id, x.games) : null; }      // the season on file
 function f2(x) { return x == null ? "–" : (+x).toFixed(2); }
-// his floor suggestion: his fewest minutes in a game he played among the games left in
-function floorSug(id, t) { var v = countGames(t).map(function (g) { var p = g.p[id]; return p ? p[0] : 0; }).filter(function (m) { return m > 0; }); return v.length ? Math.min.apply(null, v) : null; }
-function floorOf(id) { return S.floor[id] != null ? S.floor[id] : floorSug(id, S.byId[id].team); }
+// Low and High (Jon, 2026-12-23): his minutes range. Each starts at the 10th / 90th percentile of his minutes in the games he
+// played among the games left in (the same games as the filtered rate) and follows them until he types one; under RANGE_MIN_G
+// such games it falls back to the whole season on file (the cell says so). Never a Low above his Mins or a High below them.
+var RANGE_MIN_G = 4;
+function minsIn(id, gs) { return gs.map(function (g) { var p = g.p[id]; return p ? p[0] : 0; }).filter(function (m) { return m > 0; }); }
+function pctl(v, q) { v = v.slice().sort(function (a, b) { return a - b; }); var i = (v.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return v[a] + (v[b] - v[a]) * (i - a); }
+function rangeSug(id, t) {        // {lo, hi, n, season} or null (no games)
+  var v = minsIn(id, countGames(t)), season = false;
+  if (v.length < RANGE_MIN_G) { var x = S.tg && S.tg.teams[t]; v = minsIn(id, x ? x.games : []); season = true; }
+  return v.length ? { lo: pctl(v, 0.1), hi: pctl(v, 0.9), n: v.length, season: season } : null;
+}
+function lowOf(id) { var j = +S.jon[id] || 0, g = S.floor[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.floor[id] != null ? +S.floor[id] : g ? g.lo : null; return x == null ? null : Math.min(x, j); }
+function highOf(id) { var j = +S.jon[id] || 0, g = S.high[id] != null ? null : rangeSug(id, S.byId[id].team), x = S.high[id] != null ? +S.high[id] : g ? g.hi : null; return x == null ? null : Math.max(x, j); }
+function floorOf(id) { return lowOf(id); }
+function sugTitle(id, t, lab) { var g = rangeSug(id, t); return !g ? "" : g.season ? lab + ": whole season (" + g.n + " games); under " + RANGE_MIN_G + " games left in" : lab + ": over the " + g.n + " games left in; type your own to hold it"; }
+function sugCls(id, t) { var g = rangeSug(id, t); return "sg" + (g && g.season ? " ssn" : ""); }
 // his rate: what he typed, else the rate over the games left in (the input's placeholder; shown muted)
-function ppmOf(id) { if (S.ppm[id] != null) return S.ppm[id]; var f = rateF(id, S.byId[id].team); return f ? f.r : null; }
-function handProj(id) { var p = ppmOf(id); return p == null ? null : (+S.jon[id] || 0) * p; }
-function handVal(id) { var h = handProj(id), s = +S.byId[id].salary || 0; return h == null || !s ? null : h / (s / 1000); }
-function deltaOf(id) { var h = handProj(id), g = S.gjfp[id]; return h == null || g == null ? null : h - g * GJ_SCALE; }
+// (2026-12-23: no hand rate. The rate the sheet carries is Gajewski's once the team is revealed, else the rate over the games left in.)
+function ppmOf(id) { var t = S.byId[id].team, g = gjShown(t) ? gjRate(id) : null; if (g != null) return g; var f = rateF(id, t); return f ? f.r : null; }
 function sgn(x, k) { return x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(k == null ? 1 : k); }
 // his summary over the games left in: "avg 27.4 min · 0.92 pts/min over 8 games (season 0.88) · S 7/8 (2 hidden)"
 function avgTxt(id, t) {
@@ -583,9 +596,6 @@ function selPanel(t, rs) {
   return '<div class="selp" data-selp="' + id + '"><div class="selh"><b>' + esc(r.name) + "</b>" + startsChip(id, t) + posChip(id, t) +
     '<span class="mut sm">$' + (r.salary / 1000).toFixed(1) + "k · mins " + '<span data-selyou="' + id + '">' + f1(+S.jon[id]) + "</span></span></div>" + pnoteHtml(r.espn) + avgEl(id, t) +
     (gs.length ? playerLog(id, gs, t) : '<div class="note">No games on file for this team yet.</div>') +
-    '<div class="rng">Range <input inputmode="decimal" data-lo="' + id + '" placeholder="low" value="' + (S.lo[id] == null ? "" : f1(S.lo[id])) +
-    '"> – <input inputmode="decimal" data-hi="' + id + '" placeholder="high" value="' + (S.hi[id] == null ? "" : f1(S.hi[id])) +
-    '"><span class="sm mut">optional · one side mirrors around yours · not in the 200 <span data-rg="' + id + '">' + rgText(id) + "</span></span></div>" +
     '<div class="why">Why ours: ' + esc(whyLine(r)) + "</div></div>";
 }
 // tonight (Jon via the hub, 2026-12-19): OUT for a player Out tonight (ours or his Mark); "bench 0" for one active at 0
@@ -594,17 +604,13 @@ function outTags(r) {
   if (S.outBy[r.id] !== "none") return '<span class="tag o" title="' + (S.outBy[r.id] === "jon" ? "your Mark out" : "Out in our pipeline") + '">OUT</span>';
   return (r1(S.final[r.id] || 0) === 0 ? '<span class="tag b0" title="active, 0 projected minutes">bench 0</span>' : "") + (r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
 }
-// the team's table. Blind: Player | Sal | Ours | You | Rate | Floor | Proj | Val. Revealed (or no Gajewski file): + Gajewski's
-// minutes and projection (raw), our ownership, hand minus Gajewski x GJ_SCALE, his bump on Gajewski's projection, Core / Fade
-function projCells(id) {
-  var h = handProj(id), v = handVal(id), d = deltaOf(id), dflt = S.ppm[id] == null;
-  return { pj: h == null ? "–" : h.toFixed(1), vl: v == null ? "–" : v.toFixed(1), dl: sgn(d), dcls: d == null || Math.abs(d) < 0.05 ? "" : d > 0 ? " pos" : " neg", dflt: dflt && h != null };
-}
+// the team's table. Player | Sal | Own | Low | Mins | High, then (dashes until Reveal) Gajewski's minutes, rate, projection
+// and value (raw), his minutes minus Gajewski's, his bump on Gajewski's projection, Core / Fade
 // a player's average minutes over the games he played this season (the team_games file): the table's order
 function seasonAvg(id, t) { var x = S.tg && S.tg.teams[t], m = 0, n = 0; (x ? x.games : []).forEach(function (g) { var p = g.p[id]; if (p && p[0] > 0) { m += p[0]; n++; } }); return n ? m / n : 0; }
 // every column sorts (Jon, 2026-12-22): click a header, click again to flip. Gajewski's columns only once the team is revealed
 // (else the season average). Out at the bottom; a blank value last.
-var SORT_GJ = { gj: 1, gjr: 1, gjp: 1, gjv: 1, dmin: 1, dproj: 1, bump: 1, mark: 1 };
+var SORT_GJ = { gj: 1, gjr: 1, gjp: 1, gjv: 1, dmin: 1, bump: 1, mark: 1 };
 function sortKey(t) { return SORT_GJ[S.sort.k] && !gjShown(t) ? "avg" : S.sort.k; }
 function sortVal(k, r, t) {
   var id = r.id;
@@ -612,16 +618,13 @@ function sortVal(k, r, t) {
     case "sal": return +r.salary || 0;
     case "own": return S.own[id] == null ? null : +S.own[id];
     case "min": return +S.jon[id] || 0;
-    case "floor": return S.floor[id] != null ? +S.floor[id] : floorSug(id, t);
-    case "rate": return ppmOf(id);
-    case "proj": return handProj(id);
-    case "val": return handVal(id);
+    case "floor": return lowOf(id);
+    case "high": return highOf(id);
     case "gj": return S.gj[id] == null ? null : +S.gj[id];
     case "gjr": return gjRate(id);
     case "gjp": return S.gjfp[id] == null ? null : +S.gjfp[id];
     case "gjv": return gjVal(id);
     case "dmin": return dMin(id);
-    case "dproj": return deltaOf(id);
     case "bump": return S.bump[id] == null ? null : +S.bump[id];
     case "mark": return S.mark[id] === "core" ? 2 : S.mark[id] === "fade" ? 1 : null;
     default: return seasonAvg(id, t);
@@ -645,34 +648,34 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
   var RV = gjShown(t), so = S.sort, sel = selId(t, rt);
   var sk = sortKey(t);
   function sh(k, lab, cls, tip) { var on = sk === k; return '<th class="so' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-sort="' + k + '" title="' + tip + '">' + lab + (on ? (so.d < 0 ? "▼" : "▲") : "") + "</th>"; }
-  var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:46px"><col style="width:50px"><col style="width:42px"><col style="width:36px">' +
-    ('<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:48px"><col style="width:46px"><col style="width:58px">');
+  var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:50px"><col style="width:50px">' +
+    ('<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:46px"><col style="width:58px">');
   var head = sh("avg", esc(t), "l", "season average minutes") + sh("sal", "Sal", "", "salary") + sh("own", "Own", "", "our projected ownership") +
-    sh("min", "Mins", "gl", "your minutes: the team adds up to 200 (they start at our minutes)") + sh("floor", "Floor", "", "his low-end minutes; suggested: his fewest in a game left in") +
-    sh("rate", "Rate", "", "your points a minute: it starts at the rate over the games left in and follows them until you type one; clear the box to go back") + sh("proj", "Proj", "", "your minutes x your rate") + sh("val", "Val", "", "your projection per $1k") +
+    sh("floor", "Low", "gl", "his low-end minutes: starts at the 10th percentile of his minutes in the games left in and follows them until you type one; clear the box to go back") +
+    sh("min", "Mins", "", "your minutes: the team adds up to 200 (they start at our minutes)") +
+    sh("high", "High", "", "his high-end minutes: starts at the 90th percentile of his minutes in the games left in and follows them until you type one; clear the box to go back") +
     (sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
-      sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") + sh("dproj", "Δ proj", "", "your projection minus Gajewski's x " + GJ_SCALE.toFixed(2) + " (he runs about 12% high)") +
+      sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") +
       sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade"));
   return '<div class="tw"><table class="sheet rv' + (RV ? "" : " pre") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
-    var ob = S.outBy[r.id], c = projCells(r.id), fs = floorSug(r.id, t), mk = S.mark[r.id], auto = S.ppm[r.id] == null, pv = ppmOf(r.id), gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id);
+    var ob = S.outBy[r.id], mk = S.mark[r.id], gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id), lo = lowOf(r.id), hi = highOf(r.id);
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
     return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + "</td>" +
       '<td class="n sal">$' + (r.salary / 1000).toFixed(1) + 'k</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1) + "%") + "</td>" +
-      '<td class="gl"><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
-      '<td><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : fs == null ? "" : f1(fs)) + '"' + (S.floor[r.id] == null ? ' class="sg" title="suggested: his fewest minutes in a game left in"' : "") + "></td>" +
-      '<td><input inputmode="decimal" data-ppm="' + r.id + '" value="' + (pv == null ? "" : f2(pv)) + '"' + (auto ? ' class="sg" title="the rate over the games left in: type your own to hold it"' : "") + "></td>" +
-      '<td class="n' + (c.dflt ? " dflt" : "") + '" data-pj="' + r.id + '">' + c.pj + '</td><td class="n' + (c.dflt ? " dflt" : "") + '" data-vl="' + r.id + '">' + c.vl + "</td>" +
+      '<td class="gl"><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : lo == null ? "" : f1(lo)) + '"' + (S.floor[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "10th percentile of his minutes") + '"' : "") + "></td>" +
+      '<td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
+      '<td><input inputmode="decimal" data-hg="' + r.id + '" value="' + (S.high[r.id] != null ? f1(S.high[r.id]) : hi == null ? "" : f1(hi)) + '"' + (S.high[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "90th percentile of his minutes") + '"' : "") + "></td>" +
       (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjr">' + (gr == null ? "–" : f2(gr)) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n gjv">' + (gv == null ? "–" : gv.toFixed(1)) + "</td>" +
-        '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + '</td><td class="n' + c.dcls + '" data-dl="' + r.id + '">' + c.dl + "</td>" +
+        '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + "</td>" +
         '<td><input inputmode="text" data-bump="' + r.id + '" value="' + (S.bump[r.id] == null ? "" : sgn(S.bump[r.id]).replace("−", "-")) + '" placeholder="±"></td>' +
-        '<td class="n"><button class="mk c' + (mk === "core" ? " on" : "") + '" data-mark="core" data-id="' + r.id + '" title="Core">C</button><button class="mk f' + (mk === "fade" ? " on" : "") + '" data-mark="fade" data-id="' + r.id + '" title="Fade">F</button></td>' : '<td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n gl ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td>') + "</tr>";
+        '<td class="n"><button class="mk c' + (mk === "core" ? " on" : "") + '" data-mark="core" data-id="' + r.id + '" title="Core">C</button><button class="mk f' + (mk === "fade" ? " on" : "") + '" data-mark="fade" data-id="' + r.id + '" title="Fade">F</button></td>' : '<td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n ph">–</td><td class="n gl ph">–</td><td class="n ph">–</td><td class="n ph">–</td>') + "</tr>";
   }).join("") + "</tbody></table></div>";
 }
 function updRow(id) {
-  var c = projCells(id), q = function (k) { return document.querySelector("[data-" + k + '="' + id + '"]'); };
-  var a = q("pj"), b = q("vl"), d = q("dl");
-  if (a) { a.textContent = c.pj; a.className = "n" + (c.dflt ? " dflt" : ""); } if (b) { b.textContent = c.vl; b.className = "n" + (c.dflt ? " dflt" : ""); }
-  if (d) { d.textContent = c.dl; d.className = "n" + c.dcls; }
+  var q = function (k) { return document.querySelector("[data-" + k + '="' + id + '"]'); };
+  var a = q("fl"), b = q("hg");        // a Low / High he hasn't typed stays at or inside his Mins
+  if (a && S.floor[id] == null && document.activeElement !== a) { var lo = lowOf(id); a.value = lo == null ? "" : f1(lo); }
+  if (b && S.high[id] == null && document.activeElement !== b) { var hi = highOf(id); b.value = hi == null ? "" : f1(hi); }
   var m = q("dm"); if (m) { var dm = dMin(id); m.textContent = sgn(dm); m.className = "n gl" + dCls(dm); }
   var y = q("selyou"); if (y) y.textContent = f1(+S.jon[id]);
 }
@@ -947,7 +950,7 @@ function render() {
 }
 function saveState() {        // ours too (2026-12-21): the DK list shows his minutes only on teams he changed from it
   var ours = {}; S.rows.forEach(function (r) { ours[r.id] = r1(S.final[r.id]); });
-  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, ppm: S.ppm, floor: S.floor, mark: S.mark, bump: S.bump, ours: ours, at: new Date().toISOString() });
+  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, floor: S.floor, high: S.high, mark: S.mark, bump: S.bump, ours: ours, at: new Date().toISOString() });
 }
 function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
 function fitRest(t) {
@@ -981,9 +984,10 @@ function sheetDoc(prev, teams, at) {
   Object.keys(d.players).forEach(function (i) { if (teams.indexOf(d.players[i].team) >= 0) delete d.players[i]; });
   teams.forEach(function (t) { d.teams[t] = at; });
   S.rows.filter(function (r) { return teams.indexOf(r.team) >= 0 && shown(r, true); }).forEach(function (r) {
-    var fl = floorOf(r.id);
+    var fl = lowOf(r.id), hg = highOf(r.id);
     d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), floor: fl == null ? null : r1(fl),
-                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: S.ppm[r.id] == null };
+                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: true,
+                        low: fl == null ? null : r1(fl), high: hg == null ? null : r1(hg), low_auto: S.floor[r.id] == null, high_auto: S.high[r.id] == null };
   });
   return d;
 }
@@ -1022,20 +1026,13 @@ async function save(only) {        // only: a team's Save checks that team's 200
 // a number box on the sheet selects its contents when clicked or tabbed into, so typing replaces it (Jon, 2026-12-22)
 $("games").addEventListener("focusin", function (e) { var t = e.target; if (t && t.tagName === "INPUT" && t.closest("table.sheet")) setTimeout(function () { try { t.select(); } catch (x) {} }, 0); });
 $("games").addEventListener("input", function (e) {
-  var ds = e.target.dataset, rid = ds.lo || ds.hi;
-  if (rid) {
-    var k = ds.lo ? "lo" : "hi", x = parseFloat(e.target.value);
-    if (isFinite(x)) S[k][rid] = Math.max(0, Math.min(40, x)); else delete S[k][rid];
-    var rg0 = document.querySelector('[data-rg="' + rid + '"]'); if (rg0) rg0.textContent = rgText(rid);
-    return saveState();
-  }
-  if (ds.ppm) { var p = parseFloat(e.target.value); if (isFinite(p) && p >= 0) S.ppm[ds.ppm] = Math.min(3, Math.round(p * 100) / 100); else delete S.ppm[ds.ppm]; e.target.classList.toggle("sg", S.ppm[ds.ppm] == null); updRow(ds.ppm); return saveState(); }
-  if (ds.fl) { var fl = parseFloat(e.target.value); if (isFinite(fl)) S.floor[ds.fl] = Math.max(0, Math.min(40, fl)); else delete S.floor[ds.fl]; e.target.classList.toggle("sg", S.floor[ds.fl] == null); return saveState(); }
+  var ds = e.target.dataset;
+  if (ds.fl) { var fl = parseFloat(e.target.value); if (isFinite(fl)) S.floor[ds.fl] = Math.max(0, Math.min(40, fl)); else delete S.floor[ds.fl]; e.target.className = S.floor[ds.fl] == null ? sugCls(ds.fl, S.byId[ds.fl].team) : ""; return saveState(); }
+  if (ds.hg) { var hg = parseFloat(e.target.value); if (isFinite(hg)) S.high[ds.hg] = Math.max(0, Math.min(40, hg)); else delete S.high[ds.hg]; e.target.className = S.high[ds.hg] == null ? sugCls(ds.hg, S.byId[ds.hg].team) : ""; return saveState(); }
   if (ds.bump) { var bp = parseFloat(String(e.target.value).replace("−", "-")); if (isFinite(bp) && bp !== 0) S.bump[ds.bump] = Math.max(-15, Math.min(15, Math.round(bp * 10) / 10)); else delete S.bump[ds.bump]; return saveState(); }
   var id = ds.j; if (!id) return;
   var v = parseFloat(e.target.value); S.jon[id] = isFinite(v) ? Math.max(0, Math.min(40, v)) : 0;
   var r = S.byId[id]; e.target.classList.toggle("ch", changed(r));
-  var rg1 = document.querySelector('[data-rg="' + id + '"]'); if (rg1) rg1.textContent = rgText(id);
   updTot(r.team); updRow(id);
   saveState();
 });
@@ -1063,8 +1060,9 @@ $("games").addEventListener("click", function (e) {
 });
 $("games").addEventListener("change", function (e) {
   if (e.target.dataset.note) return saveNote(e.target.dataset.note, e.target.value);
-  var pid = e.target.dataset.ppm;        // a cleared rate box goes back to the rate over the games left in
-  if (pid && S.ppm[pid] == null) { var pv = ppmOf(pid); e.target.value = pv == null ? "" : f2(pv); e.target.classList.add("sg"); }
+  var fid = e.target.dataset.fl, hid = e.target.dataset.hg;        // a cleared Low / High box goes back to the games left in
+  if (fid && S.floor[fid] == null) { var lv = lowOf(fid); e.target.value = lv == null ? "" : f1(lv); }
+  if (hid && S.high[hid] == null) { var hv = highOf(hid); e.target.value = hv == null ? "" : f1(hv); }
 });
 $("modeSeg").addEventListener("click", function (e) { var m = e.target.dataset.mode; if (!m || e.target.disabled) return; S.mode = m; render(); });
 $("review").addEventListener("click", function (e) {
@@ -1088,7 +1086,7 @@ setInterval(function () { if (S.slate) lockText(); }, 30000);
 (async function () {
   S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
   var sh0 = ls("dkshadow:showhid"); S.showHid = sh0 && typeof sh0 === "object" ? sh0 : {};
-  var so0 = ls("dkshadow:sort"); if (so0 && (/^(avg|sal|own|min|floor|rate|proj|val|gj|gjr|gjp|gjv|dmin|dproj|bump|mark)$/.test(so0.k)) && (so0.d === 1 || so0.d === -1)) S.sort = so0;
+  var so0 = ls("dkshadow:sort"); if (so0 && (/^(avg|sal|own|min|floor|high|gj|gjr|gjp|gjv|dmin|bump|mark)$/.test(so0.k)) && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
     S.doc = await r.json();
