@@ -32,15 +32,19 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     $("alistMode").value = "types"; const types = tagsOn(); $("alistMode").value = "alist";
     renderPlayers();
     const r0 = rows.filter(usable)[0], btn = () => document.querySelector('#players .row[data-id="' + r0.id + '"] .lx button.cbc'), seq = [];
-    for (let i = 0; i < 3; i++) { btn().click(); seq.push([btn().textContent, btn().dataset.tag, starOn(r0.id), pieceOn(r0.id)]); }
-    state.excl[r0.id] = 1; btn().click(); const clearsFade = !state.excl[r0.id] && starOn(r0.id); btn().click(); btn().click();
+    const pbtn = () => document.querySelector('#players .row[data-id="' + r0.id + '"] .lx button.cbp');
+    for (const b of [btn, pbtn, pbtn, btn, btn]) { b().click(); seq.push([btn().getAttribute("aria-pressed"), pbtn().getAttribute("aria-pressed"), starOn(r0.id), pieceOn(r0.id)]); }
+    state.excl[r0.id] = 1; pbtn().click(); const clearsFade = !state.excl[r0.id] && pieceOn(r0.id); pbtn().click();
+    const merged = [$("players").classList.contains("tagcols"), getComputedStyle(document.querySelector("#players .row .col-pos")).display, document.querySelector('#players .row[data-id="' + r0.id + '"] .col-team').textContent];
     $("cbbProc").value = "cores"; GJ_MODE.from = from0[0]; ALIST.from = from0[1]; renderPlayers();
-    return { off, gjOnly, on, rules, types, seq, clearsFade, clean: !starOn(r0.id) && !pieceOn(r0.id) };
+    return { off, gjOnly, on, rules, types, seq, clearsFade, merged, r0: [r0.position, r0.team, r0.opp], clean: !starOn(r0.id) && !pieceOn(r0.id) };
   });
   check("off by default: Cores only, no targets, the tag line and the cost table hidden", G.off.on === false && G.off.T === null && G.off.sel === "cores" && G.off.line && G.off.cost, JSON.stringify(G.off));
   check("the Proj arrows step by half a point", G.off.step === "0.5", G.off.step);
   check("the gate: Gajewski mode + the A-list fill + Process: Tags; not on Source rules or the per-type fill", G.gjOnly === false && G.on === true && G.rules === false && G.types === false, JSON.stringify([G.gjOnly, G.on, G.rules, G.types]));
-  check("the C button cycles off -> C (core) -> P (piece) -> off, and a tag clears a fade", JSON.stringify(G.seq) === JSON.stringify([["C", "core", true, false], ["P", "piece", false, true], ["C", "", false, false]]) && G.clearsFade && G.clean, JSON.stringify(G));
+  check("C and P are separate buttons: C sets a core, P a piece (clearing the core), P again clears, C sets and clears; a tag clears a fade",
+        JSON.stringify(G.seq) === JSON.stringify([["true", "false", true, false], ["false", "true", false, true], ["false", "false", false, false], ["true", "false", true, false], ["false", "false", false, false]]) && G.clearsFade && G.clean, JSON.stringify([G.seq, G.clearsFade, G.clean]));
+  check("Tags: Pos / Team / Opp sit in one cell (the Pos and Opp columns hidden)", G.merged[0] === true && G.merged[1] === "none" && G.merged[2].indexOf(G.r0[0]) === 0 && G.merged[2].indexOf(G.r0[1]) > 0 && G.merged[2].indexOf(G.r0[2]) > 0, JSON.stringify([G.merged, G.r0]));
 
   // ---- the plan with hard / maxFloor, pure ----
   const P = await pg.evaluate(() => {
@@ -53,10 +57,18 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const cA = id => p.alist.filter(bi => by[bi].indexOf(id) >= 0).length, cS = id => spread.filter(bi => by[bi].indexOf(id) >= 0).length;
     const cnt = {}; spread.forEach(bi => by[bi].forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
     const base = { n: 10, cores: ["A", "B"], core: 0.6, share: 5, spreadCore: 0.3, look: 60 };
+    // by entries (Jon's 12-23 slate: 10, 20, 20, 20, 2, 3: the A-list's lineups entered 6, 6, 5, 4, ... times)
+    const sz2 = [10, 20, 20, 20, 2, 3], o2 = Object.assign({}, o, { aSeats: [false, true, true, true, true, true] }), N2 = 75;
+    const ent = q => { const c = {}; q.into.forEach(L => L.forEach(bi => by[bi].forEach(id => { c[id] = (c[id] || 0) + 1; }))); return c; };
+    const e0 = ent(alistPlan(C, sz2, o2)), pE = alistPlan(C, sz2, Object.assign({ byEntries: true }, o2)), e1 = ent(pE);
+    const mx = c => Math.max(...Object.keys(c).filter(id => id !== "A" && id !== "B").map(id => c[id]));
     return { a: [cA("A"), cA("B"), cA("R"), cA("Z")], s: [cS("A"), cS("B"), cS("R"), cS("Z")], seats: p.seats, sp: spread.length, relax: p.expoLoosened, lens: p.into.map(L => L.length),
              maxS: Math.max(...Object.keys(cnt).filter(id => id !== "A" && id !== "B").map(id => cnt[id])),
+             byE: { before: mx(e0), after: mx(e1), cores: [e1.A, e1.B], piece: e1.R, over: pE.over.length, n: [].concat(...pE.into).length },
              sameOff: JSON.stringify(alistPlan(C, sizes, base).into) === JSON.stringify(alistPlan(C, sizes, Object.assign({ hard: false, maxFloor: false }, base)).into) };
   });
+  check("plan by entries (sizes 10, 20, 20, 20, 2, 3): part by part an untagged player passes 40% of the 75 entries; with byEntries nobody does, cores hold 60%+ and the piece 10%+ of the entries",
+        P.byE.before > 30 && P.byE.after <= 30 && P.byE.cores.every(c => c >= 45) && P.byE.piece >= 8 && P.byE.over === 0 && P.byE.n === 75, JSON.stringify(P.byE));
   check("plan: cores at 60%+ of the A-list and of the spread, a rare piece (2% of the lineups) at 10%+ of each", P.a[0] >= 6 && P.a[1] >= 6 && P.a[2] >= 1 && P.s[0] >= Math.ceil(0.6 * P.seats) && P.s[1] >= Math.ceil(0.6 * P.seats) && P.s[2] >= Math.ceil(0.1 * P.seats), JSON.stringify(P));
   check("plan: a non-core player never over 40% of the A-list (4 of 10) or of the spread, every seat filled, nothing loosened", P.a[3] <= 4 && P.maxS <= Math.floor(0.4 * P.seats) && P.lens.join() === "10,20,20,20" && P.relax.join() === "0,0", JSON.stringify(P));
   check("plan: without hard / maxFloor the plan is as before", P.sameOff);
