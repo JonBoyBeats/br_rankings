@@ -113,7 +113,7 @@ const projGj = {}; Object.keys(P).forEach(id => { projGj[id] = Math.round(P[id].
   const redo = async () => { await pg.evaluate(() => { state.syncFiles = {}; LIVE_EV.cur = null; render(); }); await pg.waitForTimeout(400); await pg.evaluate(() => render()); await waitCard(); };
   await pg.waitForFunction(() => state.slate && state.slate.dk);
   await redo(); await redo();        // the sync files arrive, then the card is worked out on them
-  const card = await pg.evaluate(() => { const q = k => (document.querySelector('#liveEv [data-ev="' + k + '"]') || {}).innerText || "", r = LIVE_EV.cur.res, e = DKLiveEV.compute(LIVE_EV.last);
+  const card = await pg.evaluate(() => { const q = k => (document.querySelector('#liveEv [data-ev="' + k + '"]') || {}).textContent || "", r = LIVE_EV.cur.res, e = DKLiveEV.compute(LIVE_EV.last);
     return { profit: q("profit"), pay: q("pay"), band: q("band"), firm: q("firm"), foot: q("foot"), cal: q("cal"), r: { ev: r.ev, fees: r.fees, p10: r.p10, p90: r.p90, pp: r.pProfit, firm: r.firm, label: r.firmLabel, entries: r.entries, field: r.field },
              e: { ev: e.ev, fees: e.fees, p10: e.p10, p90: e.p90, pp: e.pProfit }, rowsC: document.querySelectorAll("#liveEv [data-evc]").length, rowsE: document.querySelectorAll("#liveEv [data-eve]").length,
              cRow: [...document.querySelector("#liveEv [data-evc]").children].map(x => x.textContent), proj: [LIVE_EV.last.proj, LIVE_EV.last.scale], btn: document.querySelectorAll("#liveEv button, #liveEv input, #liveEv a").length,
@@ -139,12 +139,14 @@ const projGj = {}; Object.keys(P).forEach(id => { projGj[id] = Math.round(P[id].
   // no sheet saved: our own projections, unscaled, and it says so
   delete store["cbb/" + DG + "/sheet.json"]; delete store["cbb/" + DG + "/marks.json"];
   await redo(); await redo();
-  const ns = await pg.evaluate(id => [LIVE_EV.last.scale, LIVE_EV.last.proj[id], document.querySelector('#liveEv [data-ev="foot"]').innerText], firstId);
+  const closed = await pg.evaluate(() => { const d = document.querySelector('#liveEv details[data-ev="more"]'); return [d.open, d.contains(document.querySelector('#liveEv [data-ev="foot"]')), !!document.querySelector('#liveEv [data-ev="profit"]').offsetParent]; });
+  ok(closed[0] === false && closed[1] === true && closed[2] === true, "the headline shows; the tables and the footer are in one dropdown, closed by default (" + closed.join() + ")");
+  const ns = await pg.evaluate(id => [LIVE_EV.last.scale, LIVE_EV.last.proj[id], document.querySelector('#liveEv [data-ev="foot"]').textContent], firstId);
   ok(ns[0] === 1 && ns[1] === P[firstId].fp_dk && /our own projections \(no minutes sheet saved for this slate\)/.test(ns[2]), "no sheet saved: our own projections, unscaled, said on the card");
   // no standings: the weaker estimate, labelled
   store["cbb/" + DG + "/swap.json"] = files(AT, false, true).swap;
   await redo(); await redo();
-  const w = await pg.evaluate(() => [LIVE_EV.cur.res && LIVE_EV.cur.res.field, document.querySelector('#liveEv [data-ev="foot"]').innerText]);
+  const w = await pg.evaluate(() => [LIVE_EV.cur.res && LIVE_EV.cur.res.field, document.querySelector('#liveEv [data-ev="foot"]').textContent]);
   ok(w[0] === "projected ownership" && /field: guessed from projected ownership \(no standings loaded\): weaker/.test(w[1]), "no standings on record: the weaker estimate from projected ownership, labelled (" + w[1].split("\n")[0].slice(0, 80) + ")");
   // nothing on record: what to load
   store["cbb/" + DG + "/swap.json"] = { at: AT, stand: [], ent: null };

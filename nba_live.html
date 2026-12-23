@@ -1040,23 +1040,22 @@ function liveEvPaint(sl) {
   var tm = function (ms) { return ms ? new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "?"; };
   var short = function (nm) { return String(nm || "").replace(/^CBB\s+/, "").replace(/\s*\[[^\]]*\]\s*$/, ""); };
   var firmTip = "Of the points your entries' players are expected to end with, " + Math.round(100 * r.firm) + "% are already scored. Under 30%: rough. 30 to 70%: firming. Over 70%: close.";
-  var open = load("dklive:evOpen", true);
+  var open = load("dklive:evOpen2", false);        // closed by default (Jon, 2026-12-22): the headline shows, the rest is one tap away
   host.innerHTML =
     '<div class="ev-t"><span>Tonight\'s estimate</span><span class="ev-chip ' + r.firmLabel + '" data-ev="firm" title="' + esc(firmTip) + '">' + r.firmLabel + " \u00b7 " + Math.round(100 * r.firm) + "% scored</span></div>" +
     '<div class="ev-big ' + (r.profit >= 0 ? "up" : "dn") + '" data-ev="profit">' + (r.profit >= 0 ? "+" : "") + $m(r.profit) + "<small>expected profit</small></div>" +
     '<div class="ev-l" data-ev="pay">expected payout <b>' + $m(r.ev) + "</b> on <b>" + $m(r.fees) + "</b> in fees \u00b7 " + r.entries + " entries</div>" +
     '<div class="ev-l" data-ev="band" title="Of the simulated ways the night can end, 8 in 10 pay between these two">likely payout <b>' + $m(r.p10) + "</b> to <b>" + $m(r.p90) + "</b> (8 nights in 10) \u00b7 chance of a profit <b>" + Math.round(100 * r.pProfit) + "%</b></div>" +
-    '<details data-ev="more"' + (open ? " open" : "") + "><summary>By contest and best entries</summary>" +
+    '<details data-ev="more"' + (open ? " open" : "") + "><summary>By contest, best entries and details</summary>" +
     '<div class="ev-r h"><span>Contest</span><span>n</span><span>Exp. pay</span><span>Cash</span><span>Best rank</span></div>' +
     r.contests.map(function (x) { return '<div class="ev-r" data-evc="' + esc(x.cid) + '"><span title="' + esc(x.name) + '">' + esc(short(x.name)) + "</span><span>" + x.n + "</span><span>" + $m(x.ev) + "</span><span title=\"an entry's average chance to cash; at least one cashes " + Math.round(100 * x.anyCash) + '% of the time">' + Math.round(100 * x.cash) + "%</span><span title=\"your best rank in the standings file, of " + x.of + '">' + (x.bestRank ? "#" + x.bestRank + "/" + x.of : "\u2013") + "</span></div>"; }).join("") +
     '<div class="ev-r ev-e h" style="margin-top:6px"><span>Best entries</span><span>Exp. pay</span><span>Top 1%</span><span>Rank</span></div>' +
     r.top.map(function (e) { return '<div class="ev-r ev-e" data-eve="' + esc(e.entryId) + '"><span title="' + esc(e.contest) + '">\u2026' + esc(String(e.entryId).slice(-4)) + " " + esc(short(e.contest)) + "</span><span>" + $m(e.ev) + "</span><span>" + (100 * e.top1).toFixed(1) + "%</span><span>" + (e.rank ? "#" + e.rank + "/" + e.of : "\u2013") + "</span></div>"; }).join("") +
-    "</details>" +
     '<div class="ev-f" data-ev="foot">' + (r.field === "standings" ? "field: the standings loaded " + tm(r.standAt) : "field: guessed from projected ownership (no standings loaded): weaker") +
     " \u00b7 live scores " + tm(r.at) + " \u00b7 entries from " + esc(c.src.files) + " \u00b7 points still to come: " + esc(c.src.proj) + " \u00b7 " + r.S + " simulated nights" + (prog ? " \u00b7 " + esc(prog) : "") +
     '<br><span data-ev="cal">Checked on ' + LIVE_EV.cal.n + " past nights: early estimates ran about " + Math.round(100 * LIVE_EV.cal.high) + "% above what the entries won, and the likely range held the result on " + LIVE_EV.cal.band + " of " + LIVE_EV.cal.n + ". For watching only.</span>" +
-    (r.notes.length ? '<br><span class="ev-n" data-ev="notes">' + esc(r.notes.join("; ")) + "</span>" : "") + "</div>";
-  var det = host.querySelector("details"); if (det) det.addEventListener("toggle", function () { save("dklive:evOpen", det.open); });
+    (r.notes.length ? '<br><span class="ev-n" data-ev="notes">' + esc(r.notes.join("; ")) + "</span>" : "") + "</div></details>";
+  var det = host.querySelector("details"); if (det) det.addEventListener("toggle", function () { save("dklive:evOpen2", det.open); });
 }
 /** DraftKings' points for a box line: its scoring, +1.5 a double-double, +3 more a triple-double (cbb_daily.py dk_points). */
 function dkPoints(b) {
