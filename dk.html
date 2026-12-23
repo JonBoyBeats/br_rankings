@@ -2367,7 +2367,7 @@ function pick(keepMem) {
   if (SCAN && SCAN.players) SCAN.players.forEach(function (r) { if (r.read === "fade" && !(r.fown >= SCAN_FADE_OWN)) r.read = "skip"; });
   renderScan();
   if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); apV2Paint(); }     // the Bank autopilot: this slate's review and stored plan
-  tagNatLoad(); nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
+  costLoad(); nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
   if (!CBB_ONLY && ETR) nbaFieldBuild();
 }
 // NBA's Process switch (NBA_PAR): shown from its start date, remembered in this browser
@@ -2727,14 +2727,6 @@ function cfLinePaint() {
 }
 /* Tags on the page: the line under the marks (the tags, the meter against 8 players a lineup, and after a fill what each tagged
    player got), and the cost table after the bank (tagCostPaint). */
-var TAG_NAT = { n: 0, c: {} };        // each player's count over the bank's draws before any top-up (this browser, this bank)
-function tagNatKey() { return "dktags:nat:" + (slate ? slate.draft_group_id : ""); }
-function tagNatAdd(CN, N) {
-  if (!BANK || !BANK.lineups.length) TAG_NAT = { n: 0, c: {} };
-  TAG_NAT.n += N; Object.keys(CN).forEach(function (id) { TAG_NAT.c[id] = (TAG_NAT.c[id] || 0) + CN[id]; });
-  try { localStorage.setItem(tagNatKey(), JSON.stringify(TAG_NAT)); } catch (e) {}
-}
-function tagNatLoad() { try { var v = JSON.parse(localStorage.getItem(tagNatKey()) || "null"); TAG_NAT = v && v.c ? v : { n: 0, c: {} }; } catch (e) { TAG_NAT = { n: 0, c: {} }; } }
 function tagMeter(T) {        // the tags' least and most players a lineup (8 seats)
   var pool = rows.filter(usable).length, lo = (60 * T.cores.length + 10 * T.pieces.length) / 100, hi = (100 * T.cores.length + 40 * (pool - T.cores.length)) / 100;
   return { lo: lo, hi: hi, fits: lo <= 8 + 1e-9 && hi >= 8 - 1e-9 };
@@ -2756,126 +2748,103 @@ function tagLinePaint() {
     ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% a piece) add up to the first number; the most your pool can supply (a core in every lineup, everyone else at 40%) is the second. 8 has to sit between them.">' +
     "tags ask for " + M.lo.toFixed(1) + " to " + M.hi.toFixed(1) + " of a lineup's 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
 }
-/* The cost table: per tagged player, his share of the bank's own draws (before any top-up), his share of the bank now, and the
-   average projection of his best lineups (as many as his band needs of the kept) against the average of the best `kept` lineups by
-   projection ("your typical lineup"); per untagged player who would be over the cap in those, what holding him to it costs a kept
-   lineup (his weakest lineups over the cap give way to the next best without him). After the cut and the fill, what he got. */
+/* COST (2026-12-23, Jon: "a separate step that then defines our tags ... any player that is in our player pool would get a cost analysis"). Its
+   own button, before the bank, and nothing it draws reaches the bank. (a) A free draw of TAGS.costFree lineups under the draw rules, no tags and no
+   caps. (b) For EVERY pool player (not Out, not faded, not left out), TAGS.costPer lineups that must hold him, nobody else constrained. A lineup's
+   worth is its projection (Gajewski's, as the lineups are ranked everywhere). The best TAGS.costN of everything drawn is "your best lineups";
+   a player's cost is their average projection minus the average of the best TAGS.costN lineups that hold him: 0 for a player the best lineups
+   already hold, in lineup points. Beside it his share of the free draw and, from the saved minutes sheet, his edge ((hand - Gajewski minutes) x
+   Gajewski's points a minute), upside ((high - Gajewski minutes) x rate) and downside ((hand - low) x rate; the sheet's floor stands in for low).
+   The edge is shown only: it never enters a projection. No suggestion and no automatic tag: Jon tags from the view, then BANK from scratch. */
+var COSTV = null, TAGVIEW = { k: "cost", dir: 1, busy: "", running: false };
+function costKey() { return "dktags:cost:" + (slate ? slate.draft_group_id : ""); }
+function costLoad() { COSTV = null; try { var v = JSON.parse(localStorage.getItem(costKey()) || "null"); if (v && v.rows) COSTV = v; } catch (e) {} }
+async function costRun() {
+  if (!tagsOn() || TAGVIEW.running) return;
+  TAGVIEW.running = true;
+  var say = function (m) { TAGVIEW.busy = m; var b = $("tagBusy"); if (b) b.textContent = m; return tick(); };
+  try {
+    var cx = ctx(), dr = drawRules(), t0 = Date.now(), pj = {}, N = TAGS.costN, all = [], seen = {}, by = {};
+    cx.progress = function () { return tick(); };
+    rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
+    var take = function (lineups) { lineups.forEach(function (L) { var k = L.ids.slice().sort().join(","); if (seen[k]) return; seen[k] = 1; var x = { ids: L.ids, v: L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0) }; all.push(x); L.ids.forEach(function (id) { (by[id] = by[id] || []).push(x.v); }); }); };
+    await say("Cost: the free draw (" + TAGS.costFree + " lineups, no tags, no caps)\u2026");
+    var free = await DKSim.pool(cx, dr, TAGS.costFree), fc = {}, fn = free.lineups.length;
+    free.lineups.forEach(function (L) { L.ids.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
+    take(free.lineups);
+    var pool = rows.filter(usable), drew = fn;
+    for (var i = 0; i < pool.length; i++) {
+      await say("Cost: " + shortName(pool[i].name) + " (" + (i + 1) + " of " + pool.length + ")\u2026");
+      var res = await DKSim.pool(cx, Object.assign({}, dr, { conds: (dr.conds || []).concat([{ type: "min", ids: [pool[i].id], n: 1 }]) }), TAGS.costPer);
+      drew += res.lineups.length; take(res.lineups);
+    }
+    var top = function (a) { a = a.slice().sort(function (x, y) { return y - x; }).slice(0, N); return a.length ? a.reduce(function (t, v) { return t + v; }, 0) / a.length : null; };
+    var base = top(all.map(function (x) { return x.v; })), out = { at: new Date().toISOString(), ms: 0, base: base, N: N, free: fn, per: TAGS.costPer, drew: drew, players: pool.length, rows: {} };
+    pool.forEach(function (r) { var m = top(by[r.id] || []); out.rows[r.id] = { cost: m == null ? null : Math.max(0, Math.round(100 * (base - m)) / 100), n: Math.min(N, (by[r.id] || []).length), free: fn ? Math.round(1000 * (fc[r.id] || 0) / fn) / 1000 : 0 }; });
+    out.ms = Date.now() - t0; COSTV = out;
+    try { localStorage.setItem(costKey(), JSON.stringify(out)); } catch (e) {}
+    TAGVIEW.busy = "";
+  } catch (e) { TAGVIEW.busy = "Cost failed: " + e.message; }
+  TAGVIEW.running = false; tagCostPaint();
+}
+// the view's rows: every pool player and every fade; the cost run's numbers when there is one, the sheet's edge, and what the bank / cut / fill gave him
 function tagCost() {
-  var T = tagTargets(); if (!T || !BANK || !BANK.lineups.length) return null;
+  var T = tagTargets(); if (!T) return null;
   var pj = {}; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
-  var BL = BANK.lineups, list = [];
-  BL.forEach(function (L, bi) { if (isTest(bi) || !L.ids.every(function (id) { var r = byId(id); return r && usable(r); })) return; list.push({ bi: bi, ids: L.ids, v: L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0) }); });
-  list.sort(function (a, b) { return b.v - a.v || a.bi - b.bi; });
-  var K = Math.min(list.length, +($("cutKeep") && $("cutKeep").value) || 2000); if (!K) return null;
-  var top = list.slice(0, K), base = top.reduce(function (t, x) { return t + x.v; }, 0) / K, cTop = {}, cAll = {};
-  top.forEach(function (x) { x.ids.forEach(function (id) { cTop[id] = (cTop[id] || 0) + 1; }); });
-  list.forEach(function (x) { x.ids.forEach(function (id) { cAll[id] = (cAll[id] || 0) + 1; }); });
-  var kept = null, kc = {}; if (CUT && CUT.keep && CUT.keep.length) { kept = CUT.keep.length; CUT.keep.forEach(function (bi) { BL[bi] && BL[bi].ids.forEach(function (id) { kc[id] = (kc[id] || 0) + 1; }); }); }
-  var got = nbaLeanGot(), out = { base: base, K: K, bank: list.length, rows: [], caps: [], kept: kept, entered: got ? got._n : null };
-  T.list.forEach(function (x) {
-    var needN = Math.ceil(T.cut[x.id] * K - 1e-9), mine = [], i;
-    for (i = 0; i < list.length && mine.length < needN; i++) if (list[i].ids.indexOf(x.id) >= 0) mine.push(list[i].v);
-    out.rows.push({ id: x.id, kind: x.kind, nat: TAG_NAT.n ? (TAG_NAT.c[x.id] || 0) / TAG_NAT.n : null, bank: (cAll[x.id] || 0) / list.length, natTop: (cTop[x.id] || 0) / K,
-      need: needN, have: mine.length, cost: mine.length ? mine.reduce(function (a, b) { return a + b; }, 0) / mine.length - base : null,
-      kept: kept ? (kc[x.id] || 0) / kept : null, got: got ? got[x.id] || 0 : null });
-  });
-  // every pool player (the Cost view): what a piece's and a core's worth of his best lineups costs against the typical lineup, and his
-  // minutes edge from the saved sheet (display only: the lineups are ranked on Gajewski's projection, never on the hand numbers)
-  var n10 = Math.ceil(TAGS.piece * K - 1e-9), nC = Math.ceil(TAGS.cutCore * K - 1e-9), SP = (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players) || {};
+  var BL = (BANK && BANK.lineups) || [], nB = 0, cAll = {}, kept = null, kc = {};
+  BL.forEach(function (L, bi) { if (isTest(bi) || !L.ids.every(function (id) { var r = byId(id); return r && usable(r); })) return; nB++; L.ids.forEach(function (id) { cAll[id] = (cAll[id] || 0) + 1; }); });
+  if (CUT && CUT.keep && CUT.keep.length) { kept = CUT.keep.length; CUT.keep.forEach(function (bi) { BL[bi] && BL[bi].ids.forEach(function (id) { kc[id] = (kc[id] || 0) + 1; }); }); }
+  var got = nbaLeanGot(), SP = (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players) || {}, CV = (COSTV && COSTV.rows) || {};
   var num = function (v) { return v == null || v === "" || isNaN(+v) ? null : +v; };
-  out.n10 = n10; out.nC = nC; out.all = [];
+  var out = { cost: COSTV, bank: nB, kept: kept, entered: got ? got._n : null, all: [] };
   rows.forEach(function (r) {
     if (r.status === "Out") return;
     var fade = !!state.excl[r.id]; if (!usable(r) && !fade) return;
-    var sum = 0, n = 0, c10 = null, cC = null, i;
-    if (!fade) for (i = 0; i < list.length && n < nC; i++) if (list[i].ids.indexOf(r.id) >= 0) { sum += list[i].v; n++; if (n === n10) c10 = sum / n - base; }
-    if (n && n < n10) c10 = sum / n - base; if (n) cC = sum / n - base;
-    var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), gf = num(sh.gj_fp), lo = num(sh.low != null ? sh.low : sh.floor), hi = num(sh.high), rate = gm && gf != null ? gf / gm : null;
+    var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), gf = num(sh.gj_fp), lo = num(sh.low != null ? sh.low : sh.floor), hi = num(sh.high), rate = gm && gf != null ? gf / gm : null, cv = CV[r.id] || null;
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, proj: pj[r.id] || 0, tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
-      bank: fade ? null : (cAll[r.id] || 0) / list.length, have: n, typ: fade ? null : (cTop[r.id] || 0) / K, c10: c10, cC: cC, thin10: n < n10, thinC: n < nC,
+      cost: cv ? cv.cost : null, costN: cv ? cv.n : null, free: cv ? cv.free : null,
       edge: rate != null && hm != null ? (hm - gm) * rate : null, up: rate != null && hi != null ? (hi - gm) * rate : null, down: rate != null && hm != null && lo != null ? (hm - lo) * rate : null,
-      kept: kept && !fade ? (kc[r.id] || 0) / kept : null, got: got && !fade ? got[r.id] || 0 : null, cap: null });
+      bank: nB && !fade ? (cAll[r.id] || 0) / nB : null, kept: kept && !fade ? (kc[r.id] || 0) / kept : null, got: got && !fade ? got[r.id] || 0 : null });
   });
-  var capN = Math.floor(TAGS.cap * K + 1e-9);
-  Object.keys(T.max).forEach(function (id) {
-    if ((cTop[id] || 0) <= capN) return;
-    var ex = cTop[id] - capN, lost = 0, n = 0, i;
-    for (i = K - 1; i >= 0 && n < ex; i--) if (top[i].ids.indexOf(id) >= 0) { lost += top[i].v; n++; }
-    var gain = 0, m = 0; for (i = K; i < list.length && m < ex; i++) if (list[i].ids.indexOf(id) < 0) { gain += list[i].v; m++; }
-    out.caps.push({ id: id, piece: pieceOn(id), share: cTop[id] / K, cost: m === n ? (gain - lost) / K : null, per: m === n && n ? (gain - lost) / n : null, kept: kept ? (kc[id] || 0) / kept : null, got: got ? got[id] || 0 : null });
-    out.all.forEach(function (x) { if (x.id === id) x.cap = m === n && n ? (gain - lost) / n : null; });
-  });
-  out.caps.sort(function (a, b) { return b.share - a.share; });
   return out;
 }
-var TAGVIEW = { k: "typ", dir: -1, busy: "" };
 function tagCostPaint() {
   var el = $("tagCost"); if (!el) return;
   var C = tagCost(); el.hidden = !C; if (!C) return;
-  var pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; };
-  var pts = function (v) { return v == null ? "\u2013" : (v > 0 ? "+" : "") + v.toFixed(1); }, col = function (v) { return v == null ? "" : v <= -3 ? ' style="color:var(--bad);font-weight:600"' : v <= -1.5 ? ' style="color:#e0a030"' : ""; };
+  var pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; }, pts = function (v) { return v == null ? "\u2013" : (v > 0 ? "+" : "") + v.toFixed(1); };
+  var ccol = function (v) { return v == null ? "" : v >= 3 ? ' style="color:var(--bad);font-weight:600"' : v >= 1.5 ? ' style="color:#e0a030"' : v < 0.05 ? ' style="color:var(--live)"' : ""; };
   var ecol = function (v) { return v == null || Math.abs(v) < 0.75 ? "" : ' style="color:var(' + (v > 0 ? "--live" : "--bad") + ')"'; };
   var gotCell = function (g, lo, hi) { if (g == null) return '<td class="r">\u2013</td>'; var miss = 100 * g < lo - 0.5 || (hi != null && 100 * g > hi + 0.5); return '<td class="r" style="color:var(' + (miss ? "--bad" : "--live") + ')">' + pc(g) + "</td>"; };
-  var cols = [["name", "Player", ""], ["sal", "Sal", "His salary"], ["proj", "Proj", "The projection the lineups are ranked on (Gajewski's, plus your board bump)"], ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"],
-    ["bank", "Bank", "His share of the banked lineups"], ["typ", "Typical", "His share of your typical lineups: the best " + C.K + " banked by projection, no tags"],
-    ["c10", "Piece cost", "The average projection of his best " + C.n10 + " banked lineups (a piece's 10% of the kept) minus your typical lineup's. Near 0 or above: free. \u22123 or worse: every lineup with him gives up real projection"],
-    ["cC", "Core cost", "The same over his best " + C.nC + " banked lineups (a core's share of the kept). A * means the bank holds fewer than that: scout him or top up"],
-    ["cap", "Cap cost", "Only for a player in over 40% of your typical lineups: what each of his lineups over the cap gives up to the next best without him. Tag him a core to lift the cap"],
-    ["edge", "Min edge", "Your minutes minus Gajewski's, times Gajewski's points a minute (from your saved minutes sheet). Display only: it never enters the projection"],
+  var V = C.cost, cols = [["name", "Player", ""], ["sal", "Sal", "His salary"], ["proj", "Proj", "The projection the lineups are ranked on (Gajewski's, plus your board bump)"], ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"],
+    ["cost", "Cost", "Lineup points given up to play him: the average projection of your best " + TAGS.costN + " lineups minus the average of the best " + TAGS.costN + " lineups that hold him. 0: your best lineups already hold him. 3 or more: every lineup with him gives up real projection"],
+    ["free", "Free share", "His share of the free draw: how often he comes up with no tags and no caps"],
+    ["edge", "Min edge", "Your minutes minus Gajewski's, times Gajewski's points a minute (from your saved minutes sheet). Shown only: it never enters the projection"],
     ["up", "Upside", "Your high minutes minus Gajewski's minutes, times his points a minute"], ["down", "Downside", "Your minutes minus your low minutes, times his points a minute: what a bad night costs"],
-    ["kept", "Kept", "His share of the lineups kept by the cut"], ["got", "Entered", "His share of the lineups entered, against his band"]];
+    ["bank", "Bank", "His share of the banked lineups (after BANK)"], ["kept", "Kept", "His share of the lineups kept by the cut (a core needs 45% there for the fill to reach 60%)"], ["got", "Entered", "His share of the lineups entered, against his band"]];
   var k = TAGVIEW.k, dir = TAGVIEW.dir, ord = { core: 3, piece: 2, "": 1, fade: 0 };
   var val = function (x) { return k === "tag" ? ord[x.tag] : x[k]; };
   var list = C.all.slice().sort(function (a, b) {
-    var va = val(a), vb = val(b); if (va == null && vb == null) return a.name < b.name ? -1 : 1; if (va == null) return 1; if (vb == null) return -1;
+    var va = val(a), vb = val(b); if (va == null && vb == null) return b.proj - a.proj; if (va == null) return 1; if (vb == null) return -1;
     if (typeof va === "string") return dir * (va < vb ? -1 : va > vb ? 1 : 0);
-    return dir * (va - vb) || (a.name < b.name ? -1 : 1);
+    return dir * (va - vb) || b.proj - a.proj;
   });
   var open = !$("tagCostBox") || $("tagCostBox").open;
-  el.innerHTML = '<details' + (open ? " open" : "") + ' id="tagCostBox"><summary><b>Cost: what each player costs to play</b> <span class="mut">(typical lineup: the best ' + C.K + " of the " + C.bank + " banked by projection, " + C.base.toFixed(1) + " points)</span></summary>" +
-    '<div class="opts" style="padding:4px 0"><button type="button" id="tagScout" style="height:28px" title="For every pool player with too few banked lineups to cost him as a piece, a small draw of lineups that hold him (added to the bank)">Scout thin players</button>' +
-    '<button type="button" id="tagTop" style="height:28px" title="After you tag: draws only the lineups your cores and pieces are short of (added to the bank you have; not a new bank). Then CUT and FILL">Top up for my tags</button>' +
-    '<span class="mut" id="tagBusy">' + esc(TAGVIEW.busy) + "</span></div>" +
+  el.innerHTML = '<details' + (open ? " open" : "") + ' id="tagCostBox"><summary><b>Cost: what each player costs to play</b></summary>' +
+    '<div class="opts" style="padding:4px 0"><button type="button" id="costRun" class="primary" style="height:30px"' + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + " free lineups (no tags, no caps), then " + TAGS.costPer + ' lineups that must hold each pool player. Run it after your projections are set; run it again if they change">COST</button> ' +
+    '<span class="mut" id="tagBusy">' + esc(TAGVIEW.busy) + "</span>" +
+    '<span class="mut" id="costMeta">' + (V ? "Last run " + new Date(V.at).toLocaleTimeString() + ": " + V.players + " players, " + V.drew + " lineups drawn in " + Math.round(V.ms / 1000) + " s; your best " + V.N + " lineups average " + V.base.toFixed(1) + " points." : "Not run yet on this slate: press COST (before BANK).") + "</span></div>" +
     '<table class="contests" id="tagCostTbl"><tr>' + cols.map(function (c) { return '<th' + (c[0] === "name" || c[0] === "tag" ? "" : ' class="r"') + ' data-tsort="' + c[0] + '" style="cursor:pointer" title="' + esc(c[2]) + '">' + c[1] + (k === c[0] ? (dir < 0 ? " \u25be" : " \u25b4") : "") + "</th>"; }).join("") + "</tr>" +
     list.map(function (x) {
-      var lo = x.tag === "core" ? 100 * TAGS.core : x.tag === "piece" ? 100 * TAGS.piece : 0, hi = x.tag === "core" ? null : x.tag === "fade" ? 0 : 100 * TAGS.cap, isT = x.tag === "core" || x.tag === "piece";
-      return "<tr" + (isT ? ' data-tag-row="' + esc(x.id) + '"' : "") + ' data-cost-row="' + esc(x.id) + '"' + (x.cap != null ? ' data-cap-row="' + esc(x.id) + '"' : "") + "><td>" + esc(x.name) + ' <span class="mut">' + esc(x.team || "") + '</span></td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + x.proj.toFixed(1) + "</td>" +
+      var lo = x.tag === "core" ? 100 * TAGS.core : x.tag === "piece" ? 100 * TAGS.piece : 0, hi = x.tag === "core" ? null : x.tag === "fade" ? 0 : 100 * TAGS.cap;
+      return '<tr data-cost-row="' + esc(x.id) + '" data-tag="' + x.tag + '"><td>' + esc(x.name) + ' <span class="mut">' + esc(x.team || "") + '</span></td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + x.proj.toFixed(1) + "</td>" +
         '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Tap: core. Again: piece. Again: clear">' + (x.tag === "piece" ? "P" : "C") + '</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td>' +
-        '<td class="r">' + pc(x.bank) + '</td><td class="r">' + pc(x.typ) + '</td><td class="r"' + col(x.c10) + ">" + pts(x.c10) + (x.c10 != null && x.thin10 ? '<span class="mut" title="Only ' + x.have + " banked lineups hold him (a piece needs " + C.n10 + ')">*</span>' : "") +
-        '</td><td class="r"' + col(x.cC) + ">" + pts(x.cC) + (x.cC != null && x.thinC ? '<span class="mut" title="Only ' + x.have + " banked lineups hold him (a core needs " + C.nC + ')">*</span>' : "") + '</td><td class="r"' + col(x.cap) + ">" + pts(x.cap) + "</td>" +
-        '<td class="r"' + ecol(x.edge) + ">" + pts(x.edge) + '</td><td class="r"' + ecol(x.up) + ">" + pts(x.up) + '</td><td class="r">' + (x.down == null ? "\u2013" : x.down.toFixed(1)) + "</td>" +
+        '<td class="r"' + ccol(x.cost) + ">" + (x.cost == null ? "\u2013" : x.cost.toFixed(1)) + (x.cost != null && x.costN < TAGS.costN ? '<span class="mut" title="Only ' + x.costN + ' lineups could be drawn with him">*</span>' : "") + '</td><td class="r">' + pc(x.free) + "</td>" +
+        '<td class="r"' + ecol(x.edge) + ">" + pts(x.edge) + '</td><td class="r"' + ecol(x.up) + ">" + pts(x.up) + '</td><td class="r">' + (x.down == null ? "\u2013" : x.down.toFixed(1)) + '</td><td class="r">' + pc(x.bank) + "</td>" +
         gotCell(x.kept, x.tag === "core" ? 100 * TAGS.cutCore : lo, hi) + gotCell(x.got, lo, hi) + "</tr>"; }).join("") +
-    '</table><div class="note mut">Bank first with no tags (nobody capped), read this, tag here or on the board, then Top up for my tags, CUT, FILL. A * is a cost over fewer lineups than the tag needs. The minutes edge is yours from the saved sheet and is shown only: lineups are ranked on Gajewski\'s projection.</div></details>';
-}
-/* The two draws from the Cost view: lineups forced to hold one player, added to the bank you have (bankAdd; the cut and the fill are cleared as after
-   any draw). Scout: every pool player with fewer banked lineups than a piece needs of the kept gets TAGS.scout of them. Top up: each core and piece
-   short of his supply (BANK_SUPPLY.k x his kept share x the keep) gets the shortfall, his lineups holding several tagged players at once when the
-   tags' kept shares add up to more than one a lineup (as the bank's own top-ups do). */
-async function tagDraw(kind) {
-  var T = tagTargets(); if (!T || !BANK || !BANK.lineups.length || TAGVIEW.running) return;
-  TAGVIEW.running = true;
-  var say = function (m) { TAGVIEW.busy = " " + m; var b = $("tagBusy"); if (b) b.textContent = TAGVIEW.busy; return tick(); };
-  try {
-    var cx = ctx(), dr = drawRules(), K = Math.min(BANK.lineups.length, +($("cutKeep") && $("cutKeep").value) || 2000), cnt = {}, t0 = Date.now(), total = 0, jobs = [];
-    BANK.lineups.forEach(function (L, bi) { if (isTest(bi) || !L.ids.every(function (id) { var r = byId(id); return r && usable(r); })) return; L.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
-    if (kind === "scout") { var n10 = Math.ceil(TAGS.piece * K - 1e-9); rows.filter(usable).forEach(function (r) { if ((cnt[r.id] || 0) < n10) jobs.push({ id: r.id, n: Math.min(TAGS.scout, n10 - (cnt[r.id] || 0)), conds: [{ type: "min", ids: [r.id], n: 1 }] }); }); }
-    else {
-      var ids = Object.keys(T.cut), tSum = ids.reduce(function (t, id) { return t + T.cut[id]; }, 0), mJ = Math.min(BANK_SUPPLY.jointMax, ids.length, Math.ceil(tSum - 1e-9));
-      ids.forEach(function (id) { var want = Math.ceil(BANK_SUPPLY.k * T.cut[id] * K - 1e-9), sh = want - (cnt[id] || 0); if (sh > 0) jobs.push({ id: id, n: Math.ceil(BANK_SUPPLY.over * sh), conds: [{ type: "min", ids: [id], n: 1 }].concat(mJ >= 2 ? [{ type: "min", ids: ids, n: mJ }] : []) }); });
-      jobs.sort(function (a, b) { return b.n - a.n; });
-    }
-    for (var i = 0; i < jobs.length; i++) {
-      var j = jobs[i], r = byId(j.id);
-      await say((kind === "scout" ? "Scouting " : "Topping up ") + (r ? shortName(r.name) : j.id) + " (" + (i + 1) + " of " + jobs.length + ")\u2026");
-      var res = await DKSim.pool(cx, Object.assign({}, dr, { conds: (dr.conds || []).concat(j.conds) }), j.n);
-      total += bankAdd(res.lineups, kind === "scout" ? "Cost scouting" : "Tags top-up");
-    }
-    TAGVIEW.busy = " " + (jobs.length ? (kind === "scout" ? "Scouted " : "Topped up ") + jobs.length + " player" + (jobs.length === 1 ? "" : "s") + ": " + total + " new lineups in " + Math.round((Date.now() - t0) / 1000) + " s." + (kind === "scout" ? "" : " Now CUT and FILL.") : kind === "scout" ? "Nobody is thin: every pool player has enough banked lineups." : "Nothing to top up: the bank already holds enough of every tagged player.");
-  } catch (e) { TAGVIEW.busy = " Failed: " + e.message; }
-  TAGVIEW.running = false; renderBank(); tagCostPaint();
+    '</table><div class="note mut">The order: set your projections, COST, tag here (or on the board), then BANK from scratch, CUT, FILL. A fade or a new player has no cost until the next run. The minutes edge is yours from the saved sheet and is shown only: lineups are ranked on Gajewski\'s projection.</div></details>';
 }
 function renderPlayers() {
-  cfLinePaint(); tagLinePaint();
+  cfLinePaint(); tagLinePaint(); if (!TAGVIEW.running) tagCostPaint();
   fieldBuildPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -4018,8 +3987,8 @@ function bankAdd(lineups, tag) {
    player's supply share, nobody capped); THE CUT (tagCut) AND THE FILL (alistPlan o.min / o.max, o.hard) HOLD THE BANDS, the tagged
    players seated first: the cut seats every short core (to TAGS.cutCore of the kept: the fill's supply) and piece with the caps off (the one with the least spare supply first, his
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
-   The cost table (tagCostPaint) after the bank: what each tag, and the cap, costs in projection. Late swap is unchanged. */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, scout: 40, version: "cbb-2026-12-23-tags" };
+   The Cost view (costRun, its own button before the bank): what each pool player costs in projection. Late swap is unchanged. */
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costN: 20, version: "cbb-2026-12-23-tags" };
 function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 function tagTargets() {        // the shape of nbaLeanTargets: {min, max, cores, pieces, list: [{id, kind: core | piece, own, t (%)}]}
@@ -5762,7 +5731,7 @@ function alistPlan(cands, sizes, o) {
     for (var q = 0; q < picked.length; q++) { var c2 = 0, pi = picked[q].ids; for (var z = 0; z < 8; z++) if (pi.indexOf(y.ids[z]) >= 0) c2++; if (c2 > sh) return false; }
     return true;
   };
-  var sh0 = loosened, sStep = Math.max(1, Math.ceil(T * 0.05));
+  var sh0 = loosened, mustLoose = 0, sStep = Math.max(1, Math.ceil(T * 0.05));
   for (; seatsLeft() > 0 && sRelax <= T; sRelax += sStep)
   for (var sh = sh0; sh <= 7 && seatsLeft() > 0; sh++) {
     if (sh > loosened) loosened = sh;
@@ -5770,16 +5739,22 @@ function alistPlan(cands, sizes, o) {
       // the next `look` lineups that pass, in rank order; the one holding the most core players behind their pace, ties to the rank
       var done = T - seatsLeft(), behind = anyS ? cores.filter(function (id) { return sHave[id] < needS[id] && sHave[id] < needS[id] * (done + 1) / T; }) : [];
       var win = -1, winHit = -1, seen = 0, first = -1, winMust = -1;
-      // o.hard (Tags): a tagged player who must be in every seat left is searched for through the whole list, as the A-list does
+      // o.hard (Tags): a tagged player who must be in every seat left is searched for through the whole list, as the A-list does; when no
+      // lineup that differs enough holds him, this one seat lets the shared-players rule go a player at a time (said in mustLoose)
       var leftS = seatsLeft(), mustS = o.hard && anyS ? cores.filter(function (id) { return needS[id] - sHave[id] >= leftS; }) : [];
-      for (var j2 = from; j2 < cands.length && (seen < look || (mustS.length && winMust < mustS.length)); j2++) {
-        var y = cands[j2]; if (!passes(y, sh)) continue;
-        if (first < 0) first = j2;
-        seen++;
-        var hit = 0; for (var m2 = 0; m2 < behind.length; m2++) if (y.ids.indexOf(behind[m2]) >= 0) hit += o.hard ? 1 + (needS[behind[m2]] * (done + 1) / T - sHave[behind[m2]]) : 1;      // o.hard (Tags): the further behind his pace, the more he counts
-        var mhS = 0; for (var m4 = 0; m4 < mustS.length; m4++) if (y.ids.indexOf(mustS[m4]) >= 0) mhS++;
-        if (mhS > winMust || (mhS === winMust && seen <= look && hit > winHit)) { win = j2; winMust = mhS; winHit = hit; }
-        if (!behind.length && !mustS.length) break;
+      for (var shx = sh; ; shx++) {
+        win = -1; winHit = -1; seen = 0; first = -1; winMust = -1;
+        for (var j2 = from; j2 < cands.length && (seen < look || (mustS.length && winMust < mustS.length)); j2++) {
+          var y = cands[j2]; if (!passes(y, shx)) continue;
+          if (first < 0) first = j2;
+          seen++;
+          var hit = 0; for (var m2 = 0; m2 < behind.length; m2++) if (y.ids.indexOf(behind[m2]) >= 0) hit += o.hard ? 1 + (needS[behind[m2]] * (done + 1) / T - sHave[behind[m2]]) : 1;      // o.hard (Tags): the further behind his pace, the more he counts
+          var mhS = 0; for (var m4 = 0; m4 < mustS.length; m4++) if (y.ids.indexOf(mustS[m4]) >= 0) mhS++;
+          if (mhS > winMust || (mhS === winMust && seen <= look && hit > winHit)) { win = j2; winMust = mhS; winHit = hit; }
+          if (!behind.length && !mustS.length) break;
+        }
+        if (shx === sh) var win0 = win;
+        if (!(o.hard && mustS.length && winMust < 1 && shx < 7)) { if (shx > sh && winMust < 1) win = win0; else if (shx > sh) mustLoose++; break; }
       }
       if (win < 0) break;
       var w = cands[win], bi2 = -1; for (var i2 = 0; i2 < room.length; i2++) if (room[i2] > 0 && (bi2 < 0 || room[i2] > room[bi2])) bi2 = i2;
@@ -5792,7 +5767,7 @@ function alistPlan(cands, sizes, o) {
   var N = sizes.reduce(function (a, b) { return a + b; }, 0), maxId = null, maxC = 0;
   Object.keys(cnt).forEach(function (id) { if (cnt[id] > maxC) { maxC = cnt[id]; maxId = id; } });
   return { alist: chosen.map(function (x) { return x.bi; }), into: into, cores: have, need: need, n: n, spread: spread, spreadCores: sHave, spreadNeed: sNeed, loosened: loosened, expoLoosened: [aRelax, seatsLeft() > 0 ? sRelax : Math.max(0, sRelax - sStep)], short: seatsLeft(), N: N, maxExpo: N ? maxC / N : 0, maxId: maxId,
-    needs: needA, spreadNeeds: needS, seats: T, aCount: aCnt, sCount: sCnt,      // per player: his A-list / spread need and count (the leans' record)
+    needs: needA, spreadNeeds: needS, seats: T, mustLoose: mustLoose, aCount: aCnt, sCount: sCnt,      // per player: his A-list / spread need and count (the leans' record)
     over: Object.keys(oMax).filter(function (id) { return (aCnt[id] || 0) > maxLim(id, n) || (sCnt[id] || 0) > maxLim(id, T); }) };
 }
 /* The plan, pure (tests call it with made-up lineups): cands ranked best first, each {bi, ids, room (its contests left under Max
@@ -8943,7 +8918,6 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var CN = {}, cAdd = function (x, d) { x.ids.forEach(function (id) { CN[id] = (CN[id] || 0) + d; }); };
   L.forEach(function (x) { cAdd(x, 1); });
   var cnt = function (id) { return CN[id] || 0; };
-  if (tagsOn() && !(opt && opt.noBank)) tagNatAdd(CN, N);      // each player's share of the draw before any top-up (the cost table's 'without help')
   var need = {}, cap = {};
   mins.forEach(function (id) { need[id] = Math.ceil(fl[id] / 100 * N - 1e-9); });
   maxs.forEach(function (id) {
@@ -10183,12 +10157,11 @@ try { if (localStorage.getItem("dkcbb:proc") === "tags") $("cbbProc").value = "t
 $("tagCost").addEventListener("click", function (e) {
   var b = e.target.closest("button, th[data-tsort]"); if (!b) return;
   if (b.dataset.tsort) { if (TAGVIEW.k === b.dataset.tsort) TAGVIEW.dir = -TAGVIEW.dir; else { TAGVIEW.k = b.dataset.tsort; TAGVIEW.dir = b.dataset.tsort === "name" ? 1 : -1; } tagCostPaint(); return; }
-  if (b.id === "tagScout") { tagDraw("scout"); return; }
-  if (b.id === "tagTop") { tagDraw("top"); return; }
+  if (b.id === "costRun") { costRun(); return; }
   if (b.dataset.tcyc) { var id = b.dataset.tcyc, r = byId(id); if (r && state.excl[id]) togglePool(id); tagCycle(id); return; }
   if (b.dataset.tfade) { var id2 = b.dataset.tfade; if (state.stars) delete state.stars[id2]; if (state.pieces) delete state.pieces[id2]; togglePool(id2); tagCostPaint(); return; }
 });
-$("cbbProc").addEventListener("change", function () { try { localStorage.setItem("dkcbb:proc", $("cbbProc").value); } catch (e) {} tagNatLoad(); renderPlayers(); if (view.panel) renderTeamPanel(); renderBank(); });
+$("cbbProc").addEventListener("change", function () { try { localStorage.setItem("dkcbb:proc", $("cbbProc").value); } catch (e) {} renderPlayers(); if (view.panel) renderTeamPanel(); renderBank(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
   if (!e.target.closest(".sddismiss")) return;

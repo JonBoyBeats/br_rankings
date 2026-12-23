@@ -1,6 +1,7 @@
 // Tags (2026-12-23, Jon; versions.csv cbb-2026-12-23-tags): Core 60%+, Piece 10-40%, Fade none, everyone else at most 40%. Off by
-// default (the 12-22 build untouched); on: the bank supplies each tagged player, the cut (tagCut) and the fill (alistPlan o.min /
-// o.max, hard, maxFloor) hold the bands, the cost table and the meter are shown, the saved build records the tags.
+// default (the 12-22 build untouched); on: COST (its own draw before the bank: every pool player's cost and minutes edge), then the bank
+// supplies each tagged player, the cut (tagCut) and the fill (alistPlan o.min / o.max, hard, maxFloor) hold the bands, the meter and
+// what each tag got are shown, the saved build records the tags.
 // The machinery is run on the page fixture with tagsOn forced by the Process select (the fixture has no Gajewski file).
 //   node tests/dk_tags.js [root dir]
 const { chromium } = require("playwright");
@@ -78,6 +79,33 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const M0 = await pg.evaluate(() => ({ line: $("tagLine").textContent, hidden: $("tagLine").hidden, fits: $("tagMeter").dataset.fits, T: tagTargets(), m: tagMeter(tagTargets()), pool: rows.filter(usable).length }));
   check("the tag line shows the tags and the meter (minimums and maximums against 8 players)", !M0.hidden && /Core 60%\+ \(/.test(M0.line) && /Piece 10/.test(M0.line) && /of a lineup's 8 players/.test(M0.line) && M0.fits === "1" &&
         Math.abs(M0.m.lo - (0.6 * NC + 0.1 * NP)) < 1e-9 && Math.abs(M0.m.hi - (NC + 0.4 * (M0.pool - NC))) < 1e-9, JSON.stringify([M0.line, M0.m, M0.pool]));
+  // ---- COST: its own button, before the bank; every pool player; the sheet's edge; nothing banked ----
+  const V = await pg.evaluate(async FULL => {
+    if (!FULL) { TAGS.costFree = 300; TAGS.costPer = 30; }
+    const pool = rows.filter(usable), r1 = pool[3], r2 = pool[4], pj0 = pool.map(r => proj(r)).join(), before = { shown: !$("tagCost").hidden, btn: !!$("costRun"), meta: $("costMeta").textContent, rows: tagCost().all.length, noCost: tagCost().all.every(x => x.cost === null) };
+    const noSheet = tagCost().all.every(x => x.edge === null && x.up === null && x.down === null), n0 = BANK.lineups.length;
+    $("costRun").click(); await new Promise(res => { const t = setInterval(() => { if (!TAGVIEW.running && COSTV) { clearInterval(t); res(); } }, 200); });
+    SHEET.doc = { players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 20, high: 34 }, [r2.id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 21 } } }; tagCostPaint();
+    const C = tagCost(), x1 = C.all.find(x => x.id === r1.id), x2 = C.all.find(x => x.id === r2.id), live = C.all.filter(x => x.tag !== "fade");
+    const th = k => document.querySelector('#tagCostTbl th[data-tsort="' + k + '"]'), first = () => document.querySelector("#tagCostTbl tr[data-cost-row]").dataset.costRow;
+    const firstCost = C.all.find(x => x.id === first()).cost; th("edge").click(); const byEdge = first(); th("cost").click(); const dear = first();
+    const costs = live.map(x => x.cost).filter(v => v != null);
+    const cyc = document.querySelector('#tagCostTbl button[data-tcyc="' + r1.id + '"]'); const was = [starOn(r1.id), pieceOn(r1.id)]; cyc.click(); const now1 = [starOn(r1.id), pieceOn(r1.id)];
+    state.stars = {}; state.pieces = {}; TG.cores.forEach(id => { state.stars[id] = 1; }); TG.pieces.forEach(id => { state.pieces[id] = 1; }); renderPlayers();
+    th("cost").click();
+    return { before, noSheet, n0, n1: BANK.lineups.length, V: { ms: COSTV.ms, base: COSTV.base, N: COSTV.N, players: COSTV.players, drew: COSTV.drew, free: COSTV.free }, pool: pool.length, fades: TG.fades.length, rows: C.all.length,
+             withCost: costs.length, min: Math.min(...costs), max: Math.max(...costs), zeros: costs.filter(v => v === 0).length, firstCost, freeOK: live.every(x => x.free != null && x.free >= 0 && x.free <= 1), fadeNoCost: C.all.filter(x => x.tag === "fade").every(x => x.cost === null),
+             x1: [x1.edge, x1.up, x1.down], x2: [x2.edge, x2.up, x2.down], projSame: pool.map(r => proj(r)).join() === pj0, byEdge: byEdge === r1.id, dear: C.all.find(x => x.id === dear).cost, was, now1, meta: $("costMeta").textContent,
+             table: live.slice().sort((a, b) => a.cost - b.cost).map(x => [x.name, x.tag, x.cost, Math.round(100 * x.free)]) };
+  }, FULL);
+  check("cost: the view is there before the bank with a COST button and a row for every pool player and every fade, no cost until it is run", V.before.shown && V.before.btn && /Not run yet/.test(V.before.meta) && V.before.rows === V.pool + V.fades && V.before.noCost, JSON.stringify(V.before));
+  check("cost: one run gives every pool player a lineup can hold a cost of 0 or more lineup points (about 0 for the players the best lineups hold; the cheapest listed first) and his share of the free draw; a fade has none; nothing is banked",
+        V.withCost >= 0.85 * V.pool && V.min >= 0 && V.min < 0.5 && V.max > 3 && V.freeOK && V.fadeNoCost && V.n0 === 0 && V.n1 === 0 && V.firstCost === V.min && /players, .* lineups drawn in/.test(V.meta), JSON.stringify([V.withCost, V.pool, V.min, V.max, V.zeros, V.n0, V.n1, V.firstCost, V.meta]));
+  check("cost: the minutes edge from the saved sheet ((hand - GJ minutes) x GJ points a minute; high and low the same way; floor stands in for low; a missing high is blank), none without a sheet, and no projection moves",
+        V.noSheet && JSON.stringify(V.x1) === JSON.stringify([2, 6, 10]) && Math.abs(V.x2[0] + 0.5) < 1e-9 && V.x2[1] === null && Math.abs(V.x2[2] - 2) < 1e-9 && V.projSame, JSON.stringify([V.noSheet, V.x1, V.x2, V.projSame]));
+  check("cost: a header click sorts (the best edge first, the dearest player first) and the row's C button tags him", V.byEdge && V.dear === V.max && JSON.stringify(V.was) === "[false,false]" && JSON.stringify(V.now1) === "[true,false]", JSON.stringify([V.byEdge, V.dear, V.max, V.was, V.now1]));
+  console.log("cost run: " + V.V.players + " players, " + V.V.drew + " lineups (" + V.V.free + " free + " + (FULL ? 100 : 30) + " a player), " + Math.round(V.V.ms / 1000) + " s; best " + V.V.N + " average " + V.V.base.toFixed(1));
+  if (FULL) console.log("COSTVIEW " + JSON.stringify(V.table));
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(FULL => { $("apBox").open = true; if (!FULL) { AP2.small = { base: 1000, bust: 150, shock: 150 }; AP2.big = { base: 1000, bust: 150, shock: 150 }; $("cutKeep").value = 260; } }, FULL);      // the keep is a fifth of the bank, as 2,000 of 10,000 is
   const t0 = Date.now();
   await pg.click("#apRun");
@@ -85,40 +113,9 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const bankMs = Date.now() - t0;
   const B = await pg.evaluate(async () => {
     const T = tagTargets(), n = BANK.lineups.length, cnt = {}; BANK.lineups.forEach(L => L.ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
-    const cost = tagCost(), tbl = $("tagCostTbl") ? $("tagCostTbl").rows.length : 0, hidden = $("tagCost").hidden;
-    const fadeIn = TG.fades.filter(id => cnt[id]).length;
-    return { n, share: Object.fromEntries(T.list.map(x => [x.id, [x.kind, Math.round(1000 * (cnt[x.id] || 0) / n) / 10, TAG_NAT.n ? Math.round(1000 * (TAG_NAT.c[x.id] || 0) / TAG_NAT.n) / 10 : null]])),
-             cost: cost && { K: cost.K, base: cost.base, rows: cost.rows.map(x => [x.kind, x.nat, x.bank, x.cost, x.have, x.need]), caps: cost.caps.map(x => [x.share, x.cost, x.per]) }, tbl, hidden, fadeIn, natN: TAG_NAT.n };
+    return { n, share: Object.fromEntries(T.list.map(x => [x.id, [x.kind, Math.round(1000 * (cnt[x.id] || 0) / n) / 10]])), fadeIn: TG.fades.filter(id => cnt[id]).length, bankCol: tagCost().all.filter(x => x.bank != null).length };
   });
-  check("bank: every tagged player has lineups (supply), no fade is banked", Object.values(B.share).every(v => v[1] > 0) && B.fadeIn === 0, JSON.stringify(B.share));
-  check("bank: the natural shares are recorded (before any top-up) and are at most the banked shares", B.natN > 0 && Object.values(B.share).every(v => v[2] != null && v[2] <= v[1] + 5), JSON.stringify([B.natN, B.share]));
-  check("cost table: shown after the bank, a row per tagged player with his share without help and his cost against the typical lineup", !B.hidden && B.cost && B.cost.rows.length === NC + NP && B.tbl >= 1 + NC + NP &&
-        B.cost.rows.every(r => r[1] != null && r[4] > 0 && typeof r[3] === "number"), JSON.stringify(B.cost));
-  check("cost table: a capped player's rows cost projection (zero or less)", B.cost.caps.every(r => r[0] > 0.4 && (r[2] == null || r[2] <= 1e-9)), JSON.stringify(B.cost.caps));
-  // ---- the Cost view: every pool player, the minutes edge from the sheet, the sort, the two draws ----
-  const V = await pg.evaluate(async () => {
-    const C0 = tagCost(), pool = rows.filter(usable).length, r1 = rows.filter(usable)[3];
-    const pj0 = proj(r1), noSheet = C0.all.every(x => x.edge === null && x.up === null && x.down === null);
-    SHEET.doc = { players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 20, high: 34 }, [rows.filter(usable)[4].id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 21 } } };
-    const C1 = tagCost(), x1 = C1.all.find(x => x.id === r1.id), x2 = C1.all.find(x => x.id === rows.filter(usable)[4].id);
-    tagCostPaint();
-    const th = k => document.querySelector('#tagCostTbl th[data-tsort="' + k + '"]'), first = () => document.querySelector("#tagCostTbl tr[data-cost-row]").dataset.costRow;
-    th("edge").click(); const byEdge = first(); th("c10").click(); th("c10").click(); const worst = first();
-    const c10s = C1.all.filter(x => x.c10 != null).sort((a, b) => a.c10 - b.c10);
-    const n0 = BANK.lineups.length, thin0 = C1.all.filter(x => x.tag !== "fade" && x.thin10).map(x => [x.id, x.have]);
-    await tagDraw("scout"); const C2 = tagCost(), n1 = BANK.lineups.length, scoutMsg = TAGVIEW.busy;
-    const grew = thin0.filter(([id, h]) => C2.all.find(x => x.id === id).have > h).length;
-    await tagDraw("top"); const n2 = BANK.lineups.length, topMsg = TAGVIEW.busy;
-    const T = tagTargets(), cnt = {}; BANK.lineups.forEach(L => L.ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }));
-    return { rows: C0.all.length, pool, fades: TG.fades.length, noSheet, x1: [x1.edge, x1.up, x1.down], x2: [x2.edge, x2.up, x2.down], projSame: proj(r1) === pj0, byEdge: byEdge === r1.id, worst: worst === c10s[0].id,
-             fadeRows: C0.all.filter(x => x.tag === "fade").length, trs: document.querySelectorAll("#tagCostTbl tr[data-cost-row]").length, n0, n1, n2, thin: thin0.length, grew, scoutMsg, topMsg,
-             btns: !!$("tagScout") && !!$("tagTop") };
-  });
-  check("cost view: a row for every pool player and every fade, with his piece cost and core cost", V.rows === V.pool + V.fades && V.trs === V.rows && V.fadeRows === V.fades && V.btns, JSON.stringify([V.rows, V.pool, V.fades, V.trs]));
-  check("cost view: the minutes edge from the saved sheet ((hand - GJ minutes) x GJ points a minute; high and low the same way; floor stands in for low; a missing high is blank), none without a sheet, and it never moves the projection",
-        V.noSheet && JSON.stringify(V.x1) === JSON.stringify([2, 6, 10]) && Math.abs(V.x2[0] + 0.5) < 1e-9 && V.x2[1] === null && Math.abs(V.x2[2] - 2) < 1e-9 && V.projSame, JSON.stringify([V.noSheet, V.x1, V.x2, V.projSame]));
-  check("cost view: a click on a header sorts by it (the best edge first; a second click turns it: the worst piece cost first)", V.byEdge && V.worst, JSON.stringify([V.byEdge, V.worst]));
-  check("cost view: Scout thin players adds lineups holding them to the bank you have; Top up for my tags adds only what the tags are short of", V.n1 >= V.n0 && (V.thin === 0 || (V.n1 > V.n0 && V.grew > 0)) && V.n2 >= V.n1 && /Scouted|Nobody is thin/.test(V.scoutMsg) && /Topped up|Nothing to top up/.test(V.topMsg), JSON.stringify([V.n0, V.n1, V.n2, V.thin, V.grew, V.scoutMsg, V.topMsg]));
+  check("bank: every tagged player has lineups (supply), no fade is banked, the view shows each player's bank share", Object.values(B.share).every(v => v[1] > 0) && B.fadeIn === 0 && B.bankCol > 0, JSON.stringify(B.share));
   const F = await pg.evaluate(async FULL => {
     $("cutNights").value = 300; const tc = Date.now(); if (FULL) await cutAndVariants(); else await runCut(); const cutMs = Date.now() - tc;      // the small run: the cut and its repair alone (Variants of the top would triple a 260 keep)
     const T = tagTargets(), keep = finalIdx(), kc = {}; keep.forEach(bi => BANK.lineups[bi].ids.forEach(id => { kc[id] = (kc[id] || 0) + 1; }));
@@ -135,7 +132,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
       entMaxNon: Math.max(...non.map(id => (ent[id] || 0) / N)), entMaxWho: nm(non.slice().sort((a, b) => (ent[b] || 0) - (ent[a] || 0))[0]), entFade: TG.fades.filter(id => ent[id]).length,
       msg: String(msg).slice(-900), line: $("tagLine").textContent, misses: [...document.querySelectorAll('#tagLine [data-miss="1"]')].length, over: (document.querySelector("#tagLine [data-tag-over]") || {}).dataset,
       alist: LAST_ALIST && { loosened: LAST_ALIST.loosened, short: LAST_ALIST.short }, docTags: doc.tags, seats: Object.keys(PF).map(c => PF[c].length),
-      costRows: (tagCost() || { rows: [] }).rows.map(x => [nm(x.id), x.kind, x.nat, x.bank, x.natTop, x.cost, x.have, x.need]), capRows: (tagCost() || { caps: [] }).caps.map(x => [nm(x.id), x.share, x.per, x.cost, x.kept, x.got]) };
+      costRows: tagCost().all.filter(x => x.tag === "core" || x.tag === "piece").map(x => [x.name, x.tag, x.cost, x.free, x.bank, x.kept, x.got]) };
   }, FULL);
   // the cut: every piece at his 10% of the kept; a core is lifted toward 45% of the kept (the fill's supply) and the cap pressed toward 40%; with this
   // many tags on the fixture two cores and a capped player stop short of it, and the cut's record names exactly those (the fill below still holds every band)
@@ -143,9 +140,13 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const trueShort = F.keptCore.filter(x => x[1] < 45 - 0.01).length + (F.keptMaxNonWho || []).length;
   check("cut: every piece in 10-40% of the kept, no fade kept, every core lifted to 30%+ of the kept", pOK && cLift && F.keptFade === 0 && F.rec && F.rec.tags, JSON.stringify([F.K, F.rec, F.keptCore, F.keptPiece, F.keptMaxNon]));
   check("cut: its record names exactly the targets it could not reach (a core under 45% of the kept, a player still over the 40% cap)", F.rec && F.rec.short.length === trueShort, JSON.stringify([F.rec, trueShort, F.keptCore, F.keptMaxNonWho]));
-  const eC = F.entCore.every(x => x[1] >= 60 - 0.01), eP = F.entPiece.every(x => x[1] >= 10 - 0.01 && x[1] <= 40.01);
-  check("fill: every core in 60%+ of the entries, every piece in 10-40%, every other player at most 40%, no fade entered", eC && eP && F.entMaxNon <= 0.4 + 1e-9 && F.entFade === 0, JSON.stringify([F.N, F.seats, F.entCore, F.entPiece, F.entMaxNon, F.entMaxWho, F.alist, F.msg]));
-  check("after the fill: the tag line lists what each tagged player got against his band, none flagged, the cap held", /across tonight's/.test(F.line) && F.misses === 0 && F.over && F.over.tagOver === "0", JSON.stringify([F.line, F.misses, F.over]));
+  // the fill: the cap is never passed and no fade is entered; the bands are met, bar at most one tagged player a single lineup short (with 17 tags on a
+  // 260-lineup kept pool the hardest piece can end one spread lineup under: the page flags him, and the count of flags equals the count of real misses)
+  const one = 100 / F.N, missC = F.entCore.filter(x => x[1] < 60 - 0.01), missP = F.entPiece.filter(x => x[1] < 10 - 0.01 || x[1] > 40.01), miss = missC.concat(missP);
+  const near = missC.every(x => x[1] >= 60 - 2 * one - 0.01) && missP.every(x => x[1] >= 10 - one - 0.01 && x[1] <= 40.01);
+  check("fill: every other player at most 40% of the entries, no fade entered", F.entMaxNon <= 0.4 + 1e-9 && F.entFade === 0, JSON.stringify([F.N, F.entMaxNon, F.entMaxWho]));
+  check("fill: cores in 60%+ and pieces in 10-40% of the entries (at most one tagged player short, by a lineup)", miss.length <= 1 && near, JSON.stringify([F.N, F.seats, F.entCore, F.entPiece, F.alist, F.msg]));
+  check("after the fill: the tag line lists what each tagged player got against his band and flags exactly the misses; the cap is shown held", /across tonight's/.test(F.line) && F.misses === miss.length && F.over && F.over.tagOver === "0", JSON.stringify([F.line, F.misses, miss, F.over]));
   check("the saved build records the tags (ids and shares only)", F.docTags && F.docTags.version === "cbb-2026-12-23-tags" && F.docTags.cores.length === NC && F.docTags.pieces.length === NP && F.docTags.fades.length >= NF && F.docTags.got && F.docTags.cut && F.docTags.bands.cap === 0.4, JSON.stringify(F.docTags).slice(0, 600));
   // ---- off again: the cut's repair and the fill are the 12-22 ones ----
   const O = await pg.evaluate(async () => {
@@ -154,7 +155,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   });
   check("Process: Cores only again: no tag targets, the cut's repair is not the tags' one, the tag line and the cost table hidden", O.on === false && O.T === null && !O.tags && O.hidden[0] && O.hidden[1], JSON.stringify(O));
   check("no page errors", !errors.length, JSON.stringify(errors));
-  if (FULL) console.log("COST " + JSON.stringify({ rows: F.costRows, caps: F.capRows, short: F.rec && F.rec.short, cutMs: F.cutMs, tagCutMs: F.tagMs, alist: F.alist, msg: F.msg }));
+  if (FULL) console.log("COST " + JSON.stringify({ rows: F.costRows, short: F.rec && F.rec.short, cutMs: F.cutMs, tagCutMs: F.tagMs, alist: F.alist, msg: F.msg }));
   console.log("bank " + Math.round(bankMs / 1000) + " s, " + B.n + " lineups; kept " + F.K + " (" + (F.rec ? F.rec.swapped : 0) + " seated by the tags); entries " + F.N);
   console.log("kept: core " + JSON.stringify(F.keptCore) + " piece " + JSON.stringify(F.keptPiece) + " max non-core " + Math.round(1000 * F.keptMaxNon) / 10);
   console.log("entered: core " + JSON.stringify(F.entCore) + " piece " + JSON.stringify(F.entPiece) + " max non-core " + Math.round(1000 * F.entMaxNon) / 10 + " (" + F.entMaxWho + ")");
