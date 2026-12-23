@@ -79,8 +79,11 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
         Math.abs(marks.T.min[marks.lean] - Math.min(2 * marks.own.lean, 50) / 100) < 1e-9 && Math.abs(marks.T.min[marks.core] - Math.min(2 * marks.own.core, 50) / 100) < 1e-9 && Math.abs(marks.T.max[marks.fade] - marks.own.fade / 200) < 1e-9 &&
         marks.T.cores.join() === marks.core && /Core:.*%\+/.test(marks.line) && /C .*%\+/.test(marks.line) && /F .*% max/.test(marks.line), JSON.stringify(marks));
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(() => { $("apBox").open = true; AP2.small = { base: 60, bust: 15, shock: 15 }; AP2.big = { base: 60, bust: 15, shock: 15 }; });
+  await pg.evaluate(() => { window.__draws = 0; const p0 = DKSim.pool; DKSim.pool = function () { window.__draws++; return p0.apply(this, arguments); }; });
   await pg.click("#apRun");
   await pg.waitForFunction(() => !apRun.on && /Autopilot: /.test($("apStatus").textContent), null, { timeout: 600000 });
+  const sup = await pg.evaluate(() => { const k0 = $("cutKeep").value; $("cutKeep").value = 2000;
+    const o = { s50: bankSupply(0.5, 50), s30: bankSupply(0.3, 40), s5: bankSupply(0.05, 40), cap: bankSupply(0.5, 10), k: BANK_SUPPLY.k, rounds: BANK_SUPPLY.rounds, draws: window.__draws }; $("cutKeep").value = k0; return o; });
   const fill = await pg.evaluate(async ([cids, marks]) => {
     const o = {}, sh = (list, id) => list.filter(bi => BANK.lineups[bi].ids.indexOf(id) >= 0).length / (list.length || 1), allB = BANK.lineups.map((L, i) => i);
     o.bank = { core: sh(allB, marks.core), lean: sh(allB, marks.lean), fade: sh(allB, marks.fade), out: sh(allB, marks.out), n: allB.length };
@@ -97,8 +100,13 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
     const d = buildDoc(); o.rec = d.nba_process; o.top = [d.stars, d.leans, d.fades]; o.types = cids.map(cid => profileOf(slate.contests.find(c => String(c.id) === cid)));
     return o; }, [cids, marks]);
   const fl = Math.min(2 * marks.own.lean, 50) / 100, flc = Math.min(2 * marks.own.core, 50) / 100, cp = marks.own.fade / 200;
-  check("the bank: the C at his floor, the core at the larger of 40% and his floor, the F at or under his ceiling, the x in none",
-        fill.bank.lean >= fl - 1e-9 && fill.bank.core >= Math.max(0.4, flc) - 1e-9 && fill.bank.fade <= cp + 1e-9 && fill.bank.out === 0, JSON.stringify([fill.bank, fl, flc, cp]));
+  // the bank only supplies (2026-12-23, BANK_SUPPLY): a C or a core at a supply share (1.25 x his kept target x kept / bank lineups, at most the old
+  // floor; here the kept 2,000 exceed the 90-lineup bank, so 1.25 x his target capped at the old floor), no ceiling for the F, few extra draws
+  const supL = Math.min(fl, 1.25 * fl), supC = Math.min(Math.max(0.4, flc), 1.25 * flc);
+  check("the bank supplies: the C and the core at their supply shares, the F under no ceiling there (the cut and the fill hold it), the x in none",
+        fill.bank.lean >= supL - 1e-9 && fill.bank.core >= supC - 1e-9 && fill.bank.out === 0 && fill.bank.fade > 0, JSON.stringify([fill.bank, supL, supC, cp]));
+  check("the supply share: 1.25 x target x kept / bank, never over the old floor (50% target: 12.5% of a 10,000 bank; a 30% college core: 7.5%; a 5% target: 1.25%); an F lean is no bank Max%; the marks alone top up in at most 2 rounds",
+        sup.s50 === 12.5 && sup.s30 === 7.5 && sup.s5 === 1.25 && sup.cap === 10 && sup.k === 1.25 && sup.rounds === 2 && sup.draws <= 3 * (1 + 2 * 2 + 2), JSON.stringify(sup));
   check("the cut's repair: a kept set over the F's ceiling and under the C's floor is brought inside both by swapping its weakest lineups for the best banked ones, same size, no repeats, the cut's own kept in order",
         fill.rep.n === fill.rep.n0 && fill.rep.uniq === fill.rep.n0 && fill.rep.before[1] > cp && fill.rep.before[0] < fl && fill.rep.after[0] >= fl - 1e-9 && fill.rep.after[1] <= cp + 1e-9 && fill.rep.swapped > 0 && fill.rep.short.length === 0 && fill.rep.origOk, JSON.stringify(fill.rep));
   check("the cut as run: the kept lineups hold the C and the core at their floors and the F under his ceiling; the record is on the cut",

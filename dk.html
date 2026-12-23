@@ -947,7 +947,7 @@ function nbaLeanGot() { var tn = typeof tonightShare === "function" ? tonightSha
 function nbaLeanPaint() {
   var ln = $("leanLine"); if (!ln) return;
   var T = nbaLeanTargets(); ln.hidden = !T; if (!T) return;
-  ln.title = "C: at least " + NBA_LEAN.hi + "x his projected ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "% of the lineups, in the bank, the cut and the fill. C again: a core (60%+ of the A-list, 30%+ of the spread). F: at most " + NBA_LEAN.lo + "x his ownership. F again: out of the pool.";
+  ln.title = "C: at least " + NBA_LEAN.hi + "x his projected ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "% of the lineups you enter: the cut and the fill hold him there, and the bank keeps enough of his lineups for them to do it. C again: a core (60%+ of the A-list, 30%+ of the spread). F: at most " + NBA_LEAN.lo + "x his ownership (held by the cut and the fill; the bank is not thinned). F again: out of the pool.";
   if (!T.list.length) { ln.textContent = "Leans: none marked. C = at least " + NBA_LEAN.hi + "x his ownership (up to " + Math.round(100 * NBA_LEAN.capHi) + "%), C again = a core, F = at most " + NBA_LEAN.lo + "x, F again = out of the pool."; return; }
   var got = nbaLeanGot(), nm = function (id) { var r = byId(id); return r ? shortName(r.name) : id; };
   var one = function (x) {
@@ -2971,9 +2971,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     var gap = sc && BANK && BANK.lineups && BANK.lineups.length && r.status !== "Out" ? bankGap(r, bshare[r.id] || 0, sc) : null, gapTip = "";
     return '<div class="' + cls + '" data-id="' + esc(r.id) + '"' + (gapTip ? ' title="' + esc(gapTip) + '"' : "") + ">" +
       '<span class="lx' + (CF ? " cf" : "") + '">' + (CF ? (function () { var lv = starOn(r.id) ? 2 : nbaLeanOf(r.id) === "c" ? 1 : 0, fo = nbaLeanOf(r.id) === "f", px = poolOut(r) && r.status !== "Out", ot = r.status === "Out" ? " disabled" : "";
-          return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list, 30%+ of the spread and at least " + Math.round(Math.max(ALIST.bankMin, nbaLeanFloor(r))) + "% of the bank. Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
+          return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
             '<button type="button" class="fde' + (px ? " outp" : "") + '" aria-pressed="' + (fo || px) + '" data-lv="' + (px ? 2 : fo ? 1 : 0) + '" title="' + esc(px ? "Out of your pool: in no lineup. Tap to bring him back" : fo ? "Lean out: at most " + Math.round(nbaLeanCap(r)) + "% of your lineups (" + NBA_LEAN.lo + "x his " + Math.round(own(r)) + "% ownership). He stays in the pool. Tap again to take him out of the pool" : "Tap: lean out (at most " + NBA_LEAN.lo + "x his ownership; he stays in the pool). Twice: out of the pool") + '">' + (px ? "X" : "F") + "</button>"; })() :
-        (CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list, 30%+ of the spread and at least ' + ALIST.bankMin + '% of the bank. Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
+        (CBF ? '<button type="button" class="cbc' + (starOn(r.id) ? " core" : "") + '" aria-pressed="' + starOn(r.id) + '" title="Core: in 60%+ of your A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to ' + (starOn(r.id) ? "clear" : "set") + '"' + (r.status === "Out" ? " disabled" : "") + ">C</button>" :
         '<button type="button" class="lock" aria-pressed="' + !!state.lock[r.id] + '" title="Lock into every lineup"' + (r.status === "Out" ? " disabled" : "") + '>L</button>') +
       '<button type="button" class="excl' + (CBF && !state.excl[r.id] && poolOut(r) ? " dflt" : "") + '" aria-pressed="' + (CBF ? !!state.excl[r.id] : poolOut(r)) + '" title="' + esc(poolOut(r) ? (state.excl[r.id] ? "Left out by you" : "Out of your pool by default" +
         (r.punt ? gjModeOn() ? " (no Gajewski number, or he has him under 6 minutes)" : " (projected under " + PUNT_MIN + " minutes)" : "")) + ": tap to use him" : CBF ? "Fade: tap to leave him out of every lineup" : "In your pool: tap to leave him out") + '">' + (CBF ? (!state.excl[r.id] && poolOut(r) ? "\u2013" : "F") : "X") + "</button>") +
@@ -5413,7 +5413,7 @@ function typeCapCount(v, N) { return v == null || v === "" ? Infinity : +v > 0 ?
    players enter the same lineups in the flagship and the mains (10 of 17, the two best included) and build on a core of about
    six players at 60%+ with three or four popular players at zero; the top 10 by projection alone reached a top 1% on 1 of 22
    saved builds, so the A-list's worth is the core; Jon's wider lineups cashed more often than his concentrated ones (15.4% vs
-   10.4%), so the rest stays wide. The bank: a core player is in at least ALIST.bankMin% of every draw (drawBank), so star the
+   10.4%), so the rest stays wide. The bank: a core player is kept at a supply share of every draw (drawBank, BANK_SUPPLY; ALIST.bankMin is its upper limit), so star the
    core before BANK. PREVIOUS: Fill -> Per type (previous), or ALIST.on false. */
 /* The spread's core (2026-12-22, Jon, the same afternoon: "the same concept, loosened"): each core player is also in at least
    ALIST.spreadCore (30%) of the spread lineups where the pool allows. The spread still walks down the projection order and keeps
@@ -8621,6 +8621,20 @@ $("quickBox").addEventListener("click", function (e) {
    lineups drawn under the same rules with him in, in place of lineups no Min player needs; dropped places are drawn
    again with the players at their Max left out; up to 4 rounds. A locked player stays in every lineup whatever his Max;
    a Min above his Max gives way to the Max. */
+/* The marks in the bank (2026-12-23, Jon: the NBA bank with cores, C and F leans took 10 minutes, redrawing round after round): THE BANK
+   ONLY SUPPLIES; THE CUT AND THE FILL ENFORCE. A core or a C lean is in at least a SUPPLY share of each bank draw: enough of his lineups
+   for the cut's repair (nbaLeanCut) to reach his kept target with room to spare, BANK_SUPPLY.k x target x kept lineups / bank lineups,
+   never more than the old floor (ALIST.bankMin for a core, his lean floor). An F lean sets no ceiling in the bank (a ceiling needs no
+   supply: the cut's repair and the fill hold it). When the marks are the only floors: first one draw of lineups holding several marked
+   players at once (when their kept targets add up to more than one a lineup), then a short player is topped up in one larger draw
+   (BANK_SUPPLY.over x the shortfall, for repeats), at most BANK_SUPPLY.rounds rounds. Your own typed Min% / Max%, the spread and Max
+   share in bank are as before. PREVIOUS: the full floor (40% / the lean floor) and the F ceiling in every draw, up to 8 rounds. */
+var BANK_SUPPLY = { k: 1.25, bank: 10000, over: 1.1, rounds: 2, joint: true, jointMax: 4 };
+function bankSupply(target, old) {      // %, for a mark whose kept target is `target` (a share); old: the floor before (%)
+  var K = +($("cutKeep") && $("cutKeep").value) || 2000, B = Math.max(K, (apRun && apRun.on && apRun.bankN) || BANK_SUPPLY.bank);
+  return Math.min(old, 100 * Math.min(1, BANK_SUPPLY.k * target * K / B));
+}
+function handCap(id) { var c = state.cap[id]; return c != null && c !== "" ? +c : null; }      // your typed Max% alone (capOf adds an NBA F lean's ceiling: the fills')
 async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, nothing banked (no Max share in bank)
   var res = await DKSim.pool(cx, o, n), L = res.lineups.slice(), N = L.length;
   var live = function (m) { return Object.keys(m || {}).filter(function (id) { var r = byId(id); return r && usable(r); }); };
@@ -8628,10 +8642,13 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var fl = {}, sp = o.spread || {};
   Object.keys(state.floor || {}).forEach(function (id) { if (state.floor[id] != null && state.floor[id] !== "") fl[id] = +state.floor[id]; });
   Object.keys(sp).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, sp[id]); });
-  // a core player (★) is in at least ALIST.bankMin% of every bank draw, so the A-list has lineups to choose from (2026-12-22, Jon)
-  if (alistLive()) Object.keys(state.stars || {}).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, ALIST.bankMin); });
-  var lnT = nbaLeanTargets(); if (lnT) Object.keys(lnT.min).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, 100 * lnT.min[id]); });      // NBA leans: a C or a core at his floor
-  var mins = live(fl), maxs = live(capsAll()).filter(function (id) { return !state.lock[id]; });
+  // the marks' supply floors (BANK_SUPPLY): a college core against the cut's ALIST.cutMin, an NBA core or C lean against his lean floor
+  var mk = {}, mkT = {}, lnT = nbaLeanTargets(), hand = Object.keys(fl).length > 0;
+  if (lnT) Object.keys(lnT.min).forEach(function (id) { var old = lnT.cores.indexOf(id) >= 0 && alistLive() ? Math.max(ALIST.bankMin, 100 * lnT.min[id]) : 100 * lnT.min[id]; mk[id] = bankSupply(lnT.min[id], old); mkT[id] = lnT.min[id]; });
+  else if (alistLive()) Object.keys(state.stars || {}).forEach(function (id) { mk[id] = bankSupply((ALIST.cutMin || 30) / 100, ALIST.bankMin); mkT[id] = (ALIST.cutMin || 30) / 100; });
+  Object.keys(mk).forEach(function (id) { fl[id] = Math.max(fl[id] || 0, mk[id]); });
+  var hc = {}; Object.keys(state.cap || {}).forEach(function (id) { if (handCap(id) != null) hc[id] = 1; });      // your typed Max% only: no F-lean ceiling in the bank
+  var mins = live(fl), maxs = live(hc).filter(function (id) { return !state.lock[id]; });
   // Max share in bank: every unlocked player in at most that share of the bank once this draw joins it
   var gb = opt && opt.noBank ? 0 : +$("bankMax").value || 0, inBank = {}, B = gb ? BANK.lineups.length : 0, global = [];
   if (gb) {
@@ -8648,7 +8665,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
   var need = {}, cap = {};
   mins.forEach(function (id) { need[id] = Math.ceil(fl[id] / 100 * N - 1e-9); });
   maxs.forEach(function (id) {
-    var c = capOf(id) != null ? Math.floor(capOf(id) / 100 * N + 1e-9) : Infinity;
+    var c = handCap(id) != null ? Math.floor(handCap(id) / 100 * N + 1e-9) : Infinity;
     if (gb) c = Math.min(c, Math.max(0, Math.floor(gb / 100 * (B + N) + 1e-9) - (inBank[id] || 0)));
     cap[id] = c;
   });
@@ -8661,7 +8678,26 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
       for (var j = L.length - 1; j >= 0; j--) if (ok(L[j]) && (pass || !needed(L[j]))) { cAdd(L[j], -1); L.splice(j, 1); return true; }
     return false;
   };
-  for (var round = 0; round < 8; round++) {
+  var markOnly = !hand && !maxs.length && mins.length > 0, ROUNDS = markOnly ? BANK_SUPPLY.rounds : 8, OVER = markOnly ? BANK_SUPPLY.over : 1;      // only the marks' floors: fewer, larger top-ups
+  /* the marks together, first (BANK_SUPPLY.joint): when the kept targets add up to more than one marked player a lineup (six cores at 30%: 1.8),
+     lineups holding one of them each cannot fill the cut's kept set, so one draw of lineups holding at least m of the marked players at once
+     (m: the targets' sum rounded up, at most BANK_SUPPLY.jointMax), this draw's share of BANK_SUPPLY.k x the kept lineups; then each player's own top-up */
+  var mkIds = mins.filter(function (id) { return mk[id] != null; }), tSum = mkIds.reduce(function (t, id) { return t + (mkT[id] || 0); }, 0), mJ = Math.min(BANK_SUPPLY.jointMax, mkIds.length, Math.ceil(tSum - 1e-9));
+  if (markOnly && BANK_SUPPLY.joint && mJ >= 2) {
+    var Kj = +($("cutKeep") && $("cutKeep").value) || 2000, Bj = Math.max(Kj, (apRun && apRun.on && apRun.bankN) || BANK_SUPPLY.bank), nJ = Math.min(N, Math.ceil(BANK_SUPPLY.k * Kj * N / Bj));
+    var inM = function (x) { var c = 0; for (var i = 0; i < mkIds.length; i++) if (has(x, mkIds[i])) c++; return c; };
+    var haveJ = L.filter(function (x) { return inM(x) >= mJ; }).length;
+    if (haveJ < nJ) {
+      var seenJ = {}; L.forEach(function (x) { seenJ[key(x)] = 1; });
+      var moreJ = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat([{ type: "min", ids: mkIds, n: mJ }]) }), Math.ceil(OVER * (nJ - haveJ)));
+      moreJ.lineups.forEach(function (x) {
+        if (seenJ[key(x)] || haveJ >= nJ) return;
+        if (L.length >= N && !drop(function (y) { return inM(y) < mJ && !needed(y); })) return;
+        seenJ[key(x)] = 1; L.push(x); cAdd(x, 1); haveJ++;
+      });
+    }
+  }
+  for (var round = 0; round < ROUNDS; round++) {
     maxs.forEach(function (id) { while (cnt(id) > cap[id] && drop(function (x) { return has(x, id); })); });
     var atCap = maxs.filter(function (id) { return cnt(id) >= cap[id]; });
     var avoid = atCap.length ? [{ type: "none", ids: atCap }] : [];
@@ -8669,7 +8705,7 @@ async function drawBank(cx, o, n, opt) {      // opt.noBank: Quick sim's draw, n
     if (!short.length && L.length >= N) break;
     var seen = {}; L.forEach(function (x) { seen[key(x)] = 1; });
     for (var q = 0; q < short.length; q++) {
-      var id = short[q], more = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid, [{ type: "min", ids: [id], n: 1 }]) }), need[id] - cnt(id));
+      var id = short[q], more = await DKSim.pool(cx, Object.assign({}, o, { conds: (o.conds || []).concat(avoid, [{ type: "min", ids: [id], n: 1 }]) }), Math.ceil(OVER * (need[id] - cnt(id))));
       more.lineups.forEach(function (x) {
         if (seen[key(x)] || cnt(id) >= need[id]) return;
         if (L.length >= N && !drop(function (y) { return !has(y, id) && !needed(y); })) return;
@@ -9031,7 +9067,7 @@ function apLogPaint(p) {
 function apResumePaint() { var p = slate ? apPlanLoad() : null; $("apResume").hidden = apRun.on || !p || p.done >= p.steps.length; if (p && !apRun.on) apLogPaint(p); }
 async function apExec(p, sink, opt) {
   opt = opt || {};
-  apRun = { on: true, stop: false }; $("apStop").hidden = false; $("apRun").disabled = $("apResume").disabled = $("bankDraw").disabled = $("bankDraw9").disabled = true; $("apResume").hidden = true;
+  apRun = { on: true, stop: false, bankN: p.steps.reduce(function (t, x) { return t + (x.n || 0); }, 0) }; $("apStop").hidden = false; $("apRun").disabled = $("apResume").disabled = $("bankDraw").disabled = $("bankDraw9").disabled = true; $("apResume").hidden = true;
   var snap = null, t0 = p.done;
   try {
     for (; p.done < p.steps.length; p.done++) {
@@ -9225,7 +9261,7 @@ function fillSetText() {
   $("fillSetSum").textContent = "Fill: contest " + (v("maxExpo") || "–") + "% · night " + (v("maxNight") || "off") + (v("maxNight") ? "%" : "") + " · unique " + v("minUnique") + " · core " +
     (v("maxCore") ? v("maxCore") + "%" : "off") + (v("maxPair") ? " · pair " + v("maxPair") + "%" : "") + " · max " + v("maxUse") + " contest" + (+v("maxUse") === 1 ? "" : "s") +
     (capInt("maxUseMain") !== 10 ? " · max " + capInt("maxUseMain") + " main" + (capInt("maxUseMain") === 1 ? "" : "s") : "") + (capInt("maxUseFlag") !== 10 ? " · max " + capInt("maxUseFlag") + " flagship" + (capInt("maxUseFlag") === 1 ? "" : "s") : "") + (CBB_ONLY && capInt("maxUseSmall") !== 10 ? " · max " + capInt("maxUseSmall") + " small" : "") +
-    " · locks: " + (v("lockFill") === "fill" ? "draws and fill" : "draws only") + " · " + $("pfObj").selectedOptions[0].textContent + " · " + v("nSims") + " nights" + (topUpOn() ? "" : " · fill short off") + " · mains " + (v("mainFill") === "random" ? "top-half random" : "best first") + " · flagships " + (v("flagFill") === "random" ? "top-half random" : "best first (own payout)") + (CBB_ONLY && PUJ_SPLIT.on ? " · PUJ 60% And-One draw" : "") + (CBB_ONLY && FILL_RULES.flagship.live ? " · flagship rule" : "") + (CBB_ONLY && FILL_RULES.main.live ? " · mains rule" : "") + (typeFillOn() ? " · per-type U" : "") + (CBB_ONLY && smallFillMode() === "andone" ? " · FCP 1 And-One draw" : "") + (CBB_ONLY ? " · small " + (smallFillMode() === "rules" ? "rules" : "pick") + (smallCutRule() === "prev" ? " (small: previous rule)" : "") : "") +
+    " · locks: " + (v("lockFill") === "fill" ? "draws and fill" : "draws only") + " · " + $("pfObj").selectedOptions[0].textContent + " · " + v("nSims") + " nights" + (topUpOn() ? "" : " · fill short off") + (alistLive() ? " · A-list " + alistSize() + " + spread (" + (CBB_ONLY ? "the flagship and every main" : "every main") + ")" : " · mains " + (v("mainFill") === "random" ? "top-half random" : "best first") + " · flagships " + (v("flagFill") === "random" ? "top-half random" : "best first (own payout)") + (CBB_ONLY && PUJ_SPLIT.on ? " · PUJ 60% And-One draw" : "") + (CBB_ONLY && FILL_RULES.flagship.live ? " · flagship rule" : "") + (CBB_ONLY && FILL_RULES.main.live ? " · mains rule" : "") + (typeFillOn() ? " · per-type U" : "")) + (CBB_ONLY && smallFillMode() === "andone" ? " · FCP 1 And-One draw" : "") + (CBB_ONLY ? " · small " + (smallFillMode() === "rules" ? "rules" : "pick") + (smallCutRule() === "prev" ? " (small: previous rule)" : "") : "") +
     (CBB_ONLY && slate && String(slate.day || "") >= FILL_PROJ.from ? " · order " + (fillCVLive() ? "contest value" : fillProjLive() ? "projection" : "sim value (previous)") : "");
   if ($("fillRankField")) $("fillRankField").hidden = !CBB_ONLY;
   if ($("alistField")) { $("alistField").hidden = !(CBB_ONLY || nbaParOn()); $("alistNField").hidden = !(CBB_ONLY || nbaParOn()); }
@@ -9917,7 +9953,7 @@ function rowClick(e) {
   save(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 $("players").addEventListener("change", rowChange);
-if ($("nbaPar")) $("nbaPar").addEventListener("change", function () { try { localStorage.setItem("dknba:par", $("nbaPar").value); } catch (e) {} view.panel = null; renderTiles(); renderPlayers(); nbaLeanPaint(); if (typeof fillEditor === "function") fillEditor(); });
+if ($("nbaPar")) $("nbaPar").addEventListener("change", function () { try { localStorage.setItem("dknba:par", $("nbaPar").value); } catch (e) {} view.panel = null; renderTiles(); renderPlayers(); nbaLeanPaint(); if (typeof fillEditor === "function") fillEditor(); fillSetText(); });
 /* The nudge log (2026-12-21, Jon via the hub; analysis only): each hand Proj change on a college slate, with what the
    page had before and after and the sources then, kept per slate in this browser (dknudge:<dg>) and written to the sync
    repo's nudges/<day>_<dg>.json ({slate, latest: {dk_id: entry}, history: [entry]}); scripts/dk_nudge_grade.py grades
