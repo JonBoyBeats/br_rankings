@@ -752,7 +752,13 @@
     var pool = Object.keys(by).filter(function (id) { return !stMap[id] && by[id].status !== "Out" && !ban[id] && pj(id) > 0; });
     var cnt = {}, capLim = o.cap == null ? Infinity : Math.floor(o.cap * N + 1e-9);
     ours.forEach(function (r) { r.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
-    var canAdd = function (id) { return !!keep[id] || (cnt[id] || 0) + 1 <= capLim; };
+    /* NBA leans (2026-12-23): o.capOf {id: share} a player's own ceiling (an F lean: never past it through a swap), o.floorOf
+       {id: share} a floor a swap may not take him under (a C lean), o.trim [{id, share}] a lean-out made after the baseline:
+       out of lineups until he is at his ceiling, o.dropKind {id: "out"} the label of a drop (an Out player still held). */
+    var capOf = o.capOf || {}, floorOf = o.floorOf || {}, dropKind = o.dropKind || {};
+    var limOf = function (id) { return capOf[id] == null ? capLim : Math.min(capLim, Math.floor(capOf[id] * N + 1e-9)); };
+    var canAdd = function (id) { return !!keep[id] || (cnt[id] || 0) + 1 <= limOf(id); };
+    var canOut = function (id) { return floorOf[id] == null || (cnt[id] || 0) - 1 >= Math.ceil(floorOf[id] * N - 1e-9); };
     var key = function (cid, ids) { return cid + "|" + ids.slice().sort().join(","); }, taken = {};
     var E = ours.map(function (r) { taken[key(r.contestId, r.ids)] = r.entryId; return { r: r, ids: r.ids.slice(), steps: [] }; });
     var lu = function (ids) { return ids.map(function (id, k) { return [SLOTS[k], id]; }); };
@@ -764,15 +770,31 @@
       taken[key(x.r.contestId, x.ids)] = x.r.entryId;
     };
     var only = function (ids, id) { var k = {}; ids.forEach(function (i) { if (i !== id) k[i] = 1; }); return k; };     // swaps()'s keep: every player but id stays
-    var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0 };
+    var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0, out: 0, trim: 0 };
     // (A) a player faded after the baseline: out wherever a legal replacement exists, the best by projection
     E.forEach(function (x) {
       Object.keys(drop).forEach(function (d) {
         if (x.ids.indexOf(d) < 0 || stMap[d]) return;
         var best = null;
         swaps(lu(x.ids), stMap, pool, by, only(x.ids, d)).forEach(function (c) { if (!canAdd(c.swap[1]) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
-        if (best) { commit(x, best, "fade", pj(best.swap[1]) - pj(d)); kinds.fade++; } else stuck.push({ entryId: x.r.entryId, id: d });
+        var dk = dropKind[d] || "fade";
+        if (best) { commit(x, best, dk, pj(best.swap[1]) - pj(d)); kinds[dk] = (kinds[dk] || 0) + 1; } else stuck.push({ entryId: x.r.entryId, id: d, kind: dk });
       });
+    });
+    // (A2) a lean-out made after the baseline: out of lineups, the best replacements first, until he is at his ceiling
+    (o.trim || []).forEach(function (t) {
+      var P = t.id, lim = Math.floor(t.share * N + 1e-9);
+      if ((cnt[P] || 0) <= lim || stMap[P]) return;
+      var opts = [];
+      E.forEach(function (x) {
+        if (x.ids.indexOf(P) < 0 || x.steps.length >= maxS) return;
+        var best = null;
+        swaps(lu(x.ids), stMap, pool, by, only(x.ids, P)).forEach(function (c) { if (!canAdd(c.swap[1]) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
+        if (best) opts.push({ x: x, c: best, g: pj(best.swap[1]) - pj(P) });
+      });
+      opts.sort(function (a, b2) { return b2.g - a.g; });
+      for (var i = 0; i < opts.length && (cnt[P] || 0) > lim; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canAdd(q.c.swap[1])) continue; commit(q.x, q.c, "trim", q.g); kinds.trim++; }
+      if ((cnt[P] || 0) > lim) short.push({ id: P, target: lim, got: cnt[P] || 0, trim: 1 });
     });
     // (B) a player tagged core / piece after the baseline: in until he holds his share, where it costs the least projection
     (o.bring || []).forEach(function (b) {
@@ -784,28 +806,29 @@
         if (x.ids.indexOf(P) >= 0 || x.steps.length >= maxS) return;
         var best = null;
         /* a player whose own number rose since the baseline is the last to make room (up: the news is for him too) */
-        swaps(lu(x.ids), stMap, [P], by, keep).forEach(function (c) { if (dupOf(x, c.ids)) return; var cost = pj(c.swap[0]) - pj(P), up = changed[c.swap[0]] > 0 ? 1 : 0; if (!best || up < best.up || (up === best.up && cost < best.cost)) best = { c: c, cost: cost, up: up }; });
+        swaps(lu(x.ids), stMap, [P], by, keep).forEach(function (c) { if (dupOf(x, c.ids) || !canOut(c.swap[0])) return; var cost = pj(c.swap[0]) - pj(P), up = changed[c.swap[0]] > 0 ? 1 : 0; if (!best || up < best.up || (up === best.up && cost < best.cost)) best = { c: c, cost: cost, up: up }; });
         if (best) opts.push({ x: x, c: best.c, cost: best.cost, up: best.up });
       });
       opts.sort(function (a, b2) { return a.up - b2.up || a.cost - b2.cost; });
-      for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids)) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand++; need--; }
+      for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canOut(q.c.swap[0])) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand++; need--; }
       if (need > 0) short.push({ id: P, target: target, got: cnt[P] || 0 });
     });
     // (C) the news: swaps with a changed player in or out, by projection; an entry's are made only if they add o.min together
     E.forEach(function (x) {
-      var tent = [], ids = x.ids, tot = 0, c0 = {}, came = {};
+      var tent = [], ids = x.ids, tot = 0, c0 = {}, came = {}, o0 = {};
       while (x.steps.length + tent.length < maxS) {
         var best = null;
         swaps(lu(ids), stMap, pool, by, keep).forEach(function (c) {
           var a = c.swap[0], b = c.swap[1]; if (!(changed[a] < 0) && !(changed[b] > 0)) return;      // his number fell and he goes out, or rose and he comes in
           if (came[a]) return;                                                                          // never out again in the same entry
           var g = pj(b) - pj(a); if (g <= 1e-9 || (best && g <= best.g)) return;
-          if (!keep[b] && (cnt[b] || 0) + (c0[b] || 0) + 1 > capLim) return;
+          if (!keep[b] && (cnt[b] || 0) + (c0[b] || 0) + 1 > limOf(b)) return;
+          if (floorOf[a] != null && (cnt[a] || 0) - (o0[a] || 0) - 1 < Math.ceil(floorOf[a] * N - 1e-9)) return;
           if (dupOf(x, c.ids)) return;
           best = { c: c, g: g };
         });
         if (!best) break;
-        tent.push(best); tot += best.g; ids = best.c.ids; c0[best.c.swap[1]] = (c0[best.c.swap[1]] || 0) + 1; came[best.c.swap[1]] = 1;
+        tent.push(best); tot += best.g; ids = best.c.ids; c0[best.c.swap[1]] = (c0[best.c.swap[1]] || 0) + 1; o0[best.c.swap[0]] = (o0[best.c.swap[0]] || 0) + 1; came[best.c.swap[1]] = 1;
       }
       if (tent.length && tot >= min - 1e-9) tent.forEach(function (t) { commit(x, t.c, "news", t.g); kinds.news++; });
     });

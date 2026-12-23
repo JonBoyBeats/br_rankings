@@ -676,8 +676,8 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
     <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
     <button type="button" class="primary" id="swapRun" title="Late swap">LATE SWAP</button>
-    <button type="button" class="primary" id="swapNews" hidden title="News swap (Process: Tags): only the players whose projection, tag or status changed since your last upload, by raw projection; your tags hold. No simulation">NEWS SWAP</button>
-    <button type="button" class="primary" id="swapPos" hidden title="Position swap (Process: Tags): one late pass for win equity on the simulation, live scores and the ownership revealed so far. Fades stay out; cores and pieces may move (marked); only Solid swaps are ticked">POSITION SWAP</button>
+    <button type="button" class="primary" id="swapNews" hidden title="News swap (college Process: Tags; NBA Process: Lean / Core): only the players whose projection, tag or status changed since your last upload (NBA: what a fresher ETR file changed), by raw projection; your tags hold. No simulation">NEWS SWAP</button>
+    <button type="button" class="primary" id="swapPos" hidden title="Position swap (college Process: Tags; NBA Process: Lean / Core): one late pass for win equity on the simulation, live scores and the ownership revealed so far. Fades stay out; cores and pieces may move (marked); only Solid swaps are ticked">POSITION SWAP</button>
     <span id="swapActs" hidden style="display:contents"><button type="button" id="swapAll" title="Tick every proposed swap">Accept all</button><button type="button" id="swapNone" title="Untick every swap">Accept none</button>
       <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></span>
     <button type="button" id="swapUploaded" hidden title="Tap once DraftKings has taken the exported file: the next Late swap starts from the swapped lineups, and the Live tab shows them">Uploaded ✓</button></div>
@@ -1004,6 +1004,8 @@ function etrIngest(text, name) {
   });
   if (!n) return "No player in the file is on this slate (" + list.length + " rows read).";
   var ek = etrKey();
+  /* NBA News swap (2026-12-23): with no baseline yet, the page as it stands before this file (the older ETR file's numbers, the tags, the Outs) becomes it, so the new file is the news */
+  if (nbaToolsOn() && store(ek) && !newsBase() && ((typeof SWAP !== "undefined" && SWAP.ent) || rows.some(function (r) { return Date.parse(r.game_start || "") < Date.now(); }))) newsBaseSave("before the ETR file read " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
   if (!store(ek, { at: new Date().toISOString(), name: name || "", rows: list.length, by: by })) return "Couldn't keep it in this browser (storage full?).";
   pick(true);
   // banked as received to the private research repo for the graders (scripts/nba_dk_classic.py), as CBB's source files;
@@ -6066,6 +6068,7 @@ function exportEntries() {
   a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
   a.download = "DKEntries_" + slate.day + "_" + slate.draft_group_id + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
+  if (typeof nbaToolsOn === "function" && nbaToolsOn()) newsBaseSave("build exported");      // NBA News swap (2026-12-23): the build's projections, tags and Outs are the baseline
   syncBuild();                          // what's entered: the auto-save (2026-12-02)
   return "Exported " + (lines.length - 1) + " entries" + (short.length ? "; " + short.length + " left blank (a portfolio shorter than its entries)" : "") + ". Upload it at Lineups → Edit Entries.";
 }
@@ -8045,14 +8048,30 @@ function swapRuleHtml(p) {
    better in all; Fragile: in the run only; Mixed: between. Only Solid is ticked. The other chalk's own proposals (the card's
    "two field assumptions differ" choice) are not run in this tool: (b) replaces them. */
 var SWAP_TOOLS = { newsMin: 4, posGive: 5, version: "cbb-2026-12-23-swap-tools" };
-function swapToolsOn() { return typeof tagsOn === "function" && tagsOn(); }
-function newsKey() { return "dkcbb-newsbase:" + slate.draft_group_id; }
-function newsTag(id) { return state.excl[id] ? "f" : starOn(id) ? "c" : pieceOn(id) ? "p" : ""; }
+/* NBA (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap"; versions.csv nba-2026-12-23-swap-tools).
+   With Process: Lean / Core the same two buttons. The NEWS is a fresher ETR file (he types no projections: "it will always just
+   use the freshest ETR file"): the baseline holds every player's Proj (ETR's FPTS), tag and status, saved when the build's
+   entries are exported, on every Uploaded tick, and, with none yet, from the page as it stands just before a new ETR file is
+   read. Tags: c = core (C+), l = lean in (C), f = lean out (F), x = out of the pool (X). They hold: a core is never swapped out,
+   an X never comes in, an F never comes in past his ceiling (NBA_LEAN.lo x ownership of the entries), a C is not taken under his
+   floor (NBA_LEAN.hi x ownership, at most capHi); no other cap. A tag made after the baseline is a stand: a core in to
+   nbaStandShare (his lean floor, at least the spread's core share ALIST.spreadCore), a C in to his floor, an F trimmed to his
+   ceiling, an X out everywhere. An Out player (ETR's 0, or marked Out) still in a lineup is replaced wherever a legal
+   replacement exists, baseline or not. With no baseline the by-share fallback reads only cores, X and Out (a lean short of its
+   target at the fill is ordinary, not news). No Set minutes (ETR's file has none). Position swap: the same engine and verdict;
+   NBA runs no 0.90 cut, so the verdict has three views (the run, the other chalk, the entries marked down). */
+function nbaToolsOn() { return !CBB_ONLY && typeof nbaParOn === "function" && nbaParOn(); }
+function swapToolsOn() { return (typeof tagsOn === "function" && tagsOn()) || nbaToolsOn(); }
+function newsKey() { return (CBB_ONLY ? "dkcbb-newsbase:" : "dknba-newsbase:") + slate.draft_group_id; }
+function newsTag(id) { if (!CBB_ONLY) return state.excl[id] ? "x" : starOn(id) ? "c" : state.leans && state.leans[id] === "c" ? "l" : state.leans && state.leans[id] === "f" ? "f" : "";
+  return state.excl[id] ? "f" : starOn(id) ? "c" : pieceOn(id) ? "p" : ""; }
+function nbaStandShare(r) { return Math.max(nbaLeanFloor(r) / 100, ALIST.spreadCore); }
 function newsSnap() { var p = {}; rows.forEach(function (r) { p[r.id] = [r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100, newsTag(r.id), r.status || ""]; }); return p; }
 function newsBase() { if (!slate) return null; try { var v = JSON.parse(localStorage.getItem(newsKey()) || "null"); return v && v.p ? v : null; } catch (e) { return null; } }
-function newsBaseSave(why) { if (!slate || !rows || !rows.length || !CBB_ONLY) return; try { localStorage.setItem(newsKey(), JSON.stringify({ at: new Date().toISOString(), why: why, p: newsSnap() })); } catch (e) {} swapToolsPaint(); }
+function newsBaseSave(why) { if (!slate || !rows || !rows.length || !(CBB_ONLY || nbaToolsOn())) return; try { localStorage.setItem(newsKey(), JSON.stringify({ at: new Date().toISOString(), why: why, p: newsSnap() })); } catch (e) {} swapToolsPaint(); }
 // what changed since the baseline: {base, list: [{id, name, p0, p1, t0, t1, s0, s1}], changed {id: 1}, bring [{id, share}], drop {id: 1}}
 function newsChanged() {
+  if (!CBB_ONLY) return newsChangedNba();
   var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {} }, rank = { "": 0, f: 0, p: 1, c: 2 };
   rows.forEach(function (r) {
     var now = [r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100, newsTag(r.id), r.status || ""], b = B ? B.p[r.id] : null;
@@ -8083,6 +8102,41 @@ function newsChanged() {
   out.list.sort(function (a, b) { return Math.abs(b.p1 - b.p0) - Math.abs(a.p1 - a.p0); });
   return out;
 }
+function newsChangedNba() {
+  var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {}, trim: [], dropKind: {} }, seen = {};
+  var cnt = {}, n = SWAP.ent ? SWAP.ent.rows.length : 0, at = swapNow(); if (SWAP.ent) SWAP.ent.rows.forEach(function (r) { r.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
+  var pv = function (r) { return r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100; };
+  var add = function (r, x) { seen[r.id] = x; out.list.push(x); };
+  rows.forEach(function (r) {
+    var now = [pv(r), newsTag(r.id), r.status || ""], b = B ? B.p[r.id] : null;
+    if (!B) {       // no baseline: a typed Proj that differs from ETR's is the only projection news the page can see
+      var typed = state.proj[r.id]; if (typed == null) return; delete state.proj[r.id]; var g = pv(r); state.proj[r.id] = typed; b = [g, now[1], now[2]];
+    }
+    if (!b) return;
+    var dp = Math.abs(now[0] - b[0]) >= 0.05, dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
+    if (!dp && !dt && !ds) return;
+    add(r, { id: r.id, name: r.name, p0: b[0], p1: now[0], t0: b[1], t1: now[1], s0: b[2], s1: now[2] }); out.changed[r.id] = dp || ds ? (now[0] > b[0] ? 1 : -1) : 0;
+    if (dt && now[1] === "x") out.drop[r.id] = 1;
+    if (dt && now[1] === "c" && usable(r)) out.bring.push({ id: r.id, share: nbaStandShare(r) });
+    if (dt && now[1] === "l" && b[1] !== "c" && usable(r)) out.bring.push({ id: r.id, share: nbaLeanFloor(r) / 100 });
+    if (dt && now[1] === "f") out.trim.push({ id: r.id, share: nbaLeanCap(r) / 100 });
+  });
+  rows.forEach(function (r) {
+    var c = cnt[r.id] || 0, t = newsTag(r.id); if (Date.parse(r.game_start || "") < at) return;
+    // an Out player (ETR's 0 or marked Out) still in a lineup: replaced wherever he can be, baseline or not
+    if (c && (r.status === "Out" || !(proj(r) > 0)) && !out.drop[r.id]) { out.drop[r.id] = 1; out.dropKind[r.id] = "out"; if (out.changed[r.id] === undefined) out.changed[r.id] = -1;
+      if (!seen[r.id]) add(r, { id: r.id, name: r.name, p0: pv(r), p1: pv(r), t0: t, t1: t, s0: "", s1: "Out", byShare: c + " of " + n, held: 1 }); }
+    if (B || !n) return;
+    // no baseline: a core your entries don't hold to his share, or an X still in a lineup, is taken as made after the upload
+    var need = t === "c" && usable(r) && c < Math.ceil(nbaStandShare(r) * n - 1e-9), gone = t === "x" && c > 0 && !out.drop[r.id];
+    if (!need && !gone) return;
+    if (need && !out.bring.some(function (x) { return x.id === r.id; })) out.bring.push({ id: r.id, share: nbaStandShare(r) }); if (gone) out.drop[r.id] = 1;
+    if (out.changed[r.id] === undefined) out.changed[r.id] = 0;
+    if (!seen[r.id]) add(r, { id: r.id, name: r.name, p0: pv(r), p1: pv(r), t0: "", t1: t, s0: r.status || "", s1: r.status || "", byShare: c + " of " + n }); else { seen[r.id].t0 = ""; seen[r.id].byShare = c + " of " + n; }
+  });
+  out.list.sort(function (a, b) { return Math.abs(b.p1 - b.p0) - Math.abs(a.p1 - a.p0); });
+  return out;
+}
 /* is the night far enough along for the Position swap? (advice only: the button always works) games final / in progress / to
    tip (a game counted final from the last run's live read, else 2 h 15 min after its tip) and the share of your rostered
    players whose real ownership the loaded standings show. Ready: at least one game final and half the games started, with a
@@ -8103,21 +8157,23 @@ function swapToolsPaint() {
   var on = !!(slate && rows && rows.length && swapToolsOn());
   $("swapNews").hidden = !on; $("swapPos").hidden = !on; $("swapRun").hidden = on; el.hidden = !on;
   if (!on) { el.innerHTML = ""; return; }
-  var R = swapReady(), C = newsChanged(), B = C.base, f1 = function (v) { return (+v).toFixed(1); }, tg = { c: "core", p: "piece", f: "fade", "": "no tag" };
+  var R = swapReady(), C = newsChanged(), B = C.base, f1 = function (v) { return (+v).toFixed(1); }, NB = !CBB_ONLY, tg = NB ? { c: "core (C+)", l: "lean in (C)", f: "lean out (F)", x: "out of pool (X)", "": "no tag" } : { c: "core", p: "piece", f: "fade", "": "no tag" };
   var t = function (iso) { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
   var chg = C.list.map(function (x) {
-    var bits = []; if (Math.abs(x.p1 - x.p0) >= 0.05) bits.push(f1(x.p0) + " \u2192 " + f1(x.p1)); if (x.t0 !== x.t1) bits.push(x.byShare ? tg[x.t1] + ", in " + x.byShare + " entries" : tg[x.t0] + " \u2192 " + tg[x.t1]); if (x.s0 !== x.s1 && (x.s0 === "Out" || x.s1 === "Out")) bits.push(x.s1 === "Out" ? "now Out" : "no longer Out");
+    var bits = []; if (Math.abs(x.p1 - x.p0) >= 0.05) bits.push(f1(x.p0) + " \u2192 " + f1(x.p1)); if (x.t0 !== x.t1) bits.push(x.byShare ? tg[x.t1] + ", in " + x.byShare + " entries" : tg[x.t0] + " \u2192 " + tg[x.t1]); if (x.held) bits.push("Out, still in " + x.byShare + " entries"); else if (x.s0 !== x.s1 && (x.s0 === "Out" || x.s1 === "Out")) bits.push(x.s1 === "Out" ? "now Out" : "no longer Out");
     return '<span class="newsChg" data-id="' + esc(x.id) + '" style="white-space:nowrap"><b>' + esc(initialLast(x.name)) + "</b> " + esc(bits.join(", ")) +
-      (state.proj[x.id] != null ? ' <button type="button" data-newsclr="' + esc(x.id) + '" title="Clear your typed Proj for him (back to Gajewski\u2019s number)" style="height:18px;padding:0 5px;font-size:11px">\u00d7</button>' : "") + "</span>"; }).join(" \u00b7 ");
-  var who = rows.filter(function (r) { return gjListed(r) && !(Date.parse(r.game_start || "") < swapNow()); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      (state.proj[x.id] != null ? ' <button type="button" data-newsclr="' + esc(x.id) + '" title="Clear your typed Proj for him (back to the file\u2019s number)" style="height:18px;padding:0 5px;font-size:11px">\u00d7</button>' : "") + "</span>"; }).join(" \u00b7 ");
+  var etrLine = !NB ? "" : '<div id="newsEtr">' + (ETR ? "ETR file in this browser: <b>" + esc(ETR.name || "file") + "</b>, loaded " + esc(new Date(ETR.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + " (" + ETR.rows + " rows)" : '<span class="bad">No ETR file loaded in this browser</span>') +
+    ' <button type="button" id="newsEtrLoad" title="Choose ETR\u2019s newest DK file: the News swap compares it with the baseline" style="height:20px;padding:0 6px;font-size:11px">Load a fresher ETR file</button> <span class="mut">The news is whatever a newer ETR file changes: this page reads only the file you load, it does not fetch ETR.</span></div>';
+  var who = NB ? [] : rows.filter(function (r) { return gjListed(r) && !(Date.parse(r.game_start || "") < swapNow()); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   el.innerHTML = '<div id="swapReadyLine" data-ready="' + (R.ready ? 1 : 0) + '"><b>Position swap: ' + esc(R.word) + "</b> \u00b7 " + R.fin + " game" + (R.fin === 1 ? "" : "s") + " final, " + R.prog + " in progress, " + R.tip + " to tip \u00b7 real ownership known for " +
       Math.round(100 * R.known) + "% of your players" + (swapActual() ? "" : " (no standings loaded)") + "</div>" +
-    '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news') +
+    '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: ' + (NB ? "only an Out player you still hold, a typed Proj, a core your entries don\u2019t hold and an X still in a lineup count as the news (load a fresher ETR file and the page as it stood before it becomes the baseline)" : "your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news")) +
       ' <button type="button" id="newsBaseNow" title="Save every player\u2019s projection, tag and status as they are now: the News swap then acts only on what changes after this" style="height:20px;padding:0 6px;font-size:11px">Set baseline to now</button>' +
-      " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" +
-    '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Minutes news:</span><input id="newsWho" list="newsWhoL" placeholder="Player" style="width:190px;height:26px"><datalist id="newsWhoL">' +
+      " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" + etrLine +
+    (NB ? "" : '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Minutes news:</span><input id="newsWho" list="newsWhoL" placeholder="Player" style="width:190px;height:26px"><datalist id="newsWhoL">' +
       who.map(function (r) { return '<option value="' + esc(r.name) + '">'; }).join("") + '</datalist><input id="newsMin" class="num" type="number" min="0" max="45" step="1" placeholder="min" style="width:64px;height:26px">' +
-      '<button type="button" id="newsSet" style="height:26px" title="His Proj becomes these minutes x Gajewski\u2019s rate (his points / his minutes). A Proj you type on the board still wins">Set minutes</button> <span class="mut" id="newsSetMsg"></span></div>';
+      '<button type="button" id="newsSet" style="height:26px" title="His Proj becomes these minutes x Gajewski\u2019s rate (his points / his minutes). A Proj you type on the board still wins">Set minutes</button> <span class="mut" id="newsSetMsg"></span></div>');
 }
 function newsSetMinutes() {
   var nm = ($("newsWho").value || "").trim().toLowerCase(), m = parseFloat($("newsMin").value), msg = $("newsSetMsg");
@@ -8137,7 +8193,10 @@ async function swapNewsRun() {
   var at = swapNow(), by = {}; rows.forEach(function (r) { by[r.id] = r; });
   var C = newsChanged(), only = $("swapOnly").value;
   var ours = SWAP.ent.rows.filter(function (r) { return !only || r.contestId === only; });
-  var res = DKSwap.news({ by: by, ours: ours, at: at, proj: swapHoldProj(), changed: C.changed, keep: swapTagKeep(), ban: swapBan(), cap: TAGS.cap, min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: 2 });
+  var NB = !CBB_ONLY, capOf = null, floorOf = null;
+  if (NB) { capOf = {}; floorOf = {}; rows.forEach(function (r) { var l = state.leans && state.leans[r.id]; if (l === "f") capOf[r.id] = nbaLeanCap(r) / 100; else if (l === "c" && usable(r)) floorOf[r.id] = nbaLeanFloor(r) / 100; }); }
+  var res = DKSwap.news({ by: by, ours: ours, at: at, proj: swapHoldProj(), changed: C.changed, keep: swapTagKeep(), ban: swapBan(), cap: NB ? null : TAGS.cap, capOf: capOf, floorOf: floorOf, trim: C.trim || [], dropKind: C.dropKind || {},
+    min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: 2 });
   var z = function () { return { top1: 0, cash: 0, ev: 0 }; }, bad = 0;
   var out = res.proposals.map(function (q) {
     var c = contestOf((ours.find(function (r) { return r.entryId === q.entryId; }) || {}).contestId), steps = q.next ? q.steps : [];
@@ -8150,21 +8209,23 @@ async function swapNewsRun() {
   out.forEach(function (p) { if (p.steps.length) SWAP.acc[p.entryId] = 1; });
   renderSwap(); renderSteps(); swapToolsPaint();
   var nm = function (id) { return by[id] ? shortName(by[id].name) : id; }, nSw = out.filter(function (p) { return p.steps.length; }).length, K = res.stats.kinds, notes = [];
-  if (!C.list.length) return "No news: nothing to do (" + (C.base ? "no projection, tag or status has changed since the baseline" : "no baseline, and no typed Proj or Out player") + ").";
+  if (!C.list.length) return "No news: nothing to do (" + (C.base ? "no projection, tag or status has changed since the baseline" + (NB ? " of " + new Date(C.base.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "; load a fresher ETR file if there is one" : "") : NB ? "no baseline, and no Out player you hold: load a fresher ETR file" : "no baseline, and no typed Proj or Out player") + ").";
   notes.push(C.list.length + " changed player" + (C.list.length === 1 ? "" : "s") + ": " + C.list.map(function (x) { return nm(x.id); }).join(", "));
-  notes.push("swaps by reason: " + K.news + " projection (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + K.stand + " your tag in, " + K.fade + " your fade out");
+  notes.push("swaps by reason: " + (NB ? (K.out || 0) + " an Out player replaced, " : "") + K.news + " projection (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + K.stand + " your tag in, " + K.fade + (NB ? " your X out, " + (K.trim || 0) + " your F trimmed" : " your fade out"));
   var c0 = {}, c1 = {}; ours.forEach(function (r) { r.ids.forEach(function (id) { c0[id] = (c0[id] || 0) + 1; }); }); out.forEach(function (p) { p.next.forEach(function (id) { c1[id] = (c1[id] || 0) + 1; }); });
   var shortOf = {}; res.stats.short.forEach(function (x) { shortOf[x.id] = x; });
   C.bring.forEach(function (b) { var tg = Math.ceil(b.share * ours.length - 1e-9); notes.push("your tag in: " + nm(b.id) + " " + (c0[b.id] || 0) + " \u2192 " + (c1[b.id] || 0) + " of your " + ours.length + " entries (his tag asks for " + tg + (shortOf[b.id] ? "; that is every legal spot still unlocked" : "") + ")" +
     (function () { var g = [], t = 0; out.forEach(function (p) { p.steps.forEach(function (x) { if (x.kind === "stand" && x.swap[1] === b.id) g.push(x.gain); }); }); g.forEach(function (v) { t += v; });
       return g.length ? ", " + (t <= 0 ? "giving up " : "gaining ") + Math.abs(t / g.length).toFixed(1) + " projected points a lineup on average" : ""; })()); });
-  Object.keys(C.drop).forEach(function (id) { notes.push("your fade out: " + nm(id) + " " + (c0[id] || 0) + " \u2192 " + (c1[id] || 0) + " entries"); });
+  Object.keys(C.drop).forEach(function (id) { notes.push((C.dropKind && C.dropKind[id] === "out" ? "Out, replaced: " : NB ? "your X out: " : "your fade out: ") + nm(id) + " " + (c0[id] || 0) + " \u2192 " + (c1[id] || 0) + " entries"); });
+  (C.trim || []).forEach(function (t) { notes.push("your F trimmed: " + nm(t.id) + " " + (c0[t.id] || 0) + " \u2192 " + (c1[t.id] || 0) + " of your " + ours.length + " entries (his ceiling " + Math.floor(t.share * ours.length + 1e-9) + ")"); });
   SWAP.news.stands = C.bring.map(function (b) { return { id: b.id, share: b.share, before: c0[b.id] || 0, after: c1[b.id] || 0 }; });
-  if (res.stats.stuck.length) notes.push(res.stats.stuck.length + " lineup(s) still hold a faded player: no legal replacement");
-  if (!C.base) notes.push("no baseline was saved for this slate: your typed Projs and the Out players were taken as the news, and a tag your entries don't yet hold (a core under 60%, a piece under 10%, a fade still in) as made after the upload");
+  if (res.stats.stuck.length) notes.push(res.stats.stuck.length + " lineup(s) still hold " + (NB ? "an Out or X player" : "a faded player") + ": no legal replacement");
+  if (!C.base && NB) notes.push("no baseline was saved for this slate: only Out players you hold, typed Projs, cores your entries don't hold and X players still in a lineup were taken as the news");
+  if (!C.base && !NB) notes.push("no baseline was saved for this slate: your typed Projs and the Out players were taken as the news, and a tag your entries don't yet hold (a core under 60%, a piece under 10%, a fade still in) as made after the upload");
   if (SWAP.pend) notes.push("your last export isn't marked Uploaded \u2713: this run starts from your lineups before it");
   if (bad) notes.push(bad + " swap(s) dropped: no legal seating");
-  notes.push("your tags hold (cores and pieces stay, fades stay out, no untagged player past " + Math.round(100 * TAGS.cap) + "% of your " + ours.length + " entries); raw projection, no simulation");
+  notes.push(NB ? "your tags hold (a core stays, an X stays out, an F stays under his ceiling, a C stays over his floor); raw projection (ETR's), no simulation" : "your tags hold (cores and pieces stay, fades stay out, no untagged player past " + Math.round(100 * TAGS.cap) + "% of your " + ours.length + " entries); raw projection, no simulation");
   return out.length + " entr" + (out.length === 1 ? "y" : "ies") + ", " + nSw + " with a swap \u00b7 " + notes.join(" \u00b7 ");
 }
 // the Position swap's verdict on a run's proposals (the block comment above): mo the run's options, alt the other chalk, n1 the nights at full value (or null)
@@ -9088,7 +9149,7 @@ document.addEventListener("click", function (e) {
 $("swapEnt").addEventListener("change", function (e) { swapFiles(e.target).then(function (f) {
   var p = f.length ? DKSwap.parseEntries(f[0].text) : null, diff = p && !p.error && (SWAP.ent || SWAP.pend) ? " " + swapDiff(p, SWAP.ent, SWAP.pend && SWAP.pend.ent) : "";
   SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; if (SWAP.ent) SWAP.pend = null; swapSave(); swapMine(); renderSwapUp();
-  if (SWAP.ent && slate && CBB_ONLY && !newsBase() && !rows.some(function (r) { return Date.parse(r.game_start || "") < swapNow(); })) newsBaseSave("entries file added");      // before lock only: after it, a slate with no baseline runs on the fallback (newsChanged)      // the first upload of the build: the News swap's baseline
+  if (SWAP.ent && slate && (CBB_ONLY || nbaToolsOn()) && !newsBase() && !rows.some(function (r) { return Date.parse(r.game_start || "") < swapNow(); })) newsBaseSave("entries file added");      // before lock only: after it, a slate with no baseline runs on the fallback (newsChanged)      // the first upload of the build: the News swap's baseline
   $("swapStatus").textContent = !p ? "" : p.error ? p.error : p.rows.length + " entries read (kept in this browser for this slate)." + diff; renderSwapList(); }); });
 $("swapSort").addEventListener("change", function () { if (SWAP.res) renderSwap(); });
 $("swapField").addEventListener("change", function () { swapFieldUi(); renderSwapList(); }); swapFieldUi();
@@ -9123,6 +9184,7 @@ document.addEventListener("click", function (e) {
   var t = e.target; if (!t || !t.getAttribute) return;
   if (t.id === "newsBaseNow") { newsBaseSave("set by you"); $("swapStatus").textContent = "Baseline saved: the News swap now acts only on what changes after this."; }
   if (t.id === "newsSet") newsSetMinutes();
+  if (t.id === "newsEtrLoad" && $("etrFile")) $("etrFile").click();
   if (t.getAttribute("data-newsclr")) { var cid = t.getAttribute("data-newsclr"), cr = byId(cid), b0 = cr ? proj(cr) : 0; delete state.proj[cid]; if (cr && typeof nudgeLog === "function") nudgeLog(cr, b0, "clear"); save(); renderPlayers(); swapToolsPaint(); }
 });
 $("cbbProc").addEventListener("change", function () { swapToolsPaint(); });
