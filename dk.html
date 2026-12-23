@@ -7480,11 +7480,12 @@ function swapRows(k) { return rows.map(function (r) { return { id: r.id, team: r
    not made at all (DKSwap.run's o.hold): its card reads Held with the reason, and the log keeps it. PREVIOUS: SWAP_HOLD.on false
    (every proposal made and accepted by default). Measured on the 15 logged slates (742 swaps): top 10% 10.8% -> 11.9%, top 25%
    32.5% -> 34.5%, top 1% unchanged at 1.35%; better on 6 slates, worse on none; a 15% to 25% drop limit gives the same result. */
-var SWAP_HOLD = { on: true, top1: 0.005, drop: 0.20 };
+var SWAP_HOLD = { on: true, top1: 0.005, drop: 0.20, gain: 3 };
 // keep (2026-12-22, Jon: "late swap never removes a core player whose game hasn't started"): the core players (college C; NBA C+),
 // a proposal that swaps one out is held. A started player can't be swapped anyway.
 function swapKeep() { var k = {}, n = 0; if ((CBB_ONLY ? gjModeOn() : nbaParOn()) && state.stars) Object.keys(state.stars).forEach(function (id) { if (state.stars[id]) { k[id] = 1; n++; } }); return n ? k : null; }
-function swapHold(own) { return (CBB_ONLY || nbaParOn()) && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own, keep: swapKeep() } : null; }
+function swapHoldProj() { var m = {}; rows.forEach(function (r) { m[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); }); return m; }
+function swapHold(own) { return (CBB_ONLY || nbaParOn()) && SWAP_HOLD.on ? { top1: SWAP_HOLD.top1, drop: SWAP_HOLD.drop, own: own, keep: swapKeep(), gain: SWAP_HOLD.gain, proj: swapHoldProj() } : null; }
 function swapChalkFit(st, own) {
   var cnt = {}, tot = 0;
   st.entries.forEach(function (e) { e.slots.forEach(function (x) { if (x.name) { cnt[x.name] = (cnt[x.name] || 0) + 1; tot++; } }); });

@@ -402,6 +402,12 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   check("hold: a swap lowering the lineup's summed ownership by more than hold.drop is not made (held 'drop'); the ones made stay within it",
         dr.proposals.filter(p => p.held).length > 0 && dr.proposals.every(p => p.held ? (p.held.kind === "drop" && p.held.drop < -0.10 && !p.steps.length && p.next.join() === p.ids.join())
           : (!p.steps.length || (sum(p.steps[p.steps.length - 1].ids) - sum(p.ids)) / sum(p.ids) >= -0.10)), JSON.stringify(dr.proposals.map(p => [p.steps.length, p.held && [p.held.kind, p.held.drop]])));
+  // the projection exception (2026-12-22, Jon): a dead lineup still takes a swap that raises its projection by hold.gain or more
+  const g1 = W.run(Object.assign({ random: seedR(), hold: { top1: 2, drop: null, gain: 1e9, proj: {} } }, base));
+  const g0 = W.run(Object.assign({ random: seedR(), hold: { top1: 2, drop: null, gain: -1e9, proj: {} } }, base));
+  check("hold.gain: no swap reaching the projection gain leaves every dead lineup held as before; one that reaches it is made (q.gain set, not held)",
+        JSON.stringify(g1.proposals) === JSON.stringify(dead.proposals) && g0.proposals.some(p => p.steps.length && p.gain != null && !p.held) && g0.proposals.every(p => !p.steps.length || p.gain != null),
+        JSON.stringify(g0.proposals.map(p => [p.steps.length, p.gain, p.held && p.held.kind])));
   // a core player is never swapped out (2026-12-22, Jon): hold.keep
   const outId = u.proposals.find(p => p.steps.length).steps[0].swap[0], keep = {}; keep[outId] = 1;
   const kp = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 10, keep } }, base));

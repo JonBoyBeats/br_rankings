@@ -677,13 +677,27 @@
          what it had as entered. The whole proposal is dropped (the entry kept as entered, nothing claimed from the exposure
          cap); q.held keeps why and the swaps it would have made. No o.hold: as before. On the 15 logged slates (742 swaps):
          top 10% 10.8% as played -> 11.9%, better on 6 slates, worse on none; 15% to 25% gives the same result. */
-      var held = null;
+      var held = null, gained = null;
       if (o.hold && p.steps.length) {
         var HO = o.hold.own || o.own || {}, sumOwn = function (ids) { return ids.reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
         var ob = sumOwn(r.ids), oa = sumOwn(p.steps[p.steps.length - 1].ids), rel = ob > 0 ? (oa - ob) / ob : 0;
         if (o.hold.top1 != null && p.cur.top1 < o.hold.top1) held = { kind: "dead", top1: p.cur.top1 };
         else if (o.hold.keep && p.steps.some(function (x) { return o.hold.keep[x.swap[0]]; })) held = { kind: "core", ids: p.steps.map(function (x) { return x.swap[0]; }).filter(function (id) { return o.hold.keep[id]; }) };      // a core player (2026-12-22, Jon): never swapped out
         else if (o.hold.drop != null && rel < -o.hold.drop) held = { kind: "drop", drop: rel };
+        /* the projection exception (2026-12-22, Jon, a late-news night: "it should swap more lineups even if no shot at top if it can find a
+           really meaningful projection difference"): a lineup held as dead is searched again for swaps that raise its projection
+           (hold.proj {id: points}) by hold.gain or more over the lineup as entered; the best of those by expected payout is made
+           (q.gain), still under the ownership-drop hold. No hold.gain: as before. */
+        if (held && held.kind === "dead" && o.hold.gain != null && o.hold.proj && !late) {
+          var PJ = o.hold.proj, sumP = function (ids) { return ids.reduce(function (t, id) { return t + (PJ[id] || 0); }, 0); }, p0 = sumP(r.ids);
+          var check2 = function (ids) { var w = check(ids); return w || (sumP(ids) - p0 < o.hold.gain ? { kind: "gain" } : null); };
+          var p2 = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check2, o.hold.keep);
+          if (p2.steps.length) {
+            if (Bh) restate(Bh, e, lineups[e], p2);
+            var oa2 = sumOwn(p2.steps[p2.steps.length - 1].ids), rel2 = ob > 0 ? (oa2 - ob) / ob : 0;
+            if (!(o.hold.drop != null && rel2 < -o.hold.drop)) { gained = Math.round(100 * (sumP(p2.steps[p2.steps.length - 1].ids) - p0)) / 100; p2.skipped = []; p = p2; held = null; }
+          }
+        }
         if (held) {
           held.steps = p.steps.map(function (x) { return x.swap; }); held.ev = p.steps[p.steps.length - 1].score.ev; held.own = [ob, oa];
           p.steps = []; p.paysAfter = p.paysNow; if (p.raw) p.raw.steps = [];
@@ -698,6 +712,7 @@
       if (p.skipped && p.skipped.length) q.skipped = p.skipped;
       if (late) q.late = true;
       if (held) q.held = held;
+      if (gained != null) q.gain = gained;
       if (o.onEntry) o.onEntry();
       return q;
     });
