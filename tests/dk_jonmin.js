@@ -63,8 +63,8 @@ const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,
     for (const dir of [-1, 1]) { view.sort = "jgd"; view.dir = dir; out[dir] = sortList(rows.slice()).filter(x => x.status !== "Out").map(x => minSrc(x, "jgd")); }
     view.sort = "value"; view.dir = -1; return out; });
   const lastNone = l => { const k = l.findIndex(v => v == null); return k > 0 && l.slice(k).every(v => v == null); };
-  check("You's Δ sorts by |Δ| ↓ (−7 first, then +4), players without one last", so[-1][0] === -7 && so[-1][1] === 4 && lastNone(so[-1]), JSON.stringify(so[-1].slice(0, 4)));
-  check("... ↑: +4 first, then −7, the same players last", so[1][0] === 4 && so[1][1] === -7 && lastNone(so[1]), JSON.stringify(so[1].slice(0, 4)));
+  check("You's Δ sorts by its sign ↓ (+4 first, then −7), players without one last", so[-1][0] === 4 && so[-1][1] === -7 && lastNone(so[-1]), JSON.stringify(so[-1].slice(0, 4)));
+  check("... ↑: −7 first, then +4, the same players last", so[1][0] === -7 && so[1][1] === 4 && lastNone(so[1]), JSON.stringify(so[1].slice(0, 4)));
   // this browser's state with the page's ours stored: UCLA left at ours blank, UK changed shown
   await pg.evaluate(([m, g]) => localStorage.setItem("dkshadow:156660", JSON.stringify({ jon: { [m]: 35, [g]: 6.7 }, ours: { [m]: 25.6, [g]: 6.7 }, at: "2026-11-16T21:00:00.000Z" })), [MOM, GRI]);
   const t = await look();
