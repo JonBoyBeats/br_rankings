@@ -402,13 +402,19 @@ check("replay: the proposal exports: valid, its started cells byte for byte, the
   check("hold: a swap lowering the lineup's summed ownership by more than hold.drop is not made (held 'drop'); the ones made stay within it",
         dr.proposals.filter(p => p.held).length > 0 && dr.proposals.every(p => p.held ? (p.held.kind === "drop" && p.held.drop < -0.10 && !p.steps.length && p.next.join() === p.ids.join())
           : (!p.steps.length || (sum(p.steps[p.steps.length - 1].ids) - sum(p.ids)) / sum(p.ids) >= -0.10)), JSON.stringify(dr.proposals.map(p => [p.steps.length, p.held && [p.held.kind, p.held.drop]])));
+  // the projection exception (2026-12-22, Jon): a dead lineup still takes a swap that raises its projection by hold.gain or more
+  const g1 = W.run(Object.assign({ random: seedR(), hold: { top1: 2, drop: null, gain: 1e9, proj: {} } }, base));
+  const g0 = W.run(Object.assign({ random: seedR(), hold: { top1: 2, drop: null, gain: -1e9, proj: {} } }, base));
+  check("hold.gain: no swap reaching the projection gain leaves every dead lineup held as before; one that reaches it is made (q.gain set, not held)",
+        JSON.stringify(g1.proposals) === JSON.stringify(dead.proposals) && g0.proposals.some(p => p.steps.length && p.gain != null && !p.held) && g0.proposals.every(p => !p.steps.length || p.gain != null),
+        JSON.stringify(g0.proposals.map(p => [p.steps.length, p.gain, p.held && p.held.kind])));
   // a core player is never swapped out (2026-12-22, Jon): hold.keep
   const outId = u.proposals.find(p => p.steps.length).steps[0].swap[0], keep = {}; keep[outId] = 1;
   const kp = W.run(Object.assign({ random: seedR(), hold: { top1: 0, drop: 10, keep } }, base));
-  check("hold: a proposal that would swap a core player out is held 'core' (the entry kept as entered); no proposal made removes him; the rest as without the rule",
-        kp.proposals.some(p => p.held && p.held.kind === "core" && p.held.ids.includes(outId) && !p.steps.length && p.next.join() === p.ids.join()) &&
-        kp.proposals.every(p => p.steps.every(x => x.swap[0] !== outId)) &&
-        kp.proposals.every((p, i) => p.held || JSON.stringify(p) === JSON.stringify(u.proposals[i])), JSON.stringify(kp.proposals.map(p => [p.steps.length, p.held && p.held.kind]))); }
+  check("keep: a core player is never the one swapped out, and the entries holding him still get their other swaps (the search skips him; nothing is held for it)",
+        kp.proposals.every(p => p.steps.every(x => x.swap[0] !== outId)) && !kp.proposals.some(p => p.held && p.held.kind === "core") &&
+        kp.proposals.some(p => p.ids.includes(outId) && p.steps.length) && kp.proposals.every((p, i) => p.ids.includes(outId) || JSON.stringify(p) === JSON.stringify(u.proposals[i])),
+        JSON.stringify(kp.proposals.map(p => [p.ids.includes(outId), p.steps.length, p.held && p.held.kind]))); }
 
 passes.forEach(p => console.log("PASS " + p));
 fails.forEach(f => console.log("FAIL " + f));

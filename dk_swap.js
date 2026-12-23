@@ -484,11 +484,12 @@
   }
   /* The single swaps for a lineup ([[slot, id] x 8]): one unstarted player out, one unstarted player of pool in, the
      salary within the cap and the open slots still fillable (the study's candidates). [{swap: [out, in], ids}] */
-  function swaps(lu, started, pool, by) {
+  function swaps(lu, started, pool, by, keep) {        // keep {id: 1} (2026-12-22, Jon): a core player is never the one swapped out
     var ids = lu.map(function (x) { return x[1]; }), open = lu.filter(function (x) { return !started[x[1]]; });
     var hid = open.map(function (x) { return x[1]; }), slots = open.map(function (x) { return x[0]; });
     var sal = ids.reduce(function (t, id) { return t + ((by[id] || {}).salary || 0); }, 0), out = [];
     hid.forEach(function (o_) {
+      if (keep && keep[o_]) return;
       pool.forEach(function (i_) {
         if (ids.indexOf(i_) >= 0 || started[i_] || sal - by[o_].salary + by[i_].salary > CAP) return;
         var nh = hid.filter(function (x) { return x !== o_; }).concat([i_]);
@@ -504,12 +505,12 @@
   /* check (optional, 2026-12-12, the late swap audit): check(ids) -> null (allowed) or why a candidate lineup may not be
      proposed ({kind: "dup" | "expo", ...}); a refused candidate is passed over for the next best, and each step where the
      best candidate was refused (and would have been proposed) is kept in skipped [{swap, ev, why}]. No check: as before. */
-  function propose(B, e, lu, started, pool, by, maxSwaps, check) {
+  function propose(B, e, lu, started, pool, by, maxSwaps, check, keep) {
     var full = B.score(e, lu.map(function (x) { return x[1]; }), true), cur = { top1: full.top1, cash: full.cash, ev: full.ev }, best = cur, steps = [], L = lu, skipped = [];
     var better = function (sc, t) { return !t || sc.ev > t.score.ev || (sc.ev === t.score.ev && sc.top1 > t.score.top1); };
     for (var k = 0; k < (maxSwaps || 2); k++) {
       var top = null, topAll = null;
-      swaps(L, started, pool, by).forEach(function (c) {
+      swaps(L, started, pool, by, keep).forEach(function (c) {
         var sc = B.score(e, c.ids), why = check ? check(c.ids) : null;
         if (check && better(sc, topAll)) topAll = { swap: c.swap, score: sc, why: why };
         if (why) return;
@@ -668,7 +669,7 @@
       };
       /* the time budget (o.deadline, ms; 2026-12-19, the hub): an entry reached after it is kept as entered, scored, unsearched */
       var late = !!o.deadline && Date.now() > o.deadline, f0 = late ? B.score(e, lineups[e].map(function (x) { return x[1]; }), true) : null;
-      var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check);
+      var p = late ? { cur: { top1: f0.top1, cash: f0.cash, ev: f0.ev }, steps: [], paysNow: f0.pays, paysAfter: f0.pays } : propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check, o.hold && o.hold.keep);
       if (Bh) restate(Bh, e, lineups[e], p);
       /* the two holds (2026-12-21, Jon; o.hold {top1, drop, own}, the page's, college): a lineup with almost no shot at the top
          is left alone (its stated top-1% chance as entered, p.cur.top1, under hold.top1), and so is a swap that would lower the
@@ -676,13 +677,27 @@
          what it had as entered. The whole proposal is dropped (the entry kept as entered, nothing claimed from the exposure
          cap); q.held keeps why and the swaps it would have made. No o.hold: as before. On the 15 logged slates (742 swaps):
          top 10% 10.8% as played -> 11.9%, better on 6 slates, worse on none; 15% to 25% gives the same result. */
-      var held = null;
+      var held = null, gained = null;
       if (o.hold && p.steps.length) {
         var HO = o.hold.own || o.own || {}, sumOwn = function (ids) { return ids.reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
         var ob = sumOwn(r.ids), oa = sumOwn(p.steps[p.steps.length - 1].ids), rel = ob > 0 ? (oa - ob) / ob : 0;
         if (o.hold.top1 != null && p.cur.top1 < o.hold.top1) held = { kind: "dead", top1: p.cur.top1 };
         else if (o.hold.keep && p.steps.some(function (x) { return o.hold.keep[x.swap[0]]; })) held = { kind: "core", ids: p.steps.map(function (x) { return x.swap[0]; }).filter(function (id) { return o.hold.keep[id]; }) };      // a core player (2026-12-22, Jon): never swapped out
         else if (o.hold.drop != null && rel < -o.hold.drop) held = { kind: "drop", drop: rel };
+        /* the projection exception (2026-12-22, Jon, a late-news night: "it should swap more lineups even if no shot at top if it can find a
+           really meaningful projection difference"): a lineup held as dead is searched again for swaps that raise its projection
+           (hold.proj {id: points}) by hold.gain or more over the lineup as entered; the best of those by expected payout is made
+           (q.gain), still under the ownership-drop hold. No hold.gain: as before. */
+        if (held && held.kind === "dead" && o.hold.gain != null && o.hold.proj && !late) {
+          var PJ = o.hold.proj, sumP = function (ids) { return ids.reduce(function (t, id) { return t + (PJ[id] || 0); }, 0); }, p0 = sumP(r.ids);
+          var check2 = function (ids) { var w = check(ids); return w || (sumP(ids) - p0 < o.hold.gain ? { kind: "gain" } : null); };
+          var p2 = propose(B, e, lineups[e], stMap, pool, by, o.maxSwaps || 2, check2, o.hold.keep);
+          if (p2.steps.length) {
+            if (Bh) restate(Bh, e, lineups[e], p2);
+            var oa2 = sumOwn(p2.steps[p2.steps.length - 1].ids), rel2 = ob > 0 ? (oa2 - ob) / ob : 0;
+            if (!(o.hold.drop != null && rel2 < -o.hold.drop)) { gained = Math.round(100 * (sumP(p2.steps[p2.steps.length - 1].ids) - p0)) / 100; p2.skipped = []; p = p2; held = null; }
+          }
+        }
         if (held) {
           held.steps = p.steps.map(function (x) { return x.swap; }); held.ev = p.steps[p.steps.length - 1].score.ev; held.own = [ob, oa];
           p.steps = []; p.paysAfter = p.paysNow; if (p.raw) p.raw.steps = [];
@@ -697,6 +712,7 @@
       if (p.skipped && p.skipped.length) q.skipped = p.skipped;
       if (late) q.late = true;
       if (held) q.held = held;
+      if (gained != null) q.gain = gained;
       if (o.onEntry) o.onEntry();
       return q;
     });
