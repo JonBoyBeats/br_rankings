@@ -1,0 +1,41 @@
+name: DK tag watch
+# Phone alerts when DraftKings changes a college player's injury tag, and a starters reminder 20 minutes before each
+# tip (owner's ask, 2026-12-23; scripts/dk_tag_watch.py). Alerts only: it commits nothing and changes no page. The timer
+# only starts a run (GitHub's timer can be 10-20 minutes late); the run itself checks every 2 minutes until the slate's
+# last tip, and the next timed run waits in line behind it. A run with no slate to watch ends in seconds.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send one test message to the phone and stop"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "7,37 * * * *"
+permissions:
+  contents: read
+concurrency:
+  group: dk-tag-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: dk_tag_state.json
+          key: dk-tag-state-${{ github.run_id }}
+          restore-keys: dk-tag-state-
+      - name: Watch
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # the phone's private ntfy topic: never in a file or a log
+          TEST: ${{ inputs.test && '1' || '0' }}
+          RUN_MINUTES: "330"
+        run: python3 scripts/dk_tag_watch.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: dk_tag_state.json
+          key: dk-tag-state-${{ github.run_id }}-${{ github.run_attempt }}
