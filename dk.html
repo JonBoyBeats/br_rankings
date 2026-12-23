@@ -2937,7 +2937,7 @@ function sortList(list) {
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
               nat: function (r) { var v = minSrc(r, "nat"); return v == null ? -1 : v; }, pnet: function (r) { var v = minSrc(r, "pnet"); return v == null ? -999 : v; }, cnet: function (r) { var v = minSrc(r, "cnet"); return v == null ? -999 : v; }, fnet: function (r) { var v = minSrc(r, "fnet"); return v == null ? -999 : v; }, flg: function (r) { return minSrc(r, "flg") || 0; },
               hand: function (r) { var v = minSrc(r, "hand"); return v == null ? -1 : v; }, hvg: function (r) { var v = minSrc(r, "hvg"); return v == null ? -999 : v; },
-              jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : Math.abs(v); },     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
+              jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : v; },      /* signed again (2026-12-23, Jon): most above Gajewski first, most below last */     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
               fcut: function (r) { return cutKeptShare()[r.id] || 0; },
