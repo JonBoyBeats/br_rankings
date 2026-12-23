@@ -88,7 +88,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     $("costRun").click(); await new Promise(res => { const t = setInterval(() => { if (!TAGVIEW.running && COSTV) { clearInterval(t); res(); } }, 200); });
     const top = pool.filter(r => !starOn(r.id) && !pieceOn(r.id)).sort((a, b) => COSTV.rows[b.id].share - COSTV.rows[a.id].share), r1 = top[0], r2 = top[1], r3 = top[2];
     // the sheet: r1 with a low and a high, r2 with the old floor only and a risky low, r3 with no Gajewski minutes
-    SHEET.doc = { players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 26, high: 34 }, [r2.id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 19 }, [r3.id]: { min: 20, gj_min: 0, gj_fp: 0 } } }; tagCostPaint();
+    SHEET.doc = { players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 26, high: 34, low_auto: false, high_auto: false }, [r2.id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 19, low_auto: false }, [r3.id]: { min: 20, gj_min: 0, gj_fp: 0 } } }; tagCostPaint();
     const C = tagCost(), g = id => C.all.find(x => x.id === id), x1 = g(r1.id), x2 = g(r2.id), x3 = g(r3.id), live = C.all.filter(x => x.tag !== "fade"), cv = COSTV.rows;
     const th = k => document.querySelector('#tagCostTbl th[data-tsort="' + k + '"]'), first = () => document.querySelector("#tagCostTbl tr[data-cost-row]").dataset.costRow;
     const firstDefault = first(), tipP = document.querySelector('#tagCostTbl tr[data-cost-row="' + r1.id + '"] td:nth-child(6)').title;

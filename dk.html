@@ -2815,6 +2815,7 @@ function tagCost() {
     if (r.status === "Out") return;
     var fade = !!state.excl[r.id]; if (!usable(r) && !fade) return;
     var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), gf = num(sh.gj_fp), lo = num(sh.low != null ? sh.low : sh.floor), hi = num(sh.high), cv = CV[r.id] || null;
+    if (sh.low_auto !== false) lo = null; if (sh.high_auto !== false) hi = null;   /* 12-23 (Jon's first slate): only a range he typed moves the edge or the risk mark; the prefill is the filter's lowest / highest game */
     var edge = hm != null && gm && gf != null ? (0.5 * hm + 0.25 * (lo != null ? lo : hm) + 0.25 * (hi != null ? hi : hm) - gm) * (gf / gm) : null;
     var net = function (c, sign) { return edge == null || c == null ? null : sign * edge - c; };
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, own: own(r), tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
