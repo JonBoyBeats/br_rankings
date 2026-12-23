@@ -652,8 +652,15 @@
     var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table, scale: scale };
     var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
     /* o.ban {id: 1} (2026-12-23, a live miss: Jon's fades Prey, Tenette and Tadjo were proposed in): a banned player is never the
-       one brought in. The pool was every unstarted player not Out; nothing read the page's fades. No o.ban: as before. */
+       one brought in. The pool was every unstarted player not Out; nothing read the page's fades. o.evalOnly
+       {entryId: ids} (the Position swap's verdict): no search, each named entry's score as entered and as the ids given, on this
+       run's board (its chalk, its nights). Neither set: as before. */
     var pool = hidden.filter(function (r) { return !(o.ban && o.ban[r.id]); }).map(function (r) { return r.id; });
+    if (o.evalOnly) {
+      var evs = {};
+      mine.forEach(function (e) { var r0 = rowOf[e], to = o.evalOnly[r0.entryId]; if (!to) return; var a0 = B.score(e, r0.ids), b0 = B.score(e, to); evs[r0.entryId] = { cur: a0, after: b0 }; });
+      return { evals: evs, stats: { field: lineups.length, draws: stats.draws } };
+    }
     /* no two of our entries in the contest the same lineup (2026-12-12, Jon via the hub, the late swap audit): the entries are
        proposed in turn, each against the others' lineups as already proposed (the later ones as entered), and a swap making
        it the same player set as one of them is passed over for its next best (p.skipped). An entry kept as entered is never
@@ -667,6 +674,10 @@
       var check = function (ids) {
         var w = taken[setKey(ids)];
         if (w != null) return { kind: "dup", with: w };
+        /* hold.give (2026-12-23, the Position swap; the 16-slate replay: the swaps giving up 5+ projected points lost): a lineup
+           whose projection (hold.proj) would fall by hold.give or more from the lineup as entered is never proposed */
+        if (o.hold && o.hold.give != null && o.hold.proj) { var GP = o.hold.proj, gs = function (x) { return x.reduce(function (t, id) { return t + (GP[id] || 0); }, 0); };
+          if (gs(r.ids) - gs(ids) >= o.hold.give - 1e-9) return { kind: "give" }; }
         return o.check ? o.check(r.entryId, ids, r.ids) : null;
       };
       /* the time budget (o.deadline, ms; 2026-12-19, the hub): an entry reached after it is kept as entered, scored, unsearched */
@@ -723,7 +734,90 @@
              tippedSince: Object.keys(fieldPool.reduce(function (g, r) { if (started(r.id)) g[r.event || r.game] = 1; return g; }, {})).length } };
   }
 
-  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, headerLeft: headerLeft, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
+  // --- 8. the News swap (2026-12-23, Jon: "adjust lineups for late news ... hold strong to our build structure") --------
+  /* No simulation: raw projection only, and only where something changed. o: {by, ours: [{entryId, contestId, ids}], at (ms),
+     proj {id: points}, changed {id: +1 | -1 | 0} (since the baseline his projection rose, fell (or he is Out now), or only his tag moved), keep {id: 1} (cores and pieces:
+     never swapped out, and free of the cap), ban {id: 1} (fades: never in), cap (0.40: an untagged player may not pass this share
+     of the entries through a swap), min (4: an entry's news swaps are made only if together they add this much projection),
+     bring [{id, share}] (tagged core / piece after the baseline: brought in until he holds the share, the cheapest lineups
+     first), drop {id: 1} (faded after the baseline: out of every lineup with a legal replacement, the best by projection),
+     maxSwaps (2 an entry)}. Only players whose games have not started move; the salary, the slots and no two of a contest's
+     entries the same lineup as run()'s. -> {proposals: [{entryId, ids, steps: [{swap, ids, kind: fade | stand | news, gain}],
+     next, gain}], stats: {n, short: [{id, target, got}], stuck: [{entryId, id}], kinds: {fade, stand, news}}} */
+  function news(o) {
+    var by = o.by, at = o.at, started = function (id) { return !!by[id] && Date.parse(by[id].game_start || "") < at; };
+    var PJ = o.proj || {}, pj = function (id) { return PJ[id] || 0; }, keep = o.keep || {}, ban = o.ban || {}, changed = o.changed || {}, drop = o.drop || {};
+    var ours = o.ours || [], N = ours.length, maxS = o.maxSwaps || 2, min = o.min == null ? 4 : o.min;
+    var stMap = {}; Object.keys(by).forEach(function (id) { if (started(id)) stMap[id] = 1; });
+    var pool = Object.keys(by).filter(function (id) { return !stMap[id] && by[id].status !== "Out" && !ban[id] && pj(id) > 0; });
+    var cnt = {}, capLim = o.cap == null ? Infinity : Math.floor(o.cap * N + 1e-9);
+    ours.forEach(function (r) { r.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
+    var canAdd = function (id) { return !!keep[id] || (cnt[id] || 0) + 1 <= capLim; };
+    var key = function (cid, ids) { return cid + "|" + ids.slice().sort().join(","); }, taken = {};
+    var E = ours.map(function (r) { taken[key(r.contestId, r.ids)] = r.entryId; return { r: r, ids: r.ids.slice(), steps: [] }; });
+    var lu = function (ids) { return ids.map(function (id, k) { return [SLOTS[k], id]; }); };
+    var dupOf = function (x, ids) { var w = taken[key(x.r.contestId, ids)]; return w != null && w !== x.r.entryId; };
+    var commit = function (x, c, kind, gain) {
+      delete taken[key(x.r.contestId, x.ids)];
+      cnt[c.swap[0]]--; cnt[c.swap[1]] = (cnt[c.swap[1]] || 0) + 1;
+      x.ids = c.ids; x.steps.push({ swap: c.swap, ids: c.ids, kind: kind, gain: Math.round(100 * gain) / 100 });
+      taken[key(x.r.contestId, x.ids)] = x.r.entryId;
+    };
+    var only = function (ids, id) { var k = {}; ids.forEach(function (i) { if (i !== id) k[i] = 1; }); return k; };     // swaps()'s keep: every player but id stays
+    var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0 };
+    // (A) a player faded after the baseline: out wherever a legal replacement exists, the best by projection
+    E.forEach(function (x) {
+      Object.keys(drop).forEach(function (d) {
+        if (x.ids.indexOf(d) < 0 || stMap[d]) return;
+        var best = null;
+        swaps(lu(x.ids), stMap, pool, by, only(x.ids, d)).forEach(function (c) { if (!canAdd(c.swap[1]) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
+        if (best) { commit(x, best, "fade", pj(best.swap[1]) - pj(d)); kinds.fade++; } else stuck.push({ entryId: x.r.entryId, id: d });
+      });
+    });
+    // (B) a player tagged core / piece after the baseline: in until he holds his share, where it costs the least projection
+    (o.bring || []).forEach(function (b) {
+      var P = b.id, target = Math.ceil(b.share * N - 1e-9), need = target - (cnt[P] || 0);
+      if (need <= 0) return;
+      if (!by[P] || stMap[P] || by[P].status === "Out") { short.push({ id: P, target: target, got: cnt[P] || 0 }); return; }
+      var opts = [];
+      E.forEach(function (x) {
+        if (x.ids.indexOf(P) >= 0 || x.steps.length >= maxS) return;
+        var best = null;
+        /* a player whose own number rose since the baseline is the last to make room (up: the news is for him too) */
+        swaps(lu(x.ids), stMap, [P], by, keep).forEach(function (c) { if (dupOf(x, c.ids)) return; var cost = pj(c.swap[0]) - pj(P), up = changed[c.swap[0]] > 0 ? 1 : 0; if (!best || up < best.up || (up === best.up && cost < best.cost)) best = { c: c, cost: cost, up: up }; });
+        if (best) opts.push({ x: x, c: best.c, cost: best.cost, up: best.up });
+      });
+      opts.sort(function (a, b2) { return a.up - b2.up || a.cost - b2.cost; });
+      for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids)) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand++; need--; }
+      if (need > 0) short.push({ id: P, target: target, got: cnt[P] || 0 });
+    });
+    // (C) the news: swaps with a changed player in or out, by projection; an entry's are made only if they add o.min together
+    E.forEach(function (x) {
+      var tent = [], ids = x.ids, tot = 0, c0 = {}, came = {};
+      while (x.steps.length + tent.length < maxS) {
+        var best = null;
+        swaps(lu(ids), stMap, pool, by, keep).forEach(function (c) {
+          var a = c.swap[0], b = c.swap[1]; if (!(changed[a] < 0) && !(changed[b] > 0)) return;      // his number fell and he goes out, or rose and he comes in
+          if (came[a]) return;                                                                          // never out again in the same entry
+          var g = pj(b) - pj(a); if (g <= 1e-9 || (best && g <= best.g)) return;
+          if (!keep[b] && (cnt[b] || 0) + (c0[b] || 0) + 1 > capLim) return;
+          if (dupOf(x, c.ids)) return;
+          best = { c: c, g: g };
+        });
+        if (!best) break;
+        tent.push(best); tot += best.g; ids = best.c.ids; c0[best.c.swap[1]] = (c0[best.c.swap[1]] || 0) + 1; came[best.c.swap[1]] = 1;
+      }
+      if (tent.length && tot >= min - 1e-9) tent.forEach(function (t) { commit(x, t.c, "news", t.g); kinds.news++; });
+    });
+    var proposals = E.map(function (x) {
+      var next = x.steps.length ? applySwaps(x.r.ids, x.steps.map(function (s) { return s.swap; }), by, started) : x.r.ids.slice();
+      var g = x.steps.reduce(function (t, s) { return t + s.gain; }, 0);
+      return { entryId: x.r.entryId, ids: x.r.ids, steps: x.steps, next: next, gain: Math.round(100 * g) / 100 };
+    });
+    return { proposals: proposals, stats: { n: N, short: short, stuck: stuck, kinds: kinds, capLim: capLim } };
+  }
+
+  return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, news: news, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, headerLeft: headerLeft, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
            parseEntries: parseEntries, cellId: cellId, norm: norm, matchNames: matchNames, fits: fits, validate: validate,
            arrangeOpen: arrangeOpen };
 });
