@@ -15,7 +15,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const by = {}, proj = {};
   for (let k = 0; k < 40; k++) { const id = "p" + k; by[id] = { name: "Player " + k, roster: "G/F", salary: 5000 + 10 * (k % 5), game_start: k < 6 ? early : late, status: "" }; proj[id] = 20 + (k % 10); }
   const mk = () => { const ours = []; for (let e = 0; e < 20; e++) { const ids = []; for (let j = 0; j < 8; j++) ids.push("p" + ((e + j * 3) % 30)); ours.push({ entryId: "E" + e, contestId: e < 10 ? "c1" : "c2", ids }); } return ours; };
-  const started = id => Date.parse(by[id].game_start) < AT, run = o => W.news(Object.assign({ by, at: AT, proj, ours: mk(), cap: 0.4, min: 4, maxSwaps: 2 }, o));
+  const started = id => Date.parse(by[id].game_start) < AT, run = o => W.news(Object.assign({ by, at: AT, proj, ours: mk(), cap: 0.4, min: 4, maxSwaps: 4 }, o));
   const cnt = (R, id) => R.proposals.filter(p => p.next.indexOf(id) >= 0).length, steps = R => [].concat(...R.proposals.map(p => p.steps));
   const legal = R => R.proposals.every(p => p.next && p.next.length === 8 && new Set(p.next).size === 8 && W.validate(p.ids, p.next, by, started).ok && p.ids.every((id, k) => !started(id) || p.next[k] === id));
   const noDup = R => { const s = {}; let ok = true; R.proposals.forEach((p, k) => { const key = (k < 10 ? "c1" : "c2") + "|" + p.next.slice().sort().join(","); if (s[key]) ok = false; s[key] = 1; }); return ok; };
@@ -27,9 +27,23 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   PJ = Object.assign({}, proj, { p35: 23 }); const R3 = run({ proj: PJ, changed: { p35: 1 } });
   check("news: a changed player worth under 4 points to every lineup -> nothing", steps(R3).length === 0, JSON.stringify(steps(R3).slice(0, 3)));
   PJ = Object.assign({}, proj, { p35: 60 }); const R8 = run({ proj: PJ, changed: { p35: 1 } });
-  check("news: worth 4+ -> proposed, every step has the changed player in or out, each swapped lineup gains 4+, the lineups legal (started players where they were), no two of a contest's entries the same",
-        steps(R8).length > 0 && steps(R8).every(s => s.kind === "news" && (s.swap[0] === "p35" || s.swap[1] === "p35")) && R8.proposals.every(p => !p.steps.length || sum(p.next) - sum(p.ids) >= 4 - 1e-9) && legal(R8) && noDup(R8),
+  const anchored = (R, f) => R.proposals.every(p => !p.steps.length || p.steps.some(f)), upOnly = (R, f) => steps(R).every(s => f(s) ? s.kind === "news" : s.kind === "up");
+  check("news: worth 4+ -> proposed: every touched entry has its news swap (the changed player in), every other swap is an upgrade alongside (kind up, 1+ point each), each swapped lineup gains 4+, the lineups legal (started players where they were), no two of a contest's entries the same",
+        steps(R8).length > 0 && anchored(R8, s => s.kind === "news" && s.swap[1] === "p35") && upOnly(R8, s => s.swap[1] === "p35") && steps(R8).filter(s => s.kind === "up").every(s => s.gain >= 1 - 1e-9) && R8.proposals.every(p => !p.steps.length || sum(p.next) - sum(p.ids) >= 4 - 1e-9) && legal(R8) && noDup(R8),
         JSON.stringify([steps(R8).length, legal(R8), noDup(R8)]));
+  // up to four players an entry (2026-12-24): 3- and 4-swap entries exist, only where the news is; two swaps when asked; no anchor -> nothing though upgrades exist everywhere
+  const n34 = R8.proposals.filter(p => p.steps.length >= 3).length, R82 = run({ proj: PJ, changed: { p35: 1 }, maxSwaps: 2 });
+  check("news: up to four swaps an entry (3- and 4-swap entries, each with its news swap and never more than four); maxSwaps 2 keeps it to two",
+        n34 > 0 && R8.proposals.every(p => p.steps.length <= 4) && R82.proposals.every(p => p.steps.length <= 2) && steps(R82).length > 0 && anchored(R82, s => s.kind === "news"), JSON.stringify([n34, R8.proposals.map(p => p.steps.length)]));
+  const upgradesExist = mk().some(r => r.ids.some(id => !started(id) && proj[id] <= 22));
+  check("news: no anchor, nothing moves, though upgrades exist (nothing changed; and a riser worth under the bar to every lineup unlocks nothing)", upgradesExist && steps(run({ changed: {} })).length === 0 && steps(R3).length === 0);
+  const before = {}; mk().forEach(r => r.ids.forEach(id => { before[id] = (before[id] || 0) + 1; }));
+  const after8 = {}; R8.proposals.forEach(p => p.next.forEach(id => { after8[id] = (after8[id] || 0) + 1; }));
+  check("news: across the multi-swaps no untagged player passes 40% of the entries through a swap (8 of 20), upgrades alongside included",
+        Object.keys(after8).every(id => after8[id] <= Math.max(8, before[id] || 0)), JSON.stringify(Object.keys(after8).filter(id => after8[id] > Math.max(8, before[id] || 0)).map(id => [id, before[id] || 0, after8[id]])));
+  // order: the result does not depend on the file's order (largest gain first, ties by entry id)
+  const rev = W.news({ by, at: AT, proj: PJ, ours: mk().reverse(), cap: 0.4, min: 4, maxSwaps: 4, changed: { p35: 1 } }), keyOf = R => R.proposals.map(p => p.entryId + ":" + p.next.slice().sort().join(",")).sort().join("|");
+  check("news: the same result whatever order the entries file is in", keyOf(rev) === keyOf(R8));
   check("news: the 40% cap: the changed, untagged player comes into at most 8 of the 20 entries", cnt(R8, "p35") === 8 && R8.stats.capLim === 8, String(cnt(R8, "p35")));
   const R8k = run({ proj: PJ, changed: { p35: 1 }, keep: { p35: 1 } });
   check("news: a tagged player is free of the cap", cnt(R8k, "p35") > 8, String(cnt(R8k, "p35")));
@@ -41,7 +55,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("news: a fade never comes in, whatever his number", cnt(RB, "p35") === 0 && steps(RB).length === 0);
   // a changed player going down (p10: 20 -> 2) is swapped out where a 4+ upgrade exists
   PJ = Object.assign({}, proj, { p10: 2 }); const RD = run({ proj: PJ, changed: { p10: -1 } }), had = mk().filter(r => r.ids.indexOf("p10") >= 0).length;
-  check("news: a changed player whose number fell leaves the lineups that hold him", had > 0 && cnt(RD, "p10") === 0 && steps(RD).every(s => s.swap[0] === "p10") && legal(RD), JSON.stringify([had, cnt(RD, "p10")]));
+  check("news: a changed player whose number fell leaves the lineups that hold him", had > 0 && cnt(RD, "p10") === 0 && anchored(RD, s => s.swap[0] === "p10" && s.kind === "news") && upOnly(RD, s => s.swap[0] === "p10") && legal(RD), JSON.stringify([had, cnt(RD, "p10")]));
   // a started player's news changes nothing (p2 started)
   PJ = Object.assign({}, proj, { p2: 0 }); const RS = run({ proj: PJ, changed: { p2: -1 } });
   check("news: a player whose game has started never moves", steps(RS).length === 0);
@@ -49,7 +63,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   PJ = proj; const RP = run({ changed: { p36: 0 }, keep: { p36: 1 }, bring: [{ id: "p36", share: 0.10 }] });
   const costs = steps(RP).filter(s => s.kind === "stand").map(s => -s.gain);
   check("stand: a player tagged piece after the baseline reaches 10% of the entries (2 of 20), in the cheapest lineups, whatever the 4-point bar",
-        cnt(RP, "p36") === 2 && steps(RP).length === 2 && steps(RP).every(s => s.kind === "stand" && s.swap[1] === "p36") && Math.max(...costs) <= 20 - proj.p36 + 1e-9 && legal(RP) && noDup(RP), JSON.stringify([cnt(RP, "p36"), costs]));
+        cnt(RP, "p36") === 2 && steps(RP).filter(s => s.kind === "stand").length === 2 && steps(RP).every(s => s.kind === "stand" ? s.swap[1] === "p36" : s.kind === "up") && Math.max(...costs) <= 20 - proj.p36 + 1e-9 && legal(RP) && noDup(RP), JSON.stringify([cnt(RP, "p36"), costs]));
   const RC = run({ changed: { p36: 0 }, keep: { p36: 1 }, bring: [{ id: "p36", share: 0.60 }] });
   check("stand: tagged core -> 60% (12 of 20)", cnt(RC, "p36") === 12 && !RC.stats.short.length, JSON.stringify([cnt(RC, "p36"), RC.stats.short]));
   const RSt = run({ changed: { p3: 0 }, keep: { p3: 1 }, bring: [{ id: "p3", share: 0.60 }] });
@@ -57,6 +71,23 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const hadF = mk().filter(r => r.ids.indexOf("p12") >= 0).length, RF = run({ changed: { p12: 0 }, ban: { p12: 1 }, drop: { p12: 1 } });
   check("stand: a player faded after the baseline leaves every lineup (the best replacement by projection, cap and all), nothing stuck",
         hadF > 0 && cnt(RF, "p12") === 0 && steps(RF).filter(s => s.kind === "fade").length === hadF && !RF.stats.stuck.length && legal(RF) && noDup(RF), JSON.stringify([hadF, cnt(RF, "p12"), RF.stats.stuck]));
+  // the tighter rule behind the flag (free: false): an upgrade alongside must use salary the news freed (or supply salary it needs)
+  const b2 = {}, p2 = {}, add = (id, sal, pr, st) => { b2[id] = { name: id, roster: "G/F", salary: sal, game_start: st ? early : late, status: "" }; p2[id] = pr; };
+  ["L1", "L2", "L3", "L4"].forEach(id => add(id, 6250, 25, true));
+  add("A", 8000, 5); add("B", 5000, 20); add("C", 6000, 25); add("D", 6000, 25);          // the lineup's four open players: A fell (30 -> 5), the cap is spent
+  add("N", 5000, 28); add("U", 8000, 40); add("V", 6000, 30); add("W", 6000, 29);          // N rose; U costs 3,000 more than B (affordable only once A -> N frees it); V and W are same-salary upgrades
+  const one = [{ entryId: "T1", contestId: "c", ids: ["L1", "L2", "L3", "A", "L4", "B", "C", "D"] }], st2 = id => Date.parse(b2[id].game_start) < AT;
+  const mk2 = o => W.news(Object.assign({ by: b2, at: AT, proj: p2, ours: one.map(r => Object.assign({}, r, { ids: r.ids.slice() })), min: 4, maxSwaps: 4, changed: { A: -1, N: 1 } }, o)).proposals[0];
+  const fr = mk2({}), ti = mk2({ free: false }), sw = q => q.steps.map(x => x.swap.join(">") + ":" + x.kind).sort().join(" "), salOf2 = ids => ids.reduce((t, id) => t + b2[id].salary, 0);
+  check("news, any upgrade (free, the default): the news swap A -> N plus three upgrades alongside, four players, under the cap",
+        fr.steps.length === 4 && fr.steps.filter(x => x.kind === "news").length === 1 && fr.steps.some(x => x.swap[0] === "A" && x.swap[1] === "N" && x.kind === "news") && ["U", "V", "W"].every(id => fr.next.indexOf(id) >= 0) && salOf2(fr.next) <= 50000 && W.validate(fr.ids, fr.next, b2, st2).ok, sw(fr));
+  check("news, the tighter rule (free: false): only upgrades that spend the salary the news freed (U in); the same-salary upgrades the lineup could always afford are left (D stays)",
+        ti.steps.some(x => x.swap[0] === "A" && x.swap[1] === "N") && ti.next.indexOf("U") >= 0 && ti.next.indexOf("D") >= 0 && ti.steps.length < 4 && salOf2(ti.next) <= 50000 && W.validate(ti.ids, ti.next, b2, st2).ok, sw(ti));
+  check("news: with no news in the lineup (nothing changed) the same upgrades are not made, in either mode", mk2({ changed: {} }).steps.length === 0 && mk2({ changed: {}, free: false }).steps.length === 0);
+  // two entries of one contest whose best sets would make the same lineup: the later-settled one takes its next best
+  const two = [{ entryId: "T1", contestId: "c", ids: ["L1", "L2", "L3", "A", "L4", "B", "C", "D"] }, { entryId: "T2", contestId: "c", ids: ["L1", "L2", "L3", "A", "L4", "B", "C", "W"] }];
+  const R2 = W.news({ by: b2, at: AT, proj: p2, ours: two, min: 4, maxSwaps: 4, changed: { A: -1, N: 1 } }), k2 = R2.proposals.map(q => q.next.slice().sort().join(","));
+  check("news: no two of a contest's entries end the same lineup (the second takes its next best set)", k2[0] !== k2[1] && R2.proposals.every(q => q.steps.length > 0 && W.validate(q.ids, q.next, b2, st2).ok), JSON.stringify(k2));
 })();
 
 // ---------------- Part 2: the page ----------------
@@ -139,7 +170,9 @@ const { chromium } = require("playwright");
   await pg.evaluate(([id, v]) => { state.proj[id] = v; save(); renderPlayers(); swapToolsPaint(); }, [pick.X, pick.lo + 40]);
   const m2 = await run("#swapNews"), s2 = await snap();
   check("news: worth 4+ -> proposed: every step brings the changed player in, each swapped lineup gains 4+, started players where they were, the export valid, every news swap ticked",
-        s2.steps.length > 0 && s2.steps.every(x => x.in === pick.X && x.kind === "news") && s2.gains.every(g => g >= 4 - 1e-6) && s2.lockedOk && s2.exp[0] && s2.exp[1] === s2.withSw && s2.acc === s2.withSw, JSON.stringify([s2.steps.length, s2.gains, s2.exp]));
+        s2.steps.length > 0 && s2.steps.every(x => x.in === pick.X ? x.kind === "news" : x.kind === "up") && [...new Set(s2.steps.map(x => x.e))].every(e => s2.steps.some(x => x.e === e && x.in === pick.X)) && s2.gains.every(g => g >= 4 - 1e-6) && s2.lockedOk && s2.exp[0] && s2.exp[1] === s2.withSw && s2.acc === s2.withSw, JSON.stringify([s2.steps.length, s2.gains, s2.exp]));
+  check("news: up to four players an entry: the row marks the upgrades alongside the news, the summary counts the 3- and 4-swap entries and names the players brought in most with their share before -> after",
+        /up to 4 players an entry: \d+ with 3 swaps, \d+ with 4/.test(m2) && /brought in most: .+ \d+% \u2192 \d+% of your entries/.test(m2) && /\d+ upgrades? alongside/.test(m2) && (!s2.steps.some(x => x.kind === "up") || s2.why.some(t => /upgrade alongside \+\d/.test(t))), m2.slice(0, 500));
   check("news: the 40% cap: an untagged player comes into at most 40% of the entries", (s2.cnt[pick.X] || 0) <= Math.floor(0.4 * NE) && (s2.cnt[pick.X] || 0) > 0, String(s2.cnt[pick.X]));
   check("news: the table says why (\"news +x.x\"), the column reads Why, no P&L line, the summary names the tool", s2.why.length > 0 && s2.why.every(t => /news \+\d/.test(t)) && /^Why/.test(s2.head) && s2.evHidden && /^News swap/.test(s2.sum), JSON.stringify([s2.why.slice(0, 3), s2.head, s2.sum.slice(0, 60)]));
   // the tags hold: the players the run swapped out become a core and a piece (before a fresh baseline), a fade gets a huge number after it
@@ -171,10 +204,10 @@ const { chromium } = require("playwright");
     return { tool: SWAP.tool, n: SWAP.res.length, withSw: W.length, cls: W.map(p => p.verdict && p.verdict.cls), views: W.map(p => p.verdict && [p.verdict.n, p.verdict.of]), accOk: W.every(p => !!SWAP.acc[p.entryId] === (p.verdict.cls === "solid")),
       give: W.map(p => sum(p.ids) - sum(p.next)), ins: [].concat(...W.map(p => p.steps.map(x => x.swap[1]))), outs: [].concat(...W.map(p => p.steps.map(x => x.swap[0]))), alt: SWAP.res.some(p => p.alt),
       rows: [...document.querySelectorAll("#swapTbl tr.swr[data-verdict]")].map(tr => [tr.dataset.verdict, tr.style.opacity, !!tr.querySelector(".swapAcc") && tr.querySelector(".swapAcc").checked, tr.querySelector(".swv").textContent, !!tr.querySelector(".swEv")]),
-      head: document.querySelector('#swapTbl th[data-ss="top1"]').textContent, tagOut: SWAP.res.filter(p => p.tagOut && p.tagOut.length).length, marks: document.querySelectorAll("#swapTbl .swTagOut").length, skipGive: SWAP.res.filter(p => (p.skipped || []).some(k => k.why.kind === "give")).length }; });
+      maxSteps: Math.max(0, ...SWAP.res.map(p => p.steps.length)), head: document.querySelector('#swapTbl th[data-ss="top1"]').textContent, tagOut: SWAP.res.filter(p => p.tagOut && p.tagOut.length).length, marks: document.querySelectorAll("#swapTbl .swTagOut").length, skipGive: SWAP.res.filter(p => (p.skipped || []).some(k => k.why.kind === "give")).length }; });
   const p5 = await pos();
   check("position: the engine's proposals, each with a verdict from the four views (the run, the other chalk, full-value points when the 0.90 cut is on, your entries marked down)",
-        p5.tool === "pos" && p5.n === NE && p5.withSw > 0 && p5.cls.every(c => ["solid", "mixed", "fragile"].indexOf(c) >= 0) && p5.views.every(v => v[1] >= 3 && v[0] >= 0 && v[0] <= v[1]) && !p5.alt && /Position swap: \d+ Solid \(ticked\), \d+ Mixed, \d+ Fragile/.test(m5),
+        p5.tool === "pos" && p5.n === NE && p5.withSw > 0 && p5.maxSteps <= 2 && p5.cls.every(c => ["solid", "mixed", "fragile"].indexOf(c) >= 0) && p5.views.every(v => v[1] >= 3 && v[0] >= 0 && v[0] <= v[1]) && !p5.alt && /Position swap: \d+ Solid \(ticked\), \d+ Mixed, \d+ Fragile/.test(m5),
         JSON.stringify([p5.withSw, p5.cls, p5.views, m5.slice(0, 200)]));
   check("position: only Solid is ticked; Mixed and Fragile are not, Fragile is dim; the row shows the win chance with the dollars small under it",
         p5.accOk && p5.rows.length === p5.withSw && p5.rows.every(r => (r[0] === "solid") === r[2] && (r[0] === "fragile") === (r[1] === "0.55") && r[3].toLowerCase() === r[0] && r[4]) && /^Win chance/.test(p5.head), JSON.stringify([p5.rows, p5.head]));

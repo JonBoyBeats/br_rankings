@@ -97,9 +97,16 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const big = await pg.evaluate(async (P) => {
     const msg = await swapNewsRun(), st = T.steps(), a = T.after();
     const gains = SWAP.res.filter(p => p.steps.length).map(p => p.gain);
-    return { msg, n: st.length, allC: st.every(s => s.swap[1] === P.C && s.kind === "news"), inC: a[P.C] || 0, minGain: gains.length ? Math.min(...gains) : null, outIds: [...new Set(st.map(s => s.swap[0]))] };
+    const W = SWAP.res.filter(p => p.steps.length);
+    return { msg, n: st.length, allC: st.every(s => s.swap[1] === P.C ? s.kind === "news" : s.gain < 0 ? s.kind === "room" : s.kind === "up"), anch: W.every(p => p.steps.some(s => s.swap[1] === P.C && s.kind === "news")), nNews: st.filter(s => s.kind === "news").length,
+             maxSteps: Math.max(0, ...W.map(p => p.steps.length)), n34: W.filter(p => p.steps.length >= 3).length, upMin: Math.min(...st.filter(s => s.kind === "up").map(s => s.gain).concat([99])),
+             legal: W.every(p => p.next.reduce((t, id) => t + byId(id).salary, 0) <= 50000 && new Set(p.next).size === 8), dup: (() => { const k = {}; let d = 0; SWAP.res.forEach(p => { const c = (SWAP.ent.rows.find(r => r.entryId === p.entryId) || {}).contestId, key = c + "|" + p.next.slice().sort().join(","); if (k[key]) d++; k[key] = 1; }); return d; })(),
+             inC: a[P.C] || 0, minGain: gains.length ? Math.min(...gains) : null, outIds: [...new Set(st.map(s => s.swap[0]))] };
   }, pick);
-  check("a big rise: proposed, every swap brings him in, each swapped lineup gains 4+", big.n > 0 && big.allC && big.inC === big.n && big.minGain >= 4 - 1e-9, JSON.stringify(big));
+  check("a big rise: proposed; every touched entry has its news swap (him in), every other swap is an upgrade alongside (or a cheaper player in to make room, marked so), each swapped lineup gains 4+",
+        big.n > 0 && big.allC && big.anch && big.inC === big.nNews && big.minGain >= 4 - 1e-9 && big.upMin >= 0, JSON.stringify(big));
+  check("up to four players an entry on NBA: never more than four, legal lineups under the cap, no two of a contest's entries the same, and the summary counts the 3- and 4-swap entries and the players brought in most",
+        big.maxSteps <= 4 && big.legal && big.dup === 0 && /up to 4 players an entry: \d+ with 3 swaps, \d+ with 4/.test(big.msg) && /brought in most: /.test(big.msg) && /upgrades? alongside/.test(big.msg), JSON.stringify([big.maxSteps, big.n34, big.dup, big.msg.slice(0, 300)]));
 
   // tags hold: a core (C+) in the baseline is never the one swapped out; an X never comes in
   const core = big.outIds[0];
@@ -128,7 +135,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const row = byId(early), s0 = row.status; row.status = "Out"; const msg5 = await swapNewsRun(), st5 = T.steps(); row.status = s0; $("swapAt").value = "";
     return Object.assign(r, { early: !!early, moved5: st5.filter(s => s.swap[0] === early).length, msg5 });
   }, pick);
-  check("an X made after the baseline leaves every lineup that held him (your X out), legal replacements", xo.had > 0 && xo.drop && xo.left === 0 && xo.kinds.join() === "fade" && /your X out/.test(xo.msg), JSON.stringify(xo));
+  check("an X made after the baseline leaves every lineup that held him (your X out), legal replacements", xo.had > 0 && xo.drop && xo.left === 0 && xo.kinds.indexOf("fade") >= 0 && xo.kinds.every(k => k === "fade" || k === "up" || k === "room") && /your X out/.test(xo.msg), JSON.stringify(xo));
   check("a player whose game has started never moves, Out or not", xo.early && xo.moved5 === 0, JSON.stringify([xo.early, xo.moved5, xo.msg5]));
 
   // the baseline moves on its own: with none, loading a fresher file after the entries are in keeps the page as it stood

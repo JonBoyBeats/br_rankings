@@ -741,7 +741,7 @@
      of the entries through a swap), min (4: an entry's news swaps are made only if together they add this much projection),
      bring [{id, share}] (tagged core / piece after the baseline: brought in until he holds the share, the cheapest lineups
      first), drop {id: 1} (faded after the baseline: out of every lineup with a legal replacement, the best by projection),
-     maxSwaps (2 an entry)}. Only players whose games have not started move; the salary, the slots and no two of a contest's
+     maxSwaps (2 an entry unless given; the page passes 4), free, step, nodes (see (C) below)}. Only players whose games have not started move; the salary, the slots and no two of a contest's
      entries the same lineup as run()'s. -> {proposals: [{entryId, ids, steps: [{swap, ids, kind: fade | stand | news, gain}],
      next, gain}], stats: {n, short: [{id, target, got}], stuck: [{entryId, id}], kinds: {fade, stand, news}}} */
   function news(o) {
@@ -770,17 +770,8 @@
       taken[key(x.r.contestId, x.ids)] = x.r.entryId;
     };
     var only = function (ids, id) { var k = {}; ids.forEach(function (i) { if (i !== id) k[i] = 1; }); return k; };     // swaps()'s keep: every player but id stays
-    var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0, out: 0, trim: 0 };
-    // (A) a player faded after the baseline: out wherever a legal replacement exists, the best by projection
-    E.forEach(function (x) {
-      Object.keys(drop).forEach(function (d) {
-        if (x.ids.indexOf(d) < 0 || stMap[d]) return;
-        var best = null;
-        swaps(lu(x.ids), stMap, pool, by, only(x.ids, d)).forEach(function (c) { if (!canAdd(c.swap[1]) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
-        var dk = dropKind[d] || "fade";
-        if (best) { commit(x, best, dk, pj(best.swap[1]) - pj(d)); kinds[dk] = (kinds[dk] || 0) + 1; } else stuck.push({ entryId: x.r.entryId, id: d, kind: dk });
-      });
-    });
+    var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0, up: 0, room: 0, out: 0, trim: 0 };
+    // (A) a player faded after the baseline (or Out and still held): he goes out in (C) below, with the entry's other swaps chosen around him
     // (A2) a lean-out made after the baseline: out of lineups, the best replacements first, until he is at his ceiling
     (o.trim || []).forEach(function (t) {
       var P = t.id, lim = Math.floor(t.share * N + 1e-9);
@@ -813,31 +804,147 @@
       for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canOut(q.c.swap[0])) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand++; need--; }
       if (need > 0) short.push({ id: P, target: target, got: cnt[P] || 0 });
     });
-    // (C) the news: swaps with a changed player in or out, by projection; an entry's are made only if they add o.min together
-    E.forEach(function (x) {
-      var tent = [], ids = x.ids, tot = 0, c0 = {}, came = {}, o0 = {};
-      while (x.steps.length + tent.length < maxS) {
-        var best = null;
-        swaps(lu(ids), stMap, pool, by, keep).forEach(function (c) {
-          var a = c.swap[0], b = c.swap[1]; if (!(changed[a] < 0) && !(changed[b] > 0)) return;      // his number fell and he goes out, or rose and he comes in
-          if (came[a]) return;                                                                          // never out again in the same entry
-          var g = pj(b) - pj(a); if (g <= 1e-9 || (best && g <= best.g)) return;
-          if (!keep[b] && (cnt[b] || 0) + (c0[b] || 0) + 1 > limOf(b)) return;
-          if (floorOf[a] != null && (cnt[a] || 0) - (o0[a] || 0) - 1 < Math.ceil(floorOf[a] * N - 1e-9)) return;
-          if (dupOf(x, c.ids)) return;
-          best = { c: c, g: g };
-        });
-        if (!best) break;
-        tent.push(best); tot += best.g; ids = best.c.ids; c0[best.c.swap[1]] = (c0[best.c.swap[1]] || 0) + 1; o0[best.c.swap[0]] = (o0[best.c.swap[0]] || 0) + 1; came[best.c.swap[1]] = 1;
+    /* (C) the news, up to maxSwaps players an entry (2026-12-24, Jon: "drop in a Minessale and also upgrade a top end player or two";
+       four on the News swap, the Position swap stays at two). The best SET of swaps for the lineup by raw projection, found
+       exactly (every set of 1..R movable players out, the best players in for them by branch and bound; o.nodes bounds the
+       search, 400,000 an entry: stats.capped counts entries that hit it). An entry is touched only when it is ANCHORED: a swap
+       of the set takes out a player whose number fell (or a faded / Out one, who MUST go) or brings in one whose number rose,
+       or the entry already took a stand / trim above. o.free (true, Jon's choice): in an anchored entry the other swaps may be
+       any upgrade. o.free false: they must use salary the news freed (salary-up swaps the lineup could not afford before) or
+       supply salary the news needs (salary-down swaps, when the news alone does not fit the cap). o.step (1): every swap past
+       the first must add this much to be worth making (the set maximises gain - step x (swaps - 1)). The entry's total gain
+       this run (its stand included) must reach o.min, except that a faded / Out player is replaced whatever it adds. The
+       tags, the cap, the floors, the slots, the salary and no-duplicate rules as before. Entries are settled largest gain
+       first (those with a player who must go before the rest; ties by entry id), each re-searched against the counts as
+       they then stand, so the cap does not fall on whoever comes last in the file. Each swap is {kind: news (the anchor) |
+       up (an upgrade alongside) | room (a cheaper player in so the set fits the cap: its own gain is below 0) | fade / out};
+       pairs are read a faller with a riser first, then highest salary out to highest salary in. */
+    var free = o.free !== false, stepPen = o.step == null ? 1 : o.step, nodeMax = o.nodes || 400000, capped = 0;
+    var salOf = function (id) { return (by[id] || {}).salary || 0; }, sig = function (id) { return String(by[id].roster || by[id].position || ""); };
+    var bySal = function (p, q) { return salOf(q) - salOf(p) || (p < q ? -1 : 1); };
+    var fellOut = function (id) { return !!drop[id] || changed[id] < 0; }, roseIn = function (id) { return changed[id] > 0; };
+    /* the pairs as a person would read them: a player who fell (or must go) with a riser first, then the rest, highest salary out to highest salary in */
+    var pairUp = function (outs, ins) {
+      var A = outs.filter(fellOut).sort(bySal), Rz = ins.filter(roseIn).sort(bySal), n = Math.min(A.length, Rz.length), prs = [];
+      for (var i = 0; i < n; i++) prs.push([A[i], Rz[i]]);
+      var used = {}; prs.forEach(function (pr) { used[pr[0]] = used[pr[1]] = 1; });
+      var ro = outs.filter(function (id) { return !used[id]; }).sort(bySal), ri = ins.filter(function (id) { return !used[id]; }).sort(bySal);
+      ro.forEach(function (id, i2) { prs.push([id, ri[i2]]); });
+      return prs;
+    };
+    var isAnchor = function (pr) { return fellOut(pr[0]) || roseIn(pr[1]); };
+    var bestSet = function (x, newsOnly) {       // newsOnly: every swap of the set has a changed player in or out (what makes an entry "hold news")
+      var R = maxS - x.steps.length; if (R <= 0) return null;
+      var ids = x.ids, came = {}; x.steps.forEach(function (st) { came[st.swap[1]] = 1; });
+      var openK = [], hid = []; ids.forEach(function (id, k) { if (!stMap[id]) { openK.push(k); hid.push(id); } });
+      var slots = openK.map(function (k) { return SLOTS[k]; });
+      var forced = hid.filter(function (id) { return drop[id]; });
+      var mov = hid.filter(function (id) { return drop[id] || (!keep[id] && !came[id] && canOut(id)); });
+      if (!mov.length || forced.length > R) return forced.length ? { stuck: forced } : null;
+      var sal = ids.reduce(function (t, id) { return t + salOf(id); }, 0), inL = {}; ids.forEach(function (id) { inL[id] = 1; });
+      var sal0 = x.r.ids.reduce(function (t, id) { return t + salOf(id); }, 0), g0 = x.steps.reduce(function (t, st) { return t + st.gain; }, 0);
+      var cand = pool.filter(function (id) { return !inL[id] && canAdd(id); });
+      /* dominance: a player with R or more others of his own roster slots that project at least as well for no more salary can never be needed (a riser stays: he may be the anchor) */
+      var bySig = {}; cand.forEach(function (id) { (bySig[sig(id)] = bySig[sig(id)] || []).push(id); });
+      cand = cand.filter(function (id) { if (changed[id] > 0) return true; var n = 0, L = bySig[sig(id)];
+        for (var i = 0; i < L.length && n < R; i++) { var q = L[i]; if (q !== id && salOf(q) <= salOf(id) && (pj(q) > pj(id) || (pj(q) === pj(id) && (salOf(q) < salOf(id) || q < id)))) n++; }
+        return n < R; });
+      cand.sort(function (p, q) { return pj(q) - pj(p) || salOf(p) - salOf(q) || (p < q ? -1 : 1); });
+      var nC = cand.length, anch0 = x.steps.length > 0, best = null, nodes = 0, hit = false, done = false, pen0 = anch0 ? stepPen : 0;
+      if (newsOnly && !cand.some(roseIn) && !mov.some(fellOut)) return null;
+      /* the bound: dp[i][j][w] = the most projection j of the candidates from the i-th on can add within w x $100 of salary
+         (slots and the other rules aside), so a branch is dropped the moment even that cannot beat the set in hand */
+      var cs = cand.map(function (id) { return Math.ceil(salOf(id) / 100); }), cp = cand.map(pj), cr = cand.map(function (id) { return roseIn(id) ? 1 : 0; });
+      var Wm = Math.max(0, Math.floor((CAP - sal + mov.map(salOf).sort(function (p, q) { return q - p; }).slice(0, R).reduce(function (t, v) { return t + v; }, 0)) / 100)), W1 = Wm + 1, J1 = R + 1;
+      var dp = new Float64Array((nC + 1) * J1 * W1), NEG = -1e9, at3 = function (i, j, w) { return (i * J1 + j) * W1 + w; };
+      for (var j0 = 1; j0 <= R; j0++) for (var w0 = 0; w0 <= Wm; w0++) dp[at3(nC, j0, w0)] = NEG;
+      for (var i0 = nC - 1; i0 >= 0; i0--) for (var j1 = 0; j1 <= R; j1++) for (var w1 = 0; w1 <= Wm; w1++) {
+        var v = dp[at3(i0 + 1, j1, w1)];
+        if (j1 > 0 && w1 >= cs[i0]) { var t2 = dp[at3(i0 + 1, j1 - 1, w1 - cs[i0])] + cp[i0]; if (t2 > v) v = t2; }
+        dp[at3(i0, j1, w1)] = v;
       }
-      if (tent.length && tot >= min - 1e-9) tent.forEach(function (t) { commit(x, t.c, "news", t.g); kinds.news++; });
+      var rsuf = new Array(nC + 1); rsuf[nC] = 0; for (var i1 = nC - 1; i1 >= 0; i1--) rsuf[i1] = rsuf[i1 + 1] + cr[i1];
+      var leaf = function (S, I, outSum, inSum) {
+        var k = S.length, gain = inSum - outSum, obj = newsOnly ? gain : gain - stepPen * (k - 1) - pen0;
+        if (best && obj <= best.obj + 1e-9) return;
+        if (!forced.length && (gain <= 1e-9 || obj <= 1e-9)) return;
+        var nh = hid.filter(function (id) { return S.indexOf(id) < 0; }).concat(I);
+        if (!canFill(nh, slots, by)) return;
+        var nx = ids.slice(), prs = pairUp(S, I); prs.forEach(function (pr) { nx[nx.indexOf(pr[0])] = pr[1]; });
+        if (dupOf(x, nx)) return;
+        var anc = prs.filter(isAnchor);
+        if (!anc.length && !anch0) return;
+        if (!newsOnly && !free && anc.length < prs.length) {
+          var dA = sal - sal0 + anc.reduce(function (t, pr) { return t + salOf(pr[1]) - salOf(pr[0]); }, 0), slack0 = CAP - sal0;
+          var comp = prs.filter(function (pr) { return !isAnchor(pr); }), dC = comp.reduce(function (t, pr) { return t + salOf(pr[1]) - salOf(pr[0]); }, 0);
+          var uses = dA < 0 && comp.every(function (pr) { return salOf(pr[1]) > salOf(pr[0]); }) && dC > slack0;
+          var gives = dA > slack0 && comp.every(function (pr) { return salOf(pr[1]) < salOf(pr[0]); });
+          if (!uses && !gives) return;
+        }
+        best = { obj: obj, gain: gain, pairs: prs, ids: nx };
+        if (newsOnly && gain >= min - 1e-9) done = true;       // the question was only whether the entry holds news
+      };
+      var subsets = function (k, cb) { var n = mov.length, pick = [];
+        (function rec(i) { if (pick.length === k) { cb(pick.slice()); return; } for (var j = i; j < n; j++) { pick.push(mov[j]); rec(j + 1); pick.pop(); } })(0); };
+      for (var k = Math.max(1, forced.length); k <= Math.min(R, mov.length, nC) && !hit && !done; k++) {
+        subsets(k, function (S) {
+          if (hit || done) return;
+          for (var f = 0; f < forced.length; f++) if (S.indexOf(forced[f]) < 0) return;
+          var outSum = S.reduce(function (t, id) { return t + pj(id); }, 0), Bw = Math.floor((CAP - sal + S.reduce(function (t, id) { return t + salOf(id); }, 0)) / 100), pen = newsOnly ? 0 : stepPen * (k - 1) + pen0;
+          if (Bw < 0) return; if (Bw > Wm) Bw = Wm;
+          var nFell = S.filter(fellOut).length, reqR = newsOnly ? k - nFell : (anch0 || nFell ? 0 : 1);
+          if (reqR > rsuf[0]) return;
+          var floorObj = function () { return best ? best.obj : forced.length ? -Infinity : 0; };
+          if (dp[at3(0, k, Bw)] - outSum - pen <= floorObj() + 1e-9) return;
+          (function dfs(i, I, inSum, wLeft, rGot) {
+            if (hit || done) return;
+            var need = k - I.length;
+            if (!need) { leaf(S, I, outSum, inSum); return; }
+            for (var j = i; j <= nC - need; j++) {
+              if (++nodes > nodeMax) { hit = true; return; }
+              if (inSum + dp[at3(j, need, wLeft)] - outSum - pen <= floorObj() + 1e-9) return;      // nothing from here on can beat the set in hand
+              if (reqR - rGot > rsuf[j]) return;
+              if (cs[j] > wLeft) continue;
+              if (reqR - rGot >= need && !cr[j]) continue;                                           // every pick left must be a riser
+              I.push(cand[j]); dfs(j + 1, I, inSum + cp[j], wLeft - cs[j], rGot + cr[j]); I.pop();
+              if (hit || done) return;
+            }
+          })(0, [], 0, Bw, 0);
+        });
+      }
+      if (hit) capped++;
+      if (!best) return forced.length ? { stuck: forced } : null;
+      best.forced = forced.length; return best;
+    };
+    var commitSet = function (x, b) {
+      delete taken[key(x.r.contestId, x.ids)];
+      var cur = x.ids.slice();
+      b.pairs.forEach(function (pr) {
+        var g = pj(pr[1]) - pj(pr[0]), kind = drop[pr[0]] ? (dropKind[pr[0]] || "fade") : isAnchor(pr) ? "news" : g < 0 ? "room" : "up";
+        cnt[pr[0]]--; cnt[pr[1]] = (cnt[pr[1]] || 0) + 1; cur = cur.map(function (id) { return id === pr[0] ? pr[1] : id; });
+        x.steps.push({ swap: pr, ids: cur.slice(), kind: kind, gain: Math.round(100 * g) / 100 }); kinds[kind] = (kinds[kind] || 0) + 1;
+      });
+      x.ids = cur; taken[key(x.r.contestId, x.ids)] = x.r.entryId;
+    };
+    /* an entry holds news when it already took a stand / trim, holds a player who must go, or its best news-only set adds o.min */
+    var pick = function (x) {
+      var hasForced = x.ids.some(function (id) { return drop[id] && !stMap[id]; });
+      if (!x.steps.length && !hasForced) { var q = bestSet(x, true); if (!q || q.stuck || q.gain < min - 1e-9) return null; }
+      return bestSet(x, false);
+    };
+    var first = E.map(function (x) { var b = pick(x); return { x: x, f: b && (b.forced || b.stuck) ? 1 : 0, obj: b && b.obj != null ? b.obj : -Infinity, any: !!b }; }).filter(function (q) { return q.any; });
+    first.sort(function (p, q) { return q.f - p.f || q.obj - p.obj || (String(p.x.r.entryId) < String(q.x.r.entryId) ? -1 : 1); });
+    first.forEach(function (q) {
+      var b = pick(q.x); if (!b) return;
+      if (b.stuck) { b.stuck.forEach(function (d) { stuck.push({ entryId: q.x.r.entryId, id: d, kind: dropKind[d] || "fade" }); }); return; }
+      commitSet(q.x, b);
     });
     var proposals = E.map(function (x) {
       var next = x.steps.length ? applySwaps(x.r.ids, x.steps.map(function (s) { return s.swap; }), by, started) : x.r.ids.slice();
       var g = x.steps.reduce(function (t, s) { return t + s.gain; }, 0);
       return { entryId: x.r.entryId, ids: x.r.ids, steps: x.steps, next: next, gain: Math.round(100 * g) / 100 };
     });
-    return { proposals: proposals, stats: { n: N, short: short, stuck: stuck, kinds: kinds, capLim: capLim } };
+    return { proposals: proposals, stats: { n: N, short: short, stuck: stuck, kinds: kinds, capLim: capLim, capped: capped } };
   }
 
   return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, news: news, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, headerLeft: headerLeft, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,

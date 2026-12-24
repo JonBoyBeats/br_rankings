@@ -8032,7 +8032,10 @@ function swapRuleHtml(p) {
    CHANGED when any of the three differs from it now. DKSwap.news then (a) takes a player faded since the baseline out of every
    lineup with a legal replacement, (b) brings a player tagged piece / core since the baseline in until he holds 10% / 60% of the
    entries, the cheapest lineups by projection first, and (c) makes the swaps with a changed player in or out that raise an
-   entry's projection (the page's Proj, no 0.90 cut) by SWAP_TOOLS.newsMin (4) points or more. Cores and pieces are never swapped
+   entry's projection (the page's Proj, no 0.90 cut) by SWAP_TOOLS.newsMin (4) points or more; from 2026-12-24 up to
+   SWAP_TOOLS.newsMax (4) players an entry, the best set for the lineup, and in an entry with news the others may be any upgrade
+   (each row marks the news anchor and the upgrades alongside; the summary gives the 3- and 4-swap entries and the five players
+   brought in most, their share of the entries before -> after). Cores and pieces are never swapped
    out, a fade (or any player out of the pool) never comes in, an untagged player never passes TAGS.cap (40%) of the entries.
    Minutes after lock: the News line's Set minutes writes Proj = minutes x Gajewski's rate (his points / his minutes); a typed
    Proj still wins. No baseline (a slate begun before the tool, or the entries file first added after lock): a typed Proj that
@@ -8047,7 +8050,11 @@ function swapRuleHtml(p) {
    haircut, here applied to the comparison). Better = a higher top-1% chance, or the same and a higher expected payout. Solid:
    better in all; Fragile: in the run only; Mixed: between. Only Solid is ticked. The other chalk's own proposals (the card's
    "two field assumptions differ" choice) are not run in this tool: (b) replaces them. */
-var SWAP_TOOLS = { newsMin: 4, posGive: 5, version: "cbb-2026-12-23-swap-tools" };
+/* 2026-12-24 (Jon): the News swap may change up to newsMax (4) players an entry; the Position swap stays at two. newsFree
+   (true, his choice: "Option 2"): in an entry that holds real news the other swaps may be any upgrade; false = only swaps
+   that use salary the news freed or supply salary it needs. newsStep: every swap past an entry's first must add this many
+   projected points. PREVIOUS: two swaps an entry, each with a changed player in or out. */
+var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive: 5, version: "cbb-2026-12-24-news-four" };
 /* NBA (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap"; versions.csv nba-2026-12-23-swap-tools).
    With Process: Lean / Core the same two buttons. The NEWS is a fresher ETR file (he types no projections: "it will always just
    use the freshest ETR file"): the baseline holds every player's Proj (ETR's FPTS), tag and status, saved when the build's
@@ -8198,7 +8205,7 @@ async function swapNewsRun() {
   var NB = !CBB_ONLY, capOf = null, floorOf = null;
   if (NB) { capOf = {}; floorOf = {}; rows.forEach(function (r) { var l = state.leans && state.leans[r.id]; if (l === "f") capOf[r.id] = nbaLeanCap(r) / 100; else if (l === "c" && usable(r)) floorOf[r.id] = nbaLeanFloor(r) / 100; }); }
   var res = DKSwap.news({ by: by, ours: ours, at: at, proj: swapHoldProj(), changed: C.changed, keep: swapTagKeep(), ban: swapBan(), cap: NB ? null : TAGS.cap, capOf: capOf, floorOf: floorOf, trim: C.trim || [], dropKind: C.dropKind || {},
-    min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: 2 });
+    min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: SWAP_TOOLS.newsMax, free: SWAP_TOOLS.newsFree, step: SWAP_TOOLS.newsStep });
   var z = function () { return { top1: 0, cash: 0, ev: 0 }; }, bad = 0;
   var out = res.proposals.map(function (q) {
     var c = contestOf((ours.find(function (r) { return r.entryId === q.entryId; }) || {}).contestId), steps = q.next ? q.steps : [];
@@ -8213,9 +8220,16 @@ async function swapNewsRun() {
   var nm = function (id) { return by[id] ? shortName(by[id].name) : id; }, nSw = out.filter(function (p) { return p.steps.length; }).length, K = res.stats.kinds, notes = [];
   if (!C.list.length) return "No news: nothing to do (" + (C.base ? "no projection, tag or status has changed since the baseline" + (NB ? " of " + new Date(C.base.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "; load a fresher ETR file if there is one" : "") : NB ? "no baseline, and no Out player you hold: load a fresher ETR file" : "no baseline, and no typed Proj or Out player") + ").";
   notes.push(C.list.length + " changed player" + (C.list.length === 1 ? "" : "s") + ": " + C.list.map(function (x) { return nm(x.id); }).join(", "));
-  notes.push("swaps by reason: " + (NB ? (K.out || 0) + " an Out player replaced, " : "") + K.news + " projection (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + K.stand + " your tag in, " + K.fade + (NB ? " your X out, " + (K.trim || 0) + " your F trimmed" : " your fade out"));
+  notes.push("swaps by reason: " + (NB ? (K.out || 0) + " an Out player replaced, " : "") + K.news + " news (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + (K.up || 0) + " upgrade" + ((K.up || 0) === 1 ? "" : "s") + " alongside" + (K.room ? " (and " + K.room + " cheaper player" + (K.room === 1 ? "" : "s") + " in to make room)" : "") + ", " + K.stand + " your tag in, " + K.fade + (NB ? " your X out, " + (K.trim || 0) + " your F trimmed" : " your fade out"));
   var c0 = {}, c1 = {}; ours.forEach(function (r) { r.ids.forEach(function (id) { c0[id] = (c0[id] || 0) + 1; }); }); out.forEach(function (p) { p.next.forEach(function (id) { c1[id] = (c1[id] || 0) + 1; }); });
   var shortOf = {}; res.stats.short.forEach(function (x) { shortOf[x.id] = x; });
+  var n3 = out.filter(function (p) { return p.steps.length === 3; }).length, n4 = out.filter(function (p) { return p.steps.length >= 4; }).length;
+  if (nSw) notes.push("up to " + SWAP_TOOLS.newsMax + " players an entry: " + n3 + " with 3 swaps, " + n4 + " with 4");
+  var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
+  var top5 = Object.keys(inc).sort(function (a2, b2) { return inc[b2] - inc[a2] || (c1[b2] || 0) - (c1[a2] || 0) || (a2 < b2 ? -1 : 1); }).slice(0, 5), pcOf = function (n) { return Math.round(100 * n / (ours.length || 1)) + "%"; };
+  if (top5.length) notes.push("brought in most: " + top5.map(function (id) { return nm(id) + " " + pcOf(c0[id] || 0) + " \u2192 " + pcOf(c1[id] || 0) + " of your entries"; }).join(", "));
+  SWAP.news.multi = { n3: n3, n4: n4, top: top5.map(function (id) { return { id: id, before: c0[id] || 0, after: c1[id] || 0, n: ours.length }; }), capped: res.stats.capped || 0 };
+  if (res.stats.capped) notes.push(res.stats.capped + " entr" + (res.stats.capped === 1 ? "y" : "ies") + " searched to the limit (the best set found is used)");
   C.bring.forEach(function (b) { var tg = Math.ceil(b.share * ours.length - 1e-9); notes.push("your tag in: " + nm(b.id) + " " + (c0[b.id] || 0) + " \u2192 " + (c1[b.id] || 0) + " of your " + ours.length + " entries (his tag asks for " + tg + (shortOf[b.id] ? "; that is every legal spot still unlocked" : "") + ")" +
     (function () { var g = [], t = 0; out.forEach(function (p) { p.steps.forEach(function (x) { if (x.kind === "stand" && x.swap[1] === b.id) g.push(x.gain); }); }); g.forEach(function (v) { t += v; });
       return g.length ? ", " + (t <= 0 ? "giving up " : "gaining ") + Math.abs(t / g.length).toFixed(1) + " projected points a lineup on average" : ""; })()); });
@@ -8373,7 +8387,7 @@ function renderSwap() {
   if (stepNow() === "swap" && rows && rows.length) renderPlayers();      // Mine follows the accepted swaps
   var R = SWAP.res || [], nm = function (id) { return SWAP.by[id] ? SWAP.by[id].name : id; };
   var NEWS = SWAP.tool === "news", POS = SWAP.tool === "pos";       // the two tools' rows (2026-12-23); neither: as before
-  var newsWhy = function (x) { return x.kind === "fade" ? "your fade out" : x.kind === "stand" ? "your tag in" : "news"; };
+  var newsWhy = function (x) { return x.kind === "fade" ? "your fade out" : x.kind === "out" ? "Out, replaced" : x.kind === "trim" ? "your F trimmed" : x.kind === "stand" ? "your tag in" : x.kind === "up" ? "upgrade alongside" : x.kind === "room" ? "makes room" : "news"; };
   $("swapActs").hidden = !R.length; $("swapExport").disabled = !SWAP_EXPORT || !R.some(function (p) { return SWAP.acc[p.entryId]; });
   var lines = function (q) { var prev = q.cur; return q.steps.length ? q.steps.map(function (x) { var g = x.score.ev - prev.ev; prev = x.score;
     return '<div class="sw">' + esc(nm(x.swap[0])) + " \u2192 <b>" + esc(nm(x.swap[1])) + "</b> (+$" + g.toFixed(2) + ")</div>"; }).join("") : '<div class="sw">Keep it: no swap adds expected payout</div>'; };
