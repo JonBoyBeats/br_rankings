@@ -1183,3 +1183,19 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-22,158518,own team,XAV,XAV,47.21,"summed 106% projected, 153% real",late news / scratch; Q status,
 2026-12-22,158518,own team,FDU,FDU,-33.49,"summed 44% projected, 11% real",late news / scratch; blowout,
 2026-12-22,158518,own team,USC,USC,31.85,"summed 123% projected, 155% real",late news / scratch; blowout; Q status,
+2026-12-23,158520,minutes,Silas Demary Jr.,UCONN,-37.2,"37 projected, 0 played",late news / scratch; minutes role change; blowout,
+2026-12-23,158520,minutes,Nigel James Jr.,MARQ,-31.1,"31 projected, 0 played",late news / scratch; minutes role change,
+2026-12-23,158520,minutes,Ian Jackson,STJN,-28.8,"29 projected, 0 played",late news / scratch; stale DK avg,
+2026-12-23,158520,minutes,Sash Gavalyugov,STC,-25.0,"25 projected, 0 played",late news / scratch,
+2026-12-23,158520,minutes,Nils Machowski,UCONN,21.0,"2 projected, 23 played",teammate out; minutes role change; blowout,
+2026-12-23,158520,shape,STJN,STJN,-18.83,top-2 share ours 39% vs real 58%,late news / scratch,
+2026-12-23,158520,shape,MARQ,MARQ,-15.09,top-2 share ours 33% vs real 48%,late news / scratch; Q status,
+2026-12-23,158520,shape,SHU,SHU,-13.34,top-2 share ours 27% vs real 40%,teammate out; Q status,
+2026-12-23,158520,Vegas,BSU,BSU,-37.55,"implied 80.0, ours 161, real 124",unexplained,
+2026-12-23,158520,Vegas,STC,STC,30.7,"implied 82.5, ours 154, real 185",late news / scratch,
+2026-12-23,158520,Vegas,GU,GU,-22.45,"implied 66.5, ours 135, real 113",blowout,
+2026-12-23,158520,salary,Christian Moore,BUTLE,-0.1,"projection -18.2 off the salary line; 0.1 projected, 0.0 real; $5800; vs last 5 minutes -4.0, EvanMiya +0.0, rate -0.0",unexplained,price (DK avg) (below)
+2026-12-23,158520,salary,Jalen Jackson,BUTLE,10.05,"projection -11.1 off the salary line; 20.2 projected, 30.2 real; $8400; vs last 5 minutes -1.1, EvanMiya +0.0, rate -7.7",Q status,rate (below)
+2026-12-23,158520,salary,Spencer Ahrens,BSU,3.5,"projection +8.7 off the salary line; 26.0 projected, 29.5 real; $5600; vs last 5 minutes +3.6, EvanMiya +0.0, rate -3.7",salary-value spot,price (DK avg) (above)
+2026-12-23,158520,salary,Jackson Rasmussen,ORST,-1.1,"projection -8.7 off the salary line; 1.1 projected, 0.0 real; $4100; vs last 5 minutes -4.4, EvanMiya +0.0, rate +0.1",minutes role change,price (DK avg) (below)
+2026-12-23,158520,salary,Jerquarius Stanback,BSU,-0.2,"projection -8.0 off the salary line; 0.2 projected, 0.0 real; $3800; vs last 5 minutes -2.2, EvanMiya +0.0, rate +0.1",minutes role change; stale DK avg,price (DK avg) (below)

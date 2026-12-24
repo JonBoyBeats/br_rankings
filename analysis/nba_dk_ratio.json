@@ -1,16 +1,16 @@
 {
-"league": 1.0219,
+"league": 1.022,
 "players": {
 "aaron gordon": [
-1.0024,
-20
+1.0069,
+21
 ],
 "aaron nesmith": [
 1.0298,
 12
 ],
 "aaron wiggins": [
-1.0466,
+1.0467,
 16
 ],
 "ace bailey": [
@@ -18,31 +18,31 @@
 21
 ],
 "aday mara": [
-0.999,
-23
+0.9956,
+24
 ],
 "adem bona": [
-0.9948,
+0.9949,
 7
 ],
 "adou thiero": [
-0.99,
+0.9901,
 3
 ],
 "aj dybantsa": [
-1.0285,
-24
+1.0299,
+25
 ],
 "aj green": [
-1.0269,
+1.027,
 5
 ],
 "aj johnson": [
-0.9971,
+0.9972,
 1
 ],
 "ajay mitchell": [
-1.0117,
+1.0118,
 23
 ],
 "al horford": [
@@ -50,19 +50,19 @@
 10
 ],
 "alex caruso": [
-0.9924,
+0.9925,
 16
 ],
 "alex morales": [
-1.0053,
+1.0054,
 3
 ],
 "alex sarr": [
-0.9993,
-23
+0.9966,
+24
 ],
 "alijah martin": [
-1.0185,
+1.0186,
 5
 ],
 "allen graves": [
@@ -70,75 +70,75 @@
 9
 ],
 "alperen sengun": [
-1.0325,
-23
+1.0345,
+24
 ],
 "alpha diallo": [
-1.0207,
+1.0208,
 1
 ],
 "amen thompson": [
-1.0125,
-25
+1.0136,
+26
 ],
 "andre drummond": [
-1.0088,
+1.0089,
 14
 ],
 "andrew nembhard": [
-1.045,
-21
+1.0418,
+22
 ],
 "andrew wiggins": [
-1.0055,
+1.0056,
 14
 ],
 "anfernee simons": [
-1.0306,
+1.0307,
 11
 ],
 "anthony black": [
-1.0038,
-21
+1.0029,
+22
 ],
 "anthony davis": [
 1.0124,
 24
 ],
 "anthony edwards": [
-1.0265,
+1.0266,
 4
 ],
 "ausar thompson": [
-1.0002,
-25
+0.9989,
+26
 ],
 "austin reaves": [
-1.041,
-20
+1.0421,
+21
 ],
 "ayo dosunmu": [
-1.0258,
-27
+1.024,
+28
 ],
 "baba miller": [
-1.0109,
+1.011,
 4
 ],
 "bam adebayo": [
-0.9987,
-24
+0.9981,
+25
 ],
 "baylor scheierman": [
-1.0373,
+1.0374,
 8
 ],
 "bennedict mathurin": [
-1.0561,
+1.0562,
 3
 ],
 "bennett stirtz": [
-1.0195,
+1.0196,
 9
 ],
 "bilal coulibaly": [
@@ -146,7 +146,7 @@
 11
 ],
 "blake wesley": [
-1.0161,
+1.0162,
 1
 ],
 "bobby portis": [
@@ -154,75 +154,75 @@
 13
 ],
 "bogdan bogdanovic": [
-1.0333,
+1.0334,
 3
 ],
 "bones hyland": [
-1.0471,
-17
+1.0463,
+18
 ],
 "braden smith": [
-0.9996,
+0.9997,
 5
 ],
 "branden carlson": [
-1.0493,
+1.0494,
 2
 ],
 "brandin podziemski": [
-1.0345,
-26
+1.0365,
+27
 ],
 "brandon ingram": [
-1.0263,
-11
+1.0299,
+12
 ],
 "brandon miller": [
-1.0379,
-21
+1.0372,
+22
 ],
 "brandon williams": [
-1.0088,
+1.0089,
 8
 ],
 "brayden burries": [
-1.0204,
-19
+1.0168,
+20
 ],
 "brice sensabaugh": [
-1.0468,
+1.0469,
 12
 ],
 "bronny james": [
-1.046,
+1.0461,
 2
 ],
 "brook lopez": [
-1.0221,
+1.0222,
 20
 ],
 "brooks barnhizer": [
-0.9965,
+0.9966,
 2
 ],
 "bruce thornton": [
-1.0279,
+1.028,
 1
 ],
 "bryce hopkins": [
-1.0199,
+1.02,
 1
 ],
 "bryce mcgowens": [
-1.019,
+1.0191,
 3
 ],
 "bub carrington": [
-1.056,
+1.0561,
 6
 ],
 "buddy hield": [
-1.037,
+1.0371,
 12
 ],
 "cade cunningham": [
@@ -230,7 +230,7 @@
 13
 ],
 "caleb martin": [
-0.9981,
+0.9982,
 11
 ],
 "caleb wilson": [
@@ -238,16 +238,16 @@
 8
 ],
 "cam christie": [
-1.0279,
+1.028,
 2
 ],
 "cam johnson": [
-1.0124,
+1.0125,
 15
 ],
 "cam spencer": [
-1.0252,
-18
+1.0256,
+19
 ],
 "cam thomas": [
 1.0241,
@@ -258,35 +258,35 @@
 16
 ],
 "cameron carr": [
-1.0101,
+1.0102,
 2
 ],
 "caris levert": [
-0.9999,
+1.0,
 2
 ],
 "carter bryant": [
-0.9975,
+0.9976,
 9
 ],
 "cason wallace": [
-1.001,
+1.0011,
 3
 ],
 "cedric coward": [
-1.0336,
-26
+1.0341,
+27
 ],
 "chaney johnson": [
-1.0228,
+1.0229,
 4
 ],
 "charles bassey": [
-1.0089,
+1.009,
 13
 ],
 "chaz lanier": [
-1.0318,
+1.0319,
 3
 ],
 "chet holmgren": [
@@ -294,7 +294,7 @@
 3
 ],
 "chris cenac": [
-1.0157,
+1.0158,
 1
 ],
 "chris youngblood": [
@@ -302,11 +302,11 @@
 3
 ],
 "christian anderson": [
-1.0419,
+1.042,
 5
 ],
 "christian braun": [
-0.9993,
+0.9994,
 21
 ],
 "cj mccollum": [
@@ -314,59 +314,59 @@
 13
 ],
 "clint capela": [
-1.0076,
+1.0077,
 3
 ],
 "coby white": [
-1.0447,
-14
+1.0429,
+15
 ],
 "cody williams": [
-1.0805,
+1.0806,
 1
 ],
 "colin castleton": [
-1.006,
+1.0061,
 2
 ],
 "collin gillespie": [
-1.0162,
+1.0163,
 10
 ],
 "collin murray boyles": [
-0.9631,
-17
+0.9641,
+18
 ],
 "collin sexton": [
 1.0192,
 9
 ],
 "cooper flagg": [
-1.0117,
-27
+1.013,
+28
 ],
 "corey kispert": [
-1.0271,
+1.0272,
 4
 ],
 "cormac ryan": [
-1.0275,
+1.0276,
 2
 ],
 "craig porter": [
-1.0066,
+1.0067,
 6
 ],
 "daeqwon plowden": [
-1.0037,
+1.0038,
 5
 ],
 "dailyn swain": [
-1.0215,
+1.0216,
 3
 ],
 "dalton knecht": [
-1.049,
+1.0491,
 3
 ],
 "damian lillard": [
@@ -374,107 +374,107 @@
 17
 ],
 "daniel gafford": [
-0.9871,
-20
+0.9895,
+21
 ],
 "daniss jenkins": [
-1.0393,
-21
+1.0404,
+22
 ],
 "danny wolf": [
 1.0369,
 8
 ],
 "darius acuff": [
-1.0514,
-27
+1.0536,
+28
 ],
 "darius garland": [
-1.0611,
-25
+1.0589,
+26
 ],
 "darryn peterson": [
 1.0128,
 19
 ],
 "david jones garcia": [
-1.0034,
+1.0035,
 2
 ],
 "davion mitchell": [
-1.0328,
-22
-],
-"dayron sharpe": [
-0.9942,
+1.0326,
 23
 ],
+"dayron sharpe": [
+0.9936,
+24
+],
 "deaaron fox": [
-1.0212,
+1.0213,
 19
 ],
 "dean wade": [
-1.0126,
+1.0127,
 4
 ],
 "deandre ayton": [
-1.0194,
+1.0195,
 5
 ],
 "deandre hunter": [
-1.0437,
+1.0438,
 16
 ],
 "deandre jordan": [
-1.003,
+1.0031,
 3
 ],
 "deanthony melton": [
-1.0128,
+1.0129,
 13
 ],
 "dejounte murray": [
-1.013,
-14
+1.0186,
+15
 ],
 "demar derozan": [
 1.0028,
 16
 ],
 "deni avdija": [
-1.042,
-24
+1.0421,
+25
 ],
 "dennis schroder": [
 1.0297,
 9
 ],
 "derik queen": [
-1.011,
-27
+1.0075,
+28
 ],
 "derrick jones": [
 0.9928,
 14
 ],
 "derrick white": [
-1.0105,
-24
+1.0068,
+25
 ],
 "desmond bane": [
-1.0482,
-25
+1.05,
+26
 ],
 "deuce mcbride": [
 1.0283,
 6
 ],
 "devin booker": [
-1.0311,
-24
+1.0317,
+25
 ],
 "devin carter": [
-1.0237,
+1.0238,
 1
 ],
 "devin vassell": [
@@ -486,23 +486,23 @@
 22
 ],
 "domantas sabonis": [
-1.0592,
-26
+1.0589,
+27
 ],
 "dominick barlow": [
-0.9972,
+0.9973,
 4
 ],
 "donovan clingan": [
-0.9967,
-26
-],
-"donovan mitchell": [
-1.0252,
+0.9943,
 27
 ],
+"donovan mitchell": [
+1.024,
+28
+],
 "drake powell": [
-1.0455,
+1.0456,
 1
 ],
 "draymond green": [
@@ -510,7 +510,7 @@
 18
 ],
 "dru smith": [
-0.9978,
+0.9979,
 3
 ],
 "duncan robinson": [
@@ -522,19 +522,19 @@
 5
 ],
 "dylan harper": [
-1.0225,
-22
+1.0232,
+23
 ],
 "dyson daniels": [
-0.9791,
-26
+0.9778,
+27
 ],
 "egor demin": [
 1.0338,
 10
 ],
 "elijah harkless": [
-0.9895,
+0.9896,
 3
 ],
 "emanuel sharp": [
@@ -542,31 +542,31 @@
 5
 ],
 "evan mobley": [
-1.0342,
-18
+1.034,
+19
 ],
 "franz wagner": [
 1.0324,
 21
 ],
 "fred vanvleet": [
-1.0097,
-18
+1.0084,
+19
 ],
 "gabe vincent": [
-1.0256,
+1.0257,
 4
 ],
 "gary payton": [
-0.9861,
+0.9862,
 7
 ],
 "gary trent": [
-1.0339,
+1.034,
 3
 ],
 "georges niang": [
-1.0331,
+1.0332,
 4
 ],
 "gg jackson": [
@@ -574,23 +574,23 @@
 7
 ],
 "giannis antetokounmpo": [
-1.0262,
-23
+1.0252,
+24
 ],
 "goga bitadze": [
 1.0067,
 6
 ],
 "gradey dick": [
-1.0275,
+1.0276,
 5
 ],
 "graham ike": [
-1.0292,
+1.0293,
 4
 ],
 "grant nelson": [
-1.0153,
+1.0154,
 1
 ],
 "grant williams": [
@@ -610,32 +610,32 @@
 10
 ],
 "herb jones": [
-0.9951,
+0.9952,
 10
 ],
 "hugo gonzalez": [
-1.0053,
+1.0054,
 9
 ],
 "immanuel quickley": [
-1.0429,
-24
+1.0436,
+25
 ],
 "isaac okoro": [
-0.9999,
+1.0,
 10
 ],
 "isaiah collier": [
-1.0487,
+1.0488,
 6
 ],
 "isaiah crawford": [
-1.04,
+1.0401,
 2
 ],
 "isaiah hartenstein": [
-1.0207,
-26
+1.0209,
+27
 ],
 "isaiah jackson": [
 0.9634,
@@ -646,39 +646,39 @@
 12
 ],
 "isaiah stewart": [
-0.9971,
+0.9972,
 15
 ],
 "ivica zubac": [
-1.0425,
-20
+1.0411,
+21
 ],
 "ja morant": [
 1.0337,
 12
 ],
 "jabari smith": [
-1.0227,
+1.0228,
 25
 ],
 "jabari walker": [
-1.0146,
+1.0147,
 7
 ],
 "jaden bradley": [
-1.0103,
+1.0104,
 2
 ],
 "jaden mcdaniels": [
-1.0078,
-28
+1.0075,
+29
 ],
 "jahmai mashack": [
-0.9824,
+0.9825,
 4
 ],
 "jaime jaquez": [
-1.0372,
+1.0373,
 15
 ],
 "jake laravia": [
@@ -686,39 +686,39 @@
 11
 ],
 "jakob poeltl": [
-0.9921,
+0.9922,
 18
 ],
 "jakobe walter": [
-1.0274,
+1.0275,
 19
 ],
 "jakobi gillespie": [
-1.0209,
+1.021,
 1
 ],
 "jalen brunson": [
-1.034,
-27
+1.0348,
+28
 ],
 "jalen duren": [
-1.0142,
+1.0143,
 3
 ],
 "jalen green": [
-1.0252,
-24
+1.0276,
+25
 ],
 "jalen johnson": [
-1.0429,
+1.043,
 19
 ],
 "jalen pickett": [
-1.031,
+1.0311,
 1
 ],
 "jalen slawson": [
-1.0022,
+1.0023,
 6
 ],
 "jalen smith": [
@@ -726,11 +726,11 @@
 18
 ],
 "jalen suggs": [
-1.0319,
-18
+1.032,
+19
 ],
 "jalen williams": [
-1.012,
+1.0121,
 3
 ],
 "jamal cain": [
@@ -738,67 +738,67 @@
 7
 ],
 "jamal murray": [
-1.0183,
-24
+1.0211,
+25
 ],
 "jamal shead": [
-1.0134,
-16
+1.0131,
+17
 ],
 "jamaree bouyea": [
-1.0071,
+1.0072,
 3
 ],
 "james harden": [
-1.0435,
-26
+1.045,
+27
 ],
 "james wiseman": [
-1.0228,
+1.0229,
 4
 ],
 "jamison battle": [
-1.0281,
+1.0282,
 4
 ],
 "jarace walker": [
-1.0141,
+1.0142,
 5
 ],
 "jared mccain": [
-1.046,
-22
+1.0453,
+23
 ],
 "jaren jackson": [
 1.0056,
 6
 ],
 "jaron pierre": [
-1.0115,
+1.0116,
 2
 ],
 "jarred vanderbilt": [
-0.9992,
+0.9993,
 2
 ],
 "jarrett allen": [
-0.9936,
-25
+0.9948,
+26
 ],
 "jase richardson": [
-1.0009,
+1.001,
 5
 ],
 "javon small": [
-1.0483,
+1.0484,
 9
 ],
 "javonte green": [
-1.0021,
+1.0022,
 4
 ],
 "jaxson hayes": [
-1.0078,
+1.0079,
 9
 ],
 "jay huff": [
@@ -806,15 +806,15 @@
 8
 ],
 "jaylen brown": [
-1.0209,
-14
+1.0197,
+15
 ],
 "jaylen clark": [
 0.9879,
 5
 ],
 "jaylen wells": [
-1.035,
+1.0351,
 17
 ],
 "jaylin williams": [
@@ -822,31 +822,31 @@
 8
 ],
 "jaylon tyson": [
-1.0349,
+1.035,
 9
 ],
 "jayson kent": [
-1.0382,
+1.0383,
 5
 ],
 "jayson tatum": [
-1.0409,
-23
+1.0417,
+24
 ],
 "jerami grant": [
 1.0015,
 11
 ],
 "jeremiah fears": [
-1.0156,
-27
+1.0157,
+28
 ],
 "jericho sims": [
-1.0073,
+1.0074,
 3
 ],
 "jett howard": [
-1.035,
+1.0351,
 1
 ],
 "jevon carter": [
@@ -854,11 +854,11 @@
 5
 ],
 "joan beringer": [
-0.985,
+0.9851,
 6
 ],
 "jock landale": [
-1.0066,
+1.0067,
 6
 ],
 "joel embiid": [
@@ -870,11 +870,11 @@
 23
 ],
 "john tonje": [
-1.0199,
+1.02,
 1
 ],
 "johni broome": [
-1.0415,
+1.0416,
 3
 ],
 "jonathan kuminga": [
@@ -882,15 +882,15 @@
 27
 ],
 "jordan clarkson": [
-1.0389,
+1.039,
 3
 ],
 "jordan goodwin": [
-1.0173,
+1.0174,
 6
 ],
 "jordan hawkins": [
-1.0361,
+1.0362,
 5
 ],
 "jordan mclaughlin": [
@@ -898,23 +898,23 @@
 6
 ],
 "jordan poole": [
-1.0383,
+1.0384,
 13
 ],
 "jordan walsh": [
-1.0152,
+1.0153,
 8
 ],
 "jose alvarado": [
-1.035,
+1.0351,
 8
 ],
 "josh giddey": [
-1.0588,
-24
+1.0595,
+25
 ],
 "josh green": [
-1.0329,
+1.033,
 3
 ],
 "josh hart": [
@@ -922,59 +922,59 @@
 23
 ],
 "josh minott": [
-1.0047,
+1.0048,
 1
 ],
 "josh okogie": [
-1.0168,
+1.0169,
 6
 ],
 "jrue holiday": [
-1.0277,
-20
+1.0288,
+21
 ],
 "julian champagnie": [
 1.0249,
 20
 ],
 "julian strawther": [
-1.0357,
+1.0358,
 6
 ],
 "julius randle": [
-1.0448,
-26
+1.0453,
+27
 ],
 "justin champagnie": [
-1.0255,
+1.0256,
 2
 ],
 "justin edwards": [
-1.033,
+1.0331,
 2
 ],
 "jusuf nurkic": [
-1.0252,
+1.0253,
 8
 ],
 "kam jones": [
-1.0199,
+1.02,
 1
 ],
 "karl anthony towns": [
-1.0523,
-26
+1.0501,
+27
 ],
 "karlo matkovic": [
 1.0201,
 6
 ],
 "kasparas jakucionis": [
-1.0231,
+1.0232,
 3
 ],
 "kawhi leonard": [
-1.0116,
+1.0117,
 2
 ],
 "keaton wagler": [
@@ -990,15 +990,15 @@
 12
 ],
 "kelel ware": [
-1.0105,
-21
+1.0095,
+22
 ],
 "kelly oubre": [
-1.0077,
+1.0078,
 15
 ],
 "kenrich williams": [
-1.0267,
+1.0268,
 10
 ],
 "kentavious caldwell pope": [
@@ -1010,11 +1010,11 @@
 8
 ],
 "kevin durant": [
-1.0317,
-26
+1.0326,
+27
 ],
 "kevin huerter": [
-1.0152,
+1.0153,
 13
 ],
 "kevin porter": [
@@ -1022,24 +1022,24 @@
 6
 ],
 "keyonte george": [
-1.0538,
-23
+1.0523,
+24
 ],
 "khaman maluach": [
 1.0008,
 11
 ],
 "khris middleton": [
-1.0381,
+1.0382,
 6
 ],
 "kingston flemings": [
-1.0263,
-11
+1.0265,
+12
 ],
 "klay thompson": [
-1.0314,
-15
+1.0288,
+16
 ],
 "koa peat": [
 1.0252,
@@ -1050,11 +1050,11 @@
 11
 ],
 "kon knueppel": [
-1.1108,
+1.1109,
 1
 ],
 "kris dunn": [
-0.9725,
+0.9726,
 16
 ],
 "kris murray": [
@@ -1062,7 +1062,7 @@
 6
 ],
 "kyle anderson": [
-1.1849,
+1.185,
 2
 ],
 "kyle filipowski": [
@@ -1074,39 +1074,39 @@
 12
 ],
 "kyrie irving": [
-1.02,
+1.0201,
 20
 ],
 "kyshawn george": [
-1.0192,
-25
+1.02,
+26
 ],
 "labaron philon": [
-1.02,
+1.0201,
 2
 ],
 "lamelo ball": [
-1.0457,
-23
+1.0481,
+24
 ],
 "landry shamet": [
 1.0461,
 10
 ],
 "larry nance": [
-1.0275,
+1.0276,
 4
 ],
 "lauri markkanen": [
-1.0426,
-11
+1.043,
+12
 ],
 "lawson lovering": [
-1.0237,
+1.0238,
 1
 ],
 "leaky black": [
-0.9754,
+0.9755,
 6
 ],
 "lebron james": [
@@ -1114,15 +1114,15 @@
 18
 ],
 "leonard miller": [
-0.9933,
+0.9934,
 5
 ],
 "liam mcneeley": [
-1.0288,
+1.0289,
 1
 ],
 "lj cryer": [
-1.0283,
+1.0284,
 2
 ],
 "lu dort": [
@@ -1130,31 +1130,31 @@
 11
 ],
 "luka doncic": [
-1.048,
-21
+1.0488,
+22
 ],
 "luka garza": [
-1.0285,
+1.0286,
 7
 ],
 "luke kennard": [
-1.0276,
+1.0277,
 4
 ],
 "luke kornet": [
-0.998,
+0.9981,
 11
 ],
 "malachi smith": [
-1.007,
+1.0071,
 2
 ],
 "malik monk": [
-1.0515,
+1.0516,
 13
 ],
 "marcus sasser": [
-1.03,
+1.0301,
 3
 ],
 "marcus smart": [
@@ -1166,27 +1166,27 @@
 9
 ],
 "marvin bagley": [
-1.0159,
+1.016,
 7
 ],
 "matas buzelis": [
-1.0248,
-24
+1.0261,
+25
 ],
 "matisse thybulle": [
 0.9783,
 9
 ],
 "max christie": [
-1.0404,
+1.0405,
 6
 ],
 "max strus": [
-1.0489,
+1.049,
 9
 ],
 "maxime raynaud": [
-1.0334,
+1.0335,
 4
 ],
 "meleek thomas": [
@@ -1194,32 +1194,32 @@
 9
 ],
 "micah peavy": [
-0.9864,
+0.9865,
 2
 ],
 "micah potter": [
-1.0056,
+1.0057,
 4
 ],
 "michael porter": [
-1.0495,
-26
-],
-"mikal bridges": [
-1.0076,
+1.0494,
 27
 ],
+"mikal bridges": [
+1.0102,
+28
+],
 "mike conley": [
-1.0207,
+1.0208,
 3
 ],
 "mikel brown": [
-1.0335,
+1.0336,
 12
 ],
 "miles bridges": [
 1.0179,
-24
+25
 ],
 "mitchell robinson": [
 0.9736,
@@ -1230,23 +1230,23 @@
 6
 ],
 "moe wagner": [
-1.0302,
+1.0303,
 7
 ],
 "mohamed diawara": [
-1.0133,
+1.0134,
 1
 ],
 "morez johnson": [
-0.9986,
-12
+0.9985,
+13
 ],
 "moussa cisse": [
-1.0114,
+1.0115,
 2
 ],
 "moussa diabate": [
-1.0165,
+1.0166,
 19
 ],
 "myles turner": [
@@ -1254,11 +1254,11 @@
 13
 ],
 "myron gardner": [
-1.0083,
+1.0084,
 4
 ],
 "naji marshall": [
-1.0026,
+1.0027,
 15
 ],
 "nate ament": [
@@ -1266,47 +1266,47 @@
 5
 ],
 "naz reid": [
-1.053,
-22
+1.0524,
+23
 ],
 "neemias queta": [
 1.0141,
 18
 ],
 "nic claxton": [
-0.9892,
-11
+0.9915,
+12
 ],
 "nick martinelli": [
-1.0426,
+1.0427,
 1
 ],
 "nickeil alexander walker": [
-1.0312,
-26
+1.0282,
+27
 ],
 "nikola jokic": [
-1.0424,
-25
+1.0425,
+26
 ],
 "nikola jovic": [
-1.0204,
+1.0205,
 9
 ],
 "nikola topic": [
-1.0264,
+1.0265,
 3
 ],
 "nikola vucevic": [
-1.0135,
+1.0136,
 9
 ],
 "nique clifford": [
-1.0156,
+1.0157,
 4
 ],
 "noa essengue": [
-1.0105,
+1.0106,
 5
 ],
 "noah clowney": [
@@ -1318,71 +1318,71 @@
 6
 ],
 "norchad omier": [
-1.0306,
+1.0307,
 2
 ],
 "norman powell": [
-1.028,
-17
+1.0299,
+18
 ],
 "obi toppin": [
-1.0335,
+1.0336,
 9
 ],
 "og anunoby": [
-1.0136,
-22
+1.0155,
+23
 ],
 "olivier maxence prosper": [
 1.04,
 5
 ],
 "onyeka okongwu": [
-1.0213,
-26
+1.0209,
+27
 ],
 "oso ighodaro": [
-0.9795,
+0.9796,
 8
 ],
 "ousmane dieng": [
-1.0137,
+1.0138,
 5
 ],
 "pacome dadiet": [
-1.0233,
+1.0234,
 2
 ],
 "paolo banchero": [
-1.0293,
+1.0294,
 2
 ],
 "pascal siakam": [
-1.0298,
-24
+1.0302,
+25
 ],
 "patrick williams": [
-1.0016,
+1.0017,
 7
 ],
 "paul george": [
-1.0288,
-21
+1.0286,
+22
 ],
 "paul reed": [
-0.9835,
+0.9836,
 19
 ],
 "payton pritchard": [
-1.0407,
-24
+1.04,
+25
 ],
 "pelle larsson": [
 1.0368,
 9
 ],
 "pete nance": [
-1.0364,
+1.0365,
 3
 ],
 "peyton watson": [
@@ -1394,99 +1394,99 @@
 18
 ],
 "precious achiuwa": [
-0.9898,
+0.9899,
 12
 ],
 "quentin grimes": [
-1.0453,
+1.0454,
 16
 ],
 "quenton jackson": [
-1.0056,
+1.0057,
 7
 ],
 "quinten post": [
-1.0246,
+1.0247,
 2
 ],
 "rasheer fleming": [
-1.0046,
+1.0047,
 3
 ],
 "rayan rupert": [
-1.0246,
+1.0247,
 2
 ],
 "reed sheppard": [
-0.9902,
+0.9903,
 10
 ],
 "rj barrett": [
-1.0349,
-18
+1.0369,
+19
 ],
 "robert williams": [
 1.0125,
 8
 ],
 "ron harper": [
-1.0175,
+1.0176,
 4
 ],
 "royce oneale": [
-1.0403,
+1.0404,
 1
 ],
 "rudy gobert": [
-1.0097,
-25
+1.0087,
+26
 ],
 "rui hachimura": [
-1.0367,
-20
+1.0348,
+21
 ],
 "ryan conwell": [
 1.0314,
 7
 ],
 "ryan dunn": [
-1.0066,
+1.0067,
 5
 ],
 "ryan kalkbrenner": [
-1.0142,
+1.0143,
 5
 ],
 "ryan nembhard": [
-1.025,
+1.0251,
 3
 ],
 "ryan rollins": [
-1.0287,
-19
+1.0278,
+20
 ],
 "saddiq bey": [
 1.0214,
 26
 ],
 "sam hauser": [
-1.0311,
+1.0312,
 11
 ],
 "sam merrill": [
-1.0183,
+1.0184,
 10
 ],
 "sandro mamukelashvili": [
-1.0017,
+1.0018,
 13
 ],
 "santi aldama": [
-1.0253,
+1.0254,
 9
 ],
 "scoot henderson": [
-1.0299,
+1.03,
 14
 ],
 "scottie barnes": [
@@ -1494,43 +1494,43 @@
 19
 ],
 "scotty pippen": [
-1.0265,
+1.0266,
 5
 ],
 "shai gilgeous alexander": [
-1.0141,
-27
+1.0145,
+28
 ],
 "sidy cissoko": [
 1.0109,
 13
 ],
 "simone fontecchio": [
-1.0407,
+1.0408,
 3
 ],
 "sion james": [
-1.0363,
+1.0364,
 6
 ],
 "spencer jones": [
-1.0323,
+1.0324,
 3
 ],
 "stephen curry": [
-1.047,
-15
+1.0462,
+16
 ],
 "stephon castle": [
 1.0394,
-27
+28
 ],
 "steven adams": [
-1.0214,
+1.0215,
 3
 ],
 "svi mykhailiuk": [
-1.0454,
+1.0455,
 3
 ],
 "tari eason": [
@@ -1538,7 +1538,7 @@
 12
 ],
 "tarris reed": [
-1.0144,
+1.0145,
 4
 ],
 "taylor hendricks": [
@@ -1546,7 +1546,7 @@
 7
 ],
 "terance mann": [
-1.0182,
+1.0183,
 2
 ],
 "terrence shannon": [
@@ -1562,63 +1562,63 @@
 5
 ],
 "tim hardaway": [
-1.0538,
+1.0539,
 4
 ],
 "tj mcconnell": [
-1.0013,
+1.0014,
 5
 ],
 "tobias harris": [
-1.0212,
+1.0213,
 3
 ],
 "tolu smith": [
-1.0168,
+1.0169,
 3
 ],
 "tony bradley": [
-1.0224,
+1.0225,
 2
 ],
 "toumani camara": [
-1.0254,
-17
+1.0275,
+18
 ],
 "trae young": [
-1.0483,
-28
+1.0484,
+29
 ],
 "tre johnson": [
 1.0424,
 12
 ],
 "tre jones": [
-1.0125,
+1.0126,
 13
 ],
 "tre mann": [
-1.0168,
+1.0169,
 3
 ],
 "trendon watford": [
-1.0178,
+1.0179,
 5
 ],
 "trevon brazile": [
-1.0085,
+1.0086,
 10
 ],
 "trey lyles": [
-1.0275,
+1.0276,
 9
 ],
 "trey murphy": [
-1.0179,
+1.018,
 18
 ],
 "tristan da silva": [
-1.0597,
+1.0598,
 15
 ],
 "ty jerome": [
@@ -1626,40 +1626,40 @@
 18
 ],
 "tyler herro": [
-1.0513,
+1.0514,
 22
 ],
 "tyler kolek": [
-1.0357,
-7
+1.0359,
+8
 ],
 "tyrese haliburton": [
 1.0267,
 7
 ],
 "tyrese maxey": [
-1.0145,
-22
+1.014,
+23
 ],
 "tyrese proctor": [
 1.0518,
 13
 ],
 "tyus jones": [
-0.9944,
+0.9945,
 2
 ],
 "victor wembanyama": [
-0.9964,
-25
+0.9968,
+26
 ],
 "vj edgecombe": [
-1.0053,
-22
+1.0057,
+23
 ],
 "walker kessler": [
-0.9861,
-24
+0.9847,
+25
 ],
 "walter clayton": [
 1.0476,
@@ -1670,63 +1670,63 @@
 22
 ],
 "will richard": [
-1.022,
+1.0221,
 6
 ],
 "will riley": [
-1.0047,
+1.0048,
 6
 ],
 "yang hansen": [
-1.0552,
+1.0553,
 1
 ],
 "yanic konan niederhauser": [
-1.0233,
+1.0234,
 2
 ],
 "yaxel lendeborg": [
-1.0307,
-28
+1.0311,
+29
 ],
 "yves missi": [
-0.9793,
+0.9794,
 12
 ],
 "zaccharie risacher": [
-0.9897,
+0.9898,
 17
 ],
 "zach collins": [
-1.0333,
+1.0334,
 5
 ],
 "zach edey": [
-1.0009,
+1.001,
 16
 ],
 "zach lavine": [
-1.0319,
+1.032,
 20
 ],
 "zack austin": [
-1.035,
+1.0351,
 1
 ],
 "ziaire williams": [
-1.0199,
+1.02,
 13
 ],
 "zion williamson": [
-0.9937,
+0.9938,
 27
 ],
 "zuby ejiofor": [
-1.0121,
+1.0122,
 8
 ],
 "zyon pullin": [
-1.0041,
+1.0042,
 4
 ]
 },

@@ -2,10 +2,10 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-23T16:56:01+00:00",
-  "through": "2026-12-22",
-  "nights": 37,
-  "note": "37 nights (48 slates), 2026-11-16 to 2026-12-22. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
+  "generated": "2026-12-24T16:27:50+00:00",
+  "through": "2026-12-23",
+  "nights": 38,
+  "note": "38 nights (49 slates), 2026-11-16 to 2026-12-23. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
  },
  "layout": [
   "season",
@@ -2809,12 +2809,12 @@
     "chip": "settled",
     "since": "2026-12-03 from 157585",
     "tag": "proj-2026-12-03-f1f2",
-    "read": "last 7: LIVE 6.41 ± 0.23 (7); LIVE − PREV -0.20 ± 0.09 (7); LIVE − RULER -0.02 ± 0.14 (7)",
+    "read": "last 7: LIVE 6.63 ± 0.24 (7); LIVE − PREV -0.21 ± 0.09 (7); LIVE − RULER -0.13 ± 0.07 (7)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Minutes accuracy, rotation players",
     "what": "How far our minutes projections miss for rotation players (10 to 25 projected points).",
-    "plain_status": "Off by 6.41 minutes a player over the last 7 nights; 0.20 better than the previous version and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 6.63 minutes a player over the last 7 nights; 0.21 better than the previous version and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2825,12 +2825,12 @@
     "chip": "settled",
     "since": "2026-12-03 from 157585",
     "tag": "proj-2026-12-03-f1f2",
-    "read": "last 7: LIVE 10.31 ± 0.68 (7); LIVE − PREV -0.20 ± 0.15 (7); LIVE − RULER -0.22 ± 0.41 (7)",
+    "read": "last 7: LIVE 10.62 ± 0.51 (7); LIVE − PREV -0.20 ± 0.15 (7); LIVE − RULER -0.26 ± 0.42 (7)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Points accuracy, stars",
     "what": "How far our points projections miss for stars (25 or more projected points).",
-    "plain_status": "Off by 10.31 DraftKings points a player over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 10.62 DraftKings points a player over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2841,12 +2841,12 @@
     "chip": "settled",
     "since": "2026-12-10",
     "tag": "own-2026-12-10-va-stack",
-    "read": "last 7: LIVE 10.74 ± 0.88 (7) (42%); LIVE − PREV -0.39 ± 0.24 (7); LIVE − RULER -1.96 ± 1.00 (6)",
+    "read": "last 7: LIVE 9.95 ± 0.43 (6) (40%); LIVE − PREV -0.40 ± 0.28 (6); LIVE − RULER -2.21 ± 1.19 (5)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Ownership accuracy, popular players",
     "what": "How far our ownership projections miss for the popular players.",
-    "plain_status": "Off by 10.74 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 9.95 percentage points over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2873,12 +2873,12 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: -109.69 ± 27.56 (7) (-74%)",
+    "read": "last 7: -99.45 ± 30.27 (6) (-76%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Results: money",
     "what": "Our net winnings a night over the last week of nights.",
-    "plain_status": "Lost $109.69 a night over the last 7 nights (return -74%). Higher is better.",
+    "plain_status": "Lost $99.45 a night over the last 7 nights (return -76%). Higher is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -2933,8 +2933,8 @@
    "note": "Graded by battle-royale-research `scripts/dk_source.py` on the rows each source projects (aggregates only: the per-player values stay in the private repo). Bands by OUR projection; ours = 0 for a player Out at lock. Cells: mean over graded slates ± SE (slates); source − ours is paired per slate (negative = the source better); 'better on' counts slates."
   },
   {
-   "title": "External projection sources (shadow): Gajewski (shadow): 29 graded slates; not final yet: 2026-12-23_158520",
-   "note": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6; 2026-12-04_157825 ours with a source row 93 of 93, teams 6 of 6; 2026-12-05_157589 ours with a source row 236 of 236, teams 16 of 16; 2026-12-05_157591 ours with a source row 268 of 268, teams 18 of 18; 2026-12-06_157593 ours with a source row 184 of 184, teams 12 of 12; 2026-12-07_157595 ours with a source row 119 of 119, teams 8 of 8; 2026-12-08_157597 ours with a source row 175 of 175, teams 12 of 12; 2026-12-09_157973 ours with a source row 148 of 148, teams 10 of 10; 2026-12-10_157975 ours with a source row 89 of 89, teams 6 of 6; 2026-12-11_157993 ours with a source row 121 of 121, teams 8 of 8; 2026-12-12_157995 ours with a source row 298 of 298, teams 20 of 20; 2026-12-12_157997 ours with a source row 273 of 273, teams 18 of 18; 2026-12-13_157999 ours with a source row 86 of 86, teams 6 of 6; 2026-12-14_158001 ours with a source row 85 of 85, teams 6 of 6; 2026-12-15_158003 ours with a source row 113 of 113, teams 8 of 8; 2026-12-16_158423 ours with a source row 120 of 120, teams 8 of 8; 2026-12-17_158431 ours with a source row 117 of 117, teams 8 of 8; 2026-12-18_158507 ours with a source row 180 of 180, teams 12 of 12; 2026-12-19_158509 ours with a source row 291 of 292, teams 20 of 20; 2026-12-19_158512 ours with a source row 243 of 243, teams 16 of 16; 2026-12-20_158514 ours with a source row 181 of 181, teams 12 of 12; 2026-12-21_158516 ours with a source row 173 of 173, teams 12 of 12; 2026-12-22_158518 ours with a source row 150 of 150, teams 10 of 10; 2026-12-23_158520 ours with a source row 147 of 147, teams 10 of 10. Disagreements (|source − ours| ≥ 4 points), pooled over graded slates: - below $7k: 869 players; the source closer on 49%; |error| ours minus source +0.23 points - $7k+: 355 players; the source closer on 49%; |error| ours minus source +0.19 points Minutes disagreements (|source − ours| ≥ 6 minutes), pooled over graded slates, who was closer on actual minutes: - below $7k: 279 players; the source closer on 167, ours on 111; |minutes error| ours minus source +2.71 - $7k+: 27 players; the source closer on 16, ours on 11; |minutes error| ours minus source +7.54 DK points per minute, players with 10+ actual minutes (MAE; bias = actual − projected), by tier: - below $7k: ours MAE 0.241 ± 0.005 (29), bias +0.008 ± 0.008 (29) | source MAE 0.255 ± 0.005 (29), bias -0.098 ± 0.008 (29) | rows 2026 - $7k+: ours MAE 0.228 ± 0.008 (29), bias +0.017 ± 0.014 (29) | source MAE 0.236 ± 0.009 (29), bias -0.111 ± 0.007 (29) | rows 520 Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 29) — DUE NOW.",
+   "title": "External projection sources (shadow): Gajewski (shadow): 30 graded slates",
+   "note": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6; 2026-12-04_157825 ours with a source row 93 of 93, teams 6 of 6; 2026-12-05_157589 ours with a source row 236 of 236, teams 16 of 16; 2026-12-05_157591 ours with a source row 268 of 268, teams 18 of 18; 2026-12-06_157593 ours with a source row 184 of 184, teams 12 of 12; 2026-12-07_157595 ours with a source row 119 of 119, teams 8 of 8; 2026-12-08_157597 ours with a source row 175 of 175, teams 12 of 12; 2026-12-09_157973 ours with a source row 148 of 148, teams 10 of 10; 2026-12-10_157975 ours with a source row 89 of 89, teams 6 of 6; 2026-12-11_157993 ours with a source row 121 of 121, teams 8 of 8; 2026-12-12_157995 ours with a source row 298 of 298, teams 20 of 20; 2026-12-12_157997 ours with a source row 273 of 273, teams 18 of 18; 2026-12-13_157999 ours with a source row 86 of 86, teams 6 of 6; 2026-12-14_158001 ours with a source row 85 of 85, teams 6 of 6; 2026-12-15_158003 ours with a source row 113 of 113, teams 8 of 8; 2026-12-16_158423 ours with a source row 120 of 120, teams 8 of 8; 2026-12-17_158431 ours with a source row 117 of 117, teams 8 of 8; 2026-12-18_158507 ours with a source row 180 of 180, teams 12 of 12; 2026-12-19_158509 ours with a source row 291 of 292, teams 20 of 20; 2026-12-19_158512 ours with a source row 243 of 243, teams 16 of 16; 2026-12-20_158514 ours with a source row 181 of 181, teams 12 of 12; 2026-12-21_158516 ours with a source row 173 of 173, teams 12 of 12; 2026-12-22_158518 ours with a source row 150 of 150, teams 10 of 10; 2026-12-23_158520 ours with a source row 147 of 147, teams 10 of 10. Disagreements (|source − ours| ≥ 4 points), pooled over graded slates: - below $7k: 898 players; the source closer on 49%; |error| ours minus source +0.26 points - $7k+: 364 players; the source closer on 49%; |error| ours minus source +0.28 points Minutes disagreements (|source − ours| ≥ 6 minutes), pooled over graded slates, who was closer on actual minutes: - below $7k: 288 players; the source closer on 176, ours on 111; |minutes error| ours minus source +3.00 - $7k+: 28 players; the source closer on 17, ours on 11; |minutes error| ours minus source +8.60 DK points per minute, players with 10+ actual minutes (MAE; bias = actual − projected), by tier: - below $7k: ours MAE 0.241 ± 0.004 (30), bias +0.008 ± 0.008 (30) | source MAE 0.255 ± 0.005 (30), bias -0.098 ± 0.007 (30) | rows 2082 - $7k+: ours MAE 0.227 ± 0.008 (30), bias +0.015 ± 0.014 (30) | source MAE 0.236 ± 0.009 (30), bias -0.113 ± 0.008 (30) | rows 538 Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 30) — DUE NOW.",
    "columns": [
     "Headline",
     "Ours",
@@ -2947,57 +2947,57 @@
    "rows": [
     [
      "ROTATION minutes MAE",
-     "5.69 ± 0.18 (29)",
-     "5.27 ± 0.18 (29)",
-     "5.72 ± 0.18 (29)",
-     "-0.42 ± 0.14 (29)",
-     "24 of 29",
-     "1847"
+     "5.70 ± 0.18 (30)",
+     "5.26 ± 0.17 (30)",
+     "5.73 ± 0.17 (30)",
+     "-0.44 ± 0.13 (30)",
+     "25 of 30",
+     "1897"
     ],
     [
      "STARS points MAE",
-     "9.62 ± 0.54 (29)",
-     "9.68 ± 0.56 (29)",
-     "9.66 ± 0.52 (29)",
-     "+0.06 ± 0.36 (29)",
-     "15 of 29",
-     "427"
+     "9.61 ± 0.52 (30)",
+     "9.62 ± 0.54 (30)",
+     "9.68 ± 0.51 (30)",
+     "+0.00 ± 0.35 (30)",
+     "16 of 30",
+     "446"
     ],
     [
      "ROTATION points MAE",
-     "7.46 ± 0.16 (29)",
-     "7.48 ± 0.16 (29)",
-     "7.34 ± 0.16 (29)",
-     "+0.02 ± 0.12 (29)",
-     "15 of 29",
-     "1852"
+     "7.49 ± 0.16 (30)",
+     "7.49 ± 0.15 (30)",
+     "7.38 ± 0.16 (30)",
+     "-0.00 ± 0.12 (30)",
+     "16 of 30",
+     "1902"
     ],
     [
      "points MAE, every covered player",
-     "5.05 ± 0.10 (29)",
-     "4.95 ± 0.09 (29)",
-     "5.51 ± 0.11 (29)",
-     "-0.11 ± 0.06 (29)",
-     "19 of 29",
-     "4891"
+     "5.06 ± 0.09 (30)",
+     "4.94 ± 0.09 (30)",
+     "5.53 ± 0.11 (30)",
+     "-0.12 ± 0.06 (30)",
+     "20 of 30",
+     "5038"
     ],
     [
      "minutes MAE, every covered player",
-     "4.25 ± 0.11 (29)",
-     "3.77 ± 0.09 (29)",
-     "4.84 ± 0.12 (29)",
-     "-0.48 ± 0.08 (29)",
-     "25 of 29",
-     "4876"
+     "4.26 ± 0.11 (30)",
+     "3.76 ± 0.08 (30)",
+     "4.86 ± 0.12 (30)",
+     "-0.50 ± 0.08 (30)",
+     "26 of 30",
+     "5022"
     ],
     [
      "Spearman, projected 10+ (higher better)",
-     "0.52 ± 0.02 (29)",
-     "0.57 ± 0.02 (29)",
+     "0.52 ± 0.02 (30)",
+     "0.57 ± 0.01 (30)",
      "n/a",
-     "+0.05 ± 0.01 (29)",
-     "22 of 29",
-     "2522"
+     "+0.05 ± 0.01 (30)",
+     "23 of 30",
+     "2599"
     ]
    ]
   },
@@ -3071,8 +3071,8 @@
    ]
   },
   {
-   "title": "External projection sources (shadow): Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 28 counted slates",
-   "note": "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded. - MAE ours − blend (positive: the blend misses less): +0.21 ± 0.05 (28); blend ahead on 22 of 28 - bias ours -0.30 ± 0.11 (28), blend 0.33 ± 0.10 (28) - by triangulation group (MAE ours − blend): G1 -0.07 ± 0.06 (28); G2 +0.08 ± 0.09 (28); G3 +0.05 ± 0.06 (28); G4 +0.24 ± 0.11 (28); G5 +1.66 ± 0.53 (28); off board +0.14 ± 0.05 (28) - in/out splits (G5), counted: 317 players on 28 slates (177 played); MAE rule 5.34 vs ours (old keep-ours) 6.69; per slate ours − rule +1.67 ± 0.53 (28), rule ahead on 20 of 28 - in/out splits (G5), context, every graded source slate: 347 players on 30 slates (192 played); MAE rule 5.61 vs ours (old keep-ours) 7.05; per slate ours − rule +1.73 ± 0.51 (30), rule ahead on 22 of 30 - ADOPTED (reviewed 2026-12-07 at 10 counted slates: blend ahead on 8 of 10, +0.214 ± 0.098, PROVEN); monitoring, last 7 counted slates: blend ahead on 5 of 7 - not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded; 2026-12-23_158520 no saved build (sources not loaded)"
+   "title": "External projection sources (shadow): Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 29 counted slates",
+   "note": "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded. - MAE ours − blend (positive: the blend misses less): +0.22 ± 0.05 (29); blend ahead on 23 of 29 - bias ours -0.28 ± 0.11 (29), blend 0.35 ± 0.10 (29) - by triangulation group (MAE ours − blend): G1 -0.07 ± 0.06 (29); G2 +0.03 ± 0.10 (29); G3 +0.05 ± 0.06 (29); G4 +0.23 ± 0.11 (29); G5 +2.07 ± 0.65 (29); off board +0.13 ± 0.05 (29) - in/out splits (G5), counted: 323 players on 29 slates (179 played); MAE rule 5.26 vs ours (old keep-ours) 6.84; per slate ours − rule +2.08 ± 0.65 (29), rule ahead on 21 of 29 - in/out splits (G5), context, every graded source slate: 353 players on 31 slates (194 played); MAE rule 5.54 vs ours (old keep-ours) 7.19; per slate ours − rule +2.11 ± 0.62 (31), rule ahead on 23 of 31 - ADOPTED (reviewed 2026-12-07 at 10 counted slates: blend ahead on 8 of 10, +0.214 ± 0.098, PROVEN); monitoring, last 7 counted slates: blend ahead on 5 of 7 - not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded"
   },
   {
    "title": "Over-trust gauge (batch item 5, 2026-11-28)",
@@ -3084,7 +3084,7 @@
   },
   {
    "title": "Mains review, four arms (nights from 2026-11-28; amendments 2 and 5, 2026-12-03/04)",
-   "note": "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate. - **RED** fill shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock - **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** fill shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** fill shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** fill shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Nights with all four arms: 15 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585, 2026-12-04_157825, 2026-12-05_157589, 2026-12-05_157591, 2026-12-06_157593, 2026-12-07_157595, 2026-12-08_157597, 2026-12-09_157973, 2026-12-10_157975, 2026-12-13_157999, 2026-12-14_158001) - entered − fill_prev_off: $ -7.58 ± 6.11 (15), ahead 5; top-100 -2.19 ± 2.12 (15), ahead 6; finish pct -1.17 ± 1.66 (15), ahead 7 - entered − fill_shadow_bf: $ -1.46 ± 2.09 (15), ahead 8; top-100 -2.87 ± 2.10 (15), ahead 7; finish pct -1.53 ± 1.15 (15), ahead 7 - entered − fill_shadow_capsoff: $ -2.44 ± 3.80 (15), ahead 7; top-100 +0.32 ± 1.87 (15), ahead 7; finish pct +1.95 ± 1.14 (15), ahead 9"
+   "note": "Entered (top-half random) against each shadow from the same build: fill_prev_off (Max ROI, offline), fill_shadow_bf (best first by board value) and fill_shadow_capsoff (the mains' Max exposure and night cap off), main contests only, a night counted only when all four arms exist. Cells: entered minus the arm per slate (dollars, the arm scaled to the entered count; top-100 rate, pts; finish percentile, pts, the arm minus entered so + = entered finished higher), mean ± SE (nights), ahead = nights entered beat the arm. Review at 10 nights; a switch needs an arm PROVEN ahead on luck-removed dollars and not behind on top-100 rate. - **RED** fill shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet - **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock - **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** fill shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** fill shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** fill shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Nights with all four arms: 15 of 10 needed (2026-11-28_157555, 2026-11-29_157384, 2026-11-30_157386, 2026-12-02_157583, 2026-12-03_157585, 2026-12-04_157825, 2026-12-05_157589, 2026-12-05_157591, 2026-12-06_157593, 2026-12-07_157595, 2026-12-08_157597, 2026-12-09_157973, 2026-12-10_157975, 2026-12-13_157999, 2026-12-14_158001) - entered − fill_prev_off: $ -7.58 ± 6.11 (15), ahead 5; top-100 -2.19 ± 2.12 (15), ahead 6; finish pct -1.17 ± 1.66 (15), ahead 7 - entered − fill_shadow_bf: $ -1.46 ± 2.09 (15), ahead 8; top-100 -2.87 ± 2.10 (15), ahead 7; finish pct -1.53 ± 1.15 (15), ahead 7 - entered − fill_shadow_capsoff: $ -2.44 ± 3.80 (15), ahead 7; top-100 +0.32 ± 1.87 (15), ahead 7; finish pct +1.95 ± 1.14 (15), ahead 9"
   },
   {
    "title": "Mains best first vs top-half random (from 2026-12-04; the operator, 2026-12-04)",
@@ -3092,11 +3092,11 @@
   },
   {
    "title": "Cut rank: cash % vs the board-value shadow (from 2026-12-04; the operator, 2026-12-04)",
-   "note": "The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - **RED** cut shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock - **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** cut shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** cut shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** cut shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Slates: 10 of 10 (2026-12-04_157825 +1.2 / +3.5, 2026-12-05_157589 +0.7 / +0.0, 2026-12-05_157591 +3.0 / +1.2, 2026-12-06_157593 +6.3 / +0.3, 2026-12-07_157595 +1.6 / +1.4, 2026-12-08_157597 +0.0 / +0.0, 2026-12-09_157973 +1.0 / -1.0, 2026-12-10_157975 +0.6 / +5.0, 2026-12-13_157999 +1.7 / +0.7, 2026-12-14_158001 +1.0 / +4.0) - Within 2, live minus shadow: +1.7 ± 0.6 over 10, ahead 9, behind 0; verdict KEEP"
+   "note": "The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to board value if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - **RED** cut shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet - **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock - **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** cut shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** cut shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** cut shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Slates: 10 of 10 (2026-12-04_157825 +1.2 / +3.5, 2026-12-05_157589 +0.7 / +0.0, 2026-12-05_157591 +3.0 / +1.2, 2026-12-06_157593 +6.3 / +0.3, 2026-12-07_157595 +1.6 / +1.4, 2026-12-08_157597 +0.0 / +0.0, 2026-12-09_157973 +1.0 / -1.0, 2026-12-10_157975 +0.6 / +5.0, 2026-12-13_157999 +1.7 / +0.7, 2026-12-14_158001 +1.0 / +4.0) - Within 2, live minus shadow: +1.7 ± 0.6 over 10, ahead 9, behind 0; verdict KEEP"
   },
   {
    "title": "Keep 2,000 vs the keep-1,000 shadow (from 2026-12-04; the operator, 2026-12-04)",
-   "note": "The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - **RED** keep shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock - **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** keep shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** keep shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** keep shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Slates: 10 of 10 (2026-12-04_157825 +9.2 / +3.2, 2026-12-05_157589 +5.3 / +0.3, 2026-12-05_157591 +3.0 / +1.0, 2026-12-06_157593 +7.3 / +0.3, 2026-12-07_157595 -0.6 / +2.6, 2026-12-08_157597 +1.6 / +0.0, 2026-12-09_157973 +7.4 / -0.8, 2026-12-10_157975 +5.2 / +15.4, 2026-12-13_157999 +7.7 / +2.7, 2026-12-14_158001 +2.0 / +6.6) - Within 2, live minus shadow: +4.8 ± 1.0 over 10, ahead 9, behind 1; verdict KEEP"
+   "note": "The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep 1,000 (PREVIOUS) on each slate's real top 100, 200+ contests pooled: within 2 / within 1, live minus shadow, pts. Review at 10 slates: back to keep 1,000 if the shadow is ahead on within 2 on 7+ of 10, or the mean is negative with its 2-SE range excluding 0. - **RED** keep shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet - **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock - **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** keep shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - **RED** keep shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report - **RED** keep shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report - Slates: 10 of 10 (2026-12-04_157825 +9.2 / +3.2, 2026-12-05_157589 +5.3 / +0.3, 2026-12-05_157591 +3.0 / +1.0, 2026-12-06_157593 +7.3 / +0.3, 2026-12-07_157595 -0.6 / +2.6, 2026-12-08_157597 +1.6 / +0.0, 2026-12-09_157973 +7.4 / -0.8, 2026-12-10_157975 +5.2 / +15.4, 2026-12-13_157999 +7.7 / +2.7, 2026-12-14_158001 +2.0 / +6.6) - Within 2, live minus shadow: +4.8 ± 1.0 over 10, ahead 9, behind 1; verdict KEEP"
   },
   {
    "title": "Projection e2 (blended minutes x median points per minute) vs live, the cut (shadow, from 2026-11-28; Jon, 2026-12-12)",
@@ -3136,7 +3136,7 @@
   },
   {
    "title": "Tier A per night (display only)",
-   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-14_158001: 10 lineups from 3 ideas - 2026-12-15_158003: 16 lineups from 3 ideas - 2026-12-16_158423: 1 lineup from 1 idea - 2026-12-17_158431: 2 lineups from 2 ideas - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 3 lineups from 1 idea - 2026-12-19_158512: 6 lineups from 2 ideas - 2026-12-20_158514: 2 lineups from 2 ideas - 2026-12-21_158516: 14 lineups from 4 ideas - 2026-12-22_158518: 1 lineup from 1 idea"
+   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-15_158003: 16 lineups from 3 ideas - 2026-12-16_158423: 1 lineup from 1 idea - 2026-12-17_158431: 2 lineups from 2 ideas - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 3 lineups from 1 idea - 2026-12-19_158512: 6 lineups from 2 ideas - 2026-12-20_158514: 2 lineups from 2 ideas - 2026-12-21_158516: 14 lineups from 4 ideas - 2026-12-22_158518: 1 lineup from 1 idea - 2026-12-23_158520: 6 lineups from 2 ideas"
   },
   {
    "title": "Teammates sharing points in the sim (F8)",
@@ -3148,7 +3148,7 @@
   },
   {
    "title": "Bank (batch item 2, from 2026-11-28)",
-   "note": "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests. - live bank − Draw-the-9 replay: +10.61 ± 2.47 (19), ahead 17; PROVISIONAL, review at 10 builds (now 28) — DUE NOW; fallback all plain (k 0) - no Draw-the-9 replay yet for: 2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518 (dk_eval.py bankprev, nightly)"
+   "note": "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests. - live bank − Draw-the-9 replay: +10.61 ± 2.47 (19), ahead 17; PROVISIONAL, review at 10 builds (now 29) — DUE NOW; fallback all plain (k 0) - no Draw-the-9 replay yet for: 2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518, 2026-12-23_158520 (dk_eval.py bankprev, nightly)"
   },
   {
    "title": "Write-up cap: capped vs kept (shadow, from 2026-12-03)",
@@ -3739,7 +3739,7 @@
   "head": [
    "# DraftKings CBB scorecard",
    "",
-   "48 graded slates (2026-11-16_156660 to 2026-12-22_158518); last 7: 2026-12-17_158431 to 2026-12-22_158518. LIVE = what ran that night; PREVIOUS = the arm's version before its last change, logged the same nights; RULER = ruler-2026-11-23 (frozen). Cells: mean over slates ± SE (slates). PREVIOUS and RULER: their own level on the slates that logged them; LIVE − X: paired per slate on the rows both logged, the comparison to read (negative = LIVE better for the MAE arms). Version: live today, with its last-changed date; status counts the graded slates under it. * = ruler backfilled (157021, 157024, 157026: the live model was the ruler's). Generated by `python3 scripts/dk_eval.py scorecard`.",
+   "49 graded slates (2026-11-16_156660 to 2026-12-23_158520); last 7: 2026-12-18_158507 to 2026-12-23_158520. LIVE = what ran that night; PREVIOUS = the arm's version before its last change, logged the same nights; RULER = ruler-2026-11-23 (frozen). Cells: mean over slates ± SE (slates). PREVIOUS and RULER: their own level on the slates that logged them; LIVE − X: paired per slate on the rows both logged, the comparison to read (negative = LIVE better for the MAE arms). Version: live today, with its last-changed date; status counts the graded slates under it. * = ruler backfilled (157021, 157024, 157026: the live model was the ruler's). Generated by `python3 scripts/dk_eval.py scorecard`.",
    ""
   ],
   "arms": [
@@ -3749,81 +3749,81 @@
     "version": "proj-2026-12-03-f1f2",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 23,
+    "settled_k": 24,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "6.41 ± 0.23 (7)",
-       "6.61 ± 0.28 (7)",
-       "6.43 ± 0.33 (7)",
-       "-0.20 ± 0.09 (7)",
-       "-0.02 ± 0.14 (7)"
+       "6.63 ± 0.24 (7)",
+       "6.84 ± 0.25 (7)",
+       "6.76 ± 0.27 (7)",
+       "-0.21 ± 0.09 (7)",
+       "-0.13 ± 0.07 (7)"
       ],
       "fields": {
        "live": {
-        "mean": 6.411,
-        "se": 0.229,
+        "mean": 6.635,
+        "se": 0.241,
         "n": 7
        },
        "prev": {
-        "mean": 6.607,
-        "se": 0.276,
+        "mean": 6.842,
+        "se": 0.247,
         "n": 7
        },
        "ruler": {
-        "mean": 6.432,
-        "se": 0.334,
+        "mean": 6.76,
+        "se": 0.274,
         "n": 7
        },
        "d_prev": {
-        "mean": -0.196,
-        "se": 0.093,
+        "mean": -0.207,
+        "se": 0.088,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.021,
-        "se": 0.138,
+        "mean": -0.125,
+        "se": 0.07,
         "n": 7
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
-       "6.71 ± 0.16 (48)",
-       "6.70 ± 0.20 (34)",
-       "6.64 ± 0.19 (36)*",
-       "-0.08 ± 0.06 (34)",
-       "+0.00 ± 0.05 (36)"
+       "6.72 ± 0.15 (49)",
+       "6.72 ± 0.19 (35)",
+       "6.66 ± 0.19 (37)*",
+       "-0.08 ± 0.05 (35)",
+       "+0.00 ± 0.05 (37)"
       ],
       "fields": {
        "live": {
-        "mean": 6.706,
-        "se": 0.155,
-        "n": 48
+        "mean": 6.72,
+        "se": 0.153,
+        "n": 49
        },
        "prev": {
-        "mean": 6.701,
-        "se": 0.196,
-        "n": 34
+        "mean": 6.719,
+        "se": 0.191,
+        "n": 35
        },
        "ruler": {
-        "mean": 6.636,
-        "se": 0.19,
-        "n": 36
+        "mean": 6.657,
+        "se": 0.186,
+        "n": 37
        },
        "d_prev": {
-        "mean": -0.085,
-        "se": 0.056,
-        "n": 34
+        "mean": -0.081,
+        "se": 0.055,
+        "n": 35
        },
        "d_ruler": {
-        "mean": 0.004,
-        "se": 0.053,
-        "n": 36
+        "mean": 0.003,
+        "se": 0.051,
+        "n": 37
        },
        "ruler_backfilled": true
       }
@@ -3838,81 +3838,81 @@
     "version": "proj-2026-12-03-f1f2",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 23,
+    "settled_k": 24,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "10.31 ± 0.68 (7)",
-       "10.52 ± 0.73 (7)",
-       "10.54 ± 0.89 (7)",
+       "10.62 ± 0.51 (7)",
+       "10.82 ± 0.57 (7)",
+       "10.87 ± 0.76 (7)",
        "-0.20 ± 0.15 (7)",
-       "-0.22 ± 0.41 (7)"
+       "-0.26 ± 0.42 (7)"
       ],
       "fields": {
        "live": {
-        "mean": 10.315,
-        "se": 0.682,
+        "mean": 10.617,
+        "se": 0.511,
         "n": 7
        },
        "prev": {
-        "mean": 10.517,
-        "se": 0.728,
+        "mean": 10.822,
+        "se": 0.57,
         "n": 7
        },
        "ruler": {
-        "mean": 10.536,
-        "se": 0.886,
+        "mean": 10.875,
+        "se": 0.763,
         "n": 7
        },
        "d_prev": {
-        "mean": -0.203,
+        "mean": -0.205,
         "se": 0.148,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.221,
-        "se": 0.414,
+        "mean": -0.258,
+        "se": 0.417,
         "n": 7
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
-       "9.74 ± 0.35 (48)",
-       "9.89 ± 0.45 (34)",
-       "9.82 ± 0.41 (36)*",
-       "-0.07 ± 0.08 (34)",
-       "+0.02 ± 0.13 (36)"
+       "9.73 ± 0.34 (49)",
+       "9.88 ± 0.44 (35)",
+       "9.82 ± 0.40 (37)*",
+       "-0.08 ± 0.07 (35)",
+       "+0.01 ± 0.13 (37)"
       ],
       "fields": {
        "live": {
-        "mean": 9.74,
-        "se": 0.351,
-        "n": 48
+        "mean": 9.735,
+        "se": 0.344,
+        "n": 49
        },
        "prev": {
-        "mean": 9.887,
-        "se": 0.454,
-        "n": 34
+        "mean": 9.882,
+        "se": 0.441,
+        "n": 35
        },
        "ruler": {
-        "mean": 9.816,
-        "se": 0.413,
-        "n": 36
+        "mean": 9.824,
+        "se": 0.401,
+        "n": 37
        },
        "d_prev": {
-        "mean": -0.072,
-        "se": 0.076,
-        "n": 34
+        "mean": -0.076,
+        "se": 0.074,
+        "n": 35
        },
        "d_ruler": {
-        "mean": 0.023,
-        "se": 0.128,
-        "n": 36
+        "mean": 0.006,
+        "se": 0.125,
+        "n": 37
        },
        "ruler_backfilled": true
       }
@@ -3927,64 +3927,64 @@
     "version": "own-2026-12-10-va-stack",
     "since": "2026-12-10",
     "status": "settled",
-    "settled_k": 15,
+    "settled_k": 16,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "10.74 ± 0.88 (7) (42%)",
-       "10.75 ± 0.84 (7) (44%)",
-       "11.80 ± 1.18 (6) (47%)",
-       "-0.39 ± 0.24 (7)",
-       "-1.96 ± 1.00 (6)"
+       "9.95 ± 0.43 (6) (40%)",
+       "10.00 ± 0.44 (6) (42%)",
+       "11.09 ± 1.16 (5) (44%)",
+       "-0.40 ± 0.28 (6)",
+       "-2.21 ± 1.19 (5)"
       ],
       "fields": {
        "live": {
-        "mean": 10.743,
-        "se": 0.877,
-        "n": 7
+        "mean": 9.947,
+        "se": 0.434,
+        "n": 6
        },
        "prev": {
-        "mean": 10.754,
-        "se": 0.84,
-        "n": 7
+        "mean": 10.0,
+        "se": 0.438,
+        "n": 6
        },
        "ruler": {
-        "mean": 11.804,
-        "se": 1.183,
-        "n": 6
+        "mean": 11.092,
+        "se": 1.157,
+        "n": 5
        },
        "d_prev": {
-        "mean": -0.392,
-        "se": 0.241,
-        "n": 7
+        "mean": -0.399,
+        "se": 0.285,
+        "n": 6
        },
        "d_ruler": {
-        "mean": -1.962,
-        "se": 0.998,
-        "n": 6
+        "mean": -2.206,
+        "se": 1.186,
+        "n": 5
        },
        "live_off": {
-        "mean": 0.419,
-        "se": 0.032,
-        "n": 7
+        "mean": 0.399,
+        "se": 0.03,
+        "n": 6
        },
        "prev_off": {
-        "mean": 0.441,
-        "se": 0.031,
-        "n": 7
+        "mean": 0.416,
+        "se": 0.021,
+        "n": 6
        },
        "ruler_off": {
-        "mean": 0.471,
-        "se": 0.047,
-        "n": 6
+        "mean": 0.441,
+        "se": 0.044,
+        "n": 5
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
        "12.25 ± 0.41 (46) (50%)",
        "12.15 ± 0.48 (35) (49%)",
@@ -4046,7 +4046,7 @@
     "version": "field-2026-12-03-classes",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 23,
+    "settled_k": 24,
     "settle_n": 7,
     "windows": [
      {
@@ -4072,7 +4072,7 @@
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
        "-3.4 ± 3.8 (33) (-2.1 ± 4.0 (33))",
        "n/a",
@@ -4103,13 +4103,13 @@
     "version": "cut-2026-11-28",
     "since": "2026-11-28",
     "status": "settled",
-    "settled_k": 28,
+    "settled_k": 29,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "+6.4 ± 1.4 (7)",
+       "+5.8 ± 1.5 (6)",
        "n/a",
        "n/a",
        "n/a",
@@ -4117,14 +4117,14 @@
       ],
       "fields": {
        "diff": {
-        "mean": 6.387,
-        "se": 1.37,
-        "n": 7
+        "mean": 5.839,
+        "se": 1.486,
+        "n": 6
        }
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
        "+6.0 ± 0.7 (42)",
        "n/a",
@@ -4150,7 +4150,7 @@
     "version": "fill-2026-11-28",
     "since": "2026-11-28",
     "status": "settled",
-    "settled_k": 28,
+    "settled_k": 29,
     "settle_n": 7,
     "windows": [
      {
@@ -4181,7 +4181,7 @@
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
        "+33.31 ± 26.71 (33) (61 pct); +26 ± 17 (33) % of fees",
        "n/a",
@@ -4223,7 +4223,7 @@
      {
       "window": "last 7",
       "cells": [
-       "-109.69 ± 27.56 (7) (-74%)",
+       "-99.45 ± 30.27 (6) (-76%)",
        "n/a",
        "n/a",
        "n/a",
@@ -4231,19 +4231,19 @@
       ],
       "fields": {
        "net": {
-        "mean": -109.689,
-        "se": 27.559,
-        "n": 7
+        "mean": -99.446,
+        "se": 30.272,
+        "n": 6
        },
        "roi": {
-        "mean": -0.742,
-        "se": 0.086,
-        "n": 7
+        "mean": -0.759,
+        "se": 0.1,
+        "n": 6
        }
       }
      },
      {
-      "window": "season 48",
+      "window": "season 49",
       "cells": [
        "-30.90 ± 21.95 (46) (-18%)",
        "n/a",
@@ -4285,35 +4285,35 @@
    },
    {
     "area": "sources",
-    "title": "Gajewski (shadow): 29 graded slates; not final yet: 2026-12-23_158520",
+    "title": "Gajewski (shadow): 30 graded slates",
     "level": 3,
     "md": [
-     "### Gajewski (shadow): 29 graded slates; not final yet: 2026-12-23_158520",
+     "### Gajewski (shadow): 30 graded slates",
      "",
      "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6; 2026-12-04_157825 ours with a source row 93 of 93, teams 6 of 6; 2026-12-05_157589 ours with a source row 236 of 236, teams 16 of 16; 2026-12-05_157591 ours with a source row 268 of 268, teams 18 of 18; 2026-12-06_157593 ours with a source row 184 of 184, teams 12 of 12; 2026-12-07_157595 ours with a source row 119 of 119, teams 8 of 8; 2026-12-08_157597 ours with a source row 175 of 175, teams 12 of 12; 2026-12-09_157973 ours with a source row 148 of 148, teams 10 of 10; 2026-12-10_157975 ours with a source row 89 of 89, teams 6 of 6; 2026-12-11_157993 ours with a source row 121 of 121, teams 8 of 8; 2026-12-12_157995 ours with a source row 298 of 298, teams 20 of 20; 2026-12-12_157997 ours with a source row 273 of 273, teams 18 of 18; 2026-12-13_157999 ours with a source row 86 of 86, teams 6 of 6; 2026-12-14_158001 ours with a source row 85 of 85, teams 6 of 6; 2026-12-15_158003 ours with a source row 113 of 113, teams 8 of 8; 2026-12-16_158423 ours with a source row 120 of 120, teams 8 of 8; 2026-12-17_158431 ours with a source row 117 of 117, teams 8 of 8; 2026-12-18_158507 ours with a source row 180 of 180, teams 12 of 12; 2026-12-19_158509 ours with a source row 291 of 292, teams 20 of 20; 2026-12-19_158512 ours with a source row 243 of 243, teams 16 of 16; 2026-12-20_158514 ours with a source row 181 of 181, teams 12 of 12; 2026-12-21_158516 ours with a source row 173 of 173, teams 12 of 12; 2026-12-22_158518 ours with a source row 150 of 150, teams 10 of 10; 2026-12-23_158520 ours with a source row 147 of 147, teams 10 of 10.",
      "",
      "| Headline | Ours | Gajewski (shadow) | Ruler | Gajewski (shadow) − ours | Gajewski (shadow) better on | rows |",
      "|---|---|---|---|---|---|---|",
-     "| ROTATION minutes MAE | 5.69 ± 0.18 (29) | 5.27 ± 0.18 (29) | 5.72 ± 0.18 (29) | -0.42 ± 0.14 (29) | 24 of 29 | 1847 |",
-     "| STARS points MAE | 9.62 ± 0.54 (29) | 9.68 ± 0.56 (29) | 9.66 ± 0.52 (29) | +0.06 ± 0.36 (29) | 15 of 29 | 427 |",
-     "| ROTATION points MAE | 7.46 ± 0.16 (29) | 7.48 ± 0.16 (29) | 7.34 ± 0.16 (29) | +0.02 ± 0.12 (29) | 15 of 29 | 1852 |",
-     "| points MAE, every covered player | 5.05 ± 0.10 (29) | 4.95 ± 0.09 (29) | 5.51 ± 0.11 (29) | -0.11 ± 0.06 (29) | 19 of 29 | 4891 |",
-     "| minutes MAE, every covered player | 4.25 ± 0.11 (29) | 3.77 ± 0.09 (29) | 4.84 ± 0.12 (29) | -0.48 ± 0.08 (29) | 25 of 29 | 4876 |",
-     "| Spearman, projected 10+ (higher better) | 0.52 ± 0.02 (29) | 0.57 ± 0.02 (29) | n/a | +0.05 ± 0.01 (29) | 22 of 29 | 2522 |",
+     "| ROTATION minutes MAE | 5.70 ± 0.18 (30) | 5.26 ± 0.17 (30) | 5.73 ± 0.17 (30) | -0.44 ± 0.13 (30) | 25 of 30 | 1897 |",
+     "| STARS points MAE | 9.61 ± 0.52 (30) | 9.62 ± 0.54 (30) | 9.68 ± 0.51 (30) | +0.00 ± 0.35 (30) | 16 of 30 | 446 |",
+     "| ROTATION points MAE | 7.49 ± 0.16 (30) | 7.49 ± 0.15 (30) | 7.38 ± 0.16 (30) | -0.00 ± 0.12 (30) | 16 of 30 | 1902 |",
+     "| points MAE, every covered player | 5.06 ± 0.09 (30) | 4.94 ± 0.09 (30) | 5.53 ± 0.11 (30) | -0.12 ± 0.06 (30) | 20 of 30 | 5038 |",
+     "| minutes MAE, every covered player | 4.26 ± 0.11 (30) | 3.76 ± 0.08 (30) | 4.86 ± 0.12 (30) | -0.50 ± 0.08 (30) | 26 of 30 | 5022 |",
+     "| Spearman, projected 10+ (higher better) | 0.52 ± 0.02 (30) | 0.57 ± 0.01 (30) | n/a | +0.05 ± 0.01 (30) | 23 of 30 | 2599 |",
      "",
      "Disagreements (|source − ours| ≥ 4 points), pooled over graded slates:",
-     "- below $7k: 869 players; the source closer on 49%; |error| ours minus source +0.23 points",
-     "- $7k+: 355 players; the source closer on 49%; |error| ours minus source +0.19 points",
+     "- below $7k: 898 players; the source closer on 49%; |error| ours minus source +0.26 points",
+     "- $7k+: 364 players; the source closer on 49%; |error| ours minus source +0.28 points",
      "",
      "Minutes disagreements (|source − ours| ≥ 6 minutes), pooled over graded slates, who was closer on actual minutes:",
-     "- below $7k: 279 players; the source closer on 167, ours on 111; |minutes error| ours minus source +2.71",
-     "- $7k+: 27 players; the source closer on 16, ours on 11; |minutes error| ours minus source +7.54",
+     "- below $7k: 288 players; the source closer on 176, ours on 111; |minutes error| ours minus source +3.00",
+     "- $7k+: 28 players; the source closer on 17, ours on 11; |minutes error| ours minus source +8.60",
      "",
      "DK points per minute, players with 10+ actual minutes (MAE; bias = actual − projected), by tier:",
-     "- below $7k: ours MAE 0.241 ± 0.005 (29), bias +0.008 ± 0.008 (29) | source MAE 0.255 ± 0.005 (29), bias -0.098 ± 0.008 (29) | rows 2026",
-     "- $7k+: ours MAE 0.228 ± 0.008 (29), bias +0.017 ± 0.014 (29) | source MAE 0.236 ± 0.009 (29), bias -0.111 ± 0.007 (29) | rows 520",
+     "- below $7k: ours MAE 0.241 ± 0.004 (30), bias +0.008 ± 0.008 (30) | source MAE 0.255 ± 0.005 (30), bias -0.098 ± 0.007 (30) | rows 2082",
+     "- $7k+: ours MAE 0.227 ± 0.008 (30), bias +0.015 ± 0.014 (30) | source MAE 0.236 ± 0.009 (30), bias -0.113 ± 0.008 (30) | rows 538",
      "",
-     "Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 29) — DUE NOW.",
+     "Gajewski (shadow) blend test (ours vs each source vs held-out blend weights of ours and the sources; a hybrid of the source's minutes x our points per minute; a held-out minutes-only blend weight; projection and ownership by salary tier, on covered players): due at 10 graded slates (now 30) — DUE NOW.",
      ""
     ],
     "headline": "Coverage (only covered players are graded; a player the source leaves out is not a zero): 2026-11-27_157547 ours with a source row 230 of 230, teams 16 of 16; 2026-11-28_157555 ours with a source row 61 of 61, teams 4 of 4; 2026-11-29_157384 ours with a source row 88 of 88, teams 6 of 6; 2026-11-30_157386 ours with a source row 115 of 115, teams 8 of 8; 2026-12-01_157388 ours with a source row 292 of 292, teams 20 of 20; 2026-12-02_157583 ours with a source row 275 of 275, teams 18 of 18; 2026-12-03_157585 ours with a source row 87 of 87, teams 6 of 6; 2026-12-04_157825 ours with a source row 93 of 93, teams 6 of 6; 2026-12-05_157589 ours with a source row 236 of 236, teams 16 of 16; 2026-12-05_157591 ours with a source row 268 of 268, teams 18 of 18; 2026-12-06_157593 ours with a source row 184 of 184, teams 12 of 12; 2026-12-07_157595 ours with a source row 119 of 119, teams 8 of 8; 2026-12-08_157597 ours with a source row 175 of 175, teams 12 of 12; 2026-12-09_157973 ours with a source row 148 of 148, teams 10 of 10; 2026-12-10_157975 ours with a source row 89 of 89, teams 6 of 6; 2026-12-11_157993 ours with a source row 121 of 121, teams 8 of 8; 2026-12-12_157995 ours with a source row 298 of 298, teams 20 of 20; 2026-12-12_157997 ours with a source row 273 of 273, teams 18 of 18; 2026-12-13_157999 ours with a source row 86 of 86, teams 6 of 6; 2026-12-14_158001 ours with a source row 85 of 85, teams 6 of 6; 2026-12-15_158003 ours with a source row 113 of 113, teams 8 of 8; 2026-12-16_158423 ours with a source row 120 of 120, teams 8 of 8; 2026-12-17_158431 ours with a source row 117 of 117, teams 8 of 8; 2026-12-18_158507 ours with a source row 180 of 180, teams 12 of 12; 2026-12-19_158509 ours with a source row 291 of 292, teams 20 of 20; 2026-12-19_158512 ours with a source row 243 of 243, teams 16 of 16; 2026-12-20_158514 ours with a source row 181 of 181, teams 12 of 12; 2026-12-21_158516 ours with a source row 173 of 173, teams 12 of 12; 2026-12-22_158518 ours with a source row 150 of 150, teams 10 of 10; 2026-12-23_158520 ours with a source row 147 of 147, teams 10 of 10.",
@@ -4360,20 +4360,20 @@
    },
    {
     "area": "sources",
-    "title": "Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 28 counted slates",
+    "title": "Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 29 counted slates",
     "level": 3,
     "md": [
-     "### Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 28 counted slates",
+     "### Source blend (projection arm, live from 2026-11-28; ADOPTED 2026-12-08, Jon override of the 12-07 freeze): 29 counted slates",
      "",
      "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.",
      "",
-     "- MAE ours − blend (positive: the blend misses less): +0.21 ± 0.05 (28); blend ahead on 22 of 28",
-     "- bias ours -0.30 ± 0.11 (28), blend 0.33 ± 0.10 (28)",
-     "- by triangulation group (MAE ours − blend): G1 -0.07 ± 0.06 (28); G2 +0.08 ± 0.09 (28); G3 +0.05 ± 0.06 (28); G4 +0.24 ± 0.11 (28); G5 +1.66 ± 0.53 (28); off board +0.14 ± 0.05 (28)",
-     "- in/out splits (G5), counted: 317 players on 28 slates (177 played); MAE rule 5.34 vs ours (old keep-ours) 6.69; per slate ours − rule +1.67 ± 0.53 (28), rule ahead on 20 of 28",
-     "- in/out splits (G5), context, every graded source slate: 347 players on 30 slates (192 played); MAE rule 5.61 vs ours (old keep-ours) 7.05; per slate ours − rule +1.73 ± 0.51 (30), rule ahead on 22 of 30",
+     "- MAE ours − blend (positive: the blend misses less): +0.22 ± 0.05 (29); blend ahead on 23 of 29",
+     "- bias ours -0.28 ± 0.11 (29), blend 0.35 ± 0.10 (29)",
+     "- by triangulation group (MAE ours − blend): G1 -0.07 ± 0.06 (29); G2 +0.03 ± 0.10 (29); G3 +0.05 ± 0.06 (29); G4 +0.23 ± 0.11 (29); G5 +2.07 ± 0.65 (29); off board +0.13 ± 0.05 (29)",
+     "- in/out splits (G5), counted: 323 players on 29 slates (179 played); MAE rule 5.26 vs ours (old keep-ours) 6.84; per slate ours − rule +2.08 ± 0.65 (29), rule ahead on 21 of 29",
+     "- in/out splits (G5), context, every graded source slate: 353 players on 31 slates (194 played); MAE rule 5.54 vs ours (old keep-ours) 7.19; per slate ours − rule +2.11 ± 0.62 (31), rule ahead on 23 of 31",
      "- ADOPTED (reviewed 2026-12-07 at 10 counted slates: blend ahead on 8 of 10, +0.214 ± 0.098, PROVEN); monitoring, last 7 counted slates: blend ahead on 5 of 7",
-     "- not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded; 2026-12-23_158520 no saved build (sources not loaded)",
+     "- not counted: 2026-11-27_157545 no saved build (sources not loaded); 2026-11-27_157547 sources not loaded",
      ""
     ],
     "headline": "Median of ours / Gajewski / RotoWire DK points (two: mean; ours alone: ours; Out keeps ours; an in/out split, from 2026-11-30: the sources decide, all play: their median, none: 0, split: 0.5 x the median of those that play), on the players a source file covers; PREVIOUS = fp_dk. Counted only where the saved build says the blend was loaded.",
@@ -4431,8 +4431,8 @@
      "- **RED** fill shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet",
      "- **RED** fill shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet",
      "- **RED** fill shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet",
-     "- **RED** fill shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock",
-     "- **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
+     "- **RED** fill shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet",
+     "- **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock",
      "- **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
      "- **RED** fill shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
      "- **RED** fill shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
@@ -4486,8 +4486,8 @@
      "- **RED** cut shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet",
      "- **RED** cut shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet",
      "- **RED** cut shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet",
-     "- **RED** cut shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock",
-     "- **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
+     "- **RED** cut shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet",
+     "- **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock",
      "- **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
      "- **RED** cut shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
      "- **RED** cut shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
@@ -4510,8 +4510,8 @@
      "- **RED** keep shadow missing for 2026-12-11_157993 (standings in for 16 contests): pending: no night record yet",
      "- **RED** keep shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet",
      "- **RED** keep shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet",
-     "- **RED** keep shadow missing for 2026-12-15_158003 (standings in for 16 contests): failed: no simulated field saved before lock",
-     "- **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
+     "- **RED** keep shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet",
+     "- **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock",
      "- **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
      "- **RED** keep shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report",
      "- **RED** keep shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report",
@@ -4810,7 +4810,6 @@
      "",
      "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",
      "",
-     "- 2026-12-14_158001: 10 lineups from 3 ideas",
      "- 2026-12-15_158003: 16 lineups from 3 ideas",
      "- 2026-12-16_158423: 1 lineup from 1 idea",
      "- 2026-12-17_158431: 2 lineups from 2 ideas",
@@ -4820,6 +4819,7 @@
      "- 2026-12-20_158514: 2 lineups from 2 ideas",
      "- 2026-12-21_158516: 14 lineups from 4 ideas",
      "- 2026-12-22_158518: 1 lineup from 1 idea",
+     "- 2026-12-23_158520: 6 lineups from 2 ideas",
      ""
     ],
     "headline": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",
@@ -4921,8 +4921,8 @@
      "",
      "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests.",
      "",
-     "- live bank − Draw-the-9 replay: +10.61 ± 2.47 (19), ahead 17; PROVISIONAL, review at 10 builds (now 28) — DUE NOW; fallback all plain (k 0)",
-     "- no Draw-the-9 replay yet for: 2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518 (dk_eval.py bankprev, nightly)",
+     "- live bank − Draw-the-9 replay: +10.61 ± 2.47 (19), ahead 17; PROVISIONAL, review at 10 builds (now 29) — DUE NOW; fallback all plain (k 0)",
+     "- no Draw-the-9 replay yet for: 2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518, 2026-12-23_158520 (dk_eval.py bankprev, nightly)",
      ""
     ],
     "headline": "The bank draws plain with Projection noise k 0.5 (Draw the 1); PREVIOUS = the night's Draw-the-9 replay at lock (bank_prev/). Per slate: live bank minus PREVIOUS, mean real finish percentile over the slate's graded 100+ contests.",
@@ -5591,6 +5591,16 @@
         "v": 0.18791666666666718,
         "era": "Era 3",
         "mark": "▲"
+       },
+       {
+        "date": "2026-12-23",
+        "slate": "2026-12-23_158520",
+        "g": 0.5217021276595739,
+        "m": "+",
+        "phase": "forward",
+        "v": 0.5217021276595739,
+        "era": "Era 3",
+        "mark": "▲"
        }
       ],
       "backtest": {
@@ -5619,13 +5629,13 @@
        ]
       ],
       "forward": {
-       "k": 28,
-       "ahead": 22,
+       "k": 29,
+       "ahead": 23,
        "of": 7
       },
       "tag": "PROVEN",
-      "read": "Forward: gain +0.207 ± 0.046 over 28 nights (PROVEN).",
-      "trend": "Adopted 2026-12-08; ▲ on 22 of 28 nights, 3 of the last 5.",
+      "read": "Forward: gain +0.218 ± 0.046 over 29 nights (PROVEN).",
+      "trend": "Adopted 2026-12-08; ▲ on 23 of 29 nights, 3 of the last 5.",
       "era": "Era 3",
       "closed": {
        "date": "2026-12-08",
@@ -5634,7 +5644,7 @@
       },
       "label": "Blending our projection with Gajewski and RotoWire",
       "what": "Whether the middle value of ours, Gajewski's and RotoWire's projections beats our projection on its own.",
-      "status": "Adopted on Dec 8. Better than ours alone on 22 of 28 nights; on average the blend misses by 0.21 DraftKings points a player less; proven.",
+      "status": "Adopted on Dec 8. Better than ours alone on 23 of 29 nights; on average the blend misses by 0.22 DraftKings points a player less; proven.",
       "do": "Keep it (adopted Dec 8). Nothing to decide unless it falls behind ours on most of the last 7 nights (behind on 2 now).",
       "tone": ""
      },
@@ -5642,7 +5652,7 @@
       "id": "proj-minutes-tier",
       "kind": "scoreboard",
       "title": "Minutes by tier, per source",
-      "read": "Era 3 5.62 ± 0.12 over 23 nights",
+      "read": "Era 3 5.65 ± 0.12 over 24 nights",
       "era_line": "Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)",
       "marks": [
        {
@@ -5914,6 +5924,15 @@
         "m": "-",
         "era": "Era 3",
         "mark": "▼"
+       },
+       {
+        "date": "2026-12-23",
+        "slate": "2026-12-23_158520",
+        "v": 6.160465116279069,
+        "g": -1.2941860465116273,
+        "m": "-",
+        "era": "Era 3",
+        "mark": "▼"
        }
       ],
       "table": {
@@ -5927,34 +5946,34 @@
        "rows": [
         [
          "T1 27+",
-         "4.95",
-         "4.80",
+         "4.97",
+         "4.81",
          "5.35",
-         "30"
+         "31"
         ],
         [
          "T2 21–26",
-         "5.80",
-         "5.50",
+         "5.74",
+         "5.44",
          "6.16",
-         "30"
+         "31"
         ],
         [
          "T3 8–20",
-         "6.00",
-         "5.35",
+         "6.04",
+         "5.34",
          "6.59",
-         "30"
+         "31"
         ],
         [
          "T4 <8",
-         "2.50",
-         "1.74",
+         "2.49",
+         "1.73",
          "6.73",
-         "30"
+         "31"
         ]
        ],
-       "note": "MAE, mean over 30 graded source slates."
+       "note": "MAE, mean over 31 graded source slates."
       },
       "tier_reads": [
        {
@@ -6098,7 +6117,7 @@
        ]
       ],
       "tag": null,
-      "trend": "▲ on 6 of 30 nights, 1 of the last 5.",
+      "trend": "▲ on 6 of 31 nights, 1 of the last 5.",
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Minutes accuracy, ours against the sources",
@@ -6110,7 +6129,7 @@
       "id": "proj-ppm",
       "kind": "scoreboard",
       "title": "Points per minute, rolling, per source",
-      "read": "Era 3 0.236 ± 0.005 over 23 nights",
+      "read": "Era 3 0.235 ± 0.005 over 24 nights",
       "era_line": "Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)",
       "marks": [
        {
@@ -6382,6 +6401,15 @@
         "m": "+",
         "era": "Era 3",
         "mark": "▲"
+       },
+       {
+        "date": "2026-12-23",
+        "slate": "2026-12-23_158520",
+        "v": 0.2204098911689899,
+        "g": 0.027702127246466896,
+        "m": "+",
+        "era": "Era 3",
+        "mark": "▲"
        }
       ],
       "table": {
@@ -6395,30 +6423,30 @@
        "rows": [
         [
          "T1 27+",
-         "0.217",
-         "0.228",
-         "0.207",
+         "0.206",
+         "0.229",
+         "0.196",
          "5"
         ],
         [
          "T2 21–26",
-         "0.235",
+         "0.237",
          "0.256",
-         "0.276",
+         "0.275",
          "5"
         ],
         [
          "T3 8–20",
-         "0.226",
-         "0.251",
-         "0.264",
+         "0.229",
+         "0.247",
+         "0.270",
          "5"
         ],
         [
          "T4 <8",
-         "0.287",
-         "0.305",
-         "0.278",
+         "0.284",
+         "0.288",
+         "0.315",
          "5"
         ]
        ],
@@ -6612,9 +6640,9 @@
       "id": "proj-lock",
       "kind": "scoreboard",
       "title": "Starters and outs at lock, by source",
-      "read": "Era 3 2.6% ± 0.7% over 23 nights",
+      "read": "Era 3 2.9% ± 0.7% over 24 nights",
       "era_line": "Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)",
-      "sub": "Night records, every graded night: outs at lock that played 14 of 297; starters under 8 minutes 30 of 1355.",
+      "sub": "Night records, every graded night: outs at lock that played 14 of 303; starters under 8 minutes 33 of 1388.",
       "marks": [
        {
         "m": "+",
@@ -7425,23 +7453,50 @@
         "g": null,
         "era": "Era 3",
         "mark": "▼"
+       },
+       {
+        "m": "-",
+        "wins": 0,
+        "losses": 2,
+        "date": "2026-12-23",
+        "slate": "2026-12-23_158520",
+        "rates": {
+         "st": {
+          "US": 9.090909090909092,
+          "GJ": 3.225806451612903,
+          "RW": null
+         },
+         "out": {
+          "US": 0.0,
+          "GJ": 0.0,
+          "RW": null
+         },
+         "low": {
+          "US": 7.142857142857143,
+          "GJ": 0.0,
+          "RW": null
+         }
+        },
+        "g": null,
+        "era": "Era 3",
+        "mark": "▼"
        }
       ],
       "lock_totals": {
        "US": {
-        "starters": 969,
-        "missed": 27,
-        "outs": 749,
+        "starters": 1002,
+        "missed": 30,
+        "outs": 781,
         "played": 12,
-        "low": 1404,
-        "low_played": 77
+        "low": 1432,
+        "low_played": 79
        },
        "GJ": {
-        "starters": 1034,
-        "missed": 29,
-        "outs": 1621,
+        "starters": 1065,
+        "missed": 30,
+        "outs": 1661,
         "played": 55,
-        "low": 411,
+        "low": 431,
         "low_played": 33
        },
        "RW": {
@@ -7454,21 +7509,21 @@
        }
       },
       "lock_same": {
-       "n": 1682,
+       "n": 1726,
        "played": 75,
        "US": {
-        "listed": 1672,
-        "out": 749,
+        "listed": 1715,
+        "out": 781,
         "out_played": 12,
-        "in_dnp": 707,
-        "not_listed": 10,
+        "in_dnp": 718,
+        "not_listed": 11,
         "nl_played": 0
        },
        "GJ": {
-        "listed": 1663,
-        "out": 1621,
+        "listed": 1707,
+        "out": 1661,
         "out_played": 55,
-        "in_dnp": 6,
+        "in_dnp": 8,
         "not_listed": 19,
         "nl_played": 2
        },
@@ -7477,11 +7532,11 @@
         "out": 139,
         "out_played": 19,
         "in_dnp": 123,
-        "not_listed": 1360,
+        "not_listed": 1404,
         "nl_played": 26
        }
       },
-      "lock_same_slates": 30,
+      "lock_same_slates": 31,
       "table": {
        "columns": [
         "Night",
@@ -7857,19 +7912,31 @@
          "–"
         ],
         [
-         "all 30",
-         "27/969 (3%) ★",
-         "29/1034 (3%)",
+         "2026-12-23_158520",
+         "3/33 (9%)",
+         "1/31 (3%) ★",
+         "–",
+         "0/32 (0%) ★",
+         "0/40 (0%) ★",
+         "–",
+         "2/28 (7%)",
+         "0/20 (0%) ★",
+         "–"
+        ],
+        [
+         "all 31",
+         "30/1002 (3%)",
+         "30/1065 (3%) ★",
          "23/717 (3%)",
-         "12/749 (2%) ★",
-         "55/1621 (3%)",
+         "12/781 (2%) ★",
+         "55/1661 (3%)",
          "19/139 (14%)",
-         "77/1404 (5%) ★",
-         "33/411 (8%)",
+         "79/1432 (6%) ★",
+         "33/431 (8%)",
          "13/131 (10%)"
         ]
        ],
-       "note": "count/players (rate) per source and measure; ★ lowest rate that night. Each source on the players it lists, ours on every lock player; games final in the box cache. 30 graded source slates."
+       "note": "count/players (rate) per source and measure; ★ lowest rate that night. Each source on the players it lists, ours on every lock player; games final in the box cache. 31 graded source slates."
       },
       "mark_rule": "each measure that night (ours and at least one source with 10+ players in it; a source with fewer is left out of that measure) is a win when ours is strictly the lowest rate, a loss when any source's rate is below ours, and neither when ours ties for the lowest; ▲ more wins than losses, ▼ more losses than wins, · equal (or nothing measured)",
       "details": [
@@ -7907,12 +7974,12 @@
        ]
       ],
       "tag": null,
-      "trend": "▲ on 14 of 30 nights, 2 of the last 5.",
+      "trend": "▲ on 14 of 31 nights, 2 of the last 5.",
       "era": "Era 3",
       "do": "Nothing, keep watching.",
       "label": "Starters and outs at lock",
       "what": "How often players each source projects to start end up barely playing, how often players it has out or at 0 minutes play, and how often players it projects under 8 minutes play a lot: ours against Gajewski and RotoWire.",
-      "status": "Starters (27+ min) who played under 8: ours 2.8% (27 of 969), Gajewski 2.8%, RotoWire 3.2%. Outs/0-minute players who played 10+: ours 1.6% (12 of 749), Gajewski 3.4%, RotoWire 13.7%. Players projected under 8 minutes who played 15+: ours 5.5% (77 of 1404), Gajewski 8.0%, RotoWire 9.9%. We're lowest on all 3. Same players (the 1682 any source had Out or at 0 minutes; 75 played 10+): ours had 12 of those 75 Out or at 0, Gajewski 55, RotoWire 19; not listed: ours 0, Gajewski 2, RotoWire 26.",
+      "status": "Starters (27+ min) who played under 8: ours 3.0% (30 of 1002), Gajewski 2.8%, RotoWire 3.2%. Outs/0-minute players who played 10+: ours 1.5% (12 of 781), Gajewski 3.3%, RotoWire 13.7%. Players projected under 8 minutes who played 15+: ours 5.5% (79 of 1432), Gajewski 7.7%, RotoWire 9.9%. Lowest: starters Gajewski; outs us; under 8 us. Same players (the 1726 any source had Out or at 0 minutes; 75 played 10+): ours had 12 of those 75 Out or at 0, Gajewski 55, RotoWire 19; not listed: ours 0, Gajewski 2, RotoWire 26.",
       "tone": ""
      },
      {
@@ -7920,9 +7987,9 @@
       "kind": "scoreboard",
       "title": "Team totals vs Vegas",
       "hidden": true,
-      "read": "Era 3 7.7 ± 0.4 over 23 nights",
+      "read": "Era 3 7.7 ± 0.4 over 24 nights",
       "era_line": "Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)",
-      "sub": "Season: bias (actual − implied) +0.4 ± 0.6 points over 48 nights; our team DK points vs actual, MAE 17.1 ± 0.7.",
+      "sub": "Season: bias (actual − implied) +0.4 ± 0.6 points over 49 nights; our team DK points vs actual, MAE 17.1 ± 0.7.",
       "marks": [
        {
         "date": "2026-11-16",
@@ -7932,7 +7999,7 @@
         "teams": 12,
         "dk_mae": 13.841666666666663,
         "m": "0",
-        "g": -0.09999999999999964,
+        "g": -0.15000000000000036,
         "era": "Era 1",
         "mark": "·"
        },
@@ -7944,7 +8011,7 @@
         "teams": 4,
         "dk_mae": 17.987500000000026,
         "m": "+",
-        "g": 1.1500000000000004,
+        "g": 1.0999999999999996,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -7956,7 +8023,7 @@
         "teams": 14,
         "dk_mae": 18.56785714285714,
         "m": "-",
-        "g": -1.7785714285714285,
+        "g": -1.8285714285714292,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -7968,7 +8035,7 @@
         "teams": 4,
         "dk_mae": 15.324999999999989,
         "m": "-",
-        "g": -10.6,
+        "g": -10.65,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -7980,7 +8047,7 @@
         "teams": 8,
         "dk_mae": 13.443750000000005,
         "m": "+",
-        "g": 2.5250000000000004,
+        "g": 2.4749999999999996,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -7992,7 +8059,7 @@
         "teams": 6,
         "dk_mae": 17.391666666666666,
         "m": "+",
-        "g": 2.9833333333333334,
+        "g": 2.9333333333333327,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8004,7 +8071,7 @@
         "teams": 12,
         "dk_mae": 16.145833333333332,
         "m": "0",
-        "g": -0.18333333333333357,
+        "g": -0.23333333333333428,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8016,7 +8083,7 @@
         "teams": 6,
         "dk_mae": 12.649999999999986,
         "m": "-",
-        "g": -1.5166666666666657,
+        "g": -1.5666666666666664,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8028,7 +8095,7 @@
         "teams": 16,
         "dk_mae": 13.568749999999987,
         "m": "-",
-        "g": -1.2874999999999996,
+        "g": -1.3375000000000004,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8040,7 +8107,7 @@
         "teams": 8,
         "dk_mae": 18.143749999999972,
         "m": "-",
-        "g": -1.2249999999999996,
+        "g": -1.2750000000000004,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8052,7 +8119,7 @@
         "teams": 10,
         "dk_mae": 29.355,
         "m": "-",
-        "g": -1.6500000000000004,
+        "g": -1.700000000000001,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8064,7 +8131,7 @@
         "teams": 8,
         "dk_mae": 14.825000000000017,
         "m": "+",
-        "g": 0.7750000000000004,
+        "g": 0.7249999999999996,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8076,7 +8143,7 @@
         "teams": 16,
         "dk_mae": 15.962499999999984,
         "m": "+",
-        "g": 0.40000000000000036,
+        "g": 0.34999999999999964,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8088,7 +8155,7 @@
         "teams": 14,
         "dk_mae": 21.310714285714276,
         "m": "-",
-        "g": -3.2071428571428573,
+        "g": -3.257142857142858,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8100,7 +8167,7 @@
         "teams": 14,
         "dk_mae": 21.364285714285717,
         "m": "-",
-        "g": -0.8499999999999996,
+        "g": -0.9000000000000004,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8112,7 +8179,7 @@
         "teams": 10,
         "dk_mae": 18.965000000000007,
         "m": "0",
-        "g": -0.04999999999999982,
+        "g": -0.10000000000000053,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8124,7 +8191,7 @@
         "teams": 20,
         "dk_mae": 13.044999999999998,
         "m": "+",
-        "g": 0.5500000000000007,
+        "g": 0.5,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8136,7 +8203,7 @@
         "teams": 14,
         "dk_mae": 18.517857142857146,
         "m": "-",
-        "g": -3.064285714285713,
+        "g": -3.114285714285714,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8148,7 +8215,7 @@
         "teams": 20,
         "dk_mae": 17.68,
         "m": "0",
-        "g": 0.15000000000000036,
+        "g": 0.09999999999999964,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8160,7 +8227,7 @@
         "teams": 16,
         "dk_mae": 13.037499999999994,
         "m": "-",
-        "g": -0.28749999999999964,
+        "g": -0.33750000000000036,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8172,7 +8239,7 @@
         "teams": 4,
         "dk_mae": 31.037499999999994,
         "m": "-",
-        "g": -3.0999999999999996,
+        "g": -3.1500000000000004,
         "era": "Era 2",
         "mark": "▼"
        },
@@ -8184,7 +8251,7 @@
         "teams": 6,
         "dk_mae": 15.624999999999995,
         "m": "+",
-        "g": 1.6500000000000004,
+        "g": 1.5999999999999996,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8196,7 +8263,7 @@
         "teams": 8,
         "dk_mae": 9.487499999999999,
         "m": "+",
-        "g": 1.2750000000000004,
+        "g": 1.2249999999999996,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8208,7 +8275,7 @@
         "teams": 20,
         "dk_mae": 13.8275,
         "m": "+",
-        "g": 0.6500000000000004,
+        "g": 0.5999999999999996,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8220,7 +8287,7 @@
         "teams": 18,
         "dk_mae": 21.258333333333336,
         "m": "0",
-        "g": 0.2055555555555557,
+        "g": 0.155555555555555,
         "era": "Era 2",
         "mark": "·"
        },
@@ -8232,7 +8299,7 @@
         "teams": 6,
         "dk_mae": 22.358333333333345,
         "m": "+",
-        "g": 2.9833333333333334,
+        "g": 2.9333333333333327,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8244,7 +8311,7 @@
         "teams": 6,
         "dk_mae": 12.283333333333326,
         "m": "-",
-        "g": -0.5166666666666657,
+        "g": -0.5666666666666664,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8256,7 +8323,7 @@
         "teams": 16,
         "dk_mae": 16.01875,
         "m": "-",
-        "g": -1.7249999999999996,
+        "g": -1.7750000000000004,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8268,7 +8335,7 @@
         "teams": 18,
         "dk_mae": 13.86944444444445,
         "m": "-",
-        "g": -1.1277777777777782,
+        "g": -1.177777777777779,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8280,7 +8347,7 @@
         "teams": 12,
         "dk_mae": 18.200000000000006,
         "m": "+",
-        "g": 1.9833333333333334,
+        "g": 1.9333333333333327,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8292,7 +8359,7 @@
         "teams": 8,
         "dk_mae": 16.662500000000005,
         "m": "+",
-        "g": 1.4000000000000004,
+        "g": 1.3499999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8304,7 +8371,7 @@
         "teams": 12,
         "dk_mae": 14.225,
         "m": "+",
-        "g": 0.9000000000000004,
+        "g": 0.8499999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8316,7 +8383,7 @@
         "teams": 10,
         "dk_mae": 20.680000000000007,
         "m": "-",
-        "g": -0.75,
+        "g": -0.8000000000000007,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8328,7 +8395,7 @@
         "teams": 6,
         "dk_mae": 10.316666666666649,
         "m": "+",
-        "g": 3.1500000000000004,
+        "g": 3.0999999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8340,7 +8407,7 @@
         "teams": 8,
         "dk_mae": 27.737499999999997,
         "m": "-",
-        "g": -1.3499999999999996,
+        "g": -1.4000000000000004,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8352,7 +8419,7 @@
         "teams": 20,
         "dk_mae": 14.315000000000008,
         "m": "-",
-        "g": -1.25,
+        "g": -1.3000000000000007,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8364,7 +8431,7 @@
         "teams": 18,
         "dk_mae": 12.616666666666667,
         "m": "0",
-        "g": -0.07222222222222197,
+        "g": -0.12222222222222268,
         "era": "Era 3",
         "mark": "·"
        },
@@ -8376,7 +8443,7 @@
         "teams": 6,
         "dk_mae": 16.675000000000008,
         "m": "-",
-        "g": -2.0166666666666657,
+        "g": -2.0666666666666664,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8388,7 +8455,7 @@
         "teams": 6,
         "dk_mae": 20.650000000000002,
         "m": "+",
-        "g": 2.6500000000000004,
+        "g": 2.5999999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8400,7 +8467,7 @@
         "teams": 8,
         "dk_mae": 14.606249999999996,
         "m": "+",
-        "g": 0.7750000000000004,
+        "g": 0.7249999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8412,7 +8479,7 @@
         "teams": 8,
         "dk_mae": 21.537499999999994,
         "m": "+",
-        "g": 2.2750000000000004,
+        "g": 2.2249999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8424,7 +8491,7 @@
         "teams": 8,
         "dk_mae": 20.456249999999997,
         "m": "-",
-        "g": -1.3499999999999996,
+        "g": -1.4000000000000004,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8436,7 +8503,7 @@
         "teams": 12,
         "dk_mae": 23.933333333333326,
         "m": "-",
-        "g": -6.266666666666666,
+        "g": -6.316666666666666,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8448,7 +8515,7 @@
         "teams": 20,
         "dk_mae": 18.092499999999994,
         "m": "0",
-        "g": 0.05000000000000071,
+        "g": 0.0,
         "era": "Era 3",
         "mark": "·"
        },
@@ -8460,7 +8527,7 @@
         "teams": 16,
         "dk_mae": 8.262500000000001,
         "m": "+",
-        "g": 0.8375000000000004,
+        "g": 0.7874999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8472,7 +8539,7 @@
         "teams": 12,
         "dk_mae": 15.525,
         "m": "+",
-        "g": 0.3166666666666673,
+        "g": 0.2666666666666666,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8484,7 +8551,7 @@
         "teams": 12,
         "dk_mae": 19.166666666666668,
         "m": "+",
-        "g": 1.4833333333333334,
+        "g": 1.4333333333333327,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8496,7 +8563,19 @@
         "teams": 10,
         "dk_mae": 9.925000000000013,
         "m": "+",
-        "g": 1.75,
+        "g": 1.6999999999999993,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2026-12-23",
+        "slate": "2026-12-23_158520",
+        "v": 6.95,
+        "bias": 0.35,
+        "teams": 10,
+        "dk_mae": 15.410000000000005,
+        "m": "+",
+        "g": 0.8999999999999995,
         "era": "Era 3",
         "mark": "▲"
        }
@@ -12234,7 +12313,7 @@
       "backtest": null,
       "decision": {
        "at": 10,
-       "action": "Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 28, batch item 2): the fallback is all plain (k 0)."
+       "action": "Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 29, batch item 2): the fallback is all plain (k 0)."
       },
       "mark_rule": "▲ the live bank's lineups ahead of the night's Draw-the-9 replay at lock on mean real finish percentile over the slate's graded 100+ contests, ▼ behind.",
       "details": [
@@ -12256,7 +12335,7 @@
        ],
        [
         "No replay yet",
-        "2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518"
+        "2026-12-15_158003, 2026-12-16_158423, 2026-12-17_158431, 2026-12-18_158507, 2026-12-19_158509, 2026-12-19_158512, 2026-12-20_158514, 2026-12-21_158516, 2026-12-22_158518, 2026-12-23_158520"
        ],
        [
         "Source",
@@ -13307,7 +13386,7 @@
        ],
        [
         "Missing shadows",
-        "RED: 2026-12-11_157993 (pending: no night record yet); 2026-12-12_157995 (pending: no night record yet); 2026-12-12_157997 (pending: no night record yet); 2026-12-15_158003 (failed: no simulated field saved before lock); 2026-12-16_158423 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-17_158431 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-18_158507 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-19_158512 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-20_158514 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report)"
+        "RED: 2026-12-11_157993 (pending: no night record yet); 2026-12-12_157995 (pending: no night record yet); 2026-12-12_157997 (pending: no night record yet); 2026-12-15_158003 (pending: no night record yet); 2026-12-16_158423 (failed: no simulated field saved before lock); 2026-12-17_158431 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-18_158507 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-19_158512 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-20_158514 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report)"
        ],
        [
         "Source",
@@ -13454,7 +13533,7 @@
        ],
        [
         "Missing shadows",
-        "RED: 2026-12-11_157993 (pending: no night record yet); 2026-12-12_157995 (pending: no night record yet); 2026-12-12_157997 (pending: no night record yet); 2026-12-15_158003 (failed: no simulated field saved before lock); 2026-12-16_158423 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-17_158431 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-18_158507 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-19_158512 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-20_158514 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report)"
+        "RED: 2026-12-11_157993 (pending: no night record yet); 2026-12-12_157995 (pending: no night record yet); 2026-12-12_157997 (pending: no night record yet); 2026-12-15_158003 (pending: no night record yet); 2026-12-16_158423 (failed: no simulated field saved before lock); 2026-12-17_158431 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-18_158507 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report); 2026-12-19_158512 (skipped: blended private sources (gajewski+rotowire); run by hand in the morning report); 2026-12-20_158514 (skipped: blended private sources (rotowire+gajewski); run by hand in the morning report)"
        ],
        [
         "Source",

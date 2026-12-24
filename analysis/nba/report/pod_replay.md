@@ -1,15 +1,15 @@
 # Pod replay: my NBA rankings graded by team outcomes
 
-Results only. Generated 2026-12-23 17:04 from 50 nights (2026-10-21 to 2026-12-21).
+Results only. Generated 2026-12-24 16:36 from 51 nights (2026-10-21 to 2026-12-23).
 
 ## Plain English
 
 - **Which ETR version for the PM** (since 2026-11-17): (f) the button on ETR tiers (PM) minus (e) ETR (PM) -2.12 top-10% (-5.45 to +1.17), +0.24 top-1%, 24 nights; (g) ETR order, the button's T5 rule (PM) minus (f) the button on ETR tiers (PM) +2.44 top-10% (-0.89 to +5.74), -0.08 top-1%, 24 nights; (g) ETR order, the button's T5 rule (PM) minus (e) ETR (PM) +0.33 top-10% (-0.87 to +1.46), +0.17 top-1%, 24 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (f) the button on ETR tiers (PM) +0.02 top-10% (-0.03 to +0.09), +0.01 top-1%, 24 nights; (f-nodrop) the ETR-tier button, ETR's T4 PRICEY kept in T4 (PM) minus (e) ETR (PM) -2.10 top-10% (-5.37 to +1.17), +0.25 top-1%, 24 nights.
-- **My locked list, replayed through every real seat** (50 nights, 839784 seats): top 1% 1.46%, top 10% 12.6%, mean finish percentile 46.5 (an average team: 1%, 10%, 50).
-- **Against the button's list** (32 nights): my list -0.65 pts top-10% (80% range -2.19 to +0.79), -0.40 pts top-1%, mean finish -1.0.
-- **Against ADP** (50 nights): my list +2.09 pts top-10% (80% range +1.21 to +3.04), +0.32 pts top-1%, mean finish -3.6.
+- **My locked list, replayed through every real seat** (51 nights, 858822 seats): top 1% 1.46%, top 10% 12.6%, mean finish percentile 46.5 (an average team: 1%, 10%, 50).
+- **Against the button's list** (33 nights): my list -1.04 pts top-10% (80% range -2.66 to +0.51), -0.39 pts top-1%, mean finish -0.2.
+- **Against ADP** (51 nights): my list +2.04 pts top-10% (80% range +1.19 to +2.97), +0.32 pts top-1%, mean finish -3.5.
 - **Against ETR's order (PM)** (49 nights, PM): my list -4.21 pts top-10% (80% range -6.57 to -1.83), -0.71 pts top-1%, mean finish +2.3.
-- **My manual moves, tier by tier** (top-10% points my moves added, 80% range): T1 -0.09 (-0.36 to +0.14); T2 +0.44 (-0.23 to +1.07); T3 -0.46 (-1.63 to +0.65); T4 -0.38 (-0.98 to +0.23); T5 -0.33 (-0.89 to +0.18).
+- **My manual moves, tier by tier** (top-10% points my moves added, 80% range): T1 -0.08 (-0.34 to +0.13); T2 +0.36 (-0.30 to +1.02); T3 -0.28 (-1.47 to +0.86); T4 -0.90 (-1.86 to -0.03); T5 -0.10 (-0.71 to +0.51).
 - **ETR's T4 PRICEY kept in T4 (PM, season)**, top-10% points (80% range), top-1% points (80% range): (f-nodrop) minus (f) +0.03 (-0.00 to +0.06), +0.01 (+0.00 to +0.01); (f-nodrop) minus (e) -1.37 (-3.41 to +0.69), +0.26 (-0.21 to +0.76).
 - **Each tier head to head** (your tier in each order, the rest of your list as it is; top-10% points, 80% range, then top-1% points): T1 PM, ETR minus ADP +0.65 (+0.11 to +1.19), +0.06, 46 nights; T1 AM, Proj minus ADP +0.67 (-0.60 to +2.04), +0.12, 33 nights; T2 PM, ETR minus ADP +0.53 (-0.92 to +1.89), -0.07, 47 nights; T2 AM, Proj minus ADP -0.20 (-1.52 to +1.10), -0.20, 34 nights; T3 PM, ETR minus ADP +1.01 (-0.13 to +2.24), +0.29, 47 nights; T3 AM, Proj minus ADP +0.51 (-0.24 to +1.24), +0.01, 34 nights; T4 PM, ETR minus ADP +0.21 (-0.36 to +0.78), -0.01, 47 nights; T4 AM, Proj minus ADP -0.87 (-1.30 to -0.42), -0.20, 34 nights; T5 PM, ETR minus ADP +0.44 (-0.19 to +1.07), +0.03, 47 nights; T5 AM, Proj minus ADP +1.01 (+0.30 to +1.75), +0.17, 33 nights.
 - **ETR by tier (PM):** my list minus my list with one tier in ETR's order, top-10% points (80% range; below zero, ETR's order beat mine in that tier): T1 -0.06 (-0.24 to +0.16); T2 -0.90 (-1.82 to -0.07); T3 -0.92 (-1.85 to -0.01); T4 -0.52 (-1.13 to +0.05); T5 -0.61 (-1.14 to -0.11).
@@ -36,14 +36,14 @@ Results only. Generated 2026-12-23 17:04 from 50 nights (2026-10-21 to 2026-12-2
 
 | List | Nights | Seats | Top 1% | Top 10% | Mean finish pct | Cash | ROI |
 |---|---|---|---|---|---|---|---|
-| (a) my locked list | 50 | 839784 | 1.46% | 12.6% | 46.5 | 23% | +45% |
-| (b) the button's list | 32 | 540130 | 1.94% | 13.5% | 47.3 | 24% | +61% |
-| (c1) mine, T1's moves undone | 32 | 540130 | 1.58% | 12.9% | 45.9 | 25% | +52% |
-| (c2) mine, T2's moves undone | 32 | 540130 | 1.48% | 12.4% | 47.4 | 23% | +41% |
-| (c3) mine, T3's moves undone | 32 | 540130 | 1.74% | 13.3% | 46.8 | 25% | +52% |
-| (c4) mine, T4's moves undone | 32 | 540130 | 1.58% | 13.2% | 46.5 | 25% | +49% |
-| (c5) mine, T5's moves undone | 32 | 540130 | 1.63% | 13.2% | 46.3 | 25% | +55% |
-| (d) ADP | 50 | 839784 | 1.14% | 10.5% | 50.1 | 20% | +7% |
+| (a) my locked list | 51 | 858822 | 1.46% | 12.6% | 46.5 | 23% | +45% |
+| (b) the button's list | 33 | 559168 | 1.93% | 13.9% | 46.5 | 25% | +61% |
+| (c1) mine, T1's moves undone | 33 | 559168 | 1.58% | 13.0% | 45.9 | 25% | +52% |
+| (c2) mine, T2's moves undone | 33 | 559168 | 1.47% | 12.5% | 47.1 | 24% | +40% |
+| (c3) mine, T3's moves undone | 33 | 559168 | 1.69% | 13.2% | 46.8 | 25% | +48% |
+| (c4) mine, T4's moves undone | 33 | 559168 | 1.65% | 13.8% | 45.7 | 26% | +53% |
+| (c5) mine, T5's moves undone | 33 | 559168 | 1.59% | 13.0% | 46.6 | 24% | +51% |
+| (d) ADP | 51 | 858822 | 1.15% | 10.6% | 50.0 | 20% | +8% |
 | (e) ETR (PM) | 49 | 602834 | 2.13% | 16.7% | 44.1 | 29% | +67% |
 | (r) ETR rounded to whole points, ADP within ties (PM) | 49 | 602834 | 2.03% | 15.6% | 44.2 | 27% | +71% |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 49 | 602834 | 1.62% | 14.1% | 45.2 | 25% | +56% |
@@ -73,13 +73,13 @@ Paired: (a) minus each list, same pods and seats, nights resampled for the 80% r
 
 | (a) minus, or the pair named | Nights | Top 1% (pts) | 80% range | Top 10% (pts) | 80% range | Mean finish pct (lower is better) | 80% range |
 |---|---|---|---|---|---|---|---|
-| (b) the button's list | 32 | -0.40 | -0.82 to +0.01 | -0.65 | -2.19 to +0.79 | -0.97 | -2.95 to +0.98 |
-| (c1) mine, T1's moves undone | 32 | -0.04 | -0.09 to +0.01 | -0.09 | -0.36 to +0.14 | +0.49 | -0.11 to +1.26 |
-| (c2) mine, T2's moves undone | 32 | +0.06 | -0.02 to +0.14 | +0.44 | -0.23 to +1.07 | -1.08 | -2.08 to +0.02 |
-| (c3) mine, T3's moves undone | 32 | -0.20 | -0.54 to +0.13 | -0.46 | -1.63 to +0.65 | -0.46 | -1.55 to +0.59 |
-| (c4) mine, T4's moves undone | 32 | -0.04 | -0.11 to +0.02 | -0.38 | -0.98 to +0.23 | -0.15 | -1.16 to +0.81 |
-| (c5) mine, T5's moves undone | 32 | -0.09 | -0.17 to -0.01 | -0.33 | -0.89 to +0.18 | +0.08 | -0.55 to +0.76 |
-| (d) ADP | 50 | +0.32 | +0.11 to +0.56 | +2.09 | +1.21 to +3.04 | -3.55 | -4.95 to -2.16 |
+| (b) the button's list | 33 | -0.39 | -0.82 to +0.00 | -1.04 | -2.66 to +0.51 | -0.16 | -2.40 to +2.14 |
+| (c1) mine, T1's moves undone | 33 | -0.03 | -0.09 to +0.01 | -0.08 | -0.34 to +0.13 | +0.47 | -0.12 to +1.21 |
+| (c2) mine, T2's moves undone | 33 | +0.07 | -0.01 to +0.16 | +0.36 | -0.30 to +1.02 | -0.74 | -1.87 to +0.41 |
+| (c3) mine, T3's moves undone | 33 | -0.15 | -0.52 to +0.17 | -0.28 | -1.47 to +0.86 | -0.52 | -1.56 to +0.50 |
+| (c4) mine, T4's moves undone | 33 | -0.11 | -0.23 to -0.01 | -0.90 | -1.86 to -0.03 | +0.61 | -0.72 to +2.01 |
+| (c5) mine, T5's moves undone | 33 | -0.05 | -0.14 to +0.03 | -0.10 | -0.71 to +0.51 | -0.27 | -1.11 to +0.52 |
+| (d) ADP | 51 | +0.32 | +0.11 to +0.55 | +2.04 | +1.19 to +2.97 | -3.47 | -4.82 to -2.13 |
 | (e) ETR (PM) | 49 | -0.71 | -1.21 to -0.23 | -4.21 | -6.57 to -1.83 | +2.28 | -0.33 to +4.88 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | 49 | -0.61 | -1.02 to -0.20 | -3.11 | -4.87 to -1.37 | +2.19 | +0.03 to +4.34 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 49 | -0.20 | -0.48 to +0.10 | -1.57 | -2.96 to -0.26 | +1.19 | -0.43 to +2.74 |
@@ -187,14 +187,14 @@ Paired: (a) minus each list, same pods and seats, nights resampled for the 80% r
 
 | List | Nights | Seats | Top 1% | Top 10% | Mean finish pct | Cash | ROI |
 |---|---|---|---|---|---|---|---|
-| (a) my locked list | 50 | 609620 | 1.42% | 12.5% | 46.3 | 23% | +39% |
-| (b) the button's list | 32 | 403804 | 1.98% | 13.7% | 46.8 | 25% | +58% |
-| (c1) mine, T1's moves undone | 32 | 403804 | 1.40% | 12.4% | 46.2 | 24% | +34% |
-| (c2) mine, T2's moves undone | 32 | 403804 | 1.35% | 11.9% | 47.8 | 23% | +27% |
-| (c3) mine, T3's moves undone | 32 | 403804 | 1.74% | 13.2% | 46.9 | 24% | +44% |
-| (c4) mine, T4's moves undone | 32 | 403804 | 1.45% | 12.8% | 46.6 | 24% | +33% |
-| (c5) mine, T5's moves undone | 32 | 403804 | 1.49% | 12.8% | 46.4 | 24% | +40% |
-| (d) ADP | 50 | 609620 | 1.12% | 10.5% | 49.8 | 20% | +5% |
+| (a) my locked list | 51 | 628658 | 1.42% | 12.6% | 46.3 | 23% | +40% |
+| (b) the button's list | 33 | 422842 | 1.97% | 14.2% | 45.7 | 26% | +59% |
+| (c1) mine, T1's moves undone | 33 | 422842 | 1.41% | 12.4% | 46.2 | 24% | +35% |
+| (c2) mine, T2's moves undone | 33 | 422842 | 1.34% | 12.1% | 47.3 | 23% | +26% |
+| (c3) mine, T3's moves undone | 33 | 422842 | 1.68% | 13.0% | 46.9 | 24% | +41% |
+| (c4) mine, T4's moves undone | 33 | 422842 | 1.55% | 13.5% | 45.6 | 25% | +38% |
+| (c5) mine, T5's moves undone | 33 | 422842 | 1.45% | 12.6% | 46.8 | 24% | +36% |
+| (d) ADP | 51 | 628658 | 1.13% | 10.6% | 49.7 | 20% | +6% |
 | (e) ETR (PM) | 49 | 602834 | 2.13% | 16.7% | 44.1 | 29% | +67% |
 | (r) ETR rounded to whole points, ADP within ties (PM) | 49 | 602834 | 2.03% | 15.6% | 44.2 | 27% | +71% |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 49 | 602834 | 1.62% | 14.1% | 45.2 | 25% | +56% |
@@ -218,13 +218,13 @@ Paired: (a) minus each list, same pods and seats, nights resampled for the 80% r
 
 | (a) minus, or the pair named | Nights | Top 1% (pts) | 80% range | Top 10% (pts) | 80% range | Mean finish pct (lower is better) | 80% range |
 |---|---|---|---|---|---|---|---|
-| (b) the button's list | 32 | -0.57 | -1.13 to -0.03 | -1.33 | -3.38 to +0.50 | -0.19 | -2.50 to +2.20 |
-| (c1) mine, T1's moves undone | 32 | +0.01 | -0.02 to +0.04 | -0.01 | -0.20 to +0.17 | +0.38 | -0.23 to +1.10 |
-| (c2) mine, T2's moves undone | 32 | +0.06 | -0.02 to +0.15 | +0.45 | -0.36 to +1.21 | -1.16 | -2.36 to +0.06 |
-| (c3) mine, T3's moves undone | 32 | -0.33 | -0.79 to +0.10 | -0.82 | -2.35 to +0.65 | -0.27 | -1.65 to +1.09 |
-| (c4) mine, T4's moves undone | 32 | -0.04 | -0.13 to +0.04 | -0.40 | -1.13 to +0.33 | +0.01 | -1.08 to +1.10 |
-| (c5) mine, T5's moves undone | 32 | -0.08 | -0.15 to -0.02 | -0.46 | -1.01 to +0.07 | +0.26 | -0.39 to +0.91 |
-| (d) ADP | 50 | +0.30 | +0.03 to +0.58 | +2.00 | +0.87 to +3.11 | -3.50 | -5.05 to -1.86 |
+| (b) the button's list | 33 | -0.55 | -1.12 to -0.04 | -1.81 | -3.87 to +0.15 | +0.84 | -1.86 to +3.56 |
+| (c1) mine, T1's moves undone | 33 | +0.01 | -0.02 to +0.04 | -0.01 | -0.19 to +0.16 | +0.37 | -0.22 to +1.05 |
+| (c2) mine, T2's moves undone | 33 | +0.08 | -0.01 to +0.16 | +0.34 | -0.46 to +1.12 | -0.71 | -2.04 to +0.62 |
+| (c3) mine, T3's moves undone | 33 | -0.27 | -0.75 to +0.15 | -0.57 | -2.10 to +0.88 | -0.35 | -1.66 to +0.96 |
+| (c4) mine, T4's moves undone | 33 | -0.13 | -0.28 to +0.00 | -1.09 | -2.28 to +0.01 | +1.01 | -0.62 to +2.75 |
+| (c5) mine, T5's moves undone | 33 | -0.04 | -0.12 to +0.05 | -0.15 | -0.82 to +0.48 | -0.21 | -1.10 to +0.66 |
+| (d) ADP | 51 | +0.29 | +0.03 to +0.59 | +1.94 | +0.88 to +3.03 | -3.40 | -4.91 to -1.90 |
 | (e) ETR (PM) | 49 | -0.71 | -1.21 to -0.23 | -4.21 | -6.57 to -1.83 | +2.28 | -0.33 to +4.88 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | 49 | -0.61 | -1.02 to -0.20 | -3.11 | -4.87 to -1.37 | +2.19 | +0.03 to +4.34 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | 49 | -0.20 | -0.48 to +0.10 | -1.57 | -2.96 to -0.26 | +1.19 | -0.43 to +2.74 |
@@ -304,13 +304,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 28 | -1.23 | -2.81 to +0.26 | -0.51 | +0.08 |
-| (c1) mine, T1's moves undone | BOTH | 28 | -0.17 | -0.45 to +0.08 | -0.04 | +0.40 |
-| (c2) mine, T2's moves undone | BOTH | 28 | +0.08 | -0.60 to +0.73 | +0.02 | -0.60 |
-| (c3) mine, T3's moves undone | BOTH | 28 | -0.68 | -2.07 to +0.60 | -0.27 | -0.36 |
-| (c4) mine, T4's moves undone | BOTH | 28 | -0.55 | -1.10 to +0.01 | -0.04 | +0.41 |
-| (c5) mine, T5's moves undone | BOTH | 28 | -0.29 | -0.76 to +0.19 | -0.07 | +0.27 |
-| (d) ADP | BOTH | 28 | +2.71 | +1.49 to +3.89 | +0.42 | -4.97 |
+| (b) the button's list | BOTH | 29 | -1.66 | -3.36 to -0.09 | -0.50 | +0.96 |
+| (c1) mine, T1's moves undone | BOTH | 29 | -0.16 | -0.43 to +0.08 | -0.04 | +0.38 |
+| (c2) mine, T2's moves undone | BOTH | 29 | +0.01 | -0.63 to +0.62 | +0.03 | -0.22 |
+| (c3) mine, T3's moves undone | BOTH | 29 | -0.47 | -1.89 to +0.81 | -0.22 | -0.42 |
+| (c4) mine, T4's moves undone | BOTH | 29 | -1.14 | -2.12 to -0.30 | -0.12 | +1.26 |
+| (c5) mine, T5's moves undone | BOTH | 29 | -0.03 | -0.59 to +0.56 | -0.03 | -0.14 |
+| (d) ADP | BOTH | 29 | +2.60 | +1.38 to +3.83 | +0.41 | -4.78 |
 | (e) ETR (PM) | BOTH | 27 | -5.55 | -9.07 to -2.57 | -0.87 | +4.24 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 27 | -3.87 | -6.34 to -1.79 | -0.74 | +3.45 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 27 | -3.12 | -5.13 to -1.34 | -0.55 | +2.73 |
@@ -366,13 +366,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 28 | -1.29 | -2.89 to +0.26 | -0.52 | +0.05 |
-| (c1) mine, T1's moves undone | BOTH | 28 | -0.17 | -0.46 to +0.08 | -0.04 | +0.40 |
-| (c2) mine, T2's moves undone | BOTH | 28 | +0.07 | -0.61 to +0.73 | +0.02 | -0.66 |
-| (c3) mine, T3's moves undone | BOTH | 28 | -0.68 | -2.09 to +0.60 | -0.27 | -0.36 |
-| (c4) mine, T4's moves undone | BOTH | 28 | -0.59 | -1.13 to -0.02 | -0.05 | +0.43 |
-| (c5) mine, T5's moves undone | BOTH | 28 | -0.32 | -0.79 to +0.16 | -0.07 | +0.29 |
-| (d) ADP | BOTH | 28 | +2.67 | +1.45 to +3.86 | +0.43 | -4.94 |
+| (b) the button's list | BOTH | 29 | -1.72 | -3.49 to -0.13 | -0.51 | +0.95 |
+| (c1) mine, T1's moves undone | BOTH | 29 | -0.16 | -0.43 to +0.08 | -0.04 | +0.39 |
+| (c2) mine, T2's moves undone | BOTH | 29 | -0.01 | -0.66 to +0.61 | +0.03 | -0.28 |
+| (c3) mine, T3's moves undone | BOTH | 29 | -0.47 | -1.91 to +0.81 | -0.22 | -0.43 |
+| (c4) mine, T4's moves undone | BOTH | 29 | -1.18 | -2.18 to -0.33 | -0.13 | +1.29 |
+| (c5) mine, T5's moves undone | BOTH | 29 | -0.06 | -0.63 to +0.54 | -0.03 | -0.12 |
+| (d) ADP | BOTH | 29 | +2.57 | +1.35 to +3.81 | +0.41 | -4.75 |
 | (e) ETR (PM) | BOTH | 27 | -5.55 | -9.07 to -2.57 | -0.87 | +4.24 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 27 | -3.87 | -6.34 to -1.79 | -0.74 | +3.45 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 27 | -3.12 | -5.13 to -1.34 | -0.55 | +2.73 |
@@ -428,13 +428,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 27 | -0.77 | -2.25 to +0.77 | -0.22 | -0.26 |
-| (c1) mine, T1's moves undone | BOTH | 27 | -0.17 | -0.44 to +0.09 | -0.05 | +0.42 |
-| (c2) mine, T2's moves undone | BOTH | 27 | +0.07 | -0.66 to +0.73 | +0.02 | -0.68 |
-| (c3) mine, T3's moves undone | BOTH | 27 | -0.11 | -1.29 to +0.98 | +0.05 | -0.73 |
-| (c4) mine, T4's moves undone | BOTH | 27 | -0.62 | -1.14 to -0.03 | -0.05 | +0.48 |
-| (c5) mine, T5's moves undone | BOTH | 27 | -0.36 | -0.88 to +0.14 | -0.07 | +0.32 |
-| (d) ADP | BOTH | 27 | +2.50 | +1.43 to +3.88 | +0.46 | -4.42 |
+| (b) the button's list | BOTH | 28 | -1.23 | -2.68 to +0.33 | -0.22 | +0.69 |
+| (c1) mine, T1's moves undone | BOTH | 28 | -0.17 | -0.43 to +0.08 | -0.04 | +0.40 |
+| (c2) mine, T2's moves undone | BOTH | 28 | -0.01 | -0.65 to +0.62 | +0.03 | -0.29 |
+| (c3) mine, T3's moves undone | BOTH | 28 | +0.09 | -1.00 to +1.17 | +0.09 | -0.78 |
+| (c4) mine, T4's moves undone | BOTH | 28 | -1.24 | -2.17 to -0.32 | -0.13 | +1.37 |
+| (c5) mine, T5's moves undone | BOTH | 28 | -0.08 | -0.67 to +0.53 | -0.03 | -0.11 |
+| (d) ADP | BOTH | 28 | +2.40 | +1.38 to +3.74 | +0.44 | -4.24 |
 | (e) ETR (PM) | BOTH | 26 | -5.43 | -8.63 to -2.39 | -0.70 | +4.10 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 26 | -3.62 | -5.93 to -1.49 | -0.57 | +3.27 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 26 | -3.20 | -5.06 to -1.51 | -0.55 | +2.92 |
@@ -490,13 +490,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 24 | -0.84 | -2.71 to +0.87 | -0.25 | -0.30 |
-| (c1) mine, T1's moves undone | BOTH | 24 | -0.20 | -0.52 to +0.12 | -0.05 | +0.47 |
-| (c2) mine, T2's moves undone | BOTH | 24 | -0.17 | -0.91 to +0.57 | -0.01 | -0.30 |
-| (c3) mine, T3's moves undone | BOTH | 24 | -0.16 | -1.58 to +1.04 | +0.05 | -0.84 |
-| (c4) mine, T4's moves undone | BOTH | 24 | -0.48 | -1.11 to +0.17 | -0.02 | +0.32 |
-| (c5) mine, T5's moves undone | BOTH | 24 | -0.21 | -0.77 to +0.30 | -0.07 | +0.14 |
-| (d) ADP | BOTH | 24 | +2.49 | +1.13 to +3.88 | +0.50 | -3.87 |
+| (b) the button's list | BOTH | 25 | -1.36 | -3.14 to +0.31 | -0.25 | +0.77 |
+| (c1) mine, T1's moves undone | BOTH | 25 | -0.19 | -0.48 to +0.09 | -0.05 | +0.45 |
+| (c2) mine, T2's moves undone | BOTH | 25 | -0.25 | -0.96 to +0.47 | +0.01 | +0.13 |
+| (c3) mine, T3's moves undone | BOTH | 25 | +0.07 | -1.27 to +1.22 | +0.09 | -0.89 |
+| (c4) mine, T4's moves undone | BOTH | 25 | -1.18 | -2.26 to -0.12 | -0.11 | +1.33 |
+| (c5) mine, T5's moves undone | BOTH | 25 | +0.10 | -0.54 to +0.74 | -0.03 | -0.34 |
+| (d) ADP | BOTH | 25 | +2.38 | +1.14 to +3.71 | +0.47 | -3.69 |
 | (e) ETR (PM) | BOTH | 23 | -4.10 | -7.66 to -0.82 | -0.41 | +2.93 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 23 | -2.75 | -5.13 to -0.58 | -0.40 | +2.57 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 23 | -2.13 | -4.17 to -0.24 | -0.39 | +1.85 |
@@ -608,13 +608,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 25 | -1.21 | -3.25 to +0.82 | -0.27 | +0.26 |
-| (c1) mine, T1's moves undone | BOTH | 25 | +0.01 | -0.23 to +0.22 | +0.01 | +0.18 |
-| (c2) mine, T2's moves undone | BOTH | 25 | +0.16 | -0.69 to +0.93 | +0.04 | -0.88 |
-| (c3) mine, T3's moves undone | BOTH | 25 | -0.39 | -1.92 to +1.01 | +0.02 | -0.74 |
-| (c4) mine, T4's moves undone | BOTH | 25 | -0.61 | -1.40 to +0.20 | -0.04 | +0.66 |
-| (c5) mine, T5's moves undone | BOTH | 25 | -0.41 | -1.00 to +0.11 | -0.06 | +0.41 |
-| (d) ADP | BOTH | 25 | +2.41 | +0.90 to +3.99 | +0.42 | -4.11 |
+| (b) the button's list | BOTH | 26 | -1.83 | -3.97 to +0.23 | -0.27 | +1.55 |
+| (c1) mine, T1's moves undone | BOTH | 26 | +0.01 | -0.21 to +0.21 | +0.01 | +0.17 |
+| (c2) mine, T2's moves undone | BOTH | 26 | +0.04 | -0.73 to +0.80 | +0.06 | -0.32 |
+| (c3) mine, T3's moves undone | BOTH | 26 | -0.10 | -1.60 to +1.31 | +0.08 | -0.81 |
+| (c4) mine, T4's moves undone | BOTH | 26 | -1.48 | -2.88 to -0.23 | -0.15 | +1.90 |
+| (c5) mine, T5's moves undone | BOTH | 26 | -0.01 | -0.77 to +0.72 | -0.00 | -0.20 |
+| (d) ADP | BOTH | 26 | +2.27 | +0.79 to +3.74 | +0.40 | -3.87 |
 | (e) ETR (PM) | BOTH | 24 | -4.34 | -7.53 to -1.16 | -0.44 | +3.21 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 24 | -2.73 | -4.94 to -0.42 | -0.40 | +2.46 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 24 | -2.71 | -4.76 to -0.74 | -0.49 | +2.36 |
@@ -659,13 +659,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 24 | -1.11 | -3.59 to +1.06 | -0.27 | -0.00 |
-| (c1) mine, T1's moves undone | BOTH | 24 | +0.01 | -0.22 to +0.26 | +0.01 | +0.19 |
-| (c2) mine, T2's moves undone | BOTH | 24 | +0.06 | -0.81 to +0.89 | +0.04 | -0.74 |
-| (c3) mine, T3's moves undone | BOTH | 24 | -0.42 | -2.29 to +1.08 | +0.02 | -0.78 |
-| (c4) mine, T4's moves undone | BOTH | 24 | -0.54 | -1.36 to +0.30 | -0.03 | +0.55 |
-| (c5) mine, T5's moves undone | BOTH | 24 | -0.18 | -0.71 to +0.31 | -0.05 | +0.14 |
-| (d) ADP | BOTH | 24 | +2.52 | +0.94 to +4.11 | +0.46 | -3.89 |
+| (b) the button's list | BOTH | 25 | -1.76 | -4.09 to +0.36 | -0.27 | +1.36 |
+| (c1) mine, T1's moves undone | BOTH | 25 | +0.01 | -0.21 to +0.23 | +0.01 | +0.18 |
+| (c2) mine, T2's moves undone | BOTH | 25 | -0.05 | -0.86 to +0.74 | +0.06 | -0.16 |
+| (c3) mine, T3's moves undone | BOTH | 25 | -0.11 | -1.83 to +1.31 | +0.08 | -0.85 |
+| (c4) mine, T4's moves undone | BOTH | 25 | -1.45 | -2.82 to -0.12 | -0.15 | +1.84 |
+| (c5) mine, T5's moves undone | BOTH | 25 | +0.22 | -0.46 to +0.87 | +0.01 | -0.47 |
+| (d) ADP | BOTH | 25 | +2.37 | +0.89 to +3.93 | +0.43 | -3.66 |
 | (e) ETR (PM) | BOTH | 23 | -4.10 | -7.66 to -0.82 | -0.41 | +2.93 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 23 | -2.75 | -5.13 to -0.58 | -0.40 | +2.57 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 23 | -2.13 | -4.17 to -0.24 | -0.39 | +1.85 |
@@ -710,13 +710,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 14 | +1.17 | -0.50 to +3.07 | +0.21 | -3.05 |
-| (c1) mine, T1's moves undone | BOTH | 14 | +0.07 | -0.05 to +0.23 | +0.04 | -0.00 |
-| (c2) mine, T2's moves undone | BOTH | 14 | +0.42 | -0.94 to +1.69 | +0.13 | -1.78 |
-| (c3) mine, T3's moves undone | BOTH | 14 | +1.37 | +0.56 to +2.35 | +0.20 | -2.86 |
-| (c4) mine, T4's moves undone | BOTH | 14 | -0.82 | -2.08 to +0.58 | -0.06 | +0.49 |
-| (c5) mine, T5's moves undone | BOTH | 14 | -0.49 | -1.30 to +0.17 | -0.06 | +0.49 |
-| (d) ADP | BOTH | 14 | +2.18 | +0.60 to +4.09 | +0.22 | -5.24 |
+| (b) the button's list | BOTH | 15 | -0.15 | -2.33 to +2.07 | +0.17 | -0.45 |
+| (c1) mine, T1's moves undone | BOTH | 15 | +0.06 | -0.05 to +0.20 | +0.04 | -0.00 |
+| (c2) mine, T2's moves undone | BOTH | 15 | +0.20 | -1.06 to +1.38 | +0.15 | -0.71 |
+| (c3) mine, T3's moves undone | BOTH | 15 | +1.70 | +0.79 to +2.67 | +0.29 | -2.77 |
+| (c4) mine, T4's moves undone | BOTH | 15 | -2.31 | -4.42 to -0.09 | -0.26 | +2.67 |
+| (c5) mine, T5's moves undone | BOTH | 15 | +0.20 | -0.84 to +1.21 | +0.04 | -0.58 |
+| (d) ADP | BOTH | 15 | +1.96 | +0.59 to +3.60 | +0.20 | -4.71 |
 | (e) ETR (PM) | BOTH | 13 | -0.53 | -3.88 to +2.59 | +0.15 | -0.71 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 13 | -0.28 | -2.21 to +1.93 | +0.00 | -0.58 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 13 | +0.41 | -1.07 to +1.82 | +0.05 | -1.65 |
@@ -761,13 +761,13 @@ Which ETR version the PM should use: (e) pure ETR, (f) the button on ETR tiers, 
 
 | (a) minus, or the pair named | Window | Nights | Top 10% (pts) | 80% range | Top 1% (pts) | Mean finish pct |
 |---|---|---|---|---|---|---|
-| (b) the button's list | BOTH | 13 | +1.00 | -0.64 to +3.05 | +0.21 | -2.38 |
-| (c1) mine, T1's moves undone | BOTH | 13 | +0.08 | -0.06 to +0.25 | +0.05 | -0.00 |
-| (c2) mine, T2's moves undone | BOTH | 13 | +0.20 | -1.35 to +1.46 | +0.12 | -1.32 |
-| (c3) mine, T3's moves undone | BOTH | 13 | +1.39 | +0.56 to +2.47 | +0.21 | -2.82 |
-| (c4) mine, T4's moves undone | BOTH | 13 | -0.95 | -2.26 to +0.64 | -0.07 | +0.70 |
-| (c5) mine, T5's moves undone | BOTH | 13 | -0.52 | -1.35 to +0.23 | -0.06 | +0.52 |
-| (d) ADP | BOTH | 13 | +2.13 | +0.45 to +4.03 | +0.22 | -5.12 |
+| (b) the button's list | BOTH | 14 | -0.40 | -2.67 to +2.12 | +0.16 | +0.33 |
+| (c1) mine, T1's moves undone | BOTH | 14 | +0.07 | -0.05 to +0.22 | +0.04 | -0.00 |
+| (c2) mine, T2's moves undone | BOTH | 14 | -0.02 | -1.49 to +1.19 | +0.15 | -0.21 |
+| (c3) mine, T3's moves undone | BOTH | 14 | +1.75 | +0.83 to +2.83 | +0.30 | -2.74 |
+| (c4) mine, T4's moves undone | BOTH | 14 | -2.53 | -4.76 to -0.21 | -0.28 | +3.01 |
+| (c5) mine, T5's moves undone | BOTH | 14 | +0.22 | -0.95 to +1.31 | +0.04 | -0.63 |
+| (d) ADP | BOTH | 14 | +1.90 | +0.44 to +3.66 | +0.20 | -4.57 |
 | (e) ETR (PM) | BOTH | 12 | -0.35 | -3.75 to +3.11 | +0.19 | -1.27 |
 | (r) ETR rounded to whole points, ADP within ties (PM) | BOTH | 12 | -0.23 | -2.20 to +2.14 | +0.01 | -0.83 |
 | (m2) the average of ETR rank and ADP rank, ADP within ties (PM) | BOTH | 12 | +0.23 | -1.29 to +1.67 | +0.04 | -1.32 |
@@ -971,4 +971,5 @@ Top 10% / mean finish percentile for each list; seats are every seat in that win
 | 2026-12-18 | PM | 18888 | 7.0% / 52 | 10.0% / 46 | 7.5% / 51 | 5.9% / 53 | 7.7% / 50 | 10.2% / 45 | 7.0% / 52 | 9.7% / 46 | 5.7% / 48 | 11.9% / 42 | 5.2% / 47 | 14.0% / 45 | 7.5% / 51 | 6.3% / 53 | 6.5% / 52 | 10.4% / 45 | 4.9% / 53 | 16.3% / 39 | 18.1% / 36 | 17.0% / 38 | 17.5% / 37 | 7.0% / 52 | 10.5% / 46 | 7.0% / 53 | 9.3% / 48 | 4.4% / 50 | - | - | - | - | - | - |
 | 2026-12-21 | AM | 7284 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 14.1% / 48 | - | - | - | - | - | - | - | - | - | - | - | - | - | 16.9% / 45 | 17.4% / 44 | 17.4% / 44 | 17.4% / 44 | 17.6% / 44 | 17.4% / 44 | 21.4% / 32 | 20.0% / 40 | 18.7% / 41 | 17.2% / 44 | 3.8% / 54 |
 | 2026-12-21 | PM | 8736 | 26.2% / 36 | 26.2% / 36 | 26.2% / 36 | 26.2% / 36 | 26.2% / 36 | 26.2% / 36 | 26.2% / 36 | 9.0% / 55 | 17.9% / 45 | 29.6% / 32 | 27.4% / 32 | 25.1% / 32 | 27.1% / 36 | 20.2% / 40 | 26.2% / 36 | 21.7% / 42 | 25.5% / 36 | 12.8% / 48 | 23.7% / 35 | 19.0% / 45 | 23.7% / 35 | 26.2% / 36 | 13.4% / 48 | 33.0% / 30 | 29.5% / 33 | 24.6% / 37 | - | - | - | - | - | - |
+| 2026-12-23 | PM | 19038 | 13.5% / 46 | 25.5% / 23 | 13.5% / 46 | 15.3% / 37 | 8.8% / 48 | 29.2% / 24 | 7.1% / 56 | 13.5% / 46 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 
