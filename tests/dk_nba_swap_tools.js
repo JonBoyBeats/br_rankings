@@ -98,7 +98,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const msg = await swapNewsRun(), st = T.steps(), a = T.after();
     const gains = SWAP.res.filter(p => p.steps.length).map(p => p.gain);
     const W = SWAP.res.filter(p => p.steps.length);
-    return { msg, n: st.length, allC: st.every(s => s.swap[1] === P.C ? s.kind === "news" : s.gain < 0 ? s.kind === "room" : s.kind === "up"), anch: W.every(p => p.steps.some(s => s.swap[1] === P.C && s.kind === "news")), nNews: st.filter(s => s.kind === "news").length,
+    const capN = Math.floor(TAGS.cap * SWAP.ent.rows.length + 1e-9), over = Object.keys(a).filter(id => !(state.stars && state.stars[id]) && a[id] > Math.max(T.cnt[id] || 0, capN));
+    return { msg, capN, over, n: st.length, allC: st.every(s => s.swap[1] === P.C ? s.kind === "news" : s.gain < 0 ? s.kind === "room" : s.kind === "up"), anch: W.every(p => p.steps.some(s => s.swap[1] === P.C && s.kind === "news")), nNews: st.filter(s => s.kind === "news").length,
              maxSteps: Math.max(0, ...W.map(p => p.steps.length)), n34: W.filter(p => p.steps.length >= 3).length, upMin: Math.min(...st.filter(s => s.kind === "up").map(s => s.gain).concat([99])),
              legal: W.every(p => p.next.reduce((t, id) => t + byId(id).salary, 0) <= 50000 && new Set(p.next).size === 8), dup: (() => { const k = {}; let d = 0; SWAP.res.forEach(p => { const c = (SWAP.ent.rows.find(r => r.entryId === p.entryId) || {}).contestId, key = c + "|" + p.next.slice().sort().join(","); if (k[key]) d++; k[key] = 1; }); return d; })(),
              inC: a[P.C] || 0, minGain: gains.length ? Math.min(...gains) : null, outIds: [...new Set(st.map(s => s.swap[0]))] };
@@ -108,6 +109,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("up to four players an entry on NBA: never more than four, legal lineups under the cap, no two of a contest's entries the same, and the summary counts the 3- and 4-swap entries and the players brought in most",
         big.maxSteps <= 4 && big.legal && big.dup === 0 && /up to 4 players an entry: \d+ with 3 swaps, \d+ with 4/.test(big.msg) && /brought in most: /.test(big.msg) && /upgrades? alongside/.test(big.msg), JSON.stringify([big.maxSteps, big.n34, big.dup, big.msg.slice(0, 300)]));
 
+  check("college's 40% cap carries over (2026-12-24, Jon): no swap takes a player who is not a core past 40% of the entries", big.over.length === 0, JSON.stringify([big.capN, big.over]));
+
   // tags hold: a core (C+) in the baseline is never the one swapped out; an X never comes in
   const core = big.outIds[0];
   await ingest({ [pick.C]: pick.fpC }, "etr_v6_same.csv", pick.C);
@@ -116,7 +119,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const keep = await pg.evaluate(async ([P, id]) => {
     const tag = newsTag(id), msg = await swapNewsRun(), st = T.steps(), a = T.after();
     state.excl[P.C] = 1; const C2 = newsChanged(), msg2 = await swapNewsRun(), st2 = T.steps(), a2 = T.after(); delete state.excl[P.C];
-    return { tag, n: st.length, coreOut: st.filter(s => s.swap[0] === id).length, coreKept: (a[id] || 0) === T.cnt[id], xTag: C2.list.filter(x => x.id === P.C).map(x => x.t1)[0], xIn: a2[P.C] || 0, n2: st2.length, msg2 };
+    return { tag, n: st.length, coreOut: st.filter(s => s.swap[0] === id).length, coreKept: (a[id] || 0) >= T.cnt[id], coreN: [T.cnt[id], a[id] || 0], xTag: C2.list.filter(x => x.id === P.C).map(x => x.t1)[0], xIn: a2[P.C] || 0, n2: st2.length, msg2 };
   }, [pick, core]);
   check("a core (C+) is never swapped out, whatever the news", keep.tag === "c" && keep.n > 0 && keep.coreOut === 0 && keep.coreKept, JSON.stringify(keep));
   check("a player out of the pool (X) never comes in, whatever his number", keep.xTag === "x" && keep.xIn === 0 && keep.n2 === 0, JSON.stringify(keep));
