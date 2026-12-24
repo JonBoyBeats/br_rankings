@@ -232,6 +232,15 @@
   #players.tagcols .row .tcx { display: inline; color: var(--muted); font-weight: 400; }
   #players.tagcols .row .col-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .tagdim { opacity: .38; font-weight: 400 !important; color: inherit !important; }
+  /* Tags view (2026-12-24): Mins / Floor / Ceil, whole points; green for good and red for bad, deeper to +-5; nothing at 0 */
+  .row .tgv { border-radius: 4px; font-weight: 600; color: var(--ink); padding: 0 4px; margin: 0 1px; align-self: center; line-height: 22px; }
+  .row .tgv.tg0 { font-weight: 400; opacity: .35; }
+  .row .tgp1 { background: color-mix(in srgb, var(--live) 14%, transparent); } .row .tgp2 { background: color-mix(in srgb, var(--live) 26%, transparent); }
+  .row .tgp3 { background: color-mix(in srgb, var(--live) 38%, transparent); } .row .tgp4 { background: color-mix(in srgb, var(--live) 52%, transparent); }
+  .row .tgp5 { background: color-mix(in srgb, var(--live) 68%, transparent); color: #04140c; }
+  .row .tgn1 { background: color-mix(in srgb, var(--bad) 14%, transparent); } .row .tgn2 { background: color-mix(in srgb, var(--bad) 26%, transparent); }
+  .row .tgn3 { background: color-mix(in srgb, var(--bad) 38%, transparent); } .row .tgn4 { background: color-mix(in srgb, var(--bad) 52%, transparent); }
+  .row .tgn5 { background: color-mix(in srgb, var(--bad) 68%, transparent); color: #1c0806; }
   #tagCostTbl tr.tagdim td { opacity: .45; }
   .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
   .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
@@ -2630,7 +2639,7 @@ function tonightCells(r, tn) {
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
   if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
-  if (gjModeOn() && tagsOn()) return [["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"], ["nat", "Nat", "r col-msrc"], ["pnet", "Piece", "r col-msrc"], ["cnet", "Core", "r col-msrc"], ["fnet", "Fade", "r col-msrc"], ["flg", "", "r col-msrc"]];      // Tags (2026-12-23, Jon): the Cost run's numbers sit in the player list
+  if (gjModeOn() && tagsOn()) return [["jon", "You", "r col-msrc"], ["nat", "Nat", "r col-msrc"], ["vmin", "Mins", "r col-msrc"], ["vflr", "Floor", "r col-msrc"], ["vcel", "Ceil", "r col-msrc"]];      // Tags (2026-12-24, Jon): Own, Nat and his view (Mins, Floor, Ceil) in the player list; PREVIOUS (12-23): the minutes delta, Piece / Core / Fade Net and the risk / upside marks
   if (gjModeOn()) return [["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"], ["hand", "Hand", "r col-msrc"], ["hvg", "vs GJ", "r col-msrc"]];      // Gajewski mode (2026-12-23): Min is his; your sheet's projection beside it
   return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon); RW -> his minutes and his - GJ (2026-12-21)
 }
@@ -2682,7 +2691,7 @@ function minSrc(r, key) {           // a minutes source's number for the player:
   if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" || !JONMIN.teams[r.team] ? null : +j; }      // a team he left at ours: not his
   if (key === "jgd") { var jm = minSrc(r, "jon"), gm = minSrc(r, "gj"); return jm == null || gm == null ? undefined : jm - gm; }       // his minutes minus Gajewski's
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
-  if (key === "nat" || key === "pnet" || key === "cnet" || key === "fnet" || key === "flg") { var tc = TAGROW && TAGROW[r.id]; if (!tc) return undefined; return key === "nat" ? tc.share : key === "flg" ? (tc.risk ? 1 : 0) + (tc.up ? 2 : 0) : tc[key]; }
+  if (key === "nat" || key === "vmin" || key === "vflr" || key === "vcel") { var tc = TAGROW && TAGROW[r.id]; if (!tc) return undefined; return key === "nat" ? tc.share : key === "vmin" ? tc.edge : key === "vflr" ? tc.flr : tc.cel; }
   if (key === "hand") { if (!SHEET.doc) return undefined; return sheetHand(r.id); }      // your hand minutes x hand rate (the minutes sheet)
   if (key === "hvg") { var hh = SHEET.doc ? sheetHand(r.id) : null; return hh == null || !gjListed(r) ? undefined : hh - GJ_MODE.scale * +gjPer(r).fp; }      // Hand minus his number x 0.90
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
@@ -2690,11 +2699,7 @@ function minSrc(r, key) {           // a minutes source's number for the player:
 }
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
-    if (c[0] === "nat") return '<span class="m r mut col-msrc' + (tagDim(TAGROW && TAGROW[r.id]) ? " tagdim" : "") + '" title="Natural share: how often he comes up in the Cost run\'s free draw, no tags and no caps">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
-    if (c[0] === "flg") return '<span class="m r col-msrc">' + (v & 1 ? '<span style="color:#e0a030" title="Risk: your Low is 40% or more under your minutes. Piece, not Core">\u25bc</span>' : "") + (v & 2 ? '<span style="color:var(--live)" title="Upside: your High is a third or more over your minutes. Worth a Piece on a small edge">\u25b2</span>' : "") + "</span>";
-    if (c[0] === "pnet" || c[0] === "cnet" || c[0] === "fnet") { var tc = TAGROW && TAGROW[r.id], cst = tc ? (c[0] === "pnet" ? tc.pc : c[0] === "cnet" ? tc.cc : tc.fcst) : null, wh = c[0] === "pnet" ? "a 10% position" : c[0] === "cnet" ? "a 60% position" : "leaving him out";
-      var tt = ' title="' + esc(!tc ? "Press COST" : tc.edge == null ? "No edge: no saved sheet row or no Gajewski minutes" + (cst != null ? ". Cost of " + wh + " " + cst.toFixed(1) : "") : (c[0] === "fnet" ? "Minus your edge " : "Your edge ") + (tc.edge > 0 ? "+" : "") + tc.edge.toFixed(1) + (cst == null ? ", not costed" : " less the cost of " + wh + " " + cst.toFixed(1))) + '"';
-      return '<span class="m r col-msrc' + (c[0] !== "fnet" && tagDim(tc) ? " tagdim" : "") + '"' + tt + (v != null && Math.abs(v) >= 0.5 ? ' style="color:var(' + (v > 0 ? "--live" : "--bad") + ');font-weight:600"' : "") + ">" + (v == null ? "" : (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1)) + "</span>"; }
+    if (c[0] === "nat" || c[0] === "vmin" || c[0] === "vflr" || c[0] === "vcel") return tagViewCell(r, c[0], v);
     if (c[0] === "hand" || c[0] === "hvg") {       // the sheet's hand projection and its gap to Gajewski's scaled number (one decimal)
       var ht = ' title="' + esc(c[0] === "hand" ? "Your hand minutes x your hand rate (the minutes sheet). Display, and the number a player Gajewski doesn't list takes when you tap him back in" : "Hand minus Gajewski's number x " + GJ_MODE.scale.toFixed(2) + " (he runs about 12% high across the board)") + '"';
       if (v == null) return '<span class="m r col-msrc"' + ht + "></span>";
@@ -2710,7 +2715,7 @@ function minSrcCells(r, cols) {
 // the grid from the columns the table shows (one template for every step; the CSS ones were per layout)
 var PT_W = { lx: "112px", name: "minmax(170px, 230px)", pos: "30px", team: "44px", opp: "48px", salary: "44px", proj: "56px", value: "38px", own: "36px", bank: "44px",
              tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", gjd: "34px", rw: "30px", jon: "30px", jgd: "34px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
-             scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px", nat: "34px", pnet: "40px", cnet: "40px", fnet: "40px", flg: "24px" };
+             scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px", nat: "38px", vmin: "42px", vflr: "42px", vcel: "42px" };
 function ptGrid(box) {
   box = box || $("players"); var hd = box && box.querySelector(".head"); if (!hd) return;
   var phone = window.matchMedia && window.matchMedia("(max-width: 620px)").matches, main = [], tail = [], tagc = box.classList.contains("tagcols"), lxw = 0;
@@ -2775,31 +2780,39 @@ function tagLinePaint() {
     ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% a piece) add up to the first number; the most your pool can supply (a core in every lineup, everyone else at 40%) is the second. 8 has to sit between them.">' +
     "tags ask for " + M.lo.toFixed(1) + " to " + M.hi.toFixed(1) + " of a lineup's 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
 }
-/* COST (2026-12-23, Jon: "a separate step that then defines our tags ... any player that is in our player pool would get a cost analysis"). Its
-   own button, before the bank; every lineup it draws is thrown away (nothing reaches the bank). A lineup's worth is its projection (Gajewski's, as
-   the lineups are ranked everywhere). E = the entries to fill (the contests' entry boxes; 70 when none).
-   The draws: (a) TAGS.costFree free lineups under the draw rules: no tags, no caps; (b) for EVERY pool player (not Out, not faded, not left out)
-   TAGS.costPer lineups that must hold him; (c) for each player in TAGS.costOutMin+ of the free draw, TAGS.costOut lineups that must NOT hold him
-   (under that share his fade cost is 0: your best lineups do not lean on him).
-     piece cost = the average of the best ceil(0.10 E) free lineups - the average of his best ceil(0.10 E) lineups (floor 0)
-     core cost  = the same over ceil(0.60 E) each (thin: fewer distinct lineups than that could be drawn with him)
-     fade cost  = the average of the best E free lineups - the average of the best E lineups without him (floor 0)
-   The edge, from the saved minutes sheet: (blend - Gajewski's minutes) x Gajewski's points a minute (gj_fp / gj_min), blend = 0.5 x your minutes
-   + 0.25 x your low + 0.25 x your high (a missing low or high: your minutes). No sheet row or no Gajewski minutes: no edge and no Net.
-     Piece Net = edge - piece cost; Core Net = edge - core cost; Fade Net = -edge - fade cost.
-   Risk flag: (your minutes - your low) is 20%+ of your minutes ("Piece, not Core"). The edge is shown only: your hand numbers never enter the
-   projection the lineups are ranked on. No label, no automatic tag: Jon tags from the view, then BANK from scratch. */
-var TAGROW = null;      // id -> the Cost view's row, for the player list's columns (rebuilt each render)
-var COSTV = null, TAGVIEW = { k: "pnet", dir: -1, busy: "", running: false };
+/* COST and the VIEW (2026-12-24, Jon: "Own, Nat, Mins, Floor, Ceil"; PREVIOUS 12-23: Piece / Core / Fade Net = the minutes edge less a cost,
+   which read as a wall of red: his edge is near 0 on most players and a cost is never under 0).
+   COST is its own button, before the bank; every lineup it draws is thrown away (nothing reaches the bank). By default it is the FREE DRAW
+   alone: TAGS.costFree lineups under the draw rules, no tags, no caps. A player's NAT is his share of it (what the build gives with no tag);
+   the best E of them (E = the entries to fill; 70 when none) are the baseline of the "your tags cost X points a lineup" line after the fill.
+   With the "with costs" box ticked it also draws, as on 12-23: TAGS.costPer lineups that must hold each pool player, and for each player in
+   TAGS.costOutMin+ of the free draw TAGS.costOut lineups that must not:
+     hold cost = the average of the best ceil(0.10 E) free lineups - the average of his best ceil(0.10 E) lineups (floor 0)
+     core cost = the same over ceil(0.60 E) each (thin: fewer distinct lineups than that could be drawn with him)
+     skip cost = the average of the best E free lineups - the average of the best E lineups without him (floor 0; 0 under costOutMin)
+   They show in Nat's hover and in the folded cost list; a lineup's worth is its projection (Gajewski's, as lineups are ranked everywhere).
+   THE VIEW, from the saved minutes sheet (tagCost; no draw needed), all in points at Gajewski's rate (gj_fp / gj_min), whole numbers on screen,
+   positive good / 0 ordinary / negative bad:
+     Mins  = (his minutes - Gajewski's minutes) x rate. Absolute.
+     Floor = the slate's median raw floor - his raw floor, raw floor = (his minutes - his Low) x rate: safer than tonight's typical player.
+     Ceil  = his raw ceiling - the slate's median raw ceiling, raw ceiling = (his High - his minutes) x rate: more upside than typical.
+   Low / High as the sheet saved them, prefilled or typed. The medians are over the pool players with Gajewski minutes of TAGS.viewMinG or more,
+   minutes of his own above 0 and both ends of the range; a player under that still gets his numbers against them. No sheet row or no Gajewski
+   minutes: blank. The view is shown only: his numbers never enter the projection the lineups are ranked on. No label, no automatic tag. */
+var TAGROW = null;      // id -> the view's row, for the player list's columns (rebuilt each render)
+var TAGMED = null;      // {n, flr, cel}: tonight's typical raw floor and raw ceiling
+var TAG_VIEW_K = { nat: 1, vmin: 1, vflr: 1, vcel: 1 };
+var COSTV = null, TAGVIEW = { k: "share", dir: -1, busy: "", running: false };
 function costKey() { return "dktags:cost2:" + (slate ? slate.draft_group_id : ""); }
 function costLoad() { COSTV = null; try { var v = JSON.parse(localStorage.getItem(costKey()) || "null"); if (v && v.rows) COSTV = v; } catch (e) {} }
 function costEntries() { var n = 0; try { var e = entriesN(); Object.keys(e).forEach(function (c) { n += +e[c] || 0; }); } catch (x) {} return n > 0 ? n : 70; }
+function costFullOn() { try { return localStorage.getItem("dktags:costfull") === "1"; } catch (e) { return false; } }
 async function costRun() {
   if (!tagsOn() || TAGVIEW.running) return;
   TAGVIEW.running = true;
   var say = function (m) { TAGVIEW.busy = m; var b = $("tagBusy"); if (b) b.textContent = m; return tick(); };
   try {
-    var cx = ctx(), dr = drawRules(), t0 = Date.now(), pj = {}, E = costEntries(), nP = Math.ceil(0.10 * E - 1e-9), nC = Math.ceil(0.60 * E - 1e-9), drew = 0;
+    var full = costFullOn(), cx = ctx(), dr = drawRules(), t0 = Date.now(), pj = {}, E = costEntries(), nP = Math.ceil(0.10 * E - 1e-9), nC = Math.ceil(0.60 * E - 1e-9), drew = 0;
     cx.progress = function () { return tick(); };
     rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
     var vOf = function (L) { return L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0); }, kOf = function (L) { return L.ids.slice().sort().join(","); };
@@ -2810,7 +2823,9 @@ async function costRun() {
     free.forEach(function (x) { x.ids.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
     var baseP = avgTop(fv, nP), baseC = avgTop(fv, nC), baseE = avgTop(fv, E), pool = rows.filter(usable), R = {}, outs = 0;
     for (var i = 0; i < pool.length; i++) {
-      var id = pool[i].id, share = fn ? (fc[id] || 0) / fn : 0, seen = {}, mine = [];
+      var id = pool[i].id, share = fn ? (fc[id] || 0) / fn : 0;
+      if (!full) { R[id] = { share: Math.round(1000 * share) / 1000 }; continue; }
+      var seen = {}, mine = [];
       await say("Cost: " + shortName(pool[i].name) + " (" + (i + 1) + " of " + pool.length + ")\u2026");
       free.forEach(function (x) { if (x.ids.indexOf(id) >= 0) { seen[x.k] = 1; mine.push(x.v); } });
       (await draw([{ type: "min", ids: [id], n: 1 }], TAGS.costPer)).forEach(function (L) { var k = kOf(L); if (!seen[k]) { seen[k] = 1; mine.push(vOf(L)); } });
@@ -2824,46 +2839,70 @@ async function costRun() {
       var r2 = function (v) { return v == null ? null : Math.round(100 * v) / 100; };
       R[id] = { p: mP == null ? null : r2(Math.max(0, baseP - mP)), c: mC == null ? null : r2(Math.max(0, baseC - mC)), f: r2(fcost), share: Math.round(1000 * share) / 1000, n: mine.length, thin: mine.length < nC };
     }
-    COSTV = { at: new Date().toISOString(), ms: Date.now() - t0, E: E, nP: nP, nC: nC, baseP: baseP, baseC: baseC, baseE: baseE, free: fn, per: TAGS.costPer, out: TAGS.costOut, outs: outs, drew: drew, players: pool.length, rows: R };
+    COSTV = { at: new Date().toISOString(), ms: Date.now() - t0, full: full, E: E, nP: nP, nC: nC, baseP: baseP, baseC: baseC, baseE: baseE, free: fn, per: TAGS.costPer, out: TAGS.costOut, outs: outs, drew: drew, players: pool.length, rows: R };
     try { localStorage.setItem(costKey(), JSON.stringify(COSTV)); } catch (e) {}
     TAGVIEW.busy = "";
   } catch (e) { TAGVIEW.busy = "Cost failed: " + e.message; }
-  TAGVIEW.running = false; tagCostPaint(); tagLinePaint();
+  TAGVIEW.running = false; renderPlayers();
 }
-// the view's rows: every pool player and every fade: the cost run's numbers when there is one and the sheet's edge
+// the view's rows: every pool player and every fade: the cost run's share (and costs, when it drew them) and the sheet's Mins / Floor / Ceil
 function tagCost() {
   var T = tagTargets(); if (!T) return null;
   var SP = (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players) || {}, CV = (COSTV && COSTV.rows) || {};
   var num = function (v) { return v == null || v === "" || isNaN(+v) ? null : +v; };
-  var out = { cost: COSTV, all: [] };
+  var out = { cost: COSTV, all: [], med: null }, fl = [], ce = [];
   rows.forEach(function (r) {
     if (r.status === "Out") return;
     var fade = !!state.excl[r.id]; if (!usable(r) && !fade) return;
     var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), gf = num(sh.gj_fp), lo = num(sh.low != null ? sh.low : sh.floor), hi = num(sh.high), cv = CV[r.id] || null;
-    /* 12-23 (Jon, after the first slate): the edge is his minutes alone (his minutes less Gajewski's, x Gajewski's rate). Low and
-       High, prefilled (the filter's lowest / highest game, which he leaves when they make sense) or typed, only set the two marks:
-       risk (low a third or more under his minutes) and upside (high a quarter or more over). PREVIOUS: 0.5 min + 0.25 low + 0.25 high. */
-    var edge = hm != null && gm && gf != null ? (hm - gm) * (gf / gm) : null;
-    var net = function (c, sign) { return edge == null || c == null ? null : sign * edge - c; };
+    var ok = hm != null && gm > 0 && gf != null, rate = ok ? gf / gm : null, live = ok && hm > 0;
+    var rawF = live && lo != null ? Math.max(0, hm - lo) * rate : null, rawC = live && hi != null ? Math.max(0, hi - hm) * rate : null;
+    if (rawF != null && rawC != null && gm >= TAGS.viewMinG - 1e-9) { fl.push(rawF); ce.push(rawC); }
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, own: own(r), tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
-      share: cv ? cv.share : null, pc: cv ? cv.p : null, cc: cv ? cv.c : null, fcst: cv ? cv.f : null, thin: !!(cv && cv.thin), edge: edge,
-      pnet: cv ? net(cv.p, 1) : null, cnet: cv ? net(cv.c, 1) : null, fnet: cv ? net(cv.f, -1) : null, risk: hm != null && hm > 0 && lo != null && (hm - lo) / hm >= TAGS.riskLow - 1e-9 ? 1 : 0, up: hm != null && hm > 0 && hi != null && (hi - hm) / hm >= TAGS.upHigh - 1e-9 ? 1 : 0 });
+      share: cv ? cv.share : null, pc: cv && cv.p != null ? cv.p : null, cc: cv && cv.c != null ? cv.c : null, fcst: cv && cv.f != null ? cv.f : null, thin: !!(cv && cv.thin),
+      hm: ok ? hm : null, gm: ok ? gm : null, rate: rate, lo: lo, hi: hi, edge: ok ? (hm - gm) * rate : null, rawF: rawF, rawC: rawC, flr: null, cel: null });
   });
+  var med = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  if (fl.length) { out.med = { n: fl.length, flr: med(fl), cel: med(ce) }; out.all.forEach(function (x) { if (x.rawF != null) x.flr = out.med.flr - x.rawF; if (x.rawC != null) x.cel = x.rawC - out.med.cel; }); }
   return out;
 }
-// a costed player the free draw barely holds (under TAGS.dimShare) and with no tag: shown dim, so the eye lands on the candidates
+// a player the free draw barely holds (under TAGS.dimShare) and with no tag: his Nat shows dim, so the eye lands on the candidates
 function tagDim(x) { return !!x && !x.tag && x.share != null && x.share < TAGS.dimShare; }
+function tagPts(v, d) { return v == null ? "\u2013" : (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+function tagViewHead(k) {
+  var m = TAGMED, typ = m ? " Tonight's typical player (the median of the " + m.n + " pool players with " + TAGS.viewMinG + "+ Gajewski minutes on your sheet): " + m.flr.toFixed(1) + " points at risk, " + m.cel.toFixed(1) + " of upside." : " Load my sheet for it.";
+  if (k === "nat") return "Natural share: how often he comes up in the Cost run's free draw, with no tags and no caps: what you get if you do nothing. Press COST for it.";
+  if (k === "vmin") return "Mins: your minutes minus Gajewski's, in points at his rate. + you have him playing more. 0: you agree.";
+  if (k === "vflr") return "Floor: the points at risk between your minutes and your Low, against tonight's typical player. + safer than typical, \u2212 more to lose." + typ;
+  return "Ceil: the points of upside between your minutes and your High, against tonight's typical player. + more upside than typical, \u2212 capped." + typ;
+}
+// one Own-side cell of the Tags view: Nat (a share) or Mins / Floor / Ceil (whole points, a green / red gradient to +-TAGS.viewTop, nothing at 0)
+function tagViewCell(r, k, v) {
+  var x = TAGROW && TAGROW[r.id], m = TAGMED, f1 = function (n) { return (Math.round(10 * n) / 10).toFixed(1); }, mn = function (n) { return String(Math.round(10 * n) / 10); };
+  if (k === "nat") {
+    var nt = !x || x.share == null ? "Natural share: press COST (a player faded before the run has none until the next run)" : "Natural share: in " + Math.round(100 * x.share) + "% of the Cost run's free draw (no tags, no caps)" +
+      (x.pc != null ? ". To hold him at 10% costs " + x.pc.toFixed(1) + " points a lineup, at 60% " + (x.cc == null ? "not costed" : x.cc.toFixed(1) + (x.thin ? " (thin: fewer lineups could be drawn with him than a core needs)" : "")) + "; going without him costs " + (x.fcst == null ? "not costed" : x.fcst.toFixed(1)) : "");
+    return '<span class="m r mut col-msrc' + (tagDim(x) ? " tagdim" : "") + '" data-v="nat" title="' + esc(nt) + '">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
+  }
+  var tip;
+  if (!x || x.hm == null) tip = "No saved sheet row with Gajewski's minutes for him (save the minutes sheet, then Load my sheet)";
+  else if (k === "vmin") tip = "You " + mn(x.hm) + ", Gajewski " + mn(x.gm) + ": " + tagPts(x.hm - x.gm, Math.round(10 * (x.hm - x.gm)) % 10 ? 1 : 0) + " minutes \u00d7 " + x.rate.toFixed(2) + " a minute = " + tagPts(x.edge);
+  else if (k === "vflr") tip = x.rawF == null ? (x.hm > 0 ? "No Low on your sheet for him" : "You have him at 0 minutes") : "Your Low " + mn(x.lo) + " against your " + mn(x.hm) + " minutes: " + f1(x.rawF) + " points at risk (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.flr) + " at risk (" + m.n + " players): " + tagPts(x.flr) : "");
+  else tip = x.rawC == null ? (x.hm > 0 ? "No High on your sheet for him" : "You have him at 0 minutes") : "Your High " + mn(x.hi) + " against your " + mn(x.hm) + " minutes: " + f1(x.rawC) + " points of upside (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.cel) + " of upside (" + m.n + " players): " + tagPts(x.cel) : "");
+  if (v == null) return '<span class="m r col-msrc" data-v="' + k + '" title="' + esc(tip) + '"></span>';
+  var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0, lv = Math.min(TAGS.viewTop, Math.abs(n));      // halves away from 0 (-1.5 reads -2 as +1.5 reads +2)
+  return '<span class="m r col-msrc tgv' + (n > 0 ? " tgp" + lv : n < 0 ? " tgn" + lv : " tg0") + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + (n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") + "</span>";
+}
 function tagCostPaint() {
   var el = $("tagCost"); if (!el) return;
   var C = tagCost(); el.hidden = !C; if (!C) return;
-  var pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; }, pts = function (v) { return v == null ? "\u2013" : (v > 0 ? "+" : "") + v.toFixed(1); };
-  var ncol = function (v) { return v == null || Math.abs(v) < 0.5 ? "" : ' style="color:var(' + (v > 0 ? "--live" : "--bad") + ');font-weight:600"'; };
-  var V = C.cost, cols = [["name", "Player", ""], ["team", "Team", ""], ["sal", "Sal", "His salary"], ["own", "Own", "His projected ownership (the board's)"],
+  var pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; }, cst = function (v, thin) { return v == null ? "\u2013" : v.toFixed(1) + (thin ? '<span class="mut">*</span>' : ""); };
+  var V = C.cost, full = costFullOn(), cols = [["name", "Player", ""], ["team", "Team", ""], ["sal", "Sal", "His salary"], ["own", "Own", "His projected ownership (the board's)"],
     ["share", "Natural", "His share of the free draw: how often he comes up with no tags and no caps"],
-    ["pnet", "Piece Net", "Your minutes edge minus what a 10% position costs: the best " + (V ? V.nP : "few") + " free lineups against his best " + (V ? V.nP : "few") + ". Above 0: your edge is worth more than he costs"],
-    ["cnet", "Core Net", "Your minutes edge minus what a 60% position costs: the best " + (V ? V.nC : "many") + " free lineups against his best " + (V ? V.nC : "many") + ". One player forced in alone: several cores together cost more (the line after the fill says what the tags cost)"],
-    ["fnet", "Fade Net", "Minus your minutes edge, minus what leaving him out costs: the best " + (V ? V.E : "") + " free lineups against the best without him (0 for a player under " + Math.round(100 * TAGS.costOutMin) + "% of the free draw). Above 0: you are lower on him than Gajewski by more than fading costs"],
-    ["risk", "Risk", "Your Low is 40% or more under your minutes: Piece, not Core"], ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"]];
+    ["pc", "Hold", "What a lineup gives up to hold him at 10%: the best " + (V ? V.nP : "few") + " free lineups against his best " + (V ? V.nP : "few")],
+    ["cc", "Core", "What a lineup gives up to hold him at 60%: the best " + (V ? V.nC : "many") + " free lineups against his best " + (V ? V.nC : "many") + ". One player forced in alone: several cores together cost more (the line after the fill says what the tags cost). *: thin, fewer lineups could be drawn with him than a core needs"],
+    ["fcst", "Skip", "What you give up going without him: the best " + (V ? V.E : "") + " free lineups against the best without him (0 for a player under " + Math.round(100 * TAGS.costOutMin) + "% of the free draw)"],
+    ["tag", "Tag", "C: core (60%+). P: piece (10-40%). F: fade (none). No tag: at most 40%"]];
   var k = TAGVIEW.k, dir = TAGVIEW.dir, ord = { core: 3, piece: 2, "": 1, fade: 0 };
   var val = function (x) { return k === "tag" ? ord[x.tag] : x[k]; };
   var list = C.all.slice().sort(function (a, b) {
@@ -2871,26 +2910,23 @@ function tagCostPaint() {
     if (typeof va === "string") return dir * (va < vb ? -1 : va > vb ? 1 : 0) || b.own - a.own;
     return dir * (va - vb) || b.own - a.own;
   });
-  var cell = function (x, net, cost, what, thin) {
-    var tip = x.edge == null ? "No edge: no saved sheet row (or no Gajewski minutes) for him. " + what + " cost " + (cost == null ? "not costed" : cost.toFixed(1)) : "Edge " + pts(x.edge) + (cost == null ? ", not costed" : " \u2212 " + what + " cost " + cost.toFixed(1) + " = " + pts(net));
-    return '<td class="r" title="' + esc(tip + (thin ? ". Thin: fewer lineups could be drawn with him than a core needs" : "")) + '"' + ncol(net) + ">" + (net != null ? pts(net) : cost != null ? '<span class="mut">cost ' + cost.toFixed(1) + "</span>" : "\u2013") + (thin && cost != null ? '<span class="mut">*</span>' : "") + "</td>";
-  };
-  var open = !$("tagCostBox") || $("tagCostBox").open;
-  el.innerHTML = '<details' + (open ? " open" : "") + ' id="tagCostBox"><summary><b>Cost: who is worth a tag</b></summary>' +
-    '<div class="opts" style="padding:4px 0"><button type="button" id="costRun" class="primary" style="height:30px"' + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draws, before the bank and never part of it: ' + TAGS.costFree + " free lineups (no tags, no caps), " + TAGS.costPer + " lineups that must hold each pool player, and " + TAGS.costOut + ' without each popular one. Run it after your projections and your minutes sheet are set; run it again if they change">COST</button> ' +
+  var open = !$("tagCostBox") || $("tagCostBox").open, costed = !!(V && V.full);
+  el.innerHTML = '<details' + (open ? " open" : "") + ' id="tagCostBox"><summary><b>Cost: what you get with no tags</b></summary>' +
+    '<div class="opts" style="padding:4px 0"><button type="button" id="costRun" class="primary" style="height:30px"' + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
+    '<label class="mut" style="display:inline-flex;align-items:center;gap:4px;margin:0 8px" title="Also draw ' + TAGS.costPer + " lineups that must hold each pool player and " + TAGS.costOut + ' without each popular one: what it costs to hold him at 10%, at 60%, and to go without him. Much slower (minutes); the costs show when you hover Nat, and in a list here"><input type="checkbox" id="costFull"' + (full ? " checked" : "") + (TAGVIEW.running ? " disabled" : "") + "> with costs</label>" +
     '<span class="mut" id="tagBusy">' + esc(TAGVIEW.busy) + "</span>" +
-    '<span class="mut" id="costMeta">' + (V ? "Last run " + new Date(V.at).toLocaleTimeString() + ": " + V.players + " players, " + V.drew + " lineups drawn in " + Math.round(V.ms / 1000) + " s, for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points." : "Not run yet on this slate: press COST (before BANK).") +
-    (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players ? "" : " No minutes sheet loaded: the Nets need it (Load my sheet).") + "</span></div>" +
-    '<details id="tagCostFull"' + ($("tagCostFull") && $("tagCostFull").open ? " open" : "") + '><summary class="mut">The full cost list (the same numbers are in the player list below: Nat, Piece, Core, Fade)</summary><table class="contests" id="tagCostTbl"><tr>' + cols.map(function (c) { return '<th' + (c[0] === "name" || c[0] === "team" || c[0] === "tag" ? "" : ' class="r"') + ' data-tsort="' + c[0] + '" style="cursor:pointer" title="' + esc(c[2]) + '">' + c[1] + (k === c[0] ? (dir < 0 ? " \u25be" : " \u25b4") : "") + "</th>"; }).join("") + "</tr>" +
+    '<span class="mut" id="costMeta">' + (V ? "Last run " + new Date(V.at).toLocaleTimeString() + ": " + V.players + " players, " + V.drew + " lineups drawn in " + Math.round(V.ms / 1000) + " s" + (V.full ? " (with costs)" : "") + ", for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points." : "Not run yet on this slate: press COST (before BANK).") +
+    (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players ? (C.med ? "" : " Your sheet has no usable minutes for this slate: Mins, Floor and Ceil need them.") : " No minutes sheet loaded: Mins, Floor and Ceil need it (Load my sheet).") + "</span></div>" +
+    (costed ? '<details id="tagCostFull"' + ($("tagCostFull") && $("tagCostFull").open ? " open" : "") + '><summary class="mut">The cost list (Hold at 10%, Core at 60%, Skip: points a lineup; the same numbers show when you hover Nat)</summary><table class="contests" id="tagCostTbl"><tr>' + cols.map(function (c) { return '<th' + (c[0] === "name" || c[0] === "team" || c[0] === "tag" ? "" : ' class="r"') + ' data-tsort="' + c[0] + '" style="cursor:pointer" title="' + esc(c[2]) + '">' + c[1] + (k === c[0] ? (dir < 0 ? " \u25be" : " \u25b4") : "") + "</th>"; }).join("") + "</tr>" +
     list.map(function (x) {
       return '<tr data-cost-row="' + esc(x.id) + '" data-tag="' + x.tag + '"' + (tagDim(x) ? ' class="tagdim"' : "") + '><td>' + esc(x.name) + "</td><td>" + esc(x.team || "") + '</td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + Math.round(x.own) + '%</td><td class="r">' + pc(x.share) + "</td>" +
-        cell(x, x.pnet, x.pc, "piece", false) + cell(x, x.cnet, x.cc, "core", x.thin) + cell(x, x.fnet, x.fcst, "fade", false) +
-        '<td class="r">' + (x.risk ? '<span data-risk="1" style="color:#e0a030" title="Your Low is 40% or more under your minutes. Piece, not Core">\u25b2</span>' : "") + "</td>" +
+        '<td class="r">' + cst(x.pc) + '</td><td class="r">' + cst(x.cc, x.thin) + '</td><td class="r">' + cst(x.fcst) + "</td>" +
         '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" data-tk="core" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : "") + '" title="Core (60%+). Tap again to clear">C</button> <button type="button" data-tcyc="' + esc(x.id) + '" data-tk="piece" style="height:24px;min-width:28px' + (x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Piece (10-40%). Tap again to clear">P</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td></tr>'; }).join("") +
-    '</table></details><div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag here (or on the board), then BANK from scratch, CUT, FILL. Hover a Net for its two parts. A player faded before the run has no cost until the next run. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
+    "</table></details>" : "") +
+    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), and your view from the sheet in points: Mins (your minutes against Gajewski\'s), Floor and Ceil (your Low and High against tonight\'s typical player). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
 }
 function renderPlayers() {
-  TAGROW = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
+  TAGROW = null; TAGMED = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; TAGMED = tcv.med; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
   cfLinePaint(); tagLinePaint(); if (!TAGVIEW.running) tagCostPaint();
   fieldBuildPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
@@ -2955,7 +2991,7 @@ function sortList(list) {
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
               gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
-              nat: function (r) { var v = minSrc(r, "nat"); return v == null ? -1 : v; }, pnet: function (r) { var v = minSrc(r, "pnet"); return v == null ? -999 : v; }, cnet: function (r) { var v = minSrc(r, "cnet"); return v == null ? -999 : v; }, fnet: function (r) { var v = minSrc(r, "fnet"); return v == null ? -999 : v; }, flg: function (r) { return minSrc(r, "flg") || 0; },
+              nat: function (r) { var v = minSrc(r, "nat"); return v == null ? null : v; }, vmin: function (r) { var v = minSrc(r, "vmin"); return v == null ? null : v; }, vflr: function (r) { var v = minSrc(r, "vflr"); return v == null ? null : v; }, vcel: function (r) { var v = minSrc(r, "vcel"); return v == null ? null : v; },      // Tags: signed; a blank last either way (below)
               hand: function (r) { var v = minSrc(r, "hand"); return v == null ? -1 : v; }, hvg: function (r) { var v = minSrc(r, "hvg"); return v == null ? -999 : v; },
               jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : v; },      /* signed again (2026-12-23, Jon): most above Gajewski first, most below last */     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
@@ -2964,7 +3000,7 @@ function sortList(list) {
               read: function (r) { var x = scanRowOf(r.id); return x ? ["core", "leverage", "lean core", "lean leverage", "even", "fade", "skip"].indexOf(x.read) : 9; } }[view.sort] || value;
   return list.sort(function (a, b) {
     var x = get(a), y = get(b);
-    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" || view.sort === "jgd" ? (x == null) - (y == null) : 0) ||
+    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" || view.sort === "jgd" || TAG_VIEW_K[view.sort] ? (x == null) - (y == null) : 0) ||
       (x < y ? -1 : x > y ? 1 : 0) * view.dir || b.salary - a.salary;   // Out last; on GJ - ours, no number last in both directions
   });
 }
@@ -3086,9 +3122,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
   var head = '<div class="head"><span data-w="lx">' + (TAGC ? "C / P / F" : CF || CBF ? "C / F" : "L / X") + "</span>" +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"], ["own", "Own", "r"],
 ].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
-      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
+      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
-                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : c[0] === "jon" || c[0] === "jgd" ? ' data-w="' + c[0] + '" title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
+                                          : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' data-w="' + c[0] + '" title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' data-w="' + c[0] + '" title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
     '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
@@ -4038,8 +4074,9 @@ function bankAdd(lineups, tag) {
    player's supply share, nobody capped); THE CUT (tagCut) AND THE FILL (alistPlan o.min / o.max, o.hard) HOLD THE BANDS, the tagged
    players seated first: the cut seats every short core (to TAGS.cutCore of the kept: the fill's supply) and piece with the caps off (the one with the least spare supply first, his
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
-   The Cost view (costRun, its own button before the bank): each pool player's Piece / Core / Fade Net. Late swap is unchanged. */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, riskLow: 0.40, upHigh: 1 / 3, dimShare: 0.03, version: "cbb-2026-12-23-tags" };
+   The Cost step (costRun, its own button before the bank): each pool player's natural share (Nat); the player list shows Own, Nat and his
+   view of the player from the minutes sheet (Mins, Floor, Ceil: tagCost). */
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-24-tags-view" };
 function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 function tagTargets() {        // the shape of nbaLeanTargets: {min, max, cores, pieces, list: [{id, kind: core | piece, own, t (%)}]}
@@ -6190,6 +6227,10 @@ function buildDoc() {
     if (gotT) { gotO = {}; tgD.list.forEach(function (x) { gotO[x.id] = Math.round(1000 * (gotT[x.id] || 0)) / 1000; }); }
     doc.tags = { version: TAGS.version, bands: { core: TAGS.core, piece: TAGS.piece, cap: TAGS.cap }, cores: tgD.cores, pieces: tgD.pieces,
       fades: Object.keys(state.excl || {}).filter(function (id) { return state.excl[id]; }), cut: CUT && CUT.lean_cut || null, got: gotO, entries: gotT ? gotT._n : null };
+    /* for grading (2026-12-24): each tagged player's Nat (his share of the Cost run's free draw: ours, not a source's number), when the Cost run and the sheet were saved */
+    var natD = {}, cvD = (COSTV && COSTV.rows) || {}; doc.tags.cores.concat(doc.tags.pieces, doc.tags.fades).forEach(function (id) { if (cvD[id] && cvD[id].share != null) natD[id] = cvD[id].share; });
+    doc.tags.nat = natD; doc.tags.cost_at = COSTV ? COSTV.at : null; doc.tags.cost_base = COSTV && COSTV.baseE != null ? Math.round(100 * COSTV.baseE) / 100 : null;
+    doc.tags.sheet_saved_at = typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.saved_at || null;
   }
   if (nbaParDate()) {        // NBA_PAR / NBA_LEAN: stars = the cores (C+) as before; leans {id: "c"}; fades = the F leans; ids and shares only
     var lnD = nbaLeanTargets(), gotD = nbaLeanGot();
@@ -10506,6 +10547,7 @@ $("tagCost").addEventListener("click", function (e) {
   if (b.dataset.tcyc) { var id = b.dataset.tcyc, r = byId(id); if (r && state.excl[id]) togglePool(id); tagCycle(id, b.dataset.tk || "core"); return; }
   if (b.dataset.tfade) { var id2 = b.dataset.tfade; if (state.stars) delete state.stars[id2]; if (state.pieces) delete state.pieces[id2]; togglePool(id2); tagCostPaint(); return; }
 });
+$("tagCost").addEventListener("change", function (e) { if (e.target && e.target.id === "costFull") { try { localStorage.setItem("dktags:costfull", e.target.checked ? "1" : "0"); } catch (x) {} tagCostPaint(); } });
 $("cbbProc").addEventListener("change", function () { try { localStorage.setItem("dkcbb:proc", $("cbbProc").value); } catch (e) {} renderPlayers(); if (view.panel) renderTeamPanel(); renderBank(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {
