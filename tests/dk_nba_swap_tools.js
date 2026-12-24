@@ -92,7 +92,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   await pg.evaluate(() => { newsBaseSave("test 2"); });
   await ingest({ [pick.C]: pick.fpC + 1 }, "etr_v4_small.csv", pick.C);
   const small = await pg.evaluate(async (P) => { const C = newsChanged(), msg = await swapNewsRun(); return { ch: C.changed[P.C], n: C.list.length, steps: T.steps().length, msg }; }, pick);
-  check("a small rise in a fresher file (under 4 points to any lineup): listed as changed, no swap", small.ch === 1 && small.n === 1 && small.steps === 0, JSON.stringify(small));
+  check("a small move in a fresher file (1 point, under the 2 points an ETR change needs to be news): not listed, no swap", small.ch === undefined && small.n === 0 && small.steps === 0, JSON.stringify(small));
   await ingest({ [pick.C]: 95 }, "etr_v5_big.csv", pick.C);
   const big = await pg.evaluate(async (P) => {
     const msg = await swapNewsRun(), st = T.steps(), a = T.after();

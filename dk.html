@@ -8102,6 +8102,7 @@ function newsChanged() {
   out.list.sort(function (a, b) { return Math.abs(b.p1 - b.p0) - Math.abs(a.p1 - a.p0); });
   return out;
 }
+var NEWS_ETR_MIN = 2;      // points: the smallest ETR projection move that is news (NBA)
 function newsChangedNba() {
   var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {}, trim: [], dropKind: {} }, seen = {};
   var cnt = {}, n = SWAP.ent ? SWAP.ent.rows.length : 0, at = swapNow(); if (SWAP.ent) SWAP.ent.rows.forEach(function (r) { r.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
@@ -8113,7 +8114,8 @@ function newsChangedNba() {
       var typed = state.proj[r.id]; if (typed == null) return; delete state.proj[r.id]; var g = pv(r); state.proj[r.id] = typed; b = [g, now[1], now[2]];
     }
     if (!b) return;
-    var dp = Math.abs(now[0] - b[0]) >= 0.05, dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
+    /* 12-23, the first real NBA run: ETR nudges most players by a tenth between files, and with every one of them "changed" the News swap re-optimised the whole portfolio (38 entries, none of them news). An ETR move counts from NEWS_ETR_MIN points; a Proj Jon typed counts at any size. */
+    var dp = Math.abs(now[0] - b[0]) >= (state.proj[r.id] != null ? 0.05 : NEWS_ETR_MIN), dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
     if (!dp && !dt && !ds) return;
     add(r, { id: r.id, name: r.name, p0: b[0], p1: now[0], t0: b[1], t1: now[1], s0: b[2], s1: now[2] }); out.changed[r.id] = dp || ds ? (now[0] > b[0] ? 1 : -1) : 0;
     if (dt && now[1] === "x") out.drop[r.id] = 1;
