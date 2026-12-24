@@ -438,12 +438,12 @@
      "drafted": 0.5
     },
     {
-     "player": "Matas Buzelis",
+     "player": "Brayden Burries",
      "adp": 36.0,
      "drafted": 0.2
     },
     {
-     "player": "Brayden Burries",
+     "player": "Matas Buzelis",
      "adp": 36.0,
      "drafted": 0.2
     },
@@ -468,14 +468,14 @@
      "drafted": 0.0
     },
     {
-     "player": "Jared McCain",
-     "adp": 36.0,
-     "drafted": 0.0
-    },
-    {
      "player": "Toumani Camara",
      "adp": 36.0,
      "drafted": 0.1
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 36.0,
+     "drafted": 0.0
     },
     {
      "player": "Derrick White",
@@ -528,12 +528,12 @@
      "drafted": 0.0
     },
     {
-     "player": "84912f26",
+     "player": "4e232109",
      "adp": null,
      "drafted": 0.0
     },
     {
-     "player": "4e232109",
+     "player": "84912f26",
      "adp": null,
      "drafted": 0.0
     },
@@ -1337,24 +1337,24 @@
      "drafted": 4.4
     },
     {
-     "player": "Ryan Rollins",
-     "adp": 35.9,
-     "drafted": 3.2
-    },
-    {
      "player": "Desmond Bane",
      "adp": 35.9,
      "drafted": 3.8
     },
     {
-     "player": "Brandin Podziemski",
+     "player": "Ryan Rollins",
      "adp": 35.9,
-     "drafted": 1.8
+     "drafted": 3.2
     },
     {
      "player": "Norman Powell",
      "adp": 35.9,
      "drafted": 4.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 35.9,
+     "drafted": 1.8
     },
     {
      "player": "Cam Spencer",
@@ -3133,14 +3133,14 @@
      "drafted": 2.8
     },
     {
-     "player": "VJ Edgecombe",
-     "adp": 35.9,
-     "drafted": 8.3
-    },
-    {
      "player": "Desmond Bane",
      "adp": 35.9,
      "drafted": 2.8
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 35.9,
+     "drafted": 8.3
     },
     {
      "player": "Cam Spencer",
