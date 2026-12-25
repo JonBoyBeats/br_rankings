@@ -8036,8 +8036,24 @@ function swapExpoHooks(T) {
    %Drafted from them (st.own; a standings file listing only started players' ownership gives the real figure for those and the
    page's for the rest, said so); without standings, the page's ownership (projected). */
 // a held proposal's reason and the swaps it would have made (the two holds, SWAP_HOLD)
+/* The Position swap under the News swap's cap (2026-12-25, Jon, after the first NBA run brought Lyles in 18 more times from 40%):
+   no swap takes a player who is not a core or piece past TAGS.cap of the entries. A pass over the proposals, the Solid ones
+   first and the larger gain first (they are the ticked ones, and they claim the room); one that would pass the cap is held
+   whole (the entry kept as entered). PREVIOUS: no cap in the Position swap. */
+function swapPosCap(out) {
+  var keep = swapTagKeep(), all = (SWAP.ent || {}).rows || [], lim = Math.floor(TAGS.cap * all.length + 1e-9), cnt = {};
+  all.forEach(function (r) { r.ids.forEach(function (id) { if (id) cnt[id] = (cnt[id] || 0) + 1; }); });
+  var sol = function (p) { return p.verdict && p.verdict.cls === "solid" ? 1 : 0; }, gn = function (p) { return p.steps[p.steps.length - 1].score.ev - p.cur.ev; };
+  out.filter(function (p) { return p.steps.length; }).sort(function (a, b) { return sol(b) - sol(a) || gn(b) - gn(a); }).forEach(function (p) {
+    var last = p.steps[p.steps.length - 1].ids, ins = last.filter(function (id) { return p.ids.indexOf(id) < 0; }), outs = p.ids.filter(function (id) { return id && last.indexOf(id) < 0; });
+    var over = ins.filter(function (id) { return !keep[id] && (cnt[id] || 0) + 1 > lim; });
+    if (over.length) { p.held = { kind: "cap", ids: over, steps: p.steps.map(function (x) { return x.swap; }), ev: p.steps[p.steps.length - 1].score.ev }; p.steps = []; p.paysAfter = p.paysNow; p.next = p.ids.slice(); if (p.raw) p.raw.steps = []; delete p.verdict; }
+    else if (sol(p)) { outs.forEach(function (id) { cnt[id]--; }); ins.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); }
+  });
+}
 function swapHeldTxt(h, nm) {
-  var why = h.kind === "core" ? "it would take a core player out (" + (h.ids || []).map(nm).join(", ") + "), and late swap leaves your cores in"
+  var why = h.kind === "cap" ? "it would take " + (h.ids || []).map(nm).join(", ") + " past " + Math.round(100 * TAGS.cap) + "% of your entries"
+          : h.kind === "core" ? "it would take a core player out (" + (h.ids || []).map(nm).join(", ") + "), and late swap leaves your cores in"
           : h.kind === "dead" ? "this lineup's top-1% chance is " + (100 * h.top1).toFixed(1) + "% (under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%), so it is left alone"
                               : "the swap would lower the lineup's ownership by " + Math.round(-100 * h.drop) + "% (over " + Math.round(100 * SWAP_HOLD.drop) + "%)";
   return why + ". Not made: " + (h.steps || []).map(function (x) { return nm(x[0]) + " \u2192 " + nm(x[1]); }).join(", ");
@@ -8201,7 +8217,8 @@ function swapReady() {
   var a = swapActual(), n = 0, k = 0;
   ((SWAP.ent || {}).rows || []).forEach(function (r) { r.ids.forEach(function (id) { var x = byId(id); if (!x) return; n++; if (a && a.games && a.games[x.game]) k++; }); });
   var tot = fin + prog + tip, started = fin + prog;
-  var word = !tip ? "Late: every game has started, nothing is left to swap" : fin >= 1 && started * 2 >= tot ? "Ready" : "Early: " + started + " game" + (started === 1 ? "" : "s") + " started";
+  var stale = a && a.games ? Object.keys(G).filter(function (g) { return G[g].start < now && !a.games[g]; }).length : 0;      // started games your standings files don't show yet (2026-12-25: it said Ready on two-game-old standings)
+  var word = !tip ? "Late: every game has started, nothing is left to swap" : fin >= 1 && started * 2 >= tot ? (stale ? "Add fresh standings first: " + stale + " started game" + (stale === 1 ? "" : "s") + " not in your standings files" : "Ready") : "Early: " + started + " game" + (started === 1 ? "" : "s") + " started";
   return { fin: fin, prog: prog, tip: tip, known: n ? k / n : 0, word: word, ready: word === "Ready" };
 }
 function swapToolsPaint() {
@@ -8309,7 +8326,7 @@ function swapVerdictTip(v) {
 async function swapRun(tool) {
   if (!slate) return "No slate.";
   var POS = tool === "pos" && swapToolsOn(), pban = POS ? swapBan() : null;
-  var holdOf = function (own) { var h = swapHold(own); return POS && h ? Object.assign({}, h, { keep: null, gain: null, give: SWAP_TOOLS.posGive }) : h; };
+  var holdOf = function (own) { var h = swapHold(own); return POS && h ? Object.assign({}, h, { keep: swapTagKeep(), gain: null, give: SWAP_TOOLS.posGive }) : h; };      // 2026-12-25 (Jon): the News swap's tags hold here too (a core or piece is never swapped out); PREVIOUS: keep null, they could move, marked
   if (!SWAP.stand.length && !swapB5()) return "Add at least one contest's standings.";
   if (!SWAP.ent) return "Add your entries file.";
   var at = $("swapAt").value ? Date.parse($("swapAt").value) : Date.now(), S = Math.max(200, Math.min(5000, +$("swapNights").value || 1000));
@@ -8404,6 +8421,7 @@ async function swapRun(tool) {
   SWAP.live = gamesLive(ls, plays, at, gstat);         // the Games bar's live points and clocks (display only)
   SWAP.res = out; SWAP.by = by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null; SWAP.tool = POS ? "pos" : null; SWAP.news = null;
   if (POS) { var tk = swapTagKeep(); out.forEach(function (p) { p.tool = "pos"; p.tagOut = p.steps.map(function (x) { return x.swap[0]; }).filter(function (id) { return tk[id]; }); }); }
+  if (POS) swapPosCap(out);
   out.forEach(function (p) { if (p.steps.length && (!POS || (p.verdict && p.verdict.cls === "solid"))) SWAP.acc[p.entryId] = 1; });     // the main run's pick accepted by default (the Position swap: only a Solid one)
   renderSwap(); renderSteps();
   var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
@@ -8412,7 +8430,7 @@ async function swapRun(tool) {
   if (swK !== 1) notes.unshift("points still to come x " + swK.toFixed(2) + " (Gajewski runs high)");
   if (POS) { var vc = { solid: 0, mixed: 0, fragile: 0 }; out.forEach(function (p) { if (p.steps.length && p.verdict) vc[p.verdict.cls]++; });
     var nGive = out.filter(function (p) { return (p.skipped || []).some(function (k) { return k.why.kind === "give"; }); }).length, nTagOut = out.filter(function (p) { return p.steps.length && p.tagOut && p.tagOut.length; }).length;
-    notes.unshift("Position swap: " + vc.solid + " Solid (ticked), " + vc.mixed + " Mixed, " + vc.fragile + " Fragile \u00b7 fades stay out, cores and pieces may move (" + nTagOut + " swap" + (nTagOut === 1 ? "" : "s") + " take one out, marked), no swap gives up " + SWAP_TOOLS.posGive + "+ projected points" + (nGive ? " (" + nGive + " entr" + (nGive === 1 ? "y's" : "ies'") + " best swap passed over for it)" : "")); swapToolsPaint(); }
+    notes.unshift("Position swap: " + vc.solid + " Solid (ticked), " + vc.mixed + " Mixed, " + vc.fragile + " Fragile \u00b7 fades stay out, cores and pieces stay in, no one else past " + Math.round(100 * TAGS.cap) + "% of your entries (" + out.filter(function (p) { return p.held && p.held.kind === "cap"; }).length + " held for it), no swap gives up " + SWAP_TOOLS.posGive + "+ projected points" + (nGive ? " (" + nGive + " entr" + (nGive === 1 ? "y's" : "ies'") + " best swap passed over for it)" : "")); swapToolsPaint(); }
   var nDead = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "dead"; }).length, nDrop = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "drop"; }).length;
   var nCore = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "core"; }).length;
   if (nDead || nDrop || nCore) notes.unshift("Held by your rules: " + nDead + " lineup(s) with a top-1% chance under " + (100 * SWAP_HOLD.top1).toFixed(1) + "%, " + nDrop + " swap(s) lowering ownership over " + Math.round(100 * SWAP_HOLD.drop) + "%" + (nCore ? ", " + nCore + " that would take a core player out" : ""));
@@ -8531,7 +8549,7 @@ function renderSwap() {
       var vd = POS && p.steps.length && p.verdict ? p.verdict : null;
       var st = p.steps.length ? '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="swapAcc" data-id="' + esc(id) + '"' + (SWAP.acc[id] ? " checked" : "") + "> Accept</label>" +
           (vd ? ' <b class="swv" data-verdict="' + vd.cls + '" title="' + esc(swapVerdictTip(vd)) + '" style="color:var(' + (vd.cls === "solid" ? "--live" : vd.cls === "mixed" ? "--warn, #e0a030" : "--muted, #888") + ')">' + vd.cls.charAt(0).toUpperCase() + vd.cls.slice(1) + "</b>" : "") :
-        x.h ? '<span title="' + esc(swapHeldTxt(x.h, nm)) + '">Held: ' + (x.h.kind === "core" ? "would take a core out" : x.h.kind === "dead" ? "top-1% chance " + (100 * x.h.top1).toFixed(1) + "%" : "ownership " + Math.round(100 * x.h.drop) + "%") + "</span>" :
+        x.h ? '<span title="' + esc(swapHeldTxt(x.h, nm)) + '">Held: ' + (x.h.kind === "cap" ? "past the " + Math.round(100 * TAGS.cap) + "% cap" : x.h.kind === "core" ? "would take a core out" : x.h.kind === "dead" ? "top-1% chance " + (100 * x.h.top1).toFixed(1) + "%" : "ownership " + Math.round(100 * x.h.drop) + "%") + "</span>" :
         x.outLeft.length ? '<span class="bad">Out player left: swap by hand</span>' : (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? "No payouts" : "Keep";
       return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (vd ? ' data-verdict="' + vd.cls + '"' + (vd.cls === "fragile" ? ' style="opacity:.55"' : "") : "") + (x.act || SWAP.showAll ? "" : " hidden") + '><td title="' + esc(p0.contest) + '">' + esc(short(p0.contest)) + "</td>" +
         '<td class="mono">\u2026' + esc(id.slice(-4)) + (p0.rank ? " \u00b7 #" + p0.rank : "") + (p0.now != null ? " \u00b7 " + p0.now : "") + "</td>" +

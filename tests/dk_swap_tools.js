@@ -212,13 +212,25 @@ const { chromium } = require("playwright");
   check("position: only Solid is ticked; Mixed and Fragile are not, Fragile is dim; the row shows the win chance with the dollars small under it",
         p5.accOk && p5.rows.length === p5.withSw && p5.rows.every(r => (r[0] === "solid") === r[2] && (r[0] === "fragile") === (r[1] === "0.55") && r[3].toLowerCase() === r[0] && r[4]) && /^Win chance/.test(p5.head), JSON.stringify([p5.rows, p5.head]));
   check("position: a fade never comes in (the player LATE SWAP brought in most, faded), and no proposed lineup gives up 5 or more projected points", !!FADE && p5.ins.indexOf(FADE) < 0 && p5.give.every(g => g < 5), JSON.stringify([FADE, p5.ins.indexOf(FADE), p5.give]));
-  // a core swapped out is allowed and marked: tag the player the run took out most, run again
+  // the cap (2026-12-25, Jon): the ticked swaps take no one who is not a core or piece past 40% of the entries; with the cap at nothing every swap is held for it
+  const cap = await pg.evaluate(async () => {
+    const keep = swapTagKeep(), all = SWAP.ent.rows, lim = Math.floor(TAGS.cap * all.length + 1e-9), c0 = {}, c1 = {};
+    all.forEach(r => r.ids.forEach(id => { c0[id] = (c0[id] || 0) + 1; }));
+    all.forEach(r => { const p = SWAP.res.find(x => x.entryId === r.entryId), ids = p && SWAP.acc[r.entryId] && p.steps.length ? p.steps[p.steps.length - 1].ids : r.ids; ids.forEach(id => { c1[id] = (c1[id] || 0) + 1; }); });
+    const over = Object.keys(c1).filter(id => !keep[id] && c1[id] > Math.max(c0[id] || 0, lim));
+    const was = TAGS.cap; TAGS.cap = 0; $("swapPos").click(); await new Promise(r => setTimeout(r, 300)); while (/…|searched/.test($("swapStatus").textContent)) await new Promise(r => setTimeout(r, 200));
+    const held = SWAP.res.filter(p => p.held && p.held.kind === "cap").length, sw = SWAP.res.filter(p => p.steps.length).length, txt = /past the 0% cap/.test($("swapTbl").textContent); TAGS.cap = was;
+    const w1 = swapReady().word, sa = window.swapActual; window.swapActual = () => ({ games: {} }); const w2 = swapReady().word; window.swapActual = sa;
+    return { over, held, sw, txt, w1, w2 }; });
+  check("position: the News swap's 40% cap holds here too (no ticked swap takes a non-core past it); with the cap at nothing every swap is held for it and says so", cap.over.length === 0 && cap.held > 0 && cap.sw === 0 && cap.txt, JSON.stringify(cap));
+  check("position: Ready needs standings that show the started games (stale files: it says to add fresh standings)", cap.w1 !== "Ready" || /^Add fresh standings first/.test(cap.w2), JSON.stringify([cap.w1, cap.w2]));
+  // a core is never swapped out (2026-12-25, Jon; PREVIOUS: allowed and marked): tag the player the run took out most, run again
   const O = p5.outs.sort((a, b) => p5.outs.filter(x => x === b).length - p5.outs.filter(x => x === a).length)[0];
   await pg.evaluate(O => { state.stars[O] = 1; save(); renderPlayers(); }, O);
   await run("#swapPos"); const p6 = await pos();
-  check("position: a core may be swapped out, and the row is marked when one is", p6.outs.indexOf(O) >= 0 && p6.tagOut > 0 && p6.marks > 0, JSON.stringify([O, p6.outs.indexOf(O), p6.tagOut, p6.marks]));
+  check("position: a core is never swapped out (the News swap's tags hold here too)", p6.outs.indexOf(O) < 0 && p6.tagOut === 0 && p6.marks === 0, JSON.stringify([O, p6.outs.indexOf(O), p6.tagOut, p6.marks]));
   const lg = await pg.evaluate(() => { swapLog(swapEdits()); const L = store("dkcbb-swaplog:" + slate.draft_group_id), e = L[L.length - 1]; return { tool: e.tool, give: e.give, v: e.entries.filter(x => x.verdict).length, w: e.entries.filter(x => x.steps.length).length, tagOut: e.entries.some(x => x.tag_out) }; });
-  check("the log keeps the tool, each swap's verdict and a core / piece taken out", lg.tool === "pos" && lg.give === 5 && lg.v === lg.w && lg.w > 0 && lg.tagOut, JSON.stringify(lg));
+  check("the log keeps the tool and each swap's verdict; no core / piece is taken out", lg.tool === "pos" && lg.give === 5 && lg.v === lg.w && lg.w > 0 && !lg.tagOut, JSON.stringify(lg));
   await pg.evaluate(() => { SWAP_TOOLS.posGive = -999; state.stars = {}; });
   await run("#swapPos"); const p7 = await pos();
   check("position: the give-up cap refuses (set to refuse everything: no swap, the best swaps passed over for it)", p7.withSw === 0 && p7.skipGive > 0, JSON.stringify([p7.withSw, p7.skipGive]));
