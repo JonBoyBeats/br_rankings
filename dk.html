@@ -8113,7 +8113,47 @@ function swapRuleHtml(p) {
    (true, his choice: "Option 2"): in an entry that holds real news the other swaps may be any upgrade; false = only swaps
    that use salary the news freed or supply salary it needs. newsStep: every swap past an entry's first must add this many
    projected points. PREVIOUS: two swaps an entry, each with a changed player in or out. */
-var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive: 5, version: "cbb-2026-12-24-news-four" };
+var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive: 5, posGate: false, posBar: { key: "pct", z: 3, ahead: 0.65 }, version: "cbb-2026-12-24-news-four" };
+/* THE CONFIDENCE GATE (2026-12-25, Jon: "the position swap should be able to change anything it wants IF there's enough info to
+   confidently say so ... if it can't tell the difference between finishes with confidence just stay"). SWAP_TOOLS.posGate, OFF:
+   with it off nothing here runs and the Position swap is exactly as before. ON: every proposed swap is measured against the
+   lineup as entered on the SAME simulated nights (DKSwap.board's pair: o.conf) and is proposed, and ticked, only when it clears
+   SWAP_TOOLS.posBar: the new lineup outscores the old on posBar.ahead of the nights (ties aside) AND its gain in finishing place
+   is posBar.z times the simulation's own noise (z of posBar.key). A swap under the bar is not proposed (the entry stays; the
+   summary counts them, the card names the swap). Not Ready (swapReady) = nothing proposed. Under the gate cores and pieces may
+   move (the row marks it), the 40% cap is not applied, fades stay out, and the dead-lineup, ownership-drop and 5-point give-up
+   holds stay. WHY IT IS OFF: the 17-slate replay (1,033 position swaps re-run as of the logged swap times, versions.csv
+   cbb-2026-12-25-pos-gate) found NO bar that separates: swaps the sim put ahead on 65%+ of nights outscored the lineup as entered
+   51% of the time (144 swaps, 10 slates), and no z bin won on clearly more slates than it lost. posBar's numbers are the top
+   pre-registered bins, a placeholder, not a tested bar. */
+function swapGateOn() { return !!SWAP_TOOLS.posGate; }
+function swapConfShare(c) { var n = c && c.ahead ? c.ahead.up + c.ahead.dn : 0; return n ? c.ahead.up / n : 0; }
+function swapConfOk(c) { var B = SWAP_TOOLS.posBar, m = c && c[B.key]; return !!m && m.z >= B.z && swapConfShare(c) >= B.ahead; }
+function swapConfTxt(c) { return "ahead on " + Math.round(100 * swapConfShare(c)) + "% of simulated nights; gain " + Math.max(0, c[SWAP_TOOLS.posBar.key].z).toFixed(1) + "x the noise"; }
+function swapConfTip(c) {
+  var B = SWAP_TOOLS.posBar, f = function (k, lab, unit, mul) { return lab + " " + (c[k].d >= 0 ? "+" : "\u2212") + Math.abs(c[k].d * mul).toFixed(k === "pay" ? 2 : 1) + unit + " (" + c[k].z.toFixed(1) + "x its noise)"; };
+  return "The lineup as entered against the lineup as proposed on the same " + c.n.toLocaleString() + " simulated nights. The bar: ahead on " + Math.round(100 * B.ahead) + "%+ of nights and a finishing-place gain " + B.z + "x the noise. " +
+    [f("pct", "finishing place", " points of the field", 100), f("pay", "payout", "", 1).replace(/payout ([+\u2212])/, "payout $1$$"), f("top1", "top 1%", " pts", 100), f("top10", "top 10%", " pts", 100), f("cash", "cash", " pts", 100)].join(" \u00b7 ") +
+    ". The noise is the simulation's only: it does not know how wrong the projections are.";
+}
+/* the gate's pass over a Position swap run's proposals: one under the bar (or any, when the night is not Ready) is taken back (the
+   entry kept as entered) and kept in p.unsure {why: bar | early | dup, steps, ev, conf}. A passing swap that would now make
+   two of a contest's entries the same lineup (the engine checked it against a swap the gate took back) is taken back too. */
+function swapPosGate(out) {
+  var R = swapReady(), back = function (p, why) { p.unsure = { why: why, steps: p.steps.map(function (x) { return x.swap; }), ev: p.steps[p.steps.length - 1].score.ev, conf: p.conf || null };
+    p.steps = []; p.paysAfter = p.paysNow; p.next = p.ids.slice(); if (p.raw) p.raw.steps = []; delete p.verdict; p.tagOut = []; };
+  out.forEach(function (p) { if (p.steps.length && !(R.ready && swapConfOk(p.conf))) back(p, R.ready ? "bar" : "early"); });
+  var key = function (p, ids) { return p.cid + "|" + ids.slice().sort().join(","); }, seen = {};
+  out.forEach(function (p) { if (!p.steps.length) seen[key(p, p.ids)] = 1; });
+  out.forEach(function (p) { if (!p.steps.length) return; var k = key(p, p.steps[p.steps.length - 1].ids); if (seen[k]) back(p, "dup"); else seen[k] = 1; });
+  return R;
+}
+function swapUnsureTxt(u, nm) {
+  var sw = (u.steps || []).map(function (x) { return nm(x[0]) + " \u2192 " + nm(x[1]); }).join(", ");
+  return u.why === "early" ? "Too early to say (the night is not Ready): " + sw + " looked better" + (u.conf ? " (" + swapConfTxt(u.conf) + ")" : "") + ", not proposed"
+       : u.why === "dup" ? "Not proposed: " + sw + " would have made two of your entries in this contest the same lineup"
+       : "Looked better, but not by enough to be sure: " + sw + (u.conf ? " (" + swapConfTxt(u.conf) + ")" : "") + ". The lineup stays";
+}
 /* NBA (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap"; versions.csv nba-2026-12-23-swap-tools).
    With Process: Lean / Core the same two buttons. The NEWS is a fresher ETR file (he types no projections: "it will always just
    use the freshest ETR file"): the baseline holds every player's Proj (ETR's FPTS), tag and status, saved when the build's
@@ -8325,8 +8365,8 @@ function swapVerdictTip(v) {
 }
 async function swapRun(tool) {
   if (!slate) return "No slate.";
-  var POS = tool === "pos" && swapToolsOn(), pban = POS ? swapBan() : null;
-  var holdOf = function (own) { var h = swapHold(own); return POS && h ? Object.assign({}, h, { keep: swapTagKeep(), gain: null, give: SWAP_TOOLS.posGive }) : h; };      // 2026-12-25 (Jon): the News swap's tags hold here too (a core or piece is never swapped out); PREVIOUS: keep null, they could move, marked
+  var POS = tool === "pos" && swapToolsOn(), pban = POS ? swapBan() : null, GATE = POS && swapGateOn();      // GATE: the confidence gate (SWAP_TOOLS.posGate, off)
+  var holdOf = function (own) { var h = swapHold(own); return POS && h ? Object.assign({}, h, { keep: GATE ? null : swapTagKeep(), gain: null, give: SWAP_TOOLS.posGive }) : h; };      // 2026-12-25 (Jon): the News swap's tags hold here too (a core or piece is never swapped out); PREVIOUS: keep null, they could move, marked
   if (!SWAP.stand.length && !swapB5()) return "Add at least one contest's standings.";
   if (!SWAP.ent) return "Add your entries file.";
   var at = $("swapAt").value ? Date.parse($("swapAt").value) : Date.now(), S = Math.max(200, Math.min(5000, +$("swapNights").value || 1000));
@@ -8367,6 +8407,7 @@ async function swapRun(tool) {
       var g5 = CBB_ONLY ? typeFieldGamma(c5) : 1;
       var mo5 = Object.assign({ by: by, own: swapTypeOwn(own, c5), ours: ours5, field: Math.max(0, (c5.size || 0) - ours5.length), plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table5, M: 6, seed: swapSeed(cid5), maxSwaps: 2, chalk: 1, hc: CBB_ONLY ? SWAP_HC : 0, hold: holdOf(own) }, swapExpoHooks(EX));
       mo5.ban = POS ? pban : swapFades();      // a fade never comes in, either tool or LATE SWAP
+      if (GATE) mo5.conf = 1;
       swapJob(jobs, [mo5],
         (function (c5, cid5, g5, ours5, mo5) { return function (res5) {
       if (POS) swapVerdict(res5, mo5, 2, nights1);
@@ -8392,6 +8433,7 @@ async function swapRun(tool) {
     var EXa = swapExpoCopy(EX);       // the other chalk assumption's proposals: the same cap from the state before this contest
     var mo = Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: swapSeed(cid), maxSwaps: 2, chalk: chalk, hc: CBB_ONLY ? SWAP_HC : 0, hold: holdOf(own) }, swapExpoHooks(EX));
     mo.ban = POS ? pban : swapFades();
+    if (GATE) mo.conf = 1;
     swapJob(jobs, POS ? [mo] : [mo,
       Object.assign({ by: by, own: own, standings: st, ours: ours, plays: plays, roster: roster, fb: fb, at: at, nights: nights, ids: ids, table: table, M: 6, seed: CBB_ONLY ? swapSeed(cid) : 20261121, maxSwaps: 2, chalk: alt, hc: CBB_ONLY ? SWAP_HC : 0, hold: swapHold(own), ban: swapFades() }, swapExpoHooks(EXa))],
       (function (f, st, c, cid, mode, fit, chalk, alt, mo) { return function (res, resAlt) {
@@ -8420,15 +8462,22 @@ async function swapRun(tool) {
   SWAP.nostats = ls.unknown.map(function (e) { return { game: evGame[e], fpts: false }; }).concat(ls.fpts.map(function (e) { return { game: evGame[e], fpts: true }; }));
   SWAP.live = gamesLive(ls, plays, at, gstat);         // the Games bar's live points and clocks (display only)
   SWAP.res = out; SWAP.by = by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null; SWAP.tool = POS ? "pos" : null; SWAP.news = null;
+  if (GATE || SWAP.gate) SWAP.gate = GATE;
   if (POS) { var tk = swapTagKeep(); out.forEach(function (p) { p.tool = "pos"; p.tagOut = p.steps.map(function (x) { return x.swap[0]; }).filter(function (id) { return tk[id]; }); }); }
-  if (POS) swapPosCap(out);
-  out.forEach(function (p) { if (p.steps.length && (!POS || (p.verdict && p.verdict.cls === "solid"))) SWAP.acc[p.entryId] = 1; });     // the main run's pick accepted by default (the Position swap: only a Solid one)
+  var gateR = null;
+  if (POS && !GATE) swapPosCap(out);
+  if (GATE) gateR = swapPosGate(out);      // under the bar, or not Ready: not proposed (the entry stays)
+  out.forEach(function (p) { if (p.steps.length && (!POS || GATE || (p.verdict && p.verdict.cls === "solid"))) SWAP.acc[p.entryId] = 1; });     // the main run's pick accepted by default (the Position swap: only a Solid one)
   renderSwap(); renderSteps();
   var inc = {}; out.forEach(function (p) { p.steps.forEach(function (x) { inc[x.swap[1]] = (inc[x.swap[1]] || 0) + 1; }); });
   var incTxt = Object.keys(inc).sort(function (a, b) { return inc[b] - inc[a]; }).map(function (id) { var r = byId(id); return (r ? shortName(r.name) : id) + " \u00d7" + inc[id]; }).join(", ");
   if (incTxt) notes.unshift("Swaps bring in: " + incTxt);
   if (swK !== 1) notes.unshift("points still to come x " + swK.toFixed(2) + " (Gajewski runs high)");
-  if (POS) { var vc = { solid: 0, mixed: 0, fragile: 0 }; out.forEach(function (p) { if (p.steps.length && p.verdict) vc[p.verdict.cls]++; });
+  if (GATE) { var GB = SWAP_TOOLS.posBar, nUns = out.filter(function (p) { return p.unsure && p.unsure.why !== "early"; }).length, nEarly = out.filter(function (p) { return p.unsure && p.unsure.why === "early"; }).length, nG = out.filter(function (p) { return p.steps.length; }).length;
+    notes.unshift("Position swap, confidence gate: " + (gateR && !gateR.ready ? "not Ready (" + gateR.word + "), so nothing is proposed" + (nEarly ? " (" + nEarly + " swap" + (nEarly === 1 ? "" : "s") + " looked better)" : "") :
+      nG + " swap" + (nG === 1 ? "" : "s") + " clear the bar (ticked): ahead on " + Math.round(100 * GB.ahead) + "%+ of simulated nights and a gain " + GB.z + "x the noise \u00b7 " + nUns + " swap" + (nUns === 1 ? "" : "s") + " looked better but not by enough to be sure") +
+      " \u00b7 fades stay out, cores and pieces may move, no 40% cap, no swap gives up " + SWAP_TOOLS.posGive + "+ projected points"); swapToolsPaint(); }
+  else if (POS) { var vc = { solid: 0, mixed: 0, fragile: 0 }; out.forEach(function (p) { if (p.steps.length && p.verdict) vc[p.verdict.cls]++; });
     var nGive = out.filter(function (p) { return (p.skipped || []).some(function (k) { return k.why.kind === "give"; }); }).length, nTagOut = out.filter(function (p) { return p.steps.length && p.tagOut && p.tagOut.length; }).length;
     notes.unshift("Position swap: " + vc.solid + " Solid (ticked), " + vc.mixed + " Mixed, " + vc.fragile + " Fragile \u00b7 fades stay out, cores and pieces stay in, no one else past " + Math.round(100 * TAGS.cap) + "% of your entries (" + out.filter(function (p) { return p.held && p.held.kind === "cap"; }).length + " held for it), no swap gives up " + SWAP_TOOLS.posGive + "+ projected points" + (nGive ? " (" + nGive + " entr" + (nGive === 1 ? "y's" : "ies'") + " best swap passed over for it)" : "")); swapToolsPaint(); }
   var nDead = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "dead"; }).length, nDrop = out.filter(function (p) { var q = swapPick(p); return q.held && q.held.kind === "drop"; }).length;
@@ -8500,6 +8549,8 @@ function renderSwap() {
         return '<div class="sw">' + esc(nm(x.swap[0])) + " \u2192 <b>" + esc(nm(x.swap[1])) + "</b> (" + (NEWS ? (x.gain >= 0 ? "+" : "\u2212") + Math.abs(x.gain).toFixed(1) + " projected points, " + newsWhy(x) : "+$" + g.toFixed(2)) + ")</div>"; }).join("") :
         (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? '<div class="sw bad swapNoPayCard">No swap proposed: this contest has no payouts, so no swap can be valued</div>' : (p.held ? '<div class="sw swapHeld">Held: ' + esc(swapHeldTxt(p.held, nm)) + "</div>" : '<div class="sw">' + (NEWS ? "Keep it: no news swap here" : "Keep it: no swap adds expected payout") + "</div>")) +
       swapSkipHtml(p, nm) + swapRuleHtml(p) +
+      (POS && SWAP.gate && p.steps.length && p.conf ? '<div class="mut swapConfLine">' + esc("Clears the bar: " + swapConfTxt(p.conf) + ". " + swapConfTip(p.conf)) + "</div>" : "") +
+      (POS && SWAP.gate && p.unsure ? '<div class="mut swapUnsure">' + esc(swapUnsureTxt(p.unsure, nm)) + "</div>" : "") +
       (POS && p.verdict ? '<div class="mut swapVerdictLine">' + esc(p.verdict.cls.charAt(0).toUpperCase() + p.verdict.cls.slice(1) + ". " + swapVerdictTip(p.verdict)) + "</div>" : "") +
       (POS && p.tagOut && p.tagOut.length ? '<div class="bad swapTagOut">Takes out ' + esc(p.tagOut.map(function (id) { return nm(id) + " (your " + (starOn(id) ? "core" : "piece") + ")"; }).join(", ")) + "</div>" : "") +
       (NEWS ? "" : '<div class="mut">EV $' + p.cur.ev.toFixed(2) + " \u2192 $" + last.ev.toFixed(2) + " \u00b7 cash " + Math.round(100 * p.cur.cash) + "% \u2192 " + Math.round(100 * last.cash) + "% \u00b7 top 1% " +
@@ -8533,7 +8584,7 @@ function renderSwap() {
   var nDead = info.filter(function (x) { return x.h && x.h.kind === "dead"; }).length, nDrop = info.filter(function (x) { return x.h && x.h.kind === "drop"; }).length, nCoreH = info.filter(function (x) { return x.h && x.h.kind === "core"; }).length;
   var sum = $("swapSum");
   if (sum) { sum.hidden = !R.length;
-    sum.innerHTML = !R.length ? "" : (NEWS ? "<b>News swap</b> \u00b7 " : POS ? "<b>Position swap</b> \u00b7 " : "") + "<b>" + R.length + "</b> entr" + (R.length === 1 ? "y" : "ies") + " \u00b7 <b>" + nSw + "</b> with a swap \u00b7 held: <b>" + nDead + "</b> no real shot at the top, <b>" + nDrop + "</b> ownership drop" + (nCoreH ? ", <b>" + nCoreH + "</b> would take a core out" : "") + " \u00b7 accepted <b>" + nAcc + "</b> \u00b7 " + (R.length - nAct) + " with nothing to do " +
+    sum.innerHTML = !R.length ? "" : (NEWS ? "<b>News swap</b> \u00b7 " : POS ? "<b>Position swap</b> \u00b7 " : "") + "<b>" + R.length + "</b> entr" + (R.length === 1 ? "y" : "ies") + " \u00b7 <b>" + nSw + "</b> with a swap \u00b7 held: <b>" + nDead + "</b> no real shot at the top, <b>" + nDrop + "</b> ownership drop" + (nCoreH ? ", <b>" + nCoreH + "</b> would take a core out" : "") + " \u00b7 accepted <b>" + nAcc + "</b> \u00b7 " + (R.length - nAct) + " with nothing to do " + (POS && SWAP.gate ? (function (n) { return '<span id="swapUnsureN">\u00b7 <b>' + n + "</b> swap" + (n === 1 ? "" : "s") + " looked better but not by enough to be sure </span>"; })(info.filter(function (x) { return x.p.unsure; }).length) : "") +
       '<label style="display:inline-flex;gap:4px;align-items:center;margin-left:6px"><input type="checkbox" id="swapShowAll"' + (SWAP.showAll ? " checked" : "") + "> show all</label>"; }
   var short = function (c) { return String(c || "").replace(/^(CBB|NBA)\s+/i, "").replace(/\s*\[.*$/, "").replace(/\s*\(.*$/, "").slice(0, 26); };
   var sg = function (v, d) { return v == null ? "\u2013" : '<span class="' + (v > 0.0049 ? "pos" : v < -0.0049 ? "neg" : "") + '">' + (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "</span>"; };
@@ -8546,9 +8597,10 @@ function renderSwap() {
       th("top1", POS ? "Win chance" : "Top 1%", "r", "Chance of a top-1% finish: now \u2192 with the swaps; sorts by after" + (POS ? ". Expected dollars under it" : ""))) + th("status", "Status", "", POS ? "Accept, the verdict (Solid: better in every view; Mixed: in some; Fragile: in the run only), or why it is held" : "Accept, or why it is held") + '<th title="Open the full card"></th></tr></thead><tbody>' +
     info.map(function (x) {
       var p0 = x.p0, p = x.p, id = p.entryId, open = !!(SWAP.open && SWAP.open[id]);
-      var vd = POS && p.steps.length && p.verdict ? p.verdict : null;
+      var cf = POS && SWAP.gate && p.steps.length && p.conf ? p.conf : null, vd = !cf && POS && p.steps.length && p.verdict ? p.verdict : null;
       var st = p.steps.length ? '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="swapAcc" data-id="' + esc(id) + '"' + (SWAP.acc[id] ? " checked" : "") + "> Accept</label>" +
-          (vd ? ' <b class="swv" data-verdict="' + vd.cls + '" title="' + esc(swapVerdictTip(vd)) + '" style="color:var(' + (vd.cls === "solid" ? "--live" : vd.cls === "mixed" ? "--warn, #e0a030" : "--muted, #888") + ')">' + vd.cls.charAt(0).toUpperCase() + vd.cls.slice(1) + "</b>" : "") :
+          (vd ? ' <b class="swv" data-verdict="' + vd.cls + '" title="' + esc(swapVerdictTip(vd)) + '" style="color:var(' + (vd.cls === "solid" ? "--live" : vd.cls === "mixed" ? "--warn, #e0a030" : "--muted, #888") + ')">' + vd.cls.charAt(0).toUpperCase() + vd.cls.slice(1) + "</b>" : "") +
+          (cf ? ' <span class="swConf" title="' + esc(swapConfTip(cf) + (p.verdict ? " " + swapVerdictTip(p.verdict) : "")) + '" style="color:var(--live);font-size:11px">' + esc(swapConfTxt(cf)) + "</span>" : "") :
         x.h ? '<span title="' + esc(swapHeldTxt(x.h, nm)) + '">Held: ' + (x.h.kind === "cap" ? "past the " + Math.round(100 * TAGS.cap) + "% cap" : x.h.kind === "core" ? "would take a core out" : x.h.kind === "dead" ? "top-1% chance " + (100 * x.h.top1).toFixed(1) + "%" : "ownership " + Math.round(100 * x.h.drop) + "%") + "</span>" :
         x.outLeft.length ? '<span class="bad">Out player left: swap by hand</span>' : (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? "No payouts" : "Keep";
       return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (vd ? ' data-verdict="' + vd.cls + '"' + (vd.cls === "fragile" ? ' style="opacity:.55"' : "") : "") + (x.act || SWAP.showAll ? "" : " hidden") + '><td title="' + esc(p0.contest) + '">' + esc(short(p0.contest)) + "</td>" +
@@ -8612,6 +8664,9 @@ function swapLog(edits) {
   if (SWAP.tool) { entry.tool = SWAP.tool;
     if (SWAP.tool === "news" && SWAP.news) entry.news = SWAP.news;
     if (SWAP.tool === "pos") entry.give = SWAP_TOOLS.posGive;
+    if (SWAP.tool === "pos" && SWAP.gate) { entry.gate = SWAP_TOOLS.posBar;      // the confidence gate (2026-12-25): the bar, each swap's measures, the swaps it took back
+      var cz = function (c) { var o = { ahead: Math.round(1000 * swapConfShare(c)) / 1000 }; ["pay", "top1", "top10", "cash", "pct"].forEach(function (k2) { o[k2] = Math.round(100 * c[k2].z) / 100; }); return o; };
+      entry.entries.forEach(function (e, k) { var p = swapPick(SWAP.res[k]); if (p.steps.length && p.conf) e.conf = cz(p.conf); if (p.unsure) e.unsure = { why: p.unsure.why, steps: p.unsure.steps, ev: p.unsure.ev, conf: p.unsure.conf ? cz(p.unsure.conf) : null }; }); }
     entry.entries.forEach(function (e, k) { var p = swapPick(SWAP.res[k]); if (p.verdict) e.verdict = { cls: p.verdict.cls, n: p.verdict.n, of: p.verdict.of, k: p.verdict.k }; if (p.tagOut && p.tagOut.length) e.tag_out = p.tagOut;
       if (SWAP.tool === "news" && p.steps.length) e.reason = p.steps.map(function (x) { return x.kind; }); }); }
   /* each entry's contest type and its rule failures / flagship flags as entered and after, on the ownership said (2026-12-12, Jon via

@@ -165,6 +165,9 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   }, pick);
   check("NBA POSITION SWAP: the engine runs, an X never comes in, no swap gives up 5+ points, every proposed swap has a verdict and only Solid is ticked (" + pos.sw + " swaps, views: " + pos.viewKeys.join(", ") + ")",
         pos.tool === "pos" && pos.n === 12 && pos.xIn === 0 && pos.verd && pos.ticked && pos.give && /Position swap: \d+ Solid/.test(pos.msg), JSON.stringify(pos));
+  // the confidence gate (2026-12-25; SWAP_TOOLS.posGate, off by default): the same checks as college, the runs in workers
+  const GATE = require(path.join(__dirname, "dk_swap_gate.js"));
+  GATE.checks(await pg.evaluate(GATE.inPage), check, "NBA ");
   await pg.evaluate(() => { $("swapAt").value = ""; const f = $("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); });
 
   // Process: Previous: LATE SWAP as it was

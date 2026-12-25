@@ -235,6 +235,9 @@ const { chromium } = require("playwright");
   await run("#swapPos"); const p7 = await pos();
   check("position: the give-up cap refuses (set to refuse everything: no swap, the best swaps passed over for it)", p7.withSw === 0 && p7.skipGive > 0, JSON.stringify([p7.withSw, p7.skipGive]));
   await pg.evaluate(() => { SWAP_TOOLS.posGive = 5; });
+  // the confidence gate (2026-12-25; SWAP_TOOLS.posGate, off by default): tests/dk_swap_gate.js
+  const GATE = require(path.join(__dirname, "dk_swap_gate.js"));
+  GATE.checks(await pg.evaluate(GATE.inPage), check, "");
   // Uploaded ✓ moves the baseline; the news log
   const up = await pg.evaluate(([X, lo]) => { state.proj[X] = lo + 40; save(); return swapNewsRun().then(() => { const w = SWAP.res.filter(p => p.steps.length).length; swapLog(swapEdits()); const L = store("dkcbb-swaplog:" + slate.draft_group_id), e = L[L.length - 1];
     SWAP.pend = { ent: SWAP.ent, text: SWAP.entText }; renderSwapUp(); $("swapUploaded").click();

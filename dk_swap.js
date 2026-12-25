@@ -455,7 +455,35 @@
       }
       return pays ? { top1: a / S, cash: c / S, ev: pay / S, pays: pays } : { top1: a / S, cash: c / S, ev: pay / S };
     }
-    return { S: S, N: N, score: score };
+    /* pair (2026-12-25, the Position swap's confidence gate): lineup A (as entered) against lineup B (as proposed) on the SAME
+       nights. For each measure the night-by-night difference B - A, its mean d and z = mean / its standard error (0 when no
+       night differs): pay (payout), top1 / top10 / cash (in or out), pct (the share of the field beaten), ahead (+1 a night B
+       outscores A, -1 behind). ahead.up / ahead.dn: the share of nights B / A scores more. Read-only: score() is untouched. */
+    var T10 = Math.max(1, Math.ceil(0.10 * Nf));
+    function pair(e, idsA, idsB) {
+      var cols = function (ids) { return ids.filter(function (id) { return !o.started[id]; }).map(function (id) { return col[id]; }); };
+      var ja = cols(idsA), jb = cols(idsB), K = ["pay", "top1", "top10", "cash", "pct", "ahead"], sm = [0, 0, 0, 0, 0, 0], sq = [0, 0, 0, 0, 0, 0], up = 0, dn = 0, k, m;
+      var at2 = function (s, x) {       // [payout, top 1%, top 10%, cash, share of the field beaten] of a total x on night s (score()'s place)
+        if (R) { var p0 = 1 + cnt(sortedM[s], x) - (F[s][e] > x ? 1 : 0) + cnt(sorted[s], x) * R;
+          return [(cum(p0 + R) - cum(p0)) / R, clamp((T1 + 1 - p0) / R), clamp((T10 + 1 - p0) / R), clamp((paid + 1 - p0) / R), 1 - (p0 - 1 + (R - 1) / 2) / Nf]; }
+        var place = 1 + cnt(sorted[s], x) - (F[s][e] > x ? 1 : 0);
+        return [(o.table && o.table[place]) || 0, place <= T1 ? 1 : 0, place <= T10 ? 1 : 0, place <= paid ? 1 : 0, 1 - (place - 1) / N];
+      };
+      for (var s = 0; s < S; s++) {
+        var NS = NT[s], xa = START[s][e], xb = xa;
+        for (k = 0; k < ja.length; k++) xa += ja[k] == null ? 0 : NS[ja[k]];
+        for (k = 0; k < jb.length; k++) xb += jb[k] == null ? 0 : NS[jb[k]];
+        var A = at2(s, xa), B2 = at2(s, xb), sg = xb > xa ? 1 : xb < xa ? -1 : 0;
+        if (sg > 0) up++; else if (sg < 0) dn++;
+        for (m = 0; m < 5; m++) { var d = B2[m] - A[m]; sm[m] += d; sq[m] += d * d; }
+        sm[5] += sg; sq[5] += sg * sg;
+      }
+      var out = { n: S };
+      K.forEach(function (nm, i) { var mean = sm[i] / S, v = S > 1 ? (sq[i] - S * mean * mean) / (S - 1) : 0, se = v > 1e-18 ? Math.sqrt(v / S) : 0; out[nm] = { d: mean, z: se ? mean / se : 0 }; });
+      out.ahead.up = up / S; out.ahead.dn = dn / S;
+      return out;
+    }
+    return { S: S, N: N, score: score, pair: pair };
   }
   function canFillPermute(ids, slots, by) {   // can these players fill these slot labels, one each? (every order: NBA's, and the reference)
     if (ids.length !== slots.length) return false;
@@ -658,7 +686,7 @@
     var pool = hidden.filter(function (r) { return !(o.ban && o.ban[r.id]); }).map(function (r) { return r.id; });
     if (o.evalOnly) {
       var evs = {};
-      mine.forEach(function (e) { var r0 = rowOf[e], to = o.evalOnly[r0.entryId]; if (!to) return; var a0 = B.score(e, r0.ids), b0 = B.score(e, to); evs[r0.entryId] = { cur: a0, after: b0 }; });
+      mine.forEach(function (e) { var r0 = rowOf[e], to = o.evalOnly[r0.entryId]; if (!to) return; var a0 = B.score(e, r0.ids), b0 = B.score(e, to); evs[r0.entryId] = { cur: a0, after: b0 }; if (o.conf) evs[r0.entryId].conf = B.pair(e, r0.ids, to); });
       return { evals: evs, stats: { field: lineups.length, draws: stats.draws } };
     }
     /* no two of our entries in the contest the same lineup (2026-12-12, Jon via the hub, the late swap audit): the entries are
@@ -691,6 +719,9 @@
          cap); q.held keeps why and the swaps it would have made. No o.hold: as before. On the 15 logged slates (742 swaps):
          top 10% 10.8% as played -> 11.9%, better on 6 slates, worse on none; 15% to 25% gives the same result. */
       var held = null, gained = null;
+      /* o.conf (2026-12-25, the confidence gate): each proposal's paired measures, the lineup as entered against the lineup as
+         proposed on this run's nights (board's pair), worked out before any hold so a held proposal keeps its own. Unset: as before. */
+      var conf = o.conf && p.steps.length ? B.pair(e, r.ids, p.steps[p.steps.length - 1].ids) : null;
       if (o.hold && p.steps.length) {
         var HO = o.hold.own || o.own || {}, sumOwn = function (ids) { return ids.reduce(function (t, id) { return t + (HO[id] || 0); }, 0); };
         var ob = sumOwn(r.ids), oa = sumOwn(p.steps[p.steps.length - 1].ids), rel = ob > 0 ? (oa - ob) / ob : 0;
@@ -708,7 +739,7 @@
           if (p2.steps.length) {
             if (Bh) restate(Bh, e, lineups[e], p2);
             var oa2 = sumOwn(p2.steps[p2.steps.length - 1].ids), rel2 = ob > 0 ? (oa2 - ob) / ob : 0;
-            if (!(o.hold.drop != null && rel2 < -o.hold.drop)) { gained = Math.round(100 * (sumP(p2.steps[p2.steps.length - 1].ids) - p0)) / 100; p2.skipped = []; p = p2; held = null; }
+            if (!(o.hold.drop != null && rel2 < -o.hold.drop)) { gained = Math.round(100 * (sumP(p2.steps[p2.steps.length - 1].ids) - p0)) / 100; p2.skipped = []; p = p2; held = null; if (o.conf) conf = B.pair(e, r.ids, p.steps[p.steps.length - 1].ids); }
           }
         }
         if (held) {
@@ -726,6 +757,7 @@
       if (late) q.late = true;
       if (held) q.held = held;
       if (gained != null) q.gain = gained;
+      if (conf) { if (Bh) conf.hc = Bh.pair(e, r.ids, (q.steps.length ? q.steps[q.steps.length - 1].ids : r.ids.map(function (id) { var x = id; (held ? held.steps : []).forEach(function (w) { if (w[0] === x) x = w[1]; }); return x; }))); q.conf = conf; }
       if (o.onEntry) o.onEntry();
       return q;
     });
