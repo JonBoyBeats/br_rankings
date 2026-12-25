@@ -134,8 +134,8 @@ Entered (top-half random) against each shadow from the same build: fill_prev_off
 - **RED** fill shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet
 - **RED** fill shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet
 - **RED** fill shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet
-- **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock
-- **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
+- **RED** fill shadow missing for 2026-12-16_158423 (standings in for 11 contests): pending: no night record yet
+- **RED** fill shadow missing for 2026-12-17_158431 (standings in for 8 contests): failed: no simulated field saved before lock
 - **RED** fill shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** fill shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** fill shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
@@ -173,8 +173,8 @@ The live cut (sim cash %) against the same bank re-cut by board value (PREVIOUS)
 - **RED** cut shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet
 - **RED** cut shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet
 - **RED** cut shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet
-- **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock
-- **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
+- **RED** cut shadow missing for 2026-12-16_158423 (standings in for 11 contests): pending: no night record yet
+- **RED** cut shadow missing for 2026-12-17_158431 (standings in for 8 contests): failed: no simulated field saved before lock
 - **RED** cut shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** cut shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** cut shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
@@ -189,8 +189,8 @@ The live cut (cash %, Keep 2,000) against the same bank re-cut by cash % at keep
 - **RED** keep shadow missing for 2026-12-12_157995 (standings in for 17 contests): pending: no night record yet
 - **RED** keep shadow missing for 2026-12-12_157997 (standings in for 7 contests): pending: no night record yet
 - **RED** keep shadow missing for 2026-12-15_158003 (standings in for 16 contests): pending: no night record yet
-- **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): failed: no simulated field saved before lock
-- **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
+- **RED** keep shadow missing for 2026-12-16_158423 (standings in for 11 contests): pending: no night record yet
+- **RED** keep shadow missing for 2026-12-17_158431 (standings in for 8 contests): failed: no simulated field saved before lock
 - **RED** keep shadow missing for 2026-12-18_158507 (standings in for 7 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report
 - **RED** keep shadow missing for 2026-12-19_158512 (standings in for 3 contests): skipped: blended private sources (gajewski+rotowire); run by hand in the morning report
 - **RED** keep shadow missing for 2026-12-20_158514 (standings in for 3 contests): skipped: blended private sources (rotowire+gajewski); run by hand in the morning report

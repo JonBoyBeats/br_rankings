@@ -2,7 +2,7 @@
 
 Stopped 2026-12-17 (cut from the nightly): lineup traits, seat rules, the Field forward tests and the shadow no longer refresh, so their rows read as of their last run; draft windows and the pod replay still update nightly.
 
-One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (2026-12-24) from the files named in each row; nothing here is computed on its own.
+One page for everything tracked, under test or awaiting a decision. Generated nightly by `scripts/nba_tracker.py` (2026-12-25) from the files named in each row; nothing here is computed on its own.
 
 Statuses: **ADOPTED-monitoring** (live, watched against its PREVIOUS) · **FORWARD TEST** (pre-registered, deciding) · **SHADOW** (graded beside, not live) · **PARKED** · **AWAITING OPERATOR** (a decision is due) · **CLOSED** (decided; kept for the record).
 
