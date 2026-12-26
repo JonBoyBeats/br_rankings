@@ -2796,8 +2796,11 @@ function tagLinePaint() {
    THE VIEW, from the saved minutes sheet (tagCost; no draw needed), all in points at Gajewski's rate (gj_fp / gj_min), whole numbers on screen,
    positive good / 0 ordinary / negative bad:
      Mins  = (his minutes - Gajewski's minutes) x rate. Absolute.
-     Floor = the slate's median raw floor - his raw floor, raw floor = (his minutes - his Low) x rate: safer than tonight's typical player.
-     Ceil  = his raw ceiling - the slate's median raw ceiling, raw ceiling = (his High - his minutes) x rate: more upside than typical.
+     Floor = the slate's median raw floor - his raw floor, raw floor = (Gajewski's minutes - his Low) x rate: safer than tonight's typical player.
+     Ceil  = his raw ceiling - the slate's median raw ceiling, raw ceiling = (his High - Gajewski's minutes) x rate: more upside than typical.
+   Both start from Gajewski's minutes (2026-12-26, Jon: his minutes "factored in" with his range), so raw floor = the tail under his minutes - Mins and
+   raw ceiling = the tail over his minutes + Mins: Mins is inside both, never to be added again. A Low above his minutes (a High under them) counts as
+   his minutes. PREVIOUS (12-24): both from his own minutes, so lowering his minutes alone made his Floor look safer.
    Low / High as the sheet saved them, prefilled or typed. The medians are over the pool players with Gajewski minutes of TAGS.viewMinG or more,
    minutes of his own above 0 and both ends of the range; a player under that still gets his numbers against them. No sheet row or no Gajewski
    minutes: blank. The view is shown only: his numbers never enter the projection the lineups are ranked on. No label, no automatic tag. */
@@ -2858,7 +2861,7 @@ function tagCost() {
     var fade = !!state.excl[r.id]; if (!usable(r) && !fade) return;
     var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), gf = num(sh.gj_fp), lo = num(sh.low != null ? sh.low : sh.floor), hi = num(sh.high), cv = CV[r.id] || null;
     var ok = hm != null && gm > 0 && gf != null, rate = ok ? gf / gm : null, live = ok && hm > 0;
-    var rawF = live && lo != null ? Math.max(0, hm - lo) * rate : null, rawC = live && hi != null ? Math.max(0, hi - hm) * rate : null;
+    var rawF = live && lo != null ? (gm - Math.min(lo, hm)) * rate : null, rawC = live && hi != null ? (Math.max(hi, hm) - gm) * rate : null;      // from Gajewski's minutes: his lean and his tail together
     if (rawF != null && rawC != null && gm >= TAGS.viewMinG - 1e-9) { fl.push(rawF); ce.push(rawC); }
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, own: own(r), tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
       share: cv ? cv.share : null, pc: cv && cv.p != null ? cv.p : null, cc: cv && cv.c != null ? cv.c : null, fcst: cv && cv.f != null ? cv.f : null, thin: !!(cv && cv.thin),
@@ -2875,8 +2878,8 @@ function tagViewHead(k) {
   var m = TAGMED, typ = m ? " Tonight's typical player (the median of the " + m.n + " pool players with " + TAGS.viewMinG + "+ Gajewski minutes on your sheet): " + m.flr.toFixed(1) + " points at risk, " + m.cel.toFixed(1) + " of upside." : " Load my sheet for it.";
   if (k === "nat") return "Natural share: how often he comes up in the Cost run's free draw, with no tags and no caps: what you get if you do nothing. Press COST for it.";
   if (k === "vmin") return "Mins: your minutes minus Gajewski's, in points at his rate. + you have him playing more. 0: you agree.";
-  if (k === "vflr") return "Floor: the points at risk between your minutes and your Low, against tonight's typical player. + safer than typical, \u2212 more to lose." + typ;
-  return "Ceil: the points of upside between your minutes and your High, against tonight's typical player. + more upside than typical, \u2212 capped." + typ;
+  if (k === "vflr") return "Floor: the points at risk from Gajewski's minutes down to your Low, against tonight's typical player. + safer than typical, \u2212 more to lose. Your Mins lean is already in it." + typ;
+  return "Ceil: the points of upside from Gajewski's minutes up to your High, against tonight's typical player. + more upside than typical, \u2212 capped. Your Mins lean is already in it." + typ;
 }
 // one Own-side cell of the Tags view: Nat (a share) or Mins / Floor / Ceil (whole points, a green / red gradient to +-TAGS.viewTop, nothing at 0)
 function tagViewCell(r, k, v) {
@@ -2889,8 +2892,8 @@ function tagViewCell(r, k, v) {
   var tip;
   if (!x || x.hm == null) tip = "No saved sheet row with Gajewski's minutes for him (save the minutes sheet, then Load my sheet)";
   else if (k === "vmin") tip = "You " + mn(x.hm) + ", Gajewski " + mn(x.gm) + ": " + tagPts(x.hm - x.gm, Math.round(10 * (x.hm - x.gm)) % 10 ? 1 : 0) + " minutes \u00d7 " + x.rate.toFixed(2) + " a minute = " + tagPts(x.edge);
-  else if (k === "vflr") tip = x.rawF == null ? (x.hm > 0 ? "No Low on your sheet for him" : "You have him at 0 minutes") : "Your Low " + mn(x.lo) + " against your " + mn(x.hm) + " minutes: " + f1(x.rawF) + " points at risk (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.flr) + " at risk (" + m.n + " players): " + tagPts(x.flr) : "");
-  else tip = x.rawC == null ? (x.hm > 0 ? "No High on your sheet for him" : "You have him at 0 minutes") : "Your High " + mn(x.hi) + " against your " + mn(x.hm) + " minutes: " + f1(x.rawC) + " points of upside (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.cel) + " of upside (" + m.n + " players): " + tagPts(x.cel) : "");
+  else if (k === "vflr") tip = x.rawF == null ? (x.hm > 0 ? "No Low on your sheet for him" : "You have him at 0 minutes") : "Your Low " + mn(Math.min(x.lo, x.hm)) + " (you have him at " + mn(x.hm) + ") against Gajewski's " + mn(x.gm) + " minutes: " + f1(x.rawF) + " points at risk (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.flr) + " at risk (" + m.n + " players): " + tagPts(x.flr) : "");
+  else tip = x.rawC == null ? (x.hm > 0 ? "No High on your sheet for him" : "You have him at 0 minutes") : "Your High " + mn(Math.max(x.hi, x.hm)) + " (you have him at " + mn(x.hm) + ") against Gajewski's " + mn(x.gm) + " minutes: " + f1(x.rawC) + " points of upside (\u00d7 " + x.rate.toFixed(2) + " a minute)" + (m ? ". Tonight's typical player has " + f1(m.cel) + " of upside (" + m.n + " players): " + tagPts(x.cel) : "");
   if (v == null) return '<span class="m r col-msrc" data-v="' + k + '" title="' + esc(tip) + '"></span>';
   var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0, lv = Math.min(TAGS.viewTop, Math.abs(n));      // halves away from 0 (-1.5 reads -2 as +1.5 reads +2)
   return '<span class="m r col-msrc tgv' + (n > 0 ? " tgp" + lv : n < 0 ? " tgn" + lv : " tg0") + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + (n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") + "</span>";
@@ -2925,7 +2928,7 @@ function tagCostPaint() {
         '<td class="r">' + cst(x.pc) + '</td><td class="r">' + cst(x.cc, x.thin) + '</td><td class="r">' + cst(x.fcst) + "</td>" +
         '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" data-tk="core" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : "") + '" title="Core (60%+). Tap again to clear">C</button> <button type="button" data-tcyc="' + esc(x.id) + '" data-tk="piece" style="height:24px;min-width:28px' + (x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Piece (10-40%). Tap again to clear">P</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td></tr>'; }).join("") +
     "</table></details>" : "") +
-    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), and your view from the sheet in points: Mins (your minutes against Gajewski\'s), Floor and Ceil (your Low and High against tonight\'s typical player). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
+    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), and your view from the sheet in points: Mins (your minutes against Gajewski\'s), Floor and Ceil (your Low and High from Gajewski\'s minutes, against tonight\'s typical player; your Mins lean is already in both). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
 }
 function renderPlayers() {
   TAGROW = null; TAGMED = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; TAGMED = tcv.med; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
@@ -4078,7 +4081,7 @@ function bankAdd(lineups, tag) {
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
    The Cost step (costRun, its own button before the bank): each pool player's natural share (Nat); the player list shows Own, Nat and his
    view of the player from the minutes sheet (Mins, Floor, Ceil: tagCost). */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-24-tags-view" };
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-26-tags-range" };
 function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 function tagTargets() {        // the shape of nbaLeanTargets: {min, max, cores, pieces, list: [{id, kind: core | piece, own, t (%)}]}
