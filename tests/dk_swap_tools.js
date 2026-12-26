@@ -199,6 +199,7 @@ const { chromium } = require("playwright");
   // ---- the Position swap ----
   const FADE = old.ins.slice().sort((a, b) => old.ins.filter(x => x === b).length - old.ins.filter(x => x === a).length)[0];      // the player LATE SWAP brought in most: faded now
   await pg.evaluate(([X, D, Z, FADE]) => { delete state.proj[X]; delete state.excl[D]; delete state.excl[Z]; delete state.proj[Z]; state.pieces = {}; state.stars = {}; state.excl[FADE] = 1; save(); renderPlayers(); }, [pick.X, pick.D, pick.Z, FADE]);
+  await pg.evaluate(() => { SWAP_TOOLS.posCards = false; });      // the table of before (NBA's still); the cards: tests/dk_swap_cards.js
   const t0 = Date.now(); const m5 = await run("#swapPos"); const tPos = Date.now() - t0;
   const pos = async () => pg.evaluate(() => { const PJ = swapHoldProj(), sum = ids => ids.reduce((t, id) => t + (PJ[id] || 0), 0), W = SWAP.res.filter(p => p.steps.length);
     return { tool: SWAP.tool, n: SWAP.res.length, withSw: W.length, cls: W.map(p => p.verdict && p.verdict.cls), views: W.map(p => p.verdict && [p.verdict.n, p.verdict.of]), accOk: W.every(p => !!SWAP.acc[p.entryId] === (p.verdict.cls === "solid")),
