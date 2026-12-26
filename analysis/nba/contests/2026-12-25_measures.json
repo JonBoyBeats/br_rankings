@@ -1,0 +1,3742 @@
+{
+ "date": "2026-12-25",
+ "slate": "nba_fri_main",
+ "contests": [
+  {
+   "contest": "Santa's Shootaround",
+   "contest_id": "91791d16-c920-44dd-93bb-68d2438e347b",
+   "entries": 18846,
+   "pods": 3141,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 18846,
+    "win": 289.6,
+    "median": 211.2,
+    "top1": 263.4,
+    "top1_over_median": 52.2,
+    "top5": 251.9,
+    "top5_over_median": 40.7,
+    "top10": 243.5,
+    "top10_over_median": 32.3,
+    "top20": 233.1,
+    "top20_over_median": 21.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Victor Wembanyama",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 11.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "LeBron James",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 13.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 16.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 17.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 22.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 23.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 29.6,
+     "drafted": 99.7
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 29.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 30.6,
+     "drafted": 99.8
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 32.1,
+     "drafted": 99.2
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 32.2,
+     "drafted": 98.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 89.8
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 33.9,
+     "drafted": 93.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.1,
+     "drafted": 74.6
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 35.5,
+     "drafted": 64.9
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.7,
+     "drafted": 14.4
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 35.8,
+     "drafted": 8.1
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 13.4
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.9,
+     "drafted": 6.5
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 36.0,
+     "drafted": 3.7
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 36.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Ziaire Williams",
+     "adp": 36.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 36.0,
+     "drafted": 1.9
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 8.3
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 5.8
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 36.0,
+     "drafted": 2.0
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 36.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 36.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Tobias Harris",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Adem Bona",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Jordan Walsh",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Zyon Pullin",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Sandro Mamukelashvili",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Matisse Thybulle",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "99307a98",
+     "adp": null,
+     "drafted": 0.0
+    },
+    {
+     "player": "1acc32d8",
+     "adp": null,
+     "drafted": 0.1
+    }
+   ],
+   "first_below_100": {
+    "player": "Quentin Grimes",
+    "adp": 32.1,
+    "drafted": 99.2
+   },
+   "drafted_bands": {
+    "99.5+": 30,
+    "60-99.5": 6,
+    "10-60": 2,
+    "<10": 29
+   },
+   "value": {
+    "field_fpoe": 12.7,
+    "top1_fpoe": 63.9,
+    "field_breakers": 2.28,
+    "top1_breakers": 4.21
+   },
+   "pairs": [
+    {
+     "pair": "Victor Wembanyama + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 7.0,
+     "lift": 2.95
+    },
+    {
+     "pair": "Victor Wembanyama + LeBron James",
+     "rounds": "1/2",
+     "share": 6.7,
+     "lift": 2.83
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.75
+    },
+    {
+     "pair": "Victor Wembanyama + Ayo Dosunmu",
+     "rounds": "1/5",
+     "share": 6.5,
+     "lift": 2.74
+    },
+    {
+     "pair": "Jamal Murray + Yaxel Lendeborg",
+     "rounds": "2/4",
+     "share": 6.3,
+     "lift": 2.65
+    },
+    {
+     "pair": "Victor Wembanyama + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 6.0,
+     "lift": 2.51
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/4",
+     "share": 5.7,
+     "lift": 2.39
+    },
+    {
+     "pair": "Jamal Murray + Aday Mara",
+     "rounds": "2/3",
+     "share": 5.6,
+     "lift": 2.36
+    },
+    {
+     "pair": "Jamal Murray + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Karl-Anthony Towns + Davion Mitchell",
+     "rounds": "1/5",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Victor Wembanyama + Derrick White",
+     "rounds": "1/4",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Victor Wembanyama + Bam Adebayo",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Jamal Murray + VJ Edgecombe",
+     "rounds": "2/5",
+     "share": 5.3,
+     "lift": 2.25
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Derrick White",
+     "rounds": "1/4",
+     "share": 5.3,
+     "lift": 2.24
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Davion Mitchell",
+     "rounds": "1/5",
+     "share": 5.3,
+     "lift": 2.24
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + OG Anunoby",
+     "rounds": "1/5",
+     "share": 5.3,
+     "lift": 2.21
+    },
+    {
+     "pair": "Jalen Brunson + Derrick White",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "LeBron James + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Walker Kessler",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Yaxel Lendeborg + VJ Edgecombe",
+     "rounds": "4/5",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Aday Mara",
+     "rounds": "1/3",
+     "share": 5.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 4.9,
+     "lift": 2.08
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Karl-Anthony Towns",
+     "rounds": "1/1",
+     "share": 4.9,
+     "lift": 2.07
+    },
+    {
+     "pair": "Karl-Anthony Towns + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 4.9,
+     "lift": 2.07
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.06
+    }
+   ],
+   "cores": [
+    {
+     "core": "Bam Adebayo + LeBron James + Victor Wembanyama",
+     "share": 1.7
+    },
+    {
+     "core": "Karl-Anthony Towns + Jamal Murray + Aday Mara",
+     "share": 1.7
+    },
+    {
+     "core": "Bam Adebayo + Victor Wembanyama + Jalen Brunson",
+     "share": 1.4
+    },
+    {
+     "core": "Jaylen Brown + Karl-Anthony Towns + Shai Gilgeous-Alexander",
+     "share": 1.3
+    },
+    {
+     "core": "LeBron James + Tyrese Maxey + Victor Wembanyama",
+     "share": 1.3
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Jalen Brunson",
+     "share": 1.2
+    },
+    {
+     "core": "Bam Adebayo + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 1.1
+    },
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Shai Gilgeous-Alexander",
+     "share": 1.0
+    },
+    {
+     "core": "Tyrese Maxey + Victor Wembanyama + Jalen Brunson",
+     "share": 1.0
+    },
+    {
+     "core": "Nikola Jokic + Tyrese Maxey + LaMelo Ball",
+     "share": 1.0
+    },
+    {
+     "core": "Jaylen Brown + Jamal Murray + Shai Gilgeous-Alexander",
+     "share": 1.0
+    },
+    {
+     "core": "Bam Adebayo + Nikola Jokic + LaMelo Ball",
+     "share": 0.9
+    },
+    {
+     "core": "Stephen Curry + Nikola Jokic + Tyrese Maxey",
+     "share": 0.9
+    },
+    {
+     "core": "Jamal Murray + Walker Kessler + Shai Gilgeous-Alexander",
+     "share": 0.9
+    },
+    {
+     "core": "Bam Adebayo + LaMelo Ball + Giannis Antetokounmpo",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Karl-Anthony Towns (6)",
+      "share": 4.9,
+      "lift": 2.07,
+      "top1": 0,
+      "avg_points": 214.4
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Jamal Murray (7)",
+      "share": 4.5,
+      "lift": 1.88,
+      "top1": 0,
+      "avg_points": 196.4
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Jamal Murray (7)",
+      "share": 4.1,
+      "lift": 1.72,
+      "top1": 14,
+      "avg_points": 226.2
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Stephen Curry (8)",
+      "share": 1.5,
+      "lift": 0.64,
+      "top1": 0,
+      "avg_points": 201.2
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Stephen Curry (8)",
+      "share": 0.7,
+      "lift": 0.31,
+      "top1": 0,
+      "avg_points": 176.7
+     },
+     {
+      "pair": "Jamal Murray (7) + Stephen Curry (8)",
+      "share": 0.7,
+      "lift": 0.28,
+      "top1": 0,
+      "avg_points": 188.4
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Victor Wembanyama",
+      "adp_rank": 1,
+      "teams": 3141,
+      "combos": [
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 10.4,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 226.0
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 221.9
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 7.6,
+        "share": 1.3,
+        "top1": 29,
+        "avg_points": 250.8
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 40,
+        "avg_points": 252.2
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 5.9,
+        "share": 1.0,
+        "top1": 23,
+        "avg_points": 250.3
+       },
+       {
+        "combo": "Victor Wembanyama + Austin Reaves (9) + LeBron James (12)",
+        "of_anchor": 4.9,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 239.5
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Stephon Castle (15)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 221.3
+       },
+       {
+        "combo": "Victor Wembanyama + Austin Reaves (9) + Jalen Brunson (11)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 238.3
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 3141,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 188.3
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 180.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 4.5,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 217.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 169.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 214.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 188.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Stephon Castle (15)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 189.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Tyrese Maxey (14)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 205.0
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 3,
+      "teams": 3141,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Tyrese Maxey (14)",
+        "of_anchor": 5.9,
+        "share": 1.0,
+        "top1": 3,
+        "avg_points": 239.0
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 5.7,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 212.5
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 227.3
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Stephon Castle (15)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 212.7
+       },
+       {
+        "combo": "Nikola Jokic + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 20,
+        "avg_points": 249.4
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Stephon Castle (15)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 199.2
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 201.1
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 3.5,
+        "share": 0.6,
+        "top1": 9,
+        "avg_points": 247.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 18846,
+    "am_share": 38.3,
+    "by_hour_pt": {
+     "03": 1289,
+     "06": 1488,
+     "07": 1516,
+     "08": 2932,
+     "13": 3958,
+     "14": 556,
+     "15": 531,
+     "16": 1182,
+     "17": 349,
+     "18": 795,
+     "19": 1829,
+     "23": 2421
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Blitzen's Buzzer Beater",
+   "contest_id": "2404b6a0-7cae-4545-aa02-8c4a1dce9e82",
+   "entries": 2976,
+   "pods": 496,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 2976,
+    "win": 280.8,
+    "median": 211.6,
+    "top1": 264.6,
+    "top1_over_median": 53.0,
+    "top5": 252.8,
+    "top5_over_median": 41.2,
+    "top10": 244.1,
+    "top10_over_median": 32.5,
+    "top20": 235.4,
+    "top20_over_median": 23.8
+   },
+   "drafted_curve": [
+    {
+     "player": "Victor Wembanyama",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 11.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "LeBron James",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 13.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 16.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 17.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 22.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 23.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 29.6,
+     "drafted": 99.4
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 29.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 30.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 32.1,
+     "drafted": 99.2
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 32.2,
+     "drafted": 97.8
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 90.9
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 33.9,
+     "drafted": 95.8
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.1,
+     "drafted": 81.9
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 35.5,
+     "drafted": 64.5
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.7,
+     "drafted": 8.3
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 35.8,
+     "drafted": 8.5
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 5.0
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.9,
+     "drafted": 8.5
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 12.9
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 36.0,
+     "drafted": 4.6
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 5.6
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 36.0,
+     "drafted": 1.2
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 36.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 5.0
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Tobias Harris",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Ziaire Williams",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Zyon Pullin",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Matisse Thybulle",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "1acc32d8",
+     "adp": null,
+     "drafted": 0.4
+    }
+   ],
+   "first_below_100": {
+    "player": "OG Anunoby",
+    "adp": 29.6,
+    "drafted": 99.4
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 7,
+    "10-60": 1,
+    "<10": 23
+   },
+   "value": {
+    "field_fpoe": 12.9,
+    "top1_fpoe": 64.9,
+    "field_breakers": 2.3,
+    "top1_breakers": 4.3
+   },
+   "pairs": [
+    {
+     "pair": "Victor Wembanyama + LeBron James",
+     "rounds": "1/2",
+     "share": 7.4,
+     "lift": 3.12
+    },
+    {
+     "pair": "Victor Wembanyama + Ayo Dosunmu",
+     "rounds": "1/5",
+     "share": 7.0,
+     "lift": 2.92
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Walker Kessler",
+     "rounds": "1/3",
+     "share": 6.7,
+     "lift": 2.79
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 6.4,
+     "lift": 2.67
+    },
+    {
+     "pair": "Jamal Murray + Yaxel Lendeborg",
+     "rounds": "2/4",
+     "share": 6.3,
+     "lift": 2.65
+    },
+    {
+     "pair": "Victor Wembanyama + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 6.2,
+     "lift": 2.63
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 6.2,
+     "lift": 2.61
+    },
+    {
+     "pair": "Karl-Anthony Towns + Davion Mitchell",
+     "rounds": "1/5",
+     "share": 6.0,
+     "lift": 2.51
+    },
+    {
+     "pair": "Victor Wembanyama + Derrick White",
+     "rounds": "1/4",
+     "share": 5.8,
+     "lift": 2.43
+    },
+    {
+     "pair": "LeBron James + Derrick White",
+     "rounds": "2/4",
+     "share": 5.7,
+     "lift": 2.39
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Karl-Anthony Towns",
+     "rounds": "1/1",
+     "share": 5.6,
+     "lift": 2.36
+    },
+    {
+     "pair": "Victor Wembanyama + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Aday Mara",
+     "rounds": "1/3",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "LeBron James + Ayo Dosunmu",
+     "rounds": "2/5",
+     "share": 5.3,
+     "lift": 2.22
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + OG Anunoby",
+     "rounds": "1/5",
+     "share": 5.2,
+     "lift": 2.2
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/4",
+     "share": 5.2,
+     "lift": 2.17
+    },
+    {
+     "pair": "Victor Wembanyama + Bam Adebayo",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Karl-Anthony Towns + OG Anunoby",
+     "rounds": "1/5",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Jamal Murray + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Jamal Murray + Aday Mara",
+     "rounds": "2/3",
+     "share": 5.0,
+     "lift": 2.12
+    },
+    {
+     "pair": "Jamal Murray + VJ Edgecombe",
+     "rounds": "2/5",
+     "share": 5.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Jayson Tatum + Jaylen Brown",
+     "rounds": "1/3",
+     "share": 5.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Walker Kessler + VJ Edgecombe",
+     "rounds": "3/5",
+     "share": 5.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Derrick White",
+     "rounds": "1/4",
+     "share": 4.9,
+     "lift": 2.07
+    },
+    {
+     "pair": "Jalen Brunson + Ayo Dosunmu",
+     "rounds": "2/5",
+     "share": 4.9,
+     "lift": 2.06
+    }
+   ],
+   "cores": [
+    {
+     "core": "Jaylen Brown + Karl-Anthony Towns + Shai Gilgeous-Alexander",
+     "share": 1.7
+    },
+    {
+     "core": "Bam Adebayo + LeBron James + Victor Wembanyama",
+     "share": 1.6
+    },
+    {
+     "core": "Bam Adebayo + LaMelo Ball + Giannis Antetokounmpo",
+     "share": 1.5
+    },
+    {
+     "core": "Karl-Anthony Towns + Jamal Murray + Aday Mara",
+     "share": 1.4
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Jalen Brunson",
+     "share": 1.3
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Austin Reaves",
+     "share": 1.3
+    },
+    {
+     "core": "Victor Wembanyama + Jalen Brunson + Austin Reaves",
+     "share": 1.3
+    },
+    {
+     "core": "Nikola Jokic + LaMelo Ball + Stephon Castle",
+     "share": 1.2
+    },
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Shai Gilgeous-Alexander",
+     "share": 1.1
+    },
+    {
+     "core": "Bam Adebayo + Victor Wembanyama + Jalen Brunson",
+     "share": 1.0
+    },
+    {
+     "core": "LeBron James + Tyrese Maxey + Victor Wembanyama",
+     "share": 1.0
+    },
+    {
+     "core": "Jaylen Brown + Jamal Murray + Shai Gilgeous-Alexander",
+     "share": 1.0
+    },
+    {
+     "core": "Karl-Anthony Towns + Walker Kessler + Shai Gilgeous-Alexander",
+     "share": 1.0
+    },
+    {
+     "core": "Stephen Curry + Nikola Jokic + Stephon Castle",
+     "share": 1.0
+    },
+    {
+     "core": "Stephen Curry + Nikola Jokic + Tyrese Maxey",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Karl-Anthony Towns (6)",
+      "share": 5.6,
+      "lift": 2.36,
+      "top1": 0,
+      "avg_points": 217.5
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Jamal Murray (7)",
+      "share": 4.0,
+      "lift": 1.69,
+      "top1": 0,
+      "avg_points": 194.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Jamal Murray (7)",
+      "share": 3.9,
+      "lift": 1.65,
+      "top1": 0,
+      "avg_points": 229.0
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Stephen Curry (8)",
+      "share": 1.7,
+      "lift": 0.73,
+      "top1": 0,
+      "avg_points": 207.5
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Stephen Curry (8)",
+      "share": 0.9,
+      "lift": 0.38,
+      "top1": 0,
+      "avg_points": 179.1
+     },
+     {
+      "pair": "Jamal Murray (7) + Stephen Curry (8)",
+      "share": 0.5,
+      "lift": 0.2,
+      "top1": 0,
+      "avg_points": 181.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Victor Wembanyama",
+      "adp_rank": 1,
+      "teams": 496,
+      "combos": [
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 9.9,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 225.3
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 7.9,
+        "share": 1.3,
+        "top1": 4,
+        "avg_points": 252.8
+       },
+       {
+        "combo": "Victor Wembanyama + Austin Reaves (9) + LeBron James (12)",
+        "of_anchor": 7.7,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 243.9
+       },
+       {
+        "combo": "Victor Wembanyama + Austin Reaves (9) + Jalen Brunson (11)",
+        "of_anchor": 7.7,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 239.0
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 221.8
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 3,
+        "avg_points": 250.7
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 247.5
+       },
+       {
+        "combo": "Victor Wembanyama + Bam Adebayo (13) + Tyrese Maxey (14)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 224.3
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 496,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 9.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 179.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Stephon Castle (15)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 187.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 220.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 190.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Tyrese Maxey (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 205.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Stephon Castle (15)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 178.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 191.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 219.9
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 3,
+      "teams": 496,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Stephon Castle (15)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 213.7
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Stephon Castle (15)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 201.9
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 227.1
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 211.5
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Tyrese Maxey (14)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 239.4
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 201.0
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 2,
+        "avg_points": 246.7
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 228.6
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 2976,
+    "am_share": 12.2,
+    "by_hour_pt": {
+     "03": 317,
+     "06": 16,
+     "07": 7,
+     "08": 24,
+     "13": 940,
+     "14": 122,
+     "15": 134,
+     "16": 238,
+     "17": 65,
+     "18": 134,
+     "19": 382,
+     "23": 597
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Christmas Layup Line",
+   "contest_id": "606b68fd-c51a-454f-986f-6e815d8b56c3",
+   "entries": 654,
+   "pods": 109,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 654,
+    "win": 267.6,
+    "median": 212.0,
+    "top1": 261.9,
+    "top1_over_median": 49.9,
+    "top5": 251.6,
+    "top5_over_median": 39.6,
+    "top10": 243.7,
+    "top10_over_median": 31.7,
+    "top20": 234.5,
+    "top20_over_median": 22.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Victor Wembanyama",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 11.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "LeBron James",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 13.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 16.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 17.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 22.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 23.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 29.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 29.9,
+     "drafted": 99.1
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 30.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 32.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 32.2,
+     "drafted": 97.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 89.9
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 33.9,
+     "drafted": 95.4
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.1,
+     "drafted": 79.8
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 35.5,
+     "drafted": 72.5
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.7,
+     "drafted": 7.3
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 35.8,
+     "drafted": 9.2
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 12.8
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 5.5
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.9,
+     "drafted": 8.3
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 36.0,
+     "drafted": 3.7
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 9.2
+    },
+    {
+     "player": "Collin Sexton",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 4.6
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 36.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 36.0,
+     "drafted": 0.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Davion Mitchell",
+    "adp": 29.9,
+    "drafted": 99.1
+   },
+   "drafted_bands": {
+    "99.5+": 30,
+    "60-99.5": 6,
+    "10-60": 1,
+    "<10": 12
+   },
+   "value": {
+    "field_fpoe": 12.8,
+    "top1_fpoe": 59.5,
+    "field_breakers": 2.29,
+    "top1_breakers": 4.29
+   },
+   "pairs": [
+    {
+     "pair": "Victor Wembanyama + Ayo Dosunmu",
+     "rounds": "1/5",
+     "share": 8.4,
+     "lift": 3.53
+    },
+    {
+     "pair": "Jamal Murray + Yaxel Lendeborg",
+     "rounds": "2/4",
+     "share": 7.2,
+     "lift": 3.02
+    },
+    {
+     "pair": "Victor Wembanyama + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 7.0,
+     "lift": 2.95
+    },
+    {
+     "pair": "Victor Wembanyama + LeBron James",
+     "rounds": "1/2",
+     "share": 6.4,
+     "lift": 2.7
+    },
+    {
+     "pair": "Jamal Murray + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 6.3,
+     "lift": 2.66
+    },
+    {
+     "pair": "Nikola Jokic + Rudy Gobert",
+     "rounds": "1/5",
+     "share": 6.1,
+     "lift": 2.57
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jaylen Brown",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Victor Wembanyama + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Paul George + VJ Edgecombe",
+     "rounds": "4/5",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Aday Mara",
+     "rounds": "1/3",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Bam Adebayo",
+     "rounds": "1/3",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "LeBron James + Ayo Dosunmu",
+     "rounds": "2/5",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Karl-Anthony Towns + Davion Mitchell",
+     "rounds": "1/5",
+     "share": 5.4,
+     "lift": 2.27
+    },
+    {
+     "pair": "Jamal Murray + Aday Mara",
+     "rounds": "2/3",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/4",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Jalen Brunson + Ayo Dosunmu",
+     "rounds": "2/5",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Nikola Jokic + LaMelo Ball",
+     "rounds": "1/2",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "LeBron James + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Victor Wembanyama + Bam Adebayo",
+     "rounds": "1/3",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Karl-Anthony Towns",
+     "rounds": "1/1",
+     "share": 5.0,
+     "lift": 2.12
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Derrick White",
+     "rounds": "1/4",
+     "share": 5.0,
+     "lift": 2.12
+    },
+    {
+     "pair": "Austin Reaves + VJ Edgecombe",
+     "rounds": "2/5",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "Austin Reaves + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 4.9,
+     "lift": 2.07
+    }
+   ],
+   "cores": [
+    {
+     "core": "Jaylen Brown + Karl-Anthony Towns + Shai Gilgeous-Alexander",
+     "share": 1.7
+    },
+    {
+     "core": "Bam Adebayo + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 1.7
+    },
+    {
+     "core": "LeBron James + Tyrese Maxey + Victor Wembanyama",
+     "share": 1.5
+    },
+    {
+     "core": "Bam Adebayo + LeBron James + Victor Wembanyama",
+     "share": 1.5
+    },
+    {
+     "core": "Nikola Jokic + LaMelo Ball + Stephon Castle",
+     "share": 1.4
+    },
+    {
+     "core": "Stephen Curry + Tyrese Maxey + Giannis Antetokounmpo",
+     "share": 1.4
+    },
+    {
+     "core": "Stephen Curry + Nikola Jokic + Tyrese Maxey",
+     "share": 1.2
+    },
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Shai Gilgeous-Alexander",
+     "share": 1.2
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Jalen Brunson",
+     "share": 1.2
+    },
+    {
+     "core": "Bam Adebayo + Victor Wembanyama + Jalen Brunson",
+     "share": 1.2
+    },
+    {
+     "core": "Jayson Tatum + Walker Kessler + LaMelo Ball",
+     "share": 1.2
+    },
+    {
+     "core": "Jaylen Brown + Shai Gilgeous-Alexander + Austin Reaves",
+     "share": 1.2
+    },
+    {
+     "core": "Tyrese Maxey + Victor Wembanyama + Jalen Brunson",
+     "share": 1.2
+    },
+    {
+     "core": "Stephon Castle + Victor Wembanyama + Jalen Brunson",
+     "share": 1.1
+    },
+    {
+     "core": "Karl-Anthony Towns + Jamal Murray + Stephon Castle",
+     "share": 1.1
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Karl-Anthony Towns (6)",
+      "share": 5.0,
+      "lift": 2.12,
+      "top1": 0,
+      "avg_points": 214.3
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Jamal Murray (7)",
+      "share": 4.7,
+      "lift": 1.99,
+      "top1": 0,
+      "avg_points": 192.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Jamal Murray (7)",
+      "share": 3.7,
+      "lift": 1.54,
+      "top1": 0,
+      "avg_points": 228.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Stephen Curry (8)",
+      "share": 1.1,
+      "lift": 0.45,
+      "top1": 0,
+      "avg_points": 205.2
+     },
+     {
+      "pair": "Jamal Murray (7) + Stephen Curry (8)",
+      "share": 0.9,
+      "lift": 0.39,
+      "top1": 0,
+      "avg_points": 185.6
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Stephen Curry (8)",
+      "share": 0.5,
+      "lift": 0.19,
+      "top1": 0,
+      "avg_points": 181.6
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Victor Wembanyama",
+      "adp_rank": 1,
+      "teams": 109,
+      "combos": [
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 9.2,
+        "share": 1.5,
+        "top1": 4,
+        "avg_points": 254.2
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 9.2,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 222.6
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 7.3,
+        "share": 1.2,
+        "top1": 1,
+        "avg_points": 251.8
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 7.3,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 228.1
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 7.3,
+        "share": 1.2,
+        "top1": 1,
+        "avg_points": 250.2
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Stephon Castle (15)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 223.3
+       },
+       {
+        "combo": "Victor Wembanyama + Bam Adebayo (13) + Stephon Castle (15)",
+        "of_anchor": 5.5,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 201.7
+       },
+       {
+        "combo": "Victor Wembanyama + Bam Adebayo (13) + Tyrese Maxey (14)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 226.3
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 109,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 10.1,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 190.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 9.2,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 194.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 5.5,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 197.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 175.6
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Bam Adebayo (13) + Stephon Castle (15)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 171.3
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + LeBron James (12)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 165.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Walker Kessler (17)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 195.3
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 3,
+      "teams": 109,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Stephon Castle (15)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 216.1
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 7.3,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 232.7
+       },
+       {
+        "combo": "Nikola Jokic + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 1,
+        "avg_points": 250.0
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Walker Kessler (17)",
+        "of_anchor": 5.5,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 231.2
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Jaylen Brown (16)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 206.2
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 204.5
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 250.0
+       },
+       {
+        "combo": "Nikola Jokic + Austin Reaves (9) + Jalen Brunson (11)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 226.0
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 642,
+    "am_share": 53.1,
+    "by_hour_pt": {
+     "03": 29,
+     "06": 39,
+     "07": 73,
+     "08": 200,
+     "13": 91,
+     "14": 15,
+     "15": 17,
+     "16": 24,
+     "17": 10,
+     "18": 8,
+     "19": 40,
+     "23": 96
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Comet's Crossover",
+   "contest_id": "7e17110f-d7d6-4baf-85fe-43694fee650e",
+   "entries": 216,
+   "pods": 36,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 216,
+    "win": 266.7,
+    "median": 210.4,
+    "top1": 260.5,
+    "top1_over_median": 50.1,
+    "top5": 251.0,
+    "top5_over_median": 40.6,
+    "top10": 240.1,
+    "top10_over_median": 29.7,
+    "top20": 230.2,
+    "top20_over_median": 19.8
+   },
+   "drafted_curve": [
+    {
+     "player": "Victor Wembanyama",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 11.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "LeBron James",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 13.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 16.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 17.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 22.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 23.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 29.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 29.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 30.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 32.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 32.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 97.2
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 33.9,
+     "drafted": 97.2
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.1,
+     "drafted": 77.8
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 35.5,
+     "drafted": 66.7
+    },
+    {
+     "player": "Devin Vassell",
+     "adp": 35.7,
+     "drafted": 8.3
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 35.8,
+     "drafted": 5.6
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 13.9
+    },
+    {
+     "player": "Julian Champagnie",
+     "adp": 35.9,
+     "drafted": 8.3
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.9,
+     "drafted": 2.8
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Draymond Green",
+     "adp": 36.0,
+     "drafted": 13.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Mikal Bridges",
+    "adp": 33.4,
+    "drafted": 97.2
+   },
+   "drafted_bands": {
+    "99.5+": 32,
+    "60-99.5": 4,
+    "10-60": 2,
+    "<10": 7
+   },
+   "value": {
+    "field_fpoe": 12.8,
+    "top1_fpoe": 60.7,
+    "field_breakers": 2.29,
+    "top1_breakers": 3.67
+   },
+   "pairs": [
+    {
+     "pair": "Victor Wembanyama + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 9.3,
+     "lift": 3.89
+    },
+    {
+     "pair": "Victor Wembanyama + Ayo Dosunmu",
+     "rounds": "1/5",
+     "share": 9.3,
+     "lift": 3.89
+    },
+    {
+     "pair": "Jalen Brunson + Derrick White",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 3.69
+    },
+    {
+     "pair": "Jamal Murray + Yaxel Lendeborg",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 3.69
+    },
+    {
+     "pair": "Paul George + VJ Edgecombe",
+     "rounds": "4/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Bam Adebayo + Isaiah Hartenstein",
+     "rounds": "3/4",
+     "share": 7.9,
+     "lift": 3.31
+    },
+    {
+     "pair": "Jamal Murray + VJ Edgecombe",
+     "rounds": "2/5",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Victor Wembanyama + LeBron James",
+     "rounds": "1/2",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "LeBron James + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Jamal Murray + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Jamal Murray + OG Anunoby",
+     "rounds": "2/5",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Victor Wembanyama + Bam Adebayo",
+     "rounds": "1/3",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/4",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Aday Mara",
+     "rounds": "1/3",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Davion Mitchell + VJ Edgecombe",
+     "rounds": "5/5",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Davion Mitchell",
+     "rounds": "1/5",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Victor Wembanyama + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Tyrese Maxey + Ayo Dosunmu",
+     "rounds": "3/5",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Aday Mara + Josh Hart",
+     "rounds": "3/6",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Jaylen Brown + Quentin Grimes",
+     "rounds": "3/6",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Jayson Tatum + Josh Hart",
+     "rounds": "1/6",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Jamal Murray + Paul George",
+     "rounds": "2/4",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Yaxel Lendeborg + VJ Edgecombe",
+     "rounds": "4/5",
+     "share": 6.0,
+     "lift": 2.53
+    }
+   ],
+   "cores": [
+    {
+     "core": "Bam Adebayo + LeBron James + Victor Wembanyama",
+     "share": 1.9
+    },
+    {
+     "core": "Jaylen Brown + Jayson Tatum + Karl-Anthony Towns",
+     "share": 1.9
+    },
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Shai Gilgeous-Alexander",
+     "share": 1.9
+    },
+    {
+     "core": "Bam Adebayo + Victor Wembanyama + Jalen Brunson",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + Karl-Anthony Towns + Stephon Castle",
+     "share": 1.9
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Jalen Brunson",
+     "share": 1.9
+    },
+    {
+     "core": "Tyrese Maxey + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 1.4
+    },
+    {
+     "core": "LeBron James + Walker Kessler + Victor Wembanyama",
+     "share": 1.4
+    },
+    {
+     "core": "Bam Adebayo + Nikola Jokic + Jalen Brunson",
+     "share": 1.4
+    },
+    {
+     "core": "Karl-Anthony Towns + Jamal Murray + Aday Mara",
+     "share": 1.4
+    },
+    {
+     "core": "Nikola Jokic + LeBron James + Tyrese Maxey",
+     "share": 1.4
+    },
+    {
+     "core": "Jaylen Brown + Karl-Anthony Towns + Shai Gilgeous-Alexander",
+     "share": 1.4
+    },
+    {
+     "core": "Jamal Murray + Austin Reaves + Yaxel Lendeborg",
+     "share": 1.4
+    },
+    {
+     "core": "Jayson Tatum + Stephon Castle + Austin Reaves",
+     "share": 1.4
+    },
+    {
+     "core": "Bam Adebayo + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 1.4
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Jamal Murray (7)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 0,
+      "avg_points": 225.1
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Karl-Anthony Towns (6)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 0,
+      "avg_points": 219.5
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Jamal Murray (7)",
+      "share": 4.2,
+      "lift": 1.75,
+      "top1": 0,
+      "avg_points": 200.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Stephen Curry (8)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 205.5
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Stephen Curry (8)",
+      "share": 0.9,
+      "lift": 0.39,
+      "top1": 0,
+      "avg_points": 189.1
+     },
+     {
+      "pair": "Jamal Murray (7) + Stephen Curry (8)",
+      "share": 0.5,
+      "lift": 0.19,
+      "top1": 0,
+      "avg_points": 227.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Victor Wembanyama",
+      "adp_rank": 1,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Bam Adebayo (13)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 222.5
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 232.1
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 251.4
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Walker Kessler (17)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 242.1
+       },
+       {
+        "combo": "Victor Wembanyama + Bam Adebayo (13) + Stephon Castle (15)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 210.8
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Jaylen Brown (16)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 227.8
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 2,
+        "avg_points": 263.6
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 254.5
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 221.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 182.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 190.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Stephon Castle (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 191.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 184.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (9) + Bam Adebayo (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 188.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LeBron James (12) + Aday Mara (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 205.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + LeBron James (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 209.9
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 3,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + Bam Adebayo (13)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 235.0
+       },
+       {
+        "combo": "Nikola Jokic + LeBron James (12) + Tyrese Maxey (14)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 249.4
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Stephon Castle (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 212.1
+       },
+       {
+        "combo": "Nikola Jokic + Jamal Murray (7) + Stephon Castle (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 216.2
+       },
+       {
+        "combo": "Nikola Jokic + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 257.0
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 229.9
+       },
+       {
+        "combo": "Nikola Jokic + LaMelo Ball (10) + Tyrese Maxey (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 224.8
+       },
+       {
+        "combo": "Nikola Jokic + Tyrese Maxey (14) + Walker Kessler (17)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 234.5
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 39.8,
+    "by_hour_pt": {
+     "03": 14,
+     "06": 57,
+     "07": 15,
+     "13": 27,
+     "14": 5,
+     "15": 6,
+     "16": 12,
+     "17": 6,
+     "18": 11,
+     "19": 27,
+     "23": 36
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Prancer's Pick & Roll",
+   "contest_id": "a47a5fe8-2cf7-4022-b1f0-1ba7f1b81575",
+   "entries": 24,
+   "pods": 4,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 24,
+    "win": 264.6,
+    "median": 210.7,
+    "top1": 264.6,
+    "top1_over_median": 53.9,
+    "top5": 254.7,
+    "top5_over_median": 44.0,
+    "top10": 252.9,
+    "top10_over_median": 42.2,
+    "top20": 249.0,
+    "top20_over_median": 38.3
+   },
+   "drafted_curve": [
+    {
+     "player": "Victor Wembanyama",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Nikola Jokic",
+     "adp": 2.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 5.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 6.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 7.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephen Curry",
+     "adp": 9.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 9.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 10.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 11.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "LeBron James",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 13.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 14.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Stephon Castle",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 16.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": 17.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 17.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 20.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dylan Harper",
+     "adp": 21.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 22.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 23.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 24.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 25.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 29.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 29.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 30.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 32.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 32.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 33.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 33.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 35.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 35.5,
+     "drafted": 100.0
+    }
+   ],
+   "first_below_100": null,
+   "drafted_bands": {
+    "99.5+": 36,
+    "60-99.5": 0,
+    "10-60": 0,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 14.3,
+    "top1_fpoe": 52.1,
+    "field_breakers": 2.33,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Bam Adebayo + Dylan Harper",
+     "rounds": "3/4",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "LeBron James + Jared McCain",
+     "rounds": "2/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Victor Wembanyama + Ayo Dosunmu",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Karl-Anthony Towns + Stephon Castle",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Jaylen Brown + Paul George",
+     "rounds": "3/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Jamal Murray + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Austin Reaves + Davion Mitchell",
+     "rounds": "2/5",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "LeBron James + Derrick White",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Jamal Murray + Yaxel Lendeborg",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Nikola Jokic + Isaiah Hartenstein",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Rudy Gobert",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Victor Wembanyama + LeBron James",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "LeBron James + Isaiah Hartenstein",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Victor Wembanyama + Jared McCain",
+     "rounds": "1/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jalen Brunson + Ayo Dosunmu",
+     "rounds": "2/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Victor Wembanyama + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Nikola Jokic + Walker Kessler",
+     "rounds": "1/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Tyrese Maxey + Rudy Gobert",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Tyrese Maxey + Jaden McDaniels",
+     "rounds": "3/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Walker Kessler + Jaden McDaniels",
+     "rounds": "3/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Tyrese Maxey + Walker Kessler",
+     "rounds": "3/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Tyrese Maxey + Neemias Queta",
+     "rounds": "3/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jayson Tatum + VJ Edgecombe",
+     "rounds": "1/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jayson Tatum + Derrick White",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 3.5
+    }
+   ],
+   "cores": [
+    {
+     "core": "Karl-Anthony Towns + Jamal Murray + Stephon Castle",
+     "share": 8.3
+    },
+    {
+     "core": "LeBron James + Victor Wembanyama + Jalen Brunson",
+     "share": 4.2
+    },
+    {
+     "core": "Nikola Jokic + Tyrese Maxey + Walker Kessler",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + LaMelo Ball + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Karl-Anthony Towns + Stephon Castle + Shai Gilgeous-Alexander",
+     "share": 4.2
+    },
+    {
+     "core": "Jaylen Brown + Jamal Murray + Austin Reaves",
+     "share": 4.2
+    },
+    {
+     "core": "Stephen Curry + Bam Adebayo + Giannis Antetokounmpo",
+     "share": 4.2
+    },
+    {
+     "core": "Tyrese Maxey + Walker Kessler + Victor Wembanyama",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + LeBron James + Aday Mara",
+     "share": 4.2
+    },
+    {
+     "core": "Stephen Curry + Nikola Jokic + LaMelo Ball",
+     "share": 4.2
+    },
+    {
+     "core": "Bam Adebayo + Shai Gilgeous-Alexander + Austin Reaves",
+     "share": 4.2
+    },
+    {
+     "core": "Jaylen Brown + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 4.2
+    },
+    {
+     "core": "LeBron James + Walker Kessler + Victor Wembanyama",
+     "share": 4.2
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Austin Reaves",
+     "share": 4.2
+    },
+    {
+     "core": "Tyrese Maxey + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Shai Gilgeous-Alexander (5) + Karl-Anthony Towns (6)",
+      "share": 8.3,
+      "lift": 3.5,
+      "top1": 0,
+      "avg_points": 210.4
+     },
+     {
+      "pair": "Karl-Anthony Towns (6) + Jamal Murray (7)",
+      "share": 8.3,
+      "lift": 3.5,
+      "top1": 0,
+      "avg_points": 205.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Victor Wembanyama",
+      "adp_rank": 1,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + LeBron James (12)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 1,
+        "avg_points": 264.6
+       },
+       {
+        "combo": "Victor Wembanyama + Tyrese Maxey (14) + Walker Kessler (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 245.2
+       },
+       {
+        "combo": "Victor Wembanyama + LeBron James (12) + Walker Kessler (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 254.7
+       },
+       {
+        "combo": "Victor Wembanyama + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 252.9
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 151.2
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Jaylen Brown (16)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 173.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (11) + Tyrese Maxey (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 205.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + LaMelo Ball (10) + Bam Adebayo (13)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 156.4
+       }
+      ]
+     },
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 3,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + Tyrese Maxey (14) + Walker Kessler (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 249.0
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + LaMelo Ball (10)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 220.8
+       },
+       {
+        "combo": "Nikola Jokic + Stephen Curry (8) + Bam Adebayo (13)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 201.0
+       },
+       {
+        "combo": "Nikola Jokic + LeBron James (12) + Walker Kessler (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 250.2
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 50.0,
+    "by_hour_pt": {
+     "03": 3,
+     "06": 9,
+     "17": 1,
+     "18": 5,
+     "23": 6
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
