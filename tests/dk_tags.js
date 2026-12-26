@@ -89,9 +89,10 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     window.TG = { cores, pieces, fades };
     $("cbbProc").value = "tags"; renderPlayers();
   }, [NC, NP, NF]);
-  const M0 = await pg.evaluate(() => ({ line: $("tagLine").textContent, hidden: $("tagLine").hidden, fits: $("tagMeter").dataset.fits, T: tagTargets(), m: tagMeter(tagTargets()), pool: rows.filter(usable).length }));
+  const M0 = await pg.evaluate(() => ({ line: $("tagLine").textContent, hidden: $("tagLine").hidden, fits: $("tagMeter").dataset.fits, T: tagTargets(), m: tagMeter(tagTargets()), pmin: TG.pieces.reduce((t, id) => t + (Math.round(own(byId(id))) >= 10 ? 0.2 : 0.1), 0), tiers: TG.pieces.map(id => [Math.round(own(byId(id))), tagTargets().min[id]]), pool: rows.filter(usable).length }));
+  check("a piece: at least 20% at 10%+ projected ownership, 10% under it (both kinds here)", M0.tiers.every(x => x[1] === (x[0] >= 10 ? 0.2 : 0.1)) && M0.tiers.some(x => x[1] === 0.2) && M0.tiers.some(x => x[1] === 0.1), JSON.stringify(M0.tiers));
   check("the tag line shows the tags and the meter (minimums and maximums against 8 players)", !M0.hidden && /Core 60%\+ \(/.test(M0.line) && /Piece 10/.test(M0.line) && /of a lineup's 8 players/.test(M0.line) && M0.fits === "1" &&
-        Math.abs(M0.m.lo - (0.6 * NC + 0.1 * NP)) < 1e-9 && Math.abs(M0.m.hi - (NC + 0.4 * (M0.pool - NC))) < 1e-9, JSON.stringify([M0.line, M0.m, M0.pool]));
+        Math.abs(M0.m.lo - (0.6 * NC + M0.pmin)) < 1e-9 && Math.abs(M0.m.hi - (NC + 0.4 * (M0.pool - NC))) < 1e-9, JSON.stringify([M0.line, M0.m, M0.pool]));
   // ---- COST: its own button, before the bank. By default the free draw alone (Nat); "with costs" adds the forced draws. Nothing banked ----
   const V = await pg.evaluate(async FULL => {
     if (!FULL) { TAGS.costFree = 300; TAGS.costPer = 30; TAGS.costOut = 30; }
@@ -113,13 +114,19 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     // Jon's case (Gajewski 28, he has 24, 18-30: 10 at risk, 2 of upside), and a range that misses his own minutes (24, 26-22: his minutes stand in)
     const p1 = SHEET.doc.players[r1.id], raw1 = o => { SHEET.doc.players[r1.id] = Object.assign({}, p1, o); const x = tagCost().all.find(x => x.id === r1.id); SHEET.doc.players[r1.id] = p1; return [x.edge, x.rawF, x.rawC]; };
     const lean = [raw1({ min: 24, low: 18, high: 30 }), raw1({ min: 24, low: 26, high: 22 })];
-    const tmp = document.createElement("div"), KS = [["nat"], ["vmin"], ["vflr"], ["vcel"]];
+    const wr = pool.map(r => TAGROW[r.id]), wv = wr.filter(x => x.worth != null).sort((a, b) => b.worth - a.worth), hi = wv[0], loW = wv[wv.length - 1];
+    const opt = async (id, how) => { const v = r => r.status === "Out" ? 0 : proj(r) || 0, cx = Object.assign(ctx(), { progress: () => tick() }), one = async c => { const L = (await DKSim.pool(cx, Object.assign({}, drawRules(), { projSigma: undefined, z: undefined, levW: 0, poolRand: 0, conds: drawRules().conds.concat(c) }), 1)).lineups[0]; return L.ids.reduce((t, i) => t + v(byId(i)), 0); };
+      return how === "none" ? await one([]) - await one([{ type: "none", ids: [id] }]) : await one([{ type: "min", ids: [id], n: 1 }]) - await one([]); };
+    const w = { inn: wr.filter(x => x.inBest).length, signs: wv.every(x => x.inBest ? x.worth >= 0 : x.worth <= 0), chk: [hi.worth - await opt(hi.id, "none"), loW.worth - await opt(loW.id, "min")],
+      look: / tgp[1-5]/.test(tagViewCell(byId(hi.id), "worth", hi.worth)) && !/tg[pn]/.test(tagViewCell(byId(loW.id), "worth", loW.worth)), hi: hi.worth, lo: loW.worth };
+    const tmp = document.createElement("div"), KS = [["nat"], ["worth"], ["vflr"], ["vcel"]];
     const cells = r => { tmp.innerHTML = minSrcCells(r, KS); return [...tmp.children].map(e => ({ t: e.textContent, c: e.className, n: e.dataset.n, tip: e.title })); };
     const c1 = cells(r1), c2 = cells(r2), c3 = cells(r3), c4 = cells(r4), c5 = cells(r5), c6 = cells(r6), c0 = cells(pool.find(r => !SHEET.doc.players[r.id]));
     // the columns in Gajewski mode, and the signed sorts with blanks last either way
     const from0 = GJ_MODE.from; GJ_MODE.from = "2026-11-01"; const cols = minSrcCols().map(c => c[0]).join(); GJ_MODE.from = from0;
     const s0 = [view.sort, view.dir], ord = (k, d) => { view.sort = k; view.dir = d; return sortList(pool.slice()).map(r => r.id); };
-    const set = [r1.id, r2.id, r4.id, r5.id], inSet = a => a.filter(id => set.indexOf(id) >= 0), fD = ord("vflr", -1), fU = ord("vflr", 1), cD = ord("vcel", -1), mD = ord("vmin", -1), mU = ord("vmin", 1), nD = ord("nat", -1);
+    const set = [r1.id, r2.id, r4.id, r5.id], inSet = a => a.filter(id => set.indexOf(id) >= 0), fD = ord("vflr", -1), fU = ord("vflr", 1), cD = ord("vcel", -1), mD = ord("worth", -1), mU = ord("worth", 1), nD = ord("nat", -1);
+    const natTop = COSTV.rows[nD[0]].share === Math.max(...pool.map(r => COSTV.rows[r.id].share));      // on this run: the with-costs run below draws its own
     const lastBlank = a => { const i = a.findIndex(id => TAGROW[id].flr == null); return i >= 0 && a.slice(i).every(id => TAGROW[id].flr == null); };
     view.sort = s0[0]; view.dir = s0[1];
     // with costs: the forced draws; the list, the Nat hover
@@ -135,8 +142,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     state.stars = {}; state.pieces = {}; TG.cores.forEach(id => { state.stars[id] = 1; }); TG.pieces.forEach(id => { state.pieces[id] = 1; }); renderPlayers();
     const natTip = cells(pool.find(r => COSTV.rows[r.id].p != null))[0].tip;
     return { before, Q, n0, n1: BANK.lineups.length, V: { ms: COSTV.ms, full: COSTV.full, E: COSTV.E, nP: COSTV.nP, nC: COSTV.nC, baseP: COSTV.baseP, baseC: COSTV.baseC, baseE: COSTV.baseE, players: COSTV.players, drew: COSTV.drew, free: COSTV.free, outs: COSTV.outs },
-      pool: pool.length, fades: TG.fades.length, rows: C.all.length, med: C.med, x: [v3(g(r1.id)), v3(g(r2.id)), v3(g(r3.id)), v3(g(r4.id)), v3(g(r5.id)), v3(g(r6.id))], c1, c2, c3, c4, c5, c6, c0, lean, cols,
-      sorts: { fD: inSet(fD), fU: inSet(fU), cD: inSet(cD), mD: inSet(mD).concat(mD.indexOf(r6.id) > mD.indexOf(r2.id) ? ["r6 last"] : []), mU0: mU[0] === r6.id, blanksLast: lastBlank(fD) && lastBlank(fU), natTop: COSTV.rows[nD[0]].share === maxShare, ids: [r1.id, r2.id, r4.id, r5.id] },
+      pool: pool.length, fades: TG.fades.length, rows: C.all.length, med: C.med, x: [v3(g(r1.id)), v3(g(r2.id)), v3(g(r3.id)), v3(g(r4.id)), v3(g(r5.id)), v3(g(r6.id))], c1, c2, c3, c4, c5, c6, c0, lean, w, cols,
+      sorts: { fD: inSet(fD), fU: inSet(fU), cD: inSet(cD), wOK: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] >= w)))(mD.map(id => TAGROW[id].worth)), wUp: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] <= w)))(mU.map(id => TAGROW[id].worth)), blanksLast: lastBlank(fD) && lastBlank(fU), natTop, ids: [r1.id, r2.id, r4.id, r5.id] },
       ticked, costed: costed.length, nonNeg: costed.every(x => x.pc >= 0 && x.cc >= 0 && (x.fcst == null || x.fcst >= 0)), outsN: outs.length, lowFadeZero: lows.every(x => x.fcst === 0), someFade: outs.some(x => x.fcst > 0), fadeRowsBlank: C2.all.filter(x => x.tag === "fade").every(x => x.pc === null),
       projSame: pool.map(r => proj(r)).join() === pj0, firstDefault: COSTV.rows[firstDefault].share === maxShare, byHold: COSTV.rows[byHold].p === maxHold, was, now1, faded, unfaded, meta: $("costMeta").textContent, natTip,
       heads: [...document.querySelectorAll("#tagCostTbl th")].map(t => t.textContent.replace(/ [\u25be\u25b4]/, "")), marks: document.querySelectorAll("#tagCostTbl [data-risk]").length,
@@ -147,23 +154,25 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
         V.before.shown && V.before.btn && V.before.box && /Not run yet/.test(V.before.meta) && V.before.rows === V.pool + V.fades && V.before.noCost && V.before.noView && !V.before.tbl, JSON.stringify(V.before));
   check("cost, quick (the default): the free draw alone (" + (FULL ? 1000 : 300) + " lineups, nothing forced): every pool player's natural share (8 a lineup), no costs, no cost list, nothing banked",
         V.Q.full === false && V.Q.drew === V.Q.free && V.Q.free > 0 && V.Q.shares && V.Q.noCosts && !V.Q.tbl && Math.abs(V.Q.sum - 8) < 0.05 && V.Q.E === 50 && V.Q.baseE > 0 && V.n0 === 0 && /lineups drawn in/.test(V.Q.meta) && !/with costs/.test(V.Q.meta), JSON.stringify(V.Q));
-  check("view: the Tags columns are You, Own, Nat, Mins, Floor, Ceil (Own beside Nat; the minutes delta, the Nets and the marks are gone)", V.cols === "jon,own,nat,vmin,vflr,vcel" && V.marks === 0, V.cols);
+  check("view: the Tags columns are You, Own, Nat, Worth, Floor, Ceil (Own beside Nat; Mins, the minutes delta, the Nets and the marks are gone)", V.cols === "jon,own,nat,worth,vflr,vcel" && V.marks === 0, V.cols);
   check("view: the medians are over the pool players with 15+ Gajewski minutes, minutes of his own and a range (3 here, from Gajewski's minutes: raw floors 2, 6, 3 and raw ceilings 6, 2.5, 15 -> 3 and 6)", V.med && V.med.n === 3 && nearV(V.med.flr, 3) && nearV(V.med.cel, 6), JSON.stringify(V.med));
   check("view: Mins = (his minutes - Gajewski's) x Gajewski's rate; Floor = the median raw floor - his; Ceil = his raw ceiling - the median (30 / 28 at 1.00, 26-34: +2, +1, 0; 25 / 26 at 0.50, floor 14, high 31: -0.5, -3, -3.5; 20 / 20 at 1.50, 18-30: 0, 0, +9)",
         nearV(V.x[0][0], 2) && nearV(V.x[0][1], 1) && nearV(V.x[0][2], 0) && nearV(V.x[1][0], -0.5) && nearV(V.x[1][1], -3) && nearV(V.x[1][2], -3.5) && nearV(V.x[3][0], 0) && nearV(V.x[3][1], 0) && nearV(V.x[3][2], 9), JSON.stringify(V.x));
+  check("worth: 8 players in the best lineup, each at 0 or more, everyone else at 0 or less; checked against solves of its own (the best lineup without the top one, with the last one); green only above 0, no colour under",
+        V.w.inn === 8 && V.w.signs && V.w.chk.every(d => Math.abs(d) < 0.051) && V.w.look, JSON.stringify(V.w));
   check("view: Floor and Ceil carry his lean and his tail (28 / he 24, 18-30: -4, 10 at risk, 2 of upside); a Low above or a High under his minutes counts as his minutes (4 at risk, -4 of upside)",
         JSON.stringify(V.lean) === "[[-4,10,2],[-4,4,-4]]", JSON.stringify(V.lean));
-  check("view: a player under 15 Gajewski minutes gets his numbers against the medians (12 / 10 at 1.00, 2-13: +2, -5, -3); no Gajewski minutes or no sheet row: blank; his own minutes at 0: Mins only",
-        nearV(V.x[4][0], 2) && nearV(V.x[4][1], -5) && nearV(V.x[4][2], -3) && V.x[2].every(v => v === null) && nearV(V.x[5][0], -20) && V.x[5][1] === null && V.x[5][2] === null && V.c3.slice(1).every(c => c.t === "") && V.c0.slice(1).every(c => c.t === "") && V.c6[2].t === "" && V.c6[3].t === "",
+  check("view: a player under 15 Gajewski minutes gets his numbers against the medians (12 / 10 at 1.00, 2-13: +2, -5, -3); no Gajewski minutes or no sheet row: blank; his own minutes at 0: no Floor or Ceil",
+        nearV(V.x[4][0], 2) && nearV(V.x[4][1], -5) && nearV(V.x[4][2], -3) && V.x[2].every(v => v === null) && nearV(V.x[5][0], -20) && V.x[5][1] === null && V.x[5][2] === null && V.c3.slice(2).every(c => c.t === "") && V.c0.slice(2).every(c => c.t === "") && V.c6[2].t === "" && V.c6[3].t === "",
         JSON.stringify([V.x[4], V.x[2], V.x[5], V.c3, V.c0, V.c6]));
-  check("view: whole numbers with a gradient class by size (+2 -> tgp2, 0 -> tg0 and no colour, -4 (from -3.5: halves round away from 0) -> tgn4, +9 -> the darkest tgp5, -5 -> tgn5, -20 -> tgn5); Nat is a share",
-        V.c1[1].t === "+2" && / tgp2/.test(V.c1[1].c) && V.c1[3].t === "0" && / tg0/.test(V.c1[3].c) && V.c2[2].t === "\u22123" && / tgn3/.test(V.c2[2].c) && V.c2[3].t === "\u22124" && / tgn4/.test(V.c2[3].c) && V.c2[1].t === "\u22121" && V.c4[3].t === "+9" && / tgp5/.test(V.c4[3].c) &&
-        V.c5[2].t === "\u22125" && / tgn5/.test(V.c5[2].c) && / tgn5/.test(V.c6[1].c) && /%$/.test(V.c1[0].t) && V.c2[1].n === "-1" && / tgn1/.test(V.c2[1].c), JSON.stringify([V.c1, V.c2, V.c4, V.c5, V.c6[1]]));
-  check("view: the hover gives the parts (Mins: \"You 30, Gajewski 28: +2 minutes x 1.00 a minute = +2.0\"; Floor: his Low, the points at risk, tonight's typical; Ceil likewise)",
-        /^You 30, Gajewski 28: \+2 minutes \u00d7 1\.00 a minute = \+2\.0$/.test(V.c1[1].tip) && /Your Low 26 \(you have him at 30\) against Gajewski's 28 minutes: 2\.0 points at risk .*typical player has 3\.0 at risk \(3 players\): \+1\.0/.test(V.c1[2].tip) &&
-        /Your High 31 \(you have him at 25\) against Gajewski's 26 minutes: 2\.5 points of upside .*typical player has 6\.0 of upside \(3 players\): \u22123\.5/.test(V.c2[3].tip) && /No saved sheet row/.test(V.c0[1].tip), JSON.stringify([V.c1[1].tip, V.c1[2].tip, V.c2[3].tip, V.c0[1].tip]));
-  check("view: each column sorts by its signed value (Floor down: +1, 0, -3, -5 and the reverse up; Ceil down: +9 first; Mins down: the +2s, 0, -0.5, then -20; up: -20 first), a blank last either way; Nat by share",
-        V.sorts.fD.join() === [I[0], I[2], I[1], I[3]].join() && V.sorts.fU.join() === [I[3], I[1], I[2], I[0]].join() && V.sorts.cD[0] === I[2] && V.sorts.mD.slice(-1)[0] === "r6 last" && V.sorts.mD.indexOf(I[2]) < V.sorts.mD.indexOf(I[1]) && V.sorts.mU0 && V.sorts.blanksLast && V.sorts.natTop, JSON.stringify(V.sorts));
+  check("view: whole numbers with a gradient class by size (+1 -> tgp1, 0 -> tg0 and no colour, -4 (from -3.5: halves round away from 0) -> tgn4, +9 -> the darkest tgp5, -5 -> tgn5); Nat is a share",
+        V.c1[2].t === "+1" && / tgp1/.test(V.c1[2].c) && V.c1[3].t === "0" && / tg0/.test(V.c1[3].c) && V.c2[2].t === "\u22123" && / tgn3/.test(V.c2[2].c) && V.c2[3].t === "\u22124" && / tgn4/.test(V.c2[3].c) && V.c4[3].t === "+9" && / tgp5/.test(V.c4[3].c) &&
+        V.c5[2].t === "\u22125" && / tgn5/.test(V.c5[2].c) && /%$/.test(V.c1[0].t), JSON.stringify([V.c1, V.c2, V.c4, V.c5]));
+  check("view: the hover gives the parts (Floor: his Low, the points at risk, tonight's typical; Ceil likewise)",
+        /Your Low 26 \(you have him at 30\) against Gajewski's 28 minutes: 2\.0 points at risk .*typical player has 3\.0 at risk \(3 players\): \+1\.0/.test(V.c1[2].tip) &&
+        /Your High 31 \(you have him at 25\) against Gajewski's 26 minutes: 2\.5 points of upside .*typical player has 6\.0 of upside \(3 players\): \u22123\.5/.test(V.c2[3].tip) && /No saved sheet row/.test(V.c0[2].tip), JSON.stringify([V.c1[1].tip, V.c1[2].tip, V.c2[3].tip, V.c0[1].tip]));
+  check("view: each column sorts by its signed value (Floor down: +1, 0, -3, -5 and the reverse up; Ceil down: +9 first; Worth by its signed points), a blank last either way; Nat by share",
+        V.sorts.fD.join() === [I[0], I[2], I[1], I[3]].join() && V.sorts.fU.join() === [I[3], I[1], I[2], I[0]].join() && V.sorts.cD[0] === I[2] && V.sorts.wOK && V.sorts.wUp && V.sorts.blanksLast && V.sorts.natTop, JSON.stringify(V.sorts));
   check("cost, \"with costs\" ticked (remembered): the forced draws too: hold, core and skip costs all 0 or more (a player under 10% of the free draw skips at 0, a popular one can cost more); nothing is banked and a fade's row is blank",
         V.ticked && V.V.full === true && V.costed >= 0.8 * V.pool && V.nonNeg && V.lowFadeZero && V.someFade && V.V.outs === V.outsN && V.V.drew > V.V.free && V.V.E === 50 && V.V.nP === 5 && V.V.nC === 30 && V.n1 === 0 && V.fadeRowsBlank && /with costs/.test(V.meta),
         JSON.stringify([V.ticked, V.costed, V.pool, V.nonNeg, V.lowFadeZero, V.someFade, V.V, V.outsN, V.n1, V.meta]));
@@ -193,9 +202,9 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const us = rows.filter(usable).map(r => r.id), non = us.filter(id => !starOn(id));
     const doc = buildDoc();
     return { cutMs, tagMs: rec && rec.ms, K, N, rec: rec && { swapped: rec.swapped, tags: rec.tags, short: Object.keys(rec.players).filter(id => rec.players[id].short).map(nm) },
-      keptCore: TG.cores.map(id => [nm(id), Math.round(1000 * (kc[id] || 0) / K) / 10]), keptPiece: TG.pieces.map(id => [nm(id), Math.round(1000 * (kc[id] || 0) / K) / 10]),
+      keptCore: TG.cores.map(id => [nm(id), Math.round(1000 * (kc[id] || 0) / K) / 10]), keptPiece: TG.pieces.map(id => [nm(id), Math.round(1000 * (kc[id] || 0) / K) / 10, 100 * tagTargets().min[id]]),
       keptMaxNon: Math.max(...non.map(id => (kc[id] || 0) / K)), keptMaxNonWho: non.filter(id => (kc[id] || 0) > Math.floor(0.4 * K + 1e-9)).map(nm), keptFade: TG.fades.filter(id => kc[id]).length,
-      entCore: TG.cores.map(id => [nm(id), Math.round(1000 * (ent[id] || 0) / N) / 10]), entPiece: TG.pieces.map(id => [nm(id), Math.round(1000 * (ent[id] || 0) / N) / 10]),
+      entCore: TG.cores.map(id => [nm(id), Math.round(1000 * (ent[id] || 0) / N) / 10]), entPiece: TG.pieces.map(id => [nm(id), Math.round(1000 * (ent[id] || 0) / N) / 10, 100 * tagTargets().min[id]]),
       entMaxNon: Math.max(...non.map(id => (ent[id] || 0) / N)), entMaxWho: nm(non.slice().sort((a, b) => (ent[b] || 0) - (ent[a] || 0))[0]), entFade: TG.fades.filter(id => ent[id]).length,
       msg: String(msg).slice(-900), line: $("tagLine").textContent, misses: [...document.querySelectorAll('#tagLine [data-miss="1"]')].length, over: (document.querySelector("#tagLine [data-tag-over]") || {}).dataset,
       alist: LAST_ALIST && { loosened: LAST_ALIST.loosened, short: LAST_ALIST.short }, docTags: doc.tags, seats: Object.keys(PF).map(c => PF[c].length),
@@ -203,19 +212,19 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   }, FULL);
   // the cut: every piece at his 10% of the kept; a core is lifted toward 45% of the kept (the fill's supply) and the cap pressed toward 40%; with this
   // many tags on the fixture two cores and a capped player stop short of it, and the cut's record names exactly those (the fill below still holds every band)
-  const pOK = F.keptPiece.every(x => x[1] >= 10 - 0.01 && x[1] <= 40.01), cLift = F.keptCore.every(x => x[1] >= 30);
+  const pOK = F.keptPiece.every(x => x[1] >= x[2] - 0.01 && x[1] <= 40.01), cLift = F.keptCore.every(x => x[1] >= 30);
   const trueShort = F.keptCore.filter(x => x[1] < 45 - 0.01).length + (F.keptMaxNonWho || []).length;
-  check("cut: every piece in 10-40% of the kept, no fade kept, every core lifted to 30%+ of the kept", pOK && cLift && F.keptFade === 0 && F.rec && F.rec.tags, JSON.stringify([F.K, F.rec, F.keptCore, F.keptPiece, F.keptMaxNon]));
+  check("cut: every piece in his 10 or 20 to 40% of the kept, no fade kept, every core lifted to 30%+ of the kept", pOK && cLift && F.keptFade === 0 && F.rec && F.rec.tags, JSON.stringify([F.K, F.rec, F.keptCore, F.keptPiece, F.keptMaxNon]));
   check("cut: its record names exactly the targets it could not reach (a core under 45% of the kept, a player still over the 40% cap)", F.rec && F.rec.short.length === trueShort, JSON.stringify([F.rec, trueShort, F.keptCore, F.keptMaxNonWho]));
   // the fill: the cap is never passed and no fade is entered; the bands are met, bar at most one tagged player a single lineup short (with 17 tags on a
   // 260-lineup kept pool the hardest piece can end one spread lineup under: the page flags him, and the count of flags equals the count of real misses)
-  const one = 100 / F.N, missC = F.entCore.filter(x => x[1] < 60 - 0.01), missP = F.entPiece.filter(x => x[1] < 10 - 0.01 || x[1] > 40.01), miss = missC.concat(missP);
-  const near = missC.every(x => x[1] >= 60 - 2 * one - 0.01) && missP.every(x => x[1] >= 10 - one - 0.01 && x[1] <= 40.01);
+  const one = 100 / F.N, missC = F.entCore.filter(x => x[1] < 60 - 0.01), missP = F.entPiece.filter(x => x[1] < x[2] - 0.01 || x[1] > 40.01), miss = missC.concat(missP);
+  const near = missC.every(x => x[1] >= 60 - 2 * one - 0.01) && missP.every(x => x[1] >= x[2] - one - 0.01 && x[1] <= 40.01);
   check("fill: every other player at most 40% of the entries, no fade entered", F.entMaxNon <= 0.4 + 1e-9 && F.entFade === 0, JSON.stringify([F.N, F.entMaxNon, F.entMaxWho]));
-  check("fill: cores in 60%+ and pieces in 10-40% of the entries (at most one tagged player short, by a lineup)", miss.length <= 1 && near, JSON.stringify([F.N, F.seats, F.entCore, F.entPiece, F.alist, F.msg]));
+  check("fill: cores in 60%+ and pieces in their 10 or 20 to 40% of the entries (at most one tagged player short, by a lineup)", miss.length <= 1 && near, JSON.stringify([F.N, F.seats, F.entCore, F.entPiece, F.alist, F.msg]));
   check("after the fill: the tag line lists what each tagged player got against his band and flags exactly the misses; the cap is shown held", /across tonight's/.test(F.line) && F.misses === miss.length && F.over && F.over.tagOver === "0", JSON.stringify([F.line, F.misses, miss, F.over]));
   check("after the fill: one line says what the tags cost a lineup against the Cost run's best free lineups", F.price && /your tags cost -?[\d.]+ points a lineup/.test(F.price[0]) && isFinite(+F.price[1]), JSON.stringify(F.price));
-  check("the saved build records the tags (ids and shares only), and for grading each tagged player's Nat, when the Cost run was made and when the sheet was saved", F.docTags && F.docTags.version === "cbb-2026-12-26-tags-range" && F.docTags.cores.length === NC && F.docTags.pieces.length === NP && F.docTags.fades.length >= NF && F.docTags.got && F.docTags.cut && F.docTags.bands.cap === 0.4 &&
+  check("the saved build records the tags (ids and shares only), and for grading each tagged player's Nat, when the Cost run was made and when the sheet was saved", F.docTags && F.docTags.version === "cbb-2026-12-26-tags-worth" && F.docTags.cores.length === NC && F.docTags.pieces.length === NP && F.docTags.fades.length >= NF && F.docTags.got && F.docTags.cut && F.docTags.bands.cap === 0.4 &&
         F.docTags.nat && F.docTags.cores.concat(F.docTags.pieces).every(id => F.docTags.nat[id] >= 0 && F.docTags.nat[id] <= 1) && !!F.docTags.cost_at && F.docTags.cost_base > 0 && F.docTags.sheet_saved_at === "2026-12-24T00:00:00.000Z" &&
         !/gj_|"low"|"high"|"ppm"|"floor"/.test(JSON.stringify(F.docTags)), JSON.stringify(F.docTags).slice(0, 900));
   // ---- off again: the cut's repair and the fill are the 12-22 ones ----
