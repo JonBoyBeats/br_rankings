@@ -114,11 +114,14 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     // Jon's case (Gajewski 28, he has 24, 18-30: 10 at risk, 2 of upside), and a range that misses his own minutes (24, 26-22: his minutes stand in)
     const p1 = SHEET.doc.players[r1.id], raw1 = o => { SHEET.doc.players[r1.id] = Object.assign({}, p1, o); const x = tagCost().all.find(x => x.id === r1.id); SHEET.doc.players[r1.id] = p1; return [x.edge, x.rawF, x.rawC]; };
     const lean = [raw1({ min: 24, low: 18, high: 30 }), raw1({ min: 24, low: 26, high: 22 })];
-    const wr = pool.map(r => TAGROW[r.id]), wv = wr.filter(x => x.worth != null).sort((a, b) => b.worth - a.worth), hi = wv[0], loW = wv[wv.length - 1];
-    const opt = async (id, how) => { const v = r => r.status === "Out" ? 0 : proj(r) || 0, cx = Object.assign(ctx(), { progress: () => tick() }), one = async c => { const L = (await DKSim.pool(cx, Object.assign({}, drawRules(), { projSigma: undefined, z: undefined, levW: 0, poolRand: 0, conds: drawRules().conds.concat(c) }), 1)).lineups[0]; return L.ids.reduce((t, i) => t + v(byId(i)), 0); };
-      return how === "none" ? await one([]) - await one([{ type: "none", ids: [id] }]) : await one([{ type: "min", ids: [id], n: 1 }]) - await one([]); };
-    const w = { inn: wr.filter(x => x.inBest).length, signs: wv.every(x => x.inBest ? x.worth >= 0 : x.worth <= 0), chk: [hi.worth - await opt(hi.id, "none"), loW.worth - await opt(loW.id, "min")],
-      look: / tgp[1-5]/.test(tagViewCell(byId(hi.id), "worth", hi.worth)) && !/tg[pn]/.test(tagViewCell(byId(loW.id), "worth", loW.worth)), hi: hi.worth, lo: loW.worth };
+    // Worth: the search against the page's own solver: the best 5 lineups, and with N = 1 the best with / without a player for four players; then the cells
+    const pv = {}; rows.forEach(r => { pv[r.id] = r.status === "Out" ? 0 : proj(r) || 0; });
+    const so = async (c, n) => (await DKSim.solve(Object.assign(ctx(), { progress: () => tick() }), Object.assign({}, drawRules(), { projSigma: undefined, z: undefined, levW: 0, rand: 0, noCaps: true, n, conds: drawRules().conds.concat(c) }))).lineups.map(L => L.ids.reduce((t, i) => t + pv[i], 0));
+    const wr = pool.map(r => TAGROW[r.id]).filter(x => x.worth != null).sort((a, b) => b.worth - a.worth), N0 = TAGS.worthN; TAGS.worthN = 1; const W1 = await tagWorth(drawRules(), pv); TAGS.worthN = 5; const W5 = await tagWorth(drawRules(), pv); TAGS.worthN = N0;
+    const five = await so([], 5), wd = []; for (const x of [wr[0], wr[4], wr[12], wr[40]]) wd.push(W1[x.id].w - ((await so([{ type: "min", ids: [x.id], n: 1 }], 1))[0] - (await so([{ type: "none", ids: [x.id] }], 1))[0]));
+    const x5 = wr[0].id, d5 = W5[x5].w - ((await so([{ type: "min", ids: [x5], n: 1 }], 5)).reduce((t, v) => t + v, 0) - (await so([{ type: "none", ids: [x5] }], 5)).reduce((t, v) => t + v, 0)) / 5;
+    const cls = v => (tagViewCell(byId(wr[0].id), "worth", v).match(/tg[pn0]\d?/) || [""])[0];
+    const w = { n: wr.length, seats: wr.reduce((t, x) => t + x.top, 0), wd, d5, five: five.length, look: [3.2, 0.3, 0, -0.3, -2.6, -11].map(cls).join() };
     const tmp = document.createElement("div"), KS = [["nat"], ["worth"], ["vflr"], ["vcel"]];
     const cells = r => { tmp.innerHTML = minSrcCells(r, KS); return [...tmp.children].map(e => ({ t: e.textContent, c: e.className, n: e.dataset.n, tip: e.title })); };
     const c1 = cells(r1), c2 = cells(r2), c3 = cells(r3), c4 = cells(r4), c5 = cells(r5), c6 = cells(r6), c0 = cells(pool.find(r => !SHEET.doc.players[r.id]));
@@ -158,8 +161,8 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   check("view: the medians are over the pool players with 15+ Gajewski minutes, minutes of his own and a range (3 here, from Gajewski's minutes: raw floors 2, 6, 3 and raw ceilings 6, 2.5, 15 -> 3 and 6)", V.med && V.med.n === 3 && nearV(V.med.flr, 3) && nearV(V.med.cel, 6), JSON.stringify(V.med));
   check("view: Mins = (his minutes - Gajewski's) x Gajewski's rate; Floor = the median raw floor - his; Ceil = his raw ceiling - the median (30 / 28 at 1.00, 26-34: +2, +1, 0; 25 / 26 at 0.50, floor 14, high 31: -0.5, -3, -3.5; 20 / 20 at 1.50, 18-30: 0, 0, +9)",
         nearV(V.x[0][0], 2) && nearV(V.x[0][1], 1) && nearV(V.x[0][2], 0) && nearV(V.x[1][0], -0.5) && nearV(V.x[1][1], -3) && nearV(V.x[1][2], -3.5) && nearV(V.x[3][0], 0) && nearV(V.x[3][1], 0) && nearV(V.x[3][2], 9), JSON.stringify(V.x));
-  check("worth: 8 players in the best lineup, each at 0 or more, everyone else at 0 or less; checked against solves of its own (the best lineup without the top one, with the last one); green only above 0, no colour under",
-        V.w.inn === 8 && V.w.signs && V.w.chk.every(d => Math.abs(d) < 0.051) && V.w.look, JSON.stringify(V.w));
+  check("worth: the best 50 lineups fill 400 seats; the search agrees with the page's solver (one lineup each way for four players, five each way for the top one); green above 0, red under, deeper to 5",
+        V.w.n >= 40 && V.w.seats === 400 && V.w.wd.every(d => Math.abs(d) < 0.051) && Math.abs(V.w.d5) < 0.051 && V.w.look === "tgp3,tgp1,tg0,tgn1,tgn3,tgn5", JSON.stringify(V.w));
   check("view: Floor and Ceil carry his lean and his tail (28 / he 24, 18-30: -4, 10 at risk, 2 of upside); a Low above or a High under his minutes counts as his minutes (4 at risk, -4 of upside)",
         JSON.stringify(V.lean) === "[[-4,10,2],[-4,4,-4]]", JSON.stringify(V.lean));
   check("view: a player under 15 Gajewski minutes gets his numbers against the medians (12 / 10 at 1.00, 2-13: +2, -5, -3); no Gajewski minutes or no sheet row: blank; his own minutes at 0: no Floor or Ceil",
