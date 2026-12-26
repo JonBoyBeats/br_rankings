@@ -233,3 +233,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-12-23,nba_wed_main,1fcff87c-80f1-4b70-bafd-3d3b64f2116c,f0ca1caa-9a83-4482-8654-6964a7eb517c,The Layup Line,6 person drafts - $500 to first!,20,672,112,6,2026-12-23T23:41:00Z,2026-12-24T16:46:30+00:00
 2026-12-23,nba_wed_main,1fcff87c-80f1-4b70-bafd-3d3b64f2116c,4b4279e9-9931-4e04-9ade-7180843e567a,The Crossover,5 entry max - $2k to first!,5,216,36,6,2026-12-23T23:41:00Z,2026-12-24T16:45:45+00:00
 2026-12-23,nba_wed_main,1fcff87c-80f1-4b70-bafd-3d3b64f2116c,4b2f7caf-7912-42db-af31-1d226683b04a,Pick & Roll,Single Entry - $1k to first!,1,24,4,6,2026-12-23T23:41:00Z,2026-12-24T16:45:42+00:00
+2026-12-25,nba_fri_main,277c73ce-c09b-4151-9864-41580387443c,91791d16-c920-44dd-93bb-68d2438e347b,Santa's Shootaround,6 person drafts - $20k to first!,150,18846,3141,6,2026-12-25T16:41:00Z,2026-12-26T15:46:36+00:00
+2026-12-25,nba_fri_main,277c73ce-c09b-4151-9864-41580387443c,2404b6a0-7cae-4545-aa02-8c4a1dce9e82,Blitzen's Buzzer Beater,20 entry max - $1k to first!,20,2976,496,6,2026-12-25T16:41:00Z,2026-12-26T15:42:24+00:00
+2026-12-25,nba_fri_main,277c73ce-c09b-4151-9864-41580387443c,606b68fd-c51a-454f-986f-6e815d8b56c3,The Christmas Layup Line,6 person drafts - $500 to first!,20,654,109,6,2026-12-25T16:41:00Z,2026-12-26T15:42:33+00:00
+2026-12-25,nba_fri_main,277c73ce-c09b-4151-9864-41580387443c,7e17110f-d7d6-4baf-85fe-43694fee650e,Comet's Crossover,5 entry max - $2k to first!,5,216,36,6,2026-12-25T16:41:00Z,2026-12-26T15:42:36+00:00
+2026-12-25,nba_fri_main,277c73ce-c09b-4151-9864-41580387443c,a47a5fe8-2cf7-4022-b1f0-1ba7f1b81575,Prancer's Pick & Roll,Single Entry - $1k to first!,1,24,4,6,2026-12-25T16:41:00Z,2026-12-26T15:46:37+00:00
