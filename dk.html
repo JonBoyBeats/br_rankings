@@ -8124,9 +8124,12 @@ var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive:
    (10%) chance or better at the top 10 (the top 1% where that is wider), the biggest contest first: keep it beside the best change
    of 1, 2 or 3 players the sims find. No points, ownership, core / piece or 40% rule (a core or piece going out is said); a fade
    never comes in. Nothing is picked for him. cut: our points still to come marked down 6% (the flat SWAP_HC is not used here).
-   close: a gain under 3 points reads as too close to call. open: "open" when a big night gets there 1 time in 4 or better.
+   clear: more than sim noise (DKSwap.cards' clear, 2 or more):
+   the search passes over a swap that clearly lowers the top 1% or 1st, and the card reads Swap (top 10 clearly up, neither clearly
+   down), Your call (one of them clearly down on the second nights) or Keep. cash: under the cards, the lineups without that shot, a
+   line each where a swap clearly adds cash (5) or more points of cash chance and doesn't clearly cost a top 10. open: "open" when a big night gets there 1 time in 4 or better.
    PREVIOUS: posCards false (the table with its verdicts; NBA still uses it). */
-var SWAP_CARD = { min: 0.10, cut: 0.06, close: 0.03, open: 0.25, nights: 2000 };
+var SWAP_CARD = { min: 0.10, cut: 0.06, clear: 2, cash: 0.05, open: 0.25, nights: 2000 };
 /* NBA (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap"; versions.csv nba-2026-12-23-swap-tools).
    With Process: Lean / Core the same two buttons. The NEWS is a fresher ETR file (he types no projections: "it will always just
    use the freshest ETR file"): the baseline holds every player's Proj (ETR's FPTS), tag and status, saved when the build's
@@ -8487,14 +8490,19 @@ async function swapCardsRun(x) {
   // a card for each lineup with a real shot, its biggest such contest leading; the search is on that contest
   Object.keys(lu).forEach(function (key) { var L = lu[key], shot = L.z.filter(function (z) { return z.keep.top >= SWAP_CARD.min; }).sort(function (a, b) { return b.prize - a.prize || b.keep.top - a.keep.top; }); if (shot.length) C.push({ key: key, ids: L.ids, m: shot[0], z: L.z }); });
   C.sort(function (a, b) { return b.m.prize - a.m.prize || b.m.keep.top - a.m.keep.top; });
-  var few = 0;
-  for (var j = 0; j < C.length; j++) {
-    var d = C[j], m = d.m; $("swapStatus").textContent = "Searching lineup " + (j + 1) + " of " + C.length + "\u2026"; await tick();
-    var b = m.K.search(m.eid, function (ids) { return !!taken[m.cid][setKey(ids)]; }); if (b && b.few) few++;
-    var after = b && b.ids ? m.K.stats(m.eid, b.ids, b.inn) : null;
-    if (!after || after.top <= m.keep.top) { d.also = d.z.filter(function (z) { return z !== m; }); continue; }       // the second nights don't bear it out
+  var few = 0, nTop = C.length, has = {}; C.forEach(function (d) { has[d.key] = 1; });
+  var rest = Object.keys(lu).filter(function (key) { return !has[key]; }).map(function (key) { var L = lu[key], z = L.z.filter(function (y) { return y.K.paid > y.K.T; }).sort(function (a, b) { return b.fee - a.fee || b.prize - a.prize; }); return { key: key, ids: L.ids, m: z[0], z: L.z, cash: true }; })
+    .filter(function (d) { return d.m; }).sort(function (a, b) { return b.m.fee - a.m.fee || b.m.prize - a.m.prize; });
+  var todo = C.concat(rest); C = C.slice();
+  for (var j = 0; j < todo.length; j++) {
+    var d = todo[j], m = d.m, goal = d.cash ? m.K.paid : m.K.T, guard = d.cash ? [m.K.T] : m.K.T1 > 1 ? [m.K.T1, 1] : [1];
+    if (j < nTop || j % 5 === 0) { $("swapStatus").textContent = "Searching lineup " + (j + 1) + " of " + todo.length + "\u2026"; await tick(); }
+    var b = m.K.search(m.eid, function (ids) { return !!taken[m.cid][setKey(ids)]; }, goal, guard); if (b && b.few) few++;
+    var after = b && b.ids ? m.K.stats(m.eid, b.ids, b.inn) : null, up = after ? m.K.clear(m.keep.pl, after.pl, goal) : 0, worse = after ? guard.filter(function (k) { return m.K.clear(m.keep.pl, after.pl, k) <= -SWAP_CARD.clear; }) : [];
+    if (d.cash ? !after || up < SWAP_CARD.clear || worse.length || after.cash - m.keep.cash < SWAP_CARD.cash : !after || after.top <= m.keep.top) { d.also = d.z.filter(function (z) { return z !== m; }); continue; }       // the second nights don't bear it out
+    d.read = up < SWAP_CARD.clear ? "keep" : worse.length ? "call" : "swap"; d.worse = worse;
     m.keep = m.K.stats(m.eid, d.ids, b.out); m.after = after; d.out = b.out; d.inn = b.inn; d.next = b.ids; d.eids = [];
-    var nk = setKey(b.ids); d.also = [];
+    var nk = setKey(b.ids); d.also = []; if (d.cash) C.push(d);
     d.z.forEach(function (z) {
       if (z !== m) d.also.push(z);
       if (z.cid !== m.cid && taken[z.cid][nk]) { z.dup = true; return; }      // the swapped lineup is already in that contest
@@ -8506,7 +8514,7 @@ async function swapCardsRun(x) {
   var ls = DKSwap.liveState(x.by, x.plays, at, x.roster, x.fb), evGame = {}; rows.forEach(function (r) { if (r.event && !evGame[r.event]) evGame[r.event] = r.game || r.event; });
   SWAP.nolive = ls.nolive; SWAP.nopay = []; SWAP.nostats = ls.unknown.map(function (e) { return { game: evGame[e], fpts: false }; }).concat(ls.fpts.map(function (e) { return { game: evGame[e], fpts: true }; }));
   SWAP.live = gamesLive(ls, x.plays, at, x.gstat);
-  C.forEach(function (d) { d.z.forEach(function (z) { z.T = z.K.T; z.lines = z.K.lines; delete z.K; delete z.p; }); });
+  C.forEach(function (d) { d.z.forEach(function (z) { z.T = z.K.T; z.lines = z.K.lines; delete z.K; delete z.p; delete z.keep.pl; if (z.after) delete z.after.pl; }); });
   SWAP.res = out; SWAP.by = x.by; SWAP.at = at; SWAP.acc = {}; SWAP.use = {}; SWAP.open = {}; SWAP.tsort = null; SWAP.tool = "pos"; SWAP.news = null; SWAP.scale = x.scale; SWAP.cards = C;
   renderSwap(); renderSteps(); swapToolsPaint();
   var nOut = out.filter(function (p) { return p.ids.some(function (id) { return x.by[id] && x.by[id].status === "Out" && !(Date.parse(x.by[id].game_start || "") < at); }); }).length;
@@ -8514,31 +8522,34 @@ async function swapCardsRun(x) {
   var miss = SWAP.ent.rows.filter(function (r) { return (!only || r.contestId === only) && !out.some(function (p) { return p.entryId === r.entryId; }); }).length;
   if (miss) notes.push(miss + " entr" + (miss === 1 ? "y" : "ies") + " not read (no standings loaded for the contest)");
   if (few) notes.push("too many games still to tip to try 3-player swaps on " + few + " lineup" + (few === 1 ? "" : "s") + " (1 and 2 tried)");
-  return out.length + " entries read, " + C.length + " lineup" + (C.length === 1 ? "" : "s") + " with a " + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10" + (notes.length ? " \u00b7 " + notes.join(" \u00b7 ") : "");
+  return out.length + " entries read, " + nTop + " lineup" + (nTop === 1 ? "" : "s") + " with a " + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10, " + (C.length - nTop) + " more with a clear cash swap" + (notes.length ? " \u00b7 " + notes.join(" \u00b7 ") : "");
 }
 /* the cards: keep beside the best swap, the biggest contest first; Keep is where each starts */
 function swapCardsHtml(nm) {
-  var C = SWAP.cards, pc = function (v) { return Math.round(100 * v) + "%"; }, p1 = function (v) { return (100 * v).toFixed(1) + "%"; }, n0 = function (v) { return Math.round(v); }, O = SWAP.holdOwn || {};
+  var ALL = SWAP.cards, C = ALL.filter(function (d) { return !d.cash; }), CA = ALL.filter(function (d) { return d.cash; }), pc = function (v) { return Math.round(100 * v) + "%"; }, p1 = function (v) { return (100 * v).toFixed(1) + "%"; }, n0 = function (v) { return Math.round(v); }, O = SWAP.holdOwn || {};
   var ord = function (n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   var short = function (c) { return String(c || "").replace(/^(CBB|NBA)\s+/i, "").replace(/\s*\[.*$/, "").replace(/\s*\(.*$/, ""); };
-  if (!C.length) return '<div class="note" id="swapNoCards">No lineup has a ' + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10 right now. Nothing to do here.</div>";
+  var btns = function (d, i, acc) { return '<div class="pcb"><button type="button" class="pcKeep' + (acc ? "" : " on") + '" data-n="' + i + '" aria-pressed="' + !acc + '">Keep</button><button type="button" class="pcSwap' + (acc ? " on" : "") + '" data-n="' + i + '" aria-pressed="' + acc + '">Swap' + (d.eids.length > 1 ? " all " + d.eids.length + " entries" : "") + "</button></div>"; };
+  var core = function (d) { var t = (d.out || []).filter(function (id) { return starOn(id) || pieceOn(id); }); return t.length ? '<br><span class="bad">Takes out your ' + t.map(function (id) { return (starOn(id) ? "core " : "piece ") + esc(nm(id)); }).join(", ") + "</span>" : ""; };
+  var cashH = !CA.length ? "" : '<div id="swapCash"><b>Cash line only</b> <span class="mut">no real shot at the top, a clear step up at cashing</span>' + CA.map(function (d) { var i = ALL.indexOf(d), m = d.m, acc = !!SWAP.acc[m.eid];
+    return '<div class="pcard pccash" data-card-n="' + i + '"><div class="pch"><b>' + d.out.map(function (id) { return esc(nm(id)); }).join(" + ") + " \u2192 " + d.inn.map(function (id) { return esc(nm(id)); }).join(" + ") + '</b></div><div class="pcg">' + esc(short(m.name)) + ", $" + m.fee + (m.rank ? ", " + ord(m.rank) + " in the file" : "") + "<br>Cash " + pc(m.keep.cash) + ' \u2192 <b class="pos">' + pc(m.after.cash) + "</b>, projected " + n0(m.keep.mean) + " \u2192 " + n0(m.after.mean) + ", cash line " + n0(m.lines.cash) + core(d) + "</div>" + btns(d, i, acc) + "</div>"; }).join("") + "</div>";
+  if (!C.length) return '<div class="note" id="swapNoCards">No lineup has a ' + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10 right now." + (CA.length ? "" : " Nothing to do here.") + "</div>" + cashH;
   return '<div id="swapCards">' + C.map(function (d, i) {
     var m = d.m, k = m.keep, a = m.after, L = m.lines, acc = !!(d.eids && SWAP.acc[m.eid]), tl = "Top " + m.T;
     var row = function (lab, x, y, f) { var u = y == null ? 0 : f(x) === f(y) ? 0 : y > x ? 1 : -1; return "<tr><td>" + lab + "</td><td>" + f(x) + "</td>" + (a ? '<td class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + f(y) + "</td>" : "") + "</tr>"; };
     var who = function (ids) { return ids.map(function (id) { var r = SWAP.by[id] || {}; return "<div>" + esc(nm(id)) + "<span>$" + (r.salary || 0).toLocaleString() + ", " + Math.round(O[id] || 0) + "% owned</span></div>"; }).join(""); };
     var withTxt = function (s, ids) { return !s.ahead ? "none ahead" : ids.map(function (id) { return n0(s.with[id]) + (ids.length > 1 ? " " + esc(nm(id).split(" ").slice(1).join(" ")) : ""); }).join("<br>"); };
-    var gain = a ? a.top - k.top : 0, many = d.out && d.out.length > 1, o1 = a && k.big >= SWAP_CARD.open, o2 = a && a.big >= SWAP_CARD.open;
-    var read = !a ? "Keep: no swap the sims found beats it." : gain < SWAP_CARD.close ? "Too close to call: the swap is worth " + (100 * gain).toFixed(1) + " points." : "The sims like the swap: " + pc(k.top) + " \u2192 " + pc(a.top) + ".";
+    var many = d.out && d.out.length > 1, o1 = a && k.big >= SWAP_CARD.open, o2 = a && a.big >= SWAP_CARD.open;
+    var read = !a ? "Keep: no swap the sims found beats it." : d.read === "swap" ? "Swap: " + tl.toLowerCase() + " " + pc(k.top) + " \u2192 " + pc(a.top) + ", and your shot at 1st holds up." : d.read === "call" ? "Your call: " + tl.toLowerCase() + " goes up, but your shot at " + (d.worse.indexOf(1) >= 0 ? "1st" : "the top 1%") + " goes down." : "Keep: the best swap found is no clear step up.";
     var path = !a ? "" : o1 && o2 ? "Path open either way." : o2 ? "Blocked unless you swap." : o1 ? "Path open if you keep, blocked if you swap." : "Mostly blocked either way: even a big night gets there less than 1 time in " + Math.round(1 / SWAP_CARD.open) + ".";
-    var tags = (d.out || []).filter(function (id) { return starOn(id) || pieceOn(id); });
     return '<div class="pcard" data-card-n="' + i + '"><div class="pch"><b>' + (i + 1) + ". " + esc(short(m.name)) + "</b><span>" + (m.rank ? ord(m.rank) + " in the file" : "") + '</span></div><div class="mut">$' + m.fee + " entry, " + m.size.toLocaleString() + ' entries</div><div class="pcr"><b>' + read + "</b> " + path + "</div>" +
       "<table><thead><tr><th></th><th>Keep" + (a ? who(d.out) : "") + "</th>" + (a ? "<th>Swap to" + who(d.inn) + "</th>" : "") + "</tr></thead><tbody>" + row(tl, k.top, a && a.top, pc) + row("Top 1%", k.top1, a && a.top1, p1) + row("1st place", k.first, a && a.first, p1) + row("Projected final score", k.mean, a && a.mean, n0) +
       (a ? row(tl + " if " + (many ? "they go off" : "he goes off"), k.big, a.big, pc) + "<tr><td>" + (many ? "Their points on such a night" : "His points on such a night") + "</td><td>" + n0(k.bigAt) + "+</td><td>" + n0(a.bigAt) + "+</td></tr>" +
         "<tr><td>Projected ahead of you</td><td>" + k.ahead + "</td><td>" + a.ahead + "</td></tr><tr><td>Of those, likely have " + (many ? "them" : "him") + " too</td><td>" + withTxt(k, d.out) + "</td><td>" + withTxt(a, d.inn) + "</td></tr>" : "") + "</tbody></table>" +
-      '<div class="pcg">Projected lines: 1st ' + n0(L.first) + ", " + ord(m.T) + " " + n0(L.top) + ", cash " + n0(L.cash) + (tags.length ? '<br><span class="bad">Takes out your ' + tags.map(function (id) { return (starOn(id) ? "core " : "piece ") + esc(nm(id)); }).join(", ") + "</span>" : "") +
+      '<div class="pcg">Projected lines: 1st ' + n0(L.first) + ", " + ord(m.T) + " " + n0(L.top) + ", cash " + n0(L.cash) + core(d) +
       (d.also.length ? "<br>Same lineup: " + d.also.map(function (z) { return esc(short(z.name)) + (z.rank ? " (" + ord(z.rank) + ")" : "") + " top " + z.T + " " + pc(z.keep.top) + (z.dup ? ", not swapped (you already have that lineup there)" : z.after ? " \u2192 " + pc(z.after.top) : ""); }).join("; ") : "") + "</div>" +
-      (a ? '<div class="pcb"><button type="button" class="pcKeep' + (acc ? "" : " on") + '" data-n="' + i + '" aria-pressed="' + !acc + '">Keep</button><button type="button" class="pcSwap' + (acc ? " on" : "") + '" data-n="' + i + '" aria-pressed="' + acc + '">Swap' + (d.eids.length > 1 ? " all " + d.eids.length + " entries" : "") + "</button></div>" : "") + "</div>"; }).join("") +
-    '<div class="mut" id="swapCut">Cut off here: your other lineups have under a ' + Math.round(100 * SWAP_CARD.min) + "% shot at the top 10.</div></div>";
+      (a ? btns(d, i, acc) : "") + "</div>"; }).join("") +
+    '<div class="mut" id="swapCut">Cut off here: your other lineups have under a ' + Math.round(100 * SWAP_CARD.min) + "% shot at the top 10.</div></div>" + cashH;
 }
 function swapCardPick(n, on) { var d = (SWAP.cards || [])[n]; if (!d || !d.eids) return; d.eids.forEach(function (id) { if (on) SWAP.acc[id] = 1; else delete SWAP.acc[id]; }); renderSwap(); }
 function renderSwap() {
@@ -8586,7 +8597,7 @@ function renderSwap() {
   renderGamesBar();
   var CARDS = POS && SWAP.cards; $("swapAll").hidden = !!CARDS;
   if (CARDS) { var nA = R.filter(function (p) { return SWAP.acc[p.entryId]; }).length; $("swapSum").hidden = false;
-    $("swapSum").innerHTML = "<b>Position swap</b> \u00b7 <b>" + CARDS.length + "</b> lineup" + (CARDS.length === 1 ? "" : "s") + " with a real shot \u00b7 swapping <b>" + nA + "</b> entr" + (nA === 1 ? "y" : "ies");
+    $("swapSum").innerHTML = "<b>Position swap</b> \u00b7 <b>" + CARDS.filter(function (d) { return !d.cash; }).length + "</b> with a real shot \u00b7 <b>" + CARDS.filter(function (d) { return d.cash; }).length + "</b> cash only \u00b7 swapping <b>" + nA + "</b> entr" + (nA === 1 ? "y" : "ies");
     $("swapBox").innerHTML = swapCardsHtml(nm); return; }
   /* One compact table (2026-12-22, Jon: "a much more condensed version of late swap output ... maybe just a table"): a row an
      entry with a proposal, a hold or an Out player left; the rest counted and behind Show all. The full card of before opens
@@ -8714,8 +8725,8 @@ function swapLog(edits) {
     if (SWAP.tool === "news" && SWAP.news) entry.news = SWAP.news;
     if (SWAP.tool === "pos" && !SWAP.cards) entry.give = SWAP_TOOLS.posGive;
     // each card, taken or passed, with what the sims said (2026-12-26): graded later. No entry IDs
-    if (SWAP.cards) entry.cards = SWAP.cards.map(function (d) { var m = d.m, s = function (y) { return y ? { top: y.top, top1: y.top1, first: y.first, mean: y.mean, big: y.big, ahead: y.ahead } : null; };
-      return { contest: m.cid, T: m.T, before: d.ids, after: d.next || null, out: d.out || [], in: d.inn || [], keep: s(m.keep), swap: s(m.after), lines: m.lines, taken: !!edits[m.eid] }; });
+    if (SWAP.cards) entry.cards = SWAP.cards.map(function (d) { var m = d.m, s = function (y) { return y ? { top: y.top, cash: y.cash, top1: y.top1, first: y.first, mean: y.mean, big: y.big, ahead: y.ahead } : null; };
+      return { contest: m.cid, kind: d.cash ? "cash" : "top", read: d.read || "keep", T: m.T, before: d.ids, after: d.next || null, out: d.out || [], in: d.inn || [], keep: s(m.keep), swap: s(m.after), lines: m.lines, taken: !!edits[m.eid] }; });
     entry.entries.forEach(function (e, k) { var p = swapPick(SWAP.res[k]); if (p.verdict) e.verdict = { cls: p.verdict.cls, n: p.verdict.n, of: p.verdict.of, k: p.verdict.k }; if (p.tagOut && p.tagOut.length) e.tag_out = p.tagOut;
       if (SWAP.tool === "news" && p.steps.length) e.reason = p.steps.map(function (x) { return x.kind; }); }); }
   /* each entry's contest type and its rule failures / flagship flags as entered and after, on the ownership said (2026-12-12, Jon via

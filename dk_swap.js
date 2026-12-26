@@ -983,6 +983,7 @@
       var e = idx[eid], x = scores(Y, e, ids), r = { top: 0, top1: 0, first: 0, cash: 0, ev: 0, mean: 0, pays: new Float32Array(S2) }, pl = new Int32Array(S2);
       for (var s = 0; s < S2; s++) { var p = pl[s] = place(Y, s, e, x[s]), w = (o.table && o.table[p]) || 0;
         if (p <= T) r.top += 1 / S2; if (p <= T1) r.top1 += 1 / S2; if (p === 1) r.first += 1 / S2; if (p <= paid) r.cash += 1 / S2; r.ev += w / S2; r.mean += x[s] / S2; r.pays[s] = w; }
+      r.pl = pl;
       if (movers && movers.length) {
         var v = Y.nights.map(function (NS) { return sum(movers, function (id) { return NS[col[id]]; }); }), nb = Math.max(1, Math.round(S2 / 5)), ord = v.map(function (z, k) { return k; }).sort(function (a, b) { return v[b] - v[a] || a - b; }).slice(0, nb);
         r.big = ord.filter(function (k) { return pl[k] <= T; }).length / nb; r.bigAt = v[ord[nb - 1]];
@@ -1000,11 +1001,19 @@
     var choose = function (n, k) { var c = 1; for (var i = 0; i < k; i++) c = c * (n - i) / (i + 1); return n < k ? 0 : c; };
     var live = X.pool.filter(function (id) { return (o.proj[id] || 0) > 0; }), pts = {};
     live.forEach(function (id) { var j = col[id], m = cut * togo(id); pts[id] = Float64Array.from(X.nights, function (NS) { return NS[j] - m; }); });
-    function search(eid, refused) {
+    // b against a (each night's place): the nights b makes place k and a doesn't, less the reverse, over the root of their sum. 2 or more: more than sim noise
+    function clear(a, b, k) { var u = 0, d = 0; for (var s = 0; s < a.length; s++) { var x = a[s] <= k, y = b[s] <= k; if (y && !x) u++; else if (x && !y) d++; } return u + d ? (u - d) / Math.sqrt(u + d) : 0; }
+    // goal: the place aimed at (T unless given); guard: places whose chance a swap may not clearly lower (search's own nights)
+    function search(eid, refused, goal, guard) {
+      var TG = goal || T; guard = guard || [];
       var e = idx[eid], L0 = X.rowOf[e].ids, op = L0.filter(isOpen), nOpen = { G: 0, F: 0, UTIL: 0 }; if (!op.length) return null;
       L0.forEach(function (id, k) { if (!st(id)) nOpen[SLOTS[k]]++; });
       var x0 = scores(X, e, L0), gap = new Float64Array(S), have = 0, C = live.filter(function (id) { return L0.indexOf(id) < 0; }), s;
-      for (s = 0; s < S; s++) { var row = srt(X)[s], own = X.F[s][e] >= row[N - T], line = own && T < N ? row[N - T - 1] : row[N - T]; gap[s] = x0[s] - line; if (gap[s] >= -1e-9) have++; }
+      for (s = 0; s < S; s++) { var row = srt(X)[s], own = X.F[s][e] >= row[N - TG], line = own && TG < N ? row[N - TG - 1] : row[N - TG]; gap[s] = x0[s] - line; if (gap[s] >= -1e-9) have++; }
+      // each guarded place's line per night (as gap's), so a candidate is checked with one pass over the nights
+      var lines = guard.map(function (k) { var r = new Float64Array(S), s, row, own; for (s = 0; s < S; s++) { row = srt(X)[s]; own = X.F[s][e] >= row[N - k]; r[s] = x0[s] - (own && k < N ? row[N - k - 1] : row[N - k]); } return r; });
+      var hurts = function (d) { return lines.some(function (g) { var u = 0, w = 0; for (var s = 0; s < S; s++) { var was = g[s] >= -1e-9, is = g[s] + d[s] >= -1e-9; if (is && !was) u++; else if (was && !is) w++; } return w > u && (u - w) / Math.sqrt(u + w) <= -2; }); };
+      var delta = new Float64Array(S);
       var maxK = Math.min(3, op.length), best = { n: have, ids: null }, sal0 = sum(L0, sal), few = false;
       if (maxK === 3 && choose(op.length, 3) * choose(C.length, 3) > (o.maxCombos || 4e5)) { maxK = 2; few = true; }
       for (var k = 1; k <= maxK; k++) subsets(op, k).forEach(function (out) {
@@ -1017,7 +1026,9 @@
             var ids = rest.concat(P); if (!legal(ids, nOpen)) continue;
             var n = 0, A = pts[P[0]], B = P[1] && pts[P[1]], D = P[2] && pts[P[2]], s;
             if (D) { for (s = 0; s < S; s++) if (b[s] + A[s] + B[s] + D[s] >= -1e-9) n++; } else if (B) { for (s = 0; s < S; s++) if (b[s] + A[s] + B[s] >= -1e-9) n++; } else for (s = 0; s < S; s++) if (b[s] + A[s] >= -1e-9) n++;
-            if (n > best.n && !(refused && refused(ids))) best = { n: n, ids: ids, out: out, inn: P };
+            if (n <= best.n || (refused && refused(ids))) continue;
+            if (lines.length) { for (s = 0; s < S; s++) delta[s] = b[s] - gap[s] + A[s] + (B ? B[s] : 0) + (D ? D[s] : 0); if (hurts(delta)) continue; }
+            best = { n: n, ids: ids, out: out, inn: P };
           } };
         go(0, bud, []);
       });
@@ -1025,7 +1036,7 @@
       var next = applySwaps(L0, best.out.map(function (id, q) { return [id, best.inn[q]]; }), by, st);
       return next && validate(L0, next, by, st).ok ? { ids: next, out: best.out, inn: best.inn, found: best.n / S, was: have / S, few: few } : { ids: null, few: few };
     }
-    return { T: T, T1: T1, N: N, paid: paid, lines: { first: avgAt(1), top: avgAt(T), cash: avgAt(paid) }, entries: X.mine.map(function (e) { return X.rowOf[e]; }), base: X.base, started: X.started, unmatched: X.unmatched, stats: stats, search: search };
+    return { T: T, T1: T1, N: N, paid: paid, lines: { first: avgAt(1), top: avgAt(T), cash: avgAt(paid) }, entries: X.mine.map(function (e) { return X.rowOf[e]; }), base: X.base, started: X.started, unmatched: X.unmatched, stats: stats, search: search, clear: clear };
   }
 
   return { CAP: CAP, SLOTS: SLOTS, setRoster: setRoster, run: run, cards: cards, news: news, applySwaps: applySwaps, exportEntries: exportEntries, board: board, canFill: canFill, canFillPermute: canFillPermute, swaps: swaps, propose: propose, restate: restate, LEFT_OK: LEFT_OK, MIN_SAL: MIN_SAL, hiddenMass: hiddenMass, hiddenOwn: hiddenOwn, fieldDraw: fieldDraw, elapsed: elapsed, soFar: soFar, liveState: liveState, headerLeft: headerLeft, athletes: athletes, nameMatch: nameMatch, parseCsv: parseCsv, csvCell: csvCell, parseStandings: parseStandings, lineupSlots: lineupSlots,
