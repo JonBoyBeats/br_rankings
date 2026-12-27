@@ -39,7 +39,7 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
   // the projection is ETR's file untouched (no scale, no blend)
   const pj = await pg.evaluate(() => rows.slice(0, 40).every(r => { const e = ETR.by[r.id]; return !e || proj(r) === e.fp; }) && rows.filter(r => !ETR.by[r.id]).every(r => !usable(r)));
   check("Proj is the ETR file's FPTS untouched; a player it does not list is out of the pool", pj === true, pj);
-  await pg.evaluate(() => { NBA_PAR.from = "2026-12-01"; nbaParPaint(); renderTiles(); renderPlayers(); });
+  await pg.evaluate(() => { NBA_PAR.from = "2026-12-01"; nbaParPaint(); $("nbaPar").value = "cf"; renderTiles(); renderPlayers(); });
   const b1 = await snap();
   check("from the start date: C / F on every row in place of L / X, the Process switch shown, the A-list live, the two holds on, no Gajewski mode (no x 0.90)",
         b1.head === "C / F" && b1.cfc === b1.rowsN && b1.lock === 0 && b1.x === "F" && b1.alist === true && b1.hold && b1.hold.top1 === 0.005 && b1.hold.drop === 0.2 && b1.box === false && b1.gj === false, JSON.stringify(b1));

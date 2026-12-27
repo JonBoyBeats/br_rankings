@@ -397,7 +397,7 @@
     (o.mine || []).forEach(function (e) { mineSet[e] = 1; });
     var NT = o.nights, at = function (s, id) { var j = col[id]; return j == null ? 0 : NT[s][j]; };
     var START = [], F = [];
-    for (var s = 0; s < S; s++) { START.push(new Float64Array(N)); F.push(new Float64Array(N)); }
+    for (var s = 0; s < S; s++) { if (!o.probe) START.push(new Float64Array(N)); F.push(new Float64Array(N)); }
     o.lineups.forEach(function (lu, e) {
       var st = lu.filter(function (x) { return o.started[x[1]]; }).map(function (x) { return x[1]; });
       var hid = lu.filter(function (x) { return !o.started[x[1]]; }).map(function (x) { return x[1]; });
@@ -413,12 +413,13 @@
         var NS = NT[s], v = b, k;
         for (k = 0; k < sj.length; k++) v += cell(NS, sj[k]) * sm[k];
         if (o.hc && mineSet[e]) v -= o.hc;       // the display haircut's board only (restate below); choices use o.hc unset
-        START[s][e] = v;
+        if (!o.probe) START[s][e] = v;
         var u = s % opts.length, hj = oj[u], hb = ob[u], hv = 0;
         for (k = 0; k < hj.length; k++) hv += hb[k] ? hb[k][0] + cell(NS, hj[k]) * hb[k][1] : cell(NS, hj[k]);
         F[s][e] = v + hv;
       }
     });
+    if (o.probe) return { F: F };      // the cards read the scores alone
     /* a sampled field (o.scale, 2026-12-19, the NBA late-swap speed-up; run's o.sample): each other entry stands for o.scale
        entries, ours for one. An entry's place is then a band (1 + ours above + others above x scale, o.scale places wide),
        and its payout, top 1% and cash are their averages over the band. Without o.scale, as before. */
@@ -466,8 +467,8 @@
   /* CBB (2026-12-04, the late-swap build): the same yes / no from a bipartite matching (augmenting paths) instead of
      walking all 8! orders; scripts/dk_ls.js's, which matched the permute proposals on 1,168 of 1,168 entry-breaks, and
      tests/dk_page.js checks it against canFillPermute on the page. NBA keeps canFillPermute. */
-  function canFill(ids, slots, by) {
-    if (NBA) return canFillPermute(ids, slots, by);
+  function canFill(ids, slots, by) { return NBA ? canFillPermute(ids, slots, by) : canMatch(ids, slots, by); }
+  function canMatch(ids, slots, by) {       // the matching, either sport's slots (NBA: the Position swap cards, 2026-12-27)
     if (ids.length !== slots.length) return false;
     var m = [];
     for (var j = 0; j < slots.length; j++) m.push(-1);
@@ -634,6 +635,18 @@
       lineups.forEach(function (lu, e) { if (!keepE[e]) return; if (open[e] === null) { R2[L2.length] = rowOf[e]; M2.push(L2.length); } L2.push(lu); O2.push(open[e]); F2.push(lefts[e]); });
       lineups = L2; open = O2; lefts = F2; mine = M2; rowOf = R2; scale = others / o.sample;
     }
+    /* the cards' big fields (o.strata {over, top, rest}; 2026-12-27, NBA: one 47,563-entry contest needed over 2 GB): past `over` other entries, the
+       `top` with the most points so far + projected still to come (a hidden slot: his salary left x 0.005) all stay, each for itself, and `rest` drawn
+       from the others, evenly down that order, stand for them. wt: each kept entry's weight. Under `over` (every college contest): nothing changes. */
+    var wt = null;
+    if (o.strata && others > o.strata.over) {
+      var pot = lineups.map(function (lu, e) { return lu.reduce(function (t, x) { return t + (x[1] ? started(x[1]) ? (base[x[1]] || 0) + ((o.proj || {})[x[1]] || 0) * (left[x[1]] == null ? 1 : left[x[1]]) : (o.proj || {})[x[1]] || 0 : 0); }, 0) + (open[e] && open[e].length ? lefts[e] * 0.005 : 0); });
+      var od = lineups.map(function (_, e) { return e; }).filter(function (e) { return open[e] !== null; }).sort(function (a, b) { return pot[b] - pot[a] || a - b; }), low = od.slice(o.strata.top), kp = {}, rw = low.length / o.strata.rest;
+      od.slice(0, o.strata.top).forEach(function (e) { kp[e] = 1; }); for (var q = 0; q < o.strata.rest; q++) kp[low[Math.floor((q + 0.5) * rw)]] = rw;
+      var L3 = [], O3 = [], F3 = [], M3 = [], R3 = {}; wt = [];
+      lineups.forEach(function (lu, e) { var we = open[e] === null ? 1 : kp[e]; if (!we) return; if (open[e] === null) { R3[L3.length] = rowOf[e]; M3.push(L3.length); } L3.push(lu); O3.push(open[e]); F3.push(lefts[e]); wt.push(we); });
+      lineups = L3; open = O3; lefts = F3; mine = M3; rowOf = R3;
+    }
     /* the standings file is the field's ownership only (2026-11-23, the owner): the live score is the button's moment.
        A field entry's hidden slots are drawn from the games the file hasn't revealed (no revealed player in them), so a
        game that tipped after the download is still in the draw, at its live points; ours swap only among the players
@@ -649,14 +662,14 @@
       for (var m = 0; m < (o.M || 6); m++) { var x = fieldDraw(o.random, open[e], lefts[e], fieldPool, w, stats); if (x) d.push(x); }
       draws[e] = d;
     });
-    var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table, scale: scale };
+    var bo = { ids: o.ids, nights: o.nights, started: stMap, base: base, left: left, lineups: lineups, mine: mine, draws: draws, table: o.table, scale: scale, probe: o.probe };
     var B = board(bo), Bh = o.hc ? board(Object.assign({ hc: o.hc }, bo)) : null;     // Bh: the display haircut's (restate)
     /* o.ban {id: 1} (2026-12-23, a live miss: Jon's fades Prey, Tenette and Tadjo were proposed in): a banned player is never the
        one brought in. The pool was every unstarted player not Out; nothing read the page's fades. o.evalOnly
        {entryId: ids} (the Position swap's verdict): no search, each named entry's score as entered and as the ids given, on this
        run's board (its chalk, its nights). Neither set: as before. */
     var pool = hidden.filter(function (r) { return !(o.ban && o.ban[r.id]); }).map(function (r) { return r.id; });
-    if (o.probe) return { F: B.F, nights: o.nights, lineups: lineups, draws: draws, mine: mine, rowOf: rowOf, started: stMap, base: base, left: left, pool: pool, unmatched: unmatched, unknown: live.unknown };      // the cards' boards (cards, below)
+    if (o.probe) return { F: B.F, nights: o.nights, lineups: lineups, draws: draws, mine: mine, rowOf: rowOf, started: stMap, base: base, left: left, pool: pool, unmatched: unmatched, unknown: live.unknown, wt: wt, others: others };      // the cards' boards (cards, below)
     if (o.evalOnly) {
       var evs = {};
       mine.forEach(function (e) { var r0 = rowOf[e], to = o.evalOnly[r0.entryId]; if (!to) return; var a0 = B.score(e, r0.ids), b0 = B.score(e, to); evs[r0.entryId] = { cur: a0, after: b0 }; });
@@ -758,7 +771,7 @@
        out of lineups until he is at his ceiling, o.dropKind {id: "out"} the label of a drop (an Out player still held). */
     var capOf = o.capOf || {}, floorOf = o.floorOf || {}, dropKind = o.dropKind || {};
     var limOf = function (id) { return capOf[id] == null ? capLim : Math.min(capLim, Math.floor(capOf[id] * N + 1e-9)); };
-    var canAdd = function (id) { return !!keep[id] || (cnt[id] || 0) + 1 <= limOf(id); };
+    var canAdd = function (id) { return (!!keep[id] && capOf[id] == null) || (cnt[id] || 0) + 1 <= limOf(id); };      // a core is free of the cap; a piece (kept, with a ceiling of his own) is not
     var canOut = function (id) { return floorOf[id] == null || (cnt[id] || 0) - 1 >= Math.ceil(floorOf[id] * N - 1e-9); };
     var key = function (cid, ids) { return cid + "|" + ids.slice().sort().join(","); }, taken = {};
     var E = ours.map(function (r) { taken[key(r.contestId, r.ids)] = r.entryId; return { r: r, ids: r.ids.slice(), steps: [] }; });
@@ -960,24 +973,28 @@
                them hold him, the hidden slots counted by their draws}). */
   function cards(o) {
     var by = o.by, X = run(Object.assign({}, o, { probe: 1 })), Y = run(Object.assign({}, o, { probe: 1, nights: o.nights2, random: o.random2 }));
-    var N = X.lineups.length, T1 = Math.max(1, Math.ceil(0.01 * N)), T = Math.min(N, Math.max(10, T1)), S = X.nights.length, S2 = Y.nights.length, col = {}, idx = {};
+    var nL = X.lineups.length, wt = X.wt, N = wt ? X.mine.length + X.others : nL, T1 = Math.max(1, Math.ceil(0.01 * N)), T = Math.min(N, Math.max(10, T1)), S = X.nights.length, S2 = Y.nights.length, col = {}, idx = {};
     o.ids.forEach(function (id, j) { col[id] = j; });
     X.mine.forEach(function (e) { idx[X.rowOf[e].entryId] = e; });
     var st = function (id) { return !!X.started[id]; }, sal = function (id) { return by[id].salary || 0; };
     var togo = function (id) { return (o.proj[id] || 0) * (st(id) ? (X.left[id] == null ? 1 : X.left[id]) : 1); }, cut = o.cut || 0;
     var sum = function (ids, f) { return ids.reduce(function (t, id) { return t + f(id); }, 0); };
-    var srt = function (R) { return R.sorted || (R.sorted = R.F.map(function (row) { return Float64Array.from(row).sort(); })); };
+    // each night's scores, ascending: a the entries standing for themselves, b the sampled ones (a big field's; each for rw entries). above: how many beat x; line: the kth best score
+    var rw = wt ? Math.max.apply(null, wt) : 1, one = [], many = [], none = new Float64Array(0); for (var i0 = 0; i0 < nL; i0++) (wt && wt[i0] !== 1 ? many : one).push(i0);
+    var srt = function (R) { return R.sorted || (R.sorted = R.F.map(function (row) { return wt ? { a: Float64Array.from(one, function (e) { return row[e]; }).sort(), b: Float64Array.from(many, function (e) { return row[e]; }).sort() } : { a: Float64Array.from(row).sort(), b: none }; })); };
+    var over = function (z, x) { var lo = 0, hi = z.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (z[mid] <= x + 1e-9) lo = mid + 1; else hi = mid; } return z.length - lo; };
+    var line = function (q, k) { if (!wt) return q.a[N - k]; q.k = q.k || {}; if (q.k[k] != null) return q.k[k]; var i = q.a.length - 1, j = q.b.length - 1, t = 0, v = 0; while (t < k - 1e-9 && (i >= 0 || j >= 0)) { if (j < 0 || (i >= 0 && q.a[i] >= q.b[j])) { v = q.a[i--]; t += 1; } else { v = q.b[j--]; t += rw; } } return q.k[k] = v; };
     var isOpen = function (id) { return !st(id); };
     var places = Object.keys(o.table || {}).map(Number), paid = Math.min(N, places.length ? Math.max.apply(null, places) : Math.max(1, Math.floor(0.2 * N)));
-    var avgAt = function (k) { return srt(Y).reduce(function (t, r) { return t + r[N - k]; }, 0) / S2; };
-    var means = new Float64Array(N); Y.F.forEach(function (row) { for (var e = 0; e < N; e++) means[e] += row[e] / S2; });
+    var avgAt = function (k) { return srt(Y).reduce(function (t, q) { return t + line(q, k); }, 0) / S2; };
+    var means = new Float64Array(nL); Y.F.forEach(function (row) { for (var e = 0; e < nL; e++) means[e] += row[e] / S2; });
     // this entry's score each night with the lineup ids (its unstarted players changed)
     var scores = function (R, e, ids) {
       var old = X.rowOf[e].ids.filter(isOpen).map(function (id) { return col[id]; }), nw = ids.filter(isOpen).map(function (id) { return col[id]; }), m = cut * sum(ids, togo), out = new Float64Array(R.nights.length);
       for (var s = 0; s < out.length; s++) { var NS = R.nights[s], v = R.F[s][e] - m, k; for (k = 0; k < old.length; k++) v -= NS[old[k]]; for (k = 0; k < nw.length; k++) v += NS[nw[k]]; out[s] = v; }
       return out;
     };
-    var place = function (R, s, e, x) { var row = srt(R)[s], lo = 0, hi = N; while (lo < hi) { var mid = (lo + hi) >> 1; if (row[mid] <= x + 1e-9) lo = mid + 1; else hi = mid; } return 1 + (N - lo) - (R.F[s][e] > x + 1e-9 ? 1 : 0); };
+    var place = function (R, s, e, x) { var q = srt(R)[s]; return 1 + Math.round(over(q.a, x) + rw * over(q.b, x)) - (R.F[s][e] > x + 1e-9 ? 1 : 0); };
     var holds = function (e, id) { if (X.lineups[e].some(function (z) { return z[1] === id; })) return 1; var d = Y.draws[e]; return d && d.length ? d.filter(function (h) { return h.indexOf(id) >= 0; }).length / d.length : 0; };
     function stats(eid, ids, movers) {
       var e = idx[eid], x = scores(Y, e, ids), r = { top: 0, top1: 0, first: 0, cash: 0, ev: 0, mean: 0, pays: new Float32Array(S2) }, pl = new Int32Array(S2);
@@ -987,12 +1004,15 @@
       if (movers && movers.length) {
         var v = Y.nights.map(function (NS) { return sum(movers, function (id) { return NS[col[id]]; }); }), nb = Math.max(1, Math.round(S2 / 5)), ord = v.map(function (z, k) { return k; }).sort(function (a, b) { return v[b] - v[a] || a - b; }).slice(0, nb);
         r.big = ord.filter(function (k) { return pl[k] <= T; }).length / nb; r.bigAt = v[ord[nb - 1]];
-        var up = []; for (var j = 0; j < N; j++) if (j !== e && means[j] > r.mean) up.push(j);
-        r.ahead = up.length; r.with = {}; movers.forEach(function (id) { r.with[id] = sum(up, function (j) { return holds(j, id); }); });
+        var up = []; for (var j = 0; j < nL; j++) if (j !== e && means[j] > r.mean) up.push(j);
+        r.ahead = Math.round(sum(up, function (j) { return wt ? wt[j] : 1; })); r.with = {}; movers.forEach(function (id) { r.with[id] = sum(up, function (j) { return holds(j, id) * (wt ? wt[j] : 1); }); });
       }
       return r;
     }
+    var seatOk = {};
     function legal(ids, nOpen) {       // the unstarted players fit the open slots; two games or more
+      if (NBA) { var gs = {}; ids.forEach(function (id) { gs[by[id].game] = 1; }); if (Object.keys(gs).length < 2) return false;
+        var un = ids.filter(isOpen), key = un.map(function (id) { return by[id].roster || by[id].position; }).sort().join() + "|" + nOpen.slots.join(); return seatOk[key] == null ? (seatOk[key] = canMatch(un, nOpen.slots, by)) : seatOk[key]; }
       var g = 0, f = 0, k, gm = {}, ng = 0;
       for (k = 0; k < ids.length; k++) { var r = by[ids[k]]; if (!gm[r.game]) { gm[r.game] = 1; ng++; } if (st(ids[k])) continue; if (fits("G", r) && fits("F", r)) continue; if (fits("G", r)) g++; else f++; }
       return ng >= 2 && Math.max(0, g - nOpen.G) + Math.max(0, f - nOpen.F) <= nOpen.UTIL;
@@ -1006,12 +1026,12 @@
     // goal: the place aimed at (T unless given); guard: places whose chance a swap may not clearly lower (search's own nights)
     function search(eid, refused, goal, guard) {
       var TG = goal || T; guard = guard || [];
-      var e = idx[eid], L0 = X.rowOf[e].ids, op = L0.filter(isOpen), nOpen = { G: 0, F: 0, UTIL: 0 }; if (!op.length) return null;
-      L0.forEach(function (id, k) { if (!st(id)) nOpen[SLOTS[k]]++; });
+      var e = idx[eid], L0 = X.rowOf[e].ids, op = L0.filter(isOpen), nOpen = { G: 0, F: 0, UTIL: 0, slots: [] }; if (!op.length) return null;
+      L0.forEach(function (id, k) { if (!st(id)) { nOpen[SLOTS[k]]++; nOpen.slots.push(SLOTS[k]); } });
       var x0 = scores(X, e, L0), gap = new Float64Array(S), have = 0, C = live.filter(function (id) { return L0.indexOf(id) < 0; }), s;
-      for (s = 0; s < S; s++) { var row = srt(X)[s], own = X.F[s][e] >= row[N - TG], line = own && TG < N ? row[N - TG - 1] : row[N - TG]; gap[s] = x0[s] - line; if (gap[s] >= -1e-9) have++; }
+      for (s = 0; s < S; s++) { var row = srt(X)[s], own = X.F[s][e] >= line(row, TG); gap[s] = x0[s] - line(row, own && TG < N ? TG + 1 : TG); if (gap[s] >= -1e-9) have++; }
       // each guarded place's line per night (as gap's), so a candidate is checked with one pass over the nights
-      var lines = guard.map(function (k) { var r = new Float64Array(S), s, row, own; for (s = 0; s < S; s++) { row = srt(X)[s]; own = X.F[s][e] >= row[N - k]; r[s] = x0[s] - (own && k < N ? row[N - k - 1] : row[N - k]); } return r; });
+      var lines = guard.map(function (k) { var r = new Float64Array(S), s, row, own; for (s = 0; s < S; s++) { row = srt(X)[s]; own = X.F[s][e] >= line(row, k); r[s] = x0[s] - line(row, own && k < N ? k + 1 : k); } return r; });
       var hurts = function (d) { return lines.some(function (g) { var u = 0, w = 0; for (var s = 0; s < S; s++) { var was = g[s] >= -1e-9, is = g[s] + d[s] >= -1e-9; if (is && !was) u++; else if (was && !is) w++; } return w > u && (u - w) / Math.sqrt(u + w) <= -2; }); };
       var delta = new Float64Array(S);
       var maxK = Math.min(3, op.length), best = { n: have, ids: null }, sal0 = sum(L0, sal), few = false;

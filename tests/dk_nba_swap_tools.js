@@ -1,4 +1,4 @@
-// NBA: the two late swap tools (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap").
+// NBA on Process: Lean / Core (the previous process from 2026-12-27; Tags: tests/dk_nba_tags.js): the two late swap tools (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap").
 // dk.html?sport=nba on the NBA guard's slate (tests/nba_guard_fixture, public DraftKings data) with MADE-UP ETR files and
 // Process: Lean / Core forced on (NBA_PAR.from moved back). The NEWS is a fresher ETR file against the saved baseline:
 // nothing changed -> nothing; a player ETR zeroes (Out) and you hold -> replaced wherever he can be; a small rise -> nothing,
@@ -30,7 +30,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     T.csv = mods => { const L = ["Player,DKName,Team,DKSlateID,FPTS,ProjOwn,Ceiling,Scenario"];
       rows.forEach(r => { const fp = mods && mods[r.id] != null ? mods[r.id] : T.fp[r.id]; L.push([r.name, r.name, r.team, r.id, fp.toFixed(2), (Math.min(60, T.fp[r.id] * T.fp[r.id] / 40)).toFixed(1), (fp * 1.35).toFixed(2), "Default"].join(",")); });
       return L.join("\n") + "\n"; };
-    T.on = () => { NBA_PAR.from = "2026-12-01"; if (typeof nbaParPaint === "function") nbaParPaint(); };
+    T.on = () => { NBA_PAR.from = "2026-12-01"; if (typeof nbaParPaint === "function") nbaParPaint(); $("nbaPar").value = "cf"; };
     T.on(); etrIngest(T.csv(), "etr_v1.csv");
   });
   await pg.waitForFunction(() => { const F = fieldDoc.slates[String(slate.draft_group_id)]; return F && F.field && F.field.length; }, null, { timeout: 120000 });

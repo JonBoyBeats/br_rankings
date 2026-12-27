@@ -738,7 +738,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
     </div>
     <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
-    <label class="field" id="nbaParBox" hidden title="NBA process (from the 2026-12-22 slate, Jon). Lean / Core (the default): C (lean in: at least 2x his ownership, up to 50%, in the bank, the cut and the fill), C again (a core: 60%+ of the A-list), F (lean out: at most half his ownership; he stays in the pool) and F again (out of the pool) on every player, team and game chips above the player list, the A-list fill (the same 10 in every main, a spread on the rest) and late swap's two holds. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched either way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="cf">Lean / Core (default)</option><option value="prev">Previous</option></select></label>
+    <label class="field" id="nbaParBox" hidden title="NBA process. Tags (the default from 2026-12-27, Jon: college's process on NBA): C = a core (at least 60% of the lineups you enter), P = a piece (at least 10%, or 20% when he is projected at 10%+ owned; at most 40%), F = a fade (none); everyone else at most 40%. COST fills Nat and Worth. News swap and Position swap work as on the college board. Lean / Core (12-22, the previous process): C = at least 2x his ownership up to 50%, C again a core, F at most half his ownership, F again out of the pool. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched every way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="tags">Tags (default)</option><option value="cf">Lean / Core</option><option value="prev">Previous</option></select></label>
     <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
     <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
       <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
@@ -942,11 +942,11 @@ var NBA_PAR = { from: "2026-12-22", version: "nba-2026-12-22-lean-core" };
    ALIST.bankMin. Enforced in the bank (drawBank's floors and Max%), the cut (nbaLeanCut, a repair after it) and the fill (alistPlan
    o.min / o.max). Late swap does not chase them. */
 var NBA_LEAN = { hi: 2.0, lo: 0.5, capHi: 0.50 };      // the three numbers in one place: a lean in = hi x own, at most capHi of the lineups (under a core's 60%); a lean out = lo x own
-function nbaLeanOf(id) { return nbaParOn() && state && state.leans ? state.leans[id] || null : null; }
+function nbaLeanOf(id) { return nbaLeansOn() && state && state.leans ? state.leans[id] || null : null; }
 function nbaLeanFloor(r) { return Math.min(NBA_LEAN.hi * own(r), 100 * NBA_LEAN.capHi); }      // %, for a C or a core
 function nbaLeanCap(r) { return NBA_LEAN.lo * own(r); }                                  // %, for an F
 function nbaLeanTargets() {        // {min: {id: share}, max: {id: share}, cores: [ids], list: [{id, kind, own, t}]} over the pool, or null
-  if (!nbaParOn() || !state) return null;
+  if (!nbaLeansOn() || !state) return null;
   var T = { min: {}, max: {}, cores: [], list: [] }, L = state.leans || {}, S = state.stars || {};
   rows.forEach(function (r) {
     if (!usable(r)) return;
@@ -987,6 +987,10 @@ function nbaLeanPaint() {
   ln.innerHTML = [grp("core", "Core:"), grp("c", "C"), grp("f", "F")].filter(Boolean).join(" \u00b7 ") + (got ? " (across tonight's " + got._n + " entries)" : "");
 }
 function nbaParDate() { return !CBB_ONLY && !!slate && String(slate.day || "") >= NBA_PAR.from; }
+/* Process: Tags on NBA (2026-12-27, Jon: "port our full Cbb process over"; versions.csv nba-2026-12-27-tags): the college tags (TAGS), COST, the cut, the
+   fill and the two swap tools, by the same code; only the source differs (ETR's file; no minutes sheet, so no Floor or Ceil). */
+function nbaTagsOn() { return nbaParOn() && !!$("nbaPar") && $("nbaPar").value === "tags"; }
+function nbaLeansOn() { return nbaParOn() && !nbaTagsOn(); }
 function nbaParOn() { return nbaParDate() && !($("nbaPar") && $("nbaPar").value === "prev"); }
 function nbaTeams() {        // the team / game chips' teams, from the slate's own rows (college's come from the team tiles file)
   if (!nbaParOn() || !rows || !rows.length) return null;
@@ -1862,7 +1866,7 @@ function capOf(id) {          // his Max% (a number) or null: your hand Max%
 function capsAll() {          // every Max% in force: your hand ones
   var o = {};
   Object.keys(state.cap || {}).forEach(function (id) { if (state.cap[id] != null && state.cap[id] !== "") o[id] = state.cap[id]; });
-  if (nbaParOn() && state.leans) Object.keys(state.leans).forEach(function (id) { if (state.leans[id] === "f" && byId(id)) o[id] = capOf(id); });
+  if (nbaLeansOn() && state.leans) Object.keys(state.leans).forEach(function (id) { if (state.leans[id] === "f" && byId(id)) o[id] = capOf(id); });
   return o;
 }
 /* Rule 7 (2026-12-15, Jon): a Mark out on a player the sources already had out (Gajewski under 6 minutes: BLEND.gjOff)
@@ -2219,7 +2223,7 @@ function togglePool(id) {
   var flip = function () { if (state.deepIn[id]) delete state.deepIn[id]; else state.deepIn[id] = 1; applyOuts(); };
   if (poolOut(r)) { delete state.excl[id]; applyOuts(); if (r.deepOut) flip(); }
   else if (state.deepIn[id]) flip();
-  else { state.excl[id] = 1; delete state.lock[id]; if (nbaParOn()) { if (state.stars) delete state.stars[id]; if (state.leans) delete state.leans[id]; } }
+  else { state.excl[id] = 1; delete state.lock[id]; if (nbaParOn()) { if (state.stars) delete state.stars[id]; if (state.leans) delete state.leans[id]; if (state.pieces) delete state.pieces[id]; } }
   save(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel();
 }
 /* Zero-games players (2026-11-21, adopted from scripts/dk_zero_gp_study.py, A2 pass): the card scales a player with 0
@@ -2402,7 +2406,7 @@ function pick(keepMem) {
 function nbaParPaint() {
   var bx = $("nbaParBox"); if (!bx) return;
   bx.hidden = !nbaParDate();
-  if (!bx.hidden) { var v = null; try { v = localStorage.getItem("dknba:par"); } catch (e) {} $("nbaPar").value = v === "prev" ? "prev" : "cf"; }
+  if (!bx.hidden) { var v = null; try { v = localStorage.getItem("dknba:par"); } catch (e) {} $("nbaPar").value = v === "prev" || v === "cf" ? v : "tags"; }
 }
 
 // The match warning: players whose game found no ESPN match (no event on their row) are on DraftKings' season
@@ -2644,7 +2648,7 @@ function tonightCells(r, tn) {
 }
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
-  if (!CBB_ONLY) return etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : [];
+  if (!CBB_ONLY) return (etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : []).concat(tagsOn() ? [["own", "Own", "r"], ["nat", "Nat", "r col-msrc"], ["worth", "Worth", "r col-msrc"]] : []);      // NBA Tags: no Floor or Ceil (no minutes sheet)
   if (gjModeOn() && tagsOn()) return [["jon", "You", "r col-msrc"], ["own", "Own", "r"], ["nat", "Nat", "r col-msrc"], ["worth", "Worth", "r col-msrc"], ["vflr", "Floor", "r col-msrc"], ["vcel", "Ceil", "r col-msrc"]];      // Tags (2026-12-26, Jon): Own, Nat, Worth and his view (Floor, Ceil) in the player list; PREVIOUS (12-24): Mins in Worth's place; (12-23): the minutes delta, Piece / Core / Fade Net and the risk / upside marks
   if (gjModeOn()) return [["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"], ["hand", "Hand", "r col-msrc"], ["hvg", "vs GJ", "r col-msrc"]];      // Gajewski mode (2026-12-23): Min is his; your sheet's projection beside it
   return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon); RW -> his minutes and his - GJ (2026-12-21)
@@ -2731,7 +2735,7 @@ function ptGrid(box) {
     if (getComputedStyle(el).display === "none") return;
     var k = el.dataset.sort || el.dataset.w, w = PT_W[k] || "40px";
     if (tagc && k === "lx" && !phone) w = "141px";            // Tags: C, P, F and out
-    if (tagc && k === "team") w = "112px";                     // Tags: "F BSU v UNM" in one cell
+    if (tagc && k === "team") w = CBB_ONLY ? "112px" : "128px";                     // Tags: "F BSU v UNM" in one cell
     if (k === "lx" && !phone) lxw = parseInt(w, 10);
     if (phone && k === "lx") w = "52px"; else if (phone && k === "name") w = "108px";      // compact pinned part on a phone (2026-12-12; was 88 / 168)
     (phone && (k === "pos" || k === "team" || k === "opp") ? tail : main).push(w);      // a phone moves Pos / Team / Opp to the end
@@ -2833,7 +2837,9 @@ function topLineups(all, K, ok, must, ban) {      // the K best lineups, exact: 
   }
   var P = pool.map(function (x) { return { x: x, r: x.p - l * x.s }; }).sort(function (a, c) { return c.r - a.r; }), pre = [0], out = [], floor = -Infinity, pick = m ? [m] : [];
   P.forEach(function (y, i) { pre.push(pre[i] + y.r); });
-  (function rec(i, k, sal, pts, red) {
+  // seats: every set of slots (bits) the players picked so far can sit in; none left: this start can't be a lineup
+  var stamp = new Int32Array(256), tick0 = 0, seat = function (from, x) { var o = [], t = ++tick0; from.forEach(function (u) { for (var b = 0; b < 8; b++) if (x.sl >> b & 1 && !(u >> b & 1)) { var w = u | 1 << b; if (stamp[w] !== t) { stamp[w] = t; o.push(w); } } }); return o; };
+  (function rec(i, k, sal, pts, red, seats) {
     if (k === need) {
       if (!ok(pick)) return;
       var v = pts + (m ? m.p : 0), at = out.length; while (at > 0 && out[at - 1].v < v) at--;
@@ -2844,17 +2850,18 @@ function topLineups(all, K, ok, must, ban) {      // the K best lineups, exact: 
     for (var j = i; j <= P.length - (need - k); j++) {
       if (red + pre[j + need - k] - pre[j] + l * cap <= floor + 1e-9) return;
       var x = P[j].x; if (sal + x.s > cap) continue;
-      pick.push(x); rec(j + 1, k + 1, sal + x.s, pts + x.p, red + P[j].r); pick.pop();
+      var next = seat(seats, x); if (!next.length) continue;
+      pick.push(x); rec(j + 1, k + 1, sal + x.s, pts + x.p, red + P[j].r, next); pick.pop();
     }
-  })(0, 0, 0, 0, 0);
+  })(0, 0, 0, 0, 0, m ? seat([0], m) : [0]);
   return out;
 }
 async function tagWorth(dr, pj) {
-  var all = rows.filter(function (r) { return usable(r) && pj[r.id] > 0; }).map(function (r) { return { id: r.id, p: pj[r.id], s: r.salary, r: r }; }), locks = Object.keys(state.lock || {}), K = TAGS.worthN;
+  var all = rows.filter(function (r) { return usable(r) && pj[r.id] > 0; }).map(function (r) { return { id: r.id, p: pj[r.id], s: r.salary, r: r, sl: DKSim.SLOTS.reduce(function (t, x, b) { return t | (DKSim.slotFits(x, r) ? 1 << b : 0); }, 0) }; }), locks = Object.keys(state.lock || {}), K = TAGS.worthN;
   var ok = function (L) {      // the draw's own rules for one lineup
-    var g = 0, f = 0, sal = 0, o = 0, low = 0, tm = {}, gm = {}, ids = L.map(function (x) { return x.id; });
-    L.forEach(function (x) { if (isG(x.r)) g++; if (isF(x.r)) f++; sal += x.s; o += own(x.r); if (own(x.r) < dr.lowPct) low++; tm[x.r.team] = (tm[x.r.team] || 0) + 1; (gm[x.r.game] = gm[x.r.game] || [0, 0, 0])[0]++; gm[x.r.game][x.r.home ? 1 : 2]++; });
-    return g >= 3 && f >= 3 && sal >= dr.minSal && (dr.maxOwn == null || o <= dr.maxOwn) && low >= dr.lowN && Object.keys(tm).every(function (t) { return tm[t] <= dr.maxTeam; }) &&
+    var sal = 0, o = 0, low = 0, tm = {}, gm = {}, ids = L.map(function (x) { return x.id; });
+    L.forEach(function (x) { sal += x.s; o += own(x.r); if (own(x.r) < dr.lowPct) low++; tm[x.r.team] = (tm[x.r.team] || 0) + 1; (gm[x.r.game] = gm[x.r.game] || [0, 0, 0])[0]++; gm[x.r.game][x.r.home ? 1 : 2]++; });
+    return sal >= dr.minSal && (dr.maxOwn == null || o <= dr.maxOwn) && low >= dr.lowN && Object.keys(tm).every(function (t) { return tm[t] <= dr.maxTeam; }) &&
       (!dr.stackN || Object.keys(gm).some(function (k) { var c = gm[k]; return c[0] >= dr.stackN && (!dr.stackBoth || c[1] && c[2]); })) &&
       locks.every(function (id) { return ids.indexOf(id) >= 0; }) && dr.conds.every(function (c) { return DKSim.passes(c, ids); });
   };
@@ -2932,10 +2939,11 @@ function tagCost() {
 // a player the free draw barely holds (under TAGS.dimShare) and with no tag: his Nat shows dim, so the eye lands on the candidates
 function tagDim(x) { return !!x && !x.tag && x.share != null && x.share < TAGS.dimShare; }
 function tagPts(v, d) { return v == null ? "\u2013" : (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
+function tagSrc() { return CBB_ONLY ? "Gajewski's" : "ETR's"; }      // whose projection the lineups are ranked on
 function tagViewHead(k) {
   var m = TAGMED, typ = m ? " Tonight's typical player (the median of the " + m.n + " pool players with " + TAGS.viewMinG + "+ Gajewski minutes on your sheet): " + m.flr.toFixed(1) + " points at risk, " + m.cel.toFixed(1) + " of upside." : " Load my sheet for it.";
   if (k === "nat") return "Natural share: how often he comes up in the Cost run's free draw, with no tags and no caps: what you get if you do nothing. Press COST for it.";
-  if (k === "worth") return "Worth: your best " + TAGS.worthN + " lineups with him against your best " + TAGS.worthN + " without him, in Gajewski's points a lineup. + going without him costs you, \u2212 using him costs you, near 0 it hardly matters. About eight players can be above 0. One player at a time: several together cost more. Press COST for it.";
+  if (k === "worth") return "Worth: your best " + TAGS.worthN + " lineups with him against your best " + TAGS.worthN + " without him, in " + tagSrc() + " points a lineup. + going without him costs you, \u2212 using him costs you, near 0 it hardly matters. About eight players can be above 0. One player at a time: several together cost more. Press COST for it.";
   if (k === "vflr") return "Floor: the points at risk from Gajewski's minutes down to your Low, against tonight's typical player. + safer than typical, \u2212 more to lose. Your minutes lean is already in it." + typ;
   return "Ceil: the points of upside from Gajewski's minutes up to your High, against tonight's typical player. + more upside than typical, \u2212 capped. Your minutes lean is already in it." + typ;
 }
@@ -2948,7 +2956,7 @@ function tagViewCell(r, k, v) {
     return '<span class="m r mut col-msrc' + (tagDim(x) ? " tagdim" : "") + '" data-v="nat" title="' + esc(nt) + '">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
   }
   if (k === "worth") {      // one decimal, the same green / red gradient as Floor and Ceil
-    var wt = x && x.worth != null ? "The best " + TAGS.worthN + " lineups with him average " + Math.abs(x.worth).toFixed(1) + " points " + (x.worth < 0 ? "less" : "more") + " than the best " + TAGS.worthN + " without him (Gajewski's points, one player at a time). He is in " + x.top + " of the best " + TAGS.worthN : "Worth: press COST (blank: no lineup could be made with him, or he was faded before the run)";
+    var wt = x && x.worth != null ? "The best " + TAGS.worthN + " lineups with him average " + Math.abs(x.worth).toFixed(1) + " points " + (x.worth < 0 ? "less" : "more") + " than the best " + TAGS.worthN + " without him (" + tagSrc() + " points, one player at a time). He is in " + x.top + " of the best " + TAGS.worthN : "Worth: press COST (blank: no lineup could be made with him, or he was faded before the run)";
     var wl = v == null ? 0 : Math.min(TAGS.viewTop, Math.max(Math.abs(v) >= 0.05 ? 1 : 0, Math.round(Math.abs(v))));
     return '<span class="m r col-msrc' + (v == null ? "" : " tgv" + (wl ? (v > 0 ? " tgp" : " tgn") + wl : " tg0")) + '" data-v="worth" title="' + esc(wt) + '">' + (v == null ? "" : tagPts(v)) + "</span>";
   }
@@ -2983,14 +2991,15 @@ function tagCostPaint() {
     '<label class="mut" style="display:inline-flex;align-items:center;gap:4px;margin:0 8px" title="Also draw ' + TAGS.costPer + " lineups that must hold each pool player and " + TAGS.costOut + ' without each popular one: what it costs to hold him at 10%, at 60%, and to go without him. Much slower (minutes); the costs show when you hover Nat, and in a list here"><input type="checkbox" id="costFull"' + (full ? " checked" : "") + (TAGVIEW.running ? " disabled" : "") + "> with costs</label>" +
     '<span class="mut" id="tagBusy">' + esc(TAGVIEW.busy) + "</span>" +
     '<span class="mut" id="costMeta">' + (V ? "Last run " + new Date(V.at).toLocaleTimeString() + ": " + V.players + " players, " + V.drew + " lineups drawn in " + Math.round(V.ms / 1000) + " s" + (V.full ? " (with costs)" : "") + ", for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points." : "Not run yet on this slate: press COST (before BANK).") +
-    (typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players ? (C.med ? "" : " Your sheet has no usable minutes for this slate: Mins, Floor and Ceil need them.") : " No minutes sheet loaded: Mins, Floor and Ceil need it (Load my sheet).") + "</span></div>" +
+    (!CBB_ONLY ? "" : typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players ? (C.med ? "" : " Your sheet has no usable minutes for this slate: Mins, Floor and Ceil need them.") : " No minutes sheet loaded: Mins, Floor and Ceil need it (Load my sheet).") + "</span></div>" +
     (costed ? '<details id="tagCostFull"' + ($("tagCostFull") && $("tagCostFull").open ? " open" : "") + '><summary class="mut">The cost list (Hold at 10%, Core at 60%, Skip: points a lineup; the same numbers show when you hover Nat)</summary><table class="contests" id="tagCostTbl"><tr>' + cols.map(function (c) { return '<th' + (c[0] === "name" || c[0] === "team" || c[0] === "tag" ? "" : ' class="r"') + ' data-tsort="' + c[0] + '" style="cursor:pointer" title="' + esc(c[2]) + '">' + c[1] + (k === c[0] ? (dir < 0 ? " \u25be" : " \u25b4") : "") + "</th>"; }).join("") + "</tr>" +
     list.map(function (x) {
       return '<tr data-cost-row="' + esc(x.id) + '" data-tag="' + x.tag + '"' + (tagDim(x) ? ' class="tagdim"' : "") + '><td>' + esc(x.name) + "</td><td>" + esc(x.team || "") + '</td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + Math.round(x.own) + '%</td><td class="r">' + pc(x.share) + "</td>" +
         '<td class="r">' + cst(x.pc) + '</td><td class="r">' + cst(x.cc, x.thin) + '</td><td class="r">' + cst(x.fcst) + "</td>" +
         '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" data-tk="core" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : "") + '" title="Core (60%+). Tap again to clear">C</button> <button type="button" data-tcyc="' + esc(x.id) + '" data-tk="piece" style="height:24px;min-width:28px' + (x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Piece (10-40%; 20-40% at 10%+ owned). Tap again to clear">P</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td></tr>'; }).join("") +
     "</table></details>" : "") +
-    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him), and your view from the sheet: Floor and Ceil (your Low and High from Gajewski\'s minutes, against tonight\'s typical player; your minutes lean is already in both). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>';
+    (!CBB_ONLY ? '<div class="note mut">The order: load ETR\'s file, Build field if it asks, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR\'s), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Lineups are ranked on ETR\'s projection.</div></details>' :
+    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him), and your view from the sheet: Floor and Ceil (your Low and High from Gajewski\'s minutes, against tonight\'s typical player; your minutes lean is already in both). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>');
 }
 function renderPlayers() {
   TAGROW = null; TAGMED = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; TAGMED = tcv.med; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
@@ -3183,9 +3192,9 @@ function starBtn(id) { var on = starOn(id); return '<button type="button" class=
 function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">\u2605</span>' : ""; }
 function starToggle(id) { if (!state.stars) state.stars = {}; sheetHandTap(id); if (state.stars[id]) delete state.stars[id]; else { state.stars[id] = 1; if (nbaParOn() && state.excl[id]) delete state.excl[id]; } save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
-  var CF = nbaParOn();        // NBA from NBA_PAR.from: C (core) and F (fade) in place of L and X
-  var TAGC = gjModeOn() && tagsOn();      // Tags: Pos / Team / Opp in one cell (CSS: #players.tagcols)
-  var CBF = gjModeOn();        // college, Gajewski mode: C (core: his star) and F (fade: out of your pool), as on the minutes sheet (Jon, 2026-12-22)
+  var CF = nbaLeansOn();        // NBA from NBA_PAR.from: C (core) and F (fade) in place of L and X
+  var TAGC = tagsOn();      // Tags: Pos / Team / Opp in one cell (CSS: #players.tagcols)
+  var CBF = gjModeOn() || tagsOn();        // college, Gajewski mode: C (core: his star) and F (fade: out of your pool), as on the minutes sheet (Jon, 2026-12-22)
   var head = '<div class="head"><span data-w="lx">' + (TAGC ? "C / P / F" : CF || CBF ? "C / F" : "L / X") + "</span>" +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"]].concat(TAGC ? [] : [["own", "Own", "r"]]).concat([
 ]).concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
@@ -4144,7 +4153,7 @@ function bankAdd(lineups, tag) {
    The Cost step (costRun, its own button before the bank): each pool player's natural share (Nat); the player list shows Own, Nat and his
    view of the player from the minutes sheet (Mins, Floor, Ceil: tagCost). */
 var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, pieceHi: 0.20, pieceOwn: 10, worthN: 50, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-26-tags-worth" };
-function tagsOn() { return CBB_ONLY && gjModeOn() && alistLive() && !!$("cbbProc") && $("cbbProc").value === "tags"; }
+function tagsOn() { return alistLive() && (CBB_ONLY ? gjModeOn() && !!$("cbbProc") && $("cbbProc").value === "tags" : nbaTagsOn()); }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 // a piece's least share: TAGS.pieceHi for a player projected at TAGS.pieceOwn%+ owned (as the board shows it, whole points), else TAGS.piece (2026-12-26, Jon)
 function pieceMin(id) { var r = byId(id); return r && Math.round(own(r)) >= TAGS.pieceOwn ? TAGS.pieceHi : TAGS.piece; }
@@ -6174,7 +6183,7 @@ function exportEntries() {
   a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
   a.download = "DKEntries_" + slate.day + "_" + slate.draft_group_id + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
-  if (typeof nbaToolsOn === "function" && nbaToolsOn()) newsBaseSave("build exported");      // NBA News swap (2026-12-23): the build's projections, tags and Outs are the baseline
+  if (typeof swapToolsOn === "function" && swapToolsOn()) newsBaseSave("build exported");      // News swap (NBA 2026-12-23, college 12-27): the build's projections, tags and Outs are the baseline
   syncBuild();                          // what's entered: the auto-save (2026-12-02)
   return "Exported " + (lines.length - 1) + " entries" + (short.length ? "; " + short.length + " left blank (a portfolio shorter than its entries)" : "") + ". Upload it at Lineups → Edit Entries.";
 }
@@ -6303,9 +6312,9 @@ function buildDoc() {
   }
   if (nbaParDate()) {        // NBA_PAR / NBA_LEAN: stars = the cores (C+) as before; leans {id: "c"}; fades = the F leans; ids and shares only
     var lnD = nbaLeanTargets(), gotD = nbaLeanGot();
-    if (nbaParOn()) { doc.leans = {}; doc.fades = [];
+    if (nbaLeansOn()) { doc.leans = {}; doc.fades = [];
       Object.keys(state.leans || {}).forEach(function (id) { if (!byId(id)) return; if (state.leans[id] === "c") doc.leans[id] = "c"; else if (state.leans[id] === "f") doc.fades.push(id); }); }
-    doc.nba_process = { mode: nbaParOn() ? "lean-core" : "previous", version: NBA_PAR.version, lean: NBA_LEAN,
+    doc.nba_process = { mode: nbaTagsOn() ? "tags" : nbaParOn() ? "lean-core" : "previous", version: NBA_PAR.version, lean: NBA_LEAN,
       cores: lnD ? lnD.cores : [], leans: doc.leans || {}, fades: doc.fades || [],
       targets: lnD ? lnD.list.reduce(function (o, x) { o[x.id] = { kind: x.kind, own: Math.round(10 * x.own) / 10, target: Math.round(10 * x.t) / 10 }; return o; }, {}) : {},
       got: lnD && gotD ? lnD.list.reduce(function (o, x) { o[x.id] = Math.round(1000 * (gotD[x.id] || 0)) / 10; return o; }, {}) : null,
@@ -8181,7 +8190,7 @@ function swapRuleHtml(p) {
    that use salary the news freed or supply salary it needs. newsStep: every swap past an entry's first must add this many
    projected points. PREVIOUS: two swaps an entry, each with a changed player in or out. */
 var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive: 5, posCards: true, version: "cbb-2026-12-26-pos-cards" };
-/* POSITION SWAP CARDS (2026-12-26, Jon; college; DKSwap.cards). Pressed once, late: a card for every lineup of yours with a posCard.min
+/* POSITION SWAP CARDS (2026-12-26, Jon; both sports; DKSwap.cards). Pressed once, late: a card for every lineup of yours with a posCard.min
    (10%) chance or better at the top 10 (the top 1% where that is wider), the biggest contest first: keep it beside the best change
    of 1, 2 or 3 players the sims find. No points, ownership, core / piece or 40% rule (a core or piece going out is said); a fade
    never comes in. Nothing is picked for him. cut: our points still to come marked down 6% (the flat SWAP_HC is not used here).
@@ -8189,8 +8198,8 @@ var SWAP_TOOLS = { newsMin: 4, newsMax: 4, newsFree: true, newsStep: 1, posGive:
    the search passes over a swap that clearly lowers the top 1% or 1st, and the card reads Swap (top 10 clearly up, neither clearly
    down), Your call (one of them clearly down on the second nights) or Keep. cash: under the cards, the lineups without that shot, a
    line each where a swap clearly adds cash (5) or more points of cash chance and doesn't clearly cost a top 10. open: "open" when a big night gets there 1 time in 4 or better.
-   PREVIOUS: posCards false (the table with its verdicts; NBA still uses it). */
-var SWAP_CARD = { min: 0.10, cut: 0.06, clear: 2, cash: 0.05, open: 0.25, nights: 2000 };
+   NBA too from 2026-12-27 (Process: Tags; Lean / Core keeps the table); the 10% bar, the 6% cut and the 5-point cash bar are college's, untested on NBA. PREVIOUS: posCards false (the table with its verdicts). */
+var SWAP_CARD = { min: 0.10, cut: 0.06, clear: 2, cash: 0.05, open: 0.25, nights: 2000, strata: { over: 6500, top: 3000, rest: 3000 } };      // strata: a contest past 6,500 entries (NBA's; no college one) keeps its 3,000 best placed and 3,000 standing for the rest. Against every entry (12-23, 14,268 and 9,512 entries): top and cash lines within 0.2 points, 1st 4 to 8 low
 /* NBA (2026-12-23, Jon: "add the two tool late swap ... extra important for nba the news swap"; versions.csv nba-2026-12-23-swap-tools).
    With Process: Lean / Core the same two buttons. The NEWS is a fresher ETR file (he types no projections: "it will always just
    use the freshest ETR file"): the baseline holds every player's Proj (ETR's FPTS), tag and status, saved when the build's
@@ -8206,16 +8215,21 @@ var SWAP_CARD = { min: 0.10, cut: 0.06, clear: 2, cash: 0.05, open: 0.25, nights
 function nbaToolsOn() { return !CBB_ONLY && typeof nbaParOn === "function" && nbaParOn(); }
 function swapToolsOn() { return (typeof tagsOn === "function" && tagsOn()) || nbaToolsOn(); }
 function newsKey() { return (CBB_ONLY ? "dkcbb-newsbase:" : "dknba-newsbase:") + slate.draft_group_id; }
-function newsTag(id) { if (!CBB_ONLY) return state.excl[id] ? "x" : starOn(id) ? "c" : state.leans && state.leans[id] === "c" ? "l" : state.leans && state.leans[id] === "f" ? "f" : "";
+function swapLeans() { return !CBB_ONLY && !tagsOn(); }      // NBA on Lean / Core: its own tags in the two tools. Tags (both sports): one set of rules
+function newsTag(id) { if (swapLeans()) return state.excl[id] ? "x" : starOn(id) ? "c" : state.leans && state.leans[id] === "c" ? "l" : state.leans && state.leans[id] === "f" ? "f" : "";
   return state.excl[id] ? "f" : starOn(id) ? "c" : pieceOn(id) ? "p" : ""; }
 function nbaStandShare(r) { return Math.max(nbaLeanFloor(r) / 100, ALIST.spreadCore); }
 function newsSnap() { var p = {}; rows.forEach(function (r) { p[r.id] = [r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100, newsTag(r.id), r.status || ""]; }); return p; }
-function newsBase() { if (!slate) return null; try { var v = JSON.parse(localStorage.getItem(newsKey()) || "null"); return v && v.p ? v : null; } catch (e) { return null; } }
-function newsBaseSave(why) { if (!slate || !rows || !rows.length || !(CBB_ONLY || nbaToolsOn())) return; try { localStorage.setItem(newsKey(), JSON.stringify({ at: new Date().toISOString(), why: why, p: newsSnap() })); } catch (e) {} swapToolsPaint(); }
+function newsBase() { if (!slate) return null; try { var v = JSON.parse(localStorage.getItem(newsKey()) || "null"); return v && v.p && (CBB_ONLY || (v.tags ? 1 : 0) === (tagsOn() ? 1 : 0)) ? v : null; } catch (e) { return null; } }
+function newsBaseSave(why) { if (!slate || !rows || !rows.length || !(CBB_ONLY || nbaToolsOn())) return; try { localStorage.setItem(newsKey(), JSON.stringify({ at: new Date().toISOString(), why: why, tags: tagsOn() ? 1 : 0, p: newsSnap() })); } catch (e) {} swapToolsPaint(); }
 // what changed since the baseline: {base, list: [{id, name, p0, p1, t0, t1, s0, s1}], changed {id: 1}, bring [{id, share}], drop {id: 1}}
 function newsChanged() {
-  if (!CBB_ONLY) return newsChangedNba();
-  var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {} }, rank = { "": 0, f: 0, p: 1, c: 2 };
+  if (swapLeans()) return newsChangedNba();
+  /* one rule for both sports (2026-12-27, Jon: "make sure news swaps and position swaps work same for both sports"): a source file's move is news
+     from NEWS_FILE_MIN points (NBA's rule since 12-23: a newer file nudges most players by tenths), a Proj he typed at any size; a player who is Out
+     (or at 0) and still in a lineup is replaced wherever he can be, whatever the 4-point bar (NBA's rule). PREVIOUS (college): any move; an Out
+     player only as a 4+ point swap. */
+  var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {}, trim: [], dropKind: {} }, rank = { "": 0, f: 0, p: 1, c: 2 };
   rows.forEach(function (r) {
     var now = [r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100, newsTag(r.id), r.status || ""], b = B ? B.p[r.id] : null;
     if (!B) {       // no baseline: a typed Proj that differs from the page's own number (Gajewski's in his mode), or an Out player, is the news
@@ -8223,7 +8237,7 @@ function newsChanged() {
       if (r.status === "Out" && g) b = [g, now[1], ""]; else if (typed != null) b = [g, now[1], now[2]]; else return;
     }
     if (!b) return;
-    var dp = Math.abs(now[0] - b[0]) >= 0.05, dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
+    var dp = Math.abs(now[0] - b[0]) >= (state.proj[r.id] != null ? 0.05 : NEWS_FILE_MIN), dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
     if (!dp && !dt && !ds) return;
     out.list.push({ id: r.id, name: r.name, p0: b[0], p1: now[0], t0: b[1], t1: now[1], s0: b[2], s1: now[2] }); out.changed[r.id] = dp || ds ? (now[0] > b[0] ? 1 : -1) : 0;
     if (dt && now[1] === "f") out.drop[r.id] = 1;
@@ -8242,10 +8256,16 @@ function newsChanged() {
       else out.list.forEach(function (x) { if (x.id === r.id) { x.t0 = ""; x.byShare = c + " of " + n; } });
     });
   }
+  if (SWAP.ent) { var held = {}, nE = SWAP.ent.rows.length, tipAt = swapNow(); SWAP.ent.rows.forEach(function (r) { r.ids.forEach(function (id) { held[id] = (held[id] || 0) + 1; }); });
+    rows.forEach(function (r) {
+      if (!held[r.id] || out.drop[r.id] || Date.parse(r.game_start || "") < tipAt || (r.status !== "Out" && proj(r) > 0)) return;
+      out.drop[r.id] = 1; out.dropKind[r.id] = "out"; if (out.changed[r.id] === undefined) out.changed[r.id] = -1;
+      if (!out.list.some(function (x) { return x.id === r.id; })) { var t = newsTag(r.id); out.list.push({ id: r.id, name: r.name, p0: 0, p1: 0, t0: t, t1: t, s0: "", s1: "Out", byShare: held[r.id] + " of " + nE, held: 1 }); }
+    }); }
   out.list.sort(function (a, b) { return Math.abs(b.p1 - b.p0) - Math.abs(a.p1 - a.p0); });
   return out;
 }
-var NEWS_ETR_MIN = 2;      // points: the smallest ETR projection move that is news (NBA)
+var NEWS_FILE_MIN = 2;      // points: the smallest move in a newer projection file (ETR's, Gajewski's) that is news
 function newsChangedNba() {
   var B = newsBase(), out = { base: B, list: [], changed: {}, bring: [], drop: {}, trim: [], dropKind: {} }, seen = {};
   var cnt = {}, n = SWAP.ent ? SWAP.ent.rows.length : 0, at = swapNow(); if (SWAP.ent) SWAP.ent.rows.forEach(function (r) { r.ids.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
@@ -8257,8 +8277,8 @@ function newsChangedNba() {
       var typed = state.proj[r.id]; if (typed == null) return; delete state.proj[r.id]; var g = pv(r); state.proj[r.id] = typed; b = [g, now[1], now[2]];
     }
     if (!b) return;
-    /* 12-23, the first real NBA run: ETR nudges most players by a tenth between files, and with every one of them "changed" the News swap re-optimised the whole portfolio (38 entries, none of them news). An ETR move counts from NEWS_ETR_MIN points; a Proj Jon typed counts at any size. */
-    var dp = Math.abs(now[0] - b[0]) >= (state.proj[r.id] != null ? 0.05 : NEWS_ETR_MIN), dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
+    /* 12-23, the first real NBA run: ETR nudges most players by a tenth between files, and with every one of them "changed" the News swap re-optimised the whole portfolio (38 entries, none of them news). An ETR move counts from NEWS_FILE_MIN points; a Proj Jon typed counts at any size. */
+    var dp = Math.abs(now[0] - b[0]) >= (state.proj[r.id] != null ? 0.05 : NEWS_FILE_MIN), dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
     if (!dp && !dt && !ds) return;
     add(r, { id: r.id, name: r.name, p0: b[0], p1: now[0], t0: b[1], t1: now[1], s0: b[2], s1: now[2] }); out.changed[r.id] = dp || ds ? (now[0] > b[0] ? 1 : -1) : 0;
     if (dt && now[1] === "x") out.drop[r.id] = 1;
@@ -8303,7 +8323,7 @@ function swapToolsPaint() {
   var on = !!(slate && rows && rows.length && swapToolsOn());
   $("swapNews").hidden = !on; $("swapPos").hidden = !on; $("swapRun").hidden = on; el.hidden = !on;
   if (!on) { el.innerHTML = ""; return; }
-  var R = swapReady(), C = newsChanged(), B = C.base, f1 = function (v) { return (+v).toFixed(1); }, NB = !CBB_ONLY, tg = NB ? { c: "core (C+)", l: "lean in (C)", f: "lean out (F)", x: "out of pool (X)", "": "no tag" } : { c: "core", p: "piece", f: "fade", "": "no tag" };
+  var R = swapReady(), C = newsChanged(), B = C.base, f1 = function (v) { return (+v).toFixed(1); }, NB = !CBB_ONLY, LN = swapLeans(), tg = LN ? { c: "core (C+)", l: "lean in (C)", f: "lean out (F)", x: "out of pool (X)", "": "no tag" } : { c: "core", p: "piece", f: "fade", "": "no tag" };
   var t = function (iso) { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
   var chg = C.list.map(function (x) {
     var bits = []; if (Math.abs(x.p1 - x.p0) >= 0.05) bits.push(f1(x.p0) + " \u2192 " + f1(x.p1)); if (x.t0 !== x.t1) bits.push(x.byShare ? tg[x.t1] + ", in " + x.byShare + " entries" : tg[x.t0] + " \u2192 " + tg[x.t1]); if (x.held) bits.push("Out, still in " + x.byShare + " entries"); else if (x.s0 !== x.s1 && (x.s0 === "Out" || x.s1 === "Out")) bits.push(x.s1 === "Out" ? "now Out" : "no longer Out");
@@ -8314,7 +8334,7 @@ function swapToolsPaint() {
   var who = NB ? [] : rows.filter(function (r) { return gjListed(r) && !(Date.parse(r.game_start || "") < swapNow()); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   el.innerHTML = '<div id="swapReadyLine" data-ready="' + (R.ready ? 1 : 0) + '"><b>Position swap: ' + esc(R.word) + "</b> \u00b7 " + R.fin + " game" + (R.fin === 1 ? "" : "s") + " final, " + R.prog + " in progress, " + R.tip + " to tip \u00b7 real ownership known for " +
       Math.round(100 * R.known) + "% of your players" + (swapActual() ? "" : " (no standings loaded)") + "</div>" +
-    '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: ' + (NB ? "only an Out player you still hold, a typed Proj, a core your entries don\u2019t hold and an X still in a lineup count as the news (load a fresher ETR file and the page as it stood before it becomes the baseline)" : "your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news")) +
+    '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: ' + (LN ? "only an Out player you still hold, a typed Proj, a core your entries don\u2019t hold and an X still in a lineup count as the news (load a fresher ETR file and the page as it stood before it becomes the baseline)" : "your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news")) +
       ' <button type="button" id="newsBaseNow" title="Save every player\u2019s projection, tag and status as they are now: the News swap then acts only on what changes after this" style="height:20px;padding:0 6px;font-size:11px">Set baseline to now</button>' +
       " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" + etrLine +
     (NB ? "" : '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Minutes news:</span><input id="newsWho" list="newsWhoL" placeholder="Player" style="width:190px;height:26px"><datalist id="newsWhoL">' +
@@ -8339,8 +8359,9 @@ async function swapNewsRun() {
   var at = swapNow(), by = {}; rows.forEach(function (r) { by[r.id] = r; });
   var C = newsChanged(), only = $("swapOnly").value;
   var ours = SWAP.ent.rows.filter(function (r) { return !only || r.contestId === only; });
-  var NB = !CBB_ONLY, capOf = null, floorOf = null;
-  if (NB) { capOf = {}; floorOf = {}; rows.forEach(function (r) { var l = state.leans && state.leans[r.id]; if (l === "f") capOf[r.id] = nbaLeanCap(r) / 100; else if (l === "c" && usable(r)) floorOf[r.id] = nbaLeanFloor(r) / 100; }); }
+  var NB = !CBB_ONLY, LN = swapLeans(), capOf = null, floorOf = null;
+  if (LN) { capOf = {}; floorOf = {}; rows.forEach(function (r) { var l = state.leans && state.leans[r.id]; if (l === "f") capOf[r.id] = nbaLeanCap(r) / 100; else if (l === "c" && usable(r)) floorOf[r.id] = nbaLeanFloor(r) / 100; }); }
+  else { capOf = {}; rows.forEach(function (r) { if (pieceOn(r.id)) capOf[r.id] = TAGS.cap; }); }      // a piece stays at most 40% through a swap too (2026-12-27; PREVIOUS: pieces were free of the cap here)
   var res = DKSwap.news({ by: by, ours: ours, at: at, proj: swapHoldProj(), changed: C.changed, keep: swapTagKeep(), ban: swapBan(), cap: TAGS.cap, capOf: capOf, floorOf: floorOf, trim: C.trim || [], dropKind: C.dropKind || {},
     min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: SWAP_TOOLS.newsMax, free: SWAP_TOOLS.newsFree, step: SWAP_TOOLS.newsStep });
   var z = function () { return { top1: 0, cash: 0, ev: 0 }; }, bad = 0;
@@ -8357,7 +8378,7 @@ async function swapNewsRun() {
   var nm = function (id) { return by[id] ? shortName(by[id].name) : id; }, nSw = out.filter(function (p) { return p.steps.length; }).length, K = res.stats.kinds, notes = [];
   if (!C.list.length) return "No news: nothing to do (" + (C.base ? "no projection, tag or status has changed since the baseline" + (NB ? " of " + new Date(C.base.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "; load a fresher ETR file if there is one" : "") : NB ? "no baseline, and no Out player you hold: load a fresher ETR file" : "no baseline, and no typed Proj or Out player") + ").";
   notes.push(C.list.length + " changed player" + (C.list.length === 1 ? "" : "s") + ": " + C.list.map(function (x) { return nm(x.id); }).join(", "));
-  notes.push("swaps by reason: " + (NB ? (K.out || 0) + " an Out player replaced, " : "") + K.news + " news (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + (K.up || 0) + " upgrade" + ((K.up || 0) === 1 ? "" : "s") + " alongside" + (K.room ? " (and " + K.room + " cheaper player" + (K.room === 1 ? "" : "s") + " in to make room)" : "") + ", " + K.stand + " your tag in, " + K.fade + (NB ? " your X out, " + (K.trim || 0) + " your F trimmed" : " your fade out"));
+  notes.push("swaps by reason: " + (K.out || 0) + " an Out player replaced, " + K.news + " news (" + SWAP_TOOLS.newsMin + "+ points a lineup), " + (K.up || 0) + " upgrade" + ((K.up || 0) === 1 ? "" : "s") + " alongside" + (K.room ? " (and " + K.room + " cheaper player" + (K.room === 1 ? "" : "s") + " in to make room)" : "") + ", " + K.stand + " your tag in, " + K.fade + (LN ? " your X out, " + (K.trim || 0) + " your F trimmed" : " your fade out"));
   var c0 = {}, c1 = {}; ours.forEach(function (r) { r.ids.forEach(function (id) { c0[id] = (c0[id] || 0) + 1; }); }); out.forEach(function (p) { p.next.forEach(function (id) { c1[id] = (c1[id] || 0) + 1; }); });
   var shortOf = {}; res.stats.short.forEach(function (x) { shortOf[x.id] = x; });
   var n3 = out.filter(function (p) { return p.steps.length === 3; }).length, n4 = out.filter(function (p) { return p.steps.length >= 4; }).length;
@@ -8370,15 +8391,15 @@ async function swapNewsRun() {
   C.bring.forEach(function (b) { var tg = Math.ceil(b.share * ours.length - 1e-9); notes.push("your tag in: " + nm(b.id) + " " + (c0[b.id] || 0) + " \u2192 " + (c1[b.id] || 0) + " of your " + ours.length + " entries (his tag asks for " + tg + (shortOf[b.id] ? "; that is every legal spot still unlocked" : "") + ")" +
     (function () { var g = [], t = 0; out.forEach(function (p) { p.steps.forEach(function (x) { if (x.kind === "stand" && x.swap[1] === b.id) g.push(x.gain); }); }); g.forEach(function (v) { t += v; });
       return g.length ? ", " + (t <= 0 ? "giving up " : "gaining ") + Math.abs(t / g.length).toFixed(1) + " projected points a lineup on average" : ""; })()); });
-  Object.keys(C.drop).forEach(function (id) { notes.push((C.dropKind && C.dropKind[id] === "out" ? "Out, replaced: " : NB ? "your X out: " : "your fade out: ") + nm(id) + " " + (c0[id] || 0) + " \u2192 " + (c1[id] || 0) + " entries"); });
+  Object.keys(C.drop).forEach(function (id) { notes.push((C.dropKind && C.dropKind[id] === "out" ? "Out, replaced: " : LN ? "your X out: " : "your fade out: ") + nm(id) + " " + (c0[id] || 0) + " \u2192 " + (c1[id] || 0) + " entries"); });
   (C.trim || []).forEach(function (t) { notes.push("your F trimmed: " + nm(t.id) + " " + (c0[t.id] || 0) + " \u2192 " + (c1[t.id] || 0) + " of your " + ours.length + " entries (his ceiling " + Math.floor(t.share * ours.length + 1e-9) + ")"); });
   SWAP.news.stands = C.bring.map(function (b) { return { id: b.id, share: b.share, before: c0[b.id] || 0, after: c1[b.id] || 0 }; });
-  if (res.stats.stuck.length) notes.push(res.stats.stuck.length + " lineup(s) still hold " + (NB ? "an Out or X player" : "a faded player") + ": no legal replacement");
-  if (!C.base && NB) notes.push("no baseline was saved for this slate: only Out players you hold, typed Projs, cores your entries don't hold and X players still in a lineup were taken as the news");
-  if (!C.base && !NB) notes.push("no baseline was saved for this slate: your typed Projs and the Out players were taken as the news, and a tag your entries don't yet hold (a core under 60%, a piece under his 10% or 20%, a fade still in) as made after the upload");
+  if (res.stats.stuck.length) notes.push(res.stats.stuck.length + " lineup(s) still hold " + (LN ? "an Out or X player" : "an Out or faded player") + ": no legal replacement");
+  if (!C.base && LN) notes.push("no baseline was saved for this slate: only Out players you hold, typed Projs, cores your entries don't hold and X players still in a lineup were taken as the news");
+  if (!C.base && !LN) notes.push("no baseline was saved for this slate: your typed Projs and the Out players were taken as the news, and a tag your entries don't yet hold (a core under 60%, a piece under his 10% or 20%, a fade still in) as made after the upload");
   if (SWAP.pend) notes.push("your last export isn't marked Uploaded \u2713: this run starts from your lineups before it");
   if (bad) notes.push(bad + " swap(s) dropped: no legal seating");
-  notes.push(NB ? "your tags hold (a core stays, an X stays out, an F stays under his ceiling, a C stays over his floor); raw projection (ETR's), no simulation" : "your tags hold (cores and pieces stay, fades stay out, no untagged player past " + Math.round(100 * TAGS.cap) + "% of your " + ours.length + " entries); raw projection, no simulation");
+  notes.push(LN ? "your tags hold (a core stays, an X stays out, an F stays under his ceiling, a C stays over his floor); raw projection (ETR's), no simulation" : "your tags hold (cores and pieces stay, fades stay out, no untagged player past " + Math.round(100 * TAGS.cap) + "% of your " + ours.length + " entries); raw projection, no simulation");
   return out.length + " entr" + (out.length === 1 ? "y" : "ies") + ", " + nSw + " with a swap \u00b7 " + notes.join(" \u00b7 ");
 }
 // the Position swap's verdict on a run's proposals (the block comment above): mo the run's options, alt the other chalk, n1 the nights at full value (or null)
@@ -8407,7 +8428,7 @@ async function swapRun(tool) {
   if (!SWAP.stand.length && !swapB5()) return "Add at least one contest's standings.";
   if (!SWAP.ent) return "Add your entries file.";
   var at = $("swapAt").value ? Date.parse($("swapAt").value) : Date.now(), S = Math.max(200, Math.min(5000, +$("swapNights").value || 1000));
-  if (POS && CBB_ONLY && SWAP_TOOLS.posCards) { if (swapB5()) return "Position swap reads the real standings: set Field to the standings files and add them."; S = Math.max(S, SWAP_CARD.nights); }
+  if (POS && !swapLeans() && SWAP_TOOLS.posCards) { if (swapB5()) return "Position swap reads the real standings: set Field to the standings files and add them."; S = Math.max(S, SWAP_CARD.nights); }
   SWAP.cards = null;
   var by = {}; rows.forEach(function (r) { by[r.id] = r; });
   SWAP.noev = CBB_ONLY ? [] : await swapNbaEvents(at);
@@ -8424,7 +8445,7 @@ async function swapRun(tool) {
   var sr = swapRows(swK);
   var ids = sr.map(function (r) { return r.id; }), cx = { rows: sr, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }, nights = [];
   for (var k = 0; k < S; k++) { var pp = DKSim.nightPoints(cx, fieldDoc.z, 1); nights.push(ids.map(function (id) { return pp[id] || 0; })); }
-  if (POS && CBB_ONLY && SWAP_TOOLS.posCards) return swapCardsRun({ at: at, by: by, plays: plays, roster: roster, gstat: gstat, fb: fb, ids: ids, rows: sr, ban: swapFades(), scale: swK, nights: nights });
+  if (POS && !swapLeans() && SWAP_TOOLS.posCards) return swapCardsRun({ at: at, by: by, plays: plays, roster: roster, gstat: gstat, fb: fb, ids: ids, rows: sr, ban: swapFades(), scale: swK, nights: nights });
   var nights1 = null;
   if (POS && swK !== 1) { var sr1 = swapRows(1), cx1 = { rows: sr1, proj: function (r) { return r.proj; }, random: DKSim.seeded((+slate.draft_group_id || 1) ^ (at / 60000 | 0)) }; nights1 = [];
     for (var k1 = 0; k1 < S; k1++) { var pp1 = DKSim.nightPoints(cx1, fieldDoc.z, 1); nights1.push(ids.map(function (id) { return pp1[id] || 0; })); } }
@@ -8538,7 +8559,7 @@ async function swapCardsRun(x) {
     var table = {}, prize = 0; c.payouts.forEach(function (p) { for (var q = p[0]; q <= p[1]; q++) { table[q] = p[2]; prize += p[2]; } });
     var mode = $("swapChalk").value, fit = swapChalkFit(st, own), sd = swapSeed(cid);
     var K = DKSwap.cards({ by: x.by, own: own, standings: st, ours: ours, plays: x.plays, roster: x.roster, fb: x.fb, at: at, nights: x.nights, nights2: n2, ids: x.ids, table: table, M: 6, chalk: mode === "auto" ? fit.p : +mode || 1,
-      random: DKSim.seeded(sd), random2: DKSim.seeded((sd ^ 0x9e3779b9) >>> 0), proj: pj, cut: SWAP_CARD.cut, ban: x.ban });
+      random: DKSim.seeded(sd), random2: DKSim.seeded((sd ^ 0x9e3779b9) >>> 0), proj: pj, cut: SWAP_CARD.cut, ban: x.ban, strata: SWAP_CARD.strata });
     var rank = {}; st.entries.forEach(function (e) { rank[e.entryId] = e; });
     taken[cid] = {}; ours.forEach(function (r) { taken[cid][setKey(r.ids)] = 1; });
     K.entries.forEach(function (r) {
@@ -8859,7 +8880,7 @@ function syncMarks() { syncLater("marks", function () {
   var mk = { outs: state.outs || {}, ins: state.ins || {}, proj: state.proj || {}, idea: state.idea || "", qplay: state.qplay || {}, stars: state.stars || {},
              excl: state.excl || {}, lock: state.lock || {}, deepIn: state.deepIn || {} };
   if (!CBB_ONLY && state.leans) mk.leans = state.leans;      // NBA leans (2026-12-22): a phone and the desktop agree
-  if (CBB_ONLY && state.pieces && Object.keys(state.pieces).length) mk.pieces = state.pieces;      // Tags (2026-12-23): the pieces
+  if (state.pieces && Object.keys(state.pieces).length) mk.pieces = state.pieces;      // Tags (2026-12-23): the pieces
   if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
   var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
@@ -8984,7 +9005,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   var dg = String(slate.draft_group_id), dir = syncDir(), got = [];
   var m = await syncGet(dir + "marks.json");
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
-    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; if (CBB_ONLY && mk.pieces) state.pieces = mk.pieces; state.syncAt = mk.at;
+    if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; if (mk.pieces) state.pieces = mk.pieces; state.syncAt = mk.at;
       if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
       if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
@@ -10645,6 +10666,8 @@ function srcIngest(files) {
       var e = { name: f.name, text: f.text, at: at }; try { e.plan = srcBankPlan(f); } catch (x) {}      // where it banks: kept for a retry on any later load
       have.push(e);
     });
+    // News swap (NBA's rule since 12-23, college 2026-12-27): with no baseline yet, the page as it stands before this file becomes it, so the new file is the news
+    if (swapToolsOn() && blendFiles().length && !newsBase() && (SWAP.ent || rows.some(function (r) { return Date.parse(r.game_start || "") < Date.now(); }))) newsBaseSave("before the source file read " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
     var saved = !!store(blendKey(), have), dg = String(slate.draft_group_id);
     if (saved) delete BLEND_MEM[blendKey()]; else BLEND_MEM[blendKey()] = have;
     $("srcSaveLine").hidden = saved;
@@ -10816,7 +10839,7 @@ function rowClick(e) {
   if (b.classList.contains("cfc")) { nbaCycle(b.closest(".row").dataset.id); return; }      // NBA (NBA_PAR): off -> C lean -> C+ core -> off
   if (b.classList.contains("fde")) { nbaFade(b.closest(".row").dataset.id); return; }       // a lean out
   var id = b.closest(".row").dataset.id, which = b.classList.contains("lock") ? "lock" : "excl", other = which === "lock" ? "excl" : "lock";
-  if (which === "excl") { if (gjModeOn() && state.stars && state.stars[id] && !poolOut(byId(id))) { sheetHandTap(id); delete state.stars[id]; } togglePool(id); return; }      // a fade clears a core (college C / F)
+  if (which === "excl") { if ((gjModeOn() || tagsOn()) && state.stars && state.stars[id] && !poolOut(byId(id))) { sheetHandTap(id); delete state.stars[id]; } togglePool(id); return; }      // a fade clears a core (college C / F)
   if (state.lock[id]) delete state.lock[id];
   else { state.lock[id] = 1; delete state.excl[id]; var lr = byId(id); if (lr && lr.deepOut) { if (state.deepIn[id]) delete state.deepIn[id]; else state.deepIn[id] = 1; applyOuts(); } }   // a lock brings him into the pool
   save(); renderPlayers(); if (view.panel) renderTeamPanel();
