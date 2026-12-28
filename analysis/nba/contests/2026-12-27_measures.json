@@ -228,14 +228,14 @@
      "drafted": 5.4
     },
     {
-     "player": "Aaron Gordon",
-     "adp": 35.9,
-     "drafted": 10.9
-    },
-    {
      "player": "Brook Lopez",
      "adp": 35.9,
      "drafted": 7.8
+    },
+    {
+     "player": "Aaron Gordon",
+     "adp": 35.9,
+     "drafted": 10.9
     },
     {
      "player": "Derrick Jones Jr.",
@@ -293,14 +293,14 @@
      "drafted": 1.1
     },
     {
-     "player": "Dominick Barlow",
-     "adp": 36.0,
-     "drafted": 0.1
-    },
-    {
      "player": "Jarace Walker",
      "adp": 36.0,
      "drafted": 0.6
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 36.0,
+     "drafted": 0.1
     },
     {
      "player": "Duncan Robinson",
@@ -353,7 +353,7 @@
      "drafted": 0.2
     },
     {
-     "player": "92c1e761",
+     "player": "2d6719b1",
      "adp": null,
      "drafted": 0.1
     },
@@ -363,7 +363,7 @@
      "drafted": 0.1
     },
     {
-     "player": "2d6719b1",
+     "player": "92c1e761",
      "adp": null,
      "drafted": 0.1
     },
