@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-27T16:46Z",
+  "generated": "2026-12-28T16:30Z",
   "through": "2026-12-22",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-27T16:24:12Z"
+  "source_grades_at": "2026-12-28T14:26:14Z"
  },
  "sections": [
   {
@@ -765,14 +765,6 @@
        ],
        "rows": [
         [
-         "2026-12-17_158431",
-         3.2,
-         2.78,
-         2.81,
-         2.68,
-         2.49
-        ],
-        [
          "2026-12-18_158507",
          1.57,
          1.54,
@@ -798,17 +790,17 @@
         ],
         [
          "mean",
-         2.23,
-         2.08,
-         2.07,
-         2.02,
-         2.0
+         1.9,
+         1.85,
+         1.82,
+         1.8,
+         1.83
         ],
         [
          "nights worse than the step before",
          null,
          0,
-         1,
+         0,
          1,
          2
         ]
@@ -823,12 +815,6 @@
         "Gap"
        ],
        "rows": [
-        [
-         "2026-12-17_158431",
-         3.13,
-         2.49,
-         -0.64
-        ],
         [
          "2026-12-18_158507",
          1.66,
@@ -860,14 +846,6 @@
         "Q/unlisted"
        ],
        "rows": [
-        [
-         "2026-12-17_158431",
-         -0.33,
-         0.12,
-         -0.32,
-         -1.58,
-         null
-        ],
         [
          "2026-12-18_158507",
          0.57,
@@ -905,12 +883,12 @@
     {
      "id": "4a",
      "name": "Pay-line miss by contest type",
-     "value": "4.53 pooled (our-entries weighted)",
-     "verdict": "Reading: 3 of 7 nights",
-     "n": 17,
-     "nights": 3,
+     "value": "3.50 pooled (our-entries weighted)",
+     "verdict": "Reading: 2 of 7 nights",
+     "n": 10,
+     "nights": 2,
      "window": "rolling 7",
-     "baseline": "set from the first 7 nights from 2026-12-17 (3 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
+     "baseline": "set from the first 7 nights from 2026-12-17 (2 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
      "method": "The page's own P+D field for each contest's type (the nightly headless save: mains -> main, flagship, sharp -> small_sharp, small) against the contest's real standings without our entries, both scored on the night's DK points. 50 draws of min(N', field) lineups; a paying place maps by rank share. Places: flat payouts -> last paid, 5th, 10th; top-heavy -> 1st, last paid. Contest MAE = mean |sim - real| over its places; a night = the contests we entered, weighted by our entries.",
      "feeds": "3a (the ownership the field is drawn toward), plus Jon's Outs / X through Build field.",
      "columns": [
@@ -925,38 +903,38 @@
      "rows": [
       [
        "mains",
-       9,
-       168,
-       4.09,
-       -1.13,
-       3,
+       6,
+       111,
+       3.21,
+       0.87,
+       2,
        6.895
       ],
       [
        "flagship",
-       2,
-       18,
-       5.14,
-       -5.14,
-       2,
+       1,
+       9,
+       3.49,
+       -3.49,
+       1,
        10.223
       ],
       [
        "sharp",
-       4,
-       8,
-       11.43,
-       -8.99,
        2,
+       4,
+       6.23,
+       -1.35,
+       1,
        10.272
       ],
       [
        "small",
-       2,
-       2,
-       5.53,
-       -4.82,
-       2,
+       1,
+       1,
+       2.54,
+       -1.12,
+       1,
        10.559
       ]
      ],
@@ -975,33 +953,33 @@
        "rows": [
         [
          "dead",
-         0.7,
-         0.75,
-         -0.05,
+         0.0,
+         0.19,
+         -0.19,
          0,
          2
         ],
         [
          "unspent",
-         287.23,
-         180.9,
-         106.33,
-         2,
+         297.24,
+         186.37,
+         110.87,
+         1,
          0
         ],
         [
          "dup_rate",
-         19.5,
-         22.24,
-         -2.74,
+         19.79,
+         25.91,
+         -6.12,
          0,
          1
         ],
         [
          "top5",
-         288.9,
-         282.33,
-         6.57,
+         272.36,
+         267.21,
+         5.15,
          1,
          0
         ]
@@ -1014,10 +992,6 @@
         "MAE"
        ],
        "rows": [
-        [
-         "2026-12-17_158431",
-         6.59
-        ],
         [
          "2026-12-18_158507",
          2.53
