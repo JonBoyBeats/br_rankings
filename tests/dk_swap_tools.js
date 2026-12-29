@@ -196,6 +196,20 @@ const { chromium } = require("playwright");
     $("newsWho").value = r.name; $("newsMin").value = "28"; $("newsSet").click(); return { p: state.proj[X], msg: $("newsSetMsg").textContent }; }, pick.X);
   check("minutes news: his Proj becomes the minutes x Gajewski's rate (28 x 15/20 = 21.0)", Math.abs(mn.p - 21) < 1e-9 && /28 min x 0\.75 = 21\.0/.test(mn.msg), JSON.stringify(mn));
 
+  // a whole team from the minutes sheet (2026-12-29): his minutes x Gajewski's rate for every row of the team, Gajewski's own number at Gajewski's minutes, undone in one tap
+  const tm = await pg.evaluate(async () => {
+    const T0 = newsTeams().find(t => rows.filter(r => r.team === t && r.status !== "Out").length >= 5), L = rows.filter(r => r.team === T0 && r.status !== "Out").slice(0, 5), keep = JSON.stringify(state.proj), per = BLEND.per, sl = sheetLoad, S0 = SHEET;
+    BLEND.per = Object.assign({}, per); L.forEach((r, i) => { BLEND.per[r.id] = Object.assign({}, per[r.id], { gajewski: i === 4 ? { min: 0, fp: 0 } : { min: 20, fp: 15 } }); });
+    const mins = [28, 20, 0, 25, 10], pl = {}; L.forEach((r, i) => { pl[r.id] = { team: T0, min: mins[i], ppm: i === 4 ? 0.5 : 0.75 }; });
+    state.proj[L[1].id] = 99; const was = JSON.stringify(state.proj); let read = 0;
+    sheetLoad = async () => { read++; SHEET = { key: "x", doc: { players: pl, teams: { [T0]: "2026-12-29T00:13:00.000Z" } }, why: "" }; };
+    await newsTeamMinutes(T0); const o = { read, p: L.map(r => state.proj[r.id]), msg: $("newsTeamMsg").textContent, sel: $("newsTeam").value === T0, undo: !$("newsTeamUndo").hidden, others: rows.filter(r => r.team !== T0).every(r => state.proj[r.id] === JSON.parse(was)[r.id]) };
+    $("newsTeamUndo").click(); o.back = JSON.stringify(state.proj) === was || Object.keys(JSON.parse(was)).every(k => state.proj[k] === JSON.parse(was)[k]) && Object.keys(state.proj).length === Object.keys(JSON.parse(was)).length;
+    sheetLoad = async () => { SHEET = { key: "x", doc: { players: pl, teams: {} }, why: "" }; }; await newsTeamMinutes(T0); o.unsaved = $("newsTeamMsg").textContent;
+    sheetLoad = sl; SHEET = S0; BLEND.per = per; state.proj = JSON.parse(keep); NEWS_TEAM = { t: "", msg: "", was: null }; save(); renderPlayers(); swapToolsPaint(); return o; });
+  check("a team from the sheet: read fresh, 28 x 0.75 = 21, his own number at Gajewski's minutes, 0 at 0, the sheet's rate for one Gajewski has at 0; no other team touched; Undo puts it back; an unsaved team says so",
+        tm.read === 1 && tm.p[0] === 21 && tm.p[1] == null && tm.p[2] === 0 && tm.p[3] === 18.8 && tm.p[4] === 5 && tm.sel && tm.undo && tm.others && tm.back && /isn't saved/.test(tm.unsaved), JSON.stringify(tm));
+
   // ---- the Position swap ----
   const FADE = old.ins.slice().sort((a, b) => old.ins.filter(x => x === b).length - old.ins.filter(x => x === a).length)[0];      // the player LATE SWAP brought in most: faded now
   await pg.evaluate(([X, D, Z, FADE]) => { delete state.proj[X]; delete state.excl[D]; delete state.excl[Z]; delete state.proj[Z]; state.pieces = {}; state.stars = {}; state.excl[FADE] = 1; save(); renderPlayers(); }, [pick.X, pick.D, pick.Z, FADE]);

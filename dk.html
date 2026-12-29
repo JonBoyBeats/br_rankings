@@ -2399,6 +2399,7 @@ function pick(keepMem) {
   if (SCAN && SCAN.players) SCAN.players.forEach(function (r) { if (r.read === "fade" && !(r.fown >= SCAN_FADE_OWN)) r.read = "skip"; });
   renderScan();
   if (typeof apRun !== "undefined" && apRun) { AP_PICKS = null; apReviewPaint(); apResumePaint(); apV2Paint(); }     // the Bank autopilot: this slate's review and stored plan
+  NEWS_TEAM = { t: "", msg: "", was: null };
   costLoad(); nbaParPaint(); nbaLeanPaint(); renderTiles(); renderRules(); fillEditor(); renderNews(); renderPlayers();
   if (!CBB_ONLY && ETR) nbaFieldBuild();
 }
@@ -8339,7 +8340,42 @@ function swapToolsPaint() {
       " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" + etrLine +
     (NB ? "" : '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Minutes news:</span><input id="newsWho" list="newsWhoL" placeholder="Player" style="width:190px;height:26px"><datalist id="newsWhoL">' +
       who.map(function (r) { return '<option value="' + esc(r.name) + '">'; }).join("") + '</datalist><input id="newsMin" class="num" type="number" min="0" max="45" step="1" placeholder="min" style="width:64px;height:26px">' +
-      '<button type="button" id="newsSet" style="height:26px" title="His Proj becomes these minutes x Gajewski\u2019s rate (his points / his minutes). A Proj you type on the board still wins">Set minutes</button> <span class="mut" id="newsSetMsg"></span></div>');
+      '<button type="button" id="newsSet" style="height:26px" title="His Proj becomes these minutes x Gajewski\u2019s rate (his points / his minutes). A Proj you type on the board still wins">Set minutes</button> <span class="mut" id="newsSetMsg"></span></div>' +
+      '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Whole team from my minutes sheet:</span><select id="newsTeam" style="width:auto;height:26px;font-size:12px;padding:0 6px">' +
+      newsTeams().map(function (x) { return '<option' + (x === NEWS_TEAM.t ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + '</select>' +
+      '<button type="button" id="newsTeamSet" style="height:26px" title="Save the team on the minutes sheet first. Reads the saved sheet now and sets each of the team\u2019s players to your minutes x Gajewski\u2019s rate (his points / his minutes; the sheet\u2019s rate for a player he has at 0). They then count as news, and stay the Proj on this board until undone">Use my minutes</button>' +
+      '<button type="button" id="newsTeamUndo" style="height:26px"' + (NEWS_TEAM.was ? "" : " hidden") + ' title="Puts back the Projs as they were before the button">Undo</button> <span class="mut" id="newsTeamMsg">' + esc(NEWS_TEAM.msg) + "</span></div>");
+}
+/* A whole team's minutes at once (2026-12-29, Jon, after re-doing Texas Tech on the sheet for the Cruz Davis news and typing each Proj by hand): the
+   team's rows on the saved minutes sheet, his minutes x Gajewski's rate, written as typed Projs (as Set minutes does), so any change is news. A
+   player at Gajewski's own minutes keeps Gajewski's number. Only a team that has not tipped. College only (NBA has no sheet). */
+var NEWS_TEAM = { t: "", msg: "", was: null };
+function newsTeams() { var o = {}; rows.forEach(function (r) { if (r.team && !(Date.parse(r.game_start || "") < swapNow())) o[r.team] = 1; }); return Object.keys(o).sort(); }
+async function newsTeamMinutes(t) {
+  if (newsTeams().indexOf(t) < 0) { NEWS_TEAM.msg = "Pick a team that hasn't tipped."; return swapToolsPaint(); }
+  NEWS_TEAM.t = t; $("newsTeamMsg").textContent = "Reading your sheet\u2026"; await sheetLoad(true);
+  var D = SHEET.doc, was = {}, set = [], out = [], miss = [], P = (D && D.players) || {};
+  if (!D || !(D.teams && D.teams[t])) { NEWS_TEAM.msg = !D ? "No sheet read: " + (SHEET.why || "none saved for this slate") : t + " isn't saved on your sheet yet."; return swapToolsPaint(); }
+  rows.filter(function (r) { return r.team === t && r.status !== "Out"; }).forEach(function (r) {
+    var x = P[r.id]; if (!x || x.min == null || !isFinite(+x.min)) return;
+    var g = gjPer(r), has = g && +g.min > 0 && g.fp != null, rate = has ? +g.fp / +g.min : x.ppm != null ? +x.ppm : null, m = +x.min;
+    if (rate == null && m > 0) { miss.push(shortName(r.name)); return; }
+    if (!has && !(m > 0)) return;
+    was[r.id] = state.proj[r.id] == null ? null : state.proj[r.id];
+    var b0 = proj(r), v = Math.round(10 * m * (rate || 0)) / 10;
+    if (has && Math.abs(m - +g.min) < 0.05) delete state.proj[r.id]; else state.proj[r.id] = v;
+    var b1 = proj(r); if (Math.abs(b1 - b0) >= 0.05) { set.push(initialLast(r.name) + " " + b0.toFixed(1) + " \u2192 " + b1.toFixed(1)); if (typeof nudgeLog === "function") nudgeLog(r, b0, "edit"); }
+    if (m > 0 && poolOut(r) && !state.excl[r.id]) out.push(shortName(r.name));
+  });
+  NEWS_TEAM.was = was;
+  NEWS_TEAM.msg = t + ", sheet saved " + new Date(D.teams[t]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ": " + (set.length ? set.join(", ") : "no change") +
+    (out.length ? ". Left out of your pool by default, so not swapped in unless you tap them in: " + out.join(", ") : "") + (miss.length ? ". No rate for " + miss.join(", ") + ": type the Proj" : "") + ".";
+  save(); renderPlayers(); swapToolsPaint();
+}
+function newsTeamUndo() {
+  var w = NEWS_TEAM.was; if (!w) return;
+  Object.keys(w).forEach(function (id) { var r = byId(id), b0 = r ? proj(r) : 0; if (w[id] == null) delete state.proj[id]; else state.proj[id] = w[id]; if (r && Math.abs(proj(r) - b0) >= 0.05 && typeof nudgeLog === "function") nudgeLog(r, b0, "clear"); });
+  NEWS_TEAM.was = null; NEWS_TEAM.msg = NEWS_TEAM.t + ": put back."; save(); renderPlayers(); swapToolsPaint();
 }
 function newsSetMinutes() {
   var nm = ($("newsWho").value || "").trim().toLowerCase(), m = parseFloat($("newsMin").value), msg = $("newsSetMsg");
@@ -9458,6 +9494,8 @@ document.addEventListener("click", function (e) {
   var t = e.target; if (!t || !t.getAttribute) return;
   if (t.id === "newsBaseNow") { newsBaseSave("set by you"); $("swapStatus").textContent = "Baseline saved: the News swap now acts only on what changes after this."; }
   if (t.id === "newsSet") newsSetMinutes();
+  if (t.id === "newsTeamSet") newsTeamMinutes($("newsTeam").value);
+  if (t.id === "newsTeamUndo") newsTeamUndo();
   if (t.id === "newsEtrLoad" && $("etrFile")) $("etrFile").click();
   if (t.getAttribute("data-newsclr")) { var cid = t.getAttribute("data-newsclr"), cr = byId(cid), b0 = cr ? proj(cr) : 0; delete state.proj[cid]; if (cr && typeof nudgeLog === "function") nudgeLog(cr, b0, "clear"); save(); renderPlayers(); swapToolsPaint(); }
 });
