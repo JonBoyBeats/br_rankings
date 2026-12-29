@@ -87,13 +87,13 @@ const FILE = ["slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,
     pressed: $("maxTog").getAttribute("aria-pressed"), label: $("maxTog").textContent, fits: (() => { const r = document.querySelector("#players .row"); return r.scrollWidth <= r.parentElement.scrollWidth + 1; })() }));
   const m0 = await mx();
   check("Min% / Max% hidden by default", m0.shown.length === 2 && m0.shown.every(x => !x) && m0.pressed === "false", JSON.stringify(m0));
-  await pg.click("#maxTog");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#maxTog");
   const m1 = await mx();
   check("Min/Max % shows them", m1.shown.every(x => x) && m1.pressed === "true", JSON.stringify(m1));
   await pg.reload(); await pg.waitForSelector(".row");
   const m2 = await mx();
   check("remembered after a reload (shown)", m2.shown.every(x => x) && m2.pressed === "true", JSON.stringify(m2));
-  await pg.click("#maxTog");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#maxTog");
   await pg.evaluate(m => { state.cap = state.cap || {}; state.cap[m] = 40; renderPlayers(); }, MOM);
   const m3 = await mx(), capOk = await pg.evaluate(m => capOf(m), MOM);
   check("hidden again; with a cap set the toggle says so (\"(1 set)\")", m3.shown.every(x => !x) && capOk === 40 && /\(1 set\)/.test(m3.label), JSON.stringify([m3, capOk]));

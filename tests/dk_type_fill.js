@@ -108,7 +108,7 @@ async function routes(pg) {
     PF = {}; const m = await pickPortfolios(PF); fillMsg(m, autoTopUp()); fillSetText();
     const pick = buildDoc().pick;
     out.rec = pick.type_fill ? { on: pick.type_fill.on, mains: pick.type_fill.types.mains, set: pick.type_fill.settings.mains } : null;
-    out.sum = / · per-type U/.test($("fillSetSum").textContent);
+    out.sum = / · per-type U/.test(($("fillSetSum").title || $("fillSetSum").textContent));
     $("maxUse").value = 10;
     return out;
   });

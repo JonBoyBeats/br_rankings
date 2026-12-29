@@ -101,7 +101,7 @@ const A = "44942812", M = "44942816", N = "44942846";
   check("Min hover: ours, Gajewski, RotoWire, sources median, group", /^Ours \d+ \u00b7 Gajewski \d+ \u00b7 RotoWire \d+ \u00b7 Sources median \d+/.test(tips.min) && /Group: 3\u2713/.test(tips.min) && /has5/.test(tips.cls), JSON.stringify(tips));
   check("Proj hover: ours, Gajewski, RotoWire, blend", /^Ours [\d.]+ \u00b7 Gajewski [\d.]+ \u00b7 RotoWire [\d.]+/.test(tips.proj) && /Blend [\d.]+/.test(tips.proj), tips.proj);
   check("two sources only (McBride: ours + RotoWire) -> no badge", (await pg.evaluate(() => { const r = rows.find(x => /McBride/.test(x.name)); return r ? agreeTag(r.id) : "none"; })).indexOf("agree3") < 0);
-  await pg.click("#srcClear");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcClear");
   const s3 = await snap();
   check("Clear sources: every Proj back exactly as before, the line gone", Object.keys(s0.p).every(id => s0.p[id] === s3.p[id]) && s3.lineHidden &&
         (await pg.evaluate(async () => (await bigAll("dkcbb-src:")).length)) === 0);

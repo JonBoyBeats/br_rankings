@@ -55,7 +55,7 @@ async function routes(pg) {
     const sigDef = fillSig(), pickDef = buildDoc().pick;
     $("maxUseMain").value = 1; $("maxUseFlag").value = 1;
     const cap = await fill();
-    const sigCap = fillSig(), pickCap = buildDoc().pick; fillSetText(); const sumCap = $("fillSetSum").textContent;
+    const sigCap = fillSig(), pickCap = buildDoc().pick; fillSetText(); const sumCap = ($("fillSetSum").title || $("fillSetSum").textContent);
     const count = into => { const u = {}; Object.keys(into).forEach(cid => into[cid].forEach(bi => {
       const x = u[bi] = u[bi] || { all: 0, main: 0, flag: 0, small: 0 }; x.all++; if (typeOfCid[cid]) x[typeOfCid[cid]]++; })); return Object.values(u); };
     // the message: a lineup in a main, offered to another main, is held by Max mains per lineup
@@ -67,7 +67,7 @@ async function routes(pg) {
     const sf = other ? strandFor(other, 5) : null, sfBi = sf && sf.best ? sf.best.bi : null;
     const topupOk = !!sf && (sfBi == null || !Object.keys(cap.into).some(cid => typeOfCid[cid] === "main" && cap.into[cid].indexOf(sfBi) >= 0)) && /Max mains per lineup/.test(sf.cap);
     PF = PF0;
-    $("maxUseMain").value = 10; $("maxUseFlag").value = 10; fillSetText(); const sumDef = $("fillSetSum").textContent;
+    $("maxUseMain").value = 10; $("maxUseFlag").value = 10; fillSetText(); const sumDef = ($("fillSetSum").title || $("fillSetSum").textContent);
     return { types: typeOfCid, old1: JSON.stringify(old1), old2: JSON.stringify(old2), def: JSON.stringify(def), cDef: count(def.into), cCap: count(cap.into),
              nCap: Object.values(cap.into).reduce((t, v) => t + v.length, 0), nDef: Object.values(def.into).reduce((t, v) => t + v.length, 0),
              capMsg: cap.msg, sigSame: sigDef === fillSig(), sigCapDiff: sigCap !== sigDef, pickDef, pickCap, sumCap, sumDef, why, topupOk };

@@ -26,7 +26,7 @@ const GJ = [HEAD, "Milan Momcilovic\tUK\tF\t8600\tGRAM\t30\t12\t1\t0\t0\t5\t1\t2
   await pg.waitForSelector(".row");
 
   check("the paste box starts hidden", await pg.evaluate(() => $("srcPasteBox").hidden));
-  await pg.click("#srcPasteBtn");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcPasteBtn");
   check("Paste Gajewski opens the box", await pg.evaluate(() => !$("srcPasteBox").hidden && $("srcPasteBox").offsetWidth > 0));
 
   // no tabs (a mangled paste): refused, said so, nothing kept
@@ -47,7 +47,7 @@ const GJ = [HEAD, "Milan Momcilovic\tUK\tF\t8600\tGRAM\t30\t12\t1\t0\t0\t5\t1\t2
   check("a pasted player matches with his numbers", blended && blended.fp === 31.8, JSON.stringify(blended));
 
   // a second paste replaces the first Gajewski (as a newer file does), the change panel sees the diff
-  await pg.click("#srcPasteBtn");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcPasteBtn");
   await pg.fill("#srcPasteText", GJ.replace("31.8", "34.0"));
   await pg.click("#srcPasteGo");
   const two = await pg.evaluate(() => ({ n: blendFiles().length, d: store(srcDiffKey()) || {} }));

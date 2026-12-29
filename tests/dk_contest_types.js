@@ -61,7 +61,7 @@ async function routes(pg) {
     // the old profiles and the PREVIOUS selectors are gone from the college UI
     out.ui = ["smallFill", "smallCut", "smallShape", "smallFillField", "smallCutField"].map(id => !!$(id));
     out.profOpts = [...document.querySelectorAll("#profList select option")].some(o => /lab|qualifier|standard/i.test(o.value));
-    out.sum = $("profSum").textContent; cfgRender(); out.chip = $("profChip").textContent;
+    out.sum = $("profSum").textContent; view.profShow = false; cfgRender(); out.shown = !$("profBox").hidden; { const cs = slate.contests, st = nbContests; nbContests = () => st().filter(x => !isSmallC(x.c)); cfgRender(); out.hid = $("profBox").hidden; $("profShow").click(); out.opened = !$("profBox").hidden; nbContests = st; view.profShow = false; } out.chip = !!$("profChip") || !!$("profOk");
     // an old build with a saved "lab" profile (the old store and the build's own field): reset to auto, the type from the rule
     store(profKey(), { [ao.id]: "lab", [puj.id]: "standard" });
     const doc = { kind: "build", draft_group: slate.draft_group_id, day: slate.day, pool: [], tags: [], portfolios: {}, profiles: { [hf.id]: "qualifier" }, pick: {} };
@@ -85,7 +85,7 @@ async function routes(pg) {
         JSON.stringify(r.sjMains) === '["main","main",1.1,false,"main","main",false]', JSON.stringify([r.aoFlag, r.aoSmall, r.aoSharp, r.sjMains]));
   check("auto puts the type back (nothing kept)", JSON.stringify(r.back) === '["mains","sharp","{}"]', JSON.stringify(r.back));
   check("the PREVIOUS selectors are gone from the college UI (Small fill, Small contests, the small field's shape)", r.ui.every(x => !x), JSON.stringify(r.ui));
-  check("Contest types: the summary and the chip name the types", /^Contest types: /.test(r.sum) && /^Contest types/.test(r.chip), JSON.stringify([r.sum, r.chip]));
+  check("Contest types: the summary names the types; no Confirm; the section shows with a small or sharp contest in, hides with none, and its button in Fill settings brings it back", /^Contest types: /.test(r.sum) && !r.chip && r.shown && r.hid && r.opened, JSON.stringify([r.sum, r.chip, r.shown, r.hid, r.opened]));
   check("an old build with a saved \"lab\" profile loads with no error as auto, its type from the rule (3 saved profiles reset, the old store cleared)",
         r.load.err === null && r.load.reset === 3 && r.load.msg && r.load.store === "{}" && JSON.stringify(r.load.ao) === '[null,"mains","main","main"]' && JSON.stringify(r.load.hf) === '[null,"small"]', JSON.stringify(r.load));
   check("NBA: no types, its profiles as before", JSON.stringify(r.nba) === '[null,"",false]', JSON.stringify(r.nba));

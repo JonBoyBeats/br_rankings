@@ -122,7 +122,7 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
         fill.top[0].join() === marks.core && JSON.stringify(fill.top[1]) === JSON.stringify({ [marks.lean]: "c" }) && fill.top[2].join() === marks.fade && fill.rec.mode === "lean-core" && fill.rec.version === "nba-2026-12-22-lean-core" &&
         fill.rec.targets[marks.fade].kind === "f" && fill.rec.got && fill.rec.got[marks.lean] != null && fill.rec.alist && fill.rec.alist.leans && "cut" in fill.rec, JSON.stringify([fill.top, fill.rec]).slice(0, 900));
   // Process: Previous
-  await pg.selectOption("#nbaPar", "prev");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.selectOption("#nbaPar", "prev");
   const b2 = await snap(), rec2 = await pg.evaluate(() => { const d = buildDoc(); return d.nba_process.mode + (d.leans || d.fades ? "!" : ""); });
   check("Process: Previous puts the old page back: L / X, no team chips, the per-contest fill, no holds; the build says so",
         b2.head === "L / X" && b2.cfc === 0 && b2.lock > 0 && b2.x === "X" && b2.chips === 0 && !b2.alist && b2.hold === null && rec2 === "previous", JSON.stringify([b2, rec2]));

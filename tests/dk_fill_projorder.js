@@ -88,13 +88,13 @@ async function routes(pg) {
       const p1 = await fill("proj"), p2 = await fill("value");
       out.pre.same = JSON.stringify([p1.pf, p1.after, p1.m, p1.tu]) === JSON.stringify([p2.pf, p2.after, p2.m, p2.tu]);
       out.pre.noRank = !("fillRank" in p1.doc) && !("fillRank" in p2.doc);
-      out.pre.sum = $("fillSetSum").textContent;
+      out.pre.sum = ($("fillSetSum").title || $("fillSetSum").textContent);
       // 2. from 12-10
       slate.day = "2026-12-10"; $("fillRank").value = "proj";
       out.post = { live: fillProjLive() };
       const A = await fill("value"), Aoff = await fill("proj", { off: true }), B = await fill("proj"), H = await fill("value", { swap: projKey() });
-      $("fillRank").value = "proj"; fillSetText(); out.post.sum = $("fillSetSum").textContent;
-      $("fillRank").value = "value"; out.post.liveValue = fillProjLive(); fillSetText(); out.post.sumValue = $("fillSetSum").textContent;
+      $("fillRank").value = "proj"; fillSetText(); out.post.sum = ($("fillSetSum").title || $("fillSetSum").textContent);
+      $("fillRank").value = "value"; out.post.liveValue = fillProjLive(); fillSetText(); out.post.sumValue = ($("fillSetSum").title || $("fillSetSum").textContent);
       out.post.rank = [B.doc.fillRank, A.doc.fillRank];
       // previous = the old fill (the switch forced off), and the fill before 12-10 (the date changes nothing else in the fill)
       out.post.prevSame = JSON.stringify([A.pf, A.after]) === JSON.stringify([Aoff.pf, Aoff.after]) && JSON.stringify(A.log) === JSON.stringify(Aoff.log);

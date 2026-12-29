@@ -59,7 +59,7 @@ async function routes(pg) {
     const PF0 = PF; PF = JSON.parse(JSON.stringify(a.into)); RULE_REC = {};
     const m = await pickPortfolios(PF); const tu = autoTopUp(); fillMsg(m, tu);
     out.topFail = ms.map(cid => (PF[cid] || []).filter(fails).length);
-    const pick = buildDoc().pick; out.rules = pick.rules; fillSetText(); out.sum = / · mains rule/.test($("fillSetSum").textContent);
+    const pick = buildDoc().pick; out.rules = pick.rules; fillSetText(); out.sum = / · mains rule/.test(($("fillSetSum").title || $("fillSetSum").textContent));
     // never relaxed: a rule nothing passes
     R.lowMax = -1; RULE_REC = {}; PF = {}; const mz = await pickPortfolios(PF); const tz = autoTopUp(); fillMsg(mz, tz);
     out.zero = { got: ms.map(cid => (PF[cid] || []).length), msg: /short by 20: only 0 kept lineups pass the mains rule/.test(mz), red: [...document.querySelectorAll("#cutStatus .smallShort")].length };

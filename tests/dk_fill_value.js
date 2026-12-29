@@ -65,7 +65,7 @@ async function routes(pg) {
         calls.push({ cands: cands.map(x => x.bi), room: cands.map(x => x.room), sizes: sizes.slice(), U: U, o: JSON.stringify(oo), cap: cands.length ? o.capOf(cands[0].ids[0]) : null });
         return tfp0.apply(this, arguments);
       };
-      try { PF = {}; const m = await pickPortfolios(null); return { pf: J(PF), m, calls, rec: J(LAST_TYPE_FILL), pick: J(buildDoc().pick), sum: (fillSetText(), $("fillSetSum").textContent) }; }
+      try { PF = {}; const m = await pickPortfolios(null); return { pf: J(PF), m, calls, rec: J(LAST_TYPE_FILL), pick: J(buildDoc().pick), sum: (fillSetText(), ($("fillSetSum").title || $("fillSetSum").textContent)) }; }
       finally { typeFillPlan = tfp0; }
     };
     try {

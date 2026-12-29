@@ -114,8 +114,11 @@ function rate(id, gs) { let m = 0, d = 0, n = 0; gs.forEach(g => { const p = g.p
 const meanOfRates = (id, gs) => { const v = gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[2] / p[0]); return v.reduce((a, b) => a + b, 0) / v.length; };
 const minsIn = (id, gs) => gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[0]);
 const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return v[a] + (v[b] - v[a]) * (i - a); };
-// Low / High as the page should prefill them: the lowest / highest of his minutes in the games left in (the season under 4), never inside his Mins
-const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.length < 4) { v = minsIn(id, TG.teams[t].games); season = true; } return { lo: Math.min(Math.min(...v), j), hi: Math.max(Math.min(40, Math.max(...v)), j), season, n: v.length }; };
+// Low / High as the page should prefill them (2026-12-29): under 16 Mins, Mins - 4 / + 6; from 16 the lowest / highest of his minutes in the games left in (his
+// last five under 4), a lone low (nothing else this season within 5) dropped for the next, at least 4 each side of his Mins
+const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.length < 4) { v = minsIn(id, TG.teams[t].games).slice(0, 5); season = true; } v = v.slice().sort((a, b) => a - b); const all = minsIn(id, TG.teams[t].games), n = v.length;
+  if (j < 16) return { lo: Math.max(0, j - 4), hi: Math.min(40, j + 6), season: false, n };
+  const lone = all.length > 4 && n > 1 && all.filter(m => m < v[0] + 5).length === 1; return { lo: Math.max(0, Math.min(lone ? v[1] : v[0], j - 4)), hi: Math.min(40, Math.max(v[n - 1], j + 4)), season, n, lone }; };
 
 (async () => {
   await new Promise(res => srv.listen(0, "127.0.0.1", res));
@@ -168,7 +171,7 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
       ssn: q("fl").classList.contains("ssn") && q("hg").classList.contains("ssn"), tip: q("fl").title }; }, id);
     const c0 = await cells(P);
     const g0 = rng(P, gs7, parseFloat(c0.j), T);
-    check(W + "the table: Low and High start at the lowest / highest of his minutes in the games left in (suggested, never inside his Mins); no rate, projection or value boxes",
+    check(W + "the table: Low and High fill in from the games left in (suggested; at least 4 each side of his Mins); no rate, projection or value boxes",
           c0.fl === f1(g0.lo) && c0.hg === f1(g0.hi) && c0.sg && c0.hsg && !c0.ssn && !g0.season && g0.lo < g0.hi && await pg.evaluate(() => document.querySelectorAll("[data-ppm], [data-pj], [data-vl], [data-dl], [data-lo], [data-hi]").length) === 0, JSON.stringify([c0, g0]));
     // hide a game: out of the summary, the placeholder and the floor suggestion
     const played = gs7.filter(g => g.p[P] && g.p[P][0] > 0), low = played.slice().sort((a, b) => a.p[P][0] - b.p[P][0])[0];
@@ -212,17 +215,43 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     const q3 = await cells(Q2), q3s = await pg.evaluate(id => S.high[id] === undefined, Q2), gQ3 = rng(Q2, gsH2, parseFloat(q3.j), T);
     check(W + "a typed High stays his when games are clicked off (39); the other player's follows the games left in; clearing the box brings the suggestion back",
           q2.hg === "39" && !q2.hsg && h2.hg === f1(gP2.hi) && h2.hsg && h2.fl === f1(gP2.lo) && q3.hg === f1(gQ3.hi) && q3.hsg && q3s, JSON.stringify([h2, q2, q3, gP2, gQ3]));
-    // under 4 games left in: the whole season, shown dimmer, the title says how many games
+    // under 4 games left in: his last five, shown dimmer, the title says how many games
     const more = played.filter(g => g.event !== low.event && g.event !== other2.event).slice(0, Math.max(0, minsIn(P, gsH2).length - 3));
     for (const g of more) await pg.click('.selp [data-hide="' + T + '"][data-ev="' + g.event + '"]');
     const gsFew = gsH2.filter(g => !more.some(m => m.event === g.event)), cF = await cells(P), gF = rng(P, gsFew, 30, T);
-    check(W + "under 4 games left in: Low and High fall back to the whole season, dimmer, and the title says how many games",
-          more.length > 0 && gF.season && cF.ssn && cF.fl === f1(gF.lo) && cF.hg === f1(gF.hi) && new RegExp("whole season \\(" + gF.n + " games\\)").test(cF.tip), JSON.stringify([cF, gF, more.length]));
+    check(W + "under 4 games left in: Low and High fall back to his last five games, filter or not, dimmer, and the title says how many games",
+          more.length > 0 && gF.season && cF.ssn && cF.fl === f1(gF.lo) && cF.hg === f1(gF.hi) && new RegExp("his last " + gF.n + " games, filter or not").test(cF.tip), JSON.stringify([cF, gF, more.length]));
     for (const g of more) await pg.click('.selp [data-hide="' + T + '"][data-ev="' + g.event + '"]');
     await pg.click('.selp [data-hide="' + T + '"][data-ev="' + other2.event + '"]');
     await pg.fill('[data-fl="' + P + '"]', "12");
     const c3 = await cells(P);
     check(W + "the Low is his to edit (12, no longer a suggestion)", c3.fl === "12" && !c3.sg && await pg.evaluate(id => S.floor[id], P) === 12, JSON.stringify(c3));
+    // the rules of the auto Low / High and the Look list, on made-up minutes put in his seat
+    if (width === 1280) {
+      const L = await pg.evaluate(([P, T]) => {
+        const x = S.tg.teams[T], g0 = x.games, k = ["jon", "floor", "high", "ok"].map(q => [q, JSON.stringify(S[q])]), hid = S.hid[T], like = S.like, o = {};
+        S.hid[T] = {}; S.like = false; delete S.floor[P]; delete S.high[P];
+        const set = (ms, j) => { x.games = ms.map((m, i) => ({ event: "e" + i, date: "2026-12-0" + (i % 9 + 1), p: { [P]: [m, true, m] } })); delete x._ev; S.n = 20; S.jon[P] = j; const a = autoRange(P), w = lookWhy(S.byId[P]); return [lowOf(P), highOf(P), a.drop == null ? null : a.drop, a.loneHi == null ? null : a.loneHi, w && w.why.join("; ")]; };
+        const n0 = S.n;
+        o.bench = set([2, 30, 11, 10, 12], 10); o.lowDrop = set([10, 26, 27, 25, 28, 26, 27], 26); o.lowTwice = set([10, 13, 27, 25, 28, 26, 27], 26); o.loneHi = set([38, 26, 27, 25, 28, 26, 27], 26); o.steady = set([28, 29, 28, 30, 29, 28], 29);
+        o.jumpy = set([8, 30, 12, 26, 20, 9, 28], 20); o.off = set([28, 29, 28, 30, 29, 28], 19); o.top = set([36, 37, 38, 36, 39, 37], 38);
+        set([8, 30, 12, 26, 20, 9, 28], 20); S.floor[P] = 10; S.high[P] = 28; o.typed = lookWhy(S.byId[P]).done; delete S.floor[P]; o.half = lookWhy(S.byId[P]).done; S.ok[P] = 1; o.ok = lookWhy(S.byId[P]).done;
+        x.games = g0; delete x._ev; S.n = n0; S.hid[T] = hid; S.like = like; k.forEach(q => { S[q[0]] = JSON.parse(q[1]); }); render(); return o; }, [P, T]);
+      check("under 16 minutes: Mins - 4 to Mins + 6 whatever his games say", L.bench[0] === 6 && L.bench[1] === 16, JSON.stringify(L.bench));
+      check("from 16: a lone low game is dropped (10 -> 25, then 4 under his 26: 22); a low he has been near twice stays (10)", L.lowDrop[0] === 22 && L.lowDrop[2] === 10 && L.lowTwice[0] === 10 && L.lowTwice[2] === null, JSON.stringify([L.lowDrop, L.lowTwice]));
+      check("a lone high stays as his High and is flagged; a steady player gets 4 each side and no flag; never past 40", L.loneHi[1] === 38 && L.loneHi[3] === 38 && L.steady[0] === 25 && L.steady[1] === 33 && L.steady[4] === null && L.top[1] === 40, JSON.stringify([L.loneHi, L.steady, L.top]));
+      check("Check: a jumpy player and one whose Mins sit far off his last five are flagged with the reason; a typed Low and High, or a tap, clears it (one typed end doesn't)", /minutes jump around, last 5: 8, 30/.test(L.jumpy[4]) && /last 5: 28, 29/.test(L.off[4]) && L.typed && !L.half && L.ok, JSON.stringify([L.jumpy, L.off, L.typed, L.half, L.ok]));
+    }
+    if (width === 1280) {
+      const chip = id => pg.evaluate(i => { const e = document.querySelector('[data-lkc="' + i + '"]'); return e ? e.textContent : null; }, id);
+      const F = await pg.evaluate(T => S.rows.filter(r => r.team === T && !changed(r) && !S.seen[r.id] && S.outBy[r.id] === "none" && S.jon[r.id] >= 16 && document.querySelector('[data-j="' + r.id + '"]')).map(r => r.id)[0], T);
+      const a0 = await chip(F); await pg.focus('[data-j="' + F + '"]'); await pg.locator('[data-j="' + F + '"]').blur(); const a1 = await chip(F);
+      const j0 = await pg.inputValue('[data-j="' + F + '"]'); await pg.fill('[data-j="' + F + '"]', "40"); const a2 = await chip(F), foc = await pg.evaluate(i => document.activeElement.dataset.j === i, F);
+      await pg.fill('[data-j="' + F + '"]', "17"); const a3 = await chip(F), hit = /check/.test(a2) ? "40" : "17"; await pg.fill('[data-j="' + F + '"]', hit); await pg.click('[data-lookok="' + F + '"]'); const a4 = await chip(F);
+      await pg.fill('[data-j="' + F + '"]', j0);
+      check("the verdict comes on the row as he fills it in: nothing before, a tick or check once he's been in the Mins box, check with the reason beside it while he types (still in the box), a tap clears it; nothing at the top",
+        a0 === "" && /^(✓|check.+)$/.test(a1) && (/^check.+/.test(a2) || /^check.+/.test(a3)) && foc && a4 === "✓" && await pg.evaluate(() => !document.getElementById("lookBar")), JSON.stringify([a0, a1, a2, a3, foc, a4]));
+    }
     await pg.click('[data-fit="ASU"]');
     check(W + "Fit rest brings the team back to 200 around the row he changed", /ok/.test((await totals(pg)).ASU[1]) && (await cells(P)).j === "30", JSON.stringify(await totals(pg)));
 

@@ -275,7 +275,7 @@ const J0 = x => JSON.stringify(x);
   check("contest classes: And-One / Quarter Jukebox / Dime Time on main's field, Pull Up Jumper on flagship's, whatever the profile; the High Five main",
         JSON.stringify(cl2.cls) === JSON.stringify(["main", "main", "main", "flagship"]) && cl2.fld.every(Boolean) && cl2.other === "main", JSON.stringify(cl2));
   check("contest classes: the cut values each contest on its own payout table", cl2.aoSame && cl2.qjMoved, JSON.stringify(cl2));
-  await pg.click("#srcClear");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcClear");
   const cl = await pg.evaluate(() => ({ model: VAINFO.model, line: $("ownLine").textContent, adj: !!fieldAdj }));
   check("Clear sources: back to ours, flagged", cl.model === "V0" && /using ours/.test(cl.line) && !cl.adj, JSON.stringify(cl));
   const ng = await pg.evaluate(() => { const f0 = OWN_IMP.from; OWN_IMP.from = slate.day; adjustField(); const o = { line: $("ownLine").textContent, l3: OWN_L3 }; OWN_IMP.from = f0; adjustField(); return o; });

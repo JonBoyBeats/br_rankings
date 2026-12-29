@@ -77,7 +77,7 @@ check("compare: identical text (line endings aside) -> identical", B.compare(row
   check("dismiss hides it", await pg.evaluate(() => $("srcDiff").hidden));
   await pg.reload(); await pg.waitForSelector(".row");
   check("dismissed stays dismissed after a reload", await pg.evaluate(() => $("srcDiff").hidden));
-  await pg.click("#srcClear");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcClear");
   check("Clear sources forgets the previous files too", (await pg.evaluate(async () => (await bigAll("dkcbb-src:")).length + (await bigAll("dkcbb-srcprev:")).length + (await bigAll("dkcbb-srcdiff:")).length)) === 0);
   check("no page errors", !errors.length, errors.join("; "));
   await b.close();

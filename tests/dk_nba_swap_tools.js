@@ -168,7 +168,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   await pg.evaluate(() => { $("swapAt").value = ""; const f = $("swapField"); f.value = "stand"; f.dispatchEvent(new Event("change")); });
 
   // Process: Previous: LATE SWAP as it was
-  await pg.selectOption("#nbaPar", "prev");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.selectOption("#nbaPar", "prev");
   const prev = await pg.evaluate(() => { swapToolsPaint(); return { on: swapToolsOn(), run: !$("swapRun").hidden, news: $("swapNews").hidden, tools: $("swapTools").hidden }; });
   check("Process: Previous: the one LATE SWAP button, no tools", !prev.on && prev.run && prev.news && prev.tools, JSON.stringify(prev));
   check("no page errors", errors.length === 0, errors.join(" | "));

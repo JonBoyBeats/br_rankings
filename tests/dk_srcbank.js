@@ -55,7 +55,7 @@ fs.writeFileSync(gj, GJ); fs.writeFileSync(rw, RW); fs.writeFileSync(gj2, GJ.rep
 
   // a token in the private-repo field, saved with Sync's Save; the field cleared
   await pg.evaluate(t => { $("syncBox").open = true; $("srcToken").value = t; }, TOKEN);
-  await pg.click("#syncSaveCfg");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#syncSaveCfg");
   check("the token field is cleared after Save", (await pg.evaluate(() => $("srcToken").value)) === "");
   // the sync token: Save with its box blank keeps the saved one (2026-12-12); a new one replaces it
   const syncTok = await pg.evaluate(() => { $("syncToken").value = "sync-tok-1"; $("syncSaveCfg").click(); const a = syncCfg().token;

@@ -56,6 +56,13 @@
   .status .bad, .bad { color: var(--bad); }
   .note { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.5; }
 
+  /* the top of the board (2026-12-29): one status line, one row of buttons, the rest in Settings */
+  #topLine { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; padding: 8px 0 6px; } #topLine .ok { color: var(--live); } #topLine .warn { color: var(--warn); }
+  #topActs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-bottom: 6px; } #topActs button, #topActs label.act { height: 30px !important; padding: 0 12px !important; font-size: 13px !important; border-radius: 7px !important; display: inline-flex !important; align-items: center; }
+  #topActs #fieldBuildBox { margin: 0; } #fieldBuildLine { display: none; } #tagCost { display: inline-flex; gap: 6px; } #topActs [hidden] { display: none !important; }
+  #topSet { border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 12px; margin: 8px 0; } .tsg { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 0; } .tsg + .tsg { border-top: 1px solid var(--line); }
+  #topSet #poolShow { height: 34px !important; } .controls .grow { min-width: 120px; } @media (max-width: 500px) { .controls { gap: 6px; } .controls .grow { flex-basis: 120px; } #topSetBtn { padding: 7px 9px; } }
+  .tsg > b { flex: 0 0 84px; font-size: 12.5px; color: var(--muted); } .tsd { align-items: flex-start; } .tsd > div { flex: 1 1 260px; min-width: 0; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 0 8px; }
   .filters button { height: 28px; padding: 3px 10px; font-size: 12.5px; }
   .filters input { height: 28px; font-size: 13px; flex: 1 1 140px; min-width: 120px; }
@@ -241,7 +248,6 @@
   .row .tgn1 { background: color-mix(in srgb, var(--bad) 14%, transparent); } .row .tgn2 { background: color-mix(in srgb, var(--bad) 26%, transparent); }
   .row .tgn3 { background: color-mix(in srgb, var(--bad) 38%, transparent); } .row .tgn4 { background: color-mix(in srgb, var(--bad) 52%, transparent); }
   .row .tgn5 { background: color-mix(in srgb, var(--bad) 68%, transparent); color: #1c0806; }
-  #tagCostTbl tr.tagdim td { opacity: .45; }
   .lx button.cfc[aria-pressed="true"] { border-color: var(--live); color: var(--live); } .lx button.cfc.core { background: var(--live); color: #04140c; }
   .lx button.fde[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); } .lx button.fde.outp { background: var(--bad); color: #1a0500; }
   @media (max-width: 620px) { .lx.cf { flex-wrap: wrap; row-gap: 2px; } }
@@ -522,20 +528,43 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
         <span class="field-label">Classic slate</span>
         <select id="slate"></select>
       </label>
-      <button type="button" id="reload">Reload</button>
+      <button type="button" id="topSetBtn" aria-expanded="false" title="Projection source, Process, paste and clear files, player-list options, storage and sync">Settings</button>
     </div>
     <div class="status" id="status">Loading…</div>
     <div class="note bad" id="lpLine" hidden></div>
-    <div class="note" id="storeLine" style="margin:2px 0"></div>
-    <details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
+    <div class="stepbar" id="stepBar"><button type="button" data-step="bank" aria-pressed="false">Bank</button><button type="button" data-step="cut" aria-pressed="false">Cut</button><button type="button" data-step="fill" aria-pressed="false">Fill</button><button type="button" data-step="swap" aria-pressed="false">Swap</button></div>
+  </div>
+
+  <div id="topBar">
+  <div id="topSet" hidden>
+    <div class="tsg"><b>Process</b><div class="opts" id="projSrcBox" hidden style="padding:2px 0"><label class="field" title="Projection source (from the 2026-12-22 slate, Jon; college only). Gajewski (the default): every listed player's Proj is Gajewski's FPTs exactly as his file has them (no DraftKings average, no Questionable discount, no blend with ours, RotoWire ignored), plus your bump from the minutes sheet; the minutes shown are his. A player he has at 0 or doesn't list is out of your pool; tapped back in, he takes your hand minutes x your hand rate from the sheet, or nothing until you set Proj or tap 'use ours'. No Gajewski file: BANK, CUT and FILL are held. The field and the ownership are built as before. Source rules (previous): the page before it (the 12-15 source rules, or the blend)"><span class="field-label">Projection source</span><select id="projSrc"><option value="gj" selected>Gajewski (default)</option><option value="rules">Source rules (previous)</option></select></label><label class="field" id="cbbProcBox" title="Tags (2026-12-23, Jon; college, Gajewski mode, the A-list fill). Cores only (the default): the build as it was on 12-22. Tags: C = a core (in at least 60% of the lineups you enter), P = a piece (at least 10%, at most 40%), F = a fade (none), and every other player at most 40%. The bank keeps enough of each tagged player's lineups (no cap on anyone in the bank); the cut and the fill hold the bands, the tagged players seated first. After the bank a table shows what each tag costs in projection."><span class="field-label">Process</span><select id="cbbProc"><option value="cores" selected>Cores only (default)</option><option value="tags">Tags: core / piece / fade</option></select></label></div><label class="field" id="nbaParBox" hidden title="NBA process. Tags (the default from 2026-12-27, Jon: college's process on NBA): C = a core (at least 60% of the lineups you enter), P = a piece (at least 10%, or 20% when he is projected at 10%+ owned; at most 40%), F = a fade (none); everyone else at most 40%. COST fills Nat and Worth. News swap and Position swap work as on the college board. Lean / Core (12-22, the previous process): C = at least 2x his ownership up to 50%, C again a core, F at most half his ownership, F again out of the pool. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched every way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="tags">Tags (default)</option><option value="cf">Lean / Core</option><option value="prev">Previous</option></select></label></div>
+    <div class="tsg"><b>Files</b><button type="button" id="srcPasteBtn" title="Paste Gajewski's sheet (copy the rows with the header, e.g. from your phone): the same as loading his .tsv file">Paste Gajewski</button><button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button><div id="srcPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="srcPasteText" rows="6" placeholder="Paste Gajewski's rows here, header line included (Player, Team, Pos, Salary, ... FPTs)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
+    </div></div>
+    <div class="tsg"><b>Player list</b><label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label><button type="button" id="maxTog" aria-pressed="false" title="Show the Min% / Max% columns. Hidden or shown, your floors and caps still apply to the builds">Min/Max %</button><button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button><button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button><button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button></div>
+    <div class="tsg tsd"><b>Details</b><div><div class="note" id="sheetLine" hidden></div>
+      <div class="note" id="srcLine" hidden></div>
+      <div class="note mut" id="ownLine" hidden></div>
+      <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Field build (from the 2026-12-16 slate, Jon; college only). Build field button (the default): the field builds only when you tap Build field, after your Outs and X's; BANK, CUT and FILL are held while it is older than your marks or projections. Before the slate's first lock only: from the first game on, it runs as Automatic and nothing is held (Late swap). Automatic (previous): the field builds itself when the files load and rebuilds on each Mark out"><span class="field-label">Field build</span><select id="fieldBuild"><option value="button" selected>Build field button (default)</option><option value="auto">Automatic (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
+      <div class="note" id="srcBankLine" hidden></div>
+      <div class="note bad" id="srcSaveLine" hidden></div></div></div>
+    <div class="tsg tsd"><b>Storage</b><div><div class="note" id="storeLine" style="margin:2px 0"></div><details id="syncBox" class="news" style="margin:2px 0 6px"><summary><span id="syncSum">Sync: off</span> <span id="autoSaveSt" class="mut"></span></summary>
       <div class="opts" style="padding:4px 0">
         <label class="field"><span class="field-label">Sync repo</span><input id="syncRepo" type="text" value="JonBoyBeats/dk-sync" style="width:190px"></label>
         <label class="field"><span class="field-label">GitHub token (this device only)</span><input id="syncToken" type="password" autocomplete="off" placeholder="github_pat_…" style="width:220px"></label>
         <button type="button" id="syncSaveCfg">Save</button><button type="button" id="syncNow">Sync now</button></div>
       <div class="opts" style="padding:4px 0" title="Load source files also saves the raw Gajewski / RotoWire files to this PRIVATE repo (data/dk/cbb/sources/), so they are banked for the morning grading. The page checks the repo is private first; it never writes source files anywhere public. Empty token: the sync token is tried (give it access to this repo, Contents: Read and write)">
         <label class="field"><span class="field-label">Private repo (sources)</span><input id="srcRepo" type="text" value="JonBoyBeats/battle-royale-research" style="width:230px"></label>
-        <label class="field"><span class="field-label">Private repo token (sources, this device only)</span><input id="srcToken" type="password" autocomplete="off" placeholder="blank: use the sync token" style="width:220px"></label></div></details>
-    <div class="stepbar" id="stepBar"><button type="button" data-step="bank" aria-pressed="false">Bank</button><button type="button" data-step="cut" aria-pressed="false">Cut</button><button type="button" data-step="fill" aria-pressed="false">Fill</button><button type="button" data-step="swap" aria-pressed="false">Swap</button></div>
+        <label class="field"><span class="field-label">Private repo token (sources, this device only)</span><input id="srcToken" type="password" autocomplete="off" placeholder="blank: use the sync token" style="width:220px"></label></div></details><button type="button" id="reload">Reload</button></div></div>
+  </div>
+  <div id="topLine" aria-live="polite"></div>
+  <div id="topActs"><label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label><span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span><button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button><div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div><span id="tagCost" hidden></span></div>
+  <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
+      <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
+      <div style="display:flex;gap:6px;align-items:center"><button type="button" id="etrPasteGo">Load pasted</button><button type="button" id="etrPasteCancel">Cancel</button></div>
+    </div>
+  <div class="note mut" id="costHelp" hidden></div>
   </div>
 
   <div class="status" id="cutStatus"></div>
@@ -586,9 +615,9 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </section>
 
   <section class="step" id="stepFill" data-step="fill" hidden>
-  <details id="profBox"><summary><span class="cfgchip" id="profChip" title="Red: not confirmed for this slate (or edited since). Open, check, Confirm">Contest profiles</span> <span id="profSum">Contest profiles</span></summary><div id="profList"></div>
-    <div class="opts" style="padding:4px 0 6px"><button type="button" id="profOk">Confirm contest profiles</button></div></details>
+  <details id="profBox" hidden><summary><span id="profSum">Contest profiles</span></summary><div id="profList"></div></details>
   <details id="fillSet"><summary><span class="cfgchip" id="fillSetChip" title="Confirmed automatically (2026-12-11): a changed setting shows in the summary line">Fill settings</span> <span id="fillSetSum">Fill settings</span></summary>
+  <button type="button" id="profShow" title="What each contest counts as (flagship, mains, small, sharp): auto picks it; only a small or sharp contest is filled by its own rules">Contest types</button>
   <div class="opts">
     <label class="field"><span class="field-label">Max exposure %</span><input class="num" id="maxExpo" type="number" min="1" max="100" value="60"></label>
     <label class="field"><span class="field-label">Min unique</span><input class="num" id="minUnique" type="number" min="1" max="8" value="3"></label>
@@ -708,12 +737,10 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </section>
 
 
-  <h2>Teams</h2>
   <div class="teambar" id="teamBar"></div>
   <div id="teamPanel"></div>
 
   <div id="playersHome"><div id="playersSec">
-  <h2>Players</h2>
   <div class="note" id="ownWatch" hidden></div>
   <div class="note" id="fieldFit" hidden></div>
   <div class="filters">
@@ -726,41 +753,13 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" data-pos="G" aria-pressed="false">G</button>
     <button type="button" data-pos="F" aria-pressed="false">F</button>
     <button type="button" id="qOnly" aria-pressed="false" title="Only the players tagged Questionable (by DraftKings or the outs file), to mark X on the ones not worth the risk">Q</button>
-    <button type="button" id="maxTog" aria-pressed="false" title="Show the Min% / Max% columns. Hidden or shown, your floors and caps still apply to the builds">Min/Max %</button>
-    <label class="field" style="flex-direction:row;align-items:center;gap:4px" title="In pool: the players the draws can use. Left out: punts, your X and Doubtfuls, to bring one back fast (use / play in the L / X group)"><span class="field-label" style="margin:0">Show</span><select id="poolShow" style="width:auto;height:28px"><option value="all">all</option><option value="in">in pool</option><option value="out">left out</option><option value="sit">sit risk</option></select></label>
     <select id="team" style="width:auto;height:28px;font-size:13px;padding:3px 8px"><option value="">All teams</option></select>
     <input type="search" id="search" placeholder="Search players">
-    <button type="button" id="resetProj" title="Put every Proj back to ours">Reset Proj</button>
-    <label class="act" id="srcPick" title="Tonight's Gajewski (.tsv) and/or RotoWire (.csv) files: read in this browser and saved as received to your private research repo (Sync settings) for the grading, never anywhere public. Each player's Proj becomes the median of ours and theirs (two: the mean); a player one has out and another playing keeps ours, tagged split" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load source files<input type="file" id="srcFiles" multiple accept=".tsv,.csv,.txt,text/csv,text/tab-separated-values" style="display:none"></label>
-    <button type="button" id="srcPasteBtn" title="Paste Gajewski's sheet (copy the rows with the header, e.g. from your phone): the same as loading his .tsv file">Paste Gajewski</button>
-    <div id="srcPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
-      <textarea id="srcPasteText" rows="6" placeholder="Paste Gajewski's rows here, header line included (Player, Team, Pos, Salary, ... FPTs)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" id="srcPasteGo">Load pasted</button><button type="button" id="srcPasteCancel">Cancel</button><span id="srcPasteMsg" class="muted" style="font-size:12px"></span></div>
-    </div>
-    <button type="button" id="srcClear" hidden title="Back to our own projections (forget the source files in this browser)">Clear sources</button>
-    <label class="field" id="nbaParBox" hidden title="NBA process. Tags (the default from 2026-12-27, Jon: college's process on NBA): C = a core (at least 60% of the lineups you enter), P = a piece (at least 10%, or 20% when he is projected at 10%+ owned; at most 40%), F = a fade (none); everyone else at most 40%. COST fills Nat and Worth. News swap and Position swap work as on the college board. Lean / Core (12-22, the previous process): C = at least 2x his ownership up to 50%, C again a core, F at most half his ownership, F again out of the pool. Previous: lock / exclude, the per-contest fill, no holds. Projections are ETR's file untouched every way." style="display:inline-flex;align-items:center;gap:4px"><span>Process</span><select id="nbaPar"><option value="tags">Tags (default)</option><option value="cf">Lean / Core</option><option value="prev">Previous</option></select></label>
-    <span id="etrBox" hidden><label class="act" title="ETR's DraftKings file for tonight (DK_NBA_DFS_Projections.csv): its FPTS is Proj and its ProjOwn the field's ownership. Kept in this browser only" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line,#ccc);border-radius:6px;padding:2px 8px;font-size:13px">Load ETR file<input type="file" id="etrFile" accept=".csv,text/csv" style="display:none"></label> <button type="button" id="etrPasteBtn" title="Paste ETR's file (the rows with the header)">Paste ETR</button> <span id="etrMsg" class="muted" style="font-size:12px"></span></span>
-    <div id="etrPasteBox" hidden style="flex-basis:100%;display:flex;flex-direction:column;gap:4px">
-      <textarea id="etrPasteText" rows="6" placeholder="Paste ETR's DK file here, header line included (Player, Pos, Team, ... DKSlateID, DKName)" style="width:100%;box-sizing:border-box;font:12px monospace"></textarea>
-      <div style="display:flex;gap:6px;align-items:center"><button type="button" id="etrPasteGo">Load pasted</button><button type="button" id="etrPasteCancel">Cancel</button></div>
-    </div>
-    <button type="button" id="clearLx" title="Clear every lock, exclude and Max%">Clear L / X</button>
-    <button type="button" id="sfClear" hidden title="Removes only the Min% / Max% the scan set; hand entries stay">Clear floors</button>
   </div>
-  <div class="note" id="srcLine" hidden></div>
-  <div class="opts" id="projSrcBox" hidden style="padding:2px 0"><label class="field" title="Projection source (from the 2026-12-22 slate, Jon; college only). Gajewski (the default): every listed player's Proj is Gajewski's FPTs exactly as his file has them (no DraftKings average, no Questionable discount, no blend with ours, RotoWire ignored), plus your bump from the minutes sheet; the minutes shown are his. A player he has at 0 or doesn't list is out of your pool; tapped back in, he takes your hand minutes x your hand rate from the sheet, or nothing until you set Proj or tap 'use ours'. No Gajewski file: BANK, CUT and FILL are held. The field and the ownership are built as before. Source rules (previous): the page before it (the 12-15 source rules, or the blend)"><span class="field-label">Projection source</span><select id="projSrc"><option value="gj" selected>Gajewski (default)</option><option value="rules">Source rules (previous)</option></select></label><label class="field" id="cbbProcBox" title="Tags (2026-12-23, Jon; college, Gajewski mode, the A-list fill). Cores only (the default): the build as it was on 12-22. Tags: C = a core (in at least 60% of the lineups you enter), P = a piece (at least 10%, at most 40%), F = a fade (none), and every other player at most 40%. The bank keeps enough of each tagged player's lineups (no cap on anyone in the bank); the cut and the fill hold the bands, the tagged players seated first. After the bank a table shows what each tag costs in projection."><span class="field-label">Process</span><select id="cbbProc"><option value="cores" selected>Cores only (default)</option><option value="tags">Tags: core / piece / fade</option></select></label>
-    <button type="button" id="sheetLoad" title="Reads your minutes sheet's save for this slate (the sync repo's cbb/<draft group>/sheet.json): your core players get a star, your fades an X, your bumps are added to Gajewski's number, your hand minutes x rate show beside it">Load my sheet</button></div>
   <div class="note bad" id="gjHoldLine" hidden></div>
-  <div class="note" id="sheetLine" hidden></div>
   <div class="note" id="cfLine" hidden></div>
   <div class="note" id="tagLine" hidden></div>
-  <div id="tagCost" hidden></div>
   <div class="note" id="leanLine" hidden></div>
-  <div class="note" id="fieldBuildBox" hidden><button type="button" class="primary" id="fieldBuildRun" title="Builds the slate's field on your marks and projections as they are now (Outs, X's, Play). The field doesn't rebuild by itself; BANK, CUT and FILL are held while it is older than your marks">Build field</button> <span id="fieldBuildLine"></span></div>
-  <div class="note mut" id="ownLine" hidden></div>
-  <div class="opts" id="ownModelBox" hidden style="padding:2px 0"><label class="field" title="Ownership model (from the 2026-12-10 slate, the owner's override of the ownership freeze, 12-09; college only; with Gajewski loaded). The 12-10 layers (the default), after VA: 1, each team's implied total, (over/under - its spread) / 2, against the slate's mean: 1 ownership point a point, shared by the team's players (not Out) by ownership; 2, players Gajewski lists: x (1 + 0.25 x (his value - ours)), value = DK points per $1K; 3, a player who is Questionable, or whom Gajewski doesn't list (or lists at 0), keeps 40% and his teammates (not Out) share the rest; then the slate is scaled to 800, players Gajewski values over 3.0 get the excess in ownership points, the slate is scaled to 800 again, and nobody is over 80%. VA (previous): the ownership before 2026-12-10, capped at 85%. Slates before 2026-12-10 always use VA (previous)"><span class="field-label">Ownership</span><select id="ownModel"><option value="imp" selected>VA + 12-10 layers (default)</option><option value="va">VA (previous)</option></select></label><label class="field" title="Pull Up Jumper field target (from the 2026-12-10 slate, the owner's override of the freeze, 12-09; college only; with Gajewski loaded). The default: the field draws toward the ownership shown (the 12-10 layers, capped at 80%) raised to 1.05, scaled to 800. Pull Up Jumper field (previous): toward the field file's ownership raised to 1.25 (T3 of 12-07). The main contests' field is the same either way. Slates before 2026-12-10 always use the previous one"><span class="field-label">Pull Up Jumper field</span><select id="pujModel"><option value="stack" selected>Shown ownership ^ 1.05 (default)</option><option value="field">Pull Up Jumper field (previous)</option></select></label><label class="field" title="Where the slate's field comes from (from 2026-12-12; college only; with Gajewski loaded, before lock). In this browser (the default): the page builds the field's view field itself from the Gajewski file loaded here and the current projections, the server's method (battle-royale-research scripts/dk_cbb_field.py), and keeps it on this device; it rebuilds when either changes. Server (previous): the field file the server last published"><span class="field-label">Field</span><select id="fieldSrc"><option value="browser" selected>In this browser (default)</option><option value="server">Server (previous)</option></select></label><label class="field" title="Field build (from the 2026-12-16 slate, Jon; college only). Build field button (the default): the field builds only when you tap Build field, after your Outs and X's; BANK, CUT and FILL are held while it is older than your marks or projections. Before the slate's first lock only: from the first game on, it runs as Automatic and nothing is held (Late swap). Automatic (previous): the field builds itself when the files load and rebuilds on each Mark out"><span class="field-label">Field build</span><select id="fieldBuild"><option value="button" selected>Build field button (default)</option><option value="auto">Automatic (previous)</option></select></label><label class="field" title="Source rules (from the 2026-12-15 slate, Jon; college only; with Gajewski loaded). The rules (the default): out when GJ has him at 0 and ours 8 or under, or DraftKings Questionable and GJ 0; out of the pool by default (one tap back) when GJ has him under 6 minutes; GJ 6 to 15 minutes, ours under 8 with GJ over 8, or under 5 games: GJ minutes x our points a minute (no rate: GJ points x 0.87); GJ 15+: the median of ours, GJ and RW; news check when untagged, ours 15+ and GJ 0. Blend (previous): the median of ours and the sources for everyone, with the in/out split rule"><span class="field-label">Source rules</span><select id="srcRules"><option value="rules" selected>Rules (default)</option><option value="blend">Blend (previous)</option></select></label></div>
-  <div class="note" id="srcBankLine" hidden></div>
-  <div class="note bad" id="srcSaveLine" hidden></div>
   <div id="srcDiff" hidden></div>
   <div id="players"></div>
   </div></div>
@@ -1306,6 +1305,7 @@ function gjUseOurs(id) { if (!state.gjOurs) state.gjOurs = {}; if (state.gjOurs[
 function gjModePaint() {
   var bx = $("projSrcBox"); if (!bx) return;
   bx.hidden = !(CBB_ONLY && !!slate && String(slate.day || "") >= GJ_MODE.from);
+  $("sheetLoad").hidden = bx.hidden;
   var why = bx.hidden ? null : gjHold(), ln = $("gjHoldLine");
   ln.hidden = !why; ln.textContent = why ? why + ". BANK, CUT, FILL and LATE SWAP are held." : "";
 }
@@ -2143,7 +2143,7 @@ function fieldBuildPaint() {
   bx.hidden = !fieldBtnOn(); if (bx.hidden) return;
   var why = fieldStale(), ln = $("fieldBuildLine");
   ln.textContent = why || "Field built " + new Date(FB.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " on your current marks.";
-  ln.className = why ? "warn" : "mut";
+  ln.className = why ? "warn" : "mut"; $("fieldBuildRun").classList.toggle("primary", !!why);
 }
 function fieldBuildRun() {
   if (!slate || !fieldBtnOn()) return;
@@ -2758,7 +2758,7 @@ function panelKeep(r) {
    by default (Gajewski under 6 minutes, or not in his file), which are neither. */
 function cfLinePaint() {
   var el = $("cfLine"); if (!el) return;
-  el.hidden = !gjModeOn(); if (el.hidden) return;
+  el.hidden = !gjModeOn() || tagsOn(); if (el.hidden) return;      // the Tags line says it (2026-12-29)
   var nm = function (a) { return a.length ? a.map(function (r) { return esc(initialLast(r.name)); }).join(", ") : "none"; };
   var live = rows.filter(function (r) { return r.status !== "Out"; });
   var cores = live.filter(function (r) { return starOn(r.id); }), fades = live.filter(function (r) { return state.excl[r.id]; });
@@ -2784,14 +2784,16 @@ function tagLinePaint() {
     return nm(id) + ' <b style="color:var(' + (miss ? "--bad" : "--live") + ')" data-tag-got="' + esc(id) + '" data-miss="' + (miss ? 1 : 0) + '">' + Math.round(g) + "%</b>";
   };
   var over = got ? rows.filter(function (r) { return usable(r) && !starOn(r.id) && !pieceOn(r.id) && 100 * (got[r.id] || 0) > 100 * TAGS.cap + 0.5; }) : [];
-  el.innerHTML = "<b>Tags.</b> <b>Core " + Math.round(100 * TAGS.core) + "%+ (" + T.cores.length + "):</b> " + (T.cores.length ? T.cores.map(function (id) { return one(id, 100 * TAGS.core, null); }).join(", ") : "none") +
-    " \u00b7 <b>Piece " + Math.round(100 * TAGS.piece) + "% or " + Math.round(100 * TAGS.pieceHi) + "% (" + TAGS.pieceOwn + "%+ owned) to " + Math.round(100 * TAGS.cap) + "% (" + T.pieces.length + "):</b> " + (T.pieces.length ? T.pieces.map(function (id) { return one(id, 100 * T.min[id], 100 * TAGS.cap) + (T.min[id] > TAGS.piece ? ' <span class="mut">(' + Math.round(100 * T.min[id]) + "%+)</span>" : ""); }).join(", ") : "none") +
-    " \u00b7 everyone else at most " + Math.round(100 * TAGS.cap) + "%" + (got ? (over.length ? ': <b style="color:var(--bad)" data-tag-over="' + over.length + '">over: ' + over.map(function (r) { return esc(initialLast(r.name)) + " " + Math.round(100 * got[r.id]) + "%"; }).join(", ") + "</b>" : ': <b style="color:var(--live)" data-tag-over="0">held</b>') + " (across tonight's " + got._n + " entries)" : "") +
+  var part = function (k, list, tip) { return '<b title="' + tip + '">' + k + " " + list.length + "</b>" + (list.length ? ": " + list.join(", ") : ""); }, cap = Math.round(100 * TAGS.cap);
+  el.innerHTML = part("Core", T.cores.map(function (id) { return one(id, 100 * TAGS.core, null); }), "At least " + Math.round(100 * TAGS.core) + "% of your entries each") +
+    " \u00b7 " + part("Piece", T.pieces.map(function (id) { return one(id, 100 * T.min[id], cap); }), Math.round(100 * TAGS.piece) + "% to " + cap + "% each; at least " + Math.round(100 * TAGS.pieceHi) + "% for one " + TAGS.pieceOwn + "%+ owned") +
+    " \u00b7 " + part("Fade", rows.filter(function (r) { return r.status !== "Out" && state.excl[r.id]; }).map(function (r) { return nm(r.id); }), "In none of your lineups. A player with no tag: at most " + cap + "%") +
+    (got ? " \u00b7 everyone else at most " + cap + "%" + (over.length ? ': <b style="color:var(--bad)" data-tag-over="' + over.length + '">over: ' + over.map(function (r) { return esc(initialLast(r.name)) + " " + Math.round(100 * got[r.id]) + "%"; }).join(", ") + "</b>" : ': <b style="color:var(--live)" data-tag-over="0">held</b>') + " (across tonight's " + got._n + " entries)" : "") +
     (got && COSTV && COSTV.baseE != null ? (function () { var pj = {}, t = 0, n = 0; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
       Object.keys(PF || {}).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { t += pj[id] || 0; }); }); });
       return n ? ' \u00b7 <b id="tagPrice" data-cost="' + (COSTV.baseE - t / n).toFixed(2) + '" title="The average projection of the lineups you entered (' + (t / n).toFixed(1) + ") against the average of the best " + COSTV.E + " free lineups from the Cost run (" + COSTV.baseE.toFixed(1) + ')">your tags cost ' + (COSTV.baseE - t / n).toFixed(1) + " points a lineup</b>" : ""; })() : "") +
-    ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% or 20% a piece) add up to the first number; the most your pool can supply (a core in every lineup, everyone else at 40%) is the second. 8 has to sit between them.">' +
-    "tags ask for " + M.lo.toFixed(1) + " to " + M.hi.toFixed(1) + " of a lineup's 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
+    ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% or 20% a piece) add up to this; the most your pool can supply (a core in every lineup, everyone else at 40%) is ' + M.hi.toFixed(1) + '. 8 has to sit between them.">' +
+    "tags ask for " + (Math.round(10 * M.lo) / 10) + " of 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
 }
 /* 2026-12-26 (Jon): the list shows Own, Nat, WORTH (tagWorth, in the COST run), Floor, Ceil; Mins is gone from it (its lean is inside Floor and Ceil).
    COST and the VIEW (2026-12-24, Jon: "Own, Nat, Mins, Floor, Ceil"; PREVIOUS 12-23: Piece / Core / Fade Net = the minutes edge less a cost,
@@ -2799,12 +2801,7 @@ function tagLinePaint() {
    COST is its own button, before the bank; every lineup it draws is thrown away (nothing reaches the bank). By default it is the FREE DRAW
    alone: TAGS.costFree lineups under the draw rules, no tags, no caps. A player's NAT is his share of it (what the build gives with no tag);
    the best E of them (E = the entries to fill; 70 when none) are the baseline of the "your tags cost X points a lineup" line after the fill.
-   With the "with costs" box ticked it also draws, as on 12-23: TAGS.costPer lineups that must hold each pool player, and for each player in
-   TAGS.costOutMin+ of the free draw TAGS.costOut lineups that must not:
-     hold cost = the average of the best ceil(0.10 E) free lineups - the average of his best ceil(0.10 E) lineups (floor 0)
-     core cost = the same over ceil(0.60 E) each (thin: fewer distinct lineups than that could be drawn with him)
-     skip cost = the average of the best E free lineups - the average of the best E lineups without him (floor 0; 0 under costOutMin)
-   They show in Nat's hover and in the folded cost list; a lineup's worth is its projection (Gajewski's, as lineups are ranked everywhere).
+   (12-23 to 12-28 a "with costs" box could also draw what holding each player costs; WORTH answers that in seconds and the box is gone, 12-29.)
    THE VIEW, from the saved minutes sheet (tagCost; no draw needed), all in points at Gajewski's rate (gj_fp / gj_min), whole numbers on screen,
    positive good / 0 ordinary / negative bad:
      Mins  = (his minutes - Gajewski's minutes) x rate. Absolute.
@@ -2819,11 +2816,10 @@ function tagLinePaint() {
 var TAGROW = null;      // id -> the view's row, for the player list's columns (rebuilt each render)
 var TAGMED = null;      // {n, flr, cel}: tonight's typical raw floor and raw ceiling
 var TAG_VIEW_K = { nat: 1, worth: 1, vflr: 1, vcel: 1 };
-var COSTV = null, TAGVIEW = { k: "share", dir: -1, busy: "", running: false };
+var COSTV = null, TAGVIEW = { busy: "", running: false };
 function costKey() { return "dktags:cost3:" + (slate ? slate.draft_group_id : ""); }
 function costLoad() { COSTV = null; try { var v = JSON.parse(localStorage.getItem(costKey()) || "null"); if (v && v.rows) COSTV = v; } catch (e) {} }
 function costEntries() { var n = 0; try { var e = entriesN(); Object.keys(e).forEach(function (c) { n += +e[c] || 0; }); } catch (x) {} return n > 0 ? n : 70; }
-function costFullOn() { try { return localStorage.getItem("dktags:costfull") === "1"; } catch (e) { return false; } }
 /* WORTH (2026-12-26, Jon: "that points a lineup costs you number"; then "the top 50 variants of optimal"): the average of the best TAGS.worthN
    lineups with him less the average of the best TAGS.worthN without him, by the projection lineups are ranked on, under the draw's rules, no
    noise, no caps, no tags. + : going without him costs points; - : using him does; near 0: it hardly matters. About eight can be above 0 (a
@@ -2879,41 +2875,25 @@ async function tagWorth(dr, pj) {
 async function costRun() {
   if (!tagsOn() || TAGVIEW.running) return;
   TAGVIEW.running = true;
-  var say = function (m) { TAGVIEW.busy = m; var b = $("tagBusy"); if (b) b.textContent = m; return tick(); };
+  var say = function (m) { TAGVIEW.busy = m; topPaint(); return tick(); };
+  tagCostPaint();
   try {
-    var full = costFullOn(), cx = ctx(), dr = drawRules(), t0 = Date.now(), pj = {}, E = costEntries(), nP = Math.ceil(0.10 * E - 1e-9), nC = Math.ceil(0.60 * E - 1e-9), drew = 0;
+    var cx = ctx(), dr = drawRules(), t0 = Date.now(), pj = {}, E = costEntries();
     cx.progress = function () { return tick(); };
     rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
-    var vOf = function (L) { return L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0); }, kOf = function (L) { return L.ids.slice().sort().join(","); };
+    var vOf = function (L) { return L.ids.reduce(function (t, id) { return t + (pj[id] || 0); }, 0); };
     var avgTop = function (a, n) { a = a.slice().sort(function (x, y) { return y - x; }).slice(0, n); return a.length ? a.reduce(function (t, v) { return t + v; }, 0) / a.length : null; };
-    var draw = async function (conds, n) { var res = await DKSim.pool(cx, Object.assign({}, dr, { conds: (dr.conds || []).concat(conds) }), n); drew += res.lineups.length; return res.lineups; };
-    await say("Cost: the free draw (" + TAGS.costFree + " lineups, no tags, no caps)\u2026");
-    var free = (await draw([], TAGS.costFree)).map(function (L) { return { ids: L.ids, v: vOf(L), k: kOf(L) }; }), fn = free.length, fc = {}, fv = free.map(function (x) { return x.v; });
+    await say("drawing " + TAGS.costFree + " free lineups\u2026");
+    var free = (await DKSim.pool(cx, dr, TAGS.costFree)).lineups.map(function (L) { return { ids: L.ids, v: vOf(L) }; }), fn = free.length, fc = {}, fv = free.map(function (x) { return x.v; });
     free.forEach(function (x) { x.ids.forEach(function (id) { fc[id] = (fc[id] || 0) + 1; }); });
-    await say("Cost: each player's worth\u2026");
+    await say("each player's worth\u2026");
     var W = await tagWorth(dr, pj);
-    var baseP = avgTop(fv, nP), baseC = avgTop(fv, nC), baseE = avgTop(fv, E), pool = rows.filter(usable), R = {}, outs = 0;
-    for (var i = 0; i < pool.length; i++) {
-      var id = pool[i].id, share = fn ? (fc[id] || 0) / fn : 0;
-      if (!full) { R[id] = Object.assign({ share: Math.round(1000 * share) / 1000 }, W[id]); continue; }
-      var seen = {}, mine = [];
-      await say("Cost: " + shortName(pool[i].name) + " (" + (i + 1) + " of " + pool.length + ")\u2026");
-      free.forEach(function (x) { if (x.ids.indexOf(id) >= 0) { seen[x.k] = 1; mine.push(x.v); } });
-      (await draw([{ type: "min", ids: [id], n: 1 }], TAGS.costPer)).forEach(function (L) { var k = kOf(L); if (!seen[k]) { seen[k] = 1; mine.push(vOf(L)); } });
-      var mP = avgTop(mine, nP), mC = avgTop(mine, nC), fcost = 0;
-      if (share >= TAGS.costOutMin) {
-        var seenO = {}, wo = []; outs++;
-        free.forEach(function (x) { if (x.ids.indexOf(id) < 0) { seenO[x.k] = 1; wo.push(x.v); } });
-        (await draw([{ type: "none", ids: [id] }], TAGS.costOut)).forEach(function (L) { var k = kOf(L); if (!seenO[k] && L.ids.indexOf(id) < 0) { seenO[k] = 1; wo.push(vOf(L)); } });
-        var mO = avgTop(wo, E); fcost = mO == null ? null : Math.max(0, baseE - mO);
-      }
-      var r2 = function (v) { return v == null ? null : Math.round(100 * v) / 100; };
-      R[id] = { w: W[id] && W[id].w, top: W[id] && W[id].top, p: mP == null ? null : r2(Math.max(0, baseP - mP)), c: mC == null ? null : r2(Math.max(0, baseC - mC)), f: r2(fcost), share: Math.round(1000 * share) / 1000, n: mine.length, thin: mine.length < nC };
-    }
-    COSTV = { at: new Date().toISOString(), ms: Date.now() - t0, full: full, E: E, nP: nP, nC: nC, baseP: baseP, baseC: baseC, baseE: baseE, free: fn, per: TAGS.costPer, out: TAGS.costOut, outs: outs, drew: drew, players: pool.length, rows: R };
+    var pool = rows.filter(usable), R = {};
+    pool.forEach(function (r) { R[r.id] = Object.assign({ share: Math.round(1000 * (fn ? (fc[r.id] || 0) / fn : 0)) / 1000 }, W[r.id]); });
+    COSTV = { at: new Date().toISOString(), ms: Date.now() - t0, E: E, baseE: avgTop(fv, E), free: fn, players: pool.length, rows: R };
     try { localStorage.setItem(costKey(), JSON.stringify(COSTV)); } catch (e) {}
     TAGVIEW.busy = "";
-  } catch (e) { TAGVIEW.busy = "Cost failed: " + e.message; }
+  } catch (e) { TAGVIEW.busy = "failed: " + e.message; }
   TAGVIEW.running = false; renderPlayers();
 }
 // the view's rows: every pool player and every fade: the cost run's share (and costs, when it drew them) and the sheet's Mins / Floor / Ceil
@@ -2930,7 +2910,7 @@ function tagCost() {
     var rawF = live && lo != null ? (gm - Math.min(lo, hm)) * rate : null, rawC = live && hi != null ? (Math.max(hi, hm) - gm) * rate : null;      // from Gajewski's minutes: his lean and his tail together
     if (rawF != null && rawC != null && gm >= TAGS.viewMinG - 1e-9) { fl.push(rawF); ce.push(rawC); }
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, own: own(r), tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
-      share: cv ? cv.share : null, worth: cv && cv.w != null ? cv.w : null, top: cv && cv.top != null ? cv.top : null, pc: cv && cv.p != null ? cv.p : null, cc: cv && cv.c != null ? cv.c : null, fcst: cv && cv.f != null ? cv.f : null, thin: !!(cv && cv.thin),
+      share: cv ? cv.share : null, worth: cv && cv.w != null ? cv.w : null, top: cv && cv.top != null ? cv.top : null,
       hm: ok ? hm : null, gm: ok ? gm : null, rate: rate, lo: lo, hi: hi, edge: ok ? (hm - gm) * rate : null, rawF: rawF, rawC: rawC, flr: null, cel: null });
   });
   var med = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
@@ -2952,8 +2932,7 @@ function tagViewHead(k) {
 function tagViewCell(r, k, v) {
   var x = TAGROW && TAGROW[r.id], m = TAGMED, f1 = function (n) { return (Math.round(10 * n) / 10).toFixed(1); }, mn = function (n) { return String(Math.round(10 * n) / 10); };
   if (k === "nat") {
-    var nt = !x || x.share == null ? "Natural share: press COST (a player faded before the run has none until the next run)" : "Natural share: in " + Math.round(100 * x.share) + "% of the Cost run's free draw (no tags, no caps)" +
-      (x.pc != null ? ". To hold him at 10% costs " + x.pc.toFixed(1) + " points a lineup, at 60% " + (x.cc == null ? "not costed" : x.cc.toFixed(1) + (x.thin ? " (thin: fewer lineups could be drawn with him than a core needs)" : "")) + "; going without him costs " + (x.fcst == null ? "not costed" : x.fcst.toFixed(1)) : "");
+    var nt = !x || x.share == null ? "Natural share: press COST (a player faded before the run has none until the next run)" : "Natural share: in " + Math.round(100 * x.share) + "% of the Cost run's free draw (no tags, no caps)";
     return '<span class="m r mut col-msrc' + (tagDim(x) ? " tagdim" : "") + '" data-v="nat" title="' + esc(nt) + '">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
   }
   if (k === "worth") {      // one decimal, the same green / red gradient as Floor and Ceil
@@ -2969,43 +2948,38 @@ function tagViewCell(r, k, v) {
   var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0, lv = Math.min(TAGS.viewTop, Math.abs(n));      // halves away from 0 (-1.5 reads -2 as +1.5 reads +2)
   return '<span class="m r col-msrc tgv' + (n > 0 ? " tgp" + lv : n < 0 ? " tgn" + lv : " tg0") + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + (n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0") + "</span>";
 }
-function tagCostPaint() {
-  var el = $("tagCost"); if (!el) return;
-  var C = tagCost(); el.hidden = !C; if (!C) return;
-  var pc = function (v) { return v == null ? "\u2013" : Math.round(100 * v) + "%"; }, cst = function (v, thin) { return v == null ? "\u2013" : v.toFixed(1) + (thin ? '<span class="mut">*</span>' : ""); };
-  var V = C.cost, full = costFullOn(), cols = [["name", "Player", ""], ["team", "Team", ""], ["sal", "Sal", "His salary"], ["own", "Own", "His projected ownership (the board's)"],
-    ["share", "Natural", "His share of the free draw: how often he comes up with no tags and no caps"],
-    ["pc", "Hold", "What a lineup gives up to hold him at 10%: the best " + (V ? V.nP : "few") + " free lineups against his best " + (V ? V.nP : "few")],
-    ["cc", "Core", "What a lineup gives up to hold him at 60%: the best " + (V ? V.nC : "many") + " free lineups against his best " + (V ? V.nC : "many") + ". One player forced in alone: several cores together cost more (the line after the fill says what the tags cost). *: thin, fewer lineups could be drawn with him than a core needs"],
-    ["fcst", "Skip", "What you give up going without him: the best " + (V ? V.E : "") + " free lineups against the best without him (0 for a player under " + Math.round(100 * TAGS.costOutMin) + "% of the free draw)"],
-    ["tag", "Tag", "C: core (60%+). P: piece (10-40%; 20-40% at 10%+ owned). F: fade (none). No tag: at most 40%"]];
-  var k = TAGVIEW.k, dir = TAGVIEW.dir, ord = { core: 3, piece: 2, "": 1, fade: 0 };
-  var val = function (x) { return k === "tag" ? ord[x.tag] : x[k]; };
-  var list = C.all.slice().sort(function (a, b) {
-    var va = val(a), vb = val(b); if (va == null && vb == null) return b.own - a.own; if (va == null) return 1; if (vb == null) return -1;
-    if (typeof va === "string") return dir * (va < vb ? -1 : va > vb ? 1 : 0) || b.own - a.own;
-    return dir * (va - vb) || b.own - a.own;
-  });
-  var open = !$("tagCostBox") || $("tagCostBox").open, costed = !!(V && V.full);
-  el.innerHTML = '<details' + (open ? " open" : "") + ' id="tagCostBox"><summary><b>Cost: what you get with no tags</b></summary>' +
-    '<div class="opts" style="padding:4px 0"><button type="button" id="costRun" class="primary" style="height:30px"' + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
-    '<label class="mut" style="display:inline-flex;align-items:center;gap:4px;margin:0 8px" title="Also draw ' + TAGS.costPer + " lineups that must hold each pool player and " + TAGS.costOut + ' without each popular one: what it costs to hold him at 10%, at 60%, and to go without him. Much slower (minutes); the costs show when you hover Nat, and in a list here"><input type="checkbox" id="costFull"' + (full ? " checked" : "") + (TAGVIEW.running ? " disabled" : "") + "> with costs</label>" +
-    '<span class="mut" id="tagBusy">' + esc(TAGVIEW.busy) + "</span>" +
-    '<span class="mut" id="costMeta">' + (V ? "Last run " + new Date(V.at).toLocaleTimeString() + ": " + V.players + " players, " + V.drew + " lineups drawn in " + Math.round(V.ms / 1000) + " s" + (V.full ? " (with costs)" : "") + ", for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points." : "Not run yet on this slate: press COST (before BANK).") +
-    (!CBB_ONLY ? "" : typeof SHEET !== "undefined" && SHEET.doc && SHEET.doc.players ? (C.med ? "" : " Your sheet has no usable minutes for this slate: Mins, Floor and Ceil need them.") : " No minutes sheet loaded: Mins, Floor and Ceil need it (Load my sheet).") + "</span></div>" +
-    (costed ? '<details id="tagCostFull"' + ($("tagCostFull") && $("tagCostFull").open ? " open" : "") + '><summary class="mut">The cost list (Hold at 10%, Core at 60%, Skip: points a lineup; the same numbers show when you hover Nat)</summary><table class="contests" id="tagCostTbl"><tr>' + cols.map(function (c) { return '<th' + (c[0] === "name" || c[0] === "team" || c[0] === "tag" ? "" : ' class="r"') + ' data-tsort="' + c[0] + '" style="cursor:pointer" title="' + esc(c[2]) + '">' + c[1] + (k === c[0] ? (dir < 0 ? " \u25be" : " \u25b4") : "") + "</th>"; }).join("") + "</tr>" +
-    list.map(function (x) {
-      return '<tr data-cost-row="' + esc(x.id) + '" data-tag="' + x.tag + '"' + (tagDim(x) ? ' class="tagdim"' : "") + '><td>' + esc(x.name) + "</td><td>" + esc(x.team || "") + '</td><td class="r">' + (x.sal ? (x.sal / 1000).toFixed(1) + "k" : "") + '</td><td class="r">' + Math.round(x.own) + '%</td><td class="r">' + pc(x.share) + "</td>" +
-        '<td class="r">' + cst(x.pc) + '</td><td class="r">' + cst(x.cc, x.thin) + '</td><td class="r">' + cst(x.fcst) + "</td>" +
-        '<td style="white-space:nowrap"><button type="button" data-tcyc="' + esc(x.id) + '" data-tk="core" style="height:24px;min-width:28px' + (x.tag === "core" ? ";background:var(--live);color:#04140c" : "") + '" title="Core (60%+). Tap again to clear">C</button> <button type="button" data-tcyc="' + esc(x.id) + '" data-tk="piece" style="height:24px;min-width:28px' + (x.tag === "piece" ? ";background:#6aa9ff;color:#04101c" : "") + '" title="Piece (10-40%; 20-40% at 10%+ owned). Tap again to clear">P</button> <button type="button" data-tfade="' + esc(x.id) + '" style="height:24px;min-width:28px' + (x.tag === "fade" ? ";background:var(--bad);color:#fff" : "") + '" title="Fade: in none of your lineups. Tap again to bring him back">F</button></td></tr>'; }).join("") +
-    "</table></details>" : "") +
-    (!CBB_ONLY ? '<div class="note mut">The order: load ETR\'s file, Build field if it asks, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR\'s), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Lineups are ranked on ETR\'s projection.</div></details>' :
-    '<div class="note mut">The order: save your minutes sheet and Load my sheet, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him), and your view from the sheet: Floor and Ceil (your Low and High from Gajewski\'s minutes, against tonight\'s typical player; your minutes lean is already in both). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski\'s projection.</div></details>');
+function tagCostPaint() {        // the COST button, its (?) and the help under them; when it ran shows on the status line (topPaint)
+  var el = $("tagCost"), on = tagsOn(), V = COSTV; el.hidden = !on; if (!on) { $("costHelp").hidden = true; return; }
+  el.innerHTML = '<button type="button" id="costRun"' + (V ? "" : ' class="primary"') + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
+    '<button type="button" id="costHelpBtn" aria-expanded="' + !$("costHelp").hidden + '" title="The order, and what each column says">?</button>';
+  $("costHelp").innerHTML = (!CBB_ONLY ? "The order: load ETR's file, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR's), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Lineups are ranked on ETR's projection." :
+    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him), and your view from the sheet: Floor and Ceil (your Low and High from Gajewski's minutes, against tonight's typical player; your minutes lean is already in both). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski's projection.") +
+    (V ? '<br><span id="costMeta">Last COST run: ' + V.players + " players, " + V.free + " free lineups in " + Math.round(V.ms / 1000) + " s, for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points.</span>" : "");
+}
+/* The status line at the top (2026-12-29, Jon: "a lot of words and sections up here"): what the night needs, each done (green) or still to do (red), and
+   anything off its default or wrong. The paragraphs it stands for are in Settings, unchanged. Display only. */
+function topPaint() {
+  var el = $("topLine"); if (!el || !slate) return;
+  var P = [], hm = function (t) { return new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); },
+    A = function (k, ok, t, tip) { P.push('<span data-top="' + k + '" data-ok="' + (ok === null ? "" : ok ? 1 : 0) + '" class="' + (ok === null ? "warn" : ok ? "ok" : "bad") + '"' + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + esc(t) + "</span>"); };
+  if (CBB_ONLY) {
+    var g = BLEND && BLEND.sources && BLEND.sources.filter(function (x) { return x.source === "gajewski"; })[0];
+    if (gjModeOn() || g) A("gj", !!g, g ? "Gajewski \u2713 " + g.matched : "Gajewski \u2717 not loaded", g ? g.matched + " players matched" : gjHold());
+    if (!$("sheetLine").hidden) { var c = SHEET.doc ? sheetCounts() : null; A("sheet", !!c, c ? "Sheet \u2713 " + c.teams + " team" + (c.teams === 1 ? "" : "s") : "Sheet \u2717 " + (SHEET.why || "not saved").replace(/^no sheet saved.*/, "not saved"), $("sheetLine").textContent); }
+    if (fieldBtnOn()) { var w = fieldStale(), bz = FVB.busy && FVB.busy.indexOf(slate.draft_group_id + "|") === 0;
+      A("field", bz ? null : !w, bz ? "Field building " + Math.round(100 * FVB.prog) + "%" : !w ? "Field \u2713 " + hm(FB.at) : /not built/.test(w) ? "Field \u2717 not built" : "Field \u2717 out of date, rebuild", w || "Built on your current marks"); }
+  } else if (nbaParOn()) { A("etr", !!ETR, ETR ? "ETR \u2713 " + hm(ETR.at) : "ETR \u2717 not loaded", ETR && ETR.name); }
+  if (tagsOn()) A("cost", TAGVIEW.running ? null : /^failed/.test(TAGVIEW.busy) ? false : !!COSTV, "COST " + (TAGVIEW.busy || (COSTV ? "\u2713 " + hm(COSTV.at) : "\u2717 not run")), COSTV ? "It doesn't rerun by itself: press COST again if projections change" : "Fills Nat and Worth");
+  if (CBB_ONLY) srcSumParts().forEach(function (x) { if ((x.c === "warn" || x.c === "bad") && !/^No Gajewski file|^Field: building|^Storage full/.test(x.t)) A("more", x.c === "warn" ? null : false, x.t, x.tip); });
+  else if (!$("srcSaveLine").hidden) A("more", false, "Not saved in this browser", $("srcSaveLine").textContent);
+  if (typeof SYNC !== "undefined" && SYNC.err) A("more", false, "Sync: " + SYNC.err);
+  if (/\bbad\b/.test($("storeLine").className)) A("more", null, HOUSE.unbacked && HOUSE.unbacked.length ? HOUSE.unbacked.length + " not backed up" : "Storage nearly full", $("storeLine").textContent + ($("storeLine").title ? ". " + $("storeLine").title : ""));
+  el.innerHTML = P.join("");
 }
 function renderPlayers() {
   TAGROW = null; TAGMED = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; TAGMED = tcv.med; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
   cfLinePaint(); tagLinePaint(); if (!TAGVIEW.running) tagCostPaint();
-  fieldBuildPaint();
+  fieldBuildPaint(); topPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
     if (view.pos === "G" && !isG(r)) return false;
@@ -4153,7 +4127,7 @@ function bankAdd(lineups, tag) {
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
    The Cost step (costRun, its own button before the bank): each pool player's natural share (Nat); the player list shows Own, Nat and his
    view of the player from the minutes sheet (Mins, Floor, Ceil: tagCost). */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, pieceHi: 0.20, pieceOwn: 10, worthN: 50, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, costPer: 100, costOut: 100, costOutMin: 0.10, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-26-tags-worth" };
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, pieceHi: 0.20, pieceOwn: 10, worthN: 50, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, dimShare: 0.03, viewMinG: 15, viewTop: 5, version: "cbb-2026-12-26-tags-worth" };
 function tagsOn() { return alistLive() && (CBB_ONLY ? gjModeOn() && !!$("cbbProc") && $("cbbProc").value === "tags" : nbaTagsOn()); }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 // a piece's least share: TAGS.pieceHi for a player projected at TAGS.pieceOwn%+ owned (as the board shows it, whole points), else TAGS.piece (2026-12-26, Jon)
@@ -7659,13 +7633,11 @@ function fillSig() { var o = {}; document.querySelectorAll("#fillSet input, #fil
   if (/^tf[UX]_/.test(x.id) && x.value === (x.defaultValue || "")) return;      // the per-type settings at their defaults (2026-12-12)
       // the 12-12 settings at their defaults      // the per-type caps at 10 (2026-12-11): a confirmation from before them stands
   o[x.id] = x.type === "checkbox" ? x.checked : x.value; }); return JSON.stringify(o); }
-function profSig() { var o = {}; (typeof nbContests === "function" ? nbContests() : []).forEach(function (x) { o[String(x.c.id)] = CBB_ONLY ? contestType(x.c) : profileOf(x.c); }); return JSON.stringify(o); }
 function cfgRender() {
   if (!state || !$("fillSetChip")) return;
   if (state.cfgFill !== fillSig()) { state.cfgFill = fillSig(); save(); }      // 2026-12-11 (Jon, item 12): no Confirm step; the settings count as confirmed, a changed one shows in the summary line
-  var f = true, p = state.cfgProf && state.cfgProf === profSig();
+  var f = true; profBoxPaint();
   $("fillSetChip").classList.toggle("ok", f); $("fillSetChip").textContent = "Fill settings" + (f ? " ✓" : "");
-  $("profChip").classList.toggle("ok", !!p); $("profChip").textContent = (CBB_ONLY ? "Contest types" : "Contest profiles") + (p ? " ✓" : ""); $("profOk").textContent = CBB_ONLY ? "Confirm contest types" : "Confirm contest profiles";
 }
 
 /* The Fill tab's contest table (2026-11-24, the operator: clicking through contests one by one was sloppy and slow): one
@@ -10171,14 +10143,18 @@ async function cutAndVariants() {
 $("cutRun").addEventListener("click", function () {
   cutAndVariants().then(function (m) { $("cutStatus").textContent = m; if (NB.on) { BP = null; nbOpen(); } }, function (e) { CUT = null; cutSave(); renderBank(); $("cutStatus").innerHTML = '<span class="bad">Cut failed: ' + esc(e.message) + "</span>"; });
 });
+var FILL_STD = null;
 function fillSetText() {
   if (typeof FILL_CV !== "undefined" && FILL_CV.on) fillCVSetup();
   var v = function (id) { return $(id).value; };
-  $("fillSetSum").textContent = "Fill: contest " + (v("maxExpo") || "–") + "% · night " + (v("maxNight") || "off") + (v("maxNight") ? "%" : "") + " · unique " + v("minUnique") + " · core " +
+  var full = "Fill: contest " + (v("maxExpo") || "–") + "% · night " + (v("maxNight") || "off") + (v("maxNight") ? "%" : "") + " · unique " + v("minUnique") + " · core " +
     (v("maxCore") ? v("maxCore") + "%" : "off") + (v("maxPair") ? " · pair " + v("maxPair") + "%" : "") + " · max " + v("maxUse") + " contest" + (+v("maxUse") === 1 ? "" : "s") +
     (capInt("maxUseMain") !== 10 ? " · max " + capInt("maxUseMain") + " main" + (capInt("maxUseMain") === 1 ? "" : "s") : "") + (capInt("maxUseFlag") !== 10 ? " · max " + capInt("maxUseFlag") + " flagship" + (capInt("maxUseFlag") === 1 ? "" : "s") : "") + (CBB_ONLY && capInt("maxUseSmall") !== 10 ? " · max " + capInt("maxUseSmall") + " small" : "") +
     " · locks: " + (v("lockFill") === "fill" ? "draws and fill" : "draws only") + " · " + $("pfObj").selectedOptions[0].textContent + " · " + v("nSims") + " nights" + (topUpOn() ? "" : " · fill short off") + (alistLive() ? " · A-list " + alistSize() + " + spread (" + (CBB_ONLY ? "the flagship and every main" : "every main") + ")" : " · mains " + (v("mainFill") === "random" ? "top-half random" : "best first") + " · flagships " + (v("flagFill") === "random" ? "top-half random" : "best first (own payout)") + (CBB_ONLY && PUJ_SPLIT.on ? " · PUJ 60% And-One draw" : "") + (CBB_ONLY && FILL_RULES.flagship.live ? " · flagship rule" : "") + (CBB_ONLY && FILL_RULES.main.live ? " · mains rule" : "") + (typeFillOn() ? " · per-type U" : "")) + (CBB_ONLY && smallFillMode() === "andone" ? " · FCP 1 And-One draw" : "") + (CBB_ONLY ? " · small " + (smallFillMode() === "rules" ? "rules" : "pick") + (smallCutRule() === "prev" ? " (small: previous rule)" : "") : "") +
     (CBB_ONLY && slate && String(slate.day || "") >= FILL_PROJ.from ? " · order " + (fillCVLive() ? "contest value" : fillProjLive() ? "projection" : "sim value (previous)") : "");
+  var sg = function () { var o = JSON.parse(fillSig()); delete o.lockFill; delete o.autoTopUp; return JSON.stringify(o); };      // these two are remembered from earlier visits: checked by name
+  if (FILL_STD == null) FILL_STD = sg();        // as the page set them before anyone touched one
+  var std = sg() === FILL_STD && v("lockFill") === "draws" && topUpOn(); $("fillSetSum").textContent = std ? "Fill: standard settings" : full; $("fillSetSum").title = std ? full : "";
   if ($("fillRankField")) $("fillRankField").hidden = !CBB_ONLY;
   if ($("alistField")) { $("alistField").hidden = !(CBB_ONLY || nbaParOn()); $("alistNField").hidden = !(CBB_ONLY || nbaParOn()); }
   ["maxUseSmallField", "typeFillSet"].forEach(function (id) { if ($(id)) $(id).hidden = !CBB_ONLY; });
@@ -10187,7 +10163,10 @@ function fillSetText() {
 }
 $("fillSet").addEventListener("input", fillSetText);
 $("fillSet").addEventListener("input", cfgRender); $("fillSet").addEventListener("change", cfgRender);
-$("profOk").addEventListener("click", function () { state.cfgProf = profSig(); save(); cfgRender(); $("profBox").open = false; });
+$("profShow").addEventListener("click", function () { view.profShow = true; profBoxPaint(); $("profBox").open = true; });
+// the contest types sit out of the way (2026-12-29, Jon: "does this part even matter anymore?"): the Pull Up Jumper and the mains are filled as one group, so they show only
+// when a contest filled by its own rules is in (college small / sharp; an NBA contest that isn't a main), or when opened from Fill settings. No Confirm: it held nothing
+function profBoxPaint() { var cs = typeof nbContests === "function" ? nbContests() : []; $("profBox").hidden = !(view.profShow || cs.some(function (x) { return CBB_ONLY ? isSmallC(x.c) : profileOf(x.c) !== "main"; })); }
 $("fillSet").addEventListener("change", fillSetText);
 $("lockFill").addEventListener("change", function () { state.lockFill = $("lockFill").value; save(); if (BP && BP.review) bpRender(); if (NB.on) nbRender(); });
 $("pfRun").addEventListener("click", function () {
@@ -10751,7 +10730,8 @@ function rollUp(id, els, o) {     // els: the elements (in page order) folded un
     if (!o.parts && vis.length) {
       var txt = vis.map(function (el) { return el.textContent.replace(/\s+/g, " ").trim(); }).join(" ");
       short = vis.length === 1 && txt.length <= 120 && !vis[0].querySelector("button,input,select,table,details");
-      var fc = vis[0].firstElementChild, lead = rollFirst(fc && fc.tagName === "DIV" && vis[0].children.length > 1 ? fc.textContent : txt);     // a headline div (the swap P&L): that line
+      var fc = vis[0].firstElementChild, lead = rollFirst(fc && fc.tagName === "DIV" && vis[0].children.length > 1 ? fc.textContent : txt), cm = /^Cut (\d+) to (\d+) in \d+ rounds?\b/.exec(txt);     // a headline div (the swap P&L): that line; the cut: its two numbers
+      if (cm) lead = "Cut " + (+cm[1]).toLocaleString() + " \u2192 " + (+cm[2]).toLocaleString();
       P = [{ t: lead, c: vis.some(function (el) { return el.classList.contains("bad"); }) ? "bad" : "" }].concat(rollBads(vis).filter(function (b) { return b.t !== lead; }));
     }
     d.hidden = short || (!vis.length && !o.always);
@@ -10813,13 +10793,14 @@ $("projSrc").addEventListener("change", function () { applyOuts(); /* first: Gaj
 $("sheetLoad").addEventListener("click", function () { sheetLoad(true); });
 try { if (localStorage.getItem("dkcbb:proc") === "tags") $("cbbProc").value = "tags"; } catch (e) {}
 $("tagCost").addEventListener("click", function (e) {
-  var b = e.target.closest("button, th[data-tsort]"); if (!b) return;
-  if (b.dataset.tsort) { if (TAGVIEW.k === b.dataset.tsort) TAGVIEW.dir = -TAGVIEW.dir; else { TAGVIEW.k = b.dataset.tsort; TAGVIEW.dir = b.dataset.tsort === "name" ? 1 : -1; } tagCostPaint(); return; }
-  if (b.id === "costRun") { costRun(); return; }
-  if (b.dataset.tcyc) { var id = b.dataset.tcyc, r = byId(id); if (r && state.excl[id]) togglePool(id); tagCycle(id, b.dataset.tk || "core"); return; }
-  if (b.dataset.tfade) { var id2 = b.dataset.tfade; if (state.stars) delete state.stars[id2]; if (state.pieces) delete state.pieces[id2]; togglePool(id2); tagCostPaint(); return; }
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.id === "costRun") costRun(); else if (b.id === "costHelpBtn") { $("costHelp").hidden = !$("costHelp").hidden; tagCostPaint(); }
 });
-$("tagCost").addEventListener("change", function (e) { if (e.target && e.target.id === "costFull") { try { localStorage.setItem("dktags:costfull", e.target.checked ? "1" : "0"); } catch (x) {} tagCostPaint(); } });
+$("topSetBtn").addEventListener("click", function () { var o = $("topSet").hidden; $("topSet").hidden = !o; this.setAttribute("aria-expanded", String(o)); });
+(function () {      // the lines the status line stands for: written all over the page, so it follows them
+  var q = false, mo = new MutationObserver(function () { if (q) return; q = true; Promise.resolve().then(function () { q = false; topPaint(); }); });
+  ["srcLine", "ownLine", "srcBankLine", "srcSaveLine", "storeLine", "syncSum", "sheetLine", "fieldBuildLine", "gjHoldLine"].forEach(function (id) { mo.observe($(id), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] }); });
+})();
 $("cbbProc").addEventListener("change", function () { try { localStorage.setItem("dkcbb:proc", $("cbbProc").value); } catch (e) {} renderPlayers(); if (view.panel) renderTeamPanel(); renderBank(); });
 $("srcClear").addEventListener("click", function () { BLEND = null; SRCDIFF = null; delete BLEND_MEM[blendKey()]; bigDel(blendKey()); bigDel(srcPrevKey()); bigDel(srcDiffKey()); blendLine(); srcDiffPaint(); adjustField(); renderPlayers(); });
 $("srcDiff").addEventListener("click", function (e) {

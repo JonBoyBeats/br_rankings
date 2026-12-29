@@ -643,11 +643,11 @@ function audit(name, L, o) {
   const { L: Ll, msg: ml } = await draw(15);
   audit("Draw & bank, a lock and an exclude", Ll, Object.assign(rulesOf(base), { lock: lockId, excl: exclId }));
   check("a lock and an exclude are in the tag", /lock .* \+ no /.test(ml), ml);
-  await pg.click("#clearLx");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#clearLx");
 
   // the projection gate's DraftKings-average blend is out (2026-11-25): even a gate file with an open band leaves Proj ours
   gate = { nights: 9, bands: [{ lo: 6000, hi: 99999, open: true, w: 0.6 }, { lo: 0, hi: 5999, open: false, w: 1 }] };
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Proj is ours/.test(document.getElementById("statusInfo").textContent));
   const pick = Object.keys(P).find(id => P[id].salary >= 6000 && P[id].dk_avg > 0 && P[id].status !== "Out");
   const cheap = Object.keys(P).find(id => P[id].salary < 6000 && P[id].dk_avg > 0 && P[id].status !== "Out");
@@ -657,7 +657,7 @@ function audit(name, L, o) {
   // the Questionable discount: a Q player at his (gated) projection x the measured factor; everyone else as before
   gate = { nights: 9, bands: [{ lo: 6000, hi: 99999, open: true, w: 0.6 }, { lo: 0, hi: 5999, open: false, w: 1 }],
            questionable: { factor: 0.2, n: 10, actual: 30, projected: 150 } };
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Questionable players are projected at x0\.20/.test(document.getElementById("statusInfo").textContent));
   const qid = Object.keys(P).find(id => P[id].status === "Questionable" && P[id].fp_dk > 0);
   const qs = await pg.evaluate(([q, a]) => [proj(rows.find(r => r.id === q)), proj(rows.find(r => r.id === a))], [qid, pick]);
@@ -667,7 +667,7 @@ function audit(name, L, o) {
   // 2026-11-23: the projection keeps a Q player whole (factor 1), the field fades him (field_factor); the note says so
   gate = { nights: 9, bands: [{ lo: 6000, hi: 99999, open: true, w: 0.6 }, { lo: 0, hi: 5999, open: false, w: 1 }],
            questionable: { factor: 1.0, field_factor: 0.333, n: 10, actual: 30, projected: 150 } };
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Questionable players keep their full projection.*fades them at x0\.33/.test(document.getElementById("statusInfo").textContent));
   const qw = await pg.evaluate(q => proj(rows.find(r => r.id === q)), qid);
   check("questionable kept whole: his full projection, the Q tag only; the field's fade noted", Math.abs(qw - qBase) < 1e-9, JSON.stringify([qw, qBase]));
@@ -675,7 +675,7 @@ function audit(name, L, o) {
   // --- team tiles and rules -----------------------------------------------------------------------------
   const TEAMS = JSON.parse(fs.readFileSync(path.join(FIX, "dk_cbb_teams.json"))).slates[String(slate.draft_group_id)];
   gate = null;
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Proj is ours/.test(document.getElementById("statusInfo").textContent));
   const openTeam = async team => {
     if (!(await pg.evaluate(tm => view.panel === tm, team))) await pg.click(`#teamBar button[data-team="${team}"]`);      // 2026-12-11: a team filters the one table
@@ -1009,7 +1009,7 @@ function audit(name, L, o) {
   const lev = TEAMS.teams.find(x => x.verdict === "LEVERAGE") || TEAMS.teams[0];
   await pg.evaluate(t => { state.rules = [{ type: "min", ids: teamIds(t), n: 2, share: 0.25, label: "2+ from " + t + " in 25% of lineups" },
                                           { type: "min", ids: teamIds(t), n: 1, maxShare: 0.5, label: t + " in at most 50% of lineups" }]; save(); }, lev.team);
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Proj is ours/.test(document.getElementById("statusInfo").textContent));
   R = await rulesNow();
   check("old share rules load as draw rules", R.length === 1 && R[0].share == null && R[0].n === 2 && R[0].label === "2+ from " + lev.team, JSON.stringify(R));
@@ -1692,7 +1692,7 @@ function audit(name, L, o) {
   // (a bank past the browser's storage would otherwise lose its newest lineups, 2026-11-19)
   const rl0 = await pg.evaluate(() => { const n = BANK.lineups.length; BANK.lineups.push({ ids: BANK.lineups[0].ids.slice(), slots: BANK.lineups[0].slots.slice() }); BANK.tags.push(["in memory only"]);
     const c = slate.contests.pop(); return { n, cid: c.id }; });
-  await pg.click("#reload");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#reload");
   await pg.waitForFunction(() => /Proj is ours/.test(document.getElementById("statusInfo").textContent));
   const rl = await pg.evaluate(c => ({ n: BANK.lineups.length, tag: BANK.tags[BANK.tags.length - 1][0], back: slate.contests.some(x => x.id === c) }), rl0.cid);
   check("Reload keeps the page's bank on the same slate and takes the mirror's contests", rl.n === rl0.n + 1 && rl.tag === "in memory only" && rl.back, JSON.stringify([rl0, rl]));
@@ -1745,7 +1745,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\) · flagship rule · mains rule · small rules$/.test(await pg.textContent("#fillSetSum")));
+        /fill short off · mains best first · flagships best first \(own payout\) · flagship rule · mains rule · small rules$/.test(await pg.getAttribute("#fillSetSum", "title")));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -2562,7 +2562,7 @@ function audit(name, L, o) {
   // the Fill step: one set of fill buttons, the settings folded to one line, Clear bank in the Bank step only, no side pane
   const fb = await pg.evaluate(() => ({ ids: ["nbFill", "nbUndo", "nbVar", "nbAuto", "nbExport", "nbSave", "nbRight", "nbPlayers"].filter(id => document.getElementById(id)),
     buttons: [...document.querySelectorAll("#fillButtons button:not(.linkbtn)")].map(b => b.textContent), clear: document.getElementById("bankClear").closest("section.step").dataset.step,
-    sum: document.getElementById("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
+    sum: document.getElementById("fillSetSum").title, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
     heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["FILL", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&
@@ -2571,21 +2571,17 @@ function audit(name, L, o) {
   // the Fill tab cleanup (2026-11-24): settings and profiles behind red / green buttons (Confirm inside, a change turns them red), the top-up renamed, three buttons and a More fold
   const fc4 = await pg.evaluate(() => {
     const st0 = { f: state.cfgFill, p: state.cfgProf }, mx0 = $("maxExpo").value; delete state.cfgFill; delete state.cfgProf; cfgRender();
-    const red0 = $("fillSetChip").classList.contains("ok") && !$("profChip").classList.contains("ok") && getComputedStyle($("profChip")).backgroundColor !== getComputedStyle($("profChip").parentElement).backgroundColor;
+    const red0 = $("fillSetChip").classList.contains("ok") && !$("profChip") && !$("profOk");
     const fOk = $("fillSetChip").classList.contains("ok") && store(key()).cfgFill === fillSig() && !$("fillSetOk");      // 2026-12-11: no Confirm step, confirmed automatically
-    $("maxExpo").value = "55"; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fRed = $("fillSetChip").classList.contains("ok") && / contest 55% /.test($("fillSetSum").textContent);
+    $("maxExpo").value = "55"; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fRed = $("fillSetChip").classList.contains("ok") && / contest 55% /.test(($("fillSetSum").title || $("fillSetSum").textContent));
     $("maxExpo").value = mx0; $("maxExpo").dispatchEvent(new Event("input", { bubbles: true })); const fBack = $("fillSetChip").classList.contains("ok");
-    $("profOk").click(); const pOk = $("profChip").classList.contains("ok") && store(key()).cfgProf === profSig();
-    const sel = document.querySelector("#profList select[data-cid]"); let pRed = null;
-    if (sel) { const v0 = sel.value; sel.value = [...sel.options].map(o => o.value).find(v => v && v !== profileOf(nbContests().find(x => String(x.c.id) === sel.dataset.cid).c)); sel.dispatchEvent(new Event("change", { bubbles: true }));
-      pRed = !$("profChip").classList.contains("ok"); const s2 = document.querySelector('#profList select[data-cid="' + sel.dataset.cid + '"]'); s2.value = v0; s2.dispatchEvent(new Event("change", { bubbles: true })); }
     const label = document.getElementById("autoTopUp").closest("label").textContent.trim(), hint = /Fill short contests: when a fill still leaves seats open/.test($("fillSet").textContent);
     const vis = [...document.querySelectorAll("#fillButtons > button")].map(b => b.textContent), more = [...document.querySelectorAll("#fillMore .fmore > div")].map(d => d.querySelector("button").textContent + "|" + !!d.querySelector(".mut"));
     state.cfgFill = st0.f; state.cfgProf = st0.p; if (st0.f == null) delete state.cfgFill; if (st0.p == null) delete state.cfgProf; save(); cfgRender();
-    return { red0, fOk, fRed, fBack, pOk, pRed, label, hint, vis, more, profOpen: $("profBox").open };
+    return { red0, fOk, fRed, fBack, label, hint, vis, more, profOpen: $("profBox").open };
   });
-  check("fill tab: Fill settings confirmed automatically (no Confirm step, 2026-12-11; a change shows in the summary line); Contest profiles red until confirmed, green after, red again on a change",
-        fc4.red0 && fc4.fOk && fc4.fRed && fc4.fBack && fc4.pOk && fc4.pRed !== false, JSON.stringify(fc4));
+  check("fill tab: Fill settings confirmed automatically (no Confirm step, 2026-12-11; a change shows in the summary line); the contest types have no Confirm (2026-12-29)",
+        fc4.red0 && fc4.fOk && fc4.fRed && fc4.fBack, JSON.stringify(fc4));
   check("fill tab: Auto top-up reads 'Fill short contests (break caps least)' with a one-line hint; Fill all contests, Export DK entries and Save build visible, the rest in More with a line each",
         fc4.label === "Fill short contests (break caps least)" && fc4.hint && JSON.stringify(fc4.vis) === JSON.stringify(["FILL", "Export DK entries", "Save build"]) &&
         fc4.more.length === 6 && fc4.more.every(x => /\|true$/.test(x)), JSON.stringify(fc4));

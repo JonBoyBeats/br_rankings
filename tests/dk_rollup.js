@@ -20,7 +20,7 @@ const GJ = ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tPTs\tTov\tBLK\tSTL\tTRB\tA
   await pg.route(/dk_cbb_writeups|gate\.json|own_watch\.json|field_fit\.json|lab\.json|dk_nba_latest/, r => r.fulfill({ status: 404, body: "" }));
   await pg.route(/api\.github\.com/, r => r.fulfill({ status: 404, body: "{}" }));
   await pg.goto("file://" + path.join(ROOT, "dk.html"));
-  await pg.waitForSelector(".row");
+  await pg.waitForSelector(".row"); await pg.evaluate(() => { document.getElementById("topSet").hidden = false; });
   const look = () => pg.evaluate(() => new Promise(res => setTimeout(() => { const d = document.getElementById("srcRoll"), s = d;
     res(d && { open: d.classList.contains("open"), hidden: d.hidden, sum: s.querySelector(".rollsum").textContent, warn: [...s.querySelectorAll(".warn")].map(x => x.textContent),
       bad: [...s.querySelectorAll(".bad")].map(x => x.textContent), inside: ["srcLine", "ownLine", "ownModelBox", "srcBankLine", "srcSaveLine"].every(id => document.getElementById(id).parentElement === d.parentElement && (d.compareDocumentPosition(document.getElementById(id)) & 4) && (d.classList.contains("open") || document.getElementById(id).hasAttribute("data-rolled"))),
@@ -84,13 +84,13 @@ const GJ = ["Player\tTeam\tPos\tSalary\tOpp\tTTL Min\tPTs\tTov\tBLK\tSTL\tTRB\tA
   check("the swap P&L: its headline is the line", st.ev === "P&L +$75.75 expected · range +$10.00 to +$65.00", st.ev);
 
   // open, remembered across a reload
-  await pg.click("#srcRoll .rollmore");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcRoll .rollmore");
   a = await look();
   check("opened: the paragraphs show", a.open && a.ownVis, JSON.stringify(a));
-  await pg.reload(); await pg.waitForSelector(".row");
+  await pg.reload(); await pg.waitForSelector(".row"); await pg.evaluate(() => { document.getElementById("topSet").hidden = false; });
   a = await look();
   check("reloaded: still open", a.open, JSON.stringify(a));
-  await pg.click("#srcRoll .rollmore"); await pg.reload(); await pg.waitForSelector(".row");
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcRoll .rollmore"); await pg.reload(); await pg.waitForSelector(".row"); await pg.evaluate(() => { document.getElementById("topSet").hidden = false; });
   a = await look();
   check("closed, reloaded: closed", !a.open, JSON.stringify(a));
 

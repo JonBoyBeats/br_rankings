@@ -56,7 +56,7 @@ const RW = [",,,,Projected Stats,,,,,,,", "Name,Team,Opp,Pos,MIN,PTS,REB,AST,STL
     srcIngest([{ name: "rotowire.csv", text: t.replace("27.0", "28.0") }]); await new Promise(res => setTimeout(res, 300)); idbPut = p0;
     return $("srcSaveLine").hidden ? "" : $("srcSaveLine").textContent; }, RW);
   check("IndexedDB refusing the write: a red line says the files couldn't be saved (this visit only)", /Couldn't save the source files/.test(refused), refused);
-  await pg.click("#srcClear").catch(() => pg.evaluate(() => $("srcClear").click()));
+  await pg.evaluate(() => { document.getElementById("topSet").hidden = false; }); await pg.click("#srcClear").catch(() => pg.evaluate(() => $("srcClear").click()));
   const d = await look();
   check("Clear drops the files, kept and in memory", d.srcs.length === 0 && d.stored.length === 0, JSON.stringify(d));
   await pg.evaluate(() => { for (let i = 0; i < 2000; i++) localStorage.removeItem("junk" + i); });

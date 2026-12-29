@@ -91,18 +91,18 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   }, [NC, NP, NF]);
   const M0 = await pg.evaluate(() => ({ line: $("tagLine").textContent, hidden: $("tagLine").hidden, fits: $("tagMeter").dataset.fits, T: tagTargets(), m: tagMeter(tagTargets()), pmin: TG.pieces.reduce((t, id) => t + (Math.round(own(byId(id))) >= 10 ? 0.2 : 0.1), 0), tiers: TG.pieces.map(id => [Math.round(own(byId(id))), tagTargets().min[id]]), pool: rows.filter(usable).length }));
   check("a piece: at least 20% at 10%+ projected ownership, 10% under it (both kinds here)", M0.tiers.every(x => x[1] === (x[0] >= 10 ? 0.2 : 0.1)) && M0.tiers.some(x => x[1] === 0.2) && M0.tiers.some(x => x[1] === 0.1), JSON.stringify(M0.tiers));
-  check("the tag line shows the tags and the meter (minimums and maximums against 8 players)", !M0.hidden && /Core 60%\+ \(/.test(M0.line) && /Piece 10/.test(M0.line) && /of a lineup's 8 players/.test(M0.line) && M0.fits === "1" &&
+  check("the tag line shows the tags and the meter (minimums and maximums against 8 players)", !M0.hidden && new RegExp("^Core " + NC + ": .*Piece " + NP + ": .*Fade " + NF + ": ").test(M0.line) && /tags ask for [\d.]+ of 8 players/.test(M0.line) && M0.fits === "1" &&
         Math.abs(M0.m.lo - (0.6 * NC + M0.pmin)) < 1e-9 && Math.abs(M0.m.hi - (NC + 0.4 * (M0.pool - NC))) < 1e-9, JSON.stringify([M0.line, M0.m, M0.pool]));
-  // ---- COST: its own button, before the bank. By default the free draw alone (Nat); "with costs" adds the forced draws. Nothing banked ----
+  // ---- COST: its own button, before the bank. The free draw alone (Nat, Worth). Nothing banked ----
   const V = await pg.evaluate(async FULL => {
-    if (!FULL) { TAGS.costFree = 300; TAGS.costPer = 30; TAGS.costOut = 30; }
+    if (!FULL) { TAGS.costFree = 300; }
     const wait = () => new Promise(res => { const t = setInterval(() => { if (!TAGVIEW.running && COSTV) { clearInterval(t); res(); } }, 200); });
     const pool = rows.filter(usable), pj0 = pool.map(r => proj(r)).join(), C0 = tagCost();
-    const before = { shown: !$("tagCost").hidden, btn: !!$("costRun"), box: !!$("costFull") && !$("costFull").checked, meta: $("costMeta").textContent, rows: C0.all.length, noCost: C0.all.every(x => x.pc === null && x.share === null), noView: C0.all.every(x => x.edge === null && x.flr === null && x.cel === null) && C0.med === null, tbl: !!$("tagCostTbl") };
+    const before = { shown: !$("tagCost").hidden, btn: !!$("costRun"), box: !$("costFull"), meta: [...document.querySelectorAll('#topLine [data-top="cost"]')].map(e => e.dataset.ok + e.textContent).join(), rows: C0.all.length, noCost: C0.all.every(x => x.share === null), noView: C0.all.every(x => x.edge === null && x.flr === null && x.cel === null) && C0.med === null };
     const n0 = BANK.lineups.length;
     // the quick run: the free draw only
     $("costRun").click(); await wait();
-    const Q = { full: COSTV.full, drew: COSTV.drew, free: COSTV.free, ms: COSTV.ms, E: COSTV.E, baseE: COSTV.baseE, shares: pool.every(r => COSTV.rows[r.id] && COSTV.rows[r.id].share != null), noCosts: pool.every(r => COSTV.rows[r.id].p === undefined), tbl: !!$("tagCostTbl"), meta: $("costMeta").textContent,
+    const Q = { free: COSTV.free, ms: COSTV.ms, E: COSTV.E, baseE: COSTV.baseE, shares: pool.every(r => COSTV.rows[r.id] && COSTV.rows[r.id].share != null), meta: $("costMeta").textContent,
                 sum: pool.reduce((t, r) => t + COSTV.rows[r.id].share, 0) };
     const top = pool.filter(r => !starOn(r.id) && !pieceOn(r.id)).sort((a, b) => COSTV.rows[b.id].share - COSTV.rows[a.id].share), [r1, r2, r3, r4, r5, r6] = top;
     // the sheet: three players of 15+ Gajewski minutes set the medians (from Gajewski's minutes: raw floors 2, 6, 3 -> 3; raw ceilings 6, 2.5, 15 -> 6); r5 is under 15 minutes (his numbers, not in the medians);
@@ -129,34 +129,22 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const from0 = GJ_MODE.from; GJ_MODE.from = "2026-11-01"; const cols = minSrcCols().map(c => c[0]).join(); GJ_MODE.from = from0;
     const s0 = [view.sort, view.dir], ord = (k, d) => { view.sort = k; view.dir = d; return sortList(pool.slice()).map(r => r.id); };
     const set = [r1.id, r2.id, r4.id, r5.id], inSet = a => a.filter(id => set.indexOf(id) >= 0), fD = ord("vflr", -1), fU = ord("vflr", 1), cD = ord("vcel", -1), mD = ord("worth", -1), mU = ord("worth", 1), nD = ord("nat", -1);
-    const natTop = COSTV.rows[nD[0]].share === Math.max(...pool.map(r => COSTV.rows[r.id].share));      // on this run: the with-costs run below draws its own
+    const natTop = COSTV.rows[nD[0]].share === Math.max(...pool.map(r => COSTV.rows[r.id].share));
     const lastBlank = a => { const i = a.findIndex(id => TAGROW[id].flr == null); return i >= 0 && a.slice(i).every(id => TAGROW[id].flr == null); };
     view.sort = s0[0]; view.dir = s0[1];
-    // with costs: the forced draws; the list, the Nat hover
-    $("costFull").click(); const ticked = $("costFull").checked && costFullOn();
-    $("costRun").click(); await wait(); renderPlayers();
-    const C2 = tagCost(), live = C2.all.filter(x => x.tag !== "fade"), costed = live.filter(x => x.pc != null), outs = live.filter(x => x.share >= 0.1), lows = live.filter(x => x.share != null && x.share < 0.1);
-    const th = k => document.querySelector('#tagCostTbl th[data-tsort="' + k + '"]'), first = () => document.querySelector("#tagCostTbl tr[data-cost-row]").dataset.costRow;
-    const maxShare = Math.max(...pool.map(r => COSTV.rows[r.id].share)), firstDefault = first(); th("pc").click(); const byHold = first(), maxHold = Math.max(...costed.map(x => x.pc)); th("share").click();
-    const rT = pool.filter(r => !starOn(r.id) && !pieceOn(r.id)).sort((a, b) => COSTV.rows[b.id].share - COSTV.rows[a.id].share)[0];
-    const cyc = document.querySelector('#tagCostTbl button[data-tcyc="' + rT.id + '"]'); const was = [starOn(rT.id), pieceOn(rT.id)]; cyc.click(); const now1 = [starOn(rT.id), pieceOn(rT.id)];
-    document.querySelector('#tagCostTbl button[data-tfade="' + rT.id + '"]').click(); const faded = [!!state.excl[rT.id], starOn(rT.id)]; document.querySelector('#tagCostTbl button[data-tfade="' + rT.id + '"]').click();
-    const unfaded = !state.excl[rT.id];
-    state.stars = {}; state.pieces = {}; TG.cores.forEach(id => { state.stars[id] = 1; }); TG.pieces.forEach(id => { state.pieces[id] = 1; }); renderPlayers();
-    const natTip = cells(pool.find(r => COSTV.rows[r.id].p != null))[0].tip;
-    return { before, Q, n0, n1: BANK.lineups.length, V: { ms: COSTV.ms, full: COSTV.full, E: COSTV.E, nP: COSTV.nP, nC: COSTV.nC, baseP: COSTV.baseP, baseC: COSTV.baseC, baseE: COSTV.baseE, players: COSTV.players, drew: COSTV.drew, free: COSTV.free, outs: COSTV.outs },
+    localStorage.setItem("dktags:costfull", "1"); $("costRun").click(); await wait(); renderPlayers(); const again = { free: COSTV.free, ms: COSTV.ms, plain: pool.every(r => COSTV.rows[r.id].p === undefined) }; localStorage.removeItem("dktags:costfull");      // a browser that had ticked the old "with costs" box: the same quick run
+    $("costHelpBtn").click(); const help = !$("costHelp").hidden; $("costHelpBtn").click(); const helpOff = $("costHelp").hidden;
+    const tline = Object.fromEntries([...document.querySelectorAll("#topLine [data-top]")].map(e => [e.dataset.top, [e.dataset.ok, e.textContent]]));
+    return { before, Q, n0, n1: BANK.lineups.length, again, help, helpOff, tline,
       pool: pool.length, fades: TG.fades.length, rows: C.all.length, med: C.med, x: [v3(g(r1.id)), v3(g(r2.id)), v3(g(r3.id)), v3(g(r4.id)), v3(g(r5.id)), v3(g(r6.id))], c1, c2, c3, c4, c5, c6, c0, lean, w, cols,
       sorts: { fD: inSet(fD), fU: inSet(fU), cD: inSet(cD), wOK: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] >= w)))(mD.map(id => TAGROW[id].worth)), wUp: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] <= w)))(mU.map(id => TAGROW[id].worth)), blanksLast: lastBlank(fD) && lastBlank(fU), natTop, ids: [r1.id, r2.id, r4.id, r5.id] },
-      ticked, costed: costed.length, nonNeg: costed.every(x => x.pc >= 0 && x.cc >= 0 && (x.fcst == null || x.fcst >= 0)), outsN: outs.length, lowFadeZero: lows.every(x => x.fcst === 0), someFade: outs.some(x => x.fcst > 0), fadeRowsBlank: C2.all.filter(x => x.tag === "fade").every(x => x.pc === null),
-      projSame: pool.map(r => proj(r)).join() === pj0, firstDefault: COSTV.rows[firstDefault].share === maxShare, byHold: COSTV.rows[byHold].p === maxHold, was, now1, faded, unfaded, meta: $("costMeta").textContent, natTip,
-      heads: [...document.querySelectorAll("#tagCostTbl th")].map(t => t.textContent.replace(/ [\u25be\u25b4]/, "")), marks: document.querySelectorAll("#tagCostTbl [data-risk]").length,
-      table: live.filter(x => x.pc != null).sort((a, b) => b.share - a.share).slice(0, 40).map(x => [x.name, Math.round(100 * x.share), x.pc, x.cc, x.fcst, x.thin ? 1 : 0]) };
+      projSame: pool.map(r => proj(r)).join() === pj0, marks: document.querySelectorAll("#players [data-risk]").length };
   }, FULL);
   const nearV = (a, b) => a != null && Math.abs(a - b) < 1e-9, I = V.sorts.ids;
-  check("cost: the view is there before the bank with a COST button and an unticked \"with costs\" box; a row for every pool player and every fade; no share, no cost list and no view until it is run and a sheet is loaded",
-        V.before.shown && V.before.btn && V.before.box && /Not run yet/.test(V.before.meta) && V.before.rows === V.pool + V.fades && V.before.noCost && V.before.noView && !V.before.tbl, JSON.stringify(V.before));
-  check("cost, quick (the default): the free draw alone (" + (FULL ? 1000 : 300) + " lineups, nothing forced): every pool player's natural share (8 a lineup), no costs, no cost list, nothing banked",
-        V.Q.full === false && V.Q.drew === V.Q.free && V.Q.free > 0 && V.Q.shares && V.Q.noCosts && !V.Q.tbl && Math.abs(V.Q.sum - 8) < 0.05 && V.Q.E === 50 && V.Q.baseE > 0 && V.n0 === 0 && /lineups drawn in/.test(V.Q.meta) && !/with costs/.test(V.Q.meta), JSON.stringify(V.Q));
+  check("cost: the view is there before the bank with a COST button and no \"with costs\" box; a row for every pool player and every fade; no share and no view until it is run and a sheet is loaded",
+        V.before.shown && V.before.btn && V.before.box && /^0COST .*not run/.test(V.before.meta) && V.before.rows === V.pool + V.fades && V.before.noCost && V.before.noView, JSON.stringify(V.before));
+  check("cost: the free draw alone (" + (FULL ? 1000 : 300) + " lineups, nothing forced): every pool player's natural share (8 a lineup), nothing banked",
+        V.Q.free > 0 && V.Q.shares && Math.abs(V.Q.sum - 8) < 0.05 && V.Q.E === 50 && V.Q.baseE > 0 && V.n0 === 0 && /free lineups in/.test(V.Q.meta), JSON.stringify(V.Q));
   check("view: the Tags columns are You, Own, Nat, Worth, Floor, Ceil (Own beside Nat; Mins, the minutes delta, the Nets and the marks are gone)", V.cols === "jon,own,nat,worth,vflr,vcel" && V.marks === 0, V.cols);
   check("view: the medians are over the pool players with 15+ Gajewski minutes, minutes of his own and a range (3 here, from Gajewski's minutes: raw floors 2, 6, 3 and raw ceilings 6, 2.5, 15 -> 3 and 6)", V.med && V.med.n === 3 && nearV(V.med.flr, 3) && nearV(V.med.cel, 6), JSON.stringify(V.med));
   check("view: Mins = (his minutes - Gajewski's) x Gajewski's rate; Floor = the median raw floor - his; Ceil = his raw ceiling - the median (30 / 28 at 1.00, 26-34: +2, +1, 0; 25 / 26 at 0.50, floor 14, high 31: -0.5, -3, -3.5; 20 / 20 at 1.50, 18-30: 0, 0, +9)",
@@ -176,14 +164,9 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
         /Your High 31 \(you have him at 25\) against Gajewski's 26 minutes: 2\.5 points of upside .*typical player has 6\.0 of upside \(3 players\): \u22123\.5/.test(V.c2[3].tip) && /No saved sheet row/.test(V.c0[2].tip), JSON.stringify([V.c1[1].tip, V.c1[2].tip, V.c2[3].tip, V.c0[1].tip]));
   check("view: each column sorts by its signed value (Floor down: +1, 0, -3, -5 and the reverse up; Ceil down: +9 first; Worth by its signed points), a blank last either way; Nat by share",
         V.sorts.fD.join() === [I[0], I[2], I[1], I[3]].join() && V.sorts.fU.join() === [I[3], I[1], I[2], I[0]].join() && V.sorts.cD[0] === I[2] && V.sorts.wOK && V.sorts.wUp && V.sorts.blanksLast && V.sorts.natTop, JSON.stringify(V.sorts));
-  check("cost, \"with costs\" ticked (remembered): the forced draws too: hold, core and skip costs all 0 or more (a player under 10% of the free draw skips at 0, a popular one can cost more); nothing is banked and a fade's row is blank",
-        V.ticked && V.V.full === true && V.costed >= 0.8 * V.pool && V.nonNeg && V.lowFadeZero && V.someFade && V.V.outs === V.outsN && V.V.drew > V.V.free && V.V.E === 50 && V.V.nP === 5 && V.V.nC === 30 && V.n1 === 0 && V.fadeRowsBlank && /with costs/.test(V.meta),
-        JSON.stringify([V.ticked, V.costed, V.pool, V.nonNeg, V.lowFadeZero, V.someFade, V.V, V.outsN, V.n1, V.meta]));
-  check("cost list (only with costs): Player, Team, Sal, Own, Natural, Hold, Core, Skip, Tag; sorted by natural share by default, a header click sorts by it; the row's C and F buttons tag him; Nat's hover gives the three costs; no projection moves",
-        V.heads.join("|") === "Player|Team|Sal|Own|Natural|Hold|Core|Skip|Tag" && V.firstDefault && V.byHold && JSON.stringify(V.was) === "[false,false]" && JSON.stringify(V.now1) === "[true,false]" && JSON.stringify(V.faded) === "[true,false]" && V.unfaded &&
-        /To hold him at 10% costs [\d.]+ points a lineup, at 60% .*; going without him costs/.test(V.natTip) && V.projSame, JSON.stringify([V.heads, V.firstDefault, V.byHold, V.was, V.now1, V.faded, V.unfaded, V.natTip, V.projSame]));
-  console.log("cost run, quick: " + V.Q.free + " free lineups, " + V.Q.ms + " ms; with costs: " + V.V.players + " players, " + V.V.drew + " lineups (" + V.V.free + " free, " + (FULL ? 100 : 30) + " forced in a player, " + V.V.outs + " forced-out draws), " + Math.round(V.V.ms / 1000) + " s; E " + V.V.E);
-  if (FULL) console.log("COSTVIEW [name, natural %, hold cost, core cost, skip cost, thin] " + JSON.stringify(V.table));
+  check("cost: no \"with costs\" any more, even in a browser that had it ticked; the ? opens and shuts the help; the status line has COST in green once run; nothing banked, no projection moves",
+        V.again.plain && V.again.free > 0 && V.help && V.helpOff && V.tline.cost && V.tline.cost[0] === "1" && V.n1 === 0 && V.projSame, JSON.stringify([V.again, V.help, V.helpOff, V.tline, V.n1, V.projSame]));
+  console.log("cost run: " + V.Q.free + " free lineups, " + V.Q.ms + " ms");
   await pg.evaluate(TSEED => { let a = +TSEED; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, TSEED);      // the build on its own seed, whatever the cost runs drew
   await pg.click('#stepBar button[data-step="bank"]'); await pg.evaluate(FULL => { $("apBox").open = true; if (!FULL) { AP2.small = { base: 1000, bust: 150, shock: 150 }; AP2.big = { base: 1000, bust: 150, shock: 150 }; $("cutKeep").value = 260; } }, FULL);      // the keep is a fifth of the bank, as 2,000 of 10,000 is
   const t0 = Date.now();
@@ -211,7 +194,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
       entMaxNon: Math.max(...non.map(id => (ent[id] || 0) / N)), entMaxWho: nm(non.slice().sort((a, b) => (ent[b] || 0) - (ent[a] || 0))[0]), entFade: TG.fades.filter(id => ent[id]).length,
       msg: String(msg).slice(-900), line: $("tagLine").textContent, misses: [...document.querySelectorAll('#tagLine [data-miss="1"]')].length, over: (document.querySelector("#tagLine [data-tag-over]") || {}).dataset,
       alist: LAST_ALIST && { loosened: LAST_ALIST.loosened, short: LAST_ALIST.short }, docTags: doc.tags, seats: Object.keys(PF).map(c => PF[c].length),
-      costRows: tagCost().all.filter(x => x.tag === "core" || x.tag === "piece").map(x => [x.name, x.tag, Math.round(100 * (x.share || 0)), x.pc, x.cc]), price: $("tagPrice") ? [$("tagPrice").textContent, $("tagPrice").dataset.cost] : null };
+      costRows: tagCost().all.filter(x => x.tag === "core" || x.tag === "piece").map(x => [x.name, x.tag, Math.round(100 * (x.share || 0))]), price: $("tagPrice") ? [$("tagPrice").textContent, $("tagPrice").dataset.cost] : null };
   }, FULL);
   // the cut: every piece at his 10% of the kept; a core is lifted toward 45% of the kept (the fill's supply) and the cap pressed toward 40%; with this
   // many tags on the fixture two cores and a capped player stop short of it, and the cut's record names exactly those (the fill below still holds every band)
