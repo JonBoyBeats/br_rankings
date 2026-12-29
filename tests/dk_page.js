@@ -1745,7 +1745,7 @@ function audit(name, L, o) {
         st0.open > 0 && st0.shown && /Open seats: .*\d+ open\. .*Night cap blocked: .+ at 15%/.test(st0.text) && st0.btn && st1.n === st0.n + 1, JSON.stringify([st0, st1]));
   check("auto top-up off: the seats stay open (no top-up note), the setting kept and shown in the settings line",
         st0.open > 0 && !/auto top-up/.test(await pg.textContent("#cutStatus")) && (await pg.evaluate(() => localStorage.getItem("dkcbb:autoTopUp"))) === "false" &&
-        /fill short off · mains best first · flagships best first \(own payout\) · flagship rule · mains rule · small rules$/.test(await pg.getAttribute("#fillSetSum", "title")));
+        /fill short off · mains best first · flagships best first \(own payout\) · flagship rule · mains rule · small rules$/.test(await pg.evaluate(() => $("fillSetSum").title || $("fillSetSum").textContent)));
   // Auto top-up on (the default, caps_backtest_2026-11-24 (e)): the same tight night cap, every seat filled with the
   // lineup that breaks the caps least, one at a time, and the note names each over-cap add
   await pg.check("#autoTopUp");
@@ -2099,8 +2099,8 @@ function audit(name, L, o) {
     const between = []; for (let e = document.getElementById("stepBar").parentElement.nextElementSibling; e && e.id !== "stepBank"; e = e.nextElementSibling) between.push(e.id);
     return { seen, kept, labels, bankHas, cutHas, fillHas, split, order, last: !!last, same: before === after, dflt: stepNow(), closed, quickHas, quickClosed, between, qLast, line, names, fset };
   });
-  check("Quick sim (2026-12-11, item 25): no step-bar tab (four tabs); a closed fold at the bottom of the page holding Quick lineup, Quick sim, the count and the contest; nothing between the tabs and step 1 but the page's status",
-        sb.labels.length === 4 && sb.quickHas && sb.quickClosed && sb.qLast && JSON.stringify(sb.between) === JSON.stringify(["cutStatusRoll", "cutStatus"]), JSON.stringify(sb));   // the status and, from 2026-12-15, its short line (the roll-up)
+  check("Quick sim (2026-12-11, item 25): no step-bar tab (four tabs); a closed fold at the bottom of the page holding Quick lineup, Quick sim, the count and the contest; nothing between the tabs and step 1 but the top bar (2026-12-29) and the page's status",
+        sb.labels.length === 4 && sb.quickHas && sb.quickClosed && sb.qLast && JSON.stringify(sb.between) === JSON.stringify(["topBar", "cutStatusRoll", "cutStatus"]), JSON.stringify(sb));   // the status and, from 2026-12-15, its short line (the roll-up)
   check("Jon's follow-up (2026-12-11, items 21-24): Bank's one line reads Min salary, Max per team, Version, BANK, Replay a build (Autopilot out of its fold); CUT, FILL, LATE SWAP; Fill settings on top",
         sb.line === "minSal,maxTeam,apVer,apRun,apReplay" && sb.names === "BANK|CUT|FILL|LATE SWAP" && sb.fset === "true,true,true", JSON.stringify([sb.line, sb.names, sb.fset]));
   check("step bar: Bank / Cut / Fill show one panel each (kept with the slate), with live counts; switching leaves the bank, cut and picks alone; none open by default and a second tap closes (2026-11-23)",
@@ -2562,7 +2562,7 @@ function audit(name, L, o) {
   // the Fill step: one set of fill buttons, the settings folded to one line, Clear bank in the Bank step only, no side pane
   const fb = await pg.evaluate(() => ({ ids: ["nbFill", "nbUndo", "nbVar", "nbAuto", "nbExport", "nbSave", "nbRight", "nbPlayers"].filter(id => document.getElementById(id)),
     buttons: [...document.querySelectorAll("#fillButtons button:not(.linkbtn)")].map(b => b.textContent), clear: document.getElementById("bankClear").closest("section.step").dataset.step,
-    sum: document.getElementById("fillSetSum").title, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
+    sum: $("fillSetSum").title || $("fillSetSum").textContent, folded: ["maxExpo", "maxNight", "minUnique", "maxCore", "maxPair", "maxUse", "lockFill", "pfObj", "nSims"].every(id => document.getElementById(id).closest("#fillSet")) && document.getElementById("fillSet").tagName === "DETAILS", varIn: document.getElementById("varRun").closest("section.step").dataset.step, _v: document.getElementById("varRun").closest("section.step").id,
     heads: [...document.querySelectorAll("#players .head span[data-sort]")].map(x => x.textContent.replace(/ [↓↑]$/, "")) }));
   check("fill step (the one player table since 2026-12-11): one set of buttons (Fill all contests, Auto-fill the rest, Undo fill, Swap one in, New nights, Export DK entries, Save build, Load build), Variants only in Cut, Clear bank only in Bank, the settings one line, no side pane",
         fb.ids.length === 0 && JSON.stringify(fb.buttons) === JSON.stringify(["FILL", "Export DK entries", "Save build", "Auto-fill the rest", "Undo fill", "Swap one in", "New nights", "Load build", "Restore from sync"]) && fb.clear === "bank" &&

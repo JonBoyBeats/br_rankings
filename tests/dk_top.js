@@ -26,5 +26,10 @@ let bad = 0, n = 0; const check = (name, ok, d) => { n++; if (!ok) bad++; consol
   await pg.setViewportSize({ width: 390, height: 844 });
   const w = await pg.evaluate(() => { const r = $("topBar").getBoundingClientRect(), y = e => e.getBoundingClientRect().top; return [r.right <= 390 && [...document.querySelectorAll("#topBar button, #topBar label")].filter(e => e.offsetWidth).every(e => e.getBoundingClientRect().right <= 391), Math.abs(y($("topSetBtn")) - y($("slate"))) < 6]; });
   check("phone (390): nothing runs off the side; Settings sits on the slate's row", w[0] && w[1], JSON.stringify(w));
+  const nb = await br.newPage(); nb.on("pageerror", e => errs.push(e.message));
+  await nb.route(/^https?:/, r => /dk_nba_latest/.test(r.request().url()) ? r.fulfill({ path: path.join(__dirname, "nba_guard_fixture", "dk_nba_slate.json"), contentType: "application/json" }) : r.fulfill({ status: 404, body: "{}" }));
+  await nb.goto("file://" + path.join(ROOT, "dk.html") + "?sport=nba"); await nb.waitForSelector("#players .row");
+  const nv = await nb.evaluate(() => ["srcPick", "sheetLoad", "fieldBuildRun", "etrBox", "etrPasteBtn"].map(i => $(i).offsetWidth > 0).join() + "|" + $("topLine").textContent);
+  check("NBA: ETR's buttons and status only, none of college's", /^false,false,false,true,true\|ETR . not loaded/.test(nv) && !/Gajewski|Sheet/.test(nv), nv);
   check("no page errors", !errs.length, errs.join("; ")); console.log(n - bad + " passed, " + bad + " failed"); await br.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log("FAIL " + e.message); process.exit(1); });
