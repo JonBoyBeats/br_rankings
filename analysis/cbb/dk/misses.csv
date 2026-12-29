@@ -1199,3 +1199,18 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-23,158520,salary,Spencer Ahrens,BSU,3.5,"projection +8.7 off the salary line; 26.0 projected, 29.5 real; $5600; vs last 5 minutes +3.6, EvanMiya +0.0, rate -3.7",salary-value spot,price (DK avg) (above)
 2026-12-23,158520,salary,Jackson Rasmussen,ORST,-1.1,"projection -8.7 off the salary line; 1.1 projected, 0.0 real; $4100; vs last 5 minutes -4.4, EvanMiya +0.0, rate +0.1",minutes role change,price (DK avg) (below)
 2026-12-23,158520,salary,Jerquarius Stanback,BSU,-0.2,"projection -8.0 off the salary line; 0.2 projected, 0.0 real; $3800; vs last 5 minutes -2.2, EvanMiya +0.0, rate +0.1",minutes role change; stale DK avg,price (DK avg) (below)
+2026-12-28,158524,minutes,Cruz Davis,TTU,-33.0,"33 projected, 0 played",late news / scratch; blowout; stale DK avg,
+2026-12-28,158524,minutes,Daeshun Ruffin,JKST,-25.3,"25 projected, 0 played",late news / scratch; blowout,
+2026-12-28,158524,minutes,Jacob Hudson,GWB,-20.3,"20 projected, 0 played",late news / scratch,
+2026-12-28,158524,minutes,Sebastian Akins,WSU,-19.4,"19 projected, 0 played",late news / scratch; blowout; Q status,
+2026-12-28,158524,minutes,Tamarion Hoover,JKST,16.6,"2 projected, 19 played",teammate out; blowout,
+2026-12-28,158524,shape,JKST,JKST,-20.59,top-2 share ours 29% vs real 50%,late news / scratch; blowout,
+2026-12-28,158524,shape,INCWO,INCWO,-12.22,top-2 share ours 35% vs real 48%,blowout,
+2026-12-28,158524,shape,MSVL,MSVL,-9.37,top-2 share ours 35% vs real 44%,blowout,
+2026-12-28,158524,Vegas,TTU,TTU,41.0,"implied 85.0, ours 170, real 211",late news / scratch; blowout,
+2026-12-28,158524,Vegas,MISS,MISS,29.4,"implied 86.5, ours 196, real 226",blowout; Q status,
+2026-12-28,158524,Vegas,INCWO,INCWO,26.7,"implied 58.5, ours 101, real 128",blowout,
+2026-12-28,158524,salary,Ronnie Harrison,WSU,-1.15,"projection -11.7 off the salary line; 18.4 projected, 17.2 real; $8400; vs last 5 minutes -0.5, EvanMiya +0.0, rate -4.1",teammate out; blowout,price (DK avg) (below)
+2026-12-28,158524,salary,Mason Williams,UK,-5.2,"projection +8.2 off the salary line; 17.2 projected, 12.0 real; $4100; vs last 5 minutes +1.4, EvanMiya +0.0, rate +1.0",newcomer / few games; salary-value spot,price (DK avg) (above)
+2026-12-28,158524,salary,Mikhail Pocknett,GWB,-4.55,"projection +7.7 off the salary line; 14.3 projected, 9.8 real; $3600; vs last 5 minutes -1.9, EvanMiya +0.0, rate -6.2",teammate out; salary-value spot,rate (above)
+2026-12-28,158524,salary,Lazerek Houston,WSU,-0.6,"projection -7.6 off the salary line; 18.1 projected, 17.5 real; $7500; vs last 5 minutes -0.2, EvanMiya +0.0, rate -0.1",teammate out; newcomer / few games; blowout,price (DK avg) (below)

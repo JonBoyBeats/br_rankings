@@ -1,0 +1,3720 @@
+{
+ "date": "2026-12-28",
+ "slate": "nba_mon_main",
+ "contests": [
+  {
+   "contest": "Monday Night Hoops",
+   "contest_id": "55273483-343c-4ce6-ba7d-4f7d35ef793b",
+   "entries": 10794,
+   "pods": 1799,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 10794,
+    "win": 283.0,
+    "median": 188.5,
+    "top1": 250.6,
+    "top1_over_median": 62.1,
+    "top5": 234.0,
+    "top5_over_median": 45.5,
+    "top10": 224.0,
+    "top10_over_median": 35.5,
+    "top20": 211.9,
+    "top20_over_median": 23.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 2.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 3.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 9.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 11.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 12.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Evan Mobley",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 15.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 17.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 17.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 19.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 22.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 25.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 27.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 27.3,
+     "drafted": 99.9
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 28.4,
+     "drafted": 97.7
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 28.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 30.1,
+     "drafted": 99.6
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 31.3,
+     "drafted": 99.3
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 33.0,
+     "drafted": 95.4
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.1,
+     "drafted": 66.1
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 34.7,
+     "drafted": 80.3
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 34.8,
+     "drafted": 53.5
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.0,
+     "drafted": 59.6
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 35.5,
+     "drafted": 28.3
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.6,
+     "drafted": 22.3
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.6,
+     "drafted": 30.3
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 35.7,
+     "drafted": 12.9
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 35.8,
+     "drafted": 12.5
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 35.9,
+     "drafted": 7.0
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 7.7
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 35.9,
+     "drafted": 9.6
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 35.9,
+     "drafted": 9.1
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 35.9,
+     "drafted": 2.4
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 35.9,
+     "drafted": 1.9
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 36.0,
+     "drafted": 1.4
+    },
+    {
+     "player": "Zyon Pullin",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Jamison Battle",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Jordan Walsh",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "DeAndre Jordan",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Yves Missi",
+     "adp": 36.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Oso Ighodaro",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Georges Niang",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Meleek Thomas",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "44a3785f",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "6aeca23c",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Saddiq Bey",
+    "adp": 28.4,
+    "drafted": 97.7
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 5,
+    "10-60": 7,
+    "<10": 20
+   },
+   "value": {
+    "field_fpoe": -6.2,
+    "top1_fpoe": 60.4,
+    "field_breakers": 1.82,
+    "top1_breakers": 4.57
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Jaden McDaniels",
+     "rounds": "1/3",
+     "share": 10.1,
+     "lift": 4.23
+    },
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/4",
+     "share": 9.3,
+     "lift": 3.89
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 7.3,
+     "lift": 3.08
+    },
+    {
+     "pair": "James Harden + Neemias Queta",
+     "rounds": "2/4",
+     "share": 7.1,
+     "lift": 2.98
+    },
+    {
+     "pair": "Jaden McDaniels + Neemias Queta",
+     "rounds": "3/4",
+     "share": 6.8,
+     "lift": 2.88
+    },
+    {
+     "pair": "Jayson Tatum + Evan Mobley",
+     "rounds": "1/3",
+     "share": 6.6,
+     "lift": 2.78
+    },
+    {
+     "pair": "Jaden McDaniels + Charles Bassey",
+     "rounds": "3/5",
+     "share": 6.3,
+     "lift": 2.67
+    },
+    {
+     "pair": "Collin Murray-Boyles + Derrick White",
+     "rounds": "2/3",
+     "share": 6.2,
+     "lift": 2.61
+    },
+    {
+     "pair": "Collin Murray-Boyles + Collin Gillespie",
+     "rounds": "2/5",
+     "share": 6.1,
+     "lift": 2.57
+    },
+    {
+     "pair": "Donovan Mitchell + Derrick White",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.52
+    },
+    {
+     "pair": "Nikola Jokic + Charles Bassey",
+     "rounds": "1/5",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Donovan Mitchell + Michael Porter Jr.",
+     "rounds": "1/3",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "LaMelo Ball + Miles Bridges",
+     "rounds": "1/4",
+     "share": 5.6,
+     "lift": 2.35
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.34
+    },
+    {
+     "pair": "Jamal Murray + Paul George",
+     "rounds": "1/3",
+     "share": 5.5,
+     "lift": 2.33
+    },
+    {
+     "pair": "LaMelo Ball + Ayo Dosunmu",
+     "rounds": "1/4",
+     "share": 5.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Derrick White + Collin Gillespie",
+     "rounds": "3/5",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Collin Murray-Boyles + Gui Santos",
+     "rounds": "2/6",
+     "share": 5.2,
+     "lift": 2.2
+    },
+    {
+     "pair": "James Harden + Jarrett Allen",
+     "rounds": "2/4",
+     "share": 5.2,
+     "lift": 2.17
+    },
+    {
+     "pair": "Collin Murray-Boyles + Brandin Podziemski",
+     "rounds": "2/3",
+     "share": 5.0,
+     "lift": 2.11
+    },
+    {
+     "pair": "Jayson Tatum + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.08
+    },
+    {
+     "pair": "LaMelo Ball + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 4.9,
+     "lift": 2.09
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.07
+    },
+    {
+     "pair": "Collin Murray-Boyles + Michael Porter Jr.",
+     "rounds": "2/3",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "Donovan Mitchell + Brandin Podziemski",
+     "rounds": "1/3",
+     "share": 4.9,
+     "lift": 2.05
+    }
+   ],
+   "cores": [
+    {
+     "core": "James Harden + Nikola Jokic + Jaden McDaniels",
+     "share": 4.0
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + Collin Murray-Boyles",
+     "share": 1.8
+    },
+    {
+     "core": "Jayson Tatum + Evan Mobley + Yaxel Lendeborg",
+     "share": 1.7
+    },
+    {
+     "core": "Nikola Jokic + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 1.6
+    },
+    {
+     "core": "Paul George + RJ Barrett + Jamal Murray",
+     "share": 1.6
+    },
+    {
+     "core": "Jayson Tatum + James Harden + Evan Mobley",
+     "share": 1.5
+    },
+    {
+     "core": "Donovan Mitchell + Derrick White + Collin Murray-Boyles",
+     "share": 1.4
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Jamal Murray",
+     "share": 1.4
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Evan Mobley",
+     "share": 1.3
+    },
+    {
+     "core": "Jayson Tatum + RJ Barrett + Evan Mobley",
+     "share": 1.3
+    },
+    {
+     "core": "LaMelo Ball + Derrick White + Collin Murray-Boyles",
+     "share": 1.3
+    },
+    {
+     "core": "Michael Porter Jr. + LaMelo Ball + Collin Murray-Boyles",
+     "share": 1.2
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + Zion Williamson",
+     "share": 1.2
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + LaMelo Ball",
+     "share": 1.1
+    },
+    {
+     "core": "Paul George + Zion Williamson + Devin Booker",
+     "share": 1.0
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Donovan Mitchell (5) + Collin Murray-Boyles (7)",
+      "share": 4.9,
+      "lift": 2.07,
+      "top1": 0,
+      "avg_points": 179.3
+     },
+     {
+      "pair": "LaMelo Ball (6) + Collin Murray-Boyles (7)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 1,
+      "avg_points": 175.3
+     },
+     {
+      "pair": "Donovan Mitchell (5) + LaMelo Ball (6)",
+      "share": 3.9,
+      "lift": 1.65,
+      "top1": 1,
+      "avg_points": 180.6
+     },
+     {
+      "pair": "Donovan Mitchell (5) + Zion Williamson (8)",
+      "share": 3.1,
+      "lift": 1.32,
+      "top1": 0,
+      "avg_points": 160.8
+     },
+     {
+      "pair": "Collin Murray-Boyles (7) + Zion Williamson (8)",
+      "share": 1.8,
+      "lift": 0.74,
+      "top1": 0,
+      "avg_points": 156.5
+     },
+     {
+      "pair": "LaMelo Ball (6) + Zion Williamson (8)",
+      "share": 1.7,
+      "lift": 0.71,
+      "top1": 0,
+      "avg_points": 157.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 1799,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 23.8,
+        "share": 4.0,
+        "top1": 0,
+        "avg_points": 194.5
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 9.6,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 188.4
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 8.1,
+        "share": 1.3,
+        "top1": 1,
+        "avg_points": 205.7
+       },
+       {
+        "combo": "Nikola Jokic + RJ Barrett (10) + Jaden McDaniels (13)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 192.8
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Evan Mobley (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 202.8
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Paul George (15)",
+        "of_anchor": 5.1,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 214.1
+       },
+       {
+        "combo": "Nikola Jokic + Immanuel Quickley (9) + Jaden McDaniels (13)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 204.0
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 196.4
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 1799,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 10.2,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 181.2
+       },
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 8.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 192.2
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 7.9,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 196.5
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 170.4
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + James Harden (12)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 180.3
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 202.9
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Jaden McDaniels (13)",
+        "of_anchor": 3.9,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 194.9
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Jaden McDaniels (13)",
+        "of_anchor": 3.9,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 181.6
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 1799,
+      "combos": [
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Paul George (15)",
+        "of_anchor": 9.6,
+        "share": 1.6,
+        "top1": 16,
+        "avg_points": 228.3
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Paul George (15)",
+        "of_anchor": 8.2,
+        "share": 1.4,
+        "top1": 43,
+        "avg_points": 239.7
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Paul George (15)",
+        "of_anchor": 5.9,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 204.3
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 214.9
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Evan Mobley (14)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 187.3
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 5,
+        "avg_points": 222.6
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 216.3
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Derrick White (18)",
+        "of_anchor": 3.1,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 172.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 10793,
+    "am_share": 33.5,
+    "by_hour_pt": {
+     "03": 372,
+     "06": 349,
+     "07": 321,
+     "08": 452,
+     "09": 504,
+     "10": 821,
+     "11": 795,
+     "12": 858,
+     "13": 1131,
+     "14": 1687,
+     "15": 1938,
+     "20": 920,
+     "23": 645
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "56d85d5c-a302-430c-a8c3-a221651faa00",
+   "entries": 3012,
+   "pods": 502,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 3012,
+    "win": 274.4,
+    "median": 188.8,
+    "top1": 251.0,
+    "top1_over_median": 62.2,
+    "top5": 233.3,
+    "top5_over_median": 44.5,
+    "top10": 223.1,
+    "top10_over_median": 34.3,
+    "top20": 211.1,
+    "top20_over_median": 22.3
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 2.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 3.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 9.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 11.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 12.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Evan Mobley",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 15.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 17.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 17.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 19.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 22.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 25.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 27.2,
+     "drafted": 99.8
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 27.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 28.4,
+     "drafted": 99.2
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 28.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 30.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 31.3,
+     "drafted": 99.2
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 33.0,
+     "drafted": 93.4
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.1,
+     "drafted": 77.7
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 34.7,
+     "drafted": 81.3
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 34.8,
+     "drafted": 53.4
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.0,
+     "drafted": 53.0
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 35.5,
+     "drafted": 37.3
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.6,
+     "drafted": 22.3
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.6,
+     "drafted": 18.3
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 35.7,
+     "drafted": 13.9
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 35.8,
+     "drafted": 11.4
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 35.9,
+     "drafted": 10.8
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 35.9,
+     "drafted": 5.4
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 35.9,
+     "drafted": 3.6
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 35.9,
+     "drafted": 3.0
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 35.9,
+     "drafted": 6.4
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 7.8
+    },
+    {
+     "player": "Yves Missi",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Malevy Leons",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Zyon Pullin",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 36.0,
+     "drafted": 0.4
+    }
+   ],
+   "first_below_100": {
+    "player": "Saddiq Bey",
+    "adp": 28.4,
+    "drafted": 99.2
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 5,
+    "10-60": 8,
+    "<10": 11
+   },
+   "value": {
+    "field_fpoe": -6.2,
+    "top1_fpoe": 61.1,
+    "field_breakers": 1.81,
+    "top1_breakers": 4.39
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Jaden McDaniels",
+     "rounds": "1/3",
+     "share": 9.5,
+     "lift": 4.0
+    },
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/4",
+     "share": 8.9,
+     "lift": 3.72
+    },
+    {
+     "pair": "Jayson Tatum + Evan Mobley",
+     "rounds": "1/3",
+     "share": 7.1,
+     "lift": 2.97
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 6.6,
+     "lift": 2.79
+    },
+    {
+     "pair": "James Harden + Neemias Queta",
+     "rounds": "2/4",
+     "share": 6.5,
+     "lift": 2.73
+    },
+    {
+     "pair": "Jaden McDaniels + Neemias Queta",
+     "rounds": "3/4",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Collin Murray-Boyles + Derrick White",
+     "rounds": "2/3",
+     "share": 5.9,
+     "lift": 2.48
+    },
+    {
+     "pair": "Collin Murray-Boyles + Collin Gillespie",
+     "rounds": "2/5",
+     "share": 5.7,
+     "lift": 2.41
+    },
+    {
+     "pair": "LaMelo Ball + Miles Bridges",
+     "rounds": "1/4",
+     "share": 5.7,
+     "lift": 2.41
+    },
+    {
+     "pair": "Donovan Mitchell + Gui Santos",
+     "rounds": "1/6",
+     "share": 5.7,
+     "lift": 2.42
+    },
+    {
+     "pair": "Jaden McDaniels + Charles Bassey",
+     "rounds": "3/5",
+     "share": 5.5,
+     "lift": 2.33
+    },
+    {
+     "pair": "Donovan Mitchell + Michael Porter Jr.",
+     "rounds": "1/3",
+     "share": 5.3,
+     "lift": 2.22
+    },
+    {
+     "pair": "Jamal Murray + Paul George",
+     "rounds": "1/3",
+     "share": 5.2,
+     "lift": 2.18
+    },
+    {
+     "pair": "Collin Murray-Boyles + Gui Santos",
+     "rounds": "2/6",
+     "share": 5.1,
+     "lift": 2.18
+    },
+    {
+     "pair": "LaMelo Ball + Brandin Podziemski",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Donovan Mitchell + Brandin Podziemski",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.15
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Nikola Jokic + Charles Bassey",
+     "rounds": "1/5",
+     "share": 5.0,
+     "lift": 2.12
+    },
+    {
+     "pair": "Donovan Mitchell + Miles Bridges",
+     "rounds": "1/4",
+     "share": 5.0,
+     "lift": 2.09
+    },
+    {
+     "pair": "Donovan Mitchell + Derrick White",
+     "rounds": "1/3",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "LaMelo Ball + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "Jayson Tatum + James Harden",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "Derrick White + Collin Gillespie",
+     "rounds": "3/5",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "LaMelo Ball + Ayo Dosunmu",
+     "rounds": "1/4",
+     "share": 4.8,
+     "lift": 2.02
+    },
+    {
+     "pair": "LaMelo Ball + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 4.7,
+     "lift": 1.97
+    }
+   ],
+   "cores": [
+    {
+     "core": "James Harden + Nikola Jokic + Jaden McDaniels",
+     "share": 3.5
+    },
+    {
+     "core": "Nikola Jokic + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 2.0
+    },
+    {
+     "core": "Jayson Tatum + James Harden + Evan Mobley",
+     "share": 1.6
+    },
+    {
+     "core": "Jayson Tatum + Evan Mobley + Yaxel Lendeborg",
+     "share": 1.6
+    },
+    {
+     "core": "LaMelo Ball + Derrick White + Collin Murray-Boyles",
+     "share": 1.4
+    },
+    {
+     "core": "Paul George + RJ Barrett + Jamal Murray",
+     "share": 1.4
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + Collin Murray-Boyles",
+     "share": 1.4
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Jamal Murray",
+     "share": 1.4
+    },
+    {
+     "core": "Jayson Tatum + RJ Barrett + Evan Mobley",
+     "share": 1.3
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Evan Mobley",
+     "share": 1.2
+    },
+    {
+     "core": "RJ Barrett + Michael Porter Jr. + Devin Booker",
+     "share": 1.2
+    },
+    {
+     "core": "Michael Porter Jr. + Zion Williamson + Devin Booker",
+     "share": 1.2
+    },
+    {
+     "core": "Immanuel Quickley + Nikola Jokic + Jaden McDaniels",
+     "share": 1.2
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + LaMelo Ball",
+     "share": 1.2
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Devin Booker",
+     "share": 1.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "LaMelo Ball (6) + Collin Murray-Boyles (7)",
+      "share": 4.9,
+      "lift": 2.05,
+      "top1": 0,
+      "avg_points": 178.5
+     },
+     {
+      "pair": "Donovan Mitchell (5) + LaMelo Ball (6)",
+      "share": 4.5,
+      "lift": 1.91,
+      "top1": 0,
+      "avg_points": 183.2
+     },
+     {
+      "pair": "Donovan Mitchell (5) + Zion Williamson (8)",
+      "share": 4.0,
+      "lift": 1.67,
+      "top1": 0,
+      "avg_points": 166.5
+     },
+     {
+      "pair": "Donovan Mitchell (5) + Collin Murray-Boyles (7)",
+      "share": 3.8,
+      "lift": 1.6,
+      "top1": 1,
+      "avg_points": 181.9
+     },
+     {
+      "pair": "Collin Murray-Boyles (7) + Zion Williamson (8)",
+      "share": 2.2,
+      "lift": 0.91,
+      "top1": 0,
+      "avg_points": 154.3
+     },
+     {
+      "pair": "LaMelo Ball (6) + Zion Williamson (8)",
+      "share": 1.6,
+      "lift": 0.68,
+      "top1": 0,
+      "avg_points": 158.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 20.9,
+        "share": 3.5,
+        "top1": 0,
+        "avg_points": 194.5
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 11.8,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 189.3
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 7.4,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 208.7
+       },
+       {
+        "combo": "Nikola Jokic + Immanuel Quickley (9) + Jaden McDaniels (13)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 210.2
+       },
+       {
+        "combo": "Nikola Jokic + RJ Barrett (10) + Jaden McDaniels (13)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 196.7
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 200.4
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Evan Mobley (14)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 199.6
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Paul George (15)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 214.4
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 9.8,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 190.7
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 9.6,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 181.0
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 8.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 192.9
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 201.0
+       },
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 190.0
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Jaden McDaniels (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 198.2
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 169.0
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Jaden McDaniels (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 188.9
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 502,
+      "combos": [
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Paul George (15)",
+        "of_anchor": 8.4,
+        "share": 1.4,
+        "top1": 7,
+        "avg_points": 230.9
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Paul George (15)",
+        "of_anchor": 8.4,
+        "share": 1.4,
+        "top1": 7,
+        "avg_points": 236.4
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Paul George (15)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 201.5
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 5.0,
+        "share": 0.8,
+        "top1": 2,
+        "avg_points": 219.7
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Michael Porter Jr. (16)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 185.6
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Brandin Podziemski (17)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 178.7
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 218.6
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 3.2,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 210.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 3012,
+    "am_share": 33.0,
+    "by_hour_pt": {
+     "03": 139,
+     "06": 103,
+     "07": 117,
+     "08": 114,
+     "09": 151,
+     "10": 159,
+     "11": 212,
+     "12": 229,
+     "13": 257,
+     "14": 469,
+     "15": 616,
+     "20": 226,
+     "23": 220
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "204f2da9-3742-4fa9-b7fe-8bbce11092d3",
+   "entries": 672,
+   "pods": 112,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 672,
+    "win": 266.4,
+    "median": 187.5,
+    "top1": 248.1,
+    "top1_over_median": 60.6,
+    "top5": 231.2,
+    "top5_over_median": 43.7,
+    "top10": 222.0,
+    "top10_over_median": 34.5,
+    "top20": 210.6,
+    "top20_over_median": 23.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 2.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 3.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 9.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 11.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 12.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Evan Mobley",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 15.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 17.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 17.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 19.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 22.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 25.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 27.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 27.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 28.4,
+     "drafted": 97.3
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 28.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 30.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 31.3,
+     "drafted": 99.1
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 33.0,
+     "drafted": 97.3
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.1,
+     "drafted": 70.5
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 34.7,
+     "drafted": 86.6
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 34.8,
+     "drafted": 58.9
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.0,
+     "drafted": 51.8
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 35.5,
+     "drafted": 42.0
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.6,
+     "drafted": 33.9
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.6,
+     "drafted": 9.8
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 35.7,
+     "drafted": 9.8
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 35.8,
+     "drafted": 8.9
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 35.9,
+     "drafted": 8.0
+    },
+    {
+     "player": "Peyton Watson",
+     "adp": 35.9,
+     "drafted": 6.2
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 35.9,
+     "drafted": 8.9
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 8.0
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 35.9,
+     "drafted": 1.8
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 35.9,
+     "drafted": 0.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Saddiq Bey",
+    "adp": 28.4,
+    "drafted": 97.3
+   },
+   "drafted_bands": {
+    "99.5+": 29,
+    "60-99.5": 5,
+    "10-60": 4,
+    "<10": 9
+   },
+   "value": {
+    "field_fpoe": -7.2,
+    "top1_fpoe": 54.8,
+    "field_breakers": 1.79,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/4",
+     "share": 10.6,
+     "lift": 4.44
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 9.7,
+     "lift": 4.06
+    },
+    {
+     "pair": "Nikola Jokic + Jaden McDaniels",
+     "rounds": "1/3",
+     "share": 9.5,
+     "lift": 4.0
+    },
+    {
+     "pair": "James Harden + Neemias Queta",
+     "rounds": "2/4",
+     "share": 7.7,
+     "lift": 3.25
+    },
+    {
+     "pair": "Jaden McDaniels + Neemias Queta",
+     "rounds": "3/4",
+     "share": 7.7,
+     "lift": 3.25
+    },
+    {
+     "pair": "Jayson Tatum + Evan Mobley",
+     "rounds": "1/3",
+     "share": 7.6,
+     "lift": 3.19
+    },
+    {
+     "pair": "Devin Booker + Paul George",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.75
+    },
+    {
+     "pair": "Collin Murray-Boyles + Collin Gillespie",
+     "rounds": "2/5",
+     "share": 6.4,
+     "lift": 2.69
+    },
+    {
+     "pair": "LaMelo Ball + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 6.1,
+     "lift": 2.56
+    },
+    {
+     "pair": "LaMelo Ball + Ayo Dosunmu",
+     "rounds": "1/4",
+     "share": 6.1,
+     "lift": 2.56
+    },
+    {
+     "pair": "Donovan Mitchell + Michael Porter Jr.",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "LaMelo Ball + Miles Bridges",
+     "rounds": "1/4",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Collin Murray-Boyles + Derrick White",
+     "rounds": "2/3",
+     "share": 6.0,
+     "lift": 2.5
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 5.8,
+     "lift": 2.44
+    },
+    {
+     "pair": "Nikola Jokic + Charles Bassey",
+     "rounds": "1/5",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Collin Murray-Boyles + Michael Porter Jr.",
+     "rounds": "2/3",
+     "share": 5.7,
+     "lift": 2.38
+    },
+    {
+     "pair": "Jayson Tatum + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Derrick White + Collin Gillespie",
+     "rounds": "3/5",
+     "share": 5.5,
+     "lift": 2.31
+    },
+    {
+     "pair": "Paul George + Jakob Poeltl",
+     "rounds": "3/5",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Devin Booker + Jakob Poeltl",
+     "rounds": "1/5",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Donovan Mitchell + Gui Santos",
+     "rounds": "1/6",
+     "share": 5.4,
+     "lift": 2.27
+    },
+    {
+     "pair": "Donovan Mitchell + Derrick White",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Donovan Mitchell + Ayo Dosunmu",
+     "rounds": "1/4",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "LaMelo Ball + Jalen Green",
+     "rounds": "1/6",
+     "share": 5.2,
+     "lift": 2.25
+    }
+   ],
+   "cores": [
+    {
+     "core": "James Harden + Nikola Jokic + Jaden McDaniels",
+     "share": 4.6
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + Collin Murray-Boyles",
+     "share": 2.5
+    },
+    {
+     "core": "Jayson Tatum + Evan Mobley + Yaxel Lendeborg",
+     "share": 1.9
+    },
+    {
+     "core": "Paul George + RJ Barrett + Devin Booker",
+     "share": 1.9
+    },
+    {
+     "core": "Nikola Jokic + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 1.8
+    },
+    {
+     "core": "Michael Porter Jr. + LaMelo Ball + Collin Murray-Boyles",
+     "share": 1.6
+    },
+    {
+     "core": "Paul George + Zion Williamson + Devin Booker",
+     "share": 1.5
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Devin Booker",
+     "share": 1.5
+    },
+    {
+     "core": "Donovan Mitchell + Derrick White + Collin Murray-Boyles",
+     "share": 1.5
+    },
+    {
+     "core": "James Harden + Nikola Jokic + Evan Mobley",
+     "share": 1.5
+    },
+    {
+     "core": "Jamal Murray + Zion Williamson + Evan Mobley",
+     "share": 1.5
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + LaMelo Ball",
+     "share": 1.3
+    },
+    {
+     "core": "Jayson Tatum + RJ Barrett + Evan Mobley",
+     "share": 1.2
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Jamal Murray",
+     "share": 1.2
+    },
+    {
+     "core": "Immanuel Quickley + Jayson Tatum + Evan Mobley",
+     "share": 1.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Donovan Mitchell (5) + Collin Murray-Boyles (7)",
+      "share": 5.8,
+      "lift": 2.44,
+      "top1": 0,
+      "avg_points": 179.4
+     },
+     {
+      "pair": "LaMelo Ball (6) + Collin Murray-Boyles (7)",
+      "share": 4.8,
+      "lift": 2.0,
+      "top1": 0,
+      "avg_points": 174.8
+     },
+     {
+      "pair": "Donovan Mitchell (5) + LaMelo Ball (6)",
+      "share": 3.6,
+      "lift": 1.5,
+      "top1": 0,
+      "avg_points": 179.8
+     },
+     {
+      "pair": "Donovan Mitchell (5) + Zion Williamson (8)",
+      "share": 3.1,
+      "lift": 1.31,
+      "top1": 0,
+      "avg_points": 166.9
+     },
+     {
+      "pair": "LaMelo Ball (6) + Zion Williamson (8)",
+      "share": 1.5,
+      "lift": 0.62,
+      "top1": 0,
+      "avg_points": 163.5
+     },
+     {
+      "pair": "Collin Murray-Boyles (7) + Zion Williamson (8)",
+      "share": 1.2,
+      "lift": 0.5,
+      "top1": 0,
+      "avg_points": 144.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 27.7,
+        "share": 4.6,
+        "top1": 0,
+        "avg_points": 193.4
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 10.7,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 180.8
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 8.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 205.0
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + James Harden (12)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 185.3
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Brandin Podziemski (17)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 183.2
+       },
+       {
+        "combo": "Nikola Jokic + RJ Barrett (10) + Jaden McDaniels (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 190.8
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Evan Mobley (14)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 193.1
+       },
+       {
+        "combo": "Nikola Jokic + Immanuel Quickley (9) + Jaden McDaniels (13)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 211.0
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 11.6,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 176.4
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 186.0
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 208.8
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (8) + Evan Mobley (14)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 175.1
+       },
+       {
+        "combo": "Jayson Tatum + Jaden McDaniels (13) + Evan Mobley (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 185.1
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 191.9
+       },
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 189.6
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 195.7
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Evan Mobley (14)",
+        "of_anchor": 8.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 188.0
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Paul George (15)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 2,
+        "avg_points": 234.0
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Paul George (15)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 203.7
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 216.5
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 237.2
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Derrick White (18)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 155.0
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Derrick White (18)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 204.8
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Brandin Podziemski (17)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 150.7
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 665,
+    "am_share": 19.4,
+    "by_hour_pt": {
+     "03": 16,
+     "06": 15,
+     "07": 13,
+     "08": 2,
+     "09": 33,
+     "10": 35,
+     "11": 15,
+     "12": 33,
+     "13": 57,
+     "14": 60,
+     "15": 339,
+     "20": 31,
+     "23": 16
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "093a6331-29e0-40cb-ba55-06dcaf27afa8",
+   "entries": 216,
+   "pods": 36,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 216,
+    "win": 251.0,
+    "median": 187.2,
+    "top1": 248.7,
+    "top1_over_median": 61.5,
+    "top5": 233.1,
+    "top5_over_median": 45.9,
+    "top10": 220.7,
+    "top10_over_median": 33.5,
+    "top20": 208.3,
+    "top20_over_median": 21.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 2.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 3.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 9.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 11.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 12.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Evan Mobley",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 15.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 17.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 17.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 19.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 22.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 25.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 27.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 27.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 28.4,
+     "drafted": 97.2
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 28.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 30.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 31.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 33.0,
+     "drafted": 97.2
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.1,
+     "drafted": 55.6
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 34.7,
+     "drafted": 97.2
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 34.8,
+     "drafted": 58.3
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.0,
+     "drafted": 58.3
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 35.5,
+     "drafted": 33.3
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.6,
+     "drafted": 11.1
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.6,
+     "drafted": 27.8
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 35.7,
+     "drafted": 2.8
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 35.8,
+     "drafted": 19.4
+    },
+    {
+     "player": "Sam Merrill",
+     "adp": 35.9,
+     "drafted": 2.8
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "adp": 35.9,
+     "drafted": 11.1
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 35.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 35.9,
+     "drafted": 8.3
+    },
+    {
+     "player": "Kris Dunn",
+     "adp": 35.9,
+     "drafted": 13.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Saddiq Bey",
+    "adp": 28.4,
+    "drafted": 97.2
+   },
+   "drafted_bands": {
+    "99.5+": 30,
+    "60-99.5": 3,
+    "10-60": 9,
+    "<10": 4
+   },
+   "value": {
+    "field_fpoe": -7.1,
+    "top1_fpoe": 51.7,
+    "field_breakers": 1.81,
+    "top1_breakers": 4.33
+   },
+   "pairs": [
+    {
+     "pair": "Nikola Jokic + Jaden McDaniels",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/4",
+     "share": 11.6,
+     "lift": 4.86
+    },
+    {
+     "pair": "Jaden McDaniels + Neemias Queta",
+     "rounds": "3/4",
+     "share": 10.2,
+     "lift": 4.28
+    },
+    {
+     "pair": "Nikola Jokic + James Harden",
+     "rounds": "1/2",
+     "share": 8.8,
+     "lift": 3.69
+    },
+    {
+     "pair": "Immanuel Quickley + Rudy Gobert",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "James Harden + Neemias Queta",
+     "rounds": "2/4",
+     "share": 7.9,
+     "lift": 3.31
+    },
+    {
+     "pair": "Jayson Tatum + Evan Mobley",
+     "rounds": "1/3",
+     "share": 7.4,
+     "lift": 3.11
+    },
+    {
+     "pair": "Collin Murray-Boyles + Gui Santos",
+     "rounds": "2/6",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Jaden McDaniels + Charles Bassey",
+     "rounds": "3/5",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Donovan Mitchell + Derrick White",
+     "rounds": "1/3",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "James Harden + Jarrett Allen",
+     "rounds": "2/4",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "LaMelo Ball + Miles Bridges",
+     "rounds": "1/4",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Devin Booker + Paul George",
+     "rounds": "1/3",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Derrick White + Collin Gillespie",
+     "rounds": "3/5",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Donovan Mitchell + Miles Bridges",
+     "rounds": "1/4",
+     "share": 6.5,
+     "lift": 2.72
+    },
+    {
+     "pair": "Donovan Mitchell + Gui Santos",
+     "rounds": "1/6",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "James Harden + Jaden McDaniels",
+     "rounds": "2/3",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Devin Booker + RJ Barrett",
+     "rounds": "1/2",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Gillespie",
+     "rounds": "1/5",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Michael Porter Jr. + Saddiq Bey",
+     "rounds": "3/5",
+     "share": 6.0,
+     "lift": 2.6
+    },
+    {
+     "pair": "Collin Murray-Boyles + Derrick White",
+     "rounds": "2/3",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Donovan Mitchell + Saddiq Bey",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.4
+    },
+    {
+     "pair": "Donovan Mitchell + Collin Murray-Boyles",
+     "rounds": "1/2",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Michael Porter Jr. + Payton Pritchard",
+     "rounds": "3/5",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "LaMelo Ball + Payton Pritchard",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.33
+    }
+   ],
+   "cores": [
+    {
+     "core": "James Harden + Nikola Jokic + Jaden McDaniels",
+     "share": 5.6
+    },
+    {
+     "core": "Paul George + RJ Barrett + Devin Booker",
+     "share": 2.3
+    },
+    {
+     "core": "Jamal Murray + Zion Williamson + Evan Mobley",
+     "share": 2.3
+    },
+    {
+     "core": "Donovan Mitchell + Michael Porter Jr. + Collin Murray-Boyles",
+     "share": 2.3
+    },
+    {
+     "core": "Jayson Tatum + Evan Mobley + Yaxel Lendeborg",
+     "share": 2.3
+    },
+    {
+     "core": "Nikola Jokic + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 2.3
+    },
+    {
+     "core": "Michael Porter Jr. + LaMelo Ball + Collin Murray-Boyles",
+     "share": 1.9
+    },
+    {
+     "core": "Paul George + Nikola Jokic + Jaden McDaniels",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + James Harden + Evan Mobley",
+     "share": 1.9
+    },
+    {
+     "core": "Immanuel Quickley + Michael Porter Jr. + LaMelo Ball",
+     "share": 1.4
+    },
+    {
+     "core": "Jayson Tatum + Jaden McDaniels + Yaxel Lendeborg",
+     "share": 1.4
+    },
+    {
+     "core": "Brandin Podziemski + LaMelo Ball + Collin Murray-Boyles",
+     "share": 1.4
+    },
+    {
+     "core": "Donovan Mitchell + Derrick White + Zion Williamson",
+     "share": 1.4
+    },
+    {
+     "core": "RJ Barrett + Jamal Murray + Evan Mobley",
+     "share": 1.4
+    },
+    {
+     "core": "Donovan Mitchell + Brandin Podziemski + Collin Murray-Boyles",
+     "share": 1.4
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Donovan Mitchell (5) + Collin Murray-Boyles (7)",
+      "share": 5.6,
+      "lift": 2.33,
+      "top1": 0,
+      "avg_points": 175.8
+     },
+     {
+      "pair": "LaMelo Ball (6) + Collin Murray-Boyles (7)",
+      "share": 4.2,
+      "lift": 1.75,
+      "top1": 0,
+      "avg_points": 177.3
+     },
+     {
+      "pair": "Donovan Mitchell (5) + Zion Williamson (8)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 149.0
+     },
+     {
+      "pair": "Donovan Mitchell (5) + LaMelo Ball (6)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 182.6
+     },
+     {
+      "pair": "LaMelo Ball (6) + Zion Williamson (8)",
+      "share": 2.3,
+      "lift": 0.97,
+      "top1": 0,
+      "avg_points": 157.1
+     },
+     {
+      "pair": "Collin Murray-Boyles (7) + Zion Williamson (8)",
+      "share": 1.4,
+      "lift": 0.58,
+      "top1": 0,
+      "avg_points": 137.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 33.3,
+        "share": 5.6,
+        "top1": 0,
+        "avg_points": 196.8
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 13.9,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 178.4
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Paul George (15)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 195.6
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 199.2
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Michael Porter Jr. (16)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 169.0
+       },
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Brandin Podziemski (17)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 169.4
+       },
+       {
+        "combo": "Nikola Jokic + Zion Williamson (8) + Jaden McDaniels (13)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 178.2
+       },
+       {
+        "combo": "Nikola Jokic + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 185.9
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 13.9,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 181.4
+       },
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Evan Mobley (14)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 196.3
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Jaden McDaniels (13)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 173.6
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + Evan Mobley (14)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 201.4
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 189.0
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (8) + James Harden (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 176.1
+       },
+       {
+        "combo": "Jayson Tatum + Immanuel Quickley (9) + James Harden (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 181.2
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 202.8
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Evan Mobley (14)",
+        "of_anchor": 13.9,
+        "share": 2.3,
+        "top1": 0,
+        "avg_points": 173.0
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Brandin Podziemski (17)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 162.3
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 212.9
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Michael Porter Jr. (16)",
+        "of_anchor": 8.3,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 173.8
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 186.1
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Paul George (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 233.2
+       },
+       {
+        "combo": "Jamal Murray + RJ Barrett (10) + Derrick White (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 206.4
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 219.5
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 36.6,
+    "by_hour_pt": {
+     "06": 1,
+     "07": 6,
+     "08": 5,
+     "09": 19,
+     "10": 29,
+     "11": 19,
+     "12": 11,
+     "13": 19,
+     "14": 30,
+     "15": 77
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "f2a9018b-4204-4b6f-bf4f-90bff275a956",
+   "entries": 24,
+   "pods": 4,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 24,
+    "win": 232.0,
+    "median": 186.3,
+    "top1": 232.0,
+    "top1_over_median": 45.7,
+    "top5": 224.9,
+    "top5_over_median": 38.6,
+    "top10": 223.0,
+    "top10_over_median": 36.7,
+    "top20": 204.3,
+    "top20_over_median": 18.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Nikola Jokic",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jayson Tatum",
+     "adp": 2.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jamal Murray",
+     "adp": 3.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Donovan Mitchell",
+     "adp": 5.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "adp": 6.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 6.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": 9.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "James Harden",
+     "adp": 11.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaden McDaniels",
+     "adp": 12.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Evan Mobley",
+     "adp": 14.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 15.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "adp": 17.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 17.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ayo Dosunmu",
+     "adp": 19.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Rudy Gobert",
+     "adp": 20.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 22.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jarrett Allen",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 25.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 27.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 27.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 28.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 28.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 30.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 31.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 33.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 34.1,
+     "drafted": 25.0
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "adp": 34.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "adp": 34.8,
+     "drafted": 25.0
+    },
+    {
+     "player": "Christian Braun",
+     "adp": 35.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Julian Strawther",
+     "adp": 35.5,
+     "drafted": 50.0
+    },
+    {
+     "player": "Cam Johnson",
+     "adp": 35.6,
+     "drafted": 75.0
+    },
+    {
+     "player": "Trey Lyles",
+     "adp": 35.8,
+     "drafted": 25.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Derik Queen",
+    "adp": 34.1,
+    "drafted": 25.0
+   },
+   "drafted_bands": {
+    "99.5+": 34,
+    "60-99.5": 1,
+    "10-60": 4,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": -8.4,
+    "top1_fpoe": 33.8,
+    "field_breakers": 1.83,
+    "top1_breakers": 4.0
+   },
+   "pairs": [
+    {
+     "pair": "Jaden McDaniels + Neemias Queta",
+     "rounds": "3/4",
+     "share": 16.7,
+     "lift": 7.0
+    },
+    {
+     "pair": "Immanuel Quickley + Miles Bridges",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Rudy Gobert + Jalen Green",
+     "rounds": "4/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Miles Bridges + Jalen Green",
+     "rounds": "4/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "LaMelo Ball + Payton Pritchard",
+     "rounds": "1/5",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "LaMelo Ball + Michael Porter Jr.",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Nikola Jokic + Christian Braun",
+     "rounds": "1/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "James Harden + Jaden McDaniels",
+     "rounds": "2/3",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "James Harden + Neemias Queta",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Nikola Jokic + Jaden McDaniels",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Nikola Jokic + Neemias Queta",
+     "rounds": "1/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Payton Pritchard + Derrick Jones Jr.",
+     "rounds": "5/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Immanuel Quickley + Jalen Green",
+     "rounds": "2/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Yaxel Lendeborg + Gui Santos",
+     "rounds": "2/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Miles Bridges + Rudy Gobert",
+     "rounds": "4/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Yaxel Lendeborg + Rudy Gobert",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Ayo Dosunmu + Dejounte Murray",
+     "rounds": "4/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "RJ Barrett + Michael Porter Jr.",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Michael Porter Jr. + Payton Pritchard",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Ayo Dosunmu + Payton Pritchard",
+     "rounds": "4/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Michael Porter Jr. + Ayo Dosunmu",
+     "rounds": "3/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "LaMelo Ball + Ayo Dosunmu",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jarrett Allen + Christian Braun",
+     "rounds": "4/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Evan Mobley + Christian Braun",
+     "rounds": "3/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Zion Williamson + Jarrett Allen",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 3.5
+    }
+   ],
+   "cores": [
+    {
+     "core": "James Harden + Nikola Jokic + Jaden McDaniels",
+     "share": 8.3
+    },
+    {
+     "core": "Immanuel Quickley + Miles Bridges + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "RJ Barrett + Michael Porter Jr. + LaMelo Ball",
+     "share": 4.2
+    },
+    {
+     "core": "Nikola Jokic + Zion Williamson + Evan Mobley",
+     "share": 4.2
+    },
+    {
+     "core": "Paul George + Donovan Mitchell + Devin Booker",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + James Harden + Jaden McDaniels",
+     "share": 4.2
+    },
+    {
+     "core": "Jamal Murray + Brandin Podziemski + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Paul George + Jamal Murray + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + RJ Barrett + Evan Mobley",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Zion Williamson + Miles Bridges",
+     "share": 4.2
+    },
+    {
+     "core": "Michael Porter Jr. + LaMelo Ball + Devin Booker",
+     "share": 4.2
+    },
+    {
+     "core": "Donovan Mitchell + Derrick White + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Immanuel Quickley + Paul George + Jamal Murray",
+     "share": 4.2
+    },
+    {
+     "core": "Ayo Dosunmu + Zion Williamson + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "RJ Barrett + Brandin Podziemski + Devin Booker",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Donovan Mitchell (5) + Collin Murray-Boyles (7)",
+      "share": 8.3,
+      "lift": 3.5,
+      "top1": 0,
+      "avg_points": 184.2
+     },
+     {
+      "pair": "Collin Murray-Boyles (7) + Zion Williamson (8)",
+      "share": 4.2,
+      "lift": 1.75,
+      "top1": 0,
+      "avg_points": 186.3
+     },
+     {
+      "pair": "Donovan Mitchell (5) + LaMelo Ball (6)",
+      "share": 4.2,
+      "lift": 1.75,
+      "top1": 0,
+      "avg_points": 145.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Nikola Jokic",
+      "adp_rank": 1,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Nikola Jokic + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 50.0,
+        "share": 8.3,
+        "top1": 0,
+        "avg_points": 212.1
+       },
+       {
+        "combo": "Nikola Jokic + Zion Williamson (8) + Evan Mobley (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 196.4
+       },
+       {
+        "combo": "Nikola Jokic + Jaden McDaniels (13) + Paul George (15)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 224.9
+       }
+      ]
+     },
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 2,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Jaden McDaniels (13)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 175.3
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Evan Mobley (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 193.0
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (11) + Evan Mobley (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 157.6
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + James Harden (12)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 168.6
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (10) + Michael Porter Jr. (16)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 168.6
+       },
+       {
+        "combo": "Jayson Tatum + James Harden (12) + Michael Porter Jr. (16)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 168.6
+       }
+      ]
+     },
+     {
+      "anchor": "Jamal Murray",
+      "adp_rank": 3,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Jamal Murray + Collin Murray-Boyles (7) + Brandin Podziemski (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 153.1
+       },
+       {
+        "combo": "Jamal Murray + Collin Murray-Boyles (7) + Derrick White (18)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 153.1
+       },
+       {
+        "combo": "Jamal Murray + Brandin Podziemski (17) + Derrick White (18)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 153.1
+       },
+       {
+        "combo": "Jamal Murray + Yaxel Lendeborg (11) + Paul George (15)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 223.0
+       },
+       {
+        "combo": "Jamal Murray + Immanuel Quickley (9) + Paul George (15)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 1,
+        "avg_points": 232.0
+       },
+       {
+        "combo": "Jamal Murray + Zion Williamson (8) + Derrick White (18)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 138.5
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 50.0,
+    "by_hour_pt": {
+     "09": 6,
+     "11": 6,
+     "14": 6,
+     "15": 6
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}
