@@ -545,19 +545,19 @@
   },
   "45551787": {
    "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-23",
-   "headline": "Regains eligibility in court case",
+   "rw": "OUT",
+   "on": true,
+   "date": "2026-12-30",
+   "headline": "Won't play Wednesday",
    "url": "https://www.rotowire.com/cbasketball/player/seth-trimble-20370",
    "pos": null
   },
   "45551788": {
    "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-23",
-   "headline": "Regains eligibility in court case",
+   "rw": "OUT",
+   "on": true,
+   "date": "2026-12-30",
+   "headline": "Won't play Wednesday",
    "url": "https://www.rotowire.com/cbasketball/player/seth-trimble-20370",
    "pos": null
   },
@@ -4459,7 +4459,7 @@
    "pos": null
   },
   "45552230": {
-   "dk": "OUT",
+   "dk": null,
    "rw": null,
    "on": false,
    "date": "2026-12-07",
@@ -4468,7 +4468,7 @@
    "pos": null
   },
   "45552231": {
-   "dk": "OUT",
+   "dk": null,
    "rw": null,
    "on": false,
    "date": "2026-12-07",
@@ -5010,5 +5010,5 @@
   "GU": [],
   "XAV": []
  },
- "at": "2026-12-30T23:13:15Z"
+ "at": "2026-12-30T23:15:17Z"
 }
