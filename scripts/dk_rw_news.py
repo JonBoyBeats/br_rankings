@@ -13,7 +13,9 @@ from zoneinfo import ZoneInfo
 RW = "https://www.rotowire.com"
 PT, ET = ZoneInfo("America/Los_Angeles"), ZoneInfo("America/New_York")
 FEED_EVERY, PAGES_EVERY, SETUP_EVERY = 600, 1800, 1800   # seconds
-START_HOUR, ROLLUP_HOUR = 6, 8                           # Pacific: no reads before 6, the roll-up from 8
+SWEEPS = [("6 AM", 6), ("11 AM", 11), ("1 PM", 13)]        # Pacific, on the slate's day (Jon): the first is the full
+                                                         # morning roll-up, the rest say what is new; one more an hour
+                                                         # before lock when none of these falls within 45 minutes of it
 MAX_PAGES = 30                                           # player pages a refresh, dearest salaries first
 SWEEP_PAGES, SWEEP_MINUTES = 170, 15                     # for a roll-up: every player projected 15+ minutes too, so an
                                                          # injury RotoWire has and DraftKings doesn't is found (Jon)
@@ -146,7 +148,12 @@ def setup(S, r):
 
 def step(S, st, now, push, context, matters):
     """One pass for one slate. S is the watcher's slate, st its saved state for the slate."""
-    if now.astimezone(PT).hour < START_HOUR or now >= S["last"]:
+    day = S["lock"].astimezone(PT).date()
+    slot = {n: datetime.datetime.combine(day, datetime.time(h), PT) for n, h in SWEEPS}
+    pre = S["lock"] - datetime.timedelta(minutes=60)
+    if all(abs((pre - t).total_seconds()) >= 45 * 60 for t in slot.values()):
+        slot["before lock"] = pre
+    if now < slot["6 AM"] or now >= S["last"]:
         return
     r = st.setdefault("rw", {"teams": {}, "players": {}, "starters": {}, "seen": [], "verdict": {}, "based": False,
                              "setup_at": 0, "feed_at": 0, "pages_at": 0, "rollup": []})
@@ -160,8 +167,8 @@ def step(S, st, now, push, context, matters):
     by_url = {u: S["P"][int(pid)] for pid, u in r["players"].items() if int(pid) in S["P"]}
     pid_of = {u: pid for pid, u in r["players"].items()}
     found = []
-    lock_hour = now >= S["lock"] - datetime.timedelta(minutes=60)
-    due_rollup = (now.astimezone(PT).hour >= ROLLUP_HOUR and "am" not in r["rollup"]) or (lock_hour and now < S["lock"] and "lock" not in r["rollup"])
+    due = sorted((n for n, t in slot.items() if now >= t and n not in r["rollup"]), key=lambda n: slot[n])
+    due_rollup = bool(due)
     if ts - r["pages_at"] >= PAGES_EVERY or due_rollup:
         r["pages_at"] = ts
         inj = table("/cbasketball/tables/injury-report.php?team=ALL&pos=ALL") or []
@@ -202,49 +209,59 @@ def step(S, st, now, push, context, matters):
         r["based"] = True
     r["seen"] = r["seen"][-600:]
     if due_rollup and r["pages_at"] == ts:
-        rollup(S, r, now, push, by_url, pid_of, "lock" if lock_hour else "am")
+        rollup(S, r, now, push, by_url, pid_of, due)
 
 
-def rollup(S, r, now, push, by_url, pid_of, which):
-    rows, gone = [], []
+def rollup(S, r, now, push, by_url, pid_of, due):
+    """The morning roll-up (every game in tip order, everything flagged), or a later sweep (only what changed since)."""
+    first = "rows" not in r
+    was, cur, rows, gone = r.get("rows") or {}, {}, [], []
     for u, p in by_url.items():
-        v, d, k, on = ((r["verdict"].get(pid_of[u]) or [None, "", ""]) + [False])[:4]
+        pid = pid_of[u]
+        v, d, k, on = ((r["verdict"].get(pid) or [None, "", ""]) + [False])[:4]
         dk = None if p["status"] in (None, "", "None") else p["status"]
         if not dk and v not in ("OUT", "DOUBTFUL", "Q", "BENCH"):
             continue
+        cur[pid] = [dk, v, k, "%s %s" % (p["name"], p["team"])]
+        if not first and (was.get(pid, [0])[:3] == cur[pid][:3] or p["tip"] <= now):
+            continue
         old = bool(d) and (now.astimezone(PT).date() - datetime.date.fromisoformat(d)).days > 21
-        if dk == "OUT" and not p["min"] and (old or k not in TEXT or v in (None, "OUT", "SAT")):
+        if first and dk == "OUT" and not p["min"] and (old or k not in TEXT or v in (None, "OUT", "SAT")):
             gone.append("%s %s" % (p["name"], p["team"]))      # long-term outs we already project at zero: one line
             continue
         clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk) or not dk
         line = "%s%s %s %s" % ("!! " if clash else "", "DK " + dk if dk else "no DK tag", p["name"], p["team"])
         if p["min"] is not None:
             line += " %gm" % p["min"]
+        if not first and pid in was and was[pid][0] != dk:
+            line += " (was %s)" % ("DK " + was[pid][0] if was[pid][0] else "no DK tag")
         if k in TEXT and on:
             line += " | RW %s%s: %s" % (d[5:], " " + LABEL[v] if v else "", TEXT[k][1] if clash else TEXT[k][0])
         elif k in TEXT and not old:      # about an earlier game: said so, never passed off as this game's news (Jon)
             line += " | no RotoWire news for this game (last, %s: %s)" % (d[5:], TEXT[k][0])
         elif k != "report":
             line += " | no RotoWire news for this game"
-        elif k == "report":
+        else:
             line += " | RW injury report: %s" % LABEL[v].lower()
-        rows.append((p["tip"], p["game_name"], not clash, -(p["min"] or 0), line, (pid_of[u], dk, v)))
+        rows.append((p["tip"], p["game_name"], not clash, -(p["min"] or 0), line))
     rows.sort()
-    sig = sorted(str(x[5]) for x in rows)
-    done = which + ":" + hashlib.sha1(json.dumps(sig).encode()).hexdigest()[:8]
-    if which == "lock" and any(x.endswith(done.split(":")[1]) for x in r["rollup"]):
-        r["rollup"].append("lock")           # nothing changed since the morning: no second message
-        return
-    title = "%s: %d to check (%s)" % ("Before lock" if which == "lock" else "Morning injuries", len(rows), st_day(S))
-    lines, game = [], None
-    for x in rows:                           # in the order the games tip, a time line above each game
-        if x[:2] != game:
-            game = x[:2]
-            lines.append("-- %s  %s --" % (x[0].astimezone(PT).strftime("%-I:%M %p"), x[1]))
-        lines.append(x[4])
-    lines = lines or ["No live tags and no RotoWire injury news on this slate."]
+    cleared = [x[3] for pid, x in was.items() if pid not in cur and int(pid) in S["P"] and S["P"][int(pid)]["tip"] > now]
+    games = sorted({(p["tip"], p["game_name"]) for p in S["P"].values()})
+    lines = []
+    for i, g in enumerate(games):            # in the order the games tip, a numbered time line above each game
+        mine = [x[4] for x in rows if x[:2] == g]
+        if first or mine:
+            lines.append("%d) %s  %s" % (i + 1, g[0].astimezone(PT).strftime("%-I:%M %p"), g[1]))
+        lines += mine
     if gone:
         lines.append("DK OUT, projected 0: " + ", ".join(sorted(gone)))
+    if cleared:
+        lines.append("No longer flagged: " + ", ".join(sorted(cleared)))
+    if first:
+        title = "Morning injuries: %d to check (%s)" % (len(rows), st_day(S))
+    else:
+        title = "%s sweep: %s (%s)" % (due[-1][0].upper() + due[-1][1:], "%d new" % (len(rows) + len(cleared)) if rows or cleared else "nothing new", st_day(S))
+        lines = lines or ["No new tags or RotoWire injury news since the last roll-up."]
     chunks = [[]]
     for ln in lines:
         if sum(len(x) + 1 for x in chunks[-1]) + len(ln) > 3300:
@@ -254,7 +271,8 @@ def rollup(S, r, now, push, by_url, pid_of, which):
                    "\n".join(c) + ("\n!! = RotoWire differs from DraftKings' tag." if any(x.startswith("!!") for x in c) else ""))
               for i, c in enumerate(chunks)])
     if ok:
-        r["rollup"] += [which, done]
+        r["rollup"] += due
+        r["rows"] = cur
 
 
 def st_day(S):
