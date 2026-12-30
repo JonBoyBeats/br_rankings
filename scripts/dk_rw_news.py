@@ -183,7 +183,7 @@ def step(S, st, now, push, context, matters):
         TEXT[k] = (b["headline"], b["text"])
         v, on = verdict(b), applies(b, p["tip"], now)
         if latest[b["url"]] is b:
-            r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k]
+            r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k, on]
         if k in r["seen"]:
             continue
         r["seen"].append(k)
@@ -203,7 +203,7 @@ def step(S, st, now, push, context, matters):
 def rollup(S, r, now, push, by_url, pid_of, which):
     rows, gone = [], []
     for u, p in by_url.items():
-        v, d, k = (r["verdict"].get(pid_of[u]) or [None, "", ""])[:3]
+        v, d, k, on = ((r["verdict"].get(pid_of[u]) or [None, "", ""]) + [False])[:4]
         dk = None if p["status"] in (None, "", "None") else p["status"]
         if not dk and v not in ("OUT", "DOUBTFUL", "Q", "BENCH"):
             continue
@@ -215,8 +215,12 @@ def rollup(S, r, now, push, by_url, pid_of, which):
         line = "%s%s %s %s" % ("!! " if clash else "", dk or "no tag", p["name"], p["team"])
         if p["min"] is not None:
             line += " %gm" % p["min"]
-        if k in TEXT and not old:
+        if k in TEXT and on:
             line += " | RW %s%s: %s" % (d[5:], " " + LABEL[v] if v else "", TEXT[k][1] if clash else TEXT[k][0])
+        elif k in TEXT and not old:      # about an earlier game: said so, never passed off as this game's news (Jon)
+            line += " | no RotoWire news for this game (last, %s: %s)" % (d[5:], TEXT[k][0])
+        elif k != "report":
+            line += " | no RotoWire news for this game"
         elif k == "report":
             line += " | RW injury report: %s" % LABEL[v].lower()
         rows.append((not clash, -(p["min"] or 0), line, (pid_of[u], dk, v)))
