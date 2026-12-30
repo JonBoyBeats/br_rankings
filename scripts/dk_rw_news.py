@@ -135,10 +135,12 @@ def setup(S, r):
         if not tid:
             print("rw: no team match for %s" % abbr)
             continue
-        by = {norm(x.get("firstname", "") + x.get("lastname", "")): x.get("playerURL") for x in roster}
+        by = {norm(x.get("firstname", "") + x.get("lastname", "")): x for x in roster}
         for pid, p in mine.items():
-            if by.get(norm(p["name"])):
-                r["players"][str(pid)] = by[norm(p["name"])]
+            x = by.get(norm(p["name"])) or {}
+            if x.get("playerURL"):
+                r["players"][str(pid)] = x["playerURL"]
+                r.setdefault("pos", {})[str(pid)] = (x.get("position") or "")[:1].upper()   # G, F or C, for the starters list
         last = table("/cbasketball/tables/starters-last-five.php?team=" + tid)
         if last:
             g = last[0]
@@ -194,8 +196,9 @@ def step(S, st, now, push, context, matters):
         k, p, pid = key(b), by_url[b["url"]], pid_of[b["url"]]
         TEXT[k] = (b["headline"], b["text"])
         v, on = verdict(b), applies(b, p["tip"], now)
-        if latest[b["url"]] is b:
-            r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k, on]
+        had = r["verdict"].get(pid) or [None, "", ""]
+        if latest[b["url"]] is b and (b["date"].isoformat() > had[1] or k == had[2] or (b["date"].isoformat() == had[1] and k not in r["seen"])):
+            r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k, on]   # never to an older blurb: RotoWire sometimes serves a stale copy of a page
         if k in r["seen"]:
             continue
         r["seen"].append(k)
@@ -213,62 +216,69 @@ def step(S, st, now, push, context, matters):
 
 
 def rollup(S, r, now, push, by_url, pid_of, due):
-    """The morning roll-up (every game in tip order, everything flagged), or a later sweep (only what changed since)."""
+    """The morning roll-up (everything flagged, by game in tip order) or a later sweep (only what changed since).
+    Jon's layout: "XAV v GU @ 5pm PST", then per player a line of our numbers and a line of RotoWire's. A game that
+    has tipped is dropped."""
     first = "rows" not in r
     was, cur, rows, gone = r.get("rows") or {}, {}, [], []
     for u, p in by_url.items():
         pid = pid_of[u]
         v, d, k, on = ((r["verdict"].get(pid) or [None, "", ""]) + [False])[:4]
         dk = None if p["status"] in (None, "", "None") else p["status"]
-        if not dk and v not in ("OUT", "DOUBTFUL", "Q", "BENCH"):
+        if p["tip"] <= now or (not dk and v not in ("OUT", "DOUBTFUL", "Q", "BENCH")):
             continue
         cur[pid] = [dk, v, k, "%s %s" % (p["name"], p["team"])]
-        if not first and (was.get(pid, [0])[:3] == cur[pid][:3] or p["tip"] <= now):
+        if not first and was.get(pid, [0])[:3] == cur[pid][:3]:
             continue
         old = bool(d) and (now.astimezone(PT).date() - datetime.date.fromisoformat(d)).days > 21
         if first and dk == "OUT" and not p["min"] and (old or k not in TEXT or v in (None, "OUT", "SAT")):
             gone.append("%s %s" % (p["name"], p["team"]))      # long-term outs we already project at zero: one line
             continue
         clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk) or not dk
-        line = "%s%s %s %s" % ("!! " if clash else "", "DK " + dk if dk else "no DK tag", p["name"], p["team"])
-        if p["min"] is not None:
-            line += " %gm" % p["min"]
+        nums = (["%g min" % p["min"]] if p["min"] is not None else []) + \
+               (["%.2f value" % (p["fp"] / p["salary"] * 1000)] if p["fp"] else []) + (["%g%% own" % p["own"]] if p["own"] is not None else [])
+        head = "%s%s %s (%s)%s" % ("!! " if clash else "", "DK " + dk if dk else "RW only", p["name"], p["team"], " - " + ", ".join(nums) if nums else "")
         if not first and pid in was and was[pid][0] != dk:
-            line += " (was %s)" % ("DK " + was[pid][0] if was[pid][0] else "no DK tag")
+            head += " (was %s)" % ("DK " + was[pid][0] if was[pid][0] else "no DK tag")
         if k in TEXT and on:
-            line += " | RW %s%s: %s" % (d[5:], " " + LABEL[v] if v else "", TEXT[k][1] if clash else TEXT[k][0])
+            note = "RW %s%s: %s" % (d[5:], " " + LABEL[v].lower() if v else "", TEXT[k][1] if clash else TEXT[k][0])
         elif k in TEXT and not old:      # about an earlier game: said so, never passed off as this game's news (Jon)
-            line += " | no RotoWire news for this game (last, %s: %s)" % (d[5:], TEXT[k][0])
+            note = "No RotoWire news for this game (last, %s: %s)" % (d[5:], TEXT[k][0])
         elif k != "report":
-            line += " | no RotoWire news for this game"
+            note = "No RotoWire news for this game"
         else:
-            line += " | RW injury report: %s" % LABEL[v].lower()
-        rows.append((p["tip"], p["game_name"], not clash, -(p["min"] or 0), line))
+            note = "RW injury report: %s" % LABEL[v].lower()
+        rows.append((p["tip"], p["game_name"], not clash, -(p["min"] or 0), head, note))
     rows.sort()
     cleared = [x[3] for pid, x in was.items() if pid not in cur and int(pid) in S["P"] and S["P"][int(pid)]["tip"] > now]
     games = sorted({(p["tip"], p["game_name"]) for p in S["P"].values()})
-    lines = []
-    for i, g in enumerate(games):            # in the order the games tip, a numbered time line above each game
-        mine = [x[4] for x in rows if x[:2] == g]
-        if first or mine:
-            lines.append("%d) %s  %s" % (i + 1, g[0].astimezone(PT).strftime("%-I:%M %p"), g[1]))
-        lines += mine
+    line = lambda g: "%s @ %s %s" % (g[1].replace(" @ ", " v "), g[0].astimezone(PT).strftime("%-I:%M%p").lower().replace(":00", ""), g[0].astimezone(PT).strftime("%Z"))
+    blocks = []
+    for g in games:
+        mine = [x for x in rows if x[:2] == g]
+        if mine:
+            blocks.append([line(g)] + [ln for x in mine for ln in x[4:6]])
     if gone:
-        lines.append("DK OUT, projected 0: " + ", ".join(sorted(gone)))
+        blocks.append(["DK OUT, already projected 0:", ", ".join(sorted(gone))])
     if cleared:
-        lines.append("No longer flagged: " + ", ".join(sorted(cleared)))
+        blocks.append(["No longer flagged:", ", ".join(sorted(cleared))])
     if first:
         title = "Morning injuries: %d to check (%s)" % (len(rows), st_day(S))
+        blocks = blocks or [["No live tags and no RotoWire injury news on this slate."]]
+        left = [(i, g) for i, g in enumerate(games) if g[0] > now]
+        if left:
+            blocks.append(["Game order (for StatBroadcast links):"] + ["%d) %s" % (i + 1, line(g)) for i, g in left])
     else:
         title = "%s sweep: %s (%s)" % (due[-1][0].upper() + due[-1][1:], "%d new" % (len(rows) + len(cleared)) if rows or cleared else "nothing new", st_day(S))
-        lines = lines or ["No new tags or RotoWire injury news since the last roll-up."]
+        blocks = blocks or [["No new tags or RotoWire injury news since the last roll-up."]]
+    if any(x[4].startswith("!!") for x in rows):
+        blocks.append(["!! = RotoWire differs from DraftKings' tag."])
     chunks = [[]]
-    for ln in lines:
-        if sum(len(x) + 1 for x in chunks[-1]) + len(ln) > 3300:
+    for bl in blocks:
+        if chunks[-1] and sum(len(x) + 1 for b2 in chunks[-1] for x in b2) + sum(len(x) + 1 for x in bl) > 3300:
             chunks.append([])
-        chunks[-1].append(ln)
-    ok = all([push(title + (" %d/%d" % (i + 1, len(chunks)) if len(chunks) > 1 else ""),
-                   "\n".join(c) + ("\n!! = RotoWire differs from DraftKings' tag." if any(x.startswith("!!") for x in c) else ""))
+        chunks[-1].append(bl)
+    ok = all([push(title + (" %d/%d" % (i + 1, len(chunks)) if len(chunks) > 1 else ""), "\n\n".join("\n".join(bl) for bl in c))
               for i, c in enumerate(chunks)])
     if ok:
         r["rollup"] += due
