@@ -15,6 +15,8 @@ PT, ET = ZoneInfo("America/Los_Angeles"), ZoneInfo("America/New_York")
 FEED_EVERY, PAGES_EVERY, SETUP_EVERY = 600, 1800, 1800   # seconds
 START_HOUR, ROLLUP_HOUR = 6, 8                           # Pacific: no reads before 6, the roll-up from 8
 MAX_PAGES = 30                                           # player pages a refresh, dearest salaries first
+SWEEP_PAGES, SWEEP_MINUTES = 170, 15                     # for a roll-up: every player projected 15+ minutes too, so an
+                                                         # injury RotoWire has and DraftKings doesn't is found (Jon)
 TEAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rw_teams.json")
 ALIAS = {"uconn": "connecticut", "olemiss": "mississippi", "ncstate": "northcarolinastate",
          "smu": "southernmethodist", "tcu": "texaschristian", "ucf": "centralflorida", "byu": "brighamyoung",
@@ -165,8 +167,11 @@ def step(S, st, now, push, context, matters):
         inj = table("/cbasketball/tables/injury-report.php?team=ALL&pos=ALL") or []
         listed = {x.get("playerURL"): x for x in inj}
         watch = [u for u, p in by_url.items() if p["status"] not in (None, "", "None") or u in listed or r["verdict"].get(pid_of[u])]
+        if due_rollup:
+            watch += [u for u, p in by_url.items() if u not in watch and p["status"] != "OUT" and
+                      (p["min"] >= SWEEP_MINUTES if p["min"] is not None else p["salary"] >= 4500)]
         watch.sort(key=lambda u: -by_url[u]["salary"])
-        for u in watch[:MAX_PAGES]:
+        for u in watch[:SWEEP_PAGES if due_rollup else MAX_PAGES]:
             found += blurbs(fetch(u), u)[:3]
         for u, x in listed.items():
             if u in by_url:
@@ -211,7 +216,7 @@ def rollup(S, r, now, push, by_url, pid_of, which):
         if dk == "OUT" and not p["min"] and (old or k not in TEXT or v in (None, "OUT", "SAT")):
             gone.append("%s %s" % (p["name"], p["team"]))      # long-term outs we already project at zero: one line
             continue
-        clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk)
+        clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk) or not dk
         line = "%s%s %s %s" % ("!! " if clash else "", "DK " + dk if dk else "no DK tag", p["name"], p["team"])
         if p["min"] is not None:
             line += " %gm" % p["min"]
@@ -223,15 +228,21 @@ def rollup(S, r, now, push, by_url, pid_of, which):
             line += " | no RotoWire news for this game"
         elif k == "report":
             line += " | RW injury report: %s" % LABEL[v].lower()
-        rows.append((not clash, -(p["min"] or 0), line, (pid_of[u], dk, v)))
+        rows.append((p["tip"], p["game_name"], not clash, -(p["min"] or 0), line, (pid_of[u], dk, v)))
     rows.sort()
-    sig = sorted(str(x[3]) for x in rows)
+    sig = sorted(str(x[5]) for x in rows)
     done = which + ":" + hashlib.sha1(json.dumps(sig).encode()).hexdigest()[:8]
     if which == "lock" and any(x.endswith(done.split(":")[1]) for x in r["rollup"]):
         r["rollup"].append("lock")           # nothing changed since the morning: no second message
         return
     title = "%s: %d to check (%s)" % ("Before lock" if which == "lock" else "Morning injuries", len(rows), st_day(S))
-    lines = [x[2] for x in rows] or ["No live tags and no RotoWire injury news on this slate."]
+    lines, game = [], None
+    for x in rows:                           # in the order the games tip, a time line above each game
+        if x[:2] != game:
+            game = x[:2]
+            lines.append("-- %s  %s --" % (x[0].astimezone(PT).strftime("%-I:%M %p"), x[1]))
+        lines.append(x[4])
+    lines = lines or ["No live tags and no RotoWire injury news on this slate."]
     if gone:
         lines.append("DK OUT, projected 0: " + ", ".join(sorted(gone)))
     chunks = [[]]
@@ -240,7 +251,7 @@ def rollup(S, r, now, push, by_url, pid_of, which):
             chunks.append([])
         chunks[-1].append(ln)
     ok = all([push(title + (" %d/%d" % (i + 1, len(chunks)) if len(chunks) > 1 else ""),
-                   "\n".join(c) + ("\n!! = DraftKings and RotoWire disagree." if any(x.startswith("!!") for x in c) else ""))
+                   "\n".join(c) + ("\n!! = RotoWire differs from DraftKings' tag." if any(x.startswith("!!") for x in c) else ""))
               for i, c in enumerate(chunks)])
     if ok:
         r["rollup"] += [which, done]
