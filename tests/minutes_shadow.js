@@ -228,8 +228,8 @@ const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.lengt
         // the draft: 0.6 ours + 0.4 the average that counts, in 2s to 200; the ones who swing, sat out or moved are marked
         S.final = {}; S.rows.forEach(r => { S.final[r.id] = 0; }); five.forEach((i, k) => { S.final[i] = [38, 36, 34, 32, 30][k]; }); S.final[others[0]] = 30;
         set([[8, 36, 34, 32, 30], [34, 36, 34, 32, 30], [10, 36, 34, 32, 30], [33, 36, 34, 32, 30], [9, 36, 34, 32, 30], [35, 36, 34, 32, 30]].map((m, i) => mk(5, m, i)));
-        redraft(T); const w = five.map(i => (checkWhy(i) || {}).why || null); o.dr = five.map(i => S.jon[i]); o.sum = teamTotal(T); o.why = w; o.nog = (checkWhy(others[0]) || {}).why;
-        S.typed[five[1]] = 1; S.jon[five[1]] = 25; redraft(T); o.odd = [S.jon[five[1]], teamTotal(T)]; S.seen[five[0]] = 1; o.done = checkWhy(five[0]).done;
+        redraft(T); const w = five.map(i => (checksOf(i)[0] || {}).why || null); o.dr = five.map(i => S.jon[i]); o.sum = teamTotal(T); o.why = w; o.nog = (checksOf(others[0])[0] || {}).why;
+        S.typed[five[1]] = 1; S.jon[five[1]] = 25; redraft(T); o.odd = [S.jon[five[1]], teamTotal(T)]; S.seen[five[0]] = 1; o.done = checksOf(five[0])[0].done;
         back(); S.st = st0; S.like = like; S.by = by; ln.forEach(a => { a[0].spread = a[1]; }); keep.forEach(q => { S[q[0]] = JSON.parse(q[1]); }); S.hid[T] = hid; render(); return o; }, [P, T]);
       check("like tonight by the kind of game: a 20-point spread keeps the games that got away, a 3-point one the close ones, the switch turns it over, no line or under two such games: all count", L.big === "101010" && L.small === "010101" && L.flip === "101010" && L.none === "111111" && L.few === "1111", JSON.stringify(L));
       check("play-by-play decides when there is some: on the floor at the end of a 30-point game counts as finishing, off it in a 5-point game as sitting", L.sat === "0110", L.sat);
@@ -268,8 +268,12 @@ const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.lengt
     const oa = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => tr.dataset.row));
     check(W + "the sort toggle: Gajewski's minutes (most first) after the reveal, the season average again on the team's header", og.every((v, i) => !i || v <= og[i - 1]) && oa.map(savg).every((v, i, a) => !i || v <= a[i - 1] + 1e-9), JSON.stringify([og, oa.map(savg)]));
     check(W + "his minutes at the reveal are kept as his blind minutes", rv.rev && rv.rev.ASU && JSON.stringify(rv.rev.ASU.jon) === JSON.stringify(jonAtReveal) && rv.rev.ASU.jon[P] === 30, JSON.stringify(rv.rev).slice(0, 300));
-    const far = await pg.evaluate(T => S.rows.filter(r => r.team === T && S.outBy[r.id] === "none" && S.gj[r.id] != null && shown(r)).map(r => [Math.abs(S.jon[r.id] - S.gj[r.id]) >= 4 - 1e-9, /check/.test((document.querySelector('[data-lkc="' + r.id + '"]') || {}).textContent || "")]), T);
-    check(W + "after the reveal the checks are the players Gajewski has 4 or more minutes away, and only them", far.some(x => x[0]) && far.every(x => x[0] === x[1]), JSON.stringify(far));
+    const far = await pg.evaluate(T => S.rows.filter(r => r.team === T && S.outBy[r.id] === "none" && S.gj[r.id] != null && shown(r)).map(r => [Math.abs(S.jon[r.id] - S.gj[r.id]) >= 4 - 1e-9, !!document.querySelector('[data-lkc="' + r.id + '"] .lkc.kgj')]), T);
+    const am = await pg.evaluate(T => { const want = Object.keys(autoChecks(T)).filter(i => document.querySelector('[data-lkc="' + i + '"]')), have = [...document.querySelectorAll(".lkc.kauto")].map(e => e.dataset.lookok); return [want.sort().join(), have.sort().join()]; }, T);
+    const bl = await pg.evaluate(() => { const e = document.querySelector(".lkc.kgj:not(.dn)"); return e && e.dataset.lookok; }), au0 = await pg.evaluate(i => S.seen[i], bl); await pg.click('[data-lkc="' + bl + '"] .lkc.kgj');
+    const bd = await pg.evaluate(i => [document.querySelector('[data-lkc="' + i + '"] .lkc.kgj').classList.contains("dn"), S.seen[i]], bl);
+    check(W + "after the reveal the amber marks stay as they were and the blue ones are their own; a tap on blue clears only blue", am[0] === am[1] && am[0] && bd[0] && bd[1] === au0, JSON.stringify([am, bd, au0]));
+    check(W + "after the reveal the blue marks are the players Gajewski has 4 or more minutes away, and only them", far.some(x => x[0]) && far.every(x => x[0] === x[1]), JSON.stringify(far));
     // the bump
     await pg.fill('[data-bump="' + P + '"]', "+1.5");
     const b1 = await pg.evaluate(id => S.bump[id], P);

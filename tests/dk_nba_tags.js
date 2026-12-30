@@ -40,7 +40,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     return { proc: $("nbaPar").value, cols: minSrcCols().map(c => c[1]).join(), nat: all.reduce((t, x) => t + x.share, 0), seats: Object.values(COSTV.rows).reduce((t, x) => t + (x.top || 0), 0), d, lean: $("leanLine").hidden, note: /minutes sheet|Gajewski/.test($("tagCost").textContent),
       cores: TT.cores.slice().sort().join() === T3.c.slice().sort().join(), mins: T3.p.map(id => TT.min[id]), fade: !!state.excl[T3.f[0]] && !starOn(T3.f[0]) && !usable(byId(T3.f[0])), max: rows.filter(usable).filter(r => !starOn(r.id)).every(r => TT.max[r.id] === 0.4) };
   });
-  check("Process: Tags is the default; the list shows Own, Nat, Worth (no Floor, Ceil or minutes sheet); the leans' line is gone", A.proc === "tags" && A.cols === "Own,Nat,Worth" && A.lean && !A.note, JSON.stringify(A));
+  check("Process: Tags is the default; the list shows Own, the natural delta, Worth (no minutes delta: no sheet); the leans' line is gone", A.proc === "tags" && A.cols === "Own,Nat \u0394,Worth" && A.lean && !A.note, JSON.stringify(A));
   check("COST: eight players a free lineup; the best 50 lineups fill 400 seats; Worth agrees with the page's solver on NBA's seats", Math.abs(A.nat - 8) < 0.1 && A.seats === 400 && A.d.every(x => Math.abs(x) < 0.051), JSON.stringify(A));
   check("the C / P / F buttons: cores, a piece at 20% (10%+ owned) and one at 10%, a fade out of the pool (his core cleared), everyone else at most 40%", A.cores && A.mins[0] === 0.2 && A.mins[1] === 0.1 && A.fade && A.max, JSON.stringify(A));
 

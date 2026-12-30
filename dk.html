@@ -238,10 +238,9 @@
   #players.tagcols .col-pos, #players.tagcols .col-opp { display: none; }
   #players.tagcols .row .tcx { display: inline; color: var(--muted); font-weight: 400; }
   #players.tagcols .row .col-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .tagdim { opacity: .38; font-weight: 400 !important; color: inherit !important; }
   /* Tags view (2026-12-24): Mins / Floor / Ceil, whole points; green for good and red for bad, deeper to +-5; nothing at 0 */
   .row .tgv { border-radius: 4px; font-weight: 600; color: var(--ink); padding: 0 4px; margin: 0 1px; align-self: center; line-height: 22px; }
-  .row .tgv.tg0 { font-weight: 400; opacity: .35; }
+  .row .tgv.tg0 { font-weight: 400; color: var(--muted); }
   .row .tgp1 { background: color-mix(in srgb, var(--live) 14%, transparent); } .row .tgp2 { background: color-mix(in srgb, var(--live) 26%, transparent); }
   .row .tgp3 { background: color-mix(in srgb, var(--live) 38%, transparent); } .row .tgp4 { background: color-mix(in srgb, var(--live) 52%, transparent); }
   .row .tgp5 { background: color-mix(in srgb, var(--live) 68%, transparent); color: #04140c; }
@@ -2640,17 +2639,19 @@ function tonightShare() {          // our exposure across tonight's entered port
   Object.keys(PF).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); }); });
   return n ? { n: n, c: c } : null;
 }
-function tonightCols() { return [["tnt", "Tonight %", "r col-tnt"], ["tdel", "Δ", "r col-tdel"]]; }
+function tonightCols() { return tagsOn() ? [["tnt", "Tonight", "r col-tnt"], ["tdel", "Ton\u00a0Δ", "r col-tdel"]] : [["tnt", "Tonight %", "r col-tnt"], ["tdel", "Δ", "r col-tdel"]]; }
+function bankShown() { return (view.bankBase && BANK && BANK.lineups && BANK.lineups.length ? baseBank() : null) || { share: bankShare() }; }      // what the Bank column shows: the whole bank or the base
 function tonightCells(r, tn) {
   if (!tn) return '<span class="m r col-tnt"></span><span class="m r col-tdel"></span>';
   var t = 100 * (tn.c[r.id] || 0) / tn.n, d = Math.round(t - own(r));
+  if (tagsOn()) return '<span class="m r col-tnt" title="' + esc("In " + (tn.c[r.id] || 0) + " of tonight's " + tn.n + " entries") + '">' + Math.round(t) + "%</span>" + deltaCell("tdel", "col-tdel", d, "Tonight's share less his projected ownership, in points");
   return '<span class="m r col-tnt" title="' + esc("In " + (tn.c[r.id] || 0) + " of tonight's " + tn.n + " entries") + '">' + Math.round(t) + "%</span>" +
     '<span class="m r col-tdel" title="Tonight % minus his projected ownership, in points"' + (d ? ' style="color:var(' + (d > 0 ? "--live" : "--bad") + ')"' : "") + ">" + (d > 0 ? "+" : "") + d + "</span>";
 }
 function etrMinOn() { return !CBB_ONLY && typeof ETR !== "undefined" && ETR && ETR.by && Object.keys(ETR.by).some(function (id) { return ETR.by[id].min != null; }); }
 function minSrcCols() {
-  if (!CBB_ONLY) return (etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : []).concat(tagsOn() ? [["own", "Own", "r"], ["nat", "Nat", "r col-msrc"], ["worth", "Worth", "r col-msrc"]] : []);      // NBA Tags: no Floor or Ceil (no minutes sheet)
-  if (gjModeOn() && tagsOn()) return [["own", "Own", "r"], ["nat", "Nat", "r col-msrc"], ["worth", "Worth", "r col-msrc"], ["mdl", "\u0394 min", "r col-msrc"]];      // Tags (2026-12-30, Jon): Own, Nat, Worth and his minutes less Gajewski's; PREVIOUS (12-26): You, then Floor and Ceil after Worth; (12-24): Mins in Worth's place; (12-23): the minutes delta, Piece / Core / Fade Net and the risk / upside marks
+  if (!CBB_ONLY) return (etrMinOn() ? [["etrmin", "ETR", "r col-msrc"]] : []).concat(tagsOn() ? [["own", "Own", "r"], ["natd", "Nat \u0394", "r col-msrc"], ["worth", "Worth", "r col-msrc"]] : []);      // NBA Tags: no minutes delta (no minutes sheet)
+  if (tagsOn()) return [["mdl", "Min \u0394", "r col-msrc"], ["own", "Own", "r"], ["natd", "Nat \u0394", "r col-msrc"], ["worth", "Worth", "r col-msrc"]];      // Tags (2026-12-30, Jon): his minutes less Gajewski's, Own, the natural share less Own, Worth; PREVIOUS (12-26): You, then Floor and Ceil after Worth; (12-24): Mins in Worth's place; (12-23): the minutes delta, Piece / Core / Fade Net and the risk / upside marks
   if (gjModeOn()) return [["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"], ["hand", "Hand", "r col-msrc"], ["hvg", "vs GJ", "r col-msrc"]];      // Gajewski mode (2026-12-23): Min is his; your sheet's projection beside it
   return [["gj", "GJ", "r col-msrc"], ["gjd", "\u0394", "r col-msrc"], ["jon", "You", "r col-msrc"], ["jgd", "\u0394", "r col-msrc"]];      // Us dropped (= Min), GJ - ours after GJ (2026-12-14, Jon); RW -> his minutes and his - GJ (2026-12-21)
 }
@@ -2702,17 +2703,26 @@ function minSrc(r, key) {           // a minutes source's number for the player:
   if (key === "jon") { if (!JONMIN.by) return undefined; var j = JONMIN.by[r.id]; return j == null || j === "" || !JONMIN.teams[r.team] ? null : +j; }      // a team he left at ours: not his
   if (key === "jgd") { var jm = minSrc(r, "jon"), gm = minSrc(r, "gj"); return jm == null || gm == null ? undefined : jm - gm; }       // his minutes minus Gajewski's
   if (key === "etrmin") { var e = ETR && ETR.by && ETR.by[r.id]; return e && e.min != null ? e.min : null; }
-  if (key === "nat" || key === "worth" || key === "mdl") { var tc = TAGROW && TAGROW[r.id]; if (!tc) return undefined; return key === "nat" ? tc.share : key === "worth" ? tc.worth : tc.mdl; }
+  if (key === "natd" || key === "worth" || key === "mdl") { var tc = TAGROW && TAGROW[r.id]; if (!tc) return undefined; return key === "natd" ? (tc.share == null ? null : Math.round(100 * tc.share - tc.own)) : key === "worth" ? tc.worth : tc.mdl; }
   if (key === "hand") { if (!SHEET.doc) return undefined; return sheetHand(r.id); }      // your hand minutes x hand rate (the minutes sheet)
   if (key === "hvg") { var hh = SHEET.doc ? sheetHand(r.id) : null; return hh == null || !gjListed(r) ? undefined : hh - GJ_MODE.scale * +gjPer(r).fp; }      // Hand minus his number x 0.90
   var k = key === "gj" ? "gajewski" : "rotowire"; if (!srcLoaded(k)) return undefined;
   var per = BLEND.per && BLEND.per[r.id]; return per && per[k] && per[k].min != null ? per[k].min : null;
 }
-function ownCell(r) { return '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>"; }
+/* ONE COLOUR SCALE for the Tags list (Jon, 2026-12-30: "uniform color scale across all columns ... I only want things that are meaningful"). A number is plain until
+   it says something; from `from` it takes the first of five steps, at `to` the fifth. Green: more (value, minutes than Gajewski, owned, than the field); red: less.
+   Sal, Proj, Min, Bank and Tonight are never coloured (their deltas are). Lit on 12-23, 12-28 and 12-29, of 70 to 97 players: Val 12-20 (the players with Worth
+   above 0 ran from 4.53 up), Own 26-29, Nat delta about 24. Worth below 0 stays plain: that is about 80 players a night. */
+var HEAT = { val: { from: 4.4, to: 5 }, valNba: { from: 5.2, to: 5.8 }, mdl: { from: 2, to: 6 }, own: { from: 10, to: 40 }, natd: { from: 5, to: 20 }, worth: { from: 0.5, to: 5, up: 1 }, bdel: { from: 10, to: 30 }, tdel: { from: 10, to: 30 } };
+function heatLv(k, v) { var h = HEAT[k], a = Math.abs(v); return v == null || !isFinite(v) || a < h.from - 1e-9 || (h.up && v < 0) ? 0 : (v < 0 ? -1 : 1) * Math.min(5, 1 + Math.floor(4 * (a - h.from) / (h.to - h.from) + 1e-9)); }
+function heatCls(k, v) { var l = heatLv(k, v); return " tgv " + (l > 0 ? "tgp" + l : l < 0 ? "tgn" + -l : "tg0"); }
+function sgnInt(d) { return d > 0 ? "+" + d : d < 0 ? "\u2212" + -d : "0"; }
+function deltaCell(k, cls, d, tip) { return '<span class="m r ' + cls + heatCls(k, d) + '" data-n="' + d + '" title="' + esc(tip) + '">' + sgnInt(d) + "</span>"; }
+function ownCell(r) { if (tagsOn()) return '<span class="m r own' + (fieldOf() ? heatCls("own", Math.round(own(r))) : "") + '">' + (fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>"; return '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>"; }
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
     if (c[0] === "own") return ownCell(r);        // Tags: Own beside Nat (2026-12-24, Jon)
-    if (c[0] === "nat" || c[0] === "worth" || c[0] === "mdl") return tagViewCell(r, c[0], v);
+    if (c[0] === "natd" || c[0] === "worth" || c[0] === "mdl") return tagViewCell(r, c[0], v);
     if (c[0] === "hand" || c[0] === "hvg") {       // the sheet's hand projection and its gap to Gajewski's scaled number (one decimal)
       var ht = ' title="' + esc(c[0] === "hand" ? "Your hand minutes x your hand rate (the minutes sheet). Display, and the number a player Gajewski doesn't list takes when you tap him back in" : "Hand minus Gajewski's number x " + GJ_MODE.scale.toFixed(2) + " (he runs about 12% high across the board)") + '"';
       if (v == null) return '<span class="m r col-msrc"' + ht + "></span>";
@@ -2728,7 +2738,7 @@ function minSrcCells(r, cols) {
 // the grid from the columns the table shows (one template for every step; the CSS ones were per layout)
 var PT_W = { lx: "112px", name: "minmax(170px, 230px)", pos: "30px", team: "44px", opp: "48px", salary: "44px", proj: "56px", value: "38px", own: "36px", bank: "44px",
              tnt: "66px", tdel: "34px", min: "34px", us: "30px", gj: "30px", gjd: "34px", rw: "30px", jon: "30px", jgd: "34px", etrmin: "34px", cut: "40px", down: "44px", act: "42px", dact: "38px", mine: "44px",
-             scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px", nat: "38px", worth: "46px", mdl: "46px" };
+             scash: "32px", read: "70px", pb: "26px", minp: "42px", maxp: "42px", natd: "46px", worth: "46px", mdl: "46px", bdel: "46px" };
 function ptGrid(box) {
   box = box || $("players"); var hd = box && box.querySelector(".head"); if (!hd) return;
   var phone = window.matchMedia && window.matchMedia("(max-width: 620px)").matches, main = [], tail = [], tagc = box.classList.contains("tagcols"), lxw = 0;
@@ -2736,6 +2746,7 @@ function ptGrid(box) {
     if (getComputedStyle(el).display === "none") return;
     var k = el.dataset.sort || el.dataset.w, w = PT_W[k] || "40px";
     if (tagc && k === "lx" && !phone) w = "141px";            // Tags: C, P, F and out
+    if (tagc && k === "tdel") w = "46px";
     if (tagc && k === "team") w = CBB_ONLY ? "112px" : "128px";                     // Tags: "F BSU v UNM" in one cell
     if (k === "lx" && !phone) lxw = parseInt(w, 10);
     if (phone && k === "lx") w = "52px"; else if (phone && k === "name") w = "108px";      // compact pinned part on a phone (2026-12-12; was 88 / 168)
@@ -2805,7 +2816,7 @@ function tagLinePaint() {
    (12-23 to 12-28 a "with costs" box could also draw what holding each player costs; WORTH answers that in seconds and the box is gone, 12-29.)
 */
 var TAGROW = null;      // id -> the view's row, for the player list's columns (rebuilt each render)
-var TAG_VIEW_K = { nat: 1, worth: 1, mdl: 1 };
+var TAG_VIEW_K = { natd: 1, worth: 1, mdl: 1 };
 var COSTV = null, TAGVIEW = { busy: "", running: false };
 function costKey() { return "dktags:cost3:" + (slate ? slate.draft_group_id : ""); }
 function costLoad() { COSTV = null; try { var v = JSON.parse(localStorage.getItem(costKey()) || "null"); if (v && v.rows) COSTV = v; } catch (e) {} }
@@ -2902,40 +2913,38 @@ function tagCost() {
   });
   return out;
 }
-// a player the free draw barely holds (under TAGS.dimShare) and with no tag: his Nat shows dim, so the eye lands on the candidates
-function tagDim(x) { return !!x && !x.tag && x.share != null && x.share < TAGS.dimShare; }
 function tagPts(v, d) { return v == null ? "\u2013" : (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d == null ? 1 : d); }
 function tagSrc() { return CBB_ONLY ? "Gajewski's" : "ETR's"; }      // whose projection the lineups are ranked on
 function tagViewHead(k) {
-  if (k === "nat") return "Natural share: how often he comes up in the Cost run's free draw, with no tags and no caps: what you get if you do nothing. Press COST for it.";
+  if (k === "natd") return "Nat \u0394: his natural share (how often he comes up in the Cost run's free draw, no tags, no caps) less his projected ownership. + the field is lighter on him than his projection says, \u2212 heavier. Press COST for it.";
   if (k === "worth") return "Worth: your best " + TAGS.worthN + " lineups with him against your best " + TAGS.worthN + " without him, in " + tagSrc() + " points a lineup. + going without him costs you, \u2212 using him costs you, near 0 it hardly matters. About eight players can be above 0. One player at a time: several together cost more. Press COST for it.";
   return "\u0394 min: your minutes (the sheet) less Gajewski's. + you have him playing more, \u2212 less. Underlined: you set his minutes yourself; plain: the sheet's draft." + (SHEET.doc ? "" : " Load my sheet for it.");
 }
-// one Own-side cell of the Tags view: Nat (a share) or Mins / Floor / Ceil (whole points, a green / red gradient to +-TAGS.viewTop, nothing at 0)
+// one cell of the Tags view: the natural delta, Worth or the minutes delta, on the one colour scale (HEAT)
 function tagViewCell(r, k, v) {
   var x = TAGROW && TAGROW[r.id], mn = function (n) { return String(Math.round(10 * n) / 10); };
-  if (k === "nat") {
+  if (k === "natd") {
     var nt = !x || x.share == null ? "Natural share: press COST (a player faded before the run has none until the next run)" : "Natural share: in " + Math.round(100 * x.share) + "% of the Cost run's free draw (no tags, no caps)";
-    return '<span class="m r mut col-msrc' + (tagDim(x) ? " tagdim" : "") + '" data-v="nat" title="' + esc(nt) + '">' + (v == null ? "" : Math.round(100 * v) + "%") + "</span>";
+    if (v == null) return '<span class="m r col-msrc" data-v="natd" title="' + esc(nt) + '"></span>';
+    return '<span class="m r col-msrc' + heatCls("natd", v) + '" data-v="natd" data-n="' + v + '" title="' + esc(nt + " against " + Math.round(x.own) + "% owned") + '">' + sgnInt(v) + "</span>";
   }
-  if (k === "worth") {      // one decimal, the same green / red gradient as the minutes delta min
+  if (k === "worth") {      // one decimal; under 0 stays plain (HEAT.worth.up) min
     var wt = x && x.worth != null ? "The best " + TAGS.worthN + " lineups with him average " + Math.abs(x.worth).toFixed(1) + " points " + (x.worth < 0 ? "less" : "more") + " than the best " + TAGS.worthN + " without him (" + tagSrc() + " points, one player at a time). He is in " + x.top + " of the best " + TAGS.worthN : "Worth: press COST (blank: no lineup could be made with him, or he was faded before the run)";
-    var wl = v == null ? 0 : Math.min(TAGS.viewTop, Math.max(Math.abs(v) >= 0.05 ? 1 : 0, Math.round(Math.abs(v))));
-    return '<span class="m r col-msrc' + (v == null ? "" : " tgv" + (wl ? (v > 0 ? " tgp" : " tgn") + wl : " tg0")) + '" data-v="worth" title="' + esc(wt) + '">' + (v == null ? "" : tagPts(v)) + "</span>";
+    return '<span class="m r col-msrc' + (v == null ? "" : heatCls("worth", v)) + '" data-v="worth" title="' + esc(wt) + '">' + (v == null ? "" : tagPts(v)) + "</span>";
   }
   var tip;
   if (!x || x.hm == null) tip = "No saved sheet row with Gajewski's minutes for him (save the minutes sheet, then Load my sheet)";
   else tip = "You have him at " + mn(x.hm) + " minutes, Gajewski at " + mn(x.gm) + (x.typed == null ? "" : x.typed ? ". You set it yourself" : ". The sheet's draft: you didn't change it");
   if (v == null) return '<span class="m r col-msrc" data-v="' + k + '" title="' + esc(tip) + '"></span>';
-  var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0, lv = Math.min(TAGS.viewTop, Math.abs(n)), t = n > 0 ? "+" + n : n < 0 ? "\u2212" + -n : "0";      // halves away from 0 (-1.5 reads -2 as +1.5 reads +2)
-  return '<span class="m r col-msrc tgv' + (n > 0 ? " tgp" + lv : n < 0 ? " tgn" + lv : " tg0") + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + (x.typed ? "<u>" + t + "</u>" : t) + "</span>";
+  var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0;      // halves away from 0
+  return '<span class="m r col-msrc' + heatCls(k, n) + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + (x.typed ? "<u>" + sgnInt(n) + "</u>" : sgnInt(n)) + "</span>";
 }
 function tagCostPaint() {        // the COST button, its (?) and the help under them; when it ran shows on the status line (topPaint)
   var el = $("tagCost"), on = tagsOn(), V = COSTV; el.hidden = !on; if (!on) { $("costHelp").hidden = true; return; }
   el.innerHTML = '<button type="button" id="costRun"' + (V ? "" : ' class="primary"') + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
     '<button type="button" id="costHelpBtn" aria-expanded="' + !$("costHelp").hidden + '" title="The order, and what each column says">?</button>';
-  $("costHelp").innerHTML = (!CBB_ONLY ? "The order: load ETR's file, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR's), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Lineups are ranked on ETR's projection." :
-    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field), Nat (what you get with no tag), Worth (your best 50 lineups with him against your best 50 without him), \u0394 min (your minutes on the sheet less Gajewski's; underlined where you set them yourself). Green is good, red is bad, 0 is ordinary; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski's projection.") +
+  $("costHelp").innerHTML = (!CBB_ONLY ? "The order: load ETR's file, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR's), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further. Lineups are ranked on ETR's projection." :
+    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Min (Gajewski's), Min \u0394 (yours on the sheet less his; underlined where you set them yourself), Own (the field), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski's projection.") +
     (V ? '<br><span id="costMeta">Last COST run: ' + V.players + " players, " + V.free + " free lineups in " + Math.round(V.ms / 1000) + " s, for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points.</span>" : "");
 }
 /* The status line at the top (2026-12-29, Jon: "a lot of words and sections up here"): what the night needs, each done (green) or still to do (red), and
@@ -3024,7 +3033,7 @@ function sortList(list) {
               us: function (r) { var v = minSrc(r, "us"); return v == null ? -1 : v; }, gj: function (r) { var v = minSrc(r, "gj"); return v == null ? -1 : v; },
               gjd: function (r) { var v = minSrc(r, "gjd"); return v == null ? null : Math.abs(v); },     // the size of the gap, either way (2026-12-15, Jon via the hub; the cell keeps its sign); missing: last either way (below)
               rw: function (r) { var v = minSrc(r, "rw"); return v == null ? -1 : v; },
-              nat: function (r) { var v = minSrc(r, "nat"); return v == null ? null : v; }, worth: function (r) { var v = minSrc(r, "worth"); return v == null ? null : v; }, mdl: function (r) { var v = minSrc(r, "mdl"); return v == null ? null : v; },      // Tags: signed; a blank last either way (below)
+              bdel: function (r) { return 100 * (bankShown().share[r.id] || 0) - own(r); }, natd: function (r) { var v = minSrc(r, "natd"); return v == null ? null : v; }, worth: function (r) { var v = minSrc(r, "worth"); return v == null ? null : v; }, mdl: function (r) { var v = minSrc(r, "mdl"); return v == null ? null : v; },      // Tags: signed; a blank last either way (below)
               hand: function (r) { var v = minSrc(r, "hand"); return v == null ? -1 : v; }, hvg: function (r) { var v = minSrc(r, "hvg"); return v == null ? -999 : v; },
               jon: function (r) { var v = minSrc(r, "jon"); return v == null ? -1 : v; }, jgd: function (r) { var v = minSrc(r, "jgd"); return v == null ? null : v; },      /* signed again (2026-12-23, Jon): most above Gajewski first, most below last */     // like GJ's Δ (2026-12-21): the size of the gap, either way; the cell keeps its sign and colour etrmin: function (r) { var v = minSrc(r, "etrmin"); return v == null ? -1 : v; },
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
@@ -3150,11 +3159,10 @@ function starMk(id) { return starOn(id) ? '<span class="starmk" title="Starred">
 function starToggle(id) { if (!state.stars) state.stars = {}; sheetHandTap(id); if (state.stars[id]) delete state.stars[id]; else { state.stars[id] = 1; if (nbaParOn() && state.excl[id]) delete state.excl[id]; } save(); renderPlayers(); if (view.panel) renderTeamPanel(); if (typeof renderScan === "function") renderScan(); }
 function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's checks (checksMap)
   var CF = nbaLeansOn();        // NBA from NBA_PAR.from: C (core) and F (fade) in place of L and X
-  var TAGC = tagsOn();      // Tags: Pos / Team / Opp in one cell (CSS: #players.tagcols)
+  var TAGC = tagsOn(), TGV = TAGC && !PT_CUT && !PT_SWAP;      // Tags: Pos / Team / Opp in one cell (CSS: #players.tagcols). TGV, its order (Jon, 2026-12-30): Sal, Proj, Val, Min, Min delta, Own, Nat delta, Worth, Bank, Bank delta, Tonight, Tonight delta
   var CBF = gjModeOn() || tagsOn();        // college, Gajewski mode: C (core: his star) and F (fade: out of your pool), as on the minutes sheet (Jon, 2026-12-22)
   var head = '<div class="head"><span data-w="lx">' + (TAGC ? "C / P / F" : CF || CBF ? "C / F" : "L / X") + "</span>" +
-    [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"]].concat(TAGC ? [] : [["own", "Own", "r"]]).concat([
-]).concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]]).concat(tonightCols()).concat(PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols())).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
+    [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"]].concat(TGV ? [["min", "Min", "r col-min"]].concat(minSrcCols(), [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"], ["bdel", "Bank \u0394", "r col-bdel"]], tonightCols()) : [["own", "Own", "r"]].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]], tonightCols(), PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols()))).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
       .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
                                           : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' data-w="' + c[0] + '" title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' data-w="' + c[0] + '" title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
@@ -3162,7 +3170,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     (PT_CUT ? '<span class="r col-max" data-sort="minp">Min%' + (view.sort === "minp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + '</span><span class="r col-max" data-sort="maxp">Max%' + (view.sort === "maxp" ? (view.dir < 0 ? " ↓" : " ↑") : "") + "</span></div>" :
     '<span class="r col-max" data-w="minp" title="In at least this % of each draw\'s lineups (a baseline: listed in the rules\' Baseline block)">Min%</span>' +
     '<span class="r col-max" data-w="maxp" title="In at most this % of each draw\'s lineups, and of a contest\'s set when the builder auto-fills (a baseline: listed in the rules\' Baseline block)">Max%</span></div>');
-  var bshare = bankShare(), qbi = PT_FILL ? qbInfo() : null, tn = tonightShare(), msc = minSrcCols();
+  var bshare = bankShare(), qbi = PT_FILL ? qbInfo() : null, tn = tonightShare(), msc = minSrcCols(), bkSh = TGV ? bankShown().share : null;
   var body = list.map(function (r) {
     var nw = newsOf(r.id);
     // the tags (2026-11-20 layout): Q / D / OUT / new kept beside the name; the rest may truncate, each still in the hover
@@ -3209,6 +3217,12 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
     if (qbi) { if (qbi.has[r.id]) cls += " qbin"; else if (qbi.open && !qbFitsAny(r, qbi)) cls += " qbno"; }
     // C1: the bank against the scan's floor / cap for him (bankGap): a marker after his Read
     var gap = sc && BANK && BANK.lineups && BANK.lineups.length && r.status !== "Out" ? bankGap(r, bshare[r.id] || 0, sc) : null, gapTip = "";
+    // Bank (back 2026-11-20): his share of the bank; the hover against the field, with the flag
+    var bankCell = PT_SWAP ? "" : (function () { var hasB = BANK && BANK.lineups && BANK.lineups.length, bs = hasB ? bshare[r.id] || 0 : 0, gp2 = hasB && sc ? bankGap(r, bs, sc) : null;
+        var bb = view.bankBase && hasB ? baseBank() : null, shown = bb ? bb.share[r.id] || 0 : bs;        // the column's base option (2026-11-24): display only
+        return '<span class="m r col-bank"' + (hasB ? ' title="' + esc((bb ? "In " + Math.round(100 * shown) + "% of the base bank (" + bb.n + " lineups)" : view.bankBase ? "No base yet: in " + Math.round(100 * bs) + "% of the whole bank" : "In " + Math.round(100 * bs) + "% of the bank") +
+          " vs " + Math.round(own(r)) + "% field" + (gp2 ? " · " + gp2.tip : "")) + '"' : "") + ">" + (hasB ? Math.round(100 * shown) + "%" : "–") + "</span>"; })();
+    var minCell = '<span class="m r mut col-min has5" title="' + esc(gjModeOn() ? "Gajewski's minutes (Projection source: Gajewski). " + minTip(r) : minTip(r)) + '">' + (gjModeOn() ? (gjListed(r) ? (+gjPer(r).min).toFixed(0) : "–") : r.min != null ? r.min.toFixed(0) : "–") + "</span>";
     return '<div class="' + cls + '" data-id="' + esc(r.id) + '"' + (gapTip ? ' title="' + esc(gapTip) + '"' : "") + ">" +
       '<span class="lx' + (CF ? " cf" : "") + '">' + (CF ? (function () { var lv = starOn(r.id) ? 2 : nbaLeanOf(r.id) === "c" ? 1 : 0, fo = nbaLeanOf(r.id) === "f", px = poolOut(r) && r.status !== "Out", ot = r.status === "Out" ? " disabled" : "";
           return '<button type="button" class="cfc' + (lv === 2 ? " core" : "") + '" aria-pressed="' + (lv > 0) + '" data-lv="' + lv + '" title="' + esc(lv === 2 ? "Core: in 60%+ of the A-list and 30%+ of the spread (the bank keeps enough of his lineups for the cut and the fill to get there). Tap to clear" : lv === 1 ? "Lean in: at least " + Math.round(nbaLeanFloor(r)) + "% of your lineups (" + NBA_LEAN.hi + "x his " + Math.round(own(r)) + "% ownership, up to " + Math.round(100 * NBA_LEAN.capHi) + "%). Tap again for a core" : "Tap: lean in (at least " + NBA_LEAN.hi + "x his ownership). Twice: a core") + '"' + ot + ">" + (lv === 2 ? "C+" : "C") + "</button>" +
@@ -3226,16 +3240,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       '<span class="m mut col-opp">' + (r.home ? "v " : "@ ") + esc(r.opp || "?") + "</span>" +
       '<span class="m r">' + (r.salary / 1000).toFixed(1) + "k</span>" +
       '<span title="' + esc(projTip(r)) + '"' + (gjBumpTxt(r) ? ' class="pbumped" data-bump="' + esc(gjBumpTxt(r)) + '"' : "") + '><input class="proj' + (edited ? " edited" : "") + '" type="number" step="0.5" value="' + proj(r).toFixed(edited ? 1 : 0) + '" aria-label="Proj for ' + esc(r.name) + '"></span>' +
-      '<span class="m r val"' + greenBg(value(r), 2, 4.5) + ">" + value(r).toFixed(2) + "</span>" +
-      (TAGC ? "" : ownCell(r)) +
-      // Bank (back 2026-11-20, beside Own, whenever a bank exists): his share of the bank; the hover against the field, with the flag
-      (PT_SWAP ? "" :
-       (function () { var hasB = BANK && BANK.lineups && BANK.lineups.length, bs = hasB ? bshare[r.id] || 0 : 0, gp2 = hasB && sc ? bankGap(r, bs, sc) : null;
-        var bb = view.bankBase && hasB ? baseBank() : null, shown = bb ? bb.share[r.id] || 0 : bs;        // the column's base option (2026-11-24): display only
-        return '<span class="m r col-bank"' + (hasB ? ' title="' + esc((bb ? "In " + Math.round(100 * shown) + "% of the base bank (" + bb.n + " lineups)" : view.bankBase ? "No base yet: in " + Math.round(100 * bs) + "% of the whole bank" : "In " + Math.round(100 * bs) + "% of the bank") +
-          " vs " + Math.round(own(r)) + "% field" + (gp2 ? " · " + gp2.tip : "")) + '"' : "") + ">" + (hasB ? Math.round(100 * shown) + "%" : "–") + "</span>"; })()) +
-      tonightCells(r, tn) +
-      (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : '<span class="m r mut col-min has5" title="' + esc(gjModeOn() ? "Gajewski's minutes (Projection source: Gajewski). " + minTip(r) : minTip(r)) + '">' + (gjModeOn() ? (gjListed(r) ? (+gjPer(r).min).toFixed(0) : "–") : r.min != null ? r.min.toFixed(0) : "–") + "</span>" + minSrcCells(r, msc)) +
+      '<span class="m r val' + (TAGC ? heatCls(CBB_ONLY ? "val" : "valNba", value(r)) + '"' : '"' + greenBg(value(r), 2, 4.5)) + ">" + value(r).toFixed(2) + "</span>" +
+      (TGV ? minCell + minSrcCells(r, msc) + bankCell + (BANK && BANK.lineups && BANK.lineups.length ? deltaCell("bdel", "col-bdel", Math.round(100 * (bkSh[r.id] || 0) - own(r)), "His share of the bank less his projected ownership, in points") : '<span class="m r col-bdel"></span>') + tonightCells(r, tn) :
+       ownCell(r) + bankCell + tonightCells(r, tn) + (PT_CUT ? cutCells(r, bs0(r)) : PT_SWAP ? swapActCells(r) + swapMineCell(r) : minCell + minSrcCells(r, msc))) +
       '<span class="m r col-scan col-cash">' + (sc ? sgn(sc.g_cash, 1) : "–") + "</span>" +
       // Read (2026-11-20: Top 1%, ROI and Bank folded into its hover; the bank-gap stripe stays on the row)
       '<span class="col-scan rdc"' + (sc ? ' title="' + esc(readTip(r, sc, bshare)) + '"' : "") + ">" + (sc ? '<span class="' + readCls(sc.read) + '">' + sc.read + "</span>" + (gap ? '<span class="gapm ' + (gap.cls === "bankgap-in" ? "in" : "out") + '" title="' + esc(gap.tip) + '">\u25ae</span>' : "") : '<span class="mut">–</span>') + "</span>" +
@@ -4109,7 +4116,7 @@ function bankAdd(lineups, tag) {
    best-projected banked lineups), and only then trims a player over the cap out of the weakest kept lineups that no tag needs.
    The Cost step (costRun, its own button before the bank): each pool player's natural share (Nat); the player list shows Own, Nat and his
    view of the player from the minutes sheet (the minutes delta: tagCost). */
-var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, pieceHi: 0.20, pieceOwn: 10, worthN: 50, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, dimShare: 0.03, viewTop: 5, version: "cbb-2026-12-26-tags-worth" };
+var TAGS = { core: 0.60, cutCore: 0.45, piece: 0.10, pieceHi: 0.20, pieceOwn: 10, worthN: 50, cap: 0.40, look: 400, aLook: 600, win: 40, costFree: 1000, version: "cbb-2026-12-26-tags-worth" };
 function tagsOn() { return alistLive() && (CBB_ONLY ? gjModeOn() && !!$("cbbProc") && $("cbbProc").value === "tags" : nbaTagsOn()); }
 function pieceOn(id) { return !!(state && state.pieces && state.pieces[id]) && !starOn(id); }
 // a piece's least share: TAGS.pieceHi for a player projected at TAGS.pieceOwn%+ owned (as the board shows it, whole points), else TAGS.piece (2026-12-26, Jon)
@@ -7605,7 +7612,7 @@ function cutCells(r, bs) {
   var c = cutKeptShare()[r.id] || 0, d = Math.round(100 * c - own(r)), gap = c - bs;
   return '<span class="m r col-cut" title="' + esc("In " + Math.round(100 * c) + "% of the kept lineups vs " + Math.round(100 * bs) + "% of the bank") + '">' + Math.round(100 * c) + "%" +
     (Math.abs(gap) >= 0.05 ? '<span class="ar">' + (gap > 0 ? "▲" : "▼") + "</span>" : "") + "</span>" +
-    '<span class="m r col-down ' + (d > 0 ? "up" : d < 0 ? "dn" : "") + '" title="Cut ' + Math.round(100 * c) + "% less field own " + Math.round(own(r)) + '%">' + (d > 0 ? "+" : "") + d + "</span>";
+    (tagsOn() ? deltaCell("bdel", "col-down", d, "Cut " + Math.round(100 * c) + "% less field own " + Math.round(own(r)) + "%") : '<span class="m r col-down ' + (d > 0 ? "up" : d < 0 ? "dn" : "") + '" title="Cut ' + Math.round(100 * c) + "% less field own " + Math.round(own(r)) + '%">' + (d > 0 ? "+" : "") + d + "</span>");
 }
 /* Fill settings and Contest profiles behind one button each (2026-11-24, the operator): red until confirmed for this
    slate, green after; changing a setting (or a profile) after confirming turns it red again. Confirmed: the settings'
@@ -9339,7 +9346,7 @@ function swapActCells(r) {
   return '<span class="m r col-cut col-act" title="' + esc(Math.round(v) + "% in " + a.src.name + " (" + a.src.n.toLocaleString() + " entries) vs our " + Math.round(own(r)) + "%" +
     (sw ? "\n" + sw.all.map(function (x) { return x.name + ": " + Math.round(x.act[r.id]) + "% (" + x.n.toLocaleString() + " entries)"; }).join("\n") : "")) + '">' + Math.round(v) + "%" +
     (sw ? '<span class="sw">\u2195</span>' : "") + "</span>" +
-    '<span class="m r col-down ' + (d > 0 ? "up" : d < 0 ? "dn" : "") + '">' + (d > 0 ? "+" : "") + d + "</span>";
+    (tagsOn() ? deltaCell("bdel", "col-down", d, "The real share less our projected ownership") : '<span class="m r col-down ' + (d > 0 ? "up" : d < 0 ? "dn" : "") + '">' + (d > 0 ? "+" : "") + d + "</span>");
 }
 function swapGrade() {            // the tally's numbers: {games: [...], all: {...}} from the flagship's actuals
   var a = swapActual(); if (!a) return null;
