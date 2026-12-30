@@ -431,7 +431,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   #swapTop { cursor: pointer; font-size: 13px; } #swapTop .pos, #swcTbl .pos { color: var(--live); } #swapTop .swlock { color: var(--warn, #e0a030); }
   .swteams { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; } .swteams span { display: inline-flex; gap: 3px; } .swteams button { height: 28px; padding: 0 9px; font-size: 12px; font-weight: 600; } .swteams button[aria-pressed="true"] { border-color: #6ea8fe; box-shadow: inset 0 0 0 1px #6ea8fe; }
   .swbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; } .swbar button { height: 28px; padding: 0 9px; font-size: 12px; } .swbar button[hidden] { display: none; }
-  .swtw.swc { max-height: 290px; } #swcTbl { min-width: 560px; } #swcTbl th { cursor: default; } #swcTbl td { vertical-align: middle; padding: 2px 6px; } #swcTbl .swcMin { width: 50px; height: 24px; padding: 0 4px; text-align: right; } #swcTbl button { height: 24px; padding: 0 9px; font-size: 12px; margin-right: 3px; }
+  .swtw.swc { max-height: 290px; } #swcTbl { min-width: 560px; } #swcTbl th { cursor: default; } #swcTbl td { vertical-align: middle; padding: 2px 6px; } #swcTbl .swcMin, #swcTbl .swcPj { width: 58px; height: 24px; padding: 0 4px; text-align: right; } #swcTbl button { height: 24px; padding: 0 9px; font-size: 12px; margin-right: 3px; }
   #swcTbl button[aria-pressed="true"] { background: var(--ink, #fff); color: var(--bg, #0b0f17); } #swcTbl .swtag { font-size: 11px; } #swcTbl .swtag.c { color: var(--live); } #swcTbl .swtag.p { color: #6ea8fe; } #swcTbl .swtag.f { color: var(--bad); }
   body.onswap #srcDiff { display: none; } #swapTools table, #swapTools .swbar { font-family: var(--sans, inherit); } #swcTbl td { color: var(--ink, inherit); } #swcTbl td .mut { font-weight: 400; } table.swt.news td[data-c="lock"], table.swt.news td.mono { white-space: nowrap; } table.swt.news td { vertical-align: middle; }
   table.swt.news td .st1 { display: inline-block; margin-right: 12px; } table.swt.news td[data-c="top1"] { color: var(--muted, #8b95a7); }
@@ -8318,7 +8318,7 @@ function newsTag(id) { if (swapLeans()) return state.excl[id] ? "x" : starOn(id)
 function nbaStandShare(r) { return Math.max(nbaLeanFloor(r) / 100, ALIST.spreadCore); }
 function newsSnap() { var p = {}; rows.forEach(function (r) { p[r.id] = [r.status === "Out" ? 0 : Math.round(100 * (proj(r) || 0)) / 100, newsTag(r.id), r.status || ""]; }); return p; }
 function newsBase() { if (!slate) return null; try { var v = JSON.parse(localStorage.getItem(newsKey()) || "null"); return v && v.p && (CBB_ONLY || (v.tags ? 1 : 0) === (tagsOn() ? 1 : 0)) ? v : null; } catch (e) { return null; } }
-function newsBaseSave(why) { if (!slate || !rows || !rows.length || !(CBB_ONLY || nbaToolsOn())) return; try { localStorage.setItem(newsKey(), JSON.stringify({ at: new Date().toISOString(), why: why, tags: tagsOn() ? 1 : 0, p: newsSnap() })); } catch (e) {} swapToolsPaint(); }
+function newsBaseSave(why) { if (!slate || !rows || !rows.length || !(CBB_ONLY || nbaToolsOn())) return; try { localStorage.setItem(newsKey(), JSON.stringify(Object.assign({ at: new Date().toISOString(), why: why, tags: tagsOn() ? 1 : 0, p: newsSnap() }, !CBB_ONLY && ETR ? { etr: rows.reduce(function (o, r) { var e = ETR.by[r.id]; o[r.id] = e ? e.fp : 0; return o; }, {}) } : {}))); } catch (e) {} swapToolsPaint(); }
 // what changed since the baseline: {base, list: [{id, name, p0, p1, t0, t1, s0, s1}], changed {id: 1}, bring [{id, share}], drop {id: 1}}
 function newsChanged() {
   if (swapLeans()) return newsChangedNba();
@@ -8427,14 +8427,14 @@ function swapToolsPaint() {
     return '<span class="newsChg" data-id="' + esc(x.id) + '" style="white-space:nowrap"><b>' + esc(initialLast(x.name)) + "</b> " + esc(bits.join(", ")) +
       (state.proj[x.id] != null ? ' <button type="button" data-newsclr="' + esc(x.id) + '" title="Clear your typed Proj for him (back to the file\u2019s number)" style="height:18px;padding:0 5px;font-size:11px">\u00d7</button>' : "") + "</span>"; }).join(" \u00b7 ");
   var etrLine = !NB ? "" : '<div id="newsEtr">' + (ETR ? "ETR file in this browser: <b>" + esc(ETR.name || "file") + "</b>, loaded " + esc(new Date(ETR.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + " (" + ETR.rows + " rows)" : '<span class="bad">No ETR file loaded in this browser</span>') +
-    ' <button type="button" id="newsEtrLoad" title="Choose ETR\u2019s newest DK file: the News swap compares it with the baseline" style="height:20px;padding:0 6px;font-size:11px">Load a fresher ETR file</button> <span class="mut">The news is whatever a newer ETR file changes: this page reads only the file you load, it does not fetch ETR.</span></div>';
+    ' <button type="button" id="newsEtrLoad" title="Choose ETR\u2019s newest DK file: the News swap compares it with the baseline. The page reads only the file you load; it does not fetch ETR" style="height:20px;padding:0 6px;font-size:11px">Load a fresher ETR file</button></div>';
   var who = NB ? [] : rows.filter(function (r) { return gjListed(r) && !(Date.parse(r.game_start || "") < swapNow()); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   el.innerHTML = '<div id="swapReadyLine" data-ready="' + (R.ready ? 1 : 0) + '"><b>Position swap: ' + esc(R.word) + "</b> \u00b7 " + R.fin + " game" + (R.fin === 1 ? "" : "s") + " final, " + R.prog + " in progress, " + R.tip + " to tip \u00b7 real ownership known for " +
       Math.round(100 * R.known) + "% of your players" + (swapActual() ? "" : " (no standings loaded)") + "</div>" +
     '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: ' + (LN ? "only an Out player you still hold, a typed Proj, a core your entries don\u2019t hold and an X still in a lineup count as the news (load a fresher ETR file and the page as it stood before it becomes the baseline)" : "your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news")) +
       ' <button type="button" id="newsBaseNow" title="Save every player\u2019s projection, tag and status as they are now: the News swap then acts only on what changes after this" style="height:20px;padding:0 6px;font-size:11px">Set baseline to now</button>' +
       " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" + etrLine +
-    (NB ? "" : swcHtml());
+    swcHtml();
   swapTopPaint();
 }
 /* THE LATE SWAP PAGE, tightened (2026-12-30, Jon: "it is just clunky and lots of scrolling ... clicking team buttons like we normally do"). One line for the files, the last upload and
@@ -8442,7 +8442,14 @@ function swapToolsPaint() {
    picked), his minutes (type them there), Gajewski's old and new, both Projs, and His / Mine: His clears the typed Proj and the set Own together. Caught up: Gajewski moved Jon's way and is
    within SWC.near minutes of him, or past him. SWC.undo: each press put back in turn. College, Gajewski mode; nothing here runs a swap or changes a rule. */
 var SWC = { near: 2, undo: [], was: {} };
-function swcRow(r) {
+/* NBA (2026-12-30, Jon: yes to the list): ETR's projection in Gajewski's place and no minutes. Was: ETR's number at the News swap's baseline (the last upload, kept in it), so two files in a
+   row still show the whole move; listed from NEWS_FILE_MIN points. The box types a Proj; caught up: ETR moved Jon's way to within SWC.near points of his, or past it. */
+function swcRowNba(r, B) {
+  var e = ETR && ETR.by[r.id], now = e ? +e.fp || 0 : 0, was = B && B.etr && B.etr[r.id] != null ? +B.etr[r.id] : now, p = state.proj[r.id], w = SWC.was[r.id], on = p != null, dir = now - was, big = Math.abs(dir) >= NEWS_FILE_MIN;
+  return { r: r, d: big ? { minOld: was } : null, his: now, old: was, mine: p != null ? p : w ? w.proj : null, on: on, up: on && big && (p - was) * dir > 0 && (p - now) * (dir > 0 ? 1 : -1) <= SWC.near, hisP: now, mineP: p != null ? p : w ? w.proj : null, set: null, rate: null };
+}
+function swcRow(r, B) {
+  if (!CBB_ONLY) return swcRowNba(r, B);
   var g = gjPer(r), rate = g && +g.min > 0 && g.fp != null ? +g.fp / +g.min : null, sh = sheetP(r.id), d = null, p = state.proj[r.id], set = ownSetOf(r.id), num = function (v) { return v == null || v === "" || !isFinite(+v) ? null : +v; };
   if (SRCDIFF) SRCDIFF.res.forEach(function (c) { if (c.source === "gajewski") c.rows.forEach(function (x) { if (x.id === r.id) d = x; }); });
   var his = g ? num(g.min) : null, old = d && num(d.minOld) != null ? num(d.minOld) : sh && num(sh.gj_min) != null ? num(sh.gj_min) : his, shm = sh ? num(sh.min) : null, imp = p != null && rate ? (p - sheetBump(r.id)) / rate : null;
@@ -8453,31 +8460,33 @@ function swcRow(r) {
   return { r: r, d: d, his: his, old: old, mine: mine, on: on, up: up, hisP: hisP, mineP: mineP, set: set, rate: rate };
 }
 function swcRows() {
-  var t = NEWS_TEAM.t, L = [];
+  var t = NEWS_TEAM.t, L = [], B = CBB_ONLY ? null : newsBase();
   rows.forEach(function (r) {
     if (tipped(r) || (t && r.team !== t)) return;
-    var x = swcRow(r); if (t ? r.status !== "Out" && (x.his > 0 || x.mine > 0 || x.on) || x.d : r.status !== "Out" && (x.on || SWC.was[r.id]) || x.d) L.push(x); });
+    var x = swcRow(r, B); if (t ? r.status !== "Out" && (x.his > 0 || x.mine > 0 || x.on) || x.d : r.status !== "Out" && (x.on || SWC.was[r.id]) || x.d) L.push(x); });
   var gap = function (x) { return x.mineP == null || !x.on ? 0 : Math.abs(x.mineP - x.hisP); };
   return L.sort(function (a, b) { return (b.up ? 1 : 0) - (a.up ? 1 : 0) || gap(b) - gap(a) || b.hisP - a.hisP; });
 }
 function swcHtml() {
-  if (!gjModeOn() || !gjFileOn()) return '<div class="note">Load Gajewski\u2019s file to see what changed.</div>';
+  var NB = !CBB_ONLY, SRC = NB ? "ETR" : "Gajewski", HIS = NB ? "ETR" : "His";
+  if (NB ? !ETR : !gjModeOn() || !gjFileOn()) return '<div class="note">Load ' + SRC + "\u2019s file to see what changed.</div>";
   if (NEWS_TEAM.t && newsTeams().indexOf(NEWS_TEAM.t) < 0) NEWS_TEAM.t = "";
   var t = NEWS_TEAM.t, L = swcRows(), nUp = L.filter(function (x) { return x.up; }).length, G = {}, tn = tonightShare(), m0 = function (v) { return v == null ? "\u2013" : String(Math.round(v)); }, f1 = function (v) { return v == null ? "\u2013" : (+v).toFixed(1); };
   rows.forEach(function (r) { if (r.game && r.team && !tipped(r)) { var x = G[r.game] = G[r.game] || { at: Date.parse(r.game_start || "") || 0, t: {} }; x.t[r.team] = 1; } });
   var btn = function (a, on, txt, tip, cls) { return '<button type="button" ' + a + ' class="' + (cls || "") + '"' + (on == null ? "" : ' aria-pressed="' + on + '"') + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + txt + "</button>"; };
   return '<div class="swteams" id="swcTeams">' + Object.keys(G).sort(function (a, b) { return G[a].at - G[b].at || (a < b ? -1 : 1); }).map(function (g) { var two = g.split("@"); return "<span>" + Object.keys(G[g].t).sort(function (a, b) { return two.indexOf(a) - two.indexOf(b); }).map(function (x) { return btn('data-swteam="' + esc(x) + '"', x === t, esc(x)); }).join("") + "</span>"; }).join("") + "</div>" +
-    '<div class="swbar"><b>What changed</b>' + (t ? ' <span class="mut">' + esc(t) + ", tap it again for everyone</span>" : "") + btn('id="swcLoad"', null, "Load new Gajewski", "The same as Load source files at the top") +
-    (nUp ? btn('id="swcUp"', null, "Use his where he caught up (" + nUp + ")", "Gajewski moved your way and is within " + SWC.near + " minutes of you, or past you. Clears your Proj and your Own for each", "primary") : "") +
-    (t ? btn('id="newsTeamSet"', null, "Use my minutes for " + esc(t), "Save the team on the minutes sheet first. Reads the saved sheet now: each player\u2019s Proj becomes your minutes x Gajewski\u2019s rate") : "") +
+    '<div class="swbar"><b>What changed</b>' + (t ? ' <span class="mut">' + esc(t) + ", tap it again for everyone</span>" : "") + (NB ? "" : btn('id="swcLoad"', null, "Load new Gajewski", "The same as Load source files at the top")) +
+    (nUp ? btn('id="swcUp"', null, (NB ? "Use ETR where it caught up (" : "Use his where he caught up (") + nUp + ")", NB ? "ETR moved your way and is within " + SWC.near + " points of you, or past you. Clears your Proj for each" : "Gajewski moved your way and is within " + SWC.near + " minutes of you, or past you. Clears your Proj and your Own for each", "primary") : "") +
+    (t && !NB ? btn('id="newsTeamSet"', null, "Use my minutes for " + esc(t), "Save the team on the minutes sheet first. Reads the saved sheet now: each player\u2019s Proj becomes your minutes x Gajewski\u2019s rate") : "") +
     '<button type="button" id="newsTeamUndo"' + (SWC.undo.length ? "" : " hidden") + ' title="Puts back the last thing you pressed or typed here">Undo</button> <span class="mut" id="newsTeamMsg">' + esc(NEWS_TEAM.msg) + "</span></div>" +
-    (!L.length ? '<div class="mut">' + (t ? "Nobody on " + esc(t) + " with minutes." : "Nothing: Gajewski hasn\u2019t moved anyone still to play, and no Proj or Own of yours is set.") + "</div>" :
-    '<div class="swtw swc"><table class="swt" id="swcTbl"><thead><tr><th>Player</th><th class="r" title="Your minutes: type a number and press Enter, his Proj becomes it x Gajewski\u2019s rate">My min</th><th class="r">His min</th><th class="r">My proj</th><th class="r">His proj</th><th class="r" title="Projected ownership; yours when you set it">Own</th><th class="r" title="Share of your entries">In</th><th>Use</th></tr></thead><tbody>' +
+    (!L.length ? '<div class="mut">' + (t ? "Nobody on " + esc(t) + (NB ? " with a projection." : " with minutes.") : NB ? "Nothing: ETR hasn\u2019t moved anyone still to play by " + NEWS_FILE_MIN + "+ points since the baseline, and no Proj of yours is set." : "Nothing: Gajewski hasn\u2019t moved anyone still to play, and no Proj or Own of yours is set.") + "</div>" :
+    '<div class="swtw swc"><table class="swt" id="swcTbl"><thead><tr><th>Player</th>' + (NB ? '<th class="r" title="Your number: type it and press Enter">My proj</th><th class="r" title="ETR\u2019s projection at the baseline (your last upload) and now">ETR</th>' : '<th class="r" title="Your minutes: type a number and press Enter, his Proj becomes it x Gajewski\u2019s rate">My min</th><th class="r">His min</th><th class="r">My proj</th><th class="r">His proj</th>') + '<th class="r" title="Projected ownership; yours when you set it">Own</th><th class="r" title="Share of your entries">In</th><th>Use</th></tr></thead><tbody>' +
     L.map(function (x) { var r = x.r, id = esc(r.id), out = r.status === "Out", tg = newsTag(r.id), mv = x.his != null && x.old != null && Math.abs(x.his - x.old) >= 0.5;
       return '<tr data-id="' + id + '"' + (x.up ? ' class="up"' : "") + "><td>" + (tg ? '<b class="swtag ' + tg + '">' + tg.toUpperCase() + "</b> " : "") + esc(r.name) + (t ? "" : ' <span class="mut">' + esc(r.team) + "</span>") + (out ? ' <b class="bad">OUT</b>' : x.up ? ' <b class="pos">caught up</b>' : "") + "</td>" +
+        (NB ? '<td class="r">' + (out ? "" : '<input type="number" class="swcPj" data-id="' + id + '" min="0" max="120" step="0.5" value="' + (x.mineP == null ? "" : f1(x.mineP)) + '" aria-label="My projection for ' + esc(r.name) + '">') + '</td><td class="r">' + (Math.abs(x.his - x.old) >= 0.5 ? f1(x.old) + " \u2192 <b>" + f1(x.his) + "</b>" : f1(x.his)) + '</td><td class="r">' :
         '<td class="r">' + (out ? "" : '<input type="number" class="swcMin" data-id="' + id + '" min="0" max="45" step="1" value="' + (x.mine == null ? "" : Math.round(x.mine)) + '"' + (x.rate ? "" : ' disabled title="No Gajewski rate for him: type his Proj on the board"') + ' aria-label="My minutes for ' + esc(r.name) + '">') + "</td>" +
-        '<td class="r">' + (mv ? m0(x.old) + " \u2192 <b>" + m0(x.his) + "</b>" : m0(x.his)) + '</td><td class="r">' + f1(x.mineP) + '</td><td class="r">' + f1(x.hisP) + '</td><td class="r">' + Math.round(own(r)) + "%" + (x.set != null ? ' <span class="mut">yours</span>' : "") + '</td><td class="r">' + (tn ? Math.round(100 * (tn.c[r.id] || 0) / tn.n) + "%" : "\u2013") + "</td><td>" +
-        (out ? "" : btn('data-swuse="his" data-id="' + id + '"', !x.on, "His", "Gajewski\u2019s number; your Proj and Own for him are cleared") + btn('data-swuse="mine" data-id="' + id + '"' + (x.mineP == null ? " disabled" : ""), x.on, "Mine", "Your number")) + "</td></tr>"; }).join("") + "</tbody></table></div>");
+        '<td class="r">' + (mv ? m0(x.old) + " \u2192 <b>" + m0(x.his) + "</b>" : m0(x.his)) + '</td><td class="r">' + f1(x.mineP) + '</td><td class="r">' + f1(x.hisP) + '</td><td class="r">') + Math.round(own(r)) + "%" + (x.set != null ? ' <span class="mut">yours</span>' : "") + '</td><td class="r">' + (tn ? Math.round(100 * (tn.c[r.id] || 0) / tn.n) + "%" : "\u2013") + "</td><td>" +
+        (out ? "" : btn('data-swuse="his" data-id="' + id + '"', !x.on, HIS, NB ? "ETR\u2019s number; your Proj for him is cleared" : "Gajewski\u2019s number; your Proj and Own for him are cleared") + btn('data-swuse="mine" data-id="' + id + '"' + (x.mineP == null ? " disabled" : ""), x.on, "Mine", "Your number")) + "</td></tr>"; }).join("") + "</tbody></table></div>");
 }
 function swcKeep(ids) { var o = {}; ids.forEach(function (id) { o[id] = { proj: state.proj[id], mm: state.mm && state.mm[id], own: ownSetOf(id) }; }); SWC.undo.push(o); if (SWC.undo.length > 30) SWC.undo.shift(); return o; }
 function swcPut(id, v) {        // one player's Proj, on-his-minutes mark and set Own, together
@@ -8488,7 +8497,7 @@ function swcPut(id, v) {        // one player's Proj, on-his-minutes mark and se
   if (r && Math.abs(proj(r) - b0) >= 0.005 && typeof nudgeLog === "function") nudgeLog(r, b0, v.proj == null ? "clear" : "edit");
 }
 function swcDone(msg) { if (msg != null) NEWS_TEAM.msg = msg; save(); adjustField(); renderPlayers(); swapToolsPaint(); }
-function swcHis(ids) { var o = swcKeep(ids); ids.forEach(function (id) { if (o[id].proj != null || o[id].own != null) SWC.was[id] = o[id]; swcPut(id, {}); }); swcDone(ids.length + (ids.length === 1 ? " player" : " players") + " on Gajewski\u2019s number."); }
+function swcHis(ids) { var o = swcKeep(ids); ids.forEach(function (id) { if (o[id].proj != null || o[id].own != null) SWC.was[id] = o[id]; swcPut(id, {}); }); swcDone(ids.length + (ids.length === 1 ? " player" : " players") + " on " + (CBB_ONLY ? "Gajewski" : "ETR") + "\u2019s number."); }
 function swcMine(id) { var r = byId(id), w = SWC.was[id], v = w && w.proj != null ? w : { proj: mmProj(r), mm: 1, own: w ? w.own : null }; if (state.proj[id] != null || v.proj == null) return; var o = swcKeep([id]); if (v.own == null) v = Object.assign({}, v, { own: o[id].own }); swcPut(id, v); swcDone(initialLast(r.name) + " on your number."); }
 function swcUndo() { var o = SWC.undo.pop(); if (!o) return; Object.keys(o).forEach(function (id) { swcPut(id, o[id]); }); swcDone("Put back."); }
 function swcSetMin(id, m) {
@@ -8496,6 +8505,7 @@ function swcSetMin(id, m) {
   var v = Math.max(0, Math.round(10 * (m * x.rate + sheetBump(id))) / 10), b0 = proj(r), o = swcKeep([id]); swcPut(id, { proj: v, own: o[id].own });
   swcDone(r.name + ": " + m + " min x " + x.rate.toFixed(2) + " = " + v.toFixed(1) + " (was " + b0.toFixed(1) + ")");
 }
+function swcSetProj(id, v) { var r = byId(id); if (!r || !isFinite(v) || v < 0) return; var b0 = proj(r); swcKeep([id]); swcPut(id, { proj: Math.round(10 * v) / 10 }); swcDone(r.name + ": " + v.toFixed(1) + " (was " + b0.toFixed(1) + ")"); }
 function swcTeam(t) { NEWS_TEAM.t = NEWS_TEAM.t === t ? "" : t; NEWS_TEAM.msg = ""; view.team = NEWS_TEAM.t; if ($("team")) $("team").value = view.team; renderPlayers(); swapToolsPaint(); }
 function swapTopPaint() {       // the one line: the files, the last upload, the next lock; the file boxes fold under it once both are in
   var el = $("swapTop"), D = $("swapFiles"); if (!el || !D) return;
@@ -9660,7 +9670,7 @@ document.addEventListener("click", function (e) {
   if (t.getAttribute("data-newsclr")) { var cid = t.getAttribute("data-newsclr"), cr = byId(cid), b0 = cr ? proj(cr) : 0; delete state.proj[cid]; if (cr && typeof nudgeLog === "function") nudgeLog(cr, b0, "clear"); save(); renderPlayers(); swapToolsPaint(); }
 });
 $("cbbProc").addEventListener("change", function () { swapToolsPaint(); });
-$("swapTools").addEventListener("change", function (e) { if (e.target.classList.contains("swcMin") && e.target.value !== "") swcSetMin(e.target.dataset.id, parseFloat(e.target.value)); });
+$("swapTools").addEventListener("change", function (e) { if (e.target.classList.contains("swcMin") && e.target.value !== "") swcSetMin(e.target.dataset.id, parseFloat(e.target.value)); if (e.target.classList.contains("swcPj") && e.target.value !== "") swcSetProj(e.target.dataset.id, parseFloat(e.target.value)); });
 // a tag, an Out mark or a Proj typed on the board while Late swap is open: the News line follows (not while typing in it)
 ["click", "change"].forEach(function (evn) { document.addEventListener(evn, function (e) {
   if (!$("swapTools") || $("swapTools").hidden || (e.target && e.target.closest && e.target.closest("#swapTools"))) return;

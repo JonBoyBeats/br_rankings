@@ -57,7 +57,7 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
              line: $("newsLine").textContent, etr: $("newsEtr") ? $("newsEtr").textContent : "", setMin: !!$("newsSet"), loadBtn: !!$("newsEtrLoad") };
   });
   check("NBA, Process: Lean / Core: NEWS SWAP and POSITION SWAP in LATE SWAP's place; no Set minutes; the ETR line names the loaded file and offers a fresher one",
-        setup.n === 12 && setup.news && setup.pos && setup.run && setup.on && setup.nb && !setup.setMin && setup.loadBtn && /etr_v1\.csv/.test(setup.etr) && /does not fetch ETR/.test(setup.etr), JSON.stringify(setup));
+        setup.n === 12 && setup.news && setup.pos && setup.run && setup.on && setup.nb && !setup.setMin && setup.loadBtn && /etr_v1\.csv/.test(setup.etr), JSON.stringify(setup));
   check("no baseline yet: the News line says so, in NBA's words", !setup.base0 && /no baseline saved/.test(setup.line) && /fresher ETR file/.test(setup.line), setup.line);
 
   // a baseline, then nothing changed
@@ -93,6 +93,15 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   await ingest({ [pick.C]: pick.fpC + 1 }, "etr_v4_small.csv", pick.C);
   const small = await pg.evaluate(async (P) => { const C = newsChanged(), msg = await swapNewsRun(); return { ch: C.changed[P.C], n: C.list.length, steps: T.steps().length, msg }; }, pick);
   check("a small move in a fresher file (1 point, under the 2 points an ETR change needs to be news): not listed, no swap", small.ch === undefined && small.n === 0 && small.steps === 0, JSON.stringify(small));
+  // What changed (2026-12-30): ETR's move since the baseline, my number against it, one press back to ETR, Undo, the box, the team button
+  await pg.evaluate(([C, v]) => { state.proj[C] = v; save(); renderPlayers(); }, [pick.C, pick.fpC + 20]);
+  await ingest({ [pick.C]: pick.fpC + 10 }, "etr_v4b.csv", pick.C); await ingest({ [pick.C]: pick.fpC + 19 }, "etr_v4c.csv", pick.C);
+  const wc = await pg.evaluate(([C, f]) => { swapToolsPaint(); const tr = () => document.querySelector('#swcTbl tr[data-id="' + C + '"]'), o = { up: swcRows().filter(x => x.up).map(x => x.r.id).join(), old: swcRows().find(x => x.r.id === C).old, txt: tr().textContent, own: !!document.querySelector("#players [data-ownset]"), mins: !!document.querySelector(".swcMin") || !!$("newsTeamSet") || !!$("swcLoad") };
+    $("swcUp").click(); o.etr = [state.proj[C] == null, proj(byId(C))]; tr().querySelector('[data-swuse="mine"]').click(); o.mine = proj(byId(C)); swcUndo(); swcUndo(); o.undo = proj(byId(C));
+    const i = tr().querySelector(".swcPj"); i.value = "33.5"; i.dispatchEvent(new Event("change", { bubbles: true })); o.typed = state.proj[C];
+    const t = byId(C).team; document.querySelector('[data-swteam="' + t + '"]').click(); o.team = view.team === t && document.querySelectorAll("#swcTbl tbody tr").length > 4 && [...document.querySelectorAll("#swcTbl tbody tr")].every(e => byId(e.dataset.id).team === t); document.querySelector('[data-swteam="' + t + '"]').click(); o.off = view.team;
+    delete state.proj[C]; SWC.undo = []; SWC.was = {}; NEWS_TEAM.msg = ""; save(); renderPlayers(); swapToolsPaint(); o.pub = /"etr"/.test(JSON.stringify(state)); return o; }, [pick.C, pick.fpC]);
+  check("What changed on NBA: ETR's number at the baseline -> now across two files; caught up within 2 points of mine; ETR / Mine, Undo, the Proj box and the team button; no minutes, no Own box", wc.up === pick.C && Math.abs(wc.old - pick.fpC) < 1e-9 && /caught up/.test(wc.txt) && /\u2192/.test(wc.txt) && !wc.own && !wc.mins && wc.etr[0] && Math.abs(wc.etr[1] - pick.fpC - 19) < 1e-9 && Math.abs(wc.mine - pick.fpC - 20) < 0.06 && Math.abs(wc.undo - pick.fpC - 20) < 0.06 && wc.typed === 33.5 && wc.team && wc.off === "" && !wc.pub, JSON.stringify([wc, pick.fpC]));
   await ingest({ [pick.C]: 95 }, "etr_v5_big.csv", pick.C);
   const big = await pg.evaluate(async (P) => {
     const msg = await swapNewsRun(), st = T.steps(), a = T.after();
