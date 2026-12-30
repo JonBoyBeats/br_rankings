@@ -429,7 +429,7 @@ Lineups within the sim's own noise of the night's best (the cut's idea board), a
 - 2026-12-23_158520: 6 lineups from 2 ideas
 - 2026-12-28_158524: 4 lineups from 1 idea
 - 2026-12-29_158989: 8 lineups from 2 ideas
-- 2026-12-30_158965: 12 lineups from 2 ideas
+- 2026-12-30_158965: 16 lineups from 3 ideas
 
 
 ## Teammate zero-sum in the sim vs PREVIOUS (from 2026-12-04; F8, the operator)

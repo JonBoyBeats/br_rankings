@@ -2,7 +2,7 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2026-12-30T16:28:16+00:00",
+  "generated": "2026-12-30T17:05:44+00:00",
   "through": "2026-12-29",
   "nights": 40,
   "note": "40 nights (51 slates), 2026-11-16 to 2026-12-29. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
@@ -3260,7 +3260,7 @@
   },
   {
    "title": "Tier A per night (display only)",
-   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 3 lineups from 1 idea - 2026-12-19_158512: 6 lineups from 2 ideas - 2026-12-20_158514: 2 lineups from 2 ideas - 2026-12-21_158516: 14 lineups from 4 ideas - 2026-12-22_158518: 1 lineup from 1 idea - 2026-12-23_158520: 6 lineups from 2 ideas - 2026-12-28_158524: 4 lineups from 1 idea - 2026-12-29_158989: 8 lineups from 2 ideas - 2026-12-30_158965: 12 lineups from 2 ideas"
+   "note": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas. - 2026-12-18_158507: 12 lineups from 3 ideas - 2026-12-19_158509: 3 lineups from 1 idea - 2026-12-19_158512: 6 lineups from 2 ideas - 2026-12-20_158514: 2 lineups from 2 ideas - 2026-12-21_158516: 14 lineups from 4 ideas - 2026-12-22_158518: 1 lineup from 1 idea - 2026-12-23_158520: 6 lineups from 2 ideas - 2026-12-28_158524: 4 lineups from 1 idea - 2026-12-29_158989: 8 lineups from 2 ideas - 2026-12-30_158965: 16 lineups from 3 ideas"
   },
   {
    "title": "Teammates sharing points in the sim (F8)",
@@ -4981,7 +4981,7 @@
      "- 2026-12-23_158520: 6 lineups from 2 ideas",
      "- 2026-12-28_158524: 4 lineups from 1 idea",
      "- 2026-12-29_158989: 8 lineups from 2 ideas",
-     "- 2026-12-30_158965: 12 lineups from 2 ideas",
+     "- 2026-12-30_158965: 16 lineups from 3 ideas",
      ""
     ],
     "headline": "Lineups within the sim's own noise of the night's best (the cut's idea board), and from how many ideas.",

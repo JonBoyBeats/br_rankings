@@ -158,14 +158,14 @@
      "drafted": 99.8
     },
     {
-     "player": "Josh Giddey",
-     "adp": 29.3,
-     "drafted": 99.6
-    },
-    {
      "player": "Jalen Suggs",
      "adp": 29.3,
      "drafted": 98.8
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 29.3,
+     "drafted": 99.6
     },
     {
      "player": "Anthony Black",
@@ -288,14 +288,14 @@
      "drafted": 1.9
     },
     {
-     "player": "Robert Williams",
-     "adp": 36.0,
-     "drafted": 0.1
-    },
-    {
      "player": "Brook Lopez",
      "adp": 36.0,
      "drafted": 0.3
+    },
+    {
+     "player": "Robert Williams",
+     "adp": 36.0,
+     "drafted": 0.1
     },
     {
      "player": "Damian Lillard",
@@ -1160,14 +1160,14 @@
      "drafted": 3.0
     },
     {
-     "player": "Nic Claxton",
-     "adp": 35.8,
-     "drafted": 5.0
-    },
-    {
      "player": "Baba Miller",
      "adp": 35.8,
      "drafted": 3.6
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.8,
+     "drafted": 5.0
     },
     {
      "player": "Zach LaVine",
@@ -1180,14 +1180,14 @@
      "drafted": 2.2
     },
     {
-     "player": "Day'Ron Sharpe",
-     "adp": 35.9,
-     "drafted": 1.8
-    },
-    {
      "player": "Toumani Camara",
      "adp": 35.9,
      "drafted": 7.8
+    },
+    {
+     "player": "Day'Ron Sharpe",
+     "adp": 35.9,
+     "drafted": 1.8
     },
     {
      "player": "Caleb Wilson",
@@ -1943,12 +1943,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Josh Giddey",
+     "player": "Jalen Suggs",
      "adp": 29.3,
      "drafted": 98.7
     },
     {
-     "player": "Jalen Suggs",
+     "player": "Josh Giddey",
      "adp": 29.3,
      "drafted": 98.7
     },
@@ -2099,7 +2099,7 @@
     }
    ],
    "first_below_100": {
-    "player": "Josh Giddey",
+    "player": "Jalen Suggs",
     "adp": 29.3,
     "drafted": 98.7
    },
@@ -2751,14 +2751,14 @@
      "drafted": 100.0
     },
     {
-     "player": "Josh Giddey",
-     "adp": 29.3,
-     "drafted": 97.1
-    },
-    {
      "player": "Jalen Suggs",
      "adp": 29.3,
      "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 29.3,
+     "drafted": 97.1
     },
     {
      "player": "Anthony Black",
@@ -3503,12 +3503,12 @@
      "drafted": 100.0
     },
     {
-     "player": "Josh Giddey",
+     "player": "Jalen Suggs",
      "adp": 29.3,
      "drafted": 100.0
     },
     {
-     "player": "Jalen Suggs",
+     "player": "Josh Giddey",
      "adp": 29.3,
      "drafted": 100.0
     },
