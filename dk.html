@@ -240,6 +240,8 @@
   #players.tagcols .row .col-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Tags view (2026-12-24): Mins / Floor / Ceil, whole points; green for good and red for bad, deeper to +-5; nothing at 0 */
   .row .tgv { border-radius: 4px; font-weight: 600; color: var(--ink); padding: 0 4px; margin: 0 1px; align-self: center; line-height: 22px; }
+  .row input.proj { -moz-appearance: textfield; appearance: textfield; } .row input.proj::-webkit-inner-spin-button, .row input.proj::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .row .mmb { cursor: pointer; } .row .mmb:hover { box-shadow: inset 0 0 0 1px var(--muted); } .row .mmon { box-shadow: inset 0 0 0 2px #6aa9ff !important; }
   .row .tgv.tg0 { font-weight: 400; color: var(--muted); }
   .row .tgp1 { background: color-mix(in srgb, var(--live) 14%, transparent); } .row .tgp2 { background: color-mix(in srgb, var(--live) 26%, transparent); }
   .row .tgp3 { background: color-mix(in srgb, var(--live) 38%, transparent); } .row .tgp4 { background: color-mix(in srgb, var(--live) 52%, transparent); }
@@ -757,6 +759,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </div>
   <div class="note bad" id="gjHoldLine" hidden></div>
   <div class="note" id="cfLine" hidden></div>
+  <div class="note" id="mmTeam" hidden></div>
   <div class="note" id="tagLine" hidden></div>
   <div class="note" id="leanLine" hidden></div>
   <div id="srcDiff" hidden></div>
@@ -1367,7 +1370,7 @@ async function sheetLoad(force) {
   if (SHEET.key !== key) return;       // the slate changed while it loaded
   SHEET = { key: key, doc: doc, why: why };
   if (sheetApply()) save();
-  applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); sheetPaint(); blendLine();
+  mmFollow(); applyOuts(); renderPlayers(); if (view.panel) renderTeamPanel(); sheetPaint(); blendLine();
 }
 function sheetSummary() {       // the build's record: what the sheet held and what it set (ids and counts; never a Gajewski number)
   if (!SHEET.doc) return null;
@@ -2808,7 +2811,7 @@ function tagLinePaint() {
     "tags ask for " + (Math.round(10 * M.lo) / 10) + " of 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
 }
 /* 2026-12-30 (Jon): the list shows Own, Nat, WORTH (tagWorth, in the COST run) and the minutes delta: his sheet's minutes less Gajewski's, from the saved
-   sheet, no draw needed, shown only (it never enters the projection the lineups are ranked on). 203 player-nights at 15+ Gajewski minutes: 4+ over, they beat
+   sheet, no draw needed; it enters a projection only for a player he taps (mmToggle). 203 player-nights at 15+ Gajewski minutes: 4+ over, they beat
    his minutes 9 of 12 times. PREVIOUS (12-24 to 12-29): Floor and Ceil, points from Gajewski's minutes to his Low and High against tonight's typical player: past
    the delta inside them they told nothing (0.02 and 0.00 against the points over projection).
    COST is its own button, before the bank; every lineup it draws is thrown away (nothing reaches the bank). By default it is the FREE DRAW
@@ -2819,6 +2822,8 @@ function tagLinePaint() {
 var TAGROW = null;      // id -> the view's row, for the player list's columns (rebuilt each render)
 var TAG_VIEW_K = { natd: 1, worth: 1, mdl: 1 };
 var COSTV = null, TAGVIEW = { busy: "", running: false };
+function costSig() { return fvbHash(JSON.stringify(rows.map(function (r) { return [r.id, r.status === "Out" ? 0 : Math.round(10 * (proj(r) || 0))]; }))); }
+function costStale() { return !!(COSTV && COSTV.sig != null && COSTV.sig !== costSig()); }
 function costKey() { return "dktags:cost3:" + (slate ? slate.draft_group_id : ""); }
 function costLoad() { COSTV = null; try { var v = JSON.parse(localStorage.getItem(costKey()) || "null"); if (v && v.rows) COSTV = v; } catch (e) {} }
 function costEntries() { var n = 0; try { var e = entriesN(); Object.keys(e).forEach(function (c) { n += +e[c] || 0; }); } catch (x) {} return n > 0 ? n : 70; }
@@ -2892,7 +2897,7 @@ async function costRun() {
     var W = await tagWorth(dr, pj);
     var pool = rows.filter(usable), R = {};
     pool.forEach(function (r) { R[r.id] = Object.assign({ share: Math.round(1000 * (fn ? (fc[r.id] || 0) / fn : 0)) / 1000 }, W[r.id]); });
-    COSTV = { at: new Date().toISOString(), ms: Date.now() - t0, E: E, baseE: avgTop(fv, E), free: fn, players: pool.length, rows: R };
+    COSTV = { sig: costSig(), at: new Date().toISOString(), ms: Date.now() - t0, E: E, baseE: avgTop(fv, E), free: fn, players: pool.length, rows: R };
     try { localStorage.setItem(costKey(), JSON.stringify(COSTV)); } catch (e) {}
     TAGVIEW.busy = "";
   } catch (e) { TAGVIEW.busy = "failed: " + e.message; }
@@ -2919,7 +2924,61 @@ function tagSrc() { return CBB_ONLY ? "Gajewski's" : "ETR's"; }      // whose pr
 function tagViewHead(k) {
   if (k === "natd") return "Nat \u0394: his natural share (how often he comes up in the Cost run's free draw, no tags, no caps) less his projected ownership. + the field is lighter on him than his projection says, \u2212 heavier. Press COST for it.";
   if (k === "worth") return "Worth: your best " + TAGS.worthN + " lineups with him against your best " + TAGS.worthN + " without him, in " + tagSrc() + " points a lineup. + going without him costs you, \u2212 using him costs you, near 0 it hardly matters. About eight players can be above 0. One player at a time: several together cost more. Press COST for it.";
-  return "\u0394 min: your minutes (the sheet) less Gajewski's. + you have him playing more, \u2212 less. Hover a number to see whether you set his minutes yourself." + (SHEET.doc ? "" : " Load my sheet for it.");
+  return "\u0394 min: your minutes (the sheet) less Gajewski's. + you have him playing more, \u2212 less. Tap a number to use your minutes at Gajewski's rate for his Proj; tap again to undo." + (SHEET.doc ? "" : " Load my sheet for it.");
+}
+/* USE MY MINUTES (Jon, 2026-12-30: "utilize my mins and gajewski ppm to update, like on some of the bigger players he is missing or has wrong read on"): a tap on
+   a player's minutes delta makes his Proj = the sheet's minutes x Gajewski's points a minute (+ the sheet's bump), a typed Proj like any other (lineups, field and
+   COST use it); a second tap puts Gajewski's number back. One player at a time, never by itself. state.mm: the ones set this way, kept in step when a newer sheet or
+   Gajewski file is read; typing in the Proj box takes him off it. His last three graded slates, 17 players he had 4+ over: they averaged 18.3 points, Gajewski had
+   15.0, this 20.1 (single players still miss by about as much either way: 9.1 against 7.9). */
+// a teammate's out moves his number: not in Gajewski mode (his file's number stands), unless he is on ours
+function mateMoves(r) { return !!minScale[r.id] && Math.abs(minScale[r.id] - 1) > 0.005 && (!gjModeOn() || !!(state.gjOurs && state.gjOurs[r.id])); }
+function mmProj(r) {
+  var x = sheetP(r.id), g = gjPer(r); if (!CBB_ONLY || !gjModeOn() || !x || x.min == null || !g || !(+g.min > 0) || g.fp == null || r.status === "Out") return null;
+  return Math.max(0, Math.round(10 * (+x.min * +g.fp / +g.min + sheetBump(r.id))) / 10);
+}
+function mmIs(r) { var v = mmProj(r); return v != null && state.proj[r.id] != null && Math.abs(state.proj[r.id] - v) < 0.05; }
+function mmToggle(id) {
+  var r = byId(id), v = r && mmProj(r); if (v == null) return;
+  var b0 = proj(r), on = mmIs(r); state.mm = state.mm || {};
+  if (on) { delete state.proj[id]; delete state.mm[id]; } else { state.proj[id] = v; state.mm[id] = 1; }
+  if (Math.abs(proj(r) - b0) >= 0.005) nudgeLog(r, b0, on ? "clear" : "edit");
+  save(); renderPlayers(); if (view.panel) renderTeamPanel();
+}
+/* The whole team (Jon, 2026-12-30: "in the case of duke where gajewski has a player wrong, I would want to sort by the team and make sure things are how they should be"):
+   with one team picked in the filter, a button sets every player on it to the sheet's minutes at Gajewski's rate, and takes them all back. Marking a player out moves
+   nobody else's Proj in Gajewski mode; this does, from the sheet he has made for the team. */
+function mmTeamOf(t) {        // {diff: the ones that would move, on: the ones on his minutes, sum: his minutes over the players not out, lost: [out here, minutes on the sheet], norate}
+  var o = { diff: [], on: [], sum: 0, lost: [], norate: [] };
+  rows.forEach(function (r) {
+    if (r.team !== t) return; var x = sheetP(r.id), m = x && x.min != null ? +x.min : null; if (m == null) return;
+    if (r.status === "Out") { if (m > 0) o.lost.push(r); return; }
+    o.sum += m; var v = mmProj(r); if (v == null) { if (m > 0) o.norate.push(r); return; }
+    if (mmIs(r)) { if (state.mm && state.mm[r.id]) o.on.push(r); } else if (Math.abs(v - proj(r)) >= 0.05) o.diff.push(r);
+  });
+  return o;
+}
+function mmTeamPaint() {
+  var el = $("mmTeam"), t = view.team; el.hidden = !(CBB_ONLY && t && tagsOn() && gjModeOn() && gjFileOn()); if (el.hidden) return;
+  if (!(SHEET.doc && SHEET.doc.teams && SHEET.doc.teams[t])) { el.textContent = "Save " + t + " on the minutes sheet, then Load my sheet, to use your minutes for the whole team."; return; }
+  var o = mmTeamOf(t), nm = function (a) { return a.map(function (r) { return esc(initialLast(r.name)); }).join(", "); }, s = Math.round(10 * o.sum) / 10;
+  el.innerHTML = (o.diff.length ? '<button type="button" id="mmTeamSet" style="height:28px" title="Each player\'s Proj becomes your minutes on the sheet at Gajewski\'s points a minute. Tap a player\'s Min \u0394 to change just him">Use my minutes for ' + esc(t) + " (" + o.diff.length + ")</button> " : "") +
+    (o.on.length ? '<button type="button" id="mmTeamClr" style="height:28px">Back to Gajewski</button> ' : "") +
+    "<span>" + (o.on.length ? o.on.length + " on your minutes. " : "") + "Your " + esc(t) + " minutes: " + (Math.abs(s - 200) < 0.5 ? s : '<b class="bad">' + s + " of 200</b>") + "." +
+    (o.lost.length ? ' <b class="bad">' + nm(o.lost) + (o.lost.length > 1 ? " are" : " is") + " out here but still " + (o.lost.length > 1 ? "have" : "has") + " minutes on your sheet: set 0 there, Fit rest, Save, then Load my sheet.</b>" : "") +
+    (o.norate.length ? " No Gajewski rate for " + nm(o.norate) + ": type the Proj." : "") + "</span>";
+}
+function mmTeamSet(t, on) {
+  var o = mmTeamOf(t); state.mm = state.mm || {};
+  (on ? o.diff : o.on).forEach(function (r) { var b0 = proj(r); if (on) { state.proj[r.id] = mmProj(r); state.mm[r.id] = 1; } else { delete state.proj[r.id]; delete state.mm[r.id]; } if (Math.abs(proj(r) - b0) >= 0.005) nudgeLog(r, b0, on ? "edit" : "clear"); });
+  save(); renderPlayers(); if (view.panel) renderTeamPanel();
+}
+function mmFollow() {        // a newer sheet or Gajewski file: the ones on his minutes move with it
+  var ch = false; Object.keys(state && state.mm || {}).forEach(function (id) {
+    if (state.proj[id] == null) { delete state.mm[id]; ch = true; return; }
+    var r = byId(id), v = r && mmProj(r); if (v == null || Math.abs(v - state.proj[id]) < 0.05) return;
+    var b0 = proj(r); state.proj[id] = v; nudgeLog(r, b0, "edit"); ch = true; });
+  if (ch) save();
 }
 // one cell of the Tags view: the natural delta, Worth or the minutes delta, on the one colour scale (HEAT)
 function tagViewCell(r, k, v) {
@@ -2938,14 +2997,16 @@ function tagViewCell(r, k, v) {
   else tip = "You have him at " + mn(x.hm) + " minutes, Gajewski at " + mn(x.gm) + (x.typed == null ? "" : x.typed ? ". You set it yourself" : ". The sheet's draft: you didn't change it");
   if (v == null) return '<span class="m r col-msrc" data-v="' + k + '" title="' + esc(tip) + '"></span>';
   var n = (v < 0 ? -1 : 1) * Math.round(Math.abs(v)) || 0;      // halves away from 0
-  return '<span class="m r col-msrc' + heatCls(k, n) + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + sgnInt(n) + "</span>";
+  var mv = mmProj(r), on = mv != null && mmIs(r), can = mv != null && (on || n);
+  if (can) tip += on ? ". Proj " + mv.toFixed(1) + " is your minutes at Gajewski's rate. Tap to go back to his number" : ". Tap to use yours at his rate: Proj " + (gjProj(r) || 0).toFixed(1) + " \u2192 " + mv.toFixed(1);
+  return '<span class="m r col-msrc' + heatCls(k, n) + (can ? " mmb" + (on ? " mmon" : "") + '" role="button" tabindex="0" data-mm="' + esc(r.id) : "") + '" data-v="' + k + '" data-n="' + n + '" title="' + esc(tip) + '">' + sgnInt(n) + "</span>";
 }
 function tagCostPaint() {        // the COST button, its (?) and the help under them; when it ran shows on the status line (topPaint)
   var el = $("tagCost"), on = tagsOn(), V = COSTV; el.hidden = !on; if (!on) { $("costHelp").hidden = true; return; }
-  el.innerHTML = '<button type="button" id="costRun"' + (V ? "" : ' class="primary"') + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
+  el.innerHTML = '<button type="button" id="costRun"' + (V && !costStale() ? "" : ' class="primary"') + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
     '<button type="button" id="costHelpBtn" aria-expanded="' + !$("costHelp").hidden + '" title="The order, and what each column says">?</button>';
   $("costHelp").innerHTML = (!CBB_ONLY ? "The order: load ETR's file, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR's), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further. Lineups are ranked on ETR's projection." :
-    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Min (Gajewski's), Min \u0394 (yours on the sheet less his; the hover says whether you set them), Own (the field), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further; hover a number for its parts. Your minutes are shown here only: lineups are ranked on Gajewski's projection.") +
+    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Min (Gajewski's), Min \u0394 (yours on the sheet less his; tap it to make his Proj your minutes at Gajewski's rate, tap again to undo), Own (the field), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further; hover a number for its parts. Lineups are ranked on Gajewski's projection, and on yours for the players you tapped or typed.") +
     (V ? '<br><span id="costMeta">Last COST run: ' + V.players + " players, " + V.free + " free lineups in " + Math.round(V.ms / 1000) + " s, for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points.</span>" : "");
 }
 /* The status line at the top (2026-12-29, Jon: "a lot of words and sections up here"): what the night needs, each done (green) or still to do (red), and
@@ -2961,7 +3022,7 @@ function topPaint() {
     if (fieldBtnOn()) { var w = fieldStale(), bz = FVB.busy && FVB.busy.indexOf(slate.draft_group_id + "|") === 0;
       A("field", bz ? null : !w, bz ? "Field building " + Math.round(100 * FVB.prog) + "%" : !w ? "Field \u2713 " + hm(FB.at) : /not built/.test(w) ? "Field \u2717 not built" : "Field \u2717 out of date, rebuild", w || "Built on your current marks"); }
   } else { A("etr", !!ETR, ETR ? "ETR \u2713 " + hm(ETR.at) : "ETR \u2717 not loaded", ETR && ETR.name); }
-  if (tagsOn()) A("cost", TAGVIEW.running ? null : /^failed/.test(TAGVIEW.busy) ? false : !!COSTV, "COST " + (TAGVIEW.busy || (COSTV ? "\u2713 " + hm(COSTV.at) : "\u2717 not run")), COSTV ? "It doesn't rerun by itself: press COST again if projections change" : "Fills Nat and Worth");
+  if (tagsOn()) A("cost", TAGVIEW.running ? null : /^failed/.test(TAGVIEW.busy) ? false : !!COSTV && !costStale(), "COST " + (TAGVIEW.busy || (!COSTV ? "\u2717 not run" : costStale() ? "\u2717 projections changed, run again" : "\u2713 " + hm(COSTV.at))), COSTV ? "Nat and Worth are from the run at " + hm(COSTV.at) : "Fills Nat and Worth");
   if (CBB_ONLY) srcSumParts().forEach(function (x) { if ((x.c === "warn" || x.c === "bad") && !/^No Gajewski file|^Field: building|^Storage full/.test(x.t)) A("more", x.c === "warn" ? null : false, x.t, x.tip); });
   else if (!$("srcSaveLine").hidden) A("more", false, "Not saved in this browser", $("srcSaveLine").textContent);
   if (typeof SYNC !== "undefined" && SYNC.err) A("more", false, "Sync: " + SYNC.err);
@@ -2970,7 +3031,7 @@ function topPaint() {
 }
 function renderPlayers() {
   TAGROW = null; if (tagsOn()) { var tcv = tagCost(); if (tcv) { TAGROW = {}; tcv.all.forEach(function (x) { TAGROW[x.id] = x; }); } }
-  cfLinePaint(); tagLinePaint(); if (!TAGVIEW.running) tagCostPaint();
+  cfLinePaint(); tagLinePaint(); mmTeamPaint(); if (!TAGVIEW.running) tagCostPaint();
   fieldBuildPaint(); topPaint();
   fragileMemo = null;          // outs, Proj edits and the scan all move it: recomputed each render
   var list = rows.filter(function (r) {
@@ -3191,11 +3252,11 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       (sitRisk(r) ? '<span class="tag sit" title="' + esc("Sit risk: " + Math.round(100 * r.p_play) + "% to play" + (r.p_play_why ? " \u2014 " + r.p_play_why : "") + ". Check news before lock.") + '">sit risk</span>' : "");
     var moreTxt = [], more = (nw ? '<span class="tag k-' + nw.kind + '" title="' + esc("@" + nw.author + ", " + ago(nw.at) + ": " + nw.text) + '">' + (nw.late ? "late " : "") + (nw.kind === "questionable" ? "news: Q" : "news: " + nw.kind) + "</span>" : "") +
       (fragileMap()[r.id] ? '<span class="tag frag" title="' + esc("Fragile: " + fragileMap()[r.id].join("; ")) + '">fragile</span>' : "") +
-      (minScale[r.id] && Math.abs(minScale[r.id] - 1) > 0.005 ? '<span class="tag" title="A teammate you ruled out: his minutes ' + (r.min || 0).toFixed(1) +
+      (mateMoves(r) ? '<span class="tag" title="A teammate you ruled out: his minutes ' + (r.min || 0).toFixed(1) +
         " -> " + ((r.min || 0) * minScale[r.id]).toFixed(1) + '">' + (minScale[r.id] > 1 ? "+" : "") + Math.round((r.min || 0) * (minScale[r.id] - 1)) + " min</span>" : "") + statusConflict(r);
     if (nw) moreTxt.push((nw.late ? "late " : "") + "news: " + nw.kind + " (@" + nw.author + ": " + nw.text + ")");
     if (fragileMap()[r.id]) moreTxt.push("Fragile: " + fragileMap()[r.id].join("; "));
-    if (minScale[r.id] && Math.abs(minScale[r.id] - 1) > 0.005) moreTxt.push((minScale[r.id] > 1 ? "+" : "") + Math.round((r.min || 0) * (minScale[r.id] - 1)) + " min from a teammate you ruled out");
+    if (mateMoves(r)) moreTxt.push((minScale[r.id] > 1 ? "+" : "") + Math.round((r.min || 0) * (minScale[r.id] - 1)) + " min from a teammate you ruled out");
     var tags = (keep ? '<span class="tkeep">' + keep + "</span>" : "") + (more ? '<span class="tmore" title="' + esc(moreTxt.join("\n") || "") + '">' + more + "</span>" : "");
     // the actions (Mark out / Play him, use / drop the deep bench or a punt) in the fixed L / X group, never clipped
     var act = r.zero_gp ? '<button type="button" class="zback act" data-id="' + esc(r.id) + '" title="Undo 0 games: his projection back to the unadjusted number">back</button>' :
@@ -3211,7 +3272,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
         '<button type="button" class="qout act" title="' +
         (state.outs[r.id] ? "Undo out: put him back as Questionable" : "Mark out: rule him out, his teammates share his minutes (200 for the team)") + '">' +
         (state.outs[r.id] ? "undo" : "out") + "</button>" :
-      r.status !== "Out" ? '<button type="button" class="qout act" title="Mark out: rule him out (late news), his teammates share his minutes (200 for the team) and the field swaps him">out</button>' : "";
+      r.status !== "Out" ? '<button type="button" class="qout act" title="' + (gjModeOn() ? "Mark out: in none of your lineups, and the field swaps him. His teammates' Projs don't move: pick the team in the filter and use your minutes, or load a newer Gajewski file" : "Mark out: rule him out (late news), his teammates share his minutes (200 for the team) and the field swaps him") + '">out</button>' : "";
     var edited = state.proj[r.id] != null, sc = scanRowOf(r.id);
     var cls = "row" + (starOn(r.id) ? " starred" : "") + (state.lock[r.id] ? " locked" : "") + (state.excl[r.id] || r.deepOut ? " excluded" : "") + (r.status === "Out" ? " out" : ""), ck = ckm && ckm[r.id];
     if (ck && ck.level) cls += " ck" + ck.level;
@@ -10680,7 +10741,7 @@ function srcIngest(files) {
     $("srcSaveLine").hidden = saved;
     $("srcSaveLine").textContent = saved ? "" : "Couldn't save the source files in this browser (its storage is full): they're used for this visit only; a reload drops them.";
     store(srcPrevKey(), prev); store(srcDiffKey(), meta);
-    blendLoad(); renderPlayers();
+    blendLoad(); mmFollow(); renderPlayers();
     srcBank(files).then(function (res) { return srcMark(dg, files, res); });
   }
 }
@@ -10800,7 +10861,10 @@ $("srcDiff").addEventListener("click", function (e) {
 });
 $("clearLx").addEventListener("click", function () { state.lock = {}; state.excl = {}; state.cap = {}; state.floor = {}; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); });
 $("sfClear").addEventListener("click", function () { var m = clearScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });
+$("mmTeam").addEventListener("click", function (e) { if (e.target.id === "mmTeamSet") mmTeamSet(view.team, true); else if (e.target.id === "mmTeamClr") mmTeamSet(view.team, false); });
+$("players").addEventListener("keydown", function (e) { var m = e.key === "Enter" && e.target.dataset && e.target.dataset.mm; if (m) { e.preventDefault(); mmToggle(m); } });
 $("players").addEventListener("click", function (e) {
+  var mmb = e.target.closest("[data-mm]"); if (mmb) { mmToggle(mmb.dataset.mm); return; }
   if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
   var h = e.target.closest("[data-sort]");
   if (h && cutView()) { var cs0 = h.dataset.sort; view.cutDir = (view.cutSort || "cut") === cs0 ? -(view.cutDir || -1) : (cs0 === "name" ? 1 : -1); view.cutSort = cs0; renderPlayers(); return; }
@@ -10879,6 +10943,7 @@ function rowChange(e) {
   var id = row.dataset.id, r = rows.find(function (x) { return x.id === id; });
   if (e.target.classList.contains("proj")) {
     var v = parseFloat(e.target.value), b0 = proj(r);
+    if (state.mm) delete state.mm[id];        // typed: off his minutes
     if (isNaN(v) || Math.abs(v - r.fp_dk) < 0.05) delete state.proj[id]; else state.proj[id] = v;
     if (Math.abs(proj(r) - b0) >= 0.005) nudgeLog(r, b0, state.proj[id] != null ? "edit" : "clear");
   } else if (e.target.classList.contains("cap") || e.target.classList.contains("floor")) {
