@@ -182,6 +182,7 @@
   table.sheet .pc, .selh .pc { font: 700 10.5px/14px Archivo, sans-serif; color: #c9d1dd; border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
   #rev.on { background: var(--line2); }
   .lkc { font: 700 10.5px/15px Archivo, sans-serif; padding: 0 5px; margin-left: 5px; border: 0; border-radius: 3px; background: var(--amber); color: #1c1404; cursor: pointer; } .lkg { color: var(--green); margin-left: 5px; font-weight: 700; }
+  tr.ck td { background: rgba(224, 164, 58, .09); } .ckn { color: var(--amber); font-size: 12px; margin-left: 8px; } .tag.sat { background: var(--line2); color: #c9d1dd; margin: 0 0 0 4px; } .lkf { margin-left: 6px; }
   .lkr { display: block; color: var(--amber); font-size: 11px; line-height: 14px; white-space: normal; }
   /* Review (Jon, 2026-12-22) */
   .rvmode .wk { display: none !important; } @media (min-width: 1000px) { .rvmode main { max-width: 1200px; } }
@@ -212,13 +213,12 @@
 <nav id="sitenav" data-sport="cbb" data-page="shadow"></nav><script src="sitenav.js"></script>
 <main>
   <h1>Minutes sheet</h1>
-  <div class="note wk">One team at a time: click a player to see his games, click a game off to leave it out, set your minutes (200 a team). Low and High fill themselves as you type a player's Mins: a green ✓ means keep moving, <b>check</b> means look at his Low and High, and says why.
-    Reveal Gajewski when you're done with the team, then bump, mark Core / Fade if you have a view, and Save. "DNP": not in that game's box.
-    Like tonight: this season's games where everyone Out tonight also missed; a ! marks a player active tonight who missed that game.</div>
+  <div class="note wk">Each team starts as a draft that adds up to 200. Look over the games (tap one in or out: the draft follows), then the players marked <b>check</b>, where the draft is least sure.
+    Change what you'd change, then Reveal Gajewski: anyone he has 4 or more minutes away from you is marked next. Save. The rest can ride.</div>
   <div class="bar">
     <label class="sm mut">Slate <select id="slate"></select></label>
     <span class="seg" id="modeSeg" hidden><button data-mode="review" title="the finished slate: who played, what we had, what happened">Review</button><button data-mode="sheet" title="the sheet you saved for this slate">Sheet</button></span>
-    <span class="seg wk" id="nSeg"><button data-n="like" title="this season's games where everyone Out tonight also missed">Like tonight</button><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
+    <span class="seg wk" id="nSeg"><button data-n="like" title="the games that went the way tonight should: starters sat late for a big spread, starters closed for a small one">Like tonight</button><button data-n="outs" title="this season's games where everyone Out tonight also missed">Same outs</button><button data-n="5">5</button><button data-n="7">7</button><button data-n="10">10</button></span>
     <span class="sm mut wk" id="lockLine"></span>
   </div>
   <div class="note wk" id="srcLine"></div>
@@ -238,7 +238,7 @@
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs-Gajewski difference only; his number is shown untouched
-var S = { doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
+var S = { by: "type", flip: {}, early: {}, typed: {}, draft: {}, doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
           jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, high: {}, ok: {}, seen: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
           sort: { k: "avg", d: -1 }, review: false, pk: {},
           ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {}, rsort: null };
@@ -355,7 +355,7 @@ async function pick(dg) {
   var pl = S.slate.players;
   S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
   S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
-  S.tg = null; S.st = null; S.hid = {}; S.pp = {}; S.review = false;
+  S.tg = null; S.st = null; S.flip = {}; S.early = {}; S.typed = {}; S.draft = {}; S.hid = {}; S.pp = {}; S.review = false;
   S.st = await shadowData("team_stints/" + slateName() + ".json");
   S.tg = await shadowData("team_games/" + slateName() + ".json");
   S.lines = {};        // each team's pregame lines (scripts/dk_team_lines.py; the minutes card's source)
@@ -374,9 +374,10 @@ async function pick(dg) {
   await loadReview(dg);
   computeFinal();
   var saved = ls("dkshadow:" + dg) || {};
-  S.jon = saved.jon || {}; S.lo = saved.lo || {}; S.hi = saved.hi || {};
-  S.ppm = {}; S.floor = saved.floor || {}; S.high = saved.high || {}; S.mark = saved.mark || {}; S.bump = saved.bump || {}; S.ok = saved.ok || {}; S.seen = saved.seen || {};
-  S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = r1(S.final[r.id]); });
+  S.jon = saved.jon || {}; S.typed = saved.typed || typedOld(saved); S.flip = saved.flip || {}; S.early = saved.early || {}; S.draft = saved.draft || {};
+  S.ppm = {}; S.mark = saved.mark || {}; S.bump = saved.bump || {}; S.ok = saved.ok || {}; S.seen = saved.seen || {};
+  teamList().forEach(function (x) { if (!S.rev[x[0]] || !Object.keys(S.draft).length) redraft(x[0]); });        // a revealed team stays as he left it
+  S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = S.draft[r.id] || 0; });
   var nGj = Object.keys(S.gj).length, nOut = Object.keys(S.outBy).filter(function (i) { return S.outBy[i] === "jon"; }).length;
   $("srcLine").textContent = "Ours: final at load" + (nOut ? ", with your " + nOut + " Mark out" + (nOut > 1 ? "s" : "") + " (" + S.marksFrom + ")" : ", no Mark outs found") +
     " · Gajewski: " + (nGj ? nGj + " players from the file on this browser (hidden until you Reveal a team)" : "no Gajewski file on this browser (load it on the DK page)") +
@@ -398,11 +399,7 @@ function updTot(t) {
   document.querySelectorAll('[data-dev="' + t + '"]').forEach(function (el) { el.textContent = devText(tot); el.className = "dev " + c; });
 }
 function teamTotal(t) { return S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0); }
-// Jon's optional range (via the hub, 2026-12-18): low and high, blank by default; one side only is mirrored around his
-// number (low 14 on 18 -> 14-22); it doesn't touch the 200 total. [lo, hi] or null
-// (2026-12-23: the range is the table's Low and High now, prefilled; the old optional pair under his games is gone.)
-function range(id) { var lo = lowOf(id), hi = highOf(id); return lo == null || hi == null ? null : [r1(lo), r1(hi)]; }
-function changed(r) { return Math.abs((+S.jon[r.id] || 0) - r1(S.final[r.id])) >= 0.05; }
+function changed(r) { return !!S.typed[r.id]; }        // he set it himself (12-30; PREVIOUS: it differs from our minutes)
 function shown(r, all) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game; all: GJ even blind (the save)
   if (S.final[r.id] >= 1 || ((all ? S.gj[r.id] : gjOf(r.id)) || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
   return games(r.team).some(function (g) { return (g.p[r.id] || [0])[0] >= 5; });
@@ -424,7 +421,41 @@ function missed(g, id) { var p = g.p[id]; return !p || !(p[0] > 0); }
 function outTonight(t) { return S.rows.filter(function (r) { return r.team === t && S.outBy[r.id] !== "none"; }).map(function (r) { return r.id; }); }
 // the box-score game for any game object (a play-by-play game's p[id] is [st, min, ...], not [min, st])
 function tgG(t, g) { var x = S.tg && S.tg.teams[t]; if (!x) return g; if (!x._ev) { x._ev = {}; x.games.forEach(function (q) { x._ev[q.event] = q; }); } return x._ev[g.event] || g; }
-function likeG(t, g) { var b = tgG(t, g); return outTonight(t).every(function (id) { return missed(b, id); }); }
+function likeG(t, g) { if (S.by === "type") return typeG(t, g); var b = tgG(t, g); return outTonight(t).every(function (id) { return missed(b, id); }); }
+/* Like tonight by the TYPE of game (Jon, 2026-12-30: "if it's a big spread I filter out the close games, if it's a small spread I filter out the blowouts",
+   told by whether the top guys played at the end). SAT: the team's top five in minutes (three or more of them in the game) were on the floor under
+   TYPE.sat of the last four minutes of regulation (play-by-play); no play-by-play: the final margin TYPE.mg or more. Tonight is a big-spread night at TYPE.sp
+   points or more, either way (S.flip: his switch for a team). Under TYPE.min such games, or no line: every game counts.
+   1,258 games: 0% sat inside 8 points, 30% at 18-22, 75% at 30+; spreads of 12-16 ended 18+ apart 40% of the time, 20+ 80%. */
+var TYPE = { sp: 14, sat: 0.4, mg: 20, min: 2 };
+function lineOf(t) { var me = S.rows.find(function (r) { return r.team === t && r.spread != null && r.spread !== ""; }); return me ? +me.spread : null; }
+function bigNight(t) { var l = lineOf(t), b = l != null && Math.abs(l) >= TYPE.sp; return S.flip[t] ? !b : b; }
+function satG(t, g) {        // true: the starters sat at the end
+  var x = S.tg.teams[t], b = tgG(t, g); x._sat = x._sat || {}; if (x._sat[b.event] != null) return x._sat[b.event];
+  if (!x._top) { var m = {}, n = x.games.length; x.games.forEach(function (q) { Object.keys(q.p).forEach(function (i) { if (q.p[i][0] > 0) (m[i] = m[i] || []).push(q.p[i][0]); }); });
+    x._top = Object.keys(m).map(function (i) { return [i, m[i].reduce(function (a, v) { return a + v; }, 0) / n]; }).sort(function (a, c) { return c[1] - a[1]; }).slice(0, 5).map(function (y) { return y[0]; }); }
+  var st = S.st && S.st.teams[t] && S.st.teams[t].games.find(function (q) { return q.event === b.event && q.pbp; }), top = st ? x._top.filter(function (i) { return st.p[i]; }) : [], sat;
+  if (top.length >= 3) sat = top.reduce(function (a, i) { return a + (st.p[i][3] || []).reduce(function (c, w) { return c + Math.max(0, Math.min(w[1], 2400) - Math.max(w[0], 2160)); }, 0); }, 0) / top.length / 240 < TYPE.sat;
+  else sat = b.score != null && b.opp_score != null && Math.abs(b.score - b.opp_score) >= TYPE.mg;
+  return x._sat[b.event] = sat;
+}
+/* Early games (Jon, 2026-12-30: "if those games just look like outliers, the rotation was different or still forming, they can be kept out even if they seemed
+   similar"): a game older than the last EARLY.n is out when under EARLY.match of its minutes went where the last EARLY.of games' average has them; the
+   team's "early games" button drops them all (S.early). A + brings one back. 46 slates: no change in the draft's miss either way (the older games already count little). */
+var EARLY = { n: 10, of: 7, match: 0.8 };
+function rotMatch(t, g) {
+  var x = S.tg.teams[t], b = tgG(t, g), rec = x.games.slice(0, EARLY.of), all = 0, same = 0;
+  if (!x._avg) { x._avg = {}; rec.forEach(function (q) { Object.keys(q.p).forEach(function (i) { x._avg[i] = (x._avg[i] || 0) + q.p[i][0] / rec.length; }); }); }
+  Object.keys(b.p).forEach(function (i) { all += b.p[i][0]; same += Math.min(b.p[i][0], x._avg[i] || 0); }); return all ? same / all : 0;
+}
+function isEarly(t, g) { return S.tg.teams[t].games.indexOf(tgG(t, g)) >= EARLY.n; }
+function earlyOut(t, g) { return isEarly(t, g) && (!!S.early[t] || rotMatch(t, g) < EARLY.match); }
+function typeG(t, g) {
+  var big = bigNight(t), line = lineOf(t) != null, x = S.tg.teams[t], n = function (f) { return x.games.filter(f).length; };
+  var kind = function (q) { return !line || satG(t, q) === big; }, fit = function (q) { return kind(q) && !earlyOut(t, q); };
+  if (n(fit) >= TYPE.min) return fit(g);
+  return n(kind) >= TYPE.min ? kind(g) : true;
+}
 // Like tonight lists the whole season; a game that doesn't match is "filtered": out of the views and the average like a
 // hidden one, back (dimmed, tagged) under Show hidden, where + adds it back (Jon via the hub, 2026-12-21: stored with the
 // hide state as "in", then it counts like a matching game; − returns it to filtered)
@@ -434,7 +465,7 @@ function isFlt(t, g) { return S.like && !likeG(t, g) && !isIn(t, g); }
 function likeCount(t) {
   var x = S.tg && S.tg.teams[t]; if (!x) return "";
   var add = x.games.filter(function (g) { return !likeG(t, g) && isIn(t, g); }).length;
-  return x.games.filter(function (g) { return likeG(t, g); }).length + " of " + x.games.length + " games match tonight" + (add ? " +" + add + " added" : "");
+  return x.games.filter(function (g) { return likeG(t, g); }).length + " of " + x.games.length + " games " + (S.by !== "type" ? "had the same players out" : lineOf(t) == null ? "count (no line yet)" : x.games.filter(function (g) { return satG(t, g) === bigNight(t); }).length < TYPE.min ? "count (too few where the starters " + (bigNight(t) ? "sat late" : "finished") + ")" : bigNight(t) ? "had the starters sit late" : "had the starters finish") + (add ? " +" + add + " added" : "");
 }
 // a player active tonight who missed a game shown under Like tonight
 function flagged(g, id) { return S.like && S.outBy[id] === "none" && missed(g, id); }
@@ -520,78 +551,75 @@ function rateOver(id, gs) {
 function rateF(id, t) { return rateOver(id, countGames(t)); }                                         // the games left in
 function rateS(id, t) { var x = S.tg && S.tg.teams[t]; return x ? rateOver(id, x.games) : null; }      // the season on file
 function f2(x) { return x == null ? "–" : (+x).toFixed(2); }
-// Low and High (Jon, 2026-12-23; the rules below 2026-12-29): his minutes range, filled in until he types one (a typed one always wins).
-//   Mins under RNG.fix (16): Mins - 4 to Mins + 6, whatever his games say.
-//   16 and up: the lowest / highest of his minutes in the games left in (under RANGE_MIN_G such games: his last LAST (5) games, filter or not, and the cell says so),
-//     but a LONE low (no other game this season, left in or not, within RNG.lone (5) minutes of it) is dropped for the next lowest. A lone high
-//     stays, and is flagged (Look). Always at least RNG.pad (4) minutes each side of his Mins.
-// Why (4,147 player-nights, 46 slates): a lone low came back 7% (24+) and 13% (16-24) of the time, a lone high about 20%; under 16, 34% beat
-// Mins + 4 and 25% Mins + 6. PREVIOUS (12-23): the lowest / highest as they are, at any Mins, the whole
-// season as the fallback (his last five: 3 minutes narrower on average, 12% / 14% of nights outside it against 8% / 11%; 2,181 player-nights).
-var RNG = { fix: 16, dn: 4, up: 6, lone: 5, pad: 4 };
-var RANGE_MIN_G = 4, LAST = 5;
+/* THE DRAFT (Jon, 2026-12-30: "more of an overseer and confirmer rather than an originator"). Every player he hasn't set himself:
+     0.6 x our minutes + 0.4 x his average in the games that count (Like tonight by type, his taps in and out included; each game back counts 0.85 of the next),
+     a player we have under 8 minutes counts the ones he sat out as 0,
+     that average fitted to 200 over the team first; then rounded to 2s so the team adds up to 200. Gajewski is not in it (his minutes are still hidden).
+   4,206 player-nights, 46 slates: our minutes missed by 5.23, the draft before rounding 5.15, in 2s 5.23; the plain last five 5.72, his filter alone 5.48.
+   What he sets stays; the games he taps and Fit rest move only the others. PREVIOUS: Mins started at our minutes, to the tenth, with a Low and a High beside them
+   (his range told nothing his minutes hadn't: 135 player-nights, 0.02 and 0.00 against the points over projection). */
+var DRAFT = { ours: 0.6, back: 0.85, step: 2, cap: 38, deep: 8 }, LAST = 5;
+function typedOld(sv) {        // a save from before the draft: a team he had touched stays exactly as he left it
+  var o = {}, j = sv.jon || {}, u = sv.ours || {}, tm = {}; S.rows.forEach(function (r) { if (j[r.id] != null && u[r.id] != null && Math.abs(j[r.id] - u[r.id]) >= 0.05) tm[r.team] = 1; });
+  S.rows.forEach(function (r) { if (tm[r.team] && j[r.id] != null) o[r.id] = 1; }); return o;
+}
 function minsIn(id, gs) { return gs.map(function (g) { var p = g.p[id]; return p ? p[0] : 0; }).filter(function (m) { return m > 0; }); }
 function pctl(v, q) { v = v.slice().sort(function (a, b) { return a - b; }); var i = (v.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return v[a] + (v[b] - v[a]) * (i - a); }
-function rangeSug(id, t) {        // {lo, hi, n, season: his last five instead of the games left in} or null (no games)
-  var v = minsIn(id, countGames(t)), season = false;
-  if (v.length < RANGE_MIN_G) { v = seasonMins(id, t).slice(0, LAST); season = true; }
-  return v.length ? { lo: Math.min.apply(null, v), hi: Math.min(40, Math.max.apply(null, v)), n: v.length, season: season, v: v.slice().sort(function (a, b) { return a - b; }) } : null;
+function seasonMins(id, t) { var x = S.tg && S.tg.teams[t]; return minsIn(id, x ? x.games : []); }        // newest first
+function avgOf(v) { return v.length ? v.reduce(function (a, m) { return a + m; }, 0) / v.length : null; }
+function typeAvg(id, t, dnp) {        // his average in the games that count, the recent ones more; null: in none of them. dnp: the ones he sat out count as 0
+  var x = S.tg && S.tg.teams[t], w = 0, m = 0; if (!x) return null;
+  countGames(t).forEach(function (g) { var p = g.p[id], k = Math.pow(DRAFT.back, x.games.indexOf(g)); if (p && p[0] > 0) { w += k; m += k * p[0]; } else if (dnp) w += k; });
+  return m > 0 ? m / w : null;
 }
-function seasonMins(id, t) { var x = S.tg && S.tg.teams[t]; return minsIn(id, x ? x.games : []); }
-function autoRange(id) {        // {lo, hi, n, season, fix, drop: the lone low left out, loneHi} or null
-  var j = +S.jon[id] || 0, t = S.byId[id].team, g = rangeSug(id, t);
-  if (!(j > 0)) return g;       // no minutes typed yet: the games as they are
-  if (j < RNG.fix) return { lo: Math.max(0, j - RNG.dn), hi: Math.min(40, j + RNG.up), n: g ? g.n : 0, fix: true };
-  if (!g) return null;
-  var all = seasonMins(id, t), v = g.v, lo = g.lo, o = { n: g.n, season: g.season }, mx = v[v.length - 1];
-  if (v.length > 1 && all.length > RANGE_MIN_G) {
-    if (all.filter(function (m) { return m < v[0] + RNG.lone; }).length === 1) { o.drop = v[0]; lo = v[1]; }
-    if (mx > j + RNG.pad && all.filter(function (m) { return m > mx - RNG.lone; }).length === 1) o.loneHi = mx;
-  }
-  o.lo = Math.max(0, Math.min(lo, j - RNG.pad)); o.hi = Math.min(40, Math.max(g.hi, j + RNG.pad));
+function scale(v, to) { for (var i = 0; i < 20; i++) { var s = v.reduce(function (a, b) { return a + b; }, 0); if (!(s > 0)) return v; v = v.map(function (m) { return Math.min(DRAFT.cap, m * to / s); }); } return v; }
+function rawDraft(t) {        // {id: minutes before rounding}
+  var rs = S.rows.filter(function (r) { return r.team === t && S.final[r.id] > 0; }), f = scale(rs.map(function (r) { var a = typeAvg(r.id, t, S.final[r.id] < DRAFT.deep); return a == null ? S.final[r.id] : a; }), TEAM_MIN), o = {};
+  rs.forEach(function (r, i) { o[r.id] = S.tg && S.tg.teams[t] ? DRAFT.ours * S.final[r.id] + (1 - DRAFT.ours) * f[i] : S.final[r.id]; });
   return o;
 }
-function lowOf(id) { var j = +S.jon[id] || 0, g = S.floor[id] != null ? null : autoRange(id), x = S.floor[id] != null ? +S.floor[id] : g ? g.lo : null; return x == null ? null : j > 0 ? Math.min(x, j) : x; }   // no minutes typed yet: the suggestion shows as it is
-function highOf(id) { var j = +S.jon[id] || 0, g = S.high[id] != null ? null : autoRange(id), x = S.high[id] != null ? +S.high[id] : g ? g.hi : null; return x == null ? null : j > 0 ? Math.max(x, j) : x; }
-function floorOf(id) { return lowOf(id); }
-function sugTitle(id, t, lab) {
-  var g = autoRange(id); if (!g) return "";
-  if (g.fix) return "under " + RNG.fix + " minutes: your Mins - " + RNG.dn + " to + " + RNG.up + "; type your own to hold it";
-  return (g.season ? lab + ": his last " + g.n + " games, filter or not; under " + RANGE_MIN_G + " games left in" : lab + ": over the " + g.n + " games left in; type your own to hold it") +
-    (g.drop != null ? ". Left out: the one " + f1(g.drop) + "-minute game, nothing else within " + RNG.lone : "") + ". At least " + RNG.pad + " each side of your Mins";
+function in2s(ids, v, to) {        // rounded down to 2s, what is left handed out where the rounding took most; an odd total: the 1 on the biggest
+  var o = {}, st = DRAFT.step, sum = 0, x = scale(ids.map(function (i) { return v[i]; }), to); if (!ids.length) return o;
+  ids.forEach(function (i, k) { o[i] = Math.floor(x[k] / st + 1e-9) * st; sum += o[i]; });
+  var ord = ids.map(function (i, k) { return [i, x[k] - o[i], x[k]]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }), left = to - sum;
+  for (var n = 0; left >= st - 1e-9 && n < 400; n++) { var id = ord[n % ord.length][0]; if (o[id] + st <= DRAFT.cap + 2) { o[id] += st; left -= st; } }
+  if (Math.abs(left) >= 0.05) { var big = ids.slice().sort(function (a, b) { return o[b] - o[a]; })[0]; o[big] = r1(o[big] + left); }
+  return o;
 }
-/* CHECK (Jon, 2026-12-29: "when I put in a guys base minutes and his min and max fill in as well, flag a guy then if I should check his min max or just keep
-   moving"): once he has been in a player's Mins box (or his Mins aren't ours) the row says check, with the reason, or a green tick. Scored, LOOK.min or more says check:
-   his Mins are LOOK.off+ from both his average in the games left in and his last five, filter or not; his season minutes jump around (10th to 90th percentile, a lower
-   bar at 16-24, where it told most), unless his last five sit within 8 minutes; outside every game left in; the last five differ from the games left in by 5+; a lone
-   high sets his High; under RANGE_MIN_G games left in. Cleared by a typed Low and High, or a tap on check. No number moves. */
-var LOOK = { min: 2.5, off: 4 };
-function avgOf(v) { return v.reduce(function (a, m) { return a + m; }, 0) / v.length; }
-function lookWhy(r) {        // null: keep moving; else {why: [reasons, the strongest first], done}
-  var id = r.id, t = r.team, j = +S.jon[id] || 0, out = [], sc = 0, add = function (p, x) { sc += p; out.push([p, x]); };
-  if (S.outBy[id] !== "none" || j < 8) return null;      // under 8 minutes: not worth stopping for
-  var v = minsIn(id, countGames(t)), all = seasonMins(id, t); if (all.length < 3) return null;
-  var a = autoRange(id) || {}, l5 = all.slice(0, LAST), lA = avgOf(l5), fA = v.length >= 3 ? avgOf(v) : null, big = j >= RNG.fix,
-    set5 = l5.length === LAST && Math.max.apply(null, l5) - Math.min.apply(null, l5) <= 8,        // a settled recent role, whatever came before
-    off = Math.min(Math.abs(j - lA), fA == null ? 99 : Math.abs(j - fA)), l5t = "last " + l5.length + ": " + l5.map(f1).join(", ");
-  if (off >= (big ? LOOK.off : 6)) add(2.5 + (off - LOOK.off) / 1.5, l5t);
-  if (big) {
-    var sp = pctl(all, 0.9) - pctl(all, 0.1), bar = j < 24 ? 11 : 14;
-    if (all.length >= 5 && sp > bar && !set5) add(1 + (sp - bar) / 2, "minutes jump around" + (out.length ? "" : ", " + l5t));
-    if (v.length >= 3 && (j < Math.min.apply(null, v) || j > Math.max.apply(null, v))) add(1.5, "outside every game left in");
-    if (fA != null && v.length < all.length && Math.abs(fA - lA) >= 5) add(1.5, "averages " + f1(r1(fA)) + " in the games left in, " + f1(r1(lA)) + " over his last " + l5.length);
-    if (a.loneHi != null && S.high[id] == null) add(1.5, "one " + f1(a.loneHi) + "-minute game sets his High");
-    if (v.length < RANGE_MIN_G) add(1, "only " + v.length + " game" + (v.length === 1 ? "" : "s") + " left in");
-  }
-  return sc >= LOOK.min ? { why: out.sort(function (x, y) { return y[0] - x[0]; }).map(function (x) { return x[1]; }), done: !!S.ok[id] || (S.floor[id] != null && S.high[id] != null) } : null;
+function redraft(t) {        // the draft for the team; the players he hasn't set take what is left of the 200
+  var v = rawDraft(t), rs = S.rows.filter(function (r) { return r.team === t; }), all = in2s(Object.keys(v), v, TEAM_MIN), kept = 0;
+  rs.forEach(function (r) { S.draft[r.id] = all[r.id] || 0; if (S.typed[r.id]) kept += +S.jon[r.id] || 0; });
+  var ids = Object.keys(v).filter(function (i) { return !S.typed[i]; }), o = ids.length === Object.keys(v).length && !kept ? all : in2s(ids, v, Math.max(0, r1(TEAM_MIN - kept)));
+  rs.forEach(function (r) { if (!S.typed[r.id]) S.jon[r.id] = o[r.id] || 0; });
 }
+/* CHECK (2026-12-30: "players where our auto is a little less sure highlighted first, then I can tinker and then reveal"). Before the reveal, up to CHECK.max a team,
+   the draft at 8 minutes or more: his season minutes swing CHECK.sw+ (10th to 90th percentile), he missed CHECK.dnp+ of the team's last five, or the draft sits
+   CHECK.off+ from his own last five. About two a team; those miss by 6+ half the time, the rest 38% (4,206 player-nights). After it: Gajewski is CHECK.gj+ minutes from
+   the number in his box. Cleared by setting him, going through his box, or a tap; the reveal's own check starts fresh. */
+var CHECK = { sw: 14, dnp: 2, off: 4, gj: 4, max: 4 };
+function autoWhy(r) {        // {s: size, why} or null
+  var id = r.id, t = r.team, d = +S.draft[id] || 0, x = S.tg && S.tg.teams[t]; if (!x || S.outBy[id] !== "none" || d < 8) return null;
+  var all = seasonMins(id, t), l5 = all.slice(0, LAST), out = x.games.slice(0, LAST).filter(function (g) { return missed(g, id); }).length, c = [];
+  if (all.length < 3) return { s: 3, why: "only " + all.length + " game" + (all.length === 1 ? "" : "s") + " on file" };
+  var sw = pctl(all, 0.9) - pctl(all, 0.1), off = Math.abs(d - avgOf(l5)), lt = "last " + l5.length + ": " + l5.map(f1).join(", ");
+  if (sw >= CHECK.sw) c.push([sw / CHECK.sw, "minutes swing, " + lt]);
+  if (out >= CHECK.dnp) c.push([1 + out / 5, "missed " + out + " of the last " + Math.min(LAST, x.games.length)]);
+  if (off >= CHECK.off) c.push([off / CHECK.off, lt]);
+  c.sort(function (a, b) { return b[0] - a[0]; });
+  return c.length ? { s: c.reduce(function (a, y) { return a + y[0]; }, 0), why: c[0][1] } : null;
+}
+function autoChecks(t) { var L = S.rows.filter(function (r) { return r.team === t; }).map(function (r) { var w = autoWhy(r); return w && { id: r.id, s: w.s, why: w.why }; }).filter(Boolean).sort(function (a, b) { return b.s - a.s || (a.id < b.id ? -1 : 1); }).slice(0, CHECK.max), o = {}; L.forEach(function (x) { o[x.id] = x.why; }); return o; }
+function gjFar(id) { var g = S.gj[id]; return gjLoaded() && g != null && S.outBy[id] === "none" && Math.abs((+S.jon[id] || 0) - g) >= CHECK.gj - 1e-9 ? "Gajewski has him at " + f1(g) : null; }
+function checkWhy(id) {        // {why, done} or null
+  var t = S.byId[id].team, rv = gjLoaded() && !!S.rev[t], w = rv ? gjFar(id) : autoChecks(t)[id]; if (!w) return null;
+  return { why: w, done: !!(rv ? S.ok[id] : S.seen[id] || S.typed[id]) };
+}
+function checksLeft(t) { return S.rows.filter(function (r) { var x = r.team === t && checkWhy(r.id); return x && !x.done; }).length; }
 function lookChip(id) {
-  var r = S.byId[id]; if (!S.tg || S.outBy[id] !== "none" || !(+S.jon[id] > 0) || !(S.seen[id] || changed(r))) return "";
-  var x = lookWhy(r); if (!x || x.done) return '<span class="lkg" title="Keep moving">\u2713</span>';
-  return '<button class="lkc" data-lookok="' + id + '" title="' + esc(x.why.join("; ")) + '. Tap when it looks fine">check</button><span class="lkr">' + esc(x.why[0]) + "</span>";
+  var x = checkWhy(id); if (!x) return "";
+  return x.done ? '<span class="lkg" title="Checked">\u2713</span>' : '<button class="lkc" data-lookok="' + id + '" title="' + esc(x.why) + '. Tap when it looks fine">check</button><span class="lkr">' + esc(x.why) + "</span>";
 }
-function lookPaint(id) { var e = document.querySelector('[data-lkc="' + id + '"]'); if (e) e.innerHTML = lookChip(id); }        // without redrawing the table under his cursor
-function sugCls(id, t) { var g = rangeSug(id, t); return "sg" + (g && g.season ? " ssn" : ""); }
+function lookPaint(id) { var e = document.querySelector('[data-lkc="' + id + '"]'); if (e) { e.innerHTML = lookChip(id); e.closest("tr").classList.toggle("ck", !!e.querySelector(".lkc")); } var t = S.byId[id].team, n = checksLeft(t), k = document.querySelector('[data-ckn="' + t + '"]'); if (k) k.textContent = n ? n + " to check" : ""; }        // without redrawing the table under his cursor
 // his rate: what he typed, else the rate over the games left in (the input's placeholder; shown muted)
 // (2026-12-23: no hand rate. The rate the sheet carries is Gajewski's once the team is revealed, else the rate over the games left in.)
 function ppmOf(id) { var t = S.byId[id].team, g = gjShown(t) ? gjRate(id) : null; if (g != null) return g; var f = rateF(id, t); return f ? f.r : null; }
@@ -633,7 +661,7 @@ function posOf(id, x) { var p = (x && x[4]) || ((S.byId[id] || {}).position || "
 // the selected player's games: × | Date | Opp | Spread | Final | timeline | Min | DK | /min (a game off: greyed, out of the summary)
 function playerLog(id, gs, t) {
   var Tsc = Math.max.apply(null, gs.map(function (g) { return g.pbp ? 2400 + 300 * (g.nOT || 0) : 2400; }));
-  return '<table class="tlt"><colgroup><col style="width:22px"><col style="width:36px"><col style="width:52px"><col style="width:38px"><col style="width:56px"><col><col style="width:32px"><col style="width:34px"><col style="width:34px"></colgroup>' +
+  return '<table class="tlt"><colgroup><col style="width:22px"><col style="width:36px"><col style="width:52px"><col style="width:38px"><col style="width:84px"><col><col style="width:32px"><col style="width:34px"><col style="width:34px"></colgroup>' +
     '<thead><tr><th></th><th>Date</th><th>Opp</th><th class="n">Spread</th><th class="n">Final</th><th></th><th class="n">Min</th><th class="n">DK</th><th class="n">/min</th></tr></thead><tbody>' + gs.map(function (g) {
     var x = g.p[id], bx = tgG(t, g).p[id], h = isHid(t, g), ft = isFlt(t, g), ad = S.like && isIn(t, g) && !likeG(t, g), l = pastLine(g, t), mg = g.score != null && g.opp_score != null ? g.score - g.opp_score : null;
     var dk = bx && bx[0] > 0 && bx[2] != null ? bx[2] : null;
@@ -641,8 +669,8 @@ function playerLog(id, gs, t) {
       ad ? '<button class="hx" data-unincl="' + t + '" data-ev="' + g.event + '" title="take it out again (filtered: it doesn\'t match tonight)">−</button>' :
       '<button class="hx" data-hide="' + t + '" data-ev="' + g.event + '" title="' + (h ? "put this game back" : "leave this game out for " + t) + '">' + (h ? "↺" : "×") + "</button>";
     return '<tr data-gev="' + g.event + '"' + (h ? ' class="hid"' : ft ? ' class="flt"' : "") + ' title="' + gameHead(g, t, true) + '"><td>' + btn + "</td>" +
-      '<td class="dt">' + g.date.slice(5).replace("-", "/") + '</td><td class="op">' + (ft ? '<span class="tag ft" title="doesn\'t match tonight: someone Out tonight played">filtered</span>' : ad ? '<span class="tag ad" title="added by you">+</span>' : "") + (bx && bx[1] ? '<span class="tag">S</span>' : "") + (g.home ? "" : "@") + esc(g.opp) + "</td>" +
-      '<td class="sp">' + spTxt(l) + (l && l.src === "espn" ? "" : '<sup class="e o">e</sup>') + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + "</td>" +
+      '<td class="dt">' + g.date.slice(5).replace("-", "/") + '</td><td class="op">' + (ft ? '<span class="tag ft" title="' + (S.by !== "type" ? "doesn\'t match tonight: someone Out tonight played" : earlyOut(t, g) ? "early season" + (S.early[t] ? "" : ", a different rotation") : "not tonight\'s kind of game") + '">' + (S.by === "type" && earlyOut(t, g) ? "early" : "filtered") + "</span>" : ad ? '<span class="tag ad" title="added by you">+</span>' : "") + (bx && bx[1] ? '<span class="tag">S</span>' : "") + (g.home ? "" : "@") + esc(g.opp) + "</td>" +
+      '<td class="sp">' + spTxt(l) + (l && l.src === "espn" ? "" : '<sup class="e o">e</sup>') + '</td><td class="fin">' + (mg == null ? "–" : resHtml(g, t, function (m) { return (m > 0 ? "W +" : "L −") + Math.abs(m); })) + (g.nOT ? " " + (g.nOT > 1 ? g.nOT : "") + "OT" : "") + (S.tg && S.tg.teams[t] && satG(t, g) ? '<span class="tag sat" title="the top five sat at the end">sat</span>' : "") + "</td>" +
       (g.pbp && x ? tlCell(x, g.nOT, Tsc) : !x ? "<td>" + dnpHtml(g, id, "tlx") + '</td><td class="n">–</td>' : '<td><span class="tlx">no play-by-play</span></td><td class="n">' + f1(x[1]) + "</td>") +
       '<td class="dkp">' + (dk == null ? "–" : f1(dk)) + '</td><td class="ppmc">' + (dk == null ? "–" : f2(dk / bx[0])) + "</td></tr>";
   }).join("") + "</tbody></table>";
@@ -676,8 +704,8 @@ function sortVal(k, r, t) {
     case "sal": return +r.salary || 0;
     case "own": return S.own[id] == null ? null : +S.own[id];
     case "min": return +S.jon[id] || 0;
-    case "floor": return lowOf(id);
-    case "high": return highOf(id);
+    case "tavg": return typeAvg(id, t);
+    case "l5": return avgOf(seasonMins(id, t).slice(0, LAST));
     case "gj": return S.gj[id] == null ? null : +S.gj[id];
     case "gjr": return gjRate(id);
     case "gjp": return S.gjfp[id] == null ? null : +S.gjfp[id];
@@ -709,20 +737,18 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
   var cols = '<col><col style="width:46px"><col style="width:50px"><col style="width:50px"><col style="width:50px"><col style="width:50px">' +
     ('<col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:42px"><col style="width:46px"><col style="width:46px"><col style="width:58px">');
   var head = sh("avg", esc(t), "l", "season average minutes") + sh("sal", "Sal", "", "salary") + sh("own", "Own", "", "our projected ownership") +
-    sh("floor", "Low", "gl", "his low-end minutes: fills in until you type one (under 16 minutes: your Mins - 4; else his lowest in the games left in, a lone low game dropped); clear the box to go back") +
-    sh("min", "Mins", "", "your minutes: the team adds up to 200 (they start at our minutes)") +
-    sh("high", "High", "", "his high-end minutes: fills in until you type one (under 16 minutes: your Mins + 6; else his highest in the games left in); clear the box to go back") +
+    sh("l5", "Last 5", "gl", "his average over the last five games he played, whatever type they were") + sh("tavg", S.by === "type" || !S.like ? "Like" : "Same", "", "his average in the games that count tonight, the recent ones more") +
+    sh("min", "Mins", "", "your minutes, adding up to 200: the draft until you set one") +
     (sh("gj", "GJ min", "gjh", "Gajewski's minutes") + sh("gjr", "GJ rate", "", "Gajewski's points a minute: his projection / his minutes") + sh("gjp", "GJ proj", "", "Gajewski's projection, as he has it") + sh("gjv", "GJ val", "", "Gajewski's projection per $1k") +
       sh("dmin", "Δ min", "gl", "your minutes minus Gajewski's") +
       sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade"));
   return '<div class="tw"><table class="sheet rv' + (RV ? "" : " pre") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
-    var ob = S.outBy[r.id], mk = S.mark[r.id], gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id), lo = lowOf(r.id), hi = highOf(r.id);
+    var ob = S.outBy[r.id], mk = S.mark[r.id], gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id), l5 = avgOf(seasonMins(r.id, t).slice(0, LAST)), ta = typeAvg(r.id, t), lc = lookChip(r.id);
     var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
-    return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + '<span data-lkc="' + r.id + '">' + lookChip(r.id) + "</span></td>" +
+    return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + (/lkc/.test(lc) ? " ck" : "") + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + '<span data-lkc="' + r.id + '">' + lc + "</span></td>" +
       '<td class="n sal">$' + (r.salary / 1000).toFixed(1) + 'k</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1) + "%") + "</td>" +
-      '<td class="gl"><input inputmode="decimal" data-fl="' + r.id + '" value="' + (S.floor[r.id] != null ? f1(S.floor[r.id]) : lo == null ? "" : f1(lo)) + '"' + (S.floor[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "lowest of his minutes") + '"' : "") + "></td>" +
+      '<td class="n gl mut">' + (l5 == null ? "–" : Math.round(l5)) + '</td><td class="n mut" data-ta="' + r.id + '">' + (ta == null ? "–" : Math.round(ta)) + "</td>" +
       '<td><input inputmode="decimal" data-j="' + r.id + '" value="' + f1(+S.jon[r.id]) + '"' + (changed(r) ? ' class="ch"' : "") + "></td>" +
-      '<td><input inputmode="decimal" data-hg="' + r.id + '" value="' + (S.high[r.id] != null ? f1(S.high[r.id]) : hi == null ? "" : f1(hi)) + '"' + (S.high[r.id] == null ? ' class="' + sugCls(r.id, t) + '" title="' + sugTitle(r.id, t, "highest of his minutes") + '"' : "") + "></td>" +
       (RV ? '<td class="n gj gjc">' + f1(S.gj[r.id]) + '</td><td class="n gjr">' + (gr == null ? "–" : f2(gr)) + '</td><td class="n gjp">' + (S.gjfp[r.id] == null ? "–" : (+S.gjfp[r.id]).toFixed(1)) + '</td><td class="n gjv">' + (gv == null ? "–" : gv.toFixed(1)) + "</td>" +
         '<td class="n gl' + dCls(dm) + '" data-dm="' + r.id + '">' + sgn(dm) + "</td>" +
         '<td><input inputmode="text" data-bump="' + r.id + '" value="' + (S.bump[r.id] == null ? "" : sgn(S.bump[r.id]).replace("−", "-")) + '" placeholder="±"></td>' +
@@ -731,9 +757,6 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
 }
 function updRow(id) {
   var q = function (k) { return document.querySelector("[data-" + k + '="' + id + '"]'); };
-  var a = q("fl"), b = q("hg");        // a Low / High he hasn't typed stays at or inside his Mins
-  if (a && S.floor[id] == null && document.activeElement !== a) { var lo = lowOf(id); a.value = lo == null ? "" : f1(lo); }
-  if (b && S.high[id] == null && document.activeElement !== b) { var hi = highOf(id); b.value = hi == null ? "" : f1(hi); }
   var m = q("dm"); if (m) { var dm = dMin(id); m.textContent = sgn(dm); m.className = "n gl" + dCls(dm); }
   var y = q("selyou"); if (y) y.textContent = f1(+S.jon[id]);
 }
@@ -748,10 +771,11 @@ function teamBlock(t, opp, home) {
     '<span class="dev ' + totCls(tot) + '" data-dev="' + t + '">' + devText(tot) + "</span> " +
     (RV ? "" : '<button class="sm rev" data-reveal="' + t + '" title="Show Gajewski\'s minutes and projection and our ownership for ' + t + ' (your minutes now are kept as your blind minutes)">Reveal Gajewski</button>') +
     '<button class="sm pri tsv" data-tsave="' + t + '" title="Save ' + t + ' (must add up to 200): your minutes file for the slate, and this team\'s rows on the sheet the board reads">Save ' + t + '</button></span></div>' +
-    (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (outTonight(t).length ? "" : " (no one Out tonight)") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
+    (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (S.by === "outs" && !outTonight(t).length ? " (no one Out tonight)" : "") + (S.by === "type" && lineOf(t) != null ? ' <button class="sm lkf" data-flip="' + t + '" title="Tonight\'s spread is ' + fmtSp(lineOf(t)) + '; use the other kind of game for this team">Use the others instead</button>' : "") + (S.by === "type" && S.tg.teams[t].games.length > EARLY.n ? ' <button class="sm lkf' + (S.early[t] ? " on" : "") + '" data-early="' + t + '" title="The games before the last ' + EARLY.n + '. The ones with a different rotation are out already">' + (S.early[t] ? "Early games all out" : "Drop early games") + "</button>" : "") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
     (nHid(t) || nFlt(t) ? '<button class="sm shh' + (shOn(t) ? " on" : "") + '" data-showhid="' + t + '">' + (shOn(t) ? "Showing games left out" : "Show games left out") + " (" + nHid(t) + ")" + (nFlt(t) ? " · filtered (" + nFlt(t) + ")" : "") + "</button>" : "") +
     selPanel(t, rs) + '<div class="tbar" data-tbar="' + t + '"><button data-clear="' + t + '" title="Set every ' + t + ' player to 0, to build up to 200">Clear</button>' +
-    '<button data-fit="' + t + '" title="Scale the players you haven\'t changed so the team adds up to 200">Fit rest</button></div>' + teamTable(t, rs) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
+    '<button data-redo="' + t + '" title="Drop what you set for ' + t + ' and go back to the draft">Back to draft</button>' +
+    '<button data-fit="' + t + '" title="The players you haven\'t set take what is left of the 200, in 2s">Fit rest</button><span class="ckn" data-ckn="' + t + '">' + (checksLeft(t) ? checksLeft(t) + " to check" : "") + "</span></div>" + teamTable(t, rs) + (hidden ? '<div class="note">+' + hidden + " with no minutes tonight or lately</div>" : "") + "</div>";
 }
 function teamList() {
   var gm = {}; S.rows.forEach(function (r) { if (!gm[r.game]) gm[r.game] = r.game_start || ""; });
@@ -1001,35 +1025,25 @@ function render() {
     var tot = teamTotal(x[0]);
     return '<button data-tab="' + x[0] + '"' + (x[0] === S.team ? ' class="on"' : "") + ">" + esc(x[0]) + '<span class="tot ' + totCls(tot) + '" data-tot="' + x[0] + '">' + f1(r1(tot)) + "</span></button>";
   }).join("") + "</div>" + '<div class="game"><div class="sm mut">' + esc(cur[3]) + (when ? " · " + when : "") + "</div>" + teamBlock(cur[0], cur[1], cur[2]) + "</div>";
-  document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.n === "like" ? S.like : !S.like && +b.dataset.n === S.n); });
+  document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.n === "like" ? S.like && S.by === "type" : b.dataset.n === "outs" ? S.like && S.by === "outs" : !S.like && +b.dataset.n === S.n); });
   document.querySelectorAll("#games table").forEach(function (tb) { var x = tb.querySelector(".tl"); if (x) x.classList.add("lab"); });
   renderReview();
   saveState();
 }
 function saveState() {        // ours too (2026-12-21): the DK list shows his minutes only on teams he changed from it
   var ours = {}; S.rows.forEach(function (r) { ours[r.id] = r1(S.final[r.id]); });
-  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, lo: S.lo, hi: S.hi, floor: S.floor, high: S.high, mark: S.mark, bump: S.bump, ok: S.ok, seen: S.seen, ours: ours, at: new Date().toISOString() });
+  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, typed: S.typed, draft: S.draft, flip: S.flip, early: S.early, mark: S.mark, bump: S.bump, ok: S.ok, seen: S.seen, ours: ours, at: new Date().toISOString() });
 }
 function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
-function fitRest(t) {
-  var rs = S.rows.filter(function (r) { return r.team === t; }), fixed = rs.filter(changed), rest = rs.filter(function (r) { return !changed(r) && (+S.jon[r.id] || 0) > 0; });
-  var left = TEAM_MIN - fixed.reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0);
-  if (!rest.length || left <= 0) return;
-  var fit = DKSim.fitMinutes(rest.map(function (r) { return +S.jon[r.id]; }), left);
-  rest.forEach(function (r, i) { S.jon[r.id] = r1(fit[i]); });
-  var gap = r1(TEAM_MIN - teamTotal(t));          // the rounding left over, on the biggest
-  if (Math.abs(gap) >= 0.05) { var big = rest.slice().sort(function (a, b) { return S.jon[b.id] - S.jon[a.id]; })[0]; S.jon[big.id] = r1(S.jon[big.id] + gap); }
-}
 function decode64(c) { return decodeURIComponent(escape(atob(String(c).replace(/\n/g, "")))); }
 // the grader's file: its columns as before (scripts/dk_shadow_minutes_grade.py), then jon_ppm, jon_floor, mark, gj_bump
 function csv() {
   var at = new Date().toISOString(), late = locked() ? 1 : 0;
-  var head = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind,jon_ppm,jon_floor,mark,gj_bump";
+  var head = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind,jon_ppm,jon_floor,mark,gj_bump,draft,typed";
   var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   return head + "\n" + S.rows.filter(function (r) { return shown(r, true); }).map(function (r) {
-    var fl = floorOf(r.id);
-    return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), changed(r) ? 1 : 0, S.outBy[r.id], late, at].concat(range(r.id) || ["", ""],
-      [blindOf(r), boxPpm(r.id) == null ? "" : boxPpm(r.id), fl == null ? "" : r1(fl), S.mark[r.id] || "", S.bump[r.id] == null ? "" : S.bump[r.id]]).map(q).join(",");
+    return [slateName(), r.name, r.id, r.team, r1(S.final[r.id]), S.gj[r.id] == null ? "" : S.gj[r.id], r1(+S.jon[r.id] || 0), Math.abs((+S.jon[r.id] || 0) - r1(S.final[r.id])) >= 0.05 ? 1 : 0, S.outBy[r.id], late, at].concat(["", ""],
+      [blindOf(r), boxPpm(r.id) == null ? "" : boxPpm(r.id), "", S.mark[r.id] || "", S.bump[r.id] == null ? "" : S.bump[r.id], S.draft[r.id] == null ? "" : S.draft[r.id], S.typed[r.id] ? 1 : 0]).map(q).join(",");
   }).join("\n") + "\n";
 }
 // the sheet the board reads (cbb/<draft group>/sheet.json): the saved teams' rows written over the file already there, the
@@ -1042,11 +1056,8 @@ function sheetDoc(prev, teams, at) {
   Object.keys(d.players).forEach(function (i) { if (teams.indexOf(d.players[i].team) >= 0) delete d.players[i]; });
   teams.forEach(function (t) { d.teams[t] = at; });
   S.rows.filter(function (r) { return teams.indexOf(r.team) >= 0 && shown(r, true); }).forEach(function (r) {
-    var fl = lowOf(r.id), hg = highOf(r.id);
-    if (!(+S.jon[r.id] > 0)) { if (S.floor[r.id] == null) fl = 0; if (S.high[r.id] == null) hg = 0; }   /* saved at 0 minutes: an untyped range is 0 too */
-    d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), floor: fl == null ? null : r1(fl),
-                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: true,
-                        low: fl == null ? null : r1(fl), high: hg == null ? null : r1(hg), low_auto: S.floor[r.id] == null, high_auto: S.high[r.id] == null };
+    d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), draft: num(S.draft[r.id]), typed: !!S.typed[r.id],
+                        mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: true };
   });
   return d;
 }
@@ -1086,44 +1097,42 @@ async function save(only) {        // only: a team's Save checks that team's 200
 $("games").addEventListener("focusin", function (e) { var t = e.target; if (t && t.tagName === "INPUT" && t.closest("table.sheet")) setTimeout(function () { try { t.select(); } catch (x) {} }, 0); });
 $("games").addEventListener("input", function (e) {
   var ds = e.target.dataset;
-  if (ds.fl) { var fl = parseFloat(e.target.value); if (isFinite(fl)) S.floor[ds.fl] = Math.max(0, Math.min(40, fl)); else delete S.floor[ds.fl]; e.target.className = S.floor[ds.fl] == null ? sugCls(ds.fl, S.byId[ds.fl].team) : ""; lookPaint(ds.fl || ds.hg); return saveState(); }
-  if (ds.hg) { var hg = parseFloat(e.target.value); if (isFinite(hg)) S.high[ds.hg] = Math.max(0, Math.min(40, hg)); else delete S.high[ds.hg]; e.target.className = S.high[ds.hg] == null ? sugCls(ds.hg, S.byId[ds.hg].team) : ""; lookPaint(ds.fl || ds.hg); return saveState(); }
   if (ds.bump) { var bp = parseFloat(String(e.target.value).replace("−", "-")); if (isFinite(bp) && bp !== 0) S.bump[ds.bump] = Math.max(-15, Math.min(15, Math.round(bp * 10) / 10)); else delete S.bump[ds.bump]; return saveState(); }
   var id = ds.j; if (!id) return;
   var v = parseFloat(e.target.value); S.jon[id] = isFinite(v) ? Math.max(0, Math.min(40, v)) : 0;
-  var r = S.byId[id]; e.target.classList.toggle("ch", changed(r));
-  updTot(r.team); updRow(id); S.seen[id] = 1; lookPaint(id);
+  var r = S.byId[id]; if (S.jon[id] === S.draft[id]) delete S.typed[id]; else S.typed[id] = 1; e.target.classList.toggle("ch", changed(r));
+  updTot(r.team); updRow(id); (S.rev[r.team] ? S.ok : S.seen)[id] = 1; lookPaint(id);
   saveState();
 });
-$("games").addEventListener("focusout", function (e) { var id = e.target.dataset && e.target.dataset.j; if (id && !S.seen[id]) { S.seen[id] = 1; lookPaint(id); saveState(); } });        // tabbed through: he took the Mins as they are
+$("games").addEventListener("focusout", function (e) { var id = e.target.dataset && e.target.dataset.j; var k = id && (S.rev[S.byId[id].team] ? S.ok : S.seen); if (id && !k[id]) { k[id] = 1; lookPaint(id); saveState(); } });        // tabbed through: he took it as it is
 $("games").addEventListener("click", function (e) {
   var c = function (k) { return e.target.closest("[data-" + k + "]"); };
   var nb = c("nbtn"); if (nb) { S.nopen[nb.dataset.nbtn] = !noteOpen(nb.dataset.nbtn); return render(); }
   var tsv = c("tsave"); if (tsv) return save(tsv.dataset.tsave);
   var ib = c("incl") || c("unincl");
-  if (ib) { var t9 = ib.dataset.incl || ib.dataset.unincl, h9 = hidOf(t9); if (ib.dataset.incl) h9[ib.dataset.ev] = "in"; else delete h9[ib.dataset.ev]; ls("dkshadow:hide:" + t9, h9); return render(); }
+  if (ib) { var t9 = ib.dataset.incl || ib.dataset.unincl, h9 = hidOf(t9); if (ib.dataset.incl) h9[ib.dataset.ev] = "in"; else delete h9[ib.dataset.ev]; ls("dkshadow:hide:" + t9, h9); redraft(t9); return render(); }
   var rv = c("reveal"); if (rv) { reveal(rv.dataset.reveal); return render(); }
   var cb = c("clear");
   if (cb) {        // Clear (Jon via the hub, 2026-12-21): every player on the team to 0, after a confirm
     if (!confirm("Set every " + cb.dataset.clear + " player to 0? (Your other teams aren't touched.)")) return;
-    S.rows.forEach(function (r) { if (r.team === cb.dataset.clear) S.jon[r.id] = 0; });
+    S.rows.forEach(function (r) { if (r.team === cb.dataset.clear) { S.jon[r.id] = 0; S.typed[r.id] = 1; } });
     return render();
   }
-  var hb = c("hide"); if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev] === 1) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); return render(); }
+  var hb = c("hide"); if (hb) { var hm = hidOf(hb.dataset.hide); if (hm[hb.dataset.ev] === 1) delete hm[hb.dataset.ev]; else hm[hb.dataset.ev] = 1; ls("dkshadow:hide:" + hb.dataset.hide, hm); redraft(hb.dataset.hide); return render(); }
   var shb = c("showhid"); if (shb) { S.showHid[shb.dataset.showhid] = !shOn(shb.dataset.showhid); ls("dkshadow:showhid", S.showHid); return render(); }
   var rb = c("rsort"); if (rb) { var rk0 = rb.dataset.rsort; S.rsort = !rk0 ? null : S.rsort && S.rsort.k === rk0 ? { k: rk0, d: -S.rsort.d } : { k: rk0, d: -1 }; return render(); }
   var sb = c("sort"); if (sb) { var k0 = sb.dataset.sort; S.sort = S.sort.k === k0 ? { k: k0, d: -S.sort.d } : { k: k0, d: -1 }; ls("dkshadow:sort", S.sort); return render(); }
-  var lf = c("lookok"); if (lf) { S.ok[lf.dataset.lookok] = 1; lookPaint(lf.dataset.lookok); return saveState(); }
+  var lf = c("lookok"); if (lf) { (S.rev[S.byId[lf.dataset.lookok].team] ? S.ok : S.seen)[lf.dataset.lookok] = 1; lookPaint(lf.dataset.lookok); return saveState(); }
   var tb = c("tab"); if (tb) { S.team = tb.dataset.tab; return render(); }
   var mk = c("mark"); if (mk) { var mi = mk.dataset.id; if (S.mark[mi] === mk.dataset.mark) delete S.mark[mi]; else S.mark[mi] = mk.dataset.mark; return render(); }
-  var f = c("fit"); if (f) { fitRest(f.dataset.fit); return render(); }
+  var f = c("fit"); if (f) { redraft(f.dataset.fit); return render(); }
+  var fp = c("flip"); if (fp) { var ft = fp.dataset.flip; if (S.flip[ft]) delete S.flip[ft]; else S.flip[ft] = 1; redraft(ft); return render(); }
+  var ea = c("early"); if (ea) { var et = ea.dataset.early; if (S.early[et]) delete S.early[et]; else S.early[et] = 1; redraft(et); return render(); }
+  var rd = c("redo"); if (rd) { var rt = rd.dataset.redo; S.rows.forEach(function (r) { if (r.team === rt) delete S.typed[r.id]; }); redraft(rt); return render(); }
   var p = c("pp"); if (p && e.target.tagName !== "INPUT") { S.pp[S.byId[p.dataset.pp].team] = p.dataset.pp; return render(); }
 });
 $("games").addEventListener("change", function (e) {
   if (e.target.dataset.note) return saveNote(e.target.dataset.note, e.target.value);
-  var fid = e.target.dataset.fl, hid = e.target.dataset.hg;        // a cleared Low / High box goes back to the games left in
-  if (fid && S.floor[fid] == null) { var lv = lowOf(fid); e.target.value = lv == null ? "" : f1(lv); }
-  if (hid && S.high[hid] == null) { var hv = highOf(hid); e.target.value = hv == null ? "" : f1(hv); }
 });
 $("modeSeg").addEventListener("click", function (e) { var m = e.target.dataset.mode; if (!m || e.target.disabled) return; S.mode = m; render(); });
 $("review").addEventListener("click", function (e) {
@@ -1133,8 +1142,9 @@ $("review").addEventListener("click", function (e) {
 $("rev").addEventListener("click", function () { S.review = !S.review; renderReview(); });
 $("nSeg").addEventListener("click", function (e) {
   var n = e.target.dataset.n; if (!n) return;
-  S.like = n === "like"; ls("dkshadow:like", S.like);
+  S.like = n === "like" || n === "outs"; ls("dkshadow:like", S.like); if (S.like) { S.by = n === "outs" ? "outs" : "type"; ls("dkshadow:by", S.by); }
   if (!S.like) { S.n = +n; ls("dkshadow:n", S.n); }
+  teamList().forEach(function (x) { if (!S.rev[x[0]]) redraft(x[0]); });
   render();
 });
 $("slate").addEventListener("change", function () { pick(this.value); });
@@ -1145,9 +1155,9 @@ $("dl").addEventListener("click", function () {
 setInterval(function () { if (S.slate) lockText(); }, 30000);
 
 (async function () {
-  S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false;
+  S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false; S.by = ls("dkshadow:by") === "outs" ? "outs" : "type";
   var sh0 = ls("dkshadow:showhid"); S.showHid = sh0 && typeof sh0 === "object" ? sh0 : {};
-  var so0 = ls("dkshadow:sort"); if (so0 && (/^(avg|sal|own|min|floor|high|gj|gjr|gjp|gjv|dmin|bump|mark)$/.test(so0.k)) && (so0.d === 1 || so0.d === -1)) S.sort = so0;
+  var so0 = ls("dkshadow:sort"); if (so0 && (/^(avg|sal|own|min|tavg|l5|gj|gjr|gjp|gjv|dmin|bump|mark)$/.test(so0.k)) && (so0.d === 1 || so0.d === -1)) S.sort = so0;
   try {
     var r = await fetch(MIRROR + "dk_cbb_morning.json?t=" + Date.now(), { cache: "no-store" });
     S.doc = await r.json();

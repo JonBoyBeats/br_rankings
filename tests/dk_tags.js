@@ -98,22 +98,18 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     if (!FULL) { TAGS.costFree = 300; }
     const wait = () => new Promise(res => { const t = setInterval(() => { if (!TAGVIEW.running && COSTV) { clearInterval(t); res(); } }, 200); });
     const pool = rows.filter(usable), pj0 = pool.map(r => proj(r)).join(), C0 = tagCost();
-    const before = { shown: !$("tagCost").hidden, btn: !!$("costRun"), box: !$("costFull"), meta: [...document.querySelectorAll('#topLine [data-top="cost"]')].map(e => e.dataset.ok + e.textContent).join(), rows: C0.all.length, noCost: C0.all.every(x => x.share === null), noView: C0.all.every(x => x.edge === null && x.flr === null && x.cel === null) && C0.med === null };
+    const before = { shown: !$("tagCost").hidden, btn: !!$("costRun"), box: !$("costFull"), meta: [...document.querySelectorAll('#topLine [data-top="cost"]')].map(e => e.dataset.ok + e.textContent).join(), rows: C0.all.length, noCost: C0.all.every(x => x.share === null), noView: C0.all.every(x => x.mdl === null) };
     const n0 = BANK.lineups.length;
     // the quick run: the free draw only
     $("costRun").click(); await wait();
     const Q = { free: COSTV.free, ms: COSTV.ms, E: COSTV.E, baseE: COSTV.baseE, shares: pool.every(r => COSTV.rows[r.id] && COSTV.rows[r.id].share != null), meta: $("costMeta").textContent,
                 sum: pool.reduce((t, r) => t + COSTV.rows[r.id].share, 0) };
     const top = pool.filter(r => !starOn(r.id) && !pieceOn(r.id)).sort((a, b) => COSTV.rows[b.id].share - COSTV.rows[a.id].share), [r1, r2, r3, r4, r5, r6] = top;
-    // the sheet: three players of 15+ Gajewski minutes set the medians (from Gajewski's minutes: raw floors 2, 6, 3 -> 3; raw ceilings 6, 2.5, 15 -> 6); r5 is under 15 minutes (his numbers, not in the medians);
-    // r3 has no Gajewski minutes (blank); r6 he has at 0 minutes (Mins only); r2 carries the old `floor` key for his low
-    SHEET.doc = { saved_at: "2026-12-24T00:00:00.000Z", players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, low: 26, high: 34 }, [r2.id]: { min: 25, gj_min: 26, gj_fp: 13, floor: 14, high: 31 }, [r3.id]: { min: 20, gj_min: 0, gj_fp: 0, low: 10, high: 30 },
-      [r4.id]: { min: 20, gj_min: 20, gj_fp: 30, low: 18, high: 30 }, [r5.id]: { min: 12, gj_min: 10, gj_fp: 10, low: 2, high: 13 }, [r6.id]: { min: 0, gj_min: 20, gj_fp: 20, low: 0, high: 0 } } };
+    // the sheet: his 30 against 28 (set by him), 25 against 26 (the draft's), no Gajewski minutes for r3, 20 against 10, 0 against 20; r5's row is an old sheet's (no typed)
+    SHEET.doc = { saved_at: "2026-12-24T00:00:00.000Z", players: { [r1.id]: { min: 30, gj_min: 28, gj_fp: 28, draft: 26, typed: true }, [r2.id]: { min: 25, gj_min: 26, gj_fp: 13, draft: 25, typed: false }, [r3.id]: { min: 20, gj_min: null },
+      [r4.id]: { min: 20, gj_min: 10, gj_fp: 30, typed: true }, [r5.id]: { min: 12, gj_min: 10, gj_fp: 10, low: 2, high: 13 }, [r6.id]: { min: 0, gj_min: 20, gj_fp: 20, typed: true } } };
     renderPlayers();
-    const C = tagCost(), g = id => C.all.find(x => x.id === id), v3 = x => [x.edge, x.flr, x.cel];
-    // Jon's case (Gajewski 28, he has 24, 18-30: 10 at risk, 2 of upside), and a range that misses his own minutes (24, 26-22: his minutes stand in)
-    const p1 = SHEET.doc.players[r1.id], raw1 = o => { SHEET.doc.players[r1.id] = Object.assign({}, p1, o); const x = tagCost().all.find(x => x.id === r1.id); SHEET.doc.players[r1.id] = p1; return [x.edge, x.rawF, x.rawC]; };
-    const lean = [raw1({ min: 24, low: 18, high: 30 }), raw1({ min: 24, low: 26, high: 22 })];
+    const C = tagCost(), g = id => C.all.find(x => x.id === id);
     // Worth: the search against the page's own solver: the best 5 lineups, and with N = 1 the best with / without a player for four players; then the cells
     const pv = {}; rows.forEach(r => { pv[r.id] = r.status === "Out" ? 0 : proj(r) || 0; });
     const so = async (c, n) => (await DKSim.solve(Object.assign(ctx(), { progress: () => tick() }), Object.assign({}, drawRules(), { projSigma: undefined, z: undefined, levW: 0, rand: 0, noCaps: true, n, conds: drawRules().conds.concat(c) }))).lineups.map(L => L.ids.reduce((t, i) => t + pv[i], 0));
@@ -122,22 +118,22 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
     const x5 = wr[0].id, d5 = W5[x5].w - ((await so([{ type: "min", ids: [x5], n: 1 }], 5)).reduce((t, v) => t + v, 0) - (await so([{ type: "none", ids: [x5] }], 5)).reduce((t, v) => t + v, 0)) / 5;
     const cls = v => (tagViewCell(byId(wr[0].id), "worth", v).match(/tg[pn0]\d?/) || [""])[0];
     const w = { n: wr.length, seats: wr.reduce((t, x) => t + x.top, 0), wd, d5, five: five.length, look: [3.2, 0.3, 0, -0.3, -2.6, -11].map(cls).join() };
-    const tmp = document.createElement("div"), KS = [["nat"], ["worth"], ["vflr"], ["vcel"]];
-    const cells = r => { tmp.innerHTML = minSrcCells(r, KS); return [...tmp.children].map(e => ({ t: e.textContent, c: e.className, n: e.dataset.n, tip: e.title })); };
+    const tmp = document.createElement("div"), KS = [["nat"], ["worth"], ["mdl"]];
+    const cells = r => { tmp.innerHTML = minSrcCells(r, KS); return [...tmp.children].map(e => ({ t: e.textContent, c: e.className, n: e.dataset.n, u: !!e.querySelector("u"), tip: e.title })); };
     const c1 = cells(r1), c2 = cells(r2), c3 = cells(r3), c4 = cells(r4), c5 = cells(r5), c6 = cells(r6), c0 = cells(pool.find(r => !SHEET.doc.players[r.id]));
     // the columns in Gajewski mode, and the signed sorts with blanks last either way
     const from0 = GJ_MODE.from; GJ_MODE.from = "2026-11-01"; const cols = minSrcCols().map(c => c[0]).join(); GJ_MODE.from = from0;
     const s0 = [view.sort, view.dir], ord = (k, d) => { view.sort = k; view.dir = d; return sortList(pool.slice()).map(r => r.id); };
-    const set = [r1.id, r2.id, r4.id, r5.id], inSet = a => a.filter(id => set.indexOf(id) >= 0), fD = ord("vflr", -1), fU = ord("vflr", 1), cD = ord("vcel", -1), mD = ord("worth", -1), mU = ord("worth", 1), nD = ord("nat", -1);
+    const set = [r1.id, r2.id, r4.id, r5.id], inSet = a => a.filter(id => set.indexOf(id) >= 0), fD = ord("mdl", -1), fU = ord("mdl", 1), mD = ord("worth", -1), mU = ord("worth", 1), nD = ord("nat", -1);
     const natTop = COSTV.rows[nD[0]].share === Math.max(...pool.map(r => COSTV.rows[r.id].share));
-    const lastBlank = a => { const i = a.findIndex(id => TAGROW[id].flr == null); return i >= 0 && a.slice(i).every(id => TAGROW[id].flr == null); };
+    const lastBlank = a => { const i = a.findIndex(id => TAGROW[id].mdl == null); return i >= 0 && a.slice(i).every(id => TAGROW[id].mdl == null); };
     view.sort = s0[0]; view.dir = s0[1];
     localStorage.setItem("dktags:costfull", "1"); $("costRun").click(); await wait(); renderPlayers(); const again = { free: COSTV.free, ms: COSTV.ms, plain: pool.every(r => COSTV.rows[r.id].p === undefined) }; localStorage.removeItem("dktags:costfull");      // a browser that had ticked the old "with costs" box: the same quick run
     $("costHelpBtn").click(); const help = !$("costHelp").hidden; $("costHelpBtn").click(); const helpOff = $("costHelp").hidden;
     const tline = Object.fromEntries([...document.querySelectorAll("#topLine [data-top]")].map(e => [e.dataset.top, [e.dataset.ok, e.textContent]]));
     return { before, Q, n0, n1: BANK.lineups.length, again, help, helpOff, tline,
-      pool: pool.length, fades: TG.fades.length, rows: C.all.length, med: C.med, x: [v3(g(r1.id)), v3(g(r2.id)), v3(g(r3.id)), v3(g(r4.id)), v3(g(r5.id)), v3(g(r6.id))], c1, c2, c3, c4, c5, c6, c0, lean, w, cols,
-      sorts: { fD: inSet(fD), fU: inSet(fU), cD: inSet(cD), wOK: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] >= w)))(mD.map(id => TAGROW[id].worth)), wUp: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] <= w)))(mU.map(id => TAGROW[id].worth)), blanksLast: lastBlank(fD) && lastBlank(fU), natTop, ids: [r1.id, r2.id, r4.id, r5.id] },
+      pool: pool.length, fades: TG.fades.length, rows: C.all.length, x: [r1, r2, r3, r4, r5, r6].map(r => g(r.id).mdl), c1, c2, c3, c4, c5, c6, c0, w, cols,
+      sorts: { fD: inSet(fD), fU: inSet(fU), wOK: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] >= w)))(mD.map(id => TAGROW[id].worth)), wUp: (a => a.every((w, i) => !i || w == null || (a[i - 1] != null && a[i - 1] <= w)))(mU.map(id => TAGROW[id].worth)), blanksLast: lastBlank(fD) && lastBlank(fU), natTop, ids: [r1.id, r2.id, r4.id, r5.id] },
       projSame: pool.map(r => proj(r)).join() === pj0, marks: document.querySelectorAll("#players [data-risk]").length };
   }, FULL);
   const nearV = (a, b) => a != null && Math.abs(a - b) < 1e-9, I = V.sorts.ids;
@@ -145,25 +141,14 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
         V.before.shown && V.before.btn && V.before.box && /^0COST .*not run/.test(V.before.meta) && V.before.rows === V.pool + V.fades && V.before.noCost && V.before.noView, JSON.stringify(V.before));
   check("cost: the free draw alone (" + (FULL ? 1000 : 300) + " lineups, nothing forced): every pool player's natural share (8 a lineup), nothing banked",
         V.Q.free > 0 && V.Q.shares && Math.abs(V.Q.sum - 8) < 0.05 && V.Q.E === 50 && V.Q.baseE > 0 && V.n0 === 0 && /free lineups in/.test(V.Q.meta), JSON.stringify(V.Q));
-  check("view: the Tags columns are You, Own, Nat, Worth, Floor, Ceil (Own beside Nat; Mins, the minutes delta, the Nets and the marks are gone)", V.cols === "jon,own,nat,worth,vflr,vcel" && V.marks === 0, V.cols);
-  check("view: the medians are over the pool players with 15+ Gajewski minutes, minutes of his own and a range (3 here, from Gajewski's minutes: raw floors 2, 6, 3 and raw ceilings 6, 2.5, 15 -> 3 and 6)", V.med && V.med.n === 3 && nearV(V.med.flr, 3) && nearV(V.med.cel, 6), JSON.stringify(V.med));
-  check("view: Mins = (his minutes - Gajewski's) x Gajewski's rate; Floor = the median raw floor - his; Ceil = his raw ceiling - the median (30 / 28 at 1.00, 26-34: +2, +1, 0; 25 / 26 at 0.50, floor 14, high 31: -0.5, -3, -3.5; 20 / 20 at 1.50, 18-30: 0, 0, +9)",
-        nearV(V.x[0][0], 2) && nearV(V.x[0][1], 1) && nearV(V.x[0][2], 0) && nearV(V.x[1][0], -0.5) && nearV(V.x[1][1], -3) && nearV(V.x[1][2], -3.5) && nearV(V.x[3][0], 0) && nearV(V.x[3][1], 0) && nearV(V.x[3][2], 9), JSON.stringify(V.x));
+  check("view: the Tags columns are Own, Nat, Worth and the minutes delta (Floor, Ceil and You are gone)", V.cols === "own,nat,worth,mdl" && V.marks === 0, V.cols);
+  check("view: the delta is his sheet's minutes less Gajewski's (+2, -1, blank with no Gajewski minutes, +10, +2, -20); whole, coloured by size, underlined only where he set the minutes himself",
+        JSON.stringify(V.x) === "[2,-1,null,10,2,-20]" && V.c1[2].t === "+2" && / tgp2/.test(V.c1[2].c) && V.c1[2].u && V.c2[2].t === "\u22121" && / tgn1/.test(V.c2[2].c) && !V.c2[2].u && V.c3[2].t === "" && V.c0[2].t === "" && V.c4[2].t === "+10" && / tgp5/.test(V.c4[2].c) && V.c5[2].t === "+2" && !V.c5[2].u && / tgn5/.test(V.c6[2].c) && /%$/.test(V.c1[0].t),
+        JSON.stringify([V.x, V.c1, V.c2, V.c3, V.c4, V.c5, V.c6]));
+  check("view: the hover says both minutes and who set his", /You have him at 30 minutes, Gajewski at 28\. You set it yourself/.test(V.c1[2].tip) && /didn't change it/.test(V.c2[2].tip) && /No saved sheet row/.test(V.c0[2].tip), JSON.stringify([V.c1[2].tip, V.c2[2].tip, V.c0[2].tip]));
   check("worth: the best 50 lineups fill 400 seats; the search agrees with the page's solver (one lineup each way for four players, five each way for the top one); green above 0, red under, deeper to 5",
         V.w.n >= 40 && V.w.seats === 400 && V.w.wd.every(d => Math.abs(d) < 0.051) && Math.abs(V.w.d5) < 0.051 && V.w.look === "tgp3,tgp1,tg0,tgn1,tgn3,tgn5", JSON.stringify(V.w));
-  check("view: Floor and Ceil carry his lean and his tail (28 / he 24, 18-30: -4, 10 at risk, 2 of upside); a Low above or a High under his minutes counts as his minutes (4 at risk, -4 of upside)",
-        JSON.stringify(V.lean) === "[[-4,10,2],[-4,4,-4]]", JSON.stringify(V.lean));
-  check("view: a player under 15 Gajewski minutes gets his numbers against the medians (12 / 10 at 1.00, 2-13: +2, -5, -3); no Gajewski minutes or no sheet row: blank; his own minutes at 0: no Floor or Ceil",
-        nearV(V.x[4][0], 2) && nearV(V.x[4][1], -5) && nearV(V.x[4][2], -3) && V.x[2].every(v => v === null) && nearV(V.x[5][0], -20) && V.x[5][1] === null && V.x[5][2] === null && V.c3.slice(2).every(c => c.t === "") && V.c0.slice(2).every(c => c.t === "") && V.c6[2].t === "" && V.c6[3].t === "",
-        JSON.stringify([V.x[4], V.x[2], V.x[5], V.c3, V.c0, V.c6]));
-  check("view: whole numbers with a gradient class by size (+1 -> tgp1, 0 -> tg0 and no colour, -4 (from -3.5: halves round away from 0) -> tgn4, +9 -> the darkest tgp5, -5 -> tgn5); Nat is a share",
-        V.c1[2].t === "+1" && / tgp1/.test(V.c1[2].c) && V.c1[3].t === "0" && / tg0/.test(V.c1[3].c) && V.c2[2].t === "\u22123" && / tgn3/.test(V.c2[2].c) && V.c2[3].t === "\u22124" && / tgn4/.test(V.c2[3].c) && V.c4[3].t === "+9" && / tgp5/.test(V.c4[3].c) &&
-        V.c5[2].t === "\u22125" && / tgn5/.test(V.c5[2].c) && /%$/.test(V.c1[0].t), JSON.stringify([V.c1, V.c2, V.c4, V.c5]));
-  check("view: the hover gives the parts (Floor: his Low, the points at risk, tonight's typical; Ceil likewise)",
-        /Your Low 26 \(you have him at 30\) against Gajewski's 28 minutes: 2\.0 points at risk .*typical player has 3\.0 at risk \(3 players\): \+1\.0/.test(V.c1[2].tip) &&
-        /Your High 31 \(you have him at 25\) against Gajewski's 26 minutes: 2\.5 points of upside .*typical player has 6\.0 of upside \(3 players\): \u22123\.5/.test(V.c2[3].tip) && /No saved sheet row/.test(V.c0[2].tip), JSON.stringify([V.c1[1].tip, V.c1[2].tip, V.c2[3].tip, V.c0[1].tip]));
-  check("view: each column sorts by its signed value (Floor down: +1, 0, -3, -5 and the reverse up; Ceil down: +9 first; Worth by its signed points), a blank last either way; Nat by share",
-        V.sorts.fD.join() === [I[0], I[2], I[1], I[3]].join() && V.sorts.fU.join() === [I[3], I[1], I[2], I[0]].join() && V.sorts.cD[0] === I[2] && V.sorts.wOK && V.sorts.wUp && V.sorts.blanksLast && V.sorts.natTop, JSON.stringify(V.sorts));
+  check("view: the delta and Worth sort by their signed value, a blank last either way; Nat by share", V.sorts.fD.join() === [I[2], ...V.sorts.fD.slice(1, 3), I[1]].join() && V.sorts.fU[0] === I[1] && V.sorts.fU[3] === I[2] && V.sorts.wOK && V.sorts.wUp && V.sorts.blanksLast && V.sorts.natTop, JSON.stringify(V.sorts));
   check("cost: no \"with costs\" any more, even in a browser that had it ticked; the ? opens and shuts the help; the status line has COST in green once run; nothing banked, no projection moves",
         V.again.plain && V.again.free > 0 && V.help && V.helpOff && V.tline.cost && V.tline.cost[0] === "1" && V.n1 === 0 && V.projSame, JSON.stringify([V.again, V.help, V.helpOff, V.tline, V.n1, V.projSame]));
   console.log("cost run: " + V.Q.free + " free lineups, " + V.Q.ms + " ms");

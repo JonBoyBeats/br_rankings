@@ -42,7 +42,7 @@ const GJCSV = "Player,Team,Pos,Salary,Opp,TTL Min,PTs,Tov,BLK,STL,TRB,AST,3pt,FP
   Object.keys(PL).map(id => { const p = PL[id]; return [p.name, p.team, "G", p.salary, "X", GJMIN[id], 1, 1, 1, 1, 1, 1, 1, GJFP[id], 1, 1, 1].join(","); }).join("\n") + "\n";
 const OWNDOC = { slates: { "2026-12-14_158001": { players: Object.fromEntries(Object.keys(PL).map(id => [id, { name: PL[id].name, team: PL[id].team, own: OWN[id] }])) } } };
 const CSVHEAD = "slate,player,dk_id,team,ours,gj,jon,changed,out_by,late,saved_at,jon_lo,jon_hi,jon_blind";
-const NEWCOLS = "jon_ppm,jon_floor,mark,gj_bump";
+const NEWCOLS = "jon_ppm,jon_floor,mark,gj_bump,draft,typed";
 
 const srv = http.createServer((q, r) => {
   const p = path.join(ROOT, decodeURIComponent(q.url.split("?")[0]));
@@ -114,11 +114,6 @@ function rate(id, gs) { let m = 0, d = 0, n = 0; gs.forEach(g => { const p = g.p
 const meanOfRates = (id, gs) => { const v = gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[2] / p[0]); return v.reduce((a, b) => a + b, 0) / v.length; };
 const minsIn = (id, gs) => gs.map(g => g.p[id]).filter(p => p && p[0] > 0).map(p => p[0]);
 const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return v[a] + (v[b] - v[a]) * (i - a); };
-// Low / High as the page should prefill them (2026-12-29): under 16 Mins, Mins - 4 / + 6; from 16 the lowest / highest of his minutes in the games left in (his
-// last five under 4), a lone low (nothing else this season within 5) dropped for the next, at least 4 each side of his Mins
-const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.length < 4) { v = minsIn(id, TG.teams[t].games).slice(0, 5); season = true; } v = v.slice().sort((a, b) => a - b); const all = minsIn(id, TG.teams[t].games), n = v.length;
-  if (j < 16) return { lo: Math.max(0, j - 4), hi: Math.min(40, j + 6), season: false, n };
-  const lone = all.length > 4 && n > 1 && all.filter(m => m < v[0] + 5).length === 1; return { lo: Math.max(0, Math.min(lone ? v[1] : v[0], j - 4)), hi: Math.min(40, Math.max(v[n - 1], j + 4)), season, n, lone }; };
 
 (async () => {
   await new Promise(res => srv.listen(0, "127.0.0.1", res));
@@ -167,23 +162,22 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     const s1 = await sum(), r7 = rate(P, gs7), rS = rate(P, TG.teams[T].games), mr = meanOfRates(P, gs7);
     check(W + "summary: the rate is total points / total minutes over the games left in (" + r7.r.toFixed(2) + "), not the mean of the games' rates (" + mr.toFixed(4) + "); the season's beside it",
           s1.rate === r7.r.toFixed(2) && s1.avg === f1(r7.m / r7.n) && s1.season === "(season " + rS.r.toFixed(2) + ")" && Math.abs(mr - r7.r) > 1e-4, JSON.stringify([s1, r7, rS.r, mr]));
-    const cells = id => pg.evaluate(id => { const q = k => document.querySelector("[data-" + k + '="' + id + '"]'); return { j: q("j").value, fl: q("fl").value, sg: q("fl").classList.contains("sg"), hg: q("hg").value, hsg: q("hg").classList.contains("sg"),
-      ssn: q("fl").classList.contains("ssn") && q("hg").classList.contains("ssn"), tip: q("fl").title }; }, id);
+    const cells = id => pg.evaluate(id => ({ j: document.querySelector('[data-j="' + id + '"]').value, ta: document.querySelector('[data-ta="' + id + '"]').textContent }), id);
+    const tav = gs => { let w = 0, m = 0; gs.forEach(g => { const e = g.p[P], k = Math.pow(0.85, TG.teams[T].games.indexOf(g)); if (e && e[0] > 0) { w += k; m += k * e[0]; } }); return String(Math.round(m / w)); };
     const c0 = await cells(P);
-    const g0 = rng(P, gs7, parseFloat(c0.j), T);
-    check(W + "the table: Low and High fill in from the games left in (suggested; at least 4 each side of his Mins); no rate, projection or value boxes",
-          c0.fl === f1(g0.lo) && c0.hg === f1(g0.hi) && c0.sg && c0.hsg && !c0.ssn && !g0.season && g0.lo < g0.hi && await pg.evaluate(() => document.querySelectorAll("[data-ppm], [data-pj], [data-vl], [data-dl], [data-lo], [data-hi]").length) === 0, JSON.stringify([c0, g0]));
+    const dr = await pg.evaluate(() => teamList().map(x => { const v = S.rows.filter(r => r.team === x[0]).map(r => S.jon[r.id]); return [x[0], v.reduce((a, b) => a + b, 0), v.every(m => m % 2 === 0 && m >= 0 && m <= 40)]; }));
+    check(W + "the draft: every team adds up to exactly 200 in whole 2s; no Low, High, rate, projection or value boxes; beside Mins his last five and his average in the games that count (recent ones more)",
+          dr.every(x => x[1] === 200 && x[2]) && c0.ta === tav(gs7) && await pg.evaluate(() => document.querySelectorAll("[data-fl], [data-hg], [data-ppm], [data-pj], [data-vl]").length) === 0, JSON.stringify([dr, c0, tav(gs7)]));
     // hide a game: out of the summary, the placeholder and the floor suggestion
     const played = gs7.filter(g => g.p[P] && g.p[P][0] > 0), low = played.slice().sort((a, b) => a.p[P][0] - b.p[P][0])[0];
     await pg.click('.selp [data-hide="' + T + '"][data-ev="' + low.event + '"]');
     const gsH = gs7.filter(g => g.event !== low.event), rH = rate(P, gsH), s2 = await sum(), c1 = await cells(P);
     const hidRow = await pg.evaluate(ev => { const tr = document.querySelector('.selp tr[data-gev="' + ev + '"]'); return tr && tr.classList.contains("hid"); }, low.event);
-    const gH = rng(P, gsH, parseFloat(c1.j), T);
-    check(W + "hide a game: greyed, and the summary and his Low and High (not typed: they follow the filter) leave it out",
-          hidRow && s2.rate === rH.r.toFixed(2) && s2.avg === f1(rH.m / rH.n) && /\(1 hidden\)/.test(s2.text) && s2.season === s1.season && c1.fl === f1(gH.lo) && c1.hg === f1(gH.hi) && c1.sg && c1.hsg && (s2.rate !== s1.rate || s2.avg !== s1.avg),
-          JSON.stringify([s2, c1, rH, gH]));
+    check(W + "hide a game: greyed, and the summary and his average beside Mins leave it out; the draft still adds up to 200",
+          hidRow && s2.rate === rH.r.toFixed(2) && s2.avg === f1(rH.m / rH.n) && /\(1 hidden\)/.test(s2.text) && s2.season === s1.season && c1.ta === tav(gsH) && Math.abs(parseFloat((await totals(pg)).ASU[0]) - 200) < 0.01 && (s2.rate !== s1.rate || s2.avg !== s1.avg),
+          JSON.stringify([s2, c1, rH, tav(gsH)]));
 
-    // blind: Sal, Own | Low, Mins, High; no Ours column, no Gajewski column, no deltas, no bump, no marks
+    // blind: Sal, Own | Last 5, Like, Mins; no Ours column, no Gajewski column, no deltas, no bump, no marks
     const h0 = await heads(pg);
     const blind = await pg.evaluate(id => { const tr = document.querySelector('tr[data-row="' + id + '"]'), bar = document.querySelector('[data-tbar="ASU"]'); return {
       gj: document.querySelectorAll("table.sheet .gj, table.sheet .gjr, table.sheet .gjp, table.sheet .gjv, [data-dm], [data-dl], [data-bump], [data-mark]").length, rev: (document.querySelector("[data-reveal]") || {}).textContent,
@@ -192,10 +186,10 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
       save: !!document.querySelector('.team .thd [data-tsave="ASU"]') }; }, P);
     const phN = await pg.evaluate(() => { const tr = document.querySelector("table.sheet tbody tr:not(.out)"); return [tr.querySelectorAll("td.ph").length, [...tr.querySelectorAll("td.ph")].every(td => td.textContent === "–"), tr.querySelectorAll("[data-bump], [data-mark]").length]; });
     check(W + "blind: Gajewski's columns, the deltas, bump and marks hold their place as dashes (no numbers, no inputs) until Reveal Gajewski, so the table doesn't shift",
-          h0.join("|") === "ASU|Sal|Own|Low|Mins|High|GJ min|GJ rate|GJ proj|GJ val|Δ min|Bump|Mark" && blind.gj === 0 && blind.rev === "Reveal Gajewski" && phN[0] === 7 && phN[1] && phN[2] === 0, JSON.stringify([h0, blind, phN]));
+          h0.join("|") === "ASU|Sal|Own|Last 5|Like|Mins|GJ min|GJ rate|GJ proj|GJ val|Δ min|Bump|Mark" && blind.gj === 0 && blind.rev === "Reveal Gajewski" && phN[0] === 7 && phN[1] && phN[2] === 0, JSON.stringify([h0, blind, phN]));
     check(W + "salary with a dollar sign and our ownership with a percent sign, shown before the reveal", blind.sal === "$" + (PL[P].salary / 1000).toFixed(1) + "k" && blind.own === OWN[P].toFixed(1) + "%", JSON.stringify(blind));
     check(W + "no Ours column, and no 'ours' in the player's header line or the team's", blind.ours === 0 && !/ours/i.test(blind.selh) && !/ours/i.test(blind.thd) && /mins/.test(blind.selh), JSON.stringify([blind.selh, blind.thd]));
-    check(W + "Clear and Fit rest sit directly above the table, not in the team's header; Save stays there", blind.bar === "Clear,Fit rest" && blind.above && blind.inHead === 0 && blind.save, JSON.stringify(blind));
+    check(W + "Clear and Fit rest sit directly above the table, not in the team's header; Save stays there", blind.bar === "Clear,Back to draft,Fit rest" && blind.above && blind.inHead === 0 && blind.save, JSON.stringify(blind));
     // the order: season average minutes (the games he played this season on file), most first, Out last
     const savg = id => { let m = 0, n = 0; TG.teams[T].games.forEach(g => { const e = g.p[id]; if (e && e[0] > 0) { m += e[0]; n++; } }); return n ? m / n : 0; };
     const ord = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr")].map(tr => [tr.dataset.row, tr.classList.contains("out")]));
@@ -203,54 +197,44 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     check(W + "the table's order: season average minutes, most first, Out players last", act.length > 5 && act.every((v, i) => !i || v <= act[i - 1] + 1e-9) && (firstOut < 0 || ord.slice(firstOut).every(x => x[1])) && new Set(act.map(v => v.toFixed(3))).size > 3 &&
           await pg.evaluate(() => /on/.test(document.querySelector('table.sheet th[data-sort="avg"]').className)), JSON.stringify(act));
     await pg.fill('[data-j="' + P + '"]', "30");
-    const c2 = await cells(P), tot1 = (await totals(pg)).ASU, g2 = rng(P, gsH, 30, T);
-    check(W + "typing his minutes (30): the row is marked, the team's total moves (red off 200), and an untyped Low / High stays at or outside his minutes",
-          c2.j === "30" && /bad/.test(tot1[1]) && await pg.evaluate(id => document.querySelector('[data-j="' + id + '"]').classList.contains("ch"), P) && c2.fl === f1(g2.lo) && c2.hg === f1(g2.hi) && parseFloat(c2.fl) <= 30 && parseFloat(c2.hg) >= 30, JSON.stringify([c2, tot1, g2]));
-    // a typed High is his: it holds when the games change; another player's untyped one follows; a cleared box goes back to the games left in
-    const Q2 = asu.find(r => r.id !== P && rate(r.id, gsH)).id, other2 = played.find(g => g.event !== low.event);
-    await pg.fill('[data-hg="' + Q2 + '"]', "39");
+    const c2 = await cells(P), tot1 = (await totals(pg)).ASU;
+    check(W + "typing his minutes (30): the row is marked, the team's total moves (red off 200)",
+          c2.j === "30" && /bad/.test(tot1[1]) && await pg.evaluate(id => document.querySelector('[data-j="' + id + '"]').classList.contains("ch"), P), JSON.stringify([c2, tot1]));
+    // what he set holds when a game is tapped out: the others take what is left of the 200
+    const other2 = played.find(g => g.event !== low.event);
     await pg.click('.selp [data-hide="' + T + '"][data-ev="' + other2.event + '"]');
-    const gsH2 = gsH.filter(g => g.event !== other2.event), h2 = await cells(P), q2 = await cells(Q2), gP2 = rng(P, gsH2, 30, T);
-    await pg.fill('[data-hg="' + Q2 + '"]', ""); await pg.locator('[data-hg="' + Q2 + '"]').blur();
-    const q3 = await cells(Q2), q3s = await pg.evaluate(id => S.high[id] === undefined, Q2), gQ3 = rng(Q2, gsH2, parseFloat(q3.j), T);
-    check(W + "a typed High stays his when games are clicked off (39); the other player's follows the games left in; clearing the box brings the suggestion back",
-          q2.hg === "39" && !q2.hsg && h2.hg === f1(gP2.hi) && h2.hsg && h2.fl === f1(gP2.lo) && q3.hg === f1(gQ3.hi) && q3.hsg && q3s, JSON.stringify([h2, q2, q3, gP2, gQ3]));
-    // under 4 games left in: his last five, shown dimmer, the title says how many games
-    const more = played.filter(g => g.event !== low.event && g.event !== other2.event).slice(0, Math.max(0, minsIn(P, gsH2).length - 3));
-    for (const g of more) await pg.click('.selp [data-hide="' + T + '"][data-ev="' + g.event + '"]');
-    const gsFew = gsH2.filter(g => !more.some(m => m.event === g.event)), cF = await cells(P), gF = rng(P, gsFew, 30, T);
-    check(W + "under 4 games left in: Low and High fall back to his last five games, filter or not, dimmer, and the title says how many games",
-          more.length > 0 && gF.season && cF.ssn && cF.fl === f1(gF.lo) && cF.hg === f1(gF.hi) && new RegExp("his last " + gF.n + " games, filter or not").test(cF.tip), JSON.stringify([cF, gF, more.length]));
-    for (const g of more) await pg.click('.selp [data-hide="' + T + '"][data-ev="' + g.event + '"]');
+    const h2 = await cells(P), toth = (await totals(pg)).ASU;
+    check(W + "a game tapped out: the 30 he set stays, the players he hasn't set are drafted again around it, 200 in all", h2.j === "30" && /ok/.test(toth[1]) && await pg.evaluate(T => S.rows.filter(r => r.team === T && !S.typed[r.id]).every(r => S.jon[r.id] % 2 === 0), T), JSON.stringify([h2, toth]));
     await pg.click('.selp [data-hide="' + T + '"][data-ev="' + other2.event + '"]');
-    await pg.fill('[data-fl="' + P + '"]', "12");
-    const c3 = await cells(P);
-    check(W + "the Low is his to edit (12, no longer a suggestion)", c3.fl === "12" && !c3.sg && await pg.evaluate(id => S.floor[id], P) === 12, JSON.stringify(c3));
-    // the rules of the auto Low / High and the Look list, on made-up minutes put in his seat
+    // the rules, on made-up games put in the team's place
     if (width === 1280) {
       const L = await pg.evaluate(([P, T]) => {
-        const x = S.tg.teams[T], g0 = x.games, k = ["jon", "floor", "high", "ok"].map(q => [q, JSON.stringify(S[q])]), hid = S.hid[T], like = S.like, o = {};
-        S.hid[T] = {}; S.like = false; delete S.floor[P]; delete S.high[P];
-        const set = (ms, j) => { x.games = ms.map((m, i) => ({ event: "e" + i, date: "2026-12-0" + (i % 9 + 1), p: { [P]: [m, true, m] } })); delete x._ev; S.n = 20; S.jon[P] = j; const a = autoRange(P), w = lookWhy(S.byId[P]); return [lowOf(P), highOf(P), a.drop == null ? null : a.drop, a.loneHi == null ? null : a.loneHi, w && w.why.join("; ")]; };
-        const n0 = S.n;
-        o.bench = set([2, 30, 11, 10, 12], 10); o.lowDrop = set([10, 26, 27, 25, 28, 26, 27], 26); o.lowTwice = set([10, 13, 27, 25, 28, 26, 27], 26); o.loneHi = set([38, 26, 27, 25, 28, 26, 27], 26); o.steady = set([28, 29, 28, 30, 29, 28], 29);
-        o.jumpy = set([8, 30, 12, 26, 20, 9, 28], 20); o.off = set([28, 29, 28, 30, 29, 28], 19); o.top = set([36, 37, 38, 36, 39, 37], 38);
-        set([8, 30, 12, 26, 20, 9, 28], 20); S.floor[P] = 10; S.high[P] = 28; o.typed = lookWhy(S.byId[P]).done; delete S.floor[P]; o.half = lookWhy(S.byId[P]).done; S.ok[P] = 1; o.ok = lookWhy(S.byId[P]).done;
-        x.games = g0; delete x._ev; S.n = n0; S.hid[T] = hid; S.like = like; k.forEach(q => { S[q[0]] = JSON.parse(q[1]); }); render(); return o; }, [P, T]);
-      check("under 16 minutes: Mins - 4 to Mins + 6 whatever his games say", L.bench[0] === 6 && L.bench[1] === 16, JSON.stringify(L.bench));
-      check("from 16: a lone low game is dropped (10 -> 25, then 4 under his 26: 22); a low he has been near twice stays (10)", L.lowDrop[0] === 22 && L.lowDrop[2] === 10 && L.lowTwice[0] === 10 && L.lowTwice[2] === null, JSON.stringify([L.lowDrop, L.lowTwice]));
-      check("a lone high stays as his High and is flagged; a steady player gets 4 each side and no flag; never past 40", L.loneHi[1] === 38 && L.loneHi[3] === 38 && L.steady[0] === 25 && L.steady[1] === 33 && L.steady[4] === null && L.top[1] === 40, JSON.stringify([L.loneHi, L.steady, L.top]));
-      check("Check: a jumpy player and one whose Mins sit far off his last five are flagged with the reason; a typed Low and High, or a tap, clears it (one typed end doesn't)", /minutes jump around, last 5: 8, 30/.test(L.jumpy[4]) && /last 5: 28, 29/.test(L.off[4]) && L.typed && !L.half && L.ok, JSON.stringify([L.jumpy, L.off, L.typed, L.half, L.ok]));
-    }
-    if (width === 1280) {
-      const chip = id => pg.evaluate(i => { const e = document.querySelector('[data-lkc="' + i + '"]'); return e ? e.textContent : null; }, id);
-      const F = await pg.evaluate(T => S.rows.filter(r => r.team === T && !changed(r) && !S.seen[r.id] && S.outBy[r.id] === "none" && S.jon[r.id] >= 16 && document.querySelector('[data-j="' + r.id + '"]')).map(r => r.id)[0], T);
-      const a0 = await chip(F); await pg.focus('[data-j="' + F + '"]'); await pg.locator('[data-j="' + F + '"]').blur(); const a1 = await chip(F);
-      const j0 = await pg.inputValue('[data-j="' + F + '"]'); await pg.fill('[data-j="' + F + '"]', "40"); const a2 = await chip(F), foc = await pg.evaluate(i => document.activeElement.dataset.j === i, F);
-      await pg.fill('[data-j="' + F + '"]', "17"); const a3 = await chip(F), hit = /check/.test(a2) ? "40" : "17"; await pg.fill('[data-j="' + F + '"]', hit); await pg.click('[data-lookok="' + F + '"]'); const a4 = await chip(F);
-      await pg.fill('[data-j="' + F + '"]', j0);
-      check("the verdict comes on the row as he fills it in: nothing before, a tick or check once he's been in the Mins box, check with the reason beside it while he types (still in the box), a tap clears it; nothing at the top",
-        a0 === "" && /^(✓|check.+)$/.test(a1) && (/^check.+/.test(a2) || /^check.+/.test(a3)) && foc && a4 === "✓" && await pg.evaluate(() => !document.getElementById("lookBar")), JSON.stringify([a0, a1, a2, a3, foc, a4]));
+        const x = S.tg.teams[T], x0 = x, st0 = S.st, keep = ["jon", "typed", "seen", "ok", "draft", "final", "early", "flip"].map(q => [q, JSON.stringify(S[q])]), hid = S.hid[T], like = S.like, by = S.by, o = {};
+        const ids = S.rows.filter(r => r.team === T && S.outBy[r.id] === "none").map(r => r.id), five = [P].concat(ids.filter(i => i !== P)).slice(0, 5), ln = S.rows.filter(r => r.team === T).map(r => [r, r.spread]);
+        const line = v => ln.forEach(a => { a[0].spread = v; }), back = () => { S.tg.teams[T] = x0; };
+        const mk = (mg, m, i, who) => ({ event: "e" + i, date: "2026-12-01", opp: "ZZZ", home: true, score: 70 + mg, opp_score: 70, p: Object.fromEntries((who || five).map((id, k) => [id, [Array.isArray(m) ? m[k] : m, true, 10]])) });
+        const set = gs => { S.tg.teams[T] = { espn_team: x0.espn_team, games: gs }; S.hid[T] = {}; S.early = {}; S.flip = {}; S.typed = {}; S.seen = {}; S.ok = {}; };
+        const inn = () => S.tg.teams[T].games.map(g => isFlt(T, g) ? 0 : 1).join("");
+        S.like = true; S.by = "type"; S.st = { teams: {} };
+        // margins 30, 5, 25, 3, 22, 8: no play-by-play, so 20+ is a game the starters sat out
+        set([30, 5, 25, 3, 22, 8].map((m, i) => mk(m, 30, i))); line(-20); o.big = inn(); line(3); o.small = inn(); S.flip[T] = 1; o.flip = inn(); S.flip = {}; line(null); o.none = inn();
+        set([5, 6, 7, 30].map((m, i) => mk(m, 30, i))); line(-20); o.few = inn();        // one blowout: too few, all count
+        // play-by-play says who was on the floor in the last four minutes, whatever the margin
+        set([30, 5, 25, 3].map((m, i) => mk(m, 30, i))); const pb = (e, on) => ({ event: e, pbp: true, p: Object.fromEntries(five.map(i => [i, [true, 30, 0, on ? [[0, 1200], [1800, 2400]] : [[0, 1800]]]])) });
+        S.st = { teams: { [T]: { games: [pb("e0", true), pb("e1", false)] } } }; o.sat = S.tg.teams[T].games.map(g => satG(T, g) ? 1 : 0).join(""); S.st = { teams: {} };
+        // early games: older than the last ten, another rotation -> out; the same rotation -> in; the button drops both
+        const others = ids.filter(i => five.indexOf(i) < 0).slice(0, 5); line(3);
+        set(Array.from({ length: 10 }, (_, i) => mk(5, 30, i)).concat([mk(5, 30, 10), mk(5, 30, 11, others)])); o.early = inn(); S.early[T] = 1; o.earlyAll = inn(); S.hid[T] = { e11: "in" }; o.earlyAdd = inn();
+        // the draft: 0.6 ours + 0.4 the average that counts, in 2s to 200; the ones who swing, sat out or moved are marked
+        S.final = {}; S.rows.forEach(r => { S.final[r.id] = 0; }); five.forEach((i, k) => { S.final[i] = [38, 36, 34, 32, 30][k]; }); S.final[others[0]] = 30;
+        set([[8, 36, 34, 32, 30], [34, 36, 34, 32, 30], [10, 36, 34, 32, 30], [33, 36, 34, 32, 30], [9, 36, 34, 32, 30], [35, 36, 34, 32, 30]].map((m, i) => mk(5, m, i)));
+        redraft(T); const w = five.map(i => (checkWhy(i) || {}).why || null); o.dr = five.map(i => S.jon[i]); o.sum = teamTotal(T); o.why = w; o.nog = (checkWhy(others[0]) || {}).why;
+        S.typed[five[1]] = 1; S.jon[five[1]] = 25; redraft(T); o.odd = [S.jon[five[1]], teamTotal(T)]; S.seen[five[0]] = 1; o.done = checkWhy(five[0]).done;
+        back(); S.st = st0; S.like = like; S.by = by; ln.forEach(a => { a[0].spread = a[1]; }); keep.forEach(q => { S[q[0]] = JSON.parse(q[1]); }); S.hid[T] = hid; render(); return o; }, [P, T]);
+      check("like tonight by the kind of game: a 20-point spread keeps the games that got away, a 3-point one the close ones, the switch turns it over, no line or under two such games: all count", L.big === "101010" && L.small === "010101" && L.flip === "101010" && L.none === "111111" && L.few === "1111", JSON.stringify(L));
+      check("play-by-play decides when there is some: on the floor at the end of a 30-point game counts as finishing, off it in a 5-point game as sitting", L.sat === "0110", L.sat);
+      check("early games (past the last ten): a different rotation is out, the same one stays, the button drops both, a + brings one back", L.early === "111111111110" && L.earlyAll === "111111111100" && L.earlyAdd === "111111111101", JSON.stringify([L.early, L.earlyAll, L.earlyAdd]));
+      check("the draft in 2s to 200, the swinging player and the one with no games marked with why, the steady ones not; a set 25 stays and the rest make 200; seen clears", L.sum === 200 && L.dr.every(m => m % 2 === 0) && L.dr[0] < 38 && /last 5: 8, 34, 10, 33, 9/.test(L.why[0]) && L.why.slice(1).every(w => w === null) && /only 0 games/.test(L.nog) && L.odd.join() === "25,200" && L.done, JSON.stringify([L.dr, L.sum, L.why, L.nog, L.odd, L.done]));
     }
     await pg.click('[data-fit="ASU"]');
     check(W + "Fit rest brings the team back to 200 around the row he changed", /ok/.test((await totals(pg)).ASU[1]) && (await cells(P)).j === "30", JSON.stringify(await totals(pg)));
@@ -262,7 +246,7 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     const rv = await pg.evaluate(id => { const tr = document.querySelector('tr[data-row="' + id + '"]'); return { gj: tr.querySelector(".gj").textContent, gjp: tr.querySelector(".gjp").textContent, own: tr.querySelector(".own").textContent,
       gjr: tr.querySelector(".gjr").textContent, gjv: tr.querySelector(".gjv").textContent, dm: tr.querySelector("[data-dm]").textContent, dmc: tr.querySelector("[data-dm]").className,
       bumpTip: [...document.querySelectorAll("table.sheet thead th")].find(th => th.textContent === "Bump").title, scale: GJ_SCALE, rev: JSON.parse(localStorage.getItem("dkshadow:gjrev:158001")), btn: !!document.querySelector('[data-reveal="ASU"]'), marks: tr.querySelectorAll("[data-mark]").length, bump: !!tr.querySelector("[data-bump]") }; }, P);
-    check(W + "Reveal Gajewski: the table fills GJ min, GJ rate, GJ proj, GJ val, Δ min, Bump, Mark", h1.join("|") === "ASU|Sal|Own|Low|Mins|High|GJ min|GJ rate|GJ proj|GJ val|Δ min|Bump|Mark" && !rv.btn && rv.marks === 2 && rv.bump, JSON.stringify([h1, rv]));
+    check(W + "Reveal Gajewski: the table fills GJ min, GJ rate, GJ proj, GJ val, Δ min, Bump, Mark", h1.join("|") === "ASU|Sal|Own|Last 5|Like|Mins|GJ min|GJ rate|GJ proj|GJ val|Δ min|Bump|Mark" && !rv.btn && rv.marks === 2 && rv.bump, JSON.stringify([h1, rv]));
     check(W + "Gajewski's minutes and projection as his file has them (untouched); his rate = his projection / his minutes, his value = his projection per $1k",
           rv.gj === f1(GJMIN[P]) && rv.gjp === GJFP[P].toFixed(1) && rv.own === OWN[P].toFixed(1) + "%" && rv.gjr === (GJFP[P] / GJMIN[P]).toFixed(2) && rv.gjv === (GJFP[P] / (PL[P].salary / 1000)).toFixed(1), JSON.stringify([rv, GJMIN[P], GJFP[P], OWN[P]]));
     check(W + "Δ min = his minutes minus Gajewski's (" + sgn(30 - GJMIN[P]) + "), green above, red below; the Bump header says what it does",
@@ -284,6 +268,8 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     const oa = await pg.evaluate(() => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => tr.dataset.row));
     check(W + "the sort toggle: Gajewski's minutes (most first) after the reveal, the season average again on the team's header", og.every((v, i) => !i || v <= og[i - 1]) && oa.map(savg).every((v, i, a) => !i || v <= a[i - 1] + 1e-9), JSON.stringify([og, oa.map(savg)]));
     check(W + "his minutes at the reveal are kept as his blind minutes", rv.rev && rv.rev.ASU && JSON.stringify(rv.rev.ASU.jon) === JSON.stringify(jonAtReveal) && rv.rev.ASU.jon[P] === 30, JSON.stringify(rv.rev).slice(0, 300));
+    const far = await pg.evaluate(T => S.rows.filter(r => r.team === T && S.outBy[r.id] === "none" && S.gj[r.id] != null && shown(r)).map(r => [Math.abs(S.jon[r.id] - S.gj[r.id]) >= 4 - 1e-9, /check/.test((document.querySelector('[data-lkc="' + r.id + '"]') || {}).textContent || "")]), T);
+    check(W + "after the reveal the checks are the players Gajewski has 4 or more minutes away, and only them", far.some(x => x[0]) && far.every(x => x[0] === x[1]), JSON.stringify(far));
     // the bump
     await pg.fill('[data-bump="' + P + '"]', "+1.5");
     const b1 = await pg.evaluate(id => S.bump[id], P);
@@ -306,21 +292,20 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     const line = await pg.textContent("#saveLine");
     const pc = puts.find(p => /^shadow_minutes\//.test(p.path)), ps = puts.find(p => /sheet\.json$/.test(p.path));
     const lines = pc.text.trim().split("\n"), head = lines[0], rec = lines.slice(1).map(l => l.split(","));
-    const GJR = id => Math.round(GJFP[id] / GJMIN[id] * 100) / 100, hiP = Math.round(rng(P, gsH, 30, T).hi * 10) / 10;
+    const GJR = id => Math.round(GJFP[id] / GJMIN[id] * 100) / 100;
     const mine = rec.find(r => r[2] === P), other = rec.find(r => r[3] === "STC" && r[2] !== P);
     check(W + "Save ASU: two files, the minutes CSV and cbb/158001/sheet.json; the line says both", puts.length === 2 && pc.path === "shadow_minutes/2026-12-14_158001.csv" && ps.path === "cbb/158001/sheet.json" && /the board's sheet: ASU, 1 mark/.test(line) && !/late/.test(pc.body.message), line + " | " + puts.map(p => p.path));
-    check(W + "the CSV: the grader's 14 columns as before, then jon_ppm, jon_floor, mark, gj_bump at the end", head === CSVHEAD + "," + NEWCOLS && rec.length > 40 && rec.every(r => r.length === 18), head);
-    check(W + "the CSV row: the old columns as they were (ours, gj, jon 30, changed 1, late 0, blind 30; jon_lo / jon_hi carry Low and High), then Gajewski's rate, 12, core, 1.5",
-          mine && mine[0] === "2026-12-14_158001" && mine[1] === PL[P].name && mine[3] === "ASU" && +mine[5] === GJMIN[P] && mine[6] === "30" && mine[7] === "1" && mine[9] === "0" && mine[11] === "12" && +mine[12] === Math.round(rng(P, gsH, 30, T).hi * 10) / 10 && mine[13] === "30" &&
-          mine.slice(14).join() === GJR(P) + ",12,core,1.5" && other && other[16] === "" && other[17] === "", JSON.stringify([mine, other]));
+    check(W + "the CSV: the grader's 14 columns as before, then jon_ppm, jon_floor (blank now), mark, gj_bump, draft, typed at the end", head === CSVHEAD + "," + NEWCOLS && rec.length > 40 && rec.every(r => r.length === 20), head);
+    check(W + "the CSV row: the old columns as they were (ours, gj, jon 30, changed 1, late 0, blind 30; jon_lo / jon_hi blank), then Gajewski's rate, blank, core, 1.5, the draft, typed 1; one he left alone: the draft, typed 0",
+          mine && mine[0] === "2026-12-14_158001" && mine[1] === PL[P].name && mine[3] === "ASU" && +mine[5] === GJMIN[P] && mine[6] === "30" && mine[7] === "1" && mine[9] === "0" && mine[11] === "" && mine[12] === "" && mine[13] === "30" &&
+          mine.slice(14, 18).join() === GJR(P) + ",,core,1.5" && +mine[18] % 2 === 0 && mine[19] === "1" && other[6] === other[18] && other[19] === "0" && other && other[16] === "" && other[17] === "", JSON.stringify([mine, other]));
     const doc = JSON.parse(ps.text), dp = doc.players[P], asuIds = (await rowsHere(pg)).map(r => r.id);
     check(W + "sheet.json: kind, slate, saved_at, gj_scale 0.9, teams {ASU: when}, players = ASU's rows only", doc.kind === "sheet" && doc.slate === "2026-12-14_158001" && doc.gj_scale === 0.9 && /^\d{4}-\d\d-\d\dT/.test(doc.saved_at) &&
           Object.keys(doc.teams).join() === "ASU" && doc.teams.ASU === doc.saved_at && Object.values(doc.players).every(p => p.team === "ASU") && asuIds.every(i => doc.players[i]), JSON.stringify([Object.keys(doc), doc.teams, Object.keys(doc.players).length]));
     const un = doc.players[asu[4].id];
-    check(W + "sheet.json player: {team, min, min_blind, ppm, floor, mark, bump, gj_min, gj_fp, ppm_auto, low, high, low_auto, high_auto}; ppm is Gajewski's rate once revealed (never typed), floor = low; the _auto flags say what he typed",
-          Object.keys(dp).join() === "team,min,min_blind,ppm,floor,mark,bump,gj_min,gj_fp,ppm_auto,low,high,low_auto,high_auto" && dp.ppm_auto === true && un.ppm_auto === true && dp.ppm === GJR(P) && un.ppm === GJR(asu[4].id) &&
-          rec.find(r => r[2] === asu[4].id)[14] === String(un.ppm) && dp.min === 30 && dp.min_blind === 30 && dp.floor === 12 && dp.low === 12 && dp.low_auto === false && dp.high === hiP && dp.high_auto === true && dp.high >= dp.min && dp.mark === "core" && dp.bump === 1.5 && dp.gj_min === GJMIN[P] && dp.gj_fp === GJFP[P] &&
-          un.mark === null && un.bump === null && typeof un.floor === "number" && un.low === un.floor && un.low_auto === true && un.low <= un.min && un.high >= un.min && un.gj_fp === GJFP[asu[4].id], JSON.stringify([dp, un, hiP]));
+    check(W + "sheet.json player: {team, min, min_blind, ppm, draft, typed, mark, bump, gj_min, gj_fp, ppm_auto}; ppm is Gajewski's rate once revealed; typed says who set the minutes",
+          Object.keys(dp).join() === "team,min,min_blind,ppm,draft,typed,mark,bump,gj_min,gj_fp,ppm_auto" && dp.ppm === GJR(P) && un.ppm === GJR(asu[4].id) && rec.find(r => r[2] === asu[4].id)[14] === String(un.ppm) && dp.min === 30 && dp.min_blind === 30 && dp.typed === true && dp.draft % 2 === 0 && dp.mark === "core" && dp.bump === 1.5 && dp.gj_min === GJMIN[P] && dp.gj_fp === GJFP[P] &&
+          un.mark === null && un.bump === null && un.typed === false && un.gj_fp === GJFP[asu[4].id], JSON.stringify([dp, un]));
 
     // a second team: marks, save; the sheet keeps ASU's rows (merged with the file there)
     await tab(pg, "STC");
@@ -330,7 +315,7 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     await pg.waitForFunction(() => /board's sheet: STC/.test(document.getElementById("saveLine").textContent));
     const d2 = JSON.parse(puts.filter(p => /sheet\.json$/.test(p.path)).pop().text);
     check(W + "saving STC keeps ASU's rows on the sheet (merged): both teams listed, ASU's core and STC's fade there",
-          Object.keys(d2.teams).sort().join() === "ASU,STC" && d2.players[P] && d2.players[P].mark === "core" && d2.players[P].low === 12 && d2.players[Q].mark === "fade" && d2.players[Q].team === "STC" && d2.teams.ASU === doc.saved_at && d2.teams.STC === d2.saved_at &&
+          Object.keys(d2.teams).sort().join() === "ASU,STC" && d2.players[P] && d2.players[P].mark === "core" && d2.players[P].typed === true && d2.players[Q].mark === "fade" && d2.players[Q].team === "STC" && d2.teams.ASU === doc.saved_at && d2.teams.STC === d2.saved_at &&
           puts.filter(p => /sheet\.json$/.test(p.path)).pop().body.sha === "s0", JSON.stringify([d2.teams, d2.players[P], d2.players[Q]]));
 
     // Review cores and fades: every mark across the slate, a click takes one off, a click on a name opens his team; no counter
@@ -359,10 +344,10 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     check(W + "a team that doesn't add up to 200 isn't saved (nothing written)", /Not saved: STC don't add up to 200/.test(bad) && puts.length === nBefore, bad);
     await pg.click('[data-fit="STC"]');
 
-    // his work is kept in this browser: Low, mark, bump after a reload
+    // his work is kept in this browser: mark, bump after a reload
     await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, "ASU");
-    const kept = await pg.evaluate(id => ({ fl: S.floor[id], mark: S.mark[id], bump: S.bump[id], j: S.jon[id], rev: !!S.rev.ASU, bumpBox: document.querySelector('[data-bump="' + id + '"]').value }), P);
-    check(W + "after a reload his Low, mark, bump and minutes are back, the team still revealed", kept.fl === 12 && kept.mark === "core" && kept.bump === 1.5 && kept.j === 30 && kept.rev && kept.bumpBox === "+1.5", JSON.stringify(kept));
+    const kept = await pg.evaluate(id => ({ ty: S.typed[id], all: Object.fromEntries(S.rows.filter(r => r.team === "ASU").map(r => [r.id, S.jon[r.id]])), mark: S.mark[id], bump: S.bump[id], j: S.jon[id], rev: !!S.rev.ASU, bumpBox: document.querySelector('[data-bump="' + id + '"]').value }), P);
+    check(W + "after a reload his mark, bump and minutes are back, the team still revealed", kept.ty === 1 && Object.keys(kept.all).every(i => !doc.players[i] || kept.all[i] === doc.players[i].min) && kept.mark === "core" && kept.bump === 1.5 && kept.j === 30 && kept.rev && kept.bumpBox === "+1.5", JSON.stringify(kept));
     // Save every team: the sheet lists all six
     await pg.click("#save");
     await pg.waitForFunction(() => /board's sheet: 6 teams/.test(document.getElementById("saveLine").textContent));
@@ -424,8 +409,8 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     await tab(pg, "ASU");
     const o = await pg.evaluate(() => { const id = document.querySelector("table.sheet tbody tr").dataset.row; return { src: document.getElementById("srcLine").textContent, sum: document.querySelector(".sumr").textContent,
       dk: [...document.querySelectorAll(".selp .dkp")].map(x => x.textContent), mins: [...document.querySelectorAll(".selp table.tlt tbody tr td.n")].map(x => x.textContent),
-      fl: document.querySelector('[data-fl="' + id + '"]').value }; });
-    check("an old team_games file ([min, started]) still reads: the games and minutes show, DK and the rates are blank, the Low still suggested",
+      fl: document.querySelector('[data-j="' + id + '"]').value }; });
+    check("an old team_games file ([min, started]) still reads: the games and minutes show, DK and the rates are blank, the draft still made",
           /no fantasy points in this file yet/.test(o.src) && /no fantasy points on file/.test(o.sum) && /avg/.test(o.sum) && o.dk.length === 7 && o.dk.every(x => x === "–") && o.mins.some(x => /^\d/.test(x)) && /^\d/.test(o.fl) && !errors.length,
           JSON.stringify(o) + errors.join(" | "));
     await ctx.close(); }
@@ -455,7 +440,7 @@ const rng = (id, gs, j, t) => { let v = minsIn(id, gs), season = false; if (v.le
     await tab(pg, "STC");
     const o = await pg.evaluate(() => ({ src: document.getElementById("srcLine").textContent, like: (document.querySelector("[data-like]") || {}).textContent, rows: document.querySelectorAll(".selp table.tlt tbody tr").length, rate: (document.querySelector(".sumr [data-rate]") || {}).textContent }));
     check("the mirror's cbb_shadow/ serves the games when this site has none; the synced marks; Like tonight's count",
-          shadowGets.some(u => /cbb_shadow\/team_games/.test(u)) && /your synced marks/.test(o.src) && /box scores through/.test(o.src) && /of 10 games match tonight/.test(o.like) && o.rows > 0 && /^\d\.\d\d$/.test(o.rate) && !errors.length, JSON.stringify(o) + errors.join(" | "));
+          shadowGets.some(u => /cbb_shadow\/team_games/.test(u)) && /your synced marks/.test(o.src) && /box scores through/.test(o.src) && /^\d+ of 10 games (count|had)/.test(o.like) && o.rows > 0 && /^\d\.\d\d$/.test(o.rate) && !errors.length, JSON.stringify(o) + errors.join(" | "));
     await ctx.close(); }
 
   // the default slate without ?slate=: the page still opens on a slate
