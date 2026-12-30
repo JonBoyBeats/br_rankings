@@ -241,7 +241,7 @@
   /* Tags view (2026-12-24): Mins / Floor / Ceil, whole points; green for good and red for bad, deeper to +-5; nothing at 0 */
   .row .tgv { border-radius: 4px; font-weight: 600; color: var(--ink); padding: 0 4px; margin: 0 1px; align-self: center; line-height: 22px; }
   .row input.proj { -moz-appearance: textfield; appearance: textfield; } .row input.proj::-webkit-inner-spin-button, .row input.proj::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  .head .s2 { opacity: .5; }
+  .head .s2 { opacity: .5; } .row .ownin { width: 100%; height: 20px; padding: 0 2px; font: inherit; text-align: right; -moz-appearance: textfield; } .row .ownin::-webkit-inner-spin-button { -webkit-appearance: none; }
   .row .mmb { cursor: pointer; } .row .mmb:hover { box-shadow: inset 0 0 0 1px var(--muted); } .row .mmon { box-shadow: inset 0 0 0 2px #6aa9ff !important; }
   .row .tgv.tg0 { font-weight: 400; color: var(--muted); }
   .row .tgp1 { background: color-mix(in srgb, var(--live) 14%, transparent); } .row .tgp2 { background: color-mix(in srgb, var(--live) 26%, transparent); }
@@ -1255,7 +1255,7 @@ function save() {
   // the marks' own time: they changed now. X / L / punt-in sync too from 2026-12-12 (_mk2 carries them): a state saved before keeps
   // its time until a mark really changes (its old _mk compared), and a device with no marks yet never claims to be newer
   var mk = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars]);
-  var mk2 = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars, state.excl, state.lock, state.deepIn].concat(state.gjOurs || state.sheetSet || state.sheetOver ? [state.gjOurs || {}, state.sheetSet || {}, state.sheetOver || {}] : []));      // Gajewski mode's marks (2026-12-23), only once there are any
+  var mk2 = JSON.stringify([state.outs, state.ins, state.proj, state.idea, state.qplay, state.stars, state.excl, state.lock, state.deepIn].concat(state.gjOurs || state.sheetSet || state.sheetOver ? [state.gjOurs || {}, state.sheetSet || {}, state.sheetOver || {}] : []).concat(state.ownSet ? [{ own: state.ownSet }] : []));      // Gajewski mode's marks (2026-12-23), only once there are any
   if (state._mk2 != null ? mk2 !== state._mk2 : state._mk != null && mk !== state._mk) state.syncAt = Date.now();
   state._mk = mk; state._mk2 = mk2;
   store(key(), state); if (typeof syncMarks === "function") syncMarks();
@@ -2027,13 +2027,13 @@ function vaField(F0) {
   if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp != null) { gj[id] = x.fp; ng++; } });
   var nw = fieldNews(); gj = fieldGj(gj);
   var fv = ownFvLive(F0) && ownImpLive(), cf = fv ? F0.params.fv.coef : OWNVA && OWNVA.current;
-  if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return F0; }
-  if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return F0; }
+  if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return ownSetV0(F0); }
+  if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return ownSetV0(F0); }
   var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: nw[r.id] != null ? GJ_MODE.scale * nw[r.id] : r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
   var imp = ownImpLive(), gjo = fv ? !!cf.layers.outlier : ownGjoLive(imp), ti = imp ? DKBlend.teamImp(players) : null;
   var steps = {}, gjCut = {}, pre = DKBlend.ownVA(players, F0.own_raw, cf, gj, { imp: imp, outlier: gjo, info: steps, gjCut: gjCut, stack: fv ? cf.layers : null }), cap = imp ? DKBlend.STACK.cap : DKBlend.OWN_CAP;
   if (imp) steps.capped = Object.keys(pre).filter(function (k) { return pre[k] > cap; }).length;
-  var own = DKBlend.capOwn(pre, cap), bands = null;
+  var own = ownWithSet(DKBlend.capOwn(pre, cap)), bands = null;
   // display only (2026-12-10, the hub): layer 3's cuts for not being in GJ's file, and those we had at OWN_L3.min% or more just
   // before the cut (a late or partial GJ file would cut real rotation players). Our ownership and names only; not in the build.
   OWN_L3 = imp ? { n: steps.l3_gj || 0, big: Object.keys(gjCut).filter(function (k) { return gjCut[k] >= OWN_L3_MIN; }).sort(function (a, b) { return gjCut[b] - gjCut[a]; })
@@ -2044,12 +2044,12 @@ function vaField(F0) {
   // P+D (2026-12-03, pre-registered battle-royale-research 8e22ddb6): with the field file's pool, a field per contest type
   // (DKSim.vaFieldPD, VA_PD's parameters; fieldFor serves the contest's), main's as the field; a file without a pool
   // keeps vaReweight's redraw (PREVIOUS)
-  var types = null, fld, pujNew = pujNewLive(), puj = null;
+  var pool = F0.field_pool && F0.field_pool.length ? ownPool(F0.field_pool, own) : F0.field_pool, types = null, fld, pujNew = pujNewLive(), puj = null;
   if (F0.field_pool && F0.field_pool.length && F0.field && F0.field.length) {
     types = {}; Object.keys(VA_PD).forEach(function (t) {
       var tgt = OWN_GAMMA[t] == null ? own : pujNew ? ownTarget(own, ownGamma(t))                // T3 from 12-10: the shown own
               : F0.own ? ownTarget(F0.own, OWN_GAMMA_PREV[t]) : own;                                  // T3 before: the field file's
-      types[t] = DKSim.vaFieldPD(F0.field_pool, tgt, VA_PD[t], F0.field.length, 11); });
+      types[t] = DKSim.vaFieldPD(pool, tgt, VA_PD[t], F0.field.length, 11); });
     if (!types.flagship) types.flagship = vaReweight(F0.field, own);      // a flagship without its own P+D keeps PREVIOUS
     if (OWN_GAMMA.flagship != null) puj = pujNew ? { gamma: ownGamma("flagship"), base: imp ? "stack" : "shown" } : { gamma: OWN_GAMMA_PREV.flagship, base: "field" };
     else puj = { gamma: 1, base: imp ? "stack" : "shown" };
@@ -2064,7 +2064,7 @@ function vaField(F0) {
              steps: imp ? steps : null,      // the 12-10 stack: players each step touched (l1, l2, l3 = l3_q Questionable + l3_gj not listed by GJ, floor, capped)
              field: types ? "pd" : "redraw", field_dup: dupLog,
              puj_gamma: puj ? puj.gamma : null, puj_base: puj ? puj.base : null };      // the Pull Up Jumper field's target (T3; from 12-10, base stack, 1.05)
-  return Object.assign({}, F0, { own: own, own_v0: F0.own, field: fld, va: true }, bands ? { bands: bands } : {}, types ? { types: types, small_src: { pool: F0.field_pool, n: F0.field.length } } : {});
+  return Object.assign({}, F0, { own: own, own_v0: F0.own, field: fld, va: true }, bands ? { bands: bands } : {}, types ? { types: types, small_src: { pool: pool, n: F0.field.length } } : {});
 }
 /* The page's shown ownership to the sync repo (2026-12-22, Jon: the minutes sheet should show the ownership Build field made
    with Gajewski's file, not the server's morning copy): cbb/<draft group>/own.json = {kind, slate, at, gj, browser, players:
@@ -2135,7 +2135,7 @@ function fieldLockCatchUp() {
 function fieldMarksSig() {
   var gj = typeof fvbGj === "function" ? fvbGj() : null;
   return fvbHash(JSON.stringify([rows.map(function (r) { return [r.id, r.status || "", state.excl[r.id] ? 1 : 0, state.deepIn[r.id] ? 1 : 0,
-    state.qplay && state.qplay[r.id] ? 1 : 0, Math.round(proj(r) * 100)]; }), gj ? Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }) : null]));
+    state.qplay && state.qplay[r.id] ? 1 : 0, Math.round(proj(r) * 100)].concat(ownSetOf(r.id) != null ? [ownSetOf(r.id)] : []); }), gj ? Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }) : null]));
 }
 function fieldStale() {
   if (!fieldBtnOn()) return null;
@@ -2159,6 +2159,38 @@ function adjustField() {
   if (FB.go) { FB.go = false; adjustFieldNow(); }
   else if (FB.dg !== String(slate.draft_group_id)) { fieldAdj = null; VAINFO = { model: "V0", why: "the field isn't built yet (Build field)" }; ownLine(); }
   fieldBuildPaint();
+}
+/* OWN, SET BY HAND (Jon, 2026-12-30: "yes add the Own box"): state.ownSet {id: %}, college. The set players hold their number and everyone else shares the rest in proportion,
+   so the slate still adds up to what it did (800: 8 seats). It is the target the field's lineups are drawn to and the ownership shown; it takes Build field, like a mark. */
+function ownSetOf(id) { var v = CBB_ONLY && state && state.ownSet ? state.ownSet[id] : null; return v != null && isFinite(+v) ? +v : null; }
+function ownWithSet(own) {
+  var ids = CBB_ONLY && state && state.ownSet ? Object.keys(state.ownSet).filter(function (id) { var r = byId(id); return r && r.status !== "Out" && ownSetOf(id) != null; }) : []; if (!ids.length) return own;
+  var o = Object.assign({}, own), tot = 0, fix = 0, rest = 0, is = {}; ids.forEach(function (id) { is[id] = 1; fix += ownSetOf(id); });
+  Object.keys(own).forEach(function (id) { tot += own[id] || 0; if (!is[id]) rest += own[id] || 0; });
+  Object.keys(own).forEach(function (id) { if (!is[id]) o[id] = rest > 0 ? (own[id] || 0) * Math.max(0, tot - fix) / rest : 0; }); ids.forEach(function (id) { o[id] = ownSetOf(id); });
+  return o;
+}
+function ownSetV0(F0) {        // no Gajewski file or model: the file's own ownership and lineups, with the set numbers
+  var own = ownWithSet(F0.own || {}); return own === F0.own || !F0.own ? F0 : Object.assign({}, F0, { own: own, field: vaReweight(ownPool(F0.field || [], own), own) });
+}
+/* The field is drawn from the pool, so a set player needs lineups there: when fewer hold him than his number asks, he takes the seat of the nearest-priced player (within $1,500 under
+   the cap, a legal lineup) in as many as it takes. Nobody set, the pool as it came. */
+function ownPool(pool, own) {
+  var ids = CBB_ONLY && state && state.ownSet ? Object.keys(state.ownSet).filter(function (id) { var r = byId(id); return r && r.status !== "Out" && r.salary && ownSetOf(id) != null; }) : []; if (!ids.length) return pool;
+  var by = {}, rnd = DKSim.seeded(5), P = pool.map(function (L) { return L.map(String); }); rows.forEach(function (r) { by[r.id] = r; });
+  var legal = function (L) { var g = 0, f = 0, b = 0, gm = {}; L.forEach(function (id) { var r = by[id], G = isG(r), F = isF(r); g += G; f += F; b += G && F; gm[r.game] = 1; }); return g >= 3 && f >= 3 && g + f - b >= 6 && Object.keys(gm).length > 1; };
+  ids.forEach(function (id) {
+    var need = Math.round(P.length * own[id] / 100) - P.filter(function (L) { return L.indexOf(id) >= 0; }).length; if (need <= 0) return;
+    var ord = P.map(function (L, i) { return [rnd(), i]; }).sort(function (a, b) { return a[0] - b[0]; });
+    for (var n = 0; n < ord.length && need > 0; n++) {
+      var L = P[ord[n][1]]; if (L.indexOf(id) >= 0 || L.some(function (x) { return !by[x]; })) continue;
+      var tot = L.reduce(function (t, x) { return t + by[x].salary; }, 0), best = null, bd = 1e9;
+      L.forEach(function (x, j) { var left = 50000 - (tot - by[x].salary + by[id].salary), d = Math.abs(by[x].salary - by[id].salary);
+        if (ids.indexOf(x) >= 0 || left < 0 || left > 1500 || d >= bd) return; var c = L.slice(); c[j] = id; if (legal(c)) { best = c; bd = d; } });
+      if (best) { P[ord[n][1]] = best; need--; }
+    }
+  });
+  return P;
 }
 function adjustFieldNow() {
   fieldAdj = null; fvbKick();
@@ -2211,6 +2243,7 @@ function adjustFieldNow() {
   if (F.types) { types = {}; Object.keys(F.types).forEach(function (k) { types[k] = refill(F.types[k]); }); }
   var cnt = {}; field.forEach(function (L) { L.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; }); });
   var own = {}; Object.keys(cnt).forEach(function (id) { own[id] = 100 * cnt[id] / field.length; });
+  own = ownWithSet(own);
   fieldAdj = Object.assign({}, F, { field: field, own: own, adjusted: n }, bands ? { bands: bands } : {}, types ? { types: types } : {});
 }
 function value(r) { return proj(r) / (r.salary / 1000); }
@@ -2724,7 +2757,10 @@ function heatLv(k, v) { var h = v < 0 && HEAT[k].neg || HEAT[k], a = Math.abs(v)
 function heatCls(k, v) { var l = heatLv(k, v); return " tgv " + (l > 0 ? "tgp" + l : l < 0 ? "tgn" + -l : "tg0"); }
 function sgnInt(d) { return d > 0 ? "+" + d : d < 0 ? "\u2212" + -d : "0"; }
 function deltaCell(k, cls, d, tip) { return '<span class="m r ' + cls + heatCls(k, d) + '" data-n="' + d + '" title="' + esc(tip) + '">' + sgnInt(d) + "</span>"; }
-function ownCell(r) { if (tagsOn()) return '<span class="m r own' + (fieldOf() ? heatCls("own", Math.round(own(r))) : "") + '">' + (fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>"; return '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>"; }
+function ownCell(r) {
+  var os = tagsOn() && r.status !== "Out" ? ownSetOf(r.id) : null, can = CBB_ONLY && tagsOn() && fieldBtnOn() && r.status !== "Out";
+  if (can || os != null) return '<span class="m r own' + heatCls("own", Math.round(os != null ? os : fieldOf() ? own(r) : 0)) + (os != null ? " mmon" : "") + (can ? ' mmb" role="button" tabindex="0" data-ownset="' + esc(r.id) : "") + '" title="' + esc(os != null ? "You set " + os + "%. Everyone else shares the rest. Tap to change; empty puts the model's number back" : "Projected ownership. Tap to set your own, then Build field") + '">' + (os != null ? Math.round(10 * os) / 10 + "%" : fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>";
+  if (tagsOn()) return '<span class="m r own' + (fieldOf() ? heatCls("own", Math.round(own(r))) : "") + '">' + (fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>"; return '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>"; }
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
     if (c[0] === "own") return ownCell(r);        // Tags: Own beside Nat (2026-12-24, Jon)
@@ -3009,7 +3045,7 @@ function tagCostPaint() {        // the COST button, its (?) and the help under 
   el.innerHTML = '<button type="button" id="costRun"' + (V && !costStale() ? "" : ' class="primary"') + (TAGVIEW.running ? " disabled" : "") + ' title="Its own draw, before the bank and never part of it: ' + TAGS.costFree + ' free lineups (no tags, no caps). It fills Nat and Worth in the player list and sets the baseline for what your tags cost. Run it after your projections are set; run it again if they change">COST</button> ' +
     '<button type="button" id="costHelpBtn" aria-expanded="' + !$("costHelp").hidden + '" title="The order, and what each column says">?</button>';
   $("costHelp").innerHTML = (!CBB_ONLY ? "The order: load ETR's file, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Own (the field, ETR's), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further. Lineups are ranked on ETR's projection." :
-    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Min (Gajewski's), Min \u0394 (yours on the sheet less his; tap it to make his Proj your minutes at Gajewski's rate, tap again to undo), Own (the field), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further; hover a number for its parts. Lineups are ranked on Gajewski's projection, and on yours for the players you tapped or typed.") +
+    "The order: save your minutes sheet and Load my sheet, Build field, COST, tag in the player list (C / P / F), then BANK from scratch, CUT, FILL. In the list: Min (Gajewski's), Min \u0394 (yours on the sheet less his; tap it to make his Proj your minutes at Gajewski's rate, tap again to undo), Own (the field; tap to set your own, then Build field), Nat \u0394 (what you get with no tag less Own: + the field is light on him), Worth (your best 50 lineups with him against your best 50 without him: green, going without him costs you; red, using him does). Every \u0394 after Bank and Tonight is against Own. A plain number says nothing special; green is more, red is less, deeper is further; hover a number for its parts. Lineups are ranked on Gajewski's projection, and on yours for the players you tapped or typed.") +
     (V ? '<br><span id="costMeta">Last COST run: ' + V.players + " players, " + V.free + " free lineups in " + Math.round(V.ms / 1000) + " s, for " + V.E + " entries; your best " + V.E + " free lineups average " + V.baseE.toFixed(1) + " points.</span>" : "");
 }
 /* The status line at the top (2026-12-29, Jon: "a lot of words and sections up here"): what the night needs, each done (green) or still to do (red), and
@@ -8959,6 +8995,7 @@ function syncMarks() { syncLater("marks", function () {
   if (!CBB_ONLY && state.leans) mk.leans = state.leans;      // NBA leans (2026-12-22): a phone and the desktop agree
   if (state.pieces && Object.keys(state.pieces).length) mk.pieces = state.pieces;      // Tags (2026-12-23): the pieces
   if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
+  if (state.ownSet) mk.ownSet = state.ownSet;      // Own set by hand (2026-12-30)
   var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
   syncPut(syncDir() + "marks.json", JSON.stringify(Object.assign({ at: state.syncAt || Date.now() }, mk))); }); }
@@ -9084,7 +9121,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
     if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; if (mk.pieces) state.pieces = mk.pieces; state.syncAt = mk.at;
       if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
-      if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn;      // an older marks file without them keeps this device's
+      if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn; if (mk.ownSet) state.ownSet = mk.ownSet;      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
   var w = await syncGet(dir + "swap.json");
   if (w && String(slate.draft_group_id) === dg) { try { var sw = JSON.parse(w.text); SYNC.last[dir + "swap.json"] = w.text;
@@ -10883,8 +10920,18 @@ $("sfClear").addEventListener("click", function () { var m = clearScanFloors(); 
 function headPin() { var p = $("players"), h = p.querySelector(".head"), d = Math.round($("mast").getBoundingClientRect().bottom - p.getBoundingClientRect().top); p.style.setProperty("--hd", Math.max(0, Math.min(d, p.clientHeight - (h ? h.offsetHeight : 0))) + "px"); }
 window.addEventListener("scroll", headPin, { passive: true }); window.addEventListener("resize", headPin);
 $("mmTeam").addEventListener("click", function (e) { if (e.target.id === "mmTeamSet") mmTeamSet(view.team, true); else if (e.target.id === "mmTeamClr") mmTeamSet(view.team, false); });
+function ownEdit(el) {        // the cell turns into a box; Enter or leaving it keeps the number, empty clears it, Escape leaves it
+  var id = el.dataset.ownset, r = byId(id), v0 = ownSetOf(id), done = false; if (!r || el.querySelector("input")) return;
+  el.innerHTML = '<input type="number" class="ownin" min="0" max="85" step="1" inputmode="decimal" aria-label="Own % for ' + esc(r.name) + '" value="' + (v0 != null ? v0 : fieldOf() ? Math.round(own(r)) : "") + '">';
+  var i = el.firstChild, end = function (keep) { if (done) return; done = true;
+    if (keep) { var v = parseFloat(i.value), cur = fieldOf() ? Math.round(own(r)) : null; state.ownSet = state.ownSet || {};
+      if (!isFinite(v)) delete state.ownSet[id]; else if (v0 != null || v !== cur) state.ownSet[id] = Math.max(0, Math.min(85, Math.round(10 * v) / 10)); save(); }
+    renderPlayers(); };
+  i.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") end(true); else if (e.key === "Escape") end(false); }); i.addEventListener("blur", function () { end(true); }); i.focus(); i.select();
+}
 $("players").addEventListener("keydown", function (e) { var m = e.key === "Enter" && e.target.dataset && e.target.dataset.mm; if (m) { e.preventDefault(); mmToggle(m); } });
 $("players").addEventListener("click", function (e) {
+  var osb = e.target.closest("[data-ownset]"); if (osb) { if (e.target.tagName !== "INPUT") ownEdit(osb); return; }
   var mmb = e.target.closest("[data-mm]"); if (mmb) { mmToggle(mmb.dataset.mm); return; }
   if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
   var h = e.target.closest("[data-sort]");
