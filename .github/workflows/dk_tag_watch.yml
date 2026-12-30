@@ -11,18 +11,30 @@ on:
         description: "Send one test message to the phone and stop"
         type: boolean
         default: false
+      probe:
+        description: "Only check that this machine can read RotoWire (sends nothing)"
+        type: boolean
+        default: false
   schedule:
     - cron: "7,37 * * * *"
 permissions:
   contents: read
   actions: write      # to start the next run
-concurrency:
-  group: dk-tag-watch
-  cancel-in-progress: false
 jobs:
+  probe:
+    if: inputs.probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/dk_rw_news.py --probe
   watch:
+    if: ${{ !inputs.probe }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    concurrency:
+      group: dk-tag-watch
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4

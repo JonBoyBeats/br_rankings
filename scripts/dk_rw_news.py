@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""RotoWire college news for the DraftKings tag watcher (owner's ask, 2026-12-30): a morning roll-up of every tagged
+player on the slate with RotoWire's latest line on him, phone alerts on new availability or starter news through the
+day, and each team's last real starting five for the starters reminder. Reads RotoWire's free pages only (the news feed,
+player pages, the injury table, team rosters and last-five-starters tables), lightly: one read a second, the feed every
+10 minutes, tagged players' pages every 30. RotoWire's words go to the phone only: never to a file, a log or the state.
+Quiet on failure: a read that fails is skipped and tried again later; the DraftKings alerts don't depend on any of it.
+
+RotoWire answers 403 to Python's own fetcher and serves curl, so reads go through curl under its own name."""
+import datetime, difflib, hashlib, html, json, os, re, subprocess, sys, time
+from zoneinfo import ZoneInfo
+
+RW = "https://www.rotowire.com"
+PT, ET = ZoneInfo("America/Los_Angeles"), ZoneInfo("America/New_York")
+FEED_EVERY, PAGES_EVERY, SETUP_EVERY = 600, 1800, 1800   # seconds
+START_HOUR, ROLLUP_HOUR = 6, 8                           # Pacific: no reads before 6, the roll-up from 8
+MAX_PAGES = 30                                           # player pages a refresh, dearest salaries first
+TEAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rw_teams.json")
+ALIAS = {"uconn": "connecticut", "olemiss": "mississippi", "ncstate": "northcarolinastate",
+         "smu": "southernmethodist", "tcu": "texaschristian", "ucf": "centralflorida", "byu": "brighamyoung",
+         "lsu": "louisianastate", "vcu": "virginiacommonwealth", "unlv": "nevadalasvegas", "pitt": "pittsburgh",
+         "umass": "massachusetts", "stjohns": "stjohnsny", "miami": "miamifl", "saintmarys": "stmarysca"}
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+VERDICTS = [   # first match wins; the order matters ("isn't in the starting lineup" before "starting lineup")
+    ("BENCH", r"(isn't|is not|not|won't be) in the starting (lineup|five)|com(e|ing) off the bench|return(s|ing)? to (the )?bench|will not start|won't start"),
+    ("SAT", r"did not play|didn't play|sat out|did not dress|didn't dress|was held out|missed (mon|tues|wednes|thurs|fri|satur|sun)day"),
+    ("OUT", r"won't play|will not play|is out\b|ruled out|remains out|isn't dressed|not dressed|is not dressed|will miss|will be sidelined|is sidelined|out indefinitely|out for the (season|year)|won't return|will not return|unavailable|not expected to play|is not available|isn't available"),
+    ("DOUBTFUL", r"doubtful|unlikely to play"),
+    ("Q", r"questionable|game-time decision|gametime decision|may be available|could return|uncertain|day-to-day|might play|status is unclear|is in question"),
+    ("START", r"will start|is starting|in the starting (lineup|five)|gets? the start|draws? the start"),
+    ("IN", r"is available|will be available|will play|will return|is expected to play|has been cleared|is good to go|will suit up|is active|available (for|against|to play)"),
+]
+LABEL = {"OUT": "OUT", "DOUBTFUL": "DOUBTFUL", "Q": "QUESTIONABLE", "IN": "AVAILABLE", "BENCH": "NOT STARTING",
+         "START": "STARTING", "SAT": "SAT LAST GAME", None: "NEWS"}
+TEXT = {}   # blurb key -> (headline, text): this run's memory only
+
+
+def fetch(path):
+    try:
+        r = subprocess.run(["curl", "-s", "-f", "-m", "25", RW + path], capture_output=True, timeout=40)
+        time.sleep(1)
+        return r.stdout.decode("utf-8", "ignore") if r.returncode == 0 and r.stdout else None
+    except Exception:
+        return None
+
+
+def table(path):
+    try:
+        d = json.loads(fetch(path) or "null")
+        return d if isinstance(d, list) else None
+    except Exception:
+        return None
+
+
+def norm(s):
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", (s or "").lower().replace("&", "and"))
+    return re.sub(r"[^a-z0-9]", "", s.replace("saint ", "st "))
+
+
+def clean(x):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x or ""))).strip()
+
+
+def blurbs(page, url=None):
+    """News items on a feed or player page: {url, id, date, headline, text}. The subscribers' analysis is left out."""
+    out = []
+    for b in re.split(r'<div class="news-update[ "]', page or "")[1:]:
+        b = b[:8000]
+        g = lambda k: (lambda m: clean(m.group(1)) if m else "")(re.search(r"news-update__" + k + r"[^>]*>(.*?)</div>", b, re.S))
+        u = re.search(r'href="(/cbasketball/player/[a-z0-9-]+)"', b)
+        u = u.group(1) if u else url
+        try:
+            d = datetime.datetime.strptime(g("timestamp"), "%B %d, %Y").date()
+        except Exception:
+            continue
+        if u and g("headline"):
+            out.append({"url": u, "id": u.rsplit("-", 1)[-1], "date": d, "headline": g("headline"), "text": g("news")})
+    return out
+
+
+def key(b):
+    return hashlib.sha1(("%s|%s|%s" % (b["id"], b["date"], b["headline"])).encode()).hexdigest()[:12]
+
+
+def verdict(b):
+    t = (b["headline"] + ". " + b["text"]).lower()
+    for v, rx in VERDICTS:
+        if re.search(rx, t):
+            return v
+    return None
+
+
+def recap(b):
+    return bool(re.search(r"\d+ points|\(\d+-\d+ fg|\d+ rebounds|\d+ minutes", b["text"].lower())) and verdict(b) in (None, "START", "BENCH")
+
+
+def applies(b, tip, now):
+    """Is this blurb about tonight's game? A named weekday must be the game's; with none named it must be a day old at most."""
+    age = (now.astimezone(PT).date() - b["date"]).days
+    days = [d for d in WEEKDAYS if d.lower() in (b["headline"] + " " + b["text"]).lower()]
+    if verdict(b) == "SAT" or age < 0:
+        return False
+    if days:
+        return WEEKDAYS[tip.astimezone(ET).weekday()] in days and age <= 5
+    return age <= 1
+
+
+def match_team(abbr, city, names, teams):
+    """RotoWire's team id for a DraftKings team: closest names first, proven by the roster sharing 4+ players."""
+    want = {norm(city), norm(abbr), ALIAS.get(norm(abbr), ""), ALIAS.get(norm(city), "")} - {""}
+    ranked = sorted(teams.items(), key=lambda kv: -max(difflib.SequenceMatcher(None, x, norm(kv[1][0])).ratio() for x in want))
+    for tid, _ in ranked[:3]:
+        roster = table("/cbasketball/tables/team-roster.php?team=" + tid)
+        if roster and len({norm(r.get("firstname", "") + r.get("lastname", "")) for r in roster} & names) >= 4:
+            return tid, roster
+    return None, None
+
+
+def setup(S, r):
+    """Once a slate: each team's RotoWire id, its roster (player -> page) and its last real starting five."""
+    try:
+        teams = json.load(open(TEAMS))
+    except Exception:
+        return
+    for abbr, city in S["teams"].items():
+        if abbr in r["teams"]:
+            continue
+        mine = {pid: p for pid, p in S["P"].items() if p["team"] == abbr}
+        tid, roster = match_team(abbr, city, {norm(p["name"]) for p in mine.values()}, teams)
+        r["teams"][abbr] = tid or ""
+        if not tid:
+            print("rw: no team match for %s" % abbr)
+            continue
+        by = {norm(x.get("firstname", "") + x.get("lastname", "")): x.get("playerURL") for x in roster}
+        for pid, p in mine.items():
+            if by.get(norm(p["name"])):
+                r["players"][str(pid)] = by[norm(p["name"])]
+        last = table("/cbasketball/tables/starters-last-five.php?team=" + tid)
+        if last:
+            g = last[0]
+            r["starters"][abbr] = {"date": g.get("date", ""), "opp": g.get("opp", ""),
+                                   "five": [norm(g.get("starter%d" % i, "")) for i in range(1, 6)]}
+
+
+def step(S, st, now, push, context, matters):
+    """One pass for one slate. S is the watcher's slate, st its saved state for the slate."""
+    if now.astimezone(PT).hour < START_HOUR or now >= S["last"]:
+        return
+    r = st.setdefault("rw", {"teams": {}, "players": {}, "starters": {}, "seen": [], "verdict": {}, "based": False,
+                             "setup_at": 0, "feed_at": 0, "pages_at": 0, "rollup": []})
+    S["rw"] = r
+    ts = now.timestamp()
+    if set(S["teams"]) - set(r["teams"]) and ts - r["setup_at"] >= SETUP_EVERY:
+        r["setup_at"] = ts
+        setup(S, r)
+    if not r["players"]:
+        return
+    by_url = {u: S["P"][int(pid)] for pid, u in r["players"].items() if int(pid) in S["P"]}
+    pid_of = {u: pid for pid, u in r["players"].items()}
+    found = []
+    lock_hour = now >= S["lock"] - datetime.timedelta(minutes=60)
+    due_rollup = (now.astimezone(PT).hour >= ROLLUP_HOUR and "am" not in r["rollup"]) or (lock_hour and now < S["lock"] and "lock" not in r["rollup"])
+    if ts - r["pages_at"] >= PAGES_EVERY or due_rollup:
+        r["pages_at"] = ts
+        inj = table("/cbasketball/tables/injury-report.php?team=ALL&pos=ALL") or []
+        listed = {x.get("playerURL"): x for x in inj}
+        watch = [u for u, p in by_url.items() if p["status"] not in (None, "", "None") or u in listed or r["verdict"].get(pid_of[u])]
+        watch.sort(key=lambda u: -by_url[u]["salary"])
+        for u in watch[:MAX_PAGES]:
+            found += blurbs(fetch(u), u)[:3]
+        for u, x in listed.items():
+            if u in by_url:
+                r["verdict"].setdefault(pid_of[u], ["Q" if "decision" in (x.get("status") or "").lower() else "OUT", "", "report"])
+    if ts - r["feed_at"] >= FEED_EVERY:
+        r["feed_at"] = ts
+        found += [b for b in blurbs(fetch("/cbasketball/news.php")) if b["url"] in by_url]
+    latest = {}
+    for b in found:
+        if b["url"] not in latest or b["date"] > latest[b["url"]]["date"]:
+            latest[b["url"]] = b
+    for b in sorted(found, key=lambda b: b["date"]):
+        k, p, pid = key(b), by_url[b["url"]], pid_of[b["url"]]
+        TEXT[k] = (b["headline"], b["text"])
+        v, on = verdict(b), applies(b, p["tip"], now)
+        if latest[b["url"]] is b:
+            r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k, on]
+        if k in r["seen"]:
+            continue
+        r["seen"].append(k)
+        if not r["based"] or recap(b) or not on or p["tip"] <= now or not matters(p, S):
+            continue
+        print("rw item player=%s verdict=%s minutes_to_tip=%d" % (b["id"], v, (p["tip"] - now).total_seconds() / 60))
+        body = [b["headline"] + ". " + b["text"], "DraftKings tag: %s." % ("none" if p["status"] in (None, "", "None") else p["status"])]
+        push("RotoWire %s: %s (%s)" % (LABEL[v], p["name"], p["team"]), "\n".join(body + context(p, S, now)),
+             click=RW + b["url"], high=v in ("OUT", "DOUBTFUL", "BENCH") and (p["n"] > 0 or now < S["lock"]))
+    if found or r["pages_at"] == ts:
+        r["based"] = True
+    r["seen"] = r["seen"][-600:]
+    if due_rollup and r["pages_at"] == ts:
+        rollup(S, r, now, push, by_url, pid_of, "lock" if lock_hour else "am")
+
+
+def rollup(S, r, now, push, by_url, pid_of, which):
+    rows, gone = [], []
+    for u, p in by_url.items():
+        v, d, k, on = ((r["verdict"].get(pid_of[u]) or [None, "", ""]) + [False])[:4]
+        dk = None if p["status"] in (None, "", "None") else p["status"]
+        if not dk and v not in ("OUT", "DOUBTFUL", "Q", "BENCH"):
+            continue
+        old = bool(d) and (now.astimezone(PT).date() - datetime.date.fromisoformat(d)).days > 21
+        if dk == "OUT" and not p["min"] and (old or k not in TEXT or v in (None, "OUT", "SAT")):
+            gone.append("%s %s" % (p["name"], p["team"]))      # long-term outs we already project at zero: one line
+            continue
+        clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk)
+        line = "%s%s %s %s" % ("!! " if clash else "", "DK " + dk if dk else "no DK tag", p["name"], p["team"])
+        if p["min"] is not None:
+            line += " %gm" % p["min"]
+        if k in TEXT and on:
+            line += " | RW %s%s: %s" % (d[5:], " " + LABEL[v] if v else "", TEXT[k][1] if clash else TEXT[k][0])
+        elif k in TEXT and not old:      # about an earlier game: said so, never passed off as this game's news (Jon)
+            line += " | no RotoWire news for this game (last, %s: %s)" % (d[5:], TEXT[k][0])
+        elif k != "report":
+            line += " | no RotoWire news for this game"
+        elif k == "report":
+            line += " | RW injury report: %s" % LABEL[v].lower()
+        rows.append((not clash, -(p["min"] or 0), line, (pid_of[u], dk, v)))
+    rows.sort()
+    sig = sorted(str(x[3]) for x in rows)
+    done = which + ":" + hashlib.sha1(json.dumps(sig).encode()).hexdigest()[:8]
+    if which == "lock" and any(x.endswith(done.split(":")[1]) for x in r["rollup"]):
+        r["rollup"].append("lock")           # nothing changed since the morning: no second message
+        return
+    title = "%s: %d to check (%s)" % ("Before lock" if which == "lock" else "Morning injuries", len(rows), st_day(S))
+    lines = [x[2] for x in rows] or ["No live tags and no RotoWire injury news on this slate."]
+    if gone:
+        lines.append("DK OUT, projected 0: " + ", ".join(sorted(gone)))
+    chunks = [[]]
+    for ln in lines:
+        if sum(len(x) + 1 for x in chunks[-1]) + len(ln) > 3300:
+            chunks.append([])
+        chunks[-1].append(ln)
+    ok = all([push(title + (" %d/%d" % (i + 1, len(chunks)) if len(chunks) > 1 else ""),
+                   "\n".join(c) + ("\n!! = DraftKings and RotoWire disagree." if any(x.startswith("!!") for x in c) else ""))
+              for i, c in enumerate(chunks)])
+    if ok:
+        r["rollup"] += [which, done]
+
+
+def st_day(S):
+    return S["lock"].astimezone(PT).strftime("%a %b %-d")
+
+
+def starters_line(team, five, S):
+    """For the starters reminder: mark the players we project to start who didn't start the team's last game."""
+    last = ((S.get("rw") or {}).get("starters") or {}).get(team)
+    if not last:
+        return None, set()
+    return "last start %s vs %s" % (last["date"], last["opp"]), {p["name"] for p in five if norm(p["name"]) not in last["five"]}
+
+
+if __name__ == "__main__" and "--probe" in sys.argv:   # can this machine read RotoWire? Prints sizes only.
+    for path in ("/cbasketball/news.php", "/cbasketball/tables/team-roster.php?team=1715", "/cbasketball/player/kalek-house-28234"):
+        page = fetch(path)
+        print(path, "ok %d bytes, %d news items" % (len(page), len(blurbs(page, path))) if page else "FAILED")

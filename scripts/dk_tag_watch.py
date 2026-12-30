@@ -8,6 +8,7 @@ Env: NTFY_TOPIC (secret; unset = dry run, messages printed), STATE (state file p
 with or without a slate on; 0 = one pass), TEST=1 (send one test message and stop)."""
 import datetime, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
+import dk_rw_news as rw
 
 DK = "https://api.draftkings.com/draftgroups/v1/draftgroups/%s/draftables"
 MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/"
@@ -67,6 +68,8 @@ def read_slate(dg, proj):
     if not d or not d.get("draftables"):
         return None
     P, by_dk = {}, {}
+    teams = {t["abbreviation"]: t.get("city") or t.get("teamName") or "" for c in d.get("competitions") or []
+             for t in (c.get("homeTeam") or {}, c.get("awayTeam") or {}) if t.get("abbreviation")}
     for x in d["draftables"]:
         c = x.get("competition") or {}
         if not c.get("startTime"):
@@ -92,7 +95,7 @@ def read_slate(dg, proj):
     for lu in lus:
         for p in {id(by_dk[i]): by_dk[i] for i in lu if i in by_dk}.values():
             p["n"] += 1
-    return {"P": P, "lineups": len(lus), "sheet": bool(sheet), "lock": min(p["tip"] for p in P.values()),
+    return {"P": P, "teams": teams, "lineups": len(lus), "sheet": bool(sheet), "lock": min(p["tip"] for p in P.values()),
             "last": max(p["tip"] for p in P.values())}
 
 
@@ -104,11 +107,9 @@ def matters(p, S):
     return p["n"] > 0 or (p["team"] in held and proj >= MIN_MINUTES)
 
 
-def tag_alert(p, old, S, now):
-    """The four steps of the day: before our minutes, after them, after lock, after 5 PM Pacific."""
-    title = "%s: %s (%s)" % (tag(p["status"]).upper(), p["name"], p["team"])
-    L = ["Was %s. Tips %s." % (tag(old), clock(p["tip"]))]
-    nums = []
+def context(p, S, now):
+    """The lines under an alert, by the step of the day: before our minutes, after them, after lock, after 5 PM Pacific."""
+    L, nums = [], []
     if p["min"] is not None:
         nums.append("Proj %g mins" % p["min"])
     if p["fp"]:
@@ -120,7 +121,7 @@ def tag_alert(p, old, S, now):
     if now < S["lock"]:
         if S["sheet"]:
             L.append("Before lock: rebuild the minutes page.")
-        return title, "\n".join(L)
+        return L
     if S["lineups"]:
         L.append("In %d of your %d lineups." % (p["n"], S["lineups"]))
         mates = sorted((q for q in S["P"].values() if q["team"] == p["team"] and q is not p and q["n"]), key=lambda q: -q["n"])
@@ -137,23 +138,33 @@ def tag_alert(p, old, S, now):
             L.append("Best swaps at his salary or less: " + "; ".join(
                 "%s %s $%d %.1f%s" % (q["name"], q["team"], q["salary"], q["fp"], " (teammate, likely up)" if q["team"] == p["team"] else "")
                 for q in c[:3]) + ".")
-    return title, "\n".join(L)
+    return L
+
+
+def tag_alert(p, old, S, now):
+    title = "%s: %s (%s)" % (tag(p["status"]).upper(), p["name"], p["team"])
+    return title, "\n".join(["Was %s. Tips %s." % (tag(old), clock(p["tip"]))] + context(p, S, now))
 
 
 def starters_alert(game, S, now):
     ps = [p for p in S["P"].values() if p["game"] == game]
     tip, name = ps[0]["tip"], ps[0]["game_name"]
-    L = []
+    L, star = [], False
     for team in sorted({p["team"] for p in ps}):
         five = sorted((p for p in ps if p["team"] == team and p["status"] != "OUT" and p["min"]), key=lambda p: -p["min"])[:5]
         if five:
-            L.append("%s: %s" % (team, ", ".join("%s %g" % (p["name"], p["min"]) for p in five)))
+            last, sat = rw.starters_line(team, five, S)
+            L.append("%s: %s%s" % (team, ", ".join("%s %g%s" % (p["name"], p["min"], "*" if p["name"] in sat else "") for p in five),
+                                   " (%s)" % last if last else ""))
+            star = star or bool(sat)
     mine = sorted((p for p in ps if p["n"]), key=lambda p: -p["n"])
     if mine:
         L.append("Yours: " + ", ".join("%s %d/%d" % (p["name"], p["n"], S["lineups"]) for p in mine[:6]))
     tags = [p for p in ps if tag(p["status"]) != "no tag" and (p["min"] or 0) >= MIN_MINUTES]
     if tags:
         L.append("Tagged: " + ", ".join("%s %s" % (p["name"], p["status"]) for p in tags))
+    if star:
+        L.append("* didn't start his team's last game (RotoWire).")
     title = "Check starters: %s, tips %s" % (name, clock(tip))
     return title, ("Assumed starters (our minutes):\n" if L else "No minutes for this game yet.") + "\n".join(L)
 
@@ -192,6 +203,10 @@ def one_pass(state, now):
                 if not push(title, body, high=p["n"] > 0 or now < S["lock"]):
                     continue                           # keep the old tag so the next pass tries again
             st["tags"][str(pid)] = p["status"]
+        try:
+            rw.step(S, st, now, push, context, matters)
+        except Exception as e:                         # RotoWire is extra: its trouble never stops the DK alerts
+            print("rw failed: %s" % type(e).__name__)
         for tip, game in games:
             left = (tip - now).total_seconds() / 60
             if REMIND[1] <= left <= REMIND[0] and game not in st["reminded"]:
