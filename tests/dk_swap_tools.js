@@ -252,9 +252,11 @@ const { chromium } = require("playwright");
   await pg.evaluate(() => { SWAP_TOOLS.posGive = 5; });
   // Uploaded ✓ moves the baseline; the news log
   const up = await pg.evaluate(([X, lo]) => { state.proj[X] = lo + 40; save(); return swapNewsRun().then(() => { const w = SWAP.res.filter(p => p.steps.length).length; swapLog(swapEdits()); const L = store("dkcbb-swaplog:" + slate.draft_group_id), e = L[L.length - 1];
-    SWAP.pend = { ent: SWAP.ent, text: SWAP.entText }; renderSwapUp(); $("swapUploaded").click();
-    return { w, tool: e.tool, news: e.news && e.news.changed.length, reason: e.entries.filter(x => x.reason).length, why: newsBase().why, chg: newsChanged().list.length }; }); }, [pick.X, pick.lo]);
+    SWAP.pend = { ent: SWAP.ent, text: SWAP.entText }; renderSwapUp(); renderSwap(); renderSteps(); const cnt = () => document.querySelector('#stepBar [data-step="swap"]').textContent, had = !!$("swapTbl") && /\d/.test(cnt()); $("swapUploaded").click();
+    const gone = had && !$("swapTbl") && $("swapActs").hidden && $("swapSum").hidden && !SWAP.res && !Object.keys(swapEdits()).length && !/\d/.test(cnt());
+    return { gone, w, tool: e.tool, news: e.news && e.news.changed.length, reason: e.entries.filter(x => x.reason).length, why: newsBase().why, chg: newsChanged().list.length }; }); }, [pick.X, pick.lo]);
   check("the news log keeps the tool, the changed players and each swap's reason; Uploaded \u2713 moves the baseline (nothing is changed after it)", up.w > 0 && up.tool === "news" && up.news >= 1 && up.reason === up.w && /Uploaded/.test(up.why) && up.chg === 0, JSON.stringify(up));
+  check("Uploaded ✓ clears the finished swap: no list, no ticks, no count", up.gone, JSON.stringify(up));
   console.log("position swap run: " + tPos + " ms for " + NE + " entries");
   check("no page errors", errors.length === 0, errors.join(" | "));
   await ctx.close();

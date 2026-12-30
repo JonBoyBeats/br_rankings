@@ -9524,19 +9524,20 @@ $("swapStand").addEventListener("change", function (e) { var inp = e.target, see
   Object.keys(now0).forEach(function (g) { if (!seen[g]) SWAP.just[g] = Date.now(); });       // a fresh upload revealing a game: "just tipped" for a while
   inp.value = ""; renderSwapList(); swapSave();
   $("swapStatus").textContent = ""; }, function (err) { inp.value = ""; $("swapStatus").innerHTML = '<span class="bad">' + esc(err.message) + "</span>"; }); });
+function swapDone() { SWAP.res = null; SWAP.acc = {}; SWAP.use = {}; SWAP.open = {}; SWAP.cards = null; SWAP.news = null; SWAP.tool = null; renderSwap(); renderSteps(); }      // a finished swap leaves the page (2026-12-30, Jon): on Uploaded, and when a new entries file comes in (its list was for the old lineups)
 document.addEventListener("click", function (e) {
   if (e.target && e.target.id === "swapUploaded" && SWAP.pend) {     // the state moves to the uploaded file
     SWAP.ent0 = SWAP.ent0 || SWAP.ent; SWAP.ent = SWAP.pend.ent; SWAP.entText = SWAP.pend.text; SWAP.pend = null; SWAP.upAt = Date.now();
     try { if (!localStorage.getItem("dkcbb:swapUpDay") && slate) localStorage.setItem("dkcbb:swapUpDay", slate.day); } catch (e2) {}
     newsBaseSave("Uploaded \u2713");      // the News swap's baseline moves with the upload (2026-12-23)
-    swapSave(); swapMine(); renderSwapList(); renderSwapUp(); $("swapStatus").textContent = "Uploaded: the next Late swap starts from your swapped lineups.";
+    swapSave(); swapMine(); swapDone(); renderSwapList(); renderSwapUp(); $("swapStatus").textContent = "Uploaded: the next Late swap starts from your swapped lineups.";
   }
   if (e.target && e.target.id === "swapClear") { SWAP.stand = []; renderSwapList(); swapSave(); $("swapStatus").textContent = "Standings cleared."; }
   if (e.target && e.target.id === "swapForget") { SWAP.stand = []; SWAP.ent = null; SWAP.entText = null; SWAP.pend = null; renderSwapUp(); renderSwapList(); swapSave(); $("swapStatus").textContent = "Standings and entries file forgotten in this browser."; }
 });
 $("swapEnt").addEventListener("change", function (e) { swapFiles(e.target).then(function (f) {
   var p = f.length ? DKSwap.parseEntries(f[0].text) : null, diff = p && !p.error && (SWAP.ent || SWAP.pend) ? " " + swapDiff(p, SWAP.ent, SWAP.pend && SWAP.pend.ent) : "";
-  SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; if (SWAP.ent) SWAP.pend = null; swapSave(); swapMine(); renderSwapUp();
+  SWAP.ent0 = null; SWAP.ent = p && !p.error ? p : null; SWAP.entText = SWAP.ent ? f[0].text : null; if (SWAP.ent) { SWAP.pend = null; swapDone(); } swapSave(); swapMine(); renderSwapUp();
   if (SWAP.ent && slate && (CBB_ONLY || nbaToolsOn()) && !newsBase() && !rows.some(function (r) { return Date.parse(r.game_start || "") < swapNow(); })) newsBaseSave("entries file added");      // before lock only: after it, a slate with no baseline runs on the fallback (newsChanged)      // the first upload of the build: the News swap's baseline
   $("swapStatus").textContent = !p ? "" : p.error ? p.error : p.rows.length + " entries read (kept in this browser for this slate)." + diff; renderSwapList(); }); });
 $("swapSort").addEventListener("change", function () { if (SWAP.res) renderSwap(); });
