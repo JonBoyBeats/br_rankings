@@ -1,6 +1,6 @@
 name: DK tag watch
 # Phone alerts when DraftKings changes a college player's injury tag, and a starters reminder 20 minutes before each
-# tip (owner's ask, 2026-12-23; scripts/dk_tag_watch.py). Alerts only: it commits nothing and changes no page.
+# tip (owner's ask, 2026-12-23; scripts/dk_tag_watch.py). It changes no page and nothing on main: its one file is the minutes sheet's RotoWire status, on the rw-data branch.
 # GitHub's timer runs hours late in this repo (DK payouts' 23:41 UTC ran at 03:37), so the watcher doesn't depend on it:
 # each run checks every 2 minutes for about 5.5 hours (every 10 with no slate on), then starts the next run itself.
 # The timer is only the backstop that restarts the chain if a run dies before handing over.
@@ -18,7 +18,7 @@ on:
   schedule:
     - cron: "7,37 * * * *"
 permissions:
-  contents: read
+  contents: write     # the minutes sheet's RotoWire file, on the rw-data branch only (scripts/dk_rw_news.py, publish)
   actions: write      # to start the next run
 jobs:
   probe:
@@ -44,6 +44,7 @@ jobs:
           restore-keys: dk-tag-state-
       - name: Watch
         env:
+          GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # the phone's private ntfy topic: never in a file or a log
           TEST: ${{ inputs.test && '1' || '0' }}
           RUN_MINUTES: "330"
