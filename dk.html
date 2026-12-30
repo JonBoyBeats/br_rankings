@@ -427,6 +427,14 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   table.swt td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; } table.swt td.mono { font-family: var(--mono); }
   table.swt tr.swr.keep td { opacity: .6; } table.swt td .st1 { white-space: nowrap; } table.swt td .st1 b { color: var(--live); }
   table.swt td.held { color: var(--warn, #e0a030); } table.swt td .pos { color: var(--live); } table.swt td .neg { color: var(--bad); }
+  #swapGainBox { display: inline-flex; gap: 5px; align-items: center; } #swapGainBox[hidden] { display: none; } #swapGainBox input { width: 52px; height: 30px; }
+  #swapTop { cursor: pointer; font-size: 13px; } #swapTop .pos, #swcTbl .pos { color: var(--live); } #swapTop .swlock { color: var(--warn, #e0a030); }
+  .swteams { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; } .swteams span { display: inline-flex; gap: 3px; } .swteams button { height: 28px; padding: 0 9px; font-size: 12px; font-weight: 600; } .swteams button[aria-pressed="true"] { border-color: #6ea8fe; box-shadow: inset 0 0 0 1px #6ea8fe; }
+  .swbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; } .swbar button { height: 28px; padding: 0 9px; font-size: 12px; } .swbar button[hidden] { display: none; }
+  .swtw.swc { max-height: 290px; } #swcTbl { min-width: 560px; } #swcTbl th { cursor: default; } #swcTbl td { vertical-align: middle; padding: 2px 6px; } #swcTbl .swcMin { width: 50px; height: 24px; padding: 0 4px; text-align: right; } #swcTbl button { height: 24px; padding: 0 9px; font-size: 12px; margin-right: 3px; }
+  #swcTbl button[aria-pressed="true"] { background: var(--ink, #fff); color: var(--bg, #0b0f17); } #swcTbl .swtag { font-size: 11px; } #swcTbl .swtag.c { color: var(--live); } #swcTbl .swtag.p { color: #6ea8fe; } #swcTbl .swtag.f { color: var(--bad); }
+  body.onswap #srcDiff { display: none; } #swapTools table, #swapTools .swbar { font-family: var(--sans, inherit); } #swcTbl td { color: var(--ink, inherit); } #swcTbl td .mut { font-weight: 400; } table.swt.news td[data-c="lock"], table.swt.news td.mono { white-space: nowrap; } table.swt.news td { vertical-align: middle; }
+  table.swt.news td .st1 { display: inline-block; margin-right: 12px; } table.swt.news td[data-c="top1"] { color: var(--muted, #8b95a7); }
   table.swt button.swx { height: 22px; min-width: 24px; padding: 0 4px; } table.swt tr.swd > td { padding: 0 6px 6px; border-top: 0; }
   .swapcard label { display: flex; align-items: center; gap: 6px; margin-top: 4px; } .swapcard.keep { opacity: .7; }
   table.qsim tbody tr { cursor: pointer; } table.qsim tbody tr.on td { background: rgba(77, 196, 141, .14); }
@@ -715,9 +723,13 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
   </section>
   <section class="step" id="stepSwap" data-step="swap" hidden>
   <h2>Late swap <span class="mut" style="font-size:12px;font-weight:400;cursor:help" title="In the morning: download your entries file (Lineups → Edit Entries) and add it here; it stays in this browser for the slate. At each tip press Late swap: the live score is taken then, and each contest's field comes from its standings file (add each contest's standings; the default from 2026-12-11). Each entry gets up to 2 swaps that most raise its expected payout in its own contest; players already started stay. Export DK entries writes one file for every contest with the swaps you accept; upload it at Lineups → Edit Entries, then tap Uploaded ✓ so the next tip starts from the swapped lineups. Loading a fresh entries file shows what differs from your lineups here. Advanced → Field: Projected ownership draws the field at the contest's size with no standings (previous).">(i)</span></h2>
-  <div class="opts">
+  <details id="swapFiles" open><summary id="swapTop">Files</summary><div class="opts">
     <label class="field" id="swapStandF"><span class="field-label">Contest standings</span><input type="file" id="swapStand" accept=".csv,.zip" multiple style="height:auto"></label>
     <label class="field"><span class="field-label">Entries file</span><input type="file" id="swapEnt" accept=".csv" style="height:auto"></label>
+  </div>
+  <div class="note" id="swapList"></div></details>
+  <div class="note" id="swapTools" hidden></div>
+  <div class="opts">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex-basis:100%">
     <label class="field" title="Run one contest only (quicker on a phone), or all"><span class="field-label">Contest</span><select id="swapOnly" style="width:auto"><option value="">All contests</option></select></label>
     <label class="field"><span class="field-label">Order</span><select id="swapSort" style="width:auto"><option value="ev">Most equity first</option><option value="gain">Biggest gain first</option><option value="run">As run</option></select></label>
@@ -725,13 +737,12 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
     <button type="button" class="primary" id="swapNews" hidden title="News swap (college Process: Tags; NBA Process: Lean / Core): only the players whose projection, tag or status changed since your last upload (NBA: what a fresher ETR file changed), by raw projection; your tags hold. No simulation">NEWS SWAP</button>
     <button type="button" class="primary" id="swapPos" hidden title="Position swap (college Process: Tags; NBA Process: Lean / Core): one late pass for win equity on the simulation, live scores and the ownership revealed so far. Fades stay out. College: press it once, late; a card for each lineup with a real shot, keep or swap, nothing picked for you. NBA: cores and pieces stay in; only Solid swaps are ticked">POSITION SWAP</button>
     <span id="swapActs" hidden style="display:contents"><button type="button" id="swapAll" title="Tick every proposed swap">Accept all</button><button type="button" id="swapNone" title="Untick every swap">Accept none</button>
+      <span id="swapGainBox" hidden title="Ticks every swap worth at least this many projected points, unticks the rest"><button type="button" id="swapGainGo">Tick gains of</button><input id="swapGain" class="num" type="number" step="0.5" value="4" aria-label="Points"><span class="mut">or more</span></span>
       <button type="button" id="swapExport" disabled title="One entries file for every contest, with the swaps you accept: upload it at Lineups → Edit Entries">Export DK entries</button></span>
     <button type="button" id="swapUploaded" hidden title="Tap once DraftKings has taken the exported file: the next Late swap starts from the swapped lineups, and the Live tab shows them">Uploaded ✓</button></div>
   </div>
-  <div class="note" id="swapTools" hidden></div>
   <div class="note" id="swapUp" hidden></div>
   <div class="note" id="swapSum" hidden></div>
-  <div class="note" id="swapList"></div>
   <div class="status" id="swapStatus"></div>
   <div class="note" id="swapEV" hidden></div>
   <div id="swapBox"></div>
@@ -2417,7 +2428,7 @@ function pick(keepMem) {
   });
   var teams = Array.from(new Set(rows.map(function (r) { return r.team; }))).sort();
   $("team").innerHTML = '<option value="">All teams</option>' + teams.map(function (t) { return '<option>' + esc(t) + "</option>"; }).join("");
-  view.team = "";
+  view.team = ""; if (typeof SWC !== "undefined" && SWC) { SWC.undo = []; SWC.was = {}; NEWS_TEAM.t = NEWS_TEAM.msg = ""; }
   var gen = new Date(doc.generated_at);
   $("status").innerHTML = matchText();
   $("statusInfo").innerHTML = esc(rows.length + " players · projections " + gen.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) +
@@ -2671,10 +2682,13 @@ $("qb").addEventListener("change", function (e) { if (e.target.id === "qbContest
    a clicked team filters it (item 6), Us / GJ / RW minutes beside MIN in college and ETR's minutes in NBA (item 5),
    Tonight % (our share of tonight's entered portfolios) and its delta against ownership after Bank (item 16). */
 var PT_FILL = false;
+function tonightIds() {        // tonight's entered lineups, player ids: from the first lock the entries file's (each Uploaded swap in it), before it the fills'
+  if (typeof SWAP !== "undefined" && SWAP && SWAP.ent && SWAP.ent.rows.length && fieldStarted()) return SWAP.ent.rows.map(function (r) { return r.ids; });
+  var o = []; if (!BANK || !BANK.lineups || typeof PF === "undefined" || !PF) return o;
+  Object.keys(PF).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (L) o.push(L.ids); }); }); return o;
+}
 function tonightShare() {          // our exposure across tonight's entered portfolios: {n, c: {id: count}}; null before a fill
-  if (!BANK || !BANK.lineups || typeof PF === "undefined" || !PF) return null;
-  var c = {}, n = 0;
-  Object.keys(PF).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); }); });
+  var c = {}, E = tonightIds(), n = E.length; E.forEach(function (ids) { ids.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); });
   return n ? { n: n, c: c } : null;
 }
 function tonightCols() { return tagsOn() ? [["tnt", "Tonight", "r col-tnt"], ["tdel", "Ton\u00a0Δ", "r col-tdel"]] : [["tnt", "Tonight %", "r col-tnt"], ["tdel", "Δ", "r col-tdel"]]; }
@@ -2758,8 +2772,9 @@ function heatCls(k, v) { var l = heatLv(k, v); return " tgv " + (l > 0 ? "tgp" +
 function sgnInt(d) { return d > 0 ? "+" + d : d < 0 ? "\u2212" + -d : "0"; }
 function deltaCell(k, cls, d, tip) { return '<span class="m r ' + cls + heatCls(k, d) + '" data-n="' + d + '" title="' + esc(tip) + '">' + sgnInt(d) + "</span>"; }
 function ownCell(r) {
-  var os = tagsOn() && r.status !== "Out" ? ownSetOf(r.id) : null, can = CBB_ONLY && tagsOn() && fieldBtnOn() && r.status !== "Out";
-  if (can || os != null) return '<span class="m r own' + heatCls("own", Math.round(os != null ? os : fieldOf() ? own(r) : 0)) + (os != null ? " mmon" : "") + (can ? ' mmb" role="button" tabindex="0" data-ownset="' + esc(r.id) : "") + '" title="' + esc(os != null ? "You set " + os + "%. Everyone else shares the rest. Tap to change; empty puts the model's number back" : "Projected ownership. Tap to set your own, then Build field") + '">' + (os != null ? Math.round(10 * os) / 10 + "%" : fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>";
+  var os = tagsOn() && r.status !== "Out" ? ownSetOf(r.id) : null, can = CBB_ONLY && tagsOn() && r.status !== "Out" && (fieldBtnOn() || (fieldBtnMode() && !tipped(r)));      // after the first lock: any game still to tip (2026-12-30)
+ 
+  if (can || os != null) return '<span class="m r own' + heatCls("own", Math.round(os != null ? os : fieldOf() ? own(r) : 0)) + (os != null ? " mmon" : "") + (can ? ' mmb" role="button" tabindex="0" data-ownset="' + esc(r.id) : "") + '" title="' + esc(os != null ? "You set " + os + "%. Everyone else shares the rest. Tap to change; empty puts the model's number back" : fieldBtnOn() ? "Projected ownership. Tap to set your own, then Build field" : "Projected ownership. Tap to set your own") + '">' + (os != null ? Math.round(10 * os) / 10 + "%" : fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>";
   if (tagsOn()) return '<span class="m r own' + (fieldOf() ? heatCls("own", Math.round(own(r))) : "") + '">' + (fieldOf() ? own(r).toFixed(0) + "%" : "\u2013") + "</span>"; return '<span class="m r own"' + (fieldOf() ? greenBg(own(r), 0, 35) : "") + ">" + (fieldOf() ? own(r).toFixed(0) + "%" : "–") + "</span>"; }
 function minSrcCells(r, cols) {
   return cols.map(function (c) { var v = minSrc(r, c[0]), n = v == null ? 0 : Math.round(v), d = c[0] === "gjd" || c[0] === "jgd";
@@ -2843,7 +2858,7 @@ function tagLinePaint() {
     " \u00b7 " + part("Fade", rows.filter(function (r) { return r.status !== "Out" && state.excl[r.id]; }).map(function (r) { return nm(r.id); }), "In none of your lineups. A player with no tag: at most " + cap + "%") +
     (got ? " \u00b7 everyone else at most " + cap + "%" + (over.length ? ': <b style="color:var(--bad)" data-tag-over="' + over.length + '">over: ' + over.map(function (r) { return esc(initialLast(r.name)) + " " + Math.round(100 * got[r.id]) + "%"; }).join(", ") + "</b>" : ': <b style="color:var(--live)" data-tag-over="0">held</b>') + " (across tonight's " + got._n + " entries)" : "") +
     (got && COSTV && COSTV.baseE != null ? (function () { var pj = {}, t = 0, n = 0; rows.forEach(function (r) { pj[r.id] = r.status === "Out" ? 0 : (proj(r) || 0); });
-      Object.keys(PF || {}).forEach(function (cid) { (PF[cid] || []).forEach(function (bi) { var L = BANK.lineups[bi]; if (!L) return; n++; L.ids.forEach(function (id) { t += pj[id] || 0; }); }); });
+      tonightIds().forEach(function (ids) { n++; ids.forEach(function (id) { t += pj[id] || 0; }); });
       return n ? ' \u00b7 <b id="tagPrice" data-cost="' + (COSTV.baseE - t / n).toFixed(2) + '" title="The average projection of the lineups you entered (' + (t / n).toFixed(1) + ") against the average of the best " + COSTV.E + " free lineups from the Cost run (" + COSTV.baseE.toFixed(1) + ')">your tags cost ' + (COSTV.baseE - t / n).toFixed(1) + " points a lineup</b>" : ""; })() : "") +
     ' \u00b7 <span id="tagMeter" data-fits="' + (M.fits ? 1 : 0) + '"' + (M.fits ? ' class="mut"' : ' style="color:var(--bad);font-weight:600"') + ' title="A lineup has 8 players. Your minimums (60% a core, 10% or 20% a piece) add up to this; the most your pool can supply (a core in every lineup, everyone else at 40%) is ' + M.hi.toFixed(1) + '. 8 has to sit between them.">' +
     "tags ask for " + (Math.round(10 * M.lo) / 10) + " of 8 players" + (M.fits ? "" : M.lo > 8 ? ": TOO MANY minimums, they cannot all be met" : ": TOO FEW players under the 40% cap to fill a lineup") + "</span>";
@@ -2950,7 +2965,7 @@ function tagCost() {
   rows.forEach(function (r) {
     if (r.status === "Out") return;
     var fade = !!state.excl[r.id]; if (!usable(r) && !fade) return;
-    var sh = SP[r.id] || {}, hm = num(sh.min), gm = num(sh.gj_min), cv = CV[r.id] || null, ok = hm != null && gm != null;
+    var sh = SP[r.id] || {}, gl = gjModeOn() && gjListed(r) ? num(gjPer(r).min) : null, hm = num(sh.min), gm = gl != null ? gl : num(sh.gj_min), cv = CV[r.id] || null, ok = hm != null && gm != null;
     out.all.push({ id: r.id, name: r.name, team: r.team, sal: r.salary, own: own(r), tag: fade ? "fade" : starOn(r.id) ? "core" : pieceOn(r.id) ? "piece" : "",
       share: cv ? cv.share : null, worth: cv && cv.w != null ? cv.w : null, top: cv && cv.top != null ? cv.top : null,
       hm: ok ? hm : null, gm: ok ? gm : null, mdl: ok ? hm - gm : null, typed: sh.typed == null ? null : !!sh.typed });
@@ -3488,7 +3503,10 @@ function fvbKick() {
   var d = FVB.done[dg] && FVB.done[dg].key === key ? FVB.done[dg] : null;
   if (!d) { var c = fvbLoad(dg, key); if (c) { d = FVB.done[dg] = { key: key, F: fvbDoc(srv, c.b, fvc, Object.keys(gj).length, c.meta) }; fvbGjFile(dg); } }
   if (d) { if (cur !== d.F) { FVB.server[dg] = srv; fieldDoc.slates[dg] = d.F; } return; }
-  if (fieldBtnMode() && fieldStarted()) return;          // the lock gate: no new build after lock; the field in place stays (Out rebuild on top)
+  if (fieldBtnMode() && fieldStarted()) {          // the lock gate: no new build after lock; the field in place stays (Out rebuild on top)
+    if (cur && !cur.fvb) { var sv = store("dkcbb-fvb:" + dg), c2 = sv && sv.key ? fvbLoad(dg, sv.key) : null; if (c2) { FVB.server[dg] = srv; fieldDoc.slates[dg] = fvbDoc(srv, c2.b, fvc, Object.keys(gj).length, c2.meta); } }      // reopened after lock with a newer Gajewski file: the field this browser built before lock, not the server's (2026-12-30)
+    return;
+  }
   if (cur && cur.fvb) fieldDoc.slates[dg] = srv;          // an older browser field while the new one builds: the server's meanwhile
   if (FVB.busy === dg + "|" + key) return;
   fvbBuild(dg, key, P, gj, fvc, srv);
@@ -4548,6 +4566,7 @@ function renderSteps() {
                 swap: "Swap <span class=\"st\">" + (typeof SWAP !== "undefined" && SWAP.res ? SWAP.res.filter(function (p) { return p.steps.length; }).length : "–") + "</span>" };
   document.querySelectorAll("#stepBar button[data-step]").forEach(function (b) { b.innerHTML = label[b.dataset.step]; b.setAttribute("aria-pressed", String(b.dataset.step === st)); });
   document.querySelectorAll("section.step").forEach(function (x) { x.hidden = x.dataset.step !== st; });
+  document.body.classList.toggle("onswap", CBB_ONLY && st === "swap" && typeof swapToolsOn === "function" && swapToolsOn());      // What changed on the Swap page says it
   if (typeof placePlayers === "function" && $("playersSec")) placePlayers();
   if (st === "swap" && typeof SWAP !== "undefined" && typeof renderGamesBar === "function") renderGamesBar();      // the Games bar (display only)
   if ($("scanBox")) $("scanBox").hidden = !(st === "bank" || st == null);      // the slate scan: for drawing, so not on Cut / Fill / Swap / Quick sim
@@ -8054,7 +8073,7 @@ function renderSwapUp() {
   var el = $("swapUp"); if (!el) return;
   // the one Uploaded button is the bar's last (2026-12-22, Jon: everything he presses at the top); this line carries its words
   if ($("swapUploaded")) $("swapUploaded").hidden = !SWAP.pend;
-  el.hidden = !SWAP.pend && !SWAP.upAt;
+  el.hidden = !SWAP.pend && (!SWAP.upAt || swapToolsOn()); swapTopPaint();      // Uploaded and its time are on the top line
   el.innerHTML = !SWAP.pend ? (SWAP.upAt ? "Uploaded \u2713 " + new Date(SWAP.upAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ": the next Late swap starts from your swapped lineups, and the Live tab shows them. The swap log saved itself on export." : "") : 'Exported. Upload the file at DraftKings, then tap <b>Uploaded \u2713</b> above: your swapped lineups become the starting point for the next Late swap and what the Live tab shows.' +
     (swapFirstNight() ? '<div class="bad" id="swapUpFirst"><b>First swap tonight: confirm DK accepted the upload</b> (Lineups \u2192 Edit Entries shows the new players). If DK rejected it, download a fresh Edit Entries file and add it as your entries file before the next tip.</div>' : "");
 }
@@ -8399,7 +8418,7 @@ function swapReady() {
 function swapToolsPaint() {
   var el = $("swapTools"); if (!el || !$("swapNews")) return;
   var on = !!(slate && rows && rows.length && swapToolsOn());
-  $("swapNews").hidden = !on; $("swapPos").hidden = !on; $("swapRun").hidden = on; el.hidden = !on;
+  $("swapNews").hidden = !on; $("swapPos").hidden = !on; $("swapRun").hidden = on; el.hidden = !on; $("swapSort").closest("label").hidden = on;
   if (!on) { el.innerHTML = ""; return; }
   var R = swapReady(), C = newsChanged(), B = C.base, f1 = function (v) { return (+v).toFixed(1); }, NB = !CBB_ONLY, LN = swapLeans(), tg = LN ? { c: "core (C+)", l: "lean in (C)", f: "lean out (F)", x: "out of pool (X)", "": "no tag" } : { c: "core", p: "piece", f: "fade", "": "no tag" };
   var t = function (iso) { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
@@ -8415,22 +8434,86 @@ function swapToolsPaint() {
     '<div id="newsLine"><b>News swap:</b> ' + (B ? "baseline " + esc(t(B.at)) + " (" + esc(B.why) + ")" : '<span class="bad">no baseline saved for this slate</span>: ' + (LN ? "only an Out player you still hold, a typed Proj, a core your entries don\u2019t hold and an X still in a lineup count as the news (load a fresher ETR file and the page as it stood before it becomes the baseline)" : "your typed Projs, the Out players and any tag your entries don\u2019t yet hold count as the news")) +
       ' <button type="button" id="newsBaseNow" title="Save every player\u2019s projection, tag and status as they are now: the News swap then acts only on what changes after this" style="height:20px;padding:0 6px;font-size:11px">Set baseline to now</button>' +
       " \u00b7 changed: " + (C.list.length ? chg : "nothing") + "</div>" + etrLine +
-    (NB ? "" : '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Minutes news:</span><input id="newsWho" list="newsWhoL" placeholder="Player" style="width:190px;height:26px"><datalist id="newsWhoL">' +
-      who.map(function (r) { return '<option value="' + esc(r.name) + '">'; }).join("") + '</datalist><input id="newsMin" class="num" type="number" min="0" max="45" step="1" placeholder="min" style="width:64px;height:26px">' +
-      '<button type="button" id="newsSet" style="height:26px" title="His Proj becomes these minutes x Gajewski\u2019s rate (his points / his minutes). A Proj you type on the board still wins">Set minutes</button> <span class="mut" id="newsSetMsg"></span></div>' +
-      '<div class="opts" style="padding:2px 0;gap:6px;align-items:center"><span class="mut">Whole team from my minutes sheet:</span><select id="newsTeam" style="width:auto;height:26px;font-size:12px;padding:0 6px">' +
-      newsTeams().map(function (x) { return '<option' + (x === NEWS_TEAM.t ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + '</select>' +
-      '<button type="button" id="newsTeamSet" style="height:26px" title="Save the team on the minutes sheet first. Reads the saved sheet now and sets each of the team\u2019s players to your minutes x Gajewski\u2019s rate (his points / his minutes; the sheet\u2019s rate for a player he has at 0). They then count as news, and stay the Proj on this board until undone">Use my minutes</button>' +
-      '<button type="button" id="newsTeamUndo" style="height:26px"' + (NEWS_TEAM.was ? "" : " hidden") + ' title="Puts back the Projs as they were before the button">Undo</button> <span class="mut" id="newsTeamMsg">' + esc(NEWS_TEAM.msg) + "</span></div>");
+    (NB ? "" : swcHtml());
+  swapTopPaint();
+}
+/* THE LATE SWAP PAGE, tightened (2026-12-30, Jon: "it is just clunky and lots of scrolling ... clicking team buttons like we normally do"). One line for the files, the last upload and
+   the next lock (the file boxes fold under it); team buttons; WHAT CHANGED: every player a newer Gajewski file moved and every one on Jon's own number (one team's whole list with a team
+   picked), his minutes (type them there), Gajewski's old and new, both Projs, and His / Mine: His clears the typed Proj and the set Own together. Caught up: Gajewski moved Jon's way and is
+   within SWC.near minutes of him, or past him. SWC.undo: each press put back in turn. College, Gajewski mode; nothing here runs a swap or changes a rule. */
+var SWC = { near: 2, undo: [], was: {} };
+function swcRow(r) {
+  var g = gjPer(r), rate = g && +g.min > 0 && g.fp != null ? +g.fp / +g.min : null, sh = sheetP(r.id), d = null, p = state.proj[r.id], set = ownSetOf(r.id), num = function (v) { return v == null || v === "" || !isFinite(+v) ? null : +v; };
+  if (SRCDIFF) SRCDIFF.res.forEach(function (c) { if (c.source === "gajewski") c.rows.forEach(function (x) { if (x.id === r.id) d = x; }); });
+  var his = g ? num(g.min) : null, old = d && num(d.minOld) != null ? num(d.minOld) : sh && num(sh.gj_min) != null ? num(sh.gj_min) : his, shm = sh ? num(sh.min) : null, imp = p != null && rate ? (p - sheetBump(r.id)) / rate : null;
+  var mine = imp != null && (shm == null || Math.abs(imp - shm) > 2.5) ? imp : shm, on = p != null || set != null, dir = his != null && old != null ? his - old : 0;
+  var up = on && mine != null && Math.abs(dir) >= 0.5 && (mine - old) * dir > 0 && (mine - his) * (dir > 0 ? 1 : -1) <= SWC.near;
+  var hold = state.proj[r.id]; delete state.proj[r.id]; var hisP = r.status === "Out" ? 0 : proj(r) || 0; if (hold != null) state.proj[r.id] = hold;
+  var w = SWC.was[r.id], mineP = p != null ? p : w && w.proj != null ? w.proj : mmProj(r);
+  return { r: r, d: d, his: his, old: old, mine: mine, on: on, up: up, hisP: hisP, mineP: mineP, set: set, rate: rate };
+}
+function swcRows() {
+  var t = NEWS_TEAM.t, L = [];
+  rows.forEach(function (r) {
+    if (tipped(r) || (t && r.team !== t)) return;
+    var x = swcRow(r); if (t ? r.status !== "Out" && (x.his > 0 || x.mine > 0 || x.on) || x.d : r.status !== "Out" && (x.on || SWC.was[r.id]) || x.d) L.push(x); });
+  var gap = function (x) { return x.mineP == null || !x.on ? 0 : Math.abs(x.mineP - x.hisP); };
+  return L.sort(function (a, b) { return (b.up ? 1 : 0) - (a.up ? 1 : 0) || gap(b) - gap(a) || b.hisP - a.hisP; });
+}
+function swcHtml() {
+  if (!gjModeOn() || !gjFileOn()) return '<div class="note">Load Gajewski\u2019s file to see what changed.</div>';
+  if (NEWS_TEAM.t && newsTeams().indexOf(NEWS_TEAM.t) < 0) NEWS_TEAM.t = "";
+  var t = NEWS_TEAM.t, L = swcRows(), nUp = L.filter(function (x) { return x.up; }).length, G = {}, tn = tonightShare(), m0 = function (v) { return v == null ? "\u2013" : String(Math.round(v)); }, f1 = function (v) { return v == null ? "\u2013" : (+v).toFixed(1); };
+  rows.forEach(function (r) { if (r.game && r.team && !tipped(r)) { var x = G[r.game] = G[r.game] || { at: Date.parse(r.game_start || "") || 0, t: {} }; x.t[r.team] = 1; } });
+  var btn = function (a, on, txt, tip, cls) { return '<button type="button" ' + a + ' class="' + (cls || "") + '"' + (on == null ? "" : ' aria-pressed="' + on + '"') + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + txt + "</button>"; };
+  return '<div class="swteams" id="swcTeams">' + Object.keys(G).sort(function (a, b) { return G[a].at - G[b].at || (a < b ? -1 : 1); }).map(function (g) { var two = g.split("@"); return "<span>" + Object.keys(G[g].t).sort(function (a, b) { return two.indexOf(a) - two.indexOf(b); }).map(function (x) { return btn('data-swteam="' + esc(x) + '"', x === t, esc(x)); }).join("") + "</span>"; }).join("") + "</div>" +
+    '<div class="swbar"><b>What changed</b>' + (t ? ' <span class="mut">' + esc(t) + ", tap it again for everyone</span>" : "") + btn('id="swcLoad"', null, "Load new Gajewski", "The same as Load source files at the top") +
+    (nUp ? btn('id="swcUp"', null, "Use his where he caught up (" + nUp + ")", "Gajewski moved your way and is within " + SWC.near + " minutes of you, or past you. Clears your Proj and your Own for each", "primary") : "") +
+    (t ? btn('id="newsTeamSet"', null, "Use my minutes for " + esc(t), "Save the team on the minutes sheet first. Reads the saved sheet now: each player\u2019s Proj becomes your minutes x Gajewski\u2019s rate") : "") +
+    '<button type="button" id="newsTeamUndo"' + (SWC.undo.length ? "" : " hidden") + ' title="Puts back the last thing you pressed or typed here">Undo</button> <span class="mut" id="newsTeamMsg">' + esc(NEWS_TEAM.msg) + "</span></div>" +
+    (!L.length ? '<div class="mut">' + (t ? "Nobody on " + esc(t) + " with minutes." : "Nothing: Gajewski hasn\u2019t moved anyone still to play, and no Proj or Own of yours is set.") + "</div>" :
+    '<div class="swtw swc"><table class="swt" id="swcTbl"><thead><tr><th>Player</th><th class="r" title="Your minutes: type a number and press Enter, his Proj becomes it x Gajewski\u2019s rate">My min</th><th class="r">His min</th><th class="r">My proj</th><th class="r">His proj</th><th class="r" title="Projected ownership; yours when you set it">Own</th><th class="r" title="Share of your entries">In</th><th>Use</th></tr></thead><tbody>' +
+    L.map(function (x) { var r = x.r, id = esc(r.id), out = r.status === "Out", tg = newsTag(r.id), mv = x.his != null && x.old != null && Math.abs(x.his - x.old) >= 0.5;
+      return '<tr data-id="' + id + '"' + (x.up ? ' class="up"' : "") + "><td>" + (tg ? '<b class="swtag ' + tg + '">' + tg.toUpperCase() + "</b> " : "") + esc(r.name) + (t ? "" : ' <span class="mut">' + esc(r.team) + "</span>") + (out ? ' <b class="bad">OUT</b>' : x.up ? ' <b class="pos">caught up</b>' : "") + "</td>" +
+        '<td class="r">' + (out ? "" : '<input type="number" class="swcMin" data-id="' + id + '" min="0" max="45" step="1" value="' + (x.mine == null ? "" : Math.round(x.mine)) + '"' + (x.rate ? "" : ' disabled title="No Gajewski rate for him: type his Proj on the board"') + ' aria-label="My minutes for ' + esc(r.name) + '">') + "</td>" +
+        '<td class="r">' + (mv ? m0(x.old) + " \u2192 <b>" + m0(x.his) + "</b>" : m0(x.his)) + '</td><td class="r">' + f1(x.mineP) + '</td><td class="r">' + f1(x.hisP) + '</td><td class="r">' + Math.round(own(r)) + "%" + (x.set != null ? ' <span class="mut">yours</span>' : "") + '</td><td class="r">' + (tn ? Math.round(100 * (tn.c[r.id] || 0) / tn.n) + "%" : "\u2013") + "</td><td>" +
+        (out ? "" : btn('data-swuse="his" data-id="' + id + '"', !x.on, "His", "Gajewski\u2019s number; your Proj and Own for him are cleared") + btn('data-swuse="mine" data-id="' + id + '"' + (x.mineP == null ? " disabled" : ""), x.on, "Mine", "Your number")) + "</td></tr>"; }).join("") + "</tbody></table></div>");
+}
+function swcKeep(ids) { var o = {}; ids.forEach(function (id) { o[id] = { proj: state.proj[id], mm: state.mm && state.mm[id], own: ownSetOf(id) }; }); SWC.undo.push(o); if (SWC.undo.length > 30) SWC.undo.shift(); return o; }
+function swcPut(id, v) {        // one player's Proj, on-his-minutes mark and set Own, together
+  var r = byId(id), b0 = r ? proj(r) : 0; state.mm = state.mm || {};
+  if (v.proj == null) delete state.proj[id]; else state.proj[id] = v.proj;
+  if (v.mm) state.mm[id] = 1; else delete state.mm[id];
+  if (v.own != null) { state.ownSet = state.ownSet || {}; state.ownSet[id] = v.own; } else if (state.ownSet) delete state.ownSet[id];
+  if (r && Math.abs(proj(r) - b0) >= 0.005 && typeof nudgeLog === "function") nudgeLog(r, b0, v.proj == null ? "clear" : "edit");
+}
+function swcDone(msg) { if (msg != null) NEWS_TEAM.msg = msg; save(); adjustField(); renderPlayers(); swapToolsPaint(); }
+function swcHis(ids) { var o = swcKeep(ids); ids.forEach(function (id) { if (o[id].proj != null || o[id].own != null) SWC.was[id] = o[id]; swcPut(id, {}); }); swcDone(ids.length + (ids.length === 1 ? " player" : " players") + " on Gajewski\u2019s number."); }
+function swcMine(id) { var r = byId(id), w = SWC.was[id], v = w && w.proj != null ? w : { proj: mmProj(r), mm: 1, own: w ? w.own : null }; if (state.proj[id] != null || v.proj == null) return; var o = swcKeep([id]); if (v.own == null) v = Object.assign({}, v, { own: o[id].own }); swcPut(id, v); swcDone(initialLast(r.name) + " on your number."); }
+function swcUndo() { var o = SWC.undo.pop(); if (!o) return; Object.keys(o).forEach(function (id) { swcPut(id, o[id]); }); swcDone("Put back."); }
+function swcSetMin(id, m) {
+  var r = byId(id), x = r && swcRow(r); if (!r || !x.rate || !isFinite(m) || m < 0) return;
+  var v = Math.max(0, Math.round(10 * (m * x.rate + sheetBump(id))) / 10), b0 = proj(r), o = swcKeep([id]); swcPut(id, { proj: v, own: o[id].own });
+  swcDone(r.name + ": " + m + " min x " + x.rate.toFixed(2) + " = " + v.toFixed(1) + " (was " + b0.toFixed(1) + ")");
+}
+function swcTeam(t) { NEWS_TEAM.t = NEWS_TEAM.t === t ? "" : t; NEWS_TEAM.msg = ""; view.team = NEWS_TEAM.t; if ($("team")) $("team").value = view.team; renderPlayers(); swapToolsPaint(); }
+function swapTopPaint() {       // the one line: the files, the last upload, the next lock; the file boxes fold under it once both are in
+  var el = $("swapTop"), D = $("swapFiles"); if (!el || !D) return;
+  var n = SWAP.ent ? SWAP.ent.rows.length : 0, m = SWAP.stand.length, tm = function (v) { return new Date(v).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }, now = swapNow(), L = null, T = {};
+  (rows || []).forEach(function (r) { var v = Date.parse(r.game_start || ""); if (isFinite(v) && v >= now && (L == null || v < L)) L = v; }); if (L != null) rows.forEach(function (r) { if (Date.parse(r.game_start || "") === L) T[r.team] = 1; });
+  var ok = n > 0 && (m > 0 || swapB5());
+  el.innerHTML = '<span class="' + (ok ? "pos" : "bad") + '">' + (n ? "Files \u2713 " + n + " entries" : "Add your entries file") + (m ? ", " + m + " contest" + (m === 1 ? "" : "s") : swapB5() ? "" : n ? ", no standings yet" : "") + "</span>" + (SWAP.pend ? ' \u00b7 <b class="bad">Exported, not marked Uploaded</b>' : SWAP.upAt ? ' \u00b7 <span class="pos">Uploaded ' + tm(SWAP.upAt) + "</span>" : "") +
+    (L != null ? ' \u00b7 <b class="swlock">Next lock ' + tm(L) + ": " + Object.keys(T).map(esc).join(" ") + "</b>" : slate ? " \u00b7 every game has locked" : "");
+  if (D.dataset.ok !== String(ok)) { D.dataset.ok = String(ok); D.open = !ok; }
 }
 /* A whole team's minutes at once (2026-12-29, Jon, after re-doing Texas Tech on the sheet for the Cruz Davis news and typing each Proj by hand): the
    team's rows on the saved minutes sheet, his minutes x Gajewski's rate, written as typed Projs (as Set minutes does), so any change is news. A
    player at Gajewski's own minutes keeps Gajewski's number. Only a team that has not tipped. College only (NBA has no sheet). */
-var NEWS_TEAM = { t: "", msg: "", was: null };
+var NEWS_TEAM = { t: "", msg: "" };
 function newsTeams() { var o = {}; rows.forEach(function (r) { if (r.team && !(Date.parse(r.game_start || "") < swapNow())) o[r.team] = 1; }); return Object.keys(o).sort(); }
 async function newsTeamMinutes(t) {
   if (newsTeams().indexOf(t) < 0) { NEWS_TEAM.msg = "Pick a team that hasn't tipped."; return swapToolsPaint(); }
-  NEWS_TEAM.t = t; $("newsTeamMsg").textContent = "Reading your sheet\u2026"; await sheetLoad(true);
+  NEWS_TEAM.t = t; if ($("newsTeamMsg")) $("newsTeamMsg").textContent = "Reading your sheet\u2026"; await sheetLoad(true);
   var D = SHEET.doc, was = {}, set = [], out = [], miss = [], P = (D && D.players) || {};
   if (!D || !(D.teams && D.teams[t])) { NEWS_TEAM.msg = !D ? "No sheet read: " + (SHEET.why || "none saved for this slate") : t + " isn't saved on your sheet yet."; return swapToolsPaint(); }
   rows.filter(function (r) { return r.team === t && r.status !== "Out"; }).forEach(function (r) {
@@ -8438,31 +8521,16 @@ async function newsTeamMinutes(t) {
     var g = gjPer(r), has = g && +g.min > 0 && g.fp != null, rate = has ? +g.fp / +g.min : x.ppm != null ? +x.ppm : null, m = +x.min;
     if (rate == null && m > 0) { miss.push(shortName(r.name)); return; }
     if (!has && !(m > 0)) return;
-    was[r.id] = state.proj[r.id] == null ? null : state.proj[r.id];
+    was[r.id] = { proj: state.proj[r.id], mm: state.mm && state.mm[r.id], own: ownSetOf(r.id) }; if (state.mm) delete state.mm[r.id];
     var b0 = proj(r), v = Math.round(10 * m * (rate || 0)) / 10;
     if (has && Math.abs(m - +g.min) < 0.05) delete state.proj[r.id]; else state.proj[r.id] = v;
     var b1 = proj(r); if (Math.abs(b1 - b0) >= 0.05) { set.push(initialLast(r.name) + " " + b0.toFixed(1) + " \u2192 " + b1.toFixed(1)); if (typeof nudgeLog === "function") nudgeLog(r, b0, "edit"); }
     if (m > 0 && poolOut(r) && !state.excl[r.id]) out.push(shortName(r.name));
   });
-  NEWS_TEAM.was = was;
+  if (Object.keys(was).length) SWC.undo.push(was);
   NEWS_TEAM.msg = t + ", sheet saved " + new Date(D.teams[t]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ": " + (set.length ? set.join(", ") : "no change") +
     (out.length ? ". Left out of your pool by default, so not swapped in unless you tap them in: " + out.join(", ") : "") + (miss.length ? ". No rate for " + miss.join(", ") + ": type the Proj" : "") + ".";
   save(); renderPlayers(); swapToolsPaint();
-}
-function newsTeamUndo() {
-  var w = NEWS_TEAM.was; if (!w) return;
-  Object.keys(w).forEach(function (id) { var r = byId(id), b0 = r ? proj(r) : 0; if (w[id] == null) delete state.proj[id]; else state.proj[id] = w[id]; if (r && Math.abs(proj(r) - b0) >= 0.05 && typeof nudgeLog === "function") nudgeLog(r, b0, "clear"); });
-  NEWS_TEAM.was = null; NEWS_TEAM.msg = NEWS_TEAM.t + ": put back."; save(); renderPlayers(); swapToolsPaint();
-}
-function newsSetMinutes() {
-  var nm = ($("newsWho").value || "").trim().toLowerCase(), m = parseFloat($("newsMin").value), msg = $("newsSetMsg");
-  var r = rows.find(function (x) { return x.name.toLowerCase() === nm; }) || rows.filter(function (x) { return nm && x.name.toLowerCase().indexOf(nm) >= 0; })[0];
-  if (!r || !isFinite(m) || m < 0) { if (msg) msg.textContent = "Pick a player and type his minutes."; return; }
-  var g = gjPer(r); if (!g || !(+g.min > 0) || g.fp == null) { if (msg) msg.textContent = r.name + ": no Gajewski minutes to take a rate from; type his Proj on the board."; return; }
-  var v = Math.round(10 * m * (+g.fp / +g.min)) / 10, b0 = proj(r);
-  state.proj[r.id] = v; if (typeof nudgeLog === "function" && Math.abs(v - b0) >= 0.005) nudgeLog(r, b0, "edit");
-  save(); renderPlayers(); swapToolsPaint();
-  var m2 = $("newsSetMsg"); if (m2) m2.textContent = r.name + ": " + m + " min x " + (+g.fp / +g.min).toFixed(2) + " = " + v.toFixed(1) + " (was " + b0.toFixed(1) + ")";
 }
 function swapBan() { var b = {}; rows.forEach(function (r) { if (!usable(r)) b[r.id] = 1; }); return b; }
 function swapTagKeep() { var k = {}; rows.forEach(function (r) { if (starOn(r.id) || pieceOn(r.id)) k[r.id] = 1; }); return k; }
@@ -8752,7 +8820,7 @@ function renderSwap() {
   var R = SWAP.res || [], nm = function (id) { return SWAP.by[id] ? SWAP.by[id].name : id; };
   var NEWS = SWAP.tool === "news", POS = SWAP.tool === "pos";       // the two tools' rows (2026-12-23); neither: as before
   var newsWhy = function (x) { return x.kind === "fade" ? "your fade out" : x.kind === "out" ? "Out, replaced" : x.kind === "trim" ? "your F trimmed" : x.kind === "stand" ? "your tag in" : x.kind === "up" ? "upgrade alongside" : x.kind === "room" ? "makes room" : "news"; };
-  $("swapActs").hidden = !R.length; $("swapExport").disabled = !SWAP_EXPORT || !R.some(function (p) { return SWAP.acc[p.entryId]; });
+  $("swapGainBox").hidden = !NEWS; $("swapActs").hidden = !R.length; $("swapExport").disabled = !SWAP_EXPORT || !R.some(function (p) { return SWAP.acc[p.entryId]; });
   var lines = function (q) { var prev = q.cur; return q.steps.length ? q.steps.map(function (x) { var g = x.score.ev - prev.ev; prev = x.score;
     return '<div class="sw">' + esc(nm(x.swap[0])) + " \u2192 <b>" + esc(nm(x.swap[1])) + "</b> (+$" + g.toFixed(2) + ")</div>"; }).join("") : '<div class="sw">Keep it: no swap adds expected payout</div>'; };
   var chalkTxt = function (c) { return c === 1 ? "field as projected" : "field on the chalk (\u00d7" + c + ")"; };
@@ -8836,6 +8904,15 @@ function renderSwap() {
     proj: function (x) { return x.dp; }, own: function (x) { return x.dOwn; }, top1: function (x) { return x.last.top1; }, status: function (x) { return -x.status; } };
   if (ts && tv[ts.k]) info.sort(function (a, b) { var x = tv[ts.k](a), y = tv[ts.k](b), nx = x == null, ny = y == null; if (nx !== ny) return nx ? 1 : -1;
     return (nx ? 0 : typeof x === "string" ? (x < y ? -1 : x > y ? 1 : 0) * -ts.d : (x - y) * ts.d) || a.i - b.i; });
+  /* News swap: soonest lock first, then the bigger gain; the same swap in the same lineup across contests is one row (its tick is all of theirs) */
+  var GR = {}; SWAP.grp = {};
+  if (NEWS) { info.forEach(function (x) { var L = null; x.pairs.forEach(function (w) { w.forEach(function (id) { var v = Date.parse((byId(id) || {}).game_start || ""); if (isFinite(v) && (L == null || v < L)) L = v; }); }); x.lock = L; });
+    if (!ts || ts.k === "lock") info.sort(function (a, b) { var d = ts && ts.d > 0 ? -1 : 1; return d * ((a.lock || 9e15) - (b.lock || 9e15)) || (b.dp || 0) - (a.dp || 0) || a.i - b.i; });
+    info.forEach(function (x) { if (!x.p.steps.length) return; var k = x.p0.ids.slice().sort().join() + "|" + x.pairs.map(function (w) { return w.join(">"); }).sort().join(); if (GR[k]) { GR[k].grp.push(x); x.dup = true; } else { GR[k] = x; x.grp = [x]; } });
+    info.forEach(function (x) { if (x.grp) SWAP.grp[x.p.entryId] = x.grp.map(function (y) { return y.p.entryId; }); }); }
+  var nmC = {}; rows.forEach(function (r) { if (r.status !== "Out") { var k = initialLast(r.name); nmC[k] = (nmC[k] || 0) + 1; } });
+  var nm1 = function (id) { var k = initialLast(nm(id)), r = byId(id); return esc(k) + (nmC[k] > 1 && r ? ' <span class="mut">' + esc(r.team) + "</span>" : ""); };      // two C. Williams on a slate: his team beside him
+  var nCon = Object.keys((R || []).reduce(function (o, p) { o[p.cid] = 1; return o; }, {})).length;
   var nAct = info.filter(function (x) { return x.act; }).length, nSw = info.filter(function (x) { return x.p.steps.length; }).length, nAcc = info.filter(function (x) { return x.p.steps.length && SWAP.acc[x.p.entryId]; }).length;
   var nDead = info.filter(function (x) { return x.h && x.h.kind === "dead"; }).length, nDrop = info.filter(function (x) { return x.h && x.h.kind === "drop"; }).length, nCoreH = info.filter(function (x) { return x.h && x.h.kind === "core"; }).length;
   var sum = $("swapSum");
@@ -8845,28 +8922,28 @@ function renderSwap() {
   var short = function (c) { return String(c || "").replace(/^(CBB|NBA)\s+/i, "").replace(/\s*\[.*$/, "").replace(/\s*\(.*$/, "").slice(0, 26); };
   var sg = function (v, d) { return v == null ? "\u2013" : '<span class="' + (v > 0.0049 ? "pos" : v < -0.0049 ? "neg" : "") + '">' + (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "</span>"; };
   var th = function (k, lab, cls, tip) { var on = ts && ts.k === k; return '<th data-ss="' + k + '" class="' + (cls || "") + (on ? " on" : "") + '" title="' + esc(tip) + '">' + lab + (on ? (ts.d < 0 ? " \u2193" : " \u2191") : "") + "</th>"; };
-  $("swapBox").innerHTML = !R.length ? "" : '<div class="swtw"><table class="swt" id="swapTbl"><thead><tr>' +
+  $("swapBox").innerHTML = !R.length ? "" : '<div class="swtw"><table class="swt' + (NEWS ? " news" : "") + '" id="swapTbl"><thead><tr>' +
     th("contest", "Contest", "", "The contest") + th("entry", "Entry", "", "Entry, its place in the standings file and its points now; sorts by place") +
     th("swap", "Out \u2192 In", "", "Each swap, one a line (held swaps: the ones not made)") + th("proj", "Proj", "r", "The page's projection coming in minus going out") +
     th("own", "Own", "r", "Change in the lineup's summed projected ownership: the number the " + Math.round(100 * SWAP_HOLD.drop) + "% hold reads") +
-    (NEWS ? th("top1", "Why", "", "Why this swap: news (a changed player, " + SWAP_TOOLS.newsMin + "+ projected points for the lineup), your tag in, or your fade out") :
+    (NEWS ? th("lock", "Locks", "", "The first lock among the players in the swap: after it this swap can't be made") + th("top1", "Why", "", "Why this swap: news (a changed player, " + SWAP_TOOLS.newsMin + "+ projected points for the lineup), your tag in, or your fade out") :
       th("top1", POS ? "Win chance" : "Top 1%", "r", "Chance of a top-1% finish: now \u2192 with the swaps; sorts by after" + (POS ? ". Expected dollars under it" : ""))) + th("status", "Status", "", POS ? "Accept, the verdict (Solid: better in every view; Mixed: in some; Fragile: in the run only), or why it is held" : "Accept, or why it is held") + '<th title="Open the full card"></th></tr></thead><tbody>' +
     info.map(function (x) {
       var p0 = x.p0, p = x.p, id = p.entryId, open = !!(SWAP.open && SWAP.open[id]);
       var vd = POS && p.steps.length && p.verdict ? p.verdict : null;
-      var st = p.steps.length ? '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="swapAcc" data-id="' + esc(id) + '"' + (SWAP.acc[id] ? " checked" : "") + "> Accept</label>" +
+      var st = p.steps.length ? '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="swapAcc" data-id="' + esc(id) + '"' + ((x.grp || [x]).every(function (y) { return SWAP.acc[y.p.entryId]; }) ? " checked" : "") + ">" + (NEWS ? "" : " Accept") + "</label>" +
           (vd ? ' <b class="swv" data-verdict="' + vd.cls + '" title="' + esc(swapVerdictTip(vd)) + '" style="color:var(' + (vd.cls === "solid" ? "--live" : vd.cls === "mixed" ? "--warn, #e0a030" : "--muted, #888") + ')">' + vd.cls.charAt(0).toUpperCase() + vd.cls.slice(1) + "</b>" : "") :
         x.h ? '<span title="' + esc(swapHeldTxt(x.h, nm)) + '">Held: ' + (x.h.kind === "cap" ? "past the " + Math.round(100 * TAGS.cap) + "% cap" : x.h.kind === "core" ? "would take a core out" : x.h.kind === "dead" ? "top-1% chance " + (100 * x.h.top1).toFixed(1) + "%" : "ownership " + Math.round(100 * x.h.drop) + "%") + "</span>" :
         x.outLeft.length ? '<span class="bad">Out player left: swap by hand</span>' : (SWAP.nopay || []).indexOf(p0.contest) >= 0 ? "No payouts" : "Keep";
-      return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (vd ? ' data-verdict="' + vd.cls + '"' + (vd.cls === "fragile" ? ' style="opacity:.55"' : "") : "") + (x.act || SWAP.showAll ? "" : " hidden") + '><td title="' + esc(p0.contest) + '">' + esc(short(p0.contest)) + "</td>" +
-        '<td class="mono">\u2026' + esc(id.slice(-4)) + (p0.rank ? " \u00b7 #" + p0.rank : "") + (p0.now != null ? " \u00b7 " + p0.now : "") + "</td>" +
+      return '<tr class="swr' + (p.steps.length ? "" : x.h ? " hold" : " keep") + '" data-eid="' + esc(id) + '"' + (vd ? ' data-verdict="' + vd.cls + '"' + (vd.cls === "fragile" ? ' style="opacity:.55"' : "") : "") + (!x.dup && (x.act || SWAP.showAll) ? "" : " hidden") + '><td title="' + esc((x.grp || [x]).map(function (y) { return y.p0.contest; }).join(", ")) + '">' + (x.grp && x.grp.length > 1 ? x.grp.length === nCon ? "All " + nCon + " contests" : esc(x.grp.map(function (y) { return short(y.p0.contest); }).join(", ")) : esc(short(p0.contest))) + "</td>" +
+        '<td class="mono">' + (x.grp && x.grp.length > 1 ? x.grp.length + " entries" : "\u2026" + esc(id.slice(-4))) + (p0.rank ? " \u00b7 #" + p0.rank : "") + (p0.now != null ? " \u00b7 " + p0.now : "") + "</td>" +
         "<td>" + (x.pairs.length ? x.pairs.map(function (w) { var tout = POS && p.tagOut && p.tagOut.indexOf(w[0]) >= 0;
-          return '<div class="st1">' + esc(initialLast(nm(w[0]))) + (tout ? ' <b class="bad swTagOut" title="Your ' + (starOn(w[0]) ? "core" : "piece") + ': this swap takes him out">(' + (starOn(w[0]) ? "core" : "piece") + " out)</b>" : "") + " \u2192 <b>" + esc(initialLast(nm(w[1]))) + "</b></div>"; }).join("") : "\u2013") + "</td>" +
+          return '<div class="st1">' + nm1(w[0]) + (tout ? ' <b class="bad swTagOut" title="Your ' + (starOn(w[0]) ? "core" : "piece") + ': this swap takes him out">(' + (starOn(w[0]) ? "core" : "piece") + " out)</b>" : "") + " \u2192 <b>" + nm1(w[1]) + "</b></div>"; }).join("") : "\u2013") + "</td>" +
         '<td class="r mono" data-c="proj">' + sg(x.dp, 1) + '</td><td class="r mono" data-c="own">' + (x.dOwn == null ? "\u2013" : sg(Math.round(100 * x.dOwn) || 0, 0) + "%") + "</td>" +
-        (NEWS ? '<td data-c="top1">' + (p.steps.length ? p.steps.map(function (y) { return '<div class="st1">' + newsWhy(y) + " " + (y.gain >= 0 ? "+" : "\u2212") + Math.abs(y.gain).toFixed(1) + "</div>"; }).join("") : "\u2013") + "</td>" :
+        (NEWS ? '<td data-c="lock">' + (x.lock ? new Date(x.lock).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "\u2013") + '</td><td data-c="top1">' + (p.steps.length ? p.steps.map(function (y) { return '<div class="st1">' + newsWhy(y) + " " + (y.gain >= 0 ? "+" : "\u2212") + Math.abs(y.gain).toFixed(1) + "</div>"; }).join("") : "\u2013") + "</td>" :
         '<td class="r mono" data-c="top1">' + (100 * p.cur.top1).toFixed(1) + "% \u2192 " + (100 * x.last.top1).toFixed(1) + "%" + (POS && p.steps.length ? '<div class="mut swEv" style="font-size:11px">$' + p.cur.ev.toFixed(2) + " \u2192 $" + x.last.ev.toFixed(2) + "</div>" : "") + "</td>") +
         '<td class="' + (x.h ? "held" : "") + '" data-c="status">' + st + '</td><td><button type="button" class="swx" data-open="' + esc(id) + '" aria-expanded="' + open + '" title="The full card: payout, cash, skipped swaps, rule warnings, the field">' + (open ? "\u25be" : "\u25b8") + "</button></td></tr>" +
-        '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="8">' + cardOf(p0) + "</td></tr>";
+        '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="' + (NEWS ? 9 : 8) + '">' + cardOf(p0) + "</td></tr>";
     }).join("") + "</tbody></table></div>";
 }
 /* A swap passed over (2026-12-12, Jon via the hub, the late swap audit): the entry's best swap would have made it the same lineup
@@ -8995,6 +9072,7 @@ function syncMarks() { syncLater("marks", function () {
   if (!CBB_ONLY && state.leans) mk.leans = state.leans;      // NBA leans (2026-12-22): a phone and the desktop agree
   if (state.pieces && Object.keys(state.pieces).length) mk.pieces = state.pieces;      // Tags (2026-12-23): the pieces
   if (state.gjOurs || state.sheetSet || state.sheetOver) { mk.gjOurs = state.gjOurs || {}; mk.sheetSet = state.sheetSet || {}; mk.sheetOver = state.sheetOver || {}; }      // Gajewski mode's marks (2026-12-23): ids only
+  if (state.mm) mk.mm = state.mm;      // who is on his minutes: a newer Gajewski file moves them on every device
   if (state.ownSet) mk.ownSet = state.ownSet;      // Own set by hand (2026-12-30)
   var body = JSON.stringify(mk);
   if (SYNC.marks === body) return; SYNC.marks = body;
@@ -9121,7 +9199,7 @@ async function syncPull() {             // when a slate opens: the newer of each
   if (m && String(slate.draft_group_id) === dg) { try { var mk = JSON.parse(m.text); SYNC.last[dir + "marks.json"] = m.text;
     if (mk.at > (state.syncAt || 0)) { state.outs = mk.outs || {}; state.ins = mk.ins || {}; state.proj = mk.proj || {}; if (mk.idea != null) state.idea = mk.idea; if (mk.qplay) state.qplay = mk.qplay; if (mk.stars) state.stars = mk.stars; if (!CBB_ONLY && mk.leans) state.leans = mk.leans; if (mk.pieces) state.pieces = mk.pieces; state.syncAt = mk.at;
       if (mk.gjOurs) state.gjOurs = mk.gjOurs; if (mk.sheetSet) state.sheetSet = mk.sheetSet; if (mk.sheetOver) state.sheetOver = mk.sheetOver;
-      if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn; if (mk.ownSet) state.ownSet = mk.ownSet;      // an older marks file without them keeps this device's
+      if (mk.excl) state.excl = mk.excl; if (mk.lock) state.lock = mk.lock; if (mk.deepIn) state.deepIn = mk.deepIn; if (mk.ownSet) state.ownSet = mk.ownSet; state.mm = mk.mm || {};      // an older marks file without them keeps this device's
       store(key(), state); applyOuts(); if ($("ideaName")) $("ideaName").value = state.idea || ""; got.push("outs, stars, X / L and Proj edits"); } } catch (e) {} }
   var w = await syncGet(dir + "swap.json");
   if (w && String(slate.draft_group_id) === dg) { try { var sw = JSON.parse(w.text); SYNC.last[dir + "swap.json"] = w.text;
@@ -9255,7 +9333,7 @@ function swapOnlyFill() {        // the Contest picker: the contests with standi
 function renderSwapList() {
   if ($("swapOnly")) swapOnlyFill();
   var el = $("swapList"); if (!el) return;
-  swapOwnRefresh(); renderGamesBar(); swapToolsPaint();
+  swapOwnRefresh(); renderGamesBar(); swapToolsPaint(); swapTopPaint();
   if (!SWAP.stand.length) { el.innerHTML = ""; return; }
   el.innerHTML = '<details class="swl"><summary style="cursor:pointer"><b>' + SWAP.stand.length + " contest" + (SWAP.stand.length === 1 ? "" : "s") + " loaded</b>" +
     ' · <button type="button" id="swapClear" style="height:22px;padding:0 8px;font-size:11px">Clear</button>' +
@@ -9572,13 +9650,17 @@ $("swapPos").addEventListener("click", function () { $("swapPos").disabled = tru
 document.addEventListener("click", function (e) {
   var t = e.target; if (!t || !t.getAttribute) return;
   if (t.id === "newsBaseNow") { newsBaseSave("set by you"); $("swapStatus").textContent = "Baseline saved: the News swap now acts only on what changes after this."; }
-  if (t.id === "newsSet") newsSetMinutes();
-  if (t.id === "newsTeamSet") newsTeamMinutes($("newsTeam").value);
-  if (t.id === "newsTeamUndo") newsTeamUndo();
+  if (t.id === "newsTeamSet") newsTeamMinutes(NEWS_TEAM.t);
+  if (t.id === "newsTeamUndo") swcUndo();
+  if (t.id === "swcLoad") $("srcFiles").click();
+  if (t.id === "swcUp") swcHis(swcRows().filter(function (x) { return x.up; }).map(function (x) { return x.r.id; }));
+  if (t.dataset && t.dataset.swteam) swcTeam(t.dataset.swteam);
+  if (t.dataset && t.dataset.swuse) { if (t.dataset.swuse === "his") swcHis([t.dataset.id]); else swcMine(t.dataset.id); }
   if (t.id === "newsEtrLoad" && $("etrFile")) $("etrFile").click();
   if (t.getAttribute("data-newsclr")) { var cid = t.getAttribute("data-newsclr"), cr = byId(cid), b0 = cr ? proj(cr) : 0; delete state.proj[cid]; if (cr && typeof nudgeLog === "function") nudgeLog(cr, b0, "clear"); save(); renderPlayers(); swapToolsPaint(); }
 });
 $("cbbProc").addEventListener("change", function () { swapToolsPaint(); });
+$("swapTools").addEventListener("change", function (e) { if (e.target.classList.contains("swcMin") && e.target.value !== "") swcSetMin(e.target.dataset.id, parseFloat(e.target.value)); });
 // a tag, an Out mark or a Proj typed on the board while Late swap is open: the News line follows (not while typing in it)
 ["click", "change"].forEach(function (evn) { document.addEventListener(evn, function (e) {
   if (!$("swapTools") || $("swapTools").hidden || (e.target && e.target.closest && e.target.closest("#swapTools"))) return;
@@ -9594,7 +9676,9 @@ $("swapSum").addEventListener("change", function (e) { if (e.target && e.target.
 $("swapBox").addEventListener("change", function (e) {
   var u = e.target.closest(".swapUse"); if (u) { SWAP.use[u.dataset.id] = u.value; var p = (SWAP.res || []).find(function (x) { return x.entryId === u.dataset.id; });
     if (p && swapPick(p).steps.length) SWAP.acc[u.dataset.id] = 1; else delete SWAP.acc[u.dataset.id]; renderSwap(); return; }
-  var c = e.target.closest(".swapAcc"); if (!c) return; if (c.checked) SWAP.acc[c.dataset.id] = 1; else delete SWAP.acc[c.dataset.id]; renderSwap(); });
+  var c = e.target.closest(".swapAcc"); if (!c) return; ((SWAP.grp && SWAP.grp[c.dataset.id]) || [c.dataset.id]).forEach(function (id) { if (c.checked) SWAP.acc[id] = 1; else delete SWAP.acc[id]; }); renderSwap(); });
+$("swapGainGo").addEventListener("click", function () { var g = parseFloat($("swapGain").value); if (!isFinite(g)) return; SWAP.acc = {}; (SWAP.res || []).forEach(function (p0) { var p = swapPick(p0); if (!p.steps.length) return;
+  var d = p.steps.reduce(function (t, x) { return t + (proj(byId(x.swap[1])) || 0) - (byId(x.swap[0]).status === "Out" ? 0 : proj(byId(x.swap[0])) || 0); }, 0); if (d >= g - 0.05) SWAP.acc[p.entryId] = 1; }); renderSwap(); });
 $("swapAll").addEventListener("click", function () { (SWAP.res || []).forEach(function (p) { if (swapPick(p).steps.length) SWAP.acc[p.entryId] = 1; }); renderSwap(); });
 $("swapBox").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".pcKeep, .pcSwap"); if (b) swapCardPick(+b.dataset.n, b.classList.contains("pcSwap")); });
 $("swapNone").addEventListener("click", function () { SWAP.acc = {}; renderSwap(); });
@@ -10926,7 +11010,7 @@ function ownEdit(el) {        // the cell turns into a box; Enter or leaving it 
   el.innerHTML = '<input type="number" class="ownin" min="0" max="85" step="1" inputmode="decimal" aria-label="Own % for ' + esc(r.name) + '" value="' + (v0 != null ? v0 : fieldOf() ? Math.round(own(r)) : "") + '">';
   var i = el.firstChild, end = function (keep) { if (done) return; done = true;
     if (keep) { var v = parseFloat(i.value), cur = fieldOf() ? Math.round(own(r)) : null; state.ownSet = state.ownSet || {};
-      if (!isFinite(v)) delete state.ownSet[id]; else if (v0 != null || v !== cur) state.ownSet[id] = Math.max(0, Math.min(85, Math.round(10 * v) / 10)); save(); }
+      if (!isFinite(v)) delete state.ownSet[id]; else if (v0 != null || v !== cur) state.ownSet[id] = Math.max(0, Math.min(85, Math.round(10 * v) / 10)); save(); if (!fieldBtnOn()) adjustField(); }
     renderPlayers(); };
   i.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") end(true); else if (e.key === "Escape") end(false); }); i.addEventListener("blur", function () { end(true); }); i.focus(); i.select();
 }

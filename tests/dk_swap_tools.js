@@ -193,7 +193,7 @@ const { chromium } = require("playwright");
         JSON.stringify([pick.dHeld, s4.cnt[pick.D], stuck, s4.exp]));
   // minutes news: Proj = minutes x Gajewski's rate
   const mn = await pg.evaluate(X => { const r = byId(X); BLEND = BLEND || {}; BLEND.per = BLEND.per || {}; BLEND.per[X] = Object.assign({}, BLEND.per[X], { gajewski: { min: 20, fp: 15 } });
-    $("newsWho").value = r.name; $("newsMin").value = "28"; $("newsSet").click(); return { p: state.proj[X], msg: $("newsSetMsg").textContent }; }, pick.X);
+    swcSetMin(X, 28); return { p: state.proj[X], msg: NEWS_TEAM.msg }; }, pick.X);
   check("minutes news: his Proj becomes the minutes x Gajewski's rate (28 x 15/20 = 21.0)", Math.abs(mn.p - 21) < 1e-9 && /28 min x 0\.75 = 21\.0/.test(mn.msg), JSON.stringify(mn));
 
   // a whole team from the minutes sheet (2026-12-29): his minutes x Gajewski's rate for every row of the team, Gajewski's own number at Gajewski's minutes, undone in one tap
@@ -203,12 +203,37 @@ const { chromium } = require("playwright");
     const mins = [28, 20, 0, 25, 10], pl = {}; L.forEach((r, i) => { pl[r.id] = { team: T0, min: mins[i], ppm: i === 4 ? 0.5 : 0.75 }; });
     state.proj[L[1].id] = 99; const was = JSON.stringify(state.proj); let read = 0;
     sheetLoad = async () => { read++; SHEET = { key: "x", doc: { players: pl, teams: { [T0]: "2026-12-29T00:13:00.000Z" } }, why: "" }; };
-    await newsTeamMinutes(T0); const o = { read, p: L.map(r => state.proj[r.id]), msg: $("newsTeamMsg").textContent, sel: $("newsTeam").value === T0, undo: !$("newsTeamUndo").hidden, others: rows.filter(r => r.team !== T0).every(r => state.proj[r.id] === JSON.parse(was)[r.id]) };
-    $("newsTeamUndo").click(); o.back = JSON.stringify(state.proj) === was || Object.keys(JSON.parse(was)).every(k => state.proj[k] === JSON.parse(was)[k]) && Object.keys(state.proj).length === Object.keys(JSON.parse(was)).length;
-    sheetLoad = async () => { SHEET = { key: "x", doc: { players: pl, teams: {} }, why: "" }; }; await newsTeamMinutes(T0); o.unsaved = $("newsTeamMsg").textContent;
-    sheetLoad = sl; SHEET = S0; BLEND.per = per; state.proj = JSON.parse(keep); NEWS_TEAM = { t: "", msg: "", was: null }; save(); renderPlayers(); swapToolsPaint(); return o; });
+    await newsTeamMinutes(T0); const o = { read, p: L.map(r => state.proj[r.id]), msg: NEWS_TEAM.msg, sel: NEWS_TEAM.t === T0, undo: SWC.undo.length > 0, others: rows.filter(r => r.team !== T0).every(r => state.proj[r.id] === JSON.parse(was)[r.id]) };
+    swcUndo(); o.back = JSON.stringify(state.proj) === was || Object.keys(JSON.parse(was)).every(k => state.proj[k] === JSON.parse(was)[k]) && Object.keys(state.proj).length === Object.keys(JSON.parse(was)).length;
+    sheetLoad = async () => { SHEET = { key: "x", doc: { players: pl, teams: {} }, why: "" }; }; await newsTeamMinutes(T0); o.unsaved = NEWS_TEAM.msg;
+    sheetLoad = sl; SHEET = S0; BLEND.per = per; state.proj = JSON.parse(keep); NEWS_TEAM = { t: "", msg: "" }; save(); renderPlayers(); swapToolsPaint(); return o; });
   check("a team from the sheet: read fresh, 28 x 0.75 = 21, his own number at Gajewski's minutes, 0 at 0, the sheet's rate for one Gajewski has at 0; no other team touched; Undo puts it back; an unsaved team says so",
         tm.read === 1 && tm.p[0] === 21 && tm.p[1] == null && tm.p[2] === 0 && tm.p[3] === 18.8 && tm.p[4] === 5 && tm.sel && tm.undo && tm.others && tm.back && /isn't saved/.test(tm.unsaved), JSON.stringify(tm));
+
+  // the tightened page (2026-12-30): what changed, His / Mine, team buttons, one row for the same swap, tick by gain
+  const pg2 = await pg.evaluate(async () => {
+    const keep = { proj: JSON.stringify(state.proj), per: BLEND.per, sheet: SHEET, gm: gjModeOn, gf: gjFileOn, own: state.ownSet, ent: SWAP.ent, fb: fieldBtnMode, base: localStorage.getItem(newsKey()) }, o = {};
+    gjModeOn = () => true; gjFileOn = () => true; fieldBtnMode = () => true; const un = rows.filter(r => r.status !== "Out" && !tipped(r)), T0 = un[0].team, L = un.filter(r => r.team === T0).slice(0, 4);
+    BLEND.per = {}; rows.forEach(r => { BLEND.per[r.id] = { gajewski: { min: 20, fp: 15 } }; }); const his = [26, 14, 32, 35], old = [8, 6, 30, 35], mine = [22, 30, 28, 37], pl = {};
+    L.forEach((r, i) => { BLEND.per[r.id] = { gajewski: { min: his[i], fp: his[i] } }; pl[r.id] = { team: T0, min: mine[i], gj_min: old[i], gj_fp: old[i] }; }); SHEET = { key: "x", doc: { players: pl, teams: { [T0]: "2026-12-29T00:13:00.000Z" } }, why: "" };
+    state.proj = {}; state.mm = {}; state.ownSet = {}; L.forEach((r, i) => { state.proj[r.id] = mine[i]; }); state.ownSet[L[0].id] = 33; SWC.undo = []; SWC.was = {}; NEWS_TEAM.t = ""; adjustField(); renderPlayers(); swapToolsPaint();
+    o.up = swcRows().filter(x => x.up).map(x => L.indexOf(x.r)); o.n = document.querySelectorAll("#swcTbl tbody tr").length; o.own0 = own(L[0]); $("swcUp").click();
+    o.his = [state.proj[L[0].id], state.ownSet[L[0].id], proj(L[0]), own(L[0]) !== 33, state.proj[L[1].id]]; swcUndo(); o.undo = [state.proj[L[0].id], state.ownSet[L[0].id], own(L[0])];
+    const b = u => document.querySelector('#swcTbl [data-swuse="' + u + '"][data-id="' + L[0].id + '"]'); b("his").click(); b("mine").click(); o.mine = state.proj[L[0].id];
+    const inp = document.querySelector('#swcTbl .swcMin[data-id="' + L[1].id + '"]'); inp.value = "22"; inp.dispatchEvent(new Event("change", { bubbles: true })); o.typed = state.proj[L[1].id];
+    document.querySelector('[data-swteam="' + T0 + '"]').click(); o.team = [view.team === T0, [...document.querySelectorAll("#swcTbl tbody tr")].every(t => byId(t.dataset.id).team === T0), !!$("newsTeamSet")]; document.querySelector('[data-swteam="' + T0 + '"]').click(); o.teamOff = view.team;
+    const cell = document.querySelector('#players [data-ownset="' + L[0].id + '"]'), tip = rows.find(r => tipped(r) && r.status !== "Out"); o.ownAfter = [!!cell, !!document.querySelector('#players [data-ownset="' + tip.id + '"]')];
+    // the same lineup in two contests: one row, one tick
+    state.proj = {}; state.ownSet = {}; const E = SWAP.ent, two = Object.assign({}, E, { rows: E.rows.concat(E.rows.map(r => Object.assign({}, r, { entryId: "9" + r.entryId, contestId: "777" }))) }); SWAP.ent = two; newsBaseSave("t"); const held = {}; E.rows.forEach(r => r.ids.forEach(id => { held[id] = 1; }));
+    const X = rows.filter(r => usable(r) && !tipped(r) && !held[r.id]).sort((a, b) => a.salary - b.salary)[0]; state.stars = {}; state.pieces = {}; const cap0 = TAGS.cap; TAGS.cap = 1; state.proj[X.id] = 60; await swapNewsRun(); TAGS.cap = cap0;
+    const sw = SWAP.res.filter(p => p.steps.length), vis = () => [...document.querySelectorAll("#swapTbl tr.swr:not([hidden])")]; o.grp = { sw: sw.length, rows: vis().length, txt: vis()[0].textContent };
+    const cb = vis()[0].querySelector(".swapAcc"); cb.click(); o.grp.left = Object.keys(SWAP.acc).length; $("swapGain").value = "1000"; $("swapGainGo").click(); o.grp.none = Object.keys(SWAP.acc).length; $("swapGain").value = "4"; $("swapGainGo").click(); o.grp.all = Object.keys(SWAP.acc).length;
+    const fs = fieldStarted; fieldStarted = () => true; const ts = tonightShare(); fieldStarted = fs; o.ton = [ts.n, ts.c[E.rows[0].ids[0]] >= 2]; o.top = $("swapTop").textContent;
+    gjModeOn = keep.gm; gjFileOn = keep.gf; fieldBtnMode = keep.fb; BLEND.per = keep.per; SHEET = keep.sheet; state.proj = JSON.parse(keep.proj); state.ownSet = keep.own; state.mm = {}; SWAP.ent = keep.ent; swapDone(); localStorage.setItem(newsKey(), keep.base); save(); adjustField(); renderPlayers(); swapToolsPaint(); return o; });
+  check("what changed: caught up = Gajewski moved my way to within 2 minutes or past me (22 with 8 \u2192 26: yes; 30 with 6 \u2192 14, 28 with 30 \u2192 32 and 37 with 35 as before: no); one press clears his Proj and Own, Undo brings both back, Mine puts the Proj back",
+        JSON.stringify(pg2.up) === "[0]" && pg2.n >= 4 && pg2.own0 === 33 && pg2.his[0] == null && pg2.his[1] == null && pg2.his[2] === 26 && pg2.his[3] && pg2.his[4] === 30 && JSON.stringify(pg2.undo) === "[22,33,33]" && pg2.mine === 22, JSON.stringify(pg2));
+  check("what changed: a minutes box sets the Proj at Gajewski's rate; a team button shows that team here and on the board, again for everyone; Own can be set after the first lock for a game still to tip only", pg2.typed === 22 && pg2.team.every(Boolean) && pg2.teamOff === "" && pg2.ownAfter[0] && !pg2.ownAfter[1], JSON.stringify(pg2));
+  check("the same swap in the same lineup of two contests is one row (2 entries), its tick is both; Tick gains of N; after lock Tonight reads the entries file; the top line", pg2.grp.sw > 0 && pg2.grp.rows * 2 === pg2.grp.sw && /2 entries/.test(pg2.grp.txt) && pg2.grp.left === pg2.grp.sw - 2 && pg2.grp.none === 0 && pg2.grp.all === pg2.grp.sw && pg2.ton[0] === 24 && pg2.ton[1] && /Files .* entries.*Next lock/.test(pg2.top), JSON.stringify(pg2));
 
   // ---- the Position swap ----
   const FADE = old.ins.slice().sort((a, b) => old.ins.filter(x => x === b).length - old.ins.filter(x => x === a).length)[0];      // the player LATE SWAP brought in most: faded now
