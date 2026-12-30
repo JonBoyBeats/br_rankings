@@ -111,7 +111,7 @@ def read_slate(dg, proj):
         p = P.setdefault(x["playerId"], {"name": x["displayName"], "team": x["teamAbbreviation"], "pos": x["position"],
                                          "salary": x["salary"], "status": x.get("status"), "game": c["competitionId"],
                                          "game_name": c.get("name", ""), "tip": when(c["startTime"]), "n": 0,
-                                         "min": None, "fp": None, "own": None})
+                                         "min": None, "fp": None, "own": None, "pid": x["playerId"]})
         by_dk[str(x["draftableId"])] = p
     sheet = (get(SYNC % (dg, "sheet.json")) or {}).get("players") or {}
     own = (get(SYNC % (dg, "own.json")) or {}).get("players") or {}
@@ -180,27 +180,41 @@ def tag_alert(p, old, S, now):
     return title, "\n".join(["Was %s. Tips %s." % (tag(old), clock(p["tip"]))] + context(p, S, now))
 
 
-def starters_alert(game, S, now):
+def game_line(name, tip):
+    """ "XAV v GU @ 5pm PST" (Jon's layout)."""
+    t = tip.astimezone(PT)
+    return "%s @ %s %s" % (name.replace(" @ ", " v "), t.strftime("%-I:%M%p").lower().replace(":00", ""), t.strftime("%Z"))
+
+
+def starters_alert(game, S, now, link=STARTERS):
+    """Jon's layout: the game, the link, then each team's projected five listed guards, forwards, centre."""
     ps = [p for p in S["P"].values() if p["game"] == game]
     tip, name = ps[0]["tip"], ps[0]["game_name"]
-    L, star = [], False
-    for team in sorted({p["team"] for p in ps}):
+    pos = (S.get("rw") or {}).get("pos") or {}
+    spot = lambda p: (pos.get(str(p["pid"])) or p["pos"].split("/")[0] or "F")[:1]
+    L, star = [game_line(name, tip), link], False
+    teams = [t for t in name.split(" @ ") if any(p["team"] == t for p in ps)] or sorted({p["team"] for p in ps})
+    for team in teams:
         five = sorted((p for p in ps if p["team"] == team and p["status"] != "OUT" and p["min"]), key=lambda p: -p["min"])[:5]
-        if five:
-            last, sat = rw.starters_line(team, five, S)
-            L.append("%s: %s%s" % (team, ", ".join("%s %g%s" % (p["name"], p["min"], "*" if p["name"] in sat else "") for p in five),
-                                   " (%s)" % last if last else ""))
-            star = star or bool(sat)
-    mine = sorted((p for p in ps if p["n"]), key=lambda p: -p["n"])
-    if mine:
-        L.append("Yours: " + ", ".join("%s %d/%d" % (p["name"], p["n"], S["lineups"]) for p in mine[:6]))
-    tags = [p for p in ps if tag(p["status"]) != "no tag" and (p["min"] or 0) >= MIN_MINUTES]
-    if tags:
-        L.append("Tagged: " + ", ".join("%s %s" % (p["name"], p["status"]) for p in tags))
+        if not five:
+            continue
+        last, sat = rw.starters_line(team, five, S)
+        L += ["", "%s Proj Starters" % team]
+        for p in sorted(five, key=lambda p: ("GFC".find(spot(p)) % 9, -p["min"])):
+            extra = ["%g min" % p["min"]] + (["yours %d/%d" % (p["n"], S["lineups"])] if p["n"] else []) + \
+                    ([p["status"]] if tag(p["status"]) != "no tag" else [])
+            L.append("%s %s%s - %s" % (spot(p), p["name"], "*" if p["name"] in sat else "", ", ".join(extra)))
+        star = star or bool(sat)
+        bench = sorted((p for p in ps if p["team"] == team and p not in five and (p["n"] or (tag(p["status"]) != "no tag" and (p["min"] or 0) >= MIN_MINUTES))),
+                       key=lambda p: -(p["min"] or 0))
+        if bench:
+            L.append("Also: " + ", ".join("%s%s%s" % (p["name"], " %s" % p["status"] if tag(p["status"]) != "no tag" else "",
+                                                     " yours %d/%d" % (p["n"], S["lineups"]) if p["n"] else "") for p in bench[:5]))
+    if len(L) == 2:
+        L.append("No minutes for this game yet.")
     if star:
-        L.append("* didn't start his team's last game (RotoWire).")
-    title = "Check starters: %s, tips %s" % (name, clock(tip))
-    return title, ("Assumed starters (our minutes):\n" if L else "No minutes for this game yet.") + "\n".join(L)
+        L += ["", "* didn't start his team's last game (RotoWire)."]
+    return "Check starters: " + game_line(name, tip), "\n".join(L)
 
 
 def one_pass(state, now):
@@ -247,8 +261,9 @@ def one_pass(state, now):
         for tip, game in games:
             left = (tip - now).total_seconds() / 60
             if REMIND[1] <= left <= REMIND[0] and game not in st["reminded"]:
-                title, body = starters_alert(game, S, now)
-                if push(title, body, click=(st.get("links") or {}).get(str(game), STARTERS)):
+                link = (st.get("links") or {}).get(str(game), STARTERS)
+                title, body = starters_alert(game, S, now, link)
+                if push(title, body, click=link):
                     st["reminded"].append(game)
     for dg in [k for k, v in state.items() if isinstance(v, dict) and v.get("done") and k not in {str(s.get("draft_group_id")) for s in latest.get("slates", [])}]:
         del state[dg]
