@@ -6,7 +6,7 @@ nothing and is tried again on the next pass.
 
 Env: NTFY_TOPIC (secret; unset = dry run, messages printed), STATE (state file path), RUN_MINUTES (how long to loop,
 with or without a slate on; 0 = one pass), TEST=1 (send one test message and stop)."""
-import datetime, json, os, sys, time, urllib.request
+import datetime, json, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 import dk_rw_news as rw
 
@@ -48,6 +48,40 @@ def push(title, body, click=None, high=False):
     except Exception as e:
         print("send failed: %s" % type(e).__name__)
         return False
+
+
+def read_links(S, st, state):
+    """StatBroadcast links the owner types into his ntfy topic in the morning: a message of links (or bare game ids) is
+    taken in the order the games tip; a line that starts with a team ("XAV 682280") goes to that team's game. Saved per
+    game for the starters reminder, and read back to him once so a wrong order shows."""
+    if not TOPIC:
+        return
+    try:
+        req = urllib.request.Request("https://ntfy.sh/%s/json?poll=1&since=%s" % (TOPIC, state.get("_since", "12h")))
+        events = [json.loads(x) for x in urllib.request.urlopen(req, timeout=20).read().decode("utf-8").splitlines() if x.strip()]
+    except Exception:
+        return
+    games = [(t, g, n) for t, n, g in sorted({(p["tip"], p["game_name"], p["game"]) for p in S["P"].values()})]
+    teams = {p["team"].upper(): p["game"] for p in S["P"].values()}   # the roll-up's numbering: tip time, then name
+    links, got = st.setdefault("links", {}), False
+    for e in events:
+        state["_since"] = e.get("id") or state.get("_since", "12h")
+        if e.get("event") != "message" or e.get("title"):
+            continue                                   # the watcher's own messages all carry a title; his don't
+        order = [g for g in games]
+        for line in (e.get("message") or "").splitlines():
+            m = re.search(r"id=(\d{5,8})", line) or re.search(r"\b(\d{5,8})\b", line)
+            if not m:
+                continue
+            team = next((w for w in re.findall(r"[A-Za-z']+", line.upper()) if w in teams), None)
+            game = teams[team] if team else (order.pop(0)[1] if order else None)
+            if game is not None:
+                links[str(game)] = "https://stats.statbroadcast.com/mobile/?id=" + m.group(1)
+                got = True
+    if got:
+        push("StatBroadcast links saved: %d of %d games" % (sum(1 for g in games if str(g[1]) in links), len(games)),
+             "\n".join("%d) %s  %s: %s" % (i + 1, clock(g[0]), g[2], links.get(str(g[1]), "none")[-12:].split("=")[-1])
+                        for i, g in enumerate(games)))
 
 
 def when(s):
@@ -176,7 +210,7 @@ def one_pass(state, now):
         return True                                    # can't tell; try again
     morning = get(MIRROR + "dk_cbb_morning.json") or {}
     proj = {str(s.get("draft_group_id")): s.get("players") or {} for s in morning.get("slates", [])}
-    live = False
+    live, posted = False, False
     for sl in latest.get("slates", []):
         dg = str(sl.get("draft_group_id"))
         st = state.setdefault(dg, {"tags": {}, "reminded": [], "hello": False, "day": sl.get("day")})
@@ -203,6 +237,9 @@ def one_pass(state, now):
                 if not push(title, body, high=p["n"] > 0 or now < S["lock"]):
                     continue                           # keep the old tag so the next pass tries again
             st["tags"][str(pid)] = p["status"]
+        if not posted:                                 # his links go to the first slate still on
+            posted = True
+            read_links(S, st, state)
         try:
             rw.step(S, st, now, push, context, matters)
         except Exception as e:                         # RotoWire is extra: its trouble never stops the DK alerts
@@ -211,9 +248,9 @@ def one_pass(state, now):
             left = (tip - now).total_seconds() / 60
             if REMIND[1] <= left <= REMIND[0] and game not in st["reminded"]:
                 title, body = starters_alert(game, S, now)
-                if push(title, body, click=STARTERS):
+                if push(title, body, click=(st.get("links") or {}).get(str(game), STARTERS)):
                     st["reminded"].append(game)
-    for dg in [k for k, v in state.items() if v.get("done") and k not in {str(s.get("draft_group_id")) for s in latest.get("slates", [])}]:
+    for dg in [k for k, v in state.items() if isinstance(v, dict) and v.get("done") and k not in {str(s.get("draft_group_id")) for s in latest.get("slates", [])}]:
         del state[dg]
     return live
 
