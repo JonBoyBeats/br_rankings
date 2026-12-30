@@ -241,6 +241,7 @@
   /* Tags view (2026-12-24): Mins / Floor / Ceil, whole points; green for good and red for bad, deeper to +-5; nothing at 0 */
   .row .tgv { border-radius: 4px; font-weight: 600; color: var(--ink); padding: 0 4px; margin: 0 1px; align-self: center; line-height: 22px; }
   .row input.proj { -moz-appearance: textfield; appearance: textfield; } .row input.proj::-webkit-inner-spin-button, .row input.proj::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .head .s2 { opacity: .5; }
   .row .mmb { cursor: pointer; } .row .mmb:hover { box-shadow: inset 0 0 0 1px var(--muted); } .row .mmon { box-shadow: inset 0 0 0 2px #6aa9ff !important; }
   .row .tgv.tg0 { font-weight: 400; color: var(--muted); }
   .row .tgp1 { background: color-mix(in srgb, var(--live) 14%, transparent); } .row .tgp2 { background: color-mix(in srgb, var(--live) 26%, transparent); }
@@ -2024,10 +2025,11 @@ var OWN_L3 = null, OWN_L3_MIN = 5;
 function vaField(F0) {
   var gj = {}, ng = 0; OWN_L3 = null;
   if (BLEND && BLEND.per) Object.keys(BLEND.per).forEach(function (id) { var x = BLEND.per[id].gajewski; if (x && x.fp != null) { gj[id] = x.fp; ng++; } });
+  var nw = fieldNews(); gj = fieldGj(gj);
   var fv = ownFvLive(F0) && ownImpLive(), cf = fv ? F0.params.fv.coef : OWNVA && OWNVA.current;
   if (!ng) { VAINFO = { model: "V0", why: "no Gajewski file" }; return F0; }
   if (!cf || !F0.own_raw) { VAINFO = { model: "V0", why: cf ? "no raw field ownership" : "no VA coefficients" }; return F0; }
-  var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
+  var players = {}; rows.forEach(function (r) { players[r.id] = { team: r.team, status: r.status, salary: r.salary, fp_dk: nw[r.id] != null ? GJ_MODE.scale * nw[r.id] : r.fp_dk, last5: r.last5, dk_avg: r.dk_avg, game: r.game, ou: r.ou, spread: r.spread }; });
   var imp = ownImpLive(), gjo = fv ? !!cf.layers.outlier : ownGjoLive(imp), ti = imp ? DKBlend.teamImp(players) : null;
   var steps = {}, gjCut = {}, pre = DKBlend.ownVA(players, F0.own_raw, cf, gj, { imp: imp, outlier: gjo, info: steps, gjCut: gjCut, stack: fv ? cf.layers : null }), cap = imp ? DKBlend.STACK.cap : DKBlend.OWN_CAP;
   if (imp) steps.capped = Object.keys(pre).filter(function (k) { return pre[k] > cap; }).length;
@@ -2748,7 +2750,7 @@ function ptGrid(box) {
   var phone = window.matchMedia && window.matchMedia("(max-width: 620px)").matches, main = [], tail = [], tagc = box.classList.contains("tagcols"), lxw = 0;
   Array.prototype.forEach.call(hd.children, function (el) {
     if (getComputedStyle(el).display === "none") return;
-    var k = el.dataset.sort || el.dataset.w, w = PT_W[k] || "40px";
+    var k = el.dataset.w === "lx" ? "lx" : el.dataset.sort || el.dataset.w, w = PT_W[k] || "40px";
     if (tagc && k === "lx" && !phone) w = "141px";            // Tags: C, P, F and out
     if (tagc && k === "tdel") w = "46px";
     if (tagc && k === "team") w = CBB_ONLY ? "112px" : "128px";                     // Tags: "F BSU v UNM" in one cell
@@ -2966,6 +2968,7 @@ function mmTeamPaint() {
     (o.on.length ? '<button type="button" id="mmTeamClr" style="height:28px">Back to Gajewski</button> ' : "") +
     "<span>" + (o.on.length ? o.on.length + " on your minutes. " : "") + "Your " + esc(t) + " minutes: " + (Math.abs(s - 200) < 0.5 ? s : '<b class="bad">' + s + " of 200</b>") + "." +
     (o.lost.length ? ' <b class="bad">' + nm(o.lost) + (o.lost.length > 1 ? " are" : " is") + " out here but still " + (o.lost.length > 1 ? "have" : "has") + " minutes on your sheet: set 0 there, Fit rest, Save, then Load my sheet.</b>" : "") +
+    (rows.some(function (r) { return r.team === t && fieldNews()[r.id] != null; }) ? " The field uses your " + esc(t) + " numbers too, since a player Gajewski had playing is out." : "") +
     (o.norate.length ? " No Gajewski rate for " + nm(o.norate) + ": type the Proj." : "") + "</span>";
 }
 function mmTeamSet(t, on) {
@@ -3073,7 +3076,8 @@ function renderPlayers() {
 var ckSort = {};
 function sortList(list) {
   if (view.sort === "checks") ckSort = checksMap();
-  var get = { value: value, proj: proj, salary: function (r) { return r.salary; }, min: function (r) { return gjModeOn() ? (gjListed(r) ? +gjPer(r).min : -1) : r.min || 0; },
+  var G = { tag: function (r) { return starOn(r.id) ? 3 : pieceOn(r.id) ? 2 : state.excl[r.id] ? 1 : null; },      // C, P, F, then no tag, last either way
+            value: value, proj: proj, salary: function (r) { return r.salary; }, min: function (r) { return gjModeOn() ? (gjListed(r) ? +gjPer(r).min : -1) : r.min || 0; },
               avg: function (r) { return r.dk_avg || 0; }, name: function (r) { return r.name; }, mpg: function (r) { return r.min_avg != null ? r.min_avg : -1; }, qmin: function (r) { return r.qmin != null ? r.qmin : -1; }, obpr: function (r) { return r.obpr != null ? r.obpr : -99; },
               own: own, pos: function (r) { return r.position || ""; }, team: function (r) { return r.team || ""; }, opp: function (r) { return r.opp || ""; },
               scan: function (r) { var x = scanRowOf(r.id); return x ? x.g_t1 : -Infinity; },
@@ -3101,11 +3105,14 @@ function sortList(list) {
               room: function (r) { var f = fillStats(); if (fillCutOn()) return (f && f[r.id] ? f[r.id].tonight : 0) - (cutKeptShare()[r.id] || 0);
                 return f && f[r.id] && f[r.id].room != null ? f[r.id].room : 1e9; },
               fcut: function (r) { return cutKeptShare()[r.id] || 0; },
-              read: function (r) { var x = scanRowOf(r.id); return x ? ["core", "leverage", "lean core", "lean leverage", "even", "fade", "skip"].indexOf(x.read) : 9; } }[view.sort] || value;
+              read: function (r) { var x = scanRowOf(r.id); return x ? ["core", "leverage", "lean core", "lean leverage", "even", "fade", "skip"].indexOf(x.read) : 9; } }, get = G[view.sort] || value;
+  // sort by one column, then another (Jon, 2026-12-30): the column sorted before breaks the ties, ties as the list shows the numbers (a +2 is a +2)
+  var s2 = view.sort2 && view.sort2.by === view.sort && !PT_CUT && G[view.sort2.k] ? view.sort2 : null, g2 = s2 && G[s2.k],
+      dp = { value: 2, worth: 1, bank: 2, tnt: 2, proj: 0, min: 0, own: 0, natd: 0, mdl: 0, bdel: 0, tdel: 0 }[view.sort], seen = function (v) { return s2 && dp != null && typeof v === "number" && isFinite(v) ? Math.round(v * Math.pow(10, dp)) : v; };
   return list.sort(function (a, b) {
-    var x = get(a), y = get(b);
-    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" || view.sort === "jgd" || TAG_VIEW_K[view.sort] ? (x == null) - (y == null) : 0) ||
-      (x < y ? -1 : x > y ? 1 : 0) * view.dir || b.salary - a.salary;   // Out last; on GJ - ours, no number last in both directions
+    var x = seen(get(a)), y = seen(get(b)), p = s2 ? g2(a) : 0, q = s2 ? g2(b) : 0;
+    return (a.status === "Out") - (b.status === "Out") || (view.sort === "gjd" || view.sort === "jgd" || view.sort === "tag" || TAG_VIEW_K[view.sort] ? (x == null) - (y == null) : 0) ||
+      (x < y ? -1 : x > y ? 1 : 0) * view.dir || (s2 ? (p == null) - (q == null) || (p < q ? -1 : p > q ? 1 : 0) * s2.dir : 0) || b.salary - a.salary;   // Out last; on GJ - ours, no number last in both directions
   });
 }
 
@@ -3223,9 +3230,9 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
   var CF = nbaLeansOn();        // NBA from NBA_PAR.from: C (core) and F (fade) in place of L and X
   var TAGC = tagsOn(), TGV = TAGC && !PT_CUT && !PT_SWAP;      // Tags: Pos / Team / Opp in one cell (CSS: #players.tagcols). TGV, its order (Jon, 2026-12-30): Sal, Proj, Val, Min, Min delta, Own, Nat delta, Worth, Bank, Bank delta, Tonight, Tonight delta
   var CBF = gjModeOn() || tagsOn();        // college, Gajewski mode: C (core: his star) and F (fade: out of your pool), as on the minutes sheet (Jon, 2026-12-22)
-  var head = '<div class="head"><span data-w="lx">' + (TAGC ? "C / P / F" : CF || CBF ? "C / F" : "L / X") + "</span>" +
+  var head = '<div class="head"><span data-w="lx"' + (TAGC && sortable ? ' data-sort="tag" title="Sort by your tags: cores, pieces, fades, then the rest"' + (view.sort === "tag" ? ' class="on"' : "") : "") + ">" + (TAGC ? "C / P / F" + (view.sort === "tag" ? (view.dir < 0 ? " \u2193" : " \u2191") : !PT_CUT && view.sort2 && view.sort2.by === view.sort && view.sort2.k === "tag" ? '<span class="s2" title="Breaks the ties"> \u2193</span>' : "") : CF || CBF ? "C / F" : "L / X") + "</span>" +
     [["name", "Player", ""], ["pos", "Pos", "col-pos"], ["team", "Team", "col-team"], ["opp", "Opp", "col-opp"], ["salary", "Sal", "r"], ["proj", "Proj", "r"], ["value", "Val", "r"]].concat(TGV ? (CBB_ONLY ? [["min", "Min", "r col-min"]] : []).concat(minSrcCols(), [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"], ["bdel", "Bank \u0394", "r col-bdel"]], tonightCols()) : [["own", "Own", "r"]].concat(PT_SWAP ? [] : [["bank", view.bankBase ? "Base" : "Bank", "r col-bank"]], tonightCols(), PT_CUT ? [["cut", "Cut", "r col-cut"], ["down", "\u0394 own", "r col-down"]] : PT_SWAP ? [["act", "Actual", "r col-cut col-act"], ["dact", "\u0394", "r col-down"], ["mine", "Mine", "r col-bank col-mine"]] : [["min", "Min", "r col-min"]].concat(minSrcCols()))).concat([["scash", "Cash", "r col-scan col-cash"], ["read", "Read", "col-scan"]])
-      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : "") +
+      .map(function (c) { return sortable ? '<span data-sort="' + c[0] + '" class="' + c[2] + (view.sort === c[0] ? " on" : "") + '"' + (c[0] === "gjd" ? ' title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : PT_SWAP && (c[0] === "act" || c[0] === "dact") ? ' title="' + esc(swapActTitle()) + '"' : PT_SWAP && c[0] === "mine" ? ' title="Your share of your lineups as they stand now: the entries file with the swaps you accept (what Export writes), every contest or the one picked in Contest"' : "") + '>' + c[1] + (view.sort === c[0] ? (view.dir < 0 ? " ↓" : " ↑") : !PT_CUT && view.sort2 && view.sort2.by === view.sort && view.sort2.k === c[0] ? '<span class="s2" title="Breaks the ties">' + (view.sort2.dir < 0 ? " ↓" : " ↑") + "</span>" : "") +
                                           (c[0] === "bank" ? '<button type="button" class="bbtog" aria-pressed="' + !!view.bankBase + '" title="Bank % from the whole bank or the base bank only (the checks\' base)">' + (view.bankBase ? "base" : "all") + "</button>" : "") + "</span>"
                                           : '<span class="' + c[2] + '"' + (c[0] === "gjd" ? ' data-w="gjd" title="Gajewski minutes minus ours; sorted by size of the gap"' : TAG_VIEW_K[c[0]] ? ' data-w="' + c[0] + '" title="' + esc(tagViewHead(c[0])) + '"' : c[0] === "jon" || c[0] === "jgd" ? ' data-w="' + c[0] + '" title="' + esc((c[0] === "jgd" ? "Your minutes minus Gajewski's. " : "") + jonMinTip()) + '"' : "") + '>' + c[1] + (c[0] === "proj" ? " ↓" : "") + "</span>"; }).join("") +
     '<span class="col-scan col-pb" data-w="pb" title="Bank this: a rule, at least 1 of him, for your next draw"></span>' +
@@ -3367,15 +3374,26 @@ function fvbGjMin() { var m = {}; if (BLEND && BLEND.per) Object.keys(BLEND.per)
    Mark out takes a player out (the row's status Out: Mark out, a Doubtful not put back), Play puts a rules-out player back in
    (the pool's one tap back, state.deepIn, or Play on a Questionable, state.qplay) at his projection on the page (proj).
    The browser field rebuilds on each tap up to lock (the taps are in fvbKick's key). PREVIOUS: no GJ minutes passed. */
+/* News the field will have too (Jon, 2026-12-30: "how do we solve for cameron williams definitely not being 0% owned today"): a player Gajewski has at NEWS_OUT minutes or
+   more is out on this page, so his file is behind for that team, and so is everyone's ownership read from it. For that team alone the field takes the Projs he
+   has set (typed, or his minutes at Gajewski's rate) in place of Gajewski's number, and x GJ_MODE.scale in place of ours. Any other team: the field never sees his numbers. */
+var NEWS_OUT = 10;
+function fieldNews() {        // {id: his Proj} for the players on those teams
+  var t = {}, o = {}; if (!CBB_ONLY || !gjModeOn() || !gjFileOn()) return o;
+  rows.forEach(function (r) { var g = gjPer(r); if (r.status === "Out" && g && +g.min >= NEWS_OUT && g.fp > 0) t[r.team] = 1; });
+  rows.forEach(function (r) { if (t[r.team] && r.status !== "Out" && state.proj[r.id] != null && +state.proj[r.id] > 0) o[r.id] = +state.proj[r.id]; });
+  return o;
+}
+function fieldGj(gj) { var n = fieldNews(), k = Object.keys(n); return k.length ? Object.assign({}, gj, n) : gj; }
 function fvbTaps(P) {
-  var auto = DKField.srcOut(P, fvbGjMin()), ai = {}, Q = {}, o = { auto: auto, out: [], played: [] };
+  var auto = DKField.srcOut(P, fvbGjMin()), ai = {}, Q = {}, o = { auto: auto, out: [], played: [] }, nw = fieldNews(); if (Object.keys(nw).length) o.news = Object.keys(nw).sort();        // ids only: the record can be public
   auto.forEach(function (k) { ai[k] = 1; });
   Object.keys(P).forEach(function (k) {
     var r = byId(k), x = P[k];
     if (r && r.status === "Out" && x.status !== "Out") { Q[k] = Object.assign({}, x, { status: "Out" }); o.out.push(k); }
     else if (ai[k] && r && srcPlayed(r)) { Q[k] = Object.assign({}, x, { fp_dk: Math.round(proj(r) * 100) / 100 }); o.played.push([k, Q[k].fp_dk]); }
     else if (ai[k]) { Q[k] = Object.assign({}, x, { status: "Out" }); o.out.push(k); }
-    else Q[k] = x;
+    else Q[k] = nw[k] != null ? Object.assign({}, x, { fp_dk: Math.round(100 * GJ_MODE.scale * nw[k]) / 100 }) : x;
   });
   o.out.sort(); o.played.sort();
   return { P: Q, rec: o };
@@ -3426,7 +3444,7 @@ function fvbRecord(dg, F) {
 function fvbKick() {
   if (!CBB_ONLY || !slate || !fieldDoc || !fieldDoc.slates || typeof DKField === "undefined") return;
   var dg = String(slate.draft_group_id), cur = fieldDoc.slates[dg], srv = cur && cur.fvb ? FVB.server[dg] : cur;
-  var gj = fvbGj(), fvc = OWNVA && OWNVA.fv && OWNVA.fv.b && OWNVA.fv.layers ? OWNVA.fv : null, P = slate.players;
+  var gj0 = fvbGj(), gj = gj0 && fieldGj(gj0), fvc = OWNVA && OWNVA.fv && OWNVA.fv.b && OWNVA.fv.layers ? OWNVA.fv : null, P = slate.players;
   if (!srv || slate.locked || !gj || !fvc || !P || ($("fieldSrc") && $("fieldSrc").value === "server")) { if (cur && cur.fvb) fieldDoc.slates[dg] = srv; return; }
   var key = fvbHash(JSON.stringify(Object.keys(gj).sort().map(function (k) { return [k, gj[k]]; }))) + "." +
             fvbHash(JSON.stringify(Object.keys(P).sort().map(function (k) { var r = P[k]; return [k, r.fp_dk, r.status, r.salary, r.dk_avg, r.roster]; }))) + "." + fvbQ() +
@@ -10871,7 +10889,7 @@ $("players").addEventListener("click", function (e) {
   if (e.target.closest(".bbtog")) { view.bankBase = !view.bankBase; renderPlayers(); return; }
   var h = e.target.closest("[data-sort]");
   if (h && cutView()) { var cs0 = h.dataset.sort; view.cutDir = (view.cutSort || "cut") === cs0 ? -(view.cutDir || -1) : (cs0 === "name" ? 1 : -1); view.cutSort = cs0; renderPlayers(); return; }
-  if (h) { var s = h.dataset.sort; view.dir = view.sort === s ? -view.dir : (s === "name" ? 1 : -1); view.sort = s; renderPlayers(); return; }
+  if (h) { var s = h.dataset.sort; if (view.sort !== s) view.sort2 = { k: view.sort, dir: view.dir, by: s }; view.dir = view.sort === s ? -view.dir : (s === "name" ? 1 : -1); view.sort = s; renderPlayers(); return; }
   rowClick(e);
 });
 function rowClick(e) {
