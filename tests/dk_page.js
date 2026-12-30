@@ -3119,8 +3119,8 @@ function audit(name, L, o) {
   });
   check("Swap layout: one bar at the top in the order he presses (files, Contest, Order, LATE SWAP, Accept all, Accept none, Export, Uploaded), above the output, no second copy of any",
         swLay.bar === "swapStand,swapEnt,swapOnly,swapSort,swapRun,swapAll,swapNone,swapExport,swapUploaded" && swLay.dupes === 0 && swLay.above, JSON.stringify([swLay.bar, swLay.dupes, swLay.above]));
-  check("Swap layout: one table (Contest, Entry, Out -> In, Proj, Own, Top 1%, Status); a row an entry with a swap or a hold, the rest counted and behind Show all; one Accept box a swap",
-        swLay.head === "Contest|Entry|Out \u2192 In|Proj|Own|Top 1%|Status|" && swLay.rows === 7 && swLay.shown === "E0001,E0002,E0003,E0004,E0007" && swLay.all === 7 && swLay.acc === 2 && swLay.accOn === 1 &&
+  check("Swap layout: one table (Contest, Entry, Out -> In, Proj, Own, Left, Top 1%, Status); a row an entry with a swap or a hold, the rest counted and behind Show all; one Accept box a swap",
+        swLay.head === "Contest|Entry|Out \u2192 In|Proj|Own|Left|Top 1%|Status|" && swLay.rows === 7 && swLay.shown === "E0001,E0002,E0003,E0004,E0007" && swLay.all === 7 && swLay.acc === 2 && swLay.accOn === 1 &&
         /^7 entries \u00b7 2 with a swap \u00b7 held: 1 no real shot at the top, 1 ownership drop, 1 would take a core out \u00b7 accepted 1 \u00b7 2 with nothing to do/.test(swLay.sum), JSON.stringify([swLay.head, swLay.rows, swLay.shown, swLay.all, swLay.acc, swLay.accOn, swLay.sum]));
   check("Swap layout: Status says Accept or why it is held; the held row's ownership change is the hold's own number; Proj is in minus out",
         /Accept/.test(swLay.st[0]) && /Held: top-1% chance 0\.1%/.test(swLay.st[2]) && /Held: ownership \u221231%|Held: ownership -31%/.test(swLay.st[3]) && /31%/.test(swLay.own4) && /Held: would take a core out/.test(swLay.st7) &&
