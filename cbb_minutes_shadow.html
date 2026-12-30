@@ -186,6 +186,7 @@
   #rev.on { background: var(--line2); }
   .lkc { font: 700 10.5px/15px Archivo, sans-serif; padding: 0 5px; margin-left: 5px; border: 0; border-radius: 3px; background: var(--amber); color: #1c1404; cursor: pointer; } 
   .lkc.kgj { background: #6aa9ff; color: #04101c; } .lkc.dn { background: none; box-shadow: inset 0 0 0 1px var(--amber); color: var(--amber); opacity: .75; } .lkc.kgj.dn { box-shadow: inset 0 0 0 1px #6aa9ff; color: #6aa9ff; }
+  .svt { color: var(--green); font-weight: 700; margin-left: 4px; } .svt:empty { display: none; } .svl { font-size: 12px; color: var(--mut); margin-left: 4px; } .svl.ok { color: var(--green); }
   tr.gjk td { background: rgba(106, 169, 255, .10) !important; } tr.both td:first-child { box-shadow: inset 3px 0 0 var(--amber); } .lkr.kgj { color: #8fbfff !important; }
   tr.ck td { background: rgba(224, 164, 58, .09); } .ckn { color: var(--amber); font-size: 12px; margin-left: 8px; } .tag.sat { background: var(--line2); color: #c9d1dd; margin: 0 0 0 4px; } .lkf { margin-left: 6px; }
   .lkr { display: block; color: var(--amber); font-size: 11px; line-height: 14px; white-space: normal; }
@@ -245,7 +246,7 @@
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
 var RULES_FROM = "2026-12-15", TEAM_MIN = 200, TOL = 0.5;
 var GJ_SCALE = 0.90;        // Gajewski's points run about 12% high: the hand-vs-Gajewski difference only; his number is shown untouched
-var S = { by: "type", flip: {}, early: {}, typed: {}, draft: {}, doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
+var S = { sv: {}, edit: {}, sig: {}, by: "type", flip: {}, early: {}, typed: {}, draft: {}, doc: null, slate: null, tg: null, rows: [], byId: {}, outs: {}, marksFrom: "", gj: {}, gjfp: {}, own: {}, ownFrom: "", rule: {}, gjOff: {}, final: {}, outBy: {},
           jon: {}, lo: {}, hi: {}, ppm: {}, floor: {}, high: {}, ok: {}, seen: {}, mark: {}, bump: {}, n: 7, like: true, st: null, pp: {}, team: null, hid: {}, showHid: {}, rev: {}, lines: {},
           sort: { k: "avg", d: -1 }, review: false, pk: {},
           ridx: [], rdoc: null, mode: "sheet", sheet: null, jcsv: {}, notes: { kind: "cbb_notes", players: {} }, nopen: {}, rsort: null };
@@ -362,7 +363,7 @@ async function pick(dg) {
   var pl = S.slate.players;
   S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
   S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
-  S.tg = null; S.st = null; S.flip = {}; S.early = {}; S.typed = {}; S.draft = {}; S.hid = {}; S.pp = {}; S.review = false;
+  S.tg = null; S.st = null; S.sv = {}; S.edit = {}; S.sig = {}; S.flip = {}; S.early = {}; S.typed = {}; S.draft = {}; S.hid = {}; S.pp = {}; S.review = false;
   S.st = await shadowData("team_stints/" + slateName() + ".json");
   S.tg = await shadowData("team_games/" + slateName() + ".json");
   S.lines = {};        // each team's pregame lines (scripts/dk_team_lines.py; the minutes card's source)
@@ -383,8 +384,12 @@ async function pick(dg) {
   var saved = ls("dkshadow:" + dg) || {};
   S.jon = saved.jon || {}; S.typed = saved.typed || typedOld(saved); S.flip = saved.flip || {}; S.early = saved.early || {}; S.draft = saved.draft || {};
   S.ppm = {}; S.mark = saved.mark || {}; S.bump = saved.bump || {}; S.ok = saved.ok || {}; S.seen = saved.seen || {};
-  teamList().forEach(function (x) { if (!S.rev[x[0]] || !Object.keys(S.draft).length) redraft(x[0]); });        // a revealed team stays as he left it
+  S.sv = saved.sv || {}; S.edit = saved.edit || {};
+  if (!saved.edit) Object.keys(S.typed).forEach(function (i) { if (S.byId[i]) S.edit[S.byId[i].team] = saved.at || ""; });        // a state from before the stamps: his as of when it was kept
+  teamList().forEach(function (x) { if (!stays(x[0]) || !Object.keys(S.draft).length) redraft(x[0]); });        // a revealed or a saved team stays as he left it
   S.rows.forEach(function (r) { if (S.jon[r.id] == null) S.jon[r.id] = S.draft[r.id] || 0; });
+  teamList().forEach(function (x) { S.sig[x[0]] = sigOf(x[0]); });
+  if (S.mode === "sheet" && !S.slate.stub) await pullSaved();
   var nGj = Object.keys(S.gj).length, nOut = Object.keys(S.outBy).filter(function (i) { return S.outBy[i] === "jon"; }).length;
   $("srcLine").textContent = "Ours: final at load" + (nOut ? ", with your " + nOut + " Mark out" + (nOut > 1 ? "s" : "") + " (" + S.marksFrom + ")" : ", no Mark outs found") +
     " · Gajewski: " + (nGj ? nGj + " players from the file on this browser (hidden until you Reveal a team)" : "no Gajewski file on this browser (load it on the DK page)") +
@@ -406,6 +411,38 @@ function updTot(t) {
   document.querySelectorAll('[data-dev="' + t + '"]').forEach(function (el) { el.textContent = devText(tot); el.className = "dev " + c; });
 }
 function teamTotal(t) { return S.rows.filter(function (r) { return r.team === t; }).reduce(function (a, r) { return a + (+S.jon[r.id] || 0); }, 0); }
+/* The same sheet on every device (Jon, 2026-12-30: "if I save teams on my phone can I pick up the rest on computer tomorrow?"). A team he saves carries what he
+   set and his work on it (sheet.json: players, work.<TEAM>). Opening the slate, coming back to the tab and pressing Save read the file first: a team saved
+   elsewhere since this device last touched it comes in as he left it; one he has changed here since stays his here. S.sv: the save this device holds, by team;
+   S.edit: his last change here since then (saveState notices it: sigOf). A saved team is never drafted again by itself. */
+function sigOf(t) { return JSON.stringify([S.rows.filter(function (r) { return r.team === t; }).map(function (r) { return [r.id, +S.jon[r.id] || 0, S.typed[r.id] ? 1 : 0, S.mark[r.id] || "", S.bump[r.id] || 0]; }), hidOf(t), S.flip[t] ? 1 : 0, S.early[t] ? 1 : 0]); }
+function isSaved(t) { return !!S.sv[t] && !S.edit[t]; }
+function stays(t) { return !!(S.rev[t] || S.sv[t]); }
+function workOf(t) {
+  var pick1 = function (o) { var q = {}; S.rows.forEach(function (r) { if (r.team === t && o[r.id]) q[r.id] = 1; }); return q; };
+  return { hid: hidOf(t), flip: S.flip[t] ? 1 : 0, early: S.early[t] ? 1 : 0, seen: pick1(S.seen), ok: pick1(S.ok), rev: S.rev[t] || null };
+}
+async function pullSaved(mine) {        // mine: a team whose changes here win whatever is there (its own Save). The teams taken
+  var dg = S.slate.draft_group_id, d = await syncGet("cbb/" + dg + "/sheet.json"), got = [];
+  if (S.slate.draft_group_id !== dg || !d || d.kind !== "sheet" || d.slate !== slateName()) return got;
+  Object.keys(d.teams || {}).forEach(function (t) {
+    var at = d.teams[t], w = (d.work || {})[t]; if (!at || S.sv[t] && at <= S.sv[t] || S.edit[t] && (t === mine || S.edit[t] > at)) return;
+    var rs = S.rows.filter(function (r) { return r.team === t; }); if (!rs.length) return;
+    rs.forEach(function (r) {
+      var q = (d.players || {})[r.id] || { min: 0, typed: false }; S.jon[r.id] = +q.min || 0; if (q.draft != null) S.draft[r.id] = +q.draft;
+      if (q.typed === false) delete S.typed[r.id]; else S.typed[r.id] = 1;
+      if (q.mark) S.mark[r.id] = q.mark; else delete S.mark[r.id];
+      if (q.bump) S.bump[r.id] = +q.bump; else delete S.bump[r.id];
+      if (w) { ["seen", "ok"].forEach(function (k) { if (w[k] && w[k][r.id]) S[k][r.id] = 1; else delete S[k][r.id]; }); }
+    });
+    if (w) {
+      S.hid[t] = w.hid || {}; ls("dkshadow:hide:" + t, S.hid[t]); ["flip", "early"].forEach(function (k) { if (w[k]) S[k][t] = 1; else delete S[k][t]; });
+      if (w.rev && !S.rev[t]) { S.rev[t] = w.rev; ls("dkshadow:gjrev:" + dg, S.rev); computeFinal(); }
+    }
+    S.sv[t] = at; delete S.edit[t]; S.sig[t] = sigOf(t); got.push(t);
+  });
+  return got;
+}
 function changed(r) { return !!S.typed[r.id]; }        // he set it himself (12-30; PREVIOUS: it differs from our minutes)
 function shown(r, all) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game; all: GJ even blind (the save)
   if (S.final[r.id] >= 1 || ((all ? S.gj[r.id] : gjOf(r.id)) || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
@@ -782,7 +819,7 @@ function teamBlock(t, opp, home) {
     '<span><span class="mut sm">Mins </span><span class="tot ' + totCls(tot) + '" data-tot="' + t + '">' + f1(r1(tot)) + " / " + TEAM_MIN + "</span> " +
     '<span class="dev ' + totCls(tot) + '" data-dev="' + t + '">' + devText(tot) + "</span> " +
     (RV ? "" : '<button class="sm rev" data-reveal="' + t + '" title="Show Gajewski\'s minutes and projection and our ownership for ' + t + ' (your minutes now are kept as your blind minutes)">Reveal Gajewski</button>') +
-    '<button class="sm pri tsv" data-tsave="' + t + '" title="Save ' + t + ' (must add up to 200): your minutes file for the slate, and this team\'s rows on the sheet the board reads">Save ' + t + '</button></span></div>' +
+    '<button class="sm pri tsv" data-tsave="' + t + '" title="Save ' + t + ' (must add up to 200): your minutes file for the slate, and this team\'s rows on the sheet the board reads">Save ' + t + '</button> <span class="svl' + (isSaved(t) ? " ok" : "") + '" data-svl="' + t + '">' + svText(t) + '</span></span></div>' +
     (S.like && S.tg && S.tg.teams[t] ? '<div class="sm mut like" data-like="' + t + '">' + likeCount(t) + (S.by === "outs" && !outTonight(t).length ? " (no one Out tonight)" : "") + (S.by === "type" && lineOf(t) != null ? ' <button class="sm lkf" data-flip="' + t + '" title="Tonight\'s spread is ' + fmtSp(lineOf(t)) + '; use the other kind of game for this team">Use the others instead</button>' : "") + (S.by === "type" && S.tg.teams[t].games.length > EARLY.n ? ' <button class="sm lkf' + (S.early[t] ? " on" : "") + '" data-early="' + t + '" title="The games before the last ' + EARLY.n + '. The ones with a different rotation are out already">' + (S.early[t] ? "Early games all out" : "Drop early games") + "</button>" : "") + "</div>" : "") + '<div class="sm" data-tsl="' + t + '"></div>' +
     (nHid(t) || nFlt(t) ? '<button class="sm shh' + (shOn(t) ? " on" : "") + '" data-showhid="' + t + '">' + (shOn(t) ? "Showing games left out" : "Show games left out") + " (" + nHid(t) + ")" + (nFlt(t) ? " · filtered (" + nFlt(t) + ")" : "") + "</button>" : "") +
     selPanel(t, rs) + '<div class="tbar" data-tbar="' + t + '"><button data-clear="' + t + '" title="Set every ' + t + ' player to 0, to build up to 200">Clear</button>' +
@@ -1035,16 +1072,22 @@ function render() {
   var when = cur[4] ? new Date(cur[4]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
   $("games").innerHTML = '<div class="tabs">' + teams.map(function (x) {
     var tot = teamTotal(x[0]);
-    return '<button data-tab="' + x[0] + '"' + (x[0] === S.team ? ' class="on"' : "") + ">" + esc(x[0]) + '<span class="tot ' + totCls(tot) + '" data-tot="' + x[0] + '">' + f1(r1(tot)) + "</span></button>";
+    return '<button data-tab="' + x[0] + '"' + (x[0] === S.team ? ' class="on"' : "") + ">" + esc(x[0]) + '<span class="tot ' + totCls(tot) + '" data-tot="' + x[0] + '">' + f1(r1(tot)) + '</span><span class="svt" data-svt="' + x[0] + '" title="saved, on every device">' + (isSaved(x[0]) ? "\u2713" : "") + "</span></button>";
   }).join("") + "</div>" + '<div class="game"><div class="sm mut">' + esc(cur[3]) + (when ? " · " + when : "") + "</div>" + teamBlock(cur[0], cur[1], cur[2]) + "</div>";
   document.querySelectorAll("#nSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.n === "like" ? S.like && S.by === "type" : b.dataset.n === "outs" ? S.like && S.by === "outs" : !S.like && +b.dataset.n === S.n); });
   document.querySelectorAll("#games table").forEach(function (tb) { var x = tb.querySelector(".tl"); if (x) x.classList.add("lab"); });
   renderReview();
   saveState();
 }
-function saveState() {        // ours too (2026-12-21): the DK list shows his minutes only on teams he changed from it
+function saveState() {
+  if (S.mode === "sheet") Object.keys(S.sig).forEach(function (t) { var g = sigOf(t); if (g === S.sig[t]) return; S.sig[t] = g; S.edit[t] = new Date().toISOString(); svPaint(t); });        // ours too (2026-12-21): the DK list shows his minutes only on teams he changed from it
   var ours = {}; S.rows.forEach(function (r) { ours[r.id] = r1(S.final[r.id]); });
-  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, typed: S.typed, draft: S.draft, flip: S.flip, early: S.early, mark: S.mark, bump: S.bump, ok: S.ok, seen: S.seen, ours: ours, at: new Date().toISOString() });
+  ls("dkshadow:" + S.slate.draft_group_id, { jon: S.jon, typed: S.typed, draft: S.draft, flip: S.flip, early: S.early, sv: S.sv, edit: S.edit, mark: S.mark, bump: S.bump, ok: S.ok, seen: S.seen, ours: ours, at: new Date().toISOString() });
+}
+function svText(t) { return !S.sv[t] ? "" : S.edit[t] ? "changed since you saved" : "\u2713 saved " + new Date(S.sv[t]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+function svPaint(t) {        // the tab's tick and the line by Save, without a redraw
+  var a = document.querySelector('[data-svt="' + t + '"]'), b = document.querySelector('[data-svl="' + t + '"]');
+  if (a) a.textContent = isSaved(t) ? "\u2713" : ""; if (b) { b.textContent = svText(t); b.className = "svl" + (isSaved(t) ? " ok" : ""); }
 }
 function offTeams() { var t = {}; S.rows.forEach(function (r) { t[r.team] = 1; }); return Object.keys(t).filter(function (x) { return Math.abs(teamTotal(x) - TEAM_MIN) > TOL; }); }
 function decode64(c) { return decodeURIComponent(escape(atob(String(c).replace(/\n/g, "")))); }
@@ -1066,7 +1109,7 @@ function sheetDoc(prev, teams, at) {
   var d = prev && prev.kind === "sheet" && prev.slate === slateName() ? prev : { kind: "sheet", slate: slateName(), players: {}, teams: {} };
   d.kind = "sheet"; d.slate = slateName(); d.saved_at = at; d.gj_scale = GJ_SCALE; d.teams = d.teams || {}; d.players = d.players || {};
   Object.keys(d.players).forEach(function (i) { if (teams.indexOf(d.players[i].team) >= 0) delete d.players[i]; });
-  teams.forEach(function (t) { d.teams[t] = at; });
+  d.work = d.work || {}; teams.forEach(function (t) { d.teams[t] = at; d.work[t] = workOf(t); });
   S.rows.filter(function (r) { return teams.indexOf(r.team) >= 0 && shown(r, true); }).forEach(function (r) {
     d.players[r.id] = { team: r.team, min: r1(+S.jon[r.id] || 0), min_blind: num(blindOf(r)), ppm: boxPpm(r.id), draft: num(S.draft[r.id]), typed: !!S.typed[r.id],
                         mark: S.mark[r.id] === "core" || S.mark[r.id] === "fade" ? S.mark[r.id] : null, bump: num(S.bump[r.id]), gj_min: num(S.gj[r.id]), gj_fp: num(S.gjfp[r.id]), ppm_auto: true };
@@ -1088,11 +1131,12 @@ async function save(only) {        // only: a team's Save checks that team's 200
     var el = only && document.querySelector('[data-tsl="' + only + '"]'); if (el) { el.className = "sm " + cls; el.textContent = txt; }
   }
   var off = only ? offTeams().filter(function (x) { return x === only; }) : offTeams();
+  if (!off.length && syncCfg().token) { say("", "Saving\u2026"); var got = await pullSaved(only); if (got.length) render(); off = only ? offTeams().filter(function (x) { return x === only; }) : offTeams(); }        // a team saved on another device since: in first, never written over with this one's draft
   if (off.length) { say("bad", "Not saved: " + off.join(", ") + " don't add up to 200 (Fit rest, or edit)."); return; }
   var c = syncCfg(), path = "shadow_minutes/" + slateName() + ".csv", text = csv();
   if (!c.token) { say("bad", "No sync token on this browser (set it on the DK page's Sync): use Download CSV."); return; }
   say("", "Saving…");
-  var teams = only ? [only] : teamList().map(function (x) { return x[0]; }), at = new Date().toISOString(), late = locked();
+  var teams = only ? [only] : teamList().map(function (x) { return x[0]; }), at = new Date().toISOString(), late = locked(), sig0 = Object.assign({}, S.sig);
   try {
     await putFile(c, path, text, "shadow minutes: " + slateName() + (late ? " (late)" : ""));
   } catch (e) { say("bad", "Not saved: " + e.message + ". Use Download CSV."); return; }
@@ -1101,6 +1145,7 @@ async function save(only) {        // only: a team's Save checks that team's 200
   try {
     await putFile(c, "cbb/" + S.slate.draft_group_id + "/sheet.json", function (prev) { return JSON.stringify(sheetDoc(prev, teams, at), null, 1) + "\n"; },
                   "minutes sheet: " + slateName() + " " + (only || "every team") + (late ? " (late)" : ""), true);
+    teams.forEach(function (t) { S.sv[t] = at; if (S.sig[t] === sig0[t]) delete S.edit[t]; svPaint(t); }); saveState();
     say(late ? "bad" : "ok", done + " · the board's sheet: " + (only ? only : teams.length + " teams") + (nm ? ", " + nm + " mark" + (nm > 1 ? "s" : "") : ""));
   } catch (e) { say("bad", done + " · but the board's sheet was NOT saved: " + e.message + ". Press Save again."); }
 }
@@ -1156,7 +1201,7 @@ $("nSeg").addEventListener("click", function (e) {
   var n = e.target.dataset.n; if (!n) return;
   S.like = n === "like" || n === "outs"; ls("dkshadow:like", S.like); if (S.like) { S.by = n === "outs" ? "outs" : "type"; ls("dkshadow:by", S.by); }
   if (!S.like) { S.n = +n; ls("dkshadow:n", S.n); }
-  teamList().forEach(function (x) { if (!S.rev[x[0]]) redraft(x[0]); });
+  teamList().forEach(function (x) { if (!stays(x[0])) redraft(x[0]); });
   render();
 });
 $("slate").addEventListener("change", function () { pick(this.value); });
@@ -1165,6 +1210,10 @@ $("dl").addEventListener("click", function () {
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "shadow_minutes_" + slateName() + ".csv"; a.click();
 });
 setInterval(function () { if (S.slate) lockText(); }, 30000);
+document.addEventListener("visibilitychange", async function () {        // back on this tab: a team saved on another device meanwhile comes in
+  if (document.hidden || !S.slate || S.slate.stub || S.mode !== "sheet" || /INPUT/.test((document.activeElement || {}).tagName || "")) return;
+  if ((await pullSaved()).length) render();
+});
 
 (async function () {
   S.n = ls("dkshadow:n") || 7; S.like = ls("dkshadow:like") !== false; S.by = ls("dkshadow:by") === "outs" ? "outs" : "type";

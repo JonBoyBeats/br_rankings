@@ -365,6 +365,35 @@ const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.lengt
     await ctx.close();
   }
 
+  // two devices, one sheet (2026-12-30): the phone saves a team, the computer picks up the rest
+  { const store = {}, O = { local: true, own: "shown", store }, T = "ASU", st = (pg, t) => pg.evaluate(t => ({ jon: Object.fromEntries(S.rows.filter(r => r.team === t && S.jon[r.id] > 0).map(r => [r.id, S.jon[r.id]])), typed: S.rows.filter(r => r.team === t && S.typed[r.id]).map(r => r.id).join(),
+      tick: document.querySelector('[data-svt="' + t + '"]').textContent, hid: JSON.stringify(hidOf(t)), rev: !!S.rev[t], blind: S.rev[t] && JSON.stringify(S.rev[t].jon), mark: JSON.stringify(S.rows.filter(r => r.team === t).map(r => S.mark[r.id] || 0)), bump: JSON.stringify(S.rows.filter(r => r.team === t).map(r => S.bump[r.id] || 0)), tot: teamTotal(t) }), t);
+    const saveT = async (pg, t) => { await tab(pg, t); await pg.click('[data-tsave="' + t + '"]'); await pg.waitForFunction(t => new RegExp("board's sheet: " + t).test(document.getElementById("saveLine").textContent) && isSaved(t), t); };
+    const old = await open(browser, 1280, Object.assign({ time: "2026-12-14T19:00:00Z" }, O));        // a computer tab open since before the phone's save
+    const ph = await open(browser, 390, Object.assign({ time: "2026-12-14T20:00:00Z" }, O));
+    await tab(ph.pg, T); const ids = (await rowsHere(ph.pg)).map(r => r.id), P1 = ids[2];
+    await ph.pg.click('.selp [data-hide="ASU"]'); await ph.pg.fill('[data-j="' + P1 + '"]', "25"); await ph.pg.click('[data-fit="ASU"]'); await ph.pg.click('[data-reveal="ASU"]');
+    await ph.pg.evaluate(i => document.querySelector('[data-mark="core"][data-id="' + i + '"]').click(), P1); await ph.pg.fill('[data-bump="' + P1 + '"]', "2");
+    const t0 = await st(ph.pg, T); await saveT(ph.pg, T); const A = await st(ph.pg, T);
+    const co = await open(browser, 1280, Object.assign({ time: "2026-12-14T21:00:00Z" }, O)); const B = await st(co.pg, T), B2 = await st(co.pg, "STC");
+    check("two devices: a team saved on the phone opens on the computer as he left it (minutes, who set them, the game left out, the reveal and his blind minutes, core, bump), ticked; the others are drafts, not ticked",
+          t0.tick === "" && A.tick === "✓" && JSON.stringify(A) === JSON.stringify(B) && B.jon[P1] === 25 && B.typed === P1 && B.rev && B.hid !== "{}" && B2.tick === "" && B2.typed === "" && B2.tot === 200, JSON.stringify([t0.tick, A, B, B2]));
+    await tab(co.pg, "STC"); await co.pg.fill('[data-j="' + Object.keys(B2.jon)[0] + '"]', "31"); await co.pg.click('[data-fit="STC"]'); await saveT(co.pg, "STC");
+    await co.pg.click('[data-tab="ASU"]'); await co.pg.click('#nSeg [data-n="5"]'); const B3 = await st(co.pg, T);
+    check("two devices: another view of the games never drafts a saved team again", JSON.stringify(B3.jon) === JSON.stringify(A.jon) && B3.tick === "✓", JSON.stringify([A.jon, B3]));
+    // the tab open since before: Save every team brings the saved ones in first
+    const o0 = await st(old.pg, T); await old.pg.clock.setFixedTime(new Date("2026-12-14T22:00:00Z")).catch(() => {}); await old.pg.click("#save"); await old.pg.waitForFunction(() => /board's sheet: 6 teams/.test(document.getElementById("saveLine").textContent));
+    const o1 = await st(old.pg, T), o2 = await st(old.pg, "STC"), dF = JSON.parse(Buffer.from(store["cbb/158001/sheet.json"], "base64").toString("utf8")), cF = Buffer.from(store["shadow_minutes/2026-12-14_158001.csv"], "base64").toString("utf8").split("\n").find(l => l.split(",")[2] === P1).split(",");
+    check("two devices: Save every team from a tab open since before keeps the teams saved elsewhere, on the sheet and in the minutes file", o0.typed === "" && o1.typed === P1 && dF.players[P1].min === 25 && dF.players[P1].typed === true && dF.players[P1].bump === 2 && cF[6] === "25" && dF.players[Object.keys(B2.jon)[0]].min === 31 && o2.typed !== "", JSON.stringify([o0.typed, o1.typed, dF.players[P1], cF, o2.typed]));
+    // a change here since his last save stays, and says so; pressing the team's Save keeps it over the other device's
+    await tab(ph.pg, "STC"); const Q1 = Object.keys(B2.jon)[1]; await ph.pg.fill('[data-j="' + Q1 + '"]', "9"); await ph.pg.click('[data-fit="STC"]'); const s1 = await st(ph.pg, "STC"); await saveT(ph.pg, "STC"); const s2 = await st(ph.pg, "STC"), dG = JSON.parse(Buffer.from(store["cbb/158001/sheet.json"], "base64").toString("utf8"));
+    check("two devices: the team he just worked on and saves here wins", s1.jon[Q1] === 9 && JSON.stringify(s2.jon) === JSON.stringify(s1.jon) && dG.players[Q1].min === 9, JSON.stringify([s1, s2.jon]));
+    await tab(ph.pg, T); await ph.pg.fill('[data-j="' + P1 + '"]', "24"); const l1 = [await ph.pg.textContent('[data-svl="ASU"]'), (await st(ph.pg, T)).tick];
+    await ph.pg.reload(); await ph.pg.waitForSelector(".team [data-j]"); const l2 = await st(ph.pg, T);
+    check("two devices: an unsaved change says so, loses the tick and is still there after a reload", /changed since you saved/.test(l1[0]) && l1[1] === "" && l2.jon[P1] === 24 && l2.tick === "", JSON.stringify([l1, l2]));
+    check("two devices: no page errors", !ph.errors.length && !co.errors.length && !old.errors.length, JSON.stringify([ph.errors, co.errors, old.errors]));
+    await old.ctx.close(); await ph.ctx.close(); await co.ctx.close(); }
+
   // after lock: a save is marked late (the commit message and the CSV's late column), on both files
   { const { ctx, pg, errors, puts } = await open(browser, 1280, { local: true, time: "2026-12-15T02:00:00Z", own: "shown" });
     await tab(pg, "ASU"); await pg.click('[data-tsave="ASU"]');
