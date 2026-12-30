@@ -212,7 +212,7 @@ def rollup(S, r, now, push, by_url, pid_of, which):
             gone.append("%s %s" % (p["name"], p["team"]))      # long-term outs we already project at zero: one line
             continue
         clash = (v in ("OUT", "DOUBTFUL") and dk != "OUT") or (v in ("IN", "START") and dk)
-        line = "%s%s %s %s" % ("!! " if clash else "", dk or "no tag", p["name"], p["team"])
+        line = "%s%s %s %s" % ("!! " if clash else "", "DK " + dk if dk else "no DK tag", p["name"], p["team"])
         if p["min"] is not None:
             line += " %gm" % p["min"]
         if k in TEXT and on:
@@ -233,7 +233,7 @@ def rollup(S, r, now, push, by_url, pid_of, which):
     title = "%s: %d to check (%s)" % ("Before lock" if which == "lock" else "Morning injuries", len(rows), st_day(S))
     lines = [x[2] for x in rows] or ["No live tags and no RotoWire injury news on this slate."]
     if gone:
-        lines.append("Out, projected 0: " + ", ".join(sorted(gone)))
+        lines.append("DK OUT, projected 0: " + ", ".join(sorted(gone)))
     chunks = [[]]
     for ln in lines:
         if sum(len(x) + 1 for x in chunks[-1]) + len(ln) > 3300:
