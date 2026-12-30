@@ -26,7 +26,7 @@ let bad = 0, n = 0; const check = (name, ok, d) => { n++; if (!ok) bad++; consol
   await pg.click(cell(A)); await pg.fill('#players [data-id="' + A + '"] input.proj', "27"); await pg.press('#players [data-id="' + A + '"] input.proj', "Tab");
   await pg.evaluate(() => { mmFollow(); renderPlayers(); }); const a4 = await at(A);
   check("typing in Proj takes over (27): no ring, and a new sheet leaves it alone", a4.typed === 27 && !a4.on, JSON.stringify(a4));
-  const k = await at(C); await pg.click(cell(C)); const k1 = await at(C); await pg.reload(); await pg.waitForSelector("#players .row"); const kept = await pg.evaluate(i => state.proj[i], C);
+  const k = await at(C); await pg.click(cell(C)); const k1 = await at(C); await pg.reload(); await pg.waitForSelector("#players .row"); await pg.evaluate(() => sheetLoad(true)); const kept = await pg.evaluate(i => state.proj[i], C);
   check("it works down as well (20 for 25), and is kept after a reload", k.t === "−5" && k1.proj < k.proj && k1.on && kept === k1.typed, JSON.stringify([k, k1, kept]));
   // the whole team, after a player on it is ruled out
   const T = await pg.evaluate(() => {
