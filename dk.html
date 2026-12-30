@@ -8820,6 +8820,11 @@ async function swapCardsRun(x) {
   return out.length + " entries read, " + nTop + " lineup" + (nTop === 1 ? "" : "s") + " with a " + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10, " + (C.length - nTop) + " more with a clear cash swap" + (notes.length ? " \u00b7 " + notes.join(" \u00b7 ") : "");
 }
 /* the cards: keep beside the best swap, the biggest contest first; Keep is where each starts */
+/* Salary left (2026-12-30, Jon: "I want to be weary of leaving too much money on the table"): what a lineup leaves under $50,000, now -> with the swap; red from SAL_LEFT, the bank's own floor ($49,000 used). Display only. */
+var SAL_LEFT = 1000;
+function salLeft(ids) { return 50000 - (ids || []).reduce(function (t, id) { var r = SWAP.by && SWAP.by[id] || byId(id); return t + (r ? +r.salary || 0 : 0); }, 0); }
+function salTxt(v) { return '<span class="' + (v > SAL_LEFT ? "neg" : "") + '">$' + v.toLocaleString() + "</span>"; }
+function salMove(a, b) { return b == null || a === b ? salTxt(a) : "$" + a.toLocaleString() + " \u2192 " + salTxt(b); }
 function swapCardsHtml(nm) {
   var ALL = SWAP.cards, C = ALL.filter(function (d) { return !d.cash; }), CA = ALL.filter(function (d) { return d.cash; }), pc = function (v) { return Math.round(100 * v) + "%"; }, p1 = function (v) { return (100 * v).toFixed(1) + "%"; }, n0 = function (v) { return Math.round(v); }, O = SWAP.holdOwn || {};
   var ord = function (n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
@@ -8827,7 +8832,7 @@ function swapCardsHtml(nm) {
   var btns = function (d, i, acc) { return '<div class="pcb"><button type="button" class="pcKeep' + (acc ? "" : " on") + '" data-n="' + i + '" aria-pressed="' + !acc + '">Keep</button><button type="button" class="pcSwap' + (acc ? " on" : "") + '" data-n="' + i + '" aria-pressed="' + acc + '">Swap' + (d.eids.length > 1 ? " all " + d.eids.length + " entries" : "") + "</button></div>"; };
   var core = function (d) { var t = (d.out || []).filter(function (id) { return starOn(id) || pieceOn(id); }); return t.length ? '<br><span class="bad">Takes out your ' + t.map(function (id) { return (starOn(id) ? "core " : "piece ") + esc(nm(id)); }).join(", ") + "</span>" : ""; };
   var cashH = !CA.length ? "" : '<div id="swapCash"><b>Cash line only</b> <span class="mut">no real shot at the top, a clear step up at cashing</span>' + CA.map(function (d) { var i = ALL.indexOf(d), m = d.m, acc = !!SWAP.acc[m.eid];
-    return '<div class="pcard pccash" data-card-n="' + i + '"><div class="pch"><b>' + d.out.map(function (id) { return esc(nm(id)); }).join(" + ") + " \u2192 " + d.inn.map(function (id) { return esc(nm(id)); }).join(" + ") + '</b></div><div class="pcg">' + esc(short(m.name)) + ", $" + m.fee + (m.rank ? ", " + ord(m.rank) + " in the file" : "") + "<br>Cash " + pc(m.keep.cash) + ' \u2192 <b class="pos">' + pc(m.after.cash) + "</b>, projected " + n0(m.keep.mean) + " \u2192 " + n0(m.after.mean) + ", cash line " + n0(m.lines.cash) + core(d) + "</div>" + btns(d, i, acc) + "</div>"; }).join("") + "</div>";
+    return '<div class="pcard pccash" data-card-n="' + i + '"><div class="pch"><b>' + d.out.map(function (id) { return esc(nm(id)); }).join(" + ") + " \u2192 " + d.inn.map(function (id) { return esc(nm(id)); }).join(" + ") + '</b></div><div class="pcg">' + esc(short(m.name)) + ", $" + m.fee + (m.rank ? ", " + ord(m.rank) + " in the file" : "") + "<br>Cash " + pc(m.keep.cash) + ' \u2192 <b class="pos">' + pc(m.after.cash) + "</b>, projected " + n0(m.keep.mean) + " \u2192 " + n0(m.after.mean) + ", cash line " + n0(m.lines.cash) + ", salary left " + salMove(salLeft(d.ids), salLeft(d.next)) + core(d) + "</div>" + btns(d, i, acc) + "</div>"; }).join("") + "</div>";
   if (!C.length) return '<div class="note" id="swapNoCards">No lineup has a ' + Math.round(100 * SWAP_CARD.min) + "%+ shot at the top 10 right now." + (CA.length ? "" : " Nothing to do here.") + "</div>" + cashH;
   return '<div id="swapCards">' + C.map(function (d, i) {
     var m = d.m, k = m.keep, a = m.after, L = m.lines, acc = !!(d.eids && SWAP.acc[m.eid]), tl = "Top " + m.T;
@@ -8838,7 +8843,7 @@ function swapCardsHtml(nm) {
     var read = !a ? "Keep: no swap the sims found beats it." : d.read === "swap" ? "Swap: " + tl.toLowerCase() + " " + pc(k.top) + " \u2192 " + pc(a.top) + ", and your shot at 1st holds up." : d.read === "call" ? "Your call: " + tl.toLowerCase() + " goes up, but your shot at " + (d.worse.indexOf(1) >= 0 ? "1st" : "the top 1%") + " goes down." : "Keep: the best swap found is no clear step up.";
     var path = !a ? "" : o1 && o2 ? "Path open either way." : o2 ? "Blocked unless you swap." : o1 ? "Path open if you keep, blocked if you swap." : "Mostly blocked either way: even a big night gets there less than 1 time in " + Math.round(1 / SWAP_CARD.open) + ".";
     return '<div class="pcard" data-card-n="' + i + '"><div class="pch"><b>' + (i + 1) + ". " + esc(short(m.name)) + "</b><span>" + (m.rank ? ord(m.rank) + " in the file" : "") + '</span></div><div class="mut">$' + m.fee + " entry, " + m.size.toLocaleString() + ' entries</div><div class="pcr"><b>' + read + "</b> " + path + "</div>" +
-      "<table><thead><tr><th></th><th>Keep" + (a ? who(d.out) : "") + "</th>" + (a ? "<th>Swap to" + who(d.inn) + "</th>" : "") + "</tr></thead><tbody>" + row(tl, k.top, a && a.top, pc) + row("Top 1%", k.top1, a && a.top1, p1) + row("1st place", k.first, a && a.first, p1) + row("Projected final score", k.mean, a && a.mean, n0) +
+      "<table><thead><tr><th></th><th>Keep" + (a ? who(d.out) : "") + "</th>" + (a ? "<th>Swap to" + who(d.inn) + "</th>" : "") + "</tr></thead><tbody>" + row(tl, k.top, a && a.top, pc) + row("Top 1%", k.top1, a && a.top1, p1) + row("1st place", k.first, a && a.first, p1) + row("Projected final score", k.mean, a && a.mean, n0) + "<tr><td>Salary left</td><td>" + salTxt(salLeft(d.ids)) + "</td>" + (a ? "<td>" + salTxt(salLeft(d.next)) + "</td>" : "") + "</tr>" +
       (a ? row(tl + " if " + (many ? "they go off" : "he goes off"), k.big, a.big, pc) + "<tr><td>" + (many ? "Their points on such a night" : "His points on such a night") + "</td><td>" + n0(k.bigAt) + "+</td><td>" + n0(a.bigAt) + "+</td></tr>" +
         "<tr><td>Projected ahead of you</td><td>" + k.ahead + "</td><td>" + a.ahead + "</td></tr><tr><td>Of those, likely have " + (many ? "them" : "him") + " too</td><td>" + withTxt(k, d.out) + "</td><td>" + withTxt(a, d.inn) + "</td></tr>" : "") + "</tbody></table>" +
       '<div class="pcg">Projected lines: 1st ' + n0(L.first) + ", " + ord(m.T) + " " + n0(L.top) + ", cash " + n0(L.cash) + core(d) +
@@ -8933,7 +8938,7 @@ function renderSwap() {
              status: p.steps.length ? (SWAP.acc[p.entryId] ? 0 : 1) : h ? 2 : outLeft.length ? 3 : 4 };
   });
   var ts = SWAP.tsort, tv = { contest: function (x) { return String(x.p0.contest || ""); }, entry: function (x) { return x.p0.rank || 1e9; }, swap: function (x) { return x.pairs.length; },
-    proj: function (x) { return x.dp; }, own: function (x) { return x.dOwn; }, top1: function (x) { return x.last.top1; }, status: function (x) { return -x.status; } };
+    proj: function (x) { return x.dp; }, own: function (x) { return x.dOwn; }, top1: function (x) { return x.last.top1; }, status: function (x) { return -x.status; }, left: function (x) { return salLeft(x.p.steps.length ? x.p.steps[x.p.steps.length - 1].ids : x.p0.ids); } };
   if (ts && tv[ts.k]) info.sort(function (a, b) { var x = tv[ts.k](a), y = tv[ts.k](b), nx = x == null, ny = y == null; if (nx !== ny) return nx ? 1 : -1;
     return (nx ? 0 : typeof x === "string" ? (x < y ? -1 : x > y ? 1 : 0) * -ts.d : (x - y) * ts.d) || a.i - b.i; });
   /* News swap: soonest lock first, then the bigger gain; the same swap in the same lineup across contests is one row (its tick is all of theirs) */
@@ -8958,6 +8963,7 @@ function renderSwap() {
     th("contest", "Contest", "", "The contest") + th("entry", "Entry", "", "Entry, its place in the standings file and its points now; sorts by place") +
     th("swap", "Out \u2192 In", "", "Each swap, one a line (held swaps: the ones not made)") + th("proj", "Proj", "r", "The page's projection coming in minus going out") +
     th("own", "Own", "r", "Change in the lineup's summed projected ownership: the number the " + Math.round(100 * SWAP_HOLD.drop) + "% hold reads") +
+    th("left", "Left", "r", "Salary left under $50,000: now \u2192 with the swap. Red past $" + SAL_LEFT.toLocaleString()) +
     (NEWS ? th("lock", "Locks", "", "The first lock among the players in the swap: after it this swap can't be made") + th("top1", "Why", "", "Why this swap: news (a changed player, " + SWAP_TOOLS.newsMin + "+ projected points for the lineup), your tag in, or your fade out") :
       th("top1", POS ? "Win chance" : "Top 1%", "r", "Chance of a top-1% finish: now \u2192 with the swaps; sorts by after" + (POS ? ". Expected dollars under it" : ""))) + th("status", "Status", "", POS ? "Accept, the verdict (Solid: better in every view; Mixed: in some; Fragile: in the run only), or why it is held" : "Accept, or why it is held") + '<th title="Open the full card"></th></tr></thead><tbody>' +
     info.map(function (x) {
@@ -8972,10 +8978,11 @@ function renderSwap() {
         "<td>" + (x.pairs.length ? x.pairs.map(function (w) { var tout = POS && p.tagOut && p.tagOut.indexOf(w[0]) >= 0;
           return '<div class="st1">' + nm1(w[0]) + (tout ? ' <b class="bad swTagOut" title="Your ' + (starOn(w[0]) ? "core" : "piece") + ': this swap takes him out">(' + (starOn(w[0]) ? "core" : "piece") + " out)</b>" : "") + " \u2192 <b>" + nm1(w[1]) + "</b></div>"; }).join("") : "\u2013") + "</td>" +
         '<td class="r mono" data-c="proj">' + sg(x.dp, 1) + '</td><td class="r mono" data-c="own">' + (x.dOwn == null ? "\u2013" : sg(Math.round(100 * x.dOwn) || 0, 0) + "%") + "</td>" +
+        '<td class="r mono" data-c="left">' + (p.steps.length ? salMove(salLeft(p0.ids), salLeft(p.steps[p.steps.length - 1].ids)) : salTxt(salLeft(p0.ids))) + "</td>" +
         (NEWS ? '<td data-c="lock">' + (x.lock ? new Date(x.lock).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "\u2013") + '</td><td data-c="top1">' + (p.steps.length ? p.steps.map(function (y) { return '<div class="st1">' + newsWhy(y) + " " + (y.gain >= 0 ? "+" : "\u2212") + Math.abs(y.gain).toFixed(1) + "</div>"; }).join("") : "\u2013") + "</td>" :
         '<td class="r mono" data-c="top1">' + (100 * p.cur.top1).toFixed(1) + "% \u2192 " + (100 * x.last.top1).toFixed(1) + "%" + (POS && p.steps.length ? '<div class="mut swEv" style="font-size:11px">$' + p.cur.ev.toFixed(2) + " \u2192 $" + x.last.ev.toFixed(2) + "</div>" : "") + "</td>") +
         '<td class="' + (x.h ? "held" : "") + '" data-c="status">' + st + '</td><td><button type="button" class="swx" data-open="' + esc(id) + '" aria-expanded="' + open + '" title="The full card: payout, cash, skipped swaps, rule warnings, the field">' + (open ? "\u25be" : "\u25b8") + "</button></td></tr>" +
-        '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="' + (NEWS ? 9 : 8) + '">' + cardOf(p0) + "</td></tr>";
+        '<tr class="swd" data-card="' + esc(id) + '"' + (open && (x.act || SWAP.showAll) ? "" : " hidden") + '><td colspan="' + (NEWS ? 10 : 9) + '">' + cardOf(p0) + "</td></tr>";
     }).join("") + "</tbody></table></div>";
 }
 /* A swap passed over (2026-12-12, Jon via the hub, the late swap audit): the entry's best swap would have made it the same lineup
