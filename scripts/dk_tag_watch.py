@@ -113,6 +113,7 @@ def read_slate(dg, proj):
                                          "game_name": c.get("name", ""), "tip": when(c["startTime"]), "n": 0,
                                          "min": None, "fp": None, "own": None, "pid": x["playerId"]})
         by_dk[str(x["draftableId"])] = p
+        p.setdefault("ids", []).append(str(x["draftableId"]))
     sheet = (get(SYNC % (dg, "sheet.json")) or {}).get("players") or {}
     own = (get(SYNC % (dg, "own.json")) or {}).get("players") or {}
     lus = (get(SYNC % (dg, "mylu.json")) or {}).get("lineups") or []
@@ -254,6 +255,7 @@ def one_pass(state, now):
         if not posted:                                 # his links go to the first slate still on
             posted = True
             read_links(S, st, state)
+        S["slate"] = "%s_%s" % (sl.get("day"), dg)
         try:
             rw.step(S, st, now, push, context, matters)
         except Exception as e:                         # RotoWire is extra: its trouble never stops the DK alerts

@@ -7,7 +7,7 @@ player pages, the injury table, team rosters and last-five-starters tables), lig
 Quiet on failure: a read that fails is skipped and tried again later; the DraftKings alerts don't depend on any of it.
 
 RotoWire answers 403 to Python's own fetcher and serves curl, so reads go through curl under its own name."""
-import datetime, difflib, hashlib, html, json, os, re, subprocess, sys, time
+import base64, datetime, difflib, hashlib, html, json, os, re, subprocess, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 RW = "https://www.rotowire.com"
@@ -37,6 +37,7 @@ VERDICTS = [   # first match wins; the order matters ("isn't in the starting lin
 LABEL = {"OUT": "OUT", "DOUBTFUL": "DOUBTFUL", "Q": "QUESTIONABLE", "IN": "AVAILABLE", "BENCH": "NOT STARTING",
          "START": "STARTING", "SAT": "SAT LAST GAME", None: "NEWS"}
 TEXT = {}   # blurb key -> (headline, text): this run's memory only
+PUB_BRANCH, PUB_DIR = "rw-data", "cbb_rw"   # the minutes sheet's file: <PUB_DIR>/<day>_<draft group>.json on this branch
 
 
 def fetch(path):
@@ -145,7 +146,9 @@ def setup(S, r):
         if last:
             g = last[0]
             r["starters"][abbr] = {"date": g.get("date", ""), "opp": g.get("opp", ""),
-                                   "five": [norm(g.get("starter%d" % i, "")) for i in range(1, 6)]}
+                                   "five": [norm(g.get("starter%d" % i, "")) for i in range(1, 6)],
+                                   "games": [{"date": x.get("date", ""), "opp": x.get("opp", ""),
+                                              "five": [x.get("starter%d" % i, "") for i in range(1, 6)]} for x in last[:5]]}
 
 
 def step(S, st, now, push, context, matters):
@@ -198,6 +201,7 @@ def step(S, st, now, push, context, matters):
         v, on = verdict(b), applies(b, p["tip"], now)
         had = r["verdict"].get(pid) or [None, "", ""]
         if latest[b["url"]] is b and (b["date"].isoformat() > had[1] or k == had[2] or (b["date"].isoformat() == had[1] and k not in r["seen"])):
+            r.setdefault("head", {})[pid] = b["headline"]
             r["verdict"][pid] = [v if on else ("SAT" if v == "SAT" else None), b["date"].isoformat(), k, on]   # never to an older blurb: RotoWire sometimes serves a stale copy of a page
         if k in r["seen"]:
             continue
@@ -213,6 +217,56 @@ def step(S, st, now, push, context, matters):
     r["seen"] = r["seen"][-600:]
     if due_rollup and r["pages_at"] == ts:
         rollup(S, r, now, push, by_url, pid_of, due)
+    publish(S, r, now)
+
+
+def publish(S, r, now):
+    """The minutes sheet's file (Jon, 2026-12-30; display only): per DraftKings id the live DK tag, RotoWire's status,
+    the date and headline of his latest RotoWire item and the link to it, and each team's last five starting fives.
+    Headlines and links only, never RotoWire's write-ups: the repo is public. Written when something changed."""
+    players = {}
+    for pid, p in S["P"].items():
+        v, d, k, on = ((r["verdict"].get(str(pid)) or [None, "", ""]) + [False])[:4]
+        dk = None if p["status"] in (None, "", "None") else p["status"]
+        url = r["players"].get(str(pid))
+        if not (dk or url):
+            continue
+        row = {"dk": dk, "rw": v, "on": bool(on), "date": d or None, "headline": (r.get("head") or {}).get(str(pid)),
+               "url": RW + url if url else None, "pos": (r.get("pos") or {}).get(str(pid))}
+        for i in p.get("ids") or []:
+            players[i] = row
+    doc = {"kind": "rw", "slate": S.get("slate"), "source": "rotowire.com (headlines and links)", "players": players,
+           "starters": {t: x.get("games") or [] for t, x in r["starters"].items()}}
+    sig = hashlib.sha1(json.dumps(doc, sort_keys=True).encode()).hexdigest()
+    if sig == r.get("pub") or not S.get("slate"):
+        return
+    doc["at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    body = json.dumps(doc, indent=1) + "\n"
+    out = os.environ.get("RW_OUT")
+    if out:                                                    # a test run: to a local folder
+        open(os.path.join(out, S["slate"] + ".json"), "w").write(body)
+        r["pub"] = sig
+        return
+    tok, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (tok and repo):
+        return
+    api = "https://api.github.com/repos/%s/contents/%s/%s.json" % (repo, PUB_DIR, S["slate"])
+    hd = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+    try:
+        try:
+            sha = json.loads(urllib.request.urlopen(urllib.request.Request(api + "?ref=" + PUB_BRANCH, headers=hd), timeout=20).read())["sha"]
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            sha = None
+        data = {"message": "RotoWire status: " + S["slate"], "branch": PUB_BRANCH, "content": base64.b64encode(body.encode()).decode()}
+        if sha:
+            data["sha"] = sha
+        urllib.request.urlopen(urllib.request.Request(api, data=json.dumps(data).encode(), headers=hd, method="PUT"), timeout=30).read()
+        r["pub"] = sig
+        print("rw file written: %d players" % len(players))
+    except Exception as e:
+        print("rw file not written: %s" % type(e).__name__)
 
 
 def rollup(S, r, now, push, by_url, pid_of, due):
