@@ -23,7 +23,10 @@ let bad = 0, n = 0; const check = (name, ok, d) => { n++; if (!ok) bad++; consol
   const ids = ["projSrc", "cbbProc", "srcPasteBtn", "srcClear", "poolShow", "maxTog", "resetProj", "clearLx", "reload", "storeLine", "syncBox", "ownModel"], seen = () => pg.evaluate(ids => ids.map(i => !!$(i) && !!$(i).closest("#topSet") && $("topSet").offsetHeight > 0), ids);
   const s0 = await seen(); await pg.click("#topSetBtn"); const s1 = await seen(); await pg.click("#topSetBtn"); const s2 = await seen();
   check("the rest is behind Settings: shut, open on a click, shut again; every control still there", s0.every(x => !x) && s1.every(x => x) && s2.every(x => !x), JSON.stringify([s0, s1, s2]));
-  await pg.setViewportSize({ width: 390, height: 844 });
+  const pin = async (y, i) => { await pg.evaluate(([y, i]) => { const p = $("players"), m = $("mast").offsetHeight; window.scrollTo(0, p.getBoundingClientRect().top + scrollY - m + y); p.scrollTop = i; }, [y, i]); await pg.waitForTimeout(80); return pg.evaluate(() => { const h = document.querySelector("#players .head").getBoundingClientRect(), m = $("mast").getBoundingClientRect(), e = document.elementFromPoint(h.left + 300, h.top + h.height / 2); return [Math.round(h.top - m.bottom), !!e && !!e.closest("#players .head")]; }); };
+  const p1 = await pin(-60, 0), p2 = await pin(120, 0), p3 = await pin(200, 900);
+  check("the list's headers stay in view right under the step buttons, however far the page and the list are scrolled", p1[0] >= 55 && p1[1] && Math.abs(p2[0]) <= 1 && p2[1] && Math.abs(p3[0]) <= 1 && p3[1], JSON.stringify([p1, p2, p3]));
+  await pg.evaluate(() => window.scrollTo(0, 0)); await pg.setViewportSize({ width: 390, height: 844 });
   const w = await pg.evaluate(() => { const r = $("topBar").getBoundingClientRect(), y = e => e.getBoundingClientRect().top; return [r.right <= 390 && [...document.querySelectorAll("#topBar button, #topBar label")].filter(e => e.offsetWidth).every(e => e.getBoundingClientRect().right <= 391), Math.abs(y($("topSetBtn")) - y($("slate"))) < 6]; });
   check("phone (390): nothing runs off the side; Settings sits on the slate's row", w[0] && w[1], JSON.stringify(w));
   const nb = await br.newPage(); nb.on("pageerror", e => errs.push(e.message));

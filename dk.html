@@ -69,7 +69,7 @@
 
   .head, .row { display: grid; grid-template-columns: 128px minmax(170px, 230px) 30px 44px 48px 44px 56px 38px 36px 38px 28px 34px 40px 36px 38px 70px 26px 42px 42px; gap: 3px; align-items: center; padding: 2px 4px; line-height: 1.25; }
   .head { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-block: 8px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
-  #players { max-height: 68vh; overflow-y: auto; border-bottom: 1px solid var(--line-strong); }
+  #players { max-height: 68vh; overflow-y: auto; border-bottom: 1px solid var(--line-strong); } #players .head { top: var(--hd, 0px); }
   .head span[data-sort] { cursor: pointer; user-select: none; }
   .head span.on { color: var(--ink); }
   .row { border-bottom: 1px solid var(--line); }
@@ -3066,7 +3066,7 @@ function renderPlayers() {
     var s0 = view.sort, d0 = view.dir; view.sort = view.cutSort || "cut"; view.dir = view.cutDir || -1; PT_CUT = true;
     try { $("players").innerHTML = playerTable(sortList(list), true, null); } finally { view.sort = s0; view.dir = d0; PT_CUT = false; }
   } else $("players").innerHTML = playerTable(sortList(list), true, null);
-  ptGrid();
+  ptGrid(); headPin();
   qbRender();
   renderTeamPanel();
 }
@@ -10861,6 +10861,9 @@ $("srcDiff").addEventListener("click", function (e) {
 });
 $("clearLx").addEventListener("click", function () { state.lock = {}; state.excl = {}; state.cap = {}; state.floor = {}; state.scanSet = { floor: {}, cap: {} }; save(); renderRules(); renderPlayers(); });
 $("sfClear").addEventListener("click", function () { var m = clearScanFloors(); $("scanStatus").textContent = m; $("sfClear").hidden = !scanFloorsOn(); });
+// the list's headers stay under the step buttons as the page scrolls (Jon, 2026-12-30): the list scrolls in its own box, so they move down by what the masthead covers of it
+function headPin() { var p = $("players"), h = p.querySelector(".head"), d = Math.round($("mast").getBoundingClientRect().bottom - p.getBoundingClientRect().top); p.style.setProperty("--hd", Math.max(0, Math.min(d, p.clientHeight - (h ? h.offsetHeight : 0))) + "px"); }
+window.addEventListener("scroll", headPin, { passive: true }); window.addEventListener("resize", headPin);
 $("mmTeam").addEventListener("click", function (e) { if (e.target.id === "mmTeamSet") mmTeamSet(view.team, true); else if (e.target.id === "mmTeamClr") mmTeamSet(view.team, false); });
 $("players").addEventListener("keydown", function (e) { var m = e.key === "Enter" && e.target.dataset && e.target.dataset.mm; if (m) { e.preventDefault(); mmToggle(m); } });
 $("players").addEventListener("click", function (e) {
