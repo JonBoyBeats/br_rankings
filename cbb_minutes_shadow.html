@@ -33,6 +33,9 @@
      gains low, high, low_auto, high_auto; floor = low; ppm = Gajewski's rate once the team is revealed, else the rate over
      the games left in (ppm_auto always true). The optional range under a player's games is gone (the table's pair replaces
      it; the grader's jon_lo / jon_hi carry Low and High). PREVIOUS: Mins | Floor | Rate | Proj | Val and Δ proj.
+     The draft (Jon, 2026-12-30): Player | Sal | Own | Last 5 | Like | Mins, then Gajewski's. Every team opens as a draft in 2s that adds up to 200; the games
+     that count pick themselves by the kind of game (did the starters finish) against tonight's spread; the least sure players are marked, then, after the
+     reveal, the ones Gajewski has 4+ away. Low and High are gone. sheet.json: draft and typed in place of floor, low, high, low_auto, high_auto.
      Review (Jon, 2026-12-22): a finished slate with a review file (scripts/dk_review.py: analysis/cbb/dk/review/, else the
      mirror's cbb_shadow/review/) opens in Review; Review | Sheet flips to the sheet he saved. Per team: that night's game
      as a timeline a player (starters first, then the bench, each by minutes), then the table: what we had before (ours,
@@ -185,6 +188,8 @@
   tr.ck td { background: rgba(224, 164, 58, .09); } .ckn { color: var(--amber); font-size: 12px; margin-left: 8px; } .tag.sat { background: var(--line2); color: #c9d1dd; margin: 0 0 0 4px; } .lkf { margin-left: 6px; }
   .lkr { display: block; color: var(--amber); font-size: 11px; line-height: 14px; white-space: normal; }
   /* Review (Jon, 2026-12-22) */
+  /* phone (12-30): the Mins box beside the name without scrolling: Sal and Own step aside; no words over the numbers */
+  @media (max-width: 520px) { table.sheet.rv { min-width: 634px; } table.sheet col:nth-child(2), table.sheet col:nth-child(3), table.sheet th:nth-child(2), table.sheet th:nth-child(3), table.sheet td:nth-child(2), table.sheet td:nth-child(3) { display: none; } table.sheet td.pl { white-space: normal; } .selp .tlt span.tlx { display: none; } .selp .tlt col:nth-child(5) { width: 56px !important; } }
   .rvmode .wk { display: none !important; } @media (min-width: 1000px) { .rvmode main { max-width: 1200px; } }
   table.pop .pc { font: 700 10.5px/14px Archivo, sans-serif; color: #c9d1dd; border: 1px solid var(--line2); border-radius: 3px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
   .rvu { font-size: 12px; margin: 2px 0; } .rvu b { display: inline-block; min-width: 26px; }

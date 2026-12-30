@@ -259,8 +259,8 @@ const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.lengt
     check(W + "clicking a number box selects what is in it, so typing replaces it", selAll);
     // every column sorts: salary most first, then least first on a second click; Δ min most first
     const colv = sel => pg.evaluate(q => [...document.querySelectorAll("table.sheet tbody tr:not(.out)")].map(tr => parseFloat(tr.querySelector(q).textContent.replace("$", "").replace("−", "-"))), sel);
-    await pg.click('table.sheet th[data-sort="sal"]'); const srt1 = await colv(".sal");
-    await pg.click('table.sheet th[data-sort="sal"]'); const srt2 = await colv(".sal");
+    await pg.evaluate(() => document.querySelector('table.sheet th[data-sort="sal"]').click()); const srt1 = await colv(".sal");
+    await pg.evaluate(() => document.querySelector('table.sheet th[data-sort="sal"]').click()); const srt2 = await colv(".sal");
     await pg.click('table.sheet th[data-sort="dmin"]'); const srt3 = await colv("[data-dm]");
     const nHead = await pg.evaluate(() => [document.querySelectorAll("table.sheet thead th").length, document.querySelectorAll("table.sheet thead th.so").length]);
     check(W + "every column header sorts: salary most first, least first on a second click, Δ min most first", srt1.every((v, i) => !i || v <= srt1[i - 1]) && srt2.every((v, i) => !i || v >= srt2[i - 1]) && srt3.every((v, i) => !i || v <= srt3[i - 1]) && nHead[0] === nHead[1] && nHead[0] === 13, JSON.stringify([srt1, srt2, srt3, nHead]));
