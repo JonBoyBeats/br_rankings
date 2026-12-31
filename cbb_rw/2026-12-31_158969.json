@@ -1,0 +1,2617 @@
+{
+ "kind": "rw",
+ "slate": "2026-12-31_158969",
+ "source": "rotowire.com (headlines and links)",
+ "players": {
+  "45567175": {
+   "dk": "Q",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/william-berg-20446",
+   "pos": "C"
+  },
+  "45567176": {
+   "dk": "Q",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/william-berg-20446",
+   "pos": "C"
+  },
+  "45567177": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/silas-demary-jr-22243",
+   "pos": "G"
+  },
+  "45567178": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/silas-demary-jr-22243",
+   "pos": "G"
+  },
+  "45567179": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-13",
+   "headline": "Running it back with North Texas",
+   "url": "https://www.rotowire.com/cbasketball/player/jeshawn-stevenson-25099",
+   "pos": "G"
+  },
+  "45567180": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-13",
+   "headline": "Running it back with North Texas",
+   "url": "https://www.rotowire.com/cbasketball/player/jeshawn-stevenson-25099",
+   "pos": "G"
+  },
+  "45567181": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-07",
+   "headline": "Leaving Cincinnati",
+   "url": "https://www.rotowire.com/cbasketball/player/keyshuan-tillery-26212",
+   "pos": "G"
+  },
+  "45567182": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-07",
+   "headline": "Leaving Cincinnati",
+   "url": "https://www.rotowire.com/cbasketball/player/keyshuan-tillery-26212",
+   "pos": "G"
+  },
+  "45567183": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-09",
+   "headline": "Secures double-double Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/colben-landrew-28217",
+   "pos": "F"
+  },
+  "45567184": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-09",
+   "headline": "Secures double-double Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/colben-landrew-28217",
+   "pos": "F"
+  },
+  "45567185": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-21",
+   "headline": "Expected to be a game-time call Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/bj-davis-22568",
+   "pos": "G"
+  },
+  "45567186": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-21",
+   "headline": "Expected to be a game-time call Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/bj-davis-22568",
+   "pos": "G"
+  },
+  "45567187": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-09",
+   "headline": "Scores 19 Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/braylon-mullins-26057",
+   "pos": "G"
+  },
+  "45567188": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-09",
+   "headline": "Scores 19 Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/braylon-mullins-26057",
+   "pos": "G"
+  },
+  "45567189": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-05",
+   "headline": "Leaves game early",
+   "url": "https://www.rotowire.com/cbasketball/player/chaze-harris-27385",
+   "pos": "G"
+  },
+  "45567190": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-05",
+   "headline": "Leaves game early",
+   "url": "https://www.rotowire.com/cbasketball/player/chaze-harris-27385",
+   "pos": "G"
+  },
+  "45567191": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-07",
+   "headline": "Solid in Sunday's loss",
+   "url": "https://www.rotowire.com/cbasketball/player/eduardo-klafke-23649",
+   "pos": "G"
+  },
+  "45567192": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-07",
+   "headline": "Solid in Sunday's loss",
+   "url": "https://www.rotowire.com/cbasketball/player/eduardo-klafke-23649",
+   "pos": "G"
+  },
+  "45567193": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-08",
+   "headline": "Staying at FAU",
+   "url": "https://www.rotowire.com/cbasketball/player/kanaan-carlyle-22365",
+   "pos": "G"
+  },
+  "45567194": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-08",
+   "headline": "Staying at FAU",
+   "url": "https://www.rotowire.com/cbasketball/player/kanaan-carlyle-22365",
+   "pos": "G"
+  },
+  "45567195": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-04",
+   "headline": "Expected to play Sunday",
+   "url": "https://www.rotowire.com/cbasketball/player/dillon-battie-23359",
+   "pos": "F"
+  },
+  "45567196": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-04",
+   "headline": "Expected to play Sunday",
+   "url": "https://www.rotowire.com/cbasketball/player/dillon-battie-23359",
+   "pos": "F"
+  },
+  "45567197": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Will sit out Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/jalen-jackson-21396",
+   "pos": "G"
+  },
+  "45567198": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Will sit out Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/jalen-jackson-21396",
+   "pos": "G"
+  },
+  "45567199": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-22",
+   "headline": "Draws praise in workouts",
+   "url": "https://www.rotowire.com/cbasketball/player/wes-enis-25809",
+   "pos": "G"
+  },
+  "45567200": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-22",
+   "headline": "Draws praise in workouts",
+   "url": "https://www.rotowire.com/cbasketball/player/wes-enis-25809",
+   "pos": "G"
+  },
+  "45567201": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-03-31",
+   "headline": "Hits transfer portal",
+   "url": "https://www.rotowire.com/cbasketball/player/jelani-hamilton-22284",
+   "pos": "G"
+  },
+  "45567202": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-03-31",
+   "headline": "Hits transfer portal",
+   "url": "https://www.rotowire.com/cbasketball/player/jelani-hamilton-22284",
+   "pos": "G"
+  },
+  "45567203": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-12-08",
+   "headline": "Still far from return",
+   "url": "https://www.rotowire.com/cbasketball/player/nik-khamenia-26052",
+   "pos": "F"
+  },
+  "45567204": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-12-08",
+   "headline": "Still far from return",
+   "url": "https://www.rotowire.com/cbasketball/player/nik-khamenia-26052",
+   "pos": "F"
+  },
+  "45567205": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-11",
+   "headline": "Announces next school",
+   "url": "https://www.rotowire.com/cbasketball/player/jordan-frison-26566",
+   "pos": "G"
+  },
+  "45567206": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-11",
+   "headline": "Announces next school",
+   "url": "https://www.rotowire.com/cbasketball/player/jordan-frison-26566",
+   "pos": "G"
+  },
+  "45567207": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-20",
+   "headline": "Warming up Sunday",
+   "url": "https://www.rotowire.com/cbasketball/player/najai-hines-26312",
+   "pos": "C"
+  },
+  "45567208": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-20",
+   "headline": "Warming up Sunday",
+   "url": "https://www.rotowire.com/cbasketball/player/najai-hines-26312",
+   "pos": "C"
+  },
+  "45567209": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-02",
+   "headline": "Scores season-high in win",
+   "url": "https://www.rotowire.com/cbasketball/player/royce-parham-23624",
+   "pos": "F"
+  },
+  "45567210": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-02",
+   "headline": "Scores season-high in win",
+   "url": "https://www.rotowire.com/cbasketball/player/royce-parham-23624",
+   "pos": "F"
+  },
+  "45567211": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-18",
+   "headline": "Scores 17 Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/asim-djulovic-27815",
+   "pos": "F"
+  },
+  "45567212": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-18",
+   "headline": "Scores 17 Tuesday",
+   "url": "https://www.rotowire.com/cbasketball/player/asim-djulovic-27815",
+   "pos": "F"
+  },
+  "45567213": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-16",
+   "headline": "Heading to Boca Raton",
+   "url": "https://www.rotowire.com/cbasketball/player/josh-harris-25888",
+   "pos": "F"
+  },
+  "45567214": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-16",
+   "headline": "Heading to Boca Raton",
+   "url": "https://www.rotowire.com/cbasketball/player/josh-harris-25888",
+   "pos": "F"
+  },
+  "45567215": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nigel-james-jr-25834",
+   "pos": "G"
+  },
+  "45567216": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nigel-james-jr-25834",
+   "pos": "G"
+  },
+  "45567217": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-15",
+   "headline": "Joining Golden Eagles",
+   "url": "https://www.rotowire.com/cbasketball/player/sananda-fru-25192",
+   "pos": "F"
+  },
+  "45567218": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-15",
+   "headline": "Joining Golden Eagles",
+   "url": "https://www.rotowire.com/cbasketball/player/sananda-fru-25192",
+   "pos": "F"
+  },
+  "45567219": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/felipe-quinones-28332",
+   "pos": "G"
+  },
+  "45567220": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/felipe-quinones-28332",
+   "pos": "G"
+  },
+  "45567221": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-06",
+   "headline": "Battling sprained ankle",
+   "url": "https://www.rotowire.com/cbasketball/player/kenyon-giles-25758",
+   "pos": "G"
+  },
+  "45567222": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-06",
+   "headline": "Battling sprained ankle",
+   "url": "https://www.rotowire.com/cbasketball/player/kenyon-giles-25758",
+   "pos": "G"
+  },
+  "45567223": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-03-05",
+   "headline": "Scores 21 in Wednesday's win",
+   "url": "https://www.rotowire.com/cbasketball/player/adrien-stevens-25837",
+   "pos": "G"
+  },
+  "45567224": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-03-05",
+   "headline": "Scores 21 in Wednesday's win",
+   "url": "https://www.rotowire.com/cbasketball/player/adrien-stevens-25837",
+   "pos": "G"
+  },
+  "45567225": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-20",
+   "headline": "Returning to Milwaukee",
+   "url": "https://www.rotowire.com/cbasketball/player/nolan-minessale-24307",
+   "pos": "G"
+  },
+  "45567226": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-20",
+   "headline": "Returning to Milwaukee",
+   "url": "https://www.rotowire.com/cbasketball/player/nolan-minessale-24307",
+   "pos": "G"
+  },
+  "45567227": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/christian-moore-25289",
+   "pos": "F"
+  },
+  "45567228": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/christian-moore-25289",
+   "pos": "F"
+  },
+  "45567229": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-03",
+   "headline": "Testing portal waters",
+   "url": "https://www.rotowire.com/cbasketball/player/dorian-finister-20416",
+   "pos": "G"
+  },
+  "45567230": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-03",
+   "headline": "Testing portal waters",
+   "url": "https://www.rotowire.com/cbasketball/player/dorian-finister-20416",
+   "pos": "G"
+  },
+  "45567231": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-04",
+   "headline": "Game-time call vs. Illini",
+   "url": "https://www.rotowire.com/cbasketball/player/jayden-ross-22333",
+   "pos": "F"
+  },
+  "45567232": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-04",
+   "headline": "Game-time call vs. Illini",
+   "url": "https://www.rotowire.com/cbasketball/player/jayden-ross-22333",
+   "pos": "F"
+  },
+  "45567233": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-02",
+   "headline": "Won't play vs. Presbyterian",
+   "url": "https://www.rotowire.com/cbasketball/player/treyson-anderson-27823",
+   "pos": "F"
+  },
+  "45567234": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-02",
+   "headline": "Won't play vs. Presbyterian",
+   "url": "https://www.rotowire.com/cbasketball/player/treyson-anderson-27823",
+   "pos": "F"
+  },
+  "45567235": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-07",
+   "headline": "Officially cleared",
+   "url": "https://www.rotowire.com/cbasketball/player/jackson-mcandrew-23618",
+   "pos": "F"
+  },
+  "45567236": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-07",
+   "headline": "Officially cleared",
+   "url": "https://www.rotowire.com/cbasketball/player/jackson-mcandrew-23618",
+   "pos": "F"
+  },
+  "45567237": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-06",
+   "headline": "Leaving Buffs",
+   "url": "https://www.rotowire.com/cbasketball/player/fawaz-ifaola-26215",
+   "pos": "C"
+  },
+  "45567238": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-06",
+   "headline": "Leaving Buffs",
+   "url": "https://www.rotowire.com/cbasketball/player/fawaz-ifaola-26215",
+   "pos": "C"
+  },
+  "45567239": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/katrelle-harmon-28219",
+   "pos": "G"
+  },
+  "45567240": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/katrelle-harmon-28219",
+   "pos": "G"
+  },
+  "45567241": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-22",
+   "headline": "Questionable against Xavier",
+   "url": "https://www.rotowire.com/cbasketball/player/oswin-erhunmwunse-23509",
+   "pos": "F"
+  },
+  "45567242": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-22",
+   "headline": "Questionable against Xavier",
+   "url": "https://www.rotowire.com/cbasketball/player/oswin-erhunmwunse-23509",
+   "pos": "F"
+  },
+  "45567243": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-05-14",
+   "headline": "Commits to FAU",
+   "url": "https://www.rotowire.com/cbasketball/player/mason-porter-brown-26938",
+   "pos": "F"
+  },
+  "45567244": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-05-14",
+   "headline": "Commits to FAU",
+   "url": "https://www.rotowire.com/cbasketball/player/mason-porter-brown-26938",
+   "pos": "F"
+  },
+  "45567245": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-24",
+   "headline": "Returns to Bluejays' practice",
+   "url": "https://www.rotowire.com/cbasketball/player/austin-swartz-23553",
+   "pos": "G"
+  },
+  "45567246": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-07-24",
+   "headline": "Returns to Bluejays' practice",
+   "url": "https://www.rotowire.com/cbasketball/player/austin-swartz-23553",
+   "pos": "G"
+  },
+  "45567247": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kieran-mullen-26026",
+   "pos": "C"
+  },
+  "45567248": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kieran-mullen-26026",
+   "pos": "C"
+  },
+  "45567249": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-03",
+   "headline": "Leaving George Mason",
+   "url": "https://www.rotowire.com/cbasketball/player/jahari-long-16474",
+   "pos": "G"
+  },
+  "45567250": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-03",
+   "headline": "Leaving George Mason",
+   "url": "https://www.rotowire.com/cbasketball/player/jahari-long-16474",
+   "pos": "G"
+  },
+  "45567251": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-walz-20706",
+   "pos": "C"
+  },
+  "45567252": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-walz-20706",
+   "pos": "C"
+  },
+  "45567253": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-26",
+   "headline": "Commits to North Texas",
+   "url": "https://www.rotowire.com/cbasketball/player/cash-chavis-23843",
+   "pos": "G"
+  },
+  "45567254": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-26",
+   "headline": "Commits to North Texas",
+   "url": "https://www.rotowire.com/cbasketball/player/cash-chavis-23843",
+   "pos": "G"
+  },
+  "45567255": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-08",
+   "headline": "Plans to enter portal",
+   "url": "https://www.rotowire.com/cbasketball/player/dylan-grant-23298",
+   "pos": "F"
+  },
+  "45567256": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-08",
+   "headline": "Plans to enter portal",
+   "url": "https://www.rotowire.com/cbasketball/player/dylan-grant-23298",
+   "pos": "F"
+  },
+  "45567257": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/aeneas-alexander-28670",
+   "pos": "G"
+  },
+  "45567258": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/aeneas-alexander-28670",
+   "pos": "G"
+  },
+  "45567259": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-06",
+   "headline": "Returning to Butler",
+   "url": "https://www.rotowire.com/cbasketball/player/drayton-jones-25545",
+   "pos": "C"
+  },
+  "45567260": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-04-06",
+   "headline": "Returning to Butler",
+   "url": "https://www.rotowire.com/cbasketball/player/drayton-jones-25545",
+   "pos": "C"
+  },
+  "45567261": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-20",
+   "headline": "Expected to be available",
+   "url": "https://www.rotowire.com/cbasketball/player/cole-franklin-24476",
+   "pos": "G"
+  },
+  "45567262": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-20",
+   "headline": "Expected to be available",
+   "url": "https://www.rotowire.com/cbasketball/player/cole-franklin-24476",
+   "pos": "G"
+  },
+  "45567263": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-02-25",
+   "headline": "Scores career-high 23 points",
+   "url": "https://www.rotowire.com/cbasketball/player/reece-robinson-24264",
+   "pos": "F"
+  },
+  "45567264": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-02-25",
+   "headline": "Scores career-high 23 points",
+   "url": "https://www.rotowire.com/cbasketball/player/reece-robinson-24264",
+   "pos": "F"
+  },
+  "45567265": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/junior-county-28216",
+   "pos": "G"
+  },
+  "45567266": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/junior-county-28216",
+   "pos": "G"
+  },
+  "45567267": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-gray-jr-25468",
+   "pos": "G"
+  },
+  "45567268": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-gray-jr-25468",
+   "pos": "G"
+  },
+  "45567269": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/peyton-marshall-23688",
+   "pos": "C"
+  },
+  "45567270": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/peyton-marshall-23688",
+   "pos": "C"
+  },
+  "45567271": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-10-16",
+   "headline": "Granted eligibility",
+   "url": "https://www.rotowire.com/cbasketball/player/fredrick-king-20519",
+   "pos": "C"
+  },
+  "45567272": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-10-16",
+   "headline": "Granted eligibility",
+   "url": "https://www.rotowire.com/cbasketball/player/fredrick-king-20519",
+   "pos": "C"
+  },
+  "45567273": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-12",
+   "headline": "Misses game with chest injury",
+   "url": "https://www.rotowire.com/cbasketball/player/samis-calderon-25762",
+   "pos": "F"
+  },
+  "45567274": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-12",
+   "headline": "Misses game with chest injury",
+   "url": "https://www.rotowire.com/cbasketball/player/samis-calderon-25762",
+   "pos": "F"
+  },
+  "45567275": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braeden-speed-24758",
+   "pos": "G"
+  },
+  "45567276": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braeden-speed-24758",
+   "pos": "G"
+  },
+  "45567277": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-01-11",
+   "headline": "Hits four treys, 18 points",
+   "url": "https://www.rotowire.com/cbasketball/player/arden-conyers-22602",
+   "pos": "F"
+  },
+  "45567278": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-01-11",
+   "headline": "Hits four treys, 18 points",
+   "url": "https://www.rotowire.com/cbasketball/player/arden-conyers-22602",
+   "pos": "F"
+  },
+  "45567279": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-25",
+   "headline": "Available for exhibition game",
+   "url": "https://www.rotowire.com/cbasketball/player/samu-adler-27868",
+   "pos": "G"
+  },
+  "45567280": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-25",
+   "headline": "Available for exhibition game",
+   "url": "https://www.rotowire.com/cbasketball/player/samu-adler-27868",
+   "pos": "G"
+  },
+  "45567281": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-03",
+   "headline": "Not participating in intrasquad scrimmage",
+   "url": "https://www.rotowire.com/cbasketball/player/damarius-owens-23622",
+   "pos": "F"
+  },
+  "45567282": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-10-03",
+   "headline": "Not participating in intrasquad scrimmage",
+   "url": "https://www.rotowire.com/cbasketball/player/damarius-owens-23622",
+   "pos": "F"
+  },
+  "45567283": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-20",
+   "headline": "Dealing with shoulder injury",
+   "url": "https://www.rotowire.com/cbasketball/player/amar-amkou-23707",
+   "pos": "G"
+  },
+  "45567284": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-11-20",
+   "headline": "Dealing with shoulder injury",
+   "url": "https://www.rotowire.com/cbasketball/player/amar-amkou-23707",
+   "pos": "G"
+  },
+  "45567285": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/cyr-malonga-22262",
+   "pos": "C"
+  },
+  "45567286": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/cyr-malonga-22262",
+   "pos": "C"
+  },
+  "45567287": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2025-11-15",
+   "headline": "Scores seven off bench",
+   "url": "https://www.rotowire.com/cbasketball/player/ej-horton-27189",
+   "pos": "G"
+  },
+  "45567288": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2025-11-15",
+   "headline": "Scores seven off bench",
+   "url": "https://www.rotowire.com/cbasketball/player/ej-horton-27189",
+   "pos": "G"
+  },
+  "45567289": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/oskar-giltay-26029",
+   "pos": "C"
+  },
+  "45567290": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/oskar-giltay-26029",
+   "pos": "C"
+  },
+  "45567291": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tj-williams-23344",
+   "pos": "G"
+  },
+  "45567292": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tj-williams-23344",
+   "pos": "G"
+  },
+  "45567293": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/joshua-clark-23623",
+   "pos": "F"
+  },
+  "45567294": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/joshua-clark-23623",
+   "pos": "F"
+  },
+  "45567295": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/emmanuel-okorafor-22185",
+   "pos": "F"
+  },
+  "45567296": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/emmanuel-okorafor-22185",
+   "pos": "F"
+  },
+  "45567297": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-02-21",
+   "headline": "Sits again on Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/frank-oguche-27592",
+   "pos": "G"
+  },
+  "45567298": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-02-21",
+   "headline": "Sits again on Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/frank-oguche-27592",
+   "pos": "G"
+  },
+  "45567299": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/marcus-zelee-29139",
+   "pos": "G"
+  },
+  "45567300": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/marcus-zelee-29139",
+   "pos": "G"
+  },
+  "45567301": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ousmane-ndour-27754",
+   "pos": "F"
+  },
+  "45567302": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ousmane-ndour-27754",
+   "pos": "F"
+  },
+  "45567303": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Going through warmups",
+   "url": "https://www.rotowire.com/cbasketball/player/hudson-greer-25733",
+   "pos": "G"
+  },
+  "45567304": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Going through warmups",
+   "url": "https://www.rotowire.com/cbasketball/player/hudson-greer-25733",
+   "pos": "G"
+  },
+  "45567305": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tyler-mckinley-23495",
+   "pos": "F"
+  },
+  "45567306": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tyler-mckinley-23495",
+   "pos": "F"
+  },
+  "45567307": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/baron-walker-28215",
+   "pos": "G"
+  },
+  "45567308": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/baron-walker-28215",
+   "pos": "G"
+  },
+  "45567309": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/david-musis-28058",
+   "pos": "C"
+  },
+  "45567310": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/david-musis-28058",
+   "pos": "C"
+  },
+  "45567311": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jasen-green-20518",
+   "pos": "F"
+  },
+  "45567312": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jasen-green-20518",
+   "pos": "F"
+  },
+  "45567313": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/bryce-heard-23493",
+   "pos": "G"
+  },
+  "45567314": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/bryce-heard-23493",
+   "pos": "G"
+  },
+  "45567315": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/trevon-carter-givens-28218",
+   "pos": "F"
+  },
+  "45567316": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/trevon-carter-givens-28218",
+   "pos": "F"
+  },
+  "45567317": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-12-08",
+   "headline": "Set to miss solid chunk of time",
+   "url": "https://www.rotowire.com/cbasketball/player/solo-ball-22332",
+   "pos": "G"
+  },
+  "45567318": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": "2026-12-08",
+   "headline": "Set to miss solid chunk of time",
+   "url": "https://www.rotowire.com/cbasketball/player/solo-ball-22332",
+   "pos": "G"
+  },
+  "45567319": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nils-machowski-23000",
+   "pos": "G"
+  },
+  "45567320": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nils-machowski-23000",
+   "pos": "G"
+  },
+  "45567321": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Not playing Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/colin-porter-21121",
+   "pos": "G"
+  },
+  "45567322": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": "2026-12-19",
+   "headline": "Not playing Saturday",
+   "url": "https://www.rotowire.com/cbasketball/player/colin-porter-21121",
+   "pos": "G"
+  },
+  "45567323": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/matthew-puodziukaitis-29000",
+   "pos": "F"
+  },
+  "45567324": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/matthew-puodziukaitis-29000",
+   "pos": "F"
+  },
+  "45567325": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-phillips-ii-25836",
+   "pos": "F"
+  },
+  "45567326": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/michael-phillips-ii-25836",
+   "pos": "F"
+  },
+  "45567327": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jordan-ellerbee-26719",
+   "pos": "G"
+  },
+  "45567328": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jordan-ellerbee-26719",
+   "pos": "G"
+  },
+  "45567329": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/brody-robinson-21788",
+   "pos": "G"
+  },
+  "45567330": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/brody-robinson-21788",
+   "pos": "G"
+  },
+  "45567331": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tj-crumble-28673",
+   "pos": "F"
+  },
+  "45567332": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tj-crumble-28673",
+   "pos": "F"
+  },
+  "45567333": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jordi-rodriguez-stegemeijer-26206",
+   "pos": "G"
+  },
+  "45567334": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jordi-rodriguez-stegemeijer-26206",
+   "pos": "G"
+  },
+  "45567335": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jordi-rodriguez-stegemeijer-26206",
+   "pos": "G"
+  },
+  "45567336": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jaret-valencia-21971",
+   "pos": "F"
+  },
+  "45567337": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jaret-valencia-21971",
+   "pos": "F"
+  },
+  "45567338": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ryan-evans-27918",
+   "pos": "G"
+  },
+  "45567339": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ryan-evans-27918",
+   "pos": "G"
+  },
+  "45567340": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/milhan-charles-26404",
+   "pos": "G"
+  },
+  "45567341": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/milhan-charles-26404",
+   "pos": "G"
+  },
+  "45567342": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/zion-sampaio-26714",
+   "pos": "G"
+  },
+  "45567343": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/zion-sampaio-26714",
+   "pos": "G"
+  },
+  "45567344": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/egor-amosov-28044",
+   "pos": "F"
+  },
+  "45567345": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/egor-amosov-28044",
+   "pos": "F"
+  },
+  "45567346": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jayden-fort-23657",
+   "pos": "F"
+  },
+  "45567347": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jayden-fort-23657",
+   "pos": "F"
+  },
+  "45567348": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/alex-egbuonu-28226",
+   "pos": "F"
+  },
+  "45567349": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/alex-egbuonu-28226",
+   "pos": "F"
+  },
+  "45567350": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-johnston-28227",
+   "pos": "G"
+  },
+  "45567351": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-johnston-28227",
+   "pos": "G"
+  },
+  "45567352": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/bryson-cardinal-26480",
+   "pos": "F"
+  },
+  "45567353": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/bryson-cardinal-26480",
+   "pos": "F"
+  },
+  "45567354": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-bilyeu-29529",
+   "pos": "F"
+  },
+  "45567355": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-bilyeu-29529",
+   "pos": "F"
+  },
+  "45567356": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/elmir-dzafic-26090",
+   "pos": "C"
+  },
+  "45567357": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/elmir-dzafic-26090",
+   "pos": "C"
+  },
+  "45567358": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/wesly-rosa-27842",
+   "pos": "C"
+  },
+  "45567359": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/wesly-rosa-27842",
+   "pos": "C"
+  },
+  "45567360": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braeden-brenn-26995",
+   "pos": "F"
+  },
+  "45567361": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braeden-brenn-26995",
+   "pos": "F"
+  },
+  "45567362": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/herly-brutus-28214",
+   "pos": "F"
+  },
+  "45567363": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/herly-brutus-28214",
+   "pos": "F"
+  },
+  "45567364": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/marko-maric-27912",
+   "pos": "F"
+  },
+  "45567365": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/marko-maric-27912",
+   "pos": "F"
+  },
+  "45567366": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kevin-ndzie-26481",
+   "pos": "C"
+  },
+  "45567367": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kevin-ndzie-26481",
+   "pos": "C"
+  },
+  "45567368": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/henry-thengvall-21511",
+   "pos": "F"
+  },
+  "45567369": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/henry-thengvall-21511",
+   "pos": "F"
+  },
+  "45567370": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/isaiah-shaw-19413",
+   "pos": "F"
+  },
+  "45567371": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/isaiah-shaw-19413",
+   "pos": "F"
+  },
+  "45567372": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/caedin-hamilton-22531",
+   "pos": "F"
+  },
+  "45567373": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/caedin-hamilton-22531",
+   "pos": "F"
+  },
+  "45567374": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ian-miletic-25835",
+   "pos": "F"
+  },
+  "45567375": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ian-miletic-25835",
+   "pos": "F"
+  },
+  "45567376": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/isaac-traudt-20503",
+   "pos": "F"
+  },
+  "45567377": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/isaac-traudt-20503",
+   "pos": "F"
+  },
+  "45567378": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jacob-ross-26315",
+   "pos": "F"
+  },
+  "45567379": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jacob-ross-26315",
+   "pos": "F"
+  },
+  "45567380": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/filip-kalajzic-28347",
+   "pos": "F"
+  },
+  "45567381": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/filip-kalajzic-28347",
+   "pos": "F"
+  },
+  "45567382": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/miguel-allen-28050",
+   "pos": "F"
+  },
+  "45567383": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/miguel-allen-28050",
+   "pos": "F"
+  },
+  "45567386": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45567387": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45567388": {
+   "dk": "OUT",
+   "rw": "OUT",
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/colton-crowdis-28225",
+   "pos": "G"
+  },
+  "45567389": {
+   "dk": "OUT",
+   "rw": "OUT",
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/colton-crowdis-28225",
+   "pos": "G"
+  },
+  "45567390": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-mccomb-22536",
+   "pos": "G"
+  },
+  "45567391": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/ethan-mccomb-22536",
+   "pos": "G"
+  },
+  "45567392": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/liam-dayco-green-23708",
+   "pos": "G"
+  },
+  "45567393": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/liam-dayco-green-23708",
+   "pos": "G"
+  },
+  "45567394": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/shane-thomas-22541",
+   "pos": "G"
+  },
+  "45567395": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/shane-thomas-22541",
+   "pos": "G"
+  },
+  "45567396": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/franck-belibi-jr-0",
+   "pos": "G"
+  },
+  "45567397": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/franck-belibi-jr-0",
+   "pos": "G"
+  },
+  "45567398": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nash-walker-27753",
+   "pos": "G"
+  },
+  "45567399": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/nash-walker-27753",
+   "pos": "G"
+  },
+  "45567400": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tyrus-rathan-mayes-27690",
+   "pos": "G"
+  },
+  "45567401": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/tyrus-rathan-mayes-27690",
+   "pos": "G"
+  },
+  "45567402": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kayden-edwards-25820",
+   "pos": "G"
+  },
+  "45567403": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/kayden-edwards-25820",
+   "pos": "G"
+  },
+  "45567404": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/desmeon-jones-27979",
+   "pos": "G"
+  },
+  "45567405": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/desmeon-jones-27979",
+   "pos": "G"
+  },
+  "45567406": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/joy-ighovodja-22455",
+   "pos": "G"
+  },
+  "45567407": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/joy-ighovodja-22455",
+   "pos": "G"
+  },
+  "45567408": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/lance-barnes-28658",
+   "pos": "G"
+  },
+  "45567409": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/lance-barnes-28658",
+   "pos": "G"
+  },
+  "45567410": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jaye-nash-25687",
+   "pos": "G"
+  },
+  "45567411": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/jaye-nash-25687",
+   "pos": "G"
+  },
+  "45567412": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braylon-barnes-28021",
+   "pos": "G"
+  },
+  "45567413": {
+   "dk": null,
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": "https://www.rotowire.com/cbasketball/player/braylon-barnes-28021",
+   "pos": "G"
+  },
+  "45567416": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45567417": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  }
+ },
+ "starters": {
+  "CRE": [
+   {
+    "date": "Tue Dec 22",
+    "opp": "Xavier",
+    "five": [
+     "BJ Davis",
+     "Wes Enis",
+     "Austin Swartz",
+     "Oswin Erhunmwunse",
+     "Jackson McAndrew"
+    ]
+   },
+   {
+    "date": "Sat Dec 19",
+    "opp": "Vill",
+    "five": [
+     "Wes Enis",
+     "Katrelle Harmon",
+     "Austin Swartz",
+     "Oswin Erhunmwunse",
+     "Jackson McAndrew"
+    ]
+   },
+   {
+    "date": "Tue Dec 15",
+    "opp": "MSM",
+    "five": [
+     "BJ Davis",
+     "Wes Enis",
+     "Austin Swartz",
+     "Oswin Erhunmwunse",
+     "Jackson McAndrew"
+    ]
+   },
+   {
+    "date": "Sat Dec 12",
+    "opp": "Gonz",
+    "five": [
+     "BJ Davis",
+     "Hudson Greer",
+     "Austin Swartz",
+     "Jackson McAndrew",
+     "Fredrick King"
+    ]
+   },
+   {
+    "date": "Sat Dec 5",
+    "opp": "Neb",
+    "five": [
+     "BJ Davis",
+     "Wes Enis",
+     "Austin Swartz",
+     "Jackson McAndrew",
+     "Fredrick King"
+    ]
+   }
+  ],
+  "MARQ": [
+   {
+    "date": "Wed Dec 23",
+    "opp": "Butler",
+    "five": [
+     "Nolan Minessale",
+     "Adrien Stevens",
+     "Sananda Fru",
+     "Damarius Owens",
+     "Royce Parham"
+    ]
+   },
+   {
+    "date": "Sat Dec 19",
+    "opp": "Xavier",
+    "five": [
+     "Nigel James",
+     "Adrien Stevens",
+     "Sananda Fru",
+     "Damarius Owens",
+     "Royce Parham"
+    ]
+   },
+   {
+    "date": "Sat Dec 12",
+    "opp": "MissSt",
+    "five": [
+     "Nigel James",
+     "Adrien Stevens",
+     "Sananda Fru",
+     "Damarius Owens",
+     "Royce Parham"
+    ]
+   },
+   {
+    "date": "Wed Dec 9",
+    "opp": "UNH",
+    "five": [
+     "Nigel James",
+     "Adrien Stevens",
+     "Sananda Fru",
+     "Damarius Owens",
+     "Royce Parham"
+    ]
+   },
+   {
+    "date": "Sat Dec 5",
+    "opp": "Wisc",
+    "five": [
+     "Nigel James",
+     "Adrien Stevens",
+     "Sananda Fru",
+     "Damarius Owens",
+     "Royce Parham"
+    ]
+   }
+  ],
+  "FAU": [
+   {
+    "date": "Sun Dec 20",
+    "opp": "ColoSt",
+    "five": [
+     "Kanaan Carlyle",
+     "Jelani Hamilton",
+     "Felipe Quinones",
+     "Josh Harris",
+     "Fawaz Ifaola"
+    ]
+   },
+   {
+    "date": "Fri Dec 18",
+    "opp": "Ly-Il",
+    "five": [
+     "Kanaan Carlyle",
+     "Jelani Hamilton",
+     "Felipe Quinones",
+     "Josh Harris",
+     "Fawaz Ifaola"
+    ]
+   },
+   {
+    "date": "Sat Dec 12",
+    "opp": "VCU",
+    "five": [
+     "Kanaan Carlyle",
+     "Jelani Hamilton",
+     "Felipe Quinones",
+     "Josh Harris",
+     "Fawaz Ifaola"
+    ]
+   },
+   {
+    "date": "Sat Dec 5",
+    "opp": "StBon",
+    "five": [
+     "Kanaan Carlyle",
+     "Jelani Hamilton",
+     "Felipe Quinones",
+     "Josh Harris",
+     "Fawaz Ifaola"
+    ]
+   },
+   {
+    "date": "Wed Dec 2",
+    "opp": "FIU",
+    "five": [
+     "Kanaan Carlyle",
+     "Jelani Hamilton",
+     "Felipe Quinones",
+     "Josh Harris",
+     "Fawaz Ifaola"
+    ]
+   }
+  ],
+  "CHAR": [
+   {
+    "date": "Tue Dec 22",
+    "opp": "NCA&T",
+    "five": [
+     "Dorian Finister",
+     "Keyshuan Tillery",
+     "Arden Conyers",
+     "Dylan Grant",
+     "Mike Walz"
+    ]
+   },
+   {
+    "date": "Fri Dec 18",
+    "opp": "UIC",
+    "five": [
+     "Dorian Finister",
+     "Keyshuan Tillery",
+     "Arden Conyers",
+     "Dylan Grant",
+     "Mike Walz"
+    ]
+   },
+   {
+    "date": "Tue Dec 15",
+    "opp": "Iona",
+    "five": [
+     "Dorian Finister",
+     "Keyshuan Tillery",
+     "Arden Conyers",
+     "Dylan Grant",
+     "Mike Walz"
+    ]
+   },
+   {
+    "date": "Sun Dec 6",
+    "opp": "NortAL",
+    "five": [
+     "Chaze Harris",
+     "Keyshuan Tillery",
+     "Arden Conyers",
+     "Dylan Grant",
+     "Peyton Marshall"
+    ]
+   },
+   {
+    "date": "Wed Dec 2",
+    "opp": "CofC",
+    "five": [
+     "Chaze Harris",
+     "Keyshuan Tillery",
+     "Arden Conyers",
+     "Dylan Grant",
+     "Mike Walz"
+    ]
+   }
+  ],
+  "BUTLE": [
+   {
+    "date": "Wed Dec 23",
+    "opp": "Marq",
+    "five": [
+     "Jalen Jackson",
+     "Eduardo Klafke",
+     "Samis Calderon",
+     "Asim Djulovic",
+     "Drayton Jones"
+    ]
+   },
+   {
+    "date": "Sat Dec 19",
+    "opp": "GaTech",
+    "five": [
+     "Samu Adler",
+     "Eduardo Klafke",
+     "Samis Calderon",
+     "Asim Djulovic",
+     "Drayton Jones"
+    ]
+   },
+   {
+    "date": "Wed Dec 16",
+    "opp": "USCUp",
+    "five": [
+     "Samu Adler",
+     "Eduardo Klafke",
+     "Samis Calderon",
+     "Asim Djulovic",
+     "Drayton Jones"
+    ]
+   },
+   {
+    "date": "Sat Dec 12",
+    "opp": "Prov",
+    "five": [
+     "Samu Adler",
+     "Jalen Jackson",
+     "Eduardo Klafke",
+     "Asim Djulovic",
+     "Drayton Jones"
+    ]
+   },
+   {
+    "date": "Sun Dec 6",
+    "opp": "UNC",
+    "five": [
+     "Jalen Jackson",
+     "Eduardo Klafke",
+     "Samis Calderon",
+     "Asim Djulovic",
+     "Drayton Jones"
+    ]
+   }
+  ],
+  "UCONN": [
+   {
+    "date": "Wed Dec 23",
+    "opp": "GTown",
+    "five": [
+     "Junior County",
+     "Braylon Mullins",
+     "Colben Landrew",
+     "Jayden Ross",
+     "Oskar Giltay"
+    ]
+   },
+   {
+    "date": "Sun Dec 20",
+    "opp": "UVa",
+    "five": [
+     "Silas Demary",
+     "Braylon Mullins",
+     "Colben Landrew",
+     "Jayden Ross",
+     "Na'jai Hines"
+    ]
+   },
+   {
+    "date": "Tue Dec 15",
+    "opp": "DelSt",
+    "five": [
+     "Silas Demary",
+     "Braylon Mullins",
+     "Colben Landrew",
+     "Jayden Ross",
+     "Na'jai Hines"
+    ]
+   },
+   {
+    "date": "Sat Dec 12",
+    "opp": "Kansas",
+    "five": [
+     "Silas Demary",
+     "Braylon Mullins",
+     "Colben Landrew",
+     "Jayden Ross",
+     "Na'jai Hines"
+    ]
+   },
+   {
+    "date": "Tue Dec 8",
+    "opp": "MsVl",
+    "five": [
+     "Silas Demary",
+     "Braylon Mullins",
+     "Colben Landrew",
+     "Jayden Ross",
+     "Na'jai Hines"
+    ]
+   }
+  ],
+  "WICH": [
+   {
+    "date": "Mon Dec 21",
+    "opp": "JacSt",
+    "five": [
+     "Kenyon Giles",
+     "Bryce Heard",
+     "Jahari Long",
+     "Dillon Battie",
+     "Cyr Malonga"
+    ]
+   },
+   {
+    "date": "Fri Dec 18",
+    "opp": "SCSt",
+    "five": [
+     "Kenyon Giles",
+     "Bryce Heard",
+     "Jahari Long",
+     "Dillon Battie",
+     "Cyr Malonga"
+    ]
+   },
+   {
+    "date": "Fri Dec 11",
+    "opp": "KanSt",
+    "five": [
+     "Kenyon Giles",
+     "Bryce Heard",
+     "Jahari Long",
+     "Dillon Battie",
+     "Will Berg"
+    ]
+   },
+   {
+    "date": "Sat Dec 5",
+    "opp": "Boise",
+    "five": [
+     "Kenyon Giles",
+     "Bryce Heard",
+     "Jahari Long",
+     "Dillon Battie",
+     "Will Berg"
+    ]
+   },
+   {
+    "date": "Mon Nov 30",
+    "opp": "SEMO",
+    "five": [
+     "Kenyon Giles",
+     "Bryce Heard",
+     "Jahari Long",
+     "Dillon Battie",
+     "Will Berg"
+    ]
+   }
+  ],
+  "UNT": [
+   {
+    "date": "Sun Dec 20",
+    "opp": "B-C",
+    "five": [
+     "Amar Amkou",
+     "Cash Chavis",
+     "Je'Shawn Stevenson",
+     "Ousmane Ndour",
+     "Reece Robinson"
+    ]
+   },
+   {
+    "date": "Wed Dec 16",
+    "opp": "Win",
+    "five": [
+     "Aeneas Alexander",
+     "Amar Amkou",
+     "Cash Chavis",
+     "Je'Shawn Stevenson",
+     "Ousmane Ndour"
+    ]
+   },
+   {
+    "date": "Sun Dec 13",
+    "opp": "TxSt",
+    "five": [
+     "Aeneas Alexander",
+     "Amar Amkou",
+     "Cash Chavis",
+     "Je'Shawn Stevenson",
+     "Ousmane Ndour"
+    ]
+   },
+   {
+    "date": "Sun Dec 6",
+    "opp": "MsVl",
+    "five": [
+     "Amar Amkou",
+     "Cash Chavis",
+     "Je'Shawn Stevenson",
+     "Ousmane Ndour",
+     "Reece Robinson"
+    ]
+   },
+   {
+    "date": "Fri Dec 4",
+    "opp": "Brad",
+    "five": [
+     "Amar Amkou",
+     "Cash Chavis",
+     "Je'Shawn Stevenson",
+     "Ousmane Ndour",
+     "Reece Robinson"
+    ]
+   }
+  ]
+ },
+ "at": "2026-12-31T14:00:46Z"
+}
