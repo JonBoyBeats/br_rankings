@@ -88,6 +88,27 @@ function check(name, ok, detail) { (ok ? passes : fails).push(name + (ok || !det
   const two = [{ entryId: "T1", contestId: "c", ids: ["L1", "L2", "L3", "A", "L4", "B", "C", "D"] }, { entryId: "T2", contestId: "c", ids: ["L1", "L2", "L3", "A", "L4", "B", "C", "W"] }];
   const R2 = W.news({ by: b2, at: AT, proj: p2, ours: two, min: 4, maxSwaps: 4, changed: { A: -1, N: 1 } }), k2 = R2.proposals.map(q => q.next.slice().sort().join(","));
   check("news: no two of a contest's entries end the same lineup (the second takes its next best set)", k2[0] !== k2[1] && R2.proposals.every(q => q.steps.length > 0 && W.validate(q.ids, q.next, b2, st2).ok), JSON.stringify(k2));
+  // together (2026-12-30, Jon: "I shouldn't break up my lineups across contests with news swaps"): the copies of a lineup take the same swaps or none
+  const mkT = () => { const o = []; for (let e = 0; e < 10; e++) for (let k = 0; k < (e % 3) + 1; k++) { const ids = []; for (let j = 0; j < 8; j++) ids.push("p" + ((e * 3 + j * 3) % 30)); o.push({ entryId: "T" + e + "_" + k, contestId: "c" + k, ids: k === 1 ? ids.map((id, j) => started(id) ? id : null).map((id, j, a) => id || ids.filter(x => !started(x))[ids.filter(x => !started(x)).length - 1 - a.slice(0, j).filter(x => !x).length]) : ids }); } return o; };
+  const T0 = mkT(), NT = T0.length, runT = o => W.news(Object.assign({ by, at: AT, proj, ours: mkT(), cap: 0.4, min: 4, maxSwaps: 4, together: true }, o));
+  const setOf = ids => ids.slice().sort().join(","), apart = R => { const g = {}; R.proposals.forEach(p => { (g[p.entryId.split("_")[0]] = g[p.entryId.split("_")[0]] || {})[setOf(p.next)] = 1; }); return Object.keys(g).filter(k => Object.keys(g[k]).length > 1); };
+  const legT = R => R.proposals.length === NT && R.proposals.every((p, i) => p.entryId === T0[i].entryId && p.next.length === 8 && W.validate(p.ids, p.next, by, started).ok && p.ids.every((id, k) => !started(id) || p.next[k] === id));
+  const nT = {}; T0.forEach(r => r.ids.forEach(id => { nT[id] = (nT[id] || 0) + 1; }));
+  const capT = (R, lim) => { const c = {}; R.proposals.forEach(p => p.next.forEach(id => { c[id] = (c[id] || 0) + 1; })); return Object.keys(c).filter(id => c[id] > Math.max(lim, nT[id] || 0)); };
+  PJ = Object.assign({}, proj, { p35: 60, p38: 45 });
+  const A1 = runT({ proj: PJ, changed: { p35: 1, p38: 1 } }), A0 = runT({ proj: PJ, changed: { p35: 1, p38: 1 }, together: false });
+  check("together: every copy of a lineup across contests (its players in other slots included) ends the same lineup; off, the same run splits them", steps(A1).length > 0 && !apart(A1).length && apart(A0).length > 0 && legT(A1), JSON.stringify([steps(A1).length, apart(A1), apart(A0), legT(A1)]));
+  check("together: no untagged player passes 40% of the entries, every copy counted", !capT(A1, Math.floor(0.4 * NT)).length && cnt(A1, "p35") > 0, JSON.stringify([NT, cnt(A1, "p35"), capT(A1, Math.floor(0.4 * NT))]));
+  const A2 = runT({ changed: { p36: 0 }, keep: { p36: 1 }, bring: [{ id: "p36", share: 0.30 }] }), tg = Math.ceil(0.30 * NT - 1e-9);
+  check("together: a new tag reaches his share, past it by less than one lineup's copies", cnt(A2, "p36") >= tg && cnt(A2, "p36") < tg + 3 && !apart(A2).length && A2.stats.kinds.stand === cnt(A2, "p36"), JSON.stringify([tg, cnt(A2, "p36"), A2.stats.kinds]));
+  const A3 = runT({ changed: { p36: 0 }, keep: { p36: 1 }, capOf: { p36: 0.20 }, floorOf: { p36: 0.10 }, bring: [{ id: "p36", share: 0.10 }] });
+  check("together: a capped piece never passes his ceiling", cnt(A3, "p36") >= Math.ceil(0.1 * NT - 1e-9) && cnt(A3, "p36") <= Math.floor(0.2 * NT) && !apart(A3).length, String(cnt(A3, "p36")));
+  // three copies, an Out player, and room for only two more of the one replacement: he leaves two of them, the third says he is stuck
+  const b3 = {}, p3 = {}; ["L1", "L2", "L3", "L4", "M1", "M2", "M3"].forEach(id => { b3[id] = { name: id, roster: "G/F", salary: 5000, game_start: early, status: "" }; p3[id] = 20; });
+  ["A", "N"].forEach(id => { b3[id] = { name: id, roster: "G/F", salary: 5000, game_start: late, status: "" }; p3[id] = id === "N" ? 25 : 0; });
+  const three = [0, 1, 2].map(k => ({ entryId: "Z" + k, contestId: "c" + k, ids: ["L1", "L2", "L3", "L4", "M1", "M2", "M3", "A"] }));
+  const A4 = W.news({ by: b3, at: AT, proj: p3, ours: three, cap: 0.7, min: 4, maxSwaps: 4, changed: { A: -1 }, drop: { A: 1 }, dropKind: { A: "out" }, ban: { A: 1 }, together: true });
+  check("together: a player who must go leaves the copies there is room for, one by one, and only the rest are stuck", cnt(A4, "N") === 2 && cnt(A4, "A") === 1 && A4.stats.stuck.length === 1, JSON.stringify([cnt(A4, "N"), cnt(A4, "A"), A4.stats.stuck]));
 })();
 
 // ---------------- Part 2: the page ----------------

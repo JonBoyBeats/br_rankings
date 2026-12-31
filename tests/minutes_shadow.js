@@ -57,6 +57,8 @@ async function open(browser, width, opts) {
   if (opts.time) await pg.clock.install({ time: new Date(opts.time) });
   const json = (r, d) => r.fulfill({ body: JSON.stringify(d), contentType: "application/json" }), none = r => r.fulfill({ status: 404, body: "" });
   await pg.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await pg.route(/api\.draftkings\.com/, r => opts.dk ? json(r, { draftables: opts.dk }) : none(r));
+  await pg.route(/\/rw-data\//, r => opts.rw ? json(r, opts.rw) : none(r));
   await pg.route(/sitenav\.js/, r => r.fulfill({ body: "", contentType: "text/javascript" }));
   await pg.route(/br-adp-mirror\/main\/dk_cbb_morning/, r => json(r, MORNING));
   await pg.route(/br-adp-mirror\/main\/dk_cbb_own_shown/, r => opts.own === "shown" ? json(r, OWNDOC) : none(r));
@@ -599,6 +601,29 @@ const pctl = (v, q) => { v = v.slice().sort((a, b) => a - b); const i = (v.lengt
       check("no standings yet: Review still opens with the game and minutes, ownership a dash, and says so; no sync token: the note says it wasn't saved", /No contest standings for this slate yet/.test(o.ns) && o.own === "–" && o.min === "28" && !errors.length, JSON.stringify(o) + errors.join("|"));
       await ctx.close(); }
   }
+
+  // a player DraftKings adds after the morning file, the injury tags and RotoWire's headlines (Jon, 2026-12-30)
+  { const T = "ASU", mate = Object.keys(PL).filter(id => PL[id].team === T && PL[id].status !== "Out" && PL[id].min > 5), LATE = "99990001", RW = "https://www.rotowire.com/cbasketball/player/x-1";
+    const D = (id, slot, name, sal, avg, k) => ({ draftableId: id, rosterSlotId: slot, playerDkId: k, displayName: name, position: "G", salary: sal, teamAbbreviation: T, status: "None", draftStatAttributes: [{ id: 279, value: avg }] });
+    const dk = [D(+LATE + 1, 517, "Late Guard", 5500, "30.8", 1), D(+LATE, 515, "Late Guard", 5500, "30.8", 1), D(99990003, 515, "Walk On", 3000, "0.0", 2), D(+mate[0], 515, "Dup", 5000, "20", 3), D(99990005, 517, "Dup", 5000, "20", 3)];
+    const e = (dkTag, rw, on, date, headline, url) => ({ dk: dkTag, rw, on, date, headline, url: url === undefined ? RW : url, pos: null });
+    const rw = { kind: "rw", slate: "2026-12-14_158001", at: "x", players: { [mate[0]]: e("Q", "Q", true, "2026-12-14", "Game-time call <b>"), [mate[1]]: e(null, "DOUBTFUL", true, "2026-12-14", null), [mate[2]]: e(null, "OUT", false, "2026-12-01", "Old note"), [mate[3]]: e(null, "IN", true, "2026-12-14", "Cleared to play"), [mate[4]]: e("OUT", null, false, "2026-12-01", "Old injury", "javascript:alert(1)") } };
+    const { ctx, pg, errors } = await open(browser, 1280, { time: "2026-12-14T18:00:00Z", dk, rw, own: "shown" });
+    await tab(pg, T); await pg.waitForSelector("[data-rw] a.tag");
+    const o = await pg.evaluate(([l, m]) => { const g = i => { const a = document.querySelector('[data-row="' + i + '"] [data-rw]'), t = a && a.querySelector(".tag.q, .tag.o, .tag.nt"); return t ? { t: t.textContent, tip: t.title, href: t.getAttribute("href"), n: a.querySelectorAll(".tag").length } : null; };
+      const r = document.querySelector('[data-row="' + l + '"]'); return { late: r && r.textContent, sal: r && r.querySelector(".sal").textContent, min: r && r.querySelector("[data-j]").value, walk: S.rows.some(x => x.name === "Walk On"), dup: S.rows.some(x => x.name === "Dup"), tags: m.map(g), jon: m.map(i => S.jon[i]), tot: teamTotal("ASU") }; }, [LATE, mate.slice(0, 5)]);
+    check("a player DraftKings added late is on his team's sheet with his salary, at 0 minutes; a $3,000 player with no average and one the file has (by any of his ids) are not added", /late.*Late Guard/.test(o.late || "") && o.sal === "$5.5k" && o.min === "0" && !o.walk && !o.dup, JSON.stringify(o));
+    check("DraftKings' tag as it is, with RotoWire's date and headline on hover and his page behind a tap; RotoWire's own tag marked RW; an old note without a tag shows nothing; a note about tonight without a tag says note; an old one says so; only rotowire.com links",
+          o.tags[0].t === "Q" && /2026-12-14: Game-time call <b>/.test(o.tags[0].tip) && o.tags[0].href === RW && o.tags[1].t === "RW D" && o.tags[2] === null && o.tags[3].t === "note" && /Cleared to play/.test(o.tags[3].tip) && o.tags[4].t === "OUT" && /not about tonight/.test(o.tags[4].tip) && o.tags[4].href === null, JSON.stringify(o.tags));
+    const sq = await pg.evaluate(() => { const r = S.rows.find(x => x.id in S.final && S.outBy[x.id] === "none"), was = [r.status0, S.rw], q = () => (tagsOf(r).match(/>Q</g) || []).length, o = []; r.status0 = "Questionable";
+      S.rw = null; o.push(q()); S.rw = { [r.id]: { dk: null } }; o.push(q()); S.rw = { [r.id]: { dk: "Q" } }; o.push(q()); r.status0 = was[0]; S.rw = was[1]; return o; });
+    check("the morning file's Q: shown without the tag file, gone once DraftKings took it off, shown once when both have it", sq.join() === "1,0,1", sq.join());
+    await pg.fill('[data-j="' + LATE + '"]', "28"); await pg.click('[data-fit="' + T + '"]');
+    const q = await pg.evaluate(l => ({ min: S.jon[l], tot: teamTotal("ASU"), row: S.byId[l] }), LATE);
+    check("his minutes typed, Fit rest gives the others what is left: the team is at 200 with him in it", q.min === 28 && Math.abs(q.tot - 200) < 0.06 && q.row.game === PL[mate[0]].game, JSON.stringify(q));
+    await pg.unroute(/api\.draftkings\.com/); await pg.route(/api\.draftkings\.com/, r => r.abort()); await pg.reload(); await pg.waitForSelector(".team [data-j]"); await tab(pg, T);
+    check("DraftKings not answering: he stays, with his minutes", await pg.evaluate(l => (document.querySelector('[data-j="' + l + '"]') || {}).value, LATE) === "28" && !errors.length, errors.join("|"));
+    await ctx.close(); }
 
   await browser.close(); srv.close();
   passes.forEach(p => console.log("PASS " + p));

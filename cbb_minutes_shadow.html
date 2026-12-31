@@ -143,6 +143,7 @@
   .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; } .edbar button { font-size: 11.5px; padding: 2px 8px; }
   .lk { font: 600 10px/15px "IBM Plex Mono", monospace; border: 1px solid #3d5a8c; color: #a9c1f2; border-radius: 3px; padding: 0 4px; margin-left: 6px; }
   .lk.ed { border-color: var(--amber); color: var(--amber); }
+  .tag.lt { background: #3d5a8c; color: #fff; } .tag.nt { background: var(--line2); color: #c9d1dd; } a.tag { text-decoration: none; }
   .tag.sn { background: #3d5a8c; color: #fff; font-weight: 600; } .tag.sn.z { background: var(--line2); color: var(--mut); }
   .snr { font: 600 9px "IBM Plex Mono", monospace; color: var(--mut); margin: 0 4px 0 -2px; vertical-align: 1px; }
   .gnav .tag.sn { margin-left: 6px; } th.so { cursor: pointer; user-select: none; } th.so.on { color: var(--fg); }
@@ -241,6 +242,7 @@
 </main>
 <script src="dk_sim.js"></script>
 <script src="dk_blend.js"></script>
+<script src="dk_late.js"></script>
 <script src="scripts/dk_final_minutes.js"></script>
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
@@ -360,10 +362,11 @@ async function pick(dg) {
     var ix = S.ridx.find(function (x) { return x.slate.split("_")[1] === String(dg); });
     S.slate = { day: ix.slate.split("_")[0], draft_group_id: dg, start: ix.start, players: {}, stub: true };
   }
+  await DKLate.add(S.slate);        // the players DraftKings added after the morning file: 0 minutes until he types them
   var pl = S.slate.players;
   S.rows = Object.keys(pl).map(function (id) { var p = pl[id]; return Object.assign({ id: id, status0: p.status || null }, p); });
   S.byId = {}; S.rows.forEach(function (r) { S.byId[r.id] = r; });
-  S.tg = null; S.st = null; S.sv = {}; S.edit = {}; S.sig = {}; S.flip = {}; S.early = {}; S.typed = {}; S.draft = {}; S.hid = {}; S.pp = {}; S.review = false;
+  S.tg = null; S.st = null; S.rw = null; S.sv = {}; S.edit = {}; S.sig = {}; S.flip = {}; S.early = {}; S.typed = {}; S.draft = {}; S.hid = {}; S.pp = {}; S.review = false;
   S.st = await shadowData("team_stints/" + slateName() + ".json");
   S.tg = await shadowData("team_games/" + slateName() + ".json");
   S.lines = {};        // each team's pregame lines (scripts/dk_team_lines.py; the minutes card's source)
@@ -395,7 +398,7 @@ async function pick(dg) {
     " · Gajewski: " + (nGj ? nGj + " players from the file on this browser (hidden until you Reveal a team)" : "no Gajewski file on this browser (load it on the DK page)") +
     " · ownership: " + (S.ownFrom || "none for this slate yet") +
     " · last games: " + (S.tg ? "box scores through " + lastGame() + (hasDk() ? "" : " (no fantasy points in this file yet)") : "not built for this slate yet");
-  lockText(); render();
+  lockText(); render(); rwLoad();
 }
 function lastGame() { var d = ""; Object.keys(S.tg.teams).forEach(function (t) { S.tg.teams[t].games.forEach(function (g) { if (g.date > d) d = g.date; }); }); return d || "–"; }
 function lockText() {
@@ -444,8 +447,8 @@ async function pullSaved(mine) {        // mine: a team whose changes here win w
   return got;
 }
 function changed(r) { return !!S.typed[r.id]; }        // he set it himself (12-30; PREVIOUS: it differs from our minutes)
-function shown(r, all) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game; all: GJ even blind (the save)
-  if (S.final[r.id] >= 1 || ((all ? S.gj[r.id] : gjOf(r.id)) || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
+function shown(r, all) {        // tonight's rows: anyone with minutes tonight (ours, GJ or Jon's) or 5+ in a recent game, or added late by DraftKings; all: GJ even blind (the save)
+  if (r.late || S.final[r.id] >= 1 || ((all ? S.gj[r.id] : gjOf(r.id)) || 0) >= 1 || (+S.jon[r.id] || 0) > 0 || S.outBy[r.id] !== "none" && (r.min || 0) >= 1) return true;
   return games(r.team).some(function (g) { return (g.p[r.id] || [0])[0] >= 5; });
 }
 // starts in his team's last 10 games on file (the box scores): "S 9/10"; N/M when he played fewer than 10 of them
@@ -735,9 +738,29 @@ function selPanel(t, rs) {
 }
 // tonight (Jon via the hub, 2026-12-19): OUT for a player Out tonight (ours or his Mark); "bench 0" for one active at 0
 // projected minutes; Q as before
-function outTags(r) {
+/* Injury tags and RotoWire's headlines (Jon, 2026-12-30), display only: they move no minutes. The rw-data branch's file, written by the DK tag watcher (tags
+   every 2 minutes; RotoWire a few times a day, headlines and links only). DraftKings' tag as it is; with none, RotoWire's when its note is about tonight, marked RW.
+   Hover: the date and headline; a tap opens the note. No tag but a note about tonight: a small "note". */
+var RW_URL = "https://raw.githubusercontent.com/JonBoyBeats/br_rankings/rw-data/cbb_rw/", RW_TAG = { OUT: "OUT", DOUBTFUL: "D", Q: "Q", BENCH: "bench" };
+async function rwLoad() {
+  if (!S.slate || S.slate.stub) return; var sl = slateName(), d = null;
+  try { var r = await fetch(RW_URL + sl + ".json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) d = await r.json(); } catch (e) {}
+  if (!d || d.kind !== "rw" || d.slate !== sl || slateName() !== sl) return;
+  S.rw = d.players || {};
+  document.querySelectorAll("[data-rw]").forEach(function (e) { e.innerHTML = tagsOf(S.byId[e.dataset.rw]); });
+}
+function rwChip(r) {
+  var x = S.rw && S.rw[r.id]; if (!x) return "";
+  var dk = x.dk ? RW_TAG[x.dk] || x.dk : null, rw = !dk && x.on ? RW_TAG[x.rw] : null, note = x.on && x.headline, lab = dk || (rw ? "RW " + rw : note ? "note" : ""); if (!lab) return "";
+  var tip = (dk ? "DraftKings: " + dk + ". " : "") + (x.headline ? "RotoWire " + (x.date || "") + ": " + x.headline + (x.on ? "" : " (not about tonight)") : rw ? "RotoWire, no headline" : "No RotoWire note"), c = /OUT$/.test(lab) ? "o" : lab === "note" || rw === "bench" ? "nt" : "q";
+  var ok = /^https:\/\/(www\.)?rotowire\.com\//.test(x.url || "");
+  return ok ? '<a class="tag ' + c + '" data-rwa="1" href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(tip) + '">' + esc(lab) + "</a>" : '<span class="tag ' + c + '" title="' + esc(tip) + '">' + esc(lab) + "</span>";
+}
+// the same tag once; the morning file's Q goes when DraftKings has since taken his off
+function tagsOf(r) { var x = S.rw && S.rw[r.id], c = rwChip(r), l = (c.match(/>([^<]*)</) || [])[1]; return c + (l === "OUT" && S.outBy[r.id] !== "none" ? "" : outTags(r, !!x && (!x.dk || l === "Q"))); }
+function outTags(r, noQ) {
   if (S.outBy[r.id] !== "none") return '<span class="tag o" title="' + (S.outBy[r.id] === "jon" ? "your Mark out" : "Out in our pipeline") + '">OUT</span>';
-  return (r1(S.final[r.id] || 0) === 0 ? '<span class="tag b0" title="active, 0 projected minutes">bench 0</span>' : "") + (r.status0 === "Questionable" ? '<span class="tag q">Q</span>' : "");
+  return (r1(S.final[r.id] || 0) === 0 && !r.late ? '<span class="tag b0" title="active, 0 projected minutes">bench 0</span>' : "") + (r.status0 === "Questionable" && !noQ ? '<span class="tag q">Q</span>' : "");
 }
 // the team's table. Player | Sal | Own | Low | Mins | High, then (dashes until Reveal) Gajewski's minutes, rate, projection
 // and value (raw), his minutes minus Gajewski's, his bump on Gajewski's projection, Core / Fade
@@ -793,7 +816,7 @@ function teamTable(t, rt) {        // rt: the team's rows in the table's order (
       sh("bump", "Bump", "", "Points you add to or take off Gajewski's projection for this player on the main board") + sh("mark", "Mark", "", "Core / Fade"));
   return '<div class="tw"><table class="sheet rv' + (RV ? "" : " pre") + '"><colgroup>' + cols + "</colgroup><thead><tr>" + head + "</tr></thead><tbody>" + rt.map(function (r) {
     var ob = S.outBy[r.id], mk = S.mark[r.id], gr = gjRate(r.id), gv = gjVal(r.id), dm = dMin(r.id), l5 = avgOf(seasonMins(r.id, t).slice(0, LAST)), ta = typeAvg(r.id, t), lc = lookChip(r.id);
-    var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + outTags(r);
+    var tag = startsChip(r.id, t) + (ob === "jon" ? '<span class="tag j">J</span>' : "") + (r.late ? '<span class="tag lt" title="DraftKings added him after the morning file: type his minutes here and his Proj on the board">late</span>' : "") + '<span data-rw="' + r.id + '">' + tagsOf(r) + "</span>";
     return '<tr data-row="' + r.id + '" data-ours="' + f1(S.final[r.id]) + '" class="' + (ob !== "none" ? "out" : "") + (r.id === sel ? " sel" : "") + rowCk(r.id) + '"><td class="l pl" data-pp="' + r.id + '" title="show his games above">' + tag + esc(r.name) + posChip(r.id, t) + noteDot(r.espn) + '<span data-lkc="' + r.id + '">' + lc + "</span></td>" +
       '<td class="n sal">$' + (r.salary / 1000).toFixed(1) + 'k</td><td class="n own">' + (S.own[r.id] == null ? "–" : (+S.own[r.id]).toFixed(1) + "%") + "</td>" +
       '<td class="n gl mut">' + (l5 == null ? "–" : Math.round(l5)) + '</td><td class="n mut" data-ta="' + r.id + '">' + (ta == null ? "–" : Math.round(ta)) + "</td>" +
@@ -1186,6 +1209,7 @@ $("games").addEventListener("click", function (e) {
   var fp = c("flip"); if (fp) { var ft = fp.dataset.flip; if (S.flip[ft]) delete S.flip[ft]; else S.flip[ft] = 1; redraft(ft); return render(); }
   var ea = c("early"); if (ea) { var et = ea.dataset.early; if (S.early[et]) delete S.early[et]; else S.early[et] = 1; redraft(et); return render(); }
   var rd = c("redo"); if (rd) { var rt = rd.dataset.redo; S.rows.forEach(function (r) { if (r.team === rt) delete S.typed[r.id]; }); redraft(rt); return render(); }
+  if (e.target.dataset.rwa) return;        // RotoWire's note opens in its own tab
   var p = c("pp"); if (p && e.target.tagName !== "INPUT") { S.pp[S.byId[p.dataset.pp].team] = p.dataset.pp; return render(); }
 });
 $("games").addEventListener("change", function (e) {
@@ -1210,6 +1234,7 @@ $("dl").addEventListener("click", function () {
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "shadow_minutes_" + slateName() + ".csv"; a.click();
 });
 setInterval(function () { if (S.slate) lockText(); }, 30000);
+setInterval(function () { if (!document.hidden) rwLoad(); }, 300000);
 document.addEventListener("visibilitychange", async function () {        // back on this tab: a team saved on another device meanwhile comes in
   if (document.hidden || !S.slate || S.slate.stub || S.mode !== "sheet" || /INPUT/.test((document.activeElement || {}).tagName || "")) return;
   if ((await pullSaved()).length) render();

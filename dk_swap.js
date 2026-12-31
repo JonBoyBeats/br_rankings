@@ -756,7 +756,9 @@
      bring [{id, share}] (tagged core / piece after the baseline: brought in until he holds the share, the cheapest lineups
      first), drop {id: 1} (faded after the baseline: out of every lineup with a legal replacement, the best by projection),
      maxSwaps (2 an entry unless given; the page passes 4), free, step, nodes (see (C) below)}. Only players whose games have not started move; the salary, the slots and no two of a contest's
-     entries the same lineup as run()'s. -> {proposals: [{entryId, ids, steps: [{swap, ids, kind: fade | stand | news, gain}],
+     entries the same lineup as run()'s. together (2026-12-30, Jon: "I shouldn't break up my lineups across contests with news swaps"): the same lineup in
+     several contests is one: every copy takes the same swaps or none does, each count moving by all its copies (never past the cap; a tag's share can be
+     passed by a copy or two; a player who must go leaves copy by copy when no swap has room for all). -> {proposals: [{entryId, ids, steps: [{swap, ids, kind: fade | stand | news, gain}],
      next, gain}], stats: {n, short: [{id, target, got}], stuck: [{entryId, id}], kinds: {fade, stand, news}}} */
   function news(o) {
     var by = o.by, at = o.at, started = function (id) { return !!by[id] && Date.parse(by[id].game_start || "") < at; };
@@ -771,17 +773,23 @@
        out of lineups until he is at his ceiling, o.dropKind {id: "out"} the label of a drop (an Out player still held). */
     var capOf = o.capOf || {}, floorOf = o.floorOf || {}, dropKind = o.dropKind || {};
     var limOf = function (id) { return capOf[id] == null ? capLim : Math.min(capLim, Math.floor(capOf[id] * N + 1e-9)); };
-    var canAdd = function (id) { return (!!keep[id] && capOf[id] == null) || (cnt[id] || 0) + 1 <= limOf(id); };      // a core is free of the cap; a piece (kept, with a ceiling of his own) is not
-    var canOut = function (id) { return floorOf[id] == null || (cnt[id] || 0) - 1 >= Math.ceil(floorOf[id] * N - 1e-9); };
+    var canAdd = function (id, w) { return (!!keep[id] && capOf[id] == null) || (cnt[id] || 0) + (w || 1) <= limOf(id); };      // a core is free of the cap; a piece (kept, with a ceiling of his own) is not
+    var canOut = function (id, w) { return floorOf[id] == null || (cnt[id] || 0) - (w || 1) >= Math.ceil(floorOf[id] * N - 1e-9); };
     var key = function (cid, ids) { return cid + "|" + ids.slice().sort().join(","); }, taken = {};
-    var E = ours.map(function (r) { taken[key(r.contestId, r.ids)] = r.entryId; return { r: r, ids: r.ids.slice(), steps: [] }; });
+    var E = [], GR = {}, seenK = {};
+    ours.forEach(function (r) { taken[key(r.contestId, r.ids)] = r.entryId;
+      /* a copy: the same players with the started ones in the same slots, in another contest */
+      var k = r.ids.slice().sort().join(",") + "|" + r.ids.map(function (id, j) { return stMap[id] ? SLOTS[j] + id : ""; }).sort().join(","), n = seenK[r.contestId + "|" + k] = (seenK[r.contestId + "|" + k] || 0) + 1, g = o.together ? GR[k + "|" + n] : null;
+      if (g) { g.mem.push(r); g.w++; return; }
+      var x = { r: r, mem: [r], w: 1, ids: r.ids.slice(), steps: [] }; E.push(x); if (o.together) GR[k + "|" + n] = x; });
     var lu = function (ids) { return ids.map(function (id, k) { return [SLOTS[k], id]; }); };
-    var dupOf = function (x, ids) { var w = taken[key(x.r.contestId, ids)]; return w != null && w !== x.r.entryId; };
+    var dupOf = function (x, ids) { return x.mem.some(function (r) { var w = taken[key(r.contestId, ids)]; return w != null && w !== r.entryId; }); };
+    var untake = function (x) { x.mem.forEach(function (r) { delete taken[key(r.contestId, x.ids)]; }); }, take = function (x) { x.mem.forEach(function (r) { taken[key(r.contestId, x.ids)] = r.entryId; }); };
     var commit = function (x, c, kind, gain) {
-      delete taken[key(x.r.contestId, x.ids)];
-      cnt[c.swap[0]]--; cnt[c.swap[1]] = (cnt[c.swap[1]] || 0) + 1;
+      untake(x);
+      cnt[c.swap[0]] -= x.w; cnt[c.swap[1]] = (cnt[c.swap[1]] || 0) + x.w;
       x.ids = c.ids; x.steps.push({ swap: c.swap, ids: c.ids, kind: kind, gain: Math.round(100 * gain) / 100 });
-      taken[key(x.r.contestId, x.ids)] = x.r.entryId;
+      take(x);
     };
     var only = function (ids, id) { var k = {}; ids.forEach(function (i) { if (i !== id) k[i] = 1; }); return k; };     // swaps()'s keep: every player but id stays
     var stuck = [], short = [], kinds = { fade: 0, stand: 0, news: 0, up: 0, room: 0, out: 0, trim: 0 };
@@ -794,11 +802,11 @@
       E.forEach(function (x) {
         if (x.ids.indexOf(P) < 0 || x.steps.length >= maxS) return;
         var best = null;
-        swaps(lu(x.ids), stMap, pool, by, only(x.ids, P)).forEach(function (c) { if (!canAdd(c.swap[1]) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
+        swaps(lu(x.ids), stMap, pool, by, only(x.ids, P)).forEach(function (c) { if (!canAdd(c.swap[1], x.w) || dupOf(x, c.ids)) return; if (!best || pj(c.swap[1]) > pj(best.swap[1])) best = c; });
         if (best) opts.push({ x: x, c: best, g: pj(best.swap[1]) - pj(P) });
       });
       opts.sort(function (a, b2) { return b2.g - a.g; });
-      for (var i = 0; i < opts.length && (cnt[P] || 0) > lim; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canAdd(q.c.swap[1])) continue; commit(q.x, q.c, "trim", q.g); kinds.trim++; }
+      for (var i = 0; i < opts.length && (cnt[P] || 0) > lim; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canAdd(q.c.swap[1], q.x.w)) continue; commit(q.x, q.c, "trim", q.g); kinds.trim += q.x.w; }
       if ((cnt[P] || 0) > lim) short.push({ id: P, target: lim, got: cnt[P] || 0, trim: 1 });
     });
     // (B) a player tagged core / piece after the baseline: in until he holds his share, where it costs the least projection
@@ -811,11 +819,11 @@
         if (x.ids.indexOf(P) >= 0 || x.steps.length >= maxS) return;
         var best = null;
         /* a player whose own number rose since the baseline is the last to make room (up: the news is for him too) */
-        swaps(lu(x.ids), stMap, [P], by, keep).forEach(function (c) { if (dupOf(x, c.ids) || !canOut(c.swap[0])) return; var cost = pj(c.swap[0]) - pj(P), up = changed[c.swap[0]] > 0 ? 1 : 0; if (!best || up < best.up || (up === best.up && cost < best.cost)) best = { c: c, cost: cost, up: up }; });
+        swaps(lu(x.ids), stMap, [P], by, keep).forEach(function (c) { if (dupOf(x, c.ids) || !canOut(c.swap[0], x.w)) return; var cost = pj(c.swap[0]) - pj(P), up = changed[c.swap[0]] > 0 ? 1 : 0; if (!best || up < best.up || (up === best.up && cost < best.cost)) best = { c: c, cost: cost, up: up }; });
         if (best) opts.push({ x: x, c: best.c, cost: best.cost, up: best.up });
       });
       opts.sort(function (a, b2) { return a.up - b2.up || a.cost - b2.cost; });
-      for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canOut(q.c.swap[0])) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand++; need--; }
+      for (var i = 0; i < opts.length && need > 0; i++) { var q = opts[i]; if (dupOf(q.x, q.c.ids) || !canOut(q.c.swap[0], q.x.w) || (q.x.w > need && capOf[P] != null && !canAdd(P, q.x.w))) continue; commit(q.x, q.c, "stand", -q.cost); kinds.stand += q.x.w; need -= q.x.w; }
       if (need > 0) short.push({ id: P, target: target, got: cnt[P] || 0 });
     });
     /* (C) the news, up to maxSwaps players an entry (2026-12-24, Jon: "drop in a Minessale and also upgrade a top end player or two";
@@ -853,11 +861,11 @@
       var openK = [], hid = []; ids.forEach(function (id, k) { if (!stMap[id]) { openK.push(k); hid.push(id); } });
       var slots = openK.map(function (k) { return SLOTS[k]; });
       var forced = hid.filter(function (id) { return drop[id]; });
-      var mov = hid.filter(function (id) { return drop[id] || (!keep[id] && !came[id] && canOut(id)); });
+      var mov = hid.filter(function (id) { return drop[id] || (!keep[id] && !came[id] && canOut(id, x.w)); });
       if (!mov.length || forced.length > R) return forced.length ? { stuck: forced } : null;
       var sal = ids.reduce(function (t, id) { return t + salOf(id); }, 0), inL = {}; ids.forEach(function (id) { inL[id] = 1; });
       var sal0 = x.r.ids.reduce(function (t, id) { return t + salOf(id); }, 0), g0 = x.steps.reduce(function (t, st) { return t + st.gain; }, 0);
-      var cand = pool.filter(function (id) { return !inL[id] && canAdd(id); });
+      var cand = pool.filter(function (id) { return !inL[id] && canAdd(id, x.w); });
       /* dominance: a player with R or more others of his own roster slots that project at least as well for no more salary can never be needed (a riser stays: he may be the anchor) */
       var bySig = {}; cand.forEach(function (id) { (bySig[sig(id)] = bySig[sig(id)] || []).push(id); });
       cand = cand.filter(function (id) { if (changed[id] > 0) return true; var n = 0, L = bySig[sig(id)];
@@ -931,14 +939,14 @@
       best.forced = forced.length; return best;
     };
     var commitSet = function (x, b) {
-      delete taken[key(x.r.contestId, x.ids)];
+      untake(x);
       var cur = x.ids.slice();
       b.pairs.forEach(function (pr) {
         var g = pj(pr[1]) - pj(pr[0]), kind = drop[pr[0]] ? (dropKind[pr[0]] || "fade") : isAnchor(pr) ? "news" : g < 0 ? "room" : "up";
-        cnt[pr[0]]--; cnt[pr[1]] = (cnt[pr[1]] || 0) + 1; cur = cur.map(function (id) { return id === pr[0] ? pr[1] : id; });
-        x.steps.push({ swap: pr, ids: cur.slice(), kind: kind, gain: Math.round(100 * g) / 100 }); kinds[kind] = (kinds[kind] || 0) + 1;
+        cnt[pr[0]] -= x.w; cnt[pr[1]] = (cnt[pr[1]] || 0) + x.w; cur = cur.map(function (id) { return id === pr[0] ? pr[1] : id; });
+        x.steps.push({ swap: pr, ids: cur.slice(), kind: kind, gain: Math.round(100 * g) / 100 }); kinds[kind] = (kinds[kind] || 0) + x.w;
       });
-      x.ids = cur; taken[key(x.r.contestId, x.ids)] = x.r.entryId;
+      x.ids = cur; take(x);
     };
     /* an entry holds news when it already took a stand / trim, holds a player who must go, or its best news-only set adds o.min */
     var pick = function (x) {
@@ -950,13 +958,18 @@
     first.sort(function (p, q) { return q.f - p.f || q.obj - p.obj || (String(p.x.r.entryId) < String(q.x.r.entryId) ? -1 : 1); });
     first.forEach(function (q) {
       var b = pick(q.x); if (!b) return;
-      if (b.stuck) { b.stuck.forEach(function (d) { stuck.push({ entryId: q.x.r.entryId, id: d, kind: dropKind[d] || "fade" }); }); return; }
-      commitSet(q.x, b);
+      if (!b.stuck) { commitSet(q.x, b); return; }
+      /* a player who must go and no swap has room for every copy: getting him out comes first, so the copies go one by one */
+      (q.x.w > 1 ? q.x.mem.map(function (r) { var y = { r: r, mem: [r], w: 1, ids: q.x.ids.slice(), steps: q.x.steps.slice() }; E.push(y); return y; }) : [q.x]).forEach(function (y) {
+        var c = y === q.x ? b : pick(y); if (c && !c.stuck) { commitSet(y, c); return; }
+        ((c && c.stuck) || []).forEach(function (d) { stuck.push({ entryId: y.r.entryId, id: d, kind: dropKind[d] || "fade" }); });
+      });
     });
-    var proposals = E.map(function (x) {
-      var next = x.steps.length ? applySwaps(x.r.ids, x.steps.map(function (s) { return s.swap; }), by, started) : x.r.ids.slice();
+    var ofE = {}; E.forEach(function (x) { x.mem.forEach(function (r) { ofE[r.entryId] = x; }); });
+    var proposals = ours.map(function (r) {
+      var x = ofE[r.entryId], next = x.steps.length ? applySwaps(r.ids, x.steps.map(function (s) { return s.swap; }), by, started) : r.ids.slice();
       var g = x.steps.reduce(function (t, s) { return t + s.gain; }, 0);
-      return { entryId: x.r.entryId, ids: x.r.ids, steps: x.steps, next: next, gain: Math.round(100 * g) / 100 };
+      return { entryId: r.entryId, ids: r.ids, steps: x.steps, next: next, gain: Math.round(100 * g) / 100 };
     });
     return { proposals: proposals, stats: { n: N, short: short, stuck: stuck, kinds: kinds, capLim: capLim, capped: capped } };
   }

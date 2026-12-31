@@ -916,6 +916,7 @@ input.byscan { border-style: dashed !important; border-color: var(--accent, #4c8
 <script src="dk_swap.js"></script>
 <script src="dk_blend.js"></script>
 <script src="dk_field.js"></script>
+<script src="dk_late.js"></script>
 <script src="dk_hours.js"></script>
 <script>
 var MIRROR = "https://raw.githubusercontent.com/JonBoyBeats/br-adp-mirror/main/";
@@ -1926,7 +1927,7 @@ function applyOuts() {
     v.forEach(function (r, i) { minScale[r.id] = fit[i] / r.min; });
   });
   rows.forEach(function (r) {
-    var defOut = gjModeOn() ? gjDefOut(r) : isPunt(r) || srcOff(r);      // the source rules' out / X (2026-12-15) join the punts: out by default, one tap back; Gajewski mode (2026-12-23): his file decides
+    var defOut = r.late && !gjListed(r) ? !(state.proj[r.id] > 0) : gjModeOn() ? gjDefOut(r) : isPunt(r) || srcOff(r);      // the source rules' out / X (2026-12-15) join the punts: out by default, one tap back; Gajewski mode (2026-12-23): his file decides
     r.punt = defOut;
     // state.deepIn only ever brings a default-out player in: a flip saved under an older default (he's in by default
     // now) is dropped rather than turning him out (2026-11-23, Friedrichsen)
@@ -2334,6 +2335,7 @@ async function load() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     doc = await res.json();
     if (!CBB_ONLY) doc = nbaDoc(doc);
+    else await Promise.all((doc.slates || []).map(DKLate.add));      // the players DraftKings added after the morning file
   } catch (e) {
     $("status").innerHTML = '<span class="bad">DraftKings projections unreadable (' + esc(e.message) + ").</span>";
     return;
@@ -3305,6 +3307,7 @@ function playerTable(list, sortable, fs, ckm) {        // ckm: the game view's c
       (r.status !== "Out" && qPlaying(r) ? "" :        // a played Q's tag sits by his undo, in the L / X group (never clipped on a phone)
        r.status === "Out" ? '<span class="tag o">OUT</span>' : r.status === "Questionable" ? '<span class="tag q"' + (gate && gate.questionable && gate.questionable.factor !== 1 ?
         ' title="Questionable: projected at x' + gate.questionable.factor.toFixed(2) + ' while Questionable (Slate details)"' : ' title="Questionable"') + '>Q</span>' : "") +
+      (r.late ? '<span class="tag new" title="DraftKings added him after the morning file: no projection of ours. Type his Proj and he is in your pool">late</span>' : "") +
       (r.src === "miya" || r.src === "dk" ? '<span class="tag new" title="' + (r.src === "dk" ? "No ESPN match: his DraftKings average" : "Newcomer: built from EvanMiya") + '">new</span>' : "") +
       (r._zero ? '<span class="tag zero' + (r.zero_gp ? "" : " off") + '" data-id="' + esc(r.id) + '" title="' + esc(r.zero_gp ?
         "Has played 0 of his team's " + r._zero.meta.team_games + " games: projected at \u00d7" + (+r._zero.meta.f).toFixed(2) + ". Bring back if news says he's active." :
@@ -8340,6 +8343,7 @@ function newsChanged() {
       var typed = state.proj[r.id]; delete state.proj[r.id]; var g = Math.round(100 * (proj(r) || 0)) / 100; if (typed != null) state.proj[r.id] = typed;
       if (r.status === "Out" && g) b = [g, now[1], ""]; else if (typed != null) b = [g, now[1], now[2]]; else return;
     }
+    if (!b && r.late) b = [0, "", now[2]];        // DraftKings added him after the baseline: his Proj and tag are the news
     if (!b) return;
     var dp = Math.abs(now[0] - b[0]) >= (state.proj[r.id] != null ? 0.05 : NEWS_FILE_MIN), dt = now[1] !== b[1], ds = now[2] !== b[2] && (now[2] === "Out" || b[2] === "Out");
     if (!dp && !dt && !ds) return;
@@ -8576,7 +8580,7 @@ async function swapNewsRun() {
   if (LN) { capOf = {}; floorOf = {}; rows.forEach(function (r) { var l = state.leans && state.leans[r.id]; if (l === "f") capOf[r.id] = nbaLeanCap(r) / 100; else if (l === "c" && usable(r)) floorOf[r.id] = nbaLeanFloor(r) / 100; }); }
   else { capOf = {}; rows.forEach(function (r) { if (pieceOn(r.id)) capOf[r.id] = TAGS.cap; }); }      // a piece stays at most 40% through a swap too (2026-12-27; PREVIOUS: pieces were free of the cap here)
   var res = DKSwap.news({ by: by, ours: ours, at: at, proj: swapHoldProj(), changed: C.changed, keep: swapTagKeep(), ban: swapBan(), cap: TAGS.cap, capOf: capOf, floorOf: floorOf, trim: C.trim || [], dropKind: C.dropKind || {},
-    min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: SWAP_TOOLS.newsMax, free: SWAP_TOOLS.newsFree, step: SWAP_TOOLS.newsStep });
+    min: SWAP_TOOLS.newsMin, bring: C.bring, drop: C.drop, maxSwaps: SWAP_TOOLS.newsMax, free: SWAP_TOOLS.newsFree, step: SWAP_TOOLS.newsStep, together: true });      // a lineup in several contests moves as one (2026-12-30, Jon); the Position swap goes contest by contest
   var z = function () { return { top1: 0, cash: 0, ev: 0 }; }, bad = 0;
   var out = res.proposals.map(function (q) {
     var c = contestOf((ours.find(function (r) { return r.entryId === q.entryId; }) || {}).contestId), steps = q.next ? q.steps : [];
@@ -11139,6 +11143,7 @@ function rowChange(e) {
     var v = parseFloat(e.target.value), b0 = proj(r); if (swbOn()) { swcKeep([id]); swcActsPaint(); }
     if (state.mm) delete state.mm[id];        // typed: off his minutes
     if (isNaN(v) || Math.abs(v - r.fp_dk) < 0.05) delete state.proj[id]; else state.proj[id] = v;
+    if (r.late) applyOuts();        // a player DraftKings added late is in the pool once he has a Proj
     if (Math.abs(proj(r) - b0) >= 0.005) nudgeLog(r, b0, state.proj[id] != null ? "edit" : "clear");
   } else if (e.target.classList.contains("cap") || e.target.classList.contains("floor")) {
     var m = e.target.classList.contains("cap") ? state.cap : state.floor;
