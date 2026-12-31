@@ -869,19 +869,19 @@
   },
   "45567271": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": "2026-10-16",
-   "headline": "Granted eligibility",
+   "rw": "IN",
+   "on": true,
+   "date": "2026-12-31",
+   "headline": "Set to return vs. Marquette",
    "url": "https://www.rotowire.com/cbasketball/player/fredrick-king-20519",
    "pos": "C"
   },
   "45567272": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": "2026-10-16",
-   "headline": "Granted eligibility",
+   "rw": "IN",
+   "on": true,
+   "date": "2026-12-31",
+   "headline": "Set to return vs. Marquette",
    "url": "https://www.rotowire.com/cbasketball/player/fredrick-king-20519",
    "pos": "C"
   },
@@ -2631,5 +2631,5 @@
    }
   ]
  },
- "at": "2026-12-31T21:13:45Z"
+ "at": "2026-12-31T21:19:48Z"
 }
