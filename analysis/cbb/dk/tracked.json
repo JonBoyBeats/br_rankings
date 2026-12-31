@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "CBB results: what we track",
-  "generated": "2026-12-30T17:07Z",
-  "through": "2026-12-29",
+  "generated": "2026-12-31T16:32Z",
+  "through": "2026-12-30",
   "freeze": "CBB process frozen 2026-12-16 to the week of 2027-01-04",
-  "source_grades_at": "2026-12-30T16:26:42Z"
+  "source_grades_at": "2026-12-31T14:25:11Z"
  },
  "sections": [
   {
@@ -571,8 +571,8 @@
       [
        "Share of the bank holding one",
        "21%",
-       "15% (29)",
-       "5% to 26%",
+       "15% (30)",
+       "5% to 25%",
        "Clean"
       ],
       [
@@ -653,9 +653,9 @@
     {
      "id": "3a",
      "name": "Ownership miss vs real",
-     "value": "2.32 (mean of nights)",
+     "value": "2.39 (mean of nights)",
      "verdict": "Keep",
-     "n": 1301,
+     "n": 1283,
      "nights": 7,
      "window": "rolling 7",
      "baseline": "2.28 (the first 7 nights from 2026-12-15); reference 2.12 (research rebuild, different measure)",
@@ -674,18 +674,6 @@
       "Worse > 2 SE"
      ],
      "rows": [
-      [
-       "2026-12-19",
-       "158509",
-       891,
-       292,
-       1.34,
-       0.19,
-       10.89,
-       3.16,
-       0.77,
-       ""
-      ],
       [
        "2026-12-19",
        "158512",
@@ -757,6 +745,18 @@
        5.9,
        0.79,
        ""
+      ],
+      [
+       "2026-12-30",
+       "158965",
+       1380,
+       274,
+       1.86,
+       0.28,
+       16.1,
+       4.11,
+       0.96,
+       ""
       ]
      ],
      "note": null,
@@ -773,26 +773,26 @@
        ],
        "rows": [
         [
-         "2026-12-20_158514",
-         2.42,
-         2.32,
-         2.26,
-         2.17,
-         2.15
+         "2026-12-28_158524",
+         3.47,
+         3.04,
+         3.08,
+         2.92,
+         2.92
         ],
         [
          "mean",
-         2.42,
-         2.32,
-         2.26,
-         2.17,
-         2.15
+         3.47,
+         3.04,
+         3.08,
+         2.92,
+         2.92
         ],
         [
          "nights worse than the step before",
          null,
          0,
-         0,
+         1,
          0,
          0
         ]
@@ -808,10 +808,10 @@
        ],
        "rows": [
         [
-         "2026-12-20_158514",
-         2.48,
-         2.15,
-         -0.33
+         "2026-12-28_158524",
+         3.29,
+         2.92,
+         -0.37
         ]
        ]
       },
@@ -827,12 +827,12 @@
        ],
        "rows": [
         [
-         "2026-12-20_158514",
-         1.67,
-         -3.1,
-         -1.59,
-         0.96,
-         0.49
+         "2026-12-28_158524",
+         0.17,
+         -1.14,
+         1.82,
+         -2.45,
+         0.97
         ]
        ]
       }
@@ -847,95 +847,17 @@
     {
      "id": "4a",
      "name": "Pay-line miss by contest type",
-     "value": "4.46 pooled (our-entries weighted)",
-     "verdict": "Reading: 1 of 7 nights",
-     "n": 3,
-     "nights": 1,
-     "window": "rolling 7",
-     "baseline": "set from the first 7 nights from 2026-12-17 (1 so far); reference paybase-1216 7.533 (200 harness draws, different estimator)",
-     "method": "The page's own P+D field for each contest's type (the nightly headless save: mains -> main, flagship, sharp -> small_sharp, small) against the contest's real standings without our entries, both scored on the night's DK points. 50 draws of min(N', field) lineups; a paying place maps by rank share. Places: flat payouts -> last paid, 5th, 10th; top-heavy -> 1st, last paid. Contest MAE = mean |sim - real| over its places; a night = the contests we entered, weighted by our entries.",
-     "feeds": "3a (the ownership the field is drawn toward), plus Jon's Outs / X through Build field.",
-     "columns": [
-      "Type",
-      "Contests",
-      "Our entries",
-      "MAE",
-      "Bias",
-      "Nights",
-      "paybase MAE"
-     ],
-     "rows": [
-      [
-       "mains",
-       3,
-       51,
-       4.46,
-       -0.61,
-       1,
-       6.895
-      ]
-     ],
-     "note": null,
-     "extra": [
-      {
-       "title": "Field vs real, each ours (the page's field, 10 draws) against the real field without our entries: dead slots %, unspent salary $, duplicate rate %, top-5 combined ownership %; \"Test it: <x>\" if one leans the same way on 6 of 7 nights by more than 2 x SE",
-       "columns": [
-        "Measure",
-        "Ours (sim)",
-        "Real",
-        "Mean sim - real",
-        "Nights sim > real by 2 SE",
-        "Nights sim < real by 2 SE"
-       ],
-       "rows": [
-        [
-         "dead",
-         0.0,
-         0.13,
-         -0.13,
-         0,
-         1
-        ],
-        [
-         "unspent",
-         150.11,
-         135.27,
-         14.84,
-         0,
-         0
-        ],
-        [
-         "dup_rate",
-         21.98,
-         23.83,
-         -1.85,
-         0,
-         0
-        ],
-        [
-         "top5",
-         201.31,
-         171.2,
-         30.1,
-         1,
-         0
-        ]
-       ]
-      },
-      {
-       "title": "Pay-line MAE by night (pooled, our-entries weighted)",
-       "columns": [
-        "Slate",
-        "MAE"
-       ],
-       "rows": [
-        [
-         "2026-12-20_158514",
-         4.46
-        ]
-       ]
-      }
-     ]
+     "value": null,
+     "verdict": null,
+     "n": null,
+     "nights": 0,
+     "window": null,
+     "baseline": null,
+     "method": "",
+     "feeds": "",
+     "columns": [],
+     "rows": [],
+     "note": "no data tonight: battle-royale-research did not send this line (tracked: ok)"
     }
    ]
   },
@@ -946,7 +868,7 @@
     {
      "id": "5a",
      "name": "Bank coverage: real top 100 within 2",
-     "value": "64.8%",
+     "value": "64.9%",
      "verdict": "Holding",
      "n": 2600,
      "nights": 7,
@@ -962,83 +884,83 @@
      "rows": [
       [
        "AP2 base",
-       51.3,
-       1800
+       54.4,
+       1400
       ],
       [
        "AP2 bust",
-       13.6,
-       1800
+       17.4,
+       1400
       ],
       [
        "AP2 shock",
-       11.7,
-       1800
+       14.9,
+       1400
       ],
       [
        "bands",
        0.0,
-       800
+       1200
       ],
       [
        "cores",
        0.0,
-       800
+       1200
       ],
       [
        "cost_at",
        0.0,
-       800
+       1200
       ],
       [
        "cost_base",
        0.0,
-       800
+       1200
       ],
       [
        "cut",
        0.0,
-       800
+       1200
       ],
       [
        "entries",
        0.1,
-       800
+       1200
       ],
       [
        "fades",
        0.1,
-       800
+       1200
       ],
       [
        "got",
-       0.0,
-       800
+       0.1,
+       1200
       ],
       [
        "nat",
        0.0,
-       800
+       1200
       ],
       [
        "pieces",
-       0.5,
-       800
+       0.3,
+       1200
       ],
       [
        "sheet_saved_at",
        0.0,
-       800
+       1200
       ],
       [
        "variant",
-       23.3,
-       1800
+       17.9,
+       1400
       ],
       [
        "version",
        0.1,
-       800
+       1200
       ]
      ],
      "note": null
@@ -1063,14 +985,6 @@
       "6a / 5a"
      ],
      "rows": [
-      [
-       "2026-12-19",
-       "158509",
-       59.5,
-       53.8,
-       null,
-       0.9
-      ],
       [
        "2026-12-19",
        "158512",
@@ -1118,6 +1032,14 @@
        69.1,
        null,
        0.75
+      ],
+      [
+       "2026-12-30",
+       "158965",
+       60.5,
+       53.8,
+       null,
+       0.89
       ]
      ],
      "note": null
@@ -1143,15 +1065,15 @@
      "rows": [
       [
        "flagship",
-       73.0,
-       56.0,
+       74.6,
+       62.0,
        15.0,
-       0.27
+       0.24
       ],
       [
        "main",
-       62.8,
-       48.0,
+       62.6,
+       47.8,
        10.1,
        0.21
       ]
@@ -1167,7 +1089,7 @@
     {
      "id": "7b",
      "name": "$ net per night by contest type",
-     "value": "-$484.36 on $846.40 fees (season -$1488.23)",
+     "value": "-$332.81 on $897.40 fees (season -$1458.48)",
      "verdict": null,
      "n": 7,
      "nights": 7,
@@ -1185,15 +1107,6 @@
       "Night"
      ],
      "rows": [
-      [
-       "2026-12-19",
-       "158509",
-       -90.0,
-       -22.8,
-       -9.0,
-       null,
-       -121.8
-      ],
       [
        "2026-12-19",
        "158512",
@@ -1247,6 +1160,15 @@
        null,
        null,
        -77.85
+      ],
+      [
+       "2026-12-30",
+       "158965",
+       30.0,
+       -0.25,
+       null,
+       null,
+       29.75
       ]
      ],
      "note": null
@@ -1283,9 +1205,9 @@
     {
      "id": "8a",
      "name": "Swap money: swapped vs unswapped",
-     "value": "-$215.82 last 7 (season +$84.76)",
+     "value": "-$86.59 last 7 (season +$160.01)",
      "verdict": "Keep",
-     "n": 211,
+     "n": 196,
      "nights": 7,
      "window": "rolling 7 plus season",
      "baseline": "$0 (no swap)",
@@ -1301,15 +1223,6 @@
       "Below -2 SE"
      ],
      "rows": [
-      [
-       "2026-12-18",
-       "158507",
-       65,
-       -53.98,
-       47.52,
-       -631.0,
-       ""
-      ],
       [
        "2026-12-19",
        "158509",
@@ -1362,6 +1275,15 @@
        0.1,
        null,
        22.5,
+       ""
+      ],
+      [
+       "2026-12-30",
+       "158965",
+       50,
+       75.25,
+       74.95,
+       285.8,
        ""
       ]
      ],

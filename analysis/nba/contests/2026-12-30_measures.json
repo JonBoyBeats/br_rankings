@@ -1,0 +1,3878 @@
+{
+ "date": "2026-12-30",
+ "slate": "nba_wed_main",
+ "contests": [
+  {
+   "contest": "Hump Day Hoops",
+   "contest_id": "a6ad73fc-4d3e-430f-87e9-2597ceddfba4",
+   "entries": 12966,
+   "pods": 2161,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 12966,
+    "win": 299.4,
+    "median": 209.6,
+    "top1": 261.2,
+    "top1_over_median": 51.6,
+    "top5": 247.1,
+    "top5_over_median": 37.5,
+    "top10": 239.5,
+    "top10_over_median": 29.9,
+    "top20": 229.1,
+    "top20_over_median": 19.5
+   },
+   "drafted_curve": [
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 2.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 5.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 14.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Lauri Markkanen",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 19.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 25.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 25.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 27.8,
+     "drafted": 99.8
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 29.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 31.2,
+     "drafted": 99.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 31.5,
+     "drafted": 99.9
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 33.0,
+     "drafted": 93.9
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 33.5,
+     "drafted": 97.6
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 34.2,
+     "drafted": 96.7
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 34.2,
+     "drafted": 88.9
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 34.6,
+     "drafted": 73.7
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 34.7,
+     "drafted": 76.9
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 34.9,
+     "drafted": 49.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 35.4,
+     "drafted": 29.9
+    },
+    {
+     "player": "Jalen Duren",
+     "adp": 35.4,
+     "drafted": 24.6
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.6,
+     "drafted": 16.8
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 35.7,
+     "drafted": 14.4
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.7,
+     "drafted": 11.5
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 35.8,
+     "drafted": 8.3
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 35.9,
+     "drafted": 60.5
+    },
+    {
+     "player": "Reed Sheppard",
+     "adp": 35.9,
+     "drafted": 25.0
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 35.9,
+     "drafted": 6.2
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.9,
+     "drafted": 3.1
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 35.9,
+     "drafted": 3.7
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 35.9,
+     "drafted": 7.5
+    },
+    {
+     "player": "Jaren Jackson Jr.",
+     "adp": 35.9,
+     "drafted": 2.9
+    },
+    {
+     "player": "Marcus Smart",
+     "adp": 36.0,
+     "drafted": 1.3
+    },
+    {
+     "player": "Caleb Wilson",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Oso Ighodaro",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 1.5
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 36.0,
+     "drafted": 1.9
+    },
+    {
+     "player": "Adem Bona",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "John Ukomadu",
+     "adp": 36.0,
+     "drafted": 0.3
+    },
+    {
+     "player": "Bub Carrington",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 36.0,
+     "drafted": 0.5
+    },
+    {
+     "player": "Herb Jones",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Baylor Scheierman",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Cam Thomas",
+     "adp": 36.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "Allen Graves",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Deandre Ayton",
+     "adp": 36.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": null,
+     "drafted": 0.6
+    },
+    {
+     "player": "3d902e68",
+     "adp": null,
+     "drafted": 0.0
+    },
+    {
+     "player": "Joel Embiid",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "1270856d",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "LeBron James",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "26da7555",
+     "adp": null,
+     "drafted": 0.0
+    },
+    {
+     "player": "c4461a68",
+     "adp": null,
+     "drafted": 0.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Neemias Queta",
+    "adp": 31.2,
+    "drafted": 99.0
+   },
+   "drafted_bands": {
+    "99.5+": 27,
+    "60-99.5": 8,
+    "10-60": 7,
+    "<10": 33
+   },
+   "value": {
+    "field_fpoe": 16.0,
+    "top1_fpoe": 77.8,
+    "field_breakers": 2.14,
+    "top1_breakers": 4.43
+   },
+   "pairs": [
+    {
+     "pair": "Jayson Tatum + Trae Young",
+     "rounds": "1/2",
+     "share": 7.3,
+     "lift": 3.06
+    },
+    {
+     "pair": "Jayson Tatum + Zion Williamson",
+     "rounds": "1/3",
+     "share": 5.4,
+     "lift": 2.25
+    },
+    {
+     "pair": "Jayson Tatum + Miles Bridges",
+     "rounds": "1/4",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "Ausar Thompson + Lauri Markkanen",
+     "rounds": "2/3",
+     "share": 4.9,
+     "lift": 2.05
+    },
+    {
+     "pair": "Devin Booker + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 4.8,
+     "lift": 2.03
+    },
+    {
+     "pair": "Jalen Brunson + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 4.7,
+     "lift": 1.99
+    },
+    {
+     "pair": "Jalen Brunson + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 4.7,
+     "lift": 1.96
+    },
+    {
+     "pair": "Trae Young + Miles Bridges",
+     "rounds": "2/4",
+     "share": 4.7,
+     "lift": 1.96
+    },
+    {
+     "pair": "Jayson Tatum + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.6,
+     "lift": 1.95
+    },
+    {
+     "pair": "Devin Booker + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Jayson Tatum + Derrick White",
+     "rounds": "1/4",
+     "share": 4.6,
+     "lift": 1.92
+    },
+    {
+     "pair": "Jalen Brunson + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 4.3,
+     "lift": 1.79
+    },
+    {
+     "pair": "Trae Young + Josh Giddey",
+     "rounds": "2/4",
+     "share": 4.2,
+     "lift": 1.78
+    },
+    {
+     "pair": "Ausar Thompson + Jakob Poeltl",
+     "rounds": "2/5",
+     "share": 4.2,
+     "lift": 1.77
+    },
+    {
+     "pair": "Trae Young + Derrick White",
+     "rounds": "2/4",
+     "share": 4.2,
+     "lift": 1.77
+    },
+    {
+     "pair": "Alperen Sengun + Zion Williamson",
+     "rounds": "1/3",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Ausar Thompson + Jeremiah Fears",
+     "rounds": "2/5",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Alperen Sengun + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Alperen Sengun + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Jalen Brunson + Neemias Queta",
+     "rounds": "1/5",
+     "share": 4.1,
+     "lift": 1.74
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.71
+    },
+    {
+     "pair": "Karl-Anthony Towns + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.1,
+     "lift": 1.71
+    },
+    {
+     "pair": "Jayson Tatum + Josh Giddey",
+     "rounds": "1/4",
+     "share": 4.1,
+     "lift": 1.71
+    },
+    {
+     "pair": "Alperen Sengun + Miles Bridges",
+     "rounds": "1/4",
+     "share": 4.0,
+     "lift": 1.7
+    },
+    {
+     "pair": "Devin Booker + OG Anunoby",
+     "rounds": "1/5",
+     "share": 4.0,
+     "lift": 1.73
+    }
+   ],
+   "cores": [
+    {
+     "core": "Jayson Tatum + Trae Young + Zion Williamson",
+     "share": 2.0
+    },
+    {
+     "core": "Lauri Markkanen + Devin Booker + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Keyonte George + Jayson Tatum + Trae Young",
+     "share": 1.3
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Ausar Thompson",
+     "share": 1.2
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Trae Young",
+     "share": 1.1
+    },
+    {
+     "core": "Alperen Sengun + Zion Williamson + Yaxel Lendeborg",
+     "share": 1.0
+    },
+    {
+     "core": "Keyonte George + Jayson Tatum + Zion Williamson",
+     "share": 0.9
+    },
+    {
+     "core": "Paul George + Karl-Anthony Towns + Yaxel Lendeborg",
+     "share": 0.9
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Collin Murray-Boyles",
+     "share": 0.8
+    },
+    {
+     "core": "Lauri Markkanen + Tyrese Maxey + Ausar Thompson",
+     "share": 0.8
+    },
+    {
+     "core": "Lauri Markkanen + Devin Booker + Collin Murray-Boyles",
+     "share": 0.8
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + AJ Dybantsa",
+     "share": 0.8
+    },
+    {
+     "core": "AJ Dybantsa + Tyrese Maxey + RJ Barrett",
+     "share": 0.8
+    },
+    {
+     "core": "Keyonte George + Alperen Sengun + Zion Williamson",
+     "share": 0.8
+    },
+    {
+     "core": "Paul George + Alperen Sengun + Yaxel Lendeborg",
+     "share": 0.8
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Devin Booker (6) + Ausar Thompson (7)",
+      "share": 4.8,
+      "lift": 2.03,
+      "top1": 0,
+      "avg_points": 202.8
+     },
+     {
+      "pair": "Jalen Brunson (5) + Ausar Thompson (7)",
+      "share": 4.7,
+      "lift": 1.96,
+      "top1": 0,
+      "avg_points": 196.0
+     },
+     {
+      "pair": "Jalen Brunson (5) + Collin Murray-Boyles (8)",
+      "share": 3.6,
+      "lift": 1.49,
+      "top1": 0,
+      "avg_points": 189.4
+     },
+     {
+      "pair": "Devin Booker (6) + Collin Murray-Boyles (8)",
+      "share": 3.0,
+      "lift": 1.28,
+      "top1": 0,
+      "avg_points": 202.4
+     },
+     {
+      "pair": "Jalen Brunson (5) + Devin Booker (6)",
+      "share": 1.0,
+      "lift": 0.41,
+      "top1": 0,
+      "avg_points": 208.2
+     },
+     {
+      "pair": "Ausar Thompson (7) + Collin Murray-Boyles (8)",
+      "share": 0.6,
+      "lift": 0.25,
+      "top1": 0,
+      "avg_points": 190.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 1,
+      "teams": 2161,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 11.7,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 199.1
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Trae Young (12)",
+        "of_anchor": 7.6,
+        "share": 1.3,
+        "top1": 3,
+        "avg_points": 213.9
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Amen Thompson (17)",
+        "of_anchor": 6.9,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 208.9
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Paul George (14)",
+        "of_anchor": 6.5,
+        "share": 1.1,
+        "top1": 2,
+        "avg_points": 213.8
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (13) + Amen Thompson (17)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 205.1
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 5.3,
+        "share": 0.9,
+        "top1": 1,
+        "avg_points": 207.9
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + AJ Dybantsa (15)",
+        "of_anchor": 4.9,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 204.7
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 215.1
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 2,
+      "teams": 2161,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 5.7,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 201.6
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 4.8,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 197.8
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 4.7,
+        "share": 0.8,
+        "top1": 1,
+        "avg_points": 215.7
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 208.6
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + Amen Thompson (17)",
+        "of_anchor": 4.1,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 198.7
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Amen Thompson (17)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 211.6
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Paul George (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 211.0
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Trae Young (12)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 207.2
+       }
+      ]
+     },
+     {
+      "anchor": "Karl-Anthony Towns",
+      "adp_rank": 3,
+      "teams": 2161,
+      "combos": [
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 5.2,
+        "share": 0.9,
+        "top1": 2,
+        "avg_points": 221.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Amen Thompson (17)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 1,
+        "avg_points": 216.0
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 4.3,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 207.7
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + AJ Dybantsa (15)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 214.8
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Paul George (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 223.9
+       },
+       {
+        "combo": "Karl-Anthony Towns + RJ Barrett (9) + Paul George (14)",
+        "of_anchor": 3.7,
+        "share": 0.6,
+        "top1": 7,
+        "avg_points": 231.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + VJ Edgecombe (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 204.4
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 3.5,
+        "share": 0.6,
+        "top1": 2,
+        "avg_points": 220.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 12811,
+    "am_share": 37.6,
+    "by_hour_pt": {
+     "03": 620,
+     "06": 495,
+     "07": 409,
+     "08": 475,
+     "09": 688,
+     "10": 1059,
+     "11": 1073,
+     "12": 1247,
+     "13": 1489,
+     "14": 2436,
+     "15": 1343,
+     "18": 107,
+     "19": 229,
+     "23": 1141
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Buzzer Beater",
+   "contest_id": "eb1882a5-d827-4dec-9eac-79ff0457f2cd",
+   "entries": 3000,
+   "pods": 500,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 3000,
+    "win": 283.6,
+    "median": 209.2,
+    "top1": 262.7,
+    "top1_over_median": 53.5,
+    "top5": 246.8,
+    "top5_over_median": 37.6,
+    "top10": 239.0,
+    "top10_over_median": 29.8,
+    "top20": 229.1,
+    "top20_over_median": 19.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 2.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 5.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 14.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Lauri Markkanen",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 19.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 25.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 25.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 27.8,
+     "drafted": 99.6
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 29.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 31.2,
+     "drafted": 99.8
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 31.5,
+     "drafted": 99.6
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 33.0,
+     "drafted": 97.8
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 33.5,
+     "drafted": 97.6
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 34.2,
+     "drafted": 89.2
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 34.2,
+     "drafted": 95.2
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 34.6,
+     "drafted": 79.4
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 34.7,
+     "drafted": 74.8
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 34.9,
+     "drafted": 60.6
+    },
+    {
+     "player": "Jalen Duren",
+     "adp": 35.4,
+     "drafted": 32.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 35.4,
+     "drafted": 37.0
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.6,
+     "drafted": 22.6
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 35.7,
+     "drafted": 14.8
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.7,
+     "drafted": 13.8
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 35.8,
+     "drafted": 10.0
+    },
+    {
+     "player": "Reed Sheppard",
+     "adp": 35.9,
+     "drafted": 13.2
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 35.9,
+     "drafted": 36.4
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 35.9,
+     "drafted": 4.4
+    },
+    {
+     "player": "Jaren Jackson Jr.",
+     "adp": 35.9,
+     "drafted": 2.0
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.9,
+     "drafted": 5.4
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 35.9,
+     "drafted": 4.8
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 35.9,
+     "drafted": 1.0
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Caleb Wilson",
+     "adp": 36.0,
+     "drafted": 0.4
+    },
+    {
+     "player": "Adem Bona",
+     "adp": 36.0,
+     "drafted": 0.6
+    },
+    {
+     "player": "Kevin Huerter",
+     "adp": 36.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "John Ukomadu",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Mitchell Robinson",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Marcus Smart",
+     "adp": 36.0,
+     "drafted": 1.0
+    },
+    {
+     "player": "Gui Santos",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 36.0,
+     "drafted": 0.2
+    },
+    {
+     "player": "Kevin Durant",
+     "adp": null,
+     "drafted": 1.0
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": null,
+     "drafted": 1.0
+    },
+    {
+     "player": "Joel Embiid",
+     "adp": null,
+     "drafted": 0.8
+    },
+    {
+     "player": "LeBron James",
+     "adp": null,
+     "drafted": 0.2
+    }
+   ],
+   "first_below_100": {
+    "player": "Dejounte Murray",
+    "adp": 33.0,
+    "drafted": 97.8
+   },
+   "drafted_bands": {
+    "99.5+": 28,
+    "60-99.5": 7,
+    "10-60": 8,
+    "<10": 21
+   },
+   "value": {
+    "field_fpoe": 15.7,
+    "top1_fpoe": 80.0,
+    "field_breakers": 2.15,
+    "top1_breakers": 4.26
+   },
+   "pairs": [
+    {
+     "pair": "Jayson Tatum + Trae Young",
+     "rounds": "1/2",
+     "share": 7.0,
+     "lift": 2.94
+    },
+    {
+     "pair": "Devin Booker + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 5.6,
+     "lift": 2.37
+    },
+    {
+     "pair": "Jayson Tatum + Josh Giddey",
+     "rounds": "1/4",
+     "share": 5.2,
+     "lift": 2.17
+    },
+    {
+     "pair": "Jayson Tatum + Zion Williamson",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Devin Booker + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 5.1,
+     "lift": 2.16
+    },
+    {
+     "pair": "Ausar Thompson + Lauri Markkanen",
+     "rounds": "2/3",
+     "share": 5.1,
+     "lift": 2.13
+    },
+    {
+     "pair": "Jayson Tatum + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.04
+    },
+    {
+     "pair": "Jayson Tatum + Derrick White",
+     "rounds": "1/4",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Jayson Tatum + Miles Bridges",
+     "rounds": "1/4",
+     "share": 4.6,
+     "lift": 1.95
+    },
+    {
+     "pair": "Trae Young + Josh Giddey",
+     "rounds": "2/4",
+     "share": 4.6,
+     "lift": 1.95
+    },
+    {
+     "pair": "Ausar Thompson + Neemias Queta",
+     "rounds": "2/5",
+     "share": 4.4,
+     "lift": 1.85
+    },
+    {
+     "pair": "Alperen Sengun + Miles Bridges",
+     "rounds": "1/4",
+     "share": 4.4,
+     "lift": 1.83
+    },
+    {
+     "pair": "Karl-Anthony Towns + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.3,
+     "lift": 1.82
+    },
+    {
+     "pair": "Trae Young + Derrick White",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.82
+    },
+    {
+     "pair": "Keyonte George + Derrick White",
+     "rounds": "2/4",
+     "share": 4.3,
+     "lift": 1.82
+    },
+    {
+     "pair": "Ausar Thompson + Jabari Smith Jr.",
+     "rounds": "2/6",
+     "share": 4.3,
+     "lift": 1.91
+    },
+    {
+     "pair": "Lauri Markkanen + Neemias Queta",
+     "rounds": "3/5",
+     "share": 4.3,
+     "lift": 1.82
+    },
+    {
+     "pair": "Jalen Brunson + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 4.2,
+     "lift": 1.78
+    },
+    {
+     "pair": "Devin Booker + Jakob Poeltl",
+     "rounds": "1/5",
+     "share": 4.2,
+     "lift": 1.79
+    },
+    {
+     "pair": "Karl-Anthony Towns + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 4.2,
+     "lift": 1.78
+    },
+    {
+     "pair": "Jalen Brunson + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Tyrese Maxey + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 4.2,
+     "lift": 1.75
+    },
+    {
+     "pair": "Devin Booker + OG Anunoby",
+     "rounds": "1/5",
+     "share": 4.1,
+     "lift": 1.78
+    },
+    {
+     "pair": "Ausar Thompson + Dejounte Murray",
+     "rounds": "2/5",
+     "share": 4.1,
+     "lift": 1.78
+    },
+    {
+     "pair": "Devin Booker + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 4.1,
+     "lift": 1.72
+    }
+   ],
+   "cores": [
+    {
+     "core": "Lauri Markkanen + Devin Booker + Ausar Thompson",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + Zion Williamson",
+     "share": 1.7
+    },
+    {
+     "core": "Keyonte George + Jayson Tatum + Trae Young",
+     "share": 1.2
+    },
+    {
+     "core": "Alperen Sengun + Zion Williamson + Yaxel Lendeborg",
+     "share": 1.1
+    },
+    {
+     "core": "Keyonte George + Jayson Tatum + Zion Williamson",
+     "share": 1.1
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Trae Young",
+     "share": 1.1
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + AJ Dybantsa",
+     "share": 1.0
+    },
+    {
+     "core": "VJ Edgecombe + Devin Booker + Ausar Thompson",
+     "share": 1.0
+    },
+    {
+     "core": "Keyonte George + Paul George + Alperen Sengun",
+     "share": 1.0
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Ausar Thompson",
+     "share": 1.0
+    },
+    {
+     "core": "Paul George + Karl-Anthony Towns + Yaxel Lendeborg",
+     "share": 0.9
+    },
+    {
+     "core": "Lauri Markkanen + Tyrese Maxey + Ausar Thompson",
+     "share": 0.9
+    },
+    {
+     "core": "AJ Dybantsa + Tyrese Maxey + RJ Barrett",
+     "share": 0.8
+    },
+    {
+     "core": "Lauri Markkanen + Devin Booker + Collin Murray-Boyles",
+     "share": 0.8
+    },
+    {
+     "core": "AJ Dybantsa + Tyrese Maxey + Collin Murray-Boyles",
+     "share": 0.8
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Devin Booker (6) + Ausar Thompson (7)",
+      "share": 5.6,
+      "lift": 2.37,
+      "top1": 1,
+      "avg_points": 204.7
+     },
+     {
+      "pair": "Jalen Brunson (5) + Ausar Thompson (7)",
+      "share": 4.2,
+      "lift": 1.78,
+      "top1": 0,
+      "avg_points": 193.7
+     },
+     {
+      "pair": "Jalen Brunson (5) + Collin Murray-Boyles (8)",
+      "share": 3.8,
+      "lift": 1.58,
+      "top1": 0,
+      "avg_points": 191.4
+     },
+     {
+      "pair": "Devin Booker (6) + Collin Murray-Boyles (8)",
+      "share": 3.0,
+      "lift": 1.26,
+      "top1": 0,
+      "avg_points": 199.7
+     },
+     {
+      "pair": "Jalen Brunson (5) + Devin Booker (6)",
+      "share": 1.0,
+      "lift": 0.41,
+      "top1": 0,
+      "avg_points": 208.3
+     },
+     {
+      "pair": "Ausar Thompson (7) + Collin Murray-Boyles (8)",
+      "share": 0.8,
+      "lift": 0.35,
+      "top1": 0,
+      "avg_points": 192.9
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 1,
+      "teams": 500,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 10.4,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 196.6
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Trae Young (12)",
+        "of_anchor": 7.0,
+        "share": 1.2,
+        "top1": 1,
+        "avg_points": 206.5
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 204.6
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + AJ Dybantsa (15)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 197.5
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Paul George (14)",
+        "of_anchor": 6.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 212.3
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Amen Thompson (17)",
+        "of_anchor": 6.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 208.3
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 217.1
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (13) + Amen Thompson (17)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 208.9
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 2,
+      "teams": 500,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 6.6,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 196.1
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Paul George (14)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 208.5
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + VJ Edgecombe (18)",
+        "of_anchor": 4.4,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 188.9
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 203.2
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 4.0,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 208.5
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 214.1
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + VJ Edgecombe (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 191.6
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + Amen Thompson (17)",
+        "of_anchor": 3.4,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 201.7
+       }
+      ]
+     },
+     {
+      "anchor": "Karl-Anthony Towns",
+      "adp_rank": 3,
+      "teams": 500,
+      "combos": [
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 5.8,
+        "share": 1.0,
+        "top1": 1,
+        "avg_points": 224.6
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 4.6,
+        "share": 0.8,
+        "top1": 0,
+        "avg_points": 209.2
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + VJ Edgecombe (18)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 209.6
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Amen Thompson (17)",
+        "of_anchor": 4.2,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 220.5
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Paul George (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 1,
+        "avg_points": 223.9
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 222.6
+       },
+       {
+        "combo": "Karl-Anthony Towns + RJ Barrett (9) + Paul George (14)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 2,
+        "avg_points": 238.4
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + AJ Dybantsa (15)",
+        "of_anchor": 3.8,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 209.4
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 2954,
+    "am_share": 37.7,
+    "by_hour_pt": {
+     "03": 200,
+     "06": 102,
+     "07": 57,
+     "08": 131,
+     "09": 172,
+     "10": 212,
+     "11": 240,
+     "12": 312,
+     "13": 349,
+     "14": 661,
+     "15": 172,
+     "17": 1,
+     "18": 15,
+     "19": 46,
+     "23": 284
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "57fce43c-7913-4d99-83ce-0d7419f4b89f",
+   "entries": 672,
+   "pods": 112,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 672,
+    "win": 276.0,
+    "median": 208.6,
+    "top1": 263.1,
+    "top1_over_median": 54.5,
+    "top5": 250.6,
+    "top5_over_median": 42.0,
+    "top10": 243.3,
+    "top10_over_median": 34.7,
+    "top20": 229.9,
+    "top20_over_median": 21.3
+   },
+   "drafted_curve": [
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 2.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 5.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 14.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Lauri Markkanen",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 19.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 25.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 25.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 27.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 29.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 31.2,
+     "drafted": 96.4
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 31.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 33.0,
+     "drafted": 93.8
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 33.5,
+     "drafted": 92.9
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 34.2,
+     "drafted": 89.3
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 34.2,
+     "drafted": 95.5
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 34.6,
+     "drafted": 91.1
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 34.7,
+     "drafted": 68.8
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 34.9,
+     "drafted": 49.1
+    },
+    {
+     "player": "Jalen Duren",
+     "adp": 35.4,
+     "drafted": 41.1
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 35.4,
+     "drafted": 43.8
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.6,
+     "drafted": 18.8
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 35.7,
+     "drafted": 20.5
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.7,
+     "drafted": 7.1
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 35.8,
+     "drafted": 8.9
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 35.9,
+     "drafted": 40.2
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 35.9,
+     "drafted": 4.5
+    },
+    {
+     "player": "Reed Sheppard",
+     "adp": 35.9,
+     "drafted": 18.8
+    },
+    {
+     "player": "Jaren Jackson Jr.",
+     "adp": 35.9,
+     "drafted": 1.8
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 35.9,
+     "drafted": 0.9
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.9,
+     "drafted": 4.5
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 35.9,
+     "drafted": 0.9
+    },
+    {
+     "player": "Marcus Smart",
+     "adp": 36.0,
+     "drafted": 2.7
+    },
+    {
+     "player": "Adem Bona",
+     "adp": 36.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Tre Jones",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Caleb Wilson",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Cam Thomas",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "John Ukomadu",
+     "adp": 36.0,
+     "drafted": 0.9
+    },
+    {
+     "player": "Immanuel Quickley",
+     "adp": null,
+     "drafted": 0.9
+    },
+    {
+     "player": "Joel Embiid",
+     "adp": null,
+     "drafted": 0.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Neemias Queta",
+    "adp": 31.2,
+    "drafted": 96.4
+   },
+   "drafted_bands": {
+    "99.5+": 27,
+    "60-99.5": 7,
+    "10-60": 7,
+    "<10": 17
+   },
+   "value": {
+    "field_fpoe": 15.7,
+    "top1_fpoe": 81.2,
+    "field_breakers": 2.13,
+    "top1_breakers": 4.43
+   },
+   "pairs": [
+    {
+     "pair": "Jayson Tatum + Trae Young",
+     "rounds": "1/2",
+     "share": 6.7,
+     "lift": 2.81
+    },
+    {
+     "pair": "Ausar Thompson + Neemias Queta",
+     "rounds": "2/5",
+     "share": 5.5,
+     "lift": 2.4
+    },
+    {
+     "pair": "RJ Barrett + Jaylen Brown",
+     "rounds": "2/4",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jayson Tatum + Paul Reed",
+     "rounds": "1/5",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jalen Brunson + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jalen Brunson + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 5.2,
+     "lift": 2.19
+    },
+    {
+     "pair": "Jayson Tatum + Brandin Podziemski",
+     "rounds": "1/4",
+     "share": 5.1,
+     "lift": 2.12
+    },
+    {
+     "pair": "Amen Thompson + Paul Reed",
+     "rounds": "3/5",
+     "share": 5.1,
+     "lift": 2.12
+    },
+    {
+     "pair": "Amen Thompson + Jaylen Brown",
+     "rounds": "3/4",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "Jayson Tatum + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "Karl-Anthony Towns + Keyonte George",
+     "rounds": "1/2",
+     "share": 4.9,
+     "lift": 2.06
+    },
+    {
+     "pair": "Jalen Brunson + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Lauri Markkanen + Neemias Queta",
+     "rounds": "3/5",
+     "share": 4.8,
+     "lift": 2.07
+    },
+    {
+     "pair": "Jaylen Brown + Jabari Smith Jr.",
+     "rounds": "4/6",
+     "share": 4.8,
+     "lift": 2.09
+    },
+    {
+     "pair": "Karl-Anthony Towns + Miles Bridges",
+     "rounds": "1/4",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Keyonte George + Derrick White",
+     "rounds": "2/4",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Keyonte George + Josh Giddey",
+     "rounds": "2/4",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Tyrese Maxey + RJ Barrett",
+     "rounds": "1/2",
+     "share": 4.8,
+     "lift": 2.0
+    },
+    {
+     "pair": "Devin Booker + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Jayson Tatum + Zion Williamson",
+     "rounds": "1/3",
+     "share": 4.6,
+     "lift": 1.94
+    },
+    {
+     "pair": "Jalen Brunson + Neemias Queta",
+     "rounds": "1/5",
+     "share": 4.6,
+     "lift": 2.01
+    },
+    {
+     "pair": "Devin Booker + Jabari Smith Jr.",
+     "rounds": "1/6",
+     "share": 4.5,
+     "lift": 1.96
+    },
+    {
+     "pair": "Alperen Sengun + Derrick White",
+     "rounds": "1/4",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Ausar Thompson + Lauri Markkanen",
+     "rounds": "2/3",
+     "share": 4.5,
+     "lift": 1.88
+    },
+    {
+     "pair": "Devin Booker + Jaylen Brown",
+     "rounds": "1/4",
+     "share": 4.5,
+     "lift": 1.88
+    }
+   ],
+   "cores": [
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Ausar Thompson",
+     "share": 1.5
+    },
+    {
+     "core": "Keyonte George + Karl-Anthony Towns + Zion Williamson",
+     "share": 1.5
+    },
+    {
+     "core": "Keyonte George + Jayson Tatum + Zion Williamson",
+     "share": 1.3
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + Zion Williamson",
+     "share": 1.2
+    },
+    {
+     "core": "Jayson Tatum + Amen Thompson + Zion Williamson",
+     "share": 1.2
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Collin Murray-Boyles",
+     "share": 1.2
+    },
+    {
+     "core": "Paul George + Karl-Anthony Towns + RJ Barrett",
+     "share": 1.0
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Trae Young",
+     "share": 1.0
+    },
+    {
+     "core": "AJ Dybantsa + Devin Booker + Ausar Thompson",
+     "share": 1.0
+    },
+    {
+     "core": "Alperen Sengun + Zion Williamson + Yaxel Lendeborg",
+     "share": 1.0
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + AJ Dybantsa",
+     "share": 1.0
+    },
+    {
+     "core": "Lauri Markkanen + Devin Booker + Ausar Thompson",
+     "share": 0.9
+    },
+    {
+     "core": "VJ Edgecombe + RJ Barrett + Jalen Brunson",
+     "share": 0.9
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + AJ Dybantsa",
+     "share": 0.9
+    },
+    {
+     "core": "Keyonte George + Karl-Anthony Towns + AJ Dybantsa",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jalen Brunson (5) + Ausar Thompson (7)",
+      "share": 5.2,
+      "lift": 2.19,
+      "top1": 0,
+      "avg_points": 194.5
+     },
+     {
+      "pair": "Devin Booker (6) + Ausar Thompson (7)",
+      "share": 4.6,
+      "lift": 1.94,
+      "top1": 0,
+      "avg_points": 201.3
+     },
+     {
+      "pair": "Jalen Brunson (5) + Collin Murray-Boyles (8)",
+      "share": 3.6,
+      "lift": 1.5,
+      "top1": 0,
+      "avg_points": 189.2
+     },
+     {
+      "pair": "Devin Booker (6) + Collin Murray-Boyles (8)",
+      "share": 3.4,
+      "lift": 1.44,
+      "top1": 0,
+      "avg_points": 201.3
+     },
+     {
+      "pair": "Ausar Thompson (7) + Collin Murray-Boyles (8)",
+      "share": 1.0,
+      "lift": 0.44,
+      "top1": 0,
+      "avg_points": 197.9
+     },
+     {
+      "pair": "Jalen Brunson (5) + Devin Booker (6)",
+      "share": 0.6,
+      "lift": 0.25,
+      "top1": 0,
+      "avg_points": 217.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 1,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 8.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (13) + Amen Thompson (17)",
+        "of_anchor": 8.0,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 213.3
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 194.0
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Paul George (14)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 208.1
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + AJ Dybantsa (15)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 192.7
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (10) + Trae Young (12)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 205.5
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Amen Thompson (17)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 232.1
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (10) + Amen Thompson (17)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 216.4
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 2,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 7.1,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 182.0
+       },
+       {
+        "combo": "Alperen Sengun + Trae Young (12) + AJ Dybantsa (15)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 171.4
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Paul George (14)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 196.2
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + VJ Edgecombe (18)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 185.4
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 4.5,
+        "share": 0.7,
+        "top1": 0,
+        "avg_points": 196.9
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + AJ Dybantsa (15)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 195.1
+       },
+       {
+        "combo": "Alperen Sengun + Ausar Thompson (7) + Paul George (14)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 203.2
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + VJ Edgecombe (18)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 179.4
+       }
+      ]
+     },
+     {
+      "anchor": "Karl-Anthony Towns",
+      "adp_rank": 3,
+      "teams": 112,
+      "combos": [
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 8.9,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 200.9
+       },
+       {
+        "combo": "Karl-Anthony Towns + RJ Barrett (9) + Paul George (14)",
+        "of_anchor": 6.2,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 230.0
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + AJ Dybantsa (15)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 196.6
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Trae Young (12)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 211.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + AJ Dybantsa (15)",
+        "of_anchor": 5.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 203.7
+       },
+       {
+        "combo": "Karl-Anthony Towns + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 196.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 218.2
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + Lauri Markkanen (16)",
+        "of_anchor": 3.6,
+        "share": 0.6,
+        "top1": 0,
+        "avg_points": 207.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 638,
+    "am_share": 23.8,
+    "by_hour_pt": {
+     "03": 6,
+     "06": 5,
+     "07": 15,
+     "08": 12,
+     "09": 30,
+     "10": 42,
+     "11": 42,
+     "12": 42,
+     "13": 24,
+     "14": 96,
+     "15": 299,
+     "17": 6,
+     "23": 19
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Crossover",
+   "contest_id": "c6435bd7-8c4b-4e27-8620-a3fd505d0681",
+   "entries": 216,
+   "pods": 36,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 216,
+    "win": 273.2,
+    "median": 209.6,
+    "top1": 256.1,
+    "top1_over_median": 46.5,
+    "top5": 244.0,
+    "top5_over_median": 34.4,
+    "top10": 237.3,
+    "top10_over_median": 27.7,
+    "top20": 230.5,
+    "top20_over_median": 20.9
+   },
+   "drafted_curve": [
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 2.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 5.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 14.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Lauri Markkanen",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 19.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 25.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 25.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 27.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 29.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 31.2,
+     "drafted": 94.4
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 31.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 33.0,
+     "drafted": 97.2
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 33.5,
+     "drafted": 94.4
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 34.2,
+     "drafted": 77.8
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 34.2,
+     "drafted": 94.4
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 34.6,
+     "drafted": 77.8
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 34.7,
+     "drafted": 77.8
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 34.9,
+     "drafted": 47.2
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 35.4,
+     "drafted": 36.1
+    },
+    {
+     "player": "Jalen Duren",
+     "adp": 35.4,
+     "drafted": 13.9
+    },
+    {
+     "player": "Isaiah Joe",
+     "adp": 35.6,
+     "drafted": 11.1
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 35.7,
+     "drafted": 27.8
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.7,
+     "drafted": 13.9
+    },
+    {
+     "player": "Matas Buzelis",
+     "adp": 35.8,
+     "drafted": 11.1
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 35.9,
+     "drafted": 55.6
+    },
+    {
+     "player": "Jaren Jackson Jr.",
+     "adp": 35.9,
+     "drafted": 2.8
+    },
+    {
+     "player": "Reed Sheppard",
+     "adp": 35.9,
+     "drafted": 36.1
+    },
+    {
+     "player": "Nic Claxton",
+     "adp": 35.9,
+     "drafted": 8.3
+    },
+    {
+     "player": "Norman Powell",
+     "adp": 35.9,
+     "drafted": 2.8
+    },
+    {
+     "player": "Dominick Barlow",
+     "adp": 35.9,
+     "drafted": 5.6
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "John Ukomadu",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Marcus Smart",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 36.0,
+     "drafted": 2.8
+    },
+    {
+     "player": "Duncan Robinson",
+     "adp": 36.0,
+     "drafted": 2.8
+    }
+   ],
+   "first_below_100": {
+    "player": "Neemias Queta",
+    "adp": 31.2,
+    "drafted": 94.4
+   },
+   "drafted_bands": {
+    "99.5+": 27,
+    "60-99.5": 7,
+    "10-60": 9,
+    "<10": 9
+   },
+   "value": {
+    "field_fpoe": 15.7,
+    "top1_fpoe": 76.6,
+    "field_breakers": 2.14,
+    "top1_breakers": 3.67
+   },
+   "pairs": [
+    {
+     "pair": "Jalen Brunson + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Jayson Tatum + Trae Young",
+     "rounds": "1/2",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Jalen Brunson + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 6.9,
+     "lift": 2.92
+    },
+    {
+     "pair": "Trae Young + Miles Bridges",
+     "rounds": "2/4",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Alperen Sengun + Zion Williamson",
+     "rounds": "1/3",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Devin Booker + Jaylen Brown",
+     "rounds": "1/4",
+     "share": 6.0,
+     "lift": 2.53
+    },
+    {
+     "pair": "Karl-Anthony Towns + Paul Reed",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Tyrese Maxey + Jeremiah Fears",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "VJ Edgecombe + Neemias Queta",
+     "rounds": "3/5",
+     "share": 5.6,
+     "lift": 2.47
+    },
+    {
+     "pair": "Jalen Brunson + Jakob Poeltl",
+     "rounds": "1/5",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Alperen Sengun + Charles Bassey",
+     "rounds": "1/6",
+     "share": 5.6,
+     "lift": 3.0
+    },
+    {
+     "pair": "Jayson Tatum + Josh Giddey",
+     "rounds": "1/4",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Zion Williamson + Brandin Podziemski",
+     "rounds": "3/4",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Collin Murray-Boyles + Lauri Markkanen",
+     "rounds": "2/3",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Collin Murray-Boyles + Neemias Queta",
+     "rounds": "2/5",
+     "share": 5.6,
+     "lift": 2.47
+    },
+    {
+     "pair": "Trae Young + Derrick White",
+     "rounds": "2/4",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "Devin Booker + VJ Edgecombe",
+     "rounds": "1/3",
+     "share": 5.6,
+     "lift": 2.33
+    },
+    {
+     "pair": "AJ Dybantsa + Dejounte Murray",
+     "rounds": "3/5",
+     "share": 5.1,
+     "lift": 2.2
+    },
+    {
+     "pair": "Tyrese Maxey + Dejounte Murray",
+     "rounds": "1/5",
+     "share": 5.1,
+     "lift": 2.2
+    },
+    {
+     "pair": "RJ Barrett + Jaylen Brown",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "AJ Dybantsa + Jeremiah Fears",
+     "rounds": "3/5",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Paul George + OG Anunoby",
+     "rounds": "3/5",
+     "share": 5.1,
+     "lift": 2.26
+    },
+    {
+     "pair": "Devin Booker + OG Anunoby",
+     "rounds": "1/5",
+     "share": 5.1,
+     "lift": 2.26
+    },
+    {
+     "pair": "Yaxel Lendeborg + Derrick White",
+     "rounds": "2/4",
+     "share": 5.1,
+     "lift": 2.14
+    },
+    {
+     "pair": "Zion Williamson + Daniss Jenkins",
+     "rounds": "3/6",
+     "share": 5.1,
+     "lift": 2.75
+    }
+   ],
+   "cores": [
+    {
+     "core": "AJ Dybantsa + Tyrese Maxey + RJ Barrett",
+     "share": 1.9
+    },
+    {
+     "core": "Amen Thompson + RJ Barrett + Devin Booker",
+     "share": 1.9
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + AJ Dybantsa",
+     "share": 1.9
+    },
+    {
+     "core": "Keyonte George + Amen Thompson + Tyrese Maxey",
+     "share": 1.9
+    },
+    {
+     "core": "Paul George + Alperen Sengun + Yaxel Lendeborg",
+     "share": 1.9
+    },
+    {
+     "core": "Lauri Markkanen + Devin Booker + Collin Murray-Boyles",
+     "share": 1.4
+    },
+    {
+     "core": "Jaylen Brown + Jalen Brunson + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "VJ Edgecombe + RJ Barrett + Devin Booker",
+     "share": 1.4
+    },
+    {
+     "core": "Paul George + Jalen Brunson + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "AJ Dybantsa + Jalen Brunson + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Ausar Thompson",
+     "share": 1.4
+    },
+    {
+     "core": "Lauri Markkanen + Keyonte George + Karl-Anthony Towns",
+     "share": 0.9
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + Zion Williamson",
+     "share": 0.9
+    },
+    {
+     "core": "Paul George + Karl-Anthony Towns + Ausar Thompson",
+     "share": 0.9
+    },
+    {
+     "core": "Keyonte George + AJ Dybantsa + Jalen Brunson",
+     "share": 0.9
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jalen Brunson (5) + Ausar Thompson (7)",
+      "share": 6.9,
+      "lift": 2.92,
+      "top1": 0,
+      "avg_points": 196.2
+     },
+     {
+      "pair": "Devin Booker (6) + Ausar Thompson (7)",
+      "share": 3.2,
+      "lift": 1.36,
+      "top1": 1,
+      "avg_points": 207.5
+     },
+     {
+      "pair": "Devin Booker (6) + Collin Murray-Boyles (8)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 196.0
+     },
+     {
+      "pair": "Jalen Brunson (5) + Collin Murray-Boyles (8)",
+      "share": 2.8,
+      "lift": 1.17,
+      "top1": 0,
+      "avg_points": 196.0
+     },
+     {
+      "pair": "Jalen Brunson (5) + Devin Booker (6)",
+      "share": 0.5,
+      "lift": 0.19,
+      "top1": 0,
+      "avg_points": 236.0
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 1,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + AJ Dybantsa (15)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 200.0
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 183.6
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (10) + Trae Young (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 232.7
+       },
+       {
+        "combo": "Jayson Tatum + Zion Williamson (13) + Paul George (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 232.9
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 220.8
+       },
+       {
+        "combo": "Jayson Tatum + Keyonte George (11) + Trae Young (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 195.7
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (10) + Amen Thompson (17)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 212.8
+       },
+       {
+        "combo": "Jayson Tatum + RJ Barrett (9) + Zion Williamson (13)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 209.3
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 2,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 11.1,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 215.2
+       },
+       {
+        "combo": "Alperen Sengun + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 190.0
+       },
+       {
+        "combo": "Alperen Sengun + Collin Murray-Boyles (8) + Paul George (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 198.4
+       },
+       {
+        "combo": "Alperen Sengun + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 180.4
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + AJ Dybantsa (15)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 184.9
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + VJ Edgecombe (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 179.2
+       },
+       {
+        "combo": "Alperen Sengun + Zion Williamson (13) + Paul George (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 208.7
+       },
+       {
+        "combo": "Alperen Sengun + Keyonte George (11) + AJ Dybantsa (15)",
+        "of_anchor": 2.8,
+        "share": 0.5,
+        "top1": 0,
+        "avg_points": 225.8
+       }
+      ]
+     },
+     {
+      "anchor": "Karl-Anthony Towns",
+      "adp_rank": 3,
+      "teams": 36,
+      "combos": [
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Lauri Markkanen (16)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 221.7
+       },
+       {
+        "combo": "Karl-Anthony Towns + Ausar Thompson (7) + Paul George (14)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 214.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Zion Williamson (13) + VJ Edgecombe (18)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 183.4
+       },
+       {
+        "combo": "Karl-Anthony Towns + RJ Barrett (9) + Trae Young (12)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 217.2
+       },
+       {
+        "combo": "Karl-Anthony Towns + Yaxel Lendeborg (10) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 183.9
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + Amen Thompson (17)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 200.9
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + Lauri Markkanen (16)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 205.8
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + Zion Williamson (13)",
+        "of_anchor": 5.6,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 211.7
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 216,
+    "am_share": 28.2,
+    "by_hour_pt": {
+     "03": 4,
+     "08": 7,
+     "09": 20,
+     "10": 16,
+     "11": 14,
+     "12": 28,
+     "13": 46,
+     "14": 64,
+     "15": 15,
+     "23": 2
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "Pick & Roll",
+   "contest_id": "0da0cbf4-f830-4f14-9168-8664abd00b5f",
+   "entries": 24,
+   "pods": 4,
+   "pod_size": 6,
+   "cut_lines": {
+    "entries": 24,
+    "win": 248.5,
+    "median": 208.6,
+    "top1": 248.5,
+    "top1_over_median": 39.9,
+    "top5": 245.7,
+    "top5_over_median": 37.1,
+    "top10": 245.1,
+    "top10_over_median": 36.5,
+    "top20": 238.7,
+    "top20_over_median": 30.1
+   },
+   "drafted_curve": [
+    {
+     "player": "Jayson Tatum",
+     "adp": 1.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alperen Sengun",
+     "adp": 2.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 2.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Tyrese Maxey",
+     "adp": 4.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 5.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Ausar Thompson",
+     "adp": 7.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "adp": 8.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "RJ Barrett",
+     "adp": 9.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Yaxel Lendeborg",
+     "adp": 10.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Keyonte George",
+     "adp": 11.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Trae Young",
+     "adp": 12.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": 13.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul George",
+     "adp": 14.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "AJ Dybantsa",
+     "adp": 15.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Lauri Markkanen",
+     "adp": 17.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Amen Thompson",
+     "adp": 19.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "VJ Edgecombe",
+     "adp": 19.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Sarr",
+     "adp": 21.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 23.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derrick White",
+     "adp": 25.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Giddey",
+     "adp": 25.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Brandin Podziemski",
+     "adp": 26.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Paul Reed",
+     "adp": 27.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 29.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Neemias Queta",
+     "adp": 31.2,
+     "drafted": 75.0
+    },
+    {
+     "player": "Jakob Poeltl",
+     "adp": 31.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Dejounte Murray",
+     "adp": 33.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": 33.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Daniss Jenkins",
+     "adp": 34.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jabari Smith Jr.",
+     "adp": 34.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 34.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Charles Bassey",
+     "adp": 34.7,
+     "drafted": 50.0
+    },
+    {
+     "player": "Payton Pritchard",
+     "adp": 34.9,
+     "drafted": 25.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 35.4,
+     "drafted": 75.0
+    },
+    {
+     "player": "Ace Bailey",
+     "adp": 35.7,
+     "drafted": 25.0
+    },
+    {
+     "player": "Brandon Williams",
+     "adp": 35.7,
+     "drafted": 25.0
+    },
+    {
+     "player": "Reed Sheppard",
+     "adp": 35.9,
+     "drafted": 50.0
+    },
+    {
+     "player": "Jamal Shead",
+     "adp": 35.9,
+     "drafted": 25.0
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 35.9,
+     "drafted": 25.0
+    },
+    {
+     "player": "Kyshawn George",
+     "adp": null,
+     "drafted": 25.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Neemias Queta",
+    "adp": 31.2,
+    "drafted": 75.0
+   },
+   "drafted_bands": {
+    "99.5+": 32,
+    "60-99.5": 2,
+    "10-60": 8,
+    "<10": 0
+   },
+   "value": {
+    "field_fpoe": 14.9,
+    "top1_fpoe": 50.6,
+    "field_breakers": 2.12,
+    "top1_breakers": 3.0
+   },
+   "pairs": [
+    {
+     "pair": "Jaylen Brown + Jabari Smith Jr.",
+     "rounds": "4/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Devin Booker + Yaxel Lendeborg",
+     "rounds": "1/2",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Jalen Brunson + Ausar Thompson",
+     "rounds": "1/2",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Trae Young + Josh Giddey",
+     "rounds": "2/4",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Devin Booker + Josh Hart",
+     "rounds": "1/6",
+     "share": 12.5,
+     "lift": 5.25
+    },
+    {
+     "pair": "Keyonte George + Amen Thompson",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Karl-Anthony Towns + Keyonte George",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Karl-Anthony Towns + Alex Sarr",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Amen Thompson + Jakob Poeltl",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Karl-Anthony Towns + Jakob Poeltl",
+     "rounds": "1/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Yaxel Lendeborg + OG Anunoby",
+     "rounds": "2/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "RJ Barrett + Josh Hart",
+     "rounds": "2/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Brandin Podziemski + Josh Hart",
+     "rounds": "4/6",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Lauri Markkanen + Dejounte Murray",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Paul George + Lauri Markkanen",
+     "rounds": "3/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jalen Brunson + Lauri Markkanen",
+     "rounds": "1/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Lauri Markkanen + Neemias Queta",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 4.67
+    },
+    {
+     "pair": "Ausar Thompson + Lauri Markkanen",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Paul George + Dejounte Murray",
+     "rounds": "3/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Neemias Queta + Dejounte Murray",
+     "rounds": "5/5",
+     "share": 8.3,
+     "lift": 4.67
+    },
+    {
+     "pair": "Ausar Thompson + Dejounte Murray",
+     "rounds": "2/5",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jalen Brunson + Paul George",
+     "rounds": "1/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Ausar Thompson + Paul George",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Jayson Tatum + Trae Young",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 3.5
+    },
+    {
+     "pair": "Tyrese Maxey + AJ Dybantsa",
+     "rounds": "1/3",
+     "share": 8.3,
+     "lift": 3.5
+    }
+   ],
+   "cores": [
+    {
+     "core": "Paul George + Jalen Brunson + Ausar Thompson",
+     "share": 8.3
+    },
+    {
+     "core": "Keyonte George + Amen Thompson + Karl-Anthony Towns",
+     "share": 4.2
+    },
+    {
+     "core": "VJ Edgecombe + Devin Booker + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Alperen Sengun + RJ Barrett + Brandin Podziemski",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + Trae Young + Zion Williamson",
+     "share": 4.2
+    },
+    {
+     "core": "AJ Dybantsa + Tyrese Maxey + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Alex Sarr + Karl-Anthony Towns + Zion Williamson",
+     "share": 4.2
+    },
+    {
+     "core": "Paul George + Jayson Tatum + Yaxel Lendeborg",
+     "share": 4.2
+    },
+    {
+     "core": "Jeremiah Fears + RJ Barrett + Devin Booker",
+     "share": 4.2
+    },
+    {
+     "core": "Keyonte George + AJ Dybantsa + Tyrese Maxey",
+     "share": 4.2
+    },
+    {
+     "core": "Trae Young + Alperen Sengun + Collin Murray-Boyles",
+     "share": 4.2
+    },
+    {
+     "core": "Lauri Markkanen + Jalen Brunson + Ausar Thompson",
+     "share": 4.2
+    },
+    {
+     "core": "Alex Sarr + Alperen Sengun + Tyrese Maxey",
+     "share": 4.2
+    },
+    {
+     "core": "Jayson Tatum + Amen Thompson + Trae Young",
+     "share": 4.2
+    },
+    {
+     "core": "Keyonte George + Karl-Anthony Towns + AJ Dybantsa",
+     "share": 4.2
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     5,
+     8
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Jalen Brunson (5) + Ausar Thompson (7)",
+      "share": 12.5,
+      "lift": 5.25,
+      "top1": 0,
+      "avg_points": 182.1
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Jayson Tatum",
+      "adp_rank": 1,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Zion Williamson (13)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 182.2
+       },
+       {
+        "combo": "Jayson Tatum + Yaxel Lendeborg (10) + Paul George (14)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 232.6
+       },
+       {
+        "combo": "Jayson Tatum + Trae Young (12) + Amen Thompson (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 233.4
+       }
+      ]
+     },
+     {
+      "anchor": "Alperen Sengun",
+      "adp_rank": 2,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Alperen Sengun + Collin Murray-Boyles (8) + Trae Young (12)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 167.5
+       },
+       {
+        "combo": "Alperen Sengun + Ausar Thompson (7) + VJ Edgecombe (18)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 159.2
+       }
+      ]
+     },
+     {
+      "anchor": "Karl-Anthony Towns",
+      "adp_rank": 3,
+      "teams": 4,
+      "combos": [
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + Amen Thompson (17)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 245.1
+       },
+       {
+        "combo": "Karl-Anthony Towns + Keyonte George (11) + AJ Dybantsa (15)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 208.3
+       },
+       {
+        "combo": "Karl-Anthony Towns + Collin Murray-Boyles (8) + AJ Dybantsa (15)",
+        "of_anchor": 25.0,
+        "share": 4.2,
+        "top1": 0,
+        "avg_points": 212.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 24,
+    "am_share": 25.0,
+    "by_hour_pt": {
+     "09": 1,
+     "10": 5,
+     "14": 6,
+     "15": 12
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}

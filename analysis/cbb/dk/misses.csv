@@ -1244,3 +1244,30 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-29,158989,own team,FSU,FSU,56.83,"summed 94% projected, 151% real",late news / scratch; teammate out; Q status,
 2026-12-29,158989,own team,IL,IL,41.6,"summed 119% projected, 160% real",blowout,
 2026-12-29,158989,own team,SEA,SEA,-39.18,"summed 115% projected, 76% real",blowout,
+2026-12-30,158965,minutes,Elmarko Jackson,GU,-36.7,"37 projected, 0 played",late news / scratch,
+2026-12-30,158965,minutes,Colby Garland,GT,-27.8,"28 projected, 0 played",late news / scratch; blowout; stale DK avg; Q status,
+2026-12-30,158965,minutes,Austin Maurer,STAN,-26.8,"27 projected, 0 played",late news / scratch; Q status,
+2026-12-30,158965,minutes,Ethan Roberts,ND,-23.4,"23 projected, 0 played",late news / scratch,
+2026-12-30,158965,minutes,Jasper Johnson,ORE,-21.7,"22 projected, 0 played",late news / scratch; stale DK avg; Q status,
+2026-12-30,158965,shape,USC,USC,-27.2,top-2 share ours 32% vs real 59%,Q status,
+2026-12-30,158965,shape,XAV,XAV,-18.35,top-2 share ours 28% vs real 47%,late news / scratch; Q status,
+2026-12-30,158965,shape,DUKE,DUKE,-18.26,top-2 share ours 27% vs real 46%,late news / scratch; blowout; Q status,
+2026-12-30,158965,Vegas,UNC,UNC,51.75,"implied 81.0, ours 149, real 201",teammate out,
+2026-12-30,158965,Vegas,UL,UL,36.65,"implied 74.0, ours 133, real 170",teammate out; Q status,
+2026-12-30,158965,Vegas,PUR,PUR,34.6,"implied 73.5, ours 126, real 160",Q status,
+2026-12-30,158965,salary,Ian Jackson,STJN,-7.55,"projection +8.0 off the salary line; 20.3 projected, 12.8 real; $4900; vs last 5 minutes +2.6, EvanMiya +0.0, rate +0.6",stale DK avg; salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-30,158965,salary,Jackson Fields,GT,-5.6,"projection -8.0 off the salary line; 15.1 projected, 9.5 real; $7400; vs last 5 minutes -0.4, EvanMiya +0.0, rate -5.0",teammate out; blowout,rate (below)
+2026-12-30,158965,salary,Amier Ali,CAL,-0.1,"projection -7.9 off the salary line; 0.1 projected, 0.0 real; $3900; vs last 5 minutes -0.3, EvanMiya +0.0, rate +0.1",unexplained,price (DK avg) (below)
+2026-12-30,158965,salary,Josiah Parker,GU,10.9,"projection +7.9 off the salary line; 17.6 projected, 28.5 real; $4300; vs last 5 minutes +1.5, EvanMiya +0.0, rate -2.0",teammate out; salary-value spot; chalk concentration,price (DK avg) (above)
+2026-12-30,158965,salary,Patrick Ngongba II,DUKE,-23.6,"projection -7.6 off the salary line; 23.6 projected, 0.0 real; $9300; vs last 5 minutes -4.6, EvanMiya +0.0, rate +0.3",late news / scratch; blowout; Q status,minutes (below)
+2026-12-30,158965,salary,Amani Hansberry,VT,10.25,"projection -6.9 off the salary line; 20.0 projected, 30.2 real; $8300; vs last 5 minutes +2.5, EvanMiya +0.0, rate +1.7",stale DK avg,minutes (below)
+2026-12-30,158965,salary,Alijah Arenas,USC,-3.75,"projection -6.6 off the salary line; 22.5 projected, 18.8 real; $8800; vs last 5 minutes -2.2, EvanMiya +0.0, rate -2.7",Q status,rate (below)
+2026-12-30,158965,salary,Julius Price,STAN,-13.05,"projection -6.6 off the salary line; 20.8 projected, 7.8 real; $8400; vs last 5 minutes +0.1, EvanMiya +0.0, rate -2.3",teammate out; newcomer / few games,price (DK avg) (below)
+2026-12-30,158965,ownership,Cameron Williams,DUKE,62.72,"0% projected, 63% real (CBB $6K Pull Up Jumper [$2K to 1st])",teammate out; newcomer / few games; blowout; chalk concentration,
+2026-12-30,158965,ownership,Chance Westry,XAV,39.05,"6% projected, 46% real (CBB $6K Pull Up Jumper [$2K to 1st])",teammate out; minutes role change; stale DK avg; chalk concentration,
+2026-12-30,158965,ownership,Jaland Lowe,GU,35.86,"13% projected, 49% real (CBB $6K Pull Up Jumper [$2K to 1st])",teammate out; salary-value spot; chalk concentration,
+2026-12-30,158965,ownership,Josiah Parker,GU,35.24,"22% projected, 57% real (CBB $6K Pull Up Jumper [$2K to 1st])",teammate out; salary-value spot; chalk concentration,
+2026-12-30,158965,ownership,Tylis Jordan,GT,-21.39,"23% projected, 2% real (CBB $6K Pull Up Jumper [$2K to 1st])",teammate out; newcomer / few games; blowout; stale DK avg,
+2026-12-30,158965,own team,GU,GU,86.22,"summed 66% projected, 153% real",late news / scratch,
+2026-12-30,158965,own team,DUKE,DUKE,62.87,"summed 19% projected, 81% real",late news / scratch; blowout; Q status,
+2026-12-30,158965,own team,XAV,XAV,61.89,"summed 29% projected, 91% real",late news / scratch; Q status,
