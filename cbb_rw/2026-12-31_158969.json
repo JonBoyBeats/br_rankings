@@ -1850,19 +1850,19 @@
   },
   "45567380": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
+   "rw": "OUT",
+   "on": true,
+   "date": "2026-12-31",
+   "headline": "Out against Wichita State",
    "url": "https://www.rotowire.com/cbasketball/player/filip-kalajzic-28347",
    "pos": "F"
   },
   "45567381": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
+   "rw": "OUT",
+   "on": true,
+   "date": "2026-12-31",
+   "headline": "Out against Wichita State",
    "url": "https://www.rotowire.com/cbasketball/player/filip-kalajzic-28347",
    "pos": "F"
   },
@@ -2631,5 +2631,5 @@
    }
   ]
  },
- "at": "2026-12-31T21:19:48Z"
+ "at": "2026-12-31T22:52:30Z"
 }
