@@ -1939,7 +1939,7 @@
    "pos": "G"
   },
   "45567392": {
-   "dk": null,
+   "dk": "OUT",
    "rw": null,
    "on": false,
    "date": null,
@@ -1948,7 +1948,7 @@
    "pos": "G"
   },
   "45567393": {
-   "dk": null,
+   "dk": "OUT",
    "rw": null,
    "on": false,
    "date": null,
@@ -2136,7 +2136,7 @@
    "url": "https://www.rotowire.com/cbasketball/player/braylon-barnes-28021",
    "pos": "G"
   },
-  "45567416": {
+  "45567414": {
    "dk": "OUT",
    "rw": null,
    "on": false,
@@ -2145,8 +2145,26 @@
    "url": null,
    "pos": null
   },
-  "45567417": {
+  "45567415": {
    "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45567416": {
+   "dk": "Q",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45567417": {
+   "dk": "Q",
    "rw": null,
    "on": false,
    "date": null,
@@ -2613,5 +2631,5 @@
    }
   ]
  },
- "at": "2026-12-31T19:39:41Z"
+ "at": "2026-12-31T20:38:05Z"
 }
