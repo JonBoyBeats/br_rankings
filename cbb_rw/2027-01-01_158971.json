@@ -741,6 +741,24 @@
    "url": "https://www.rotowire.com/cbasketball/player/gio-quiles-28609",
    "pos": "G"
   },
+  "45579138": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45579139": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
   "45579140": {
    "dk": null,
    "rw": null,
@@ -794,6 +812,24 @@
    "headline": null,
    "url": "https://www.rotowire.com/cbasketball/player/lj-rush-26658",
    "pos": "G"
+  },
+  "45579148": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45579149": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
   }
  },
  "starters": {
@@ -969,5 +1005,5 @@
    }
   ]
  },
- "at": "2027-01-01T17:04:04Z"
+ "at": "2027-01-01T17:34:29Z"
 }
