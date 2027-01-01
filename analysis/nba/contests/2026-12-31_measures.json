@@ -1,0 +1,1433 @@
+{
+ "date": "2026-12-31",
+ "slate": "nba_thu_main",
+ "contests": [
+  {
+   "contest": "Thursday Night Hoops",
+   "contest_id": "0d3d40f7-1065-4207-9c78-af3909ddf032",
+   "entries": 10808,
+   "pods": 2702,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 10808,
+    "win": 288.5,
+    "median": 202.4,
+    "top1": 255.2,
+    "top1_over_median": 52.8,
+    "top5": 240.8,
+    "top5_over_median": 38.4,
+    "top10": 232.5,
+    "top10_over_median": 30.1,
+    "top20": 222.4,
+    "top20_over_median": 20.0
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 7.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 7.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 7.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 13.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 15.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 15.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 21.8,
+     "drafted": 99.9
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 22.6,
+     "drafted": 96.6
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 23.5,
+     "drafted": 99.4
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 23.7,
+     "drafted": 95.9
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.8,
+     "drafted": 66.9
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 46.5
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 23.9,
+     "drafted": 9.7
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 24.0,
+     "drafted": 18.5
+    },
+    {
+     "player": "Sandro Mamukelashvili",
+     "adp": 24.0,
+     "drafted": 30.8
+    },
+    {
+     "player": "Bennedict Mathurin",
+     "adp": 24.0,
+     "drafted": 9.9
+    },
+    {
+     "player": "Jose Alvarado",
+     "adp": 24.0,
+     "drafted": 4.1
+    },
+    {
+     "player": "Jaylin Williams",
+     "adp": 24.0,
+     "drafted": 0.8
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Yves Missi",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Kenrich Williams",
+     "adp": 24.0,
+     "drafted": 5.0
+    },
+    {
+     "player": "Matisse Thybulle",
+     "adp": 24.0,
+     "drafted": 5.0
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 24.0,
+     "drafted": 0.7
+    },
+    {
+     "player": "Oso Ighodaro",
+     "adp": 24.0,
+     "drafted": 0.0
+    },
+    {
+     "player": "Ryan Dunn",
+     "adp": 24.0,
+     "drafted": 0.1
+    },
+    {
+     "player": "02e01e03",
+     "adp": null,
+     "drafted": 5.4
+    },
+    {
+     "player": "4b177d05",
+     "adp": null,
+     "drafted": 0.8
+    },
+    {
+     "player": "d93827dd",
+     "adp": null,
+     "drafted": 1.0
+    },
+    {
+     "player": "OG Anunoby",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Walker Kessler",
+     "adp": null,
+     "drafted": 0.1
+    },
+    {
+     "player": "Zion Williamson",
+     "adp": null,
+     "drafted": 0.2
+    },
+    {
+     "player": "8ed4fb99",
+     "adp": null,
+     "drafted": 0.0
+    },
+    {
+     "player": "ba5750c2",
+     "adp": null,
+     "drafted": 0.0
+    },
+    {
+     "player": "700e8013",
+     "adp": null,
+     "drafted": 0.0
+    }
+   ],
+   "first_below_100": {
+    "player": "Quentin Grimes",
+    "adp": 22.6,
+    "drafted": 96.6
+   },
+   "drafted_bands": {
+    "99.5+": 19,
+    "60-99.5": 4,
+    "10-60": 3,
+    "<10": 20
+   },
+   "value": {
+    "field_fpoe": -3.8,
+    "top1_fpoe": 41.3,
+    "field_breakers": 2.55,
+    "top1_breakers": 4.61
+   },
+   "pairs": [
+    {
+     "pair": "Karl-Anthony Towns + Devin Booker",
+     "rounds": "1/2",
+     "share": 18.2,
+     "lift": 3.35
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 11.7,
+     "lift": 2.16
+    },
+    {
+     "pair": "Luka Doncic + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 10.9,
+     "lift": 2.01
+    },
+    {
+     "pair": "Devin Booker + Aday Mara",
+     "rounds": "2/3",
+     "share": 10.8,
+     "lift": 1.99
+    },
+    {
+     "pair": "Luka Doncic + Austin Reaves",
+     "rounds": "1/2",
+     "share": 9.9,
+     "lift": 1.82
+    },
+    {
+     "pair": "Luka Doncic + Davion Mitchell",
+     "rounds": "1/4",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Devin Booker + Jalen Green",
+     "rounds": "2/6",
+     "share": 9.6,
+     "lift": 1.77
+    },
+    {
+     "pair": "Karl-Anthony Towns + Jalen Green",
+     "rounds": "1/6",
+     "share": 9.3,
+     "lift": 1.72
+    },
+    {
+     "pair": "Devin Booker + Miles Bridges",
+     "rounds": "2/3",
+     "share": 9.3,
+     "lift": 1.72
+    },
+    {
+     "pair": "Karl-Anthony Towns + Miles Bridges",
+     "rounds": "1/3",
+     "share": 9.3,
+     "lift": 1.71
+    },
+    {
+     "pair": "Karl-Anthony Towns + Alex Caruso",
+     "rounds": "1/5",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Luka Doncic + Jared McCain",
+     "rounds": "1/4",
+     "share": 9.0,
+     "lift": 1.65
+    },
+    {
+     "pair": "Devin Booker + Alex Caruso",
+     "rounds": "2/5",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Austin Reaves + Jared McCain",
+     "rounds": "2/4",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Austin Reaves + Josh Hart",
+     "rounds": "2/4",
+     "share": 8.2,
+     "lift": 1.5
+    },
+    {
+     "pair": "Bam Adebayo + Jared McCain",
+     "rounds": "2/4",
+     "share": 8.1,
+     "lift": 1.5
+    },
+    {
+     "pair": "Bam Adebayo + Josh Hart",
+     "rounds": "2/4",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Devin Booker + Jeremiah Fears",
+     "rounds": "2/3",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Bam Adebayo + Davion Mitchell",
+     "rounds": "2/4",
+     "share": 7.9,
+     "lift": 1.46
+    },
+    {
+     "pair": "Luka Doncic + Josh Hart",
+     "rounds": "1/4",
+     "share": 7.8,
+     "lift": 1.44
+    },
+    {
+     "pair": "Karl-Anthony Towns + Jeremiah Fears",
+     "rounds": "1/3",
+     "share": 7.8,
+     "lift": 1.43
+    },
+    {
+     "pair": "Jeremiah Fears + Jalen Green",
+     "rounds": "3/6",
+     "share": 7.7,
+     "lift": 1.42
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 7.7,
+     "lift": 1.41
+    },
+    {
+     "pair": "Austin Reaves + Davion Mitchell",
+     "rounds": "2/4",
+     "share": 7.5,
+     "lift": 1.39
+    }
+   ],
+   "cores": [
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Devin Booker",
+     "share": 6.7
+    },
+    {
+     "core": "Karl-Anthony Towns + Devin Booker + Isaiah Hartenstein",
+     "share": 4.1
+    },
+    {
+     "core": "Luka Doncic + Bam Adebayo + Austin Reaves",
+     "share": 4.0
+    },
+    {
+     "core": "Karl-Anthony Towns + Miles Bridges + Devin Booker",
+     "share": 4.0
+    },
+    {
+     "core": "Jalen Brunson + Shai Gilgeous-Alexander + Isaiah Hartenstein",
+     "share": 2.6
+    },
+    {
+     "core": "Karl-Anthony Towns + Jeremiah Fears + Devin Booker",
+     "share": 2.0
+    },
+    {
+     "core": "Jalen Brunson + Isaiah Hartenstein + Giannis Antetokounmpo",
+     "share": 1.8
+    },
+    {
+     "core": "Aday Mara + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.6
+    },
+    {
+     "core": "Shai Gilgeous-Alexander + Isaiah Hartenstein + Austin Reaves",
+     "share": 1.5
+    },
+    {
+     "core": "Isaiah Hartenstein + Austin Reaves + Giannis Antetokounmpo",
+     "share": 1.5
+    },
+    {
+     "core": "Miles Bridges + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.4
+    },
+    {
+     "core": "Miles Bridges + Shai Gilgeous-Alexander + Austin Reaves",
+     "share": 1.4
+    },
+    {
+     "core": "Miles Bridges + Austin Reaves + Giannis Antetokounmpo",
+     "share": 1.3
+    },
+    {
+     "core": "Bam Adebayo + Isaiah Hartenstein + Giannis Antetokounmpo",
+     "share": 1.3
+    },
+    {
+     "core": "Luka Doncic + Bam Adebayo + Isaiah Hartenstein",
+     "share": 1.3
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Karl-Anthony Towns (4) + Devin Booker (5)",
+      "share": 18.2,
+      "lift": 3.35,
+      "top1": 44,
+      "avg_points": 216.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Jalen Brunson (6)",
+      "share": 8.3,
+      "lift": 1.53,
+      "top1": 5,
+      "avg_points": 194.8
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Devin Booker (5)",
+      "share": 3.5,
+      "lift": 0.64,
+      "top1": 15,
+      "avg_points": 215.0
+     },
+     {
+      "pair": "Karl-Anthony Towns (4) + Jalen Brunson (6)",
+      "share": 3.1,
+      "lift": 0.57,
+      "top1": 0,
+      "avg_points": 199.6
+     },
+     {
+      "pair": "Devin Booker (5) + Jalen Brunson (6)",
+      "share": 0.9,
+      "lift": 0.17,
+      "top1": 2,
+      "avg_points": 208.5
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Karl-Anthony Towns (4)",
+      "share": 0.5,
+      "lift": 0.09,
+      "top1": 1,
+      "avg_points": 212.7
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 2702,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Austin Reaves (8)",
+        "of_anchor": 15.8,
+        "share": 4.0,
+        "top1": 7,
+        "avg_points": 224.1
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Jeremiah Fears (12)",
+        "of_anchor": 7.2,
+        "share": 1.8,
+        "top1": 8,
+        "avg_points": 230.4
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (8) + Jeremiah Fears (12)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 26,
+        "avg_points": 242.5
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Isaiah Hartenstein (9)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 191.6
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (8) + Isaiah Hartenstein (9)",
+        "of_anchor": 4.8,
+        "share": 1.2,
+        "top1": 0,
+        "avg_points": 210.4
+       },
+       {
+        "combo": "Luka Doncic + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 4.6,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 198.8
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Miles Bridges (10)",
+        "of_anchor": 4.0,
+        "share": 1.0,
+        "top1": 0,
+        "avg_points": 202.8
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (8) + Miles Bridges (10)",
+        "of_anchor": 3.4,
+        "share": 0.9,
+        "top1": 0,
+        "avg_points": 223.2
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 2702,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.5,
+        "share": 1.9,
+        "top1": 0,
+        "avg_points": 194.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Jeremiah Fears (12)",
+        "of_anchor": 7.4,
+        "share": 1.9,
+        "top1": 4,
+        "avg_points": 217.3
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (8) + Isaiah Hartenstein (9)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 203.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (8) + Jeremiah Fears (12)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 10,
+        "avg_points": 233.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (8) + Miles Bridges (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 4,
+        "avg_points": 217.5
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Bam Adebayo (7) + Jeremiah Fears (12)",
+        "of_anchor": 5.8,
+        "share": 1.4,
+        "top1": 2,
+        "avg_points": 211.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Miles Bridges (10)",
+        "of_anchor": 5.6,
+        "share": 1.4,
+        "top1": 2,
+        "avg_points": 199.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Bam Adebayo (7) + Isaiah Hartenstein (9)",
+        "of_anchor": 5.4,
+        "share": 1.4,
+        "top1": 0,
+        "avg_points": 182.9
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 2702,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 10.5,
+        "share": 2.6,
+        "top1": 0,
+        "avg_points": 190.6
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Jeremiah Fears (12)",
+        "of_anchor": 8.5,
+        "share": 2.1,
+        "top1": 5,
+        "avg_points": 216.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Aday Mara (11)",
+        "of_anchor": 8.1,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 182.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Miles Bridges (10)",
+        "of_anchor": 8.0,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 199.2
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Bam Adebayo (7) + Jeremiah Fears (12)",
+        "of_anchor": 6.7,
+        "share": 1.7,
+        "top1": 0,
+        "avg_points": 212.4
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Isaiah Hartenstein (9) + Jeremiah Fears (12)",
+        "of_anchor": 6.5,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 216.3
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Austin Reaves (8) + Isaiah Hartenstein (9)",
+        "of_anchor": 6.2,
+        "share": 1.6,
+        "top1": 0,
+        "avg_points": 203.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Austin Reaves (8) + Miles Bridges (10)",
+        "of_anchor": 6.0,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 212.8
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 10315,
+    "am_share": 31.7,
+    "by_hour_pt": {
+     "03": 523,
+     "06": 425,
+     "07": 300,
+     "08": 406,
+     "09": 289,
+     "10": 443,
+     "11": 889,
+     "12": 985,
+     "13": 1366,
+     "14": 2035,
+     "15": 1376,
+     "16": 1,
+     "17": 27,
+     "18": 155,
+     "19": 477,
+     "23": 618
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  },
+  {
+   "contest": "The Layup Line",
+   "contest_id": "515d6aab-7548-4825-b110-b777d50c1743",
+   "entries": 456,
+   "pods": 114,
+   "pod_size": 4,
+   "cut_lines": {
+    "entries": 456,
+    "win": 270.3,
+    "median": 203.4,
+    "top1": 259.4,
+    "top1_over_median": 56.0,
+    "top5": 241.0,
+    "top5_over_median": 37.6,
+    "top10": 229.7,
+    "top10_over_median": 26.3,
+    "top20": 220.8,
+    "top20_over_median": 17.4
+   },
+   "drafted_curve": [
+    {
+     "player": "Luka Doncic",
+     "adp": 1.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "adp": 2.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "adp": 2.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Karl-Anthony Towns",
+     "adp": 4.0,
+     "drafted": 100.0
+    },
+    {
+     "player": "Devin Booker",
+     "adp": 5.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Brunson",
+     "adp": 7.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Austin Reaves",
+     "adp": 7.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Bam Adebayo",
+     "adp": 7.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "adp": 10.7,
+     "drafted": 100.0
+    },
+    {
+     "player": "Miles Bridges",
+     "adp": 11.4,
+     "drafted": 100.0
+    },
+    {
+     "player": "Aday Mara",
+     "adp": 11.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jeremiah Fears",
+     "adp": 13.3,
+     "drafted": 100.0
+    },
+    {
+     "player": "Josh Hart",
+     "adp": 15.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jared McCain",
+     "adp": 15.9,
+     "drafted": 100.0
+    },
+    {
+     "player": "Davion Mitchell",
+     "adp": 16.5,
+     "drafted": 100.0
+    },
+    {
+     "player": "Derik Queen",
+     "adp": 19.1,
+     "drafted": 100.0
+    },
+    {
+     "player": "Mikal Bridges",
+     "adp": 19.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Alex Caruso",
+     "adp": 21.8,
+     "drafted": 100.0
+    },
+    {
+     "player": "Jalen Green",
+     "adp": 22.2,
+     "drafted": 100.0
+    },
+    {
+     "player": "Quentin Grimes",
+     "adp": 22.6,
+     "drafted": 100.0
+    },
+    {
+     "player": "Saddiq Bey",
+     "adp": 23.5,
+     "drafted": 99.1
+    },
+    {
+     "player": "Collin Gillespie",
+     "adp": 23.7,
+     "drafted": 99.1
+    },
+    {
+     "player": "Klay Thompson",
+     "adp": 23.8,
+     "drafted": 84.2
+    },
+    {
+     "player": "Jake LaRavia",
+     "adp": 23.9,
+     "drafted": 67.5
+    },
+    {
+     "player": "Jordan Goodwin",
+     "adp": 23.9,
+     "drafted": 5.3
+    },
+    {
+     "player": "Sandro Mamukelashvili",
+     "adp": 24.0,
+     "drafted": 11.4
+    },
+    {
+     "player": "Khaman Maluach",
+     "adp": 24.0,
+     "drafted": 19.3
+    },
+    {
+     "player": "Pelle Larsson",
+     "adp": 24.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "Bennedict Mathurin",
+     "adp": 24.0,
+     "drafted": 7.0
+    },
+    {
+     "player": "Jose Alvarado",
+     "adp": 24.0,
+     "drafted": 2.6
+    },
+    {
+     "player": "Bennett Stirtz",
+     "adp": 24.0,
+     "drafted": 1.8
+    },
+    {
+     "player": "02e01e03",
+     "adp": null,
+     "drafted": 0.9
+    }
+   ],
+   "first_below_100": {
+    "player": "Saddiq Bey",
+    "adp": 23.5,
+    "drafted": 99.1
+   },
+   "drafted_bands": {
+    "99.5+": 20,
+    "60-99.5": 4,
+    "10-60": 2,
+    "<10": 6
+   },
+   "value": {
+    "field_fpoe": -3.6,
+    "top1_fpoe": 37.9,
+    "field_breakers": 2.53,
+    "top1_breakers": 5.2
+   },
+   "pairs": [
+    {
+     "pair": "Karl-Anthony Towns + Devin Booker",
+     "rounds": "1/2",
+     "share": 18.9,
+     "lift": 3.47
+    },
+    {
+     "pair": "Devin Booker + Aday Mara",
+     "rounds": "2/3",
+     "share": 12.9,
+     "lift": 2.38
+    },
+    {
+     "pair": "Karl-Anthony Towns + Aday Mara",
+     "rounds": "1/3",
+     "share": 12.5,
+     "lift": 2.3
+    },
+    {
+     "pair": "Luka Doncic + Bam Adebayo",
+     "rounds": "1/2",
+     "share": 12.3,
+     "lift": 2.26
+    },
+    {
+     "pair": "Luka Doncic + Jared McCain",
+     "rounds": "1/4",
+     "share": 10.7,
+     "lift": 1.98
+    },
+    {
+     "pair": "Bam Adebayo + Jared McCain",
+     "rounds": "2/4",
+     "share": 9.9,
+     "lift": 1.82
+    },
+    {
+     "pair": "Luka Doncic + Austin Reaves",
+     "rounds": "1/2",
+     "share": 9.6,
+     "lift": 1.78
+    },
+    {
+     "pair": "Karl-Anthony Towns + Miles Bridges",
+     "rounds": "1/3",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Aday Mara + Alex Caruso",
+     "rounds": "3/5",
+     "share": 9.2,
+     "lift": 1.69
+    },
+    {
+     "pair": "Luka Doncic + Davion Mitchell",
+     "rounds": "1/4",
+     "share": 9.0,
+     "lift": 1.65
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 9.0,
+     "lift": 1.65
+    },
+    {
+     "pair": "Devin Booker + Jalen Green",
+     "rounds": "2/6",
+     "share": 8.8,
+     "lift": 1.61
+    },
+    {
+     "pair": "Austin Reaves + Jared McCain",
+     "rounds": "2/4",
+     "share": 8.8,
+     "lift": 1.61
+    },
+    {
+     "pair": "Luka Doncic + Collin Gillespie",
+     "rounds": "1/6",
+     "share": 8.6,
+     "lift": 1.59
+    },
+    {
+     "pair": "Austin Reaves + Josh Hart",
+     "rounds": "2/4",
+     "share": 8.6,
+     "lift": 1.57
+    },
+    {
+     "pair": "Devin Booker + Alex Caruso",
+     "rounds": "2/5",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Isaiah Hartenstein + Davion Mitchell",
+     "rounds": "3/4",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Luka Doncic + Josh Hart",
+     "rounds": "1/4",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Devin Booker + Jeremiah Fears",
+     "rounds": "2/3",
+     "share": 8.3,
+     "lift": 1.53
+    },
+    {
+     "pair": "Aday Mara + Mikal Bridges",
+     "rounds": "3/5",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Shai Gilgeous-Alexander + Saddiq Bey",
+     "rounds": "1/6",
+     "share": 8.1,
+     "lift": 1.51
+    },
+    {
+     "pair": "Jeremiah Fears + Jalen Green",
+     "rounds": "3/6",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Bam Adebayo + Josh Hart",
+     "rounds": "2/4",
+     "share": 8.1,
+     "lift": 1.49
+    },
+    {
+     "pair": "Giannis Antetokounmpo + Jalen Brunson",
+     "rounds": "1/2",
+     "share": 7.9,
+     "lift": 1.45
+    },
+    {
+     "pair": "Devin Booker + Miles Bridges",
+     "rounds": "2/3",
+     "share": 7.9,
+     "lift": 1.45
+    }
+   ],
+   "cores": [
+    {
+     "core": "Karl-Anthony Towns + Aday Mara + Devin Booker",
+     "share": 8.8
+    },
+    {
+     "core": "Luka Doncic + Bam Adebayo + Austin Reaves",
+     "share": 3.9
+    },
+    {
+     "core": "Karl-Anthony Towns + Devin Booker + Isaiah Hartenstein",
+     "share": 3.3
+    },
+    {
+     "core": "Karl-Anthony Towns + Miles Bridges + Devin Booker",
+     "share": 2.9
+    },
+    {
+     "core": "Jalen Brunson + Isaiah Hartenstein + Giannis Antetokounmpo",
+     "share": 2.0
+    },
+    {
+     "core": "Isaiah Hartenstein + Austin Reaves + Giannis Antetokounmpo",
+     "share": 2.0
+    },
+    {
+     "core": "Jalen Brunson + Shai Gilgeous-Alexander + Isaiah Hartenstein",
+     "share": 2.0
+    },
+    {
+     "core": "Bam Adebayo + Shai Gilgeous-Alexander + Isaiah Hartenstein",
+     "share": 2.0
+    },
+    {
+     "core": "Karl-Anthony Towns + Jeremiah Fears + Devin Booker",
+     "share": 2.0
+    },
+    {
+     "core": "Bam Adebayo + Isaiah Hartenstein + Giannis Antetokounmpo",
+     "share": 1.8
+    },
+    {
+     "core": "Jeremiah Fears + Jalen Brunson + Giannis Antetokounmpo",
+     "share": 1.8
+    },
+    {
+     "core": "Aday Mara + Jalen Brunson + Shai Gilgeous-Alexander",
+     "share": 1.8
+    },
+    {
+     "core": "Luka Doncic + Bam Adebayo + Isaiah Hartenstein",
+     "share": 1.8
+    },
+    {
+     "core": "Aday Mara + Devin Booker + Shai Gilgeous-Alexander",
+     "share": 1.5
+    },
+    {
+     "core": "Luka Doncic + Isaiah Hartenstein + Austin Reaves",
+     "share": 1.5
+    }
+   ],
+   "turns": {
+    "turn_1_2_ranks": [
+     3,
+     6
+    ],
+    "turn_1_2": [
+     {
+      "pair": "Karl-Anthony Towns (4) + Devin Booker (5)",
+      "share": 18.9,
+      "lift": 3.47,
+      "top1": 3,
+      "avg_points": 217.4
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Jalen Brunson (6)",
+      "share": 9.0,
+      "lift": 1.65,
+      "top1": 0,
+      "avg_points": 197.7
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Devin Booker (5)",
+      "share": 2.9,
+      "lift": 0.52,
+      "top1": 0,
+      "avg_points": 212.9
+     },
+     {
+      "pair": "Karl-Anthony Towns (4) + Jalen Brunson (6)",
+      "share": 2.4,
+      "lift": 0.44,
+      "top1": 0,
+      "avg_points": 197.9
+     },
+     {
+      "pair": "Devin Booker (5) + Jalen Brunson (6)",
+      "share": 0.9,
+      "lift": 0.16,
+      "top1": 0,
+      "avg_points": 219.5
+     },
+     {
+      "pair": "Shai Gilgeous-Alexander (3) + Karl-Anthony Towns (4)",
+      "share": 0.2,
+      "lift": 0.04,
+      "top1": 0,
+      "avg_points": 222.6
+     }
+    ],
+    "turn_2_3": [
+     {
+      "anchor": "Luka Doncic",
+      "adp_rank": 1,
+      "teams": 114,
+      "combos": [
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Austin Reaves (8)",
+        "of_anchor": 17.5,
+        "share": 4.4,
+        "top1": 2,
+        "avg_points": 221.8
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (8) + Jeremiah Fears (12)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 2,
+        "avg_points": 240.4
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.0,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 191.6
+       },
+       {
+        "combo": "Luka Doncic + Austin Reaves (8) + Isaiah Hartenstein (9)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 218.2
+       },
+       {
+        "combo": "Luka Doncic + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 198.2
+       },
+       {
+        "combo": "Luka Doncic + Jalen Brunson (6) + Miles Bridges (10)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 206.6
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Jeremiah Fears (12)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 2,
+        "avg_points": 240.8
+       },
+       {
+        "combo": "Luka Doncic + Bam Adebayo (7) + Miles Bridges (10)",
+        "of_anchor": 4.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 197.2
+       }
+      ]
+     },
+     {
+      "anchor": "Giannis Antetokounmpo",
+      "adp_rank": 2,
+      "teams": 114,
+      "combos": [
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Jeremiah Fears (12)",
+        "of_anchor": 13.2,
+        "share": 3.3,
+        "top1": 0,
+        "avg_points": 215.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 198.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Miles Bridges (10)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 198.1
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (8) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 200.7
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Bam Adebayo (7) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.0,
+        "share": 1.8,
+        "top1": 0,
+        "avg_points": 181.0
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Austin Reaves (8) + Jeremiah Fears (12)",
+        "of_anchor": 6.1,
+        "share": 1.5,
+        "top1": 0,
+        "avg_points": 228.8
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Aday Mara (11) + Jeremiah Fears (12)",
+        "of_anchor": 5.3,
+        "share": 1.3,
+        "top1": 0,
+        "avg_points": 207.4
+       },
+       {
+        "combo": "Giannis Antetokounmpo + Jalen Brunson (6) + Aday Mara (11)",
+        "of_anchor": 4.4,
+        "share": 1.1,
+        "top1": 0,
+        "avg_points": 190.8
+       }
+      ]
+     },
+     {
+      "anchor": "Shai Gilgeous-Alexander",
+      "adp_rank": 3,
+      "teams": 114,
+      "combos": [
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Jeremiah Fears (12)",
+        "of_anchor": 13.2,
+        "share": 3.3,
+        "top1": 0,
+        "avg_points": 216.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Miles Bridges (10)",
+        "of_anchor": 9.6,
+        "share": 2.4,
+        "top1": 0,
+        "avg_points": 187.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Isaiah Hartenstein (9)",
+        "of_anchor": 8.8,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 198.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Jalen Brunson (6) + Aday Mara (11)",
+        "of_anchor": 8.8,
+        "share": 2.2,
+        "top1": 0,
+        "avg_points": 190.0
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Isaiah Hartenstein (9) + Jeremiah Fears (12)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 212.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Bam Adebayo (7) + Jeremiah Fears (12)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 208.5
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Austin Reaves (8) + Miles Bridges (10)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 210.1
+       },
+       {
+        "combo": "Shai Gilgeous-Alexander + Bam Adebayo (7) + Isaiah Hartenstein (9)",
+        "of_anchor": 7.9,
+        "share": 2.0,
+        "top1": 0,
+        "avg_points": 188.9
+       }
+      ]
+     }
+    ]
+   },
+   "uniqueness": null,
+   "draft_time": {
+    "matched": 433,
+    "am_share": 29.1,
+    "by_hour_pt": {
+     "03": 8,
+     "06": 17,
+     "07": 13,
+     "08": 16,
+     "09": 19,
+     "10": 23,
+     "11": 30,
+     "12": 45,
+     "13": 73,
+     "14": 131,
+     "15": 28,
+     "16": 7,
+     "18": 5,
+     "19": 5,
+     "23": 13
+    }
+   },
+   "mine": null,
+   "my_teams": []
+  }
+ ]
+}

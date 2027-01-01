@@ -1271,3 +1271,18 @@ date,draft_group,lens,subject,team,miss,detail,tags,driver
 2026-12-30,158965,own team,GU,GU,86.22,"summed 66% projected, 153% real",late news / scratch,
 2026-12-30,158965,own team,DUKE,DUKE,62.87,"summed 19% projected, 81% real",late news / scratch; blowout; Q status,
 2026-12-30,158965,own team,XAV,XAV,61.89,"summed 29% projected, 91% real",late news / scratch; Q status,
+2026-12-31,158969,minutes,Austin Swartz,CRE,-15.6,"27 projected, 11 played",unexplained,
+2026-12-31,158969,minutes,Cyr Malonga,WICH,-14.9,"15 projected, 0 played",unexplained,
+2026-12-31,158969,minutes,Nolan Minessale,MARQ,13.2,"22 projected, 35 played",teammate out; stale DK avg,
+2026-12-31,158969,minutes,Colben Landrew,UCONN,-13.0,"40 projected, 27 played",teammate out; minutes role change; newcomer / few games; stale DK avg,
+2026-12-31,158969,minutes,Nils Machowski,UCONN,12.7,"6 projected, 19 played",teammate out,
+2026-12-31,158969,shape,FAU,FAU,-16.85,top-2 share ours 33% vs real 50%,unexplained,
+2026-12-31,158969,shape,UNT,UNT,-15.77,top-2 share ours 33% vs real 48%,unexplained,
+2026-12-31,158969,shape,CHAR,CHAR,-15.7,top-2 share ours 32% vs real 48%,unexplained,
+2026-12-31,158969,Vegas,CRE,CRE,42.6,"implied 74.5, ours 144, real 187",unexplained,
+2026-12-31,158969,Vegas,FAU,FAU,20.15,"implied 74.5, ours 139, real 159",unexplained,
+2026-12-31,158969,Vegas,UCONN,UCONN,18.8,"implied 76.0, ours 148, real 167",teammate out,
+2026-12-31,158969,salary,Christian Moore,BUTLE,-0.1,"projection -16.5 off the salary line; 0.1 projected, 0.0 real; $5700; vs last 5 minutes -4.0, EvanMiya +0.0, rate +0.0",minutes role change,price (DK avg) (below)
+2026-12-31,158969,salary,Chaze Harris,CHAR,7.8,"projection -9.6 off the salary line; 18.7 projected, 26.5 real; $8400; vs last 5 minutes -0.1, EvanMiya +0.0, rate -4.6",unexplained,price (DK avg) (below)
+2026-12-31,158969,salary,EJ Horton,UNT,-8.75,"projection +9.3 off the salary line; 18.0 projected, 9.2 real; $3900; vs last 5 minutes -0.6, EvanMiya +0.0, rate -4.3",salary-value spot,rate (above)
+2026-12-31,158969,salary,Adrien Stevens,MARQ,-6.65,"projection +9.0 off the salary line; 26.4 projected, 19.8 real; $5900; vs last 5 minutes +10.5, EvanMiya +0.0, rate -11.9",teammate out; minutes role change; salary-value spot,price (DK avg) (above)

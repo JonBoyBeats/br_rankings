@@ -19,32 +19,32 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Backtest: n 6: T1–T3 blend points MAE gain +0.030 ± 0.019 per player (ahead 4 of 6, DIRECTIONAL); +0.060 ± 0.027 points-weighted (5 of 6, PROVEN). PASS. (battle-royale-research f9de02f6 (f1f2_gate_2026-12-03.md))
   - Forward: 14 of 7; decision: Closed: kept 2026-12-09 (versions.csv proj-2026-12-09-f1f2-kept); flag for review if behind on most of the last 7 nights. The test's rule was: Keep if ahead on most of the first 7 forward nights; revert to PREVIOUS (min_old / old_fp, logged nightly) if behind on most.
 - **Source blend: median of ours / Gajewski / RotoWire** · ADOPTED · since 2026-11-28
-  - Adopted 2026-12-08; ▲ on 25 of 32 nights, 4 of the last 5.
-  - Nights: ▲▲▲▲▲▼▲▲▲▼▼▲▲▲▲▲▲▼▲▲▲▲▲▲▼▼▲▲▲▼▲▲
-  - Forward: gain +0.222 ± 0.046 over 32 nights (PROVEN).
+  - Adopted 2026-12-08; ▲ on 26 of 33 nights, 4 of the last 5.
+  - Nights: ▲▲▲▲▲▼▲▲▲▼▼▲▲▲▲▲▲▼▲▲▲▲▲▲▼▼▲▲▲▼▲▲▲
+  - Forward: gain +0.221 ± 0.044 over 33 nights (PROVEN).
   - Backtest: n 10: 7-slate review read at 10 counted slates: ours − blend points MAE +0.214 ± 0.098, blend ahead on 8 of 10 (PROVEN). Strengths candidates vs the blend: MEAN_PPM +0.058 ± 0.030 (8 of 10, DIRECTIONAL), MEDIAN_PPM +0.053 ± 0.034 (6 of 10, DIRECTIONAL), S1 +0.031 ± 0.038 (6 of 10, NOISE): none clears rule 5, the live blend stays and the candidates are retired. (versions.csv blend-2026-12-07-review-adopted (br_rankings cbdb1f8))
-  - Forward: 32 of 7; decision: Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
+  - Forward: 33 of 7; decision: Closed: adopted 2026-12-08 (versions.csv proj-2026-12-08-blend-adopted); flag for review if behind on most of the last 7 nights. The test's rule was: Monitoring (ADOPTED 2026-12-08, Jon override of the 12-07 freeze): flag for review if the blend is behind ours on most of the last 7 counted slates; revert to ours only by the operator.
 - **Minutes by tier, per source**
-  - ▲ on 6 of 34 nights, 0 of the last 5.
-  - Nights: ▲▼·▼▼▼▼▼▼▼▼▲▼▲▼▼▼▼▼▼▲▲▼▼▼▼·▲▼▼▼▼·▼
-  - Era 3 5.75 ± 0.13 over 27 nights; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
+  - ▲ on 6 of 35 nights, 0 of the last 5.
+  - Nights: ▲▼·▼▼▼▼▼▼▼▼▲▼▲▼▼▼▼▼▼▲▲▼▼▼▼·▲▼▼▼▼·▼▼
+  - Era 3 5.72 ± 0.13 over 28 nights; Prior era: Era 2 5.09 ± 0.55 over 5 nights (ours, T1–T3 minutes MAE)
 - **Points per minute, rolling, per source**
   - Trending better over the last 5 nights.
-  - Nights: ▼▼▲▼··▼▼·▼▲▲···▼▲▲··▼·▼▼▼▲▲▲·▲▲▲▲▲
-  - Era 3 0.236 ± 0.004 over 27 nights; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
+  - Nights: ▼▼▲▼··▼▼·▼▲▲···▼▲▲··▼·▼▼▼▲▲▲·▲▲▲▲▲·
+  - Era 3 0.237 ± 0.004 over 28 nights; Prior era: Era 2 0.246 ± 0.007 over 5 nights (ours, T1–T3 DK points-per-minute MAE)
 - **Median blend vs component blend**
   - A standing table, no nightly mark.
   - Forward from 2026-12-08: no graded slates yet; re-read at 10
 - **Starters and outs at lock, by source**
-  - ▲ on 15 of 34 nights, 1 of the last 5.
-  - Nights: ▲··▼▲▲▲▲·▼▲▲▼▲▼▲··▲···▲▲▼·▲▲·▼▼▲▼·
-  - Era 3 3.2% ± 0.7% over 27 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
-  - Night records, every graded night: outs at lock that played 17 of 329; starters under 8 minutes 38 of 1486.
+  - ▲ on 15 of 35 nights, 1 of the last 5.
+  - Nights: ▲··▼▲▲▲▲·▼▲▲▼▲▼▲··▲···▲▲▼·▲▲·▼▼▲▼·▼
+  - Era 3 3.1% ± 0.6% over 28 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
+  - Night records, every graded night: outs at lock that played 19 of 337; starters under 8 minutes 38 of 1505.
 - **Team totals vs Vegas**
-  - ▲ on 23 of 52 nights, 3 of the last 5.
-  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼·▼▼▲▲▲·▲▼▼▼▲▲▲▼▲▼▼·▼▲▲▲▼▼·▲▲▲▲▲▲▼▼
-  - Era 3 7.7 ± 0.4 over 27 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
-  - Season: bias (actual − implied) +0.3 ± 0.6 points over 52 nights; our team DK points vs actual, MAE 17.1 ± 0.6.
+  - ▲ on 24 of 53 nights, 3 of the last 5.
+  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼·▼▼▲▲▲·▲▼▼▼▲▲▲▼▲▼▼·▼▲▲▲▼▼·▲▲▲▲▲▲▼▼▲
+  - Era 3 7.6 ± 0.4 over 28 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
+  - Season: bias (actual − implied) +0.4 ± 0.6 points over 53 nights; our team DK points vs actual, MAE 17.0 ± 0.6.
 
 ## Ownership
 
@@ -138,7 +138,7 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
   - Nights: ▲▲▲▲▲▼▲▲▲▲▼▲▲▲▲▲▲▲▲
   - Forward: gain +10.607 ± 2.469 over 19 nights (PROVEN).
   - Backtest: none (forward test only)
-  - Forward: 19 of 10; decision: Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 32, batch item 2): the fallback is all plain (k 0).
+  - Forward: 19 of 10; decision: Closed: kept 2026-12-09 (versions.csv bank-2026-12-09-draw-kept); flag for review if behind on most of the last 10 nights. The test's rule was: PROVISIONAL; review at 10 builds (now 33, batch item 2): the fallback is all plain (k 0).
 - **Top-100 coverage lift: bank vs the field**
   - ▲ on 23 of 46 nights, 4 of the last 5.
   - Nights: ▲▼▲▼▼▼▼▼▼▲▲▼▼▲▼▼▲▲▼▲▼▼▲▲▼▼▼▲▼▲▼▲▼▲▲▼▲▲▲▼▲▲▲▼▲▲
