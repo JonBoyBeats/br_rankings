@@ -282,6 +282,24 @@
    "url": "https://www.rotowire.com/cbasketball/player/brayden-shorter-27090",
    "pos": "G"
   },
+  "45579075": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45579076": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
   "45579079": {
    "dk": null,
    "rw": null,
@@ -335,6 +353,24 @@
    "headline": null,
    "url": "https://www.rotowire.com/cbasketball/player/pavle-nikolic-28595",
    "pos": "F"
+  },
+  "45579085": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45579086": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
   },
   "45579087": {
    "dk": null,
@@ -1005,5 +1041,5 @@
    }
   ]
  },
- "at": "2027-01-01T17:34:29Z"
+ "at": "2027-01-01T17:44:47Z"
 }
