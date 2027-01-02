@@ -2020,20 +2020,20 @@
    "pos": "F"
   },
   "45587250": {
-   "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Not playing Wednesday",
+   "dk": null,
+   "rw": "IN",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Will be available",
    "url": "https://www.rotowire.com/cbasketball/player/kahmare-holmes-27830",
    "pos": "G"
   },
   "45587251": {
-   "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Not playing Wednesday",
+   "dk": null,
+   "rw": "IN",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Will be available",
    "url": "https://www.rotowire.com/cbasketball/player/kahmare-holmes-27830",
    "pos": "G"
   },
@@ -6699,5 +6699,5 @@
    }
   ]
  },
- "at": "2027-01-02T14:01:30Z"
+ "at": "2027-01-02T16:08:25Z"
 }
