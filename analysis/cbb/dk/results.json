@@ -2,10 +2,10 @@
  "meta": {
   "sport": "cbb",
   "title": "CBB DraftKings results",
-  "generated": "2027-01-01T17:30:10+00:00",
-  "through": "2026-12-31",
-  "nights": 42,
-  "note": "42 nights (53 slates), 2026-11-16 to 2026-12-31. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
+  "generated": "2027-01-02T16:26:26+00:00",
+  "through": "2027-01-01",
+  "nights": 43,
+  "note": "43 nights (54 slates), 2026-11-16 to 2027-01-01. Totals and rates only; qualifiers and small fields paused from 2026-12-01."
  },
  "layout": [
   "season",
@@ -2989,12 +2989,12 @@
     "chip": "settled",
     "since": "2026-12-03 from 157585",
     "tag": "proj-2026-12-03-f1f2",
-    "read": "last 7: LIVE 7.18 ± 0.50 (7); LIVE − PREV -0.16 ± 0.07 (7); LIVE − RULER -0.03 ± 0.07 (7)",
+    "read": "last 7: LIVE 6.95 ± 0.63 (7); LIVE − PREV -0.13 ± 0.07 (7); LIVE − RULER -0.06 ± 0.07 (7)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Minutes accuracy, rotation players",
     "what": "How far our minutes projections miss for rotation players (10 to 25 projected points).",
-    "plain_status": "Off by 7.18 minutes a player over the last 7 nights; 0.16 better than the previous version and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 6.95 minutes a player over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -3005,12 +3005,12 @@
     "chip": "settled",
     "since": "2026-12-03 from 157585",
     "tag": "proj-2026-12-03-f1f2",
-    "read": "last 7: LIVE 9.11 ± 0.83 (7); LIVE − PREV -0.49 ± 0.15 (7); LIVE − RULER -0.47 ± 0.39 (7)",
+    "read": "last 7: LIVE 9.75 ± 1.01 (7); LIVE − PREV -0.33 ± 0.23 (7); LIVE − RULER -0.16 ± 0.49 (7)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Points accuracy, stars",
     "what": "How far our points projections miss for stars (25 or more projected points).",
-    "plain_status": "Off by 9.11 DraftKings points a player over the last 7 nights; 0.49 better than the previous version and about the same as the fixed benchmark (within noise). Lower is better.",
+    "plain_status": "Off by 9.75 DraftKings points a player over the last 7 nights; about the same as the previous version (within noise) and about the same as the fixed benchmark (within noise). Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -3021,12 +3021,12 @@
     "chip": "settled",
     "since": "2026-12-10",
     "tag": "own-2026-12-10-va-stack",
-    "read": "last 7: LIVE 11.14 ± 1.18 (5) (42%); LIVE − PREV -0.41 ± 0.35 (5); LIVE − RULER -1.89 ± 0.62 (4)",
+    "read": "last 7: LIVE 11.68 ± 1.36 (4) (43%); LIVE − PREV -0.06 ± 0.08 (4); LIVE − RULER -1.91 ± 0.87 (3)",
     "rule": "7 of 7 PREV logged",
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Ownership accuracy, popular players",
     "what": "How far our ownership projections miss for the popular players.",
-    "plain_status": "Off by 11.14 percentage points over the last 7 nights; about the same as the previous version (within noise) and 1.89 better than the fixed benchmark. Lower is better.",
+    "plain_status": "Off by 11.68 percentage points over the last 7 nights; about the same as the previous version (within noise) and 1.91 better than the fixed benchmark. Lower is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -3053,12 +3053,12 @@
     "chip": null,
     "since": null,
     "tag": null,
-    "read": "last 7: -62.29 ± 37.01 (5) (-41%)",
+    "read": "last 7: -51.53 ± 45.71 (4) (-29%)",
     "rule": null,
     "source": "scorecard.md (LIVE / PREVIOUS / RULER)",
     "label": "Results: money",
     "what": "Our net winnings a night over the last week of nights.",
-    "plain_status": "Lost $62.29 a night over the last 7 nights (return -41%). Higher is better.",
+    "plain_status": "Lost $51.53 a night over the last 7 nights (return -29%). Higher is better.",
     "do": "Nothing, keep watching.",
     "tone": ""
    },
@@ -3958,7 +3958,7 @@
   "head": [
    "# DraftKings CBB scorecard",
    "",
-   "53 graded slates (2026-11-16_156660 to 2026-12-31_158969); last 7: 2026-12-21_158516 to 2026-12-31_158969. LIVE = what ran that night; PREVIOUS = the arm's version before its last change, logged the same nights; RULER = ruler-2026-11-23 (frozen). Cells: mean over slates ± SE (slates). PREVIOUS and RULER: their own level on the slates that logged them; LIVE − X: paired per slate on the rows both logged, the comparison to read (negative = LIVE better for the MAE arms). Version: live today, with its last-changed date; status counts the graded slates under it. * = ruler backfilled (157021, 157024, 157026: the live model was the ruler's). Generated by `python3 scripts/dk_eval.py scorecard`.",
+   "54 graded slates (2026-11-16_156660 to 2027-01-01_158971); last 7: 2026-12-22_158518 to 2027-01-01_158971. LIVE = what ran that night; PREVIOUS = the arm's version before its last change, logged the same nights; RULER = ruler-2026-11-23 (frozen). Cells: mean over slates ± SE (slates). PREVIOUS and RULER: their own level on the slates that logged them; LIVE − X: paired per slate on the rows both logged, the comparison to read (negative = LIVE better for the MAE arms). Version: live today, with its last-changed date; status counts the graded slates under it. * = ruler backfilled (157021, 157024, 157026: the live model was the ruler's). Generated by `python3 scripts/dk_eval.py scorecard`.",
    ""
   ],
   "arms": [
@@ -3968,81 +3968,81 @@
     "version": "proj-2026-12-03-f1f2",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 28,
+    "settled_k": 29,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "7.18 ± 0.50 (7)",
-       "7.35 ± 0.47 (7)",
-       "7.21 ± 0.51 (7)",
-       "-0.16 ± 0.07 (7)",
-       "-0.03 ± 0.07 (7)"
+       "6.95 ± 0.63 (7)",
+       "7.08 ± 0.63 (7)",
+       "7.01 ± 0.63 (7)",
+       "-0.13 ± 0.07 (7)",
+       "-0.06 ± 0.07 (7)"
       ],
       "fields": {
        "live": {
-        "mean": 7.184,
-        "se": 0.497,
+        "mean": 6.95,
+        "se": 0.635,
         "n": 7
        },
        "prev": {
-        "mean": 7.347,
-        "se": 0.47,
+        "mean": 7.082,
+        "se": 0.628,
         "n": 7
        },
        "ruler": {
-        "mean": 7.212,
-        "se": 0.506,
+        "mean": 7.007,
+        "se": 0.632,
         "n": 7
        },
        "d_prev": {
-        "mean": -0.163,
-        "se": 0.068,
+        "mean": -0.132,
+        "se": 0.065,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.028,
-        "se": 0.073,
+        "mean": -0.057,
+        "se": 0.066,
         "n": 7
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
-       "6.78 ± 0.15 (53)",
-       "6.81 ± 0.19 (39)",
-       "6.73 ± 0.19 (41)*",
-       "-0.08 ± 0.05 (39)",
-       "+0.00 ± 0.05 (41)"
+       "6.73 ± 0.16 (54)",
+       "6.74 ± 0.20 (40)",
+       "6.68 ± 0.19 (42)*",
+       "-0.08 ± 0.05 (40)",
+       "+0.00 ± 0.05 (42)"
       ],
       "fields": {
        "live": {
-        "mean": 6.776,
-        "se": 0.154,
-        "n": 53
+        "mean": 6.729,
+        "se": 0.158,
+        "n": 54
        },
        "prev": {
-        "mean": 6.807,
-        "se": 0.19,
-        "n": 39
+        "mean": 6.745,
+        "se": 0.196,
+        "n": 40
        },
        "ruler": {
-        "mean": 6.735,
-        "se": 0.186,
-        "n": 41
+        "mean": 6.676,
+        "se": 0.19,
+        "n": 42
        },
        "d_prev": {
-        "mean": -0.084,
-        "se": 0.049,
-        "n": 39
+        "mean": -0.083,
+        "se": 0.048,
+        "n": 40
        },
        "d_ruler": {
-        "mean": 0.005,
-        "se": 0.046,
-        "n": 41
+        "mean": 0.004,
+        "se": 0.045,
+        "n": 42
        },
        "ruler_backfilled": true
       }
@@ -4057,81 +4057,81 @@
     "version": "proj-2026-12-03-f1f2",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 28,
+    "settled_k": 29,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "9.11 ± 0.83 (7)",
-       "9.60 ± 0.88 (7)",
-       "9.58 ± 1.06 (7)",
-       "-0.49 ± 0.15 (7)",
-       "-0.47 ± 0.39 (7)"
+       "9.75 ± 1.01 (7)",
+       "10.08 ± 0.97 (7)",
+       "9.91 ± 1.10 (7)",
+       "-0.33 ± 0.23 (7)",
+       "-0.16 ± 0.49 (7)"
       ],
       "fields": {
        "live": {
-        "mean": 9.107,
-        "se": 0.827,
+        "mean": 9.75,
+        "se": 1.013,
         "n": 7
        },
        "prev": {
-        "mean": 9.601,
-        "se": 0.882,
+        "mean": 10.076,
+        "se": 0.97,
         "n": 7
        },
        "ruler": {
-        "mean": 9.579,
-        "se": 1.065,
+        "mean": 9.912,
+        "se": 1.101,
         "n": 7
        },
        "d_prev": {
-        "mean": -0.493,
-        "se": 0.148,
+        "mean": -0.326,
+        "se": 0.233,
         "n": 7
        },
        "d_ruler": {
-        "mean": -0.472,
-        "se": 0.387,
+        "mean": -0.163,
+        "se": 0.491,
         "n": 7
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
-       "9.62 ± 0.33 (53)",
-       "9.76 ± 0.41 (39)",
-       "9.67 ± 0.38 (41)*",
-       "-0.12 ± 0.07 (39)",
-       "+0.01 ± 0.12 (41)"
+       "9.69 ± 0.33 (54)",
+       "9.83 ± 0.41 (40)",
+       "9.71 ± 0.37 (42)*",
+       "-0.10 ± 0.07 (40)",
+       "+0.05 ± 0.12 (42)"
       ],
       "fields": {
        "live": {
-        "mean": 9.622,
-        "se": 0.33,
-        "n": 53
+        "mean": 9.69,
+        "se": 0.331,
+        "n": 54
        },
        "prev": {
-        "mean": 9.764,
-        "se": 0.412,
-        "n": 39
+        "mean": 9.833,
+        "se": 0.407,
+        "n": 40
        },
        "ruler": {
-        "mean": 9.666,
-        "se": 0.379,
-        "n": 41
+        "mean": 9.712,
+        "se": 0.373,
+        "n": 42
        },
        "d_prev": {
-        "mean": -0.118,
-        "se": 0.073,
-        "n": 39
+        "mean": -0.096,
+        "se": 0.074,
+        "n": 40
        },
        "d_ruler": {
-        "mean": 0.01,
-        "se": 0.117,
-        "n": 41
+        "mean": 0.049,
+        "se": 0.121,
+        "n": 42
        },
        "ruler_backfilled": true
       }
@@ -4146,64 +4146,64 @@
     "version": "own-2026-12-10-va-stack",
     "since": "2026-12-10",
     "status": "settled",
-    "settled_k": 20,
+    "settled_k": 21,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "11.14 ± 1.18 (5) (42%)",
-       "11.19 ± 1.10 (5) (45%)",
-       "11.26 ± 0.89 (4) (47%)",
-       "-0.41 ± 0.35 (5)",
-       "-1.89 ± 0.62 (4)"
+       "11.68 ± 1.36 (4) (43%)",
+       "11.33 ± 1.41 (4) (46%)",
+       "11.50 ± 1.21 (3) (49%)",
+       "-0.06 ± 0.08 (4)",
+       "-1.91 ± 0.87 (3)"
       ],
       "fields": {
        "live": {
-        "mean": 11.145,
-        "se": 1.183,
-        "n": 5
+        "mean": 11.679,
+        "se": 1.363,
+        "n": 4
        },
        "prev": {
-        "mean": 11.189,
-        "se": 1.104,
-        "n": 5
+        "mean": 11.331,
+        "se": 1.413,
+        "n": 4
        },
        "ruler": {
-        "mean": 11.258,
-        "se": 0.889,
-        "n": 4
+        "mean": 11.497,
+        "se": 1.212,
+        "n": 3
        },
        "d_prev": {
-        "mean": -0.411,
-        "se": 0.351,
-        "n": 5
+        "mean": -0.064,
+        "se": 0.076,
+        "n": 4
        },
        "d_ruler": {
-        "mean": -1.886,
-        "se": 0.618,
-        "n": 4
+        "mean": -1.907,
+        "se": 0.873,
+        "n": 3
        },
        "live_off": {
-        "mean": 0.422,
-        "se": 0.047,
-        "n": 5
+        "mean": 0.433,
+        "se": 0.059,
+        "n": 4
        },
        "prev_off": {
-        "mean": 0.453,
-        "se": 0.042,
-        "n": 5
+        "mean": 0.456,
+        "se": 0.054,
+        "n": 4
        },
        "ruler_off": {
-        "mean": 0.473,
-        "se": 0.044,
-        "n": 4
+        "mean": 0.494,
+        "se": 0.054,
+        "n": 3
        },
        "ruler_backfilled": false
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
        "12.28 ± 0.39 (49) (50%)",
        "12.17 ± 0.45 (38) (49%)",
@@ -4265,7 +4265,7 @@
     "version": "field-2026-12-03-classes",
     "since": "2026-12-03 from 157585",
     "status": "settled",
-    "settled_k": 28,
+    "settled_k": 29,
     "settle_n": 7,
     "windows": [
      {
@@ -4291,7 +4291,7 @@
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
        "-3.4 ± 3.8 (33) (-2.1 ± 4.0 (33))",
        "n/a",
@@ -4322,13 +4322,13 @@
     "version": "cut-2026-11-28",
     "since": "2026-11-28",
     "status": "settled",
-    "settled_k": 33,
+    "settled_k": 34,
     "settle_n": 7,
     "windows": [
      {
       "window": "last 7",
       "cells": [
-       "+8.4 ± 2.4 (5)",
+       "+10.2 ± 2.2 (4)",
        "n/a",
        "n/a",
        "n/a",
@@ -4336,14 +4336,14 @@
       ],
       "fields": {
        "diff": {
-        "mean": 8.409,
-        "se": 2.44,
-        "n": 5
+        "mean": 10.168,
+        "se": 2.183,
+        "n": 4
        }
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
        "+6.4 ± 0.7 (45)",
        "n/a",
@@ -4369,7 +4369,7 @@
     "version": "fill-2026-11-28",
     "since": "2026-11-28",
     "status": "settled",
-    "settled_k": 33,
+    "settled_k": 34,
     "settle_n": 7,
     "windows": [
      {
@@ -4400,7 +4400,7 @@
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
        "+33.31 ± 26.71 (33) (61 pct); +26 ± 17 (33) % of fees",
        "n/a",
@@ -4442,7 +4442,7 @@
      {
       "window": "last 7",
       "cells": [
-       "-62.29 ± 37.01 (5) (-41%)",
+       "-51.53 ± 45.71 (4) (-29%)",
        "n/a",
        "n/a",
        "n/a",
@@ -4450,19 +4450,19 @@
       ],
       "fields": {
        "net": {
-        "mean": -62.293,
-        "se": 37.008,
-        "n": 5
+        "mean": -51.533,
+        "se": 45.713,
+        "n": 4
        },
        "roi": {
-        "mean": -0.415,
-        "se": 0.233,
-        "n": 5
+        "mean": -0.293,
+        "se": 0.257,
+        "n": 4
        }
       }
      },
      {
-      "window": "season 53",
+      "window": "season 54",
       "cells": [
        "-29.76 ± 20.67 (49) (-17%)",
        "n/a",
@@ -6996,9 +6996,9 @@
       "id": "proj-lock",
       "kind": "scoreboard",
       "title": "Starters and outs at lock, by source",
-      "read": "Era 3 3.1% ± 0.6% over 28 nights",
+      "read": "Era 3 3.0% ± 0.6% over 29 nights",
       "era_line": "Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)",
-      "sub": "Night records, every graded night: outs at lock that played 19 of 337; starters under 8 minutes 38 of 1505.",
+      "sub": "Night records, every graded night: outs at lock that played 19 of 337; starters under 8 minutes 38 of 1514.",
       "marks": [
        {
         "m": "+",
@@ -8499,9 +8499,9 @@
       "kind": "scoreboard",
       "title": "Team totals vs Vegas",
       "hidden": true,
-      "read": "Era 3 7.6 ± 0.4 over 28 nights",
+      "read": "Era 3 7.5 ± 0.4 over 29 nights",
       "era_line": "Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)",
-      "sub": "Season: bias (actual − implied) +0.4 ± 0.6 points over 53 nights; our team DK points vs actual, MAE 17.0 ± 0.6.",
+      "sub": "Season: bias (actual − implied) +0.4 ± 0.5 points over 54 nights; our team DK points vs actual, MAE 16.9 ± 0.6.",
       "marks": [
        {
         "date": "2026-11-16",
@@ -8511,7 +8511,7 @@
         "teams": 12,
         "dk_mae": 13.841666666666663,
         "m": "0",
-        "g": -0.15000000000000036,
+        "g": -0.20000000000000018,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8523,7 +8523,7 @@
         "teams": 4,
         "dk_mae": 17.987500000000026,
         "m": "+",
-        "g": 1.0999999999999996,
+        "g": 1.0499999999999998,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8535,7 +8535,7 @@
         "teams": 14,
         "dk_mae": 18.56785714285714,
         "m": "-",
-        "g": -1.8285714285714292,
+        "g": -1.878571428571429,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8547,7 +8547,7 @@
         "teams": 4,
         "dk_mae": 15.324999999999989,
         "m": "-",
-        "g": -10.65,
+        "g": -10.7,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8559,7 +8559,7 @@
         "teams": 8,
         "dk_mae": 13.443750000000005,
         "m": "+",
-        "g": 2.4749999999999996,
+        "g": 2.425,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8571,7 +8571,7 @@
         "teams": 6,
         "dk_mae": 17.391666666666666,
         "m": "+",
-        "g": 2.9333333333333327,
+        "g": 2.883333333333333,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8582,10 +8582,10 @@
         "bias": 3.75,
         "teams": 12,
         "dk_mae": 16.145833333333332,
-        "m": "0",
-        "g": -0.23333333333333428,
+        "m": "-",
+        "g": -0.2833333333333341,
         "era": "Era 1",
-        "mark": "·"
+        "mark": "▼"
        },
        {
         "date": "2026-11-20",
@@ -8595,7 +8595,7 @@
         "teams": 6,
         "dk_mae": 12.649999999999986,
         "m": "-",
-        "g": -1.5666666666666664,
+        "g": -1.6166666666666663,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8607,7 +8607,7 @@
         "teams": 16,
         "dk_mae": 13.568749999999987,
         "m": "-",
-        "g": -1.3375000000000004,
+        "g": -1.3875000000000002,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8619,7 +8619,7 @@
         "teams": 8,
         "dk_mae": 18.143749999999972,
         "m": "-",
-        "g": -1.2750000000000004,
+        "g": -1.3250000000000002,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8631,7 +8631,7 @@
         "teams": 10,
         "dk_mae": 29.355,
         "m": "-",
-        "g": -1.700000000000001,
+        "g": -1.7500000000000009,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8643,7 +8643,7 @@
         "teams": 8,
         "dk_mae": 14.825000000000017,
         "m": "+",
-        "g": 0.7249999999999996,
+        "g": 0.6749999999999998,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8655,7 +8655,7 @@
         "teams": 16,
         "dk_mae": 15.962499999999984,
         "m": "+",
-        "g": 0.34999999999999964,
+        "g": 0.2999999999999998,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8667,7 +8667,7 @@
         "teams": 14,
         "dk_mae": 21.310714285714276,
         "m": "-",
-        "g": -3.257142857142858,
+        "g": -3.307142857142858,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8679,7 +8679,7 @@
         "teams": 14,
         "dk_mae": 21.364285714285717,
         "m": "-",
-        "g": -0.9000000000000004,
+        "g": -0.9500000000000002,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8691,7 +8691,7 @@
         "teams": 10,
         "dk_mae": 18.965000000000007,
         "m": "0",
-        "g": -0.10000000000000053,
+        "g": -0.15000000000000036,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8703,7 +8703,7 @@
         "teams": 20,
         "dk_mae": 13.044999999999998,
         "m": "+",
-        "g": 0.5,
+        "g": 0.4500000000000002,
         "era": "Era 1",
         "mark": "▲"
        },
@@ -8715,7 +8715,7 @@
         "teams": 14,
         "dk_mae": 18.517857142857146,
         "m": "-",
-        "g": -3.114285714285714,
+        "g": -3.1642857142857137,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8727,7 +8727,7 @@
         "teams": 20,
         "dk_mae": 17.68,
         "m": "0",
-        "g": 0.09999999999999964,
+        "g": 0.04999999999999982,
         "era": "Era 1",
         "mark": "·"
        },
@@ -8739,7 +8739,7 @@
         "teams": 16,
         "dk_mae": 13.037499999999994,
         "m": "-",
-        "g": -0.33750000000000036,
+        "g": -0.3875000000000002,
         "era": "Era 1",
         "mark": "▼"
        },
@@ -8751,7 +8751,7 @@
         "teams": 4,
         "dk_mae": 31.037499999999994,
         "m": "-",
-        "g": -3.1500000000000004,
+        "g": -3.2,
         "era": "Era 2",
         "mark": "▼"
        },
@@ -8763,7 +8763,7 @@
         "teams": 6,
         "dk_mae": 15.624999999999995,
         "m": "+",
-        "g": 1.5999999999999996,
+        "g": 1.5499999999999998,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8775,7 +8775,7 @@
         "teams": 8,
         "dk_mae": 9.487499999999999,
         "m": "+",
-        "g": 1.2249999999999996,
+        "g": 1.1749999999999998,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8787,7 +8787,7 @@
         "teams": 20,
         "dk_mae": 13.8275,
         "m": "+",
-        "g": 0.5999999999999996,
+        "g": 0.5499999999999998,
         "era": "Era 2",
         "mark": "▲"
        },
@@ -8799,7 +8799,7 @@
         "teams": 18,
         "dk_mae": 21.258333333333336,
         "m": "0",
-        "g": 0.155555555555555,
+        "g": 0.10555555555555518,
         "era": "Era 2",
         "mark": "·"
        },
@@ -8811,7 +8811,7 @@
         "teams": 6,
         "dk_mae": 22.358333333333345,
         "m": "+",
-        "g": 2.9333333333333327,
+        "g": 2.883333333333333,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8823,7 +8823,7 @@
         "teams": 6,
         "dk_mae": 12.283333333333326,
         "m": "-",
-        "g": -0.5666666666666664,
+        "g": -0.6166666666666663,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8835,7 +8835,7 @@
         "teams": 16,
         "dk_mae": 16.01875,
         "m": "-",
-        "g": -1.7750000000000004,
+        "g": -1.8250000000000002,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8847,7 +8847,7 @@
         "teams": 18,
         "dk_mae": 13.86944444444445,
         "m": "-",
-        "g": -1.177777777777779,
+        "g": -1.2277777777777787,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8859,7 +8859,7 @@
         "teams": 12,
         "dk_mae": 18.200000000000006,
         "m": "+",
-        "g": 1.9333333333333327,
+        "g": 1.8833333333333329,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8871,7 +8871,7 @@
         "teams": 8,
         "dk_mae": 16.662500000000005,
         "m": "+",
-        "g": 1.3499999999999996,
+        "g": 1.2999999999999998,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8883,7 +8883,7 @@
         "teams": 12,
         "dk_mae": 14.225,
         "m": "+",
-        "g": 0.8499999999999996,
+        "g": 0.7999999999999998,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8895,7 +8895,7 @@
         "teams": 10,
         "dk_mae": 20.680000000000007,
         "m": "-",
-        "g": -0.8000000000000007,
+        "g": -0.8500000000000005,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8907,7 +8907,7 @@
         "teams": 6,
         "dk_mae": 10.316666666666649,
         "m": "+",
-        "g": 3.0999999999999996,
+        "g": 3.05,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8919,7 +8919,7 @@
         "teams": 8,
         "dk_mae": 27.737499999999997,
         "m": "-",
-        "g": -1.4000000000000004,
+        "g": -1.4500000000000002,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8931,7 +8931,7 @@
         "teams": 20,
         "dk_mae": 14.315000000000008,
         "m": "-",
-        "g": -1.3000000000000007,
+        "g": -1.3500000000000005,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8943,7 +8943,7 @@
         "teams": 18,
         "dk_mae": 12.616666666666667,
         "m": "0",
-        "g": -0.12222222222222268,
+        "g": -0.1722222222222225,
         "era": "Era 3",
         "mark": "·"
        },
@@ -8955,7 +8955,7 @@
         "teams": 6,
         "dk_mae": 16.675000000000008,
         "m": "-",
-        "g": -2.0666666666666664,
+        "g": -2.1166666666666663,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -8967,7 +8967,7 @@
         "teams": 6,
         "dk_mae": 20.650000000000002,
         "m": "+",
-        "g": 2.5999999999999996,
+        "g": 2.55,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8979,7 +8979,7 @@
         "teams": 8,
         "dk_mae": 14.606249999999996,
         "m": "+",
-        "g": 0.7249999999999996,
+        "g": 0.6749999999999998,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -8991,7 +8991,7 @@
         "teams": 8,
         "dk_mae": 21.537499999999994,
         "m": "+",
-        "g": 2.2249999999999996,
+        "g": 2.175,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9003,7 +9003,7 @@
         "teams": 8,
         "dk_mae": 20.456249999999997,
         "m": "-",
-        "g": -1.4000000000000004,
+        "g": -1.4500000000000002,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -9015,7 +9015,7 @@
         "teams": 12,
         "dk_mae": 23.933333333333326,
         "m": "-",
-        "g": -6.316666666666666,
+        "g": -6.366666666666666,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -9027,7 +9027,7 @@
         "teams": 20,
         "dk_mae": 18.092499999999994,
         "m": "0",
-        "g": 0.0,
+        "g": -0.04999999999999982,
         "era": "Era 3",
         "mark": "·"
        },
@@ -9039,7 +9039,7 @@
         "teams": 16,
         "dk_mae": 8.262500000000001,
         "m": "+",
-        "g": 0.7874999999999996,
+        "g": 0.7374999999999998,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9050,10 +9050,10 @@
         "bias": -1.75,
         "teams": 12,
         "dk_mae": 15.525,
-        "m": "+",
-        "g": 0.2666666666666666,
+        "m": "0",
+        "g": 0.21666666666666679,
         "era": "Era 3",
-        "mark": "▲"
+        "mark": "·"
        },
        {
         "date": "2026-12-21",
@@ -9063,7 +9063,7 @@
         "teams": 12,
         "dk_mae": 19.166666666666668,
         "m": "+",
-        "g": 1.4333333333333327,
+        "g": 1.3833333333333329,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9075,7 +9075,7 @@
         "teams": 10,
         "dk_mae": 9.925000000000013,
         "m": "+",
-        "g": 1.6999999999999993,
+        "g": 1.6499999999999995,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9087,7 +9087,7 @@
         "teams": 10,
         "dk_mae": 15.410000000000005,
         "m": "+",
-        "g": 0.8999999999999995,
+        "g": 0.8499999999999996,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9099,7 +9099,7 @@
         "teams": 10,
         "dk_mae": 18.434999999999995,
         "m": "+",
-        "g": 2.5999999999999996,
+        "g": 2.55,
         "era": "Era 3",
         "mark": "▲"
        },
@@ -9111,7 +9111,7 @@
         "teams": 8,
         "dk_mae": 15.962500000000002,
         "m": "-",
-        "g": -1.0250000000000004,
+        "g": -1.0750000000000002,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -9123,7 +9123,7 @@
         "teams": 18,
         "dk_mae": 16.433333333333334,
         "m": "-",
-        "g": -0.4555555555555557,
+        "g": -0.5055555555555555,
         "era": "Era 3",
         "mark": "▼"
        },
@@ -9135,7 +9135,19 @@
         "teams": 8,
         "dk_mae": 14.893749999999997,
         "m": "+",
-        "g": 0.8499999999999996,
+        "g": 0.7999999999999998,
+        "era": "Era 3",
+        "mark": "▲"
+       },
+       {
+        "date": "2027-01-01",
+        "slate": "2027-01-01_158971",
+        "v": 4.75,
+        "bias": 1.75,
+        "teams": 4,
+        "dk_mae": 11.52500000000001,
+        "m": "+",
+        "g": 3.05,
         "era": "Era 3",
         "mark": "▲"
        }
@@ -9160,7 +9172,7 @@
        ]
       ],
       "tag": null,
-      "trend": "▲ on 24 of 53 nights, 3 of the last 5.",
+      "trend": "▲ on 24 of 54 nights, 3 of the last 5.",
       "era": "Era 3"
      }
     ],

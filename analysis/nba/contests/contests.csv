@@ -259,3 +259,8 @@ date,slate,slate_id,contest_id,title,description,max_entries,entries,pods,pod_si
 2026-12-30,nba_wed_main,991bf0f4-09bd-4b34-b496-5ed6c8dba709,0da0cbf4-f830-4f14-9168-8664abd00b5f,Pick & Roll,Single Entry - $1k to first!,1,24,4,6,2026-12-30T23:41:00Z,2026-12-31T16:18:32+00:00
 2026-12-31,nba_thu_main,fee4f5a8-4ba8-4429-9d18-03b6c18bfe17,0d3d40f7-1065-4207-9c78-af3909ddf032,Thursday Night Hoops,4 person drafts - $7.5k to first!,150,10808,2702,4,2027-01-01T00:47:00Z,2027-01-01T16:21:25+00:00
 2026-12-31,nba_thu_main,fee4f5a8-4ba8-4429-9d18-03b6c18bfe17,515d6aab-7548-4825-b110-b777d50c1743,The Layup Line,4 person drafts - $500 to first!,13,456,114,4,2027-01-01T00:47:00Z,2027-01-01T16:21:32+00:00
+2027-01-01,nba_fri_main,aa804433-62f4-41cd-8101-9abb1d29348b,7f1a9a77-9b1d-4df9-8d07-cac55d0bc59d,Fast Break Friday,6 person drafts - $10k to first!,150,14736,2456,6,2027-01-02T00:11:00Z,2027-01-02T16:20:36+00:00
+2027-01-01,nba_fri_main,aa804433-62f4-41cd-8101-9abb1d29348b,2d4f05f4-f31c-4607-97fc-99c86ae8011e,Buzzer Beater,20 entry max - $1k to first!,20,3012,502,6,2027-01-02T00:11:00Z,2027-01-02T16:16:34+00:00
+2027-01-01,nba_fri_main,aa804433-62f4-41cd-8101-9abb1d29348b,6d6671e0-dca3-472f-b38a-eef2fd45d410,The Layup Line,6 person drafts - $500 to first!,20,624,104,6,2027-01-02T00:11:00Z,2027-01-02T16:16:48+00:00
+2027-01-01,nba_fri_main,aa804433-62f4-41cd-8101-9abb1d29348b,352c8546-b032-4d66-ba81-97deaf535e20,The Crossover,5 entry max - $2k to first!,5,216,36,6,2027-01-02T00:11:00Z,2027-01-02T16:16:38+00:00
+2027-01-01,nba_fri_main,aa804433-62f4-41cd-8101-9abb1d29348b,88c1baeb-e516-4d9e-a787-e3deed6b728f,Pick & Roll,Single Entry - $1k to first!,1,18,3,6,2027-01-02T00:11:00Z,2027-01-02T16:20:37+00:00

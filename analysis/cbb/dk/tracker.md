@@ -38,13 +38,13 @@ Bank, cut, fill and contest selection have their cards (2026-12-04) and keep the
 - **Starters and outs at lock, by source**
   - ▲ on 15 of 35 nights, 1 of the last 5.
   - Nights: ▲··▼▲▲▲▲·▼▲▲▼▲▼▲··▲···▲▲▼·▲▲·▼▼▲▼·▼
-  - Era 3 3.1% ± 0.6% over 28 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
-  - Night records, every graded night: outs at lock that played 19 of 337; starters under 8 minutes 38 of 1505.
+  - Era 3 3.0% ± 0.6% over 29 nights; Prior era: Era 2 1.3% ± 1.3% over 5 nights (projected starters (27+ min) who played under 8, night records)
+  - Night records, every graded night: outs at lock that played 19 of 337; starters under 8 minutes 38 of 1514.
 - **Team totals vs Vegas**
-  - ▲ on 24 of 53 nights, 3 of the last 5.
-  - Nights: ·▲▼▼▲▲·▼▼▼▼▲▲▼▼·▲▼·▼▼▲▲▲·▲▼▼▼▲▲▲▼▲▼▼·▼▲▲▲▼▼·▲▲▲▲▲▲▼▼▲
-  - Era 3 7.6 ± 0.4 over 28 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
-  - Season: bias (actual − implied) +0.4 ± 0.6 points over 53 nights; our team DK points vs actual, MAE 17.0 ± 0.6.
+  - ▲ on 24 of 54 nights, 3 of the last 5.
+  - Nights: ·▲▼▼▲▲▼▼▼▼▼▲▲▼▼·▲▼·▼▼▲▲▲·▲▼▼▼▲▲▲▼▲▼▼·▼▲▲▲▼▼·▲·▲▲▲▲▼▼▲▲
+  - Era 3 7.5 ± 0.4 over 29 nights; Prior era: Era 2 7.8 ± 0.8 over 5 nights (Vegas implied team total vs actual points, MAE)
+  - Season: bias (actual − implied) +0.4 ± 0.5 points over 54 nights; our team DK points vs actual, MAE 16.9 ± 0.6.
 
 ## Ownership
 
