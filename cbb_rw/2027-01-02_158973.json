@@ -2534,19 +2534,19 @@
   },
   "45586691": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
+   "rw": "BENCH",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Out of starting five",
    "url": "https://www.rotowire.com/cbasketball/player/kaiden-bailey-28251",
    "pos": "G"
   },
   "45586692": {
    "dk": null,
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
+   "rw": "BENCH",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Out of starting five",
    "url": "https://www.rotowire.com/cbasketball/player/kaiden-bailey-28251",
    "pos": "G"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T16:49:06Z"
+ "at": "2027-01-02T16:59:17Z"
 }
