@@ -221,19 +221,19 @@
   },
   "45586549": {
    "dk": "Q",
-   "rw": "Q",
+   "rw": null,
    "on": true,
    "date": "2027-01-02",
-   "headline": "Game-time call at Cincinnati",
+   "headline": "Partaking in warmups",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
   "45586550": {
    "dk": "Q",
-   "rw": "Q",
+   "rw": null,
    "on": true,
    "date": "2027-01-02",
-   "headline": "Game-time call at Cincinnati",
+   "headline": "Partaking in warmups",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
@@ -3128,19 +3128,19 @@
   },
   "45586717": {
    "dk": "OUT",
-   "rw": "DOUBTFUL",
+   "rw": "OUT",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Doubtful for Saturday",
+   "headline": "Won't face Wolfpack",
    "url": "https://www.rotowire.com/cbasketball/player/harris-reynolds-28242",
    "pos": "G"
   },
   "45586718": {
    "dk": "OUT",
-   "rw": "DOUBTFUL",
+   "rw": "OUT",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Doubtful for Saturday",
+   "headline": "Won't face Wolfpack",
    "url": "https://www.rotowire.com/cbasketball/player/harris-reynolds-28242",
    "pos": "G"
   },
@@ -3649,20 +3649,20 @@
    "pos": "F"
   },
   "45586433": {
-   "dk": "Q",
+   "dk": null,
    "rw": null,
    "on": true,
    "date": "2027-01-02",
-   "headline": "Gets probable tag",
+   "headline": "Cleared to play",
    "url": "https://www.rotowire.com/cbasketball/player/eemeli-yalaho-22301",
    "pos": "F"
   },
   "45586434": {
-   "dk": "Q",
+   "dk": null,
    "rw": null,
    "on": true,
    "date": "2027-01-02",
-   "headline": "Gets probable tag",
+   "headline": "Cleared to play",
    "url": "https://www.rotowire.com/cbasketball/player/eemeli-yalaho-22301",
    "pos": "F"
   },
@@ -3757,7 +3757,7 @@
    "pos": "G"
   },
   "45586749": {
-   "dk": null,
+   "dk": "OUT",
    "rw": null,
    "on": false,
    "date": null,
@@ -3766,7 +3766,7 @@
    "pos": "G"
   },
   "45586750": {
-   "dk": null,
+   "dk": "OUT",
    "rw": null,
    "on": false,
    "date": null,
@@ -4049,7 +4049,7 @@
    "rw": "Q",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Questionable to suit up",
+   "headline": "Game-time call",
    "url": "https://www.rotowire.com/cbasketball/player/blake-davidson-25955",
    "pos": "F"
   },
@@ -4058,7 +4058,7 @@
    "rw": "Q",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Questionable to suit up",
+   "headline": "Game-time call",
    "url": "https://www.rotowire.com/cbasketball/player/blake-davidson-25955",
    "pos": "F"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T16:14:35Z"
+ "at": "2027-01-02T16:18:39Z"
 }
