@@ -3398,19 +3398,19 @@
   },
   "45586407": {
    "dk": "OUT",
-   "rw": "Q",
+   "rw": null,
    "on": true,
-   "date": "2027-01-01",
-   "headline": "Questionable to play",
+   "date": "2027-01-02",
+   "headline": "Out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/dorin-buca-26238",
    "pos": "C"
   },
   "45586408": {
    "dk": "OUT",
-   "rw": "Q",
+   "rw": null,
    "on": true,
-   "date": "2027-01-01",
-   "headline": "Questionable to play",
+   "date": "2027-01-02",
+   "headline": "Out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/dorin-buca-26238",
    "pos": "C"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T14:54:10Z"
+ "at": "2027-01-02T14:56:12Z"
 }
