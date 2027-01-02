@@ -220,20 +220,20 @@
    "pos": "F"
   },
   "45586549": {
-   "dk": "Q",
-   "rw": null,
+   "dk": null,
+   "rw": "IN",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Partaking in warmups",
+   "headline": "Ready to roll Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
   "45586550": {
-   "dk": "Q",
-   "rw": null,
+   "dk": null,
+   "rw": "IN",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Partaking in warmups",
+   "headline": "Ready to roll Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
@@ -760,20 +760,20 @@
    "pos": "G"
   },
   "45586271": {
-   "dk": "Q",
-   "rw": null,
+   "dk": null,
+   "rw": "START",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Spotted warming up",
+   "headline": "Starting vs. Seton Hall",
    "url": "https://www.rotowire.com/cbasketball/player/mike-nwoko-22347",
    "pos": "F"
   },
   "45586272": {
-   "dk": "Q",
-   "rw": null,
+   "dk": null,
+   "rw": "START",
    "on": true,
    "date": "2027-01-02",
-   "headline": "Spotted warming up",
+   "headline": "Starting vs. Seton Hall",
    "url": "https://www.rotowire.com/cbasketball/player/mike-nwoko-22347",
    "pos": "F"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T16:18:39Z"
+ "at": "2027-01-02T16:49:06Z"
 }
