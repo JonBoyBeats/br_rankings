@@ -778,20 +778,20 @@
    "pos": "G"
   },
   "45586271": {
-   "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Game-time call Wednesday",
+   "dk": "Q",
+   "rw": "Q",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Listed questionable Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/mike-nwoko-22347",
    "pos": "F"
   },
   "45586272": {
-   "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Game-time call Wednesday",
+   "dk": "Q",
+   "rw": "Q",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Listed questionable Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/mike-nwoko-22347",
    "pos": "F"
   },
@@ -1535,19 +1535,19 @@
   },
   "45586631": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Uncertain to play Wednesday",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Missing game Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/kalek-house-28234",
    "pos": "G"
   },
   "45586632": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-30",
-   "headline": "Uncertain to play Wednesday",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Missing game Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/kalek-house-28234",
    "pos": "G"
   },
@@ -3847,7 +3847,7 @@
    "pos": "F"
   },
   "45586441": {
-   "dk": null,
+   "dk": "Q",
    "rw": null,
    "on": false,
    "date": null,
@@ -3856,7 +3856,7 @@
    "pos": "F"
   },
   "45586442": {
-   "dk": null,
+   "dk": "Q",
    "rw": null,
    "on": false,
    "date": null,
@@ -6627,5 +6627,5 @@
    }
   ]
  },
- "at": "2027-01-02T14:01:30Z"
+ "at": "2027-01-02T14:15:26Z"
 }
