@@ -923,19 +923,19 @@
   },
   "45586277": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Ruled ineligible",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ruled out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/brenen-lorient-20680",
    "pos": "F"
   },
   "45586278": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Ruled ineligible",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ruled out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/brenen-lorient-20680",
    "pos": "F"
   },
@@ -1427,19 +1427,19 @@
   },
   "45586625": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Won't play Monday",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ruled out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/finley-bizjack-22537",
    "pos": "G"
   },
   "45586626": {
    "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Won't play Monday",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ruled out Saturday",
    "url": "https://www.rotowire.com/cbasketball/player/finley-bizjack-22537",
    "pos": "G"
   },
@@ -2408,19 +2408,19 @@
   },
   "45586349": {
    "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Suddenly deemed ineligible",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Will miss Saturday's game",
    "url": "https://www.rotowire.com/cbasketball/player/javan-buchanan-23353",
    "pos": "F"
   },
   "45586350": {
    "dk": "Q",
-   "rw": null,
-   "on": false,
-   "date": "2026-12-21",
-   "headline": "Suddenly deemed ineligible",
+   "rw": "OUT",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Will miss Saturday's game",
    "url": "https://www.rotowire.com/cbasketball/player/javan-buchanan-23353",
    "pos": "F"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T14:43:56Z"
+ "at": "2027-01-02T14:45:59Z"
 }
