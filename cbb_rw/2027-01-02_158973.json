@@ -5340,6 +5340,24 @@
    "url": "https://www.rotowire.com/cbasketball/player/peyton-mccollum-26139",
    "pos": "G"
   },
+  "45586827": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
+  "45586828": {
+   "dk": "OUT",
+   "rw": null,
+   "on": false,
+   "date": null,
+   "headline": null,
+   "url": null,
+   "pos": null
+  },
   "45586833": {
    "dk": "OUT",
    "rw": null,
@@ -6591,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T15:39:01Z"
+ "at": "2027-01-02T15:45:06Z"
 }
