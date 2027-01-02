@@ -221,19 +221,19 @@
   },
   "45586549": {
    "dk": "Q",
-   "rw": "SAT",
-   "on": false,
-   "date": "2026-12-28",
-   "headline": "Sidelined with lower-leg injury",
+   "rw": "Q",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Game-time call at Cincinnati",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
   "45586550": {
    "dk": "Q",
-   "rw": "SAT",
-   "on": false,
-   "date": "2026-12-28",
-   "headline": "Sidelined with lower-leg injury",
+   "rw": "Q",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Game-time call at Cincinnati",
    "url": "https://www.rotowire.com/cbasketball/player/cruz-davis-21053",
    "pos": "G"
   },
@@ -6609,5 +6609,5 @@
    }
   ]
  },
- "at": "2027-01-02T15:45:06Z"
+ "at": "2027-01-02T15:47:08Z"
 }
