@@ -3291,18 +3291,18 @@
   "45586727": {
    "dk": "Q",
    "rw": null,
-   "on": false,
-   "date": "2026-12-29",
-   "headline": "Cleared to return to action",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ready to roll",
    "url": "https://www.rotowire.com/cbasketball/player/akai-fleming-26276",
    "pos": "G"
   },
   "45586728": {
    "dk": "Q",
    "rw": null,
-   "on": false,
-   "date": "2026-12-29",
-   "headline": "Cleared to return to action",
+   "on": true,
+   "date": "2027-01-02",
+   "headline": "Ready to roll",
    "url": "https://www.rotowire.com/cbasketball/player/akai-fleming-26276",
    "pos": "G"
   },
@@ -5340,24 +5340,6 @@
    "url": "https://www.rotowire.com/cbasketball/player/peyton-mccollum-26139",
    "pos": "G"
   },
-  "45586827": {
-   "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
-   "url": null,
-   "pos": null
-  },
-  "45586828": {
-   "dk": "OUT",
-   "rw": null,
-   "on": false,
-   "date": null,
-   "headline": null,
-   "url": null,
-   "pos": null
-  },
   "45586833": {
    "dk": "OUT",
    "rw": null,
@@ -6609,5 +6591,5 @@
    }
   ]
  },
- "at": "2027-01-02T15:10:29Z"
+ "at": "2027-01-02T15:36:49Z"
 }
